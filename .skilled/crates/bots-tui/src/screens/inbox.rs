@@ -221,6 +221,11 @@ pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
     inbox_listing(state, look, area).0
 }
 
+/// The first display line the inbox list draws, so the state can keep the window it shows.
+pub fn inbox_window_start(state: &State, look: &Look, area: Rect) -> usize {
+    inbox_listing(state, look, area).2
+}
+
 /// The inbox item drawn at one screen cell of the body, so a click selects the item under it.
 ///
 /// Both lines of an item name it. The caption, a group's heading, the blank rows between groups,
@@ -232,12 +237,13 @@ pub fn inbox_row_at(
     column: u16,
     row: u16,
 ) -> Option<ItemId> {
-    let (body, keys) = inbox_listing(state, look, area);
+    let (body, keys, _) = inbox_listing(state, look, area);
     row_at(area, &body, &keys, column, row)
 }
 
 /// The inbox pane's body and, beside each of its list lines, the item that line draws.
-fn inbox_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<ItemId>>) {
+fn inbox_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<ItemId>>, usize) {
+    let mut first = 0;
     let pane = INBOX;
     let items = &state.inbox.rows;
     let filter = crate::state::tab_filter(state, Tab::Inbox);
@@ -261,12 +267,20 @@ fn inbox_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<It
         ),
         PaneState::Empty if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
         PaneState::Empty => (inbox_empty_body(look, area, pane.name), Vec::new()),
-        PaneState::Rows => inbox_body(state, look, area, Header::Caption, filter),
+        PaneState::Rows => {
+            let (body, keys, start) = inbox_body(state, look, area, Header::Caption, filter);
+            first = start;
+            (body, keys)
+        }
         PaneState::Stale if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
         PaneState::Stale if items.is_empty() => {
             (inbox_empty_body(look, area, pane.name), Vec::new())
         }
-        PaneState::Stale => inbox_body(state, look, area, Header::Stale(&stale), filter),
+        PaneState::Stale => {
+            let (body, keys, start) = inbox_body(state, look, area, Header::Stale(&stale), filter);
+            first = start;
+            (body, keys)
+        }
     };
     // A page beside the bots sidebar starts at the pane's own first column, because the divider in
     // front of it is the margin a page keeps at its sides.
@@ -277,9 +291,10 @@ fn inbox_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<It
                 ..body
             },
             keys,
+            first,
         );
     }
-    (body, keys)
+    (body, keys, first)
 }
 
 /// Builds the inbox pane's grouped item lines and its detail column under the given header, with
@@ -290,7 +305,7 @@ fn inbox_body(
     area: Rect,
     header: Header,
     filter: &str,
-) -> (Body, Vec<Option<ItemId>>) {
+) -> (Body, Vec<Option<ItemId>>, usize) {
     let kind = if state.sidebar() {
         PaneKind::SidebarList
     } else {
@@ -433,7 +448,7 @@ fn inbox_body(
         let page = Body::detail_page(area, state.sidebar(), |width| {
             inbox_detail(state, item, width, look)
         });
-        return (page, Vec::new());
+        return (page, Vec::new(), start);
     }
     let detail = match selected_item(state) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
@@ -448,7 +463,7 @@ fn inbox_body(
         detail,
         kind,
     };
-    (body, keys)
+    (body, keys, start)
 }
 
 // ───────────────────────────────────────────────────────────────────

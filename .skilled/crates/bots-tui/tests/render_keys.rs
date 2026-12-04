@@ -3386,10 +3386,17 @@ fn tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does() {
         }
 
         click(&mut state, column, audit_row);
+        let audit = Some(BotId("audit".to_string()));
         assert_eq!(
-            state.routines_view.selected,
-            Some(BotId("audit".to_string())),
+            state.routines_view.selected, audit,
             "{cols}: the click on audit selected nothing"
+        );
+        // With the routine under the gap selected, the gap still names neither neighbour, so a
+        // gap read as the `digest` block above it would move the selection and fail here.
+        click(&mut state, column, gap as u16);
+        assert_eq!(
+            state.routines_view.selected, audit,
+            "{cols}: the gap selected a routine with audit selected"
         );
     }
 }
@@ -3459,4 +3466,283 @@ fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
         bots_tui::state::context_stack(&typing),
         vec![Context::Detail]
     );
+}
+
+/// A list of three hundred rows named `zq000` to `zq299` on one tab, the first one selected.
+fn long_list(tab: Tab, cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: tab,
+        ..shell(cols, rows)
+    };
+    let names: Vec<String> = (0..300).map(|n| format!("zq{n:03}")).collect();
+    match tab {
+        Tab::Activity => {
+            let group = ActivityGroup {
+                id: "today".to_string(),
+                title: "Today".to_string(),
+                rows: names
+                    .iter()
+                    .map(|name| ActivityRow {
+                        bot_id: name.clone(),
+                        state: RunState::Done,
+                        at: "2026-11-25T21:00:00.000Z".to_string(),
+                        run_id: Some(format!("r{name}")),
+                        ..ActivityRow::default()
+                    })
+                    .collect(),
+            };
+            let key = bots_tui::state::activity_key(&group, &group.rows[0]);
+            state.activity.rows = vec![group];
+            state.activity.last_ok_at = Some(state.now);
+            state.activity_view.selected = Some(key);
+        }
+        Tab::Inbox => {
+            let items = names
+                .iter()
+                .map(|name| InboxItem {
+                    id: ItemId(format!("i{name}")),
+                    bot_id: name.clone(),
+                    question: format!("Question {name}?"),
+                    state: ItemState::Open,
+                    ..InboxItem::default()
+                })
+                .collect();
+            on_fetched(
+                &mut state,
+                Surface::Inbox,
+                0,
+                Ok(Read {
+                    payload: Payload::Inbox(items),
+                    warning: None,
+                }),
+            );
+        }
+        Tab::Routines => {
+            state.routines.rows = names
+                .iter()
+                .map(|name| Routine {
+                    bot_id: BotId(name.clone()),
+                    last_run: Some(LastRun {
+                        run_id: format!("r{name}"),
+                        ..LastRun::default()
+                    }),
+                    ..Routine::default()
+                })
+                .collect();
+            state.routines.last_ok_at = Some(state.now);
+            state.routines_view.selected = Some(BotId(names[0].clone()));
+        }
+        Tab::Chat => {}
+    }
+    state
+}
+
+/// The `zqNNN` name a body row draws first and the column it starts at.
+fn long_name(line: &str) -> Option<(u16, String)> {
+    let at = line.find("zq")?;
+    let name: String = line[at..].chars().take(5).collect();
+    if name.len() == 5 && name[2..].chars().all(|c| c.is_ascii_digit()) {
+        Some((line[..at].chars().count() as u16, name))
+    } else {
+        None
+    }
+}
+
+/// Whether the tab's selection names the `zqNNN` row.
+fn long_selected(state: &State, name: &str) -> bool {
+    match state.active_tab {
+        Tab::Activity => format!("{:?}", state.activity_view.selected).contains(name),
+        Tab::Inbox => state.inbox_view.selected == Some(ItemId(format!("i{name}"))),
+        Tab::Routines => state.routines_view.selected == Some(BotId(name.to_string())),
+        Tab::Chat => false,
+    }
+}
+
+/// In a list longer than a page and scrolled past its first, a click selects the row under it
+/// and the list keeps its window, so the row stays under the pointer and a second click on the
+/// same cell selects the same row.
+#[test]
+fn tx_26_a_click_keeps_the_drawn_window_so_a_second_click_selects_the_same_row() {
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines] {
+        for (cols, rows) in [(80u16, 24u16), (100, 30), (120, 40), (140, 40)] {
+            let scrolled = || {
+                let mut state = long_list(tab, cols, rows);
+                for _ in 0..60 {
+                    press(&mut state, Key::Down);
+                }
+                state
+            };
+            let frame = draw(&scrolled(), cols, rows);
+            let targets: Vec<(u16, u16, String)> = frame
+                .iter()
+                .enumerate()
+                .take(usize::from(rows) - 3)
+                .skip(3)
+                .filter_map(|(row, line)| {
+                    long_name(line).map(|(column, name)| (column, row as u16, name))
+                })
+                .collect();
+            assert!(
+                targets.len() > 3,
+                "{tab:?} {cols}x{rows}: too few rows drawn:\n{}",
+                frame.join("\n")
+            );
+            for (column, row, name) in targets {
+                let mut state = scrolled();
+                click(&mut state, column, row);
+                assert!(
+                    long_selected(&state, &name),
+                    "{tab:?} {cols}x{rows}: the click on {name} selected another row"
+                );
+                let after = draw(&state, cols, rows);
+                assert_eq!(
+                    long_name(&after[usize::from(row)]).map(|(_, drawn)| drawn),
+                    Some(name.clone()),
+                    "{tab:?} {cols}x{rows}: {name} left the pointer:\n{}",
+                    after.join("\n")
+                );
+                click(&mut state, column, row);
+                assert!(
+                    long_selected(&state, &name),
+                    "{tab:?} {cols}x{rows}: a second click on {name} selected another row"
+                );
+            }
+        }
+    }
+}
+
+/// The cell a `zqNNN` row draws its name on in a frame of the state, read before a panel opens.
+fn long_cell(state: &State, cols: u16, rows: u16, name: &str) -> (u16, u16) {
+    cell_of(&draw(state, cols, rows), 2, name)
+}
+
+/// A row click does nothing while the command menu, the answer prompt, the open detail or the
+/// theme list holds the keys, and the panel stays open.
+#[test]
+fn tx_26_a_row_click_does_nothing_under_a_menu_prompt_detail_or_theme_list() {
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines] {
+        let mut opens: Vec<(&str, Key)> =
+            vec![("the menu", Key::Char('/')), ("the detail", Key::Char('d'))];
+        // The theme key binds on Activity and Routines, and Enter on Inbox opens the prompt.
+        if tab == Tab::Inbox {
+            opens.push(("the prompt", Key::Enter));
+        } else {
+            opens.push(("the theme list", Key::Alt('t')));
+        }
+        for (what, key) in opens {
+            let mut state = long_list(tab, 80, 24);
+            let (column, row) = long_cell(&state, 80, 24, "zq003");
+            let before = context_stack_of(&state);
+            press(&mut state, key);
+            let open = context_stack_of(&state);
+            assert_ne!(open, before, "{tab:?}: {what} did not open");
+            click(&mut state, column, row);
+            assert!(
+                long_selected(&state, "zq000"),
+                "{tab:?}: a click under {what} selected a row"
+            );
+            assert_eq!(
+                context_stack_of(&state),
+                open,
+                "{tab:?}: a click under {what} closed it"
+            );
+        }
+    }
+}
+
+/// The context stack the keys resolve against.
+fn context_stack_of(state: &State) -> Vec<Context> {
+    bots_tui::state::context_stack(state)
+}
+
+/// Under a row filter a click selects the row the filtered list draws on that line, never the row
+/// the unfiltered list would hold there.
+#[test]
+fn tx_26_a_row_click_under_a_filter_selects_the_drawn_row() {
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines] {
+        let mut state = long_list(tab, 80, 24);
+        match tab {
+            Tab::Activity => state.filters.activity = "zq01".to_string(),
+            Tab::Inbox => state.filters.inbox = "zq01".to_string(),
+            Tab::Routines => state.filters.routines = "zq01".to_string(),
+            Tab::Chat => {}
+        }
+        for name in ["zq010", "zq012"] {
+            let (column, row) = long_cell(&state, 80, 24, name);
+            click(&mut state, column, row);
+            assert!(
+                long_selected(&state, name),
+                "{tab:?}: the click on the filtered {name} selected another row"
+            );
+        }
+    }
+}
+
+/// A click writes the row it selects as the anchor, so a read that drops that row selects the
+/// row that took its place, and a first run, whose body draws no list, selects nothing.
+#[test]
+fn tx_26_a_click_sets_the_anchor_and_a_first_run_selects_nothing() {
+    let mut state = long_list(Tab::Inbox, 80, 24);
+    let (column, row) = long_cell(&state, 80, 24, "zq005");
+    click(&mut state, column, row);
+    assert!(long_selected(&state, "zq005"));
+    let kept: Vec<InboxItem> = state
+        .inbox
+        .rows
+        .iter()
+        .filter(|item| item.bot_id != "zq005")
+        .cloned()
+        .collect();
+    let generation = state.inbox.generation;
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        generation,
+        Ok(Read {
+            payload: Payload::Inbox(kept),
+            warning: None,
+        }),
+    );
+    assert!(
+        long_selected(&state, "zq006"),
+        "the read fell back to another row than the clicked one's place: {:?}",
+        state.inbox_view.selected
+    );
+
+    let mut first = long_list(Tab::Activity, 80, 24);
+    let (column, _) = long_cell(&first, 80, 24, "zq003");
+    first.status.rows = bots(0);
+    for row in 2..21u16 {
+        click(&mut first, column, row);
+        assert!(
+            long_selected(&first, "zq000"),
+            "a click on row {row} of a first run selected a row"
+        );
+    }
+}
+
+/// On a narrow tall body the selected row's facts dock under the list, and a click on the dock
+/// selects nothing, also where the dock names a row.
+#[test]
+fn tx_26_a_click_on_the_docked_detail_selects_nothing() {
+    let (cols, rows) = (60u16, 44u16);
+    let mut state = long_list(Tab::Activity, cols, rows);
+    let frame = draw(&state, cols, rows);
+    let rule = frame
+        .iter()
+        .enumerate()
+        .skip(3)
+        .rfind(|(_, line)| line.trim_start().starts_with('─'))
+        .map(|(row, _)| row)
+        .unwrap_or_else(|| panic!("no dock rule:\n{}", frame.join("\n")));
+    for row in rule..usize::from(rows) - 3 {
+        for column in [2u16, 10, 30] {
+            click(&mut state, column, row as u16);
+            assert!(
+                long_selected(&state, "zq000"),
+                "a click on the dock at {column},{row} selected a row:\n{}",
+                frame.join("\n")
+            );
+        }
+    }
 }

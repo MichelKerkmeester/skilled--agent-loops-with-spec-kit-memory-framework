@@ -2512,7 +2512,9 @@ mod tests {
 
         update(&mut state, Msg::Key(Key::PageDown));
         assert_eq!(state.inbox_view.selected, Some(ItemId("i17".to_string())));
-        assert_eq!(state.inbox_view.scroll, 1);
+        // The scroll is the first display line the pane draws: the caption, a heading and two
+        // lines an item, so `i17` and the bot line under it end the window.
+        assert_eq!(state.inbox_view.scroll, 19);
         update(&mut state, Msg::Key(Key::PageDown));
         assert_eq!(state.inbox_view.selected, Some(ItemId("i19".to_string())));
         update(&mut state, Msg::Key(Key::PageUp));

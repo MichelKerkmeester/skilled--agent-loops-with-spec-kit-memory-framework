@@ -20,7 +20,7 @@ use crate::style::look::ThemeName;
 use crate::style::metrics::{
     CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_FROM, HELP_CELL,
     HELP_DESCRIPTION_MIN, MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING,
-    ROUTINE_LINES, SIDEBAR_FROM, WIDE,
+    SIDEBAR_FROM, WIDE,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -1641,12 +1641,7 @@ fn click_row(state: &mut State, column: u16, row: u16) {
     }
     let shown = filtered_view(state);
     let area = crate::layout::frame::body_rect(state);
-    let look = crate::style::look::Look::new(
-        &crate::style::sheet::SHEET,
-        crate::style::look::Tier::C16,
-        false,
-        false,
-    );
+    let look = plain_look();
     match state.active_tab {
         Tab::Activity => {
             let Some(key) =
@@ -3526,54 +3521,34 @@ pub fn reconcile_selection(state: &mut State, surface: Surface) {
 
 /// Moves each scroll so its selected row stays visible.
 pub fn clamp_scroll(state: &mut State) {
-    let page = state.page_rows();
-    let keys = activity_keys(state);
-    let position = keys
-        .iter()
-        .position(|key| state.activity_view.selected.as_ref() == Some(key));
-    match position {
-        None => state.activity_view.scroll = 0,
-        Some(index) => {
-            let line = activity_line(state, index);
-            if line < state.activity_view.scroll {
-                state.activity_view.scroll = line;
-            } else if line >= state.activity_view.scroll + page {
-                state.activity_view.scroll = line + 1 - page;
-            }
-        }
-    }
+    // Each list pane decides its own window from the one the state kept, so the number stored here
+    // is the first line the pane draws and a later click or key reads the same window.
+    let shown = filtered_view(state);
+    let area = crate::layout::frame::body_rect(state);
+    let look = plain_look();
+    state.activity_view.scroll = match state.activity_view.selected {
+        None => 0,
+        Some(_) => crate::screens::activity::activity_window_start(&shown, &look, area),
+    };
+    state.inbox_view.scroll = match state.inbox_view.selected {
+        None => 0,
+        Some(_) => crate::screens::inbox::inbox_window_start(&shown, &look, area),
+    };
+    state.routines_view.scroll = match state.routines_view.selected {
+        None => 0,
+        Some(_) => crate::screens::routines::routines_window_start(&shown, &look, area),
+    };
+}
 
-    let keys = inbox_keys(state);
-    let position = keys
-        .iter()
-        .position(|key| state.inbox_view.selected.as_ref() == Some(key));
-    match position {
-        None => state.inbox_view.scroll = 0,
-        Some(index) => {
-            let line = inbox_line(index);
-            if line < state.inbox_view.scroll {
-                state.inbox_view.scroll = line;
-            } else if line >= state.inbox_view.scroll + page {
-                state.inbox_view.scroll = line + 1 - page;
-            }
-        }
-    }
-
-    let keys = routine_keys(state);
-    let position = keys
-        .iter()
-        .position(|key| state.routines_view.selected.as_ref() == Some(key));
-    match position {
-        None => state.routines_view.scroll = 0,
-        Some(index) => {
-            let line = routine_line(index);
-            if line < state.routines_view.scroll {
-                state.routines_view.scroll = line;
-            } else if line >= state.routines_view.scroll + page {
-                state.routines_view.scroll = line + 1 - page;
-            }
-        }
-    }
+/// The look a list is laid out in to find where its rows stand. Where a row stands depends on the
+/// state and the body's size alone, never on colour or glyphs, so any look reads it.
+fn plain_look() -> crate::style::look::Look {
+    crate::style::look::Look::new(
+        &crate::style::sheet::SHEET,
+        crate::style::look::Tier::C16,
+        false,
+        false,
+    )
 }
 
 /// The selection key of one activity row, so the selection follows a run as it moves between groups.
@@ -3630,36 +3605,6 @@ fn routine_keys(state: &State) -> Vec<BotId> {
         .iter()
         .map(|routine| routine.bot_id.clone())
         .collect()
-}
-
-/// The first display line of one activity row, counting the heading line each kept group draws.
-fn activity_line(state: &State, index: usize) -> usize {
-    let shown = filtered_view(state);
-    let mut line = 0;
-    let mut seen = 0;
-    for group in shown
-        .activity
-        .rows
-        .iter()
-        .filter(|group| !group.rows.is_empty())
-    {
-        if index < seen + group.rows.len() {
-            return line + 1 + (index - seen);
-        }
-        seen += group.rows.len();
-        line += 1 + group.rows.len();
-    }
-    line
-}
-
-/// The first display line of one inbox row, one line per item.
-fn inbox_line(index: usize) -> usize {
-    index
-}
-
-/// The first display line of one routine, four lines per routine.
-fn routine_line(index: usize) -> usize {
-    ROUTINE_LINES * index
 }
 
 /// One row of the prompt's numbered list.

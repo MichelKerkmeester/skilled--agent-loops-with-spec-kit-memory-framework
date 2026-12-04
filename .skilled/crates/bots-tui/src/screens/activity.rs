@@ -141,6 +141,11 @@ pub fn activity_pane(state: &State, look: &Look, area: Rect) -> Body {
     activity_listing(state, look, area).0
 }
 
+/// The first display line the activity list draws, so the state can keep the window it shows.
+pub fn activity_window_start(state: &State, look: &Look, area: Rect) -> usize {
+    activity_listing(state, look, area).2
+}
+
 /// The activity row drawn at one screen cell of the body, so a click selects the row under it.
 ///
 /// It reads the keys the same build draws its lines from, so the caption, a group's heading, the
@@ -152,12 +157,17 @@ pub fn activity_row_at(
     column: u16,
     row: u16,
 ) -> Option<ActivityKey> {
-    let (body, keys) = activity_listing(state, look, area);
+    let (body, keys, _) = activity_listing(state, look, area);
     row_at(area, &body, &keys, column, row)
 }
 
-/// The activity pane's body and, beside each of its list lines, the row that line draws.
-fn activity_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<ActivityKey>>) {
+/// The activity pane's body, beside each of its list lines the row that line draws, and the first
+/// display line its window holds.
+fn activity_listing(
+    state: &State,
+    look: &Look,
+    area: Rect,
+) -> (Body, Vec<Option<ActivityKey>>, usize) {
     let pane = ACTIVITY;
     let kept = kept_groups(state);
     let rows: usize = kept.iter().map(|group| group.rows.len()).sum();
@@ -174,18 +184,23 @@ fn activity_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option
     );
     // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && rows == 0;
-    let (body, keys) = match state.activity.pane_state() {
-        PaneState::Loading => (loading_body(look, area, &pane), Vec::new()),
+    let (body, keys, first) = match state.activity.pane_state() {
+        PaneState::Loading => (loading_body(look, area, &pane), Vec::new(), 0),
         PaneState::Error => (
             error_body(look, area, &pane, state.activity.error.as_deref()),
             Vec::new(),
+            0,
         ),
-        PaneState::Empty if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
+        PaneState::Empty if miss => (
+            filter_miss_body(look, area, pane.name, filter),
+            Vec::new(),
+            0,
+        ),
         PaneState::Empty => {
             // Below the width the sidebar draws at the pane has no column of its own, so the page
             // carries the bots list under it rather than leaving the reader without the bots.
             let body = activity_empty_body(look, area, pane.name);
-            (bots_under(state, look, area, body), Vec::new())
+            (bots_under(state, look, area, body), Vec::new(), 0)
         }
         PaneState::Rows => activity_body(
             state,
@@ -194,8 +209,14 @@ fn activity_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option
             Header::Counts(caption(look, &kept, filter)),
             &kept,
         ),
-        PaneState::Stale if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
-        PaneState::Stale if rows == 0 => (activity_empty_body(look, area, pane.name), Vec::new()),
+        PaneState::Stale if miss => (
+            filter_miss_body(look, area, pane.name, filter),
+            Vec::new(),
+            0,
+        ),
+        PaneState::Stale if rows == 0 => {
+            (activity_empty_body(look, area, pane.name), Vec::new(), 0)
+        }
         PaneState::Stale => activity_body(state, look, area, Header::Stale(stale), &kept),
     };
     // A page beside the bots sidebar starts at the pane's own first column, because the divider in
@@ -207,9 +228,10 @@ fn activity_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option
                 ..body
             },
             keys,
+            first,
         );
     }
-    (body, keys)
+    (body, keys, first)
 }
 
 /// Adds the column of bots under an empty activity page, in the two-line form the sidebar draws
@@ -250,7 +272,7 @@ fn activity_body(
     area: Rect,
     header: Header,
     kept: &[&ActivityGroup],
-) -> (Body, Vec<Option<ActivityKey>>) {
+) -> (Body, Vec<Option<ActivityKey>>, usize) {
     let kind = if state.sidebar() {
         PaneKind::SidebarList
     } else {
@@ -287,13 +309,19 @@ fn activity_body(
     }
     let first_group = 1;
     // The pane owns the scroll because only it knows how many lines a heading, a question and a
-    // blank row take, and the selected row has to stay whole.
-    let mut start = 0usize;
+    // blank row take, and the selected row has to stay whole. The window the state kept stands
+    // while the selected row is whole inside it, so a click never moves the row under the pointer.
+    let mut start = state
+        .activity_view
+        .scroll
+        .min(total.saturating_sub(visible));
     if let Some(key) = selected {
         if let Some((first, lines)) = selected_lines(state, kept, &starts, first_group, key) {
             let last = first + lines - 1;
             // Scroll as little as keeps the selected row whole, and the top wins a tie.
-            if last >= visible {
+            if first < start {
+                start = first;
+            } else if last >= start + visible {
                 start = last + 1 - visible;
             }
             // A scrolled view opens on a row rather than on a heading that would name a group the
@@ -373,7 +401,7 @@ fn activity_body(
         let page = Body::detail_page(area, state.sidebar(), |width| {
             activity_detail(state, row, width, look)
         });
-        return (page, Vec::new());
+        return (page, Vec::new(), start);
     }
     let detail = match selected.and_then(|key| find_row(kept, key)) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
@@ -388,7 +416,7 @@ fn activity_body(
         detail,
         kind,
     };
-    (body, window.keys)
+    (body, window.keys, start)
 }
 
 /// The first display line of the selected activity row and how many lines it takes.
