@@ -1440,7 +1440,14 @@ pub fn on_verb_sent(
 ///
 /// Any key but an exit key clears the hint first, because only a second exit press may quit.
 pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
-    let action = keys::resolve(&context_stack(state), &key, &cond(state));
+    let stack = context_stack(state);
+    let facts = cond(state);
+    // A modified Enter binds only while typing a chat draft, so everywhere else it is the Enter a
+    // terminal without the modifier would have sent.
+    let action = keys::resolve(&stack, &key, &facts).or_else(|| match key {
+        Key::ShiftEnter | Key::AltEnter => keys::resolve(&stack, &Key::Enter, &facts),
+        _ => None,
+    });
     if !matches!(action, Some(Action::Exit(_))) {
         state.exit_hint = None;
     }
@@ -1527,6 +1534,10 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
             || (chat && state.chat_view.sending.is_some()),
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
+        after_backslash: chat
+            && state.chat_view.mode == ChatMode::Typing
+            && state.chat_view.caret > 0
+            && state.chat_view.draft.chars().nth(state.chat_view.caret - 1) == Some('\\'),
         // The menu and the prompt never hold the keys at once, so one fact serves both confirm lines.
         confirming: (palette_open
             && state
@@ -1726,9 +1737,12 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
     let exits = ["Ctrl+D exit", "Ctrl+L redraw", "Ctrl+Z suspend"];
     // A mode group is drawn only where its keys bind, so the panel names no key the tab cannot reach.
     if state.active_tab == Tab::Chat {
+        // The backslash before Enter is one way to type a line feed, so the group names it
+        // wherever the caret stands.
         let typing = Cond {
             chat_tab: true,
             typing: true,
+            after_backslash: true,
             ..Cond::default()
         };
         let picking = Cond {
@@ -1873,7 +1887,11 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
                 on_list_action(state, action)
             }
         }
-        Action::EnterText | Action::TypeChar(_) | Action::DeleteChar | Action::SendText => {
+        Action::EnterText
+        | Action::TypeChar(_)
+        | Action::DeleteChar
+        | Action::SendText
+        | Action::BackslashNewLine => {
             if chat {
                 on_chat_action(state, action)
             } else {
@@ -2694,6 +2712,19 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::CaretEnd => {
                 let caret = state.chat_view.caret;
                 state.chat_view.caret = line_end(&state.chat_view.draft, caret);
+                Vec::new()
+            }
+            Action::BackslashNewLine => {
+                // The backslash only marked the Enter, so it leaves the draft and the line feed
+                // takes its place at the caret.
+                let view = &mut state.chat_view;
+                if view.caret > 0 {
+                    let from = draft_byte(&view.draft, view.caret - 1);
+                    let to = draft_byte(&view.draft, view.caret);
+                    view.draft.replace_range(from..to, "\n");
+                }
+                view.history_index = None;
+                view.saved_draft.clear();
                 Vec::new()
             }
             Action::WordLeft

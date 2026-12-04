@@ -1975,3 +1975,89 @@ fn tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour() {
     assert!(!colour_sgr(&tty).is_empty(), "{:?}", colour_sgr(&tty));
     std::fs::remove_dir_all(&tty_dir).expect("the tty temp folder is removed");
 }
+
+/// The screen asks for disambiguated keys on entry and gives them back on exit, and the sequence a
+/// terminal that grants them sends for Shift+Enter adds a line feed to the draft and sends nothing.
+#[test]
+fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-shift-enter-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let log = dir.join("argv.log");
+
+    let mut session = start_screen(&dir);
+
+    // The same path to the Chat draft as the Ctrl+J case: Alt+4, two Downs to hello, Enter keeps
+    // it and Enter starts typing.
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    wait_screen(&session.output, "choose a bot", Duration::from_secs(10));
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+
+    // A terminal that grants the flags sends Shift+Enter as CSI 13;2u. Read as a plain Enter it
+    // would send "a" and clear the draft, so the two rows would never be drawn.
+    press(&mut session.keys, b"a");
+    press(&mut session.keys, b"\x1b[13;2u");
+    press(&mut session.keys, b"b");
+    wait_draft_rows(&session.output, "a", "b", Duration::from_secs(10));
+
+    let logged = std::fs::read_to_string(&log).unwrap_or_default();
+    let sent: Vec<&str> = logged
+        .lines()
+        .filter(|line| line.contains("chat --message"))
+        .collect();
+    assert!(
+        sent.is_empty(),
+        "Shift+Enter sent a message instead of typing a line feed: {sent:?}"
+    );
+
+    // The first press draws the exit hint, and the second one leaves.
+    press(&mut session.keys, b"\x04");
+    std::thread::sleep(Duration::from_millis(200));
+    press(&mut session.keys, b"\x04");
+    let started = Instant::now();
+    while !session.reader.is_finished() {
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the screen did not exit after Ctrl+D"
+        );
+        std::thread::sleep(POLL);
+    }
+    let _ = session.reader.join();
+    let bytes = session
+        .output
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+
+    // The push asks for the disambiguate flag alone, and the pop after it gives the stack back.
+    let pushed = find(&bytes, b"\x1b[>1u").unwrap_or_else(|| {
+        panic!(
+            "the screen never pushed the flags. Captured bytes:\n{}",
+            String::from_utf8_lossy(&bytes)
+        )
+    });
+    let popped = bytes
+        .windows(5)
+        .rposition(|window| window == b"\x1b[<1u")
+        .unwrap_or_else(|| {
+            panic!(
+                "the screen never popped the flags. Captured bytes:\n{}",
+                String::from_utf8_lossy(&bytes)
+            )
+        });
+    assert!(
+        pushed < popped,
+        "the flags are popped after they are pushed"
+    );
+    assert_eq!(count(&bytes, b"\x1b[>1u"), count(&bytes, b"\x1b[<1u"));
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}

@@ -1086,3 +1086,46 @@ fn tx_02_option_characters_are_text_and_ctrl_u_still_clears() {
     assert_eq!(state.chat_view.draft, "");
     assert_eq!(state.chat_view.caret, 0);
 }
+
+/// Shift+Enter and Alt+Enter add a line feed while a chat draft is typed, and a backslash before
+/// Enter becomes one in every terminal. Ctrl+J still adds one.
+#[test]
+fn tx_11_modified_enter_and_backslash_enter_add_a_line_feed() {
+    for key in [Key::ShiftEnter, Key::AltEnter, Key::Ctrl('j')] {
+        let mut state = typing("a", 1);
+        let effects = update(&mut state, Msg::Key(key));
+        assert!(effects.is_empty(), "{key:?} sent: {effects:?}");
+        assert_eq!(state.chat_view.draft, "a\n", "{key:?}");
+        assert_eq!(state.chat_view.caret, 2, "{key:?}");
+    }
+
+    let mut state = typing("a\\", 2);
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.draft, "a\n");
+    assert_eq!(state.chat_view.caret, 2);
+}
+
+/// A backslash that is not just before the caret leaves Enter sending, and outside a chat draft a
+/// modified Enter is the plain Enter a terminal without the modifier sends.
+#[test]
+fn tx_11_enter_still_sends_without_a_backslash_and_elsewhere() {
+    let mut state = typing("a\\ ", 3);
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. })),
+        "{effects:?}"
+    );
+
+    // In the picker Shift+Enter keeps the highlighted bot, as Enter does.
+    let mut plain = support::base(80, 24);
+    land_chat(&mut plain, "chat-transcript.json");
+    plain.chat_view.mode = ChatMode::Picking;
+    let mut shifted = plain.clone();
+    let enter = update(&mut plain, Msg::Key(Key::Enter));
+    let shift = update(&mut shifted, Msg::Key(Key::ShiftEnter));
+    assert_eq!(shift, enter);
+    assert_eq!(shifted.chat_view.mode, plain.chat_view.mode);
+}

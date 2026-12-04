@@ -234,6 +234,8 @@ pub fn map_key(event: KeyEvent) -> Option<Key> {
             Key::Ctrl(c.to_ascii_lowercase())
         }
         KeyCode::Char(c) => Key::Char(c),
+        KeyCode::Enter if event.modifiers.contains(KeyModifiers::SHIFT) => Key::ShiftEnter,
+        KeyCode::Enter if event.modifiers.contains(KeyModifiers::ALT) => Key::AltEnter,
         KeyCode::Enter => Key::Enter,
         KeyCode::Esc => Key::Esc,
         KeyCode::Backspace => Key::Backspace,

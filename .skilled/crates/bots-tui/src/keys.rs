@@ -851,6 +851,14 @@ pub const CHAT_ROWS: &[Row] = &[
     Row {
         context: Context::Chat,
         key: KeyMatch::Exact(Key::Enter),
+        when: &[When::Typing, When::AfterBackslash],
+        action: Action::BackslashNewLine,
+        label: "\\ Enter new line",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Enter),
         when: &[When::Typing, When::NotSending],
         action: Action::SendText,
         label: "Enter send",
@@ -903,6 +911,22 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::TypeChar('\n'),
         label: "Ctrl+J new line",
         line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::ShiftEnter),
+        when: &[When::Typing],
+        action: Action::TypeChar('\n'),
+        label: "Shift+Enter new line",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::AltEnter),
+        when: &[When::Typing],
+        action: Action::TypeChar('\n'),
+        label: "Alt+Enter new line",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -1113,6 +1137,10 @@ pub enum Key {
     Ctrl(char),
     /// The Enter key.
     Enter,
+    /// Enter with Shift held, which only a terminal that sends disambiguated keys reports.
+    ShiftEnter,
+    /// Enter with Alt held, which a terminal sends as Esc then a carriage return.
+    AltEnter,
     /// The Esc key.
     Esc,
     /// The Backspace key.
@@ -1169,6 +1197,8 @@ pub enum When {
     ChatTab,
     /// The chat pane's bot picker is open.
     Picking,
+    /// The character before the chat draft's caret is a backslash.
+    AfterBackslash,
     /// The menu's or the prompt's confirm line is drawn.
     Confirming,
     /// No confirm line is drawn.
@@ -1303,6 +1333,8 @@ pub enum Action {
     CaretHome,
     /// Move the typing caret to the end of its line.
     CaretEnd,
+    /// Replace the backslash before the chat caret with a line feed.
+    BackslashNewLine,
     /// Move the typing caret to the start of the word before it.
     WordLeft,
     /// Move the typing caret to the end of the word after it.
@@ -1352,6 +1384,8 @@ pub struct Cond {
     pub picking: bool,
     /// The menu's or the prompt's confirm line is drawn.
     pub confirming: bool,
+    /// The chat draft is being typed and the character before its caret is a backslash.
+    pub after_backslash: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1495,6 +1529,7 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::NotSending => !cond.sending,
         When::ChatTab => cond.chat_tab,
         When::Picking => cond.picking,
+        When::AfterBackslash => cond.after_backslash,
         When::Confirming => cond.confirming,
         When::NotConfirming => !cond.confirming,
     }
@@ -2375,8 +2410,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_thirty_five_rows() {
-        assert_eq!(CHAT_ROWS.len(), 35);
+    fn chat_rows_hold_thirty_eight_rows() {
+        assert_eq!(CHAT_ROWS.len(), 38);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2389,7 +2424,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            29
+            32
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS
