@@ -307,6 +307,23 @@ fn golden_text(entries: &[Entry]) -> String {
     text
 }
 
+/// The recorded text of the key table: the preamble, then one line per row in the order the screen
+/// reads the rows, so a row that moves or reorders fails even when its own fields stay the same.
+fn key_table_text() -> String {
+    let mut text = String::new();
+    push(&mut text, PREAMBLE);
+    for (index, row) in bots_tui::keys::rows().enumerate() {
+        push(
+            &mut text,
+            &format!(
+                "{index}\t{:?}\t{:?}\t{:?}\t{:?}\t{:?}\t{:?}\t{:?}",
+                row.context, row.key, row.when, row.action, row.label, row.line, row.description
+            ),
+        );
+    }
+    text
+}
+
 /// Appends one shot's block: its header, its rows, its styled runs and its cursor.
 ///
 /// A block keeps every row to its drawn width and then names each run of styled cells, so a
@@ -458,12 +475,17 @@ fn check(file_name: &str, entries: &[Entry]) {
         );
     }
 
+    compare_or_write(file_name, &drawn);
+}
+
+/// Compares one recorded text against its golden file, or rewrites that file in write mode.
+fn compare_or_write(file_name: &str, drawn: &str) {
     let path = Path::new(FOLDER).join(file_name);
     if matches!(std::env::var(WRITE).as_deref(), Ok("1")) {
         if let Some(folder) = path.parent() {
             std::fs::create_dir_all(folder).expect("the golden folder is writable");
         }
-        std::fs::write(&path, &drawn).expect("the golden file is writable");
+        std::fs::write(&path, drawn).expect("the golden file is writable");
         return;
     }
 
@@ -474,8 +496,8 @@ fn check(file_name: &str, entries: &[Entry]) {
         }
         Err(error) => panic!("{} did not read: {error}", path.display()),
     };
-    if let Some(index) = first_difference(&golden, &drawn) {
-        panic!("{}", difference(&path, &golden, &drawn, index));
+    if let Some(index) = first_difference(&golden, drawn) {
+        panic!("{}", difference(&path, &golden, drawn, index));
     }
 }
 
@@ -2909,6 +2931,13 @@ fn golden_chat() {
 #[test]
 fn golden_panels() {
     check("panels.txt", &panels_entries());
+}
+
+/// The key table's rows in the one order the screen reads them, which is the order that decides
+/// which key wins and where a label lands on a footer line, so the dump keeps that order.
+#[test]
+fn golden_key_table() {
+    compare_or_write("keys.txt", &key_table_text());
 }
 
 /// Every state an entry list names is recorded in its golden file and every recorded state is named
