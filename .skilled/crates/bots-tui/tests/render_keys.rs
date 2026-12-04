@@ -378,7 +378,7 @@ fn footer_names_alt_1_4_brackets_help_ctrl_d() {
 fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
     let mut state = State {
         active_tab: Tab::Chat,
-        ..shell(80, 60)
+        ..shell(80, 70)
     };
     state.chat_view.bot = Some(BotId("hello".to_string()));
 
@@ -392,7 +392,7 @@ fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
         "the question mark opened the command menu"
     );
     // One key per row makes the list taller than 24 rows hold, so the frame is tall enough for it.
-    let drawn = draw(&state, 80, 60).join("\n");
+    let drawn = draw(&state, 80, 70).join("\n");
     // The panel carries no title, so the sections only the Chat tab lists are what says whose
     // keys it draws.
     for text in ["Enter type", "b bot", "Typing a message", "Choosing a bot"] {

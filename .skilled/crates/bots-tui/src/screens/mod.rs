@@ -63,11 +63,62 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
         too_small::draw(frame, area, &theme.look());
     } else {
         draw_shell(frame, area, state, &theme);
+        draw_search_marks(frame, state, &theme.look());
         draw_selection(frame, state, &theme.look());
     }
     // The last pass of an ASCII frame, so no path that draws can leave a byte at or above 0x80.
     if theme.ascii {
         ascii_pass(frame, area);
+    }
+}
+
+/// Patches every transcript cell that draws the transcript search's text, case aside, with the
+/// selected-row role, so each match stands out in colour and in Mono alike.
+fn draw_search_marks(frame: &mut Frame, state: &State, look: &Look) {
+    let Some(search) = &state.transcript_search else {
+        return;
+    };
+    if search.query.is_empty() || state.active_tab != Tab::Chat || state.viewer.is_some() {
+        return;
+    }
+    let needle: Vec<char> = search.query.to_lowercase().chars().collect();
+    let area = crate::layout::frame::body_rect(state);
+    let role = look.role(|roles| roles.row_selected);
+    for (y, kind) in crate::screens::chat::transcript_rows(state, look, area) {
+        if kind.is_none() {
+            continue;
+        }
+        let buffer = frame.buffer_mut();
+        // Each drawn character with the first cell it takes, a wide one's second cell skipped.
+        let mut cells: Vec<(u16, char, u16)> = Vec::new();
+        let mut x = area.x;
+        while x < area.right() {
+            let symbol = buffer.cell((x, y)).map_or(" ", |cell| cell.symbol());
+            let width = UnicodeWidthStr::width(symbol).max(1) as u16;
+            for c in symbol.to_lowercase().chars() {
+                cells.push((x, c, width));
+            }
+            x = x.saturating_add(width);
+        }
+        let mut at = 0;
+        while at + needle.len() <= cells.len() {
+            if cells[at..at + needle.len()]
+                .iter()
+                .zip(&needle)
+                .all(|((_, c, _), n)| c == n)
+            {
+                for (column, _, width) in &cells[at..at + needle.len()] {
+                    for step in 0..*width {
+                        if let Some(cell) = buffer.cell_mut((column + step, y)) {
+                            cell.set_style(role);
+                        }
+                    }
+                }
+                at += needle.len();
+            } else {
+                at += 1;
+            }
+        }
     }
 }
 

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.35.0
+version: 1.0.36.0
 ---
 
 # Bots Terminal Screen
@@ -183,6 +183,7 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `PgDn` | main, Chat tab | Move the transcript window down one window | `PgUp/PgDn page` | 1 |
 | `Home` | main, Chat tab | Jump to the first message | `Home End jump` | help |
 | `End` | main, Chat tab | Jump to the newest message and follow new ones again | `Home End jump` | help |
+| `Ctrl+F` | main or chat typing, Chat tab | Open the transcript search line: typing highlights every match, `Backspace` deletes, `Enter` jumps to the newest match, then `n` and `N` step to the next older and newer one while the line reads `n N match`, and `Esc` closes it with the scroll put back. No match moves nothing and the line says so. The draft stays as it was | `Ctrl+F search` | help |
 | `Ctrl+R` | chat, typing | Open the history search line over the lines sent before, newest first, setting the draft aside: typing narrows to the newest line holding the text and shows it in the draft, `Backspace` deletes, `Ctrl+R` again steps to the next older match, `Enter` keeps the match in the draft and sends nothing, `Esc` puts the draft back. No match leaves the draft as it was | `Ctrl+R search history` | help |
 | `Ctrl+O` | main or chat typing, Chat tab | Open the transcript viewer: the whole transcript full screen, read-only, a turn taller than the pane included | `Ctrl+O transcript` | help |
 | `Up`, `Down`, `PgUp`, `PgDn`, `Home`, `End` | the transcript viewer | Scroll by a line or a window, or jump to the first or the newest line | `↑↓ scroll`, `PgUp/PgDn page`, `Home End jump` | the viewer's line |

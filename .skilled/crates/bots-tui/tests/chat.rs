@@ -2766,3 +2766,66 @@ fn tx_05_ctrl_r_searches_the_history_newest_first() {
         "an empty history leaves the draft"
     );
 }
+
+/// `Ctrl+F` searches the transcript: typing highlights every match, `Enter` brings the newest into
+/// view, `n` and `N` step older and newer, and `Esc` closes the search with the scroll restored.
+/// A search with no match moves nothing.
+#[test]
+fn tx_16_ctrl_f_finds_and_steps_through_transcript_matches() {
+    let mut transcript = numbered_transcript(40);
+    for at in [4usize, 19, 34] {
+        transcript.messages[at].text = format!("deploy number {}", at + 1);
+    }
+    let mut state = chat_at_rest(80, 24, transcript);
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    for c in "deploy".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("search: deploy"), "{text}");
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "typing moves nothing"
+    );
+    update(&mut state, Msg::Key(Key::Enter));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 35"), "Enter:\n{text}");
+    let (x, y) = cell_of(&state, "deploy number 35");
+    let frame = bots_tui::selection::frame(&state);
+    assert!(
+        frame[(x + 1, y)]
+            .modifier
+            .contains(ratatui::style::Modifier::BOLD),
+        "a match is highlighted"
+    );
+    update(&mut state, Msg::Key(Key::Char('n')));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 20"), "n:\n{text}");
+    update(&mut state, Msg::Key(Key::Char('n')));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 5"), "n again:\n{text}");
+    update(&mut state, Msg::Key(Key::Char('N')));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 20"), "N:\n{text}");
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "Esc restores the scroll"
+    );
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(!text.contains("search: "), "{text}");
+
+    // No match: the line says so and Enter moves nothing; from the focused input too.
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Char('h')));
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    for c in "zzz".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("no match"), "{text}");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.scroll_from_bottom, 0);
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(state.chat_view.draft, "h", "the draft is kept");
+}

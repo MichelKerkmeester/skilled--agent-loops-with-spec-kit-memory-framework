@@ -486,6 +486,8 @@ pub struct State {
     pub viewer: Option<usize>,
     /// The reverse history search over the chat history, absent while it is closed.
     pub history_search: Option<HistorySearch>,
+    /// The search over the Chat transcript, absent while it is closed.
+    pub transcript_search: Option<TranscriptSearch>,
     /// The body cell the left button went down on, which a drag selects from.
     pub press: Option<(u16, u16)>,
     /// The short line a copy leaves on the status row, until its time runs out.
@@ -554,6 +556,7 @@ impl Default for State {
             selection: None,
             viewer: None,
             history_search: None,
+            transcript_search: None,
             press: None,
             toast: None,
         }
@@ -994,6 +997,20 @@ pub struct HistorySearch {
     pub caret: usize,
 }
 
+/// The search over the Chat transcript: the text typed, whether the line still takes typing, the
+/// match it stands on, newest first, and the scroll it opened at, which `Esc` puts back.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct TranscriptSearch {
+    /// The text typed into the search line.
+    pub query: String,
+    /// Whether the line still takes typing, before `Enter`.
+    pub typing: bool,
+    /// The match the search stands on, newest first.
+    pub at: usize,
+    /// The transcript scroll the search opened at.
+    pub scroll: usize,
+}
+
 /// One display line of the chat transcript, before the view styles it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ChatLine {
@@ -1185,6 +1202,12 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
                 Key::Up | Key::Down | Key::Left | Key::Right | Key::Enter | Key::Char(_)
             ) {
                 state.selection = None;
+            }
+            // The transcript search line takes the keys it names while it is open.
+            if state.transcript_search.is_some() {
+                if let Some(effects) = transcript_search_key(state, key) {
+                    return effects;
+                }
             }
             // The history search line takes the keys it names while it is open.
             if state.history_search.is_some() {
@@ -2597,6 +2620,17 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
     match action {
         Action::Quit => vec![Effect::Quit { code: 0 }],
+        Action::TranscriptSearch => {
+            if chat && state.chat_view.bot.is_some() {
+                state.transcript_search = Some(TranscriptSearch {
+                    query: String::new(),
+                    typing: true,
+                    at: 0,
+                    scroll: state.chat_view.scroll_from_bottom,
+                });
+            }
+            Vec::new()
+        }
         Action::HistorySearch => {
             if state.chat_view.mode == ChatMode::Typing {
                 state.history_search = Some(HistorySearch {
@@ -3151,9 +3185,116 @@ fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     Some(Vec::new())
 }
 
-/// The search line drawn above the composer while a search is open: the history search's text
-/// and keys.
+/// The transcript's display lines holding the search text, as indexes into `chat_lines`, newest
+/// first. An empty search text holds no match.
+pub fn transcript_matches(state: &State) -> Vec<usize> {
+    let Some(search) = &state.transcript_search else {
+        return Vec::new();
+    };
+    if search.query.is_empty() {
+        return Vec::new();
+    }
+    let needle = search.query.to_lowercase();
+    chat_lines(state, chat_width(state))
+        .iter()
+        .enumerate()
+        .filter(|(_, line)| {
+            matches!(line, ChatLine::Text(text) if text.line.to_lowercase().contains(&needle))
+        })
+        .map(|(at, _)| at)
+        .rev()
+        .collect()
+}
+
+/// Scrolls the transcript so the match the search stands on is in view, a line above the window's
+/// end so the turn's facts line shows under it.
+fn transcript_search_jump(state: &mut State) {
+    let Some(at) = state.transcript_search.as_ref().map(|search| search.at) else {
+        return;
+    };
+    let Some(line) = transcript_matches(state).get(at).copied() else {
+        return;
+    };
+    let len = chat_lines(state, chat_width(state)).len();
+    state.chat_view.scroll_from_bottom = len
+        .saturating_sub(line + 1)
+        .saturating_sub(1)
+        .min(chat_max_scroll(state));
+}
+
+/// A key while the transcript search is open. While it takes typing, a character and Backspace
+/// edit the search text and `Enter` jumps to the newest match; after that `n` and `N` step to the
+/// next older and newer match and `Ctrl+F` takes typing again. `Esc` closes it with the scroll put
+/// back. The scroll keys and the exit keys fall through; every other key does nothing.
+fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    let search = state.transcript_search.as_mut()?;
+    match key {
+        Key::Ctrl('c')
+        | Key::Ctrl('d')
+        | Key::Ctrl('z')
+        | Key::Ctrl('l')
+        | Key::Up
+        | Key::Down
+        | Key::PageUp
+        | Key::PageDown
+        | Key::Home
+        | Key::End => return None,
+        Key::Esc => {
+            let scroll = search.scroll;
+            state.transcript_search = None;
+            state.chat_view.scroll_from_bottom = scroll.min(chat_max_scroll(state));
+        }
+        Key::Char(c) if search.typing => {
+            search.query.push(c);
+            search.at = 0;
+        }
+        Key::Backspace if search.typing => {
+            search.query.pop();
+            search.at = 0;
+        }
+        Key::Enter if search.typing => {
+            search.typing = false;
+            search.at = 0;
+            transcript_search_jump(state);
+        }
+        Key::Char('n') => {
+            let last = transcript_matches(state).len().saturating_sub(1);
+            if let Some(search) = state.transcript_search.as_mut() {
+                search.at = (search.at + 1).min(last);
+            }
+            transcript_search_jump(state);
+        }
+        Key::Char('N') => {
+            search.at = search.at.saturating_sub(1);
+            transcript_search_jump(state);
+        }
+        Key::Ctrl('f') => search.typing = true,
+        _ => {}
+    }
+    Some(Vec::new())
+}
+
+/// The search line drawn above the composer while a search is open: the transcript search's text,
+/// its place among the matches and its keys, or the history search's text and keys.
 pub fn chat_search_line(state: &State) -> Option<String> {
+    if let Some(search) = &state.transcript_search {
+        let found = transcript_matches(state).len();
+        let query = crate::text::printable(&search.query);
+        let place = match (search.query.is_empty(), found) {
+            (true, _) => String::new(),
+            (false, 0) => " (no match)".to_string(),
+            (false, n) if search.typing => {
+                format!(" · {}", crate::text::count(n, "match", "matches"))
+            }
+            (false, n) => format!(" · {} of {n}", search.at + 1),
+        };
+        let keys = if search.typing {
+            "Enter jump · Esc close"
+        } else {
+            "n N match · Esc end search"
+        };
+        return Some(format!("search: {query}{place} · {keys}"));
+    }
     let search = state.history_search.as_ref()?;
     let found = if search.query.is_empty() || !history_matches(state).is_empty() {
         ""
