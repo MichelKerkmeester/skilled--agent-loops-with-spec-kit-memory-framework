@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.16.0
+version: 1.0.17.0
 ---
 
 # Bots Terminal Screen
@@ -132,6 +132,14 @@ The selection is the pane's row key and never a row index, so the 5-second poll 
 | `Right` | overlay, typing | Move the caret one character right | `←→ Home End move` | 2 |
 | `Home` | overlay, typing | Move the caret to the start of its line | `←→ Home End move` | 2 |
 | `End` | overlay, typing | Move the caret to the end of its line | `←→ Home End move` | 2 |
+| `Ctrl+A` | overlay, typing | Move the caret to the start of its line | `Ctrl+A/E line ends` | help |
+| `Ctrl+E` | overlay, typing | Move the caret to the end of its line | `Ctrl+A/E line ends` | help |
+| `Ctrl+W` | overlay, typing | Delete the word before the caret and keep it for `Ctrl+Y` | `Ctrl+W delete word` | help |
+| `Ctrl+K` | overlay, typing | Delete from the caret to the end of its line and keep it for `Ctrl+Y` | `Ctrl+K delete to end` | help |
+| `Ctrl+Y` | overlay, typing | Put back the text the last `Ctrl+K` or `Ctrl+W` removed | `Ctrl+Y put back` | help |
+| `Alt+B` | overlay, typing | Move the caret one word back where the terminal sends Option as Meta | `Alt+B/F word` | help |
+| `Alt+F` | overlay, typing | Move the caret one word forward where the terminal sends Option as Meta | `Alt+B/F word` | help |
+| `Alt+D` | overlay, typing | Delete the word after the caret where the terminal sends Option as Meta | `Alt+D delete next word` | help |
 | `Enter` | overlay, not typing, not gone, not sending | Pick the row under the cursor and nothing when no row is under it | `Enter pick` | 2 |
 | `PgUp` | overlay | Move the view up its own height | `PgUp/PgDn page` | 2 |
 | `PgDn` | overlay | Move the view down its own height | `PgUp/PgDn page` | 2 |
@@ -156,10 +164,22 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `Enter` | chat, typing, no send in flight | Send the draft, unless it is blank after trimming | `Enter send` | 1 |
 | `Up` | chat, typing | Move the caret up a draft row, and recall the previous sent line from the first row | `↑↓ history` | 1 |
 | `Down` | chat, typing | Move the caret down a draft row, and step to the next sent line or the kept draft from the last row | `↑↓ history` | 1 |
-| `Backspace` | chat, typing | Delete the character before the caret | `Bksp delete` | 1 |
+| `Backspace` | chat, typing | Delete the character before the caret, or the whole paste chip when the caret is just after one | `Bksp delete` | 1 |
 | `Esc` | chat, typing | Leave typing and keep the draft | `Esc leave` | 1 |
 | `Ctrl+U` | chat, typing | Clear the draft, keeping a non-blank one as the newest history line | `Ctrl+U clear` | 1 |
 | `Ctrl+J` | chat, typing | Add a line feed to the draft | `Ctrl+J new line` | 2 |
+| `Shift+Enter` | chat, typing | Add a line feed where the terminal grants disambiguated keys. Elsewhere it arrives as `Enter` and sends | `Shift+Enter new line` | help |
+| `Alt+Enter` | chat, typing | Add a line feed where the terminal sends Option as Meta | `Alt+Enter new line` | help |
+| `\` then `Enter` | chat, typing, a backslash just before the caret | Replace the backslash with a line feed in every terminal | `\ Enter new line` | help |
+| `Ctrl+S` | chat, typing | Set the draft aside, bring the set-aside draft back or swap the two. The composer's top rule reads `stash` while it holds text | `Ctrl+S stash` | help |
+| `Ctrl+A` | chat, typing | Move the caret to the start of its line | `Ctrl+A/E line ends` | help |
+| `Ctrl+E` | chat, typing | Move the caret to the end of its line | `Ctrl+A/E line ends` | help |
+| `Ctrl+W` | chat, typing | Delete the word before the caret and keep it for `Ctrl+Y` | `Ctrl+W delete word` | help |
+| `Ctrl+K` | chat, typing | Delete from the caret to the end of its line and keep it for `Ctrl+Y` | `Ctrl+K delete to end` | help |
+| `Ctrl+Y` | chat, typing | Put back the text the last `Ctrl+K` or `Ctrl+W` removed | `Ctrl+Y put back` | help |
+| `Alt+B` | chat, typing | Move the caret one word back where the terminal sends Option as Meta | `Alt+B/F word` | help |
+| `Alt+F` | chat, typing | Move the caret one word forward where the terminal sends Option as Meta | `Alt+B/F word` | help |
+| `Alt+D` | chat, typing | Delete the word after the caret where the terminal sends Option as Meta | `Alt+D delete next word` | help |
 | `Left` | chat, typing | Move the caret one character left | `←→ Home End move` | 2 |
 | `Right` | chat, typing | Move the caret one character right | `←→ Home End move` | 2 |
 | `Home` | chat, typing | Move the caret to the start of its line | `←→ Home End move` | 2 |
@@ -239,6 +259,8 @@ The footer is two lines of whole labels separated by ` · `. A label is drawn on
 | Overlay, typing | `type answer · Enter send · Bksp delete · Esc close` | `←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
 | Overlay, sending or gone | `Esc close` | `PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
 | Palette | `↑↓ select · type to filter · Bksp delete · Enter select · Esc close` | `Ctrl+C close · Ctrl+D exit` |
+
+The readline keys, `Shift+Enter`, `Alt+Enter`, the backslash before `Enter` and `Ctrl+S` are listed in help only and never on a footer line, so the two footer lines above stay as they are.
 
 The Chat tab's line 1 is 67 columns and its line 2 is 55. Below 67 columns a label that does not fit is skipped and a later, shorter one can still join, so at 50 columns line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · Enter type` and at 45 it reads `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll`. The same width rule drops `Enter open` from the Inbox line 1 below 71 columns.
 
