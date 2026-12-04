@@ -22,6 +22,9 @@ mod overlay;
 /// The command palette's data and its entries.
 mod palette;
 
+/// The list keys, filters and selection lookups of the list panes.
+mod rows;
+
 /// The status line, the outcome marks, the toasts and the counts the header, footer and banner draw.
 pub mod status;
 
@@ -37,7 +40,7 @@ pub use crate::layout::chat::{
     viewer_max, viewer_rows, viewer_width, ChatLine, TextLine,
 };
 pub use crate::layout::palette::{help_visible, palette_visible};
-use crate::model::{ActivityGroup, ActivityRow, InboxItem, Routine, StatusPayload, Transcript};
+use crate::model::{ActivityGroup, InboxItem, Routine, StatusPayload, Transcript};
 use crate::style::look::ThemeName;
 use crate::style::metrics::{CHROME_ROWS, DETAIL_FROM, MIN_COLS, MIN_ROWS, SIDEBAR_FROM, WIDE};
 pub use crate::text::age::elapsed_label;
@@ -82,6 +85,10 @@ pub use palette::{
 
 pub(crate) use palette::palette_keys;
 
+pub use rows::{activity_key, filtered_view, tab_filter, ActivityKey};
+
+pub(crate) use rows::{activity_keys, inbox_keys, routine_keys};
+
 pub use status::{
     bot_count, finished_run, first_run, is_notice, open_count, read_failure_text, spinner_moving,
     working_count, AnsweredRow, Finished, Outcome, Source, StatusLine, Toast, FINISHED_MS,
@@ -91,31 +98,6 @@ pub use status::{
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
 // ───────────────────────────────────────────────────────────────────
-
-/// The activity selection key, built from one row.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub enum ActivityKey {
-    /// A row that carries a run id, so the key follows the run as it moves.
-    Run {
-        /// The bot's identity.
-        identity: String,
-        /// The bot's id.
-        bot_id: String,
-        /// The run's id.
-        run_id: String,
-    },
-    /// A row with no run id, keyed by its group and its own timestamp.
-    Slot {
-        /// The bot's identity.
-        identity: String,
-        /// The bot's id.
-        bot_id: String,
-        /// The group the row sits in.
-        group: String,
-        /// The row's own timestamp.
-        at: String,
-    },
-}
 
 /// The five states a data pane draws, derived and never stored.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -485,93 +467,4 @@ pub fn start_state(checkout: Option<String>) -> State {
         start_on_chat: true,
         ..State::default()
     }
-}
-
-/// The row filter of one tab, empty on Chat.
-pub fn tab_filter(state: &State, tab: Tab) -> &str {
-    match tab {
-        Tab::Activity => &state.filters.activity,
-        Tab::Inbox => &state.filters.inbox,
-        Tab::Routines => &state.filters.routines,
-        Tab::Chat => "",
-    }
-}
-
-/// A copy whose three list payloads hold only the rows whose bot id contains their tab's filter, so
-/// the panes and the list keys read one list.
-pub fn filtered_view(state: &State) -> State {
-    let filters = &state.filters;
-    let mut shown = state.clone();
-    // An empty filter is contained in every bot id, so it keeps every row.
-    shown.activity.rows.retain_mut(|group| {
-        group
-            .rows
-            .retain(|row| row.bot_id.contains(&filters.activity));
-        !group.rows.is_empty()
-    });
-    shown
-        .inbox
-        .rows
-        .retain(|item| item.bot_id.contains(&filters.inbox));
-    shown
-        .routines
-        .rows
-        .retain(|routine| routine.bot_id.0.contains(&filters.routines));
-    shown
-}
-
-/// The selection key of one activity row, so the selection follows a run as it moves between groups.
-pub fn activity_key(group: &ActivityGroup, row: &ActivityRow) -> ActivityKey {
-    match &row.run_id {
-        Some(run_id) => ActivityKey::Run {
-            identity: row.identity.clone(),
-            bot_id: row.bot_id.clone(),
-            run_id: run_id.clone(),
-        },
-        None => ActivityKey::Slot {
-            identity: row.identity.clone(),
-            bot_id: row.bot_id.clone(),
-            group: group.id.clone(),
-            at: row.at.clone(),
-        },
-    }
-}
-
-/// The selection keys of the activity pane, in the order the pane draws its rows.
-pub(crate) fn activity_keys(state: &State) -> Vec<ActivityKey> {
-    let shown = filtered_view(state);
-    let mut keys = Vec::new();
-    for group in shown
-        .activity
-        .rows
-        .iter()
-        .filter(|group| !group.rows.is_empty())
-    {
-        for row in &group.rows {
-            keys.push(activity_key(group, row));
-        }
-    }
-    keys
-}
-
-/// The selection keys of the inbox pane, in the order the pane draws its rows.
-pub(crate) fn inbox_keys(state: &State) -> Vec<ItemId> {
-    let shown = filtered_view(state);
-    shown
-        .inbox
-        .rows
-        .iter()
-        .map(|item| item.id.clone())
-        .collect()
-}
-
-/// The selection keys of the routines pane, in the order the pane draws its rows.
-pub(crate) fn routine_keys(state: &State) -> Vec<BotId> {
-    let shown = filtered_view(state);
-    shown
-        .routines
-        .rows
-        .iter()
-        .map(|routine| routine.bot_id.clone())
-        .collect()
 }
