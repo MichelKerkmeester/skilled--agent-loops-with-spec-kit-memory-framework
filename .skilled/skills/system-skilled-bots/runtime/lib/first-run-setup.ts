@@ -800,8 +800,8 @@ function drainStep(options: FirstRunOptions): SetupStep {
  * a git hook.
  *
  * The shared hook installer installs every Skilled hook, the pre-commit and
- * pre-push gates included, so setup only sets the key and names the doctor
- * route that installs the hook. This step never spawns anything.
+ * pre-push gates included, so setup only sets the key and names the installer
+ * command that installs the hook. This step never spawns anything.
  */
 function commitTriggerStep(options: FirstRunOptions): SetupStep {
   const command = (): string => `set gitHookTrigger to true in ${CONFIG_FILE}`;
@@ -834,7 +834,7 @@ function commitTriggerStep(options: FirstRunOptions): SetupStep {
       if (!target.ok) return { state: 'failed', detail: `config-path-outside: ${target.detail ?? target.reason}` };
       mkdirSync(dirname(target.value), { recursive: true });
       writeFileSync(target.value, text);
-      options.io.out('bots: run /doctor:git setup to install the post-commit hook that queues these bots');
+      options.io.out('bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots');
       return {
         state: 'done',
         detail: `for ${ids.join(', ')}`,

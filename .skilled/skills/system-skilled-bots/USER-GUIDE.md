@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.9.0
+version: 1.2.10.0
 ---
 
 # Skilled Bots User Guide
@@ -2651,7 +2651,7 @@ A message from a linked chat queues one run request and stops there. Only the te
 
 `bots setup` writes one file in the checkout, `bots/config.json`, and it shows you the whole file before it asks. The keys it proposes are `defaultIsolation: "worktree"`, `skilledTree` when `.skilled` is a symlink or the checkout is a linked worktree and `identity` when the repository has none. A key the file already holds is kept and reported as `bots: kept <key> as <value>`, so the config step only fills what is missing.
 
-It also writes `bots/<bot-id>/BOT.md`, from a gallery recipe or from `assets/bot-template.txt` when the tree ships no gallery. The default recipe is `nightly-report`. When a bot has a git-hook trigger it sets `gitHookTrigger: true` in `bots/config.json`, and it never installs the hook itself: it prints `bots: run /doctor:git setup to install the post-commit hook that queues these bots`.
+It also writes `bots/<bot-id>/BOT.md`, from a gallery recipe or from `assets/bot-template.txt` when the tree ships no gallery. The default recipe is `nightly-report`. When a bot has a git-hook trigger it sets `gitHookTrigger: true` in `bots/config.json`, and it never installs the hook itself: it prints `bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots`.
 
 Outside the checkout it makes the state root at `0700`, at `~/.local/state/system-skilled-bots` or `$XDG_STATE_HOME/system-skilled-bots`. One folder per identity holds `requests`, `leases`, `switches`, `needs-you`, `records`, `installs`, `receipts`, `routines`, `memory`, `secrets`, `proposals`, `conversations`, `approvals`, `grants`, `channels`, `deliveries` and `cursors`. Setup makes only the ones every run needs, and the rest appear the first time something writes there. The setup record is `setup.json` in that identity folder, written at `0600` under `setup.lock` beside it, and it holds secret names and never a value.
 

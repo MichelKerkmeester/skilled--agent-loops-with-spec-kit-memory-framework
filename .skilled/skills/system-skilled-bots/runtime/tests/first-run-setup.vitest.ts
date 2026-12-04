@@ -788,7 +788,7 @@ describe('FS-06 the commit trigger is offered only for a git-hook bot', () => {
     expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['commit-trigger']?.state).toBe('skipped');
   });
 
-  it('a yes sets the key, names the doctor route and spawns nothing', async () => {
+  it('a yes sets the key, names the hook installer and spawns nothing', async () => {
     const checkout = readyRepo('{kind: git-hook}');
     expect(gitHookBots(checkout)).toEqual(['one']);
 
@@ -798,7 +798,7 @@ describe('FS-06 the commit trigger is offered only for a git-hook bot', () => {
 
     const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
     expect(config.gitHookTrigger).toBe(true);
-    expect(run.lines).toContain('bots: run /doctor:git setup to install the post-commit hook that queues these bots');
+    expect(run.lines).toContain('bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots');
     expect(run.runs).toEqual([]);
     expect(run.interactive).toEqual([]);
 

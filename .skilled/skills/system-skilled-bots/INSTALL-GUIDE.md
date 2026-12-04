@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.4.0
+version: 1.1.5.0
 ---
 
 # Skilled Bots Install Guide
@@ -140,7 +140,7 @@ The twelve steps, in the order the run walks them:
 | `bot` | `bots: recipes:`, one `  <name>: <summary>` per recipe with ` (default)` after the default name, `Recipe [nightly-report]: `, then one `<prompt> [<fallback>]: ` per parameter, then `bots: setup will write bots/<id>/BOT.md` and `Type yes to run them: ` | Writes `bots/<id>/BOT.md` | `waiting`, detail `setup-waiting` |
 | `checker` | Nothing. It prints each `FAIL` line the checker returned | Records `done` when the checker passes | Records `failed` with the `FAIL` lines joined by `; ` |
 | `job:drain` | `  bots schedule install drain`, `  bots enable drain`, then `Type yes to run them: ` | Installs the drain job, records the entry, then enables it | `waiting`, detail `setup-waiting` |
-| `commit-trigger` | `  set gitHookTrigger to true in bots/config.json`, then `Type yes to run them: ` | Sets the key, then prints `bots: run /doctor:git setup to install the post-commit hook that queues these bots` | `waiting`. With no git-hook bot the step reads `skipped: no bot has a git-hook trigger` |
+| `commit-trigger` | `  set gitHookTrigger to true in bots/config.json`, then `Type yes to run them: ` | Sets the key, then prints `bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots` | `waiting`. With no git-hook bot the step reads `skipped: no bot has a git-hook trigger` |
 | `tool:cargo` | `  brew install rust`, then `Type yes to run them: ` | Runs brew and records the undo | `skipped`, detail `operator said no to brew install rust` |
 | `screen` | `  cargo build --release --locked --manifest-path <manifest>`, then `Type yes to run them: ` | Builds the screen and records `done` with the binary path | `skipped`, detail `operator said no to the build; build it later with <build>` |
 | `channel:telegram` | `Set up telegram now? yes, no or later [later]: ` | Hands the yes to `bots channel setup telegram` | `no` records `skipped: operator said no`. `later` records `skipped: later` |
