@@ -1017,6 +1017,27 @@ describe('CS-07 the tunnel plan names commands that work', () => {
     expect(pending.value.filter((line) => line.includes('tunnel:whatsapp') || line.includes('--tunnel'))).toEqual([]);
   });
 
+  it('leaves the cloudflared tool step out of an own tunnel walk', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'own', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+
+    const checked = await checkChannel(world.options);
+
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    // An own tunnel runs no cloudflared command, so its walk holds no tool step to find or install.
+    expect(checked.value.rows.find((row) => row.id === 'tool:cloudflared')).toBeUndefined();
+
+    const namedWorld = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(namedWorld, 'cloudflared');
+
+    const named = await checkChannel(namedWorld.options);
+
+    expect(named.ok).toBe(true);
+    if (!named.ok) return;
+    expect(named.value.rows.find((row) => row.id === 'tool:cloudflared')).toBeDefined();
+  });
+
   it('plans the two schedule verbs once the install record exists', async () => {
     const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
     writeFakeTool(world, 'cloudflared');

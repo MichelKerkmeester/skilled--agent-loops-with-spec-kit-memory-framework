@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.5.0
+version: 1.1.6.0
 ---
 
 # Skilled Bots Install Guide
@@ -357,7 +357,7 @@ The steps each channel walks, in order:
 | signal | `tool:signal-cli`, `secret:<base>`, `config`, `job:daemon:signal`, `probe`, `roster`, `job:listen:signal`, `link` |
 | whatsapp | `tool:cloudflared`, `secret:<base>`, `secret:<base>-app-secret`, `secret:<base>-verify-token`, `secret:<base>-phone-number-id`, `config`, `probe`, `roster`, `job:listen:whatsapp`, `job:tunnel:whatsapp`, `handshake`, `link` |
 
-`<base>` is `--secret` when you pass it, else the channel's own config entry, else the channel name.
+`<base>` is `--secret` when you pass it, else the channel's own config entry, else the channel name. With `--tunnel own` the whatsapp walk leaves out `tool:cloudflared`, because an own tunnel runs no cloudflared command.
 
 Documented, not run here. A channel setup needs a bot token, a phone or a hosted app, so this guide does not run it. [USER-GUIDE.md section 7.3](./USER-GUIDE.md) walks each channel's own steps.
 

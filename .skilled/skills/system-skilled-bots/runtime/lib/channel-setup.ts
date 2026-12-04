@@ -950,7 +950,8 @@ export function channelSteps(options: ChannelSetupOptions): SetupStep[] {
         ? 'bots: warning: an own tunnel is yours to keep running; setup installs no tunnel job and checks only the handshake'
         : null;
     return [
-      toolStep(filled, HOST_TOOLS.cloudflared),
+      // An own tunnel runs no cloudflared command, so its walk starts with no tool step to find or install.
+      ...(tunnelKind(filled) === 'own' ? [] : [toolStep(filled, HOST_TOOLS.cloudflared)]),
       secretStep(filled, base),
       secretStep(filled, `${base}${WHATSAPP_APP_SECRET_SUFFIX}`),
       verifyTokenStep(filled, `${base}${WHATSAPP_VERIFY_TOKEN_SUFFIX}`),
