@@ -3249,3 +3249,36 @@ fn tx_16_a_tab_click_closes_the_search_and_the_viewer() {
         );
     }
 }
+
+/// A drag over a viewer line copies that line at every width, the bots sidebar's included, and the
+/// copy reads the viewer's own cells rather than the transcript rows hidden under it.
+#[test]
+fn tx_18_a_drag_in_the_viewer_copies_its_line_beside_the_sidebar_too() {
+    for (cols, rows) in [(80u16, 24u16), (140, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        state.mouse = true;
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        let frame = draw_frame(&state, cols, rows);
+        let row = frame
+            .iter()
+            .position(|line| line.contains("reply number 38"))
+            .unwrap_or_else(|| panic!("{cols}x{rows}:\n{}", frame.join("\n")));
+        let column = column_of(&frame[row], "reply number 38");
+        let row = row as u16;
+        update(&mut state, Msg::Click { column, row });
+        update(
+            &mut state,
+            Msg::Drag {
+                column: column + 14,
+                row,
+            },
+        );
+        let effects = update(&mut state, Msg::Release);
+        assert!(
+            effects.iter().any(
+                |effect| matches!(effect, Effect::Copy { text } if text.contains("reply number 38"))
+            ),
+            "{cols}x{rows}: the drag copied nothing: {effects:?}"
+        );
+    }
+}
