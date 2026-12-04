@@ -896,10 +896,8 @@ fn palette_lists_every_binding() {
             "filter",
             "? help",
             "r refresh",
-            "Ctrl+C exit",
             "Ctrl+L redraw",
             "Ctrl+Z suspend",
-            "Ctrl+D exit",
             "Enter open",
             "d detail"
         ]
@@ -925,6 +923,29 @@ fn palette_lists_every_binding() {
             entry.detail
         );
         press(&mut state, Key::Down);
+    }
+}
+
+/// The menu lists no exit key: an exit takes a second press of the same key, and a run from the
+/// menu closes the menu, so an entry could arm the hint and never quit.
+#[test]
+fn tx_14_the_menu_lists_no_exit_key() {
+    for state in [
+        with_bot_row(routines_state()),
+        activity_two_rows(80, 24),
+        shell(80, 24),
+    ] {
+        let mut state = state;
+        press(&mut state, Key::Ctrl('p'));
+        let names: Vec<String> = bots_tui::state::palette_listed(&state)
+            .iter()
+            .map(|entry| entry.command.name().to_string())
+            .collect();
+        assert!(!names.is_empty());
+        assert!(
+            !names.iter().any(|name| name.ends_with(" exit")),
+            "{names:?}"
+        );
     }
 }
 
@@ -1074,14 +1095,14 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 /// as its content the body it docks in holds every entry.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The routines menu holds the five verbs, the chat command, the filter command and the eight
-    // keys of the list, so the drawn window of a 40-row terminal must hold fifteen rows.
+    // The routines menu holds the five verbs, the chat command, the filter command and the six keys
+    // of the list, so the drawn window of a 40-row terminal must hold thirteen rows.
     let (cols, rows) = (80u16, 40u16);
     let mut state = with_bot_row(routines_state());
     state.size = Size { cols, rows };
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 15, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 13, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()
@@ -1771,8 +1792,6 @@ fn ui_17_word_start_matches_rank_first() {
         named,
         [
             "enable",
-            "Ctrl+C exit",
-            "Ctrl+D exit",
             "Enter open",
             "run",
             "pause",

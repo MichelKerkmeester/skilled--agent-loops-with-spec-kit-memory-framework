@@ -9302,8 +9302,9 @@ cursor 3,4
 === sweep: the palette over activity 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -------============-------------------------------------------------------------
+     Ship the release?
  ------------------------------------------------------------------------------
- Commands                                                               1 of 15
+ Commands                                                               1 of 13
 
  /
 
@@ -9316,11 +9317,10 @@ cursor 3,4
    filter         rows whose bot id contains <text>
    ? help         Open this list of keys for the tab you are on
    r refresh      Read the tab's data again now
-   Ctrl+C exit    Press twice to leave the screen
    Ctrl+L redraw  Clear the terminal and draw the whole screen again
    Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
-   Ctrl+D exit    Press twice to leave the screen, the second press quits
    Enter open     Open the selected row
+   d detail       Open the selected row's detail over the list
  1 working - read 0s ago
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -9338,31 +9338,31 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 3:1-8 fg=Reset bg=Reset mod=BOLD
-style 3:72-78 fg=Reset bg=Reset mod=DIM
-style 7:1-2 fg=Reset bg=Reset mod=BOLD
-style 7:18-34 fg=Reset bg=Reset mod=DIM
-style 8:18-36 fg=Reset bg=Reset mod=DIM
-style 9:18-37 fg=Reset bg=Reset mod=DIM
+style 2:1-21 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=BOLD
+style 4:1-8 fg=Reset bg=Reset mod=BOLD
+style 4:72-78 fg=Reset bg=Reset mod=DIM
+style 8:1-2 fg=Reset bg=Reset mod=BOLD
+style 8:18-34 fg=Reset bg=Reset mod=DIM
+style 9:18-36 fg=Reset bg=Reset mod=DIM
 style 10:18-37 fg=Reset bg=Reset mod=DIM
-style 11:18-38 fg=Reset bg=Reset mod=DIM
-style 12:18-44 fg=Reset bg=Reset mod=DIM
-style 13:18-50 fg=Reset bg=Reset mod=DIM
-style 14:18-62 fg=Reset bg=Reset mod=DIM
-style 15:18-46 fg=Reset bg=Reset mod=DIM
-style 16:18-48 fg=Reset bg=Reset mod=DIM
+style 11:18-37 fg=Reset bg=Reset mod=DIM
+style 12:18-38 fg=Reset bg=Reset mod=DIM
+style 13:18-44 fg=Reset bg=Reset mod=DIM
+style 14:18-50 fg=Reset bg=Reset mod=DIM
+style 15:18-62 fg=Reset bg=Reset mod=DIM
+style 16:18-46 fg=Reset bg=Reset mod=DIM
 style 17:18-67 fg=Reset bg=Reset mod=DIM
 style 18:18-67 fg=Reset bg=Reset mod=DIM
-style 19:18-72 fg=Reset bg=Reset mod=DIM
-style 20:18-38 fg=Reset bg=Reset mod=DIM
+style 19:18-38 fg=Reset bg=Reset mod=DIM
+style 20:18-61 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === sweep: the palette over activity 24x8 ascii
  1 Activity  2  3  4
 ============------------
- Commands       1 of 15
+ Commands       1 of 13
 
  /
  1 working - read 0s ag

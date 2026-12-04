@@ -1792,7 +1792,9 @@ fn palette_keys(state: &State) -> Vec<(&'static str, Action)> {
         let Some(action) = keys::resolve(&stack, &key, &facts) else {
             continue;
         };
-        if action == Action::OpenPalette {
+        // The menu's own key is no entry. Nor is an exit: it quits on a second press of the same
+        // key, and a run from the menu closes the menu, so the entry would arm the hint and stop.
+        if matches!(action, Action::OpenPalette | Action::Exit(_)) {
             continue;
         }
         match found.iter_mut().find(|(label, _)| *label == row.label) {
