@@ -1462,12 +1462,15 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
 }
 
 /// The exit hint at a row width, naming an unsent chat draft.
+///
+/// A draft set aside with Ctrl+S is lost on exit as the composer's is, so it counts as unsent too.
 pub fn exit_hint_text(state: &State, width: usize) -> Option<String> {
     let hint = state.exit_hint.as_ref()?;
     let key = hint.key.name();
-    let draft = state.chat_view.draft.trim();
+    let unsent =
+        !state.chat_view.draft.trim().is_empty() || !state.chat_view.stash.trim().is_empty();
     match &state.chat_view.bot {
-        Some(bot) if !draft.is_empty() => {
+        Some(bot) if unsent => {
             let long = format!("Second {key} quits and drops the unsent draft to {}", bot.0);
             if UnicodeWidthStr::width(long.as_str()) <= width {
                 Some(long)

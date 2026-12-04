@@ -1356,3 +1356,17 @@ fn tx_27_ctrl_u_keeps_the_full_paste_in_the_history() {
         thirty_lines()
     );
 }
+
+/// A draft set aside with Ctrl+S is an unsent draft too, so with an empty composer the exit hint
+/// still names the draft it would drop.
+#[test]
+fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
+    let mut state = typing("", 0);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    state.chat_view.stash = "run the report".to_string();
+    assert!(update(&mut state, Msg::Key(Key::Ctrl('d'))).is_empty());
+    assert_eq!(
+        bots_tui::state::exit_hint_text(&state, 80),
+        Some("Second Ctrl+D quits and drops the unsent draft to hello".to_string())
+    );
+}
