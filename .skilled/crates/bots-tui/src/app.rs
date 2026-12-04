@@ -123,6 +123,9 @@ impl<'t, B: Backend> App<'t, B> {
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
         let before = self.state.open_count;
         let effects = crate::state::update(&mut self.state, msg);
+        // The event source ticks faster only while the working mark moves, so the flag follows
+        // every message that can start or end a send.
+        crate::event::set_working(crate::state::spinner_moving(&self.state));
         self.ring_on_rise(before);
         self.retitle();
         for effect in effects {

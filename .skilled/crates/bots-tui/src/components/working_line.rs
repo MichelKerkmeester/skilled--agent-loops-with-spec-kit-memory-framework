@@ -11,7 +11,7 @@
 use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
-use crate::components::status_mark::{marker, state_color};
+use crate::components::status_mark::state_color;
 use crate::model::{Role, RunState};
 use crate::state::{elapsed_label, BotId, State};
 use crate::style::look::Look;
@@ -24,7 +24,8 @@ use crate::text::printable;
 /// The working line: the working mark, the bot it went to and the time since the send.
 ///
 /// The line stands where the reply will, so its mark takes the working ink and every word after
-/// it is muted, which keeps the line quieter than a reply it has not written yet.
+/// it is muted, which keeps the line quieter than a reply it has not written yet. The mark steps
+/// through the spinner frames on the screen's clock, so a reader sees the bot is still working.
 pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let name = state
@@ -41,7 +42,7 @@ pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'stat
     clip_spans(
         vec![
             Span::styled(
-                format!("{} ", marker(&RunState::Working, look)),
+                format!("{} ", look.spinner(state.now)),
                 state_color(look, &RunState::Working),
             ),
             Span::styled(
@@ -112,7 +113,10 @@ mod tests {
         let look = Look::new(&SHEET, Tier::C256, false, false);
         let line = line(&state(), &look, &BotId("hello".to_string()), 80);
         assert_eq!(line.spans.len(), 2);
-        assert_eq!(line.spans[0].content.as_ref(), "\u{25d1} ");
+        assert_eq!(
+            line.spans[0].content.as_ref(),
+            format!("{} ", look.spinner(state().now))
+        );
         assert_eq!(line.spans[0].style, look.role(|roles| roles.mark_working));
         assert_eq!(
             line.spans[1].content.as_ref(),
@@ -127,13 +131,45 @@ mod tests {
     fn a_narrow_working_line_is_cut() {
         let look = Look::new(&SHEET, Tier::C16, false, false);
         let line = line(&state(), &look, &BotId("hello".to_string()), 12);
-        assert_eq!(line.spans[0].content.as_ref(), "\u{25d1} ");
+        assert_eq!(
+            line.spans[0].content.as_ref(),
+            format!("{} ", look.spinner(state().now))
+        );
         assert_eq!(line.spans[0].style, look.role(|roles| roles.mark_working));
         let drawn: String = line
             .spans
             .iter()
             .map(|span| span.content.as_ref())
             .collect();
-        assert_eq!(drawn, "\u{25d1} hello is \u{2026}");
+        assert_eq!(
+            drawn,
+            format!("{} hello is \u{2026}", look.spinner(state().now))
+        );
+    }
+
+    /// The mark steps to the next frame a quarter second on, so a still clock and a moving one
+    /// draw differently, and it returns to the same frame once the ten frames wrap.
+    #[test]
+    fn tx_07_the_working_mark_steps_with_the_clock() {
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let state = state();
+        let bot = BotId("hello".to_string());
+        let first = line(&state, &look, &bot, 80);
+
+        let mut later = state.clone();
+        later.now += 250;
+        let second = line(&later, &look, &bot, 80);
+        assert_ne!(
+            first.spans[0].content, second.spans[0].content,
+            "a quarter second on draws the same frame"
+        );
+
+        let mut wrapped = state.clone();
+        wrapped.now += 2_500;
+        let third = line(&wrapped, &look, &bot, 80);
+        assert_eq!(
+            first.spans[0].content, third.spans[0].content,
+            "ten frames on does not return to the first frame"
+        );
     }
 }

@@ -8,6 +8,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -20,8 +21,15 @@ use crate::state::{EpochMs, Msg};
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// How much time passes between two ticks.
+/// How much time passes between two ticks while nothing works.
 const TICK_INTERVAL: Duration = Duration::from_secs(1);
+
+/// How much time passes between two ticks while the working mark moves, one spinner step.
+const WORKING_TICK: Duration = Duration::from_millis(250);
+
+/// Whether the working mark is moving. The draw loop sets it after every message and the event
+/// source reads it before every wait, so the faster tick stops as soon as the send returns.
+static WORKING: AtomicBool = AtomicBool::new(false);
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -72,6 +80,20 @@ impl TerminalEvents {
     }
 }
 
+/// Tells the event source whether the working mark is moving.
+pub fn set_working(on: bool) {
+    WORKING.store(on, Ordering::Relaxed);
+}
+
+/// The time between two ticks: a spinner step while something works, one second otherwise.
+pub fn tick_interval(working: bool) -> Duration {
+    if working {
+        WORKING_TICK
+    } else {
+        TICK_INTERVAL
+    }
+}
+
 impl EventSource for TerminalEvents {
     fn run(self: Box<Self>, tx: Sender<Msg>) {
         let Ok((cols, rows)) = crossterm::terminal::size() else {
@@ -96,6 +118,7 @@ impl EventSource for TerminalEvents {
             &tx,
             self.clock.as_ref(),
             watched,
+            &WORKING,
             crossterm::event::poll,
             crossterm::event::read,
         );
@@ -103,8 +126,8 @@ impl EventSource for TerminalEvents {
 }
 
 /// How long the poll waits for an event, so the wait ends at the next tick.
-fn poll_wait(elapsed: Duration) -> Duration {
-    TICK_INTERVAL.saturating_sub(elapsed)
+fn poll_wait(elapsed: Duration, interval: Duration) -> Duration {
+    interval.saturating_sub(elapsed)
 }
 
 /// Runs the loop until the input closes, a signal arrives or the receiver is gone. The poll and the
@@ -113,6 +136,7 @@ fn pump(
     tx: &Sender<Msg>,
     clock: &dyn Clock,
     watched: bool,
+    working: &AtomicBool,
     mut poll: impl FnMut(Duration) -> std::io::Result<bool>,
     mut read: impl FnMut() -> std::io::Result<Event>,
 ) {
@@ -120,6 +144,7 @@ fn pump(
     // or flood it.
     let mut last_tick = Instant::now();
     loop {
+        let interval = tick_interval(working.load(Ordering::Relaxed));
         if let Some(message) = signal_message() {
             let _ = tx.send(message);
             return;
@@ -135,7 +160,7 @@ fn pump(
         // The wait ends at the next tick, so the tick timer is the loop's only timer. A
         // due tick makes the wait zero and is sent in this same pass, so a zero wait never
         // spins.
-        match poll(poll_wait(last_tick.elapsed())) {
+        match poll(poll_wait(last_tick.elapsed(), interval)) {
             Ok(true) => {
                 let Ok(event) = read() else {
                     let _ = tx.send(Msg::InputClosed);
@@ -152,7 +177,7 @@ fn pump(
                 return;
             }
         }
-        if last_tick.elapsed() >= TICK_INTERVAL {
+        if last_tick.elapsed() >= interval {
             if tx.send(Msg::Tick { now: clock.now() }).is_err() {
                 return;
             }
@@ -236,12 +261,18 @@ mod tests {
 
     #[test]
     fn pf_12_the_wait_ends_at_the_next_tick() {
-        assert_eq!(poll_wait(Duration::ZERO), Duration::from_secs(1));
         assert_eq!(
-            poll_wait(Duration::from_millis(700)),
+            poll_wait(Duration::ZERO, TICK_INTERVAL),
+            Duration::from_secs(1)
+        );
+        assert_eq!(
+            poll_wait(Duration::from_millis(700), TICK_INTERVAL),
             Duration::from_millis(300)
         );
-        assert_eq!(poll_wait(Duration::from_secs(2)), Duration::ZERO);
+        assert_eq!(
+            poll_wait(Duration::from_secs(2), TICK_INTERVAL),
+            Duration::ZERO
+        );
     }
 
     #[test]
@@ -255,7 +286,9 @@ mod tests {
             Ok(false)
         };
         let read = || -> std::io::Result<Event> { Err(std::io::Error::other("no input")) };
-        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, poll, read));
+        let idle = std::sync::Arc::new(AtomicBool::new(false));
+        let flag = std::sync::Arc::clone(&idle);
+        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, &flag, poll, read));
         let mut ticks = 0;
         while ticks < 2 {
             match rx.recv_timeout(Duration::from_secs(5)) {
@@ -271,6 +304,39 @@ mod tests {
         assert!(!waits.is_empty());
         assert!(waits.iter().all(|wait| *wait > Duration::from_millis(500)));
         assert!(waits.len() <= 4);
+    }
+
+    #[test]
+    fn tx_07_the_loop_ticks_a_quarter_second_while_something_works() {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let waits = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let recorded = std::sync::Arc::clone(&waits);
+        let poll = move |wait: Duration| -> std::io::Result<bool> {
+            recorded.lock().unwrap().push(wait);
+            std::thread::sleep(wait);
+            Ok(false)
+        };
+        let read = || -> std::io::Result<Event> { Err(std::io::Error::other("no input")) };
+        let working = std::sync::Arc::new(AtomicBool::new(true));
+        let flag = std::sync::Arc::clone(&working);
+        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, &flag, poll, read));
+        let mut ticks = 0;
+        while ticks < 3 {
+            match rx.recv_timeout(Duration::from_secs(5)) {
+                Ok(Msg::Tick { .. }) => ticks += 1,
+                Ok(_) => {}
+                Err(_) => panic!("the loop did not tick three times within five seconds"),
+            }
+        }
+        drop(rx);
+        source.join().unwrap();
+        // A wait near a whole second would mean the loop kept the idle tick while something worked.
+        let waits = waits.lock().unwrap();
+        assert!(!waits.is_empty());
+        assert!(waits.iter().all(|wait| *wait <= Duration::from_millis(250)));
+        assert!(waits.iter().any(|wait| *wait > Duration::from_millis(100)));
+        assert_eq!(tick_interval(true), Duration::from_millis(250));
+        assert_eq!(tick_interval(false), Duration::from_secs(1));
     }
 
     #[test]

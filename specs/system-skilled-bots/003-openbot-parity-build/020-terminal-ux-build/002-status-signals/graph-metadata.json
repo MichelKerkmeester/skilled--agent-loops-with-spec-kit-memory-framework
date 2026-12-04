@@ -20,6 +20,7 @@
       "status signals acceptance criteria",
       "status signals goal",
       "phase 2 status signals goal",
+      "status signals decision record",
       "status signals implementation summary",
       "phase 2 status signals summary"
     ],
@@ -33,18 +34,19 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation",
-      "summary",
-      "research"
+      "decision",
+      "record",
+      "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/crates/bots-tui/src/app.rs",
@@ -56,9 +58,9 @@
       ".skilled/crates/bots-tui/README.md",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
+      "scratch/tx21.md",
       ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".github/workflows/bots-runtime.yml"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -89,6 +91,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -158,6 +166,12 @@
         "source": "derived"
       },
       {
+        "name": "tx21.md",
+        "kind": "doc",
+        "path": "scratch/tx21.md",
+        "source": "derived"
+      },
+      {
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
@@ -170,13 +184,13 @@
         "source": "derived"
       },
       {
-        "name": "bots-runtime.yml",
-        "kind": "config",
-        "path": ".github/workflows/bots-runtime.yml",
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -192,23 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Handoff Criteria",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-03T12:13:45.522Z",
+    "last_save_at": "2026-12-04T00:16:50.969Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,15 +219,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6140474c5c59d19d7c284d269c3c29456ba173c97b43bc2542a53a78e7c290ce",
+    "source_fingerprint": "sha256:f48670a01dfb6d47b76616a35b5331001567b5925f1864e26fccfcdb3cf0819b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4135b50d85d50b781da4d6e62083be00520ee620651c9107091d413fa444f7b2",
+      "spec.md": "f411ef0314547e498ae05ed6f2e3683f183dd83bcc7a5521233f694c573156ce",
       "plan.md": "c46d05992e3201be7302a449d79cc9c88294a3d8321db3b2023a761d6b41a264",
-      "tasks.md": "fa2e773f6740320f499ac1d2fe1213970f15df298c625a9301627d38ebecde9d",
-      "implementation-summary.md": "5909a35689590ac9d047f500fb54527f0906c79a15bc0ed5aa54c13efbf103d7"
+      "tasks.md": "45700dcdd8a4d81393f51eb0e54d1e0129bc5fc3efdc90b0c453eed7223c66ca",
+      "decision-record.md": "58e1c2fcbea1daefe2b800e1d47b12bde6224d6d39400e2821efc30f8b2f1921",
+      "implementation-summary.md": "f0ceabf7533f082d0b0606d3fc36ef386ee0ffeddc3f30011558d540a1f81829"
     },
     "last_active_at": null
   }

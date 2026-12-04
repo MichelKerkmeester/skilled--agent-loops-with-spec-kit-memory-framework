@@ -414,7 +414,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯ is the release ready?
    ada → hello · 2m ago
 
- ◑ hello is working… 3s
+ ⠦ hello is working… 3s
 
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯
@@ -446,7 +446,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯ is the release ready?
    ada → hello · 2m ago
 
- ◑ hello is working… 3s
+ ⠦ hello is working… 3s
 
 
 

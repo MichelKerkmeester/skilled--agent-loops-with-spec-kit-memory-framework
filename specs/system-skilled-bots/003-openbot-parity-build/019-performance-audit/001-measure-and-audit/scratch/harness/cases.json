@@ -172,7 +172,7 @@
     "argv": ["/usr/bin/python3", "{pty}", "--scenario", "idle", "--", "{screenBin}", "--repo", "{screenRepo}", "--skilled-tree", "{screenTree}"],
     "check": "pty-ready",
     "metrics": [
-      { "name": "ready", "unit": "ms" },
+      { "name": "ready", "unit": "ms", "compare": "baseline" },
       { "name": "cpu-pct", "unit": "%" },
       { "name": "rss", "unit": "MB" },
       { "name": "rss-slope", "unit": "MB/h" },

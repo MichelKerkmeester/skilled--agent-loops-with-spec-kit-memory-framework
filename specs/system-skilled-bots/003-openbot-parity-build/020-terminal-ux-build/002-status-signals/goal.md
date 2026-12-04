@@ -83,7 +83,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals` prints `RESULT: PASSED` |
-| Build | Pending | Nothing is built at `31e19203852` |
+| Build | In Progress | HANDOFF BUILD at `920c371464e` or later, TX-01 held (ADR-001) |
 
 ### Deviations and findings
 
@@ -95,4 +95,8 @@ and findings belong here.
 | PD-10 startup row | The coordinator's revisable choice, as PD-10 in the PD table of ../spec.md states it. |
 | PD-11 frame fixtures | The coordinator's revisable choice, as PD-11 in the PD table of ../spec.md states it. |
 | PD-12 test names | The coordinator's revisable choice, as PD-12 in the PD table of ../spec.md states it. |
+| ADR-001 | TX-01 held, because the lift source is not on disk and Q110 bars network. T001, T007, the TX-01 sentence of T006 and the W10 check stay open. |
+| ADR-002 | The spinner moves in the chat working line only, and Activity rows keep `◑`. |
+| ADR-003 | A piped screen draws exactly Mono, bold and dim included, so only the colour half of the non-tty rule holds. |
+| ADR-004 | The 250 ms tick runs only while a chat send is out. An earlier build ticked for a working run and failed the idle check. |
 <!-- /ANCHOR:log -->

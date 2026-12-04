@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.13.0
+version: 1.0.14.0
 ---
 
 # Bots Terminal Screen
@@ -322,7 +322,7 @@ The sheet names one colour per meaning and holds three values for it, and the ti
 | Ordinary text | the terminal's own foreground | the same | the same | The text itself |
 | The operator's turn | the terminal's own foreground | the band and its text | the band and its text | The `❯` that opens the turn |
 
-`--mono` drops every colour and every background, and keeps the weights, so the bold and the dim still say what the colour said. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and the `ui` verb passes `--mono` when `NO_COLOR` is set. The environment can only add mono, so a `--mono` on argv survives an empty `NO_COLOR`. A mono frame is the same frame with the same glyphs and the same labels, which is the test of whether colour was carrying meaning: if the mono frame still reads, colour was decoration.
+`--mono` drops every colour and every background, and keeps the weights, so the bold and the dim still say what the colour said. The binary also draws mono when `NO_COLOR` is set to a value that is not empty, when `TERM` is `dumb` or when stdout is not a terminal, and the `ui` verb passes `--mono` when `NO_COLOR` is set. The environment can only add mono, so a `--mono` on argv survives an empty `NO_COLOR`. A mono frame is the same frame with the same glyphs and the same labels, which is the test of whether colour was carrying meaning: if the mono frame still reads, colour was decoration.
 
 No cell is drawn in reverse video, so a terminal that ignores the attribute loses nothing. The active tab is a bold label under a heavy rule, the selection is a bold `❯` and a bold name, and a warning is its own words.
 
@@ -341,7 +341,7 @@ The frame splits into five bands. The body takes the rows the other four leave, 
 | Top bar | 1 | The brand, the four tabs and the bot count or the warning flag at the right |
 | Rule | 1 | The full-width line, heavy under the active tab |
 | Body | the rest | The tab's screen, the bots sidebar beside it and any open panel docked under it |
-| Status row | 1 | The exit hint, a failure, the flag the top bar could not hold, or the working text with the needs-you notice |
+| Status row | 1 | The exit hint, a failure, the flag the top bar could not hold, a run that just finished, or the working text with the needs-you notice |
 | Footer | 2 | The two key lines, muted whole |
 
 Nothing is drawn until the first resize arrives, so the frame before the loop knows its size stays empty.
@@ -428,7 +428,7 @@ A facts line gives who wrote the turn, where it went and how long ago, and it ne
 
 A window that sits above the bottom draws `  ↑ <n> earlier messages · PgUp` first, and a window with messages under it draws `  ↓ <n> newer messages · PgDn` last, shortened to `  ↓ <n> newer · PgDn` and then to `  ↓ <n>` when the width does not hold the full form. A stale transcript draws `  Messages from the last successful read stay on screen.`
 
-While a send is out the transcript ends with a blank row and the working line, which reads `<marker> <bot> · working… <t>`, where the bot is the one the newest human message names and `<t>` is the elapsed time.
+While a send is out the transcript ends with a blank row and the working line, which reads `<marker> <bot> · working… <t>`, where the bot is the one the newest human message names and `<t>` is the elapsed time. The marker steps through the spinner frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` every 250 ms, or `| / - \` under `--ascii`, so the line moves while the bot works.
 
 Beside the bots sidebar, from 28 body rows, the open ask of the chat's bot stands on the row above the composer's rule: `● <bot> asks: <question> · <key> → inbox`, with the question in the row's own ink and the key muted.
 
@@ -438,13 +438,15 @@ The picker draws one row per bot with the named conversations indented two colum
 
 ### The Status Row
 
-The row keeps one blank column at each end and draws one of four things, in this order: an exit hint, a failure, the flag the top bar could not hold, or the working text beside the needs-you notice.
+The row keeps one blank column at each end and draws one of five things, in this order: an exit hint, a failure, the flag the top bar could not hold, a run that just finished, or the working text beside the needs-you notice.
 
 An exit hint outranks the rest: the first `Ctrl+C` or `Ctrl+D` press draws `Second <key> quits`, or `Second <key> quits and drops the unsent draft to <bot>` while a chat draft is unsent, shortened to `<key> again drops draft` when the row is too narrow, and the hint clears after two ticks.
 
 A failure draws its first line behind the `✗` mark in the error colour, with every control character replaced by `?`. Only the first line is kept, so a stack trace cannot push the footer off the screen. A send that removed hidden characters from the draft is a notice and not a failure, so it draws plain in the text colour: `Removed <n> hidden characters before sending.`, with `character` in the singular.
 
 The flag the top bar could not hold draws alone, by the bar's own rule: a failed read or a listener that is down draws in the error colour and a stale age draws in the stale colour.
+
+A run that was working in the last Activity read and is done or failed in the next one draws `✓ <bot> done` or `✗ <bot> failed` for five seconds, then the row goes back to the working text.
 
 At rest the row reads `<n> working · read <age> ago` while the last good Activity read is younger than 30 seconds and holds a working row. A fresh read with nothing working, and any read past 30 seconds, gives way to `Activity read <age> ago`, because a count from a poll two minutes ago describes the last read and not the screen. The row draws nothing until an activity read lands.
 
@@ -630,7 +632,7 @@ A read that exits 0 and writes stderr still returns its payload, with the first 
 
 ### The Tick and the Poll
 
-The input thread sends a `Tick` each second, and the reducer's own cadence issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. A key, a paste, a landed answer, a verb or a chat send, a failed read and a read whose rows changed all bring the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. The tick is once a second rather than once every 5 seconds so the status row's read age moves in whole seconds.
+The input thread sends a `Tick` every 250 ms while a chat send is out, and each second otherwise, and the reducer's own cadence issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. A key, a paste, a landed answer, a verb or a chat send, a failed read and a read whose rows changed all bring the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. The tick is once a second rather than once every 5 seconds so the status row's read age moves in whole seconds.
 
 The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload. The chat surface is read only when a bot is chosen.
 

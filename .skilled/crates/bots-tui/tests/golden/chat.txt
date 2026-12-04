@@ -1462,7 +1462,7 @@ cursor 3,35
  ❯ is the release ready?
    ada → hello · 2m ago
 
- ◑ hello is working… 3s
+ ⠦ hello is working… 3s
 
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯
@@ -1518,7 +1518,7 @@ cursor 3,19
  ❯ is the release ready?
    ada → hello · 2m ago
 
- ◑ hello is working… 3s
+ ⠦ hello is working… 3s
 
 
 
@@ -1573,7 +1573,7 @@ cursor 3,35
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
 
- ◑ hello is working… 3s
+ ⠦ hello is working… 3s
  ❯
    ● 2 need you · Alt+2
  ↑↓ history · Esc leave
@@ -1611,7 +1611,7 @@ cursor 3,4
  ❯ is the release ready?
    ada → hello · 2m ago
 
- ◑ hello is working… 3s
+ ⠦ hello is working… 3s
 
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯
@@ -1663,7 +1663,7 @@ cursor 3,19
  > is the release ready?
    ada > hello - 2m ago
 
- * hello is working... 3s
+ | hello is working... 3s
 
  --------------------------------------------------------------------- hello --
  >
@@ -1719,7 +1719,7 @@ cursor 3,19
  ❯ is the release ready?
    ada → hello · 2m ago
 
- ◑ hello is working… 3s
+ ⠦ hello is working… 3s
 
 
 
@@ -1789,7 +1789,7 @@ cursor 3,35
  > is the release ready?
    ada > hello - 2m ago
 
- * hello is working... 3s
+ | hello is working... 3s
 
 
 
@@ -4962,7 +4962,7 @@ cursor 4,19
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
 
- ◑ digest is working… 0s
+ ⠦ digest is working… 0s
 
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯
@@ -5833,7 +5833,7 @@ cursor 8,19
  + Two threads wait on you: the release notes and the cache key.
    digest - 9m ago
 
- * digest is working... 3s
+ | digest is working... 3s
 
  --------------------------------------------------------------------- hello --
  >

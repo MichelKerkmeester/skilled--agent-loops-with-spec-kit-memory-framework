@@ -44,14 +44,18 @@ mod wide;
 // The whole frame under `--ascii`, swept for a byte at or above 0x80.
 
 use bots_tui::components::header;
+use bots_tui::event::tick_interval;
 use bots_tui::model::{
-    ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, LastRun, Routine, RunState, Start,
+    ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, LastRun, Message, Role, Routine,
+    RunState, Start, Transcript,
 };
 use bots_tui::state::{
-    BotId, ChatMode, ItemId, Overlay, Palette, Payload, Phase, Size, Source, State, StatusLine,
-    Surface, Tab,
+    spinner_moving, BotId, ChatMode, ChatSending, ItemId, Msg, Overlay, Palette, Payload, Phase,
+    Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::Options;
+
+use std::time::Duration;
 
 use support::*;
 
@@ -1571,4 +1575,168 @@ fn vr_10_ascii_draws_a_stand_in_for_every_new_glyph() {
             "no frame draws {glyph:?}, so its {stand_in:?} is unproven"
         );
     }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Working Mark
+// ───────────────────────────────────────────────────────────────────
+
+// The chat's working line steps its mark with the screen's clock while a send is out.
+
+/// The first drawn character of the row holding the chat's working line.
+fn working_mark(drawn: &[String]) -> char {
+    let row = drawn
+        .iter()
+        .find(|row| row.contains("hello is working"))
+        .unwrap_or_else(|| panic!("no row draws the working line: {drawn:#?}"));
+    row.chars()
+        .find(|cell| !cell.is_whitespace())
+        .expect("the working row holds a mark")
+}
+
+/// Proves two frames drawn a quarter second apart with a send out show different working
+/// marks, and with nothing working the clock keeps its one-second tick.
+#[test]
+fn tx_07_two_frames_a_quarter_second_apart_show_different_marks() {
+    let mut state = base(80, 24, Tab::Chat);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    state.chat_view.sending = Some(ChatSending {
+        bot: BotId("hello".into()),
+        text: "is the release ready?".into(),
+        removed: 0,
+        started_at: state.now - 3_000,
+    });
+    land(
+        &mut state,
+        Payload::Chat(Transcript {
+            messages: vec![Message {
+                role: Role::Human,
+                bot_id: "hello".to_string(),
+                text: "is the release ready?".to_string(),
+                at: NOW.to_string(),
+                by: "ada".to_string(),
+                ..Message::default()
+            }],
+            ..Transcript::default()
+        }),
+    );
+
+    let first = working_mark(&draw_frame(&state, 80, 24, Options::default()));
+    state.now += 250;
+    let second = working_mark(&draw_frame(&state, 80, 24, Options::default()));
+    assert_ne!(first, second, "a quarter second on draws the same mark");
+
+    assert!(spinner_moving(&state), "the send out counts as working");
+    state.chat_view.sending = None;
+    assert!(!spinner_moving(&state), "nothing works once the send lands");
+    assert_eq!(tick_interval(false), Duration::from_secs(1));
+    assert_eq!(tick_interval(true), Duration::from_millis(250));
+
+    land(
+        &mut state,
+        Payload::Activity(vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows: vec![ActivityRow {
+                bot_id: "nightly-report".to_string(),
+                state: RunState::Working,
+                run_id: Some("r1".to_string()),
+                ..ActivityRow::default()
+            }],
+        }]),
+    );
+    assert!(
+        !spinner_moving(&state),
+        "a working Activity run alone leaves the clock at one second"
+    );
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Finished Run
+// ───────────────────────────────────────────────────────────────────
+
+// The status row names a run the newest Activity read saw finish, for five seconds.
+
+/// Proves a run that goes from working to done between two Activity reads is named on the
+/// status row, and the count comes back five seconds later.
+#[test]
+fn tx_08_a_finished_run_is_named_for_five_seconds() {
+    let row = |bot: &str, state: RunState, run_id: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        identity: "skilled-scratch/hello".to_string(),
+        state,
+        at: NOW.to_string(),
+        actor: Some("ada".to_string()),
+        run_id: Some(run_id.to_string()),
+        schedule: None,
+    };
+    let today = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Working, "r2"),
+        ])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Working, "r2"),
+        ])),
+    );
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        drawn.iter().any(|row| row.contains("\u{2713} hello done")),
+        "the row names the run that finished: {drawn:#?}"
+    );
+
+    let later = state.now + 5_000;
+    bots_tui::state::update(&mut state, Msg::Tick { now: later });
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        !drawn.iter().any(|row| row.contains("hello done")),
+        "the name is gone five seconds on: {drawn:#?}"
+    );
+    assert!(
+        drawn.iter().any(|row| row.contains("1 working")),
+        "the count is back: {drawn:#?}"
+    );
+
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+        ])),
+    );
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        drawn
+            .iter()
+            .any(|row| row.contains("\u{2717} digest failed")),
+        "the row names the run that failed: {drawn:#?}"
+    );
+
+    state.last_error = Some(StatusLine {
+        source: Source::Shell,
+        text: "boom".to_string(),
+    });
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        !drawn.iter().any(|row| row.contains("digest failed")),
+        "the failure line outranks the name: {drawn:#?}"
+    );
+    assert!(
+        drawn.iter().any(|row| row.contains("boom")),
+        "the failure line draws: {drawn:#?}"
+    );
 }

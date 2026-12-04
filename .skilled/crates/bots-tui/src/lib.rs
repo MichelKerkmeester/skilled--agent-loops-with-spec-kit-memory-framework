@@ -37,6 +37,7 @@ pub mod text;
 // ───────────────────────────────────────────────────────────────────
 
 use std::ffi::OsStr;
+use std::io::IsTerminal;
 use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -104,6 +105,15 @@ impl Args {
     /// The environment can only add mono, so a flag on argv survives an empty `NO_COLOR`.
     pub fn with_env_mono(mut self, no_color: Option<&OsStr>, term: Option<&OsStr>) -> Args {
         self.mono = self.mono || env_mono(no_color, term);
+        self
+    }
+
+    /// Adds mono when stdout is not a terminal, keeping a mono already set.
+    ///
+    /// A piped or redirected screen is read by a program or a file rather than a person, so it
+    /// draws the same frames NO_COLOR draws and writes no colour.
+    pub fn with_tty_mono(mut self, stdout_is_terminal: bool) -> Args {
+        self.mono = self.mono || !stdout_is_terminal;
         self
     }
 
@@ -274,6 +284,7 @@ pub fn main_with(argv: &[String]) -> i32 {
 ///
 /// The environment is passed in rather than read here, so a test can name it. It can only add
 /// mono, it also picks the colour tier, and both apply on the path that runs the screen alone.
+/// A stdout that is not a terminal adds mono as well.
 pub fn main_with_env(
     argv: &[String],
     no_color: Option<&OsStr>,
@@ -290,6 +301,7 @@ pub fn main_with_env(
             } else {
                 run(args
                     .with_env_mono(no_color, term)
+                    .with_tty_mono(std::io::stdout().is_terminal())
                     .with_env_tier(colorterm, term))
             }
         }
@@ -412,5 +424,21 @@ mod args {
             assert_eq!(env_tier(colorterm, term), want, "COLORTERM {colorterm:?}");
         }
         assert_eq!(Options::default().tier, Tier::C16);
+    }
+
+    /// A piped or redirected screen writes the frames NO_COLOR writes, so the flag alone decides
+    /// mono when the stdout is a person's terminal.
+    #[test]
+    fn tx_23_a_stdout_that_is_not_a_terminal_adds_mono() {
+        assert!(Args::default().with_tty_mono(false).mono);
+        assert!(!Args::default().with_tty_mono(true).mono);
+        assert!(
+            Args {
+                mono: true,
+                ..Args::default()
+            }
+            .with_tty_mono(true)
+            .mono
+        );
     }
 }

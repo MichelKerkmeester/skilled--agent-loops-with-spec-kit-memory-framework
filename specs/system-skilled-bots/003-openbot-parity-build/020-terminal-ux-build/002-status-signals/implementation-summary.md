@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Records the planned state of phase 20.2: the five status-signal rows are planned and nothing is built yet."
+description: "Records the build state of phase 20.2: TX-07, TX-08, TX-21 and TX-23 are built and green, and TX-01 is held."
 trigger_phrases:
   - "status signals implementation summary"
   - "phase 2 status signals summary"
@@ -11,8 +11,8 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals"
     last_updated_at: "2026-12-02T02:30:34Z"
     last_updated_by: "020-plan"
-    recent_action: "Planned the child"
-    next_safe_action: "Run tasks.md from its first task"
+    recent_action: "Built TX-07, TX-08, TX-21 and TX-23, held TX-01"
+    next_safe_action: "Coordinator runs the Fable 5.2 medium review"
     blockers: []
     key_files: []
     session_dedup:
@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 002-status-signals |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Completed** | Not yet |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing yet. The plan is written.
+TX-07, TX-08, TX-21 and TX-23 are built, tested and green at `9ce4856e822`, with the crate README and `terminal-screen.md` synced to them. TX-01 is held under ADR-001, because its lift source is not on disk and the overnight order Q110 bars network. The Build row of `goal.md` records the same state.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$CR` for `.skilled/crates/bots-tui`, `$TP` for `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, `$F` for `$N/002-status-signals` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -87,14 +87,14 @@ The gate checks of the phase's section 5 for this child. T000 runs each and reco
 
 | Gate | Check | Result |
 |------|-------|--------|
-| D2 of the phase | `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Not run |
-| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them: `rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md` prints nothing and `git merge-base --is-ancestor <019.003 merge sha> HEAD` exits 0, or `rg -c '^Approved rows: ' $P/019-performance-audit/002-synthesis/research/research.md` prints `1` with escape A `rg -c '^Approved rows: none$' $P/019-performance-audit/002-synthesis/research/research.md` prints `1`, or escape B `rg -c '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md` prints at least `1` and `rg '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md \| rg -c 'bots-tui'` prints nothing | Not run |
-| Codex commit (PD-14) | `Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` written after the W10 check | Not run |
-| Cargo.toml unchanged (PD-14) | The W8 check prints nothing | Not run |
-| Idle tick (PD-21) | The line `rg 'const TICK_INTERVAL' $CR/src/event.rs` prints, and the tx07-before and tx07-after medians with the margin (W17) | Not run |
-| 019.001 and 019.003, for the TX-21 task only | 019.001 merged and 019.003 closed, so T000 writes the exact TX-21 edit into `scratch/tx21.md` before T005 runs (PD-16) | Not run |
+| D2 of the phase | `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Passed at T000 on `2613b488f3e`: each of the five `rg -c '\| Unmet \|'` checks exits 1 with no output, and the 018.019 merge `64bb8395946` is an ancestor of HEAD |
+| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them: `rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md` prints nothing and `git merge-base --is-ancestor <019.003 merge sha> HEAD` exits 0, or `rg -c '^Approved rows: ' $P/019-performance-audit/002-synthesis/research/research.md` prints `1` with escape A `rg -c '^Approved rows: none$' $P/019-performance-audit/002-synthesis/research/research.md` prints `1`, or escape B `rg -c '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md` prints at least `1` and `rg '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md \| rg -c 'bots-tui'` prints nothing | Passed, the whole unit: `rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md` exits 1 with no output, and `git merge-base --is-ancestor 1107828b8a3 HEAD` exits 0 |
+| Codex commit (PD-14) | `Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` written after the W10 check | Not run. The W10 check is a `gh api` network call and the overnight order Q110 bars network, so TX-01 is held (ADR-001) |
+| Cargo.toml unchanged (PD-14) | The W8 check prints nothing | Passed: git diff 2613b488f3e -- Cargo.toml prints nothing |
+| Idle tick (PD-21) | The line `rg 'const TICK_INTERVAL' $CR/src/event.rs` prints, and the tx07-before and tx07-after medians with the margin (W17) | `const TICK_INTERVAL: Duration = Duration::from_secs(1);` at T000, the idle tick 019.003 left. `tx07-before` at `2613b488f3e` read cpu-pct `0, 0.1, 0.1` (median `0.1`) and idle-wakeups `8.41, 8.41, 8.41` (median `8.41`). `tx07-after` at `9ce4856e822` read cpu-pct `0.1, 0.1, 0.1` (median `0.1`) and idle-wakeups `8.46, 8.4, 8.4` (median `8.4`). The margins are `0.1` cpu-pct and `0.06` idle-wakeups, and each after median is within its before median plus the margin (`0.1 <= 0.2`, `8.4 <= 8.47`). An earlier after set at `d40d66221c9` read idle-wakeups `8.93, 9.11, 8.91` and failed, which led to the fix (ADR-004). |
+| 019.001 and 019.003, for the TX-21 task only | 019.001 merged and 019.003 closed, so T000 writes the exact TX-21 edit into `scratch/tx21.md` before T005 runs (PD-16) | Passed: the 019.001 merge `33b63998f91` and the 019.003 merge `1107828b8a3` are ancestors of HEAD, and `scratch/tx21.md` holds the edit |
 
-Base: (written at T000)
+Base: 2613b488f3ea5c99788c26ddf75a261a3b8378c0
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -102,7 +102,17 @@ Base: (written at T000)
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
+| Commit | Row | Executor | Verify |
+|--------|-----|----------|--------|
+| `9d87e851803` | T000 base and gates | not recorded | `Base: 2613b488f3e`, the gates recorded |
+| `f7437160452` | TX-21 harness | cli-pi | `scratch/tx21-run.md` shows `ui-idle` ready `104 ms` beside the baseline `88 ms` |
+| `c65f42a1274` | TX-23 | cli-pi | `ct tx_23_` prints `1` in the lib target and `1` in the panes target |
+| `d40d66221c9` | TX-07 spinner and tick, three briefs | cli-pi | `ct tx_07_` prints `4` in the lib target and `1` in the panes target |
+| `7c2ccb9b566` | TX-08 toast | cli-devin swe-2-max | `ct tx_08_` prints `1` in the lib target and `1` in the panes target |
+| `5fdea9dab6a` | TX-07 fix, the tick only while a send is out, and `decision-record.md` ADR-001 to ADR-004 | cli-pi | `tx07-after` medians within the margins |
+| `e5ad86fa3aa` | T006 README | cli-pi | the non-tty sentence landed, the TX-01 sentence held (ADR-001) |
+| `9ce4856e822` | Z1 `terminal-screen.md` | cli-pi | playbook `PASS` with `scenarios=58` and `violations=0` |
+| `920c371464e` | idle and startup run records | not recorded | `tx21-run.md` and the `tx07-before` and `tx07-after` records |
 
 ### Waves to Come
 
@@ -154,16 +164,18 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 
 | Check | Result |
 |-------|--------|
-| REQ-001 `ct tx_01_` prints at least `1` | Not run. No `tx_01_` test exists at `31e19203852` |
-| REQ-002 `ct tx_07_` prints at least `1` | Not run. No `tx_07_` test exists at `31e19203852` |
-| REQ-003 `ct tx_08_` prints at least `1` | Not run. No `tx_08_` test exists at `31e19203852` |
-| REQ-004 `ct tx_23_` prints at least `1` | Not run. No `tx_23_` test exists at `31e19203852` |
-| REQ-005 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Not run. Nothing has changed in the crate |
-| REQ-006 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Not run. Z1 runs it after the code |
-| REQ-007 `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1` | Not run. T007 writes the notice line |
-| REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Not run. `evidence/review.md` does not exist yet |
-| REQ-009 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` at plan time |
-| REQ-010 A second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median through a `measure.mjs --report` step | Not run. The check is set at T000 from the harness (PD-10, PD-16) |
+| REQ-001 `ct tx_01_` prints at least `1` | Held: ADR-001 |
+| REQ-002 `ct tx_07_` prints at least `1` | Observed: `ct tx_07_` prints `4` in the lib target and `1` in the panes target at `9ce4856e822` |
+| REQ-003 `ct tx_08_` prints at least `1` | Observed: `ct tx_08_` prints `1` in the lib target and `1` in the panes target at `9ce4856e822` |
+| REQ-004 `ct tx_23_` prints at least `1` | Observed: `ct tx_23_` prints `1` in the lib target and `1` in the panes target at `9ce4856e822`. The piped frames keep Mono's bold and dim (ADR-003) |
+| REQ-005 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Observed at `9ce4856e822`: `cargo fmt --check` and `cargo clippy --all-targets -D warnings` both exit 0, and the full crate suite through the suite lock exits 0 with 735 passed, 0 failed and 1 ignored across 13 binaries |
+| REQ-006 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Observed: `PASS` with `scenarios=58` and `violations=0` at `9ce4856e822` |
+| REQ-007 `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1` | Held: ADR-001 |
+| REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Pending: the coordinator's Fable review |
+| REQ-009 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | RESULT: PASSED, Unmet rows remain |
+| REQ-010 A second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median through a `measure.mjs --report` step | Observed: `scratch/tx21-run.md` shows `ui-idle` ready `104 ms` beside the baseline `88 ms` of `1c74b82d78d`, on run head `d40d66221c9` |
+| REQ-011 `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha | Observed: `git diff 2613b488f3e -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
+| REQ-012 Each `tx07-after` median is at most its `tx07-before` median plus the margin | Observed: cpu-pct median `0.1` against a bar of `0.2`, and idle-wakeups median `8.4` against a bar of `8.47` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -171,11 +183,12 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Nothing is built.** Every check in this file reads "Not run" until T000 and the waves run, and the `Base:` line reads `(written at T000)` until T000 replaces it with a sha.
+1. **TX-01 is held.** The lift source is not on disk and the overnight order Q110 bars network, so T001, T007, the TX-01 sentence of T006 and the W10 check stay open and AC-001 and AC-007 stay `Unmet` (ADR-001).
 2. **TX-21 has no crate test.** `ct tx_21_` finds nothing by design (PD-12), because the row changes no crate file. Its proof is the 019 harness comparison, a `measure.mjs --report` step. That check is set at T000 from the harness (PD-10, PD-16).
 3. **The 019.001 and 019.003 waits have no command in the design sheet.** The Gates rows record the waits, and T000 proves them by writing `scratch/tx21.md` before T005 runs (PD-16).
 4. **A frame fixture may change.** TX-07 changes the working marker, so its frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).
 5. **A playbook gap is recorded here.** A gap a row records goes under this heading, owned by the operator. It also goes into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). No gap is known at plan time.
+6. **Activity rows keep their working glyph, and the fast tick follows only a send.** Every Working mark outside the chat working line keeps `◑`, and the 250 ms tick runs only while a chat send is out (ADR-002, ADR-004).
 <!-- /ANCHOR:limitations -->
 
 ---
