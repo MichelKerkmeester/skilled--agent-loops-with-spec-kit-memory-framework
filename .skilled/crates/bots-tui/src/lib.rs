@@ -56,9 +56,11 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use crate::event::Swallow;
 use crate::ids::EpochMs;
 use crate::keys::SelectKey;
-use crate::style::look::{ThemeName, Tier};
+use crate::style::look::{polarity_of, Ground, ThemeName, Tier};
+use crate::terminal::QueryEnd;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -70,6 +72,22 @@ pub const CONTRACT: u32 = 1;
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
+
+/// The environment values the binary reads, handed in rather than read where they are used, so a
+/// test can name them.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Env<'a> {
+    /// `NO_COLOR`, which asks for mono when it holds a value.
+    pub no_color: Option<&'a OsStr>,
+    /// `TERM`, which names a dumb terminal and the 256-colour table.
+    pub term: Option<&'a OsStr>,
+    /// `COLORTERM`, which names a truecolor terminal.
+    pub colorterm: Option<&'a OsStr>,
+    /// `TERM_PROGRAM`, which names the key the terminal selects text with.
+    pub term_program: Option<&'a OsStr>,
+    /// `BOTS_NO_BG_QUERY`, which asks the start not to query the terminal's background.
+    pub no_bg_query: Option<&'a OsStr>,
+}
 
 /// The parsed command line.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -91,6 +109,8 @@ pub struct Args {
     pub mouse: bool,
     /// The key the terminal takes to select text while the mouse is captured.
     pub select: SelectKey,
+    /// Leave the start-up background query unsent, so the screen draws from the fixed greys.
+    pub no_bg_query: bool,
     /// The theme the screen opens in.
     pub theme: ThemeName,
     /// Print the version line and leave.
@@ -112,6 +132,8 @@ pub struct Options {
     pub select: SelectKey,
     /// The theme the screen opens in. A forced mono still wins over it.
     pub theme: ThemeName,
+    /// What the terminal reported about its background at start.
+    pub ground: Ground,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -128,6 +150,7 @@ impl Args {
             mouse: self.mouse,
             select: self.select,
             theme: self.theme,
+            ground: Ground::default(),
         }
     }
 
@@ -147,6 +170,14 @@ impl Args {
     /// Takes the key the terminal named by `TERM_PROGRAM` selects text with.
     pub fn with_env_select(mut self, term_program: Option<&OsStr>) -> Args {
         self.select = select_key(term_program);
+        self
+    }
+
+    /// Turns the start-up background query off when the environment asks for it.
+    ///
+    /// The value has to be exactly `1`, so an empty variable and a `0` both leave the query on.
+    pub fn with_env_no_bg_query(mut self, value: Option<&OsStr>) -> Args {
+        self.no_bg_query = value == Some(OsStr::new("1"));
         self
     }
 
@@ -306,6 +337,21 @@ pub fn local_offset(at: EpochMs) -> i64 {
     }
 }
 
+/// Whether the start can ask the terminal for its background colour.
+///
+/// The query costs a wait and leaves an answer that may arrive late, so it only goes out where its
+/// answer can change a frame and where silence is harmless: a screen that draws colour from the
+/// terminal's own theme, at a tier that reads the page, on a terminal at both ends that can reply.
+pub fn should_query(stdin_tty: bool, stdout_tty: bool, args: &Args) -> bool {
+    stdin_tty
+        && stdout_tty
+        && !args.mono
+        && !args.ascii
+        && args.tier != Tier::C16
+        && !args.no_bg_query
+        && args.theme == ThemeName::System
+}
+
 /// Runs the screen and returns its exit code.
 ///
 /// The guard restores the terminal however the loop leaves, so it outlives the terminal and
@@ -323,6 +369,31 @@ pub fn run(args: Args) -> i32 {
         }
     };
 
+    // The query goes out once the guard holds the terminal, so the answer is read before the loop
+    // reads a key. A terminal that answers lets the look derive its fills from the page it draws
+    // on, and one that stays silent keeps the fixed greys.
+    let (ground, swallow) = if should_query(
+        std::io::stdin().is_terminal(),
+        std::io::stdout().is_terminal(),
+        &args,
+    ) {
+        let reply = terminal::query_background(terminal::BG_WINDOW);
+        let ground = Ground {
+            polarity: reply.page.map(polarity_of).unwrap_or_default(),
+            page: reply.page,
+        };
+        // An answer that misses the window reaches the loop as key presses, so the loop holds what
+        // could be that answer and drops only what proves to be it.
+        let swallow = match reply.end {
+            QueryEnd::Answered => Swallow::Off,
+            QueryEnd::TimedOut => Swallow::Armed,
+            QueryEnd::TimedOutInsideReply => Swallow::Open,
+        };
+        (ground, swallow)
+    } else {
+        (Ground::default(), Swallow::Off)
+    };
+
     let mut terminal =
         match ratatui::Terminal::new(ratatui::backend::CrosstermBackend::new(std::io::stdout())) {
             Ok(terminal) => terminal,
@@ -335,9 +406,12 @@ pub fn run(args: Args) -> i32 {
 
     let exit = app::run_to_exit(
         &mut terminal,
-        Box::new(event::TerminalEvents::new(Box::new(event::SystemClock))),
+        Box::new(event::TerminalEvents::new(Box::new(event::SystemClock)).with_swallow(swallow)),
         cli::Program::production(&args.skilled_tree, &args.repo),
-        args.options(),
+        Options {
+            ground,
+            ..args.options()
+        },
         args.bell,
     );
 
@@ -371,21 +445,16 @@ pub fn print_conversation(text: &str, out: &mut dyn Write, err: &mut dyn Write) 
 
 /// The whole binary, from argv to exit code.
 pub fn main_with(argv: &[String]) -> i32 {
-    main_with_env(argv, None, None, None, None)
+    main_with_env(argv, &Env::default())
 }
 
-/// The whole binary, from argv and the three environment values to exit code.
+/// The whole binary, from argv and the environment to exit code.
 ///
 /// The environment is passed in rather than read here, so a test can name it. It can only add
 /// mono, it also picks the colour tier, and both apply on the path that runs the screen alone.
-/// A stdout that is not a terminal adds mono as well.
-pub fn main_with_env(
-    argv: &[String],
-    no_color: Option<&OsStr>,
-    term: Option<&OsStr>,
-    colorterm: Option<&OsStr>,
-    term_program: Option<&OsStr>,
-) -> i32 {
+/// A stdout that is not a terminal adds mono as well. `BOTS_NO_BG_QUERY=1` keeps the start-up
+/// background query off.
+pub fn main_with_env(argv: &[String], env: &Env) -> i32 {
     match parse_args(argv) {
         Ok(args) => {
             if args.version {
@@ -395,15 +464,16 @@ pub fn main_with_env(
                 0
             } else {
                 run(args
-                    .with_env_mono(no_color, term)
+                    .with_env_mono(env.no_color, env.term)
                     .with_tty_mono(std::io::stdout().is_terminal())
-                    .with_env_tier(colorterm, term)
-                    .with_env_mouse(term)
+                    .with_env_tier(env.colorterm, env.term)
+                    .with_env_mouse(env.term)
                     .with_tty_mouse(
                         std::io::stdout().is_terminal(),
                         std::io::stdin().is_terminal(),
                     )
-                    .with_env_select(term_program))
+                    .with_env_select(env.term_program)
+                    .with_env_no_bg_query(env.no_bg_query))
             }
         }
         Err(message) => {
@@ -590,5 +660,44 @@ mod args {
             .with_tty_mono(true)
             .mono
         );
+    }
+
+    /// The start-up background query costs a wait, so it goes out only where the screen can draw
+    /// the answer and the terminal can give one: any single condition below is enough to skip it.
+    #[test]
+    fn dl_02_the_query_is_gated() {
+        let args = |extra: &[&str]| {
+            let mut argv = vec!["--repo", "/r", "--skilled-tree", "/s"];
+            argv.extend_from_slice(extra);
+            parse_args(&strings(&argv))
+                .expect("the flags parse")
+                .with_env_tier(None, Some(OsStr::new("xterm-256color")))
+        };
+        let c16 = args(&[]).with_env_tier(None, Some(OsStr::new("xterm")));
+        let off = args(&[]).with_env_no_bg_query(Some(OsStr::new("1")));
+        let cases = [
+            (true, true, args(&[]), true),
+            (false, true, args(&[]), false),
+            (true, false, args(&[]), false),
+            (true, true, args(&["--mono"]), false),
+            (true, true, args(&["--ascii"]), false),
+            (true, true, c16, false),
+            (true, true, off, false),
+            (true, true, args(&["--theme", "light"]), false),
+            (true, true, args(&["--theme", "dark"]), false),
+            (true, true, args(&["--theme", "mono"]), false),
+        ];
+        for (stdin_tty, stdout_tty, parsed, want) in cases {
+            assert_eq!(
+                should_query(stdin_tty, stdout_tty, &parsed),
+                want,
+                "stdin {stdin_tty} stdout {stdout_tty}: {parsed:?}"
+            );
+        }
+
+        let asked = |value: &str| Args::default().with_env_no_bg_query(Some(OsStr::new(value)));
+        assert!(asked("1").no_bg_query);
+        assert!(!asked("0").no_bg_query);
+        assert!(!Args::default().with_env_no_bg_query(None).no_bg_query);
     }
 }

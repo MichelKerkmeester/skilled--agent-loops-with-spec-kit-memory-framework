@@ -709,6 +709,20 @@ fn fixture_open_items() -> usize {
         .count()
 }
 
+/// The environment a background query case runs under: the query on, a 256-colour terminal and the
+/// two variables a screen reads for a colour request cleared to nothing.
+///
+/// The query cases pin the environment themselves, so a runner's own `TERM` or `NO_COLOR` cannot
+/// decide them.
+fn query_envs() -> [(&'static str, &'static str); 4] {
+    [
+        ("BOTS_NO_BG_QUERY", "0"),
+        ("TERM", "xterm-256color"),
+        ("COLORTERM", ""),
+        ("NO_COLOR", ""),
+    ]
+}
+
 /// Starts the screen on a pseudo-terminal over the fixture CLI and returns what drives it.
 ///
 /// The temp folder, the shim, the pseudo-terminal and the reader thread are all set up here, so a
@@ -760,6 +774,8 @@ fn start_screen_env(
     command.args(extra);
     command.env_remove("TERM_PROGRAM");
     command.env_remove("TMUX");
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.envs(envs.iter().copied());
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
@@ -833,6 +849,8 @@ fn piped_screen_steps(dir: &Path, stdout_on_pipe: bool, steps: &[(&[u8], &str)])
     command.env_remove("NO_COLOR");
     command.env("TERM", "xterm-256color");
     command.env_remove("COLORTERM");
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.stdin(slave_stdio(slave));
     // Stdout is the stream under test: the write end of a pipe, whose bytes a thread of its own
     // collects, or the terminal, whose bytes the reader on the master collects.
@@ -994,6 +1012,8 @@ fn start_shell(dir: &Path) -> Screen {
     command.env("HOME", dir);
     command.env("TERM", "xterm-256color");
     command.env("PS1", "$ ");
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
     command.stderr(slave_stdio(slave));
@@ -1615,6 +1635,8 @@ fn start_held_screen(dir: &Path, stderr_on_terminal: bool, own_session: bool) ->
     let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
     command.arg("--repo").arg(&repo);
     command.arg("--skilled-tree").arg(&tree);
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
     // Stderr is not the terminal unless a case asks for it, so a write on the way out cannot
@@ -2814,6 +2836,130 @@ fn tx_15_a_ctrl_c_in_the_editor_leaves_the_screen_up() {
         "the Ctrl+C typed into the editor quit the screen"
     );
     wait_screen(&session.output, "kept draft", Duration::from_secs(5));
+
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// The screen asks the terminal for its background colour once, before it draws the first frame, and
+/// a mono look or the switch that turns the query off leaves the query out whole.
+#[test]
+fn dl_02_query_is_sent_once_before_the_first_frame() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-bg-query-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    // The Activity heading comes from the inbox read, so waiting for it beside the bar proves the
+    // first frame landed whole at this size.
+    wait_screen_from(
+        &session.output,
+        0,
+        COLS,
+        ROWS,
+        "the first frame with its top tab row drawn",
+        Duration::from_secs(15),
+        |rows| row_holds(rows, TOP_ROW, "Activity") && holds(rows, "Needs you"),
+    );
+    let asked = quit_and_read(session);
+
+    // The query is written before the terminal is built, so no text the frame draws can come first.
+    // The count proves the start does not ask a second time.
+    let query = b"\x1b]11;?\x1b\\";
+    assert_eq!(
+        count(&asked, query),
+        1,
+        "the background query went out {} times",
+        count(&asked, query)
+    );
+    let query_at = find(&asked, query).expect("the screen asked for its background");
+    let frame_at = find(&asked, b"Activity").expect("the first frame drew its top tab row");
+    assert!(
+        query_at < frame_at,
+        "the query came at {query_at}, after the frame's own text at {frame_at}"
+    );
+
+    // A mono look draws no colour from the page, so the query would cost a wait for an answer that
+    // nothing reads. The start returns only once a frame drew, so this screen reached the choice the
+    // query hangs on before it quit.
+    let mut mono = query_envs().to_vec();
+    mono.push(("NO_COLOR", "1"));
+    let mono_screen = start_screen_env(&dir, COLS, ROWS, &[], &mono, write_shim);
+    let quiet = quit_and_read(mono_screen);
+    assert!(
+        find(&quiet, b"\x1b]11;?").is_none(),
+        "the mono screen asked for its background. Wrote:\n{}",
+        String::from_utf8_lossy(&quiet)
+    );
+
+    // The switch that keeps the start from querying is the last word, so it wins over the case's
+    // own environment.
+    let mut off = query_envs().to_vec();
+    off.push(("BOTS_NO_BG_QUERY", "1"));
+    let off_screen = start_screen_env(&dir, COLS, ROWS, &[], &off, write_shim);
+    let switched_off = quit_and_read(off_screen);
+    assert!(
+        find(&switched_off, b"\x1b]11;?").is_none(),
+        "the start asked for its background with the query switched off. Wrote:\n{}",
+        String::from_utf8_lossy(&switched_off)
+    );
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A background reply that misses the start-up read window is the terminal's and not the operator's,
+/// so it types nothing: no tab moves, no panel opens and a key pressed after it still reaches the
+/// screen.
+#[test]
+fn dl_02_a_late_reply_is_not_typed() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-bg-late-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    // Nothing answers the query in the window, so the reply written below is one the start has
+    // already stopped waiting for.
+    let first = wait_screen_from(
+        &session.output,
+        0,
+        COLS,
+        ROWS,
+        "the first frame with its top tab row drawn",
+        Duration::from_secs(15),
+        |rows| row_holds(rows, TOP_ROW, "Activity") && holds(rows, "Needs you"),
+    );
+    // The rule under the top bar draws the active tab's underline heavier than the rest, and no
+    // clock reaches that row, so it is the tab the frame shows read where a terminal without colour
+    // still draws it.
+    let tab = first[TOP_ROW + 1].clone();
+
+    press(&mut session.keys, b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\");
+    std::thread::sleep(Duration::from_millis(500));
+
+    let drawn = screen(&after(&session.output, 0));
+    assert_eq!(drawn[TOP_ROW + 1], tab, "the late reply switched the tab");
+    assert!(
+        !panel_open(&drawn),
+        "the late reply opened a panel. Last screen:\n{}",
+        drawn.join("\n")
+    );
+
+    // A key pressed after the reply still reaches the screen, so the rule let go of nothing it
+    // could not prove was the terminal's.
+    press(&mut session.keys, b"\x1b4");
+    wait_screen_from(
+        &session.output,
+        0,
+        COLS,
+        ROWS,
+        "the Chat composer after Alt+4",
+        Duration::from_secs(15),
+        |rows| holds(rows, "Enter send"),
+    );
 
     drop(quit_and_read(session));
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");

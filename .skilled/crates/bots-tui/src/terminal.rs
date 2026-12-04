@@ -11,6 +11,7 @@
 use std::io::Write as _;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use std::sync::{Arc, Mutex, Once};
+use std::time::{Duration, Instant};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -29,6 +30,20 @@ static HOOK: Once = Once::new();
 static MOUSE: AtomicBool = AtomicBool::new(false);
 /// The termination signal the handler recorded, or 0 when none is pending.
 static SIGNAL: AtomicI32 = AtomicI32::new(0);
+
+/// The start of the terminal's answer: the background colour, then the primary device attributes.
+/// Every terminal answers the second query, so its reply marks the end of what the terminal will
+/// say about a start and the read can stop there instead of waiting out the whole window.
+pub const BG_QUERY: &[u8] = b"\x1b]11;?\x1b\\\x1b[c";
+
+/// How long the start-up query waits for the terminal's answers, counted from the write.
+pub const BG_WINDOW: Duration = Duration::from_millis(200);
+
+/// The escape that opens a background colour reply, which is the one the query asks for.
+const BG_REPLY_PREFIX: &[u8] = b"\x1b]11;rgb:";
+
+/// The escape that opens a primary device attributes reply, which closes what a start will hear.
+const DA_REPLY_PREFIX: &[u8] = b"\x1b[?";
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -67,6 +82,26 @@ pub struct CrosstermModes;
 pub struct Guard {
     modes: Arc<dyn Modes>,
     restored: Arc<AtomicBool>,
+}
+
+/// How a start-up read of the terminal's answers ended.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum QueryEnd {
+    /// A device attributes reply arrived, so the terminal has said everything it will say.
+    Answered,
+    /// The window ended with no device attributes reply.
+    TimedOut,
+    /// The window ended after a reply escape that no terminator followed.
+    TimedOutInsideReply,
+}
+
+/// What one start-up read of the terminal's answers found.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BgReply {
+    /// The page colour the terminal reported, when it reported one.
+    pub page: Option<(u8, u8, u8)>,
+    /// How the read ended.
+    pub end: QueryEnd,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -400,6 +435,195 @@ pub fn hung_up() -> bool {
     ready > 0 && polled.revents & (libc::POLLHUP | libc::POLLERR | libc::POLLNVAL) != 0
 }
 
+/// The index of `needle` in `bytes`, which is how a reply's escapes are found.
+fn position_of(bytes: &[u8], needle: &[u8]) -> Option<usize> {
+    bytes
+        .windows(needle.len())
+        .position(|window| window == needle)
+}
+
+/// The index of the last `needle` in `bytes`, which is where the last reply opened.
+fn last_position_of(bytes: &[u8], needle: &[u8]) -> Option<usize> {
+    bytes
+        .windows(needle.len())
+        .rposition(|window| window == needle)
+}
+
+/// One hex digit's value, or `None` for any other byte.
+fn hex_value(digit: u8) -> Option<u32> {
+    match digit {
+        b'0'..=b'9' => Some(u32::from(digit - b'0')),
+        b'a'..=b'f' => Some(u32::from(digit - b'a') + 10),
+        b'A'..=b'F' => Some(u32::from(digit - b'A') + 10),
+        _ => None,
+    }
+}
+
+/// One colour group scaled to 8 bits.
+///
+/// A terminal writes a group at one of four widths, so each group is stretched over the full 8-bit
+/// range at its own width before rounding, which makes `f`, `ff`, `fff` and `ffff` one colour.
+fn group_value(digits: &[u8]) -> Option<u8> {
+    if digits.is_empty() || digits.len() > 4 {
+        return None;
+    }
+    let mut value = 0;
+    for &digit in digits {
+        value = value * 16 + hex_value(digit)?;
+    }
+    let full = (1u32 << (4 * digits.len())) - 1;
+    u8::try_from((value * 255 + full / 2) / full).ok()
+}
+
+/// One `/` separated group of a colour reply and the bytes after it.
+fn rgb_group(rest: &[u8]) -> Option<(u8, &[u8])> {
+    let end = rest.iter().position(|byte| !byte.is_ascii_hexdigit())?;
+    if rest.get(end) != Some(&b'/') {
+        return None;
+    }
+    Some((group_value(&rest[..end])?, &rest[end + 1..]))
+}
+
+/// The three groups of one colour reply and the terminator after them.
+///
+/// A reply that names `rgba:`, writes a group as anything but one to four hex digits or carries no
+/// terminator is no reply at all, so it reads as `None` rather than as a guessed colour.
+fn rgb_reply(rest: &[u8]) -> Option<(u8, u8, u8)> {
+    let (red, rest) = rgb_group(rest)?;
+    let (green, rest) = rgb_group(rest)?;
+    let end = rest.iter().position(|byte| !byte.is_ascii_hexdigit())?;
+    let blue = group_value(&rest[..end])?;
+    match &rest[end..] {
+        [0x07, ..] | [0x1b, b'\\', ..] => Some((red, green, blue)),
+        _ => None,
+    }
+}
+
+/// The background colour a terminal reported at start, when the bytes hold a whole reply.
+///
+/// A terminal answers with an escape naming `rgb:` and three groups, then a terminator, so a reply
+/// whose shape differs at all is refused instead of being read as some colour it never named.
+pub fn parse_bg_reply(bytes: &[u8]) -> Option<(u8, u8, u8)> {
+    let mut at = 0;
+    while let Some(found) = position_of(&bytes[at..], BG_REPLY_PREFIX) {
+        if let Some(page) = rgb_reply(&bytes[at + found + BG_REPLY_PREFIX.len()..]) {
+            return Some(page);
+        }
+        at += found + 1;
+    }
+    None
+}
+
+/// Whether one stretch after a device attributes escape is its settings: numbers written as digits
+/// with at least one separator between two of them.
+fn is_device_attributes_body(body: &[u8]) -> bool {
+    body.contains(&b';')
+        && body.iter().any(u8::is_ascii_digit)
+        && body
+            .iter()
+            .all(|byte| byte.is_ascii_digit() || *byte == b';')
+}
+
+/// Whether the bytes hold a primary device attributes reply.
+///
+/// Every terminal answers that query, so its reply is what tells the read that the terminal has
+/// said everything it will say about a start.
+fn holds_device_attributes(bytes: &[u8]) -> bool {
+    let mut at = 0;
+    while let Some(found) = position_of(&bytes[at..], DA_REPLY_PREFIX) {
+        let rest = &bytes[at + found + DA_REPLY_PREFIX.len()..];
+        if let Some(end) = rest.iter().position(|byte| *byte == b'c') {
+            if is_device_attributes_body(&rest[..end]) {
+                return true;
+            }
+        }
+        at += found + 1;
+    }
+    false
+}
+
+/// Whether the last reply escape in the bytes has no terminator after it.
+///
+/// That shape says the window closed while a reply was still arriving, which is a different answer
+/// from a terminal that said nothing at all.
+fn ends_inside_reply(bytes: &[u8]) -> bool {
+    let Some(start) = last_position_of(bytes, b"\x1b]") else {
+        return false;
+    };
+    let tail = &bytes[start + 2..];
+    !tail.contains(&0x07) && position_of(tail, b"\x1b\\").is_none()
+}
+
+/// What a start-up query's window collected: the page colour and how the read ended.
+pub fn scan_bg_window(bytes: &[u8]) -> BgReply {
+    let page = parse_bg_reply(bytes);
+    let end = if holds_device_attributes(bytes) {
+        QueryEnd::Answered
+    } else if ends_inside_reply(bytes) {
+        QueryEnd::TimedOutInsideReply
+    } else {
+        QueryEnd::TimedOut
+    };
+    BgReply { page, end }
+}
+
+/// Writes the start-up query in full, giving up at the first error so a terminal that refuses the
+/// write costs no wait.
+fn write_bg_query() {
+    let mut written = 0;
+    while written < BG_QUERY.len() {
+        let rest = &BG_QUERY[written..];
+        // SAFETY: `rest` is a live slice and the count is its own length, so the write reads only
+        // those bytes from the pointer.
+        let count = unsafe { libc::write(1, rest.as_ptr().cast(), rest.len()) };
+        if count <= 0 {
+            return;
+        }
+        written += count as usize;
+    }
+}
+
+/// Asks the terminal for its background colour and reads the answers for one window.
+///
+/// The read stops at the device attributes reply or at the end of the window, whichever comes
+/// first, and everything read by then is scanned. Bytes that are no reply are dropped on purpose: a
+/// key pressed in the first moments of a start arrives here, and a start that acted on it would
+/// take a key the operator meant for the screen.
+pub fn query_background(window: Duration) -> BgReply {
+    write_bg_query();
+    let started = Instant::now();
+    let mut buffer = [0u8; 256];
+    let mut filled = 0;
+    loop {
+        if filled == buffer.len() || holds_device_attributes(&buffer[..filled]) {
+            break;
+        }
+        let left = window.saturating_sub(started.elapsed());
+        // `poll` takes whole milliseconds, so a window shorter than one asks for no wait and takes
+        // only what the terminal has already written.
+        let wait = i32::try_from(left.as_millis()).unwrap_or(i32::MAX);
+        let mut asked = libc::pollfd {
+            fd: 0,
+            events: libc::POLLIN,
+            revents: 0,
+        };
+        // SAFETY: `asked` is one live `pollfd` and the call reads and writes only it.
+        let ready = unsafe { libc::poll(&mut asked, 1, wait) };
+        if ready <= 0 {
+            break;
+        }
+        let room = buffer.len() - filled;
+        // SAFETY: `buffer[filled..]` is a live slice of `room` bytes and the count is exactly those
+        // bytes, so the read writes no further than the end of the buffer.
+        let count = unsafe { libc::read(0, buffer[filled..].as_mut_ptr().cast(), room) };
+        if count <= 0 {
+            break;
+        }
+        filled += count as usize;
+    }
+    scan_bg_window(&buffer[..filled])
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 5. TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -645,5 +869,56 @@ mod tests {
             false,
         );
         assert_eq!(code, 128 + libc::SIGTERM);
+    }
+
+    /// Every width a terminal writes a colour group at lands on one 8-bit value, and a reply whose
+    /// shape is not the one the query asks for is refused rather than guessed.
+    #[test]
+    fn dl_02_reply_parses_to_rgb() {
+        type Case<'a> = (&'a [u8], (u8, u8, u8));
+        let cases: &[Case] = &[
+            (b"\x1b]11;rgb:ffff/ffff/ffff\x1b\\", (255, 255, 255)),
+            (b"\x1b]11;rgb:8080/8080/8080\x1b\\", (128, 128, 128)),
+            (b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\", (30, 30, 30)),
+            (b"\x1b]11;rgb:f/f/f\x1b\\", (255, 255, 255)),
+            (b"\x1b]11;rgb:1e/1e/1e\x07", (30, 30, 30)),
+        ];
+        for (reply, page) in cases {
+            assert_eq!(parse_bg_reply(reply), Some(*page), "{reply:?}");
+        }
+        for reply in [
+            b"\x1b]11;rgba:ffff/ffff/ffff/ffff\x1b\\".as_slice(),
+            b"\x1b]11;rgb:ffff/ffff/ffff".as_slice(),
+            b"\x1b]11;rgb:12345/0/0\x07".as_slice(),
+        ] {
+            assert_eq!(parse_bg_reply(reply), None, "{reply:?}");
+        }
+    }
+
+    /// A terminal that answered is told apart from one that said nothing and from one whose answer
+    /// was cut off inside a reply, which is why the scan names how it ended.
+    #[test]
+    fn dl_02_the_window_scan_names_how_it_ended() {
+        assert_eq!(
+            scan_bg_window(b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\\x1b[?62;22c"),
+            BgReply {
+                page: Some((30, 30, 30)),
+                end: QueryEnd::Answered,
+            }
+        );
+        assert_eq!(
+            scan_bg_window(b""),
+            BgReply {
+                page: None,
+                end: QueryEnd::TimedOut,
+            }
+        );
+        assert_eq!(
+            scan_bg_window(b"\x1b]11;rgb:1e1e/1e"),
+            BgReply {
+                page: None,
+                end: QueryEnd::TimedOutInsideReply,
+            }
+        );
     }
 }

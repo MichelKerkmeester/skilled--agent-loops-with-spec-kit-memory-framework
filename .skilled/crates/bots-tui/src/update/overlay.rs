@@ -1565,6 +1565,35 @@ mod on_overlay_action {
         );
     }
 
+    /// The standing grant needs its confirm line first, so the confirm key on its own grants nothing.
+    #[test]
+    fn grant_key_without_the_confirm_step_grants_nothing() {
+        let mut state = grant_state(80, 24);
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        assert!(
+            list_rows(overlay).contains(&ListRow::Grant),
+            "the item offers a grant row"
+        );
+        assert!(!state.overlay_view.confirm, "no confirm line is open");
+
+        let effects = apply(&mut state, Action::GrantConfirm);
+        assert!(
+            !effects.iter().any(|effect| matches!(
+                effect,
+                Effect::Answer {
+                    scope: Scope::Always(_),
+                    ..
+                }
+            )),
+            "a grant fired without its confirm line: {effects:?}"
+        );
+        assert!(effects.is_empty(), "{effects:?}");
+        assert_eq!(phase_of(&state), Some(Phase::Idle));
+        assert!(!state.overlay_view.confirm);
+        assert!(state.pending_answers.is_empty());
+        assert!(!cond(&state).confirming);
+    }
+
     /// A gone item closes the confirm line, so no key sends the grant it named.
     #[test]
     fn ui_30_a_gone_item_closes_the_confirm_line() {

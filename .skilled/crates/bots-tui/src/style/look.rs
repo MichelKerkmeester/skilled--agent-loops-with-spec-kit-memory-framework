@@ -196,6 +196,92 @@ pub struct Inks {
     pub added: Colour,
 }
 
+/// Which side of mid grey the terminal's background sits on.
+///
+/// A surface lifts away from the page, so the fill that raises a panel on a dark terminal would
+/// sink it on a light one. The polarity says which way a derived fill travels.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Polarity {
+    /// A background below mid grey.
+    #[default]
+    Dark,
+    /// A background above mid grey.
+    Light,
+}
+
+/// A plane a part draws on, from the frame's chrome to a raised panel.
+///
+/// A part names the plane rather than a colour, so the sheet decides how far each plane lifts off
+/// the page and one derivation can move every plane when the terminal reports its background.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Surface {
+    /// The frame around the work: its rules and its dividers.
+    Chrome,
+    /// A panel or a prompt that sits above the page.
+    Raised,
+    /// A row or a run of cells the operator picked out.
+    Selection,
+    /// A question put to the operator, drawn through the chrome pair.
+    Ask,
+}
+
+/// The colours one surface draws in: its fill and the inks that read on it.
+///
+/// A fill changes what every ink over it can hold, so the inks travel with the fill instead of
+/// standing in the palette. A reader then meets a set chosen against the plane it sits on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Pair {
+    /// The colour behind the surface.
+    pub fill: Colour,
+    /// Ordinary text on the surface.
+    pub text: Colour,
+    /// Secondary text on the surface.
+    pub muted: Colour,
+    /// A question put to the operator on the surface.
+    pub question: Colour,
+    /// A run in progress on the surface.
+    pub working: Colour,
+    /// A run that failed on the surface.
+    pub failed: Colour,
+}
+
+/// The pair each of the three fills draws in, so a plane is read as a set and never a colour at a
+/// time.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PairSet {
+    /// The frame's chrome.
+    pub chrome: Pair,
+    /// A panel or a prompt above the page.
+    pub raised: Pair,
+    /// A row or a run of cells the operator picked out.
+    pub selection: Pair,
+}
+
+/// The pairs for a dark terminal and for a light one.
+///
+/// A terminal can report either background at start, so both sets ship with the sheet and the look
+/// takes the one the terminal reported.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Surfaces {
+    /// The pairs for a background below mid grey.
+    pub dark: PairSet,
+    /// The pairs for a background above mid grey.
+    pub light: PairSet,
+}
+
+/// What the terminal reported about its background at start.
+///
+/// A terminal that answers lets the look derive a fill from the page it actually draws on. A
+/// terminal that stays silent leaves `page` empty, so the look keeps the fixed greys rather than
+/// guess at a page it never saw.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Ground {
+    /// Which side of mid grey the background sits on.
+    pub polarity: Polarity,
+    /// The background as three channels, or none when the terminal did not answer.
+    pub page: Option<(u8, u8, u8)>,
+}
+
 /// What part of the screen is drawn in: an ink, a background and the weights it adds.
 ///
 /// A role with no ink patches the colours of what it lies on, which is how a selected row keeps
@@ -440,6 +526,8 @@ pub struct Sheet {
     pub borders: Borders,
     /// The column widths the drawing code reads.
     pub spacing: Spacing,
+    /// The pair each surface draws in, for a dark terminal and for a light one.
+    pub surfaces: Surfaces,
 }
 
 /// The theme the screen draws in, picked by `--theme` or the theme list.
@@ -513,6 +601,14 @@ pub struct Look {
     mono: bool,
     /// Draw with the ASCII stand-ins.
     ascii: bool,
+    /// Which side of mid grey the terminal's background sits on.
+    polarity: Polarity,
+    /// The truecolor fills derived from the reported page, in chrome, raised and selection order.
+    fills: Option<[(u8, u8, u8); 3]>,
+    /// Whether the guard let every surface through, false when it turned them all off.
+    guarded: bool,
+    /// The surface this look is scoped to, or none for the page itself.
+    surface: Option<Surface>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -573,6 +669,25 @@ pub const fn tiers(c16: Colour, c256: Colour, rgb: Colour) -> Colour {
     }
 }
 
+/// One surface's fill and its five inks, in the order the pair holds them.
+pub const fn pair(
+    fill: Colour,
+    text: Colour,
+    muted: Colour,
+    question: Colour,
+    working: Colour,
+    failed: Colour,
+) -> Pair {
+    Pair {
+        fill,
+        text,
+        muted,
+        question,
+        working,
+        failed,
+    }
+}
+
 /// A role drawn in one ink, with no weights and no background.
 pub const fn role(ink: Ink) -> Role {
     Role {
@@ -596,6 +711,173 @@ pub const fn on_top() -> Role {
 /// A glyph and the ASCII stand-in that draws where a terminal cannot take the glyph.
 pub const fn glyph(glyph: &'static str, stand_in: &'static str) -> Glyph {
     Glyph { glyph, stand_in }
+}
+
+/// The slot a surface's derived fill takes, in chrome, raised and selection order.
+const fn slot(surface: Surface) -> usize {
+    match surface {
+        Surface::Chrome | Surface::Ask => 0,
+        Surface::Raised => 1,
+        Surface::Selection => 2,
+    }
+}
+
+/// The three channels of a colour's truecolor tier.
+///
+/// Every fill and ink the sheet writes for a surface is a `#rrggbb` value, so this reads the triple
+/// it holds. A colour with no triple has nothing to measure, so it reads as black, and a pair whose
+/// fill and text are both black holds a contrast of one, which the guard refuses.
+const fn channels(colour: Color) -> (u8, u8, u8) {
+    match colour {
+        Color::Rgb(red, green, blue) => (red, green, blue),
+        _ => (0, 0, 0),
+    }
+}
+
+/// One channel's share of a relative luminance, the linear form WCAG measures contrast in.
+fn linear(channel: u8) -> f64 {
+    let value = f64::from(channel) / 255.0;
+    if value <= 0.04045 {
+        value / 12.92
+    } else {
+        ((value + 0.055) / 1.055).powf(2.4)
+    }
+}
+
+/// The relative luminance of a colour, which is the quantity a contrast ratio compares.
+fn luminance(colour: (u8, u8, u8)) -> f64 {
+    0.2126 * linear(colour.0) + 0.7152 * linear(colour.1) + 0.0722 * linear(colour.2)
+}
+
+/// The polarity a page holds, read from the luminance the contrast ratio measures.
+///
+/// A page at 0.18 is about where black text and white text hold the same contrast on it, so from
+/// there up the dark inks of the light pairs read better and below it the light inks of the dark
+/// pairs do.
+pub fn polarity_of(page: (u8, u8, u8)) -> Polarity {
+    if luminance(page) >= 0.18 {
+        Polarity::Light
+    } else {
+        Polarity::Dark
+    }
+}
+
+/// The WCAG contrast ratio between two colours, from one to twenty one.
+fn contrast(one: (u8, u8, u8), other: (u8, u8, u8)) -> f64 {
+    let (one, other) = (luminance(one), luminance(other));
+    let (light, dark) = if one >= other {
+        (one, other)
+    } else {
+        (other, one)
+    };
+    (light + 0.05) / (dark + 0.05)
+}
+
+/// The contrast a surface's fill aims at when it is derived from the page.
+///
+/// The targets rise with the plane, so a panel reads above the page and a picked row reads above
+/// the panel. Ask draws through chrome, so it takes the chrome target.
+fn target(polarity: Polarity, surface: Surface) -> f64 {
+    match surface {
+        Surface::Chrome | Surface::Ask => match polarity {
+            Polarity::Dark => 1.26,
+            Polarity::Light => 1.33,
+        },
+        Surface::Raised => match polarity {
+            Polarity::Dark => 1.10,
+            Polarity::Light => 1.21,
+        },
+        Surface::Selection => match polarity {
+            Polarity::Dark => 1.46,
+            Polarity::Light => 1.47,
+        },
+    }
+}
+
+/// The fill a surface takes when the page is known: the first mix of the page toward the far end of
+/// the range that clears the surface's target.
+///
+/// The mix walks in thousandths, so a fill is measured against the page rather than picked by hand
+/// for one background, and a page at either extreme still lands on a fill. A page no mix can lift
+/// off takes the far end, which is the most contrast the mix can offer.
+fn derive(page: (u8, u8, u8), polarity: Polarity, target: f64) -> (u8, u8, u8) {
+    let end = match polarity {
+        Polarity::Dark => 255.0,
+        Polarity::Light => 0.0,
+    };
+    let mut mix = page;
+    for step in 0..=1000 {
+        let t = f64::from(step) / 1000.0;
+        mix = (
+            (f64::from(page.0) + t * (end - f64::from(page.0))).round() as u8,
+            (f64::from(page.1) + t * (end - f64::from(page.1))).round() as u8,
+            (f64::from(page.2) + t * (end - f64::from(page.2))).round() as u8,
+        );
+        if contrast(page, mix) >= target {
+            break;
+        }
+    }
+    mix
+}
+
+/// Whether one pair holds up on its fill, which is what a surface must do to draw at all.
+///
+/// The fill has to move away from the page, because a fill that sinks into it is not a surface at
+/// all. The text then has to clear the reading contrast and the four state inks a softer one, so a
+/// graded plane never costs a reader a word.
+fn pair_passes(page: (u8, u8, u8), polarity: Polarity, fill: (u8, u8, u8), pair: &Pair) -> bool {
+    let lifts = match polarity {
+        Polarity::Dark => luminance(fill) > luminance(page),
+        Polarity::Light => luminance(fill) < luminance(page),
+    };
+    let soft = [pair.muted, pair.question, pair.working, pair.failed];
+    lifts
+        && contrast(fill, page) >= 1.05
+        && contrast(channels(pair.text.rgb), fill) >= 4.5
+        && soft
+            .iter()
+            .all(|ink| contrast(channels(ink.rgb), fill) >= 3.0)
+}
+
+/// Whether all three pairs hold up on their fills.
+///
+/// All or none, so a frame never grades one plane and leaves another at the page, which a reader
+/// would take for a drawing fault rather than a surface.
+fn pairs_pass(
+    page: (u8, u8, u8),
+    polarity: Polarity,
+    fills: [(u8, u8, u8); 3],
+    set: &PairSet,
+) -> bool {
+    let pairs = [set.chrome, set.raised, set.selection];
+    pairs
+        .iter()
+        .zip(fills)
+        .all(|(pair, fill)| pair_passes(page, polarity, fill, pair))
+}
+
+/// The ink a role draws in on a surface, given the pair that surface holds.
+///
+/// The inks that carry a state read from the pair, so a state keeps its contrast on any fill. The
+/// rest keep their sheet ink, because they are the sheet's own art: a tile's letter, a quoted word,
+/// an added line. The match names every ink with no catch-all, so a new ink cannot reach a surface
+/// without a slot of its own.
+fn surface_ink(pair: Pair, inks: &Inks, ink: Ink) -> Colour {
+    match ink {
+        Ink::Text | Ink::Accent | Ink::Unknown | Ink::BandText => pair.text,
+        Ink::Dim | Ink::Scheduled | Ink::Done | Ink::Stopped | Ink::Recurring => pair.muted,
+        Ink::Stale | Ink::Working => pair.working,
+        Ink::NeedsYou => pair.question,
+        Ink::Error | Ink::Failed => pair.failed,
+        Ink::TileInk
+        | Ink::TileBand
+        | Ink::BandMark
+        | Ink::Band
+        | Ink::Code
+        | Ink::Keyword
+        | Ink::Literal
+        | Ink::Added => inks.get(ink),
+    }
 }
 
 impl Inks {
@@ -729,7 +1011,96 @@ impl Look {
             tier,
             mono,
             ascii,
+            polarity: Polarity::Dark,
+            fills: None,
+            guarded: true,
+            surface: None,
         }
+    }
+
+    /// This look attached to what the terminal reported about its background.
+    ///
+    /// A terminal that answers lets the fills be derived from the page it draws on, so a panel
+    /// lifts off that page instead of off a grey the sheet guessed. A terminal that stays silent
+    /// keeps the fixed greys, which nothing measured, so they stand and the surfaces draw.
+    pub fn grounded(mut self, ground: Ground) -> Look {
+        self.polarity = ground.polarity;
+        let Some(page) = ground.page else {
+            self.fills = None;
+            self.guarded = true;
+            return self;
+        };
+        let set = *self.pair_set();
+        // Chrome, raised, then selection, which is the order the fills are drawn in and the guard
+        // reads them in.
+        let derived = [
+            derive(page, self.polarity, target(self.polarity, Surface::Chrome)),
+            derive(page, self.polarity, target(self.polarity, Surface::Raised)),
+            derive(
+                page,
+                self.polarity,
+                target(self.polarity, Surface::Selection),
+            ),
+        ];
+        // The two table tiers draw a fixed grey, so the guard measures the grey they draw, while
+        // truecolor measures the fill the derivation chose.
+        let drawn = match self.tier {
+            Tier::Rgb => derived,
+            Tier::C256 | Tier::C16 => [
+                channels(set.chrome.fill.rgb),
+                channels(set.raised.fill.rgb),
+                channels(set.selection.fill.rgb),
+            ],
+        };
+        self.fills = match self.tier {
+            Tier::Rgb => Some(derived),
+            Tier::C256 | Tier::C16 => None,
+        };
+        self.guarded = pairs_pass(page, self.polarity, drawn, &set);
+        self
+    }
+
+    /// This look scoped to one surface, so the parts drawn under it take that plane's colours.
+    ///
+    /// A later `on` replaces the earlier one, because a part drawn inside a panel is drawn on the
+    /// innermost plane, and the plane around it is only what the part lies over.
+    pub const fn on(self, surface: Surface) -> Look {
+        Look {
+            sheet: self.sheet,
+            tier: self.tier,
+            mono: self.mono,
+            ascii: self.ascii,
+            polarity: self.polarity,
+            fills: self.fills,
+            guarded: self.guarded,
+            surface: Some(surface),
+        }
+    }
+
+    /// Whether the surfaces draw at this look: a set the guard let through, at a tier that can hold
+    /// a background, with neither colour nor glyphs dropped.
+    ///
+    /// A 16-colour terminal has no grey to lift with, and mono and an ASCII frame hold no
+    /// background at all, so in each the page draws alone and every component keeps the style it
+    /// had.
+    pub fn surfaces(&self) -> bool {
+        self.guarded && !self.mono && !self.ascii && self.tier != Tier::C16
+    }
+
+    /// The colour behind a surface, or none where the surfaces draw nothing.
+    ///
+    /// The derived fill is the one measured against the page, so it is drawn at truecolor alone.
+    /// The two table tiers hold no page to measure, so they take the sheet's fixed grey for the
+    /// surface.
+    pub fn fill(&self, surface: Surface) -> Option<Color> {
+        if !self.surfaces() {
+            return None;
+        }
+        if let (Tier::Rgb, Some(fills)) = (self.tier, self.fills) {
+            let (red, green, blue) = fills[slot(surface)];
+            return Some(Color::Rgb(red, green, blue));
+        }
+        Some(self.tier.of(self.pair(surface).fill))
     }
 
     /// The style for one role.
@@ -748,6 +1119,19 @@ impl Look {
         style = style.add_modifier(role.weights);
         if self.tier == Tier::C16 {
             style = style.add_modifier(role.weights16);
+        }
+        // A role that names its own background patches the cells it lies over, so the surface
+        // reaches only a part drawn straight on it and a selected row keeps the ink beneath it.
+        if let Some(surface) = self.surface.filter(|_| role.on.is_none()) {
+            if let Some(fill) = self.fill(surface) {
+                // The sheet's ink was chosen against the page, so on a surface it is swapped for
+                // the pair ink that was chosen against that fill.
+                style = style.bg(fill);
+                if let Some(ink) = role.ink {
+                    let pair = self.pair(surface);
+                    style = style.fg(self.tier.of(surface_ink(pair, &self.sheet.colors, ink)));
+                }
+            }
         }
         if self.mono {
             // Mono drops every colour after the sheet is resolved, so no value can put one back,
@@ -822,6 +1206,27 @@ impl Look {
             BorderKind::Plain => Block::bordered().padding(Padding::horizontal(PANEL_PADDING)),
         }
     }
+
+    /// The pairs this look's polarity draws in.
+    fn pair_set(&self) -> &'static PairSet {
+        match self.polarity {
+            Polarity::Dark => &self.sheet.surfaces.dark,
+            Polarity::Light => &self.sheet.surfaces.light,
+        }
+    }
+
+    /// The pair one surface draws in.
+    ///
+    /// Ask draws through chrome, so a question keeps the frame's own colours rather than inventing
+    /// a fourth plane.
+    fn pair(&self, surface: Surface) -> Pair {
+        let set = self.pair_set();
+        match surface {
+            Surface::Chrome | Surface::Ask => set.chrome,
+            Surface::Raised => set.raised,
+            Surface::Selection => set.selection,
+        }
+    }
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -833,6 +1238,40 @@ mod tests {
     use super::*;
 
     use crate::style::sheet::SHEET;
+
+    /// Every ink, so a sweep can try each one without naming a role.
+    const INKS: [Ink; 22] = [
+        Ink::Text,
+        Ink::Dim,
+        Ink::Accent,
+        Ink::Stale,
+        Ink::Error,
+        Ink::NeedsYou,
+        Ink::Working,
+        Ink::Scheduled,
+        Ink::Done,
+        Ink::Stopped,
+        Ink::Failed,
+        Ink::Recurring,
+        Ink::Unknown,
+        Ink::TileInk,
+        Ink::TileBand,
+        Ink::BandText,
+        Ink::BandMark,
+        Ink::Band,
+        Ink::Code,
+        Ink::Keyword,
+        Ink::Literal,
+        Ink::Added,
+    ];
+
+    /// Every surface, so a sweep can try each one.
+    const SURFACES: [Surface; 4] = [
+        Surface::Chrome,
+        Surface::Raised,
+        Surface::Selection,
+        Surface::Ask,
+    ];
 
     /// A hex reads six digits of either case into one colour at all three tiers, so a palette line
     /// cannot depend on which tier the terminal takes.
@@ -1186,5 +1625,262 @@ mod tests {
         assert_eq!(ascii.spinner(500), "-", "the third ASCII frame");
         assert_eq!(ascii.spinner(750), "\\", "a backslash draws fourth");
         assert_eq!(ascii.spinner(1_000), "|", "four frames wrap");
+    }
+
+    /// A role with no background of its own takes the surface fill, and every ink drawn over a
+    /// surface is a colour that surface holds, so no cell on a surface falls back to the terminal's
+    /// own palette.
+    #[test]
+    fn dl_01_no_role_on_a_surface_resolves_to_reset() {
+        for tier in [Tier::C256, Tier::Rgb] {
+            for polarity in [Polarity::Dark, Polarity::Light] {
+                let look = Look::new(&SHEET, tier, false, false).grounded(Ground {
+                    polarity,
+                    page: None,
+                });
+                for surface in SURFACES {
+                    let fill = look.fill(surface);
+                    assert!(
+                        fill.is_some(),
+                        "{surface:?} has no fill at {tier:?} {polarity:?}"
+                    );
+                    for ink in INKS {
+                        let style = look.on(surface).role(|_| role(ink));
+                        assert_ne!(
+                            style.fg,
+                            Some(Color::Reset),
+                            "{ink:?} on {surface:?} draws the terminal's foreground at {tier:?} {polarity:?}"
+                        );
+                        assert_eq!(
+                            style.bg, fill,
+                            "{ink:?} on {surface:?} misses the fill at {tier:?} {polarity:?}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /// A surface draws nothing where the look holds no background, so 16 colours, mono and an
+    /// ASCII frame keep exactly the style they had and leave the fill empty.
+    #[test]
+    fn dl_01_surfaces_draw_nothing_at_16_colours_mono_or_ascii() {
+        for (tier, mono, ascii) in [
+            (Tier::C16, false, false),
+            (Tier::Rgb, true, false),
+            (Tier::Rgb, false, true),
+        ] {
+            let look = Look::new(&SHEET, tier, mono, ascii);
+            for surface in SURFACES {
+                assert_eq!(
+                    look.on(surface).fill(surface),
+                    None,
+                    "{surface:?} draws a fill at {tier:?} with mono {mono} and ascii {ascii}"
+                );
+                for ink in INKS {
+                    assert_eq!(
+                        look.on(surface).role(|_| role(ink)),
+                        look.role(|_| role(ink)),
+                        "{ink:?} moves on {surface:?} at {tier:?} with mono {mono} and ascii {ascii}"
+                    );
+                }
+            }
+        }
+    }
+
+    /// A derived fill that clears the guard draws, and a page the fixed inks cannot hold up on
+    /// turns every surface off, so a graded frame never lands illegible.
+    #[test]
+    fn dl_01_derived_fills_pass_the_guard_or_draw_nothing() {
+        let graded = Look::new(&SHEET, Tier::Rgb, false, false).grounded(Ground {
+            polarity: Polarity::Dark,
+            page: Some((0x28, 0x28, 0x28)),
+        });
+        assert!(graded.surfaces(), "a page the derived fills lift off draws");
+        assert_eq!(
+            graded.fill(Surface::Raised),
+            Some(Color::Rgb(0x2f, 0x2f, 0x2f)),
+            "the derived raised fill"
+        );
+        let washed = Look::new(&SHEET, Tier::Rgb, false, false).grounded(Ground {
+            polarity: Polarity::Dark,
+            page: Some((0x77, 0x77, 0x77)),
+        });
+        assert!(
+            !washed.surfaces(),
+            "a page the fixed inks cannot hold up on draws nothing"
+        );
+    }
+
+    /// A role that names its own background keeps it, so a tile and an operator band are never
+    /// repainted by the surface they happen to sit on.
+    #[test]
+    fn dl_01_a_role_with_its_own_fill_keeps_it() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        for surface in SURFACES {
+            assert_eq!(
+                look.on(surface).role(|roles| roles.tile),
+                look.role(|roles| roles.tile),
+                "the tile moves on {surface:?}"
+            );
+            assert_eq!(
+                look.on(surface).role(|roles| roles.turn_band),
+                look.role(|roles| roles.turn_band),
+                "the operator's band moves on {surface:?}"
+            );
+        }
+    }
+
+    /// A later surface replaces the earlier one, so the innermost plane a part is drawn on decides
+    /// the fill under it.
+    #[test]
+    fn dl_01_the_innermost_surface_wins() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let selection = look.fill(Surface::Selection);
+        assert!(selection.is_some(), "the selection draws a fill at Rgb");
+        let style = look
+            .on(Surface::Raised)
+            .on(Surface::Selection)
+            .role(|_| role(Ink::Text));
+        assert_eq!(
+            style.bg, selection,
+            "the innermost surface decides the fill under the text"
+        );
+    }
+
+    /// The derived fill is the first mix of the page toward the far end that clears its target, so
+    /// the backgrounds a terminal reports grade the way the design table says.
+    #[test]
+    fn dl_01_the_derivation_matches_the_table() {
+        for (polarity, page, want) in [
+            (
+                Polarity::Dark,
+                (0x28, 0x28, 0x28),
+                [(0x2f, 0x2f, 0x2f), (0x39, 0x39, 0x39), (0x42, 0x42, 0x42)],
+            ),
+            (
+                Polarity::Dark,
+                (0x28, 0x2a, 0x36),
+                [(0x2f, 0x31, 0x3c), (0x38, 0x3a, 0x45), (0x42, 0x44, 0x4e)],
+            ),
+            (
+                Polarity::Dark,
+                (0x28, 0x2c, 0x34),
+                [(0x2f, 0x33, 0x3a), (0x38, 0x3c, 0x43), (0x42, 0x46, 0x4d)],
+            ),
+            (
+                Polarity::Dark,
+                (0x00, 0x2b, 0x36),
+                [(0x09, 0x33, 0x3d), (0x14, 0x3c, 0x46), (0x20, 0x46, 0x4f)],
+            ),
+            (
+                Polarity::Dark,
+                (0x1e, 0x1e, 0x1e),
+                [(0x26, 0x26, 0x26), (0x30, 0x30, 0x30), (0x3a, 0x3a, 0x3a)],
+            ),
+            (
+                Polarity::Light,
+                (0xfa, 0xfa, 0xfa),
+                [(0xe4, 0xe4, 0xe4), (0xda, 0xda, 0xda), (0xd0, 0xd0, 0xd0)],
+            ),
+            (
+                Polarity::Light,
+                (0xfd, 0xf6, 0xe3),
+                [(0xe7, 0xe1, 0xd0), (0xdd, 0xd7, 0xc7), (0xd3, 0xcd, 0xbd)],
+            ),
+        ] {
+            let got = [
+                derive(page, polarity, target(polarity, Surface::Raised)),
+                derive(page, polarity, target(polarity, Surface::Chrome)),
+                derive(page, polarity, target(polarity, Surface::Selection)),
+            ];
+            assert_eq!(
+                got, want,
+                "the raised, chrome and selection fills for {page:?} at {polarity:?}"
+            );
+        }
+    }
+
+    /// At 256 colours the fixed greys stand or nothing draws, so a page the greys cannot lift off
+    /// turns every surface off rather than mismatch the fills truecolor would derive.
+    #[test]
+    fn dl_01_at_256_the_fixed_greys_stand_or_nothing_draws() {
+        let sunk = Look::new(&SHEET, Tier::C256, false, false).grounded(Ground {
+            polarity: Polarity::Dark,
+            page: Some((0x28, 0x28, 0x28)),
+        });
+        assert!(
+            !sunk.surfaces(),
+            "a page the fixed greys cannot lift off draws nothing"
+        );
+        let lifted = Look::new(&SHEET, Tier::C256, false, false).grounded(Ground {
+            polarity: Polarity::Dark,
+            page: Some((0x1e, 0x1e, 0x1e)),
+        });
+        assert!(
+            lifted.surfaces(),
+            "a page the fixed greys lift off draws a surface"
+        );
+        assert_eq!(
+            lifted.fill(Surface::Raised),
+            Some(Color::Indexed(235)),
+            "the fixed grey the raised surface draws"
+        );
+    }
+
+    /// A look that never heard from the terminal keeps the fixed dark pairs, so the frame draws the
+    /// designed greys rather than nothing.
+    #[test]
+    fn dl_01_no_reply_takes_the_fixed_dark_pairs_unchecked() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        assert_eq!(
+            look.fill(Surface::Raised),
+            Some(Color::Rgb(0x26, 0x26, 0x26)),
+            "the fixed raised grey"
+        );
+        assert_eq!(
+            look.fill(Surface::Chrome),
+            Some(Color::Rgb(0x30, 0x30, 0x30)),
+            "the fixed chrome grey"
+        );
+        assert_eq!(
+            look.fill(Surface::Selection),
+            Some(Color::Rgb(0x3a, 0x3a, 0x3a)),
+            "the fixed selection grey"
+        );
+    }
+
+    /// The guard passes all three surfaces or none, so one pair the page cannot hold up takes the
+    /// whole set down and a frame never grades one plane while leaving another at the page.
+    #[test]
+    fn dl_01_the_guard_is_all_or_none() {
+        let page = (0x1e, 0x1e, 0x1e);
+        let fills = [(0x30, 0x30, 0x30), (0x26, 0x26, 0x26), (0x3a, 0x3a, 0x3a)];
+        let mut set = SHEET.surfaces.dark;
+        assert!(
+            pairs_pass(page, Polarity::Dark, fills, &set),
+            "the designed set holds up"
+        );
+        set.selection.text = set.selection.fill;
+        assert!(
+            !pairs_pass(page, Polarity::Dark, fills, &set),
+            "one pair under its contrast takes the whole set down"
+        );
+    }
+
+    /// The page a terminal reports lands on the light side from the luminance where black text and
+    /// white text draw equal contrast, and on the dark side below it.
+    #[test]
+    fn dl_02_reply_parses_to_a_polarity() {
+        for (page, want) in [
+            ((255, 255, 255), Polarity::Light),
+            ((128, 128, 128), Polarity::Light),
+            ((0x77, 0x77, 0x77), Polarity::Light),
+            ((30, 30, 30), Polarity::Dark),
+            ((0x28, 0x28, 0x28), Polarity::Dark),
+            ((0x70, 0x70, 0x70), Polarity::Dark),
+        ] {
+            assert_eq!(polarity_of(page), want, "the polarity of {page:?}");
+        }
     }
 }
