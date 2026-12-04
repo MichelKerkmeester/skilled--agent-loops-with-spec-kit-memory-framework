@@ -22,6 +22,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Activity),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -30,6 +31,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Inbox),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -38,6 +40,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Routines),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -46,6 +49,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Chat),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -54,6 +58,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::PrevTab,
         label: "[ ] cycle",
+        description: "Go to the previous or the next tab",
         line: FooterLine::One,
     },
     Row {
@@ -62,6 +67,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::NextTab,
         label: "[ ] cycle",
+        description: "Go to the previous or the next tab",
         line: FooterLine::One,
     },
     Row {
@@ -70,6 +76,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::OpenPalette,
         label: "/ commands",
+        description: "Open the command menu for the tab you are on",
         line: FooterLine::Two,
     },
     Row {
@@ -78,6 +85,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::OpenPalette,
         label: "Ctrl+P commands",
+        description: "Open the command menu for the tab you are on",
         line: FooterLine::Help,
     },
     Row {
@@ -86,6 +94,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::OpenHelp,
         label: "? help",
+        description: "Open this list of keys for the tab you are on",
         line: FooterLine::Two,
     },
     Row {
@@ -94,6 +103,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Refresh,
         label: "r refresh",
+        description: "Read the tab's data again now",
         line: FooterLine::Help,
     },
     Row {
@@ -102,6 +112,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlC),
         label: "Ctrl+C exit",
+        description: "Press twice to leave the screen",
         line: FooterLine::Two,
     },
     Row {
@@ -110,6 +121,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
         line: FooterLine::Help,
     },
     Row {
@@ -118,6 +130,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Suspend,
         label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
         line: FooterLine::Help,
     },
     Row {
@@ -126,6 +139,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
     Row {
@@ -134,6 +148,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Activity),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -142,6 +157,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Inbox),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -150,6 +166,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Routines),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -158,6 +175,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::SelectTab(Tab::Chat),
         label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat",
         line: FooterLine::One,
     },
     Row {
@@ -166,6 +184,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::PrevTab,
         label: "[ ] cycle",
+        description: "Go to the previous or the next tab",
         line: FooterLine::One,
     },
     Row {
@@ -174,6 +193,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::NextTab,
         label: "[ ] cycle",
+        description: "Go to the previous or the next tab",
         line: FooterLine::One,
     },
     Row {
@@ -182,6 +202,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::OpenPalette,
         label: "/ commands",
+        description: "Open the command menu for the tab you are on",
         line: FooterLine::Two,
     },
     Row {
@@ -190,6 +211,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::OpenPalette,
         label: "Ctrl+P commands",
+        description: "Open the command menu for the tab you are on",
         line: FooterLine::Help,
     },
     Row {
@@ -198,6 +220,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::OpenHelp,
         label: "? help",
+        description: "Open this list of keys for the tab you are on",
         line: FooterLine::Two,
     },
     Row {
@@ -206,6 +229,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Refresh,
         label: "r refresh",
+        description: "Read the tab's data again now",
         line: FooterLine::Help,
     },
     Row {
@@ -214,6 +238,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlC),
         label: "Ctrl+C exit",
+        description: "Press twice to leave the screen",
         line: FooterLine::Two,
     },
     Row {
@@ -222,6 +247,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
         line: FooterLine::Help,
     },
     Row {
@@ -230,6 +256,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Suspend,
         label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
         line: FooterLine::Help,
     },
     Row {
@@ -238,6 +265,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
     Row {
@@ -246,6 +274,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::NotConfirming],
         action: Action::PaletteUp,
         label: "↑↓ select",
+        description: "Select the entry above or below in the menu",
         line: FooterLine::One,
     },
     Row {
@@ -254,6 +283,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::NotConfirming],
         action: Action::PaletteDown,
         label: "↑↓ select",
+        description: "Select the entry above or below in the menu",
         line: FooterLine::One,
     },
     Row {
@@ -262,6 +292,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::NotConfirming],
         action: Action::PaletteType(' '),
         label: "type to filter",
+        description: "Type to narrow the menu to matching commands",
         line: FooterLine::One,
     },
     Row {
@@ -270,6 +301,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::NotConfirming],
         action: Action::PaletteDelete,
         label: "Bksp delete",
+        description: "Delete the character before the caret",
         line: FooterLine::One,
     },
     Row {
@@ -278,6 +310,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::NotConfirming],
         action: Action::PaletteRun,
         label: "Enter select",
+        description: "Run the highlighted command",
         line: FooterLine::One,
     },
     Row {
@@ -286,6 +319,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::NotConfirming],
         action: Action::Close,
         label: "Esc close",
+        description: "Close the open panel or prompt",
         line: FooterLine::One,
     },
     Row {
@@ -294,6 +328,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::Confirming],
         action: Action::PaletteConfirm,
         label: "Enter confirm",
+        description: "Run the command the confirm line names",
         line: FooterLine::One,
     },
     Row {
@@ -302,6 +337,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::Confirming],
         action: Action::PaletteBack,
         label: "Esc back",
+        description: "Go back one step",
         line: FooterLine::One,
     },
     Row {
@@ -310,6 +346,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[When::Confirming],
         action: Action::PaletteConfirm,
         label: "y run",
+        description: "Run the command the confirm line names",
         line: FooterLine::Help,
     },
     Row {
@@ -318,6 +355,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Close,
         label: "Ctrl+C close",
+        description: "Close the open panel or prompt",
         line: FooterLine::Two,
     },
     Row {
@@ -326,6 +364,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
         line: FooterLine::Help,
     },
     Row {
@@ -334,6 +373,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Suspend,
         label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
         line: FooterLine::Help,
     },
     Row {
@@ -342,6 +382,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
     Row {
@@ -350,6 +391,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::HelpUp,
         label: "↑↓ scroll",
+        description: "Scroll the text one row up or down",
         line: FooterLine::One,
     },
     Row {
@@ -358,6 +400,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::HelpDown,
         label: "↑↓ scroll",
+        description: "Scroll the text one row up or down",
         line: FooterLine::One,
     },
     Row {
@@ -366,6 +409,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::HelpPageUp,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::One,
     },
     Row {
@@ -374,6 +418,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::HelpPageDown,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::One,
     },
     Row {
@@ -382,6 +427,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Close,
         label: "Esc/? close",
+        description: "Close this list of keys",
         line: FooterLine::One,
     },
     Row {
@@ -390,6 +436,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Close,
         label: "Esc/? close",
+        description: "Close this list of keys",
         line: FooterLine::One,
     },
     Row {
@@ -398,6 +445,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Close,
         label: "Ctrl+C close",
+        description: "Close the open panel or prompt",
         line: FooterLine::Two,
     },
     Row {
@@ -406,6 +454,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
         line: FooterLine::Help,
     },
     Row {
@@ -414,6 +463,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Suspend,
         label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
         line: FooterLine::Help,
     },
     Row {
@@ -422,6 +472,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
     Row {
@@ -430,6 +481,7 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Quit,
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
 ];
@@ -443,6 +495,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::MoveUp,
         label: "↑↓ jk select",
+        description: "Select the row above or below in the list",
         line: FooterLine::One,
     },
     Row {
@@ -451,6 +504,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::MoveDown,
         label: "↑↓ jk select",
+        description: "Select the row above or below in the list",
         line: FooterLine::One,
     },
     Row {
@@ -459,6 +513,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::MoveUp,
         label: "↑↓ jk select",
+        description: "Select the row above or below in the list",
         line: FooterLine::One,
     },
     Row {
@@ -467,6 +522,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::MoveDown,
         label: "↑↓ jk select",
+        description: "Select the row above or below in the list",
         line: FooterLine::One,
     },
     Row {
@@ -475,6 +531,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::PageUp,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::One,
     },
     Row {
@@ -483,6 +540,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::PageDown,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::One,
     },
     Row {
@@ -491,6 +549,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[When::InboxTab],
         action: Action::OpenItem,
         label: "Enter open",
+        description: "Open the selected row",
         line: FooterLine::One,
     },
     Row {
@@ -499,6 +558,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::Drill,
         label: "Enter open",
+        description: "Open the selected row",
         line: FooterLine::Help,
     },
     Row {
@@ -507,6 +567,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[When::NoDetailColumn],
         action: Action::OpenDetail,
         label: "d detail",
+        description: "Open the selected row's detail over the list",
         line: FooterLine::Help,
     },
     Row {
@@ -515,6 +576,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::CloseDetail,
         label: "d/Esc close",
+        description: "Close the detail and return to the list",
         line: FooterLine::One,
     },
     Row {
@@ -523,6 +585,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::CloseDetail,
         label: "d/Esc close",
+        description: "Close the detail and return to the list",
         line: FooterLine::One,
     },
     Row {
@@ -531,6 +594,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
         line: FooterLine::Help,
     },
     Row {
@@ -539,6 +603,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::Suspend,
         label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
         line: FooterLine::Help,
     },
     Row {
@@ -547,6 +612,7 @@ pub const LIST_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
 ];
@@ -564,6 +630,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::MoveUp,
         label: "↑↓ move",
+        description: "Move the highlight to the row above or below",
         line: FooterLine::One,
     },
     Row {
@@ -577,6 +644,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::MoveDown,
         label: "↑↓ move",
+        description: "Move the highlight to the row above or below",
         line: FooterLine::One,
     },
     Row {
@@ -590,6 +658,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::Pick(0),
         label: "1-9 pick",
+        description: "Pick the reply with that number",
         line: FooterLine::One,
     },
     Row {
@@ -603,6 +672,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::EnterText,
         label: "t type",
+        description: "Type your own answer instead of a listed reply",
         line: FooterLine::One,
     },
     Row {
@@ -616,6 +686,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::Deny,
         label: "n deny",
+        description: "Deny the request",
         line: FooterLine::One,
     },
     Row {
@@ -630,6 +701,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::ApproveOnce,
         label: "y approve once",
+        description: "Approve this one request",
         line: FooterLine::One,
     },
     Row {
@@ -638,6 +710,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Confirming],
         action: Action::GrantConfirm,
         label: "Enter confirm",
+        description: "Run the command the confirm line names",
         line: FooterLine::One,
     },
     Row {
@@ -646,6 +719,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Confirming],
         action: Action::GrantBack,
         label: "Esc back",
+        description: "Go back one step",
         line: FooterLine::One,
     },
     Row {
@@ -654,6 +728,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::TypeChar(' '),
         label: "type answer",
+        description: "Type the answer, Enter sends it",
         line: FooterLine::One,
     },
     Row {
@@ -662,6 +737,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::SendText,
         label: "Enter send",
+        description: "Send the draft to the bot",
         line: FooterLine::One,
     },
     Row {
@@ -670,6 +746,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteChar,
         label: "Bksp delete",
+        description: "Delete the character before the caret",
         line: FooterLine::One,
     },
     Row {
@@ -678,6 +755,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::NotConfirming],
         action: Action::Close,
         label: "Esc close",
+        description: "Close the open panel or prompt",
         line: FooterLine::One,
     },
     Row {
@@ -686,6 +764,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretLeft,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -694,6 +773,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretRight,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -702,6 +782,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretHome,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -710,6 +791,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretEnd,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -718,6 +800,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretHome,
         label: "Ctrl+A/E line ends",
+        description: "Move the caret to the start or the end of its line",
         line: FooterLine::Help,
     },
     Row {
@@ -726,6 +809,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretEnd,
         label: "Ctrl+A/E line ends",
+        description: "Move the caret to the start or the end of its line",
         line: FooterLine::Help,
     },
     Row {
@@ -734,6 +818,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteWordBefore,
         label: "Ctrl+W delete word",
+        description: "Delete the word before the caret",
         line: FooterLine::Help,
     },
     Row {
@@ -742,6 +827,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteToEnd,
         label: "Ctrl+K delete to end",
+        description: "Delete from the caret to the end of the line",
         line: FooterLine::Help,
     },
     Row {
@@ -750,6 +836,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::PutBack,
         label: "Ctrl+Y put back",
+        description: "Put back the text the last Ctrl+K or Ctrl+W removed",
         line: FooterLine::Help,
     },
     Row {
@@ -758,6 +845,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::WordLeft,
         label: "Alt+B/F word",
+        description: "Move the caret one word back or forward",
         line: FooterLine::Help,
     },
     Row {
@@ -766,6 +854,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::WordRight,
         label: "Alt+B/F word",
+        description: "Move the caret one word back or forward",
         line: FooterLine::Help,
     },
     Row {
@@ -774,6 +863,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteWordAfter,
         label: "Alt+D delete next word",
+        description: "Delete the word after the caret",
         line: FooterLine::Help,
     },
     Row {
@@ -787,6 +877,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::PickRow,
         label: "Enter pick",
+        description: "Pick the highlighted reply",
         line: FooterLine::Two,
     },
     Row {
@@ -795,6 +886,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[],
         action: Action::PageUp,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::Two,
     },
     Row {
@@ -803,6 +895,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[],
         action: Action::PageDown,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::Two,
     },
     Row {
@@ -811,6 +904,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[],
         action: Action::Close,
         label: "Ctrl+C close",
+        description: "Close the open panel or prompt",
         line: FooterLine::Two,
     },
     Row {
@@ -819,6 +913,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
         line: FooterLine::Help,
     },
     Row {
@@ -827,6 +922,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[],
         action: Action::Suspend,
         label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
         line: FooterLine::Help,
     },
     Row {
@@ -835,6 +931,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
 ];
@@ -847,6 +944,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::ChatTab],
         action: Action::MoveUp,
         label: "↑↓ scroll",
+        description: "Scroll the text one row up or down",
         line: FooterLine::One,
     },
     Row {
@@ -855,6 +953,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::ChatTab],
         action: Action::MoveDown,
         label: "↑↓ scroll",
+        description: "Scroll the text one row up or down",
         line: FooterLine::One,
     },
     Row {
@@ -863,6 +962,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::ChatTab],
         action: Action::PageUp,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::One,
     },
     Row {
@@ -871,6 +971,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::ChatTab],
         action: Action::PageDown,
         label: "PgUp/PgDn page",
+        description: "Move up or down one page",
         line: FooterLine::One,
     },
     Row {
@@ -879,6 +980,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::ChatTab],
         action: Action::EnterText,
         label: "Enter type",
+        description: "Start typing a message to the bot",
         line: FooterLine::One,
     },
     Row {
@@ -887,6 +989,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::ChatTab],
         action: Action::ChatPick,
         label: "b bot",
+        description: "Choose which bot the chat talks to",
         line: FooterLine::Two,
     },
     Row {
@@ -895,6 +998,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::TypeChar(' '),
         label: "type message",
+        description: "Type the message to the bot",
         line: FooterLine::One,
     },
     Row {
@@ -903,6 +1007,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing, When::AfterBackslash],
         action: Action::BackslashNewLine,
         label: "\\ Enter new line",
+        description: "A backslash before Enter adds a new line to the draft instead of sending",
         line: FooterLine::Help,
     },
     Row {
@@ -911,6 +1016,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing, When::NotSending],
         action: Action::SendText,
         label: "Enter send",
+        description: "Send the draft to the bot",
         line: FooterLine::One,
     },
     Row {
@@ -919,6 +1025,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::ChatHistoryUp,
         label: "↑↓ history",
+        description: "Recall an older or newer sent line into the draft",
         line: FooterLine::One,
     },
     Row {
@@ -927,6 +1034,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::ChatHistoryDown,
         label: "↑↓ history",
+        description: "Recall an older or newer sent line into the draft",
         line: FooterLine::One,
     },
     Row {
@@ -935,6 +1043,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteChar,
         label: "Bksp delete",
+        description: "Delete the character before the caret",
         line: FooterLine::One,
     },
     Row {
@@ -943,6 +1052,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::Close,
         label: "Esc leave",
+        description: "Stop typing and keep the draft",
         line: FooterLine::One,
     },
     Row {
@@ -951,6 +1061,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::ChatClear,
         label: "Ctrl+U clear",
+        description: "Clear the whole draft and keep it in the history",
         line: FooterLine::One,
     },
     Row {
@@ -959,6 +1070,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::ChatStash,
         label: "Ctrl+S stash",
+        description: "Set the draft aside, and press again to bring it back",
         line: FooterLine::Help,
     },
     Row {
@@ -967,6 +1079,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
         label: "Ctrl+J new line",
+        description: "Add a new line to the draft without sending it",
         line: FooterLine::Two,
     },
     Row {
@@ -975,6 +1088,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
         label: "Shift+Enter new line",
+        description: "Add a new line to the draft without sending it",
         line: FooterLine::Help,
     },
     Row {
@@ -983,6 +1097,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
         label: "Alt+Enter new line",
+        description: "Add a new line to the draft without sending it",
         line: FooterLine::Help,
     },
     Row {
@@ -991,6 +1106,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretLeft,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -999,6 +1115,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretRight,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -1007,6 +1124,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretHome,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -1015,6 +1133,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretEnd,
         label: "←→ Home End move",
+        description: "Move the caret by a character, or to the start or end of the line",
         line: FooterLine::Two,
     },
     Row {
@@ -1023,6 +1142,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretHome,
         label: "Ctrl+A/E line ends",
+        description: "Move the caret to the start or the end of its line",
         line: FooterLine::Help,
     },
     Row {
@@ -1031,6 +1151,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::CaretEnd,
         label: "Ctrl+A/E line ends",
+        description: "Move the caret to the start or the end of its line",
         line: FooterLine::Help,
     },
     Row {
@@ -1039,6 +1160,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteWordBefore,
         label: "Ctrl+W delete word",
+        description: "Delete the word before the caret",
         line: FooterLine::Help,
     },
     Row {
@@ -1047,6 +1169,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteToEnd,
         label: "Ctrl+K delete to end",
+        description: "Delete from the caret to the end of the line",
         line: FooterLine::Help,
     },
     Row {
@@ -1055,6 +1178,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::PutBack,
         label: "Ctrl+Y put back",
+        description: "Put back the text the last Ctrl+K or Ctrl+W removed",
         line: FooterLine::Help,
     },
     Row {
@@ -1063,6 +1187,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::WordLeft,
         label: "Alt+B/F word",
+        description: "Move the caret one word back or forward",
         line: FooterLine::Help,
     },
     Row {
@@ -1071,6 +1196,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::WordRight,
         label: "Alt+B/F word",
+        description: "Move the caret one word back or forward",
         line: FooterLine::Help,
     },
     Row {
@@ -1079,6 +1205,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::DeleteWordAfter,
         label: "Alt+D delete next word",
+        description: "Delete the word after the caret",
         line: FooterLine::Help,
     },
     Row {
@@ -1087,6 +1214,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing],
         action: Action::Close,
         label: "Ctrl+C leave",
+        description: "Stop typing and keep the draft",
         line: FooterLine::Two,
     },
     Row {
@@ -1095,6 +1223,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Picking],
         action: Action::MoveUp,
         label: "↑↓ select",
+        description: "Select the entry above or below in the menu",
         line: FooterLine::One,
     },
     Row {
@@ -1103,6 +1232,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Picking],
         action: Action::MoveDown,
         label: "↑↓ select",
+        description: "Select the entry above or below in the menu",
         line: FooterLine::One,
     },
     Row {
@@ -1111,6 +1241,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Picking],
         action: Action::ChatChoose,
         label: "Enter choose",
+        description: "Talk to the highlighted bot",
         line: FooterLine::One,
     },
     Row {
@@ -1119,6 +1250,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Picking],
         action: Action::Close,
         label: "Esc close",
+        description: "Close the open panel or prompt",
         line: FooterLine::One,
     },
     Row {
@@ -1127,6 +1259,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Picking],
         action: Action::Close,
         label: "Ctrl+C close",
+        description: "Close the open panel or prompt",
         line: FooterLine::Two,
     },
     Row {
@@ -1135,6 +1268,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
         line: FooterLine::Help,
     },
     Row {
@@ -1143,6 +1277,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[],
         action: Action::Suspend,
         label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
         line: FooterLine::Help,
     },
     Row {
@@ -1151,6 +1286,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
 ];
@@ -1290,6 +1426,8 @@ pub struct Row {
     pub action: Action,
     /// What the frame draws.
     pub label: &'static str,
+    /// What the key does, written out for the help panel.
+    pub description: &'static str,
     /// Where the footer draws it.
     pub line: FooterLine,
 }
@@ -1572,6 +1710,13 @@ pub fn palette_action_in<'a>(
         .map(|row| row.action)
 }
 
+/// The description of the first row with this label, which the help panel draws beside it.
+pub fn description_of(label: &str) -> &'static str {
+    rows()
+        .find(|row| row.label == label)
+        .map_or("", |row| row.description)
+}
+
 /// The action of the first row with this label that is bound where the palette was opened.
 pub fn palette_action(label: &str, stack: &[Context], cond: &Cond) -> Option<Action> {
     palette_action_in(rows(), label, stack, cond)
@@ -1635,6 +1780,7 @@ mod tests {
             when: &[],
             action: Action::Quit,
             label: "q quit",
+            description: "Test row",
             line: FooterLine::One,
         },
         Row {
@@ -1643,6 +1789,7 @@ mod tests {
             when: &[],
             action: Action::MoveDown,
             label: "down move",
+            description: "Test row",
             line: FooterLine::One,
         },
         Row {
@@ -1651,6 +1798,7 @@ mod tests {
             when: &[],
             action: Action::NextTab,
             label: "down next",
+            description: "Test row",
             line: FooterLine::One,
         },
     ];
@@ -1661,6 +1809,7 @@ mod tests {
         when: &[When::Options],
         action: Action::Pick(0),
         label: "1-9 pick",
+        description: "Pick the reply with that number",
         line: FooterLine::Two,
     }];
 
@@ -1670,6 +1819,7 @@ mod tests {
         when: &[],
         action: Action::PaletteType(' '),
         label: "type filter",
+        description: "Test row",
         line: FooterLine::One,
     }];
 
@@ -1684,6 +1834,7 @@ mod tests {
         ],
         action: Action::ApproveOnce,
         label: "y approve once",
+        description: "Approve this one request",
         line: FooterLine::Two,
     }];
 
@@ -1694,6 +1845,7 @@ mod tests {
             when: &[],
             action: Action::Quit,
             label: "Ctrl+D exit",
+            description: "Press twice to leave the screen, the second press quits",
             line: FooterLine::One,
         },
         Row {
@@ -1702,6 +1854,7 @@ mod tests {
             when: &[],
             action: Action::Quit,
             label: "Ctrl+D exit",
+            description: "Press twice to leave the screen, the second press quits",
             line: FooterLine::One,
         },
         Row {
@@ -1710,6 +1863,7 @@ mod tests {
             when: &[],
             action: Action::MoveUp,
             label: "↑↓ select",
+            description: "Select the entry above or below in the menu",
             line: FooterLine::One,
         },
         Row {
@@ -1718,6 +1872,7 @@ mod tests {
             when: &[],
             action: Action::Close,
             label: "Esc close",
+            description: "Close the open panel or prompt",
             line: FooterLine::One,
         },
     ];
@@ -1866,6 +2021,7 @@ mod tests {
             when: &[],
             action: Action::MoveDown,
             label: "down move",
+            description: "Test row",
             line: FooterLine::One,
         }];
         assert_eq!(
@@ -1892,6 +2048,7 @@ mod tests {
             when: &[When::InboxTab],
             action: Action::OpenItem,
             label: "i open",
+            description: "Test row",
             line: FooterLine::One,
         };
         assert!(row_holds(
@@ -1908,6 +2065,7 @@ mod tests {
             when: &[],
             action: Action::OpenItem,
             label: "i open",
+            description: "Test row",
             line: FooterLine::One,
         };
         assert!(row_holds(&open, &Cond::default()));

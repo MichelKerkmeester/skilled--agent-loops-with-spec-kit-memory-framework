@@ -365,7 +365,7 @@ fn footer_names_alt_1_4_brackets_help_ctrl_d() {
 fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
     let mut state = State {
         active_tab: Tab::Chat,
-        ..shell(80, 24)
+        ..shell(80, 60)
     };
     state.chat_view.bot = Some(BotId("hello".to_string()));
 
@@ -378,7 +378,8 @@ fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
         state.palette.is_none(),
         "the question mark opened the command menu"
     );
-    let drawn = draw(&state, 80, 24).join("\n");
+    // One key per row makes the list taller than 24 rows hold, so the frame is tall enough for it.
+    let drawn = draw(&state, 80, 60).join("\n");
     // The panel carries no title, so the sections only the Chat tab lists are what says whose
     // keys it draws.
     for text in ["Enter type", "b bot", "Typing a message", "Choosing a bot"] {
@@ -401,9 +402,9 @@ fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
 /// The panel lists the command menu's keys on Activity, Esc closes it, and Ctrl+P still opens the menu.
 #[test]
 fn ui_02_help_lists_the_menu_and_esc_closes() {
-    let mut state = shell(80, 24);
+    let mut state = shell(80, 60);
     assert!(press(&mut state, Key::Char('?')).is_empty());
-    let drawn = draw(&state, 80, 24).join("\n");
+    let drawn = draw(&state, 80, 60).join("\n");
     for text in ["Command menu", "Enter select"] {
         assert!(
             drawn.contains(text),
@@ -968,6 +969,7 @@ fn palette_enter_runs_the_selected_action() {
         when: &[],
         action: Action::MoveDown,
         label: "down move",
+        description: "Test row",
         line: FooterLine::One,
     }];
     assert_eq!(
@@ -2251,4 +2253,132 @@ fn tx_03_help_lists_the_detail_key_only_below_the_column() {
     assert!(!bots_tui::state::help_groups(&wide)[0]
         .1
         .contains(&"d detail"));
+}
+
+/// Every key row carries a description for the help panel.
+#[test]
+fn tx_09_every_key_row_has_a_description() {
+    for row in keys::rows() {
+        assert!(
+            !row.description.trim().is_empty(),
+            "the {:?} row {:?} has no description",
+            row.context,
+            row.label
+        );
+    }
+}
+
+/// Help on the Chat tab draws the Ctrl+J row with words saying it adds a new line to the draft,
+/// one key per row with its description beside it.
+#[test]
+fn tx_09_help_on_chat_describes_ctrl_j() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(100, 60)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    press(&mut state, Key::Char('?'));
+    let drawn = draw(&state, 100, 60);
+    let row = drawn
+        .iter()
+        .find(|row| row.contains("Ctrl+J new line"))
+        .unwrap_or_else(|| panic!("no Ctrl+J row:\n{}", drawn.join("\n")));
+    assert!(row.contains("Add a new line to the draft"), "{row}");
+    assert!(!row.contains("Ctrl+K"), "two keys share a row: {row}");
+}
+
+/// Each help row holds one key, still grouped under the headings, and a narrow panel wraps the
+/// description under its key rather than cutting it.
+#[test]
+fn tx_09_one_row_per_key_grouped_and_wrapped_when_narrow() {
+    use bots_tui::layout::palette::{help_rows, HelpRow};
+    let mut state = shell(80, 24);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    let rows = help_rows(&state, 78);
+    assert!(rows.contains(&HelpRow::Section("Typing a message".to_string())));
+    for (_, labels) in bots_tui::state::help_groups(&state) {
+        for label in labels {
+            let description = keys::description_of(label);
+            let at = rows
+                .iter()
+                .position(|row| matches!(row, HelpRow::Keys(text) if text.starts_with(label)))
+                .unwrap_or_else(|| panic!("no row holds {label:?}: {rows:#?}"));
+            // The description starts beside the key and wraps under its own column.
+            let mut words = match &rows[at] {
+                HelpRow::Keys(text) => text[label.len()..].trim().to_string(),
+                _ => String::new(),
+            };
+            for row in &rows[at + 1..] {
+                match row {
+                    HelpRow::Keys(text) if text.starts_with(&" ".repeat(24)) => {
+                        words.push(' ');
+                        words.push_str(text.trim());
+                    }
+                    _ => break,
+                }
+            }
+            assert_eq!(words, description, "{label:?}");
+        }
+    }
+    let narrow = help_rows(&state, 30);
+    let at = narrow
+        .iter()
+        .position(
+            |row| matches!(row, HelpRow::Keys(text) if text.trim_start() == "Ctrl+J new line"),
+        )
+        .unwrap_or_else(|| panic!("{narrow:#?}"));
+    let rest: String = narrow[at + 1..]
+        .iter()
+        .take_while(|row| matches!(row, HelpRow::Keys(text) if text.starts_with("  ")))
+        .map(|row| match row {
+            HelpRow::Keys(text) => text.trim().to_string(),
+            _ => String::new(),
+        })
+        .collect::<Vec<String>>()
+        .join(" ");
+    assert_eq!(rest, keys::description_of("Ctrl+J new line"));
+}
+
+/// The help panel still scrolls with the same keys, to the last row and back.
+#[test]
+fn tx_09_help_still_scrolls_to_its_last_row() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    press(&mut state, Key::Char('?'));
+    for _ in 0..200 {
+        press(&mut state, Key::Down);
+    }
+    let bottom = draw(&state, 80, 24).join("\n");
+    assert!(bottom.contains("Esc close"), "{bottom}");
+    press(&mut state, Key::PageUp);
+    for _ in 0..200 {
+        press(&mut state, Key::Up);
+    }
+    assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(0));
+}
+
+/// At 80 columns the help scroll stops on the panel's own last page, so the first Up after
+/// the end moves the rows at once.
+#[test]
+fn tx_09_the_help_scroll_ends_on_the_drawn_last_page() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    press(&mut state, Key::Char('?'));
+    for _ in 0..200 {
+        press(&mut state, Key::Down);
+    }
+    let end = draw(&state, 80, 24);
+    press(&mut state, Key::Up);
+    assert_ne!(
+        draw(&state, 80, 24),
+        end,
+        "the first Up after the end moved nothing"
+    );
 }

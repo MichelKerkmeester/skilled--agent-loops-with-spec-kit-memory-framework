@@ -4338,24 +4338,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ scroll
- PgUp/PgDn page          Enter type              / commands
- ? help                  b bot                   Ctrl+C exit
- Ctrl+D exit             Ctrl+P commands         r refresh
- Ctrl+L redraw           Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ scroll               Scroll the text one row up or down
+ PgUp/PgDn page          Move up or down one page
+ Enter type              Start typing a message to the bot
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ b bot                   Choose which bot the chat talks to
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Enter send              ↑↓ history
- Bksp delete             Esc leave               Ctrl+U clear
- Ctrl+J new line         ←→ Home End move        Ctrl+C leave
- \ Enter new line        Ctrl+S stash            Shift+Enter new line
- Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
- Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
- Alt+D delete next word
-
- Choosing a bot
- ↑↓ select               Enter choose            Esc close
- Ctrl+C close
+ type message            Type the message to the bot
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4373,8 +4373,7 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 18:1-14 fg=Reset bg=Reset mod=BOLD
+style 19:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4382,24 +4381,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ scroll
- PgUp/PgDn page          Enter type              / commands
- ? help                  b bot                   Ctrl+C exit
- Ctrl+D exit             Ctrl+P commands         r refresh
- Ctrl+L redraw           Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ scroll               Scroll the text one row up or down
+ PgUp/PgDn page          Move up or down one page
+ Enter type              Start typing a message to the bot
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ b bot                   Choose which bot the chat talks to
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Enter send              ↑↓ history
- Bksp delete             Esc leave               Ctrl+U clear
- Ctrl+J new line         ←→ Home End move        Ctrl+C leave
- \ Enter new line        Ctrl+S stash            Shift+Enter new line
- Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
- Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
- Alt+D delete next word
-
- Choosing a bot
- ↑↓ select               Enter choose            Esc close
- Ctrl+C close
+ type message            Type the message to the bot
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4417,8 +4416,7 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 18:1-14 fg=Reset bg=Reset mod=BOLD
+style 19:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4426,24 +4424,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 -------------------------------------------========-----------------------------
  ------------------------------------------------------------------------------
- Alt+1..4 tabs           [ ] cycle               ^v scroll
- PgUp/PgDn page          Enter type              / commands
- ? help                  b bot                   Ctrl+C exit
- Ctrl+D exit             Ctrl+P commands         r refresh
- Ctrl+L redraw           Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ^v scroll               Scroll the text one row up or down
+ PgUp/PgDn page          Move up or down one page
+ Enter type              Start typing a message to the bot
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ b bot                   Choose which bot the chat talks to
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Enter send              ^v history
- Bksp delete             Esc leave               Ctrl+U clear
- Ctrl+J new line         <> Home End move        Ctrl+C leave
- \ Enter new line        Ctrl+S stash            Shift+Enter new line
- Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
- Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
- Alt+D delete next word
-
- Choosing a bot
- ^v select               Enter choose            Esc close
- Ctrl+C close
+ type message            Type the message to the bot
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4461,33 +4459,32 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 18:1-14 fg=Reset bg=Reset mod=BOLD
+style 19:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
- Loading activity…  bots activity --json
-
-
-
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          / commands              ? help
- Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
- r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open              d detail
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ Enter open              Open the selected row
+ d detail                Open the selected row's detail over the list
 
  Command menu
- ↑↓ select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
- Esc back                Ctrl+C close            y run
+ ↑↓ select               Select the entry above or below in the menu
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4504,35 +4501,33 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-17 fg=Reset bg=Reset mod=BOLD
-style 2:18-39 fg=Reset bg=Reset mod=DIM
-style 10:1-78 fg=Reset bg=Reset mod=BOLD
-style 17:1-12 fg=Reset bg=Reset mod=BOLD
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 19:1-12 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 mono
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
- Loading activity…  bots activity --json
-
-
-
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          / commands              ? help
- Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
- r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open              d detail
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ Enter open              Open the selected row
+ d detail                Open the selected row's detail over the list
 
  Command menu
- ↑↓ select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
- Esc back                Ctrl+C close            y run
+ ↑↓ select               Select the entry above or below in the menu
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4549,35 +4544,33 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-17 fg=Reset bg=Reset mod=BOLD
-style 2:18-39 fg=Reset bg=Reset mod=DIM
-style 10:1-78 fg=Reset bg=Reset mod=BOLD
-style 17:1-12 fg=Reset bg=Reset mod=BOLD
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 19:1-12 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 -------============-------------------------------------------------------------
- Loading activity...  bots activity --json
-
-
-
-
-
-
-
  ------------------------------------------------------------------------------
- Alt+1..4 tabs           [ ] cycle               ^v jk select
- PgUp/PgDn page          / commands              ? help
- Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
- r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open              d detail
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ^v jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ Enter open              Open the selected row
+ d detail                Open the selected row's detail over the list
 
  Command menu
- ^v select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
- Esc back                Ctrl+C close            y run
+ ^v select               Select the entry above or below in the menu
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4594,10 +4587,8 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-19 fg=Reset bg=Reset mod=BOLD
-style 2:20-41 fg=Reset bg=Reset mod=DIM
-style 10:1-78 fg=Reset bg=Reset mod=BOLD
-style 17:1-12 fg=Reset bg=Reset mod=BOLD
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 19:1-12 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4605,12 +4596,12 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          Enter open              / commands
- ? help                  Ctrl+C exit             Ctrl+D exit
- Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend          d detail
-
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ Enter open              Open the selected row
+ / commands              Open the command menu for the tab you are on
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4635,24 +4626,24 @@ style 11:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          Enter open              / commands
- ? help                  Ctrl+C exit             Ctrl+D exit
- Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend          d detail
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ Enter open              Open the selected row
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ d detail                Open the selected row's detail over the list
 
  Answering a prompt
- ↑↓ move                 1-9 pick                t type
- n deny                  y approve once          Esc close
- type answer             Enter send              Bksp delete
- Enter confirm           Esc back                Enter pick
- PgUp/PgDn page          Ctrl+C close            ←→ Home End move
- Ctrl+A/E line ends      Ctrl+W delete word      Ctrl+K delete to end
- Ctrl+Y put back         Alt+B/F word            Alt+D delete next word
-
- Command menu
- ↑↓ select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
+ ↑↓ move                 Move the highlight to the row above or below
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4670,8 +4661,7 @@ style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-18 fg=Reset bg=Reset mod=BOLD
-style 18:1-12 fg=Reset bg=Reset mod=BOLD
+style 19:1-18 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4679,24 +4669,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 --------------------=========---------------------------------------------------
  ------------------------------------------------------------------------------
- Alt+1..4 tabs           [ ] cycle               ^v jk select
- PgUp/PgDn page          Enter open              / commands
- ? help                  Ctrl+C exit             Ctrl+D exit
- Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend          d detail
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ^v jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ Enter open              Open the selected row
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ d detail                Open the selected row's detail over the list
 
  Answering a prompt
- ^v move                 1-9 pick                t type
- n deny                  y approve once          Esc close
- type answer             Enter send              Bksp delete
- Enter confirm           Esc back                Enter pick
- PgUp/PgDn page          Ctrl+C close            <> Home End move
- Ctrl+A/E line ends      Ctrl+W delete word      Ctrl+K delete to end
- Ctrl+Y put back         Alt+B/F word            Alt+D delete next word
-
- Command menu
- ^v select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
+ ^v move                 Move the highlight to the row above or below
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4714,8 +4704,7 @@ style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-18 fg=Reset bg=Reset mod=BOLD
-style 18:1-12 fg=Reset bg=Reset mod=BOLD
+style 19:1-18 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 

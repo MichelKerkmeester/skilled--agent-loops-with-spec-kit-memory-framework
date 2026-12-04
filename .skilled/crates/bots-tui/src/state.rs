@@ -18,8 +18,8 @@ use crate::model::{
 };
 use crate::style::metrics::{
     CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_FROM, HELP_CELL,
-    MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, SIDEBAR_FROM,
-    WIDE,
+    HELP_DESCRIPTION_MIN, MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING,
+    ROUTINE_LINES, SIDEBAR_FROM, WIDE,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -1823,30 +1823,58 @@ pub fn help_title(state: &State) -> String {
     format!("Keys \u{b7} {tab} tab")
 }
 
-/// The help panel's text rows at its inner width, a heading row before the labels each group lists.
+/// The help panel's text rows at its inner width, a heading row before the keys each group lists and
+/// one row or more per key with its description.
 pub fn help_lines(state: &State) -> Vec<String> {
     // The panel is the command menu's rectangle, less its two borders and its one padding column on each side.
     let width = usize::from(state.size.cols)
         .saturating_sub(usize::from(PANEL_MARGIN))
         .min(usize::from(PANEL_MAX_COLS))
         .saturating_sub(2 + 2 * usize::from(PANEL_PADDING));
-    // One cell holds a label at 24 columns, so a narrow panel still keeps one label per row.
-    let cells = (width.saturating_sub(2) / HELP_CELL).max(1);
     let mut rows: Vec<String> = Vec::new();
     for (heading, labels) in help_groups(state) {
         if !heading.is_empty() {
             rows.push(heading);
         }
-        for chunk in labels.chunks(cells) {
-            let mut row = String::from("  ");
-            for label in chunk {
-                row.push_str(label);
-                row.push_str(&" ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(*label))));
-            }
-            rows.push(row.trim_end().to_string());
+        for label in labels {
+            rows.extend(
+                help_key_rows(label, width.saturating_sub(2))
+                    .into_iter()
+                    .map(|row| format!("  {row}")),
+            );
         }
     }
     rows
+}
+
+/// One key's help rows at a width: the key in a cell of `HELP_CELL` columns, then its description,
+/// which wraps under the description's own column. A width too narrow to hold the cell and some
+/// words beside it puts the description on the rows under the key instead, so no word is cut.
+pub fn help_key_rows(label: &str, width: usize) -> Vec<String> {
+    let description = keys::description_of(label);
+    let room = width.saturating_sub(HELP_CELL);
+    if description.is_empty() {
+        return vec![label.to_string()];
+    }
+    if room < HELP_DESCRIPTION_MIN {
+        let mut rows = vec![label.to_string()];
+        for line in wrap(description, width.saturating_sub(2).max(1)) {
+            rows.push(format!("  {line}"));
+        }
+        return rows;
+    }
+    let pad = " ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(label)));
+    wrap(description, room)
+        .into_iter()
+        .enumerate()
+        .map(|(at, line)| {
+            if at == 0 {
+                format!("{label}{pad}{line}")
+            } else {
+                format!("{}{line}", " ".repeat(HELP_CELL))
+            }
+        })
+        .collect()
 }
 
 /// The text rows the help panel draws at the state's size, the body less its two borders.
@@ -2280,8 +2308,10 @@ fn reconcile_picker(state: &mut State) {
 
 /// Moves the help panel's first row by one row or one page, kept between the first row and the last page.
 fn scroll_help(state: &mut State, up: bool, by: usize) {
-    // The text is read before the panel is borrowed, so the last page starts where a whole page still fits.
-    let last = help_lines(state).len().saturating_sub(help_visible(state));
+    // The rows are the ones the panel draws, read before the panel is borrowed, so the last page
+    // starts where a whole page of them still fits.
+    let placed = crate::layout::palette::help(state, crate::layout::frame::body_rect(state));
+    let last = placed.rows.len().saturating_sub(placed.room);
     if let Some(help) = state.help.as_mut() {
         help.scroll = if up {
             help.scroll.saturating_sub(by)

@@ -86,3 +86,7 @@ pub const COMPOSER_MAX_ROWS: usize = 5;
 
 /// The columns one help label holds, read by the key logic to fit the labels into a row.
 pub const HELP_CELL: usize = 24;
+
+/// The fewest columns a key's description keeps beside its cell, below which it moves under the
+/// key instead.
+pub const HELP_DESCRIPTION_MIN: usize = 16;
