@@ -292,6 +292,20 @@ pub struct ChatQueued {
     pub removed: usize,
 }
 
+/// The at-sign file list: where its `@` stands in the draft, the files it was given and the
+/// highlighted row among the ones that match.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct FileList {
+    /// The open that asked for the files, matched against the listing that answers it.
+    pub id: u64,
+    /// The character index of the `@` in the draft; the text after it up to the caret narrows.
+    pub at: usize,
+    /// The files listed, relative to the start folder, absent until the listing lands.
+    pub files: Option<Vec<String>>,
+    /// The highlighted row among the matching files.
+    pub selected: usize,
+}
+
 /// The chat pane's own state, kept across tab switches.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ChatView {
@@ -463,6 +477,10 @@ pub struct State {
     /// The editor command `Ctrl+G` runs, read from `VISUAL` or `EDITOR` at start, absent when
     /// neither names one.
     pub editor: Option<Vec<String>>,
+    /// The at-sign file list, absent while it is closed.
+    pub file_list: Option<FileList>,
+    /// How many file lists have opened, so a listing that lands after its list closed is dropped.
+    pub file_lists_opened: u64,
     /// The theme picked from the theme list, absent while the screen draws the one it opened with.
     pub theme: Option<ThemeName>,
     /// The theme `--theme` opened the screen in, which the theme list opens on until one is picked.
@@ -558,6 +576,8 @@ impl Default for State {
             drill_origin: None,
             mouse: false,
             editor: None,
+            file_list: None,
+            file_lists_opened: 0,
             theme: None,
             launch_theme: ThemeName::System,
             colour_off: false,
@@ -666,6 +686,13 @@ pub enum Msg {
     },
     /// The left button came up under `--mouse`.
     Release,
+    /// The files the at-sign list asked for, relative to the start folder.
+    FilesListed {
+        /// The open the listing answers.
+        id: u64,
+        /// The files, empty when the listing failed or found none.
+        files: Vec<String>,
+    },
     /// The second or third click on one cell in quick succession: a word, then a line.
     MultiClick {
         /// The cell's column.
@@ -934,6 +961,11 @@ pub enum Effect {
     Redraw,
     /// Suspend to the shell, then draw whole and read again on return.
     Suspend,
+    /// List the files the at-sign list offers, once per open, off the loop thread.
+    ListFiles {
+        /// The open the listing answers.
+        id: u64,
+    },
     /// Hand the terminal to the editor command on a file holding the draft, then put the file
     /// back as the draft and draw whole.
     OpenEditor {
@@ -1237,6 +1269,12 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             ) {
                 state.selection = None;
             }
+            // The file list takes the keys it names while it is open, so Enter never sends.
+            if state.file_list.is_some() {
+                if let Some(effects) = file_list_key(state, key) {
+                    return effects;
+                }
+            }
             // The transcript search line takes the keys it names while it is open.
             if state.transcript_search.is_some() {
                 if let Some(effects) = transcript_search_key(state, key) {
@@ -1305,6 +1343,13 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             Vec::new()
         }
         // A release ends the drag and copies what it selected, as Claude Code copies on release.
+        Msg::FilesListed { id, files } => {
+            if let Some(list) = state.file_list.as_mut().filter(|list| list.id == id) {
+                list.files = Some(files);
+                list.selected = 0;
+            }
+            Vec::new()
+        }
         Msg::Release => {
             let dragged = state.press.take().is_some();
             if dragged {
@@ -2303,6 +2348,15 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
         empty_draft: state.chat_view.draft.is_empty(),
         held: state.active_tab == Tab::Chat && chat_held(state).is_some(),
         queued: state.chat_view.queued.is_some(),
+        word_start: chat
+            && state.chat_view.mode == ChatMode::Typing
+            && (state.chat_view.caret == 0
+                || state
+                    .chat_view
+                    .draft
+                    .chars()
+                    .nth(state.chat_view.caret - 1)
+                    .is_some_and(char::is_whitespace)),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0
@@ -2905,7 +2959,8 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::ChatHistoryDown
         | Action::ChatClear
         | Action::ChatStash
-        | Action::OpenEditor => on_chat_action(state, action),
+        | Action::OpenEditor
+        | Action::OpenFileList => on_chat_action(state, action),
     }
 }
 
@@ -2914,6 +2969,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
 /// the Chat tab yet takes the keys on every tab, so one left open would swallow the new tab's keys.
 fn close_chat_lines(state: &mut State) {
     state.transcript_search = None;
+    state.file_list = None;
     if let Some(search) = state.history_search.take() {
         state.chat_view.draft = search.draft;
         state.chat_view.caret = search.caret;
@@ -4321,6 +4377,20 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 let conversation = state.chat_view.conversation.clone();
                 start_chat_send(state, bot, conversation, text, removed)
             }
+            Action::OpenFileList => {
+                // The `@` is typed as text first, so closing the list keeps it in the draft.
+                let at = state.chat_view.caret;
+                let _ = on_chat_action(state, Action::TypeChar('@'));
+                state.file_lists_opened += 1;
+                let id = state.file_lists_opened;
+                state.file_list = Some(FileList {
+                    id,
+                    at,
+                    files: None,
+                    selected: 0,
+                });
+                vec![Effect::ListFiles { id }]
+            }
             Action::OpenEditor => {
                 let Some(command) = state.editor.clone() else {
                     state.last_error = Some(StatusLine {
@@ -5339,6 +5409,100 @@ fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
     state.chat_view.history_index = None;
 }
 
+/// The text typed after the file list's `@`, up to the caret.
+pub fn file_list_filter(state: &State) -> String {
+    let Some(list) = &state.file_list else {
+        return String::new();
+    };
+    state
+        .chat_view
+        .draft
+        .chars()
+        .skip(list.at + 1)
+        .take(state.chat_view.caret.saturating_sub(list.at + 1))
+        .collect()
+}
+
+/// The listed files that hold the text typed after the `@`, case aside, in list order; empty
+/// while the listing has not landed.
+pub fn file_list_matches(state: &State) -> Vec<String> {
+    let Some(files) = state
+        .file_list
+        .as_ref()
+        .and_then(|list| list.files.as_ref())
+    else {
+        return Vec::new();
+    };
+    let needle = file_list_filter(state).to_lowercase();
+    files
+        .iter()
+        .filter(|path| path.to_lowercase().contains(&needle))
+        .cloned()
+        .collect()
+}
+
+/// A key while the file list is open. A printable key and `Backspace` edit the text after the
+/// `@` and narrow the list, and a space, or a `Backspace` that removes the `@`, closes it. The
+/// arrows move the highlight, `Enter` replaces the `@` and its text with the highlighted path, or
+/// with no match closes the list and keeps the text, and `Esc` closes it and keeps the text. The
+/// exit, redraw and suspend keys pass through; every other key does nothing.
+fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    let list = state.file_list.as_ref()?;
+    let at = list.at;
+    match key {
+        Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z') => return None,
+        Key::Char(' ') => {
+            state.file_list = None;
+            return Some(on_chat_action(state, Action::TypeChar(' ')));
+        }
+        Key::Char(c) if !c.is_control() => {
+            let effects = on_chat_action(state, Action::TypeChar(c));
+            if let Some(list) = state.file_list.as_mut() {
+                list.selected = 0;
+            }
+            return Some(effects);
+        }
+        Key::Backspace => {
+            let effects = on_chat_action(state, Action::DeleteChar);
+            if state.chat_view.caret <= at {
+                state.file_list = None;
+            } else if let Some(list) = state.file_list.as_mut() {
+                list.selected = 0;
+            }
+            return Some(effects);
+        }
+        Key::Up => {
+            if let Some(list) = state.file_list.as_mut() {
+                list.selected = list.selected.saturating_sub(1);
+            }
+        }
+        Key::Down => {
+            let last = file_list_matches(state).len().saturating_sub(1);
+            if let Some(list) = state.file_list.as_mut() {
+                list.selected = (list.selected + 1).min(last);
+            }
+        }
+        Key::Enter => {
+            let matches = file_list_matches(state);
+            let selected = state.file_list.as_ref().map_or(0, |list| list.selected);
+            if let Some(path) = matches.get(selected) {
+                let caret = state.chat_view.caret;
+                let draft: Vec<char> = state.chat_view.draft.chars().collect();
+                let mut text: String = draft[..at.min(draft.len())].iter().collect();
+                text.push_str(path);
+                let tail: String = draft[caret.min(draft.len())..].iter().collect();
+                state.chat_view.caret = text.chars().count();
+                text.push_str(&tail);
+                state.chat_view.draft = text;
+            }
+            state.file_list = None;
+        }
+        Key::Esc => state.file_list = None,
+        _ => {}
+    }
+    Some(Vec::new())
+}
+
 /// The status line `Ctrl+G` draws when neither `VISUAL` nor `EDITOR` names an editor.
 pub const EDITOR_UNSET: &str = "Ctrl+G: set VISUAL or EDITOR to edit the draft in an editor";
 
@@ -5681,6 +5845,26 @@ fn chat_head_rows(state: &State) -> usize {
         + usize::from(chat_held_step(state).is_some())
         + usize::from(chat_search_line(state).is_some())
         + usize::from(chat_queued_line(state).is_some())
+        + chat_file_list_rows(state)
+}
+
+/// The most file rows the open file list draws: five on a body of 14 rows or more, two below.
+pub fn file_list_window(state: &State) -> usize {
+    if state.body_rows() >= 14 {
+        5
+    } else {
+        2
+    }
+}
+
+/// The rows the open file list takes above the composer: its file rows, or the one row that says
+/// it is listing or found no file, and its key row. None while it is closed or off the Chat tab.
+pub fn chat_file_list_rows(state: &State) -> usize {
+    if state.file_list.is_none() || state.active_tab != Tab::Chat {
+        return 0;
+    }
+    let files = file_list_matches(state).len().min(file_list_window(state));
+    files.max(1) + 1
 }
 
 /// The next step a held composer's refusal gives, while the composer is held.

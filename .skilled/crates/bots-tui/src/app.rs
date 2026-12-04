@@ -271,6 +271,17 @@ impl<'t, B: Backend> App<'t, B> {
                     }
                 }
                 Effect::OpenEditor { command, draft } => self.open_editor(&command, &draft),
+                // The listing runs `git` or walks the folder, so it runs off the loop thread and
+                // its answer comes back as a message.
+                Effect::ListFiles { id } => {
+                    let tx = self.tx.clone();
+                    std::thread::spawn(move || {
+                        let files = std::env::current_dir()
+                            .map(|dir| crate::data::list_files(&dir))
+                            .unwrap_or_default();
+                        let _ = tx.send(Msg::FilesListed { id, files });
+                    });
+                }
                 Effect::Fetch { .. }
                 | Effect::FetchRefresh { .. }
                 | Effect::FetchConversation { .. }

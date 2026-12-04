@@ -3578,3 +3578,229 @@ fn tx_15_the_editor_result_replaces_the_draft_or_names_why_not() {
         "a good return clears the editor's failure"
     );
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: At-Sign File List
+// ───────────────────────────────────────────────────────────────────
+
+/// A focused composer on `hello` with `text` typed.
+fn typing_text(text: &str) -> State {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, text);
+    state
+}
+
+/// Lands a listing on the open file list.
+fn land_files(state: &mut State, files: &[&str]) {
+    let id = state.file_list.as_ref().expect("the list is open").id;
+    update(
+        state,
+        Msg::FilesListed {
+            id,
+            files: files.iter().map(|path| path.to_string()).collect(),
+        },
+    );
+}
+
+/// `@` at a word start opens the list and asks once for the files; typing narrows it, the arrows
+/// move the highlight and `Enter` puts the highlighted relative path in place of the `@` and its
+/// text, sending nothing. The list stands directly above the composer.
+#[test]
+fn tx_28_at_opens_a_file_list_that_narrows_and_inserts_the_path() {
+    let mut state = typing_text("see ");
+    let effects = update(&mut state, Msg::Key(Key::Char('@')));
+    assert!(
+        matches!(effects.as_slice(), [Effect::ListFiles { .. }]),
+        "{effects:?}"
+    );
+    assert_eq!(state.chat_view.draft, "see @");
+    land_files(
+        &mut state,
+        &["README.md", "src/app.rs", "src/lib.rs", "notes/a b 文字.md"],
+    );
+    let frame = draw_frame(&state, 80, 24);
+    let rule = top_rule_row(&frame);
+    assert!(
+        frame[rule - 1].contains("Enter insert"),
+        "{}",
+        frame.join("\n")
+    );
+    assert!(frame.iter().any(|row| row.contains("README.md")));
+
+    let effects = type_effects(&mut state, "src");
+    assert!(
+        effects.is_empty(),
+        "typing asks for no new listing: {effects:?}"
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(!drawn.contains("README.md"), "typing narrows:\n{drawn}");
+    update(&mut state, Msg::Key(Key::Down));
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty(), "Enter sends nothing: {effects:?}");
+    assert_eq!(state.chat_view.draft, "see src/lib.rs");
+    assert_eq!(state.chat_view.caret, "see src/lib.rs".chars().count());
+    assert!(state.file_list.is_none());
+
+    // A path with spaces and wide characters goes in whole.
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["notes/a b 文字.md"]);
+    type_text(&mut state, "文");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.draft, "notes/a b 文字.md");
+}
+
+/// Types `text` and gathers every effect the keys gave.
+fn type_effects(state: &mut State, text: &str) -> Vec<Effect> {
+    text.chars()
+        .flat_map(|c| update(state, Msg::Key(Key::Char(c))))
+        .collect()
+}
+
+/// `@` in the middle of a word is a letter; `Esc` closes the list and keeps the typed text; a
+/// space or a `Backspace` that removes the `@` closes it; and with no match the list says `no
+/// files`, `Enter` closes it with the text kept and nothing is sent.
+#[test]
+fn tx_28_the_list_opens_only_at_a_word_start_and_closes_keeping_the_text() {
+    let mut state = typing_text("mail");
+    assert!(update(&mut state, Msg::Key(Key::Char('@'))).is_empty());
+    assert!(state.file_list.is_none(), "a mid-word @ is a letter");
+    assert_eq!(state.chat_view.draft, "mail@");
+
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["a.rs"]);
+    type_text(&mut state, "zz");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("no files"), "{drawn}");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty());
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "@zz");
+
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    type_text(&mut state, "ma");
+    update(&mut state, Msg::Key(Key::Esc));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "@ma");
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Typing,
+        "Esc closes only the list"
+    );
+
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    update(&mut state, Msg::Key(Key::Char(' ')));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "@ ");
+
+    let mut state = typing_text("x ");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    update(&mut state, Msg::Key(Key::Backspace));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "x ");
+
+    // A listing that lands after its list closed is dropped.
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    let id = state.file_list.as_ref().expect("open").id;
+    update(&mut state, Msg::Key(Key::Esc));
+    update(
+        &mut state,
+        Msg::FilesListed {
+            id,
+            files: vec!["late.rs".to_string()],
+        },
+    );
+    assert!(state.file_list.is_none());
+}
+
+/// A scratch folder named for this process and the case, removed when the test ends.
+struct Scratch(std::path::PathBuf);
+
+impl Scratch {
+    fn new(name: &str) -> Scratch {
+        let dir =
+            std::env::temp_dir().join(format!("bots-tui-files-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("the scratch folder is created");
+        Scratch(dir)
+    }
+
+    fn file(&self, path: &str) {
+        let full = self.0.join(path);
+        std::fs::create_dir_all(full.parent().expect("a parent")).expect("the folder is made");
+        std::fs::write(full, "x").expect("the file is written");
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+/// In a git repository the list is `git ls-files`' tracked and untracked files less the ignored
+/// ones and every dot path, sorted, with spaces and non-ASCII names whole. Outside one the folder
+/// is walked four levels deep, dot entries left out, and stops at 200. A repository whose `git
+/// ls-files` fails gives no files.
+#[test]
+fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
+    use bots_tui::data::list_files;
+
+    let repo = Scratch::new("repo");
+    let init = std::process::Command::new("git")
+        .args(["init", "-q"])
+        .current_dir(&repo.0)
+        .status()
+        .expect("git runs");
+    assert!(init.success());
+    for path in [
+        "b.rs",
+        "a b.txt",
+        "日本.md",
+        "src/lib.rs",
+        ".hidden/x.rs",
+        "src/.env",
+        "out/skip.log",
+    ] {
+        repo.file(path);
+    }
+    std::fs::write(repo.0.join(".gitignore"), "out/\n").expect("the ignore file is written");
+    assert_eq!(
+        list_files(&repo.0),
+        vec!["a b.txt", "b.rs", "src/lib.rs", "日本.md"]
+    );
+
+    let plain = Scratch::new("plain");
+    for path in [
+        "one.rs",
+        ".dot/x.rs",
+        "a/b/c/four.rs",
+        "a/b/c/d/five.rs",
+        "a/.e.rs",
+    ] {
+        plain.file(path);
+    }
+    assert_eq!(list_files(&plain.0), vec!["a/b/c/four.rs", "one.rs"]);
+
+    let many = Scratch::new("many");
+    for at in 0..250 {
+        many.file(&format!("f{at:03}.rs"));
+    }
+    let listed = list_files(&many.0);
+    assert_eq!(listed.len(), 200, "the walk stops at 200");
+
+    let broken = Scratch::new("broken");
+    broken.file("kept.rs");
+    std::fs::write(broken.0.join(".git"), "gitdir: /nonexistent/elsewhere\n")
+        .expect("the broken pointer is written");
+    assert_eq!(
+        list_files(&broken.0),
+        Vec::<String>::new(),
+        "a failed git gives no files"
+    );
+}

@@ -1261,6 +1261,16 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Char('@')),
+        when: &[When::Typing, When::WordStart],
+        action: Action::OpenFileList,
+        label: "@ file",
+        description:
+            "At a word start, open a list of the folder's files and insert the chosen path",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Printable,
         when: &[When::Typing],
         action: Action::TypeChar(' '),
@@ -1734,6 +1744,8 @@ pub enum When {
     Sending,
     /// No chat line is queued behind the send that is out.
     NotQueued,
+    /// The chat draft's caret stands at a word start: the draft's start or after whitespace.
+    WordStart,
 }
 
 /// The footer line a label lands on.
@@ -1916,6 +1928,8 @@ pub enum Action {
     QueueText,
     /// Open the chat draft in the operator's editor.
     OpenEditor,
+    /// Type `@` and open the file list that narrows as the operator types.
+    OpenFileList,
     /// Open the chat pane's bot picker.
     ChatPick,
     /// Choose the selected bot and read its conversation.
@@ -1963,6 +1977,8 @@ pub struct Cond {
     pub held: bool,
     /// A chat line is queued behind the send that is out.
     pub queued: bool,
+    /// The chat draft's caret stands at a word start.
+    pub word_start: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -2153,6 +2169,7 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::NotHeld => !cond.held,
         When::Sending => cond.sending,
         When::NotQueued => !cond.queued,
+        When::WordStart => cond.word_start,
     }
 }
 
@@ -3048,7 +3065,7 @@ mod tests {
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
     fn chat_rows_keep_their_count() {
-        assert_eq!(CHAT_ROWS.len(), 53);
+        assert_eq!(CHAT_ROWS.len(), 54);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -3061,7 +3078,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            43
+            44
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

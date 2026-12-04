@@ -174,6 +174,8 @@ impl Worker {
             Effect::Suspend => return,
             // The loop hands the terminal to the editor itself.
             Effect::OpenEditor { .. } => return,
+            // The loop lists the files on a thread of its own.
+            Effect::ListFiles { .. } => return,
             // The loop copies on its own, so a copy never reaches the read worker.
             Effect::Copy { .. } => return,
             Effect::OpenUrl { .. } => return,
@@ -453,6 +455,127 @@ impl Drop for ThreadGuard {
             });
         }
     }
+}
+
+/// The most paths the at-sign file list holds.
+pub const FILE_LIST_MAX: usize = 200;
+
+/// The deepest folder level the walk outside a git repository reads, the start folder being one.
+const WALK_DEPTH: usize = 4;
+
+/// How long `git ls-files` may run before the list is given up as empty.
+const LIST_LIMIT: std::time::Duration = std::time::Duration::from_secs(2);
+
+/// The files the at-sign list offers from `dir`, as paths relative to it, sorted, with every path
+/// that has a part starting with `.` left out, at most `FILE_LIST_MAX`. No file is opened.
+///
+/// Inside a git repository the paths come from one `git ls-files --cached --others
+/// --exclude-standard`, run with stdin closed and a two-second limit; a run past the limit or a
+/// non-zero exit gives an empty list. Outside one, no `git` runs: the folder is walked four levels
+/// deep, leaving out dot entries, and the walk stops at the cap.
+pub fn list_files(dir: &std::path::Path) -> Vec<String> {
+    let mut paths = if in_git_repo(dir) {
+        git_files(dir).unwrap_or_default()
+    } else {
+        walk_files(dir)
+    };
+    paths.retain(|path| !path.split('/').any(|part| part.starts_with('.')));
+    paths.sort();
+    paths.dedup();
+    paths.truncate(FILE_LIST_MAX);
+    paths
+}
+
+/// Whether `dir` or a folder above it holds a `.git` entry.
+fn in_git_repo(dir: &std::path::Path) -> bool {
+    dir.ancestors().any(|folder| folder.join(".git").exists())
+}
+
+/// The paths `git ls-files` prints for `dir`, absent on a non-zero exit, a failed start or a run
+/// past the limit. The paths are split on NUL, so a space or a non-ASCII name arrives whole.
+fn git_files(dir: &std::path::Path) -> Option<Vec<String>> {
+    use std::io::Read as _;
+    let mut child = std::process::Command::new("git")
+        .args([
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+        ])
+        .current_dir(dir)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .ok()?;
+    // The output is read on a thread of its own, so a long listing never fills the pipe while
+    // the wait below watches the clock.
+    let mut stdout = child.stdout.take()?;
+    let reader = std::thread::spawn(move || {
+        let mut bytes = Vec::new();
+        let _ = stdout.read_to_end(&mut bytes);
+        bytes
+    });
+    let started = std::time::Instant::now();
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(status)) => break status,
+            Ok(None) if started.elapsed() < LIST_LIMIT => {
+                std::thread::sleep(std::time::Duration::from_millis(10));
+            }
+            _ => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return None;
+            }
+        }
+    };
+    let bytes = reader.join().ok()?;
+    if !status.success() {
+        return None;
+    }
+    Some(
+        bytes
+            .split(|byte| *byte == 0)
+            .filter(|path| !path.is_empty())
+            .map(|path| String::from_utf8_lossy(path).into_owned())
+            .collect(),
+    )
+}
+
+/// The files under `dir` to four levels deep, leaving out dot entries, stopping at the cap.
+fn walk_files(dir: &std::path::Path) -> Vec<String> {
+    let mut found = Vec::new();
+    let mut folders = VecDeque::from([(dir.to_path_buf(), String::new(), 1usize)]);
+    while let Some((folder, prefix, depth)) = folders.pop_front() {
+        let Ok(entries) = std::fs::read_dir(&folder) else {
+            continue;
+        };
+        let mut entries: Vec<_> = entries.flatten().collect();
+        entries.sort_by_key(|entry| entry.file_name());
+        for entry in entries {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if name.starts_with('.') {
+                continue;
+            }
+            let path = format!("{prefix}{name}");
+            let Ok(kind) = entry.file_type() else {
+                continue;
+            };
+            if kind.is_dir() {
+                if depth < WALK_DEPTH {
+                    folders.push_back((entry.path(), format!("{path}/"), depth + 1));
+                }
+            } else {
+                found.push(path);
+                if found.len() >= FILE_LIST_MAX {
+                    return found;
+                }
+            }
+        }
+    }
+    found
 }
 
 // ───────────────────────────────────────────────────────────────────

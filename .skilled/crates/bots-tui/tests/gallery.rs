@@ -973,7 +973,14 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
     for (cols, rows) in SURROUNDING_SIZES {
         let status_row = usize::from(rows) - 3;
         for case in [
-            "loading", "failed", "empty", "rows", "working", "notice", "queued",
+            "loading",
+            "failed",
+            "empty",
+            "rows",
+            "working",
+            "notice",
+            "queued",
+            "file list",
         ] {
             let mut state = surrounding_state(case, cols, rows);
             if case != "working" {
@@ -981,7 +988,23 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 update(&mut state, Msg::Key(Key::Char('h')));
                 update(&mut state, Msg::Key(Key::Char('i')));
             }
-            let text = if case == "working" { "" } else { "hi" };
+            if case == "file list" {
+                update(&mut state, Msg::Key(Key::Char(' ')));
+                update(&mut state, Msg::Key(Key::Char('@')));
+                let id = state.file_list.as_ref().expect("the list opens").id;
+                update(
+                    &mut state,
+                    Msg::FilesListed {
+                        id,
+                        files: vec!["src/lib.rs".to_string(), "src/app.rs".to_string()],
+                    },
+                );
+            }
+            let text = match case {
+                "working" => "",
+                "file list" => "hi @",
+                _ => "hi",
+            };
             let drawn = surroundings(&state, cols, rows, text, case);
             assert!(drawn.prompt < status_row, "{case} at {cols}x{rows}");
             if let Some(caption) = drawn
@@ -1009,6 +1032,28 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
             }
             // A chat failure stands on the notice row right above the composer's top rule, or on
             // the status row where the composer has no rules.
+            // The file list's key row stands directly above the composer, its files above that.
+            if case == "file list" {
+                let framed = drawn.prompt >= 3
+                    && drawn.rows[drawn.prompt - 1].contains(&"\u{2500}".repeat(20));
+                let want = if framed {
+                    drawn.prompt - 2
+                } else {
+                    drawn.prompt - 1
+                };
+                assert!(
+                    drawn.rows[want].contains("Enter insert"),
+                    "file list at {cols}x{rows}:\n{}",
+                    drawn.rows.join("\n")
+                );
+                assert!(
+                    drawn.rows[..want]
+                        .iter()
+                        .any(|row| row.contains("src/lib.rs")),
+                    "file rows at {cols}x{rows}:\n{}",
+                    drawn.rows.join("\n")
+                );
+            }
             // The queued line stands directly above the composer: on the row above its top rule,
             // or on the row above its bare prompt, and under the notice row.
             if case == "queued" {
