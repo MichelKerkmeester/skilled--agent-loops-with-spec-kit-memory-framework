@@ -179,6 +179,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-009 | Stage 4: each code row DL-01 to DL-12, DL-15 and DL-16 has its passing `dl_NN_` test, and no role drawn on a surface resolves its foreground to `Reset` at 256 or truecolor. |
 | REQ-010 | Stage 4: the 16-colour, mono and `--ascii` frames stay today's frames, and the background query and the sync bracket reach only a terminal. |
 | REQ-011 | Stage 4: the real-window check ADR-007 saved for the operator runs before the build closes: whether the 1.10 step and the derived fills read on the operator's display, and how macOS Terminal takes truecolor and mode 2026. |
+| REQ-012 | Stage 4: one medium review of the build's diff, on Opus 5.5 since Q127 (Fable before it), records a pass and leaves no open fail, with a narrow re-review per fix commit. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
