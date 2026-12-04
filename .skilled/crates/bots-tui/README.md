@@ -22,9 +22,9 @@ The screen polls every 5 seconds while something changes and every 10 once a pol
 
 Current state:
 
-- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. Every other choice comes from argv.
+- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and only under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. Every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
-- Licence `MIT AND Apache-2.0`: the crate is MIT, with one Apache-2.0 file, `src/notify_osc.rs`, named in the licence section.
+- Licence `MIT AND Apache-2.0`: the crate is MIT, with two Apache-2.0 files, `src/notify_osc.rs` and `src/paste_burst.rs`, named in the licence section.
 
 ---
 
@@ -212,7 +212,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Answer overlay | `Ctrl+D` | Exit |
 | Too-small screen | `Ctrl+D` | Exit |
 
-`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces. A paste of more than ten lines draws in the message as one chip, `[pasted N lines]`, and the send puts the whole paste back in its place. The chip is one unit: the caret steps over it, a delete that touches it takes it whole, and it keeps its paste while the message, the set-aside draft or the put-back text holds it.
+`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces. A paste of more than ten lines draws in the message as one chip, `[pasted N lines]`, and the send puts the whole paste back in its place. The chip is one unit: the caret steps over it, a delete that touches it takes it whole, and it keeps its paste while the message, the set-aside draft or the put-back text holds it. A terminal that does not mark a paste sends it as a fast run of keys, and a run whose keys arrive within 8 ms of each other lands as one paste too, so a key in it never acts as a shortcut and its returns stay line feeds.
 
 ---
 
@@ -301,6 +301,7 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/event.rs` | The terminal events and the clock |
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
 | `src/notify_osc.rs` | The OSC 9 desktop notification and the check of which terminals show it, an adapted port under Apache-2.0 |
+| `src/paste_burst.rs` | The paste-burst detector that takes a fast run of keys as one paste, an adapted port under Apache-2.0 |
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
 | `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border and column widths, `look.rs` the types and the resolver, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
 | `src/layout/` | The five bands, a pane's geometry, the answer panel's rows and the palette's fit |
@@ -339,6 +340,8 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 openhuman's terminal client (licensed GPL-3.0) was read as a design reference for the screen's shape, the terminal guard, the minimum-size screen, the footer key line, the banner and the two palettes, and no code or text was copied from it. The crate is MIT.
 
 `src/notify_osc.rs` is an adapted port of `codex-rs/tui/src/notifications/osc.rs` from OpenAI Codex at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. The file keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names the source path and the commit and holds the licence text. `Cargo.toml` names both licences in its `license` field, `MIT AND Apache-2.0`; the field changed for that file alone, and the dependencies and `Cargo.lock` did not.
+
+`src/paste_burst.rs` is an adapted port of `codex-rs/tui/src/bottom_pane/paste_burst.rs` from OpenAI Codex at the same commit, `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. It keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names its source path and the commit. It imports only `std`, so it added no dependency, and the `license` field already named Apache-2.0.
 
 ---
 

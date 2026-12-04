@@ -174,7 +174,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-009 | All | The manual testing playbook still validates with 58 scenarios and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
 | REQ-010 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-011 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
-| REQ-012 | TX-10 | `Cargo.toml` dependencies are unchanged: the adapted port adds no dependency (PD-14). | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
+| REQ-012 | TX-10 | `Cargo.toml` dependencies are unchanged: the adapted port adds no dependency (PD-14). Only the `license` field may differ, which the operator set to `MIT AND Apache-2.0` for the Apache-2.0 files (Q117). | `git diff <Base> -- $CR/Cargo.toml \| grep '^[-+][^-+]' \| grep -v '^[-+]license = '` prints nothing and `git diff <Base> -- $CR/Cargo.lock` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
 
 ### P1 - Required (complete OR user-approved deferral)
 

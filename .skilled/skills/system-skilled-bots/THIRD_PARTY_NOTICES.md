@@ -259,13 +259,32 @@ The messaging channels lift no third-party code. The adapter contract, the link 
 
 What was lifted is the `OscBackend` and `PostNotification` pair: the body that turns control characters into spaces, the cut at the terminal's body limit with an ellipsis on a character boundary, the OSC 9 sequence and the choice to wrap it for tmux, with four of the source's tests.
 
-What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. `ratatui::crossterm::execute` became `crossterm::execute`. The capabilities the source read from `terminal_capabilities.rs` are written fresh in the file as a `TERM_PROGRAM` allow-list with a tmux check and a check that stdout is a terminal, and the tmux wrap is written fresh beside them. The OSC 777 form and its title were dropped, so only OSC 9 is posted. `notify` writes to the writer it is given rather than to stdout. A `passes_through_tmux` accessor was added, so the caller can ring the plain bell after a sequence wrapped for tmux. The tests use the standard `assert_eq!` in place of `pretty_assertions`, the OSC 777 snapshot test was dropped with that form, and the Ghostty test keeps only its OSC 9 case.
+What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. `ratatui::crossterm::execute` became `crossterm::execute`. The capabilities the source read from `terminal_capabilities.rs` are written fresh in the file as a `TERM_PROGRAM` allow-list with a tmux check and a check that stdout is a terminal, and the tmux wrap is written fresh beside them. The OSC 777 form and its title were dropped, so only OSC 9 is posted. `notify` writes to the writer it is given rather than to stdout. A `passes_through_tmux` accessor was added, so the caller can ring the plain bell after a sequence wrapped for tmux. The tests use the standard `assert_eq!` in place of `pretty_assertions`, the OSC 777 snapshot test was dropped with that form, and the Ghostty test keeps only its OSC 9 case. Two tests of the crate's own were added to the file: one for which terminals get a sequence, and one that the manifest's licence field names this file's licence.
 
 The licence is Apache-2.0 (Apache License, Version 2.0), Copyright 2025 OpenAI. The full licence text is the copy in the 008-vault section above, and it applies to this section unchanged. The project's `NOTICE` file reads, verbatim:
 
 ```text
 OpenAI Codex
 Copyright 2025 OpenAI
+
+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
+Copyright (c) 2016-2022 Florian Dehau
+Copyright (c) 2023-2025 The Ratatui Developers
+```
+
+## 020-terminal-ux-build: paste burst
+
+`.skilled/crates/bots-tui/src/paste_burst.rs` lifts the paste-burst detector from OpenAI Codex, at `codex-rs/tui/src/bottom_pane/paste_burst.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`.
+
+What was lifted is the whole file: the `PasteBurst` state machine with its thresholds, the `CharDecision`, `RetroGrab` and `FlushResult` types, `retro_start_index`, the doc comments and the five tests. It imports only `std`.
+
+What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. The `if let ... &&` chain in `on_plain_char` became a nested `if`, because the crate builds on the 2021 edition. Every `pub(crate)` and `pub(super)` item became `pub`, except the test-only `recommended_active_flush_delay`, so the module is public to the crate's callers. The tests use the standard `assert_eq!` in place of `pretty_assertions`, and one of their asserts is wrapped as the crate's rustfmt lays it out. The code that feeds the detector, in `src/app.rs`, was written fresh for this crate.
+
+The licence is Apache-2.0 (Apache License, Version 2.0), Copyright 2025 OpenAI. The full licence text is the copy in the 008-vault section above, and it applies to this section unchanged. The project's `NOTICE` file reads, verbatim:
+
+```text
+OpenAI Codex
+Copyright 2025 OpenAI
 
 This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
 Copyright (c) 2016-2022 Florian Dehau

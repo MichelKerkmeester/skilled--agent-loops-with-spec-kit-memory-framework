@@ -39,7 +39,8 @@
 // to stdout; `passes_through_tmux` was added so the caller can ring the bell
 // after a wrapped sequence; the items are public to the crate's callers; the
 // tests use the standard `assert_eq!`, the OSC 777 snapshot test was dropped
-// with that form and the Ghostty test keeps only its OSC 9 case.
+// with that form and the Ghostty test keeps only its OSC 9 case; and two tests
+// of this crate's own were added, the terminal check and the manifest licence.
 
 //! Writes terminal desktop notifications, wrapping the OSC sequence for tmux when needed.
 

@@ -23,6 +23,8 @@ pub mod layout;
 pub mod model;
 /// Desktop notifications, an adapted port of a Codex file under Apache-2.0.
 pub mod notify_osc;
+/// Paste-burst detection, an adapted port of a Codex file under Apache-2.0.
+pub mod paste_burst;
 /// What stands where on the screen.
 pub mod screens;
 /// The screen state.

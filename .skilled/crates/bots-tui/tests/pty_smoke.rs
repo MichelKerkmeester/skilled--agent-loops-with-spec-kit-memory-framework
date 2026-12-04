@@ -406,6 +406,18 @@ fn wait_screen_from(
     }
 }
 
+/// Whether the rule under the top bar draws the heavy underline below `label`, the active tab.
+fn tab_underlined(rows: &[String], label: &str) -> bool {
+    let (Some(bar), Some(rule)) = (rows.first(), rows.get(1)) else {
+        return false;
+    };
+    let Some(at) = bar.find(label) else {
+        return false;
+    };
+    let column = bar[..at].chars().count();
+    rule.chars().nth(column) == Some('━')
+}
+
 /// Waits until the top bar names `tab` as the active one, and returns the screen it found.
 ///
 /// The bar draws the active tab's label in every form it takes, so the label is what a press of a
@@ -1079,7 +1091,17 @@ fn answers_one_item_in_a_pseudo_terminal() {
 
     wait_screen(&output, "hello", Duration::from_secs(15));
     press(&mut keys, b"]");
-    wait_screen(&output, "Ship the release?", Duration::from_secs(10));
+    // The Activity tab already shows the question, so the wait reads the tab's own underline. A
+    // return sent while the `]` is still held would join it as one pasted run.
+    wait_screen_from(
+        &output,
+        0,
+        COLS,
+        ROWS,
+        "the Inbox tab underlined",
+        Duration::from_secs(10),
+        |rows| tab_underlined(rows, "2 Inbox"),
+    );
     press(&mut keys, b"\r");
     wait_screen(&output, "Permission needed", Duration::from_secs(10));
     press(&mut keys, b"y");
@@ -1216,8 +1238,15 @@ fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_co
         write_held_shim,
     );
     // The status row's notice counts the open items, so it proves the first read landed with one
-    // item held back.
-    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    // item held back. Its exact count is waited for, because the Activity caption also says
+    // `need you` and counts activity rows rather than the held inbox read.
+    let held = open - 1;
+    let notice_text = if held == 1 {
+        "1 needs you".to_string()
+    } else {
+        format!("{held} need you")
+    };
+    wait_screen(&session.output, &notice_text, Duration::from_secs(15));
     let offset = written(&session.output);
     std::fs::write(dir.join(SHOWN_MARKER), b"").expect("the marker is written");
     press(&mut session.keys, b"r");
@@ -2185,6 +2214,48 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
     );
     assert_eq!(count(&bytes, b"\x1b[>1u"), count(&bytes, b"\x1b[<1u"));
 
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A terminal without bracketed paste sends a paste as a run of keys in one write. The loop takes
+/// the run as one paste, so its carriage return adds a line to the draft and sends nothing.
+#[test]
+fn tx_10_a_pasted_run_with_a_return_lands_in_the_draft_and_sends_nothing() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-burst-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let log = dir.join("argv.log");
+
+    let mut session = start_screen(&dir);
+
+    // The same path to the Chat draft as the Shift+Enter case.
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    wait_screen(&session.output, "choose a bot", Duration::from_secs(10));
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+
+    // Read key by key, the return would send "ab" and leave "cd" alone in the draft.
+    press(&mut session.keys, b"ab\rcd");
+    wait_draft_rows(&session.output, "ab", "cd", Duration::from_secs(10));
+
+    let logged = std::fs::read_to_string(&log).unwrap_or_default();
+    let sent: Vec<&str> = logged
+        .lines()
+        .filter(|line| line.contains("chat --message"))
+        .collect();
+    assert!(
+        sent.is_empty(),
+        "the pasted return sent a message: {sent:?}"
+    );
+
+    drop(quit_and_read(session));
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 

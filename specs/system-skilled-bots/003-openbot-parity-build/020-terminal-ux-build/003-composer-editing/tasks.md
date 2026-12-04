@@ -55,17 +55,17 @@ F=$N/003-composer-editing
 ## Phase 2: Implementation
 
 - [x] T001 [W1] TX-02: bind the readline keys `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y`, `Alt+B`, `Alt+F` and `Alt+D` in the chat draft and the typed answer, keep `Ctrl+U` on its approved clear-draft action, and let an Alt key insert as text when Option is not Meta (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/tests/chat.rs`, `$CR/tests/answer_flow.rs`). Verify: `ct tx_02_` prints at least `1` (REQ-001).
-- [B] T002 [W1] TX-10: lift `codex-rs/tui/src/bottom_pane/paste_burst.rs` as an adapted port (PD-2, PD-14): at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, read from `https://github.com/openai/codex/blob/7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc/codex-rs/tui/src/bottom_pane/paste_burst.rs`, it lands as `$CR/src/paste_burst.rs` with the Apache-2.0 header, the Codex NOTICE lines "OpenAI Codex" and "Copyright 2025 OpenAI", the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md`. The module imports only `std` (`std::time::Duration` and `std::time::Instant`), so it needs no replacement, and upstream tests that use `pretty_assertions` use `assert_eq!`. Route a character burst through it so a burst inside the lifted window lands as one insertion (`$CR/src/paste_burst.rs`, `$CR/src/app.rs`, `$CR/src/state.rs`, `$CR/src/lib.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_10_` prints at least `1` (REQ-002).
+- [x] T002 [W1] TX-10: lift `codex-rs/tui/src/bottom_pane/paste_burst.rs` as an adapted port (PD-2, PD-14): at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, read from `https://github.com/openai/codex/blob/7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc/codex-rs/tui/src/bottom_pane/paste_burst.rs`, it lands as `$CR/src/paste_burst.rs` with the Apache-2.0 header, the Codex NOTICE lines "OpenAI Codex" and "Copyright 2025 OpenAI", the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md`. The module imports only `std` (`std::time::Duration` and `std::time::Instant`), so it needs no replacement, and upstream tests that use `pretty_assertions` use `assert_eq!`. Route a character burst through it so a burst inside the lifted window lands as one insertion (`$CR/src/paste_burst.rs`, `$CR/src/app.rs`, `$CR/src/state.rs`, `$CR/src/lib.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_10_` prints at least `1` (REQ-002).
 - [x] T003 [W1] TX-11: push crossterm's keyboard enhancement flags where the terminal supports them, so `Shift+Enter` and `Alt+Enter` add a line feed, a backslash before `Enter` does the same in every terminal and `Ctrl+J` stays, and pop the flags on exit (`$CR/src/terminal.rs`, `$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/tests/pty_smoke.rs`). Verify: `ct tx_11_` prints at least `1` (REQ-003).
 - [x] T004 [W1] TX-13: bind `Ctrl+S` to the draft stash, so with no stash it moves the draft to the stash and empties the composer, with a stash and an empty draft it restores it, and with a stash and a non-empty draft it swaps the two, and draw a dim `stash` mark in the composer frame title while the stash holds text (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/view/panes.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_13_` prints at least `1` (REQ-004).
 - [x] T005 [W1] TX-27: draw a paste over ten lines as the chip `[pasted N lines]` in the composer, send it in full, and remove the whole chip when `Backspace` follows it (`$CR/src/state.rs`, `$CR/src/view/panes.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_27_` prints at least `1` (REQ-005).
 
 A frame fixture changes only when a row requires it, and then `$CR/design/mockups.md` and `$CR/design/chat-mockups.md` change with their packet copies in one commit (PD-11).
 
-- [ ] T006 [W2] [P] `$CR/README.md`: the licence section names `$CR/src/paste_burst.rs` and its source path (TX-10, D8), and the key table gains the stash key (TX-13). Verify: `rg -c 'paste_burst' $CR/README.md` prints at least `1` and `rg -c 'Ctrl\+S' $CR/README.md` prints at least `1` (REQ-007, REQ-004).
+- [x] T006 [W2] [P] `$CR/README.md`: the licence section names `$CR/src/paste_burst.rs` and its source path (TX-10, D8), and the key table gains the stash key (TX-13). Verify: `rg -c 'paste_burst' $CR/README.md` prints at least `1` and `rg -c 'Ctrl\+S' $CR/README.md` prints at least `1` (REQ-007, REQ-004).
 - [x] T007 [W2] [P] `$TS`: the key table and the footer lines gain the readline keys, the modified Enter and the stash key (TX-02, TX-11, TX-13). Verify: `rg -c 'Ctrl\+W' $TS` prints at least `1` and `rg -c 'Ctrl\+S' $TS` prints at least `1` (REQ-001, REQ-003, REQ-004).
 - [x] T008 [W2] [P] `$UG`: the key table and the typing steps gain the stash key (TX-13). Verify: `rg -c 'Ctrl\+S' $UG` prints at least `1` (REQ-004).
-- [B] T009 [W2] [P] `$TP`: name `codex-rs/tui/src/bottom_pane/paste_burst.rs` as the lifted source path (TX-10, D8), also name the pinned commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` and point at the Apache-2.0 text in the 008-vault section (PD-14). Verify: `rg -c 'codex-rs/tui/src/bottom_pane/paste_burst\.rs' $TP` prints at least `1` and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` (REQ-007).
+- [x] T009 [W2] [P] `$TP`: name `codex-rs/tui/src/bottom_pane/paste_burst.rs` as the lifted source path (TX-10, D8), also name the pinned commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` and point at the Apache-2.0 text in the 008-vault section (PD-14). Verify: `rg -c 'codex-rs/tui/src/bottom_pane/paste_burst\.rs' $TP` prints at least `1` and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` (REQ-007).
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -103,12 +103,12 @@ The executor is Vibe `deepseek-flash` at max, a failed worker re-runs once on Vi
 The criteria in `goal.md` decide done. In helper form they are:
 
 - [ ] Every task above is ticked
-- [ ] No `[B]` blocked tasks remaining
+- [x] No `[B]` blocked tasks remaining
 - [ ] Manual verification passed
-- [ ] `ct tx_02_`, `ct tx_10_`, `ct tx_11_`, `ct tx_13_` and `ct tx_27_` each print at least `1`.
+- [x] `ct tx_02_`, `ct tx_10_`, `ct tx_11_`, `ct tx_13_` and `ct tx_27_` each print at least `1`.
 - [ ] `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c 'codex-rs/tui/src/bottom_pane/paste_burst\.rs' $TP` prints at least `1`.
+- [x] `rg -c 'codex-rs/tui/src/bottom_pane/paste_burst\.rs' $TP` prints at least `1`.
 - [x] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`.
@@ -178,7 +178,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 ## Testing Checklist
 
 - [x] CHK-011 [P0] `ct tx_02_` prints at least `1`.
-- [ ] CHK-012 [P0] `ct tx_10_` prints at least `1`.
+- [x] CHK-012 [P0] `ct tx_10_` prints at least `1`.
 - [x] CHK-013 [P0] `ct tx_11_` prints at least `1`.
 - [x] CHK-014 [P0] `ct tx_13_` prints at least `1`.
 - [x] CHK-015 [P0] `ct tx_27_` prints at least `1`.

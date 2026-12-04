@@ -20,7 +20,9 @@ use ratatui::Terminal;
 use crate::cli::Program;
 use crate::data::{ChatWorker, ThreadGuard, Worker};
 use crate::event::EventSource;
+use crate::keys::Key;
 use crate::notify_osc::OscBackend;
+use crate::paste_burst::{CharDecision, FlushResult, PasteBurst};
 use crate::state::{Effect, Msg, Source, State, StatusLine};
 use crate::Options;
 
@@ -47,6 +49,8 @@ pub struct App<'t, B: Backend> {
     /// Whether the working mark is moving, shared with the event source so it ticks faster only
     /// then.
     working: Arc<AtomicBool>,
+    /// The paste-burst detector every message from the event source passes through.
+    burst: PasteBurst,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -92,6 +96,7 @@ impl<'t, B: Backend> App<'t, B> {
             title: None,
             out: Box::new(std::io::stdout()),
             working: Arc::new(AtomicBool::new(false)),
+            burst: PasteBurst::default(),
         }
     }
 
@@ -199,6 +204,102 @@ impl<'t, B: Backend> App<'t, B> {
             }
         }
         None
+    }
+
+    /// Hands one message to the reducer through the paste-burst detector, at the time it arrived.
+    ///
+    /// A terminal without bracketed paste sends a paste as a fast run of keys. A run inside the
+    /// detector's window reaches the reducer as one paste, so it is one draft edit and never a
+    /// shortcut, a confirm or a send. A key typed at a person's pace waits one window and then
+    /// reaches the reducer as that key.
+    pub fn feed(&mut self, msg: Msg, now: Instant) -> Option<i32> {
+        // A held key or a finished run that fell due is let go before the new message, so the
+        // detector never drops a held key for the next one.
+        if let Some(code) = self.flush_burst(now) {
+            return Some(code);
+        }
+        match msg {
+            Msg::Key(Key::Char(ch)) => self.burst_char(ch, now),
+            Msg::Key(Key::Enter) => {
+                // An Enter inside a run, or just after one, is a line of the paste.
+                if self.burst.append_control_char_if_active('\n', now) {
+                    return None;
+                }
+                if self.burst.newline_should_insert_instead_of_submit(now) {
+                    return self.handle(Msg::Paste("\n".to_string()));
+                }
+                self.handle(msg)
+            }
+            Msg::Key(_) => {
+                if let Some(code) = self.release_burst() {
+                    return Some(code);
+                }
+                self.burst.clear_window_after_non_char();
+                self.handle(msg)
+            }
+            Msg::Paste(_) => {
+                if let Some(code) = self.release_burst() {
+                    return Some(code);
+                }
+                self.burst.clear_after_explicit_paste();
+                self.handle(msg)
+            }
+            other => self.handle(other),
+        }
+    }
+
+    /// Lets go of a held key or a finished run once its window has passed.
+    pub fn flush_burst(&mut self, now: Instant) -> Option<i32> {
+        let flushed = self.burst.flush_if_due(now);
+        self.apply_flush(flushed)
+    }
+
+    /// How long the loop may wait for a message before a held key or a run falls due.
+    fn burst_wait(&self) -> Option<Duration> {
+        self.burst
+            .is_active()
+            .then(PasteBurst::recommended_flush_delay)
+    }
+
+    /// Lets go of whatever the detector holds at once, before a message that is not a run's key.
+    fn release_burst(&mut self) -> Option<i32> {
+        let flushed = self.burst.flush_pending();
+        self.apply_flush(flushed)
+    }
+
+    /// Hands what the detector let go to the reducer: a run as one paste, a held key as itself.
+    fn apply_flush(&mut self, flushed: FlushResult) -> Option<i32> {
+        match flushed {
+            FlushResult::Paste(text) => self.handle(Msg::Paste(text)),
+            FlushResult::Typed(ch) => self.handle(Msg::Key(Key::Char(ch))),
+            FlushResult::None => None,
+        }
+    }
+
+    /// Runs one plain character through the detector and applies its decision.
+    fn burst_char(&mut self, ch: char, now: Instant) -> Option<i32> {
+        // A non-ASCII character is never held, because an input method's text would seem to lag.
+        let decision = if ch.is_ascii() {
+            Some(self.burst.on_plain_char(ch, now))
+        } else {
+            self.burst.on_plain_char_no_hold(now)
+        };
+        match decision {
+            Some(CharDecision::RetainFirstChar) => None,
+            Some(CharDecision::BeginBufferFromPending | CharDecision::BufferAppend) => {
+                self.burst.append_char_to_buffer(ch, now);
+                None
+            }
+            // The keys before this one already reached the reducer one by one, and only the
+            // reducer holds the text they made, so the run is held from this key on rather than
+            // taken back out of the draft.
+            Some(CharDecision::BeginBuffer { .. }) => {
+                self.burst.begin_with_retro_grabbed(String::new(), now);
+                self.burst.append_char_to_buffer(ch, now);
+                None
+            }
+            None => self.handle(Msg::Key(Key::Char(ch))),
+        }
     }
 
     /// Posts one desktop notification naming the open count when a read found more open items
@@ -313,6 +414,16 @@ impl<'t, B: Backend> Drop for App<'t, B> {
     }
 }
 
+/// The notifier a start takes. The detection reads `TERM_PROGRAM` and `TMUX`, which only a
+/// `--bell` start uses, so a start without the flag never reads them.
+fn notifier_for(bell: bool, detect: impl FnOnce() -> Option<OscBackend>) -> Option<OscBackend> {
+    if bell {
+        detect()
+    } else {
+        None
+    }
+}
+
 /// Runs the loop until it quits and returns its exit code.
 pub fn run<B: Backend>(
     terminal: &mut Terminal<B>,
@@ -323,7 +434,7 @@ pub fn run<B: Backend>(
 ) -> i32 {
     let mut app = App::new(terminal, program, opts);
     app.set_bell(bell);
-    app.set_notifier(OscBackend::detect());
+    app.set_notifier(notifier_for(bell, OscBackend::detect));
     // The guard has entered title mode, so the screen names itself before the first read lands.
     app.write_title(0);
     let tx = app.sender();
@@ -351,13 +462,18 @@ pub fn run<B: Backend>(
         // A hung-up terminal can leave the input thread stuck inside its read, so the loop wakes
         // on its own and takes a pending termination signal itself. A hang-up that arrives with no
         // signal is taken as the hang-up signal, because nothing else would end the screen.
-        let msg = match app.rx.recv_timeout(Duration::from_millis(250)) {
-            Ok(msg) => msg,
+        // A held key or a paste run falls due within one detector window, so the wait is cut to
+        // that window while the detector holds something, and its end lets the run go.
+        let burst_wait = app.burst_wait();
+        let wait = burst_wait.unwrap_or(Duration::from_millis(250));
+        let msg = match app.rx.recv_timeout(wait) {
+            Ok(msg) => Some(msg),
+            Err(mpsc::RecvTimeoutError::Timeout) if burst_wait.is_some() => None,
             Err(mpsc::RecvTimeoutError::Timeout) => match crate::event::signal_message() {
-                Some(msg) => msg,
-                None if watched && crate::terminal::hung_up() => Msg::Terminate {
+                Some(msg) => Some(msg),
+                None if watched && crate::terminal::hung_up() => Some(Msg::Terminate {
                     signal: libc::SIGHUP,
-                },
+                }),
                 None => continue,
             },
             Err(mpsc::RecvTimeoutError::Disconnected) => {
@@ -365,14 +481,19 @@ pub fn run<B: Backend>(
                 return 1;
             }
         };
-        if let Some(code) = app.handle(msg) {
-            return code;
+        if let Some(msg) = msg {
+            if let Some(code) = app.feed(msg, Instant::now()) {
+                return code;
+            }
         }
         // A burst of replies costs one draw, so every waiting message is taken before it.
         while let Ok(msg) = app.rx.try_recv() {
-            if let Some(code) = app.handle(msg) {
+            if let Some(code) = app.feed(msg, Instant::now()) {
                 return code;
             }
+        }
+        if let Some(code) = app.flush_burst(Instant::now()) {
+            return code;
         }
         // A message handled just before a hang-up draws on the dead terminal, so a pending signal
         // or the hang-up itself names the exit before the failed draw does.
@@ -402,8 +523,7 @@ mod tests {
     use super::*;
     use crate::cli::{test_dir, test_program};
     use crate::event::ScriptedEvents;
-    use crate::keys::Key;
-    use crate::state::{BotId, ChatMode, Tab};
+    use crate::state::{BotId, ChatMode, Palette, Tab, Verb};
     use ratatui::backend::TestBackend;
 
     /// A terminal the loop can draw into without a real screen.
@@ -753,6 +873,200 @@ mod tests {
         assert_eq!(code, 128 + libc::SIGTERM);
         assert!(terminal.backend().frames >= 2, "the loop never drew again");
         assert_eq!(crate::terminal::take_signal(), None);
+    }
+
+    /// A start without `--bell` never asks for the terminal variables, and a start with it does.
+    #[test]
+    fn tx_01_only_a_bell_start_detects_the_notifier() {
+        let mut asked = false;
+        assert!(notifier_for(false, || {
+            asked = true;
+            None
+        })
+        .is_none());
+        assert!(!asked, "a start without --bell read the terminal variables");
+
+        let found = notifier_for(true, || {
+            crate::notify_osc::NotificationCapabilities::from_env(
+                true,
+                Some(std::ffi::OsStr::new("iTerm.app")),
+                None,
+            )
+            .map(OscBackend::new)
+        });
+        assert!(
+            found.is_some(),
+            "a --bell start keeps what the detection found"
+        );
+    }
+
+    /// An App on the chat tab with a bot chosen and the draft open for typing.
+    fn typing_app<'t>(terminal: &'t mut Terminal<TestBackend>, name: &str) -> App<'t, TestBackend> {
+        let dir = test_dir(name);
+        let program = test_program(&dir.join("argv.log"), "ok");
+        let mut app = App::new(terminal, program, Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        app.state.active_tab = Tab::Chat;
+        app.state.chat_view.bot = Some(BotId("hello".into()));
+        app.state.chat_view.mode = ChatMode::Typing;
+        app
+    }
+
+    /// An App on the Activity tab with the menu's confirm line open on a pause.
+    fn confirming_app<'t>(
+        terminal: &'t mut Terminal<TestBackend>,
+        log: &std::path::Path,
+    ) -> App<'t, TestBackend> {
+        let program = test_program(log, "ok");
+        let mut app = App::new(terminal, program, Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        app.state.active_tab = Tab::Activity;
+        app.state.palette = Some(Palette {
+            confirm: Some((Verb::Pause, BotId("hello".to_string()))),
+            ..Palette::default()
+        });
+        app
+    }
+
+    /// Feeds each character of a text as one key at the same instant, an Enter for a line feed.
+    fn feed_burst<B: Backend>(app: &mut App<'_, B>, text: &str, at: Instant) {
+        for ch in text.chars() {
+            let key = if ch == '\n' {
+                Key::Enter
+            } else {
+                Key::Char(ch)
+            };
+            assert_eq!(app.feed(Msg::Key(key), at), None);
+        }
+    }
+
+    /// Forty characters that arrive in one tick reach the draft as one edit: none of them shows
+    /// until the run is over, and then all forty land together.
+    #[test]
+    fn tx_10_forty_characters_in_one_tick_insert_as_one_draft_edit() {
+        let mut terminal = test_terminal();
+        let mut app = typing_app(&mut terminal, "tx-10-forty");
+        let text = "abcdefghij".repeat(4);
+        let t0 = Instant::now();
+        feed_burst(&mut app, &text, t0);
+        assert_eq!(
+            app.state.chat_view.draft, "",
+            "no key of the run is typed alone"
+        );
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(20)), None);
+        assert_eq!(app.state.chat_view.draft, text);
+        assert_eq!(app.state.chat_view.caret, 40);
+    }
+
+    /// Keys typed at a person's pace stay keys: each lands on its own once the next one shows it
+    /// was not part of a run.
+    #[test]
+    fn tx_10_slow_typing_stays_per_key() {
+        let mut terminal = test_terminal();
+        let mut app = typing_app(&mut terminal, "tx-10-slow");
+        let t0 = Instant::now();
+        let step = Duration::from_millis(50);
+        assert_eq!(app.feed(Msg::Key(Key::Char('a')), t0), None);
+        assert_eq!(app.feed(Msg::Key(Key::Char('b')), t0 + step), None);
+        assert_eq!(app.state.chat_view.draft, "a");
+        assert_eq!(app.feed(Msg::Key(Key::Char('c')), t0 + step * 2), None);
+        assert_eq!(app.state.chat_view.draft, "ab");
+        assert_eq!(app.flush_burst(t0 + step * 3), None);
+        assert_eq!(app.state.chat_view.draft, "abc");
+    }
+
+    /// An Enter inside a run, or just after it, is a line of the paste and sends nothing. An
+    /// Enter pressed once the run's window has passed sends the whole draft.
+    #[test]
+    fn tx_10_a_burst_then_a_real_enter_sends_the_whole_burst() {
+        let mut terminal = test_terminal();
+        let mut app = typing_app(&mut terminal, "tx-10-enter");
+        let t0 = Instant::now();
+        feed_burst(&mut app, "one\ntwo", t0);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(20)), None);
+        assert_eq!(app.state.chat_view.draft, "one\ntwo");
+        assert_eq!(
+            app.feed(Msg::Key(Key::Enter), t0 + Duration::from_millis(40)),
+            None
+        );
+        assert_eq!(app.state.chat_view.draft, "one\ntwo\n");
+        assert!(
+            app.state.chat_view.sending.is_none(),
+            "a late paste line sent"
+        );
+
+        assert_eq!(
+            app.feed(Msg::Key(Key::Enter), t0 + Duration::from_millis(400)),
+            None
+        );
+        let sending = app
+            .state
+            .chat_view
+            .sending
+            .as_ref()
+            .expect("the Enter sends");
+        assert_eq!(sending.text, "one\ntwo");
+        assert_eq!(app.state.chat_view.draft, "");
+    }
+
+    /// A run of more than ten lines lands through the paste path, so it draws as one chip that
+    /// keeps the whole text.
+    #[test]
+    fn tx_10_a_burst_over_ten_lines_lands_as_one_chip() {
+        let mut terminal = test_terminal();
+        let mut app = typing_app(&mut terminal, "tx-10-chip");
+        let text = (1..=11)
+            .map(|n| format!("line {n}"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let t0 = Instant::now();
+        feed_burst(&mut app, &text, t0);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(20)), None);
+        assert_eq!(app.state.chat_view.draft, "[pasted 11 lines]");
+        assert_eq!(
+            app.state.chat_view.pastes,
+            vec![("[pasted 11 lines]".to_string(), text)]
+        );
+        assert!(app.state.chat_view.sending.is_none());
+    }
+
+    /// A run that lands while the menu's confirm line is drawn is a paste, so the `y` inside it
+    /// never confirms the verb.
+    #[test]
+    fn tx_10_a_burst_on_the_confirm_line_never_confirms() {
+        let dir = test_dir("tx-10-confirm");
+        let log = dir.join("argv.log");
+        let mut terminal = test_terminal();
+        let mut app = confirming_app(&mut terminal, &log);
+        let t0 = Instant::now();
+        feed_burst(&mut app, "yes please", t0);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(20)), None);
+        assert!(
+            app.state
+                .palette
+                .as_ref()
+                .is_some_and(|palette| palette.confirm.is_some()),
+            "the confirm line is still open"
+        );
+        assert!(app.settle(Duration::from_secs(10)));
+        let calls = logged(&log);
+        assert!(
+            !calls.lines().any(|line| line.starts_with("pause")),
+            "{calls}"
+        );
+    }
+
+    /// A lone key that waits to see whether a run follows reaches the reducer as that key, so a
+    /// single `y` still confirms.
+    #[test]
+    fn tx_10_a_lone_key_on_the_confirm_line_still_confirms() {
+        let dir = test_dir("tx-10-confirm-key");
+        let mut terminal = test_terminal();
+        let mut app = confirming_app(&mut terminal, &dir.join("argv.log"));
+        let t0 = Instant::now();
+        assert_eq!(app.feed(Msg::Key(Key::Char('y')), t0), None);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(20)), None);
+        assert!(app.state.palette.is_none(), "the single y confirmed");
     }
 
     #[test]
