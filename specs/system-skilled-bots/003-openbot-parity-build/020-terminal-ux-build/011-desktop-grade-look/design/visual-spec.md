@@ -14,7 +14,7 @@ version: 1.1.0.0
 
 The operator asked on 2026-12-03 for a terminal app that "looks more like a dedicated desktop app visually like the repo's in context whilst still being a terminal, kinda like warp also" (Q108). This design turns the ranked synthesis in `research/research.md` into values, rules, mockups and build rows. It keeps every key, every read, every glyph and every word of 020.009's design, and adds depth with fills only. Nothing is built until the approval record at the end reads Met, and the build waits for 020.010 cut 2 in PD-1's order.
 
-A citation DG-NN is a row of `research/research.md`. A build row DL-NN is a row of `spec.md` section 3, the one copy of the build rows. Paths are relative to `.skilled/crates/bots-tui/` and name the layout 020.010 cut 1 left: `src/style/`, `src/components/`, `src/screens/`, `src/layout/` and `src/text/`. If 020.010 cut 2 moves a file, the build row names the moved path in its commit and the row's meaning does not change.
+A citation DG-NN is a row of `research/research.md`. A build row DL-NN is a row of `spec.md` section 3, the one copy of the build rows. Paths are relative to `.skilled/crates/bots-tui/` and name the layout 020.010 cut 2 left: `src/style/`, `src/components/`, `src/screens/`, `src/layout/` and `src/text/`, and the folders `src/state/`, `src/update/`, `src/keys/` and `src/cli/` that replaced `state.rs`, `keys.rs` and `cli.rs`.
 
 ---
 
@@ -149,7 +149,7 @@ The answer to question 1 is C with A as the fallback (ADR-002). lazygit ships th
 - **What is sent.** `ESC ] 11 ; ? ESC \` then `ESC [ c`, the primary device attributes query. Every terminal answers the second, so its reply marks the end of what the terminal will say.
 - **How it is read.** From the terminal's file descriptor with `libc::poll`, before crossterm's event reader exists. `libc` is already a dependency, so nothing is added to `Cargo.toml` (REQ-007).
 - **Timeout.** 200 ms in all. The read stops at the device attributes reply or at the timeout, whichever comes first.
-- **Polarity.** A reply `rgb:RRRR/GGGG/BBBB` (any of 1 to 4 hex digits per channel) is scaled to 0 to 1. A relative luminance of 0.18 or above is light; under 0.18 is dark. 0.18 is where black text and white text have the same WCAG contrast on the background (`(L + 0.05)^2 = 0.0525`, so L is 0.179): from there up the dark inks of the light pairs read better than the light inks of the dark pairs. A mid grey such as `#808080` (0.22) is light, with black text at 5.32 against white at 3.95. No hysteresis band is needed, because the background is read once per start, so there is no second reading to flip against. The fills then derive from the same reply (section 3.5).
+- **Polarity.** A reply `rgb:RRRR/GGGG/BBBB` (any of 1 to 4 hex digits per channel) is scaled to 0 to 1. A relative luminance of 0.18 or above is light; under 0.18 is dark. 0.18 is where black text and white text have the same WCAG contrast on the background (`(L + 0.05)^2 = 0.0525`, so L is 0.179): from there up the dark inks of the light pairs read better than the light inks of the dark pairs. A mid grey such as `#808080` (0.22) is light, with black text at 5.32 against white at 3.95. No hysteresis band is needed, because the background is read once per start, so there is no second reading to flip against. A live switch in the theme list after start flips the pairs with the page inks, and a switch back to `system` after a skipped query takes the no-reply pairs (DL-12). The fills then derive from the same reply (section 3.5).
 - **Silence.** No reply, a malformed reply or a timeout picks dark, the fallback of answer A.
 - **A reply inside the window.** A terminal that answers the device query has answered the colour query first if it ever will, because terminals answer in order (Orca holds a colour query so that "a DA1 sentinel never overtakes the reply", `pty-query-asker-wait.ts`). So when the device attributes reply arrives inside the 200 ms, nothing more can arrive and the key loop starts clean.
 - **A late reply.** On a link slower than 200 ms, ssh or a slow relay, both replies can arrive after the window. crossterm drops a late device attributes reply as an internal event, but it has no OSC parser: `ESC ] 11 ; rgb:1e1e/1e1e/1e1e ESC \` would become Alt+`]`, the digits, `;`, `r`, `g`, `b`, hex digits, `/` and Alt+`\` as key presses, and in this app digits pick tabs, `r` refreshes and `/` opens the command menu. So the input path in `src/event.rs` keeps a swallow rule (ADR-010):
@@ -172,7 +172,7 @@ The answer to question 1 is C with A as the fallback (ADR-002). lazygit ships th
 - The bracket wraps the draws that already happen. It adds no frame and no timer (NFR-P01).
 - If the draw fails between the two sequences, the end sequence is still written, so a terminal never stays in the mode.
 - The bracket goes through the `Modes` trait of `src/terminal.rs` as a new `Mode::SyncUpdate`, so a recording double in a unit test sees each begin and end, and a test backend writes neither.
-- A panic inside a frame goes through the panic hook to `leave_all`. `leave_all` writes `CSI ? 2026 l` first, before it leaves the other five modes, so a panic never leaves the screen frozen until the terminal's own timeout.
+- A panic inside a frame goes through the panic hook to `leave_all`. While a bracket is open, `leave_all` writes `CSI ? 2026 l` first, before it leaves the other modes and the mouse capture, so a panic never leaves the screen frozen until the terminal's own timeout. `enter_all`, which re-enters the modes after a stop, never begins a bracket.
 
 No mockup shows it, because no cell changes.
 
@@ -212,7 +212,7 @@ From 100 columns the detail rectangle beside the list stands on the raised pair,
 
 ### 8.3 The filled ask (DG-07)
 
-From 100 columns the open ask in the detail, the question line and the line under it, draws on the chrome pair with no border, one column in from each edge of the detail column, so it is the one block the eye lands on (D01, D13). The ask and the selection band carry two meanings, what needs an answer and where the cursor is, so they take two fills, and the inset keeps the ask from touching a band that ends at the column's edge (ADR-012). The ask is painted on its rectangle in `src/components/pane_frame.rs`, because the detail is a `Paragraph`, which styles only the cells that hold a glyph. The dock shows the ask's lines without the fill, since the dock is one block.
+From 100 columns the open ask's whole block in the detail, however many lines it wraps to, draws on the chrome pair with no border, inside the raised rectangle less one column on each side, where the raised rectangle is the detail's text rectangle plus one column on the left and out to the body's right edge, so it is the one block the eye lands on (D01, D13). The ask and the selection band carry two meanings, what needs an answer and where the cursor is, so they take two fills, and the inset keeps the ask from touching a band that ends at the column's edge (ADR-012). The ask is painted on its rectangle in `src/components/pane_frame.rs`, because the detail is a `Paragraph`, which styles only the cells that hold a glyph. The dock shows the ask's lines without the fill, since the dock is one block.
 
 ### 8.4 State chips (DG-06)
 
@@ -223,6 +223,7 @@ A needs-you row's `●` and a failed row's `✗` draw on a one-cell chip of sect
 Warp's input editor is a raised field at the foot of the window with its prompt and a hint. In Chat the composer's rectangle, from its top rule to its bottom rule and every input row between, stands on the raised pair across the body's width (D04, D09, DL-15).
 
 - The prompt glyph `❯` stays bold, and the placeholder `Enter sends` stays as the hint on the input row, in the pair's muted ink.
+- The input has three looks. Focused: the prompt in the accent ink and the rules in the typing weight. Resting: the muted row. Held: the reason in the muted ink and no caret. On a tier without fills the weight change alone carries them.
 - The two rules stay where 009 drew them, now on the fill, with the bot name in the top rule. P5 allows no new rule, and the editor adds none.
 - Under 8 body rows the composer is one bare row, as 009 drew it, and that row stands on the pair (D09).
 - It costs no row and no column. Mono, 16 colours and `--ascii` draw today's composer.
@@ -236,7 +237,12 @@ Warp draws each command with its output as one block. In Chat an exchange is an 
 - The blank row between two exchanges stays on the page, so the gap between blocks is the divider. No rule is drawn (ADR-003).
 - The operator turn keeps its own band inside the block, as a role with its own fill does (section 4).
 - A working line and a failed turn draw inside their exchange's block with their own marks.
+- A failed exchange keeps the raised pair, and its mark takes the failed chip of section 3.3, with no red fill.
 - It costs no row and no column. Mono, 16 colours and `--ascii` draw today's turns, with the muted `❯` and the reply dot carrying every meaning (009's M57).
+
+### 8.7 The welcome block
+
+The Chat tab's welcome, the centred text an empty conversation shows, stands on the raised pair across its rectangle, with no rule and no row added (DL-17). Mono, 16 colours and `--ascii` draw today's welcome.
 
 ---
 
@@ -316,7 +322,7 @@ Two cases are drawn by their 009 frames rather than by a frame here, because a f
 
 ## 13. BUILD ROWS
 
-The rows DL-01 to DL-16, their files, tests, verify commands and phone and mono forms are the table of `spec.md` section 3, the one copy. Order: DL-01, DL-02, DL-12, DL-03, DL-04, DL-05, DL-06, DL-07, DL-08, DL-09, DL-10, DL-15, DL-16, DL-11, DL-13, DL-14. DL-12 follows DL-02 so that from the query's commit on, `--theme light` never draws light page inks under dark surfaces. Each code row has a test named `dl_NN_<what>`, so `ct dl_NN_` finds it. No value is lifted from a context repo: Orca, OpenMausBot, OpenBot, openhuman-tui and Warp are cited for token roles and patterns only, so no row writes `THIRD_PARTY_NOTICES.md`.
+The rows DL-01 to DL-17, their files, tests, verify commands and phone and mono forms are the table of `spec.md` section 3, the one copy. Order: DL-01, DL-02, DL-12, DL-03, DL-04, DL-05, DL-06, DL-07, DL-08, DL-09, DL-10, DL-15, DL-16, DL-17, DL-11, DL-13, DL-14. DL-12 follows DL-02 so that from the query's commit on, `--theme light` never draws light page inks under dark surfaces. Each code row has a test named `dl_NN_<what>`, so `ct dl_NN_` finds it. No value is lifted from a context repo: Orca, OpenMausBot, OpenBot, openhuman-tui and Warp are cited for token roles and patterns only, so no row writes `THIRD_PARTY_NOTICES.md`.
 
 ---
 
@@ -352,6 +358,6 @@ The operator asked for a look "kinda like warp also". Each of Warp's marks, whet
 | Field | Value |
 |-------|-------|
 | **Mockups** | `design/mockups/D01-activity-120x40.png` to `D18-floor-24x8.png` |
-| **Asked** | Pending, saved for 07:00 on 2026-12-04 (Q110) |
-| **Answer** | Pending |
-| **Approved** | Pending |
+| **Asked** | 07:00 on 2026-12-04, saved under Q110 |
+| **Answer** | Approved as it stands, all 16 DL rows, with the Q110 choices ratified (Q116, about 07:30 on 2026-12-04) |
+| **Approved** | Met |

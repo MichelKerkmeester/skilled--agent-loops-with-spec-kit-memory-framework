@@ -524,7 +524,7 @@ Question 4 asked what an OSC 8 link should wrap. A link target comes from bot ou
 <!-- ANCHOR:adr-006-context -->
 ### Context
 
-Question 5 asked whether `--ascii` keeps the surfaces. Today `banded` drops the turn band in an ASCII frame (`src/style/look.rs:673`).
+Question 5 asked whether `--ascii` keeps the surfaces. Today `banded` drops the turn band in an ASCII frame (`Look::banded` in `src/style/look.rs`).
 
 ### Constraints
 
