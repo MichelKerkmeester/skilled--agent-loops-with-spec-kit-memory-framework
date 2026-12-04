@@ -2537,34 +2537,53 @@ function readSecretValue(name) {
   return readSecretFromPipe(name);
 }
 
+/**
+ * Read secret prompt bytes until Enter, end of input or an abort key.
+ *
+ * @param {() => number | null} nextByte - Reads the next byte or signals end of input.
+ * @returns {{ bytes: number[], stopped: boolean }} The bytes read and whether input aborted.
+ */
+function secretPromptBytes(nextByte) {
+  const bytes = [];
+  let stopped = false;
+  for (;;) {
+    const byte = nextByte();
+    if (byte === null) {
+      stopped = true;
+      break;
+    }
+    if (byte === 0x0d || byte === 0x0a) break;
+    if (byte === 0x7f || byte === 0x08) {
+      bytes.pop();
+      continue;
+    }
+    // Ctrl+C sends no signal in raw mode, so the byte is the only way out.
+    if (byte === 0x03 || byte === 0x04) {
+      stopped = true;
+      break;
+    }
+    bytes.push(byte);
+  }
+  return { bytes, stopped };
+}
+
 // A prompt with echo off, read one byte at a time so a backspace can drop a character the terminal
 // never shows. The mode is restored in a finally, so a failed read never leaves the terminal raw.
 function readSecretFromPrompt(name) {
   const fs = require('node:fs');
   process.stderr.write(`secret value for ${name}: `);
-  const bytes = [];
+  let bytes = [];
   let stopped = false;
   process.stdin.setRawMode(true);
   try {
     const one = Buffer.alloc(1);
-    for (;;) {
+    const nextByte = () => {
       const read = fs.readSync(0, one, 0, 1, null);
-      if (read === 0) {
-        stopped = true;
-        break;
-      }
-      const byte = one[0];
-      if (byte === 0x0d || byte === 0x0a) break;
-      if (byte === 0x7f || byte === 0x08) {
-        bytes.pop();
-        continue;
-      }
-      if ((byte === 0x03 || byte === 0x04) && bytes.length === 0) {
-        stopped = true;
-        break;
-      }
-      bytes.push(byte);
-    }
+      return read === 0 ? null : one[0];
+    };
+    const result = secretPromptBytes(nextByte);
+    bytes = result.bytes;
+    stopped = result.stopped;
   } finally {
     process.stdin.setRawMode(false);
     process.stderr.write('\n');
@@ -3532,4 +3551,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS };
+module.exports = { parseArgs, USAGE, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };

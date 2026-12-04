@@ -955,6 +955,7 @@ describe('dispatch env gate', () => {
 // whose config pins its own state root, so no case reads or writes the
 // operator's real state.
 
+import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 
@@ -1313,4 +1314,48 @@ describe('secret index', () => {
     },
     90_000,
   );
+});
+
+const { secretPromptBytes } = createRequire(import.meta.url)(BOTS_CLI) as {
+  secretPromptBytes: (nextByte: () => number | null) => { bytes: number[]; stopped: boolean };
+};
+
+function promptByteReader(bytes: readonly number[]): () => number | null {
+  let index = 0;
+  return () => bytes[index++] ?? null;
+}
+
+describe('secret prompt keys', () => {
+  it('keeps entered bytes until Enter', () => {
+    expect(secretPromptBytes(promptByteReader([0x61, 0x62, 0x0d]))).toEqual({
+      bytes: [0x61, 0x62],
+      stopped: false,
+    });
+  });
+
+  it('drops the previous byte on backspace', () => {
+    expect(secretPromptBytes(promptByteReader([0x61, 0x7f, 0x62, 0x0d]))).toEqual({
+      bytes: [0x62],
+      stopped: false,
+    });
+  });
+
+  it('stops on Ctrl+C before input', () => {
+    expect(secretPromptBytes(promptByteReader([0x03]))).toMatchObject({ stopped: true });
+  });
+
+  it('stops on Ctrl+C after partial input', () => {
+    expect(secretPromptBytes(promptByteReader([0x61, 0x62, 0x03, 0x0d]))).toMatchObject({ stopped: true });
+  });
+
+  it('stops on Ctrl+D after partial input without keeping the abort byte', () => {
+    expect(secretPromptBytes(promptByteReader([0x61, 0x62, 0x04]))).toEqual({
+      bytes: [0x61, 0x62],
+      stopped: true,
+    });
+  });
+
+  it('stops when input ends after partial input', () => {
+    expect(secretPromptBytes(promptByteReader([0x61]))).toMatchObject({ stopped: true });
+  });
 });
