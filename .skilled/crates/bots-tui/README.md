@@ -22,7 +22,7 @@ The screen polls every 5 seconds while something changes and every 10 once a pol
 
 Current state:
 
-- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. Every other choice comes from argv.
+- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and only under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. Every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
 - Licence `MIT AND Apache-2.0`: the crate is MIT, with one Apache-2.0 file, `src/notify_osc.rs`, named in the licence section.
 

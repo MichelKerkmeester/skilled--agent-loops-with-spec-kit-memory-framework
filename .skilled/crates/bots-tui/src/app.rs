@@ -313,6 +313,16 @@ impl<'t, B: Backend> Drop for App<'t, B> {
     }
 }
 
+/// The notifier a start takes. The detection reads `TERM_PROGRAM` and `TMUX`, which only a
+/// `--bell` start uses, so a start without the flag never reads them.
+fn notifier_for(bell: bool, detect: impl FnOnce() -> Option<OscBackend>) -> Option<OscBackend> {
+    if bell {
+        detect()
+    } else {
+        None
+    }
+}
+
 /// Runs the loop until it quits and returns its exit code.
 pub fn run<B: Backend>(
     terminal: &mut Terminal<B>,
@@ -323,7 +333,7 @@ pub fn run<B: Backend>(
 ) -> i32 {
     let mut app = App::new(terminal, program, opts);
     app.set_bell(bell);
-    app.set_notifier(OscBackend::detect());
+    app.set_notifier(notifier_for(bell, OscBackend::detect));
     // The guard has entered title mode, so the screen names itself before the first read lands.
     app.write_title(0);
     let tx = app.sender();
@@ -753,6 +763,31 @@ mod tests {
         assert_eq!(code, 128 + libc::SIGTERM);
         assert!(terminal.backend().frames >= 2, "the loop never drew again");
         assert_eq!(crate::terminal::take_signal(), None);
+    }
+
+    /// A start without `--bell` never asks for the terminal variables, and a start with it does.
+    #[test]
+    fn tx_01_only_a_bell_start_detects_the_notifier() {
+        let mut asked = false;
+        assert!(notifier_for(false, || {
+            asked = true;
+            None
+        })
+        .is_none());
+        assert!(!asked, "a start without --bell read the terminal variables");
+
+        let found = notifier_for(true, || {
+            crate::notify_osc::NotificationCapabilities::from_env(
+                true,
+                Some(std::ffi::OsStr::new("iTerm.app")),
+                None,
+            )
+            .map(OscBackend::new)
+        });
+        assert!(
+            found.is_some(),
+            "a --bell start keeps what the detection found"
+        );
     }
 
     #[test]
