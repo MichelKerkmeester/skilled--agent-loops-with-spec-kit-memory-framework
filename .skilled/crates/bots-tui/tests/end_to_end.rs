@@ -679,3 +679,25 @@ fn tx_17_the_theme_list_opens_on_the_launch_theme() {
         assert_eq!(previewed, Some(next), "Down from {label}");
     }
 }
+
+/// The app takes `--mono` from its options, so the theme list it opens offers Mono alone.
+#[test]
+fn tx_17_a_mono_start_limits_the_list_to_mono() {
+    use bots_tui::style::look::ThemeName;
+    let (cols, rows) = (80u16, 24u16);
+    let fx = common::fixture::fixture("e2e-theme-mono-start", "ok");
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    let opts = Options {
+        mono: true,
+        ..Options::default()
+    };
+    let mut app = App::new(&mut terminal, fx.program.clone(), opts);
+    assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
+    assert_eq!(app.handle(Msg::Key(Key::Alt('t'))), None);
+    assert!(app.state.themes.is_some(), "Alt+T opened the list");
+    assert_eq!(
+        bots_tui::state::theme_choices(&app.state),
+        &[ThemeName::Mono]
+    );
+}
