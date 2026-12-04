@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.13.0
+version: 1.0.14.0
 ---
 
 # Terminal screen
@@ -75,11 +75,12 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | `.skilled/crates/bots-tui/src/lib.rs` | Shared | The argument parser, the version line and the run entry |
 | `.skilled/crates/bots-tui/src/main.rs` | Shared | Passes argv in and the exit code out |
 | `.skilled/crates/bots-tui/src/app.rs` | Shared | The loop that draws a frame and reads the next message |
-| `.skilled/crates/bots-tui/src/state.rs` | Shared | The reducer, the context stack, the pane states and the answer path |
-| `.skilled/crates/bots-tui/src/keys.rs` | Shared | The key table, its seven contexts and the label each row draws |
+| `.skilled/crates/bots-tui/src/state/` | Shared | The context stack, the pane states and the chat, help and palette facts the frame reads |
+| `.skilled/crates/bots-tui/src/update/` | Shared | The reducer and the answer path, with the wheel and click arms |
+| `.skilled/crates/bots-tui/src/keys/` | Shared | The key table, its ten contexts and the label each row draws |
 | `.skilled/crates/bots-tui/src/style/` | Shared | The style sheet, the System, Dark, Light and Mono themes and the glyph table |
 | `.skilled/crates/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
-| `.skilled/crates/bots-tui/src/cli.rs` | Shared | Runs the bots verbs as child processes, the three chat calls included |
+| `.skilled/crates/bots-tui/src/cli/` | Shared | Runs the bots verbs as child processes, the three chat calls included |
 | `.skilled/crates/bots-tui/src/data.rs` | Shared | The read worker and the chat worker with the job queues they drain |
 | `.skilled/crates/bots-tui/src/event.rs` | Shared | The terminal events and the clock |
 | `.skilled/crates/bots-tui/src/terminal.rs` | Shared | The terminal guard and the signal handling |

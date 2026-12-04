@@ -1,7 +1,7 @@
 ---
 title: "BOT-082 -- Several chat turns, the history walk and the clear that keeps its line"
 description: "This scenario proves that three sends stack six messages under a climbing caption and push the first exchange under the earlier marker, that Up in the empty composer recalls `three` then `two` and Down returns to `three`, that an edited recall sends as the new turn `three again`, that Ctrl+U clears a typed draft and the history keeps it as its newest line for Up to bring back, that a Ctrl+J draft of two lines sends as one turn with its line feeds kept, and that the read after exit counts ten messages with the two-line text stored whole."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-082 -- Several chat turns, the history walk and the clear that keeps its line
@@ -260,8 +260,10 @@ Copy the first landed frame with the caption and the composer row. Copy the fram
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys.rs` | The rows that bind `Enter send`, `Ctrl+J new line`, `↑↓ history` and `Ctrl+U clear` in chat typing |
-| `.skilled/crates/bots-tui/src/state.rs` | The history a conversation seeds and every send and clear grows, the recall and the clear, the send, and the window and marker math |
+| `.skilled/crates/bots-tui/src/keys/chat.rs` | The rows that bind `Enter send`, `Ctrl+J new line`, `↑↓ history` and `Ctrl+U clear` in chat typing |
+| `.skilled/crates/bots-tui/src/update/reads.rs` | The history a conversation's first read seeds |
+| `.skilled/crates/bots-tui/src/update/chat.rs` | The history every send and clear grows, with the recall, the clear and the send |
+| `.skilled/crates/bots-tui/src/layout/chat.rs` | The window and marker math the transcript lines take |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The prompt row, the hint words and the draft rows the composer draws, with its tests |
 | `.skilled/crates/bots-tui/src/components/turn.rs` | The operator's turn on its band, the reply's bullet and the facts line under each, with its tests |
 | `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |

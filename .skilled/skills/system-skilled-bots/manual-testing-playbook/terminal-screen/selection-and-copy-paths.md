@@ -1,7 +1,7 @@
 ---
 title: "BOT-073 -- Every selection the body marks is copied, and the status row names the path it took"
 description: "This scenario proves that a drag across a reply reverses its cells and on release leaves `Copied 9 characters with pbcopy` on the status row while `pbpaste` prints `stub done`, that a double click takes the word and a triple click the whole drawn line, that `Ctrl+Shift+C` copies the held selection again and does nothing with nothing selected, that an arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each clear the selection, and that the copy names `pbcopy and tmux`, `OSC 52` or `Copy failed: pbcopy not found` as the environment says."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-073 -- Every selection the body marks is copied, and the status row names the path it took
@@ -231,12 +231,13 @@ Copy the whole frame at seven decisive moments: the reply row with the drag's re
 | File | Role |
 |---|---|
 | `.skilled/crates/bots-tui/src/clipboard.rs` | Chooses the copy paths from the environment and writes the result line |
-| `.skilled/crates/bots-tui/src/state.rs` | Holds the selection, the copy key, the clearing messages and the release copy |
+| `.skilled/crates/bots-tui/src/state/mod.rs` | Holds the selection |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | The copy key, the clearing messages and the release copy |
 | `.skilled/crates/bots-tui/src/selection.rs` | Reads the selected cells, the word and the line from the drawn frame |
 | `.skilled/crates/bots-tui/src/components/selection_mark.rs` | Patches the selection role over the cells it covers |
 | `.skilled/crates/bots-tui/src/components/status_line.rs` | Draws the copy's toast on the status row |
 | `.skilled/crates/bots-tui/src/event.rs` | Turns `Ctrl+Shift+C` into the copy key and leaves `Ctrl+C` alone |
-| `.skilled/crates/bots-tui/src/cli.rs` | Runs each clipboard tool and names why one failed |
+| `.skilled/crates/bots-tui/src/cli/parse.rs` | Runs each clipboard tool and names why one failed |
 | `.skilled/crates/bots-tui/tests/end_to_end.rs` | Asserts the local tool, the tmux buffer, the OSC 52 path and the failure row |
 | `.skilled/crates/bots-tui/tests/chat.rs` | Asserts the toast's text and that it expires |
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-059 -- Start-up opens on Chat with the composer focused"
 description: "This scenario proves that the screen opens on the Chat tab with `pb-chat · 1 bot ready`, `No run yet`, the five key lines `type + Enter`, `Alt+1 2 3`, `?`, `Esc /` and `click`, and `Message pb-chat` in the composer, that typing `1 2 3 ?` keeps every character in the draft with no tab change and no help panel, that Ctrl+U clears the draft and `?` then opens the key list with the `Ctrl+U clear` row, that Esc closes help and Esc again leaves typing to `Enter to type`, that a bare `1` outside typing resolves to no action, and that Ctrl+D twice exits."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-059 -- Start-up opens on Chat with the composer focused
@@ -131,8 +131,8 @@ Each turn's screen text as it appeared: the launch frame in full, the composer r
 4. The welcome block reads `Loading the conversation.`: the first chat read has not landed. Wait for the next frame.
 5. The screen opens on another tab: read `start_state` and its `active_tab` and `start_on_chat` fields.
 6. The composer reads `❯ Enter to type` at launch: the start-up choice did not enter typing. Read the start-up branch that sets `ChatMode::Typing`.
-7. A digit in turn 2 changes the tab: a row matches the digit ahead of the printable row. Read the Chat rows in `keys.rs`.
-8. `?` opens help with text in the draft: the row lost its empty-draft condition. Read the `?` row in `keys.rs`.
+7. A digit in turn 2 changes the tab: a row matches the digit ahead of the printable row. Read the Chat rows in `keys/chat.rs`.
+8. `?` opens help with text in the draft: the row lost its empty-draft condition. Read the `?` row in `keys/chat.rs`.
 9. One Ctrl+D leaves the screen: the hint was already armed by a press the operator did not intend, or the two presses were more than two seconds apart. Read the exit arm and the hint lifetime.
 10. The transcript holds a message: a key sent the draft. Read the send row and the keys the run pressed.
 
@@ -151,14 +151,17 @@ Each turn's screen text as it appeared: the launch frame in full, the composer r
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/state.rs` | The start-up state, the composer's typing mode, the help close and the exit hint |
-| `.skilled/crates/bots-tui/src/keys.rs` | The typing rows, the empty-draft help row, the exit row and the overlay's digit row |
+| `.skilled/crates/bots-tui/src/state/mod.rs` | The start-up state |
+| `.skilled/crates/bots-tui/src/update/chat.rs` | The composer's typing mode |
+| `.skilled/crates/bots-tui/src/update/shell.rs` | The help close |
+| `.skilled/crates/bots-tui/src/state/context.rs` | The exit hint |
+| `.skilled/crates/bots-tui/src/keys/` | The typing rows, the empty-draft help row, the exit row and the overlay's digit row |
 | `.skilled/crates/bots-tui/src/components/welcome.rs` | The heading, the last-run line and the key lines |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The `Message <bot>` and `Enter to type` composer lines |
 | `.skilled/crates/bots-tui/src/components/tab_bar.rs` | The four tabs and the active cell |
 | `.skilled/crates/bots-tui/src/components/help_panel.rs` | Draws the key list the `?` opens |
 
-The four tabs, the bracket pair and `Ctrl+D` are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:205]. Digits picking only inside an overlay is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:206]. The start-up state is [SOURCE: .skilled/crates/bots-tui/src/state.rs:2936], the typing choice at start-up is [SOURCE: .skilled/crates/bots-tui/src/state.rs:2961], and the exit hint is [SOURCE: .skilled/crates/bots-tui/src/state.rs:2526].
+The four tabs, the bracket pair and `Ctrl+D` are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:205]. Digits picking only inside an overlay is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:206]. The start-up state is [SOURCE: .skilled/crates/bots-tui/src/state/mod.rs:459], the typing choice at start-up is [SOURCE: .skilled/crates/bots-tui/src/update/chat.rs:251], and the exit hint is [SOURCE: .skilled/crates/bots-tui/src/state/context.rs:42].
 
 ---
 

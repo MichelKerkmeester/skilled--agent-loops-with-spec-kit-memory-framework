@@ -1,7 +1,7 @@
 ---
 title: "BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields"
 description: "This scenario proves that at 90x30 with a row selected `d` covers the whole body with the row's detail and `d` or Esc closes it, that from 100 columns the detail column already draws beside the list and `d` does nothing, that from 28 body rows the list docks four detail lines under a rule at the pane's bottom, and that on the Chat tab with no draft `d` docks the conversation's fields panel under the transcript and `d` or Esc closes it."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields
@@ -193,8 +193,9 @@ Each turn's screen text as it appeared: the Activity list with the parked row in
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys.rs` | The list's `d` row with its `NoDetailColumn` condition, the Chat tab's `d` row and the Detail context's `d` and Esc rows |
-| `.skilled/crates/bots-tui/src/state.rs` | The open and close of the detail and the fields panel, the detail column test and the start-up bot choice |
+| `.skilled/crates/bots-tui/src/keys/` | The list's `d` row with its `NoDetailColumn` condition, the Chat tab's `d` row and the Detail context's `d` and Esc rows |
+| `.skilled/crates/bots-tui/src/update/` | The open and close of the detail and the fields panel, plus the start-up bot choice |
+| `.skilled/crates/bots-tui/src/state/` | The detail column test |
 | `.skilled/crates/bots-tui/src/screens/activity.rs` | The page over the whole body and the dock of four lines beside the list window |
 | `.skilled/crates/bots-tui/src/components/detail_block.rs` | The page's header, ask and facts, the dock's four lines and the Chat fields' lines |
 | `.skilled/crates/bots-tui/src/components/pane_frame.rs` | The paint that puts the page over the body and the rule above the dock's lines |

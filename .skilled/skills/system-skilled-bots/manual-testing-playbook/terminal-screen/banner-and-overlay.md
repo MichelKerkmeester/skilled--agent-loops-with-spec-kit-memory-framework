@@ -1,7 +1,7 @@
 ---
 title: "BOT-045 -- Every bound key is drawn in the frame that binds it"
 description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `/` and `Ctrl+D`, that the inbox footer names `Enter open`, that both overlays name `↑↓`, `Enter`, `1-9`, `t`, `n` and `Esc` and the decision overlay adds `y`, with `n deny` drawn before any approve key, and that the tab bar holds the four tabs."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # BOT-045 -- Every bound key is drawn in the frame that binds it
@@ -61,7 +61,7 @@ diff "$W/footer.txt" "$W/footer-seen.txt"; echo "exit=$?"
 printf '%s\n' 'Enter open' '↑↓ move' 'Enter pick' 't type' 'n deny' 'y approve once' '1-9 pick' 'Esc close' | sort > "$W/overlay.txt"
 rg -o 'Enter open|↑↓ move|Enter pick|t type|n deny|y approve once|1-9 pick|Esc close' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/overlay-seen.txt"
 diff "$W/overlay.txt" "$W/overlay-seen.txt"; echo "exit=$?"
-rg -n 'label: "n deny"|label: "y approve once"' "$REPO_ROOT/.skilled/crates/bots-tui/src/keys.rs"; echo "exit=$?"
+rg -n 'label: "n deny"|label: "y approve once"' "$REPO_ROOT/.skilled/crates/bots-tui/src/keys/overlay.rs"; echo "exit=$?"
 # 5. Turn 5: read the tab labels in the tab bar.
 rg -n '\(Tab::(Activity|Inbox|Routines|Chat), "' "$REPO_ROOT/.skilled/crates/bots-tui/src/components/tab_bar.rs"; echo "exit=$?"
 # Last. Remove the throwaway world.
@@ -132,7 +132,7 @@ Both `cargo test` outputs with their exits, both `diff` exits with their empty o
 | File | Role |
 |---|---|
 | `.skilled/crates/bots-tui/src/app.rs` | Draws one frame per message |
-| `.skilled/crates/bots-tui/src/state.rs` | Holds the tab and overlay state the frame reads |
+| `.skilled/crates/bots-tui/src/state/` | Holds the tab and overlay state the frame reads |
 | `.skilled/crates/bots-tui/tests/render_keys.rs` | The test-backend assertions that every bound key is drawn |
 | `.skilled/crates/bots-tui/tests/panes.rs` | One buffer snapshot per pane per state at both sizes |
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with footer line 1 reading `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -150,7 +150,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-Copy the frame at five decisive moments: the composer at rest after Turn 1, the Activity pane with its caption, heading and needs-you row after Turn 2, the prompt after Turn 5, the crumb and `Esc back` footer after Turn 6, and the draft held across `Alt+2` in Turn 10. Keep the park line with its `exit=5`, both enable lines with their exits, and the whole inbox read with its `open` and `null` row and its `exit=0`. Every quoted line is checked in `.skilled/crates/bots-tui/src/keys.rs`, `.skilled/crates/bots-tui/src/components/tab_bar.rs`, `.skilled/crates/bots-tui/src/components/composer.rs` and the other files the anchors table names.
+Copy the frame at five decisive moments: the composer at rest after Turn 1, the Activity pane with its caption, heading and needs-you row after Turn 2, the prompt after Turn 5, the crumb and `Esc back` footer after Turn 6, and the draft held across `Alt+2` in Turn 10. Keep the park line with its `exit=5`, both enable lines with their exits, and the whole inbox read with its `open` and `null` row and its `exit=0`. Every quoted line is checked in `.skilled/crates/bots-tui/src/keys/`, `.skilled/crates/bots-tui/src/components/tab_bar.rs`, `.skilled/crates/bots-tui/src/components/composer.rs` and the other files the anchors table names.
 
 ### Pass / Fail
 
@@ -165,12 +165,12 @@ Copy the frame at five decisive moments: the composer at rest after Turn 1, the 
 3. `Alt+2` arrives but the tab bar never counts `(1)`: the inbox read has not landed, and the count draws only from the read payload. Wait one poll, or press `r` on the Inbox tab and read again.
 4. `Enter` on the needs-you row does nothing: the inbox read has not landed either, because the drill names the item out of it. Wait for the ask to draw under the row, then press `Enter` again.
 5. The drill opens the wrong item or a prompt for another bot: more than one item is open in the world. Rebuild the world fresh; the drill opens the oldest open item of the row's bot.
-6. The first `Esc` returns to Activity with the prompt still open: the close and the return collapsed into one step. Read the `Esc` rows in `.skilled/crates/bots-tui/src/keys.rs`: the overlay's close row must resolve before the shell's drill row.
+6. The first `Esc` returns to Activity with the prompt still open: the close and the return collapsed into one step. Read the `Esc` rows in `.skilled/crates/bots-tui/src/keys/`: the overlay's close row must resolve before the shell's drill row.
 7. The return lands on Inbox or on another row: the drill origin was dropped or never set. A tab key pressed between the two `Esc` presses drops the way back; redo the drill without touching a tab key in between.
 8. The crumb `from Activity` never draws: the tab bar's form dropped it for room. Widen the terminal to 100 columns and compare the drawn bar with the crumb rule in `.skilled/crates/bots-tui/src/components/tab_bar.rs`.
 9. `Esc back` is missing from footer line 1: the terminal is narrower than named, so a whole label was dropped. Resize to 100 columns by 30 rows and read the footer again.
 10. `Ctrl+L` leaves the frame broken until the next key: the repaint cleared the buffer but the next draw never came. Read the redraw effect in `.skilled/crates/bots-tui/src/app.rs` and compare the drawn frame with the reducer's effect.
-11. The draft is empty after `Alt+2`: a tab switch cleared the composer. Read the tab action in `.skilled/crates/bots-tui/src/state.rs` and confirm nothing on that path clears `chat_view.draft`.
+11. The draft is empty after `Alt+2`: a tab switch cleared the composer. Read the tab action in `.skilled/crates/bots-tui/src/update/shell.rs` and confirm nothing on that path clears `chat_view.draft`.
 12. The final inbox read prints an answer: a key on the walk sent one. Read the prompt's choice keys in the key table and find the turn that answered, then rerun the block in a fresh world.
 
 ---
@@ -188,8 +188,10 @@ Copy the frame at five decisive moments: the composer at rest after Turn 1, the 
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys.rs` | The tab, cycle, drill, refresh, redraw and leave rows, the footer line each lands on and the conditions each one holds under |
-| `.skilled/crates/bots-tui/src/state.rs` | The tab order and its wrap, the drill origin, the return to the same row and the draft that survives a tab switch |
+| `.skilled/crates/bots-tui/src/keys/` | The tab, cycle, drill, refresh, redraw and leave rows, the footer line each lands on and the conditions each one holds under |
+| `.skilled/crates/bots-tui/src/ids.rs` | The tab order and its wrap |
+| `.skilled/crates/bots-tui/src/update/lists.rs` | The drill origin and the return to the same row |
+| `.skilled/crates/bots-tui/src/update/shell.rs` | The draft that survives a tab switch |
 | `.skilled/crates/bots-tui/src/components/tab_bar.rs` | The four labels, the `(N)` count and the `from <tab>` crumb |
 | `.skilled/crates/bots-tui/src/components/footer_keys.rs` | The footer lines the labels land on, kept by priority and drawn whole |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>` and the drawn draft rows |

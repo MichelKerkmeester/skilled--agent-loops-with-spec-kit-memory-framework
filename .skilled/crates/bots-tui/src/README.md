@@ -13,11 +13,11 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`src/` holds every module of the `bots-ui` binary. `lib.rs` parses argv and opens the terminal, `app.rs` runs the loop that draws a frame and reduces the next message and `state.rs` owns the screen state and the reducer that turns a message into an effect. The folder reads the bots CLI's JSON verbs and writes one answer, so it opens no state file of its own.
+`src/` holds every module of the `bots-ui` binary. `lib.rs` parses argv and opens the terminal, `app.rs` runs the loop that draws a frame and reduces the next message, `state/` owns the screen state and `update/` the reducer that turns a message into an effect. The folder reads the bots CLI's JSON verbs and writes one answer, so it opens no state file of its own.
 
-The modules split along one axis: what a module is allowed to touch. `cli.rs` is the only module that starts a child process, `terminal.rs` is the only one that changes a terminal mode, `keys.rs` is the only one that defines a key row and only `components/` and `screens/` draw a cell. Every other module passes data between those edges.
+The modules split along one axis: what a module is allowed to touch. `cli/` is the only module that starts a child process, `terminal.rs` is the only one that changes a terminal mode, `keys/` is the only one that defines a key row and only `components/` and `screens/` draw a cell. Every other module passes data between those edges.
 
-Five folders hold the screen's own layers. `text/` holds the pure string functions, `style/` decides every colour, glyph and size, `layout/` measures the rectangles and rows, `components/` builds one visual part per file and `screens/` puts the parts where they stand.
+Five folders hold the screen's own layers. `text/` holds the pure string functions, `style/` decides every colour, glyph and size, `layout/` measures the rectangles and rows, `components/` builds one visual part per file and `screens/` puts the parts where they stand. Four more hold the pieces under them: `state/` the screen state, `update/` the reducer, `keys/` the key table and `cli/` the child process calls.
 
 ---
 
@@ -34,19 +34,19 @@ Five folders hold the screen's own layers. `text/` holds the pure string functio
    TerminalEvents       |                             |
    Msg                  |  Msg                        v
                         v                        style/  Theme, Look
-                     state.rs  update
+                     state/  update/
                         |  Effect
                         v
                      data.rs  Worker, ChatWorker
                         |  Job
                         v
-                     cli.rs  read, read_refresh, answer, chat_send
+                     cli/    read, read_refresh, answer, chat_send
                         |  stdout
                         v
                      model.rs  payload types
 ```
 
-The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, a merged refresh, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `screens::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs`, `layout/`, `components/` and `screens/` import its types, and `state.rs` imports `keys.rs`, `model.rs`, `layout::overlay` and `style::metrics`. The reducer needs the prompt's list layout from `layout/overlay.rs` (`ListLayout` and `layout`) to tell whether a picked row is in full view and to page the list, and `overlay.rs` calls `state::wrap`, so `state.rs` and `layout/` import each other.
+The diagram follows the control path, not the imports. `update/` returns an `Effect`, and `app.rs` hands a fetch, a merged refresh, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli/`. `app.rs` also calls `screens::draw` once per frame, and `update/` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state/` is the shared base: `data.rs`, `cli/`, `layout/`, `update/`, `components/` and `screens/` import its types, and `state/` imports `ids.rs`, `keys/`, `model.rs`, `text/`, `style/` and `clipboard.rs`. `model.rs` takes its ids from `ids.rs` instead, `layout/` takes `state/` and `text/`, and no cycle joins `state/` and `layout/`, so the reducer reads the prompt's list layout from `layout::overlay` and wraps through `text::wrap`.
 
 ---
 
@@ -55,16 +55,18 @@ The diagram follows the control path, not the imports. `state.rs` returns an `Ef
 ```text
 src/
 ├── app.rs          # the loop that draws a frame and reads the next message
-├── cli.rs          # runs the bots verbs and the helper tools as child processes
+├── cli/            # runs the bots verbs and the helper tools as child processes
 ├── clipboard.rs    # where a copy goes: the clipboard tool, the tmux buffer or OSC 52
 ├── data.rs         # the read worker, the chat worker and the thread guard
 ├── event.rs        # crossterm events, the clock and the signal message
-├── keys.rs         # the key table, its contexts and the footer labels
+├── ids.rs          # the names every module shares: the ids, the clock, the tabs and the surfaces
+├── keys/           # the key table, its contexts and the footer labels
 ├── lib.rs          # the argument parser, the version line and the run entry
 ├── main.rs         # passes argv in and the exit code out
 ├── model.rs        # the payload shapes and the chat transcript
 ├── selection.rs    # the in-app text selection and the text it holds
-├── state.rs        # the screen state, the message set and the reducer
+├── state/          # the screen state, its messages and the questions the screen asks of it
+├── update/         # the reducer: how a message becomes an effect
 ├── terminal.rs     # the terminal guard and the signal handler
 ├── text/           # the pure string functions
 ├── style/          # the style sheet, its resolver, the theme and the sizes
@@ -82,10 +84,12 @@ src/
 | `main.rs` | Passes argv in and the exit code out. | `main` |
 | `lib.rs` | The argument parser, the version line, the environment reads and the run entry. | `CONTRACT`, `Args`, `Options`, `env_mono`, `env_tier`, `version_line`, `parse_args`, `local_offset`, `run`, `main_with`, `main_with_env` |
 | `app.rs` | The loop that draws a frame and reads the next message. | `App`, `App::new`, `App::sender`, `App::handle`, `App::settle`, `App::draw`, `title_text`, `run` |
-| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Effect::FetchRefresh`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `OverlayView`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `ListRow`, `update`, `on_key`, `apply`, `refresh`, `merge_refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond`, `list_rows`, `row_label`, `wrap` |
-| `keys.rs` | The key table, its contexts and the label each row draws. | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `Action`, `Action::PickRow`, `Cond`, `SHELL_ROWS`, `LIST_ROWS`, `OVERLAY_ROWS`, `CHAT_ROWS`, `rows`, `resolve`, `row_holds`, `palette_filtered`, `palette_action` |
+| `ids.rs` | The names every module shares: the ids, the epoch clock, the tabs and the surfaces. | `EpochMs`, `ItemId`, `BotId`, `Tab`, `Surface` |
+| `state/` | The screen state, its messages, its view types and the questions the screen asks of it. | `State`, `Msg`, `Effect`, `Effect::FetchRefresh`, `Payload`, `Remote`, `PaneView`, `PaneState`, `Overlay`, `OverlayView`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `ListRow`, `context_stack`, `cond`, `list_rows`, `row_label` |
+| `update/` | How the state changes: the reducer's entry points, one file per area, and the merged refresh it plans as one `Effect::FetchRefresh`. | `update`, `on_key`, `apply`, `refresh`, `merge_refresh`, `on_fetched`, `on_answered` |
+| `keys/` | The key table, its contexts and the label each row draws. | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `Action`, `Action::PickRow`, `Cond`, `SHELL_ROWS`, `LIST_ROWS`, `OVERLAY_ROWS`, `CHAT_ROWS`, `THEME_ROWS`, `rows`, `resolve`, `row_holds`, `palette_filtered`, `palette_action` |
 | `model.rs` | The payload shapes, the chat transcript and the conversation list. | `StatusPayload`, `StatusRow`, `StatusLastRun`, `ListenerRow`, `ActivityPayload`, `ActivityGroup`, `ActivityRow`, `InboxPayload`, `InboxItem`, `Grant`, `RoutinesPayload`, `Routine`, `LastRun`, `LastFire`, `Missed`, `Start`, `Transcript`, `ConversationList`, `ConversationSummary`, `Message`, `Role`, `RunState`, `ItemState`, `until_label`, `parse_utc` |
-| `cli.rs` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included. | `Program`, `Program::production`, `Program::read_argv`, `Program::answer_argv`, `Program::verb_argv`, `Program::chat_transcript_argv`, `Program::chat_transcript_in_argv`, `Program::chat_list_argv`, `Program::chat_send_argv`, `Program::chat_send_in_argv`, `verb`, `read`, `read_refresh`, `chat_transcript`, `chat_transcript_in`, `chat_list`, `answer`, `send_verb`, `send_verb_unbounded`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `first_line`, `refusal_name`, `run_helper` |
+| `cli/` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included. | `Program`, `Program::production`, `Program::read_argv`, `Program::answer_argv`, `Program::verb_argv`, `Program::chat_transcript_argv`, `Program::chat_transcript_in_argv`, `Program::chat_list_argv`, `Program::chat_send_argv`, `Program::chat_send_in_argv`, `verb`, `read`, `read_refresh`, `chat_transcript`, `chat_transcript_in`, `chat_list`, `answer`, `send_verb`, `send_verb_unbounded`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `first_line`, `refusal_name`, `run_helper` |
 | `clipboard.rs` | Where a copy goes, chosen from the environment: `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, the tmux paste buffer inside tmux, and OSC 52 over SSH, plus the toast each copy leaves. | `Clipboard`, `Clipboard::plan`, `Clipboard::from_env`, `Clipboard::run_tools`, `Tool`, `Copied`, `osc52`, `toast_text` |
 | `selection.rs` | The in-app text selection: the cells a drag, a double-click or a triple-click covers in the body, and the text they hold in the drawn frame. | `Selection`, `Selection::covers`, `Selection::text`, `frame`, `word_at`, `line_at`, `url_at` |
 | `data.rs` | The worker thread that runs every read, the merged refresh and the two writes, and the chat worker that runs each send. | `Job`, `Job::FetchRefresh`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
@@ -107,16 +111,16 @@ src/
 
 | Boundary | Rule |
 |---|---|
-| Child processes | Only `cli.rs` builds a `Command` and spawns a child. `data.rs` asks it for a call and never starts one itself. |
+| Child processes | Only `cli/` builds a `Command` and spawns a child. `data.rs` asks it for a call and never starts one itself. |
 | Terminal modes | Only `terminal.rs` turns raw mode, the alternate screen, bracketed paste and the hidden cursor on and off, and only it installs the signal handler. |
 | Terminal events | Only `event.rs` polls and reads crossterm events and reads the terminal size. |
-| Key table | Only `keys.rs` defines a `Row`. `state.rs` resolves a press through `keys::resolve`, and `components/footer_keys.rs` and `components/banner.rs` read the same table for their labels. |
-| Payload shapes | Only `model.rs` derives `Deserialize` for a payload struct. `state.rs` derives it on the `ItemId` and `BotId` newtypes those payloads carry. |
+| Key table | Only `keys/` defines a `Row`. `update/` resolves a press through `keys::resolve`, `state/palette.rs` asks the same call which action a menu entry runs, and `components/footer_keys.rs` and `components/banner.rs` read the table for their labels. |
+| Payload shapes | Only `model.rs` derives `Deserialize` for a payload struct. `ids.rs` derives it on the `ItemId` and `BotId` newtypes those payloads carry. |
 | Drawing | Only `screens/` decides what draws and in what order. `app.rs` owns the `Terminal` and calls `screens::draw` once per frame, and a component draws only into the area a screen hands it. |
 | Style | Only `style/` names a colour, a weight, a border or a glyph. A file that draws takes a `Look`, which resolves a role and a glyph from the sheet, so no colour or glyph is spelled at the drawing site. |
 | Measurement | Only `layout/` measures. A component asks for a rectangle or a line list and draws into it. |
-| Import direction | `components/` never names `screens/`, and a screen names the parts it draws. `text/` names `model` and `state` only, and `layout/` takes only `style::metrics` from `style/`. `tests/architecture.rs` holds these rows in its import table and fails on a new edge. |
-| Threads | `app.rs` starts the input thread. `data.rs` starts the read worker and the chat worker. `cli.rs` starts a stderr reader thread per write child, so the call returns while the child still runs and the child's first stderr line is kept. |
+| Import direction | `components/` never names `screens/`, and a screen names the parts it draws. `text/` names `ids` and `model` only, and `layout/` takes only `style::metrics` from `style/`. `tests/architecture.rs` holds these rows in its import table and fails on a new edge. |
+| Threads | `app.rs` starts the input thread. `data.rs` starts the read worker and the chat worker. `cli/` starts a stderr reader thread per write child, so the call returns while the child still runs and the child's first stderr line is kept. |
 
 The loop thread never starts a process and never blocks on one. A read, a write and a chat send each leave through a worker, and a reply comes back as a `Msg` on the same channel the input thread uses. A poll that owes the inbox and a surface beside it leaves as one `Job::FetchRefresh`, so one child answers them all, while the chat read keeps its own child beside it. The reducer waits 5 seconds before the next poll while something changes and 10 once a poll found nothing new.
 

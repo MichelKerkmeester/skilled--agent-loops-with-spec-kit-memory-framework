@@ -1,7 +1,7 @@
 ---
 title: "BOT-061 -- The composer edits, stashes and holds a draft without sending it"
 description: "This scenario proves that the Chat composer grows a row per line feed and stops at five, that `Ctrl+J`, a backslash then `Enter`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y`, `Ctrl+A`, `Ctrl+E`, `Ctrl+S`, `Ctrl+U`, `Esc` and `Enter` edit, set aside, clear and keep the draft, and that no line is sent."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-061 -- The composer edits, stashes and holds a draft without sending it
@@ -206,8 +206,8 @@ Copy the frame at four decisive moments: the two row composer after Turn 2, the 
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys.rs` | The Chat rows: `Ctrl+J`, the backslash `Enter`, `Ctrl+S`, `Ctrl+U`, the word and line deletes, the puts back and the caret moves |
-| `.skilled/crates/bots-tui/src/state.rs` | The stash swap, the clear that keeps the draft, the history recall, the readline edit and the five row cap |
+| `.skilled/crates/bots-tui/src/keys/chat.rs` | The Chat rows: `Ctrl+J`, the backslash `Enter`, `Ctrl+S`, `Ctrl+U`, the word and line deletes, the puts back and the caret moves |
+| `.skilled/crates/bots-tui/src/update/` | The stash swap, the clear that keeps the draft, the history recall, the readline edit and the five row cap |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The drawn draft rows, the caret and the `stash` mark on the top rule |
 | `.skilled/crates/bots-tui/src/style/metrics.rs` | `COMPOSER_FRAMED_ROWS` and `COMPOSER_MAX_ROWS` |
 | `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption and its message count |

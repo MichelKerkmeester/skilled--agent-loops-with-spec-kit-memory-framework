@@ -1,7 +1,7 @@
 ---
 title: "BOT-067 -- Themes and the theme list"
 description: "This scenario proves that each of the four `--theme` values opens the screen in its own inks, that `--theme neon` is refused with `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line at exit 2, and that the `Theme` list draws `System`, `Dark`, `Light` and `Mono` with the cursor `❯` on the theme the screen opened in, previews each theme on the whole screen as `Down` moves, puts the opening theme back on `Esc`, keeps `Light` on `Enter`, and offers `Mono` alone while colour is off."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-067 -- Themes and the theme list
@@ -218,10 +218,13 @@ Copy the frame from each of the three theme launches with the operator's turn on
 | `.skilled/crates/bots-tui/src/lib.rs` | The `--theme` flag, its four values, the refusal message, the usage line and exit 2, and `NO_COLOR` forcing mono |
 | `.skilled/crates/bots-tui/src/style/look.rs` | `ThemeName`, its four labels, and the look that drops every colour under mono |
 | `.skilled/crates/bots-tui/src/style/sheet.rs` | The system sheet, the `DARK` and `LIGHT` sheets and `sheet_for` |
-| `.skilled/crates/bots-tui/src/state.rs` | The theme list state, the choices it offers, and the preview, keep and restore arms |
+| `.skilled/crates/bots-tui/src/state/palette.rs` | The theme list state and the choices it offers |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | The preview, keep and restore arms |
 | `.skilled/crates/bots-tui/src/components/theme_list.rs` | The `Theme` title and the marked theme rows |
 | `.skilled/crates/bots-tui/src/components/turn.rs` | The operator turn and the band it draws, dropped where the look keeps no background |
-| `.skilled/crates/bots-tui/src/keys.rs` | The `Alt+T` row, the list's `↑↓ preview`, `Enter keep` and `Esc restore` rows, and `Esc leave` on the Chat tab |
+| `.skilled/crates/bots-tui/src/keys/shell.rs` | The `Alt+T` row |
+| `.skilled/crates/bots-tui/src/keys/theme.rs` | The list's `↑↓ preview`, `Enter keep` and `Esc restore` rows |
+| `.skilled/crates/bots-tui/src/keys/chat.rs` | `Esc leave` on the Chat tab |
 | `.skilled/crates/bots-tui/src/screens/mod.rs` | The theme the frame draws with, read once per frame |
 | `.skilled/crates/bots-tui/src/app.rs` | `colour_off` taken from the mono flag, and the launch theme kept beside it |
 | `.skilled/crates/bots-tui/tests/panes.rs` | The theme tests: the four values, the refusal, the light and dark inks, mono, the preview and restore, and the list's rows |

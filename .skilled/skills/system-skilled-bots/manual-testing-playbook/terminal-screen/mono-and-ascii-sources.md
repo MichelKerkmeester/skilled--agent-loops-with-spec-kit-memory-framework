@@ -1,7 +1,7 @@
 ---
 title: "BOT-068 -- Mono and ASCII sources"
 description: "This scenario proves that `NO_COLOR` with a value, `TERM=dumb`, the `--mono` flag and a piped stdout each draw the whole frame with no colour while keeping every glyph, weight and label and offering `Mono` alone in the theme list, that a forced mono wins over the theme `--theme dark` names, that `NO_COLOR` set to an empty value is not mono by itself, that a piped screen also captures no mouse, and that `--ascii` draws the ASCII table's fallbacks in place of every symbol."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-068 -- Mono and ASCII sources
@@ -201,13 +201,14 @@ Keep the two check lines from the piped run with their `exit=0`, and the piped b
 | `.skilled/crates/bots-tui/src/style/ascii.rs` | The ASCII symbol table of the last pass |
 | `.skilled/crates/bots-tui/src/screens/mod.rs` | The draw that reads the theme once per frame and runs the ASCII pass over every cell |
 | `.skilled/crates/bots-tui/src/app.rs` | `colour_off` and `mouse` taken from the options |
-| `.skilled/crates/bots-tui/src/state.rs` | `theme_choices`, the list opening on the drawn theme, and the exit hint |
+| `.skilled/crates/bots-tui/src/state/` | `theme_choices` and the exit hint |
+| `.skilled/crates/bots-tui/src/update/` | The theme list opening on the drawn theme |
 | `.skilled/crates/bots-tui/src/components/theme_list.rs` | The `Theme` title, the marked rows and the `❯ Mono` test |
 | `.skilled/crates/bots-tui/src/components/welcome.rs` | The key lines and the click line that needs the mouse |
 | `.skilled/crates/bots-tui/src/components/footer_keys.rs` | The separator and the Chat footer line the turns quote |
 | `.skilled/crates/bots-tui/src/components/rule.rs` | The light rule and the heavy underline |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The `❯` prompt and the words at rest and while typing |
-| `.skilled/crates/bots-tui/src/keys.rs` | The theme list's rows, the `↑↓ scroll` label and `Alt+T` in main |
+| `.skilled/crates/bots-tui/src/keys/` | The theme list's rows, the `↑↓ scroll` label and `Alt+T` in main |
 | `.skilled/crates/bots-tui/tests/end_to_end.rs` | The piped-screen test and the colour scan the byte check mirrors |
 | `.skilled/crates/bots-tui/tests/panes.rs` | The footer line `↑↓ preview · Enter keep · Esc restore` |
 

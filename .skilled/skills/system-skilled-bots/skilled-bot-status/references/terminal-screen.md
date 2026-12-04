@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.42.0
+version: 1.0.43.0
 ---
 
 # Bots Terminal Screen
@@ -42,14 +42,14 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 
 ### Key Sources
 
-- `.skilled/crates/bots-tui/src/keys.rs` - the key table, the eight contexts and the menu entries.
+- `.skilled/crates/bots-tui/src/keys/` - the key table, the eight contexts and the menu entries.
 - `.skilled/crates/bots-tui/src/style/` - the style sheet, its three colour tiers, the glyph table and the ASCII stand-ins.
 - `.skilled/crates/bots-tui/src/text/` - the sanitiser and the one age formatter.
 - `.skilled/crates/bots-tui/src/layout/` - the five bands, the body split, the pane geometry and the docked panels.
 - `.skilled/crates/bots-tui/src/screens/` - the shell's draw order and the four pane bodies.
 - `.skilled/crates/bots-tui/src/components/` - the top bar, the tab row, the rule, the bots sidebar, the status row, the footer, the composer, the turn and the docked panels.
-- `.skilled/crates/bots-tui/src/state.rs` - the reducer, the context stack, the pane states and the answer path.
-- `.skilled/crates/bots-tui/src/data.rs` and `.skilled/crates/bots-tui/src/cli.rs` - the two workers and the calls they run.
+- `.skilled/crates/bots-tui/src/state/` and `.skilled/crates/bots-tui/src/update/` - the reducer, the context stack, the pane states and the answer path.
+- `.skilled/crates/bots-tui/src/data.rs` and `.skilled/crates/bots-tui/src/cli/` - the two workers and the calls they run.
 - `.skilled/crates/bots-tui/src/model.rs` - the payload types and the timestamp parser.
 - `.skilled/crates/bots-tui/tests/fixtures/payloads/` - the sample payloads the frame tests draw.
 
@@ -676,10 +676,10 @@ An enum value the screen does not know is kept as its raw text and drawn with th
 
 | Thread | Runs | Owns | Never does |
 |--------|------|------|------------|
-| The draw thread | `app.rs`, `state.rs`, `keys.rs`, `screens/`, `components/`, `layout/` and `style/` | The terminal and its guard, the state, the receiving end of the message channel and the sending end of the job channel | Start a process, open a file or block on anything but the message channel |
+| The draw thread | `app.rs`, `state/`, `update/`, `keys/`, `screens/`, `components/`, `layout/` and `style/` | The terminal and its guard, the state, the receiving end of the message channel and the sending end of the job channel | Start a process, open a file or block on anything but the message channel |
 | The input thread | `event.rs` | The crossterm reader, the tick timer and the signal flag | Touch the state or draw |
-| The read worker | `data.rs` and `cli.rs` | The job queue and the one running read, answer or verb child | Touch the state or draw |
-| The chat worker | `data.rs` and `cli.rs` | Its own job queue and the one running chat send | Touch the state or draw |
+| The read worker | `data.rs` and `cli/` | The job queue and the one running read, answer or verb child | Touch the state or draw |
+| The chat worker | `data.rs` and `cli/` | Its own job queue and the one running chat send | Touch the state or draw |
 
 There is one message channel. Its sender is cloned once to the input thread, once to the read worker and once to the chat worker, and every message the reducer sees arrives on it. The read worker's job channel carries `Effect::Fetch`, `Effect::FetchConversation`, `Effect::ListConversations`, `Effect::Answer` and `Effect::Verb` and nothing else. The chat worker's job channel carries `Effect::ChatSend` and `Effect::ChatSendTo` and nothing else.
 

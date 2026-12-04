@@ -1,7 +1,7 @@
 ---
 title: "BOT-076 -- The phone sizes dock the detail, bare the composer and say the ask in the status row"
 description: "This scenario proves that 46x36 docks four detail lines of the selected row under a rule in the pane's last six rows, that the Chat tab keeps the newest turn above a framed composer, that Inbox Enter swaps the dock for the answer panel under one rule at the bottom of the main pane, that 92x12 draws a body of seven rows with no dock and the chat composer as one bare row with the newest turn still in view, and that on a short body the ask and a chat read failure are said in the status row."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-076 -- The phone sizes dock the detail, bare the composer and say the ask in the status row
@@ -175,7 +175,7 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 5. The status row carries no needs-you notice: the inbox read has not landed, the item expired or a panel covers the row. Press `r`, wait for the read, and close any panel before reading the row.
 6. The answer panel draws no numbered rows: the item's options did not reach the overlay. Run `pbots inbox --json` and read the `options` the item carries.
 7. The failed read never draws: the drop was not committed, so the checkout still defines the bot. Run `git -C "$W/checkout" log --oneline -1` and confirm the `drop` commit.
-8. The composer keeps `Message pb-chat` at rest after the failed read: the read's refusal was not one the composer holds. Read `HELD_REASONS` in `.skilled/crates/bots-tui/src/state.rs` and confirm `bot-unknown` is among them.
+8. The composer keeps `Message pb-chat` at rest after the failed read: the read's refusal was not one the composer holds. Read `HELD_REASONS` in `.skilled/crates/bots-tui/src/state/chat.rs` and confirm `bot-unknown` is among them.
 9. The reply never landed and the transcript holds one turn: the stub executor did not run. Confirm the fixture folder is on `PATH` as the world block sets it.
 
 ---
@@ -198,10 +198,13 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 | `.skilled/crates/bots-tui/src/layout/pane.rs` | The dock geometry: `docked` at 95 and the dock rectangle at 107 |
 | `.skilled/crates/bots-tui/src/components/pane_frame.rs` | Draws the dock's rule, its four detail lines and the blank row under them |
 | `.skilled/crates/bots-tui/src/layout/overlay.rs` | `dock` at 178, the panel content at 231, the numbered replies at 350 and `title` at 423 |
-| `.skilled/crates/bots-tui/src/state.rs` | `chat_composer_framed` at 4843, `chat_captioned` at 4911, `chat_ask_item` at 4921, `chat_notice` at 4974, `read_failure_text` at 4883 and `wrap` at 5380 |
+| `.skilled/crates/bots-tui/src/layout/chat.rs` | `chat_composer_framed` at 100, `chat_captioned` at 112, `chat_ask_item` at 122 and `chat_notice` at 147 |
+| `.skilled/crates/bots-tui/src/state/status.rs` | `read_failure_text` at 112 |
+| `.skilled/crates/bots-tui/src/text/mod.rs` | `wrap` at 157 |
 | `.skilled/crates/bots-tui/src/components/status_line.rs` | The failure line at 44, the lead order at 143 and the notice beside the count at 227 |
 | `.skilled/crates/bots-tui/src/components/banner.rs` | The needs-you notice and the forms it shortens to at 51 |
-| `.skilled/crates/bots-tui/src/keys.rs` | The `Enter open` row on an Inbox tab at 659 and the overlay's `Esc close` row at 865 |
+| `.skilled/crates/bots-tui/src/keys/lists.rs` | The `Enter open` row on an Inbox tab at 74 |
+| `.skilled/crates/bots-tui/src/keys/overlay.rs` | The overlay's `Esc close` row at 149 |
 | `.skilled/crates/bots-tui/tests/panes/wide.rs` | `vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows` at 523, `vr_15_landscape_draws_every_screen_without_a_cut_key` at 615 and `vr_15_a_turn_redraws_the_whole_frame` at 728 |
 | `.skilled/crates/bots-tui/tests/chat.rs` | The folded ask beside the sidebar only at 713 and the short body's bare composer at 779 |
 

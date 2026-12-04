@@ -1,7 +1,7 @@
 ---
 title: "BOT-081 -- A failed chat send draws the failed turn and the notice row, and the resend lands the reply"
 description: "This scenario proves that a chat send whose executor prints `partial output` to stderr and exits 1 draws the failed turn `✗ failed: crash` with its facts line, puts the send's exit line beside `Enter send again` on the notice row above the composer's top rule, keeps the sent line as the newest composer history line, and that the resend against a succeeding stand-in lands `• The report is ready.` while the file after exit holds four messages with the failed reply and the good reply both kept."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-081 -- A failed chat send draws the failed turn and the notice row, and the resend lands the reply
@@ -258,12 +258,14 @@ Copy the first landed frame with the caption and the composer row. Copy the fram
 |---|---|
 | `.skilled/crates/bots-tui/src/components/turn.rs` | The failed mark a reply whose text begins `failed: ` opens on, and the facts line under a turn |
 | `.skilled/crates/bots-tui/src/screens/chat.rs` | The notice row's mark, its clipped sentence, the separator and the key label, and the caption's place |
-| `.skilled/crates/bots-tui/src/state.rs` | `on_chat_sent` puts the text back only for a send that appended nothing, `chat_notice` picks the line and the key, `notice_key_label` names the key in each mode, `chat_head_rows` reserves the row |
-| `.skilled/crates/bots-tui/src/cli.rs` | `chat_send_in` maps exit 2 and 4 to no appended message and composes the exit line the row draws |
+| `.skilled/crates/bots-tui/src/update/chat.rs` | `on_chat_sent` puts the text back only for a send that appended nothing |
+| `.skilled/crates/bots-tui/src/state/chat.rs` | `notice_key_label` names the key in each mode |
+| `.skilled/crates/bots-tui/src/layout/chat.rs` | `chat_notice` picks the line and the key while `chat_head_rows` reserves the row |
+| `.skilled/crates/bots-tui/src/cli/write.rs` | `chat_send_in` maps exit 2 and 4 to no appended message and composes the exit line the row draws |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The draft row, the words a composer draws, and the rule that carries the bot's name |
 | `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
 | `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
-| `.skilled/crates/bots-tui/src/keys.rs` | The `Up` history, `Enter send` and `Ctrl+D exit` rows |
+| `.skilled/crates/bots-tui/src/keys/chat.rs` | The `Up` history, `Enter send` and `Ctrl+D exit` rows |
 | `.skilled/bin/bots.cjs` | `sendMessage` appends the line, writes the working line and returns the run's exit |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | The single appender: a failed run appends the bot message whose text is `failed: <reason>` |
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | The audit note and the byte count the row shows |

@@ -49,8 +49,8 @@ test body
   -> fixture(name, scenario)           ../common/fixture.rs
   -> Program { program: bash, leading: [../fixtures/bots, --fixture-log, --fixture-scenario] }
   -> App::handle(Msg::Key)             src/app.rs
-  -> state::update                     src/state.rs
-  -> Program::answer_argv              src/cli.rs
+  -> update::update                    src/update/mod.rs
+  -> Program::answer_argv              src/cli/argv.rs
   -> bash ../fixtures/bots answer --scope once --repo <dir> -- <id> <text>
   -> <dir>/argv.log                    one line per call
   -> Fixture::logged, answers          support.rs
