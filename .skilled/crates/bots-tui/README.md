@@ -129,6 +129,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. It draws mono as well when stdout is not a terminal, so a piped or redirected screen writes no colour. |
 | `--ascii` | Draws every cell from the ASCII set. |
 | `--bell` | Rings the terminal bell once when a read finds more open inbox items than the read before. Off by default. |
+| `--mouse` | Captures the mouse so the wheel scrolls and a click selects a tab, off by default, and without it the terminal keeps its own selection. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
 ---
@@ -145,6 +146,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Main screen and inbox | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | Main screen and inbox | `Ctrl+L` | Repaint the whole screen |
 | Main screen and inbox | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
+| Main screen and inbox | `Esc` | Return to the tab and row a drill left, after `Enter` on a Routines row or a needs-you Activity row, while footer line 1 reads `Esc back`. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next one returns. A tab key or the menu's bot command drops the way back, and with no drill pending `Esc` does nothing |
 | Chat tab | `Up` and `Down` | Scroll the transcript one line |
 | Chat tab | `PgUp` and `PgDn` | Scroll the transcript one window |
 | Chat tab | `Enter` | Start typing a message to the chosen bot |
@@ -177,6 +179,8 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | A list | `j` and `k` | Select the row below or above |
 | A list | `PgUp` and `PgDn` | Page up or down |
 | A list | `Enter` | Open the selected item on the inbox tab, the bot's open prompt from a needs-you Activity row and a routine's last run on Activity from Routines |
+| A list | `d` | Open the selected row's detail over the whole body on the Activity, Inbox and Routines tabs, where the body draws no detail column beside the list, below 100 columns and with no bots sidebar. From 100 columns it does nothing, because the column is already drawn |
+| Detail | `d` or `Esc` | Close the detail and return to the list with the same row selected. The footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2 |
 | Command menu | `Up` and `Down` | Select the entry above or below |
 | Command menu | Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
 | Command menu | `Backspace` | Delete the last filter character |

@@ -47,46 +47,48 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 020 plan unit wrote this folder's docs on 2026-12-02.
+Built on 2026-12-04 from the base below, one commit per row, each with its red run in the commit body. The Z2 review has not run, so no acceptance row is marked yet.
 
 ### Phase 4: navigation-and-help
 
-The six navigation and help rows are built, each with a test named after it. A list row opens its detail at any width, help describes each key, the palette runs the actions of its context, the matching letters of a menu entry draw bold, `Esc` returns from a drill and `--mouse` turns on the wheel and the click. Three of the six rows change keys, so the build opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line.
+The six rows are built, each with tests named after it. Two parts are held for the operator: the Chat tab's `d` of the approved key map (ADR-003, question #26) and a click on a list row under `--mouse` (ADR-006, question #27). `d` opens a list row's detail wherever no detail column is drawn (ADR-002), help draws one row per key with its description, the menu lists the opening context's keys and runs each as its key does (ADR-004), the letters a filter matches draw bold, `Esc` returns from a drill with a `from <Tab>` crumb (ADR-005) and `--mouse` turns on the wheel and the tab click, passed through by `bots ui --mouse`.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The `d` key of TX-03, the `description` field of TX-09, the context rows of TX-14 and the `Esc` of TX-24 |
-| `.skilled/crates/bots-tui/src/state.rs` | Modify | The `detail` context, the drill origin, the palette selection and the mouse state the six rows read |
-| `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The detail over the body at any width (TX-03) |
-| `.skilled/crates/bots-tui/src/view/mod.rs` | Modify | The described help rows of TX-09, the palette of TX-14 and the bold match of TX-20 |
-| `.skilled/crates/bots-tui/src/view/tabs.rs` | Modify | The short crumb of the drill origin (TX-24) |
-| `.skilled/crates/bots-tui/src/terminal.rs` | Modify | Enables and disables mouse capture under `--mouse` (TX-26) |
-| `.skilled/crates/bots-tui/src/event.rs` | Modify | Routes the wheel and click events of TX-26 |
-| `.skilled/crates/bots-tui/src/lib.rs` | Modify | The `--mouse` flag (TX-26, PD-4) |
-| `.skilled/bin/bots.cjs` | Modify | The `ui` verb passes `--mouse` through to `bots-ui` (PD-4) |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_03_`, `tx_09_`, `tx_14_`, `tx_20_` and `tx_24_` tests |
-| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_26_` test of the wheel and the capture guard |
-| `.skilled/crates/bots-tui/README.md` | Modify | The key table gains the detail key and the back key, and the flags table gains `--mouse` |
-| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The key table and the screen notes gain the detail context, the described help, the palette, the back key and the mouse flag |
-| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The key table and the steps gain the palette and the mouse flag |
-| `evidence/review.md` | Create | The review rows |
-| `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
-| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 58 |
+| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The `detail` context and its rows, the `description` field, the `Esc back` rows and the mouse help labels |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The detail flag, the help key rows, the menu's key entries, the drill origin and the wheel and click messages |
+| `.skilled/crates/bots-tui/src/screens/activity.rs`, `inbox.rs`, `routines.rs` | Modify | The detail page over the body (TX-03), re-anchored from `view/panes.rs` |
+| `.skilled/crates/bots-tui/src/components/pane_frame.rs` | Modify | `Body::detail_page` (TX-03) |
+| `.skilled/crates/bots-tui/src/components/palette_panel.rs` | Modify | The name column width (TX-14) and the bold match letters (TX-20) |
+| `.skilled/crates/bots-tui/src/components/tab_bar.rs` | Modify | The `from <Tab>` crumb (TX-24) and `tab_at` (TX-26), re-anchored from `view/tabs.rs` |
+| `.skilled/crates/bots-tui/src/components/help_panel.rs` | Modify | One test drawn at 80x60 for the longer help list (TX-09) |
+| `.skilled/crates/bots-tui/src/layout/palette.rs` | Modify | Help rows one key per row (TX-09) |
+| `.skilled/crates/bots-tui/src/style/metrics.rs` | Modify | `HELP_DESCRIPTION_MIN` (TX-09) |
+| `.skilled/crates/bots-tui/src/terminal.rs`, `event.rs`, `lib.rs`, `app.rs` | Modify | Mouse capture under `--mouse`, the wheel and click events, the flag and `State::mouse` (TX-26) |
+| `.skilled/bin/bots.cjs` | Modify | The `ui` verb passes `--mouse` through (PD-4) |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_03_`, `tx_09_`, `tx_14_`, `tx_20_`, `tx_24_` and `tx_26_` state and render tests |
+| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_26_` capture and wheel test |
+| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | Row 0's `tx_27_` sort case and the `tx_26_` transcript wheel case (ADR-007) |
+| `.skilled/crates/bots-tui/tests/golden/panels.txt`, `lists.txt` | Modify | Rewritten with `BOTS_GOLDEN_WRITE=1`, frames named per commit |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Modify | The `--mouse` pass-through test |
+| `.skilled/crates/bots-tui/README.md` | Modify | The `--locked` build line, the key table and the `--mouse` flag row |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The detail context, the described help, the menu's key entries, `Esc back` and the mouse |
+| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The menu's key entries, `Esc` after a drill, `d` and `bots ui --mouse` |
+| `decision-record.md` | Create | ADR-001 to ADR-008 |
 
 ### Gates
 
-T000 runs these before the first write. Each reads `Not run` until then.
+T000 ran these at the base. Each result is the command output read at `e4d7ed57a92`.
 
 | Gate | Check | Result |
 |------|-------|--------|
-| D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Not run |
-| Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the three key-changing rows may build (REQ-007) | Not run |
-| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Not run |
-| Crate order | No `Unmet` row in `003-composer-editing/acceptance-criteria.md`, the previous crate child (PD-1) | Not run |
-| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | Not run |
+| D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Open: each `rg -c` printed nothing |
+| Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the three key-changing rows may build (REQ-007) | Open: printed `1` |
+| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Open by the whole-unit check: `rg -c '\| Unmet \|'` on 019.003 printed nothing |
+| Crate order | No `Unmet` row in `003-composer-editing/acceptance-criteria.md`, the previous crate child (PD-1) | Not met literally: printed `4` (TX-10 held, question #20). Built on the dispatch, ADR-008 |
+| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | None: the `Struck rows:` line is empty |
 
 The commands, from the repository root:
 
@@ -98,7 +100,7 @@ rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md
 rg -c '\| Unmet \|' $N/003-composer-editing/acceptance-criteria.md
 ```
 
-Base: (written at T000)
+Base: e4d7ed57a9202151cd368c71b6050b6ca9601d1e
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -164,7 +166,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Nothing is built.** Every row of `acceptance-criteria.md` reads `Unmet` and every task of `tasks.md` reads `[ ]`.
+1. **Built, not yet reviewed.** The acceptance rows wait for the Z2 review. Two parts are held for the operator: the Chat tab's `d` (question #26) and a click on a list row (question #27).
 2. **The three key-changing rows wait on the operator.** TX-03, TX-24 and TX-26 bind no key until the last line of `001-key-map-delta/design/key-map.md` reads approved and met.
 3. **The crate order is serial.** The child cannot start until 019.003 is closed whole or released by an escape clause of PD-15, and 020.003 has merged, so its six rows run one after another in one worker slot.
 4. **`--mouse` is off by default.** Without the flag the guard never enables capture, so the wheel and the click do nothing and native selection stays (D9).
