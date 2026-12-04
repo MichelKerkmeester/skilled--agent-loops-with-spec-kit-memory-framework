@@ -498,6 +498,14 @@ mod tests {
         assert!(texts(Lang::Json, "{\"url\": \"http://x\"}", Token::Comment).is_empty());
     }
 
+    /// An escaped quote inside a string stays part of it, so the string closes at the real quote.
+    #[test]
+    fn tx_19_an_escaped_quote_stays_inside_the_string() {
+        let line = "let s = \"a\\\"b\"; x";
+        assert_eq!(texts(Lang::Rust, line, Token::Str), ["\"a\\\"b\""]);
+        assert_eq!(joined(Lang::Rust, line), line);
+    }
+
     /// A shell hash only opens a comment at a word boundary, so a hash inside a word stays text.
     #[test]
     fn tx_19_shell_comment_needs_a_boundary() {

@@ -1746,6 +1746,21 @@ fn tx_19_alt_h_binds_on_the_chat_tab_only_and_an_untagged_block_stays_plain() {
     }
 }
 
+/// A diff block draws its removed line in the removed role and its added line in the added
+/// role, two different colours on the frame.
+#[test]
+fn tx_19_a_diff_block_draws_removed_and_added_lines_in_their_roles() {
+    let state = reply_state(80, 24, "The change:\n```diff\n-old line\n+new line\n```");
+    let options = Options::default();
+    let buffer = buffer_with(&state, &options);
+    let look = Theme::new(&options).look();
+    let removed = fg_at(&buffer, "-old line").expect("the removed line is drawn");
+    let added = fg_at(&buffer, "+new line").expect("the added line is drawn");
+    assert_eq!(Some(removed), look.role(|roles| roles.code_removed).fg);
+    assert_eq!(Some(added), look.role(|roles| roles.code_added).fg);
+    assert_ne!(removed, added);
+}
+
 /// Mono and ASCII draw the highlighted block with no colour and the same text.
 #[test]
 fn tx_19_mono_draws_the_block_with_no_colour() {
