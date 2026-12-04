@@ -14,6 +14,8 @@ mod chat;
 #[path = "panes/clip.rs"]
 mod clip;
 mod common;
+#[path = "panes/dl_04.rs"]
+mod dl_04;
 #[path = "panes/dl_12.rs"]
 mod dl_12;
 #[path = "panes/filter.rs"]
