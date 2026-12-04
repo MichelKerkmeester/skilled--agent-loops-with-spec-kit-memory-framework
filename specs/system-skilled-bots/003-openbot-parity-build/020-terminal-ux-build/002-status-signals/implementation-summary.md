@@ -12,14 +12,14 @@ _memory:
     last_updated_at: "2026-12-04T13:00:00Z"
     last_updated_by: "020-002-tx01-fix"
     recent_action: "Fixed the four TX-01 narrow findings, each red first; licence field set under Q117"
-    next_safe_action: "The coordinator's narrow Fable re-check of the TX-01 fix commits"
+    next_safe_action: "None: the unit is closed; its three last P2s are built in 020.003 row 0"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-002-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 002-status-signals |
-| **Status** | In Progress |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
