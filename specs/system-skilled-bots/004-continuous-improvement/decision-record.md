@@ -9,8 +9,8 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "cycle-02"
-    recent_action: "Recorded the cycle 04 AUTO-DECISION (ADR-006)"
+    last_updated_by: "cycle-05"
+    recent_action: "Recorded the cycle 05 AUTO-DECISION (ADR-007)"
     next_safe_action: "Add an ADR when a later cycle takes a new decision"
     blockers: []
     key_files: []
@@ -589,6 +589,96 @@ Cycle 04 reviewed the CLI's help, refusals, exit codes and setup flow. Most find
 **How to roll back**: revert the cycle 04 commits one by one; each is one fix.
 <!-- /ANCHOR:adr-006-impl -->
 <!-- /ANCHOR:adr-006 -->
+
+---
+
+<!-- ANCHOR:adr-007 -->
+## ADR-007: Cycle 05 proves each test gap by mutation and fixes only the gaps a mutation shows
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted (AUTO-DECISION under Q110) |
+| **Date** | 2026-12-04 |
+| **Deciders** | The cycle 05 lane |
+
+---
+
+<!-- ANCHOR:adr-007-context -->
+### Context
+
+Cycle 05 reviewed the runtime tests. The lineages and the SWE-2 pass named untested behaviour, weak assertions and timing-shaped tests. Several claims came from a search too narrow to see a test in another file: the SWE-2 pass called the secret verb and the chat transcript untested, and both are covered in `secrets.vitest.ts` and `cli-chat.vitest.ts`. The cycle also had 15 cheap P2s held from cycle 04.
+
+### Constraints
+
+- A new test earns its place by failing for one real reason no current test catches.
+- The Rust crate is out of bounds, and so is `terminal-screen.md`, which quotes the `chat` usage line.
+<!-- /ANCHOR:adr-007-context -->
+
+---
+
+<!-- ANCHOR:adr-007-decision -->
+### Decision
+
+**We chose**: before a gap is filled, the code is mutated in place from a scratch copy, the suites that could see it are run green, and the copy is restored with an empty diff. A test is added only when that run stays green, and it is shown red under the same mutation. A claim the mutation refutes is rejected: the grant expiry boundary is already pinned in `approval-ladder.vitest.ts`, so no second test was added. Of the cycle 04 P2s, the ones that change only a line and its quoting docs were fixed. The `chat` usage line is held because a doc outside this loop's bounds quotes it.
+
+**How it works**: each commit body names the mutation that survived and the test that now fails under it.
+<!-- /ANCHOR:adr-007-decision -->
+
+---
+
+<!-- ANCHOR:adr-007-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Mutation first, then the test** | Each test is shown to catch something | A mutation run per gap costs minutes | 9/10 |
+| Add every test the reviewers asked for | More tests | Duplicates coverage another file already has | 4/10 |
+
+**Why this one**: the order asks for a mutation before a gap is filled, and two reviewer claims did not survive one.
+<!-- /ANCHOR:adr-007-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-007-consequences -->
+### Consequences
+
+**What improves**:
+- The no-resume answer, the drain's environment stop, the channel flag guards, the typo help exit and the identity remedies each have a test that fails when they break.
+- The answer race test fails when no race ran, rather than passing on two answers in turn.
+
+**What it costs**:
+- The larger gaps the reviewers named (the `--with` fan-out, the channel setup manual sheet gates) wait for a later tests cycle.
+<!-- /ANCHOR:adr-007-consequences -->
+
+---
+
+<!-- ANCHOR:adr-007-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Each new test failed under a mutation the old suite let through |
+| 2 | **Beyond Local Maxima?** | PASS | Adding every requested test was weighed and rejected |
+| 3 | **Sufficient?** | PASS | The runtime suite passes on the cycle head |
+| 4 | **Fits Goal?** | PASS | Cycle area 5 is tests |
+| 5 | **Open Horizons?** | PASS | The held gaps are named in `cycles.md` |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-007-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-007-impl -->
+### Implementation
+
+**What changes**:
+- Tests under `runtime/tests/`, and `bots.cjs`, `secrets.ts` and `channel-setup.ts` for the cycle 04 P2 text fixes, with the guides that quote them.
+
+**How to roll back**: revert the cycle 05 commits one by one; each is one fix or one test.
+<!-- /ANCHOR:adr-007-impl -->
+<!-- /ANCHOR:adr-007 -->
 
 ---
 

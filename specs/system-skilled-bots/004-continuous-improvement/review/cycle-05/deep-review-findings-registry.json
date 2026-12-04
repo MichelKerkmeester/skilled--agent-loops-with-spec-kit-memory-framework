@@ -1,0 +1,1393 @@
+{
+  "mergedFrom": [
+    "deepseek",
+    "glm",
+    "luna"
+  ],
+  "lineageExecutors": {
+    "deepseek": {
+      "kind": "cli-pi",
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoningEffort": "max"
+    },
+    "glm": {
+      "kind": "cli-pi",
+      "model": "glm-5.3-flash",
+      "reasoningEffort": "max"
+    },
+    "luna": {
+      "kind": "cli-codex",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh"
+    }
+  },
+  "mergedVerdict": "FAIL",
+  "failedRequiredGateIds": [
+    "coverage"
+  ],
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "A typo'd verb followed by --help has no end-to-end exit-status test",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+      "line": 133,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R1-P2-002--954a4dc9f693",
+      "severity": "P2",
+      "title": "A wall-clock elapsed bound turns machine speed into a product assertion",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts",
+      "line": 356,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-002",
+      "_conflict_id": "R1-P2-002--954a4dc9f693",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-002",
+          "peerId": "R1-P2-002--ae0d626df704",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-001--3e7ec811902c",
+      "severity": "P2",
+      "title": "Answer race tests use wall-clock time for their barrier and elapsed check",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      "line": 536,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ],
+      "_conflictOf": "R1-P2-001",
+      "_conflict_id": "R1-P2-001--3e7ec811902c",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--3e807d85bcfe",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R2-P2-001--e94c9707737f",
+      "severity": "P2",
+      "title": "Authorized channel link with --as is only exercised on Darwin",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts",
+      "line": 146,
+      "description": "",
+      "findingClass": "security-test-coverage",
+      "deltaStatus": null,
+      "scopeProof": "Both the conditional test and the CLI actor-resolution/forwarding code are in the declared 20-file scope.",
+      "affectedSurfaceHints": [
+        "bots channel link --as",
+        "TTY actor authorization",
+        "channel-link actor attribution"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ],
+      "_conflictOf": "R2-P2-001",
+      "_conflict_id": "R2-P2-001--e94c9707737f",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R2-P2-001",
+          "peerId": "R2-P2-001--026cf0e1d5e8",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "F4-P2-003",
+      "severity": "P2",
+      "title": "bots <typo> --help exit contract verified only at parse level (cli-run.vitest.ts:133-136)",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+      "line": 133,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "F3-P2-002",
+      "severity": "P2",
+      "title": "channel setup --remove guard covered only on its --as arm (bots.cjs:520-521)",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 520,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "R1-P2-002--ae0d626df704",
+      "severity": "P2",
+      "title": "Identity refusal test leaves one remediation unprotected",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts",
+      "line": 23,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ],
+      "_conflictOf": "R1-P2-002",
+      "_conflict_id": "R1-P2-002--ae0d626df704",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-002",
+          "peerId": "R1-P2-002--954a4dc9f693",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "F5-P2-004",
+      "severity": "P2",
+      "title": "Load-sensitive upper-bound timing assertion around the 10s keychain kill (secrets.vitest.ts:359)",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts",
+      "line": 359,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "R1-P2-003--f09161663056",
+      "severity": "P2",
+      "title": "not.toBe(0) where the sibling case pins the documented code",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts",
+      "line": 27,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-003",
+      "_conflict_id": "R1-P2-003--f09161663056",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-003",
+          "peerId": "R1-P2-003--2894ae40df0c",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "F2-P2-001",
+      "severity": "P2",
+      "title": "Sibling takes-no guards on channel drain/listen uncovered (bots.cjs:503-504, 512-513)",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 503,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "R1-P2-003--2894ae40df0c",
+      "severity": "P2",
+      "title": "Standing-grant test does not check the next request after expiry",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      "line": 1345,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ],
+      "_conflictOf": "R1-P2-003",
+      "_conflict_id": "R1-P2-003--2894ae40df0c",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-003",
+          "peerId": "R1-P2-003--f09161663056",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R2-P2-001--026cf0e1d5e8",
+      "severity": "P2",
+      "title": "The --as refusals on channel roster and channel unlink have no test at any layer",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 473,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R2-P2-001",
+      "_conflict_id": "R2-P2-001--026cf0e1d5e8",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R2-P2-001",
+          "peerId": "R2-P2-001--e94c9707737f",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-001--3e807d85bcfe",
+      "severity": "P2",
+      "title": "The answer race can silently degrade to two sequential answers",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      "line": 57,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-001",
+      "_conflict_id": "R1-P2-001--3e807d85bcfe",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--3e7ec811902c",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "F1-P1-001",
+      "severity": "P1",
+      "title": "Untested CLI guard: channel roster takes no --as (bots.cjs:473)",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 473,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    }
+  ],
+  "resolvedFindings": [],
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 12
+  },
+  "openFindingsCount": 14,
+  "resolvedFindingsCount": 0,
+  "activeP0": 0,
+  "activeP1": 2,
+  "activeP2": 12,
+  "searchDebt": [
+    {
+      "iteration": 2,
+      "id": "SL-106",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/queued-run.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts"
+      ],
+      "bugClass": "missing_test_coverage",
+      "disposition": "deferred",
+      "rationale": "Reported as deferred rather than clean",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:20"
+      ],
+      "reason": "Neither file was read in either iteration; the iteration cap was reached"
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "maintainability": true,
+    "security": true,
+    "traceability": true
+  },
+  "traceability": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 1,
+      "partial": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 4,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "agent_cross_runtime",
+        "status": "notApplicable",
+        "summary": "No runtime mirror is under review"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:54-59",
+          ".skilled/bin/bots.cjs:473"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "partial",
+        "summary": "AC-003 fail-before-fix discipline unproven for the roster --as fix, which has no covering test; the other nine named fixes carry covering tests (iteration 1 evidence)."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "notApplicable",
+        "summary": "No feature catalog entry is under review"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "notApplicable",
+        "summary": "No playbook capability is under review"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "notApplicable",
+        "summary": "Target is a vitest suite; no agent definition is under review"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/cycles.md:23",
+          ".skilled/bin/bots.cjs:473",
+          ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:127"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "The cycle-04 fix list traces to cases; the two parseChannel --as refusals are the exception"
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "checklist_evidence"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "channel_actor_tty_authorization",
+      "flaky_test",
+      "flaky_timer",
+      "keychain_argument_confidentiality",
+      "missing_fix_coverage",
+      "missing_test_coverage",
+      "off_roster_answer_refusal",
+      "secrecy_assertion",
+      "secret_output_redaction",
+      "secret_storage_permissions",
+      "untested_cli_guard",
+      "weak_assertion"
+    ],
+    "covered": [
+      "channel_actor_tty_authorization",
+      "flaky_timer",
+      "keychain_argument_confidentiality",
+      "missing_fix_coverage",
+      "missing_test_coverage",
+      "off_roster_answer_refusal",
+      "secrecy_assertion",
+      "secret_output_redaction",
+      "secret_storage_permissions",
+      "untested_cli_guard"
+    ],
+    "ruledOut": [
+      "flaky_test",
+      "keychain_argument_confidentiality",
+      "off_roster_answer_refusal",
+      "secret_output_redaction",
+      "secret_storage_permissions",
+      "weak_assertion"
+    ],
+    "deferred": [
+      "missing_test_coverage in runtime/tests/queued-run.vitest.ts",
+      "missing_test_coverage in runtime/tests/request-queue.vitest.ts"
+    ],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "candidateCoverage": {
+    "covered": [
+      "channel_actor_tty_authorization",
+      "flaky_test",
+      "flaky_timer",
+      "grant_expiry_boundary",
+      "identity_remedy_assertion",
+      "keychain_argument_confidentiality",
+      "missing_fix_coverage",
+      "missing_test_coverage",
+      "named_cli_fix_regressions",
+      "off_roster_answer_refusal",
+      "secrecy_assertion",
+      "secret_byte_bound",
+      "secret_output_redaction",
+      "secret_storage_permissions",
+      "setup_step_regressions",
+      "test_timing_reliability",
+      "untested_cli_guard",
+      "weak_assertion"
+    ],
+    "ruledOut": [
+      "env_isolation",
+      "flaky_test",
+      "keychain_argument_confidentiality",
+      "missing_gate_coverage",
+      "named_cli_fix_regressions",
+      "off_roster_answer_refusal",
+      "secrecy_assertion",
+      "secret_byte_bound",
+      "secret_output_redaction",
+      "secret_storage_permissions",
+      "setup_step_regressions",
+      "surviving_mutation",
+      "weak_assertion"
+    ],
+    "deferred": [
+      "missing_test_coverage"
+    ],
+    "blocked": [],
+    "byBugClass": {
+      "channel_actor_tty_authorization": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "env_isolation": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "glm"
+        ]
+      },
+      "flaky_test": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "flaky_test in runtime/tests/queued-run.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "flaky_timer": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ],
+        "lineages": [
+          "glm"
+        ]
+      },
+      "grant_expiry_boundary": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "identity_remedy_assertion": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "keychain_argument_confidentiality": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "missing_fix_coverage": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ],
+        "lineages": [
+          "glm"
+        ]
+      },
+      "missing_gate_coverage": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "glm"
+        ]
+      },
+      "missing_test_coverage": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "missing_test_coverage in runtime/tests/queued-run.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "missing_test_coverage in runtime/tests/request-queue.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "named_cli_fix_regressions": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "off_roster_answer_refusal": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "secrecy_assertion": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "secret_byte_bound": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "secret_output_redaction": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "secret_storage_permissions": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "setup_step_regressions": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "surviving_mutation": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "test_timing_reliability": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "untested_cli_guard": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ],
+        "lineages": [
+          "glm"
+        ]
+      },
+      "weak_assertion": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ],
+        "lineages": [
+          "deepseek",
+          "glm"
+        ]
+      },
+      "weak_assertion in runtime/tests/first-run-setup.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      }
+    }
+  },
+  "divergenceByLineage": {
+    "deepseek": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "glm": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "luna": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    }
+  },
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:208"
+      ],
+      "reason": "Relative item states are preserved and no fixture boundary is near the shifted clock",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-102",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/support.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/support.ts:18",
+        ".skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts:47"
+      ],
+      "reason": "Every temp dir comes from mkdtempSync and no in-scope file mutates process.env or module state",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-103",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secrecy_assertion",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:685"
+      ],
+      "reason": "Five distinct surfaces assert the plaintext value is absent",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-104",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Drafted, then withdrawn after the reread",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:470"
+      ],
+      "reason": "A six-hour cron leaves hours of margin between the computed value and the assertion",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-105",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts"
+      ],
+      "bugClass": "weak_assertion",
+      "disposition": "ruled_out",
+      "rationale": "Drafted, then withdrawn after the reread",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts:622"
+      ],
+      "reason": "The guard rejects a not-found lookup, which is what it is for",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests"
+      ],
+      "bugClass": "weak_assertion",
+      "disposition": "ruled_out",
+      "rationale": "UNKNOWN",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts:100-101"
+      ],
+      "reason": "no assertion found that passes whatever the code does",
+      "lineage": "glm"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-006",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests"
+      ],
+      "bugClass": "env_isolation",
+      "disposition": "ruled_out",
+      "rationale": "UNKNOWN",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/activity.vitest.ts:39-45"
+      ],
+      "reason": "env and temp-dir hygiene verified clean",
+      "lineage": "glm"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts"
+      ],
+      "bugClass": "missing_gate_coverage",
+      "disposition": "ruled_out",
+      "rationale": "UNKNOWN",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:272-286"
+      ],
+      "reason": "gate refusal path covered",
+      "lineage": "glm"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts"
+      ],
+      "bugClass": "named_cli_fix_regressions",
+      "disposition": "ruled_out",
+      "rationale": "The requested parser cases have specific assertions.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:120-164",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts:170-177"
+      ],
+      "reason": "The scoped tests check each refusal and, for typo help, the process exit status.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts"
+      ],
+      "bugClass": "setup_step_regressions",
+      "disposition": "ruled_out",
+      "rationale": "Those setup surfaces have direct assertions for the listed behaviors.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts:1263-1282",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:448-461",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:1050-1058"
+      ],
+      "reason": "The step results and remedy text are asserted in the pre-bound tests.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-006",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_byte_bound",
+      "disposition": "ruled_out",
+      "rationale": "The boundary test distinguishes both sides and checks the side effect.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:709-714",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:323-335"
+      ],
+      "reason": "Both boundary and no-spawn assertions are present.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_storage_permissions",
+      "disposition": "ruled_out",
+      "rationale": "Tests assert owner-only directory and file modes after storage.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:284-292"
+      ],
+      "reason": "Tests assert owner-only directory and file modes after storage.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "keychain_argument_confidentiality",
+      "disposition": "ruled_out",
+      "rationale": "The scoped test checks both forms are absent from every argv element and confirms stdin carries the value.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:305-322"
+      ],
+      "reason": "The scoped test checks both forms are absent from every argv element and confirms stdin carries the value.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-009",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_output_redaction",
+      "disposition": "ruled_out",
+      "rationale": "The tests check encoded output forms and withholding when a leak occurs.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:699-875"
+      ],
+      "reason": "The tests check encoded output forms and withholding when a leak occurs.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-011",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts"
+      ],
+      "bugClass": "off_roster_answer_refusal",
+      "disposition": "ruled_out",
+      "rationale": "The direct answer tests verify refusal and unchanged item state.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:564-620"
+      ],
+      "reason": "The direct answer tests verify refusal and unchanged item state.",
+      "lineage": "luna"
+    }
+  ]
+}

@@ -9,9 +9,9 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "cycle-04"
-    recent_action: "Cycle 04 reviewed the CLI UX and landed fourteen fixes to help, refusals and setup"
-    next_safe_action: "Cycle 05 reviews the tests: gaps, flaky ones and coverage of recent changes"
+    last_updated_by: "cycle-05"
+    recent_action: "Cycle 05 reviewed the tests and wrote the operator summary for the night"
+    next_safe_action: "A next cycle returns to rotation item 1 with a new focus; the operator answers questions 16, 17, 23, 24 and 25"
     blockers: []
     key_files:
       - "specs/system-skilled-bots/004-continuous-improvement/cycles.md"
@@ -41,7 +41,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-continuous-improvement |
-| **Completed** | In progress, cycle 04 of the overnight loop on 2026-12-04 |
+| **Completed** | Cycles 01 to 05 of the overnight loop on 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -50,7 +50,21 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The loop is running. Each cycle reviews one area of the bots skill with four CLI model lanes, confirms each finding against the code and fixes the confirmed ones with a test that fails first. The per-cycle record is `cycles.md`. The last cycle replaces this section with the summary for the operator.
+### Summary for the operator: the night of 2026-12-04
+
+Five cycles ran between about 00:30 and 06:30, one per area of the rotation. Each one reviewed its area with DeepSeek V4.1 Flash max, GLM 5.3 Flash max and Luna xhigh fast as `/deep:review` lineages, plus a SWE-2 max pass. Each finding was checked against the code before it was fixed, and each fix landed as its own commit with a test that failed first. Nothing was pushed or merged by the loop; the coordinator merges WT 648 after each cycle.
+
+| Cycle | Area | Fixed | Last gate numbers | Questions saved |
+|-------|------|-------|-------------------|-----------------|
+| 01 | Runtime logic and CLI commands | 6, one P1 (producer-owned enqueue sources) | 1628 tests pass (baseline 1614), typecheck 0, playbook 58/0, strict PASSED | 16 (cross-checkout drain), 17 (resume key namespace) |
+| 02 | Docs and guides against the code | 10 doc fixes, one P1 (`ARCHITECTURE.md` anchors) | 1628 tests pass, typecheck 0, playbook 58/0, strict PASSED | None |
+| 03 | Slash commands and their assets | 8, two P1 (schedule ids and read-back, `channel setup` in the run workflows) | 1628 tests pass, typecheck 0, playbook 58/0, route sync 0, strict PASSED | 23 (narrow the plain `Bash` grant) |
+| 04 | CLI UX: help, refusals, exit codes, setup | 14, five P1 | 1637 tests pass, typecheck 0, playbook 58/0, route sync 0, bridges 0, strict PASSED | 24 (exit-code harmonization), 25 (state root under an exported `SKILLED_BOTS_STATE_ROOT`) |
+| 05 | Tests: gaps, flaky ones, recent changes | 16: nine test gaps, each proved by mutation (three P1), and seven cycle 04 P2s | 1647 tests pass (+10), typecheck 0, playbook 58/0, route sync 0, bridges 0, strict PASSED | None: the held test gaps are engineering work for a later tests cycle, listed in `cycles.md` |
+
+What is yours to decide at 07:00 is in `questions-for-0700.md` in the overnight state folder: questions 16, 17, 23, 24 and 25 come from this loop. Each was taken with the recommended option under Q110 and is recorded as an ADR here.
+
+Each cycle reviews one area of the bots skill with four CLI model lanes, confirms each finding against the code and fixes the confirmed ones with a test that fails first. The per-cycle record is `cycles.md`.
 
 ### Continuous improvement loop for system-skilled-bots
 
@@ -86,6 +100,12 @@ Cycle 04 reviewed the CLI's help, refusals, exit codes and setup flow. You get t
 - The grant expiry refusals, `channel send` to an unlinked chat, an empty roster list and the `identity-unknown` refusal on inbox, routines and the switch verbs each say what to do next.
 - An own WhatsApp tunnel no longer asks for cloudflared.
 
+Cycle 05 reviewed the tests. Every gap was proved first: the code was changed in place from a scratch copy, the suites that could see it stayed green, and the copy was restored. You get these fixes:
+
+- New tests that fail when these break: a no-resume answer dropping a resume an earlier answer queued, the drain stopping on an environment refusal only before a run exists, the channel roster, drain, listen and `setup --remove` flag guards, `bots <typo> --help` exiting 2, both remedies in the identity refusal, and the trim of a piped secret value.
+- The answer race test now fails when the two children never raced, instead of passing on two answers in turn; the enqueue identity refusal pins exit 4; the WhatsApp handshake mismatch test checks the reason, not only the prefix.
+- Seven of the cycle 04 P2s: `remember --list` refuses `--type` and `--as`; `channel listen` names the secret to replace or the daemon to start; a damaged secrets index names its file; a keychain-less host is told `use --store file`; a bad secret name is told the grammar; a run that resolves such a name is no longer told to set it; a 200 that does not echo the WhatsApp challenge is named as that.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -98,6 +118,7 @@ Cycle 04 reviewed the CLI's help, refusals, exit codes and setup flow. You get t
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `INSTALL-GUIDE.md`, the run and status references, three request catalog entries | Modified | Cycle 02 doc fixes, one file per commit |
 | `.skilled/commands/bots/**`, `.skilled/commands/doctor/bots.md` and its assets, `command-metadata.json`, the command index rows, the generated command bridge, the hub routing catalog entry | Modified | Cycle 03 command fixes, one fix per commit |
 | `.skilled/bin/bots.cjs`, `runtime/lib/secrets.ts`, `first-run-setup.ts`, `channel-setup.ts`, `answer.ts`, their tests, the guides, the terminal-screen catalog entry, the status README and two playbook scenarios | Modified | Cycle 04 CLI UX fixes, one fix per commit |
+| `.skilled/bin/bots.cjs`, `runtime/lib/secrets.ts`, `channel-setup.ts`, nine test files, `USER-GUIDE.md`, `INSTALL-GUIDE.md` | Modified | Cycle 05 test gaps and cycle 04 P2 text fixes, one per commit |
 | `specs/system-skilled-bots/004-continuous-improvement/` | Created | This packet, `cycles.md` and `review/cycle-01/` |
 <!-- /ANCHOR:what-built -->
 
@@ -138,6 +159,9 @@ Each fix went to one CLI worker as a one-change brief. Then the orchestrator ran
 | Cycle 03 typecheck, playbook and routes | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0 |
 | Cycle 04 runtime suite on `7d7afc1e215` | PASS, 73 files, 1637 tests (cycle 03 head 1628, 9 new), exit 0 |
 | Cycle 04 typecheck, playbook, routes and bridges | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0; `derive-command-bridges.cjs --check` exit 0 |
+| Cycle 05 runtime suite on `562d397b376` | PASS, 73 files, 1647 tests (cycle 04 head 1637, 10 new), exit 0 |
+| Cycle 05 typecheck, playbook, routes and bridges | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0; `derive-command-bridges.cjs --check` exit 0 |
+| Cycle 05 gap proofs | Each new test was shown red under the mutation the old suite let through, and every mutated file was restored with an empty diff |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -146,6 +170,8 @@ Each fix went to one CLI worker as a one-change brief. Then the orchestrator ran
 ## Known Limitations
 
 1. **A run request can still share a resume's key through another source.** `bots enqueue <bot> --source webhook --key <item-id>` still lands on the resume's slot. Only someone who copies a needs-you item id as a key hits it; operator question 17 decides the namespace change.
+2. **Some tests still lean on the clock.** The answer lock-wait lower bound, the intake listener deadline and the probabilistic claim count in `race.vitest.ts` can flake on a loaded host; cycle 05 held them for a later tests cycle.
+3. **Seven cycle 04 P2s are still open**, listed in the cycle 05 row of `cycles.md`; the `chat` usage line waits on a doc outside this loop's bounds.
 <!-- /ANCHOR:limitations -->
 
 ---

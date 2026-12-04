@@ -1,0 +1,585 @@
+{
+  "sessionId": "fanout-deepseek-1796356943641-754yyg",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 2,
+    "timestamp": "2026-12-04T04:06:52.904Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "A typo'd verb followed by --help has no end-to-end exit-status test",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+      "line": 133,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "The answer race can silently degrade to two sequential answers",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      "line": 57,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "A wall-clock elapsed bound turns machine speed into a product assertion",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts",
+      "line": 356,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "not.toBe(0) where the sibling case pins the documented code",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts",
+      "line": 27,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "The --as refusals on channel roster and channel unlink have no test at any layer",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 473,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 2,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 4
+  },
+  "openFindingsCount": 5,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.889,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "flaky_test",
+      "missing_test_coverage",
+      "secrecy_assertion",
+      "weak_assertion"
+    ],
+    "ruledOut": [
+      "flaky_test",
+      "secrecy_assertion",
+      "surviving_mutation",
+      "weak_assertion"
+    ],
+    "deferred": [
+      "missing_test_coverage"
+    ],
+    "blocked": [],
+    "byBugClass": {
+      "missing_test_coverage": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ]
+      },
+      "weak_assertion": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ]
+      },
+      "flaky_test": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ]
+      },
+      "surviving_mutation": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "weak_assertion in runtime/tests/first-run-setup.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "flaky_test in runtime/tests/queued-run.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "secrecy_assertion": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "missing_test_coverage in runtime/tests/queued-run.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "missing_test_coverage in runtime/tests/request-queue.vitest.ts": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      }
+    }
+  },
+  "searchDebt": [
+    {
+      "iteration": 2,
+      "id": "SL-106",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/queued-run.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts"
+      ],
+      "bugClass": "missing_test_coverage",
+      "disposition": "deferred",
+      "rationale": "Reported as deferred rather than clean",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:20"
+      ],
+      "reason": "Neither file was read in either iteration; the iteration cap was reached"
+    }
+  ],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:208"
+      ],
+      "reason": "Relative item states are preserved and no fixture boundary is near the shifted clock"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-102",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/support.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/support.ts:18",
+        ".skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts:47"
+      ],
+      "reason": "Every temp dir comes from mkdtempSync and no in-scope file mutates process.env or module state"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-103",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secrecy_assertion",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:685"
+      ],
+      "reason": "Five distinct surfaces assert the plaintext value is absent"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-104",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Drafted, then withdrawn after the reread",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:470"
+      ],
+      "reason": "A six-hour cron leaves hours of margin between the computed value and the assertion"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-105",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts"
+      ],
+      "bugClass": "weak_assertion",
+      "disposition": "ruled_out",
+      "rationale": "Drafted, then withdrawn after the reread",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts:622"
+      ],
+      "reason": "The guard rejects a not-found lookup, which is what it is for"
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:208"
+      ],
+      "proof": "Relative item states are preserved and no fixture boundary is near the shifted clock"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-102",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/support.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/support.ts:18",
+        ".skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts:47"
+      ],
+      "proof": "Every temp dir comes from mkdtempSync and no in-scope file mutates process.env or module state"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-103",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secrecy_assertion",
+      "disposition": "ruled_out",
+      "rationale": "Examined and eliminated",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:685"
+      ],
+      "proof": "Five distinct surfaces assert the plaintext value is absent"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-104",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "disposition": "ruled_out",
+      "rationale": "Drafted, then withdrawn after the reread",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:470"
+      ],
+      "proof": "A six-hour cron leaves hours of margin between the computed value and the assertion"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-105",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts"
+      ],
+      "bugClass": "weak_assertion",
+      "disposition": "ruled_out",
+      "rationale": "Drafted, then withdrawn after the reread",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts:622"
+      ],
+      "proof": "The guard rejects a not-found lookup, which is what it is for"
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "missing_test_coverage",
+      "weak_assertion",
+      "flaky_test",
+      "secrecy_assertion"
+    ],
+    "covered": [
+      "missing_test_coverage",
+      "secrecy_assertion"
+    ],
+    "ruledOut": [
+      "flaky_test",
+      "weak_assertion"
+    ],
+    "deferred": [
+      "missing_test_coverage in runtime/tests/queued-run.vitest.ts",
+      "missing_test_coverage in runtime/tests/request-queue.vitest.ts"
+    ],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "traceability": {
+    "summary": {
+      "required": 1,
+      "executed": 1,
+      "pass": 1,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 5,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/cycles.md:23",
+          ".skilled/bin/bots.cjs:473",
+          ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:127"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "The cycle-04 fix list traces to cases; the two parseChannel --as refusals are the exception"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "Target is a test suite, not a checklist-bearing packet artifact"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "notApplicable",
+        "summary": "Target is a vitest suite; no agent definition is under review"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "agent_cross_runtime",
+        "status": "notApplicable",
+        "summary": "No runtime mirror is under review"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "notApplicable",
+        "summary": "No feature catalog entry is under review"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "notApplicable",
+        "summary": "No playbook capability is under review"
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

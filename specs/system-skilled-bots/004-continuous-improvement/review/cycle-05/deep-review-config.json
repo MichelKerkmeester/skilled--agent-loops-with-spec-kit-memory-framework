@@ -1,0 +1,181 @@
+{
+  "topic": "Review: system-skilled-bots tests: the vitest suite under .skilled/skills/system-skilled-bots/runtime/tests against runtime/lib and .skilled/bin/bots.cjs, with weight on the code cycles 01 to 04 changed (answer.ts, channel-setup.ts, first-run-setup.ts, request-drain.ts, secrets.ts, setup-steps.ts, bots.cjs)",
+  "sessionId": "2026-12-04T04:02:07Z",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "migrationWindowEndsAt": "",
+  "maxIterations": 2,
+  "convergenceThreshold": 0.1,
+  "antiConvergence": {
+    "minIterations": 2,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "fail-closed",
+    "divergent": {}
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 2,
+  "maxDurationMinutes": 120,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": false,
+  "specFolder": "specs/system-skilled-bots/004-continuous-improvement",
+  "createdAt": "2026-12-04T04:02:07Z",
+  "status": "initialized",
+  "releaseReadinessState": "in-progress",
+  "executionMode": "auto",
+  "executor": {
+    "kind": "native",
+    "model": null,
+    "reasoningEffort": null,
+    "serviceTier": null,
+    "sandboxMode": null,
+    "timeoutSeconds": 900
+  },
+  "mode": "review",
+  "reviewTarget": "system-skilled-bots tests: the vitest suite under .skilled/skills/system-skilled-bots/runtime/tests against runtime/lib and .skilled/bin/bots.cjs, with weight on the code cycles 01 to 04 changed (answer.ts, channel-setup.ts, first-run-setup.ts, request-drain.ts, secrets.ts, setup-steps.ts, bots.cjs)",
+  "reviewTargetType": "files",
+  "reviewDimensions": [
+    "correctness",
+    "security",
+    "traceability",
+    "maintainability"
+  ],
+  "reviewFocus": "Test defects only. Look for: public behaviour in the listed runtime/lib files or bots.cjs that no test would catch if it broke (name the function and the mutation that would survive, for example flipping a condition or deleting a line); flaky tests (real timers, sleeps, Date.now, shared temp dirs or env between tests, order dependence); weak assertions that pass whatever the code does (toBeTruthy on a string, toContain on a fragment every branch prints, expect inside a branch that never runs, a try/catch that swallows failure); and missing coverage of the recent fixes: enqueue rejecting --event-id with --key, bots <typo> --help exiting non-zero, channel --secret name check, setup --check pending channel rows, grant expiry next step, roster --as hint, own-tunnel step list, channel setup --remove refusing --as, identity-unknown remedy, keychain byte bound. The Rust crate (.skilled/crates/**) is out of scope. Report only defects tied to a file and line plus the evidence.",
+  "severityThreshold": "P2",
+  "crossReference": {
+    "core": [
+      "spec_code",
+      "checklist_evidence"
+    ],
+    "overlay": [
+      "skill_agent",
+      "agent_cross_runtime",
+      "feature_catalog_code",
+      "playbook_capability"
+    ]
+  },
+  "qualityGateThreshold": true,
+  "runtimeCapabilityResolver": ".skilled/skills/system-deep-loop/deep-review/scripts/runtime-capabilities.cjs",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/runtime/scripts/reduce-state.cjs",
+  "fileProtection": {
+    "deep-review-config.json": "immutable",
+    "deep-review-state.jsonl": "append-only",
+    "deep-review-findings-registry.json": "auto-generated",
+    "deep-review-strategy.md": "mutable",
+    "deep-review-dashboard.md": "auto-generated",
+    ".deep-review-pause": "operator-controlled",
+    "review-report.md": "mutable",
+    "review-report-v*.md": "write-once",
+    "iteration-*.md": "write-once"
+  },
+  "reducer": {
+    "enabled": true,
+    "inputs": [
+      "latestJSONLDelta",
+      "newIterationFile",
+      "priorReducedState"
+    ],
+    "outputs": [
+      "findingsRegistry",
+      "dashboardMetrics",
+      "strategyUpdates"
+    ],
+    "metrics": [
+      "dimensionsCovered",
+      "findingsBySeverity",
+      "openFindings",
+      "resolvedFindings",
+      "convergenceScore"
+    ]
+  },
+  "_optimizerManaged": {
+    "description": "Fields managed by the offline loop optimizer (042.004). See optimizer-manifest.json for the canonical tunable/locked field registry.",
+    "manifestPath": ".skilled/skills/system-spec-kit/runtime/cli/optimizer/optimizer-manifest.json",
+    "tunableFields": [
+      "convergenceThreshold",
+      "stuckThreshold",
+      "maxIterations"
+    ],
+    "lockedFields": [
+      "lineageMode",
+      "reducer",
+      "fileProtection",
+      "sessionId",
+      "mode",
+      "reviewDimensions",
+      "antiConvergence.convergenceMode",
+      "antiConvergence.depthMode",
+      "antiConvergence.stopPolicy"
+    ],
+    "promotionMode": "advisory-only"
+  },
+  "resource_map_present": false,
+  "reviewScopeFiles": [
+    ".skilled/bin/bots.cjs",
+    ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/queued-run.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts"
+  ],
+  "stopPolicy": "max-iterations",
+  "fanout": {
+    "executors": [
+      {
+        "kind": "cli-pi",
+        "model": "deepseek-v4.1-flash-1017",
+        "reasoningEffort": "max",
+        "label": "deepseek",
+        "count": 1,
+        "iterations": 2
+      },
+      {
+        "kind": "cli-pi",
+        "model": "glm-5.3-flash",
+        "reasoningEffort": "max",
+        "label": "glm",
+        "count": 1,
+        "iterations": 2
+      },
+      {
+        "kind": "cli-codex",
+        "model": "gpt-6-luna",
+        "reasoningEffort": "xhigh",
+        "serviceTier": "fast",
+        "label": "luna",
+        "count": 1,
+        "iterations": 2
+      }
+    ],
+    "concurrency": 3
+  },
+  "resource_map": {
+    "emit": true
+  }
+}

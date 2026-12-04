@@ -1,0 +1,357 @@
+{
+  "type": "iteration",
+  "iteration": 1,
+  "mode": "review",
+  "target_agent": "deep-review",
+  "agent_definition_loaded": true,
+  "resolved_route": "Resolved route: mode=review target_agent=deep-review",
+  "run": "fanout-deepseek-1796356943641-754yyg",
+  "status": "complete",
+  "focus": "correctness",
+  "dimensions": [
+    "correctness"
+  ],
+  "filesReviewed": [
+    ".skilled/bin/bots.cjs:308",
+    ".skilled/bin/bots.cjs:415",
+    ".skilled/bin/bots.cjs:454",
+    ".skilled/bin/bots.cjs:571",
+    ".skilled/bin/bots.cjs:3325",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:47",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:120",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:133",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:208",
+    ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:57",
+    ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:493",
+    ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:323",
+    ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:356",
+    ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts:27",
+    ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts:50",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts:167",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts:298",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts:275",
+    ".skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts:276",
+    ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:684"
+  ],
+  "findingsCount": 4,
+  "findingsSummary": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 3
+  },
+  "findingsNew": [
+    "R1-P1-001",
+    "R1-P2-001",
+    "R1-P2-002",
+    "R1-P2-003"
+  ],
+  "findingDetails": [
+    {
+      "id": "R1-P1-001",
+      "severity": "P1",
+      "title": "A typo'd verb followed by --help has no end-to-end exit-status test"
+    },
+    {
+      "id": "R1-P2-001",
+      "severity": "P2",
+      "title": "The answer race can silently degrade to two sequential answers"
+    },
+    {
+      "id": "R1-P2-002",
+      "severity": "P2",
+      "title": "A wall-clock elapsed bound turns machine speed into a product assertion"
+    },
+    {
+      "id": "R1-P2-003",
+      "severity": "P2",
+      "title": "not.toBe(0) where the sibling case pins the documented code"
+    }
+  ],
+  "traceabilityChecks": {
+    "results": [
+      {
+        "protocolId": "spec_code",
+        "status": "pass",
+        "gateClass": "hard",
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/cycles.md:23",
+          ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:133"
+        ],
+        "summary": "Every cycle-04 named fix sampled has a matching case; the gap is at the exit-status layer"
+      },
+      {
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "gateClass": "soft",
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md"
+        ],
+        "summary": "Target is a test suite, not a checklist-bearing packet artifact"
+      }
+    ]
+  },
+  "newFindingsRatio": 1,
+  "noveltyJustification": "First iteration of the lineage: all four findings are new, so the weighted new ratio is 5 weight units for the P1 plus 3 for the three P2s over the same 8 total.",
+  "sessionId": "fanout-deepseek-1796356943641-754yyg",
+  "generation": 1,
+  "lineageMode": "new",
+  "timestamp": "2026-12-04T04:04:31.534Z",
+  "durationMs": 79000,
+  "reviewDepthSchemaVersion": 2,
+  "reviewDepthApplicability": {
+    "scopeClass": "standard",
+    "enforcement": "warn",
+    "reason": "20 in-scope files spanning 6 production modules, the 3567-line CLI and 13 test files; sampled by named fix rather than read end to end",
+    "evidenceRefs": [
+      "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05/lineages/deepseek/review-scope-files.txt:1"
+    ]
+  },
+  "targetSelection": {
+    "selectedTargets": [
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts"
+    ],
+    "selectionReason": "Each named cycle 01-04 fix maps to one producer and its nearest case; the pass followed that pair rather than the file list order",
+    "discoveryMethods": [
+      "direct_read",
+      "exact_search",
+      "scope_file"
+    ],
+    "omittedHighRiskTargets": [
+      "runtime/tests/first-run-setup.vitest.ts beyond its channel rows",
+      "runtime/tests/queued-run.vitest.ts",
+      "runtime/tests/request-queue.vitest.ts",
+      "runtime/tests/workflow.vitest.ts"
+    ],
+    "graphStatus": "graph",
+    "semanticSearchStatus": "unavailable",
+    "evidenceRefs": [
+      "specs/system-skilled-bots/004-continuous-improvement/cycles.md:23"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "missing_test_coverage",
+      "weak_assertion",
+      "flaky_test",
+      "surviving_mutation"
+    ],
+    "covered": [
+      "missing_test_coverage",
+      "weak_assertion",
+      "flaky_test"
+    ],
+    "ruledOut": [
+      "surviving_mutation"
+    ],
+    "deferred": [
+      "weak_assertion in runtime/tests/first-run-setup.vitest.ts",
+      "flaky_test in runtime/tests/queued-run.vitest.ts"
+    ],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "searchLedger": [
+    {
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "missing_test_coverage",
+      "hypothesis": "The bad-verb-plus-help fix is pinned only at the parser, so main can answer help and exit 0",
+      "searchActions": [
+        {
+          "method": "exact_search",
+          "queryOrPath": "rg unknown verb|badverb over runtime/tests",
+          "result": "one parseArgs unit case, no spawned CLI case",
+          "evidenceRefs": [
+            ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:133"
+          ]
+        },
+        {
+          "method": "direct_read",
+          "queryOrPath": ".skilled/bin/bots.cjs:3325",
+          "result": "main parses first, then answers help or usage",
+          "evidenceRefs": [
+            ".skilled/bin/bots.cjs:3325"
+          ]
+        }
+      ],
+      "disposition": "finding",
+      "linkedFindingId": "R1-P1-001",
+      "rationale": "No case reaches main with a bad verb plus a help token"
+    },
+    {
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "hypothesis": "The ready-file handshake expires into a sequential pair and the case still passes",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:57",
+          "result": "15 s Date.now loop then proceeds",
+          "evidenceRefs": [
+            ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:57"
+          ]
+        }
+      ],
+      "disposition": "finding",
+      "linkedFindingId": "R1-P2-001",
+      "rationale": "No assertion proves the children overlapped"
+    },
+    {
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "hypothesis": "A wall-clock upper bound on a 10 s deadline fails on a loaded machine",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:356",
+          "result": "elapsed < 15_000 around a kill path",
+          "evidenceRefs": [
+            ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:356"
+          ]
+        }
+      ],
+      "disposition": "finding",
+      "linkedFindingId": "R1-P2-002",
+      "rationale": "Behavioural refusal is already asserted on the preceding lines"
+    },
+    {
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts"
+      ],
+      "bugClass": "weak_assertion",
+      "hypothesis": "The enqueue identity refusal pins no exit code while its sibling pins 4",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts:27",
+          "result": "not.toBe(0)",
+          "evidenceRefs": [
+            ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts:27"
+          ]
+        }
+      ],
+      "disposition": "finding",
+      "linkedFindingId": "R1-P2-003",
+      "rationale": "Any non-zero status satisfies the case"
+    },
+    {
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts"
+      ],
+      "bugClass": "flaky_test",
+      "hypothesis": "CLOCK_OFFSET_MS drifts and crosses an item state boundary mid-run",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:208",
+          "result": "one module-load offset applied to every instant; fixture boundaries days away",
+          "evidenceRefs": [
+            ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:208"
+          ]
+        }
+      ],
+      "disposition": "ruled_out",
+      "ruledOutReason": "Relative item states are preserved and no fixture boundary is near the shifted clock",
+      "rationale": "Examined and eliminated"
+    },
+    {
+      "id": "SL-006",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts"
+      ],
+      "bugClass": "weak_assertion",
+      "deferredReason": "Not read this iteration; carried to iteration 2 under the coverage cap",
+      "searchActions": [
+        {
+          "method": "exact_search",
+          "queryOrPath": "rg toBeDefined first-run-setup.vitest.ts",
+          "result": "five hits at :1537 and :1715-1779",
+          "evidenceRefs": [
+            ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts:1777"
+          ]
+        }
+      ],
+      "disposition": "deferred",
+      "rationale": "Iteration 2 reads the setup step-list assertions"
+    }
+  ],
+  "graphEvents": [
+    {
+      "type": "node",
+      "id": "finding:R1-P1-001",
+      "kind": "FINDING",
+      "label": "bad verb plus help exit status unpinned"
+    },
+    {
+      "type": "node",
+      "id": "test:cli-run.vitest.ts:133",
+      "kind": "TEST",
+      "label": "parseArgs bad-verb case"
+    },
+    {
+      "type": "node",
+      "id": "file:.skilled/bin/bots.cjs",
+      "kind": "FILE",
+      "label": "bots.cjs"
+    },
+    {
+      "type": "edge",
+      "id": "edge:R1-P1-001-test",
+      "source": "finding:R1-P1-001",
+      "target": "test:cli-run.vitest.ts:133",
+      "relation": "EVIDENCE_FOR"
+    },
+    {
+      "type": "edge",
+      "id": "edge:R1-P1-001-file",
+      "source": "finding:R1-P1-001",
+      "target": "file:.skilled/bin/bots.cjs",
+      "relation": "IN_FILE"
+    },
+    {
+      "type": "node",
+      "id": "finding:R1-P2-001",
+      "kind": "FINDING",
+      "label": "answer race can serialise"
+    },
+    {
+      "type": "node",
+      "id": "finding:R1-P2-002",
+      "kind": "FINDING",
+      "label": "wall-clock elapsed bound"
+    },
+    {
+      "type": "node",
+      "id": "finding:R1-P2-003",
+      "kind": "FINDING",
+      "label": "identity refusal exit code unpinned"
+    }
+  ]
+}
