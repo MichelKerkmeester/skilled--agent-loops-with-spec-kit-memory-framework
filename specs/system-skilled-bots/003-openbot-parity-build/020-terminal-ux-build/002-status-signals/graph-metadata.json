@@ -184,12 +184,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-04T07:00:18.176Z",
+    "last_save_at": "2026-12-04T07:18:31.856Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c0c9210d3d90f46e1eeb044efe8ab299a04e290917502fa06f1f1c5d5a246fbd",
+    "source_fingerprint": "sha256:09b223d709c61568d00449ca950066243c0c5f0095a60d079826919e4d533f7b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6f9b23cb767be3baf7a3538b4df437229aa479758b8111e830bfe6064c6e2881",
+      "spec.md": "0df918206981198036a5b166baa59ac0613f9f65f2d7e8f842e752c776993d61",
       "plan.md": "ab8c2e8e5de0a4faa6b4738cc46c4031aedcb83753b2414e41944bd1a243b1ef",
       "tasks.md": "6567fcbda2377556e1ef17bc56ca972f3bbb3ce2bcf96936078ee544620a35e4",
       "decision-record.md": "705318a230d2a4881d68114d0f3ca41ca69662a62600eae6221bfa66ecd3e401",
-      "implementation-summary.md": "1c03cc3e96f2a29c4531ec6ece35e99b6eba22659cc63be8f6ed700160c9049b"
+      "implementation-summary.md": "d211359e66ea474b645d8eb71fef3fcff9aaec76c1e5b29fc7d4dd6aec214930"
     },
     "last_active_at": null
   }

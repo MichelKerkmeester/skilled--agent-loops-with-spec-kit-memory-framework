@@ -83,7 +83,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals` prints `RESULT: PASSED` |
-| Build | In Progress | TX-07, TX-08, TX-21 and TX-23 built; Z2 round 2 returned pass and the close fixed N1 and N2 at `531ecf52c96`. TX-01 built at `b4e0a222e8a` from the copy the operator allowed under Q113, so every acceptance row is Met; its narrow review returned 0/1/3 and the fix round answered all four at `4976ef4a1c1`, `04c15ffe07a` and `f095ea788fe`; the narrow Fable re-check of those commits is pending |
+| Build | Done | TX-07, TX-08, TX-21 and TX-23 built; Z2 round 2 returned pass and the close fixed N1 and N2 at `531ecf52c96`. TX-01 built at `b4e0a222e8a` from the copy the operator allowed under Q113, so every acceptance row is Met; its narrow review returned 0/1/3 and the fix round answered all four at `4976ef4a1c1`, `04c15ffe07a` and `f095ea788fe`; the narrow Fable re-check passed with 0 P0, 0 P1 and 3 P2, carried into 020.003 |
 
 ### Deviations and findings
 
