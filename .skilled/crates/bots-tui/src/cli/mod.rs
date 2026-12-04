@@ -4,6 +4,11 @@
 
 //! Runs the bots verbs as child processes, the two chat calls included.
 
+/// The program and the argv of every verb.
+mod argv;
+/// Starts, waits for and kills a child process.
+mod child;
+
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
@@ -11,10 +16,13 @@
 use std::collections::HashMap;
 use std::io::{Read as _, Write as _};
 use std::os::unix::process::CommandExt;
-use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Stdio};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::time::{Duration, Instant};
+use std::path::PathBuf;
+use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
+
+#[cfg(test)]
+use std::path::Path;
 
 use serde::Deserialize;
 
@@ -26,51 +34,14 @@ use crate::state::{
     Scope, Surface, Verb,
 };
 
-// ───────────────────────────────────────────────────────────────────
-// 2. CONSTANTS
-// ───────────────────────────────────────────────────────────────────
+use argv::rerun_command;
+use child::{command, read_output, wait_for, Stop, CHAT_SEND_COUNT};
 
-/// The number of chat sends this process has started, so two sends never share a stderr file.
-static CHAT_SEND_COUNT: AtomicU64 = AtomicU64::new(0);
+pub use argv::{verb, Program};
 
 // ───────────────────────────────────────────────────────────────────
-// 3. TYPES
+// 2. TYPES
 // ───────────────────────────────────────────────────────────────────
-
-/// The program and the arguments every call starts with.
-#[derive(Clone, Debug, PartialEq)]
-pub struct Program {
-    /// The program to run.
-    pub program: PathBuf,
-    /// The arguments that come before the verb.
-    pub leading: Vec<String>,
-    /// The checkout passed as `--repo` on every call.
-    pub repo: PathBuf,
-    /// How long a read may run.
-    pub read_timeout: Duration,
-    /// How long a write may run.
-    pub answer_timeout: Duration,
-}
-
-/// How one child stopped.
-enum Stop {
-    /// The child exited with this code, -1 when a signal ended it.
-    Exited(i32),
-    /// The deadline passed first.
-    Timeout,
-    /// The quit flag was set first.
-    Cancel,
-}
-
-/// One read child's output and how it stopped.
-struct ReadOutput {
-    /// Everything the child wrote to stdout.
-    stdout: String,
-    /// Everything the child wrote to stderr.
-    stderr: String,
-    /// How the child stopped.
-    stop: Stop,
-}
 
 /// The document one refresh call prints: the inbox part and one part per named verb.
 #[derive(Debug, Deserialize)]
@@ -95,328 +66,8 @@ struct RefreshPart {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. CORE LOGIC
+// 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
-
-impl Program {
-    /// The production program, the bots CLI inside the skilled tree.
-    pub fn production(skilled_tree: &Path, repo: &Path) -> Program {
-        Program {
-            program: PathBuf::from("node"),
-            leading: vec![skilled_tree
-                .join(".skilled/bin/bots.cjs")
-                .to_string_lossy()
-                .into_owned()],
-            repo: repo.to_path_buf(),
-            read_timeout: Duration::from_secs(10),
-            answer_timeout: Duration::from_secs(30),
-        }
-    }
-
-    /// The argv of one read.
-    pub fn read_argv(&self, surface: Surface) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push(verb(surface).to_string());
-        argv.push("--json".to_string());
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv
-    }
-
-    /// The argv of one write.
-    pub fn answer_argv(&self, id: &ItemId, text: &str, scope: Scope) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push("answer".to_string());
-        argv.push("--scope".to_string());
-        argv.push(scope_word(scope).to_string());
-        // A standing grant always names its length, because the runtime refuses one that does not.
-        if let Scope::Always(hours) = scope {
-            argv.push("--expires".to_string());
-            argv.push(hours.to_string());
-        }
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv.push("--".to_string());
-        argv.push(id.0.clone());
-        argv.push(text.to_string());
-        argv
-    }
-
-    /// The argv of one operator verb. The `--` ends the options, so a bot id is never read as a flag.
-    pub fn verb_argv(&self, verb: Verb, bot: &BotId) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push(verb.word().to_string());
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv.push("--".to_string());
-        argv.push(bot.0.clone());
-        argv
-    }
-
-    /// The argv of the chat transcript read. The `--` ends the options, so a bot id is never read as a flag.
-    pub fn chat_transcript_argv(&self, bot: &BotId) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push("chat".to_string());
-        argv.push("--transcript".to_string());
-        argv.push("--json".to_string());
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv.push("--".to_string());
-        argv.push(bot.0.clone());
-        argv
-    }
-
-    /// The argv of a read of one named conversation of a bot. The `--` ends the options, so a bot id is never read as a flag.
-    pub fn chat_transcript_in_argv(&self, bot: &BotId, conversation: &str) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push("chat".to_string());
-        argv.push("--transcript".to_string());
-        argv.push("--json".to_string());
-        argv.push("--conversation".to_string());
-        argv.push(conversation.to_string());
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv.push("--".to_string());
-        argv.push(bot.0.clone());
-        argv
-    }
-
-    /// The argv of the chat conversation list read. The `--` ends the options, so a bot id is never read as a flag.
-    pub fn chat_list_argv(&self, bot: &BotId) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push("chat".to_string());
-        argv.push("--list".to_string());
-        argv.push("--json".to_string());
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv.push("--".to_string());
-        argv.push(bot.0.clone());
-        argv
-    }
-
-    /// The argv of one chat send. `--message -` reads the text from stdin, so the draft is never in a process table.
-    pub fn chat_send_argv(&self, bot: &BotId) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push("chat".to_string());
-        argv.push("--message".to_string());
-        argv.push("-".to_string());
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv.push("--".to_string());
-        argv.push(bot.0.clone());
-        argv
-    }
-
-    /// The argv of one chat send to a named conversation. `--message -` reads the text from stdin, so the draft is never in a process table.
-    pub fn chat_send_in_argv(&self, bot: &BotId, conversation: &str) -> Vec<String> {
-        let mut argv = self.leading.clone();
-        argv.push("chat".to_string());
-        argv.push("--message".to_string());
-        argv.push("-".to_string());
-        argv.push("--conversation".to_string());
-        argv.push(conversation.to_string());
-        argv.push("--repo".to_string());
-        argv.push(self.repo.to_string_lossy().into_owned());
-        argv.push("--".to_string());
-        argv.push(bot.0.clone());
-        argv
-    }
-}
-
-/// The verb one surface reads.
-pub fn verb(surface: Surface) -> &'static str {
-    match surface {
-        Surface::Status => "status",
-        Surface::Activity => "activity",
-        Surface::Inbox => "inbox",
-        Surface::Routines => "routines",
-        Surface::Chat => "chat",
-    }
-}
-
-/// The word `--scope` carries.
-fn scope_word(scope: Scope) -> &'static str {
-    match scope {
-        Scope::Once => "once",
-        Scope::Deny => "deny",
-        Scope::Always(_) => "always",
-    }
-}
-
-/// One argument as a shell word, quoted only when it has to be.
-///
-/// A word of ASCII letters, digits and the punctuation a path or a flag carries is written
-/// bare. Any other word is wrapped in single quotes, with each single quote inside it written
-/// as `'\''`, so the whole line can be pasted back into a shell unchanged.
-fn shell_word(argument: &str) -> String {
-    let bare = !argument.is_empty()
-        && argument
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || "-_./:@=+,%".contains(c));
-    if bare {
-        argument.to_string()
-    } else {
-        format!("'{}'", argument.replace('\'', r"'\''"))
-    }
-}
-
-/// The command that re-runs one write, as the operator would type it.
-///
-/// The program's own leading arguments are dropped, so the line names the `bots` verb and its
-/// arguments rather than the interpreter that runs them.
-fn rerun_command(program: &Program, argv: &[String]) -> String {
-    let mut words = vec!["bots".to_string()];
-    words.extend(
-        argv.iter()
-            .skip(program.leading.len())
-            .map(|argument| shell_word(argument)),
-    );
-    words.join(" ")
-}
-
-/// Builds the one command every call starts from.
-///
-/// The environment is inherited unchanged, so the child reads the same
-/// variables the screen does, and stdin is null so no call can wait on a
-/// terminal the screen already owns.
-fn command(program: &Program, argv: &[String]) -> Command {
-    let mut command = Command::new(&program.program);
-    command.args(argv);
-    command.stdin(Stdio::null());
-    command
-}
-
-/// How long the wait loop sleeps before it looks at a child again.
-///
-/// The wait backs off because a read that lasts a few hundred milliseconds is
-/// checked fewer times, while the first checks stay quick for a child that ends
-/// at once.
-fn poll_step(round: u32) -> Duration {
-    match round {
-        0 => Duration::from_millis(10),
-        1 => Duration::from_millis(25),
-        _ => Duration::from_millis(50),
-    }
-}
-
-/// Waits for one child, polling so a deadline and a quit flag are both seen.
-fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
-    wait_with(child, timeout, cancel, std::thread::sleep)
-}
-
-/// The same wait, with the sleep passed in so a test can see each step.
-fn wait_with(
-    child: &mut Child,
-    timeout: Duration,
-    cancel: &AtomicBool,
-    mut sleep: impl FnMut(Duration),
-) -> Stop {
-    let started = Instant::now();
-    let mut round = 0;
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) => return Stop::Exited(status.code().unwrap_or(-1)),
-            Ok(None) => {}
-            Err(_) => {
-                // A wait that fails leaves the child's state unknown, so it is
-                // killed and reported as the no-code exit rather than leaked.
-                let _ = child.kill();
-                let _ = child.wait();
-                return Stop::Exited(-1);
-            }
-        }
-        if cancel.load(Ordering::Relaxed) {
-            return Stop::Cancel;
-        }
-        let elapsed = started.elapsed();
-        if elapsed >= timeout {
-            return Stop::Timeout;
-        }
-        // A round never sleeps past the deadline, so a kill lands within one
-        // step of it rather than a whole step after it.
-        sleep(poll_step(round).min(timeout - elapsed));
-        round = round.saturating_add(1);
-    }
-}
-
-/// Kills one read and everything it started.
-///
-/// The child leads its own process group, so the group kill reaches a
-/// grandchild that still holds the pipes open. Without it the readers would
-/// stay blocked until that grandchild exited on its own.
-fn kill_tree(child: &mut Child) {
-    let group = child.id() as i32;
-    // SAFETY: the child leads the process group it was spawned into, so the
-    // negated id names that group and nothing else.
-    unsafe {
-        libc::kill(-group, libc::SIGKILL);
-    }
-    let _ = child.kill();
-    let _ = child.wait();
-}
-
-/// Spawns one read, waits for it under the read deadline and drains both pipes.
-///
-/// Every read shares this path, so a deadline, a quit and a killed process
-/// group behave the same for a refresh as for one surface. The spawn line
-/// names the whole call.
-fn read_output(
-    program: &Program,
-    argv: &[String],
-    call: &str,
-    cancel: &AtomicBool,
-) -> Result<ReadOutput, ReadError> {
-    let mut child = command(program, argv)
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .process_group(0)
-        .spawn()
-        .map_err(|error| ReadError {
-            kind: FailKind::Spawn,
-            line: format!("bots-ui: {call} did not start: {error}"),
-        })?;
-
-    let stdout_pipe = child.stdout.take();
-    let stderr_pipe = child.stderr.take();
-
-    let (stdout, stderr, stop) = std::thread::scope(|scope| {
-        // One reader per pipe, each draining to the end, so a payload larger
-        // than the pipe buffer cannot block the child while it writes.
-        let stdout_reader = stdout_pipe.map(|mut pipe| {
-            scope.spawn(move || {
-                let mut buffer = Vec::new();
-                let _ = pipe.read_to_end(&mut buffer);
-                buffer
-            })
-        });
-        let stderr_reader = stderr_pipe.map(|mut pipe| {
-            scope.spawn(move || {
-                let mut buffer = Vec::new();
-                let _ = pipe.read_to_end(&mut buffer);
-                buffer
-            })
-        });
-
-        let stop = wait_for(&mut child, program.read_timeout, cancel);
-        if !matches!(stop, Stop::Exited(_)) {
-            kill_tree(&mut child);
-        }
-
-        let stdout = stdout_reader
-            .map(|reader| reader.join().unwrap_or_default())
-            .unwrap_or_default();
-        let stderr = stderr_reader
-            .map(|reader| reader.join().unwrap_or_default())
-            .unwrap_or_default();
-        (stdout, stderr, stop)
-    });
-
-    Ok(ReadOutput {
-        stdout: String::from_utf8_lossy(&stdout).into_owned(),
-        stderr: String::from_utf8_lossy(&stderr).into_owned(),
-        stop,
-    })
-}
 
 /// Runs one read on the read worker and parses its payload.
 ///
@@ -1251,7 +902,7 @@ pub fn refusal_name(line: &str) -> Option<String> {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 5. TESTS
+// 4. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 /// A fresh temporary directory for one test.
@@ -1289,7 +940,9 @@ pub(crate) fn test_program(log: &Path, scenario: &str) -> Program {
 
 #[cfg(test)]
 mod tests {
+    use super::child::{poll_step, wait_with};
     use super::*;
+    use std::time::Instant;
 
     /// The expected argv, so a comparison reads as the command line it names.
     fn strings(items: &[&str]) -> Vec<String> {
