@@ -22,7 +22,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Created** | 2026-12-02 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -166,8 +166,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-004 | All | The child opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line, because all three rows change keys (D2). | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
 | REQ-005 | TX-15 | The lifted file keeps its Apache-2.0 notice and `THIRD_PARTY_NOTICES.md` names its source path (D8), and the `$TP` entry also names the pinned commit and points at the Apache-2.0 text in the 008-vault section. | `rg -c 'codex-rs/tui/src/external_editor\.rs' $TP` prints at least `1`, and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` |
 | REQ-006 | All | The crate gate passes: `cargo test --locked`, `cargo fmt --check` and `cargo clippy -D warnings`, with every full `cargo test` through `suite-lock.sh`. | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 |
-| REQ-007 | All | The manual testing playbook still validates with 58 scenarios and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
-| REQ-008 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
+| REQ-007 | All | The manual testing playbook still validates with no violation. Amended under Q130: the scenarios lane raises the count, so the check reads `PASS` and `violations=0` and no fixed count (ADR-005). | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `violations=0` |
+| REQ-008 | All | One medium-effort review of the child's diff records a pass and no open fail. Amended under Q127: no more Fable reviews, so a `fable` or an `opus` row at medium effort counts (ADR-005). | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-009 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
 | REQ-010 | TX-15 | `Cargo.toml` dependencies are unchanged: the adapted port adds no dependency (PD-14). | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
 

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.38.0
+version: 1.0.39.0
 ---
 
 # Bots Terminal Screen
@@ -193,6 +193,13 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `?` | chat, typing, the draft empty | Open help | `? every key` | 1 |
 | any printable character | chat, typing | Append it to the draft at the caret | `type message` | help |
 | `Enter` | chat, typing, no send in flight | Send the draft, unless it is blank after trimming | `Enter send` | 1 |
+| `Enter` | chat, typing, a send in flight, no line queued | Hold the draft as one queued line to the same bot and conversation, drawn muted directly above the composer, and send it as typed when the send returns. With a line already queued `Enter` does nothing and the draft stays. A send that fails sends no queued line: both go back to the draft, the failed one first. No key edits a queued line, and a click on it focuses the composer | `Enter queue` | 1 |
+| `@` | chat, typing, at a word start | Type `@` and open the file list directly above the composer: the start folder's files from one `git ls-files --cached --others --exclude-standard` inside a repository (two-second limit, no files on a failure) or a four-level walk outside one, dot paths left out, sorted, at most 200, no file read | `@ file` | help |
+| Printable keys, `Backspace` | the file list | Edit the text after `@` and narrow the list; a space, or a `Backspace` that removes the `@`, closes it | none | - |
+| `Up`, `Down` | the file list | Move the highlight | `↑↓ move` | the list's key row |
+| `Enter` | the file list | Put the highlighted relative path in place of the `@` and its text, sending nothing. With no match the list shows `no files` and `Enter` closes it, keeping the text | `Enter insert` | the list's key row |
+| `Esc` | the file list | Close the list and keep the typed `@` and its text | `Esc close` | the list's key row |
+| `Ctrl+G` | chat, typing | Write the draft to an owner-only temporary file, step the screen aside as `Ctrl+Z` does, run `VISUAL` or else `EDITOR` on it, read the file back as the draft and remove it. With neither variable set, or an editor that does not start or exits non-zero, the status row says so and the draft stays | `Ctrl+G editor` | help |
 | `Up` | chat, typing | Move the caret up a draft row, and recall the previous sent line from the first row | `↑↓ history` | 1 |
 | `Down` | chat, typing | Move the caret down a draft row, and step to the next sent line or the kept draft from the last row | `↑↓ history` | 1 |
 | `Backspace` | chat, typing | Delete the character before the caret, or the whole paste chip when the caret is just after one | `Bksp delete` | 1 |
@@ -282,7 +289,7 @@ The footer is two lines of whole labels separated by ` · `. A label is drawn on
 | Inbox | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
 | Routines | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
 | Chat, main | `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` | `/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit` |
-| Chat, typing | `Enter send · Ctrl+J new line · Esc leave · ? every key`, the last only while the draft is empty, when `?` opens help; with text typed `?` is a letter | `Ctrl+D exit` |
+| Chat, typing | `Enter send · Ctrl+J new line · Esc leave · ? every key`, the last only while the draft is empty, when `?` opens help; with text typed `?` is a letter. While a send is out and no line is queued `Enter queue` takes the place of `Enter send`, and with a line queued neither is drawn | `Ctrl+D exit` |
 | Chat, typing, a send in flight | `Ctrl+J new line · Esc leave · ? every key` | `Ctrl+D exit` |
 | Chat, picking | `↑↓ select · Enter choose · Esc close` | `Ctrl+C close · Ctrl+D exit` |
 | Overlay, decision | `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close` | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
