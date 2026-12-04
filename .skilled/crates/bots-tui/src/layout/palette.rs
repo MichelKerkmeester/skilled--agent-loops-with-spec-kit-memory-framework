@@ -346,6 +346,16 @@ pub fn palette_confirm_shown(state: &State) -> bool {
         && menu(state, panels_main(state, body_rect(state))).confirm
 }
 
+/// The entry rows the palette panel draws at the state's size: the body less the two borders, the filter line and the blank row under it.
+pub fn palette_visible(state: &State) -> usize {
+    state.body_rows().saturating_sub(4)
+}
+
+/// The text rows the help panel draws at the state's size, the body less its two borders.
+pub fn help_visible(state: &State) -> usize {
+    state.body_rows().saturating_sub(2)
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 5. TESTS
 // ───────────────────────────────────────────────────────────────────
