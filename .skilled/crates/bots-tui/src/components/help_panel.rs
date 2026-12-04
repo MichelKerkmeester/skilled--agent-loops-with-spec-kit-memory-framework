@@ -37,13 +37,18 @@ pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     // The panel covers the pane rows it took, so nothing the pane drew under it shows through the
     // blank row a section leaves above it.
     frame.render_widget(Clear, rect);
-    let mut lines: Vec<Line<'static>> = Vec::with_capacity(usize::from(rect.height));
-    if rule_rows(body) > 0 {
-        lines.push(panel::rule_line(look, rect.width));
+    // The panel reads as a sheet raised over the page, with its rule as the edge, so the rule keeps
+    // the page look and every row under it is raised.
+    let rule = rule_rows(body);
+    let (rows, raised) = panel::raise(frame, rect, rule, look);
+    if rule > 0 {
+        let edge = Rect::new(rect.x, rect.y, rect.width, 1);
+        frame.render_widget(Paragraph::new(panel::rule_line(look, rect.width)), edge);
     }
-    let row = look.role(|roles| roles.row);
+    let row = raised.role(|roles| roles.row);
     // A section's name heads the keys under it, so it carries the panel's one bold.
-    let strong = row.patch(look.role(|roles| roles.row_selected));
+    let strong = row.patch(raised.role(|roles| roles.row_selected));
+    let mut lines: Vec<Line<'static>> = Vec::with_capacity(usize::from(rows.height));
     for one in &placed.rows[start..end] {
         lines.push(match one {
             HelpRow::Section(name) => Line::styled(name.clone(), strong),
@@ -51,7 +56,7 @@ pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
             HelpRow::Gap => Line::default(),
         });
     }
-    frame.render_widget(Paragraph::new(lines), rect);
+    frame.render_widget(Paragraph::new(lines), rows);
 }
 
 // ───────────────────────────────────────────────────────────────────

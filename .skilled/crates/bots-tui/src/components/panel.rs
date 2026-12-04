@@ -9,11 +9,13 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use ratatui::layout::Rect;
 use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Block;
+use ratatui::Frame;
 
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -30,6 +32,25 @@ pub fn rule_line(look: &Look, width: u16) -> Line<'static> {
         rule.repeat(usize::from(width)),
         look.role(|roles| roles.panel_rule),
     ))
+}
+
+/// Paints a docked panel's rows under its rule on the raised surface, and returns the rectangle
+/// those rows take and the look they are drawn with.
+///
+/// The rule stays on the page as the panel's edge, so only the rows below it are raised, blank rows
+/// included, and a panel too short for a rule is raised from its first row. Where the look draws no
+/// surface the paint is empty and the returned look draws as the page did.
+pub fn raise(frame: &mut Frame, rect: Rect, rule_rows: u16, look: &Look) -> (Rect, Look) {
+    let rule = rule_rows.min(rect.height);
+    let rows = Rect {
+        y: rect.y.saturating_add(rule),
+        height: rect.height - rule,
+        ..rect
+    };
+    frame
+        .buffer_mut()
+        .set_style(rows, look.surface_style(Surface::Raised));
+    (rows, look.on(Surface::Raised))
 }
 
 /// Builds the bordered box a panel draws its rows inside.

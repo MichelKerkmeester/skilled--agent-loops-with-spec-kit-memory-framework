@@ -18,6 +18,8 @@ mod common;
 mod dl_04;
 #[path = "panes/dl_05.rs"]
 mod dl_05;
+#[path = "panes/dl_06.rs"]
+mod dl_06;
 #[path = "panes/dl_12.rs"]
 mod dl_12;
 #[path = "panes/filter.rs"]

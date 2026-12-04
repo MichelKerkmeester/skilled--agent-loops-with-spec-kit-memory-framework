@@ -51,18 +51,20 @@ pub fn draw_themes(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     }
     // The list covers the pane rows it took, so nothing the pane drew shows through it.
     frame.render_widget(Clear, rect);
-    let mut lines: Vec<Line<'static>> = Vec::new();
-    if rule_rows(body) > 0 {
-        lines.push(panel::rule_line(look, rect.width));
+    // The panel reads as a sheet raised over the page, its rule the edge it lifts from.
+    let rule = rule_rows(body);
+    let (rows, raised) = panel::raise(frame, rect, rule, look);
+    if rule > 0 {
+        let edge = Rect { height: 1, ..rect };
+        frame.render_widget(Paragraph::new(panel::rule_line(look, rect.width)), edge);
     }
-    let listed = theme_lines(state, look);
-    let room = usize::from(rect.height).saturating_sub(lines.len());
-    lines.extend(window(
+    let listed = theme_lines(state, &raised);
+    let lines = window(
         listed,
         state.themes.map_or(0, |list| list.selected),
-        room,
-    ));
-    frame.render_widget(Paragraph::new(lines), rect);
+        usize::from(rows.height),
+    );
+    frame.render_widget(Paragraph::new(lines), rows);
 }
 
 /// The title and the theme rows that fit in `room` rows, always holding the cursor's row.
