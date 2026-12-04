@@ -102,7 +102,7 @@ Base: 241727126ba
 | Row | Commit | Executor | Verify |
 |-----|--------|----------|--------|
 | Row 0 (N1, N2) | `5b660f4caaf` | orchestrator | two `tx_10_` tests red first, the N2 test red with the overlay term dropped |
-| TX-04 | `b0e0c84cf3d` | cli-pi for `text/markdown.rs`, orchestrator for the wrap fix and the integration | three `tx_04_` frame tests red at the parent |
+| TX-04 | `b0e0c84cf3d` | cli-pi for `text/markdown.rs`, orchestrator for the wrap fix and the integration. The wrap fix missed an item whose first word fills its row, which the fix round closed (P1-1) | three `tx_04_` frame tests red at the parent |
 | TX-19 | `e00850bc09f` | cli-pi for `text/highlight.rs`, orchestrator for the integration | `tx_19_` red at the parent, the tab guard mutation red |
 | TX-17 | `289d6874e08` | orchestrator | three mutations red, the vitest red against the parent's `bots.cjs` |
 | Guides | `543216cf585` | three cli-pi workers, the two catalog lines by hand | the playbook validator |

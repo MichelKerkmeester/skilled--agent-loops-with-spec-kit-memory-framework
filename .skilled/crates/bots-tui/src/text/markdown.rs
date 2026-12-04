@@ -300,15 +300,21 @@ fn row_lines(glyphs: &[Glyph], width: usize, hang: Option<&str>) -> Vec<MdLine> 
 ///
 /// The walk breaks at the same column a draft breaks at, so a reply and the draft beside it read
 /// as one column. Each glyph keeps its meaning across a break. The first row takes `first` cells
-/// and every row after it `rest`, so a row that is hung later still fits the width.
+/// and every row after it `rest`, so a row that is hung later still fits the width. A wide
+/// character on a row of one cell is the one glyph that still overflows, since it cannot split.
 fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
     let mut rows: Vec<Row> = Vec::new();
     let mut row: Row = Vec::new();
     let mut used = 0usize;
     for &(c, mark) in glyphs {
         let step = UnicodeWidthChar::width(c).unwrap_or(0);
-        let width = if rows.is_empty() { first } else { rest };
-        if used.saturating_add(step) > width && !row.is_empty() {
+        // The row is read again after a carry, since the tail carried onto a hung row can
+        // already fill that narrower row on its own.
+        loop {
+            let width = if rows.is_empty() { first } else { rest };
+            if used.saturating_add(step) <= width || row.is_empty() {
+                break;
+            }
             match row.iter().rposition(|(c, _)| *c == ' ') {
                 Some(at) => {
                     // The space is dropped and what follows it carries over to the next row.
@@ -664,6 +670,30 @@ mod tests {
                 unicode_width::UnicodeWidthStr::width(drawn.as_str()) <= 12,
                 "{drawn:?} is wider than the pane"
             );
+        }
+    }
+
+    /// A list item that is one word wider than the column keeps every character, and no line of
+    /// it draws past the width, for a narrow word and for a wide one.
+    #[test]
+    fn tx_04_a_one_word_list_item_wraps_whole_within_the_width() {
+        let link = "https://github.com/example-org/example-repo/pull/1234/files";
+        let cjk: String = "\u{6f22}".repeat(40);
+        for (item, width) in [(link.to_string(), 40), (link.to_string(), 50), (cjk, 40)] {
+            let lines = render(&format!("- {item}"), width);
+            for line in &lines {
+                let drawn = line.text();
+                assert!(
+                    UnicodeWidthStr::width(drawn.as_str()) <= width,
+                    "{drawn:?} is wider than {width}"
+                );
+            }
+            let joined: String = texts(&lines)
+                .concat()
+                .chars()
+                .filter(|c| *c != ' ')
+                .collect();
+            assert_eq!(joined, format!("-{item}"), "the item lost text at {width}");
         }
     }
 

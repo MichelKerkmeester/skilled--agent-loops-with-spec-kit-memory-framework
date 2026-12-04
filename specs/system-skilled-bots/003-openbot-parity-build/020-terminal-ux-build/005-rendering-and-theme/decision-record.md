@@ -60,7 +60,7 @@ D4 names Vibe `deepseek-flash` workers, at most 4. The task file replaces that w
 <!-- ANCHOR:adr-001-decision -->
 ### Decision
 
-**We chose**: two cli-pi workers (DeepSeek V4.1 Flash, max) wrote `src/text/markdown.rs` and `src/text/highlight.rs` in parallel, and three more wrote the README, `terminal-screen.md` and `USER-GUIDE.md`. The orchestrator wrote row 0, each row's integration in the shared files and its tests, ran every red run and gate, and fixed one worker defect by hand: the markdown wrap hung a list item's continuation lines after wrapping at the full width, so they drew past the pane, and the worker's own test had pinned the overflow.
+**We chose**: two cli-pi workers (DeepSeek V4.1 Flash, max) wrote `src/text/markdown.rs` and `src/text/highlight.rs` in parallel, and three more wrote the README, `terminal-screen.md` and `USER-GUIDE.md`. The orchestrator wrote row 0, each row's integration in the shared files and its tests, ran every red run and gate, and fixed one worker defect by hand: the markdown wrap hung a list item's continuation lines after wrapping at the full width, so they drew past the pane, and the worker's own test had pinned the overflow. That fix was not complete: an item whose first word filled its row still carried one cell too many onto the hung row, so the pane clipped a character. The Z2 review found it (P1-1) and the fix round made the width check a loop that reads the row again after each carry.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
