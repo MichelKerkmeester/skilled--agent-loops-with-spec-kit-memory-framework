@@ -184,12 +184,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:37Z",
-    "last_save_at": "2026-12-04T17:00:59.775Z",
+    "last_save_at": "2026-12-04T17:16:09.572Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9e547c21f13caeaf393d1335d03df789889f09eb92551b4dac2bd8b6f730eb56",
+    "source_fingerprint": "sha256:8ebd4732b39194b16c15f70db6d97664829185280feb328405ed58b02fe2dc2e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "101af0712eb99a1bef30ea1ec9b9b3ba41b527818b31d66c98392b39d923e9c8",
+      "spec.md": "18942095d2eecd4efce2d5783fdc5107112fbe26bb2aafb7ce9b9284db15a316",
       "plan.md": "e8fdc07357280ebf113001e699f7b2e67cbb648868a203820e47f58dd4312ab9",
-      "tasks.md": "7feabeab6c4bd94afddcacfedceb2417496ae48de5ed07d2c5bf7dd26f9f5b7a",
+      "tasks.md": "622804380fedcb016ac29e128b31ac4e180c58033246597201d7f7177d5bf0ab",
       "decision-record.md": "55931cdda294e6dec6ae28f812806ebaefbed210ef5f78268a67e436ffa8d718",
-      "implementation-summary.md": "1346fea5654b65b9712cd56efcd3af63a53eacf15af93ff2387762a3a6f94eb5"
+      "implementation-summary.md": "36a60cd4fefd8c2af1cd15413c4f91c559a3fb7545054b3683161ad37b48e91f"
     },
     "last_active_at": null
   }

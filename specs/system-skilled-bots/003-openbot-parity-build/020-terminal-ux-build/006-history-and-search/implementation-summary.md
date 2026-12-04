@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Records the planned state of phase 20.6: the six history and search rows are planned and nothing is built yet."
+description: "Records the closed state of phase 20.6: the six history and search rows are built and tested, the Opus medium review and its eight fixes passed, and the end gates passed on 2026-12-04."
 trigger_phrases:
   - "history and search implementation summary"
   - "phase 6 history and search summary"
@@ -9,17 +9,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search"
-    last_updated_at: "2026-12-02T02:30:38Z"
-    last_updated_by: "020-plan"
-    recent_action: "Planned the child"
-    next_safe_action: "Run tasks.md from its first task"
+    last_updated_at: "2026-12-04T12:00:00Z"
+    last_updated_by: "020.006-close"
+    recent_action: "Closed the child at the integration head"
+    next_safe_action: "None, the child is Complete"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-006-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 006-history-and-search |
-| **Status** | In Progress |
-| **Completed** | Not yet: all six rows built, the Opus medium review pending |
+| **Status** | Complete |
+| **Completed** | 2026-12-04, at the integration head `8d0e8867f45` |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Built on 2026-12-04 by the 020.006 build agent (ADR-001): row 0, which fixes the seven findings of the Opus medium review of 020.004's reopened rounds (`75622582fae` to `9d5ee7b4b0b`, records `464e5965a55`), then TX-12 (`f5092e3568e`), TX-18 with the carried F-1 (`801522ac772`), TX-05 (`56616d258c8`), TX-16 (`f5755d4eb41`) and TX-22 (`a28d9836fbf`), each red first, and the coordinator's extra row that narrows `chat_send_leaves_no_stderr_file` to its own file (`da40db094c0`). Round 2 first built the coordinator's four items from the narrow check of 020.004's round 3, each red first: the start-up typing window ends when the first status read lands (`2e5743cf3f9`), `?` and `/` as the first key are held by a test (`ae5a87dd755`), a link glued to CJK text opens (`a41b263d28e`), and ADR-020 and the selection module's doc match the copy (`cd3d593d7e5`), recorded in 020.004's review log (`999c0e84d10`). Then TX-25, the `print` menu command (`8b324817fe0`, ADR-005), a golden frame of the transcript viewer (`9d53cf5a614`) and the three guides (`6d38f15138a`). The unit stays In Progress until the coordinator's Opus medium review. The keys of each open line are owned by that line (ADR-002), and search matches take the `row_selected` role (ADR-003). The plan text below is kept as written.
+Built on 2026-12-04 by the 020.006 build agent (ADR-001): row 0, which fixes the seven findings of the Opus medium review of 020.004's reopened rounds (`75622582fae` to `9d5ee7b4b0b`, records `464e5965a55`), then TX-12 (`f5092e3568e`), TX-18 with the carried F-1 (`801522ac772`), TX-05 (`56616d258c8`), TX-16 (`f5755d4eb41`) and TX-22 (`a28d9836fbf`), each red first, and the coordinator's extra row that narrows `chat_send_leaves_no_stderr_file` to its own file (`da40db094c0`). Round 2 first built the coordinator's four items from the narrow check of 020.004's round 3, each red first: the start-up typing window ends when the first status read lands (`2e5743cf3f9`), `?` and `/` as the first key are held by a test (`ae5a87dd755`), a link glued to CJK text opens (`a41b263d28e`), and ADR-020 and the selection module's doc match the copy (`cd3d593d7e5`), recorded in 020.004's review log (`999c0e84d10`). Then TX-25, the `print` menu command (`8b324817fe0`, ADR-005), a golden frame of the transcript viewer (`9d53cf5a614`) and the three guides (`6d38f15138a`). The coordinator's Opus 5.5 medium Z2 round 1 read the build at `7a7527a7b03` and returned REVISE with P0 0, P1 1 and P2 7. The eight findings were fixed in 020.007's worktree (`b1ea7842b6e`, `a1e3a551b71`, `1a569a24188`, `e3321eed527`, `7bfc01cda87`, `90f773f9747`, `201b5312ca4` and the records commit `70ad92a5ac2`), each red first, and the Opus medium narrow re-check read all eight fixed (`006 fixes: PASS`). The child closed on 2026-12-04. The keys of each open line are owned by that line (ADR-002), and search matches take the `row_selected` role (ADR-003). The plan text below is kept as written.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$CR` for `.skilled/crates/bots-tui`, `$SK` for `.skilled/skills/system-skilled-bots`, `$TS` for `$SK/skilled-bot-status/references/terminal-screen.md`, `$UG` for `$SK/USER-GUIDE.md`, `$F` for `$N/006-history-and-search` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -84,15 +84,15 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. Four of the 
 
 ### Gates
 
-T000 runs these before the first write. Each reads `Not run` until then.
+T000's checks, run at the close against the base `7609cda6ce3` and against the integration head.
 
 | Gate | Check | Result |
 |------|-------|--------|
-| D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Not run |
-| Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the four key-changing rows may build (REQ-007) | Not run |
-| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Not run |
-| Crate order | No `Unmet` row in `005-rendering-and-theme/acceptance-criteria.md`, the previous crate child (PD-1) | Not run |
-| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | Not run |
+| D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Passed. Each count prints nothing at the base and at the head |
+| Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the four key-changing rows may build (REQ-007) | Passed. Prints `1` at the base and at the head |
+| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Passed by the whole-unit check: no `Unmet` row, and the 019.003 merge `1107828b8a3` is an ancestor of the base |
+| Crate order | No `Unmet` row in `005-rendering-and-theme/acceptance-criteria.md`, the previous crate child (PD-1) | Passed. No `Unmet` row, and the 005 close merge `cc74caf96aa` is an ancestor of the base |
+| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | None struck. The line is empty and the operator approved all four questions (Q086 to Q089) |
 
 The commands, from the repository root:
 
@@ -110,7 +110,9 @@ rg -c '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/
 rg '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md | rg -c 'bots-tui'
 ```
 
-Base: (written at T000)
+Base: 7609cda6ce3
+
+The base is the parent of the first build commit `75622582fae`, written at the close because the build did not write it at the start.
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -118,7 +120,7 @@ Base: (written at T000)
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
+The 020.006 build agent wrote every crate and guide commit itself, with no CLI worker (ADR-001). The coordinator's Opus 5.5 medium agent ran the Z2 review in place of Fable (Q127, ADR-004), Opus agents built the eight fixes in 020.007's worktree, and an Opus medium narrow re-check read them. The close re-ran every gate at the integration head on 2026-12-04. The wave table below is the plan as written.
 
 The build runs in six waves, one crate worker in the first and three doc workers in the second.
 
@@ -133,7 +135,11 @@ The build runs in six waves, one crate worker in the first and three doc workers
 
 ### Deviations
 
-None. The plan unit wrote these docs from the 020 plan as it stands.
+- D4: no Vibe or CLI worker ran, the build agent wrote every commit (ADR-001).
+- D5: the reviews ran on Opus 5.5 medium, not Fable, under Q127 (ADR-004).
+- D6: the playbook count is 88 under Q130, not 58.
+- The module layout re-anchored from `src/view/` to `src/screens/` (ADR-001).
+- The eight review fixes were built in 020.007's worktree, not this one.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -162,17 +168,17 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 
 | Check | Result |
 |-------|--------|
-| REQ-001 `ct tx_05_` prints at least `1` | Not run. No `tx_05_` test exists at `31e19203852` |
-| REQ-002 `ct tx_12_` prints at least `1` | Not run. No `tx_12_` test exists at `31e19203852` |
-| REQ-003 `ct tx_16_` prints at least `1` | Not run. No `tx_16_` test exists at `31e19203852` |
-| REQ-004 `ct tx_18_` prints at least `1` | Not run. No `tx_18_` test exists at `31e19203852` |
-| REQ-005 `ct tx_22_` prints at least `1` | Not run. No `tx_22_` test exists at `31e19203852` |
-| REQ-006 `ct tx_25_` prints at least `1` | Not run. No `tx_25_` test exists at `31e19203852` |
-| REQ-007 `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` | Not run. `001-key-map-delta/design/key-map.md` does not exist yet |
-| REQ-008 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Not run. Nothing has changed in the crate |
-| REQ-009 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` | Not run. Z1 runs it after the code |
-| REQ-010 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Not run. `evidence/review.md` does not exist yet |
-| REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` at plan time |
+| REQ-001 `ct tx_05_` prints at least `1` | Passed. Prints `1` (3 passed) |
+| REQ-002 `ct tx_12_` prints at least `1` | Passed. Prints `1` (1 passed) |
+| REQ-003 `ct tx_16_` prints at least `1` | Passed. Prints `1` (5 passed) |
+| REQ-004 `ct tx_18_` prints at least `1` | Passed. Prints `1` (5 passed) |
+| REQ-005 `ct tx_22_` prints at least `1` | Passed. Prints `1` (1 passed) |
+| REQ-006 `ct tx_25_` prints at least `1` | Passed. Prints `3`, one per target |
+| REQ-007 `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` | Passed. Prints `1` |
+| REQ-008 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Passed. fmt and clippy exit 0, the locked suite exits 0 with 1012 passed, 0 failed and 1 ignored |
+| REQ-009 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` | Passed. `PASS` with `scenarios=88` and `violations=0` |
+| REQ-010 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Passed under Q127. The fable count prints nothing and the opus count prints `9`, and the fail count prints nothing |
+| REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Passed. `RESULT: PASSED` and the count prints nothing |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -180,13 +186,13 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Nothing is built.** Every row of `acceptance-criteria.md` reads `Unmet` and every task of `tasks.md` reads `[ ]`.
-2. **The four key-changing rows wait on the operator.** TX-05, TX-12, TX-16 and TX-18 bind no key until the last line of `001-key-map-delta/design/key-map.md` reads approved and met.
+1. **Six checks stay open in `tasks.md`.** T000 and CHK-005: at the base the newer marker already named `End`, from 020.004 round 2B, so the `PgDn` half of the gap check printed nothing (AC-002). CHK-019: each finding row names its fix sha in the Fix column, so the command that wants the sha first prints nothing. CHK-001 follows from those two. CHK-010 (P1, deferred): the unit's own commits also changed `end_to_end.rs`, `golden.rs` and the golden frames. CHK-030 (P1, deferred): the base-to-head range also holds 020.004's row 0 fixes, its records, the screenshot refresh and the later 020.007 merge. Manual verification of the screen was not run at the close.
+2. **The four key-changing rows were approved.** The last line of `001-key-map-delta/design/key-map.md` reads approved and met, and no row was struck.
 3. **The `print` menu context is answered.** `print` lists on the Chat tab only (ADR-005, Key Decisions). A quit by signal prints nothing, even after `print`.
 4. **History search reads memory only.** TX-05 covers the seeded in-memory history, with no history file on disk (D8), so a line from an earlier screen session is not searchable.
 5. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.005 has merged, so its six rows run one after another in one worker slot.
 6. **A frame fixture may change.** TX-12 changes the newer marker and TX-22 adds a top row, so a frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).
-7. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 88 (Q130). No gap is known at plan time.
+7. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 88 (Q130). No gap is known at the close.
 <!-- /ANCHOR:limitations -->
 
 ---

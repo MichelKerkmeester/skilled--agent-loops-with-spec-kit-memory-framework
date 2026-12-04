@@ -10,17 +10,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search"
-    last_updated_at: "2026-12-02T02:30:38Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    last_updated_at: "2026-12-04T12:00:00Z"
+    last_updated_by: "020.006-close"
+    recent_action: "Marked AC-010 and AC-011 Met at the close"
+    next_safe_action: "None, every row is Met"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-006-history-and-search"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -40,8 +40,8 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search`
 **Level:** 2
-**Status:** Draft
-**Date:** 2026-12-02
+**Status:** Complete
+**Date:** 2026-12-04
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -71,10 +71,10 @@ F=$N/006-history-and-search
 | AC-005 | REQ-005 | Given a transcript scrolled up past the operator line `run triage`, When the window draws, Then its top row names the earlier count and `run triage` dimmed and clipped | `ct tx_22_` prints at least `1`. Observed: `a28d9836fbf`: `tx_22_the_earlier_marker_names_the_operator_line_above_the_window` at 80 and 40 columns with wide text, red first | Met | - |
 | AC-006 | REQ-006 | Given the `print` menu command chosen, When the screen exits on a second `Ctrl+D`, Then the shell output holds the transcript's last message text as plain text | `ct tx_25_` prints at least `1`. Observed: `8b324817fe0`: `tx_25_print_writes_the_conversation_to_the_scrollback_on_exit` (pty, a terminal and a piped stdout, the whole conversation after the last alternate-screen exit, no escape in it) and `tx_25_print_is_a_chat_menu_command_that_arms_plain_text` (Chat only, an empty conversation, wide text, control characters); red first with the entry left out ("Nothing matches print."); `tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft` asserts `print` sixth (PD-20, ADR-005) | Met | - |
 | AC-007 | REQ-007 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|` before the first key-changing row builds | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`. Observed 2026-12-04: prints `1` | Met | - |
-| AC-008 | REQ-008 | Given the crate after the six rows land, When the format check, the lint and the full test run through the suite lock, Then all three exit 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0. Observed at the final head: fmt and clippy exit 0, the crate suite through the lock exit 0 (974 passed, 1 ignored) | Met | - |
-| AC-009 | REQ-009 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=88` (Q130) and `violations=0` | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0`. Before Q130's scenarios merged, observed 2026-12-04 at the final head: PASS, scenarios=58, violations=0 | Met | - |
-| AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium or, under Q127, Opus 5.5 medium review reads it, Then `evidence/review.md` records a pass row and no open fail row | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` or `rg -c '\| opus \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` (Q127, ADR-004), and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
-| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-008 | REQ-008 | Given the crate after the six rows land, When the format check, the lint and the full test run through the suite lock, Then all three exit 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0. Observed at the final head: fmt and clippy exit 0, the crate suite through the lock exit 0 (974 passed, 1 ignored). Observed 2026-12-04 at the close on the integration head `8d0e8867f45`: fmt and clippy exit 0, the locked suite exits 0 with 1012 passed, 0 failed and 1 ignored over 14 of 14 targets | Met | - |
+| AC-009 | REQ-009 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=88` (Q130) and `violations=0` | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0`. Before Q130's scenarios merged, observed 2026-12-04 at the final head: PASS, scenarios=58, violations=0. Observed 2026-12-04 at the close: `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=88 ... violations=0` | Met | - |
+| AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium or, under Q127, Opus 5.5 medium review reads it, Then `evidence/review.md` records a pass row and no open fail row | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` or `rg -c '\| opus \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` (Q127, ADR-004), and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed 2026-12-04: the opus count prints `9` (the eight fixes of the Opus medium Z2 round 1 and the narrow re-check, part B of `review-020-007-z2-r1.md`, `006 fixes: PASS`), and the fail count prints nothing | Met | - |
+| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed 2026-12-04: strict validation prints `RESULT: PASSED` and the count prints nothing | Met | - |
 
 ### Status values
 
@@ -99,7 +99,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-Not yet. Row 0 and the six rows are built and Met: TX-05 (AC-001), TX-12 (AC-002), TX-16 (AC-003), TX-18 with the carried F-1 (AC-004) and TX-22 (AC-005). TX-25 (AC-006) is built and Met in round 2 (ADR-005). AC-010 waits on the coordinator's Opus medium review (Q127), and AC-009 and AC-011 on the end gates.
+Every row is Met. Row 0 and the six rows are built: TX-05 (AC-001), TX-12 (AC-002), TX-16 (AC-003), TX-18 with the carried F-1 (AC-004), TX-22 (AC-005) and TX-25 (AC-006, ADR-005). The coordinator's Opus 5.5 medium Z2 round 1 returned REVISE with P0 0, P1 1 and P2 7, all eight were fixed in 020.007's worktree, and the Opus medium narrow re-check read all eight fixed (AC-010, Q127). The end gates passed at the close on 2026-12-04 (AC-008, AC-009, AC-011).
 <!-- /ANCHOR:closure -->
