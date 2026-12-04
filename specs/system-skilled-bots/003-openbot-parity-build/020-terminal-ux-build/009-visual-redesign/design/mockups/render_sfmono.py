@@ -78,6 +78,13 @@ BASE_COLOURS = (
 )
 CUBE_LEVELS = (0, 95, 135, 175, 215, 255)
 
+# The Light theme paints no page of its own: it leaves the default colours to a light terminal.
+# A picture whose name ends in -light is drawn on that page, the pair the mockups use, so Light's
+# darkened inks read the way they do on a light terminal rather than on the dark default.
+LIGHT_PAGE_SUFFIX = '-light'
+LIGHT_FG = (40, 40, 40)
+LIGHT_BG = (250, 250, 250)
+
 # The cell is one font line with no spare pixels, so a glyph sits on the cell top.
 TOP_PAD = 0
 
@@ -693,12 +700,22 @@ def draw_frame(rows, caret, metrics):
     return image
 
 
+def use_page(fg, bg):
+    """Sets the default colours every later cell resolves to, for one run of the renderer."""
+    global DEFAULT_FG, DEFAULT_BG
+    DEFAULT_FG = fg
+    DEFAULT_BG = bg
+
+
 def render_file(ans_path, png_path):
     """Renders one captured pane to a PNG and returns the image."""
     folder = os.path.dirname(os.path.abspath(png_path))
     if not os.path.isdir(folder):
         raise RenderError('the output folder does not exist: %s' % folder)
     metrics = load_metrics()
+    stem = os.path.splitext(os.path.basename(png_path))[0]
+    if stem.endswith(LIGHT_PAGE_SUFFIX):
+        use_page(LIGHT_FG, LIGHT_BG)
     image = draw_frame(parse_ansi(read_text(ans_path)), read_caret(ans_path), metrics)
     try:
         image.save(png_path)
