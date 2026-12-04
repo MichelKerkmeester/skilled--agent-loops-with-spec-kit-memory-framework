@@ -85,7 +85,7 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 - [x] T007 Peer-review the synthesis through Opus medium and answer each finding (`$F/research/review.md`). Verify: `rg -c '\| (P0|P1) \|.*\| open \|' $F/research/review.md` prints nothing. Observed: it prints nothing, and the nine rows read `fixed`.
 - [x] T008 Write the visual spec, the mockups and the DL build rows (`$F/design/visual-spec.md`, `$F/design/mockups/`, `$F/spec.md`). The build rows sit in `spec.md`, the one copy, as 009's VR rows do, so the check reads `spec.md`. Verify: `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `14`, and `/usr/bin/python3 $F/design/mockups/build.py --check` prints `checked=12 stale=0`. Observed at `cf0c61c26f5`: `14` and `checked=12 stale=0`.
 - [x] T014 Fix the 13 findings of the design review, round 1 (`$F/design/review.md`, `$F/design/`, `$F/spec.md`, `$F/decision-record.md`). Verify: `rg -c '\| fixed \|' $F/design/review.md` prints `13`, `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `16`, and `build.py --check` prints `checked=18 stale=0`.
-- [ ] T009 Record the operator's approval as a Q row and set the approval line (`$F/design/visual-spec.md`). Verify: `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
+- [x] T009 Record the operator's approval as a Q row and set the approval line (`$F/design/visual-spec.md`). Verify: `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
 - [ ] T010 Build DL-01 to DL-16 in the order of `spec.md` section 3, each approved row in its own commit with its test, after 020.010 cut 2 has merged (`.skilled/crates/bots-tui/src/`). Verify: each row's Verify cell in `spec.md` section 3 prints what it names.
 <!-- /ANCHOR:phase-2 -->
 
