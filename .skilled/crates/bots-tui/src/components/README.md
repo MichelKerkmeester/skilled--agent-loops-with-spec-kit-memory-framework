@@ -66,9 +66,11 @@ src/components/
 ├── footer_keys.rs      # the two key lines under the body, read from the key table
 ├── group_heading.rs    # the heading line over a group of activity rows
 ├── header.rs           # the top bar: the brand, the four tabs and the warning or the bot count at its right edge
+├── highlight.rs        # one line of a fenced block, each run in the role its kind of code names
 ├── help_panel.rs       # the help panel: the bold rule it docks under and the sections of keys it pages
 ├── inbox_row.rs        # one inbox row: the focus mark, the needs-you gutter and four columns
 ├── loading.rs          # the body a pane draws before its first read lands
+├── markdown.rs         # one rendered line of a reply, each run in the role its meaning names
 ├── overlay_panel.rs    # the answer panel: the rule it docks under, its scrolling view and the cursor mark
 ├── palette_confirm.rs  # the confirm rows a menu draws under its entries and the lone line a frame shows without one
 ├── palette_panel.rs    # the command menu: its rule, title line, filter line, rows and confirm text
@@ -83,6 +85,7 @@ src/components/
 ├── status_line.rs      # the status row: the exit hint, the failure, the unplaced flag, a run that just finished or the working text
 ├── status_mark.rs      # the marker glyph one run state draws and the style it draws in
 ├── tab_bar.rs          # the tab row: its four forms and the columns the active tab's underline covers
+├── theme_list.rs       # the theme list: its rule, its title and one row per theme, the cursor marked
 ├── too_small.rs        # the one line drawn below the size floor
 ├── turn.rs             # one transcript turn: its mark, its text and the muted facts under it
 ├── working_line.rs     # the line a chat turn draws while the bot behind it works
@@ -100,6 +103,9 @@ src/components/
 | `pane_frame.rs` | `paint` | Draws one pane, in the detail column beside a wide list or in the dock under a narrow one, and returns the number of list lines it built, which `screens::body::draw` returns to the pane budget test, so a long payload costs no more than a short one. |
 | `panel.rs` | `rule_line`, `block` | `rule_line` is the bold rule a docked panel draws across its top row, the one mark that sets it off from the pane above. `block` is the bordered box a frame may still draw a panel's rows inside, and a nonzero `above` or `below` adds a right-aligned count of the rows it hides. |
 | `sidebar.rs` | `sidebar_lines`, `sidebar_lines_with_tiles` | The column of bots, two lines per bot in a tall column and one line each in a short one, with the mark in the first column on the bot the main pane draws. |
+| `markdown.rs` | `md_spans` | The spans of one rendered reply line: the sheet's list mark in place of the typed marker and each block run in its kind's role while highlighting is on. |
+| `highlight.rs` | `code_spans`, `token_style` | The spans of one block line by its tag, and the one place a kind of code meets its role. |
+| `theme_list.rs` | `theme_lines`, `draw_themes` | The theme list's rows and its draw, a window around the cursor on a short body. |
 | `status_mark.rs` | `marker`, `state_color` | The one place a `RunState` becomes a character and the one place it becomes a style, so a state reads the same in every list. |
 | `pane_title.rs` | `stale_title`, `filtered_title`, `chat_title` | The caption lines a pane draws, with the tab filter, the age of the last good read and the chat conversation's own state. |
 | `empty_state.rs` | `ACTIVITY_EMPTY_TITLE`, `ACTIVITY_EMPTY_SENTENCE`, `INBOX_EMPTY_TITLE`, `INBOX_EMPTY_SENTENCE`, `ROUTINES_EMPTY_TITLE`, `ROUTINES_EMPTY_SENTENCE`, `ERROR_NOTE`, `NO_ROW_SELECTED` | The fixed words a pane or the detail column draws when it holds nothing, so one state reads the same in every pane. |
