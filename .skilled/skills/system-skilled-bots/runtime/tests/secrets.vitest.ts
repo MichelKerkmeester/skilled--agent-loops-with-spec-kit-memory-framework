@@ -453,6 +453,15 @@ describe('index reader', () => {
     expect(set).toMatchObject({ ok: false, reason: 'secret-store-unreadable' });
   });
 
+  it('names the file store when the host has no keychain program', () => {
+    const v = vault();
+    const set = setSecret({
+      stateRoot: v.root, identity: v.identity, name: 'demo', value: VALUE, store: 'keychain', setBy: null,
+      env: { PATH: tempDir('no-keychain') }, platform: 'linux',
+    });
+    expect(set).toEqual({ ok: false, reason: 'secret-keychain-unavailable', detail: 'no keychain program on this host, use --store file' });
+  });
+
   it('names the index file in the not-JSON refusal', () => {
     const v = vault();
     const path = join(v.folder, 'index.json');

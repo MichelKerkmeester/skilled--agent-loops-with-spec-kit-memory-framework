@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.6.0
+version: 1.1.7.0
 ---
 
 # Skilled Bots Install Guide
@@ -655,7 +655,7 @@ Each row names the line you see, what produced it and the one thing that clears 
 | `bots: <id> refused before dispatch (definition-drifted)` | The `BOT.md` or `bots/config.json` changed since the recorded approval | Review the change, then run `bots enable <id>` |
 | `bots: <id> run <run-id> failed: recursion-guard-<layer> (class hub)`, exit 3 | The recursion guard stopped the run before it could recurse. The layer in the reason names which check fired: `lineage`, `stack`, `ancestry`, `env` or `lockfile`. With no failure row in the state log the reason falls back to `recursion-guard` | Run `bots run <id>` from a shell that is not inside the executor CLI |
 | `bots: child-write-refused` | A bot run called a verb that writes. `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain` and `schedule` print the bare line. `intake` is in that set too, and its own bar catches it first, so it prints the detail form. Every form of `setup`, `channel setup` and `grants`, their checks and lists included, adds which verb refused. So do the write forms of `workflow`, `channel`, `remember`, `chat`, `status` and `secret`. A bot that could approve, queue or answer its own work would have no check left | Run the write from your own shell. Inside a run the reads stay open: `bots status`, `bots channel list`, `bots channel roster list`, `bots remember --list`, `bots chat --transcript`, `bots secret list` and `bots workflow check` |
-| `bots: --store keychain: no keychain program on this host` | You asked for the keychain store on a host that has no keychain program. Without `--store` the vault uses the file store on such a host | Run `bots secret set <name>` with no `--store`, or with `--store file` |
+| `bots: --store keychain: no keychain program on this host, use --store file` | You asked for the keychain store on a host that has no keychain program. Without `--store` the vault uses the file store on such a host | Run `bots secret set <name>` with no `--store`, or with `--store file` |
 | `bots: EAGAIN: resource temporarily unavailable, read` | The secret prompt read the terminal and found no input yet, so the read failed instead of waiting | Pipe the value: `printf '%s\n' "$VALUE" \| bots secret set <name>` |
 | `bots: setup-needs-tty: nothing changed` | The verb needs a typed yes and stdin is not a terminal, so nobody can answer. It writes nothing and exits 4 | Run it from a terminal. Without one, `bots setup` prints every pending command first, one per line with two leading spaces |
 | `install <tool> from <page>, then run this again` | brew is not on `PATH`, so setup cannot install the tool. The three tools are `signal-cli`, `cloudflared` and `cargo`, and the cargo page is the rust formula | Install the tool from the page the line names, then run the same command again. The first-run cargo step records `skipped` with `no cargo and no brew` and the run goes on |

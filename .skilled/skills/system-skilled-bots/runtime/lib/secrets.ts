@@ -167,7 +167,7 @@ function tooLong(detail: string): { ok: false; reason: string; detail: string } 
 
 /** A refusal for a keychain request on a host with no keychain program. */
 function keychainUnavailable(): { ok: false; reason: string; detail: string } {
-  return { ok: false, reason: 'secret-keychain-unavailable', detail: 'no keychain program on this host' };
+  return { ok: false, reason: 'secret-keychain-unavailable', detail: 'no keychain program on this host, use --store file' };
 }
 
 /** A refusal for a write the backend did not keep, so the index is never told otherwise. */

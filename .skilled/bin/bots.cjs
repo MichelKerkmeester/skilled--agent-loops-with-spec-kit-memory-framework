@@ -2515,7 +2515,7 @@ function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
   if (sub === 'set') {
     // The host is checked before the value is read, so a store that cannot exist costs no prompt.
     if (parsed.options.store === 'keychain' && rt.secrets.hostKeychainProgram(storeOptions) === null) {
-      process.stderr.write('bots: --store keychain: no keychain program on this host\n');
+      process.stderr.write('bots: --store keychain: no keychain program on this host, use --store file\n');
       return 2;
     }
     const read = readSecretValue(name);

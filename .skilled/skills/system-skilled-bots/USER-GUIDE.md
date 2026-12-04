@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.17.0
+version: 1.2.18.0
 ---
 
 # Skilled Bots User Guide
@@ -2475,7 +2475,7 @@ demo file <created> <updated>
 
 `$VALUE` holds your secret. The value never appears in any output: the set line names the name and the store, and the listing prints the name, the store, when it was created and when it last changed. Both timestamps are ISO 8601 instants.
 
-`--store` picks where the value lives. `keychain` uses the host's OS keychain, `file` writes a 0600 file under the identity's secrets folder. With no flag the keychain is used when the host has one and the file otherwise. Without `--store`, a host with a keychain stores the value there and the set line ends `(keychain)`. A host with no keychain program refuses `--store keychain` with `bots: --store keychain: no keychain program on this host` and exits 2.
+`--store` picks where the value lives. `keychain` uses the host's OS keychain, `file` writes a 0600 file under the identity's secrets folder. With no flag the keychain is used when the host has one and the file otherwise. Without `--store`, a host with a keychain stores the value there and the set line ends `(keychain)`. A host with no keychain program refuses `--store keychain` with `bots: --store keychain: no keychain program on this host, use --store file` and exits 2.
 
 The rest of the group:
 
