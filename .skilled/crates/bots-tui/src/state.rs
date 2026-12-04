@@ -1166,6 +1166,28 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             ) {
                 state.selection = None;
             }
+            // Before the first status read chooses a bot the composer does not exist yet, so a
+            // typed character waits in the draft, which the composer shows once the read focuses it.
+            if early_draft(state) {
+                match key {
+                    // On an empty draft `?` and `/` keep opening help and the menu, as `?` does
+                    // in a focused composer, so the first key can still reach them.
+                    Key::Char('?' | '/') if state.chat_view.draft.is_empty() => {}
+                    Key::Char(c) => {
+                        let at = byte_at(&state.chat_view.draft, state.chat_view.caret);
+                        state.chat_view.draft.insert(at, c);
+                        state.chat_view.caret += 1;
+                        return Vec::new();
+                    }
+                    Key::Backspace if state.chat_view.caret > 0 => {
+                        state.chat_view.caret -= 1;
+                        let at = byte_at(&state.chat_view.draft, state.chat_view.caret);
+                        state.chat_view.draft.remove(at);
+                        return Vec::new();
+                    }
+                    _ => {}
+                }
+            }
             let tab = state.active_tab;
             let effects = on_key(state, key);
             if state.active_tab != tab {
@@ -2989,6 +3011,24 @@ pub fn start_state(checkout: Option<String>) -> State {
         start_on_chat: true,
         ..State::default()
     }
+}
+
+/// Whether the screen is still waiting at start-up for the read that chooses a bot and focuses the
+/// composer, on the Chat tab with no panel open, so a typed key belongs to the draft to come.
+fn early_draft(state: &State) -> bool {
+    state.start_on_chat
+        && state.active_tab == Tab::Chat
+        && state.chat_view.bot.is_none()
+        && state.chat_view.mode == ChatMode::Main
+        && state.help.is_none()
+        && state.palette.is_none()
+}
+
+/// The byte index of a character index in a string, its end past the last character.
+fn byte_at(text: &str, index: usize) -> usize {
+    text.char_indices()
+        .nth(index)
+        .map_or(text.len(), |(at, _)| at)
 }
 
 /// Picks the pane's first bot when none is chosen: one listed bot is chosen, more open the picker.

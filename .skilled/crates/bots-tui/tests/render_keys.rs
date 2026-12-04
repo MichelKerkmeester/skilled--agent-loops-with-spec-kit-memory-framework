@@ -4226,6 +4226,47 @@ fn tx_26_the_screen_starts_on_chat_with_the_composer_focused() {
     }
 }
 
+/// Keys typed before the first status read are kept and land as the draft once the read focuses
+/// the composer, so the first characters typed as the screen appears are not lost.
+#[test]
+fn tx_26_keys_typed_before_the_first_read_land_in_the_draft() {
+    let mut state = bots_tui::state::start_state(Some("/r/mine".to_string()));
+    state.size = Size { cols: 80, rows: 24 };
+    for c in ['2', 'h', 'i', '?'] {
+        press(&mut state, Key::Char(c));
+    }
+    assert!(state.help.is_none(), "? after text is a letter");
+    press(&mut state, Key::Backspace);
+    assert_eq!(
+        state.active_tab,
+        Tab::Chat,
+        "2 switched tabs before the read"
+    );
+    let payload = StatusPayload {
+        rows: vec![StatusRow {
+            kind: "bot".to_string(),
+            bot_id: "solo".to_string(),
+            ..StatusRow::default()
+        }],
+        ..StatusPayload::default()
+    };
+    state.status.generation = 1;
+    update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Status,
+            generation: 1,
+            outcome: Ok(Read {
+                payload: Payload::Status(payload),
+                warning: None,
+            }),
+        },
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    assert_eq!(state.chat_view.draft, "2hi");
+    assert_eq!(state.chat_view.caret, 3);
+}
+
 /// A Chat state on `hello`, its transcript read landed with no turn, the composer focused.
 fn welcome_state(cols: u16, rows: u16) -> State {
     let mut state = State {
