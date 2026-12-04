@@ -269,7 +269,8 @@ fn every_bound_label_is_drawn() {
                 (80, 24)
             }
             Context::Detail => {
-                state.active_tab = Tab::Activity;
+                // The detail is open only over a selected row.
+                state = activity_two_rows(80, 24);
                 state.detail = true;
                 (80, 24)
             }
