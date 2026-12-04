@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Records the build state of phase 20.2: TX-07, TX-08, TX-21 and TX-23 are built and green, and TX-01 is held."
+description: "Records the build state of phase 20.2: TX-07, TX-08, TX-21 and TX-23 are built, reviewed and green, and TX-01 is held, so the unit stays In Progress."
 trigger_phrases:
   - "status signals implementation summary"
   - "phase 2 status signals summary"
@@ -9,11 +9,12 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals"
-    last_updated_at: "2026-12-02T02:30:34Z"
-    last_updated_by: "020-plan"
-    recent_action: "Built TX-07, TX-08, TX-21 and TX-23, held TX-01"
-    next_safe_action: "Coordinator runs the Fable 5.2 medium review"
-    blockers: []
+    last_updated_at: "2026-12-04T02:40:00Z"
+    last_updated_by: "020-002-close"
+    recent_action: "Closed Z2 round 2; TX-01 held, unit In Progress"
+    next_safe_action: "Fable re-review of N1 and N2"
+    blockers:
+      - "TX-01 held for the operator (ADR-001, question #18), so AC-001, AC-007 and AC-009 stay Unmet"
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
@@ -47,7 +48,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-TX-07, TX-08, TX-21 and TX-23 are built, tested and green at `9ce4856e822`, with the crate README and `terminal-screen.md` synced to them. TX-01 is held under ADR-001, because its lift source is not on disk and the overnight order Q110 bars network. The Build row of `goal.md` records the same state.
+TX-07, TX-08, TX-21 and TX-23 are built, tested and green at `531ecf52c96`, with the crate README and `terminal-screen.md` synced to them. Z2 round 2 returned pass, and the close fixed its N1 and N2. TX-01 is held under ADR-001, because its lift source is not on disk and the overnight order Q110 bars network. The unit stays In Progress, not Complete, while AC-001, AC-007 and AC-009 stay Unmet on that hold (question #18). The Build row of `goal.md` records the same state.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$CR` for `.skilled/crates/bots-tui`, `$TP` for `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, `$F` for `$N/002-status-signals` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -61,8 +62,8 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. TX-21 has no
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/crates/bots-tui/src/app.rs` | Modified | The `App` owns the working flag and stores `spinner_moving` into it after every message (TX-07) |
-| `.skilled/crates/bots-tui/src/event.rs` | Modified | The 250 ms tick while a send is out, the `watch_working` hand-off and the one-step cap after an input event (TX-07) |
+| `.skilled/crates/bots-tui/src/app.rs` | Modified | The `App` owns the working flag and stores `spinner_moving` into it after every message (TX-07), and a failed draw in the loop exits through a pending signal or the hang-up before exit 1 (close, N2) |
+| `.skilled/crates/bots-tui/src/event.rs` | Modified | The 250 ms tick while a send is out, the `watch_working` hand-off and the one-step cap after an input event (TX-07), and a test that the source keeps the flag it is handed (close, N1) |
 | `.skilled/crates/bots-tui/src/state.rs` | Modified | `spinner_moving`, the exit hint aged by the clock and `finished_run` with the `+N` count (TX-07, TX-08) |
 | `.skilled/crates/bots-tui/src/lib.rs` | Modified | `with_tty_mono(std::io::stdout().is_terminal())` (TX-23) |
 | `.skilled/crates/bots-tui/src/style/sheet.rs` | Modified | `SHEET.spinner` and the failed mark and status roles (TX-07, TX-08) |
@@ -86,7 +87,7 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. TX-21 has no
 | `scratch/` run records | Created | The `tx07-before`, `tx07-after` and `tx21-run` jsonl and report pairs (REQ-010, REQ-012) |
 | `decision-record.md` | Created | ADR-001 to ADR-008 |
 | `evidence/review.md` | Created | The review rows |
-| The packet's remaining docs | Modified | `spec.md`, `tasks.md`, `goal.md`, `acceptance-criteria.md`, this summary and `graph-metadata.json` record the build and fix round 1 |
+| The packet's remaining docs | Modified | `spec.md`, `tasks.md`, `goal.md`, `acceptance-criteria.md`, this summary and `graph-metadata.json` record the build, fix round 1 and the close, with `decision-record.md` ADR-009 and ADR-010 and `evidence/review.md` |
 
 ### Gates
 
@@ -127,6 +128,9 @@ Base: 2613b488f3ea5c99788c26ddf75a261a3b8378c0
 | `65c37347c39` | Fix round 1: P2-5, the failed roles and the `+N` count | cli-pi | both new pane tests failed on the old code: no `+1` on the row, and the failed mark drew in the plain ink |
 | `27f9df698bf` | Fix round 1: P2-2, the pump re-reads the flag after a key | cli-devin swe-2-max | `tx_07_the_first_step_comes_a_quarter_second_after_the_key` failed three of three on the old pump |
 | the docs commit of fix round 1 | Fix round 1: P2-3 stale docs and P2-4 AC rows | cli-pi and cli-devin | the docs-round `rg` checks and strict validation |
+| `f382ae951c4` | Close: N1, the source keeps its flag | Claude unit agent | a no-op `watch_working` fails `tx_07_the_terminal_source_keeps_the_flag_it_is_handed` 1 of 1 in a scratch copy |
+| `531ecf52c96` | Close: N2, a late draw on a hung-up terminal | Claude unit agent | under a 900 ms tick hold in a scratch copy the hang-up pty test failed 12 of 20 at the draw-failure exit unfixed and 0 of 20 fixed (ADR-009) |
+| the close docs commit | Close: the review rows, the AC rows and this summary | Claude unit agent | strict validation and check-goal |
 
 ### Waves to Come
 
@@ -179,14 +183,14 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | Check | Result |
 |-------|--------|
 | REQ-001 `ct tx_01_` prints at least `1` | Held: ADR-001 |
-| REQ-002 `ct tx_07_` prints at least `1` | Observed: `ct tx_07_` prints `7` in the lib target, `1` in the panes target and `1` in the render_keys target at `27f9df698bf` |
+| REQ-002 `ct tx_07_` prints at least `1` | Observed: `ct tx_07_` prints `8` in the lib target, `1` in the panes target and `1` in the render_keys target at `531ecf52c96` |
 | REQ-003 `ct tx_08_` prints at least `1` | Observed: `ct tx_08_` prints `1` in the lib target and `3` in the panes target at `27f9df698bf` |
 | REQ-004 `ct tx_23_` prints at least `1` | Observed: `ct tx_23_` prints `1` in the lib target, `1` in the end_to_end target and `1` in the pty_smoke target at `27f9df698bf`. The piped frames keep Mono's bold and dim (ADR-003) |
-| REQ-005 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Observed at `27f9df698bf`: `cargo fmt --check` and `cargo clippy --all-targets -D warnings` both exit 0, and the full crate suite through the suite lock exits 0 with 742 passed, 0 failed and 1 ignored across 13 binaries |
-| REQ-006 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Observed: `PASS` with `scenarios=58` and `violations=0` at `9ce4856e822` |
+| REQ-005 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Observed at `531ecf52c96`: `cargo fmt --check` and `cargo clippy --all-targets -D warnings` both exit 0, and the full crate suite through the suite lock exits 0 with 743 passed, 0 failed and 1 ignored across 13 binaries |
+| REQ-006 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Observed: `PASS` with `scenarios=58` and `violations=0` at `531ecf52c96` |
 | REQ-007 `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1` | Held: ADR-001 |
-| REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Pending: the coordinator's Fable review |
-| REQ-009 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | RESULT: PASSED, Unmet rows remain |
+| REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Observed: Z2 round 2, Fable 5.2 medium, VERDICT pass; `evidence/review.md` holds 8 pass rows and no fail row, and the N1 and N2 rows wait on the narrow re-review |
+| REQ-009 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | RESULT: PASSED; AC-001, AC-007 and AC-009 stay Unmet on the TX-01 hold (ADR-001, ADR-010) |
 | REQ-010 A second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median through a `measure.mjs --report` step | Observed: `scratch/tx21-run.md` shows `ui-idle` ready `104 ms` beside the baseline `88 ms` of `1c74b82d78d`, on run head `d40d66221c9` |
 | REQ-011 `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha | Observed: `git diff 2613b488f3e -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
 | REQ-012 Each `tx07-after` median is at most its `tx07-before` median plus the margin | Observed: cpu-pct median `0.1` against a bar of `0.2`, and idle-wakeups median `8.4` against a bar of `8.47` |
