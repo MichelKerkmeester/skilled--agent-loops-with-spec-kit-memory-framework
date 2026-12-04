@@ -76,7 +76,7 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. Four of the 
 | `evidence/review.md` | Create | The review rows |
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 58 |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 88 (Q130) |
 
 ### Gates
 
@@ -144,7 +144,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 | D3: crate order, one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1) | `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so literal file disjointness is impossible and one owner at a time is the only safe order |
 | D4: Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file | A brief that holds one change is reviewable, and the cap keeps two live workers off one file |
 | D5: one Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit, with no Opus stand-in | The operator's standing order is to review with Fable only, so a usage limit stops the review and is reported rather than swapped |
-| D6: each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | A test named after its row is what `ct tx_NN_` finds, and the lock keeps the full suite from running beside another crate unit |
+| D6: each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 88 scenarios (Q130) | A test named after its row is what `ct tx_NN_` finds, and the lock keeps the full suite from running beside another crate unit |
 | D7: no change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6, with no Anthropic branding, logo or wording | The child is a terminal UX change, so the bot lifecycle and the branding bar stay as the build goal set them |
 | D8: history search covers only the seeded in-memory history, with no history file | The screen already holds the seeded history in memory, so a file on disk would add a second source of truth and a write path the rows do not need |
 | D9: `print` is a menu command, not a key | The key map has no free key for it, and a menu command keeps the key table as the approved delta wrote it |
@@ -166,7 +166,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 | REQ-006 `ct tx_25_` prints at least `1` | Not run. No `tx_25_` test exists at `31e19203852` |
 | REQ-007 `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` | Not run. `001-key-map-delta/design/key-map.md` does not exist yet |
 | REQ-008 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Not run. Nothing has changed in the crate |
-| REQ-009 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Not run. Z1 runs it after the code |
+| REQ-009 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` | Not run. Z1 runs it after the code |
 | REQ-010 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Not run. `evidence/review.md` does not exist yet |
 | REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` at plan time |
 <!-- /ANCHOR:verification -->
@@ -182,7 +182,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 4. **History search reads memory only.** TX-05 covers the seeded in-memory history, with no history file on disk (D8), so a line from an earlier screen session is not searchable.
 5. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.005 has merged, so its six rows run one after another in one worker slot.
 6. **A frame fixture may change.** TX-12 changes the newer marker and TX-22 adds a top row, so a frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).
-7. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 58. No gap is known at plan time.
+7. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 88 (Q130). No gap is known at plan time.
 <!-- /ANCHOR:limitations -->
 
 ---

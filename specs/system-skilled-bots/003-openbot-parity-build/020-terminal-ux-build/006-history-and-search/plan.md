@@ -27,7 +27,7 @@ contextType: "general"
 | **Testing** | `cargo test --locked` for the crate, `cargo fmt --check` and `cargo clippy -D warnings`, every full `cargo test` through `suite-lock.sh`, the playbook validator and `validate.sh --strict` |
 
 ### Overview
-This phase builds the six history and search rows of the 016.006 research, so the operator can search the seeded history and the transcript, jump to either end of it, read it full screen and print it to the shell scrollback. One crate worker builds the rows one after another in `$CR`, each with a test named `tx_NN_`, and three doc workers then update the crate README and the two guides. The proof is six `ct tx_NN_` checks that print at least `1`, the crate gate through the suite lock, the playbook still at 58 scenarios, one Fable 5.2 medium review pass and `validate.sh --strict` printing `RESULT: PASSED`.
+This phase builds the six history and search rows of the 016.006 research, so the operator can search the seeded history and the transcript, jump to either end of it, read it full screen and print it to the shell scrollback. One crate worker builds the rows one after another in `$CR`, each with a test named `tx_NN_`, and three doc workers then update the crate README and the two guides. The proof is six `ct tx_NN_` checks that print at least `1`, the crate gate through the suite lock, the playbook still at 88 scenarios (Q130), one Fable 5.2 medium review pass and `validate.sh --strict` printing `RESULT: PASSED`.
 
 Paths: `$P` is `specs/system-skilled-bots/003-openbot-parity-build`, `$N` is `$P/020-terminal-ux-build`, `$F` is `$N/006-history-and-search`, `$CR` is `.skilled/crates/bots-tui`, `$SK` is `.skilled/skills/system-skilled-bots`, `$TS` is `$SK/skilled-bot-status/references/terminal-screen.md`, `$UG` is `$SK/USER-GUIDE.md` and `$L` is `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 <!-- /ANCHOR:summary -->
@@ -47,7 +47,7 @@ Paths: `$P` is `specs/system-skilled-bots/003-openbot-parity-build`, `$N` is `$P
 ### Definition of Done
 - [ ] The `tx_05_`, `tx_12_`, `tx_16_`, `tx_18_`, `tx_22_` and `tx_25_` tests each pass, so every row has a named test
 - [ ] `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and every full `cargo test` runs through `suite-lock.sh`
-- [ ] The manual testing playbook validator prints `PASS` with `scenarios=58` and `violations=0`
+- [ ] The manual testing playbook validator prints `PASS` with `scenarios=88` (Q130) and `violations=0`
 - [ ] One Fable 5.2 medium review records a pass and no open fail in `evidence/review.md`
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`
 - [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
@@ -125,7 +125,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | W3 | 1 | Z1 surface sync, then Z5 architecture map only if a row changed how parts connect | REQ-007 to REQ-011 |
 | W4 | 1 | Z2, one Fable 5.2 medium review of the child's diff | REQ-010, no test file, `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` |
 | W5 | 1 | Z3, one Vibe fix per finding with a narrow Fable 5.2 medium re-review per fix commit | REQ-010, no test file, `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
-| W6 | 1 | Z4, the gates, the ticks, the Met rows and the close | REQ-007 no test file, `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`. REQ-008 no test file, `cargo fmt --check` and `cargo clippy` exit 0 with every full `cargo test` through `suite-lock.sh`. REQ-009 no test file, the playbook validator prints `PASS` with `scenarios=58`. REQ-010 no test file, the review pass row. REQ-011 no test file, `validate.sh --strict` prints `RESULT: PASSED` with no `Unmet` row |
+| W6 | 1 | Z4, the gates, the ticks, the Met rows and the close | REQ-007 no test file, `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`. REQ-008 no test file, `cargo fmt --check` and `cargo clippy` exit 0 with every full `cargo test` through `suite-lock.sh`. REQ-009 no test file, the playbook validator prints `PASS` with `scenarios=88` (Q130). REQ-010 no test file, the review pass row. REQ-011 no test file, `validate.sh --strict` prints `RESULT: PASSED` with no `Unmet` row |
 
 ### Worker brief rules
 
@@ -157,7 +157,7 @@ Every brief carries these rules, and the orchestrator refuses a brief that break
 | REQ-006 | `$CR/tests/pty_smoke.rs` | `tx_25_...` | `ct tx_25_` prints at least `1` |
 | REQ-007 | No test file. The approval is read by a count | No test | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
 | REQ-008 | No test file. The crate gate is the check | No test | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 |
-| REQ-009 | No test file. The playbook validator is the check | No test | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
+| REQ-009 | No test file. The playbook validator is the check | No test | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` |
 | REQ-010 | `evidence/review.md` | No test. The review row is the check | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-011 | No test file. `validate.sh` is the check | No test | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
 
@@ -165,7 +165,7 @@ The whole-gate checks the goal names, run from the repository root:
 
 - `for t in tx_05_ tx_12_ tx_16_ tx_18_ tx_22_ tx_25_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
 - `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
-- `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0`.
 - `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search/evidence/review.md` prints nothing.
 - `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search/acceptance-criteria.md` prints nothing.
 - `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `1`.

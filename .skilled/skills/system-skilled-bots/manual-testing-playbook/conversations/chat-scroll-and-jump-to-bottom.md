@@ -1,0 +1,285 @@
+---
+title: "BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns"
+description: "This scenario proves that a forty-message conversation opens on its newest turn under an `↑ N earlier messages · PgUp` marker, that `Esc` and `PgUp` scroll the window off the bottom and draw `↓ M newer messages · Jump to bottom · End` on its last row, that a reply landing while the window is scrolled leaves the rows in view where they are and still offers the jump, that `End` returns the window to the newest reply and puts the marker away, and that the wheel scrolls the transcript one line per notch."
+version: 1.0.0.0
+---
+
+# BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns
+
+This document is the execution contract for `BOT-085`. It names the keys, the two transcript markers and the rows they stand on, and it gives one bash block an operator runs from a plain terminal.
+
+---
+
+## 1. OVERVIEW
+
+The operator builds the release binary, makes a throwaway world holding one chat bot, and seeds the chat with the crate's forty-message conversation, written one JSON message per line into that world's own state root. The operator opens the screen at 100 columns by 30 rows: the caption counts forty messages, the window is far shorter than the conversation, so it opens on the newest turns and its first row names what it hides, `↑ N earlier messages · PgUp`, with a blank row under it and the two newest turns under that.
+
+The operator presses `Esc` to leave the composer and `PgUp` twice. Each press moves the window one whole window toward the top and the earlier count falls, and the window's last row becomes the jump marker, `↓ M newer messages · Jump to bottom · End`, with a blank row above it.
+
+The operator presses `Enter`, types `ping` and presses `Enter`. The send goes out, and because the window is still scrolled the working line stands at the transcript's end rather than in view, so the caption is where the send is read: `pb-chat · 41 messages · working`. `Esc` and `PgUp` move the window further up, and the stand-in executor answers after five seconds. When the reply lands the window keeps the lines it shows, and the jump marker still offers `Jump to bottom`.
+
+The operator presses `End`. The window ends on the reply's own facts line, the jump marker goes because the scroll is zero, and the earlier marker counts the turns it counted at the start, because the window opens on the same turn. A wheel notch up then scrolls the transcript one line and brings the jump marker back without a count, because that scroll hid only the newest turn's facts line; a notch down puts it away again.
+
+### Why This Matters
+
+A conversation that outgrows its window is the ordinary case for a chat a team has used for a week, and the scroll is the only thing that lets an operator read it. The first failure is a window that jumps to the newest line whenever a reply lands: an operator reading back through an answer loses the line they were on, and the answer interrupts the reading it was meant to serve. The second failure is a scrolled window that draws no marker: the operator cannot tell whether the turn above is the first one or the fourteenth, and cannot find the way back to the newest line. The two markers answer both, and they count turns rather than rows, so what a reader sees is a count of messages, which is what a conversation is made of. `End` returning the window and pinning it again is the third fact, because a jump that leaves the window scrolled is a key that has done half its job.
+
+---
+
+## 2. SCENARIO CONTRACT
+
+- Objective: Prove the transcript window opens on the newest turn of a long conversation under an earlier marker, that `PgUp` scrolls it off the bottom and draws the jump marker, that a reply landing while it is scrolled does not move it, that `End` returns it to the newest reply and puts the jump marker away, and that a wheel notch scrolls one line and offers the same jump.
+- Real user request: `Scroll back through this long conversation, show me a reply landing without my window jumping, and get me back to the newest line in one key.`
+- Prompt: `Scroll back through this long conversation, show me a reply landing without my window jumping, and get me back to the newest line in one key.`
+- Expected execution process: build the release binary, make the world with one chat bot, seed the crate's forty-message fixture into the world's state root and write a stand-in executor that answers after five seconds, open the screen at 100 columns by 30 rows, press `Esc` and `PgUp` twice, read both markers, press `Enter`, type `ping`, press `Enter`, press `Esc` and `PgUp` while the send is out, read the window after the reply lands, press `End`, roll the wheel one notch up and one notch down, leave with `Ctrl+D` twice, then read the transcript.
+- Expected signals: the caption `pb-chat · 40 messages`; `  ↑ N earlier messages · PgUp` on the window's first row with a blank row under it; `  ↓ M newer messages · Jump to bottom · End` on its last row with a blank row above it once the window is scrolled; the caption `pb-chat · 41 messages · working` while the send is out and `pb-chat · 42 messages` once both messages land; the same rows in view across the landing; the newest rows `❯ ping`, `  <account> → pb-chat · now`, `• new reply while you read` and `  pb-chat · now` after `End`; `  ↓ Jump to bottom · End` with no count after one wheel notch; `exit=0` and a transcript of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`.
+- Desired user-visible outcome: the operator reads a long conversation without losing their place, can tell what the window hides at either end, gets back to the newest line with one key, and finds the same one-line scroll on the wheel.
+- Pass/fail: PASS if the window opens on the newest turn under the earlier marker, `PgUp` scrolls it off the bottom and draws the jump marker with its count, a reply landing while it is scrolled leaves the rows in view where they are and keeps the jump marker, `End` returns the window to the newest reply and puts the marker away, the wheel scrolls one line and offers the jump without a count, and the transcript read holds 42 messages in order. FAIL if the window opens anywhere but the newest turn, either marker is missing or names the other end, the window jumps to the reply when it lands, `End` leaves the window scrolled, a wheel notch moves more than one line, or the transcript read holds another count or order.
+
+---
+
+## 3. TEST EXECUTION
+
+### Prompt
+
+- Prompt: `Scroll back through this long conversation, show me a reply landing without my window jumping, and get me back to the newest line in one key.`
+
+> **A real terminal only.** Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a chat send whose ancestry names an executor.
+
+> **The conversation is seeded, not written.** The block copies the crate's `long-wrapped.json` fixture into the world's own state root, one JSON message per line, so the screen reads a conversation of forty messages without a send per message. Every one of those messages records its own sender, `ada`, in its `by` key, and the one line the operator sends is recorded with the operator's own account name, so the two kinds of facts line are told apart on the screen. Nothing here reads a live state root.
+
+> **Executor stand-in.** The scenario writes its own executor at `$W/bin/codex`, ahead of the shipped stub on PATH, because the shipped stub answers at once and this scenario needs a send that stays out long enough to scroll away from. The stand-in answers `--version`, reads the prompt from stdin and discards it, waits five seconds and prints `$W/reply.md`, so no model is called.
+
+> **The size matters.** Open the screen at 100 columns by 30 rows and keep it there. The body is 25 rows, the caption takes two of them and the framed composer three, so the transcript window is 19 rows against a conversation of far more, which is what puts a marker at each end. A shorter window gives fewer rows and a different count in the earlier marker, and a window of two rows or fewer gives its rows to messages alone and draws no marker. The wheel needs the mouse captured, which the default launch does.
+
+> **The send's own audit line.** A send that exits 0 still writes the executor audit line, because the child's stdout is not echoed, and the screen draws it as a notice row above the composer's top rule: `✗ [executor-audit] child stdout 25 bytes, not echoed · Enter type`, where 25 is this reply's byte count. Record the row this run draws. It reports an audit and not a refusal, so it changes no message and no count, though it does take one head row while it stands, so the window gives up a row for it.
+
+### Commands
+
+Run from the repository root in a POSIX shell. One block, four steps: the block builds the binary and the world once, seeds the conversation and the stand-in, opens the screen, and reads the transcript once the screen has exited. The second block removes the world.
+
+```bash
+# 1. Build the binary once, then a throwaway world with one chat bot.
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+NODE="$(command -v node)"
+BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
+STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
+UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
+git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
+printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
+printf '{"identity": "local/bots-playbook", "stateRoot": "%s", "skilledTree": "%s"}\n' "$W/state" "$W/skilled" > "$W/checkout/bots/config.json"
+printf -- '---\nid: pb-chat\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nAnswer the chat.\n' > "$W/checkout/bots/pb-chat/BOT.md"
+git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
+git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "chat bot"
+penv() { env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$@"; }
+pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
+pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
+pbots enable pb-chat >/dev/null 2>&1; echo "exit=$?"
+# 2. Seed the conversation with the crate's forty-message fixture, one JSON line per message, then write the reply the stand-in answers with and the stand-in itself.
+CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"; "$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' "$REPO_ROOT/.skilled/crates/bots-tui/tests/fixtures/conversations/long-wrapped.json" > "$CONV/pb-chat.jsonl"
+printf 'new reply while you read\n' > "$W/reply.md"
+printf '#!/bin/sh\nif [ "$1" = "--version" ]; then echo "codex-cli 0.0.0-standin"; exit 0; fi\ncat >/dev/null\nsleep 5\ncat "%s/reply.md"\n' "$W" > "$W/bin/codex" && chmod +x "$W/bin/codex"
+# 3. Open the screen. Do the turns below in it, then press Ctrl+D twice to leave.
+pui
+# 4. Read what the scenario changed.
+pbots chat pb-chat --transcript --json > "$W/transcript.json"; echo "exit=$?"
+"$NODE" -e 'const o=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(o.messages.length);for(const m of o.messages.slice(-2))console.log(m.role, JSON.stringify(m.text))' "$W/transcript.json"
+wc -l < "$W/state/local%2Fbots-playbook/conversations/pb-chat.jsonl"
+```
+
+```bash
+# Last. Remove the throwaway world.
+rm -rf "$W" && unset -f penv pbots pui
+```
+
+### Turn 1 -- the conversation opens on its newest turn under the earlier marker
+
+- Action: run `pui` and wait for the first status read and the chat read to land.
+
+```text
+  ↑ N earlier messages · PgUp
+
+❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.
+  ada → pb-chat · 4d ago
+
+• Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget
+  number, the rollback rehearsal verdict, and the known-issues publication state, each marked
+  true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing
+  standing between us and a quiet freeze, and it closes tonight unless the reviewer raises the
+  conflict-copy edge case again.
+  pb-chat · 4d ago
+```
+
+- Expected: the caption above the transcript reads `pb-chat · 40 messages`, the count the seeded file holds, and the tab bar says which screen this is.
+- Expected: the window is shorter than the conversation, so it opens on the newest turns and names what it hides: its first row is `  ↑ N earlier messages · PgUp` and the row under it is blank. N counts the turns entirely above the window rather than the rows they take, so it is a count of messages; record the count this run draws, because a shorter window opens on an earlier turn and counts more.
+- Expected: the two newest turns are the rows under the blank row: the operator's line `❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.` on the prompt mark, its facts line two columns in, then a blank row, then the reply opening on `•` with its continuation rows hanging two columns in.
+- Expected: the facts line under a seeded turn names the sender the file records, so it reads `  ada → pb-chat · 4d ago`: the age is the age formatter's own unit for that message's timestamp, `4d ago` while the fixture stands four days back and the `in Nd` form on a clock that stands before it. Record the row this run draws.
+- Expected: the reply's own facts line `  pb-chat · 4d ago` is the transcript's newest row, so the window ends on the conversation's last line and leaves empty rows under it, which is what this wide and tall body does rather than pushing the air above the turns.
+- Expected: the composer's one row reads `❯   Message pb-chat`, because the screen opened on the Chat tab and the composer took the keys, and no `Jump to bottom` row stands anywhere, because the scroll is zero.
+
+### Turn 2 -- Esc and two PgUp scroll the window off the bottom and draw the jump marker
+
+- Action: press `Esc`, then press `PgUp` twice.
+
+```text
+  ↑ N earlier messages · PgUp
+```
+
+```text
+  ↓ M newer messages · Jump to bottom · End
+```
+
+- Expected: `Esc` leaves the composer, so its row reads `❯ Enter to type` and the footer names the resting Chat keys again.
+- Expected: each `PgUp` moves the window one whole window toward the top, which is nineteen rows at this size, and the scroll stops where the conversation's first row reaches the window's top, so two presses cannot pass the beginning.
+- Expected: the earlier count falls, because the presses move turns from above the window to below it, and the marker still stands on the window's first row with a blank row under it.
+- Expected: the window's last row becomes the jump marker, `  ↓ M newer messages · Jump to bottom · End`, with a blank row above it, because a scrolled window of this height gives the marker its own two rows so no turn is drawn against it. M counts the turns below the window, so it grows with every press, and one turn below reads `1 newer message`.
+- Expected: the window never opens on a continuation row: it anchors on a turn's first row and names the turns it leaves above it, which is why the row under the earlier marker is blank and every other row in view belongs to a whole turn.
+- Expected: nothing else moves: the caption still counts forty messages, the tab does not change, no draft appears and no notice row stands, because no send has run yet.
+
+### Turn 3 -- a send goes out while the window is scrolled and the reply does not move it
+
+- Action: press `Enter`, type `ping`, press `Enter`, then press `Esc`, then press `PgUp`, then wait five seconds for the stand-in to answer.
+
+```text
+pb-chat · 41 messages · working
+```
+
+- Expected: the caption stands above the transcript at every scroll, so the send is read there while the transcript's end is out of view: it names the count and adds `working` for as long as the send is out.
+- Expected: the count is `41` once a poll has read the sent line and `40` before it, because the conversation file already holds the line the send appended; record the count the frame draws.
+- Expected: the working line itself stands at the transcript's end, below the window rather than in it: its row is the spinner mark, a space, then `pb-chat is working… 0s`, with the mark stepping `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` a frame every 250 ms and the seconds climbing to `5s` while the stand-in sleeps. Quote it from a frame that catches it, and do not read its absence from this window as a missing line.
+- Expected: the composer's row holds the prompt `❯` alone after the send, because a send that is out draws no words, and `Esc` then returns the resting row `❯ Enter to type`.
+- Expected: `PgUp` adds one more window to the scroll, so the window stays off the bottom and its jump marker still stands on the last row with its count grown by the turns that passed below.
+
+- Action: wait under the scrolled window until the reply lands.
+
+```text
+  ↓ M newer messages · Jump to bottom · End
+```
+
+- Expected: a transcript read that lands while the window is scrolled keeps the window on the lines it shows, so the reply does not pull it: the turns in view before the landing are the turns in view after it, apart from the rows the working line gave back at the transcript's end.
+- Expected: the jump marker still stands, and it is what names the way back: its count grows by the turns that landed below, one for `ping` and one for the reply, and it does not change sides or leave the last row.
+- Expected: the caption reads `pb-chat · 42 messages` once both land, which is how a scrolled operator knows the reply arrived without seeing it.
+- Expected: the notice row above the composer's top rule carries the send's audit line, `✗ [executor-audit] child stdout 25 bytes, not echoed · Enter type`, with the count of bytes this run printed; it keeps its `Enter type` label because the composer is at rest.
+
+### Turn 4 -- End returns the window to the newest reply
+
+- Action: press `End`, or click the jump marker with the mouse, which does the same.
+
+```text
+❯ ping
+  <account> → pb-chat · now
+
+• new reply while you read
+  pb-chat · now
+```
+
+- Expected: the window ends on the reply's own facts line `  pb-chat · now` and the jump marker leaves, because the scroll is zero again: that is the half of the key's own row that reads `Jump to the newest line and follow new messages again`.
+- Expected: `<account>` is the operator's own account name, the name the send records in the message's `by` key, so the line reads the login that ran the screen and not a fixed word, and the age reads `now` because a turn under a minute old never counts seconds.
+- Expected: the marker is a button as well as a label, so a click anywhere on it lands here too: it sets the scroll to zero exactly as `End` does, which is the path a mouse-first operator uses.
+- Expected: the reply's row is the one the send landed, `• new reply while you read`, with its own facts line under it, and the two rows above are the operator's `❯ ping` turn, so the window shows the newest exchange whole.
+- Expected: the window's first row is the earlier marker again, `  ↑ N earlier messages · PgUp`, and it counts the turns it counted in Turn 1, because the window opens on the same turn: the two messages that landed are inside the window rather than above it.
+- Expected: the second half of the key's row is proven by the state it leaves, not by a new message: the scroll is zero, so the window is pinned to the newest line and the next message to land will draw in view rather than below the window.
+- Expected: the composer is still at rest, `❯ Enter to type`, because `End` acts on the transcript and not on a draft.
+
+### Turn 5 -- the wheel scrolls the transcript one line and offers the jump
+
+- Action: with the pointer over the transcript, roll the wheel one notch up.
+
+```text
+• new reply while you read
+
+  ↓ Jump to bottom · End
+```
+
+- Expected: one notch moves the window one display line, so the reply's text row stays and its facts line goes under the window's edge; the jump marker takes the last row with a blank row above it.
+- Expected: the marker names no count here, `  ↓ Jump to bottom · End`, because its count is the turns below the window and this scroll hid only the newest turn's own facts line rather than a whole turn. A notch further up takes that turn under the window and the marker reads `1 newer message`, and a few more notches take `ping` too, so the count climbs each time a whole turn passes below the window.
+- Expected: the wheel acts on the open tab rather than on the cell under the pointer, and it scrolls the transcript even while a draft is typed.
+
+- Action: roll the wheel one notch down.
+
+```text
+• new reply while you read
+  pb-chat · now
+```
+
+- Expected: the notch down puts the facts line back and the jump marker goes, because the window is at its bottom and a window at its bottom offers no jump.
+- Expected: the caption still reads `pb-chat · 42 messages`, the earlier marker still names the turns above the window, and nothing was sent, because a wheel step is not `Enter`.
+- Expected: press `Ctrl+D` once to read the exit hint `Second Ctrl+D quits`, then press `Ctrl+D` again inside its two second window to leave the screen for the shell read in the block.
+
+### Expected
+
+- The caption `pb-chat · 40 messages` at open, with `  ↑ N earlier messages · PgUp` on the window's first row and the two newest turns under a blank row.
+- `Esc` leaving the composer for `❯ Enter to type`, and two `PgUp` presses moving the window a whole window each, lowering the earlier count.
+- `  ↓ M newer messages · Jump to bottom · End` on the window's last row with a blank row above it once the window is scrolled, and no jump row at the bottom.
+- The caption `pb-chat · 41 messages · working` while the send is out, then `pb-chat · 42 messages` once both messages land.
+- The same turns in view across the landing, with the jump marker still standing and its count grown by the turns that landed below.
+- `End` ending the window on `  pb-chat · now`, putting the jump marker away and leaving the earlier marker counting the same turns as at open.
+- The rows `❯ ping`, `  <account> → pb-chat · now`, `• new reply while you read` and `  pb-chat · now` as the newest exchange.
+- `  ↓ Jump to bottom · End` with no count after one wheel notch up, and no marker after one notch down.
+- `exit=0` and a transcript read of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`, with the file's own line count reading 42.
+
+### Evidence
+
+Copy the whole frame at six decisive moments: at open, where the caption counts forty and the earlier marker names the turns above the window; after the two `PgUp` presses, where the earlier count has fallen and the jump marker stands on the last row under a blank; while the send is out, where the caption adds `working` and the window is still off the bottom; after the reply lands, where the same turns stand in view and the jump marker's count has grown; after `End`, where the newest exchange is whole and no jump row stands; and after one wheel notch up, where the jump marker names `Jump to bottom` and `End` with no count. Keep the build's `exit=0`, the seed line, the notice row's byte count, the transcript read with its count and its last two messages, and the file's line count. Note the earlier count from Turn 1 next to the one from Turn 4, so the two runs of the same number can be read together, and note the account name in the last human message's `"by"` against the sender line it drew.
+
+### Pass / Fail
+
+- **Pass**: the window opens on the newest turn under the earlier marker, `PgUp` scrolls it off the bottom and draws the jump marker with its count, a reply landing while it is scrolled leaves the rows in view where they are and keeps the jump marker, `End` returns the window to the newest reply and puts the jump marker away, the wheel scrolls one line and offers the jump without a count, and the transcript read prints `exit=0` with 42 messages in order.
+- **Fail**: the window opens anywhere but the newest turn, either marker is missing or names the other end, the window jumps to the reply when it lands, `End` leaves the window scrolled, a wheel notch moves more than one line or moves nothing, a marker counts rows rather than turns, or the transcript read holds another count or order.
+- **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
+
+### Failure Triage
+
+1. `error: manifest path ... does not exist`: the crate is missing. Read `.skilled/crates/bots-tui/README.md` before running any turn.
+2. The caption reads `pb-chat` alone with no count: the chat read has not landed or it failed. Read the status row, then read `pbots chat pb-chat --transcript --json` in the shell.
+3. The transcript is one turn long and no marker stands: the seed wrote to another identity, or the screen read another conversation. Compare the seed path with the `"identity"` value in `$W/checkout/bots/config.json` and with the file the read names.
+4. The earlier marker counts rows rather than turns: the count comes from the turns that open above the window. Read `chat_window` and `chat_marker_rows` at `.skilled/crates/bots-tui/src/state.rs:5478` and `.skilled/crates/bots-tui/src/state.rs:5459`.
+5. The window jumps to the reply when it lands: the scrolled keep runs only when the scroll is above zero and the read succeeded. Read `on_fetched` at `.skilled/crates/bots-tui/src/state.rs:1433` and confirm its compensation at `.skilled/crates/bots-tui/src/state.rs:1503`.
+6. No jump marker while the window is scrolled: the marker is drawn only for a scroll above zero, so read `chat_view.scroll_from_bottom` after the key and confirm `PgUp` moved it at `.skilled/crates/bots-tui/src/state.rs:3489`.
+7. `End` only moves the caret: the composer holds the keys, and the typing row binds `End` to the line's end before the transcript's. Press `Esc` first, then `End`.
+8. One wheel notch moves a page: the transcript's wheel row adds one line per report, so a gesture that sends many reports moves many lines. Roll one detent at a time and read the marker after each.
+9. The wheel moves nothing: the mouse is not captured for this launch, or a detail, prompt, menu or theme list is open. Read the `Mouse` section of help, and press `Esc` to close what holds the keys.
+10. The reply never lands and the caption keeps `working`: the stand-in never printed. Run `cat "$W/reply.md"` and confirm `$W/bin/codex` is the first executor on PATH.
+11. The transcript read prints 41 messages: only the sent line landed. Read the notice row and the reply file before reading the scroll turns as failures.
+12. The earlier count differs between Turn 1 and Turn 4: the window's row count changed between them, because the notice row takes a head row or the terminal was resized. Compare the two frames and read the head and window rows at `.skilled/crates/bots-tui/src/state.rs:4935` and `.skilled/crates/bots-tui/src/state.rs:5024`.
+
+---
+
+## 4. SOURCE FILES
+
+### Playbook Sources
+
+| File | Role |
+|---|---|
+| [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
+| `conversations/chat-scroll-and-jump-to-bottom.md` | Canonical per-feature execution contract |
+
+### Implementation And Test Anchors
+
+| File | Role |
+|---|---|
+| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | Draws the earlier marker with its count and `PgUp`, and the jump marker with its count and `End`, shortened to the longest form that fits |
+| `.skilled/crates/bots-tui/src/state.rs` | Builds the transcript's display lines, the window that anchors on a turn's first row, the two marker rows, the scroll the page keys and the wheel take, and the read that keeps a scrolled window where it was |
+| `.skilled/crates/bots-tui/src/screens/chat.rs` | Assembles the chat pane, draws the caption and the window, and maps a click on a marker to the end it names |
+| `.skilled/crates/bots-tui/src/components/turn.rs` | Draws a turn's text on its mark and the muted facts line under it |
+| `.skilled/crates/bots-tui/src/components/working_line.rs` | Draws the working line's spinner and its elapsed count |
+| `.skilled/crates/bots-tui/src/components/pane_title.rs` | Draws the caption's count and its working word |
+| `.skilled/crates/bots-tui/src/components/composer.rs` | Draws the hint the composer shows at rest and while typing |
+| `.skilled/crates/bots-tui/src/keys.rs` | Binds `PgUp/PgDn page` and `End bottom` on the Chat tab, and `Esc leave` and `Enter send` in the composer |
+| `.skilled/crates/bots-tui/tests/chat.rs` | `tx_26_a_scrolled_transcript_offers_jump_to_bottom` pins the marker above the composer, the click's jump, `End`'s jump and `End`'s caret-first order while typing; `tx_26_a_wheel_step_scrolls_the_transcript_one_step` pins one line per notch |
+| `.skilled/crates/bots-tui/tests/fixtures/conversations/long-wrapped.json` | The forty-message conversation the block seeds, long enough to overflow the transcript window |
+| `.skilled/bin/bots.cjs` | `transcriptVerb` prints the stored messages verbatim, which is how the final read counts them |
+
+The earlier marker's words, count and `PgUp` key are [SOURCE: .skilled/crates/bots-tui/src/components/scroll_marker.rs:57]. The jump marker's shortened forms, including the count-free form a scroll inside the newest turn draws, are [SOURCE: .skilled/crates/bots-tui/src/components/scroll_marker.rs:31]. The window that anchors on a turn's first row and gives the marker its two rows is [SOURCE: .skilled/crates/bots-tui/src/state.rs:5478] and [SOURCE: .skilled/crates/bots-tui/src/state.rs:5459]. The page keys' scroll, the jump `End` takes and the wheel's one line are [SOURCE: .skilled/crates/bots-tui/src/state.rs:3489], [SOURCE: .skilled/crates/bots-tui/src/state.rs:3502] and [SOURCE: .skilled/crates/bots-tui/src/state.rs:1731]. The read that keeps a scrolled window where it was is [SOURCE: .skilled/crates/bots-tui/src/state.rs:1433]. The facts line under a turn is [SOURCE: .skilled/crates/bots-tui/src/components/turn.rs:73]. The working line's words and elapsed count are [SOURCE: .skilled/crates/bots-tui/src/components/working_line.rs:50]. The caption's count and working word are [SOURCE: .skilled/crates/bots-tui/src/components/pane_title.rs:74]. The click on a marker is [SOURCE: .skilled/crates/bots-tui/src/screens/chat.rs:168] and [SOURCE: .skilled/crates/bots-tui/src/state.rs:1949]. The keys are [SOURCE: .skilled/crates/bots-tui/src/keys.rs:1077], [SOURCE: .skilled/crates/bots-tui/src/keys.rs:1095] and [SOURCE: .skilled/crates/bots-tui/src/keys.rs:1149].
+
+---
+
+## 5. SOURCE METADATA
+
+- Group: Conversations
+- Playbook ID: BOT-085
+- Canonical root source: `manual-testing-playbook.md`
+- Feature file path: `conversations/chat-scroll-and-jump-to-bottom.md`

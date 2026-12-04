@@ -1,0 +1,282 @@
+---
+title: "BOT-082 -- Several chat turns, the history walk and the clear that keeps its line"
+description: "This scenario proves that three sends stack six messages under a climbing caption and push the first exchange under the earlier marker, that Up in the empty composer recalls `three` then `two` and Down returns to `three`, that an edited recall sends as the new turn `three again`, that Ctrl+U clears a typed draft and the history keeps it as its newest line for Up to bring back, that a Ctrl+J draft of two lines sends as one turn with its line feeds kept, and that the read after exit counts ten messages with the two-line text stored whole."
+version: 1.0.0.0
+---
+
+# BOT-082 -- Several chat turns, the history walk and the clear that keeps its line
+
+This document is the execution contract for `BOT-082`. It names the keys, the drafts and the transcript it proves, and it gives one bash block an operator runs from a plain terminal.
+
+---
+
+## 1. OVERVIEW
+
+The operator builds the release binary, makes a throwaway world holding one chat bot, and opens the screen. It opens on the Chat tab with the bot already chosen and the composer in typing mode, so every key below lands with no key pressed first. The operator sends `one`, `two` and `three`, and the stub answers each with `stub done`, so the caption climbs to `pb-chat · 6 messages` and the first exchange leaves the transcript window under the earlier marker. The operator then walks the history with the arrow keys: `Up` recalls `three`, `Up` again recalls `two`, `Down` returns to `three`, and none of the three sends anything. Typing ` again` onto the recalled line and pressing `Enter` sends it as the new turn `three again`. `Ctrl+U` on a typed draft empties the composer and leaves the line as the history's newest, which `Up` brings back. A draft built with `Ctrl+J` holds a line feed, draws as two composer rows, and `Enter` sends it as one turn whose stored text keeps the line feed. The operator leaves with `Ctrl+D` twice and counts the transcript read: ten messages, five human and five bot, in the order the turns drew.
+
+### Why This Matters
+
+A conversation is more than one send, and a screen that only appends turns the second message into the moment the operator loses their history. The arrows that walk the sent lines are how a correction happens without retyping, and an edited recall that stops being the history's line is how a correction does not silently rewrite what the walk steps over. A clear that keeps its line is the difference between a draft lost to a second thought and a draft parked where one key brings it back. A two-line draft that left as two sends would start two runs and draw two replies where the operator wrote one message, so the line feed has to survive both the composer and the store. The count on disk is the proof that what the screen drew is what the file holds, line feed included.
+
+---
+
+## 2. SCENARIO CONTRACT
+
+- Objective: Prove several sends stack turns under a climbing caption and push the oldest exchange under the earlier marker, the Up and Down arrows walk the sent lines through the composer without sending, an edited recall sends as a new turn, Ctrl+U clears a draft and the history keeps it as its newest line, a Ctrl+J draft sends as one turn with its line feeds kept, and the read after exit counts ten messages in order.
+- Real user request: `Send my bot a few messages one after another, then use the arrow keys to pull an older one back, correct it, clear a draft without losing it, send a two-line message, and show me the conversation that was saved.`
+- Prompt: `Send my bot a few messages one after another, then use the arrow keys to pull an older one back, correct it, clear a draft without losing it, send a two-line message, and show me the conversation that was saved.`
+- Expected execution process: build the binary, make the world with one chat bot, open the screen on the Chat tab with the composer in typing mode, send `one`, `two` and `three` and watch the caption climb to six messages, walk the history with `Up`, `Up`, `Down`, edit the recalled line to `three again` and send it, clear a typed draft with `Ctrl+U` and bring it back with `Up`, build a two-line draft with `Ctrl+J` and send it, leave with `Ctrl+D` twice, then read the transcript as JSON and count its messages.
+- Expected signals: the caption climbs `pb-chat · 2 messages`, `pb-chat · 4 messages`, `pb-chat · 6 messages`, and the third reply pushes the first exchange under the earlier marker `  ↑ 2 earlier messages · PgUp`; the composer recalls `❯ three`, then `❯ two`, then `❯ three` again across `Up`, `Up`, `Down` with nothing sent; the edited send lands `❯ three again` with its sender line `  <account> → pb-chat · now` under the caption `pb-chat · 8 messages`; `Ctrl+U` falls back to the empty typing row `❯   Message pb-chat` and `Up` brings `❯ spare line` back; the two-line draft draws `❯ first line` over `  second line` and lands as one turn under the caption `pb-chat · 10 messages` with the marker `  ↑ 7 earlier messages · PgUp`; `Second Ctrl+D quits`, then `exit=0` and `messages=10` with five `human` and five `bot` entries, the ninth carrying `"first line\nsecond line"`.
+- Desired user-visible outcome: the operator reuses and corrects what they sent from the keyboard alone, parks a draft they changed their mind about where one key returns it, and finds the whole conversation, line feeds included, in the file once the screen is gone.
+- Pass/fail: PASS if the three sends stack six messages with the first exchange under the earlier marker, the walk recalls `three`, `two` and `three` in that order and sends nothing, the edited recall lands as the turn `three again`, the cleared draft returns from the history, the two-line draft lands as one turn with both lines drawn, and the read after exit holds ten messages with the two-line text stored whole. FAIL if a turn is missing, the caption counts another number, the walk sends a line or recalls the wrong one, the clear loses its line, the two-line draft leaves as two turns or loses its line feed, or the read holds another count, order or text.
+
+---
+
+## 3. TEST EXECUTION
+
+### Prompt
+
+- Prompt: `Send my bot a few messages one after another, then use the arrow keys to pull an older one back, correct it, clear a draft without losing it, send a two-line message, and show me the conversation that was saved.`
+
+> **A real terminal only.** Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a chat send whose ancestry names an executor.
+
+> **Executor stand-in.** `pui` and `pbots` put the shipped test executor first on `PATH`, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub answers every send with the one line `stub done`, so no turn here waits on a model.
+
+> **The size matters.** Open the screen at 80 columns by 24 rows. The transcript window this scenario reads holds 13 rows at that size, and the marker rows it draws depend on it, so a taller terminal hides the walk of the oldest messages and a shorter one drops the caption and the composer's rules.
+
+> **A send is fast.** The stub answers in well under a second, so the working line `⠋ pb-chat is working… 0s`, where the mark is one of `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` stepping every 250 ms, and the caption's `· working` word stand for a frame at most. The landed rows, the caption and the read are the pass; the working line is read from the frame that catches it.
+
+> **The notice row may speak.** `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning, and a chat dispatch echoes no executor stdout, so the row above the composer's rule may read `✗ [executor-audit] child stdout N bytes, not echoed · Enter send again` after a send that appended its two messages. The row reports an audit line and not a refusal, so it leaves the counts as they are, and a press of `Enter` there sends nothing while the draft is empty.
+
+### Commands
+
+Run from the repository root in a POSIX shell. One block, six turns: the block builds the binary and the world once, opens the screen, and reads and counts the transcript once the screen has exited. The second block removes the world.
+
+```bash
+# 1. Build the binary once, then a throwaway world with one chat bot.
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+NODE="$(command -v node)"
+BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
+STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
+UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
+git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
+printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
+printf '{"identity": "local/bots-playbook", "stateRoot": "%s", "skilledTree": "%s"}\n' "$W/state" "$W/skilled" > "$W/checkout/bots/config.json"
+printf -- '---\nid: pb-chat\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nAnswer the chat.\n' > "$W/checkout/bots/pb-chat/BOT.md"
+git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
+git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "chat bot"
+penv() { env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$@"; }
+pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
+pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
+pbots enable pb-chat >/dev/null 2>&1; echo "exit=$?"
+# 2. Open the screen. Do the turns below in it, then press Ctrl+D twice to leave.
+pui
+# 3. Read what the scenario changed: the five sends and their five replies, counted.
+pbots chat pb-chat --transcript --json > "$W/transcript.json"; echo "exit=$?"
+"$NODE" -e 'const t = require(process.argv[1]); console.log("messages=" + t.messages.length); for (const m of t.messages) console.log(m.role + " " + JSON.stringify(m.text));' "$W/transcript.json"
+```
+
+```bash
+# Last. Remove the throwaway world.
+rm -rf "$W" && unset -f penv pbots pui
+```
+
+### Turn 1 -- the screen opens on the chat with the composer in typing mode
+
+- Action: in the shell where step 1 defined `pui`, run `pui`, and look at the Chat tab once the first reads have landed.
+- Expected: the screen opens on the Chat tab, and the caption on the pane's first row reads `pb-chat · 0 messages`, the chosen bot's id and the count of a conversation that holds no message. The welcome block stands under the caption while the transcript holds no turn, its send line reading `send to pb-chat` under the key `type + Enter`.
+- Expected: the composer's row, between its two quiet rules, reads `❯   Message pb-chat`, the words a composer draws while it holds the keys, so the composer is already in typing mode and every key of this scenario lands with no `Enter` pressed first.
+
+```text
+pb-chat · 0 messages
+
+❯   Message pb-chat
+```
+
+The welcome block stands between those two rows, so the block above is the caption and the composer row rather than three adjacent rows.
+
+### Turn 2 -- three sends stack six messages and the first exchange leaves the window
+
+- Action: type `one` and press `Enter`, wait for the reply, then type `two` and press `Enter` and wait, then type `three` and press `Enter` and wait.
+- Expected: each send puts the line out, draws the working line where the reply will land for the frames it is out, and turns the caption to `· working`; the stub answers fast, so the landed state is what an eye follows.
+- Expected: the caption climbs with each exchange, `pb-chat · 2 messages`, then `pb-chat · 4 messages`, then `pb-chat · 6 messages`, one count per human message and its reply. Each turn opens on its own mark, the operator's on `❯` and the reply on `•`, with the facts line two columns in under it.
+- Expected: after the third reply, the six messages and their blank rows no longer fit the window of 13 rows this size holds, so whole messages leave the window from the top and the earlier marker counts them. The rows the pane draws, top first:
+
+```text
+pb-chat · 6 messages
+
+  ↑ 2 earlier messages · PgUp
+
+❯ two
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+
+❯ three
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+```
+
+- Expected: the marker counts the two messages it gave up, the first exchange `❯ one` and its reply, and names `PgUp` as the way back to them. `<account>` is the operator's own account name, the name `bots` records in the message's `by` key, so the line reads the login of whoever ran the screen and not a fixed word. The age reads `now` because a turn under a minute old never counts seconds; an older turn keeps the unit its age rounds to. Every row of the operator's turn is padded to one cell past its turn's longest line, so trailing blanks sit past the text.
+
+### Turn 3 -- Up walks the sent lines back and an edited recall sends as a new turn
+
+- Action: press `Up` twice and `Down` once, then type ` again` onto the recalled line and press `Enter`, and wait for the reply.
+- Expected: the first `Up` recalls the newest sent line into the empty composer, so the composer's row reads `❯ three`. The second `Up` recalls the line before it, `❯ two`. `Down` steps forward again, `❯ three`. The walk sends nothing and changes no turn: the transcript and its caption stand as Turn 2 left them while it runs.
+- Expected: the edit lands on the recalled line, so the composer reads `❯ three again`, and the recalled line stops being the history's the moment its text changes. `Enter` sends it as its own turn, and the reply lifts the caption to `pb-chat · 8 messages`. The window now holds the third and fourth exchanges whole:
+
+```text
+pb-chat · 8 messages
+
+  ↑ 4 earlier messages · PgUp
+
+❯ three
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+
+❯ three again
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+```
+
+- Expected: the marker now counts the four messages of the first two exchanges, `one` and `two` with their replies. The sent line under the new turn is the edit the operator made, not the line the walk recalled.
+
+### Turn 4 -- Ctrl+U clears a typed draft and the history keeps it as its newest line
+
+- Action: type `spare line`, then press `Ctrl+U`, then press `Up`.
+- Expected: with the draft typed, the composer reads `❯ spare line`. `Ctrl+U` empties the draft and keeps it as the history's newest line, so the composer falls back to the empty typing row and the caption stays `pb-chat · 8 messages`:
+
+```text
+❯   Message pb-chat
+```
+
+- Expected: `Up` brings the cleared line back, `❯ spare line`, because the clear left it where the walk starts. The cleared line was never sent, so it appears in no transcript and draws in no turn; only the history inside the composer holds it.
+
+### Turn 5 -- a two-line draft sends as one turn with its line feeds kept
+
+- Action: press `Ctrl+U` once to empty the recalled line, then type `first line`, press `Ctrl+J`, type `second line`, and press `Enter`. Wait for the reply.
+- Expected: the second `Ctrl+U` empties the composer without growing the history, because a line equal to the newest one is not kept twice. `Ctrl+J` inserts a line feed at the caret, so the composer draws the draft as two rows, the first after the prompt and the second hanging two columns in:
+
+```text
+❯ first line
+  second line
+```
+
+- Expected: `Enter` sends the draft as one turn, not one turn per line. The turn draws both of its lines, the first on the prompt mark and the second on the band under it, with one facts line for the whole turn, and the reply lands under it. The caption counts ten messages, and the window now holds the tail of the conversation:
+
+```text
+pb-chat · 10 messages
+
+  ↑ 7 earlier messages · PgUp
+
+• stub done
+  pb-chat · now
+
+❯ first line
+  second line
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+```
+
+- Expected: the marker counts the seven messages the window gave up, so the top of the conversation stays one `PgUp` away, and no message is drawn without its mark. The window is two rows short of full here, so two empty rows stand between the caption's blank row and the marker.
+
+### Turn 6 -- the screen is left and the conversation is counted
+
+- Action: press `Ctrl+D` twice, the second press while the exit hint stands, then run the read of step 3 in the shell.
+- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status row and the screen stays open, because the draft is empty and no draft warning names a bot. The second closes the screen with the shell prompt back.
+- Expected: the read prints one JSON object with `exit=0`, carrying `"version": 1`, `"conversationId": "pb-chat"` and a `messages` array of ten entries in the order they were appended. The count line and the texts the node step prints:
+
+```text
+messages=10
+human "one"
+bot "stub done"
+human "two"
+bot "stub done"
+human "three"
+bot "stub done"
+human "three again"
+bot "stub done"
+human "first line\nsecond line"
+bot "stub done"
+```
+
+- Expected: the ninth entry is the two-line turn with its line feed kept in the stored text, so the file holds what the screen drew. Each `human` entry carries the operator's own account name in `"by"` and `"runId": null`, because a human message belongs to no run; each `bot` entry carries `"by": "bot"` and a `"runId"` naming the run the message answered.
+
+### Expected
+
+- The caption climbing `pb-chat · 2 messages`, `pb-chat · 4 messages` and `pb-chat · 6 messages` across the three sends, with the first exchange under `  ↑ 2 earlier messages · PgUp` at six.
+- The walk `❯ three`, `❯ two`, `❯ three` from `Up`, `Up`, `Down`, sending nothing and moving no turn.
+- The edited recall sent as `❯ three again` with the sender line `  <account> → pb-chat · now`, under the caption `pb-chat · 8 messages`.
+- `Ctrl+U` falling back to `❯   Message pb-chat` with the draft kept as the history's newest line, and `Up` bringing `❯ spare line` back.
+- The two-row composer `❯ first line` over `  second line`, sent as one turn under the caption `pb-chat · 10 messages` with the marker `  ↑ 7 earlier messages · PgUp`.
+- `Second Ctrl+D quits` on the first press, the shell prompt after the second, and `exit=0` with `messages=10`, five `human` and five `bot` entries, the ninth text carrying the line feed.
+
+### Evidence
+
+Copy the first landed frame with the caption and the composer row. Copy the frame after the third reply with the caption `pb-chat · 6 messages` and the earlier marker. Copy the composer row at each step of the walk and after the edit, and the frame after the edited send with the caption `pb-chat · 8 messages`. Copy the composer before and after `Ctrl+U` and after the `Up` that brings the line back, the two-row composer, and the frame after the two-line send with the caption `pb-chat · 10 messages` and the marker. Copy the status row with the exit hint, the whole transcript object with `exit=0`, and the count line with the ten role and text lines.
+
+### Pass / Fail
+
+- **Pass**: the three sends stack six messages with the first exchange under the earlier marker, the walk recalls `three`, `two` and `three` in that order and sends nothing, the edited recall lands as the turn `three again`, the cleared draft returns from the history, the two-line draft lands as one turn with both lines drawn, and the read holds ten messages with the two-line text stored whole.
+- **Fail**: a turn is missing, the caption counts another number, the walk sends a line or recalls the wrong one, the clear loses its line, the two-line draft leaves as two turns or loses its line feed, a facts line names another bot, or the read holds another count, order or text.
+- **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
+
+### Failure Triage
+
+1. `error: manifest path ... does not exist`: the crate is missing. Read the crate table in the 020 terminal UX build spec before running any turn.
+2. The screen opens on another tab, or the composer row reads `Enter to type`: the first status read has not landed, or it lists no bot. Wait one poll, then read `chat_first_choice` for the mode the read sets.
+3. The caption counts another number after the three sends: a send drew nothing or a read landed between a send and its reply, which can catch the human message alone. Count the transcript read against the six messages the turns drew; the next poll settles it.
+4. `Up` leaves the composer empty: the press went to the transcript scroll, which means the composer was not in typing mode. Press `Enter` once to take the keys, then walk again, because `Up` at rest scrolls and `Up` in typing walks the history.
+5. The walk recalls the wrong line or skips one: the history holds a line this scenario did not send, for example a line a paste left or an earlier run in the same world. Read `seed_history` and the pushes a send and a clear make; the world is throwaway, so rebuild it.
+6. `three again` lands as two turns, or the ninth text loses its line feed: the line feed did not reach the draft. Check the key the terminal sends for `Ctrl+J`, then read `wrap_draft` and `chat_text_lines` for the split the screen draws and `SendText` for the trim the send makes.
+7. The earlier marker never draws: the terminal is not 80 by 24, so the window holds more rows. Read `chat_window_rows` for the size the marker math needs and resize the terminal.
+8. The notice row reads `✗ [executor-audit] child stdout N bytes, not echoed · Enter send again` after a send that appended both messages: the send's own stderr line became its warning. Do not press `Enter` to send again, because the messages are already there and the empty draft sends nothing.
+9. `bots: bot-unknown: pb-chat`: the checkout does not define the bot the config read names. Read `$W/checkout/bots/pb-chat/BOT.md` and the `exit=` of the enable step.
+
+---
+
+## 4. SOURCE FILES
+
+### Playbook Sources
+
+| File | Role |
+|---|---|
+| [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
+| `conversations/chat-multi-turn-and-history.md` | Canonical per-feature execution contract |
+
+### Implementation And Test Anchors
+
+| File | Role |
+|---|---|
+| `.skilled/crates/bots-tui/src/keys.rs` | The rows that bind `Enter send`, `Ctrl+J new line`, `↑↓ history` and `Ctrl+U clear` in chat typing |
+| `.skilled/crates/bots-tui/src/state.rs` | The history a conversation seeds and every send and clear grows, the recall and the clear, the send, and the window and marker math |
+| `.skilled/crates/bots-tui/src/components/composer.rs` | The prompt row, the hint words and the draft rows the composer draws, with its tests |
+| `.skilled/crates/bots-tui/src/components/turn.rs` | The operator's turn on its band, the reply's bullet and the facts line under each, with its tests |
+| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
+| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier marker that counts the messages above a scrolled window |
+| `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
+| `.skilled/crates/bots-tui/src/screens/chat.rs` | The order the caption, the transcript, the marker and the composer draw in, with its tests |
+| `.skilled/bin/bots.cjs` | The chat verb and the transcript read the last step counts |
+
+The send that appends one human and one bot message per turn is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:152]. The message keys, with the actor a human message carries in `by`, `runId: null`, and the line feeds a stored text keeps, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:154]. The transcript envelope the count reads is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The walk the approved map rules, `Up` on the first draft row and `Down` on the last putting a sent line in the draft, is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:119]. The spinner frames and the 250 ms tick are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:114].
+
+---
+
+## 5. SOURCE METADATA
+
+- Group: Conversations
+- Playbook ID: BOT-082
+- Canonical root source: `manual-testing-playbook.md`
+- Feature file path: `conversations/chat-multi-turn-and-history.md`

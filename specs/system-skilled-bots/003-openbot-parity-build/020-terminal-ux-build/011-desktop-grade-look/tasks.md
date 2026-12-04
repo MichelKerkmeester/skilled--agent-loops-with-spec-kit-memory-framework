@@ -245,7 +245,7 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 
 - [ ] CHK-120 [P0] Each build row reverts with its own commit
 - [ ] CHK-121 [P1] The after captures taken with 020.008's harness
-- [ ] CHK-123 [P1] The playbook stays at 58 scenarios or records a gap
+- [ ] CHK-123 [P1] The playbook stays at 88 scenarios (Q130) or records a gap
 <!-- /ANCHOR:deploy-ready -->
 
 ---
