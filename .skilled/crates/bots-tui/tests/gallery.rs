@@ -865,9 +865,9 @@ fn gallery_shows_every_component() {
 // 7. COMPOSER SURROUNDINGS
 // ───────────────────────────────────────────────────────────────────
 
-/// The sizes the composer's neighbours are checked at: a desktop, a phone held flat, a phone held
-/// tall and a wide window with the bots sidebar.
-const SURROUNDING_SIZES: [(u16, u16); 4] = [(80, 24), (92, 12), (46, 36), (141, 40)];
+/// The sizes the composer's neighbours are checked at: a desktop, a phone held flat, a shorter
+/// terminal still, a phone held tall and a wide window with the bots sidebar.
+const SURROUNDING_SIZES: [(u16, u16); 5] = [(80, 24), (92, 12), (80, 10), (46, 36), (141, 40)];
 
 /// One drawn Chat frame: its rows, the cell the cursor stands on and the row of the composer's
 /// prompt.
@@ -1012,16 +1012,14 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 "the {panel} at {cols}x{rows} drew over the top bar:\n{}",
                 frame_rows.join("\n")
             );
-            // An exclusive panel whose rows fill the body covers the composer at rest. That is
-            // today's docking, so the order below is read only where the composer still shows.
-            if !frame_rows
-                .iter()
-                .any(|row| row.contains("\u{276f} Enter to type"))
-            {
-                assert_ne!(panel, "theme list", "the theme list hid the composer");
-                continue;
-            }
+            // No panel covers the input: one that fits under it docks there, and one that would
+            // fill the body docks above it and takes the rows left.
             let drawn = surroundings(&state, cols, rows, "Enter to type", panel);
+            assert!(
+                drawn.prompt < status_row,
+                "the {panel} at {cols}x{rows} covered the input:\n{}",
+                drawn.rows.join("\n")
+            );
             // A rule is a run of rule glyphs as wide as a pane, so the sidebar's column beside it
             // does not hide it.
             let rule = |row: &String| {
@@ -1037,9 +1035,13 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
             } else {
                 drawn.prompt + 1
             };
+            let under = drawn.rows[from..status_row].iter().any(rule);
+            let above = drawn.rows[2..drawn.prompt.saturating_sub(u16::from(framed) as usize)]
+                .iter()
+                .any(|row| !row.trim().is_empty());
             assert!(
-                drawn.rows[from..status_row].iter().any(rule),
-                "the {panel} at {cols}x{rows} is not docked under the composer:\n{}",
+                under || above,
+                "the {panel} at {cols}x{rows} is docked neither under nor above the input:\n{}",
                 drawn.rows.join("\n")
             );
         }

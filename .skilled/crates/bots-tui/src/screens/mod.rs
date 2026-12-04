@@ -93,25 +93,37 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     // The Chat tab's fields dock to the bottom of that rectangle under one rule as well, so the
     // transcript and the composer above them keep the rows they leave.
     let fields = chat_fields(state, &look, split.main);
+    // A fields panel that would leave the pane no row docks above the Chat input instead, so the
+    // input keeps its row and the panel takes the rows over the transcript.
+    let mut fields_main = split.main;
     let main = match &fields {
-        Some(lines) => overlay::dock(main, rows_of(lines)).0,
+        Some(lines) => {
+            let kept = overlay::dock(main, rows_of(lines)).0;
+            if kept.height == 0 && crate::layout::palette::chat_input_drawn(state) {
+                fields_main = crate::layout::palette::above_input(state, main);
+                main
+            } else {
+                kept
+            }
+        }
         None => main,
     };
     body::draw(frame, main, state, theme);
+    let panels = crate::layout::palette::panels_main(state, split.main);
     // The overlay draws after the pane, so it covers the rows it took.
     overlay_panel::draw(frame, split.main, state, &look);
     if state.palette.is_some() {
-        crate::components::palette_panel::draw_palette(frame, split.main, state, &look);
+        crate::components::palette_panel::draw_palette(frame, panels, state, &look);
     }
     // The panel draws over the palette, so the keys it lists never sit under another panel.
     if state.help.is_some() {
-        crate::components::help_panel::draw_help(frame, split.main, state, &look);
+        crate::components::help_panel::draw_help(frame, panels, state, &look);
     }
     if state.themes.is_some() {
-        crate::components::theme_list::draw_themes(frame, split.main, state, &look);
+        crate::components::theme_list::draw_themes(frame, panels, state, &look);
     }
     if let Some(lines) = fields {
-        draw_chat_fields(frame, split.main, lines, &look);
+        draw_chat_fields(frame, fields_main, lines, &look);
     }
 }
 
@@ -146,7 +158,9 @@ fn draw_chat_fields(frame: &mut Frame, main: Rect, lines: Vec<Line<'static>>, lo
     if rect.width == 0 || rect.height == 0 {
         return;
     }
-    frame.render_widget(Clear, rect);
+    // The panel's rows are cleared across the whole pane, so nothing the pane drew in the columns
+    // beside the panel's inset stands next to its lines.
+    frame.render_widget(Clear, Rect::new(main.x, rect.y, main.width, rect.height));
     let mut drawn: Vec<Line<'static>> = Vec::with_capacity(lines.len() + 1);
     if overlay::rule_rows(main) > 0 {
         drawn.push(panel::rule_line(look, rect.width));

@@ -3444,6 +3444,19 @@ fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
                 open[rows as usize - 2].contains("d/Esc close"),
                 "{cols}:\n{joined}"
             );
+            // The transcript and the composer keep the rows above the open panel.
+            let title = open
+                .iter()
+                .position(|line| line.contains("Detail"))
+                .unwrap_or_else(|| panic!("{cols}: no panel title:\n{joined}"));
+            let input = open
+                .iter()
+                .position(|line| line.contains("Enter to type"))
+                .unwrap_or_else(|| panic!("{cols}: the composer is covered:\n{joined}"));
+            assert!(
+                input < title,
+                "{cols}: the composer is not above the panel:\n{joined}"
+            );
             assert!(press(&mut state, close).is_empty());
             assert_eq!(
                 bots_tui::state::context_stack(&state),
@@ -3453,6 +3466,18 @@ fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
             assert_eq!(draw(&state, cols, rows).join("\n"), before, "{cols}");
         }
     }
+
+    // With no bot chosen the fields have no conversation to describe, so `d` opens nothing.
+    let mut none = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    press(&mut none, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&none),
+        vec![Context::Main],
+        "d opened the fields with no bot chosen"
+    );
 
     let mut typing = State {
         active_tab: Tab::Chat,
@@ -3742,6 +3767,61 @@ fn tx_26_a_click_on_the_docked_detail_selects_nothing() {
                 long_selected(&state, "zq000"),
                 "a click on the dock at {column},{row} selected a row:\n{}",
                 frame.join("\n")
+            );
+        }
+    }
+}
+
+/// On a short body the fields panel, the command menu and help dock above the chat input and take
+/// only the rows left, so the input is never covered and nothing of it stands beside the panel.
+#[test]
+fn tx_03_on_a_short_body_a_panel_docks_above_the_chat_input() {
+    for (cols, rows) in [(92u16, 12u16), (80, 10), (140, 8), (160, 8), (80, 24)] {
+        for (panel, key, mark) in [
+            ("fields", Key::Char('d'), "Detail"),
+            ("menu", Key::Char('/'), "Commands"),
+            ("help", Key::Char('?'), "Alt+1..4"),
+        ] {
+            let mut state = State {
+                active_tab: Tab::Chat,
+                ..shell(cols, rows)
+            };
+            state.chat_view.bot = Some(BotId("hello".to_string()));
+            state.chat.last_ok_at = Some(state.now);
+            press(&mut state, key);
+            assert_ne!(
+                bots_tui::state::context_stack(&state),
+                vec![Context::Main],
+                "{panel} at {cols}x{rows} did not open"
+            );
+            let frame = draw(&state, cols, rows);
+            let joined = frame.join("\n");
+            let status = usize::from(rows) - 3;
+            let input = frame[..status]
+                .iter()
+                .rposition(|line| line.contains("\u{276f} Enter to type"))
+                .unwrap_or_else(|| {
+                    panic!("the {panel} at {cols}x{rows} covered the input:\n{joined}")
+                });
+            assert!(input >= 2, "{panel} at {cols}x{rows}:\n{joined}");
+            // On a short body the panel's first line stands above the input wherever it shows.
+            if rows > 12 {
+                continue;
+            }
+            if let Some(top) = frame.iter().position(|line| line.contains(mark)) {
+                assert!(
+                    top < input,
+                    "the {panel} at {cols}x{rows} is under the input:\n{joined}"
+                );
+            } else {
+                assert!(
+                    rows <= 10,
+                    "the {panel} at {cols}x{rows} drew no title:\n{joined}"
+                );
+            }
+            assert!(
+                !frame.iter().any(|line| line.contains("\u{276f}Detail")),
+                "a stray prompt beside the {panel} at {cols}x{rows}:\n{joined}"
             );
         }
     }

@@ -144,12 +144,66 @@ pub fn themes(state: &State, main: Rect) -> Rect {
     panel
 }
 
+/// Whether the Chat pane draws its input, so a panel that would cover it docks above it instead.
+pub fn chat_input_drawn(state: &State) -> bool {
+    state.active_tab == crate::state::Tab::Chat
+        && state.chat_view.bot.is_some()
+        && state.chat_view.mode != crate::state::ChatMode::Picking
+}
+
+/// The rectangle the command menu, help and the theme list dock into at one main pane.
+///
+/// On the Chat tab a body too short to keep the input under these panels gives them the rows
+/// above the input instead, so they take only the rows left, page their content there and never
+/// cover the input. Elsewhere, and on a body that keeps the input, they dock to the whole pane.
+pub fn panels_main(state: &State, main: Rect) -> Rect {
+    let open = state.palette.is_some() || state.help.is_some() || state.themes.is_some();
+    if !(chat_input_drawn(state) && open) {
+        return main;
+    }
+    let mut kept = main.height;
+    if state.palette.is_some() {
+        kept = kept.min(menu(state, main).panel.y.saturating_sub(main.y));
+    }
+    if state.help.is_some() {
+        kept = kept.min(help(state, main).panel.y.saturating_sub(main.y));
+    }
+    if state.themes.is_some() {
+        kept = kept.min(themes(state, main).y.saturating_sub(main.y));
+    }
+    if kept > 0 {
+        return main;
+    }
+    above_input(state, main)
+}
+
+/// The rows of a main pane above the Chat input: its row and, where the body holds them, the two
+/// rules around it.
+pub fn above_input(state: &State, main: Rect) -> Rect {
+    let input = if crate::state::chat_composer_framed(state) {
+        3
+    } else {
+        1
+    };
+    Rect::new(
+        main.x,
+        main.y,
+        main.width,
+        main.height.saturating_sub(input),
+    )
+}
+
 /// The rows of the main pane the pane above keeps while a panel is open.
 ///
 /// The answer panel is already taken off the rectangle the caller passes. The command menu and the
 /// help panel dock to the bottom of what is left, and the help panel draws over the menu, so the
 /// one that starts higher decides where the pane's own rows end.
 pub fn pane(state: &State, main: Rect) -> Rect {
+    // A panel docked above the Chat input leaves the pane every row, because it draws over the
+    // transcript and the input keeps the bottom row.
+    if panels_main(state, main) != main {
+        return main;
+    }
     let mut kept = main.height;
     if state.palette.is_some() {
         kept = kept.min(menu(state, main).panel.y.saturating_sub(main.y));
@@ -239,7 +293,7 @@ pub fn palette_confirm_shown(state: &State) -> bool {
         .palette
         .as_ref()
         .is_some_and(|palette| palette.confirm.is_some())
-        && menu(state, body_rect(state)).confirm
+        && menu(state, panels_main(state, body_rect(state))).confirm
 }
 
 // ───────────────────────────────────────────────────────────────────

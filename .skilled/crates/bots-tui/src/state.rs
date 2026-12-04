@@ -2281,10 +2281,10 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::GrantBack => on_overlay_action(state, action),
         Action::Refresh | Action::Drill | Action::DrillBack => on_drill_action(state, action),
         Action::OpenDetail => {
-            // The Chat tab's fields always have a conversation to describe, and a list with no
-            // selected row has no detail to show.
+            // The Chat tab's fields describe the chosen bot's conversation, so with no bot chosen
+            // they open nothing, as a list with no selected row has no detail to show.
             if state.active_tab == Tab::Chat {
-                state.chat_detail = true;
+                state.chat_detail = state.chat_view.bot.is_some();
             } else if selected_row(state) {
                 state.detail = true;
             }
@@ -2645,7 +2645,9 @@ fn reconcile_picker(state: &mut State) {
 fn scroll_help(state: &mut State, up: bool, by: usize) {
     // The rows are the ones the panel draws, read before the panel is borrowed, so the last page
     // starts where a whole page of them still fits.
-    let placed = crate::layout::palette::help(state, crate::layout::frame::body_rect(state));
+    let body = crate::layout::frame::body_rect(state);
+    let placed =
+        crate::layout::palette::help(state, crate::layout::palette::panels_main(state, body));
     let last = placed.rows.len().saturating_sub(placed.room);
     if let Some(help) = state.help.as_mut() {
         help.scroll = if up {

@@ -2272,6 +2272,36 @@ fn help_on_chat(cols: u16, rows: u16) -> State {
     state
 }
 
+/// The Chat tab with `hello` chosen and its empty transcript read, then the keys pressed.
+fn chat_with(cols: u16, rows: u16, keys: &[Key]) -> State {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(cols, rows)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat.last_ok_at = Some(state.now);
+    for key in keys {
+        update(&mut state, Msg::Key(*key));
+    }
+    state
+}
+
+/// The Chat tab's fields panel open: docked under the input on a tall body and above it on a
+/// short one.
+fn chat_fields_open(cols: u16, rows: u16) -> State {
+    chat_with(cols, rows, &[Key::Char('d')])
+}
+
+/// The command menu on the Chat tab, docked above the input where it would cover it.
+fn chat_menu_open(cols: u16, rows: u16) -> State {
+    chat_with(cols, rows, &[Key::Char('/')])
+}
+
+/// Help on the Chat tab, docked above the input where it would cover it.
+fn chat_help_open(cols: u16, rows: u16) -> State {
+    chat_with(cols, rows, &[Key::Char('?')])
+}
+
 /// The help panel the shell opens on the activity tab.
 fn help_on_activity(cols: u16, rows: u16) -> State {
     let mut state = shell(cols, rows);
@@ -2760,6 +2790,26 @@ fn panels_entries() -> Vec<Entry> {
         state_entry("palette: the filtered menu", MENU_SHOTS, palette_filtered),
         state_entry("help: the keys on chat", FLOW_SHOTS, help_on_chat),
         state_entry("help: the keys on activity", FLOW_SHOTS, help_on_activity),
+        state_entry(
+            "chat: the fields panel leaves the input its rows",
+            &[
+                (80, 24, Mode::Color),
+                (92, 12, Mode::Color),
+                (80, 10, Mode::Color),
+                (80, 24, Mode::Ascii),
+            ],
+            chat_fields_open,
+        ),
+        state_entry(
+            "chat: the menu docks above the input on a short body",
+            &[(92, 12, Mode::Color), (80, 10, Mode::Color)],
+            chat_menu_open,
+        ),
+        state_entry(
+            "chat: help docks above the input on a short body",
+            &[(92, 12, Mode::Color), (80, 10, Mode::Color)],
+            chat_help_open,
+        ),
         state_entry(
             "help: the keys on a short inbox",
             &[
