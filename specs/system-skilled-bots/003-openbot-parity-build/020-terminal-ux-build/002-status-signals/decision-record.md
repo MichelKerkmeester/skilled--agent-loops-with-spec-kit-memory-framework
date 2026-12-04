@@ -1049,14 +1049,14 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 
 **What it costs**:
 - tmux drops the wrapped sequence unless its `allow-passthrough` option is on, and drops it while the pane is hidden. The first build then rang nothing. The fix round writes the plain bell after the wrap, so tmux still flags the window and the operator still hears the bell; the cost is a second alert when the wrap does pass through.
-- the call in `app::run` that sets the notifier from the environment is held by reading only. A scratch mutation that removed it left every test green, because the tests build the `App` with a chosen notifier.
+- the call in `app::run` that sets the notifier from the environment was first held by reading only. The fix round adds a pty test, `tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_count`, that runs the binary under `--bell` with `TERM_PROGRAM=iTerm.app`, and a scratch mutation that removes the call now turns it red. The pty starter takes `TERM_PROGRAM` and `TMUX` out of the inherited environment, so the suite reads the same in iTerm, in tmux and in CI.
 
 **Risks**:
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
 | A listed terminal drops OSC 9 in some version | L | the operator can trim the list; the bell path is unchanged |
-| The `app::run` wire is removed unnoticed | M | the narrow review reads it, and the README names the behaviour |
+| The `app::run` wire is removed unnoticed | L | the pty `tx_01_` test goes red without it |
 <!-- /ANCHOR:adr-011-consequences -->
 
 ---
@@ -1080,7 +1080,7 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 <!-- ANCHOR:adr-011-impl -->
 ### Implementation
 
-**What changes**: `$CR/src/notify_osc.rs`, the notifier slot and its use in `$CR/src/app.rs`, the `tx_01_` tests in `notify_osc.rs` and `$CR/tests/end_to_end.rs`.
+**What changes**: `$CR/src/notify_osc.rs`, the notifier slot and its use in `$CR/src/app.rs`, the `tx_01_` tests in `notify_osc.rs`, `$CR/tests/end_to_end.rs` and `$CR/tests/pty_smoke.rs`.
 
 **How to roll back**: edit `OSC9_TERMINALS` to change the list, or revert the TX-01 commit to return to the bell alone.
 <!-- /ANCHOR:adr-011-impl -->

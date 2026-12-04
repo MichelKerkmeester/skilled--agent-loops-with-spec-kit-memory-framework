@@ -207,6 +207,50 @@ fn write_shim(path: &Path, log: &Path) {
     std::fs::write(path, text).expect("the shim is written");
 }
 
+/// The file whose presence lets the held shim show every open item, in the folder of its log.
+const SHOWN_MARKER: &str = "show-every-item";
+
+/// Writes a shim that hands every call to the fake bots CLI, as `write_shim` does, and holds back
+/// the first open item of every inbox read until a marker file stands beside the log.
+///
+/// The open count then rises on the first read after the test makes the marker, which is the rise
+/// `--bell` reports.
+fn write_held_shim(path: &Path, log: &Path) {
+    let fixture = serde_json::to_string(FIXTURE).expect("the fixture path quotes");
+    let marker = log.with_file_name(SHOWN_MARKER);
+    let marker =
+        serde_json::to_string(marker.to_string_lossy().as_ref()).expect("the marker path quotes");
+    let log = serde_json::to_string(log.to_string_lossy().as_ref()).expect("the log path quotes");
+    let text = format!(
+        "const {{ spawnSync }} = require('node:child_process');\n\
+         const fs = require('node:fs');\n\
+         const args = process.argv.slice(2);\n\
+         const result = spawnSync('bash', [{fixture}, '--fixture-log', {log}, \
+         '--fixture-scenario', 'ok', ...args], {{ encoding: 'utf8', \
+         stdio: ['inherit', 'pipe', 'inherit'] }});\n\
+         let out = result.stdout || '';\n\
+         const hold = (text) => {{ const doc = JSON.parse(text); \
+         const at = doc.items.findIndex((item) => item.state === 'open'); \
+         if (at >= 0) doc.items.splice(at, 1); return JSON.stringify(doc); }};\n\
+         if (args.includes('inbox') && !fs.existsSync({marker})) {{\n\
+           try {{\n\
+             const doc = JSON.parse(out);\n\
+             if (Array.isArray(doc.items)) out = hold(out);\n\
+             else if (doc.parts && doc.parts.inbox) {{\n\
+               doc.parts.inbox.stdout = hold(doc.parts.inbox.stdout);\n\
+               out = JSON.stringify(doc);\n\
+             }}\n\
+           }} catch (_) {{}}\n\
+         }}\n\
+         fs.writeSync(1, out);\n\
+         process.exit(result.status === null ? 1 : result.status);\n"
+    );
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).expect("the shim folder is created");
+    }
+    std::fs::write(path, text).expect("the shim is written");
+}
+
 /// Starts the thread that collects everything the terminal writes.
 ///
 /// The master returns an error once the child is gone, so a failed read ends the thread rather
@@ -621,11 +665,28 @@ fn start_screen_at(dir: &Path, cols: usize, rows: usize) -> Screen {
 
 /// Starts the screen as `start_screen_at` does, with more flags after the two paths.
 fn start_screen_with(dir: &Path, cols: usize, rows: usize, extra: &[&str]) -> Screen {
+    start_screen_env(dir, cols, rows, extra, &[], write_shim)
+}
+
+/// Starts the screen as `start_screen_with` does, with `envs` set in its environment and the shim
+/// `shim` writes.
+///
+/// The screen picks its notifier from `TERM_PROGRAM` and `TMUX`, so both are taken out of the
+/// environment the suite runs in, and a test that wants one sets it in `envs`. The suite then
+/// behaves the same in iTerm, in tmux and in CI.
+fn start_screen_env(
+    dir: &Path,
+    cols: usize,
+    rows: usize,
+    extra: &[&str],
+    envs: &[(&str, &str)],
+    shim: fn(&Path, &Path),
+) -> Screen {
     let tree = dir.join("tree");
     let repo = dir.join("repo");
     std::fs::create_dir_all(&repo).expect("the repo folder is created");
     let log = dir.join("argv.log");
-    write_shim(&tree.join(".skilled/bin/bots.cjs"), &log);
+    shim(&tree.join(".skilled/bin/bots.cjs"), &log);
 
     let (master, slave) = open_pty();
     set_size_to(slave, cols, rows);
@@ -634,6 +695,9 @@ fn start_screen_with(dir: &Path, cols: usize, rows: usize, extra: &[&str]) -> Sc
     command.arg("--repo").arg(&repo);
     command.arg("--skilled-tree").arg(&tree);
     command.args(extra);
+    command.env_remove("TERM_PROGRAM");
+    command.env_remove("TMUX");
+    command.envs(envs.iter().copied());
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
     command.stderr(slave_stdio(slave));
@@ -1125,6 +1189,53 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
     );
     assert!(named < restored, "the title is restored after it is set");
 
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves the binary wires the notifier from its environment: under `--bell` on a listed terminal
+/// outside tmux, a refresh that raises the open count writes one OSC 9 notification naming it.
+#[test]
+fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_count() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-osc9-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let open = fixture_open_items();
+    assert!(
+        open >= 2,
+        "the fixture lists two open items, so holding one back still leaves a count to rise from"
+    );
+    let mut session = start_screen_env(
+        &dir,
+        COLS,
+        ROWS,
+        &["--bell"],
+        &[("TERM_PROGRAM", "iTerm.app")],
+        write_held_shim,
+    );
+    // The status row's notice counts the open items, so it proves the first read landed with one
+    // item held back.
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    let offset = written(&session.output);
+    std::fs::write(dir.join(SHOWN_MARKER), b"").expect("the marker is written");
+    press(&mut session.keys, b"r");
+    let notice = format!("\x1b]9;bots: {open} waiting\x07");
+    let tail = wait_bytes(
+        &session.output,
+        offset,
+        notice.as_bytes(),
+        Duration::from_secs(15),
+    );
+    // A `TMUX` inherited from the shell that runs the suite would wrap the sequence for tmux.
+    assert!(
+        find(&tail, b"\x1bPtmux;").is_none(),
+        "outside tmux the sequence is not wrapped: {:?}",
+        String::from_utf8_lossy(&tail)
+    );
+
+    drop(session);
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
