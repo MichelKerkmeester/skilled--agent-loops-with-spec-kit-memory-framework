@@ -6,19 +6,25 @@ trigger_phrases:
   - "bots ui screenshots"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Terminal screen captures
 
-Head: 7609cda6ce3e0104de52ff9679b9045b52ca954f
+Head: 2c389fca4446d87454c9051002ed20f7680565e1
 bots-ui: bots-ui 0.1.0 contract 1
 font: SF Mono Medium 15, line height 1
 window: skipped
 
 Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
 
-The screen opens on the Chat tab with the input focused, so every Activity, Inbox and Routines shot switches tab first with `Alt+1` to `Alt+3` (`key M-1` in the Steps column). A Chat shot that needs the bot `hello` leaves the input with `Esc` and picks it with `b`. Shots 23, 24, 26 and 28 show the welcome block for loading, a refused read, a ready bot and no bot; shots 88 to 96 cover the states built since the last refresh. Shot 29, chat-no-bot, is gone: start-up always chooses a bot, so the screen no longer reaches it. A typed line that is sent types one character per step, because the screen reads a fast burst of characters as a paste and holds the `Enter` after it. In Steps, `<Esc>` stands for the escape byte of a mouse report and `<U+200B>` for a zero-width space.
+The screen opens on the Chat tab with the input focused, so every Activity, Inbox and Routines shot switches tab first with `Alt+1` to `Alt+3` (`key M-1` in the Steps column). A Chat shot that needs the bot `hello` leaves the input with `Esc` and picks it with `b`. Shots 23, 24, 26 and 28 show the welcome block for loading, a refused read, a ready bot and no bot. Shot 29, chat-no-bot, stays gone: start-up always chooses a bot, so the screen does not reach it. A typed line that is sent types one character per step, because the screen reads a fast burst of characters as a paste and holds the `Enter` after it. In Steps, `<Esc>` stands for the escape byte of a mouse report and `<U+200B>` for a zero-width space.
+
+Shots 97 to 104 cover the input and transcript work added since the last refresh: the history search (`Ctrl+R`), the transcript search with its matches (`Ctrl+F`), the transcript viewer (`Ctrl+O`), the earlier-messages line naming the newest operator line above the window while scrolled, the dim queued line under a working send, the `@` file list open and narrowed, and the Chat tab in the Light theme. The `@` file list lists the folder the screen was started in, which for this set is the capture harness's own folder, so its paths are the harness files. The external editor hand-off (`Ctrl+G`) leaves the screen for the editor, so it has no shot.
+
+A picture whose state ends in `-light` (shots 92 and 104) is drawn on Light's own page, a near-white background with dark default text, because the Light theme leaves the page colour to a light terminal. Every other picture is drawn on the dark default page.
+
+Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the capture's own tmux buffer, which no client reads.
 
 | Shot | State | Args | Env | Steps | Size | Settle | Emulated | Window |
 |---|---|---|---|---|---|---|---|---|
@@ -114,11 +120,19 @@ The screen opens on the Chat tab with the input focused, so every Activity, Inbo
 | 91 | chat-start | - | - | `wait Message archive` | 140x40 | settled | desktop/91-chat-start.png | - |
 | 92 | theme-list-light | - | - | `wait Message archive ; key Escape ; key M-t ; wait Theme ; key Down ; key Down` | 140x40 | settled | desktop/92-theme-list-light.png | - |
 | 93 | chat-markdown | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait fn cache_key` | 140x40 | settled | desktop/93-chat-markdown.png | - |
-| 94 | chat-selection | - | SSH_CONNECTION=shot | `wait Three merges ; type <Esc>[<0;37;8M ; type <Esc>[<32;60;8M ; type <Esc>[<32;80;8M ; type <Esc>[<0;80;8m` | 140x40 | settled | desktop/94-chat-selection.png | - |
+| 94 | chat-selection | - | SSH_CONNECTION=shot TMUX= | `wait Three merges ; type <Esc>[<0;37;8M ; type <Esc>[<32;60;8M ; type <Esc>[<32;80;8M ; type <Esc>[<0;80;8m` | 140x40 | settled | desktop/94-chat-selection.png | - |
 | 95 | chat-jump-to-bottom | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type a ; wait ❯ a ; key Enter ; wait 6 messages ; type b ; wait ❯ b ; key Enter ; wait 8 messages ; type c ; wait ❯ c ; key Enter ; wait 10 messages ; type d ; wait ❯ d ; key Enter ; wait 12 messages ; key Escape ; key PgUp` | 140x40 | settled | desktop/95-chat-jump-to-bottom.png | - |
 | 96 | chat-fields-docked | - | - | `wait Message archive ; key Escape ; key d ; wait Detail` | 140x40 | settled | desktop/96-chat-fields-docked.png | - |
+| 97 | chat-history-search | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; key C-r ; wait history: ; type m ; wait history: m ; type a ; wait history: ma ; type i ; wait history: mai ; type n ; wait history: main` | 140x40 | settled | desktop/97-chat-history-search.png | - |
+| 98 | chat-transcript-search | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; key C-f ; wait search: ; type m ; wait search: m ; type a ; wait search: ma ; type i ; wait search: mai ; type n ; wait search: main ; key Enter` | 140x40 | settled | desktop/98-chat-transcript-search.png | - |
+| 99 | chat-transcript-viewer | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; key C-o` | 140x40 | settled | desktop/99-chat-transcript-viewer.png | - |
+| 100 | chat-sticky-header | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type a ; wait ❯ a ; key Enter ; wait 6 messages ; type b ; wait ❯ b ; key Enter ; wait 8 messages ; key Escape ; key Up ; key Up ; key Up ; key Up` | 140x24 | settled | desktop/100-chat-sticky-header.png | - |
+| 101 | chat-queued | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter ; wait hello is working ; type t ; wait ❯ t ; type h ; wait ❯ th ; type a ; wait ❯ tha ; type n ; wait ❯ than ; type k ; wait ❯ thank ; type s ; wait ❯ thanks ; key Enter ; nosettle` | 140x40 | nosettle | desktop/101-chat-queued.png | - |
+| 102 | chat-file-list | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert` | 140x40 | settled | desktop/102-chat-file-list.png | - |
+| 103 | chat-file-list-narrowed | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert ; type s ; wait ❯ @s ; type t ; wait ❯ @st ; type a ; wait ❯ @sta ; type t ; wait ❯ @stat` | 140x40 | settled | desktop/103-chat-file-list-narrowed.png | - |
+| 104 | chat-rows-light | --theme light | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/104-chat-rows-light.png | - |
 
-Phone shots record their own head, 7609cda6ce3e0104de52ff9679b9045b52ca954f. They sit at 46x36 in portrait and 92x12 in landscape.
+Phone shots record their own head, 2c389fca4446d87454c9051002ed20f7680565e1. They sit at 46x36 in portrait and 92x12 in landscape.
 
 | Shot | State | Args | Env | Steps | Size | Settle | Mobile |
 |---|---|---|---|---|---|---|---|
