@@ -395,7 +395,17 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
             if used.saturating_add(step) <= width || row.is_empty() {
                 break;
             }
-            match row.iter().rposition(|(c, _)| *c == ' ') {
+            // A space in the indent or right after a list mark breaks nothing, so a long first
+            // word breaks hard rather than leave a row of bare spaces or a mark alone.
+            let lead = row
+                .iter()
+                .position(|(c, mark)| *c != ' ' && *mark != Mark::Bullet)
+                .unwrap_or(row.len());
+            match row
+                .iter()
+                .rposition(|(c, _)| *c == ' ')
+                .filter(|at| *at > lead)
+            {
                 Some(at) => {
                     // The space is dropped and what follows it carries over to the next row.
                     let rest = row.split_off(at + 1);
@@ -875,6 +885,17 @@ mod tests {
             assert_eq!(line.code.as_deref(), Some("md"));
         }
         assert_eq!(lines[3].code, None);
+    }
+
+    /// A long word after an indent or a list mark breaks hard on its first row, so no row of bare
+    /// spaces and no mark alone on its row is drawn above it.
+    #[test]
+    fn tx_04_a_long_word_breaks_hard_after_an_indent_or_a_mark() {
+        let indented = render("    abcdefghijklmnop", 10);
+        assert_eq!(texts(&indented)[0], "    abcdef");
+        let item = render("- abcdefghijklmnop", 10);
+        assert_eq!(texts(&item)[0], "- abcdefgh");
+        assert_eq!(texts(&item)[1], "  ijklmnop");
     }
 
     /// A reply with nothing to read as structure comes back as its own text.
