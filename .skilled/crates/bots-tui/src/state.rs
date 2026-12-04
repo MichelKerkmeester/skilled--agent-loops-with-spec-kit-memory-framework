@@ -4891,7 +4891,12 @@ pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
                 space = Some(row.len() - 1);
             }
         }
+        // A full row gets an empty row after it, as `draft_rows` gives the caret one.
+        let full = used >= width;
         rows.push(row);
+        if full {
+            rows.push(String::new());
+        }
     }
     rows
 }
@@ -5088,7 +5093,16 @@ fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
                 space = Some(row.len() - 1);
             }
         }
+        let full = used >= width;
         rows.push(DraftRow { start, kept: row });
+        // A row the width fills leaves the caret after it no cell, so the caret wraps to an empty
+        // row that starts where the line ends.
+        if full {
+            rows.push(DraftRow {
+                start: line + piece.chars().count(),
+                kept: Vec::new(),
+            });
+        }
         line += piece.chars().count() + 1;
     }
     rows

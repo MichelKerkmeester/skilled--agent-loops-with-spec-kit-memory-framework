@@ -1569,6 +1569,32 @@ fn chat_composer_draws_held_on_a_refusal_typing_cannot_fix() {
     }
 }
 
+/// A draft whose last row fills the composer's width moves the caret to a new row, so the cursor
+/// stays drawn inside the body at a narrow width.
+#[test]
+fn chat_the_caret_wraps_to_a_new_row_when_the_draft_fills_its_row() {
+    for (cols, rows) in [(24u16, 8u16), (24, 10), (30, 10)] {
+        for words in [1usize, 3, 4, 8] {
+            let mut state = chat_in("rows", cols, rows);
+            update(&mut state, Msg::Key(Key::Enter));
+            for c in "word ".repeat(words).chars() {
+                update(&mut state, Msg::Key(Key::Char(c)));
+            }
+            let (drawn, cursor) = frame_and_cursor(&state, cols, rows);
+            let Some((x, y)) = cursor else {
+                panic!(
+                    "{words} words at {cols}x{rows} hid the cursor:\n{}",
+                    drawn.join("\n")
+                );
+            };
+            assert!(
+                x < cols && y < rows,
+                "{words} words at {cols}x{rows}: {x},{y}"
+            );
+        }
+    }
+}
+
 /// A held composer is told to type nowhere: not in the footer, not in the body, whatever the
 /// conversation holds, and the refusal's next step stays drawn once rows are drawn.
 #[test]
