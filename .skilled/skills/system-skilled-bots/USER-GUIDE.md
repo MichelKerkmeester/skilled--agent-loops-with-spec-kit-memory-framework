@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.5.0
+version: 1.2.6.0
 ---
 
 # Skilled Bots User Guide
@@ -2652,7 +2652,7 @@ A message from a linked chat queues one run request and stops there. Only the te
 
 It also writes `bots/<bot-id>/BOT.md`, from a gallery recipe or from `assets/bot-template.txt` when the tree ships no gallery. The default recipe is `nightly-report`. When a bot has a git-hook trigger it sets `gitHookTrigger: true` in `bots/config.json`, and it never installs the hook itself: it prints `bots: run /doctor:git setup to install the post-commit hook that queues these bots`.
 
-Outside the checkout it makes the state root at `0700`, at `~/.local/state/system-skilled-bots` or `$XDG_STATE_HOME/system-skilled-bots`. One folder per identity holds `requests`, `leases`, `switches`, `needs-you`, `records`, `installs`, `receipts`, `routines`, `memory`, `secrets`, `proposals` and `conversations`. The setup record is `setup.json` in that identity folder, written at `0600` under `setup.lock` beside it, and it holds secret names and never a value.
+Outside the checkout it makes the state root at `0700`, at `~/.local/state/system-skilled-bots` or `$XDG_STATE_HOME/system-skilled-bots`. One folder per identity holds `requests`, `leases`, `switches`, `needs-you`, `records`, `installs`, `receipts`, `routines`, `memory`, `secrets`, `proposals`, `conversations`, `approvals`, `grants`, `channels`, `deliveries` and `cursors`. Setup makes only the ones every run needs, and the rest appear the first time something writes there. The setup record is `setup.json` in that identity folder, written at `0600` under `setup.lock` beside it, and it holds secret names and never a value.
 
 The steps run in this order: `state`, `config`, `bot`, `checker`, `job:drain`, `commit-trigger`, `tool:cargo`, `screen`, then one question per channel, `Set up <channel> now? yes, no or later [later]: ` for `telegram`, `slack`, `signal` and `whatsapp`. The drain job is installed with `bots schedule install drain` and enabled with `bots enable drain`. Cargo comes through brew when the screen build needs it and the host has none, and the screen binary comes from `cargo build --release --locked --manifest-path <manifest>`.
 
