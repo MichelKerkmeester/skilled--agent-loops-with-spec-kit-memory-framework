@@ -124,7 +124,7 @@ D4 names Vibe `deepseek-flash` workers. The dispatch for this unit overrides it:
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted |
+| **Status** | Accepted, confirmed by the operator under Q118 (question #28: "Keep 100") |
 | **Date** | 2026-12-04 |
 | **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
 
@@ -167,7 +167,7 @@ The approved key map says `d` opens the detail below 120 columns and does nothin
 <!-- ANCHOR:adr-002-consequences -->
 ### Consequences
 
-**What it costs**: the guides say 100 columns, and `key-map.md` still says 120 at its lines 48 and 218. The reading is put to the operator as question #28 in the night's questions file, beside #26 and #27 for ADR-003 and ADR-006.
+**What it costs**: the guides say 100 columns, and `key-map.md` said 120 at its line 48. The reading was put to the operator as question #28 in the night's questions file, beside #26 and #27 for ADR-003 and ADR-006. Q118 confirmed it ("Keep 100"), and line 48 of `001-key-map-delta/design/key-map.md` now reads 100 in its three places.
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
