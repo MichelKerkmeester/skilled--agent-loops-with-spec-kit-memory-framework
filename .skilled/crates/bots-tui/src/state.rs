@@ -1026,7 +1026,7 @@ pub struct TranscriptSearch {
     pub query: String,
     /// Whether the line still takes typing, before `Enter`.
     pub typing: bool,
-    /// The match the search stands on, newest first.
+    /// The match the search stands on, as an index into the matches in reading order.
     pub at: usize,
     /// The transcript scroll the search opened at.
     pub scroll: usize,
@@ -3292,8 +3292,9 @@ fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     Some(Vec::new())
 }
 
-/// The transcript's display lines holding the search text, as indexes into `chat_lines`, newest
-/// first. An empty search text holds no match.
+/// The transcript's display lines holding the search text, as indexes into `chat_lines`, oldest
+/// first, so a reply that lands at the end keeps every earlier match at its index. An empty search
+/// text holds no match.
 pub fn transcript_matches(state: &State) -> Vec<usize> {
     let Some(search) = &state.transcript_search else {
         return Vec::new();
@@ -3309,7 +3310,6 @@ pub fn transcript_matches(state: &State) -> Vec<usize> {
             matches!(line, ChatLine::Text(text) if text.line.to_lowercase().contains(&needle))
         })
         .map(|(at, _)| at)
-        .rev()
         .collect()
 }
 
@@ -3380,19 +3380,23 @@ fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
             search.at = 0;
         }
         Key::Enter if search.typing => {
-            search.typing = false;
-            search.at = 0;
+            // The search starts on the newest match, the last one in reading order.
+            let last = transcript_matches(state).len().saturating_sub(1);
+            if let Some(search) = state.transcript_search.as_mut() {
+                search.typing = false;
+                search.at = last;
+            }
             transcript_search_jump(state);
         }
         Key::Char('n') => {
+            search.at = search.at.saturating_sub(1);
+            transcript_search_jump(state);
+        }
+        Key::Char('N') => {
             let last = transcript_matches(state).len().saturating_sub(1);
             if let Some(search) = state.transcript_search.as_mut() {
                 search.at = (search.at + 1).min(last);
             }
-            transcript_search_jump(state);
-        }
-        Key::Char('N') => {
-            search.at = search.at.saturating_sub(1);
             transcript_search_jump(state);
         }
         Key::Ctrl('f') => search.typing = true,
@@ -3413,7 +3417,8 @@ pub fn chat_search_line(state: &State) -> Option<String> {
             (false, n) if search.typing => {
                 format!(" · {}", crate::text::count(n, "match", "matches"))
             }
-            (false, n) => format!(" · {} of {n}", search.at + 1),
+            // The place is counted from the newest match, the one the search starts on.
+            (false, n) => format!(" · {} of {n}", n.saturating_sub(search.at)),
         };
         let keys = if search.typing {
             "Enter jump · Esc close"

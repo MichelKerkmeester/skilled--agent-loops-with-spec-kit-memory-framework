@@ -3377,3 +3377,52 @@ fn tx_16_from_the_focused_input_the_search_takes_the_paste_and_the_scroll_keys()
         "Ctrl+F takes typing again"
     );
 }
+
+/// Forty replies with `deploy` in the eleventh and the thirty-first, and `streamed` more replies
+/// after them that also hold it.
+fn deploy_transcript(streamed: usize) -> Transcript {
+    let mut transcript = numbered_transcript(40);
+    transcript.messages[10].text = "deploy eleven".to_string();
+    transcript.messages[30].text = "deploy thirty-one".to_string();
+    for at in 41..41 + streamed {
+        let mut one = message(Role::Bot, &format!("deploy streamed {at}"), "bot");
+        one.id = format!("m-{at}");
+        transcript.messages.push(one);
+    }
+    transcript
+}
+
+/// Replies that land while the search stands on a match keep its place: the label counts from
+/// the newest with the new matches in, and `n` and `N` step from the match on screen.
+#[test]
+fn tx_16_matches_keep_their_place_while_replies_land() {
+    let mut state = chat_at_rest(80, 24, deploy_transcript(0));
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    type_text(&mut state, "deploy");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Char('n')));
+    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    assert!(line.contains("2 of 2"), "{line}");
+
+    land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(deploy_transcript(6)),
+    );
+    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    assert!(
+        line.contains("8 of 8"),
+        "the oldest match is 8 of 8 now: {line}"
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("deploy eleven"), "{drawn}");
+
+    update(&mut state, Msg::Key(Key::Char('N')));
+    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    assert!(
+        line.contains("7 of 8"),
+        "N steps newer from the match on screen: {line}"
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("deploy thirty-one"), "{drawn}");
+}
