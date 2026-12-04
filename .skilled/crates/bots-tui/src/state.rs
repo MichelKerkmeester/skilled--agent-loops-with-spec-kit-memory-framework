@@ -1338,6 +1338,18 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
                 history_preview(state);
                 return Vec::new();
             }
+            if let Some(search) = state
+                .transcript_search
+                .as_mut()
+                .filter(|search| search.typing)
+            {
+                // The transcript search takes the paste's first line as it takes typed text.
+                search
+                    .query
+                    .push_str(text.lines().next().unwrap_or_default());
+                search.at = 0;
+                return Vec::new();
+            }
             overlay_on_paste(state, &text);
             palette_on_paste(state, &text);
             chat_on_paste(state, &text);
@@ -3322,6 +3334,26 @@ fn transcript_search_jump(state: &mut State) {
 /// next older and newer match and `Ctrl+F` takes typing again. `Esc` closes it with the scroll put
 /// back. The scroll keys and the exit keys fall through; every other key does nothing.
 fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    state.transcript_search.as_ref()?;
+    // From the focused input the table would give the scroll keys to the caret and the history,
+    // so they run as the transcript's own scroll keys at rest do, and the draft stays as it is.
+    if state.chat_view.mode == ChatMode::Typing && state.active_tab == Tab::Chat {
+        let scroll = match key {
+            Key::Up => Some(Action::MoveUp),
+            Key::Down => Some(Action::MoveDown),
+            Key::PageUp => Some(Action::PageUp),
+            Key::PageDown => Some(Action::PageDown),
+            Key::Home => Some(Action::JumpToTop),
+            Key::End => Some(Action::JumpToBottom),
+            _ => None,
+        };
+        if let Some(action) = scroll {
+            state.chat_view.mode = ChatMode::Main;
+            let effects = apply(state, action);
+            state.chat_view.mode = ChatMode::Typing;
+            return Some(effects);
+        }
+    }
     let search = state.transcript_search.as_mut()?;
     match key {
         Key::Ctrl('c')

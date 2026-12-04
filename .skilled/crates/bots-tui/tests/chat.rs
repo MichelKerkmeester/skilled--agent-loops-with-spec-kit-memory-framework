@@ -3320,3 +3320,60 @@ fn tx_18_clicks_in_the_viewer_leave_the_chat_window_and_esc_clears_its_selection
         );
     }
 }
+
+/// With the composer focused, the transcript search still takes a paste into its text and runs
+/// the scroll keys on the transcript, leaving the draft and its caret alone; after `Enter`,
+/// `Ctrl+F` takes typing again.
+#[test]
+fn tx_16_from_the_focused_input_the_search_takes_the_paste_and_the_scroll_keys() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "h");
+    state.chat_view.history = vec!["old line".to_string()];
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    update(&mut state, Msg::Paste("number 3\nmore".to_string()));
+    let search = state
+        .transcript_search
+        .as_ref()
+        .expect("the search is open");
+    assert_eq!(
+        search.query, "number 3",
+        "the paste's first line is the search text"
+    );
+    assert_eq!(state.chat_view.draft, "h");
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        state.chat_view.draft, "h",
+        "Up recalled history under the search"
+    );
+    let after_up = state.chat_view.scroll_from_bottom;
+    assert!(after_up > 0, "Up scrolls the transcript");
+    update(&mut state, Msg::Key(Key::PageUp));
+    assert!(
+        state.chat_view.scroll_from_bottom > after_up,
+        "PgUp pages up"
+    );
+    update(&mut state, Msg::Key(Key::Home));
+    assert_eq!(state.chat_view.caret, 1, "Home leaves the caret");
+    assert_eq!(
+        state.chat_view.scroll_from_bottom,
+        bots_tui::state::chat_max_scroll(&state),
+        "Home jumps to the first message"
+    );
+    update(&mut state, Msg::Key(Key::End));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "End jumps to the newest"
+    );
+
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(!state.transcript_search.as_ref().expect("open").typing);
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    type_text(&mut state, "9");
+    assert_eq!(
+        state.transcript_search.as_ref().expect("open").query,
+        "number 39",
+        "Ctrl+F takes typing again"
+    );
+}
