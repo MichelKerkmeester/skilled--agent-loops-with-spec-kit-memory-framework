@@ -37,7 +37,7 @@ inputs:
   source: "Required for enqueue. The event source name, passed as --source <name>."
   key: "Required for enqueue. The dedupe key, passed as --key <key>. The CLI also accepts --event-id <id> in its place."
   message: "Required for chat, passed as --message <text>. A value of - reads the text from stdin."
-  channel_args: "Required for channel. The subverb and its operands, passed after channel: link, unlink, roster, list, send, drain or listen."
+  channel_args: "Required for channel. The subverb and its operands, passed after channel: setup, link, unlink, roster, list, send, drain or listen. channel setup asks a typed yes before each install, so without a terminal run it with --check, which only reports."
   fact: "Required for remember. The fact to add, passed as the first argument."
   run_id: "Required for skill propose. The finished run id, passed after propose."
   as: "Optional for run, passed as --as <name>. Records who started the run as the run record's actor. Without it the run records the OS user."
