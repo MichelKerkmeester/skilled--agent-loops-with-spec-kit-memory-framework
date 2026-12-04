@@ -21,6 +21,8 @@ pub mod keys;
 pub mod layout;
 /// The payload model.
 pub mod model;
+/// Desktop notifications, an adapted port of a Codex file under Apache-2.0.
+pub mod notify_osc;
 /// What stands where on the screen.
 pub mod screens;
 /// The screen state.

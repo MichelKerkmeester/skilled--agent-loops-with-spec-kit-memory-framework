@@ -7,6 +7,7 @@ mod common;
 #[path = "panes/support.rs"]
 mod support;
 
+use std::ffi::OsStr;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -18,6 +19,7 @@ use ratatui::{Terminal, TerminalOptions, Viewport};
 use bots_tui::app::App;
 use bots_tui::keys::Key;
 use bots_tui::model::{InboxItem, ItemState};
+use bots_tui::notify_osc::{NotificationCapabilities, OscBackend};
 use bots_tui::state::{ItemId, Msg, Payload, Read, Surface};
 use bots_tui::Options;
 
@@ -224,6 +226,138 @@ fn ui_10_bell_rings_once_when_the_open_count_rises() {
         land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
         assert_eq!(bells(&quiet), 0, "the flag is off by default");
     }
+}
+
+/// The notification sequences a sink holds, wrapped for tmux or not.
+fn notices(bytes: &Arc<Mutex<Vec<u8>>>) -> usize {
+    written(bytes).matches("]9;").count()
+}
+
+/// An app under `--bell` whose notifications go to a sink, posting them as these capabilities
+/// allow.
+fn notifying_app<'t>(
+    terminal: &'t mut Terminal<TestBackend>,
+    fx: &common::fixture::Fixture,
+    capabilities: Option<NotificationCapabilities>,
+    bytes: &Arc<Mutex<Vec<u8>>>,
+) -> App<'t, TestBackend> {
+    let mut app = App::new(terminal, fx.program.clone(), Options::default());
+    app.set_bell(true);
+    app.set_notifier(capabilities.map(OscBackend::new));
+    app.set_out(Box::new(Sink(Arc::clone(bytes))));
+    app
+}
+
+/// On a listed terminal a read that raises the open count posts one OSC 9 notification naming
+/// the count and no separate bell, and a read that keeps or lowers the count posts nothing.
+#[test]
+fn tx_01_a_rise_posts_one_osc9_naming_the_count_and_a_level_or_lower_count_posts_nothing() {
+    let fx = common::fixture::fixture("tx-01-osc9", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let iterm = NotificationCapabilities::from_env(true, Some(OsStr::new("iTerm.app")), None);
+    assert!(iterm.is_some(), "iTerm is on the allow-list");
+    {
+        let mut app = notifying_app(&mut terminal, &fx, iterm, &bytes);
+
+        land_inbox(&mut app, vec![open_item("a")]);
+        assert_eq!(notices(&bytes), 0, "the first read sets the count");
+
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(notices(&bytes), 1, "the rise posts once");
+        assert!(
+            written(&bytes).contains("\x1b]9;bots: 2 waiting\x07"),
+            "{:?}",
+            written(&bytes)
+        );
+        assert_eq!(bells(&bytes), 1, "the only bell byte ends the sequence");
+
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(notices(&bytes), 1, "a level count posts nothing");
+
+        land_inbox(&mut app, vec![open_item("a")]);
+        assert_eq!(notices(&bytes), 1, "a lower count posts nothing");
+        assert_eq!(bells(&bytes), 1, "a lower count rings nothing either");
+
+        land_inbox(
+            &mut app,
+            vec![open_item("a"), open_item("b"), open_item("c")],
+        );
+        assert_eq!(notices(&bytes), 2, "the next rise posts again");
+        assert!(written(&bytes).contains("\x1b]9;bots: 3 waiting\x07"));
+    }
+}
+
+/// Inside tmux the notification is wrapped for tmux to pass through to the terminal outside.
+#[test]
+fn tx_01_inside_tmux_the_notification_is_wrapped_for_tmux() {
+    let fx = common::fixture::fixture("tx-01-tmux", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let tmux = NotificationCapabilities::from_env(
+        true,
+        Some(OsStr::new("tmux")),
+        Some(OsStr::new("/tmp/tmux-501/default,1,0")),
+    );
+    {
+        let mut app = notifying_app(&mut terminal, &fx, tmux, &bytes);
+        land_inbox(&mut app, vec![open_item("a")]);
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+    }
+    assert_eq!(notices(&bytes), 1);
+    assert!(
+        written(&bytes).contains("\x1bPtmux;\x1b\x1b]9;bots: 2 waiting\x07\x1b\\"),
+        "{:?}",
+        written(&bytes)
+    );
+}
+
+/// A terminal off the allow-list, or a stdout that is not a terminal, gets the plain bell on a
+/// rise and never an escape sequence.
+#[test]
+fn tx_01_off_the_list_or_off_a_terminal_the_rise_rings_the_plain_bell() {
+    let fx = common::fixture::fixture("tx-01-fallback", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    for (case, capabilities) in [
+        (
+            "Apple_Terminal",
+            NotificationCapabilities::from_env(true, Some(OsStr::new("Apple_Terminal")), None),
+        ),
+        (
+            "iTerm.app on a pipe",
+            NotificationCapabilities::from_env(false, Some(OsStr::new("iTerm.app")), None),
+        ),
+    ] {
+        let bytes = Arc::new(Mutex::new(Vec::new()));
+        {
+            let mut app = notifying_app(&mut terminal, &fx, capabilities, &bytes);
+            land_inbox(&mut app, vec![open_item("a")]);
+            land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+            land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        }
+        assert_eq!(notices(&bytes), 0, "{case}: no sequence");
+        assert_eq!(bells(&bytes), 1, "{case}: one plain bell for the rise");
+    }
+}
+
+/// Without `--bell` a rise posts no notification, even on a listed terminal.
+#[test]
+fn tx_01_without_the_flag_a_rise_posts_nothing() {
+    let fx = common::fixture::fixture("tx-01-quiet", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_notifier(
+            NotificationCapabilities::from_env(true, Some(OsStr::new("iTerm.app")), None)
+                .map(OscBackend::new),
+        );
+        app.set_out(Box::new(Sink(Arc::clone(&bytes))));
+        land_inbox(&mut app, vec![open_item("a")]);
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+    }
+    assert_eq!(notices(&bytes), 0);
+    assert_eq!(bells(&bytes), 0);
 }
 
 /// Proves the title reads "bots" from the moment the screen starts, before any inbox read lands.
