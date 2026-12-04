@@ -303,7 +303,7 @@ The key map makes the file list an exclusive mode with `↑↓ move · Enter ins
 <!-- ANCHOR:adr-004-decision -->
 ### Decision
 
-**We chose**: The file list takes its keys before the table, as the transcript search does, and draws `↑↓ move · Enter insert · Esc close` on its own key row directly above the composer, under its file rows, rather than on footer line 1. Only `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` pass through. It shows five files on a body of 14 rows or more, two below. A repository is found by a `.git` entry in the start folder or above it, so outside one no `git` runs; `git ls-files -z` keeps spaces and non-ASCII names whole. A click on a file row is not built; Q122 names no file list.
+**We chose**: The file list takes its keys before the table, as the transcript search does, and draws `↑↓ move · Enter insert · Esc close` on its own key row directly above the composer, under its file rows, rather than on footer line 1. Only `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` pass through. It shows five files on a body of 14 rows or more, two below. A repository is found by a `.git` entry in the start folder or above it, so outside one no `git` runs; `git ls-files -z` keeps spaces and non-ASCII names whole. A click on a file row is not built; Q122 names no file list. The 200 cap is taken before narrowing, as D9 reads (sorted, at most 200 entries), so in a repository with more files `@name` narrows over the first 200 paths in sort order and never reaches a file past them. Keeping the whole listing and capping only the matches shown would reach every file, and that reading of D9 is the operator's to make.
 <!-- /ANCHOR:adr-004-decision -->
 
 ---
