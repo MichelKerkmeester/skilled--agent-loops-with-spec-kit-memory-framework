@@ -578,6 +578,40 @@ pub fn view_size(state: &State, overlay: &Overlay) -> (usize, usize) {
     (usize::from(placed.panel.width), placed.content.room)
 }
 
+/// The list row an open panel draws at one screen cell, so a click picks it the way the arrows
+/// and `Enter` would. The window is the one the panel draws: its rule, the marker that counts the
+/// lines above when it stands at the top, then the content lines from the view's top.
+pub fn list_row_at(state: &State, column: u16, row: u16) -> Option<usize> {
+    let overlay = state.overlay.as_ref()?;
+    let main = body_rect(state);
+    let (_, panel) = split(main, state);
+    if column < panel.x || column >= panel.right() || row < panel.y || row >= panel.bottom() {
+        return None;
+    }
+    let layout = layout(state, overlay);
+    let top = state
+        .overlay_view
+        .top
+        .min(layout.lines.len().saturating_sub(layout.room));
+    let hidden_below = layout
+        .lines
+        .len()
+        .saturating_sub(top.saturating_add(layout.room));
+    let marker_at_top = (top > 0 || hidden_below > 0) && hidden_below == 0;
+    let first = usize::from(panel.y)
+        .saturating_add(usize::from(rule_rows(main)))
+        .saturating_add(usize::from(marker_at_top));
+    let offset = usize::from(row).checked_sub(first)?;
+    if offset >= layout.room {
+        return None;
+    }
+    let line = top.saturating_add(offset);
+    layout
+        .rows
+        .iter()
+        .position(|(start, end)| line >= *start && line < *end)
+}
+
 /// Lays out the prompt's content for the state's current size.
 pub fn layout(state: &State, overlay: &Overlay) -> ListLayout {
     let placed = fit(body_rect(state), state, overlay);

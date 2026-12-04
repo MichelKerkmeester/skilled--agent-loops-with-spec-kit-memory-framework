@@ -68,6 +68,8 @@ pub mod theme_list;
 pub mod too_small;
 /// The transcript turn: its label line and its text line.
 pub mod turn;
+/// The block the Chat pane centres while its conversation holds no turn.
+pub mod welcome;
 /// The line a chat turn draws while the bot behind it works.
 pub mod working_line;
 

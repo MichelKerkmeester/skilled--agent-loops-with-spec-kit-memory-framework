@@ -18,6 +18,7 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { listenLeaseFile, writeChannelConfig } from '../lib/channel.js';
+import { recordLastChat } from '../lib/conversation.js';
 import { previewCronStarts } from '../lib/cron-translator.js';
 import { identityKey } from '../lib/identity.js';
 import { detectSkilledTree } from '../lib/installer.js';
@@ -379,13 +380,30 @@ describe('bots status', () => {
     const foreign = statusCheckout(world, 'other/scratch');
     writeRecord(world.stateRoot, { identity: 'other/scratch', botId: 'hello', runId: 'f1', dispatchedAt: at(1), repositoryPath: foreign, skilledTree: world.skilledTree });
     const value = cliJson(world, checkout);
-    expect(value.checkout).toEqual({ identity: 'acme/tool', bots: [] });
+    expect(value.checkout).toEqual({ identity: 'acme/tool', bots: [], lastBot: null });
     expect(bot(value, 'other/scratch', 'hello').identity).toBe('other/scratch');
 
     mkdirSync(join(checkout, 'bots', 'digest'), { recursive: true });
     writeFileSync(join(checkout, 'bots', 'digest', 'BOT.md'), '---\nid: digest\n---\n');
     mkdirSync(join(checkout, 'bots', 'empty'), { recursive: true });
-    expect(cliJson(world, checkout).checkout).toEqual({ identity: 'acme/tool', bots: ['digest'] });
+    expect(cliJson(world, checkout).checkout).toEqual({ identity: 'acme/tool', bots: ['digest'], lastBot: null });
+  });
+
+  it('names the bot last chatted with while the checkout still defines it', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    for (const id of ['alpha', 'digest']) {
+      mkdirSync(join(checkout, 'bots', id), { recursive: true });
+      writeFileSync(join(checkout, 'bots', id, 'BOT.md'), `---\nid: ${id}\n---\n`);
+    }
+    recordLastChat(world.stateRoot, 'acme/tool', 'digest');
+    expect(cliJson(world, checkout).checkout).toEqual({ identity: 'acme/tool', bots: ['alpha', 'digest'], lastBot: 'digest' });
+    // Another repository's record never names this checkout's bot.
+    recordLastChat(world.stateRoot, 'other/scratch', 'alpha');
+    expect(cliJson(world, checkout).checkout?.lastBot).toBe('digest');
+    // A bot the checkout no longer defines is not offered.
+    recordLastChat(world.stateRoot, 'acme/tool', 'gone');
+    expect(cliJson(world, checkout).checkout?.lastBot).toBeNull();
   });
 
   it('prints the same rows before deleting the index and after --rebuild, then says stale with builtAt', () => {

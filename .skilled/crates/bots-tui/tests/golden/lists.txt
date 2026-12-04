@@ -9931,7 +9931,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-   No bot chosen. Pres…
+         ? help
 
 
 
@@ -9951,8 +9951,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 30x10 color
  1  2  3  4 Chat       4 bots
 ─────────━━━━━━━━─────────────
-   No bot chosen. Press b to…
 
+            ? help
 
 
 
@@ -9974,11 +9974,11 @@ style 9:1-29 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 40x12 color
  1  2  3  4 Chat                 4 bots
 ─────────━━━━━━━━───────────────────────
-   No bot chosen. Press b to choose on…
+             No bot chosen.
+         Press b to choose one.
 
-
-
-
+ Alt+1 2 3      Activity Inbox Routines
+ ?              every key
 
 
 
@@ -9993,19 +9993,23 @@ style 0:33-38 fg=Reset bg=Reset mod=DIM
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-39 fg=Reset bg=Reset mod=DIM
+style 2:13-26 fg=Reset bg=Reset mod=BOLD
+style 3:9-30 fg=Reset bg=Reset mod=DIM
+style 5:16-38 fg=Reset bg=Reset mod=DIM
+style 6:16-24 fg=Reset bg=Reset mod=DIM
 style 10:1-39 fg=Reset bg=Reset mod=DIM
 style 11:1-39 fg=Reset bg=Reset mod=DIM
 
 === sizes: the chat tab 60x16 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat   4 bots
 ───────────────────────────────────────────━━━━━━━━─────────
-   No bot chosen. Press b to choose one.
 
+                       No bot chosen.
+                   Press b to choose one.
 
-
-
-
-
+           Alt+1 2 3      Activity Inbox Routines
+           ?              every key
+           Esc /          command menu
 
 
 
@@ -10026,23 +10030,28 @@ style 0:53-58 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-59 fg=Reset bg=Reset mod=DIM
+style 3:23-36 fg=Reset bg=Reset mod=BOLD
+style 4:19-40 fg=Reset bg=Reset mod=DIM
+style 6:26-48 fg=Reset bg=Reset mod=DIM
+style 7:26-34 fg=Reset bg=Reset mod=DIM
+style 8:26-37 fg=Reset bg=Reset mod=DIM
 style 14:1-59 fg=Reset bg=Reset mod=DIM
 style 15:1-59 fg=Reset bg=Reset mod=DIM
 
 === sizes: the chat tab 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-   No bot chosen. Press b to choose one.
 
 
 
 
 
+                                 No bot chosen.
+                             Press b to choose one.
 
-
-
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -10067,6 +10076,11 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 7:33-46 fg=Reset bg=Reset mod=BOLD
+style 8:29-50 fg=Reset bg=Reset mod=DIM
+style 10:36-58 fg=Reset bg=Reset mod=DIM
+style 11:36-44 fg=Reset bg=Reset mod=DIM
+style 12:36-47 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -11073,17 +11087,17 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === keys: the shell on chat 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-   No bots installed.
 
 
 
 
 
+                        No bots in this repository yet.
+                         Create one with /bots:create.
 
-
-
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -11108,13 +11122,17 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 7:24-54 fg=Reset bg=Reset mod=BOLD
+style 8:25-53 fg=Reset bg=Reset mod=DIM
+style 10:36-58 fg=Reset bg=Reset mod=DIM
+style 11:36-44 fg=Reset bg=Reset mod=DIM
+style 12:36-47 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === keys: the shell on chat 120x40 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────
-   No bots installed.
 
 
 
@@ -11128,11 +11146,12 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+                                            No bots in this repository yet.
+                                             Create one with /bots:create.
 
-
-
-
-
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -11165,6 +11184,11 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-119 fg=Reset bg=Reset mod=DIM
+style 15:44-74 fg=Reset bg=Reset mod=BOLD
+style 16:45-73 fg=Reset bg=Reset mod=DIM
+style 18:56-78 fg=Reset bg=Reset mod=DIM
+style 19:56-64 fg=Reset bg=Reset mod=DIM
+style 20:56-67 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -11173,16 +11197,16 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
+                              hello · 0 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -11207,6 +11231,13 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:27-51 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -11218,22 +11249,22 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
+                              hello · 0 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
 
  ───────────────────────────────────────────────────────────────────── hello ──
- ❯   Enter sends
+ ❯   Message hello
  ──────────────────────────────────────────────────────────────────────────────
 
  Enter send · Ctrl+J new line · Esc leave · ? every key
@@ -11252,9 +11283,16 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:27-51 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-1 fg=Reset bg=Reset mod=BOLD
-style 19:2-15 fg=Reset bg=Reset mod=DIM
+style 19:2-17 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -11306,16 +11344,16 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
+                              hello · 0 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -11340,6 +11378,13 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:27-51 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-1 fg=Reset bg=Reset mod=BOLD
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -15773,17 +15818,17 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === tabs: the mark on chat 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-   No bots installed.
 
 
 
 
 
+                        No bots in this repository yet.
+                         Create one with /bots:create.
 
-
-
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -15808,6 +15853,11 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 7:24-54 fg=Reset bg=Reset mod=BOLD
+style 8:25-53 fg=Reset bg=Reset mod=DIM
+style 10:36-58 fg=Reset bg=Reset mod=DIM
+style 11:36-44 fg=Reset bg=Reset mod=DIM
+style 12:36-47 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 

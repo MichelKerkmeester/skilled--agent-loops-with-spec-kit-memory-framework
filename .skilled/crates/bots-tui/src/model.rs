@@ -51,6 +51,9 @@ pub struct CheckoutScope {
     pub identity: Option<String>,
     /// The ids of the bots the checkout defines.
     pub bots: Vec<String>,
+    /// The defined bot the checkout's identity last chatted with, absent when none is recorded.
+    #[serde(rename = "lastBot")]
+    pub last_bot: Option<String>,
 }
 
 /// One bot's row in the status payload.

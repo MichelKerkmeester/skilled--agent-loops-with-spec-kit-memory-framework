@@ -47,6 +47,9 @@ pub fn flow(name: &str, scenario: &str, body: impl FnOnce(&mut App<'_, TestBacke
     let fx = fixture(name, scenario);
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+    // The screen opens on Chat; these flows read the lists, so they start from Activity.
+    app.state.active_tab = bots_tui::state::Tab::Activity;
+    app.state.start_on_chat = false;
 
     app.handle(Msg::Resize { cols: 80, rows: 24 });
     app.handle(Msg::Tick { now: NOW_MS });

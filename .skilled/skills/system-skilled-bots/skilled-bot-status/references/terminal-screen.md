@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.29.0
+version: 1.0.30.0
 ---
 
 # Bots Terminal Screen
@@ -84,10 +84,10 @@ A bracketed paste is one message and never a key. In the overlay's typing mode i
 
 | Key | Context | Action | Footer label | Line |
 |-----|---------|--------|--------------|------|
-| `Alt+1` | main, inbox | Select the Activity tab | `Alt+1..4 tabs` | 1 |
-| `Alt+2` | main, inbox | Select the Inbox tab | `Alt+1..4 tabs` | 1 |
-| `Alt+3` | main, inbox | Select the Routines tab | `Alt+1..4 tabs` | 1 |
-| `Alt+4` | main, inbox | Select the Chat tab | `Alt+1..4 tabs` | 1 |
+| `Alt+1` | main, inbox, chat typing | Select the Activity tab | `Alt+1..4 tabs` | 1 |
+| `Alt+2` | main, inbox, chat typing | Select the Inbox tab | `Alt+1..4 tabs` | 1 |
+| `Alt+3` | main, inbox, chat typing | Select the Routines tab | `Alt+1..4 tabs` | 1 |
+| `Alt+4` | main, inbox, chat typing | Select the Chat tab | `Alt+1..4 tabs` | 1 |
 | `[` | main, inbox | Select the previous tab, wrapping from the first to the last | `[ ] cycle` | 1 |
 | `]` | main, inbox | Select the next tab, wrapping from the last to the first | `[ ] cycle` | 1 |
 | `/` | main, inbox | Open the command menu | `/ commands` | 2 |
@@ -321,7 +321,7 @@ A reply in the Chat transcript draws its markdown as structure: a heading draws 
 
 ### The Mouse
 
-The screen captures the mouse by default, and `bots ui --no-mouse` passes `--no-mouse` to `bots-ui`, which leaves the mouse to the terminal. `--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never turn capture on. While the mouse is captured: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on either line of a list row on Activity, Inbox or Routines selects that row, the same as the arrow keys. A click on a list's caption line, a group heading, a blank row between groups, the rows under the last row or the detail column beside the list selects nothing. A click keeps the window the list draws, so in a scrolled list the clicked row stays under the pointer and a second click on the same cell selects the same row. Help lists `wheel scroll`, `click select` and the selection key in a `Mouse` group only while the mouse is captured. To select text while the screen holds the mouse, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in xterm and most other terminals. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag select text`, `Option-drag select text` or `Shift-drag select text`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+The screen captures the mouse by default, and `bots ui --no-mouse` passes `--no-mouse` to `bots-ui`, which leaves the mouse to the terminal. `--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never turn capture on. While the mouse is captured: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on either line of a list row on Activity, Inbox or Routines selects that row, the same as the arrow keys. A click on a list's caption line, a group heading, a blank row between groups, the rows under the last row or the detail column beside the list selects nothing. A click keeps the window the list draws, so in a scrolled list the clicked row stays under the pointer and a second click on the same cell selects the same row. Help lists `wheel scroll`, `click select` and the selection key in a `Mouse` group only while the mouse is captured. To select text while the screen holds the mouse, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in VS Code, Cursor and most other terminals. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag select text`, `Option-drag select text` or `Shift-drag select text`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 ---
 
@@ -575,6 +575,7 @@ Each payload's envelope key, `rows`, `groups`, `items` or `routines`, is require
 | `checkout` | object or absent | The checkout the read was made from. Present, it decides which rows are this repository's: every row, run and needs-you item of another identity is dropped, and with no identity every one of them is |
 | `checkout.identity` | string or null | The identity whose rows the panes and the sidebar draw. Absent `checkout` leaves the screen to learn it from the bot row whose `path` is the checkout, as older runtimes print no `checkout` |
 | `checkout.bots` | array of strings | The bots the Chat picker offers, the only bots Chat reads a transcript for. Empty, Chat shows `No bots installed.` and issues no transcript read |
+| `checkout.lastBot` | string or null | The defined bot this identity last chatted with, written by a chat send. The screen opens Chat on it, else on the only bot, else on the first |
 
 Every other key in the payload is ignored, `indexPath`, `staleIdentities`, `duplicateRoots`, `notes` and the launchd block included.
 

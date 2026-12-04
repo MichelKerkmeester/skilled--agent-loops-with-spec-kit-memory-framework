@@ -3902,7 +3902,7 @@ fn tx_26_only_this_checkouts_bots_draw_and_chat() {
     assert_eq!(state.chat_view.bot, None);
     assert!(bots_tui::state::chat_bots(&state).is_empty());
     let chat = draw(&state, 140, 30).join("\n");
-    assert!(chat.contains("No bots installed."), "{chat}");
+    assert!(chat.contains("No bots in this repository yet."), "{chat}");
     assert!(
         !chat.contains("hello"),
         "another repository's bot drew:\n{chat}"
@@ -4147,5 +4147,518 @@ fn tx_26_a_click_on_a_picker_row_picks_that_bot() {
             "{cols}: the click picked another bot"
         );
         assert_ne!(state.chat_view.mode, ChatMode::Picking, "{cols}");
+    }
+}
+
+/// The screen opens on the Chat tab with the composer focused: the first status read chooses the
+/// bot last chatted with while it is still defined, else the only bot, else the first, and starts a
+/// message to it, so typing and Enter talk to it at once. Every character typed is text, a digit
+/// included; `Alt+1` to `Alt+4` switch tabs (a terminal sends `Esc` then the digit as that key).
+#[test]
+fn tx_26_the_screen_starts_on_chat_with_the_composer_focused() {
+    let cases: [(Vec<&str>, Option<&str>, &str); 4] = [
+        (vec!["solo"], None, "solo"),
+        (vec!["beta", "alpha"], None, "alpha"),
+        (vec!["beta", "alpha"], Some("beta"), "beta"),
+        (vec!["beta", "alpha"], Some("gone"), "alpha"),
+    ];
+    for (names, last, first) in cases {
+        let mut state = bots_tui::state::start_state(Some("/r/mine".to_string()));
+        state.size = Size { cols: 80, rows: 24 };
+        assert_eq!(state.active_tab, Tab::Chat);
+        let last_json = last.map_or("null".to_string(), |bot| format!("{bot:?}"));
+        let payload = StatusPayload {
+            rows: names
+                .iter()
+                .map(|bot| StatusRow {
+                    kind: "bot".to_string(),
+                    bot_id: (*bot).to_string(),
+                    ..StatusRow::default()
+                })
+                .collect(),
+            checkout: serde_json::from_str(&format!(
+                r#"{{"identity": null, "bots": {names:?}, "lastBot": {last_json}}}"#
+            ))
+            .expect("the scope parses"),
+            ..StatusPayload::default()
+        };
+        state.status.generation = 1;
+        let effects = update(
+            &mut state,
+            Msg::Fetched {
+                surface: Surface::Status,
+                generation: 1,
+                outcome: Ok(Read {
+                    payload: Payload::Status(payload),
+                    warning: None,
+                }),
+            },
+        );
+        assert_eq!(
+            state.chat_view.bot,
+            Some(BotId(first.to_string())),
+            "{names:?} {last:?}"
+        );
+        assert_eq!(state.chat_view.mode, ChatMode::Typing, "{names:?}");
+        assert!(
+            effects.iter().any(|effect| matches!(
+                effect,
+                Effect::Fetch {
+                    surface: Surface::Chat,
+                    ..
+                }
+            )),
+            "{names:?}: no transcript read"
+        );
+        press(&mut state, Key::Char('2'));
+        assert_eq!(state.active_tab, Tab::Chat, "{names:?}: 2 switched tabs");
+        assert_eq!(state.chat_view.draft, "2", "{names:?}: 2 was not typed");
+        press(&mut state, Key::Alt('1'));
+        assert_eq!(state.active_tab, Tab::Activity, "{names:?}: Alt+1 typed");
+        assert_eq!(state.chat_view.draft, "2", "{names:?}");
+        press(&mut state, Key::Alt('4'));
+        assert_eq!(state.active_tab, Tab::Chat);
+        assert_eq!(
+            state.chat_view.mode,
+            ChatMode::Typing,
+            "the composer lost its focus"
+        );
+    }
+}
+
+/// A Chat state on `hello`, its transcript read landed with no turn, the composer focused.
+fn welcome_state(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(cols, rows)
+    };
+    state.status.rows.rows = vec![StatusRow {
+        kind: "bot".to_string(),
+        bot_id: "hello".to_string(),
+        ..StatusRow::default()
+    }];
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat.last_ok_at = Some(state.now);
+    state.mouse = true;
+    state
+}
+
+/// While the conversation holds no turn the transcript's space centres the welcome block in plain
+/// text with no fill, one form per empty state: ready, loading, refused and no bot. The focused
+/// composer's placeholder names the bot. A short body folds the block, and a turn removes it.
+#[test]
+fn tx_26_the_welcome_block_draws_each_form() {
+    for (cols, rows) in [(80u16, 24u16), (100, 24), (120, 24), (140, 24), (92, 12)] {
+        let tall = rows >= 24;
+        let ready = welcome_state(cols, rows);
+        let frame = draw(&ready, cols, rows);
+        let text = frame.join("\n");
+        assert!(text.contains("Message hello"), "{cols}x{rows}:\n{text}");
+        if tall {
+            for words in [
+                "hello · 1 bot ready",
+                "No run yet",
+                "send to hello",
+                "every key",
+            ] {
+                assert!(text.contains(words), "{cols}x{rows} {words}:\n{text}");
+            }
+            // The block is centred: its heading stands clear of the pane's left edge.
+            let (column, row) = cell_of(&frame, 2, "hello · 1 bot ready");
+            assert!(column > 10, "{cols}: the heading is not centred");
+            let buffer = drawn_buffer(&ready, cols, rows);
+            let blank = buffer[(column - 2, row)].bg;
+            assert_eq!(
+                buffer[(column, row)].bg,
+                blank,
+                "{cols}: the block has a fill"
+            );
+        } else {
+            assert!(
+                text.contains("? help") || text.contains("hello · 1 bot ready"),
+                "{cols}x{rows}:\n{text}"
+            );
+        }
+
+        let mut loading = welcome_state(cols, rows);
+        loading.chat.last_ok_at = None;
+        let text = draw(&loading, cols, rows).join("\n");
+        assert!(
+            text.contains("Message hello"),
+            "{cols}x{rows} loading:\n{text}"
+        );
+        if tall {
+            assert!(
+                text.contains("Loading the conversation."),
+                "{cols}:\n{text}"
+            );
+        }
+
+        let mut refused = welcome_state(cols, rows);
+        refused.chat.last_ok_at = None;
+        refused.chat.error = Some("bots-ui: index locked".to_string());
+        let text = draw(&refused, cols, rows).join("\n");
+        if tall {
+            assert!(text.contains("The last read failed."), "{cols}:\n{text}");
+            assert!(
+                !text.contains("send to hello"),
+                "{cols}: a refused read offers a send"
+            );
+        }
+
+        let mut none = welcome_state(cols, rows);
+        none.status.rows.rows.clear();
+        none.chat_view.bot = None;
+        none.chat_view.mode = ChatMode::Main;
+        let text = draw(&none, cols, rows).join("\n");
+        assert!(
+            text.contains("No bots in this repository yet.") || text.contains("? help"),
+            "{cols}x{rows} no bot:\n{text}"
+        );
+        if tall {
+            assert!(
+                text.contains("Create one with /bots:create."),
+                "{cols}:\n{text}"
+            );
+        }
+
+        let mut spoken = welcome_state(cols, rows);
+        spoken.chat.rows.messages.push(bots_tui::model::Message {
+            role: bots_tui::model::Role::Bot,
+            bot_id: "hello".to_string(),
+            text: "hi".to_string(),
+            ..bots_tui::model::Message::default()
+        });
+        let text = draw(&spoken, cols, rows).join("\n");
+        assert!(
+            !text.contains("send to hello"),
+            "{cols}x{rows}: the block covers a turn"
+        );
+    }
+}
+
+/// Each welcome key line takes a click as its key: a tab word picks that tab, `every key` opens
+/// help and `command menu` opens the menu. The blank row above the keys, the cell past a line's
+/// end and a line under open help select nothing, and without the mouse the click line is gone.
+#[test]
+fn tx_26_a_click_on_a_welcome_key_line_runs_its_key() {
+    for cols in [80u16, 100, 120, 140] {
+        let state = welcome_state(cols, 24);
+        let frame = draw(&state, cols, 24);
+        assert!(frame.iter().any(|row| row.contains("any tab, row, button")));
+
+        let mut tab = state.clone();
+        let (column, row) = cell_of(&frame, 2, "Inbox Routines");
+        click(&mut tab, column, row);
+        assert_eq!(tab.active_tab, Tab::Inbox, "{cols}: the Inbox word");
+
+        let mut help = state.clone();
+        let (column, row) = cell_of(&frame, 2, "every key");
+        click(&mut help, column + 2, row);
+        assert!(help.help.is_some(), "{cols}: every key opened no help");
+        // Help covers the block, so a click on a tab word under it picks nothing.
+        let (column, row) = cell_of(&frame, 2, "Inbox Routines");
+        click(&mut help, column, row);
+        assert_eq!(
+            help.active_tab,
+            Tab::Chat,
+            "{cols}: a click went under help"
+        );
+
+        let mut menu = state.clone();
+        let (column, row) = cell_of(&frame, 2, "command menu");
+        click(&mut menu, column, row);
+        assert!(
+            menu.palette.is_some(),
+            "{cols}: command menu opened nothing"
+        );
+
+        let mut gap = state.clone();
+        let (_, keys_row) = cell_of(&frame, 2, "type + Enter");
+        click(&mut gap, column, keys_row - 1);
+        let (column, row) = cell_of(&frame, 2, "Routines");
+        click(&mut gap, column + 9, row);
+        assert_eq!(gap.active_tab, Tab::Chat, "{cols}: a gap picked a tab");
+        assert!(
+            gap.help.is_none() && gap.palette.is_none(),
+            "{cols}: a gap acted"
+        );
+
+        let mut quiet = state.clone();
+        quiet.mouse = false;
+        let text = draw(&quiet, cols, 24).join("\n");
+        assert!(
+            !text.contains("any tab, row, button"),
+            "{cols}: the click line under --no-mouse"
+        );
+    }
+}
+
+/// The frame row directly above the composer's top rule, the one the rule names the bot on.
+fn above_composer(frame: &[String]) -> usize {
+    let rule = frame
+        .iter()
+        .rposition(|row| row.contains(" hello ─"))
+        .unwrap_or_else(|| panic!("no composer rule:\n{}", frame.join("\n")));
+    rule - 1
+}
+
+/// A chat failure draws on its own notice row directly above the composer's top rule: its mark,
+/// its sentence and the key that acts on it, and the status row leaves it out. A click on the key
+/// runs it, a click on the sentence does nothing, and a short body folds the notice into the
+/// status row.
+#[test]
+fn tx_26_a_chat_failure_draws_on_the_notice_row() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut read = welcome_state(cols, 24);
+        read.last_error = Some(StatusLine {
+            source: Source::Read(Surface::Chat),
+            text: "bots-ui: index locked".to_string(),
+        });
+        let frame = draw(&read, cols, 24);
+        let notice = above_composer(&frame);
+        assert!(
+            frame[notice].contains("bots-ui: index locked")
+                && frame[notice].contains("Esc r retry"),
+            "{cols}:\n{}",
+            frame.join("\n")
+        );
+        let status: Vec<&String> = frame[notice + 4..].iter().collect();
+        assert!(
+            status.iter().all(|row| !row.contains("index locked")),
+            "{cols}: the status row repeats the failure"
+        );
+        let (column, row) = cell_of(&frame, notice, "index locked");
+        let mut quiet = read.clone();
+        assert!(
+            click(&mut quiet, column, row).is_empty(),
+            "{cols}: the sentence acted"
+        );
+        let (column, row) = cell_of(&frame, notice, "r retry");
+        let effects = click(&mut read, column + 1, row);
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Fetch { .. })),
+            "{cols}: retry read nothing: {effects:?}"
+        );
+
+        let mut send = welcome_state(cols, 24);
+        send.chat_view.draft = "hi".to_string();
+        send.chat_view.caret = 2;
+        send.last_error = Some(StatusLine {
+            source: Source::ChatSend,
+            text: "bots-ui: chat refused".to_string(),
+        });
+        let frame = draw(&send, cols, 24);
+        let notice = above_composer(&frame);
+        assert!(frame[notice].contains("Enter send again"), "{cols}");
+        let (column, row) = cell_of(&frame, notice, "Enter send again");
+        click(&mut send, column, row);
+        assert!(
+            send.chat_view.sending.is_some(),
+            "{cols}: the click sent nothing"
+        );
+    }
+    let mut short = welcome_state(92, 12);
+    short.last_error = Some(StatusLine {
+        source: Source::Read(Surface::Chat),
+        text: "bots-ui: index locked".to_string(),
+    });
+    let frame = draw(&short, 92, 12);
+    let at = frame
+        .iter()
+        .position(|row| row.contains("index locked"))
+        .expect("the short body says the failure");
+    assert!(
+        at >= 8,
+        "92x12: the failure is not on the status row:\n{}",
+        frame.join("\n")
+    );
+}
+
+/// A click in the composer focuses it and puts the caret on the clicked cell, wide characters and
+/// wrapped rows included; a click on its rule moves nothing.
+#[test]
+fn tx_26_a_composer_click_places_the_caret() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = welcome_state(cols, 24);
+        state.chat_view.mode = ChatMode::Main;
+        let words = "ab 世界 cd ".repeat(20);
+        state.chat_view.draft = words.trim_end().to_string();
+        state.chat_view.caret = 0;
+        let frame = draw(&state, cols, 24);
+        let (column, row) = cell_of(&frame, 2, "❯ Enter to type");
+        click(&mut state, column + 4, row);
+        assert_eq!(
+            state.chat_view.mode,
+            ChatMode::Typing,
+            "{cols}: the click left it at rest"
+        );
+        assert_eq!(
+            state.chat_view.caret, 0,
+            "{cols}: a click at rest moved the caret"
+        );
+        let frame = draw(&state, cols, 24);
+        let (column, row) = cell_of(&frame, 2, "❯ ab 世 界");
+        // The cell of 界: the prompt, its space, `ab `, then the two cells of 世.
+        click(&mut state, column + 7, row);
+        assert_eq!(state.chat_view.caret, 4, "{cols}: not on 界");
+
+        let frame = draw(&state, cols, 24);
+        let (column, first) = cell_of(&frame, 2, "❯ ab 世 界");
+        let second = &frame[usize::from(first) + 1];
+        assert!(
+            second.contains("ab 世 界"),
+            "{cols}: the draft did not wrap"
+        );
+        click(&mut state, column + 2, first + 1);
+        let width = bots_tui::state::chat_draft_width(&state);
+        let rows = bots_tui::state::wrap_draft(&state.chat_view.draft, width);
+        let start = rows[0].chars().count() + 1;
+        assert_eq!(
+            state.chat_view.caret, start,
+            "{cols}: not the second row's start"
+        );
+
+        let caret = state.chat_view.caret;
+        click(&mut state, column + 2, first - 1);
+        assert_eq!(
+            state.chat_view.caret, caret,
+            "{cols}: the rule moved the caret"
+        );
+    }
+}
+
+/// The docked chat fields panel draws no control of its own: its keys are the footer's, and a
+/// click on the footer's close hint closes it as `Esc` would, while a click on a blank row of the
+/// body leaves it open.
+#[test]
+fn tx_26_the_fields_panel_closes_from_its_footer_hint() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = welcome_state(cols, 24);
+        state.chat_view.mode = ChatMode::Main;
+        press(&mut state, Key::Char('d'));
+        assert!(
+            bots_tui::state::chat_fields_open(&state),
+            "{cols}: d opened no fields"
+        );
+        let frame = draw(&state, cols, 24);
+        let rule = frame
+            .iter()
+            .rposition(|row| row.trim_start().starts_with('─'))
+            .expect("a rule");
+        let (column, row) = (4u16, rule as u16 + 1);
+        click(&mut state, column, row);
+        assert!(
+            bots_tui::state::chat_fields_open(&state),
+            "{cols}: a blank row closed it"
+        );
+        let (column, row) = cell_of(&frame, 20, "close");
+        click(&mut state, column, row);
+        assert!(
+            !bots_tui::state::chat_fields_open(&state),
+            "{cols}: the close hint did nothing"
+        );
+    }
+}
+
+/// An Inbox state at a width with one open decision item that carries a grant, its panel open.
+fn ask_open(cols: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(cols, 24)
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![InboxItem {
+                id: ItemId("i1".to_string()),
+                bot_id: "digest".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                grants: Some(bots_tui::model::Grant {
+                    kind: "write".to_string(),
+                    rung: "repo".to_string(),
+                }),
+                ..InboxItem::default()
+            }]),
+            warning: None,
+        }),
+    );
+    press(&mut state, Key::Enter);
+    assert!(state.overlay.is_some(), "{cols}: the ask did not open");
+    state
+}
+
+/// Whether the effects hold an answer write.
+fn answers(effects: &[Effect]) -> bool {
+    effects
+        .iter()
+        .any(|effect| matches!(effect, Effect::Answer { .. }))
+}
+
+/// Each choice of an open ask takes a click through the key's own path: deny answers as `n`
+/// does, the grant row opens its confirm line and writes nothing, a click on any row while that
+/// line is open does nothing, and only `Enter` confirms. A click on the question, past the panel
+/// or under it on the list picks nothing.
+#[test]
+fn tx_26_a_click_on_an_ask_choice_takes_the_key_path() {
+    for cols in [80u16, 100, 120, 140] {
+        let state = ask_open(cols);
+        let frame = draw(&state, cols, 24);
+
+        let mut deny = state.clone();
+        let (column, row) = cell_of(&frame, 2, "Deny");
+        assert!(
+            answers(&click(&mut deny, column, row)),
+            "{cols}: deny wrote nothing"
+        );
+
+        let mut question = state.clone();
+        let panel = frame
+            .iter()
+            .position(|line| line.contains("Permission needed  "))
+            .expect("the panel title");
+        let (column, row) = cell_of(&frame, panel + 1, "Ship the release?");
+        assert!(
+            click(&mut question, column, row).is_empty(),
+            "{cols}: the question acted"
+        );
+        assert!(question.overlay.is_some(), "{cols}");
+
+        let mut grant = state.clone();
+        let (column, row) = cell_of(&frame, 2, "stop asking");
+        let effects = click(&mut grant, column, row);
+        assert!(
+            !answers(&effects),
+            "{cols}: the grant row skipped its confirm line"
+        );
+        assert!(
+            grant.overlay_view.confirm,
+            "{cols}: the grant row opened no confirm line"
+        );
+        let (column, row) = cell_of(&frame, 2, "Deny");
+        assert!(
+            !answers(&click(&mut grant, column, row)),
+            "{cols}: a click went past the line"
+        );
+        assert!(
+            answers(&press(&mut grant, Key::Enter)),
+            "{cols}: Enter did not confirm"
+        );
+
+        let mut under = state.clone();
+        assert!(
+            click(&mut under, 4, 3).is_empty(),
+            "{cols}: a click under the panel acted"
+        );
+        assert!(
+            under.overlay.is_some(),
+            "{cols}: a click under the panel closed it"
+        );
     }
 }

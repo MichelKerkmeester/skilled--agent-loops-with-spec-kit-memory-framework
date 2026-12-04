@@ -376,6 +376,69 @@ fn wait_screen(output: &Arc<Mutex<Vec<u8>>>, text: &str, limit: Duration) -> Vec
     })
 }
 
+/// The screen opens on the Chat tab and focuses the composer once the first status read lands.
+/// A case that reads the lists waits for that composer, then moves to Activity with Alt+1, which a
+/// terminal sends as Esc then the digit, as an operator would, and waits for Activity to be drawn.
+fn leave_chat_start(output: &Arc<Mutex<Vec<u8>>>, keys: &mut File, cols: usize, rows: usize) {
+    wait_screen_from(
+        output,
+        0,
+        cols,
+        rows,
+        "the Chat composer the screen opens on",
+        Duration::from_secs(15),
+        |drawn| drawn.iter().any(|row| row.contains("Enter send")),
+    );
+    press(keys, b"\x1b1");
+    wait_screen_from(
+        output,
+        0,
+        cols,
+        rows,
+        "the Activity tab after Alt+1",
+        Duration::from_secs(15),
+        |drawn| !drawn.iter().any(|row| row.contains("Enter send")),
+    );
+}
+
+/// On the Chat tab the screen returns to, with the composer focused on the bot it chose at
+/// start-up, Esc leaves the composer and b opens the bot picker. Each press waits for its frame,
+/// because Esc and b written together arrive as Alt+B.
+fn open_the_picker(output: &Arc<Mutex<Vec<u8>>>, keys: &mut File, cols: usize, rows: usize) {
+    let limit = Duration::from_secs(10);
+    let shows =
+        |text: &'static str| move |drawn: &[String]| drawn.iter().any(|row| row.contains(text));
+    wait_screen_from(
+        output,
+        0,
+        cols,
+        rows,
+        "the focused composer",
+        limit,
+        shows("Enter send"),
+    );
+    press(keys, b"\x1b");
+    wait_screen_from(
+        output,
+        0,
+        cols,
+        rows,
+        "the composer at rest",
+        limit,
+        shows("Enter to type"),
+    );
+    press(keys, b"b");
+    wait_screen_from(
+        output,
+        0,
+        cols,
+        rows,
+        "the bot picker",
+        limit,
+        shows("choose a bot"),
+    );
+}
+
 /// Waits until the screen drawn from the bytes after `from` passes `ready`, and returns it.
 ///
 /// `from` is the byte the frame to read starts at. Zero reads the session whole, because a screen
@@ -726,12 +789,14 @@ fn start_screen_env(
     let reader = start_reader(master, Arc::clone(&output));
     // SAFETY: `master` is the descriptor `open_pty` returned and the writer is its only owner.
     let keys = unsafe { File::from_raw_fd(master) };
-    Screen {
+    let mut screen = Screen {
         running,
         keys,
         output,
         reader,
-    }
+    };
+    leave_chat_start(&screen.output, &mut screen.keys, cols, rows);
+    screen
 }
 
 /// Runs the screen with its stdout on a pipe when `stdout_on_pipe` is true and on the terminal
@@ -956,8 +1021,9 @@ fn suspend_the_job_and_continue_it(dir: &Path, line: &str, answer: bool) {
     wait_bytes(&session.output, 0, b"$ ", Duration::from_secs(15));
     press(&mut session.keys, line.as_bytes());
 
-    // The status row's notice comes from the inbox read, so waiting for it proves the first
-    // frame landed.
+    // The status row's notice comes from the inbox read, so waiting for it on Activity proves the
+    // first frame landed.
+    leave_chat_start(&session.output, &mut session.keys, COLS, ROWS);
     wait_screen(&session.output, "need you", Duration::from_secs(15));
 
     let pressed = written(&session.output);
@@ -1077,6 +1143,7 @@ fn answers_one_item_in_a_pseudo_terminal() {
     // SAFETY: `master` is the descriptor `open_pty` returned and the writer is its only owner.
     let mut keys = unsafe { File::from_raw_fd(master) };
 
+    leave_chat_start(&output, &mut keys, COLS, ROWS);
     wait_screen(&output, "hello", Duration::from_secs(15));
     press(&mut keys, b"]");
     wait_screen(&output, "Ship the release?", Duration::from_secs(10));
@@ -1401,17 +1468,17 @@ fn ui_19_ctrl_j_reaches_the_screen_as_its_own_key() {
     // The status row's notice comes from the inbox read, so waiting for it proves the first
     // frame landed and the status read named the bots the Chat tab picks from.
     wait_screen(&session.output, "need you", Duration::from_secs(15));
-    // A terminal sends Alt+4 as Esc then the digit, and the fixture lists more than one bot, so
-    // the Chat tab opens the picker on its first row, archive. Two Downs reach hello, the bot whose
+    // A terminal sends Alt+4 as Esc then the digit. The screen chose the first bot, archive, at
+    // start-up, so the picker is opened on it with b. Two Downs reach hello, the bot whose
     // transcript the fixture prints, and Enter keeps it.
     press(&mut session.keys, b"\x1b4");
-    wait_screen(&session.output, "choose a bot", Duration::from_secs(10));
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
     press(&mut session.keys, b"\x1b[B");
     press(&mut session.keys, b"\x1b[B");
     press(&mut session.keys, b"\r");
     wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
     press(&mut session.keys, b"\r");
-    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
 
     // The three bytes are the one key, a line feed and the next character. A line feed read as
     // Enter would send "a" and clear the draft, so the two rows would never be drawn.
@@ -1816,15 +1883,17 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         |rows| row_holds(rows, TOP_ROW, "Activity") && row_holds(rows, STATUS_ROW, "need you"),
     );
 
-    // Alt plus a digit is what the rail sends for the four tab keys. The Chat tab opens its bot
-    // picker on the first visit and an open picker holds every key, so its own arrows and Enter pick
-    // the bot before the last digit is pressed. The picker lists the bots in the status order, so two
+    // Alt plus a digit is what the rail sends for the four tab keys. The Chat tab keeps the bot the
+    // screen chose at start-up, so b opens the picker, and an open picker holds every key, so its
+    // own arrows and Enter pick the bot before the last digit is pressed. The picker lists the bots in the status order, so two
     // Downs reach hello, the one bot whose conversation the fixture prints.
     press(&mut session.keys, b"\x1b2");
     wait_top_tab(&output, "Inbox");
     press(&mut session.keys, b"\x1b3");
     wait_top_tab(&output, "Routines");
     press(&mut session.keys, b"\x1b4");
+    wait_top_tab(&output, "Chat");
+    open_the_picker(&output, &mut session.keys, PHONE_COLS, PHONE_ROWS);
     wait_screen_from(
         &output,
         0,
@@ -1939,7 +2008,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         |rows| !panel_open(rows),
     );
 
-    // Enter on Chat opens the composer, which the pane words with Enter sends once a line is being
+    // Enter on Chat opens the composer, which the pane words with `Message hello` once a line is being
     // written. The typed line, its last character removed and the draft the clear key empties all
     // land on the composer row, where the phone shows them.
     press(&mut session.keys, b"\x1b4");
@@ -1952,7 +2021,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the composer taking a line",
         PHONE_LIMIT,
-        |rows| holds(rows, "Enter sends"),
+        |rows| holds(rows, "Message hello"),
     );
     press(&mut session.keys, b"hi");
     wait_screen_from(
@@ -1982,7 +2051,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the draft cleared",
         PHONE_LIMIT,
-        |rows| holds(rows, "Enter sends") && !holds(rows, "❯ h"),
+        |rows| holds(rows, "Message hello") && !holds(rows, "❯ h"),
     );
     // A bracketed paste arrives as one event, so its five letters land in the draft together.
     press(&mut session.keys, b"\x1b[200~hello\x1b[201~");
@@ -2118,13 +2187,13 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
     // it and Enter starts typing.
     wait_screen(&session.output, "need you", Duration::from_secs(15));
     press(&mut session.keys, b"\x1b4");
-    wait_screen(&session.output, "choose a bot", Duration::from_secs(10));
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
     press(&mut session.keys, b"\x1b[B");
     press(&mut session.keys, b"\x1b[B");
     press(&mut session.keys, b"\r");
     wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
     press(&mut session.keys, b"\r");
-    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
 
     // A terminal that grants the flags sends Shift+Enter as CSI 13;2u. Read as a plain Enter it
     // would send "a" and clear the draft, so the two rows would never be drawn.
@@ -2211,13 +2280,13 @@ fn tx_10_a_pasted_run_with_a_return_lands_in_the_draft_and_sends_nothing() {
     // The same path to the Chat draft as the Shift+Enter case.
     wait_screen(&session.output, "need you", Duration::from_secs(15));
     press(&mut session.keys, b"\x1b4");
-    wait_screen(&session.output, "choose a bot", Duration::from_secs(10));
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
     press(&mut session.keys, b"\x1b[B");
     press(&mut session.keys, b"\x1b[B");
     press(&mut session.keys, b"\r");
     wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
     press(&mut session.keys, b"\r");
-    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
 
     // Read key by key, the return would send "ab" and leave "cd" alone in the draft.
     press(&mut session.keys, b"ab\rcd");

@@ -471,6 +471,9 @@ pub struct State {
     pub checkout: Option<String>,
     /// The key the terminal takes to select text while the mouse is captured.
     pub select: crate::keys::SelectKey,
+    /// The screen has just opened on the Chat tab, so the first status read chooses a bot and
+    /// focuses the composer.
+    pub start_on_chat: bool,
     /// The identity of the status bot row whose path is the checkout, once a status read names one.
     pub own_identity: Option<String>,
     /// The needs-you items the last status read lists under another identity.
@@ -520,6 +523,7 @@ impl Default for State {
             answered: Default::default(),
             checkout: Default::default(),
             select: Default::default(),
+            start_on_chat: Default::default(),
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
@@ -1628,6 +1632,14 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     if let Some(effects) = click_panel(state, column, row) {
         return effects;
     }
+    // An ask's list row takes a click as the arrows and `Enter` would take it, so a choice that
+    // opens a confirm line opens it and a click never answers past one.
+    if state.overlay.is_some() && !state.overlay_view.confirm {
+        if let Some(index) = crate::layout::overlay::list_row_at(state, column, row) {
+            state.overlay_view.cursor = Some(index);
+            return on_overlay_action(state, Action::PickRow);
+        }
+    }
     // The Chat pane's own rows take a click while no panel, prompt or fields panel is open, also
     // while the picker or a draft holds the keys.
     let bare = state.palette.is_none()
@@ -1689,7 +1701,8 @@ fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> 
 }
 
 /// A click on the Chat tab's own rows: a picker row picks that bot or conversation as `Enter`
-/// does, and a transcript marker jumps to the end it names.
+/// does, a welcome key line runs its key's action, and a transcript marker jumps to the end it
+/// names.
 fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
     if state.active_tab != Tab::Chat {
         return None;
@@ -1704,6 +1717,37 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
         state.chat_view.picker_selected = Some(bot);
         state.chat_view.picker_conversation = conversation;
         return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    if let Some(target) = crate::screens::chat::welcome_at(state, &look, area, column, row) {
+        use crate::components::welcome::Target;
+        return Some(match target {
+            // The composer takes the keys as `Enter` at rest gives them, and a focused one stays.
+            Target::Focus if state.chat_view.mode != ChatMode::Typing => {
+                update(state, Msg::Key(Key::Enter))
+            }
+            Target::Focus => Vec::new(),
+            Target::Tab(tab) => on_shell_action(state, Action::SelectTab(tab)),
+            Target::Help => on_shell_action(state, Action::OpenHelp),
+            Target::Menu => on_shell_action(state, Action::OpenPalette),
+        });
+    }
+    // A click in the composer focuses it, as `Enter` at rest does, and in a focused composer puts
+    // the caret on the clicked cell, so a wide character or a wrapped row is reached the way the
+    // arrows reach it.
+    if let Some(index) = crate::screens::chat::composer_index_at(state, &look, area, column, row) {
+        // At rest the composer shows no draft, so the click focuses it and keeps the caret; a
+        // focused composer draws the draft, so the click puts the caret on the clicked cell.
+        if state.chat_view.mode != ChatMode::Typing {
+            return Some(update(state, Msg::Key(Key::Enter)));
+        }
+        state.chat_view.caret = index.min(state.chat_view.draft.chars().count());
+        return Some(Vec::new());
+    }
+    if let Some(key) = crate::screens::chat::notice_at(state, &look, area, column, row) {
+        return Some(match key {
+            NoticeKey::Resend => update(state, Msg::Key(Key::Enter)),
+            NoticeKey::Retry => apply(state, Action::Refresh),
+        });
     }
     let earlier = crate::screens::chat::marker_at(state, &look, area, column, row)?;
     state.chat_view.scroll_from_bottom = if earlier { chat_max_scroll(state) } else { 0 };
@@ -2689,7 +2733,21 @@ pub fn picker_highlighted_row(state: &State) -> Option<PickerRow> {
     }
 }
 
+/// The state the screen opens in: the Chat tab, waiting for the first status read to choose a bot
+/// and focus the composer.
+pub fn start_state(checkout: Option<String>) -> State {
+    State {
+        checkout,
+        active_tab: Tab::Chat,
+        start_on_chat: true,
+        ..State::default()
+    }
+}
+
 /// Picks the pane's first bot when none is chosen: one listed bot is chosen, more open the picker.
+///
+/// At start-up a bot is chosen whatever the count, the last one chatted with first, and the
+/// composer takes the keys, so typing and Enter talk to a bot at once.
 fn chat_first_choice(state: &mut State) -> bool {
     if state.active_tab != Tab::Chat
         || state.chat_view.bot.is_some()
@@ -2698,6 +2756,14 @@ fn chat_first_choice(state: &mut State) -> bool {
         return false;
     }
     let bots = chat_bots(state);
+    if state.start_on_chat && !bots.is_empty() {
+        state.start_on_chat = false;
+        state.chat_view.bot = start_bot(state, &bots);
+        if chat_held(state).is_none() {
+            state.chat_view.mode = ChatMode::Typing;
+        }
+        return true;
+    }
     match bots.len() {
         0 => false,
         1 => {
@@ -2709,6 +2775,22 @@ fn chat_first_choice(state: &mut State) -> bool {
             state.chat_view.picker_selected = bots.first().cloned();
             false
         }
+    }
+}
+
+/// The bot the screen opens a chat with: the one last chatted with while the checkout still
+/// defines it, else the only bot, else the first in the picker's order.
+fn start_bot(state: &State, bots: &[BotId]) -> Option<BotId> {
+    let last = state
+        .status
+        .rows
+        .checkout
+        .as_ref()
+        .and_then(|scope| scope.last_bot.as_ref())
+        .map(|bot| BotId(bot.clone()));
+    match last {
+        Some(bot) if bots.contains(&bot) => Some(bot),
+        _ => bots.first().cloned(),
     }
 }
 
@@ -4645,7 +4727,47 @@ pub fn chat_ask_item(state: &State) -> Option<&InboxItem> {
 /// the folded ask takes.
 fn chat_head_rows(state: &State) -> usize {
     let caption = if chat_captioned(state) { 2 } else { 0 };
-    caption + usize::from(chat_ask_item(state).is_some())
+    caption
+        + usize::from(chat_ask_item(state).is_some())
+        + usize::from(chat_notice(state).is_some())
+}
+
+/// The key a chat notice names: a refused send's draft is back to send again, and a failed read
+/// is read again.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NoticeKey {
+    /// `Enter` sends the draft the refused send put back.
+    Resend,
+    /// The refresh key reads the conversation again.
+    Retry,
+}
+
+/// The chat failure the Chat pane draws on its notice row, directly above the composer's top rule,
+/// with the key that acts on it. The status row keeps every screen-wide notice. Absent where the
+/// composer draws no rules, as on a short body, where the status row carries the failure instead.
+pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
+    if state.active_tab != Tab::Chat || !chat_composer_framed(state) {
+        return None;
+    }
+    let line = state.last_error.as_ref()?;
+    match line.source {
+        Source::ChatSend if is_notice(line) => Some((line, None)),
+        Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
+        Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
+        _ => None,
+    }
+}
+
+/// The label of a notice's key in the mode the chat is in: a typed line sends with `Enter` and
+/// reaches the refresh key only after `Esc`.
+pub fn notice_key_label(state: &State, key: NoticeKey) -> &'static str {
+    let typing = state.chat_view.mode == ChatMode::Typing;
+    match (key, typing) {
+        (NoticeKey::Resend, true) => "Enter send again",
+        (NoticeKey::Resend, false) => "Enter type",
+        (NoticeKey::Retry, true) => "Esc r retry",
+        (NoticeKey::Retry, false) => "r retry",
+    }
 }
 
 /// The rows the composer takes with a one-row draft: its two rules and the line between them, or

@@ -758,7 +758,7 @@ fn ui_01_the_cursor_sits_after_the_draft_only_while_typing() {
     assert!(!visible, "the cursor is shown on another tab");
 }
 
-/// An empty draft in typing mode draws the dim hint that Enter sends one blank cell past the
+/// An empty draft in typing mode draws the dim hint that names the bot one blank cell past the
 /// prompt, because the caret holds the cell between them. One typed character removes the hint and
 /// a send in flight keeps it away.
 #[test]
@@ -772,7 +772,7 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     let (row, at) = rows
         .iter()
         .enumerate()
-        .find_map(|(y, text)| text.find("\u{276f}   Enter sends").map(|at| (y, at)))
+        .find_map(|(y, text)| text.find("\u{276f}   Message hello").map(|at| (y, at)))
         .expect("the composer draws the hint");
     let x = rows[row][..at].chars().count() + 2;
     let dim = Theme::new(&Options::default()).colors().dim;
@@ -785,7 +785,7 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     update(&mut state, Msg::Key(Key::Char('x')));
     let (rows, _) = draw_cells(&state);
     for row in &rows {
-        assert!(!row.contains("Enter sends"), "{row}");
+        assert!(!row.contains("Message hello"), "{row}");
     }
     assert!(
         rows.iter().any(|row| row.contains("\u{276f} x")),
@@ -801,7 +801,7 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     });
     let (rows, _) = draw_cells(&state);
     for row in &rows {
-        assert!(!row.contains("Enter sends"), "{row}");
+        assert!(!row.contains("Message hello"), "{row}");
     }
 }
 

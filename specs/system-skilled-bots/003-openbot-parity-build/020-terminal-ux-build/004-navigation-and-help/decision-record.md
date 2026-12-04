@@ -1020,7 +1020,7 @@ Q122 turns capture on by default with `--no-mouse` to turn it off and asks wheth
 <!-- ANCHOR:adr-012-decision -->
 ### Decision
 
-**We chose**: `--mouse` is accepted and changes nothing, in the binary and in `bots ui`, so no script breaks and no message is needed. `TERM=dumb`, a piped stdout and a stdin that is not a terminal turn capture off. Help names `Fn-drag` for `TERM_PROGRAM=Apple_Terminal`, `Option-drag` for `iTerm.app` and `Shift-drag` elsewhere. These three were not checked against the terminals' docs, because the round has no network: they follow the task's list and xterm's own Shift bypass. Question #33 asks the operator to confirm them.
+**We chose**: `--mouse` is accepted and changes nothing, in the binary and in `bots ui`, so no script breaks and no message is needed. `TERM=dumb`, a piped stdout and a stdin that is not a terminal turn capture off. Help names `Fn-drag` for `TERM_PROGRAM=Apple_Terminal`, `Option-drag` for `iTerm.app` and `Shift-drag` elsewhere. The three match Claude Code's fullscreen guide (https://code.claude.com/docs/en/fullscreen, read 2026-12-04 and cited in Q128): `Fn` for Terminal.app, `Option` for iTerm2, `Shift` for VS Code, Cursor and most other terminals. Question #33 is closed by Q128.
 <!-- /ANCHOR:adr-012-decision -->
 
 ---
@@ -1255,7 +1255,7 @@ Row 3 asks for clicks on command menu entries (through their confirm line), them
 
 | Field | Value |
 |-------|-------|
-| **Status** | Proposed |
+| **Status** | Superseded by ADR-016 |
 | **Date** | 2026-12-04 |
 | **Deciders** | The unit build agent of the reopened round, under Q122, Q125 and Q126, unable to reach the operator; revisable by the operator |
 
@@ -1332,3 +1332,350 @@ Row 6 (start on Chat) was built and its unit test passes, but thirteen pseudo-te
 **How to roll back**: not applicable.
 <!-- /ANCHOR:adr-015-impl -->
 <!-- /ANCHOR:adr-015 -->
+
+<!-- ANCHOR:adr-016 -->
+## ADR-016: The screen starts on Chat with every typed key as text, on the bot last chatted with
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q123 and Q128, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-016-context -->
+### Context
+
+Row 6 was held as a patch (ADR-015) because thirteen pseudo-terminal flows expected Activity at start, bare `1` to `4` on an empty draft switched tabs, and no payload named the bot last chatted with. Q128 ruled every typed character text, tabs by `Alt+1` to `Alt+4`, a tab click or `Esc` then the digit, and a runtime record of the last bot per repository.
+
+### Constraints
+
+- No new state mode or shared path (D4).
+- Key behaviour stays the one truth for clicks.
+<!-- /ANCHOR:adr-016-context -->
+
+---
+
+<!-- ANCHOR:adr-016-decision -->
+### Decision
+
+**We chose**: drop the patch's empty-draft digit rows and keep its `Alt+1` to `Alt+4` rows in `chat` typing; read `Esc` then the digit as the bytes a terminal sends for `Alt` plus the digit, which crossterm parses as one key, so no separate two-key sequence is bound; the runtime writes `last-chat.json` in the identity's owner-only folder when a chat send is queued, naming the conversation's bot (the one the screen opens), and `bots status --json` carries it as `checkout.lastBot` only while the checkout defines it; the crate picks that bot, else the only one, else the first in the picker's order. The pty flows that read the lists wait for the start composer and press `Alt+1`; the three chat flows open the picker with `Esc` then `b` in two separate writes. The fixture shim prints the canned conversation under `archive`'s id, the bot the fixture's start picks. This closes ADR-015 and questions #33 and #34.
+<!-- /ANCHOR:adr-016-decision -->
+
+---
+
+<!-- ANCHOR:adr-016-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Alt digits, digits as text, runtime record (chosen)** | a message may start with any digit; the start lands on the operator's bot | one more state file | 9/10 |
+| Digits switch tabs on an empty draft (the patch) | one key fewer | a message cannot start with `1` to `4`; Q128 refused it | 2/10 |
+| Record the addressed bot instead of the conversation's | follows `@bot` routing | the screen would open a conversation other than the one the operator was in | 5/10 |
+
+**Why this one**: it is Q128 as ruled, and the record names the conversation the screen reopens.
+<!-- /ANCHOR:adr-016-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-016-consequences -->
+### Consequences
+
+**What improves**: typing and Enter talk to a bot at once, and a digit is never swallowed.
+
+**What it costs**: a two-key `Esc`, pause, digit is not a tab switch; only the terminal's own Alt encoding is.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A terminal without Option as Meta sends no Alt digit | M | a tab click and `[` `]` `Tab` from the main screen still switch |
+| The record write fails | L | the send succeeds and stderr says the record was not written |
+<!-- /ANCHOR:adr-016-consequences -->
+
+---
+
+<!-- ANCHOR:adr-016-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Q123 and Q128 name the start |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_the_screen_starts_on_chat_with_the_composer_focused`, the status and chat vitests and the 18 pty flows |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-016-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-016-impl -->
+### Implementation
+
+**What changes**: `src/state.rs`, `src/keys.rs`, `src/model.rs`, `src/app.rs`, the runtime's `conversation.ts`, `status.ts` and `bots.cjs`, tests, the key map, the guide and the crate README.
+
+**How to roll back**: revert the two row 6 commits; the screen then opens on Activity again.
+<!-- /ANCHOR:adr-016-impl -->
+<!-- /ANCHOR:adr-016 -->
+
+<!-- ANCHOR:adr-017 -->
+## ADR-017: The welcome block is centred text with one form per empty state and Q128's keys
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q123, Q125 and Q128, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-017-context -->
+### Context
+
+Row 7 asks for a centred block while the transcript is empty, with key lines `1 2 3  Activity Inbox Routines` and `/  command menu`; plan row 4 makes it plain text with a form for no bot, loading and refused, always above the composer, and the empty composer's placeholder `Message <bot>`. Q128 later made every typed key text while the composer is focused, so a bare digit and a bare `/` no longer act from the screen's start state.
+
+### Constraints
+
+- Key lines name keys that work from the focused composer the screen starts in.
+- No fill and no border (P5, Q116, Q125).
+<!-- /ANCHOR:adr-017-context -->
+
+---
+
+<!-- ANCHOR:adr-017-decision -->
+### Decision
+
+**We chose**: the tab line reads `Alt+1 2 3  Activity Inbox Routines` and each tab word is its own click target; the menu line reads `Esc /  command menu` and its click opens the menu; `?  every key` opens help (a `?` on an empty draft does too); the send line and the click line focus the composer on a click, and a focused composer stays as it is. The refused form drops the send line, and the no-bot forms have no composer to sit above, because there is no bot to send to: they say `No bots in this repository yet.` with `/bots:create`, or `No bot chosen.` with `b`. The block folds to `? help` below three rows or where its key column does not fit. The typing placeholder is `Message <bot>`; at rest it stays `Enter to type`, the key that focuses it. Colours and the separator come from the sheet.
+<!-- /ANCHOR:adr-017-decision -->
+
+---
+
+<!-- ANCHOR:adr-017-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Keys as they work from the focused composer (chosen)** | every line is true where the screen starts | the lines differ from the mockup's `1 2 3` and `/` | 8/10 |
+| The mockup's `1 2 3` and `/` as drawn | matches the picture | both are text under Q128, so the lines would lie | 2/10 |
+| Add `/` on an empty draft as the menu key | a shorter line | a message may start with `/`, which the CLI's chat reads as a command | 4/10 |
+
+**Why this one**: a key line that does not work where it is read is worse than a longer label.
+<!-- /ANCHOR:adr-017-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-017-consequences -->
+### Consequences
+
+**What improves**: a first-time operator sees the bot, its last run and how to move, and can click every line.
+
+**What it costs**: two labels are longer than the approved mockup.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A terminal without Option as Meta cannot send Alt digits | M | the tab words take a click and `[` `]` `Tab` still switch from the main screen |
+<!-- /ANCHOR:adr-017-consequences -->
+
+---
+
+<!-- ANCHOR:adr-017-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Q123 row 7 and plan row 4 name the block |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_the_welcome_block_draws_each_form` and `tx_26_a_click_on_a_welcome_key_line_runs_its_key` at 80, 100, 120 and 140 columns and 92x12, and the gallery's five welcome states |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-017-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-017-impl -->
+### Implementation
+
+**What changes**: `src/components/welcome.rs`, `src/screens/chat.rs`, `src/components/composer.rs`, `src/state.rs`, tests, frames and the guide.
+
+**How to roll back**: revert the row 7 commit; the pane then draws its one-line empty notes again.
+<!-- /ANCHOR:adr-017-impl -->
+<!-- /ANCHOR:adr-017 -->
+
+<!-- ANCHOR:adr-018 -->
+## ADR-018: Chat failures take a notice row with their key, and a composer click focuses before it places
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q122 and Q125, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-018-context -->
+### Context
+
+Row 5 asks that a composer click focus it and place the caret at the clicked cell, that the docked fields panel's controls act as their keys, and that a queued line be editable by click once 020.007's queue exists. Plan row 5 moves chat failures to a notice row above the composer's top rule with the key that acts on it, the status row keeping screen-wide notices and folding the notice in at 92x12.
+
+### Constraints
+
+- A click runs exactly the key's path.
+- The composer is never covered (Q125).
+<!-- /ANCHOR:adr-018-context -->
+
+---
+
+<!-- ANCHOR:adr-018-decision -->
+### Decision
+
+**We chose**: the notice row holds a chat send's line (a refused send, or the hidden-character removal notice, which has no mark and no key) and a failed transcript read, drawn only while the composer is framed; the key is `Enter send again` (at rest `Enter type`) for a refused send and `r retry` (`Esc r retry` while typing, since `r` is text there) for a read, and a click on the label runs that key's action. A composer click at rest focuses it and keeps the caret, because the resting composer does not draw the draft; in a focused composer it puts the caret on the clicked cell through `draft_index_at`, so wide characters and wrapped rows map the way the arrows walk them. The fields panel draws no control of its own, so its keys are the footer's, which row 2 already made click targets; a test pins the close hint. 020.007's queue does not exist in this crate yet, so the queued-line click is left as this note for that unit.
+<!-- /ANCHOR:adr-018-decision -->
+
+---
+
+<!-- ANCHOR:adr-018-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Notice row with the key's label, click at rest focuses only (chosen)** | one place per failure, no stray caret | the removal notice moves off the status row | 8/10 |
+| Place the caret on a click at rest too | one click | the caret lands on a cell the operator did not see | 3/10 |
+| Keep chat failures on the status row | no layout change | plan row 5 asks otherwise | 1/10 |
+
+**Why this one**: each choice keeps a click equal to the key it names and says each failure once.
+<!-- /ANCHOR:adr-018-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-018-consequences -->
+### Consequences
+
+**What improves**: a chat failure sits next to the line it affects, with the way out beside it.
+
+**What it costs**: one transcript row while a chat failure stands.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A long failure line is clipped | L | the key label is kept whole and the line ellipsed |
+<!-- /ANCHOR:adr-018-consequences -->
+
+---
+
+<!-- ANCHOR:adr-018-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | row 5 and plan row 5 name them |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_a_chat_failure_draws_on_the_notice_row`, `tx_26_a_composer_click_places_the_caret` and `tx_26_the_fields_panel_closes_from_its_footer_hint` at 80 to 140 columns, and 92x12 for the fold |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-018-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-018-impl -->
+### Implementation
+
+**What changes**: `src/state.rs`, `src/screens/chat.rs`, `src/components/status_line.rs`, `src/components/composer.rs`, tests, frames and the guide.
+
+**How to roll back**: revert the row 5 commit.
+<!-- /ANCHOR:adr-018-impl -->
+<!-- /ANCHOR:adr-018 -->
+
+<!-- ANCHOR:adr-019 -->
+## ADR-019: An ask's choice takes a click as the arrows and Enter take it
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q122, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-019-context -->
+### Context
+
+Row 4 makes approve, deny and answer on a needs-you ask click targets that take the key's path, confirm step included. The panel lists its choices as numbered rows (approve once, the grant, deny, type an answer, or the item's own options), and `Enter` on the cursor row runs the same code a digit does.
+
+### Constraints
+
+- A click never skips a confirmation.
+<!-- /ANCHOR:adr-019-context -->
+
+---
+
+<!-- ANCHOR:adr-019-decision -->
+### Decision
+
+**We chose**: a click on a list row of the open panel moves the cursor to that row and runs `Enter`'s action (`PickRow`), so a plain choice answers as its digit does, the grant row opens its confirm line and writes nothing, a row out of view pages toward it, and the type row starts the typed answer. While the confirm line is open a row click does nothing, so only `Enter` or the footer's `Enter confirm` accepts it. The question, the panel's own rule and the list under the panel pick nothing.
+<!-- /ANCHOR:adr-019-decision -->
+
+---
+
+<!-- ANCHOR:adr-019-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Cursor then `Enter` (chosen)** | one path for every row, a row past nine included | none found | 9/10 |
+| Send the digit | the digit's own words | no digit reaches a tenth row | 6/10 |
+
+**Why this one**: `Enter` on the cursor row is the key path that holds for every row and keeps the confirm line.
+<!-- /ANCHOR:adr-019-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-019-consequences -->
+### Consequences
+
+**What improves**: an ask is answered by click as by key.
+
+**What it costs**: none beyond the hit test.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The hit test drifts from the drawn window | M | `list_row_at` reads the same layout, rule and marker the panel draws, and the test runs at 80 to 140 columns |
+<!-- /ANCHOR:adr-019-consequences -->
+
+---
+
+<!-- ANCHOR:adr-019-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | row 4 names it |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_a_click_on_an_ask_choice_takes_the_key_path` at 80, 100, 120 and 140 columns |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-019-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-019-impl -->
+### Implementation
+
+**What changes**: `src/layout/overlay.rs`, `src/state.rs`, tests and the guide.
+
+**How to roll back**: revert the row 4 commit.
+<!-- /ANCHOR:adr-019-impl -->
+<!-- /ANCHOR:adr-019 -->

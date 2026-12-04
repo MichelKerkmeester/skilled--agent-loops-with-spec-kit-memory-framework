@@ -27,7 +27,7 @@ import { processAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/lo
 import { buildActivity } from './activity.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCronStarts } from './cron-translator.js';
-import { listBots } from './conversation.js';
+import { listBots, readLastChat } from './conversation.js';
 import { identityGuard, identityKey } from './identity.js';
 import { checkInstalls, checkInstallsFor, defaultSeams, isBotId, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
 import { printLabel, UNKNOWN } from './launchctl-print.js';
@@ -189,6 +189,8 @@ export interface CheckoutScope {
   identity: string | null;
   /** The ids of the bots the checkout defines, sorted. */
   bots: string[];
+  /** The defined bot this checkout's identity last chatted with, or null. */
+  lastBot: string | null;
 }
 
 /** What a status read takes: the state root, the caller's environment and the seams. */
@@ -524,11 +526,15 @@ function identityForKey(snapshot: IndexSnapshot, key: string): string {
  *
  * @param checkoutRoot - The checkout the caller acts for.
  * @param env - The environment the identity resolves under.
- * @returns The identity, null while the checkout has none, and the bots it defines.
+ * @param stateRoot - The state root that holds the identity's last chat record, when the caller has one.
+ * @returns The identity, null while the checkout has none, the bots it defines and the one it last chatted with.
  */
-export function checkoutScope(checkoutRoot: string, env: NodeJS.ProcessEnv = process.env): CheckoutScope {
+export function checkoutScope(checkoutRoot: string, env: NodeJS.ProcessEnv = process.env, stateRoot?: string): CheckoutScope {
   const resolved = identityGuard(checkoutRoot, env);
-  return { identity: resolved.ok ? resolved.value.identity : null, bots: listBots(checkoutRoot) };
+  const identity = resolved.ok ? resolved.value.identity : null;
+  const bots = listBots(checkoutRoot);
+  const recorded = identity !== null && stateRoot !== undefined ? readLastChat(stateRoot, identity) : null;
+  return { identity, bots, lastBot: recorded !== null && bots.includes(recorded) ? recorded : null };
 }
 
 /**

@@ -101,7 +101,7 @@ fn working_text(state: &State, look: &Look) -> Option<String> {
 
 /// The status row's text, the failure line or the working text that applies.
 pub fn status_text(state: &State, look: &Look) -> String {
-    if state.last_error.is_some() {
+    if state.last_error.is_some() && crate::state::chat_notice(state).is_none() {
         return failure_text(state);
     }
     working_text(state, look).unwrap_or_default()
@@ -150,7 +150,9 @@ fn lead_parts(
     if let Some(hint) = crate::state::exit_hint_text(state, width) {
         return Some(vec![(hint, look.role(|roles| roles.status))]);
     }
-    if let Some(line) = state.last_error.as_ref() {
+    // A chat failure the Chat pane draws on its own notice row is said there alone.
+    let shown = crate::state::chat_notice(state).is_none();
+    if let Some(line) = state.last_error.as_ref().filter(|_| shown) {
         // A send's removal notice is not a failure, so it draws plain and carries no mark.
         if crate::state::is_notice(line) {
             return Some(vec![(failure_text(state), look.role(|roles| roles.status))]);

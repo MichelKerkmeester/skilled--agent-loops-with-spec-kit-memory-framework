@@ -7,12 +7,12 @@
 // the paste.
 
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { appendMessage, CHAT_SOURCE, CONVERSATION_LABEL, conversationFile, humanMessage, readConversation } from '../lib/conversation.js';
+import { appendMessage, CHAT_SOURCE, CONVERSATION_LABEL, conversationFile, humanMessage, lastChatFile, readConversation, readLastChat } from '../lib/conversation.js';
 import { readNeedsYouItem } from '../lib/needs-you.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { setSecret } from '../lib/secrets.js';
@@ -85,6 +85,10 @@ describe('bots chat', () => {
     const all = records(world);
     expect(all).toHaveLength(1);
     expect(all[0].dispatch.source).toBe('chat');
+
+    // The send records the bot chatted with, owner-only, so the screen opens on it next time.
+    expect(readLastChat(world.stateRoot, IDENTITY)).toBe('manual-ok');
+    expect(statSync(lastChatFile(world.stateRoot, IDENTITY)).mode & 0o777).toBe(0o600);
   }, 120_000);
 
   it('routing sends an addressed message to the other bot', () => {
@@ -125,6 +129,8 @@ describe('bots chat', () => {
 
     expect(existsSync(fileOf(world, 'manual-ok'))).toBe(false);
     expect(stubRunCount(world)).toBe(0);
+    // A refused send records no bot.
+    expect(readLastChat(world.stateRoot, IDENTITY)).toBeNull();
   }, 120_000);
 
   it('an empty message or an address with nothing after it exits 2', () => {

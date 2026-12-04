@@ -58,8 +58,8 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 137 states.
-const STATES: [(&str, usize); 33] = [
+/// number of gallery entries it holds. The counts add up to the library's 142 states.
+const STATES: [(&str, usize); 34] = [
     ("activity_row", 9),
     ("banner", 2),
     ("composer", 7),
@@ -92,6 +92,7 @@ const STATES: [(&str, usize); 33] = [
     ("theme_list", 2),
     ("too_small", 1),
     ("turn", 8),
+    ("welcome", 5),
     ("working_line", 1),
 ];
 
@@ -930,6 +931,12 @@ fn surrounding_state(case: &str, cols: u16, rows: u16) -> bots_tui::state::State
         ),
         _ => chat_support::land_chat(&mut state, "chat-transcript.json"),
     }
+    if case == "notice" {
+        state.last_error = Some(bots_tui::state::StatusLine {
+            source: bots_tui::state::Source::ChatSend,
+            text: "bots-ui: chat refused".to_string(),
+        });
+    }
     if case == "working" {
         state.chat_view.sending = Some(ChatSending {
             bot: chat_support::hello(),
@@ -941,8 +948,9 @@ fn surrounding_state(case: &str, cols: u16, rows: u16) -> bots_tui::state::State
     state
 }
 
-/// The composer stands with every neighbour it has today: the caption and the folded ask above
-/// it, the transcript and the working line above them, the status row and the footer below it,
+/// The composer stands with every neighbour it has today: the caption, the welcome block, the
+/// folded ask and the notice row above it, the transcript and the working line above them, the
+/// status row and the footer below it,
 /// and the fields panel, the command menu, help and the theme list docked under it. At four sizes
 /// each neighbour keeps its order, none shares the composer's row, the prompt row is drawn and,
 /// while typing, the cursor stands on it.
@@ -952,7 +960,7 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
     use bots_tui::state::{update, Msg};
     for (cols, rows) in SURROUNDING_SIZES {
         let status_row = usize::from(rows) - 3;
-        for case in ["loading", "failed", "empty", "rows", "working"] {
+        for case in ["loading", "failed", "empty", "rows", "working", "notice"] {
             let mut state = surrounding_state(case, cols, rows);
             if case != "working" {
                 update(&mut state, Msg::Key(Key::Enter));
@@ -975,6 +983,33 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 .position(|row| row.contains("Ship the release?") && !row.contains('\u{258c}'))
             {
                 assert!(ask < drawn.prompt, "{case} at {cols}x{rows}: ask");
+            }
+            // The welcome block of an empty, loading or failed conversation stands above the
+            // composer and never on its row.
+            if let Some(welcome) = drawn
+                .rows
+                .iter()
+                .position(|row| row.contains("send to hello") || row.trim() == "? help")
+            {
+                assert!(welcome < drawn.prompt, "{case} at {cols}x{rows}: welcome");
+            }
+            // A chat failure stands on the notice row right above the composer's top rule, or on
+            // the status row where the composer has no rules.
+            if case == "notice" {
+                let at = drawn
+                    .rows
+                    .iter()
+                    .position(|row| row.contains("chat refused"))
+                    .unwrap_or_else(|| panic!("no notice at {cols}x{rows}"));
+                let framed = drawn.prompt >= 3
+                    && drawn.rows[drawn.prompt - 1].contains(&"\u{2500}".repeat(20));
+                let want = if framed { drawn.prompt - 2 } else { status_row };
+                assert_eq!(
+                    at,
+                    want,
+                    "notice at {cols}x{rows}:\n{}",
+                    drawn.rows.join("\n")
+                );
             }
             if case != "working" {
                 let (_, y) = drawn.cursor.expect("typing shows the cursor");
