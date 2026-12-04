@@ -78,8 +78,8 @@ One line per changed or new key. `Today` is the key that does the job now, or `N
 | None | `Esc`, `Ctrl+O` | the transcript viewer | Close the viewer and restore the Chat scroll. Label `Esc/Ctrl+O close`, line 1 | TX-18 |
 | None | `Alt+H` | `main`, Chat tab | Toggle code highlighting off and on. Without Option as Meta it has no fallback in this delta. Label `Alt+H highlight`, help only | TX-19 |
 | `Alt+1..4`, `[` or `]`, with no way back | `Esc` | `main`, `inbox`, a drill pending | Return to the tab and row the drill left. The tab bar shows the origin as a short crumb until then. With no drill pending `Esc` still does nothing (PD-6). Label `Esc back`, line 1 | TX-24 |
-| None, the screen reads no mouse event | Wheel | under `--mouse` | Scroll the list, the transcript or the panel under the pointer one step. No footer label. Help lists `wheel scroll` while the flag is on | TX-26 |
-| None | Click | under `--mouse` | Select the tab or the row under the pointer. No footer label. Help lists `click select` while the flag is on | TX-26 |
+| None, the screen reads no mouse event | Wheel | on by default, off under `--no-mouse` (Q122) | Scroll the list, the transcript or the panel under the pointer one step. No footer label. Help lists `wheel scroll` while the mouse is captured | TX-26 |
+| None | Click | on by default, off under `--no-mouse` (Q122) | Select the tab or the row under the pointer, keeping the drawn window. Help lists `click select` and the terminal's selection key (`Fn`, `Option` or `Shift`-drag) while the mouse is captured | TX-26 |
 | `Backspace`, one character | `Backspace` | `chat` typing, the caret just after a paste chip | Remove the whole chip. Label `Bksp delete`, as today | TX-27 |
 | None, `@` is text | `@` | `chat` typing, at a word start | Insert `@` and open a file list that narrows as the operator types. Label `@ file`, help only | TX-28 |
 | None | Printable keys, `Backspace` | the file list | Edit the text after `@` in the draft and narrow the list. A space, or a `Backspace` that removes the `@`, closes the list. No new label | TX-28 |
@@ -112,7 +112,7 @@ Each ruling below is in the approved map. The approval of section 7 covers each 
 | AM:248, `Tab` and `Shift+Tab` are not bound | Both select a tab in `main` and `inbox`. `Tab` stays unbound in `palette`, so the research's ruling against `Tab` to accept a menu row holds | PH-01 |
 | AM:249, `Shift+Enter` is not bound | `Shift+Enter` and `Alt+Enter` insert a line feed in `chat` typing where the terminal reports the modifier. Elsewhere both still send the draft. `Ctrl+Enter` stays unbound | TX-11 |
 | AM:252, `Ctrl+R` is not bound | `Ctrl+R` opens the history search in `chat` typing. A double `Esc` and `Ctrl+D` as delete stay out | TX-05 |
-| AM:253, the mouse is not bound | The wheel and a click bind under the `--mouse` flag only. `q`, `Delete` and `Ctrl+Tab` stay unbound | TX-26 |
+| AM:253, the mouse is not bound | The wheel and a click bind while the mouse is captured, on by default and off under `--no-mouse` (Q122). `q`, `Delete` and `Ctrl+Tab` stay unbound | TX-26 |
 | AM:171 (line 171 of the approved map), every printable key is text in a typed line | Two cases leave the rule in `chat` typing: `@` at a word start opens the file list, and a backslash before `Enter` becomes a line feed. In a typed answer and the menu's filter line every printable key stays text | TX-28, TX-11 |
 | AM:114 and AM:115, `Up` on the first draft row and `Down` on the last put a sent line in the draft | With a typed draft neither walks the history. Both still do in an empty composer and in an unedited recalled line | PH-03 |
 | AM:221 to AM:235 and AM:217, the footer lines and the priority rule of UI-24 | Section 5 replaces the priority tiers and moves `[ ] cycle`, `PgUp/PgDn page` and `Ctrl+C exit` to help only in the contexts section 1 names. The rule of AM:28 that a bound key is drawn in its footer or listed in help still holds | PH-02, PH-05 |
@@ -155,7 +155,7 @@ Each new key, and each key that gains a case, against the 84 rows of `specs/syst
 | `Up`, `Down`, `Enter`, `Esc` | the theme list | None, the context is new | No clash |
 | `Up`, `Down`, `PgUp`, `PgDn`, `Home`, `End`, `Esc`, `Ctrl+O` | the transcript viewer | None, the context is new | No clash |
 | `Esc` | `main`, `inbox`, a drill pending | None. AM:247 leaves it unbound | No clash, a reversal of AM:247 |
-| Wheel, click | under `--mouse` | None, the approved map binds no mouse event | No clash, a reversal of AM:253 |
+| Wheel, click | on by default, off under `--no-mouse` | None, the approved map binds no mouse event | No clash, a reversal of AM:253 |
 | `Backspace` | `chat` typing, the caret after a chip | AM:120, `Backspace` deletes one character | No clash, split by the caret condition |
 | `@` | `chat` typing, at a word start | AM:111, printable keys are text | No clash, a reversal of AM:171 |
 | Printable keys, `Backspace`, `Up`, `Down`, `Enter`, `Esc` | the file list | None, the mode is new and exclusive | No clash |

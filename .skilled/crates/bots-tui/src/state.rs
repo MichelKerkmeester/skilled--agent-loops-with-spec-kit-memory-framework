@@ -469,6 +469,8 @@ pub struct State {
     pub answered: Vec<AnsweredRow>,
     /// The checkout passed as `--repo`, which names this screen's own identity.
     pub checkout: Option<String>,
+    /// The key the terminal takes to select text while the mouse is captured.
+    pub select: crate::keys::SelectKey,
     /// The identity of the status bot row whose path is the checkout, once a status read names one.
     pub own_identity: Option<String>,
     /// The needs-you items the last status read lists under another identity.
@@ -517,6 +519,7 @@ impl Default for State {
             pending_verbs: Default::default(),
             answered: Default::default(),
             checkout: Default::default(),
+            select: Default::default(),
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
@@ -2062,9 +2065,12 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
             .collect();
         groups.push(("Answering a prompt".to_string(), labels));
     }
-    // The wheel and the click bind only under `--mouse`, so help names them only then.
+    // The wheel and the click bind only while the mouse is captured, so help names them only
+    // then, with the key that still selects text past the capture.
     if state.mouse {
-        groups.push(("Mouse".to_string(), keys::MOUSE_LABELS.to_vec()));
+        let mut labels = keys::MOUSE_LABELS.to_vec();
+        labels.push(state.select.label());
+        groups.push(("Mouse".to_string(), labels));
     }
     let closed = Cond::default();
     let confirming = Cond {

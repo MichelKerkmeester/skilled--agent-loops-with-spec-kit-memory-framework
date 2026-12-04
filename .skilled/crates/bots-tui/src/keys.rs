@@ -1404,17 +1404,56 @@ pub const CHAT_ROWS: &[Row] = &[
     },
 ];
 
-/// The mouse's labels under `--mouse`, which help lists in a group of their own.
+/// The mouse's labels while the screen captures it, which help lists in a group of their own
+/// after the label of the key that selects text past the capture.
 pub const MOUSE_LABELS: [&str; 2] = ["wheel scroll", "click select"];
 
-/// What the wheel and the click do, written out for the help panel.
-const MOUSE_HELP: [(&str, &str); 2] = [
+/// What the wheel, the click and the selection keys do, written out for the help panel.
+const MOUSE_HELP: [(&str, &str); 5] = [
     (
         "wheel scroll",
         "Scroll the open panel, the list or the transcript one step",
     ),
-    ("click select", "Select the tab under the pointer"),
+    (
+        "click select",
+        "Select the tab or the row under the pointer",
+    ),
+    (
+        "Fn-drag select text",
+        "Select text in the terminal while the screen holds the mouse",
+    ),
+    (
+        "Option-drag select text",
+        "Select text in the terminal while the screen holds the mouse",
+    ),
+    (
+        "Shift-drag select text",
+        "Select text in the terminal while the screen holds the mouse",
+    ),
 ];
+
+/// The key a terminal takes to select text while a program captures the mouse.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SelectKey {
+    /// macOS Terminal: hold Fn while dragging.
+    Fn,
+    /// iTerm2: hold Option while dragging.
+    Option,
+    /// xterm and most other terminals: hold Shift while dragging.
+    #[default]
+    Shift,
+}
+
+impl SelectKey {
+    /// The help label that names the key.
+    pub fn label(self) -> &'static str {
+        match self {
+            SelectKey::Fn => "Fn-drag select text",
+            SelectKey::Option => "Option-drag select text",
+            SelectKey::Shift => "Shift-drag select text",
+        }
+    }
+}
 
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
 const SHELL_SPLIT: usize = 11;

@@ -3153,6 +3153,11 @@ fn tx_26_help_names_the_mouse_only_under_the_flag() {
     let drawn = draw(&state, 80, 60).join("\n");
     assert!(drawn.contains("wheel scroll"), "{drawn}");
     assert!(drawn.contains("click select"), "{drawn}");
+    // The key that selects text past the capture is the terminal's own.
+    assert!(drawn.contains("Shift-drag select text"), "{drawn}");
+    state.select = bots_tui::keys::SelectKey::Fn;
+    let drawn = draw(&state, 80, 60).join("\n");
+    assert!(drawn.contains("Fn-drag select text"), "{drawn}");
 }
 
 /// A left click at one cell under the flag, as the event source maps it.
