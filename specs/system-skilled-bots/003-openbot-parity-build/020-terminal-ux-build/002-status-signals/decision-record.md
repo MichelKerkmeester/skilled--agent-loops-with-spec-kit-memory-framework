@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 2: status-signals"
-description: "The readings the unit orchestrator took while the operator slept under Q110: the build-time readings of TX-01 held offline, the spinner's reach and the non-tty Mono rule, and the fix-round readings that answered the Z2 round 1 review."
+description: "The readings the unit orchestrator took while the operator slept under Q110: the build-time readings of TX-01 held offline, the spinner's reach and the non-tty Mono rule, the fix-round readings that answered the Z2 round 1 review, and the close readings on the hang-up red proof and AC-009."
 trigger_phrases:
   - "status signals decision record"
 importance_tier: "normal"
@@ -786,3 +786,192 @@ The Z2 round 1 review's P2-5, "small behaviour notes on the finished-run line". 
 **How to roll back**: revert the commit, which brings back the single name and the muted failed mark.
 <!-- /ANCHOR:adr-008-impl -->
 <!-- /ANCHOR:adr-008 -->
+
+---
+
+<!-- ANCHOR:adr-009 -->
+## ADR-009: The hang-up red proof holds each tick 900 ms, not the reviewer's 600 ms
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-009-context -->
+### Context
+
+The Z2 round 2 review's N2: a message handled just before the terminal hangs up is drawn on the dead terminal, and the loop returned 1 where the hang-up test expects 129. The coordinator's ruling asked for the reviewer's forcing as the red proof, a 600 ms hold before each tick is handled in a scratch copy, failing 20 of 20. On this machine that forcing failed 0 of 20. The operator is asleep and the order Q110 asks for the sound option.
+
+### Constraints
+
+- The forcing stays out of the committed code.
+- The red must be the reported symptom: exit through the in-loop draw failure, not some other failure of the same test.
+<!-- /ANCHOR:adr-009-context -->
+
+---
+
+<!-- ANCHOR:adr-009-decision -->
+### Decision
+
+**We chose**: a 900 ms hold before each tick is handled, with the in-loop draw failure returning 77 in the scratch copy so that path can be told apart.
+
+**How it works**: the race needs a tick handled across the hang-up. The pump sends no tick after a hang-up, so a hold only spans it when the hang-up lands inside the hold. Here the 1 s tick landed after the hang-up, so 600 ms never spanned it. A 900 ms hold covers most phases and stays under the 1 s tick, so the loop is never starved. Unfixed it failed 12 of 20, each with `Some(77)`. Fixed it failed 0 of 20, and a trace showed 9 of those 20 runs drew on the hung-up terminal and still left with 129.
+<!-- /ANCHOR:adr-009-decision -->
+
+---
+
+<!-- ANCHOR:adr-009-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **900 ms hold (chosen)** | the reported symptom, red against green under one forcing | 12 of 20, not 20 of 20 | 8/10 |
+| The reviewer's 600 ms hold | the ruling's figure | 0 of 20 on this machine, so it proves nothing here | 2/10 |
+| 1 100 ms hold | spans every phase | ticks arrive faster than they are handled, so the screen never draws and the test fails for another reason | 1/10 |
+
+**Why this one**: it is the only hold measured here that gives the reported exit path red and the fix green.
+<!-- /ANCHOR:adr-009-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-009-consequences -->
+### Consequences
+
+**What improves**:
+- the fix is proved on the path it changes, with the trace counting the runs that took it.
+
+**What it costs**:
+- the red count is 12 of 20 where the ruling named 20 of 20.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The forcing's reach depends on the machine's phase | L | all three holds and their counts are in the commit body |
+<!-- /ANCHOR:adr-009-consequences -->
+
+---
+
+<!-- ANCHOR:adr-009-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the ruling's forcing gave no red here |
+| 2 | **Beyond Local Maxima?** | PASS | three holds were run |
+| 3 | **Sufficient?** | PASS | 12 of 20 red at exit 77, 0 of 20 after |
+| 4 | **Fits Goal?** | PASS | the forcing stays out of the committed code |
+| 5 | **Open Horizons?** | PASS | the reviewer can rerun any of the three holds |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-009-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-009-impl -->
+### Implementation
+
+**What changes**: `src/app.rs`, commit `531ecf52c96`. When a draw inside the loop fails, the loop asks for a pending signal and then for a hang-up before it falls back to exit 1.
+
+**How to roll back**: revert the commit, which brings back exit 1 on any failed draw.
+<!-- /ANCHOR:adr-009-impl -->
+<!-- /ANCHOR:adr-009 -->
+
+---
+
+<!-- ANCHOR:adr-010 -->
+## ADR-010: AC-009 stays Unmet while AC-001 and AC-007 do
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-010-context -->
+### Context
+
+The coordinator's close ruling marks every acceptance row Met except AC-001 and AC-007, which stay Unmet while TX-01 is held. AC-009's own Then asks for strict validation to pass and for no row to read `Unmet`. With AC-001 and AC-007 Unmet its check prints 2, so it cannot be Met honestly. The operator is asleep and the order Q110 asks for the sound option.
+
+### Constraints
+
+- A `Met` row names evidence that was actually observed.
+- The TX-01 hold is the operator's to lift (question #18).
+<!-- /ANCHOR:adr-010-context -->
+
+---
+
+<!-- ANCHOR:adr-010-decision -->
+### Decision
+
+**We chose**: AC-009 stays `Unmet`, noting that strict validation passes and that its only gap is the two held rows.
+
+**How it works**: AC-009 turns Met on its own once AC-001 and AC-007 do, with no other change.
+<!-- /ANCHOR:adr-010-decision -->
+
+---
+
+<!-- ANCHOR:adr-010-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Keep AC-009 Unmet (chosen)** | the row says what its check prints | three Unmet rows where the ruling named two | 9/10 |
+| Mark AC-009 Met | matches the ruling's wording | its own check prints 2, so the evidence would be false | 1/10 |
+
+**Why this one**: a Met row on a check that fails is the kind of claim this record exists to prevent.
+<!-- /ANCHOR:adr-010-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-010-consequences -->
+### Consequences
+
+**What improves**:
+- every row reads what its check prints.
+
+**What it costs**:
+- the unit shows three Unmet rows, all from the one TX-01 hold.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A reader counts three open problems where there is one | L | AC-009's cell names the hold as its only gap |
+<!-- /ANCHOR:adr-010-consequences -->
+
+---
+
+<!-- ANCHOR:adr-010-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | AC-009's check prints 2 with the held rows |
+| 2 | **Beyond Local Maxima?** | PASS | both readings were weighed |
+| 3 | **Sufficient?** | PASS | one status cell |
+| 4 | **Fits Goal?** | PASS | the unit stays In Progress either way |
+| 5 | **Open Horizons?** | PASS | the row closes with TX-01 |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-010-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-010-impl -->
+### Implementation
+
+**What changes**: the AC-009 cell in `acceptance-criteria.md`.
+
+**How to roll back**: mark the row Met if the operator rules that the held rows do not count against it.
+<!-- /ANCHOR:adr-010-impl -->
+<!-- /ANCHOR:adr-010 -->

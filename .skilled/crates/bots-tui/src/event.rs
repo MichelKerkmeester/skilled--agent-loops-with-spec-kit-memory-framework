@@ -407,6 +407,17 @@ mod tests {
     }
 
     #[test]
+    fn tx_07_the_terminal_source_keeps_the_flag_it_is_handed() {
+        // The pump reads the source's own flag, so a source that drops the one the loop hands it
+        // would tick once a second while a send is out.
+        let flag = std::sync::Arc::new(AtomicBool::new(false));
+        let mut source = TerminalEvents::new(Box::new(SystemClock));
+        assert!(!std::sync::Arc::ptr_eq(&source.working, &flag));
+        source.watch_working(std::sync::Arc::clone(&flag));
+        assert!(std::sync::Arc::ptr_eq(&source.working, &flag));
+    }
+
+    #[test]
     fn closed_input_is_one_event() {
         let (tx, rx) = std::sync::mpsc::channel();
         Box::new(ScriptedEvents::new(vec![])).run(tx);

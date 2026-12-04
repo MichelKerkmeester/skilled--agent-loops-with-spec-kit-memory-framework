@@ -9,10 +9,10 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals"
-    last_updated_at: "2026-12-02T08:00:00Z"
-    last_updated_by: "020-plan"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_at: "2026-12-04T02:40:00Z"
+    last_updated_by: "020-002-close"
+    recent_action: "Closed the Z2 round 2 review; TX-01 stays held, so the unit stays In Progress"
+    next_safe_action: "The operator rules on the TX-01 hold (question #18)"
     blockers: []
     key_files: []
     session_dedup:
@@ -83,7 +83,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals` prints `RESULT: PASSED` |
-| Build | In Progress | HANDOFF BUILD at `920c371464e` or later, TX-01 held (ADR-001) |
+| Build | In Progress | TX-07, TX-08, TX-21 and TX-23 built; Z2 round 2 returned pass and the close fixed N1 and N2 at `531ecf52c96`. TX-01 held for the operator (ADR-001, question #18), so AC-001, AC-007 and AC-009 stay Unmet |
 
 ### Deviations and findings
 
