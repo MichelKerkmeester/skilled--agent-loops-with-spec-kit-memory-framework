@@ -1494,6 +1494,7 @@ fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
 fn tx_26_a_wheel_step_scrolls_the_transcript_one_step() {
     let mut state = chat_state_at(80, 24, ten_turns());
     state.active_tab = Tab::Chat;
+    state.mouse = true;
     state.chat_view.bot = Some(BotId("hello".into()));
     assert!(bots_tui::state::chat_max_scroll(&state) >= 2);
     update(&mut state, Msg::Wheel { up: true });

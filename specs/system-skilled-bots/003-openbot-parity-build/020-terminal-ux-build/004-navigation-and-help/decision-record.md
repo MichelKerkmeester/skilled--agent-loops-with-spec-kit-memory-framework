@@ -8,9 +8,9 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
-    last_updated_at: "2026-12-04T06:00:00Z"
-    last_updated_by: "020-004-build"
-    recent_action: "Recorded ADR-001 to ADR-007 for the build"
+    last_updated_at: "2026-12-04T07:30:00Z"
+    last_updated_by: "020-004-fix"
+    recent_action: "Added ADR-009 in fix round 1"
     next_safe_action: "The operator confirms or reverses each reading"
     blockers: []
     key_files: []
@@ -167,7 +167,7 @@ The approved key map says `d` opens the detail below 120 columns and does nothin
 <!-- ANCHOR:adr-002-consequences -->
 ### Consequences
 
-**What it costs**: the guides say 100 columns.
+**What it costs**: the guides say 100 columns, and `key-map.md` still says 120 at its lines 48 and 218. The reading is put to the operator as question #28 in the night's questions file, beside #26 and #27 for ADR-003 and ADR-006.
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
@@ -426,7 +426,7 @@ TX-24 returns `Esc` to the tab and row a drill left and shows the origin as a sh
 <!-- ANCHOR:adr-005-consequences -->
 ### Consequences
 
-**What it costs**: the guides describe one level.
+**What it costs**: the guides describe one level. The crumb is drawn only where the tab bar's chosen form still fits it, so on a narrow bar it gives way and the tab labels and the right-hand text stay (fix round 1, after the Z2 review found the crumb taking them below 80 columns). `Esc back` on footer line 1 still names the way back there.
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
@@ -717,3 +717,90 @@ T000's crate order check needs no `Unmet` row in `003-composer-editing/acceptanc
 **How to roll back**: none needed.
 <!-- /ANCHOR:adr-008-impl -->
 <!-- /ANCHOR:adr-008 -->
+
+---
+
+<!-- ANCHOR:adr-009 -->
+## ADR-009: The command menu leaves the exit keys out
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-009-context -->
+### Context
+
+ADR-004 lists the opening context's keys in the menu, and `Ctrl+C exit` and `Ctrl+D exit` were two of them. An exit quits on a second press of the same key, and a run from the menu closes the menu. The Z2 review ran each entry twice and neither quit: both returned no effect. The coordinator's ruling asked for the entries to complete an exit or to leave the menu, whichever is simpler.
+
+### Constraints
+
+- An entry runs what its key does there (ADR-004), so an entry that cannot do that misleads.
+- The footer and help already name both exit keys on every tab.
+<!-- /ANCHOR:adr-009-context -->
+
+---
+
+<!-- ANCHOR:adr-009-decision -->
+### Decision
+
+**We chose**: leave both exit keys out of the menu, as its own key is left out. `palette_keys` skips `Action::Exit` beside `Action::OpenPalette`, and `tx_14_the_menu_lists_no_exit_key` holds it on Routines, Activity and the empty shell.
+<!-- /ANCHOR:adr-009-decision -->
+
+---
+
+<!-- ANCHOR:adr-009-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Leave them out (chosen)** | one line, no new path to quit | the menu no longer names how to quit | 8/10 |
+| Make an entry quit at once | the entry does what its label says | a stray `Enter` in the menu quits with no second press, unlike the key | 4/10 |
+| Make an entry arm the hint and keep it across the menu's close | the key's two-press rule holds | a new state the hint does not carry today, for a path the footer already covers | 5/10 |
+
+**Why this one**: it is the simpler fix the ruling allows and it keeps the two-press rule under Q110.
+<!-- /ANCHOR:adr-009-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-009-consequences -->
+### Consequences
+
+**What it costs**: two menu rows. The golden menu frames each lose two rows, and the guides say the exit keys stay out.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The reading is taken as the operator's | L | It cites Q110 and the handoff names it |
+<!-- /ANCHOR:adr-009-consequences -->
+
+---
+
+<!-- ANCHOR:adr-009-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the review ran both entries and neither quit |
+| 2 | **Beyond Local Maxima?** | PASS | three options were weighed |
+| 3 | **Sufficient?** | PASS | no entry is listed that cannot do what its key does |
+| 4 | **Fits Goal?** | PASS | D10 and ADR-004 stay as written |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-009-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-009-impl -->
+### Implementation
+
+**What changes**: `palette_keys` in `src/state.rs`, the menu tests that count entries, the golden menu frames and the two guides.
+
+**How to roll back**: drop `Action::Exit(_)` from the skip in `palette_keys` and rewrite the golden.
+<!-- /ANCHOR:adr-009-impl -->
+<!-- /ANCHOR:adr-009 -->

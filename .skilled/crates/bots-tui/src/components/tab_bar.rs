@@ -132,14 +132,21 @@ fn text_width(text: &str) -> u16 {
 /// A form cannot be chosen without the width of the right-hand text, and that text is the header's
 /// to word, so the row reads it here. Reading it once is what keeps the bar and the rule drawn
 /// under it on the same form.
+///
+/// The form is chosen without the drill crumb, and the crumb draws only where that form still fits
+/// with it, so a pending drill never costs the bar its labels or its right-hand text, which is
+/// where the stale age and a down listener are named.
 pub fn row(state: &State, width: u16) -> Row {
     let (text, _) = right_text(state);
     let right_width = text_width(&text);
-    let form = Form::ORDER
+    let found = Form::ORDER
         .into_iter()
-        .find(|form| fits(state, *form, width, right_width))
-        .unwrap_or(Form::CompactBare);
-    let (runs, active) = layout(state, form);
+        .find(|form| fits(state, *form, width, right_width, false));
+    let form = found.unwrap_or(Form::CompactBare);
+    let crumb = found.is_some()
+        && state.drill_origin.is_some()
+        && fits(state, form, width, right_width, true);
+    let (runs, active) = layout(state, form, crumb);
     let drawn = form.holds_right();
     Row {
         form,
@@ -151,8 +158,8 @@ pub fn row(state: &State, width: u16) -> Row {
 
 /// Whether one form fits a row: the leading margin, the text on each side and one blank between
 /// them, with one column left at the right edge.
-fn fits(state: &State, form: Form, width: u16, right_width: u16) -> bool {
-    let end = layout(state, form)
+fn fits(state: &State, form: Form, width: u16, right_width: u16, crumb: bool) -> bool {
+    let end = layout(state, form, crumb)
         .0
         .last()
         .map_or(MARGIN, |run| run.column + run.width());
@@ -165,8 +172,9 @@ fn fits(state: &State, form: Form, width: u16, right_width: u16) -> bool {
 /// The runs of one form and the columns the active tab covers, its own cell on each side included.
 ///
 /// A tab shows its label in every full form and in the compact form only while it is the active
-/// one, which is why an inactive tab of the compact form is its digit alone.
-fn layout(state: &State, form: Form) -> (Vec<Run>, (u16, u16)) {
+/// one, which is why an inactive tab of the compact form is its digit alone. The drill crumb is
+/// laid out only when asked for.
+fn layout(state: &State, form: Form, crumb: bool) -> (Vec<Run>, (u16, u16)) {
     let count = open_count(state);
     let mut runs: Vec<Run> = Vec::new();
     let mut active = (0, 0);
@@ -232,7 +240,7 @@ fn layout(state: &State, form: Form) -> (Vec<Run>, (u16, u16)) {
         }
     }
     // After a drill the bar names the tab it left, the one Esc returns to, as a short muted crumb.
-    if let Some(origin) = state.drill_origin.as_ref() {
+    if let Some(origin) = state.drill_origin.as_ref().filter(|_| crumb) {
         let left = TABS
             .into_iter()
             .find(|(tab, _)| *tab == origin.tab())

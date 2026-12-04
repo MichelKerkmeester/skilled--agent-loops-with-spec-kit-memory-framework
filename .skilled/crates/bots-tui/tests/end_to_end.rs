@@ -465,3 +465,30 @@ fn tx_23_a_piped_screen_writes_no_colour() {
     // empty result above would prove nothing.
     assert!(!colour_sgr(&colour_written).is_empty());
 }
+
+/// The app takes `--mouse` from its options, so help names the wheel and the click only when the
+/// screen was started with the flag.
+#[test]
+fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
+    let (cols, rows) = (80u16, 60u16);
+    for mouse in [true, false] {
+        let fx = common::fixture::fixture(&format!("e2e-help-mouse-{mouse}"), "ok");
+        let mut terminal =
+            Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+        {
+            let opts = Options {
+                mouse,
+                ..Options::default()
+            };
+            let mut app = App::new(&mut terminal, fx.program.clone(), opts);
+            app.state.local_offset = utc;
+            assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
+            assert_eq!(app.handle(Msg::Key(Key::Char('?'))), None);
+            assert!(app.state.help.is_some(), "help did not open");
+            app.draw();
+        }
+        let drawn = buffer_rows(&terminal, cols, rows).join("\n");
+        assert_eq!(drawn.contains("wheel scroll"), mouse, "{drawn}");
+        assert_eq!(drawn.contains("click select"), mouse, "{drawn}");
+    }
+}

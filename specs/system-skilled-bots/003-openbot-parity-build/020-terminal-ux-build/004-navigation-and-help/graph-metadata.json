@@ -39,7 +39,7 @@
       "research"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -60,7 +60,7 @@
       ".skilled/crates/bots-tui/src/terminal.rs",
       ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/tests/render_keys.rs",
-      ".skilled/crates/bots-tui/tests/pty_smoke.rs"
+      ".skilled/crates/bots-tui/tests/end_to_end.rs"
     ],
     "entities": [
       {
@@ -178,13 +178,19 @@
         "source": "derived"
       },
       {
-        "name": "pty_smoke.rs",
+        "name": "end_to_end.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
+        "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
         "source": "derived"
       },
       {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -200,17 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Handoff Criteria",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:35Z",
-    "last_save_at": "2026-12-04T04:42:54.669Z",
+    "last_save_at": "2026-12-04T05:58:50.064Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ab671e200e26f98fa1942c3f4ee1b3eaa0d3cb6680e84217b221f0c714d43467",
+    "source_fingerprint": "sha256:b9d3daee40d724625c774b7744b9a5ece59d3e0d60c77db05b9f6486ef916378",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "acbe8e01f076150ef18b9d3c6f6e8d874ce1ed65573f0b3c1db73bc3cd506582",
+      "spec.md": "15c7cdf1d74448bc355510ad34a944b48d79c3f1ef1f07a0196da630808e4399",
       "plan.md": "a0c5027f71e5cbe2209350965333709c5867a2f16122a43464ab92a27d0d635a",
-      "tasks.md": "07f26c09de531263bc8ea59e83e5d4f05187c2119fa77c758e7c2a1ba3f7561f",
-      "decision-record.md": "f4b40cbd545a9bc5eab5d1d7755d9fd2383f354f72631e890a06f8638b817608",
-      "implementation-summary.md": "e234c0be1502d12405ebfbeadb6c5e4b47309e6bbe680da6930ed1a7d46672dc"
+      "tasks.md": "9c334b39c61167953d55130f26a75b54f83768b8769d9e197ba44d69ebe1fdad",
+      "decision-record.md": "314c1aec693fd5438be5461f1f7dc863fc1ee3415c224fd45192ac0addea2842",
+      "implementation-summary.md": "131d6eba5013fe874382fe41fb191d1f6194bbf4ddd17e31cd7ab95f02e10165"
     },
     "last_active_at": null
   }

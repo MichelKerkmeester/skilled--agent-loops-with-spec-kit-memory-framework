@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.19.0
+version: 1.0.20.0
 ---
 
 # Bots Terminal Screen
@@ -117,7 +117,7 @@ The selection is the pane's row key and never a row index, so the 5-second poll 
 
 `Enter` drills on Activity and Routines. On Activity it opens the oldest open inbox item of the bot a `needs_you` row names, and a row in any other state does nothing. On Routines it shows the routine's last run on Activity, and a routine with no last run does nothing.
 
-After a drill, `Esc` in the main screen or the inbox returns to the tab and row the drill left. Until then footer line 1 shows `Esc back` and the tab bar shows a muted crumb after the tabs, for example `from Routines`. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next `Esc` returns. A tab key (`Alt+1..4`, `[` or `]`) or the menu's `bot` command drops the way back. With no drill pending `Esc` does nothing there.
+After a drill, `Esc` in the main screen or the inbox returns to the tab and row the drill left. Until then footer line 1 shows `Esc back` and the tab bar shows a muted crumb after the tabs, for example `from Routines`, where the bar still fits it. On a narrow bar the crumb gives way, so the tab labels and the header's right-hand text stay. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next `Esc` returns. A tab key (`Alt+1..4`, `[` or `]`) or the menu's `bot` command drops the way back. With no drill pending `Esc` does nothing there.
 
 ### The Detail Keys
 
@@ -233,7 +233,7 @@ The `Enter type` row carries no condition on a bot being chosen, so the footer d
 | `Ctrl+Z` | palette | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | palette | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
 
-While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs or reopening the menu. After its commands the menu lists the keys of the context it was opened from, each named by its key label, and `Enter open` and `r refresh` are two of them. A label that names several keys (`Alt+1..4` tabs, `[ ]` cycle, the arrow keys and `PgUp/PgDn` page) is not listed, and neither are the keys that open the menu. No prompt key such as approve or deny is ever listed, and a verb still waits on the confirm line.
+While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs or reopening the menu. After its commands the menu lists the keys of the context it was opened from, each named by its key label, and `Enter open` and `r refresh` are two of them. A label that names several keys (`Alt+1..4` tabs, `[ ]` cycle, the arrow keys and `PgUp/PgDn` page) is not listed, and neither are the keys that open the menu or the two exit keys, which quit only on a second press of the same key. No prompt key such as approve or deny is ever listed, and a verb still waits on the confirm line.
 
 ### The Help Keys
 
@@ -298,7 +298,7 @@ The menu lists its commands, then the keys of the context it was opened from, wh
 | `bot` | Choose the bot and show it on the Chat tab |
 | `filter` | Keep the opening list's rows whose bot id contains the text after the command word |
 
-The five verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `Enter open` is listed on the Inbox tab when an item is selected, `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the five verbs and `bot`, and no `filter`, because it draws no list.
+The five verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `Enter open` and `d detail` are listed on Activity, Inbox and Routines whether or not a row is selected, `d detail` only where no detail column is drawn, and on an empty list `Enter` on either runs nothing. `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the five verbs and `bot`, and no `filter`, because it draws no list.
 
 Every key entry is named by its key label and described by its help text, and `Enter` on one runs what that key does there, so `r refresh` reads the visible tab again and `Enter open` opens the selected item's prompt on the Inbox and drills into the selected row on Activity and Routines.
 
@@ -308,7 +308,7 @@ The panel docks to the bottom of the main pane, and its title line carries `<n> 
 
 ### The Mouse
 
-`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on a list row is not built yet. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working. Capture is turned off on every exit and on `Ctrl+Z`.
+`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on a list row is not built yet. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 ---
 

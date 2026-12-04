@@ -283,8 +283,15 @@ pub fn suspend() -> bool {
     unsafe {
         libc::kill(0, libc::SIGTSTP);
     }
-    // The shell may have changed the modes while the screen was stopped, so every mode is set
-    // again in the order the guard installs them, and one failure cannot skip the rest.
+    enter_all(modes.as_ref());
+    true
+}
+
+/// Turns every mode on again after a stop, capture last and only when the guard turned it on.
+///
+/// The shell may have changed the modes while the screen was stopped, so every mode is set again
+/// in the order the guard installs them, and one failure cannot skip the rest.
+fn enter_all(modes: &dyn Modes) {
     for mode in [
         Mode::Raw,
         Mode::AlternateScreen,
@@ -298,7 +305,6 @@ pub fn suspend() -> bool {
     if MOUSE.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::MouseCapture, true);
     }
-    true
 }
 
 /// Records the signal number and returns. It writes nothing to the terminal, because a handler
@@ -508,6 +514,26 @@ mod tests {
             .entries()
             .iter()
             .any(|(mode, _)| *mode == Mode::MouseCapture));
+    }
+
+    /// After a stop the modes come back as the guard set them: capture last under the flag, and
+    /// never without it.
+    #[test]
+    fn tx_26_a_return_from_a_stop_captures_the_mouse_again_only_under_the_flag() {
+        let _serial = serial();
+        for mouse in [true, false] {
+            clear_active();
+            let modes = Arc::new(RecordingModes::new(None));
+            let dyn_modes: Arc<dyn Modes> = modes.clone();
+            let guard = Guard::install_with(dyn_modes, mouse).unwrap();
+            let installed = modes.entries();
+            leave_all(modes.as_ref());
+            let left = modes.entries().len();
+            enter_all(modes.as_ref());
+            let back = modes.entries()[left..].to_vec();
+            assert_eq!(back, installed, "mouse {mouse}");
+            drop(guard);
+        }
     }
 
     #[test]

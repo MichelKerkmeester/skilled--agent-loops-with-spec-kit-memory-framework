@@ -43,6 +43,21 @@
 
 set -u
 
+# True when the descriptor path names /dev/null. On macOS a stat of /dev/fd/N
+# fails now and then while another process stats the same N, and -ef reads a
+# failed stat as "not the same file". A false null needs the same device and
+# inode, so any one try that matches is enough. Call it on the fd itself, never
+# inside a command substitution, which would make stdout a pipe of its own.
+fd_is_null() {
+  local _try
+  for _try in 1 2 3 4 5; do
+    if [ "$1" -ef /dev/null ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
 LOG=""
 SCENARIO="ok"
 
@@ -130,8 +145,8 @@ if [ "$SCENARIO" = "hold-answer" ] || [ "$SCENARIO" = "slow-hold-answer" ]; then
   if [ "$VERB" = "answer" ]; then
     # Tested on the fd itself, never inside a command substitution, which would
     # make stdout a pipe of its own.
-    if [ /dev/fd/1 -ef /dev/null ]; then OUT_FD="null"; else OUT_FD="open"; fi
-    if [ /dev/fd/2 -ef /dev/null ]; then ERR_FD="null"; else ERR_FD="open"; fi
+    if fd_is_null /dev/fd/1; then OUT_FD="null"; else OUT_FD="open"; fi
+    if fd_is_null /dev/fd/2; then ERR_FD="null"; else ERR_FD="open"; fi
     if [ -n "$LOG" ]; then
       printf 'fixture-fds stdout=%s stderr=%s\n' "$OUT_FD" "$ERR_FD" >> "$LOG"
       printf 'fixture-answer-started\n' >> "$LOG"
@@ -336,7 +351,7 @@ if [ "$VERB" = "chat" ]; then
       printf 'fixture-chat-pgid %s %s\n' "$CHAT_PGID" "$$" >> "$LOG"
       # Tested on the fd itself, never inside a command substitution, which would
       # make stdout a pipe of its own.
-      if [ /dev/fd/1 -ef /dev/null ]; then CHAT_OUT="null"; else CHAT_OUT="open"; fi
+      if fd_is_null /dev/fd/1; then CHAT_OUT="null"; else CHAT_OUT="open"; fi
       printf 'fixture-chat-fds stdout=%s\n' "$CHAT_OUT" >> "$LOG"
     fi
     CHAT_TEXT=""

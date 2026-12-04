@@ -269,7 +269,8 @@ fn every_bound_label_is_drawn() {
                 (80, 24)
             }
             Context::Detail => {
-                state.active_tab = Tab::Activity;
+                // The detail is open only over a selected row.
+                state = activity_two_rows(80, 24);
                 state.detail = true;
                 (80, 24)
             }
@@ -895,10 +896,8 @@ fn palette_lists_every_binding() {
             "filter",
             "? help",
             "r refresh",
-            "Ctrl+C exit",
             "Ctrl+L redraw",
             "Ctrl+Z suspend",
-            "Ctrl+D exit",
             "Enter open",
             "d detail"
         ]
@@ -924,6 +923,29 @@ fn palette_lists_every_binding() {
             entry.detail
         );
         press(&mut state, Key::Down);
+    }
+}
+
+/// The menu lists no exit key: an exit takes a second press of the same key, and a run from the
+/// menu closes the menu, so an entry could arm the hint and never quit.
+#[test]
+fn tx_14_the_menu_lists_no_exit_key() {
+    for state in [
+        with_bot_row(routines_state()),
+        activity_two_rows(80, 24),
+        shell(80, 24),
+    ] {
+        let mut state = state;
+        press(&mut state, Key::Ctrl('p'));
+        let names: Vec<String> = bots_tui::state::palette_listed(&state)
+            .iter()
+            .map(|entry| entry.command.name().to_string())
+            .collect();
+        assert!(!names.is_empty());
+        assert!(
+            !names.iter().any(|name| name.ends_with(" exit")),
+            "{names:?}"
+        );
     }
 }
 
@@ -1073,14 +1095,14 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 /// as its content the body it docks in holds every entry.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The routines menu holds the five verbs, the chat command, the filter command and the eight
-    // keys of the list, so the drawn window of a 40-row terminal must hold fifteen rows.
+    // The routines menu holds the five verbs, the chat command, the filter command and the six keys
+    // of the list, so the drawn window of a 40-row terminal must hold thirteen rows.
     let (cols, rows) = (80u16, 40u16);
     let mut state = with_bot_row(routines_state());
     state.size = Size { cols, rows };
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 15, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 13, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()
@@ -1770,8 +1792,6 @@ fn ui_17_word_start_matches_rank_first() {
         named,
         [
             "enable",
-            "Ctrl+C exit",
-            "Ctrl+D exit",
             "Enter open",
             "run",
             "pause",
@@ -2265,9 +2285,14 @@ fn tx_03_d_opens_on_inbox_and_routines_and_needs_a_selected_row() {
         bots_tui::state::context_stack(&inbox),
         vec![Context::Detail]
     );
-    assert!(draw(&inbox, 80, 24)
-        .join("\n")
-        .contains("Ship the release?"));
+    // The list row draws the question too, so the page is read by what only it draws.
+    let page = draw(&inbox, 80, 24).join("\n");
+    assert!(page.contains("Wants your approval"), "{page}");
+    assert!(page.contains("Enter answers it."), "{page}");
+    assert!(
+        !page.contains("needs you"),
+        "the list draws under the page:\n{page}"
+    );
     press(&mut inbox, Key::Esc);
     assert_eq!(
         bots_tui::state::context_stack(&inbox),
@@ -2280,11 +2305,48 @@ fn tx_03_d_opens_on_inbox_and_routines_and_needs_a_selected_row() {
         bots_tui::state::context_stack(&routines),
         vec![Context::Detail]
     );
+    let page = draw(&routines, 80, 24);
+    assert!(page[2].contains("digest"), "{page:#?}");
+    assert!(
+        !page.join("\n").contains("1 routine"),
+        "the list draws under the page:\n{page:#?}"
+    );
 
     let mut empty = shell(80, 24);
     let before = empty.clone();
     press(&mut empty, Key::Char('d'));
     assert_eq!(empty, before);
+}
+
+/// A read that leaves no selected row under an open detail hands the keys back to the list: the
+/// list or its empty state is what draws, so the footer and the tab keys follow it.
+#[test]
+fn tx_03_the_detail_closes_its_context_when_its_row_is_gone() {
+    let mut state = activity_two_rows(80, 24);
+    press(&mut state, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Detail]
+    );
+    let generation = state.activity.generation;
+    on_fetched(
+        &mut state,
+        Surface::Activity,
+        generation,
+        Ok(Read {
+            payload: Payload::Activity(Vec::new()),
+            warning: None,
+        }),
+    );
+    assert_eq!(state.activity_view.selected, None);
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Main, Context::List]
+    );
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(!drawn.contains("d/Esc close"), "{drawn}");
+    press(&mut state, Key::Alt('2'));
+    assert_eq!(state.active_tab, Tab::Inbox);
 }
 
 /// Help lists d detail on a narrow list and not where the column already draws.
@@ -2792,6 +2854,50 @@ fn tx_24_a_tab_key_after_the_drill_drops_the_origin() {
     }
 }
 
+/// Esc after a drill selects the row the drill left, even where the origin tab's selection moved
+/// since.
+#[test]
+fn tx_24_esc_selects_the_row_the_drill_left() {
+    let mut state = routines_with_runs(80, 24);
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Activity);
+    state.routines_view.selected = Some(BotId("digest".to_string()));
+    press(&mut state, Key::Esc);
+    assert_eq!(state.active_tab, Tab::Routines);
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("audit".to_string()))
+    );
+}
+
+/// The menu's bot command leaves for the Chat tab as a tab key does, so it drops the way back.
+#[test]
+fn tx_24_the_bot_command_after_a_drill_drops_the_origin() {
+    let mut state = routines_with_runs(80, 24);
+    // The drill lands on audit's run, and the bot command reads the status row of that bot.
+    state.status.rows.rows.push(StatusRow {
+        kind: "bot".to_string(),
+        bot_id: "audit".to_string(),
+        ..StatusRow::default()
+    });
+    press(&mut state, Key::Enter);
+    assert!(state.drill_origin.is_some());
+    press(&mut state, Key::Ctrl('p'));
+    // The verbs' words name the bot too, so the arrow walks to the bot command itself.
+    let at = menu_names(&state)
+        .iter()
+        .position(|name| name == "bot")
+        .expect("the menu lists the bot command");
+    for _ in 0..at {
+        press(&mut state, Key::Down);
+    }
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Chat);
+    assert_eq!(state.drill_origin, None);
+    let drawn = draw(&state, 80, 24);
+    assert!(!drawn[0].contains("from"), "{:?}", drawn[0]);
+}
+
 /// The detail opened after a drill closes first on Esc, and the next Esc returns to the origin.
 #[test]
 fn tx_24_the_detail_closes_before_the_drill_returns() {
@@ -2808,10 +2914,11 @@ fn tx_24_the_detail_closes_before_the_drill_returns() {
     assert_eq!(state.active_tab, Tab::Routines);
 }
 
-/// The crumb draws at a wide and a narrow terminal, and the narrow bar still names the active tab.
+/// The crumb draws at a wide terminal and at 80 columns, where the full bar still fits it, and the
+/// bar still names the tabs.
 #[test]
 fn tx_24_the_crumb_draws_wide_and_narrow() {
-    for (cols, rows) in [(120, 40), (60, 24)] {
+    for (cols, rows) in [(120, 40), (80, 24)] {
         let mut state = routines_with_runs(cols, rows);
         press(&mut state, Key::Enter);
         let drawn = draw(&state, cols, rows);
@@ -2820,8 +2927,33 @@ fn tx_24_the_crumb_draws_wide_and_narrow() {
     }
 }
 
+/// On a narrow bar the crumb gives way: the header's right-hand text and the tab labels the bar
+/// drew before the drill stay, since the right-hand text is where stale and listener marks draw.
+#[test]
+fn tx_24_the_crumb_never_costs_the_bar_its_labels_or_right_hand_text() {
+    for (cols, rows) in [(40, 24), (60, 24)] {
+        let mut state = routines_with_runs(cols, rows);
+        let before = draw(&state, cols, rows)[0].clone();
+        assert!(before.contains("bots"), "{cols}: {before:?}");
+        press(&mut state, Key::Enter);
+        assert!(state.drill_origin.is_some(), "{cols}: no drill");
+        let after = draw(&state, cols, rows)[0].clone();
+        let right = before.trim_end().rsplit("   ").next().unwrap_or("").trim();
+        assert!(
+            after.trim_end().ends_with(right),
+            "{cols}: right-hand text {right:?} lost: {after:?}"
+        );
+        if cols == 60 {
+            for label in ["Activity", "Inbox", "Routines", "Chat"] {
+                assert!(after.contains(label), "{cols}: {label} lost: {after:?}");
+            }
+        }
+    }
+}
+
 /// A wheel step under the flag, as the event source maps it.
 fn wheel(state: &mut State, up: bool) -> Vec<Effect> {
+    state.mouse = true;
     update(state, Msg::Wheel { up })
 }
 
@@ -2870,6 +3002,7 @@ fn tx_26_the_wheel_walks_the_menu_and_stops_at_the_confirm_line() {
 #[test]
 fn tx_26_a_click_on_the_tab_bar_selects_the_tab() {
     let mut state = shell(80, 24);
+    state.mouse = true;
     let bar = draw(&state, 80, 24)[0].clone();
     let at = bar.find("Routines").expect("the bar names Routines") as u16;
     update(
@@ -2902,6 +3035,80 @@ fn tx_26_a_click_on_the_tab_bar_selects_the_tab() {
         Tab::Inbox,
         "a click went through the help panel"
     );
+}
+
+/// A wheel step under an open detail moves nothing: the page has nothing to scroll and the list
+/// under it keeps its row.
+#[test]
+fn tx_26_the_wheel_rests_under_an_open_detail() {
+    let mut state = activity_two_rows(80, 24);
+    press(&mut state, Key::Char('d'));
+    let before = state.clone();
+    wheel(&mut state, true);
+    wheel(&mut state, false);
+    state.mouse = before.mouse;
+    assert_eq!(state, before);
+}
+
+/// Under an open prompt the wheel moves the prompt, never the inbox list behind it.
+#[test]
+fn tx_26_the_wheel_under_a_prompt_leaves_the_list_alone() {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    let item = |id: &str| InboxItem {
+        id: ItemId(id.to_string()),
+        bot_id: "digest".to_string(),
+        question: format!("Ship {id}?"),
+        state: ItemState::Open,
+        options: vec!["yes".to_string(), "no".to_string()],
+        ..InboxItem::default()
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![item("i1"), item("i2")]),
+            warning: None,
+        }),
+    );
+    let selected = state.inbox_view.selected.clone();
+    assert!(selected.is_some());
+    press(&mut state, Key::Enter);
+    assert!(state.overlay.is_some(), "the prompt did not open");
+    wheel(&mut state, false);
+    wheel(&mut state, false);
+    assert_eq!(
+        state.inbox_view.selected, selected,
+        "the list moved under the prompt"
+    );
+    assert!(state.overlay.is_some());
+}
+
+/// Without the flag a mouse report that still reaches the screen moves nothing: a terminal left in
+/// mouse mode by another program must not switch tabs or move the selection.
+#[test]
+fn tx_26_the_wheel_and_the_click_do_nothing_without_the_flag() {
+    let mut state = activity_two_rows(80, 24);
+    let bar = draw(&state, 80, 24)[0].clone();
+    let at = bar.find("Routines").expect("the bar names Routines") as u16;
+    let selected = state.activity_view.selected.clone();
+    assert!(!state.mouse);
+    update(&mut state, Msg::Wheel { up: true });
+    update(&mut state, Msg::Click { column: at, row: 0 });
+    assert_eq!(
+        state.activity_view.selected, selected,
+        "the wheel moved the list"
+    );
+    assert_eq!(state.active_tab, Tab::Activity, "the click selected a tab");
+
+    state.mouse = true;
+    update(&mut state, Msg::Wheel { up: true });
+    assert_ne!(state.activity_view.selected, selected);
+    update(&mut state, Msg::Click { column: at, row: 0 });
+    assert_eq!(state.active_tab, Tab::Routines);
 }
 
 /// Help names the wheel and the click only while the flag is on.

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 20.4: the six navigation and help rows are specified and nothing is built yet."
+description: "Phase 20.4 built and through fix round 1: the six navigation and help rows, with the Chat d and the list row click held for the operator."
 trigger_phrases:
   - "navigation and help implementation summary"
   - "phase 4 navigation and help summary"
@@ -9,17 +9,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
-    last_updated_at: "2026-12-02T08:00:00Z"
-    last_updated_by: "020-plan"
-    recent_action: "Planned the phase"
-    next_safe_action: "Run tasks.md from T000"
+    last_updated_at: "2026-12-04T07:30:00Z"
+    last_updated_by: "020-004-fix"
+    recent_action: "Fix round 1 on the Z2 review, the fixture flake and the close records"
+    next_safe_action: "Narrow Fable re-review of fix round 1, then the operator rules on questions #26 to #28"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-004-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 80
     open_questions: []
     answered_questions: []
 ---
@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-navigation-and-help |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Completed** | Not yet |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -47,36 +47,41 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Built on 2026-12-04 from the base below, one commit per row, each with its red run in the commit body. The Z2 review has not run, so no acceptance row is marked yet.
+Built on 2026-12-04 from the base below, one commit per row, each with its red run in the commit body. The Z2 review (Fable 5.2 medium) returned pass with 0 P0, 0 P1 and 6 P2 and named a test-fixture flake outside the diff. Fix round 1 answered all seven in new commits, each behaviour fix red first. Nine acceptance rows are Met. AC-006 and AC-011 stay Unmet while the list row click is held (question #27), so the unit stays In Progress.
 
 ### Phase 4: navigation-and-help
 
 The six rows are built, each with tests named after it. Two parts are held for the operator: the Chat tab's `d` of the approved key map (ADR-003, question #26) and a click on a list row under `--mouse` (ADR-006, question #27). `d` opens a list row's detail wherever no detail column is drawn (ADR-002), help draws one row per key with its description, the menu lists the opening context's keys and runs each as its key does (ADR-004), the letters a filter matches draw bold, `Esc` returns from a drill with a `from <Tab>` crumb (ADR-005) and `--mouse` turns on the wheel and the tab click, passed through by `bots ui --mouse`.
+
+Fix round 1 changed what the review found: the wheel and the click do nothing without `--mouse`, the crumb draws only where the tab bar still fits it, the detail context closes once its row is gone, the menu leaves the two exit keys out (ADR-009), eight paths gained a test each, and the fake CLI's fd probe retries so a stat race cannot read `open`.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
 | `.skilled/crates/bots-tui/src/keys.rs` | Modify | The `detail` context and its rows, the `description` field, the `Esc back` rows and the mouse help labels |
-| `.skilled/crates/bots-tui/src/state.rs` | Modify | The detail flag, the help key rows, the menu's key entries, the drill origin and the wheel and click messages |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The detail flag, the help key rows, the menu's key entries, the drill origin and the wheel and click messages. Fix round 1: the mouse flag gate, `detail_open` and the exit keys left out of the menu |
 | `.skilled/crates/bots-tui/src/screens/activity.rs`, `inbox.rs`, `routines.rs` | Modify | The detail page over the body (TX-03), re-anchored from `view/panes.rs` |
 | `.skilled/crates/bots-tui/src/components/pane_frame.rs` | Modify | `Body::detail_page` (TX-03) |
 | `.skilled/crates/bots-tui/src/components/palette_panel.rs` | Modify | The name column width (TX-14) and the bold match letters (TX-20) |
-| `.skilled/crates/bots-tui/src/components/tab_bar.rs` | Modify | The `from <Tab>` crumb (TX-24) and `tab_at` (TX-26), re-anchored from `view/tabs.rs` |
+| `.skilled/crates/bots-tui/src/components/tab_bar.rs` | Modify | The `from <Tab>` crumb (TX-24) and `tab_at` (TX-26), re-anchored from `view/tabs.rs`. Fix round 1: the form is chosen without the crumb |
 | `.skilled/crates/bots-tui/src/components/help_panel.rs` | Modify | One test drawn at 80x60 for the longer help list (TX-09) |
 | `.skilled/crates/bots-tui/src/layout/palette.rs` | Modify | Help rows one key per row (TX-09) |
 | `.skilled/crates/bots-tui/src/style/metrics.rs` | Modify | `HELP_DESCRIPTION_MIN` (TX-09) |
-| `.skilled/crates/bots-tui/src/terminal.rs`, `event.rs`, `lib.rs`, `app.rs` | Modify | Mouse capture under `--mouse`, the wheel and click events, the flag and `State::mouse` (TX-26) |
+| `.skilled/crates/bots-tui/src/terminal.rs`, `event.rs`, `lib.rs`, `app.rs` | Modify | Mouse capture under `--mouse`, the wheel and click events, the flag and `State::mouse` (TX-26). Fix round 1: `enter_all` split out of `suspend` so a test holds capture after a stop |
 | `.skilled/bin/bots.cjs` | Modify | The `ui` verb passes `--mouse` through (PD-4) |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_03_`, `tx_09_`, `tx_14_`, `tx_20_`, `tx_24_` and `tx_26_` state and render tests |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_03_`, `tx_09_`, `tx_14_`, `tx_20_`, `tx_24_` and `tx_26_` state and render tests, and the fix round's cases |
+| `.skilled/crates/bots-tui/tests/end_to_end.rs` | Modify | Fix round 1: help names the mouse when the `App` starts with the flag |
+| `.skilled/crates/bots-tui/tests/fixtures/bots`, `tests/fixtures/README.md` | Modify | Fix round 1: the fd probe retries five times, and the README says why |
 | `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_26_` capture and wheel test |
-| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | Row 0's `tx_27_` sort case and the `tx_26_` transcript wheel case (ADR-007) |
+| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | Row 0's `tx_27_` sort case and the `tx_26_` transcript wheel case (ADR-007), which sets the mouse flag since fix round 1 |
 | `.skilled/crates/bots-tui/tests/golden/panels.txt`, `lists.txt` | Modify | Rewritten with `BOTS_GOLDEN_WRITE=1`, frames named per commit |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Modify | The `--mouse` pass-through test |
 | `.skilled/crates/bots-tui/README.md` | Modify | The `--locked` build line, the key table and the `--mouse` flag row |
 | `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The detail context, the described help, the menu's key entries, `Esc back` and the mouse |
 | `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The menu's key entries, `Esc` after a drill, `d` and `bots ui --mouse` |
-| `decision-record.md` | Create | ADR-001 to ADR-008 |
+| `decision-record.md` | Create | ADR-001 to ADR-009 |
+| `evidence/review.md` | Create | The Z2 round 1 build row and one row per finding with its fix commit |
 
 ### Gates
 
@@ -108,22 +113,36 @@ Base: e4d7ed57a9202151cd368c71b6050b6ca9601d1e
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
+The orchestrator wrote the crate rows in sequence in its own hands, one commit per row with its red run, and pi workers wrote the guides (ADR-001). Z2, one Fable 5.2 medium review, read the build. Fix round 1 then ran in the same hands: one commit per finding, each behaviour fix with a test that failed on the head first, the fixture flake first and on its own.
 
-The build runs in six waves, one crate worker in the first and up to three doc workers in the second.
-
-| Wave | Workers | Work | Verify |
-|------|---------|------|--------|
-| W1 | 1 | T001 to T006, one crate worker in sequence, one row per brief with its code and its test: TX-03, then TX-09, then TX-14, then TX-20, then TX-24, then TX-26 | REQ-001, REQ-002, REQ-003, REQ-004, REQ-005 and REQ-006 |
-| W2 | up to 3 | T007 to T009, doc workers in parallel on disjoint files: `$CR/README.md`, `$TS` and `$UG` | REQ-001, REQ-002, REQ-003, REQ-005 and REQ-006, plus the doc rows of each |
-| W3 | 1 | Z1 surface sync, then Z5 architecture map if a connection changed | REQ-009 |
-| W4 | 1 | Z2, one Fable 5.2 medium review of the child's diff | REQ-010 |
-| W5 | 1 | Z3, one fix commit per finding with a narrow Fable re-review | REQ-010 |
-| W6 | 1 | Z4, the gates, the acceptance rows and the close | REQ-007, REQ-008, REQ-009, REQ-010 and REQ-011 |
+| Commit | What |
+|--------|------|
+| `2f82fe91d32` | Row 0: the `tx_27_` draft-order sort case |
+| `ee74a710f19` | Row 0: `--locked` in the crate README |
+| `5f4001dea55` | TX-03, `d` opens a list row's detail |
+| `a4557239265` | TX-09, one described help row per key |
+| `43ca893a189` | TX-14, the opening context's keys in the menu |
+| `83e1667dc45` | TX-20, bold match letters |
+| `61a3053d946` | TX-24, `Esc` back to the drill origin |
+| `98d1bafab7d` | TX-26, the wheel and the tab click under `--mouse` |
+| `eb9779da9ef` | TX-26, `bots ui --mouse` |
+| `7aa94f3d88c` | The guides |
+| `8747baaf4ed` | Fix round 1: the fd probe flake |
+| `0da2743b50f` | Fix round 1: P2-1, no mouse without the flag |
+| `3025dfb11af` | Fix round 1: P2-3, the detail needs its row |
+| `1c4ede9573f` | Fix round 1: P2-2, the crumb only where it fits |
+| `1c8135f144f` | Fix round 1: the bound-label test opens the detail over a row |
+| `f17f11ae48c` | Fix round 1: P2-6, no exit keys in the menu (ADR-009) |
+| `94e23f50712` | Fix round 1: P2-4, eight tests, each proved by its mutation |
 
 ### Deviations
 
-None. The plan unit wrote these docs from the 020 plan as it stands.
+- D4 names Vibe workers. `vibe-worker.sh` reads the keychain, so the crate rows were written by the orchestrator and the guides by pi workers (ADR-001).
+- `d` binds below 100 columns, where no detail column is drawn, not below the key map's 120 (ADR-002, question #28).
+- The Chat tab's `d` is not built (ADR-003, question #26), and a click on a list row is held (ADR-006, question #27).
+- The build started on the dispatch while 020.003 still had held rows, so the literal crate order check under Gates does not pass (ADR-008).
+- Fix round 1: P2-3's fix made `every_bound_label_is_drawn` red, because it opened the detail with no row. A separate commit, `1c8135f144f`, moves that case onto a selected row. `tx_24_the_crumb_draws_wide_and_narrow` read the crumb at 60 columns, which P2-2 removes on purpose, so its narrow case moved to 80.
+- Fix round 1: the fd probe stress left 1 false `open` in 4,500 after the fix, against 90 in 1,500 before. The five tries run back to back, so one long burst can span them; the contract asks for five tries and no more.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -150,15 +169,17 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 <!-- ANCHOR:verification -->
 ## Verification
 
+Each result was read from the command's output and exit status at `94e23f50712`, the last code commit of fix round 1.
+
 | Check | Result |
 |-------|--------|
-| `ct tx_03_`, `ct tx_09_`, `ct tx_14_`, `ct tx_20_`, `ct tx_24_` and `ct tx_26_` | Not run. Each fails today, because no `tx_` test exists at `31e19203852`. |
-| `cargo fmt --check`, `cargo clippy -D warnings` and the full `cargo test` through `suite-lock.sh` | Not run |
-| The playbook validator, `scenarios=58` and `violations=0` | Not run |
-| The approval line of `001-key-map-delta/design/key-map.md` | Not run. The delta does not exist yet. |
-| `--mouse` in `$CR/README.md` and in `$B` | Not run |
-| The Fable 5.2 medium review rows in `evidence/review.md` | Not run. `evidence/review.md` does not exist yet. |
-| `validate.sh --strict` and the acceptance rows | Not run. Every acceptance row reads `Unmet`. |
+| `ct tx_03_`, `ct tx_09_`, `ct tx_14_`, `ct tx_20_`, `ct tx_24_` and `ct tx_26_` | Each printed at least `1`: render_keys `tx_03_` 7, `tx_09_` 5, `tx_14_` 6, `tx_20_` 3 and `tx_24_` 9 passed, and `tx_26_` 15 across lib, chat, end_to_end, pty_smoke and render_keys |
+| `cargo fmt --check`, `cargo clippy --locked --all-targets -D warnings` and the full `cargo test --locked` through `suite-lock.sh` | fmt exit 0, clippy exit 0 with no warning, the suite exit 0 with 807 passed, 0 failed and 1 ignored (797 at the review, plus ten new tests) |
+| The playbook validator | `PASS`, `scenarios=58`, `violations=0` |
+| The approval line of `001-key-map-delta/design/key-map.md` | printed `1` |
+| The npm suite and typecheck through `suite-lock.sh` | npm exit 0 with 73 files and 1,648 tests passed, typecheck exit 0 |
+| The Fable 5.2 medium review rows in `evidence/review.md` | The build row reads pass, and no row reads fail. The seven `z2-` rows read open until the narrow re-review |
+| `validate.sh --strict` and the acceptance rows | `RESULT: PASSED` with 0 errors and 0 warnings, and check-goal `RESULT: PASSED (5/5 checks)`. Nine rows Met; AC-006 and AC-011 Unmet on question #27 |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -166,13 +187,13 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Built, not yet reviewed.** The acceptance rows wait for the Z2 review. Two parts are held for the operator: the Chat tab's `d` (question #26) and a click on a list row (question #27).
-2. **The three key-changing rows wait on the operator.** TX-03, TX-24 and TX-26 bind no key until the last line of `001-key-map-delta/design/key-map.md` reads approved and met.
-3. **The crate order is serial.** The child cannot start until 019.003 is closed whole or released by an escape clause of PD-15, and 020.003 has merged, so its six rows run one after another in one worker slot.
-4. **`--mouse` is off by default.** Without the flag the guard never enables capture, so the wheel and the click do nothing and native selection stays (D9).
-5. **`Esc` keeps one meaning per context.** TX-03's detail closes on `d` or `Esc` in the new `detail` context, and TX-24's `Esc` in `main` and `inbox` steps back only while a drill is pending (D8).
-6. **A frame fixture changes only when a row requires it.** Then the crate copy and the packet copy change in one commit, because the CI design guard diffs them (PD-11).
-7. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 58.
+1. **Two parts are held for the operator.** The Chat tab's `d` (ADR-003, question #26) and a click on a list row (ADR-006, question #27). AC-006 and AC-011 stay Unmet until #27 is answered, and the unit stays In Progress.
+2. **`d` opens below 100 columns, not 120.** The key map still says 120 (ADR-002, question #28).
+3. **A long detail page is cut at the body's last row.** Nothing scrolls it and no mark names the cut. The side column cuts the same way, and `Enter` opens the whole ask.
+4. **Some cells of the tab bar are dead to a click.** The blank between a tab's digit and its label and the ` (n)` count after `Inbox` select nothing; the digit and the label do.
+5. **`suspend` itself is not under test.** It stops the whole process group, so a test cannot call it. The modes it sets again on return are held through `enter_all`, but the call from `suspend` is not.
+6. **The fd probe can still misread under heavy stress.** Five back-to-back tries left 1 false `open` in 4,500 beside six processes that stat `/dev/fd/1`; in a suite the only colliders are the fixture's own probes.
+7. **`--mouse` is off by default.** Without the flag the guard never enables capture, and a mouse report that still arrives does nothing, so native selection stays (D9).
 <!-- /ANCHOR:limitations -->
 
 ---
