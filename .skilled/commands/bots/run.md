@@ -1,6 +1,6 @@
 ---
 description: Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.
-argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--repo <path>] [:auto|:confirm]"
+argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--as <name>] [--repo <path>] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 

@@ -50,7 +50,7 @@
     "command": "/bots:run",
     "ownerMode": "skilled-bot-execution",
     "description": "Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.",
-    "argumentHint": "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--repo <path>] [:auto|:confirm]",
+    "argumentHint": "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--as <name>] [--repo <path>] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "the run record under the user-level state root, and the consumer checkout when a shared-isolation run edits files",
     "ask_first": [
