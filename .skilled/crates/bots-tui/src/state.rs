@@ -1986,6 +1986,15 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         }
     }
     let stack = context_stack(state);
+    // A focused composer keeps its draft across a tab change, as its `Alt` keys show, so the tab
+    // bar takes a click there too.
+    let typing = stack.first() == Some(&Context::Chat) && state.chat_view.mode == ChatMode::Typing;
+    if typing && row == 0 {
+        return match crate::components::tab_bar::tab_at(state, state.size.cols, column) {
+            Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
+            None => Vec::new(),
+        };
+    }
     if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) {
         return Vec::new();
     }
@@ -2189,6 +2198,9 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
         if state.chat_view.mode != ChatMode::Typing {
             return Some(update(state, Msg::Key(Key::Enter)));
         }
+        // The file list narrows on the text between its `@` and the caret, so a caret moved by a
+        // click would splice its path into the wrong place: the list closes instead.
+        state.file_list = None;
         state.chat_view.caret = index.min(state.chat_view.draft.chars().count());
         return Some(Vec::new());
     }
@@ -2263,6 +2275,14 @@ fn click_row(state: &mut State, column: u16, row: u16) {
 pub fn exit_hint_text(state: &State, width: usize) -> Option<String> {
     let hint = state.exit_hint.as_ref()?;
     let key = hint.key.name();
+    // A queued line waits on a send the quit abandons, so the hint says it goes nowhere.
+    if state.chat_view.queued.is_some() {
+        let long = format!("Second {key} quits · the queued line is not sent");
+        if UnicodeWidthStr::width(long.as_str()) <= width {
+            return Some(long);
+        }
+        return Some(format!("{key} again drops queued"));
+    }
     let unsent =
         !state.chat_view.draft.trim().is_empty() || !state.chat_view.stash.trim().is_empty();
     match &state.chat_view.bot {
@@ -5274,10 +5294,13 @@ pub fn on_chat_sent(
         Ok(ok) => {
             // A run that failed after the message was appended puts the line back, so the
             // notice's resend key sends it again, as a refused send's line is put back below.
-            if !matches!(ok.code, 0 | 5) {
-                restore_queued_text(state);
+            let note = if matches!(ok.code, 0 | 5) {
+                None
+            } else {
+                let note = restore_queued_text(state);
                 restore_failed_text(state, &bot, text);
-            }
+                note
+            };
             match ok.warning {
                 Some(warning) => {
                     state.last_error = Some(StatusLine {
@@ -5294,6 +5317,9 @@ pub fn on_chat_sent(
                         state.last_error = None;
                     }
                 }
+            }
+            if let Some(note) = note {
+                add_send_note(state, note);
             }
             let mut effects: Vec<Effect> = if state.chat_view.bot.as_ref() == Some(&bot) {
                 issue_chat_fetch(state).into_iter().collect()
@@ -5316,12 +5342,15 @@ pub fn on_chat_sent(
             // Nothing was appended, so the text goes back to be edited and sent again, but only
             // into the conversation it was written for. A line queued behind it is not sent out
             // of order: it goes back too, after the failed one.
-            restore_queued_text(state);
+            let note = restore_queued_text(state);
             restore_failed_text(state, &bot, text);
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
                 text: error.line,
             });
+            if let Some(note) = note {
+                add_send_note(state, note);
+            }
             Vec::new()
         }
     }
@@ -5399,6 +5428,9 @@ pub fn chat_queued_line(state: &State) -> Option<&ChatQueued> {
 /// the conversation it was written for.
 fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
     if state.chat_view.bot.as_ref() == Some(bot) {
+        // The text goes in front of the draft, so an open file list's `@` index no longer
+        // stands on its `@`.
+        state.file_list = None;
         if state.chat_view.draft.trim().is_empty() {
             state.chat_view.draft = text;
         } else {
@@ -5449,8 +5481,10 @@ pub fn file_list_matches(state: &State) -> Vec<String> {
 fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     let list = state.file_list.as_ref()?;
     let at = list.at;
+    if file_list_passes(key) {
+        return None;
+    }
     match key {
-        Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z') => return None,
         Key::Char(' ') => {
             state.file_list = None;
             return Some(on_chat_action(state, Action::TypeChar(' ')));
@@ -5485,9 +5519,11 @@ fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
         Key::Enter => {
             let matches = file_list_matches(state);
             let selected = state.file_list.as_ref().map_or(0, |list| list.selected);
-            if let Some(path) = matches.get(selected) {
-                let caret = state.chat_view.caret;
-                let draft: Vec<char> = state.chat_view.draft.chars().collect();
+            let caret = state.chat_view.caret;
+            let draft: Vec<char> = state.chat_view.draft.chars().collect();
+            // A path replaces only an `@` still standing where the list opened, before the caret.
+            let anchored = caret > at && draft.get(at) == Some(&'@');
+            if let Some(path) = matches.get(selected).filter(|_| anchored) {
                 let mut text: String = draft[..at.min(draft.len())].iter().collect();
                 text.push_str(path);
                 let tail: String = draft[caret.min(draft.len())..].iter().collect();
@@ -5501,6 +5537,12 @@ fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
         _ => {}
     }
     Some(Vec::new())
+}
+
+/// Whether `key` passes through an open file list to the table: only the exit, redraw and
+/// suspend keys do, so the footer offers only those while the list is open.
+pub fn file_list_passes(key: Key) -> bool {
+    matches!(key, Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z'))
 }
 
 /// The status line `Ctrl+G` draws when neither `VISUAL` nor `EDITOR` names an editor.
@@ -5541,10 +5583,30 @@ pub fn on_editor_done(state: &mut State, outcome: Result<String, String>) {
 
 /// Puts the queued line back in front of the draft instead of sending it, as a failed send's text
 /// is put back, so a failed first send never lets the line behind it go out of order.
-fn restore_queued_text(state: &mut State) {
-    if let Some(queued) = state.chat_view.queued.take() {
+///
+/// The line belongs to its bot and conversation, so while the operator reads another one it goes
+/// into no draft there, and the status note this returns names it instead.
+fn restore_queued_text(state: &mut State) -> Option<String> {
+    let queued = state.chat_view.queued.take()?;
+    if state.chat_view.bot.as_ref() == Some(&queued.bot)
+        && state.chat_view.conversation == queued.conversation
+    {
         restore_failed_text(state, &queued.bot, queued.text);
+        return None;
     }
+    Some(format!("queued line to {} not sent", queued.bot.0))
+}
+
+/// Adds `note` to the send's status line, or makes it the line when the send drew none.
+fn add_send_note(state: &mut State, note: String) {
+    let text = match &state.last_error {
+        Some(line) if line.source == Source::ChatSend => format!("{} · {note}", line.text),
+        _ => note,
+    };
+    state.last_error = Some(StatusLine {
+        source: Source::ChatSend,
+        text,
+    });
 }
 
 /// Reads the chosen bot's conversation list, once at a time.

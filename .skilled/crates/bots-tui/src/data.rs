@@ -475,7 +475,7 @@ const LIST_LIMIT: std::time::Duration = std::time::Duration::from_secs(2);
 /// deep, leaving out dot entries, and the walk stops at the cap.
 pub fn list_files(dir: &std::path::Path) -> Vec<String> {
     let mut paths = if in_git_repo(dir) {
-        git_files(dir).unwrap_or_default()
+        git_files(std::ffi::OsStr::new("git"), dir).unwrap_or_default()
     } else {
         walk_files(dir)
     };
@@ -493,9 +493,11 @@ fn in_git_repo(dir: &std::path::Path) -> bool {
 
 /// The paths `git ls-files` prints for `dir`, absent on a non-zero exit, a failed start or a run
 /// past the limit. The paths are split on NUL, so a space or a non-ASCII name arrives whole.
-fn git_files(dir: &std::path::Path) -> Option<Vec<String>> {
+///
+/// The program is an argument so a test can stand a slow one in for `git`.
+fn git_files(git: &std::ffi::OsStr, dir: &std::path::Path) -> Option<Vec<String>> {
     use std::io::Read as _;
-    let mut child = std::process::Command::new("git")
+    let mut child = std::process::Command::new(git)
         .args([
             "ls-files",
             "-z",
@@ -1032,5 +1034,28 @@ mod tests {
         let calls = std::fs::read_to_string(&log).unwrap_or_default();
         assert!(calls.is_empty(), "{calls}");
         worker.shutdown();
+    }
+
+    /// A `git ls-files` that runs past the two-second limit is given up, so the list is empty
+    /// and the wait ends long before the slow program would.
+    #[test]
+    fn tx_28_a_git_past_the_limit_gives_no_files() {
+        let dir = test_dir("files-slow-git");
+        let git = dir.join("git");
+        std::fs::write(&git, "#!/bin/sh\nexec sleep 5\n").expect("the fake git is written");
+        let status = std::process::Command::new("chmod")
+            .arg("755")
+            .arg(&git)
+            .status()
+            .expect("chmod runs");
+        assert!(status.success());
+        let started = Instant::now();
+        assert_eq!(git_files(git.as_os_str(), &dir), None);
+        assert!(
+            started.elapsed() < Duration::from_secs(3),
+            "the listing waited {:?}",
+            started.elapsed()
+        );
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

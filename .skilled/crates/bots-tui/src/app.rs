@@ -208,6 +208,7 @@ impl<'t, B: Backend> App<'t, B> {
         let _idle = crate::event::pause_input(Duration::from_millis(1500));
         let outcome =
             crate::terminal::run_outside(|| crate::external_editor::run_editor(draft, command));
+        crate::terminal::drop_interrupt();
         crate::event::resume_input();
         self.repaint();
         // Leaving the modes popped the title the screen pushed, so write it again.

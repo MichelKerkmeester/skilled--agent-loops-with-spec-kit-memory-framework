@@ -3128,6 +3128,76 @@ fn tx_06_a_failed_send_returns_the_queued_line_to_the_draft_after_the_failed_one
     assert_eq!(state.chat_view.draft, "hi later");
 }
 
+/// A first send that fails while the operator reads another bot or another conversation puts the
+/// queued line into no draft there, and the status row names it, so the line is neither sent
+/// nor lost without a word.
+#[test]
+fn tx_06_a_failed_send_names_a_queued_line_written_for_another_conversation() {
+    let refused = || ChatError {
+        kind: FailKind::Exit(2),
+        line: "bots: chat --message exited 2: nothing appended".to_string(),
+    };
+    for elsewhere in ["bot", "conversation"] {
+        let mut state = hello_sent();
+        type_text(&mut state, "later");
+        update(&mut state, Msg::Key(Key::Enter));
+        if elsewhere == "bot" {
+            state.chat_view.bot = Some(bots_tui::state::BotId("charlie".to_string()));
+        } else {
+            state.chat_view.conversation = Some("other".to_string());
+        }
+        update(
+            &mut state,
+            Msg::ChatSent {
+                bot: support::hello(),
+                text: "hi".to_string(),
+                outcome: Err(refused()),
+            },
+        );
+        assert_eq!(queued_text(&state), None);
+        assert!(
+            !state.chat_view.draft.contains("later"),
+            "another {elsewhere}'s draft took the queued line: {:?}",
+            state.chat_view.draft
+        );
+        let line = state.last_error.as_ref().expect("the status row speaks");
+        assert!(
+            line.text.contains("queued line to hello not sent"),
+            "{elsewhere}: {}",
+            line.text
+        );
+    }
+}
+
+/// The quit hint says a queued line is not sent, so a second exit press never drops it unseen.
+#[test]
+fn tx_06_the_quit_hint_names_a_queued_line_it_drops() {
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Ctrl('d')));
+    let hint = bots_tui::state::exit_hint_text(&state, 80).expect("the hint is armed");
+    assert_eq!(hint, "Second Ctrl+D quits · the queued line is not sent");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("queued line is not sent"), "{drawn}");
+}
+
+/// The queued line belongs to its conversation, so another conversation of the same bot draws no
+/// queued row.
+#[test]
+fn tx_06_another_conversation_draws_no_queued_line() {
+    let mut state = hello_sent();
+    type_text(&mut state, "waiting");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(draw_frame(&state, 80, 24).join("\n").contains("waiting"));
+    state.chat_view.conversation = Some("other".to_string());
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(
+        !drawn.contains("queued ·") && !drawn.contains("waiting"),
+        "{drawn}"
+    );
+}
+
 /// A click on the queued line focuses the composer and leaves the line as typed, and with the
 /// queued line drawn under it the notice row's key label still takes its own click.
 #[test]
@@ -3224,13 +3294,10 @@ fn tx_16_a_tab_click_closes_the_search_and_the_viewer() {
         let column = column_of(&frame[0], "Activity");
         update(&mut state, Msg::Click { column, row: 0 });
         update(&mut state, Msg::Release);
-        if open == "history" {
-            // The focused composer refuses a tab click, so the history search stays where it is
-            // drawn and keeps its keys.
-            assert_eq!(state.active_tab, Tab::Chat);
-            assert!(state.history_search.is_some());
-            continue;
-        }
+        assert!(
+            state.history_search.is_none(),
+            "{open}: history search left open"
+        );
         assert_eq!(
             state.active_tab,
             Tab::Activity,
@@ -3248,6 +3315,28 @@ fn tx_16_a_tab_click_closes_the_search_and_the_viewer() {
             "{open}: the new tab's keys work"
         );
     }
+}
+
+/// A click on a tab label switches the tab while the composer is focused, as `Alt+1..4` does, and
+/// the unsent draft is there unchanged on the way back.
+#[test]
+fn tx_26_a_tab_click_from_the_focused_composer_switches_and_keeps_the_draft() {
+    let mut state = typing_text("half written");
+    state.mouse = true;
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    let frame = draw_frame(&state, 80, 24);
+    let column = column_of(&frame[0], "Activity");
+    update(&mut state, Msg::Click { column, row: 0 });
+    update(&mut state, Msg::Release);
+    assert_eq!(state.active_tab, Tab::Activity, "the click moves the tab");
+
+    let frame = draw_frame(&state, 80, 24);
+    let column = column_of(&frame[0], "Chat");
+    update(&mut state, Msg::Click { column, row: 0 });
+    update(&mut state, Msg::Release);
+    assert_eq!(state.active_tab, Tab::Chat);
+    assert_eq!(state.chat_view.draft, "half written", "the draft is kept");
+    assert_eq!(state.chat_view.caret, "half written".chars().count());
 }
 
 /// A drag over a viewer line copies that line at every width, the bots sidebar's included, and the
@@ -3718,6 +3807,84 @@ fn tx_28_the_list_opens_only_at_a_word_start_and_closes_keeping_the_text() {
     assert!(state.file_list.is_none());
 }
 
+/// The list's `@` index stays true to the draft: a click in the composer moves the caret and
+/// closes the list, a failed send that rewrites the draft closes it, and an `Enter` on a list
+/// whose index no longer stands on an `@` inserts nothing.
+#[test]
+fn tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_nothing() {
+    let mut state = typing_text("hello ");
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["a.rs"]);
+    let frame = draw_frame(&state, 80, 24);
+    let row = frame
+        .iter()
+        .position(|line| line.contains("hello @"))
+        .unwrap_or_else(|| panic!("no composer row:\n{}", frame.join("\n")));
+    let byte = frame[row].find("hello @").expect("the draft");
+    let column = frame[row][..byte].chars().count() + 1;
+    update(
+        &mut state,
+        Msg::Click {
+            column: column as u16,
+            row: row as u16,
+        },
+    );
+    update(&mut state, Msg::Release);
+    assert!(
+        state.file_list.is_none(),
+        "a composer click closes the list"
+    );
+    assert_eq!(state.chat_view.draft, "hello @");
+
+    let mut state = hello_sent();
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["i @x.rs", "b.rs"]);
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            text: "hi".to_string(),
+            outcome: Err(ChatError {
+                kind: FailKind::Exit(2),
+                line: "bots: chat --message exited 2: nothing appended".to_string(),
+            }),
+        },
+    );
+    assert!(
+        state.file_list.is_none(),
+        "a rewritten draft closes the list"
+    );
+    assert_eq!(state.chat_view.draft, "hi @");
+
+    let mut state = typing_text("ab");
+    state.file_list = Some(bots_tui::state::FileList {
+        id: 0,
+        at: 0,
+        files: Some(vec!["b.rs".to_string()]),
+        selected: 0,
+    });
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "ab", "a stale index inserts nothing");
+}
+
+/// While the file list holds the keys the footer offers none it takes for itself, so no `Enter
+/// send` or `Esc leave` stands under a list where `Enter` inserts and `Esc` closes.
+#[test]
+fn tx_28_the_footer_offers_no_key_the_open_list_takes() {
+    let mut state = typing_text("");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("Enter send"), "{drawn}");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["a.rs"]);
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    for label in ["Enter send", "Esc leave", "Ctrl+J new line"] {
+        assert!(!drawn.contains(label), "{label}:\n{drawn}");
+    }
+    assert!(drawn.contains("Enter insert"), "{drawn}");
+}
+
 /// A scratch folder named for this process and the case, removed when the test ends.
 struct Scratch(std::path::PathBuf);
 
@@ -3793,6 +3960,21 @@ fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
     }
     let listed = list_files(&many.0);
     assert_eq!(listed.len(), 200, "the walk stops at 200");
+
+    // `git ls-files` has no cap of its own, so the list caps what it prints.
+    let big = Scratch::new("big");
+    let init = std::process::Command::new("git")
+        .args(["init", "-q"])
+        .current_dir(&big.0)
+        .status()
+        .expect("git runs");
+    assert!(init.success());
+    for at in 0..201 {
+        big.file(&format!("f{at:03}.rs"));
+    }
+    let listed = list_files(&big.0);
+    assert_eq!(listed.len(), 200, "a repository's listing stops at 200");
+    assert_eq!(listed.last().map(String::as_str), Some("f199.rs"));
 
     let broken = Scratch::new("broken");
     broken.file("kept.rs");
