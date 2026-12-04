@@ -9,7 +9,9 @@
 // ───────────────────────────────────────────────────────────────────
 
 use std::io::Write;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use ratatui::backend::{Backend, ClearType};
@@ -39,6 +41,9 @@ pub struct App<'t, B: Backend> {
     /// The open count the title last named, so a count that did not change writes nothing.
     title: Option<usize>,
     out: Box<dyn std::io::Write + Send>,
+    /// Whether the working mark is moving, shared with the event source so it ticks faster only
+    /// then.
+    working: Arc<AtomicBool>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -81,12 +86,18 @@ impl<'t, B: Backend> App<'t, B> {
             bell: false,
             title: None,
             out: Box::new(std::io::stdout()),
+            working: Arc::new(AtomicBool::new(false)),
         }
     }
 
     /// A second sender, for the event source and the worker.
     pub fn sender(&self) -> Sender<Msg> {
         self.tx.clone()
+    }
+
+    /// The flag the event source reads to tick faster while the working mark moves.
+    pub fn working(&self) -> Arc<AtomicBool> {
+        Arc::clone(&self.working)
     }
 
     /// Turns the bell on or off.
@@ -125,7 +136,8 @@ impl<'t, B: Backend> App<'t, B> {
         let effects = crate::state::update(&mut self.state, msg);
         // The event source ticks faster only while the working mark moves, so the flag follows
         // every message that can start or end a send.
-        crate::event::set_working(crate::state::spinner_moving(&self.state));
+        self.working
+            .store(crate::state::spinner_moving(&self.state), Ordering::Relaxed);
         self.ring_on_rise(before);
         self.retitle();
         for effect in effects {
@@ -284,7 +296,7 @@ impl<'t, B: Backend> Drop for App<'t, B> {
 /// Runs the loop until it quits and returns its exit code.
 pub fn run<B: Backend>(
     terminal: &mut Terminal<B>,
-    events: Box<dyn EventSource>,
+    mut events: Box<dyn EventSource>,
     program: Program,
     opts: Options,
     bell: bool,
@@ -297,6 +309,8 @@ pub fn run<B: Backend>(
     // A terminal that hangs up leaves no message behind, so the loop watches its own input when
     // the keys arrive from a terminal.
     let watched = crate::terminal::input_is_terminal();
+    // The event source ticks faster while a send is out, so it reads the flag the loop sets.
+    events.watch_working(app.working());
     // The input thread ends with the process, so it is never joined.
     let input = std::thread::Builder::new()
         .name("bots-ui-input".to_string())
@@ -526,6 +540,69 @@ mod tests {
         }
         let calls = logged(&log);
         assert!(calls.contains("fixture-chat-done"), "{calls}");
+    }
+
+    /// A chat send turns the event source's fast tick on and its reply turns it off, through the
+    /// flag the App shares.
+    #[test]
+    fn tx_07_a_chat_send_sets_the_working_flag_and_its_reply_clears_it() {
+        let dir = test_dir("a-chat-send-sets-the-working-flag-and-its-reply-clears-it");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let mut terminal = test_terminal();
+        let mut app = App::new(&mut terminal, program, Options::default());
+
+        // A key resolves against the size, so the terminal is sized before one is sent.
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        app.state.active_tab = Tab::Chat;
+        app.state.chat_view.bot = Some(BotId("hello".into()));
+        app.state.chat_view.mode = ChatMode::Typing;
+        app.state.chat_view.draft = "hi".into();
+        assert_eq!(app.handle(Msg::Key(Key::Enter)), None);
+        assert!(app.working().load(Ordering::Relaxed));
+        assert!(app.settle(Duration::from_secs(10)));
+        assert!(!app.working().load(Ordering::Relaxed));
+    }
+
+    /// The loop gives its working flag to the event source, so the source that ticks is the one
+    /// the loop sets.
+    #[test]
+    fn tx_07_the_loop_hands_its_working_flag_to_the_event_source() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let seen = Arc::new(std::sync::Mutex::new(false));
+        struct Probe {
+            seen: Arc<std::sync::Mutex<bool>>,
+        }
+        impl EventSource for Probe {
+            fn watch_working(&mut self, _working: Arc<AtomicBool>) {
+                *self.seen.lock().unwrap() = true;
+            }
+
+            fn run(self: Box<Self>, tx: Sender<Msg>) {
+                let _ = tx.send(Msg::InputClosed);
+            }
+        }
+        let dir = test_dir("the-loop-hands-its-working-flag-to-the-event-source");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let mut terminal = test_terminal();
+        assert_eq!(
+            run(
+                &mut terminal,
+                Box::new(Probe {
+                    seen: Arc::clone(&seen),
+                }),
+                program,
+                Options::default(),
+                false
+            ),
+            0
+        );
+        assert!(*seen.lock().unwrap());
     }
 
     #[test]

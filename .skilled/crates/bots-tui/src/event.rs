@@ -10,6 +10,7 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
+use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
@@ -27,10 +28,6 @@ const TICK_INTERVAL: Duration = Duration::from_secs(1);
 /// How much time passes between two ticks while the working mark moves, one spinner step.
 const WORKING_TICK: Duration = Duration::from_millis(250);
 
-/// Whether the working mark is moving. The draw loop sets it after every message and the event
-/// source reads it before every wait, so the faster tick stops as soon as the send returns.
-static WORKING: AtomicBool = AtomicBool::new(false);
-
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
@@ -39,6 +36,10 @@ static WORKING: AtomicBool = AtomicBool::new(false);
 pub trait EventSource: Send {
     /// Sends messages until the source is done.
     fn run(self: Box<Self>, tx: Sender<Msg>);
+
+    /// Hands the source the flag that says whether the working mark is moving, which it reads
+    /// before every wait. A source that keeps no clock of its own has no use for it.
+    fn watch_working(&mut self, _working: Arc<AtomicBool>) {}
 }
 
 /// The clock the event source stamps its ticks with.
@@ -53,6 +54,8 @@ pub struct SystemClock;
 /// The production event source, crossterm polled until the next tick.
 pub struct TerminalEvents {
     clock: Box<dyn Clock>,
+    /// Whether the working mark is moving, set by the draw loop.
+    working: Arc<AtomicBool>,
 }
 
 /// A source that sends a fixed list of messages, then closes the input.
@@ -76,13 +79,11 @@ impl Clock for SystemClock {
 impl TerminalEvents {
     /// Builds the source around the clock its ticks carry.
     pub fn new(clock: Box<dyn Clock>) -> TerminalEvents {
-        TerminalEvents { clock }
+        TerminalEvents {
+            clock,
+            working: Arc::new(AtomicBool::new(false)),
+        }
     }
-}
-
-/// Tells the event source whether the working mark is moving.
-pub fn set_working(on: bool) {
-    WORKING.store(on, Ordering::Relaxed);
 }
 
 /// The time between two ticks: a spinner step while something works, one second otherwise.
@@ -95,6 +96,10 @@ pub fn tick_interval(working: bool) -> Duration {
 }
 
 impl EventSource for TerminalEvents {
+    fn watch_working(&mut self, working: Arc<AtomicBool>) {
+        self.working = working;
+    }
+
     fn run(self: Box<Self>, tx: Sender<Msg>) {
         let Ok((cols, rows)) = crossterm::terminal::size() else {
             let _ = tx.send(Msg::InputClosed);
@@ -118,7 +123,7 @@ impl EventSource for TerminalEvents {
             &tx,
             self.clock.as_ref(),
             watched,
-            &WORKING,
+            &self.working,
             crossterm::event::poll,
             crossterm::event::read,
         );
