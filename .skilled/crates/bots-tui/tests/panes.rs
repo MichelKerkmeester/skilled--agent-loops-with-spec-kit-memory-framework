@@ -1699,7 +1699,22 @@ fn tx_08_a_finished_run_is_named_for_five_seconds() {
         "the row names the run that finished: {drawn:#?}"
     );
 
-    let later = state.now + 5_000;
+    let read_at = state.now;
+
+    // A line that left early would read Met on a frame nobody sees, so the last millisecond is checked too.
+    bots_tui::state::update(
+        &mut state,
+        Msg::Tick {
+            now: read_at + 4_999,
+        },
+    );
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        drawn.iter().any(|row| row.contains("\u{2713} hello done")),
+        "the name still stands a millisecond before five seconds: {drawn:#?}"
+    );
+
+    let later = read_at + 5_000;
     bots_tui::state::update(&mut state, Msg::Tick { now: later });
     let drawn = draw_frame(&state, 80, 24, Options::default());
     assert!(
