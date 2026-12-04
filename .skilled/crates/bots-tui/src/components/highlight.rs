@@ -18,7 +18,11 @@ use crate::text::highlight::{lang, tokens, Token};
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// The spans of one line of a block tagged `tag`.
+/// The spans of one standalone line of a block tagged `tag`.
+///
+/// A rendered reply does not come through here: its block runs carry their kinds from the
+/// markdown renderer and meet their roles in `token_style`. The gallery draws single lines with
+/// this, so a catalogue frame shows each language without a whole reply around it.
 ///
 /// A block whose tag names no language the tokenizer knows draws as one plain run, the same run
 /// a block draws while highlighting is off, so an untagged block never takes a colour by guess.
