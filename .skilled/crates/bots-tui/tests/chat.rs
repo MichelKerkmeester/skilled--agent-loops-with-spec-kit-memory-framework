@@ -3282,3 +3282,41 @@ fn tx_18_a_drag_in_the_viewer_copies_its_line_beside_the_sidebar_too() {
         );
     }
 }
+
+/// A click anywhere on the viewer leaves the hidden Chat pane alone, so `Esc` finds the window
+/// where it was, and a selection made in the viewer ends with it.
+#[test]
+fn tx_18_clicks_in_the_viewer_leave_the_chat_window_and_esc_clears_its_selection() {
+    for (cols, rows) in [(80u16, 24u16), (140, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        state.mouse = true;
+        for _ in 0..5 {
+            update(&mut state, Msg::Key(Key::Up));
+        }
+        let scroll = state.chat_view.scroll_from_bottom;
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        for row in 2..rows - 3 {
+            for column in [2, cols / 2] {
+                update(&mut state, Msg::Click { column, row });
+                update(&mut state, Msg::Release);
+            }
+        }
+        assert!(
+            state.viewer.is_some(),
+            "{cols}x{rows}: a click closed the viewer"
+        );
+        assert_eq!(state.active_tab, Tab::Chat);
+        update(&mut state, Msg::Click { column: 3, row: 4 });
+        update(&mut state, Msg::Drag { column: 12, row: 4 });
+        assert!(state.selection.is_some(), "{cols}x{rows}: the drag selects");
+        update(&mut state, Msg::Key(Key::Esc));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, scroll,
+            "{cols}x{rows}: the Chat window moved under the viewer"
+        );
+        assert_eq!(
+            state.selection, None,
+            "{cols}x{rows}: the selection outlived the viewer"
+        );
+    }
+}

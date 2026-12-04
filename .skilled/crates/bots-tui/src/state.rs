@@ -1888,6 +1888,11 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
             return update(state, Msg::Key(key));
         }
     }
+    // The viewer covers the Chat pane, so a click on it never reaches the rows hidden under it.
+    // A press there still starts a selection, and the tab bar still takes its click.
+    if state.viewer.is_some() && row != 0 {
+        return Vec::new();
+    }
     if let Some(effects) = click_panel(state, column, row) {
         return effects;
     }
@@ -3432,7 +3437,10 @@ fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     let top = state.viewer.unwrap_or(max).min(max);
     let next = match key {
         Key::Esc | Key::Ctrl('o') => {
+            // A selection made in the viewer marks its cells, which mean nothing on the pane.
             state.viewer = None;
+            state.selection = None;
+            state.press = None;
             return Some(Vec::new());
         }
         Key::Up => top.saturating_sub(1),
