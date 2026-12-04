@@ -469,7 +469,7 @@ TX-24 returns `Esc` to the tab and row a drill left and shows the origin as a sh
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted |
+| **Status** | Accepted; the held row click resolved by Q118 |
 | **Date** | 2026-12-04 |
 | **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
 
@@ -492,6 +492,8 @@ The key map binds the wheel to the list, transcript or panel under the pointer, 
 ### Decision
 
 **We chose**: a wheel step moves the open help, menu or prompt, or else the body's list, picker or transcript, without reading the pointer's cell. A click on a tab's digit or label selects the tab. A click on a list row is held: it needs the screens to export where each row is drawn. Question #27 asks the operator whether to build that here or later.
+
+**Held clause resolved by Q118 (2026-12-04)**: the operator ruled "Build it in 020.004". Each list screen now builds, beside the lines it draws, the row each line belongs to, and exports it as `activity_row_at`, `inbox_row_at` and `routine_row_at`. Both the paint and the export place the list through one `list_rect`, so a click maps to the row under it, the caption, a heading, the blank rows between groups and the rows under the last row name no row, and a cell in the detail column beside the list names none either. The old line maps in `state.rs` are not read by the click. A click selects as the arrow keys do, so the window then follows the same scroll rule they follow.
 <!-- /ANCHOR:adr-006-decision -->
 
 ---
@@ -512,7 +514,7 @@ The key map binds the wheel to the list, transcript or panel under the pointer, 
 <!-- ANCHOR:adr-006-consequences -->
 ### Consequences
 
-**What it costs**: REQ-006's own check (wheel over the transcript, no capture without the flag) is met. The row click half of the row's target is not.
+**What it costs**: REQ-006's own check (wheel over the transcript, no capture without the flag) is met. The row click half of the row's target waited on question #27 and is built since Q118.
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|

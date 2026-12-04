@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.21.0
+version: 1.2.22.0
 ---
 
 # Skilled Bots User Guide
@@ -1362,7 +1362,7 @@ bots ui --theme light
 bots ui --mouse
 ```
 
-`bots ui --mouse` passes the flag to `bots-ui`, and with it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key, while a click on a list row is not built yet. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+`bots ui --mouse` passes the flag to `bots-ui`, and with it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key or a list row the same as the arrow keys, while a click on the caption line, a heading, a blank row or the detail column selects nothing. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
 

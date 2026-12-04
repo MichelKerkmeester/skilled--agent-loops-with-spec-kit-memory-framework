@@ -19,7 +19,7 @@ use crate::components::error_body::error_body;
 use crate::components::group_heading;
 use crate::components::loading::loading_body;
 use crate::components::overlay_panel;
-use crate::components::pane_frame::{Body, Pane};
+use crate::components::pane_frame::{row_at, Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::components::sidebar;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
@@ -63,13 +63,16 @@ struct Window {
     visible: usize,
     /// The lines built so far, in display order.
     lines: Vec<Line<'static>>,
+    /// The row each built line belongs to, `None` for the caption, a heading or a blank row.
+    keys: Vec<Option<ActivityKey>>,
 }
 
 impl Window {
     /// Adds one line when the window holds it, and takes no room from a line it skips.
-    fn add(&mut self, at: usize, line: Line<'static>) {
+    fn add(&mut self, at: usize, line: Line<'static>, key: Option<&ActivityKey>) {
         if at >= self.start && at < self.end && !self.full() {
             self.lines.push(line);
+            self.keys.push(key.cloned());
         }
     }
 
@@ -135,6 +138,26 @@ fn caption(look: &Look, kept: &[&ActivityGroup], filter: &str) -> String {
 
 /// Builds the activity pane's body for whichever state its remote derives.
 pub fn activity_pane(state: &State, look: &Look, area: Rect) -> Body {
+    activity_listing(state, look, area).0
+}
+
+/// The activity row drawn at one screen cell of the body, so a click selects the row under it.
+///
+/// It reads the keys the same build draws its lines from, so the caption, a group's heading, the
+/// blank rows between groups and the rows under the last one name no row.
+pub fn activity_row_at(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    column: u16,
+    row: u16,
+) -> Option<ActivityKey> {
+    let (body, keys) = activity_listing(state, look, area);
+    row_at(area, &body, &keys, column, row)
+}
+
+/// The activity pane's body and, beside each of its list lines, the row that line draws.
+fn activity_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<ActivityKey>>) {
     let pane = ACTIVITY;
     let kept = kept_groups(state);
     let rows: usize = kept.iter().map(|group| group.rows.len()).sum();
@@ -151,15 +174,18 @@ pub fn activity_pane(state: &State, look: &Look, area: Rect) -> Body {
     );
     // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && rows == 0;
-    let body = match state.activity.pane_state() {
-        PaneState::Loading => loading_body(look, area, &pane),
-        PaneState::Error => error_body(look, area, &pane, state.activity.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(look, area, pane.name, filter),
+    let (body, keys) = match state.activity.pane_state() {
+        PaneState::Loading => (loading_body(look, area, &pane), Vec::new()),
+        PaneState::Error => (
+            error_body(look, area, &pane, state.activity.error.as_deref()),
+            Vec::new(),
+        ),
+        PaneState::Empty if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
         PaneState::Empty => {
             // Below the width the sidebar draws at the pane has no column of its own, so the page
             // carries the bots list under it rather than leaving the reader without the bots.
             let body = activity_empty_body(look, area, pane.name);
-            bots_under(state, look, area, body)
+            (bots_under(state, look, area, body), Vec::new())
         }
         PaneState::Rows => activity_body(
             state,
@@ -168,19 +194,22 @@ pub fn activity_pane(state: &State, look: &Look, area: Rect) -> Body {
             Header::Counts(caption(look, &kept, filter)),
             &kept,
         ),
-        PaneState::Stale if miss => filter_miss_body(look, area, pane.name, filter),
-        PaneState::Stale if rows == 0 => activity_empty_body(look, area, pane.name),
+        PaneState::Stale if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
+        PaneState::Stale if rows == 0 => (activity_empty_body(look, area, pane.name), Vec::new()),
         PaneState::Stale => activity_body(state, look, area, Header::Stale(stale), &kept),
     };
     // A page beside the bots sidebar starts at the pane's own first column, because the divider in
     // front of it is the margin a page keeps at its sides.
     if state.sidebar() && body.kind == PaneKind::Page {
-        return Body {
-            kind: PaneKind::SidebarPage,
-            ..body
-        };
+        return (
+            Body {
+                kind: PaneKind::SidebarPage,
+                ..body
+            },
+            keys,
+        );
     }
-    body
+    (body, keys)
 }
 
 /// Adds the column of bots under an empty activity page, in the two-line form the sidebar draws
@@ -214,14 +243,14 @@ fn bots_under(state: &State, look: &Look, area: Rect, body: Body) -> Body {
     body
 }
 
-/// Builds the activity pane's visible lines and its detail column.
+/// Builds the activity pane's visible lines and its detail column, with the row each line draws.
 fn activity_body(
     state: &State,
     look: &Look,
     area: Rect,
     header: Header,
     kept: &[&ActivityGroup],
-) -> Body {
+) -> (Body, Vec<Option<ActivityKey>>) {
     let kind = if state.sidebar() {
         PaneKind::SidebarList
     } else {
@@ -279,13 +308,15 @@ fn activity_body(
         end: start.saturating_add(visible).min(total),
         visible,
         lines: Vec::with_capacity(visible),
+        keys: Vec::with_capacity(visible),
     };
     window.add(
         0,
         clip_spans(vec![Span::styled(text, weight)], g.width, ellipsis),
+        None,
     );
     for gap in 0..gaps[0] {
-        window.add(1 + gap, Line::default());
+        window.add(1 + gap, Line::default(), None);
     }
     for (index, group) in kept.iter().enumerate() {
         let block = first_group + index;
@@ -304,7 +335,7 @@ fn activity_body(
             } else {
                 group_heading::line(&group.title, group.rows.len(), g.width, look)
             };
-            window.add(heading, line);
+            window.add(heading, line, None);
         }
         let mut line = heading + 1;
         for row in &group.rows {
@@ -319,13 +350,14 @@ fn activity_body(
                 }
             }
             let taken = drawn.len();
+            let key = activity_key(group, row);
             for (offset, one) in drawn.into_iter().enumerate() {
-                window.add(line + offset, one);
+                window.add(line + offset, one, Some(&key));
             }
             line += taken;
         }
         for gap in 0..gaps[block] {
-            window.add(heading + heights[block] + gap, Line::default());
+            window.add(heading + heights[block] + gap, Line::default(), None);
         }
     }
     // The page is laid out in the column the pane paints it into, so a wide body keeps a fact on
@@ -338,9 +370,10 @@ fn activity_body(
         .and_then(|key| find_row(kept, key))
         .filter(|_| state.detail)
     {
-        return Body::detail_page(area, state.sidebar(), |width| {
+        let page = Body::detail_page(area, state.sidebar(), |width| {
             activity_detail(state, row, width, look)
         });
+        return (page, Vec::new());
     }
     let detail = match selected.and_then(|key| find_row(kept, key)) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
@@ -349,12 +382,13 @@ fn activity_body(
         Some(row) => activity_detail(state, row, detail_width, look),
         None => Vec::new(),
     };
-    Body {
+    let body = Body {
         title: Line::default(),
         lines: window.lines,
         detail,
         kind,
-    }
+    };
+    (body, window.keys)
 }
 
 /// The first display line of the selected activity row and how many lines it takes.

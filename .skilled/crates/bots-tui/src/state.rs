@@ -1598,7 +1598,8 @@ fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
     }
 }
 
-/// A left click: on the tab bar it selects the tab under the pointer, as its Alt key does.
+/// A left click: on the tab bar it selects the tab under the pointer, as its Alt key does, and on
+/// a list row it selects that row, as the arrow keys would.
 ///
 /// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys,
 /// and only under `--mouse`, as the wheel.
@@ -1607,13 +1608,76 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         return Vec::new();
     }
     let stack = context_stack(state);
-    if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) || row != 0 {
+    if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) {
+        return Vec::new();
+    }
+    if row != 0 {
+        click_row(state, column, row);
         return Vec::new();
     }
     match crate::components::tab_bar::tab_at(state, state.size.cols, column) {
         Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
         None => Vec::new(),
     }
+}
+
+/// Selects the list row drawn under a click, and nothing when the cell draws no row.
+///
+/// The row comes from the keys each list screen builds beside the lines it draws, so the caption,
+/// a group's heading, the blank rows between groups and the rows under the last one select
+/// nothing. Where a row stands depends on the state and the body's size alone, never on colour or
+/// glyphs, so any look reads it.
+fn click_row(state: &mut State, column: u16, row: u16) {
+    if first_run(state) {
+        return;
+    }
+    let shown = filtered_view(state);
+    let area = crate::layout::frame::body_rect(state);
+    let look = crate::style::look::Look::new(
+        &crate::style::sheet::SHEET,
+        crate::style::look::Tier::C16,
+        false,
+        false,
+    );
+    match state.active_tab {
+        Tab::Activity => {
+            let Some(key) =
+                crate::screens::activity::activity_row_at(&shown, &look, area, column, row)
+            else {
+                return;
+            };
+            let Some(index) = activity_keys(state).iter().position(|one| one == &key) else {
+                return;
+            };
+            state.activity_view.selected = Some(key);
+            state.activity_view.anchor = index;
+        }
+        Tab::Inbox => {
+            let Some(id) = crate::screens::inbox::inbox_row_at(&shown, &look, area, column, row)
+            else {
+                return;
+            };
+            let Some(index) = inbox_keys(state).iter().position(|one| one == &id) else {
+                return;
+            };
+            state.inbox_view.selected = Some(id);
+            state.inbox_view.anchor = index;
+        }
+        Tab::Routines => {
+            let Some(bot) =
+                crate::screens::routines::routine_row_at(&shown, &look, area, column, row)
+            else {
+                return;
+            };
+            let Some(index) = routine_keys(state).iter().position(|one| one == &bot) else {
+                return;
+            };
+            state.routines_view.selected = Some(bot);
+            state.routines_view.anchor = index;
+        }
+        Tab::Chat => return,
+    }
+    clamp_scroll(state);
 }
 
 /// The exit hint at a row width, naming an unsent chat draft.

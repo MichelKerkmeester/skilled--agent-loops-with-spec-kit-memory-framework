@@ -3154,3 +3154,231 @@ fn tx_26_help_names_the_mouse_only_under_the_flag() {
     assert!(drawn.contains("wheel scroll"), "{drawn}");
     assert!(drawn.contains("click select"), "{drawn}");
 }
+
+/// A left click at one cell under the flag, as the event source maps it.
+fn click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
+    state.mouse = true;
+    update(state, Msg::Click { column, row })
+}
+
+/// The first frame row from `from` down whose text holds the words, with the column they start at.
+fn cell_of(frame: &[String], from: usize, words: &str) -> (u16, u16) {
+    for (row, line) in frame.iter().enumerate().skip(from) {
+        if let Some(at) = line.find(words) {
+            let column = line[..at].chars().count();
+            return (column as u16, row as u16);
+        }
+    }
+    panic!("no row from {from} holds {words:?}:\n{}", frame.join("\n"));
+}
+
+/// Whether a frame row is blank from one column on, so a sidebar to its left is not read.
+fn blank_from(line: &str, column: u16) -> bool {
+    line.chars()
+        .skip(usize::from(column))
+        .all(char::is_whitespace)
+}
+
+/// An Activity list with two groups, so a blank row stands between them, and `digest` selected.
+fn activity_two_groups(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.active_tab = Tab::Activity;
+    let row = |bot: &str, run: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        state: RunState::Done,
+        at: "2026-11-25T21:00:00.000Z".to_string(),
+        run_id: Some(run.to_string()),
+        ..ActivityRow::default()
+    };
+    let today = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![row("digest", "r1")],
+    };
+    let earlier = ActivityGroup {
+        id: "earlier".to_string(),
+        title: "Earlier".to_string(),
+        rows: vec![row("audit", "r2")],
+    };
+    let key = bots_tui::state::activity_key(&today, &today.rows[0]);
+    state.activity.rows = vec![today, earlier];
+    state.activity.last_ok_at = Some(state.now);
+    state.activity_view.selected = Some(key);
+    state
+}
+
+/// A click on an Activity row selects that row, and a click on the caption, on the blank row
+/// between two groups, below the last row or on the detail column beside the list selects nothing.
+#[test]
+fn tx_26_a_click_on_an_activity_row_selects_it_and_nothing_else_does() {
+    let mut state = activity_two_groups(80, 24);
+    let digest = state.activity_view.selected.clone();
+    let frame = draw(&state, 80, 24);
+    let (_, heading) = cell_of(&frame, 2, "Earlier");
+    let (column, audit) = cell_of(&frame, 2, "audit");
+    // The caption heads the body, and the gap and the row under the list are blank.
+    assert!(
+        !frame[2].trim().is_empty(),
+        "no caption:\n{}",
+        frame.join("\n")
+    );
+    let gap = usize::from(heading) - 1;
+    assert!(
+        frame[gap].trim().is_empty(),
+        "no gap:\n{}",
+        frame.join("\n")
+    );
+    let below = usize::from(audit) + 1;
+    assert!(
+        frame[below].trim().is_empty(),
+        "no blank row:\n{}",
+        frame.join("\n")
+    );
+    for (what, row) in [
+        ("the caption", 2u16),
+        ("the gap", gap as u16),
+        ("the heading", heading),
+        ("the row below the list", below as u16),
+    ] {
+        click(&mut state, column, row);
+        assert_eq!(
+            state.activity_view.selected, digest,
+            "{what} selected a row"
+        );
+    }
+
+    // Without the flag a click on a row moves nothing.
+    state.mouse = false;
+    update(&mut state, Msg::Click { column, row: audit });
+    assert_eq!(
+        state.activity_view.selected, digest,
+        "a click without the flag selected a row"
+    );
+
+    click(&mut state, column, audit);
+    let selected = state.activity_view.selected.clone();
+    assert_ne!(selected, digest, "the click on audit selected nothing");
+    let drawn = draw(&state, 80, 24);
+    assert_eq!(
+        cell_of(&drawn, 2, "audit").1,
+        audit,
+        "the selection moved the row it clicked"
+    );
+
+    // Beside the detail column only the list's own cells are rows.
+    let mut wide = activity_two_groups(120, 30);
+    let digest = wide.activity_view.selected.clone();
+    let frame = draw(&wide, 120, 30);
+    let (_, audit) = cell_of(&frame, 2, "audit");
+    click(&mut wide, 110, audit);
+    assert_eq!(
+        wide.activity_view.selected, digest,
+        "the detail column selected a row"
+    );
+}
+
+/// A click on either line of an Inbox item selects that item, and a click on the caption, on the
+/// blank row before the expired group or below the last item selects nothing.
+#[test]
+fn tx_26_a_click_on_an_inbox_row_selects_it_and_nothing_else_does() {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    let item = |id: &str, question: &str, item_state: ItemState| InboxItem {
+        id: ItemId(id.to_string()),
+        bot_id: format!("bot-{id}"),
+        question: question.to_string(),
+        state: item_state,
+        ..InboxItem::default()
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![
+                item("i1", "Ship the release?", ItemState::Open),
+                item("i2", "Rotate the key?", ItemState::Expired),
+            ]),
+            warning: None,
+        }),
+    );
+    let first = Some(ItemId("i1".to_string()));
+    assert_eq!(state.inbox_view.selected, first);
+    let frame = draw(&state, 80, 24);
+    let (_, expired) = cell_of(&frame, 2, "Expired");
+    let (column, question) = cell_of(&frame, 2, "Rotate the key?");
+    let gap = usize::from(expired) - 1;
+    assert!(
+        frame[gap].trim().is_empty(),
+        "no gap:\n{}",
+        frame.join("\n")
+    );
+    let below = usize::from(question) + 2;
+    assert!(
+        frame[below].trim().is_empty(),
+        "no blank row:\n{}",
+        frame.join("\n")
+    );
+    for (what, row) in [
+        ("the caption", 2u16),
+        ("the gap", gap as u16),
+        ("the row below the list", below as u16),
+    ] {
+        click(&mut state, column, row);
+        assert_eq!(state.inbox_view.selected, first, "{what} selected an item");
+    }
+
+    click(&mut state, column, question);
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i2".to_string())));
+    let (column, bot_line) = cell_of(&frame, 2, "bot-i1");
+    click(&mut state, column, bot_line);
+    assert_eq!(
+        state.inbox_view.selected, first,
+        "the bot line selected nothing"
+    );
+}
+
+/// A click on a routine selects it, also beside the bots sidebar, and a click on the caption, on
+/// the blank row between two routines or below the last one selects nothing.
+#[test]
+fn tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does() {
+    for (cols, rows) in [(80, 24), (140, 30)] {
+        let mut state = routines_with_runs(cols, rows);
+        let audit = state.routines_view.selected.clone();
+        let frame = draw(&state, cols, rows);
+        let (column, digest_row) = cell_of(&frame, 2, "digest");
+        let (_, audit_row) = cell_of(&frame, usize::from(digest_row) + 1, "audit");
+        let gap = usize::from(audit_row) - 1;
+        assert!(
+            blank_from(&frame[gap], column),
+            "{cols}: no gap:\n{}",
+            frame.join("\n")
+        );
+        let caption = cell_of(&frame, 2, "2 routines").1;
+        for (what, row) in [("the caption", caption), ("the gap", gap as u16)] {
+            click(&mut state, column, row);
+            assert_eq!(
+                state.routines_view.selected, audit,
+                "{cols}: {what} selected a routine"
+            );
+        }
+        // The first blank row under the last routine's block.
+        let below = (usize::from(audit_row)..frame.len() - 3)
+            .find(|row| blank_from(&frame[*row], column))
+            .expect("a blank row under the list");
+        click(&mut state, column, below as u16);
+        assert_eq!(
+            state.routines_view.selected, audit,
+            "{cols}: the row below selected a routine"
+        );
+
+        click(&mut state, column, digest_row);
+        assert_eq!(
+            state.routines_view.selected,
+            Some(BotId("digest".to_string())),
+            "{cols}: the click on digest selected nothing"
+        );
+    }
+}

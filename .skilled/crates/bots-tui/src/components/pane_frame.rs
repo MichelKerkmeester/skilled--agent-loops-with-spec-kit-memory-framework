@@ -89,6 +89,49 @@ pub struct Composer {
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// The rectangle a body's list lines are painted into, the first line on its first row.
+///
+/// A body that names itself elsewhere carries no caption, so its list takes the caption row and
+/// the gap row under it as well. A docked detail takes the bottom of the pane, so the list keeps
+/// the rows above it and never draws a row the rule would cover.
+fn list_rect(area: Rect, kind: PaneKind, captioned: bool) -> Rect {
+    let g = geometry(area, kind);
+    let caption = if captioned { 2 } else { 0 };
+    let mut list = Rect::new(
+        g.list.x,
+        area.y.saturating_add(caption),
+        g.list.width,
+        area.height.saturating_sub(caption),
+    );
+    list.height = list
+        .height
+        .saturating_sub(u16::try_from(g.docked_rows()).unwrap_or(u16::MAX));
+    list
+}
+
+/// The row key drawn at one screen cell, read from the keys a list body built beside its lines.
+///
+/// `keys` holds one entry per list line, `None` for a caption, a heading or a blank row, so a cell
+/// outside the list's own rectangle or past its last line names no row. A body without a composer
+/// paints its list exactly where this reads it, because both go through `list_rect`.
+pub fn row_at<K: Clone>(
+    area: Rect,
+    body: &Body,
+    keys: &[Option<K>],
+    column: u16,
+    row: u16,
+) -> Option<K> {
+    let list = list_rect(area, body.kind, !body.title.spans.is_empty());
+    if column < list.x || column >= list.right() || row < list.y || row >= list.bottom() {
+        return None;
+    }
+    let line = usize::from(row - list.y);
+    if line >= body.lines.len() {
+        return None;
+    }
+    keys.get(line).cloned().flatten()
+}
+
 /// Draws one pane body and returns the number of list lines it built.
 ///
 /// The composer keeps the body's last row at every height, so the rows above it give way to it.
@@ -112,7 +155,6 @@ pub fn paint(
     // A body that names itself elsewhere carries no caption, so its list takes the caption row
     // and the gap row under it as well and starts on the body's own first row.
     let captioned = !title.spans.is_empty();
-    let caption = if captioned { 2 } else { 0 };
     let has_composer = composer.is_some();
     // A framed composer takes its own rows and the two rules around them.
     let framed = composer
@@ -127,17 +169,7 @@ pub fn paint(
         .y
         .saturating_add(area.height.saturating_sub(1))
         .saturating_sub(u16::from(framed));
-    let mut list = Rect::new(
-        g.list.x,
-        area.y.saturating_add(caption),
-        g.list.width,
-        area.height.saturating_sub(caption),
-    );
-    // A docked detail takes the bottom of the pane, so the list keeps the rows above it and never
-    // draws a row the rule would cover.
-    list.height = list
-        .height
-        .saturating_sub(u16::try_from(g.docked_rows()).unwrap_or(u16::MAX));
+    let mut list = list_rect(area, kind, captioned);
     if has_composer {
         list.height = list
             .height

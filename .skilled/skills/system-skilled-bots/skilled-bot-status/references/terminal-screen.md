@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.21.0
+version: 1.0.22.0
 ---
 
 # Bots Terminal Screen
@@ -319,7 +319,7 @@ A reply in the Chat transcript draws its markdown as structure: a heading draws 
 
 ### The Mouse
 
-`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on a list row is not built yet. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on either line of a list row on Activity, Inbox or Routines selects that row, the same as the arrow keys. A click on a list's caption line, a group heading, a blank row between groups, the rows under the last row or the detail column beside the list selects nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 ---
 
