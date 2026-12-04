@@ -20,7 +20,7 @@ use crate::components::{palette_confirm, panel};
 use crate::layout::overlay::rule_rows;
 use crate::layout::palette::menu;
 use crate::state::{MenuEntry, State};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -89,13 +89,12 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
         if at < placed.window.0 || at >= placed.window.1 {
             continue;
         }
-        lines.push(entry_line(
-            &raised,
-            entry,
-            armed && at == palette.selected,
-            columns,
-            needle,
-        ));
+        let marked = armed && at == palette.selected;
+        let entry_look = match marked {
+            true => raised.on(Surface::Selection),
+            false => raised,
+        };
+        lines.push(entry_line(&entry_look, entry, marked, columns, needle));
     }
     if placed.confirm {
         if let Some(confirm) = palette.confirm.as_ref() {
@@ -107,6 +106,9 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
             ));
         }
     }
+    // The armed entry is built on the selection surface so its inks are chosen against the band,
+    // and the band runs across the panel's whole width.
+    crate::components::pane_frame::band(frame, rows, &lines, look);
     frame.render_widget(Paragraph::new(lines), rows);
 }
 

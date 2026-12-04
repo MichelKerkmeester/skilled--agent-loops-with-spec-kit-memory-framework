@@ -293,6 +293,7 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
         usize::from(area.height),
         true,
     );
+    crate::components::pane_frame::band(frame, area, &lines, look);
     frame.render_widget(Paragraph::new(lines), area);
 }
 

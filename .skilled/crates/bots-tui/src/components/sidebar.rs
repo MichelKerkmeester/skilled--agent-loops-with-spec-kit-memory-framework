@@ -16,7 +16,7 @@ use crate::components::clip_spans;
 use crate::components::status_mark::{marker, state_color};
 use crate::model::{parse_utc, InboxItem, ItemState, RunState, StatusLastRun, StatusRow};
 use crate::state::State;
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::text::age::age;
 use crate::text::printable;
 
@@ -324,9 +324,13 @@ pub fn sidebar_lines_with_tiles(
     // The blank under the last bot is a separation and not a line, so a region that is one row
     // short of the whole column keeps the two-line form and gives up only that blank.
     let whole = 2 + 3 * bots.len() - 1;
+    // The shown bot is built on the selection surface, so its inks are chosen against the band,
+    // and the column paints the band under it.
+    let banded = look.on(Surface::Selection);
     if whole <= rows {
         for (row, news) in bots.iter().zip(news.iter()) {
             let marked = shown == Some(row.bot_id.as_str());
+            let look = if marked { &banded } else { look };
             lines.push(first_line(look, row, news, marked, width, true));
             lines.push(second_line(look, news, marked, width));
             lines.push(Line::default());
@@ -334,6 +338,7 @@ pub fn sidebar_lines_with_tiles(
     } else if 2 + bots.len() <= rows {
         for (row, news) in bots.iter().zip(news.iter()) {
             let marked = shown == Some(row.bot_id.as_str());
+            let look = if marked { &banded } else { look };
             lines.push(first_line(look, row, news, marked, width, true));
         }
     } else {
@@ -343,6 +348,7 @@ pub fn sidebar_lines_with_tiles(
         let drawn = bots.len().min(rows.saturating_sub(3));
         for (row, news) in bots.iter().zip(news.iter()).take(drawn) {
             let marked = shown == Some(row.bot_id.as_str());
+            let look = if marked { &banded } else { look };
             lines.push(first_line(
                 look,
                 row,
@@ -619,18 +625,19 @@ mod tests {
     fn the_mark_names_the_bot_the_pane_draws() {
         let state = mockup_state();
         let look = look_at(Tier::C256, false);
+        let banded = look.on(Surface::Selection);
         let lines = sidebar_lines(&state, &look, Some("hello"), 29, 14);
         assert_eq!(lines[2].spans[0].content.as_ref(), " ");
         assert_eq!(lines[8].spans[0].content.as_ref(), MARK);
         assert_eq!(lines[9].spans[0].content.as_ref(), MARK);
         assert_eq!(
             lines[8].spans[0].style,
-            look.role(|roles| roles.tab_underline)
+            banded.role(|roles| roles.tab_underline)
         );
         assert_eq!(lines[2].spans[1].style, look.role(|roles| roles.tile));
         assert_eq!(
             lines[9].spans[2].style,
-            look.role(|roles| roles.mark_needs_you)
+            banded.role(|roles| roles.mark_needs_you)
         );
 
         let unmarked = sidebar_lines(&state, &look, None, 29, 14);

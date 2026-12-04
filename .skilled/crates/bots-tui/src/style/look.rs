@@ -331,6 +331,10 @@ pub struct Roles {
     pub tile: Role,
     /// The row the cursor is on, which patches the row it lies over.
     pub row_selected: Role,
+    /// The selected row on its band: the selected weight, drawn through the selection surface, which
+    /// carries the band's fill, so the parts that use the selected weight as plain bold stay
+    /// unbanded.
+    pub row_band: Role,
     /// The cells an in-app text selection covers, which patches the cells it lies over.
     pub selection: Role,
     /// A line of a detail column.
@@ -609,6 +613,9 @@ pub struct Look {
     guarded: bool,
     /// The surface this look is scoped to, or none for the page itself.
     surface: Option<Surface>,
+    /// Whether the selection draws no band, as when a panel holds the keys and the list's mark is
+    /// hidden.
+    held: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1015,6 +1022,7 @@ impl Look {
             fills: None,
             guarded: true,
             surface: None,
+            held: false,
         }
     }
 
@@ -1074,6 +1082,23 @@ impl Look {
             fills: self.fills,
             guarded: self.guarded,
             surface: Some(surface),
+            held: self.held,
+        }
+    }
+
+    /// The look a list behind an open panel draws with, where the selection surface draws no band,
+    /// so the selected row keeps its weight and its page inks and no fill marks it.
+    pub const fn held(self) -> Look {
+        Look {
+            sheet: self.sheet,
+            tier: self.tier,
+            mono: self.mono,
+            ascii: self.ascii,
+            polarity: self.polarity,
+            fills: self.fills,
+            guarded: self.guarded,
+            surface: self.surface,
+            held: true,
         }
     }
 
@@ -1093,6 +1118,11 @@ impl Look {
     /// The two table tiers hold no page to measure, so they take the sheet's fixed grey for the
     /// surface.
     pub fn fill(&self, surface: Surface) -> Option<Color> {
+        // A held look draws a list behind an open panel, where the focus mark is hidden, so the
+        // band under it goes too and the row keeps its selected weight alone.
+        if self.held && surface == Surface::Selection {
+            return None;
+        }
         if !self.surfaces() {
             return None;
         }
@@ -1892,5 +1922,32 @@ mod tests {
         ] {
             assert_eq!(polarity_of(page), want, "the polarity of {page:?}");
         }
+    }
+
+    /// A list behind an open panel keeps the weight and the page inks of its selected row while
+    /// the band goes, because the mark that would have named the band is hidden with it.
+    #[test]
+    fn held_selection_draws_no_band() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let held = look.held();
+        assert!(
+            look.fill(Surface::Selection).is_some(),
+            "the selection draws a fill at Rgb"
+        );
+        assert_eq!(
+            held.fill(Surface::Selection),
+            None,
+            "the held selection draws no band"
+        );
+        assert_eq!(
+            held.fill(Surface::Raised),
+            look.fill(Surface::Raised),
+            "a held look keeps the other surfaces"
+        );
+        assert_eq!(
+            held.on(Surface::Selection).role(|roles| roles.row),
+            look.role(|roles| roles.row),
+            "the selected row keeps its weight and its page inks"
+        );
     }
 }

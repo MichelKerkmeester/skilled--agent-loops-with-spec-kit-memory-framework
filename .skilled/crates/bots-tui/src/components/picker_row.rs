@@ -16,7 +16,7 @@ use crate::components::empty_state::CHAT_NO_BOTS;
 use crate::ids::BotId;
 use crate::layout::palette::window_start;
 use crate::state::{picker_highlighted_row, picker_rows, PickerRow, State};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::text::{clip, printable};
 
 // ───────────────────────────────────────────────────────────────────
@@ -32,12 +32,12 @@ const PICKER_NOTE: &str = "  The bot you pick is the default bot of its own conv
 
 /// The row's own ink, with the selection's weight over it when the row is marked.
 ///
-/// The selected role carries no ink, so a marked row keeps the ink of the row it lies over and
+/// The band role carries no ink, so a marked row keeps the ink of the row it lies over and
 /// reads without colour.
 fn row_style(look: &Look, marked: bool) -> Style {
     let row = look.role(|roles| roles.row);
     if marked {
-        row.patch(look.role(|roles| roles.row_selected))
+        row.patch(look.role(|roles| roles.row_band))
     } else {
         row
     }
@@ -46,6 +46,10 @@ fn row_style(look: &Look, marked: bool) -> Style {
 /// One picker row: the focus mark and the bot id when it is the highlighted bot, two spaces and
 /// the id otherwise.
 fn chat_picker_row(look: &Look, bot: &BotId, marked: bool, width: usize) -> Line<'static> {
+    let banded = look.on(Surface::Selection);
+    // The highlighted bot is built on the selection surface, so its inks are the ones chosen
+    // against the band, and the list paints the band under it.
+    let look = if marked { &banded } else { look };
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let name = printable(&bot.0);
     let style = row_style(look, marked);

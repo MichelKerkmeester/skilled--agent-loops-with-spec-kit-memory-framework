@@ -132,6 +132,30 @@ pub fn row_at<K: Clone>(
     keys.get(line).cloned().flatten()
 }
 
+/// Paints the selection band under every line whose spans stand on the selection fill, across the
+/// whole width of `rect`, the first line on its first row.
+///
+/// The selected row's spans stand on the selection fill, and a `Paragraph` styles only the cells
+/// that hold a glyph, so the band is painted across the rectangle and the row reads as one band
+/// from its first cell to the last, a wrapped row on both lines. Where the look draws no surface
+/// there is no fill to find and the frame is as before. Call it before the lines are rendered.
+pub fn band(frame: &mut Frame, rect: Rect, lines: &[Line<'static>], look: &Look) {
+    let Some(fill) = look.fill(Surface::Selection) else {
+        return;
+    };
+    for (index, line) in lines.iter().enumerate() {
+        if index < usize::from(rect.height)
+            && line.spans.iter().any(|span| span.style.bg == Some(fill))
+        {
+            let row = u16::try_from(index).unwrap_or(u16::MAX);
+            frame.buffer_mut().set_style(
+                Rect::new(rect.x, rect.y.saturating_add(row), rect.width, 1),
+                look.surface_style(Surface::Selection),
+            );
+        }
+    }
+}
+
 /// Draws one pane body and returns the number of list lines it built.
 ///
 /// The composer keeps the body's last row at every height, so the rows above it give way to it.
@@ -187,6 +211,7 @@ pub fn paint(
             Rect::new(g.list.x, area.y, g.list.width, 1),
         );
     }
+    band(frame, list, &lines, look);
     frame.render_widget(Paragraph::new(lines), list);
     if let Some(column) = g.rule {
         let rule = look.glyph(|glyphs| glyphs.divider);
@@ -299,6 +324,8 @@ mod tests {
     use super::*;
 
     use ratatui::backend::TestBackend;
+    use ratatui::style::Color;
+    use ratatui::text::Span;
     use ratatui::Terminal;
 
     use crate::style::look::Tier;
@@ -494,6 +521,67 @@ mod tests {
                 !drawn_row(&terminal, y, 20).contains("fact"),
                 "row {y} holds a docked fact below the dock height"
             );
+        }
+    }
+
+    /// A row on the selection fill is banded across the list's whole width, so the row reads as one
+    /// band rather than as runs under its glyphs, and a look that draws no surface bands nothing.
+    #[test]
+    fn a_line_on_the_selection_fill_is_banded_across_the_list() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let fill = look
+            .fill(Surface::Selection)
+            .expect("the selection draws a fill at Rgb");
+        let area = Rect::new(0, 0, 20, 4);
+        let body = |look: &Look| Body {
+            title: Line::from(""),
+            lines: vec![
+                Line::from("first"),
+                Line::from(Span::styled(
+                    "selected",
+                    look.on(Surface::Selection).role(|roles| roles.row_band),
+                )),
+                Line::from("third"),
+            ],
+            detail: Vec::new(),
+            kind: PaneKind::List,
+        };
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &look, body(&look), None, false);
+            })
+            .expect("the frame draws");
+        let list = list_rect(area, PaneKind::List, false);
+        let buffer = terminal.backend().buffer();
+        for y in list.y..list.bottom() {
+            for x in list.x..list.right() {
+                let bg = buffer[(x, y)].bg;
+                if y == list.y.saturating_add(1) {
+                    assert_eq!(bg, fill, "the banded cell at {x},{y}");
+                } else {
+                    assert_ne!(bg, fill, "a cell off the band at {x},{y}");
+                }
+            }
+        }
+
+        // Mono keeps no background at all, so the selected row carries its weight alone.
+        let mono = Look::new(&SHEET, Tier::Rgb, true, false);
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &mono, body(&mono), None, false);
+            })
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        for y in area.y..area.bottom() {
+            for x in area.x..area.right() {
+                assert_eq!(
+                    buffer[(x, y)].bg,
+                    Color::Reset,
+                    "the body holds a background under mono at {x},{y}"
+                );
+            }
         }
     }
 }

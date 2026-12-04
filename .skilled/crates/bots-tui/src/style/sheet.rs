@@ -52,6 +52,7 @@ pub const SHEET: Sheet = Sheet {
         row_meta: role(Dim).dim16(),
         tile: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD_PARTY_NOTICES.md.
         row_selected: on_top().bold(),           // no ink: it patches the row it lies on
+        row_band: on_top().bold(),               // no ink: the selection surface fills its band
         selection: on_top().reversed(),          // no ink: it patches the cells it lies on
         detail: role(Text),
         mark_needs_you: role(NeedsYou).bold16(),
@@ -301,7 +302,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 53] {
+    fn every_role() -> [(&'static str, Role); 54] {
         let Roles {
             app_title,
             flag_failed,
@@ -318,6 +319,7 @@ mod tests {
             row_meta,
             tile,
             row_selected,
+            row_band,
             selection,
             detail,
             mark_needs_you,
@@ -373,6 +375,7 @@ mod tests {
             ("row_meta", row_meta),
             ("tile", tile),
             ("row_selected", row_selected),
+            ("row_band", row_band),
             ("selection", selection),
             ("detail", detail),
             ("mark_needs_you", mark_needs_you),
