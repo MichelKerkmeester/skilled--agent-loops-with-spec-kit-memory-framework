@@ -447,10 +447,22 @@ describe('index reader', () => {
     expect(listSecrets(v.root, v.identity)).toEqual({
       ok: false,
       reason: 'secret-store-unreadable',
-      detail: 'index schemaVersion 2 is newer than this runtime reads',
+      detail: `index schemaVersion 2 is newer than this runtime reads: ${join(v.folder, 'index.json')}`,
     });
     const set = setSecret({ stateRoot: v.root, identity: v.identity, name: 'demo', value: VALUE, store: 'file', setBy: null });
     expect(set).toMatchObject({ ok: false, reason: 'secret-store-unreadable' });
+  });
+
+  it('names the index file in the not-JSON refusal', () => {
+    const v = vault();
+    const path = join(v.folder, 'index.json');
+    writeFileSync(path, 'not json');
+    // A refusal that names the damage but not the file leaves nothing to repair, so the detail carries the path.
+    const read = readSecretsIndex(v.folder);
+    expect(read.ok).toBe(false);
+    if (read.ok) throw new Error('expected a refusal');
+    expect(read.detail?.startsWith('index-invalid: not JSON')).toBe(true);
+    expect(read.detail).toContain(path);
   });
 
   it('keeps unknown keys and reads a missing setBy as null', () => {
