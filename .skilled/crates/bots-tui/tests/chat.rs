@@ -2443,3 +2443,38 @@ fn tx_26_a_modified_click_on_either_half_of_a_wrapped_link_opens_it_whole() {
         );
     }
 }
+
+/// A drag over wrapped turns copies the messages' own text: a wrapped line joins back into one
+/// line with no break and no indent, a wrapped link pastes whole, and the turns' facts lines stay
+/// out of the copy.
+#[test]
+fn tx_26_a_drag_over_wrapped_turns_copies_the_message_text() {
+    use bots_tui::state::Effect;
+    let url = "https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/wraps/the/row/index.html";
+    let mut transcript = fresh_transcript();
+    transcript
+        .messages
+        .push(message(Role::Bot, &format!("See {url} now."), "bot"));
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state.mouse = true;
+    let (x, y) = cell_of(&state, "Three merges");
+    let (ex, ey) = cell_of(&state, "index.html now.");
+    update(&mut state, Msg::Click { column: x, row: y });
+    update(
+        &mut state,
+        Msg::Drag {
+            column: ex + 14,
+            row: ey,
+        },
+    );
+    assert_eq!(
+        update(&mut state, Msg::Release),
+        vec![Effect::Copy {
+            text: format!(
+                "Three merges: the lint fix, the changelog and the CI cache bump.\n\nSee {url} now."
+            )
+        }]
+    );
+}

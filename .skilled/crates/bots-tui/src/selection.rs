@@ -7,7 +7,9 @@
 //!
 //! A selection is a run of cells in reading order, as a terminal's own selection is, held inside
 //! the body so the tab bar, the status row and the footer never join it. Its text is read from the
-//! cells the screen draws, so a selection copies what the operator sees, wrapped rows included.
+//! cells the screen draws, and in the transcript a copy undoes the wrap, as Claude Code's own
+//! selection does: a wrapped line joins back into one, and the turns' marks and facts lines stay
+//! out, so a copied message or link pastes as it was written.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -95,9 +97,25 @@ impl Selection {
     /// The selected text: each row's covered cells with its trailing blanks dropped, rows joined
     /// by a line feed.
     pub fn text(&self, buffer: &Buffer) -> String {
+        self.text_in(buffer, &|_| Row::Drawn)
+    }
+
+    /// The selected text as the message it was drawn from reads, with `rows` naming what each
+    /// drawn row holds: a row the wrap continued joins the row above with the space the wrap
+    /// dropped, or with nothing where it cut a word, and without its indent; a text row leaves out
+    /// the turn's mark in front of its text; a skipped row adds nothing. Every other row joins by
+    /// a line feed.
+    pub fn text_in(&self, buffer: &Buffer, rows: &dyn Fn(u16) -> Row) -> String {
         let (start, end) = self.ends();
-        let mut rows = Vec::new();
+        let mut out = String::new();
+        let mut first = true;
         for row in start.1..=end.1 {
+            let kind = rows(row);
+            let from = match kind {
+                Row::Skip => continue,
+                Row::Text { from, .. } => from,
+                Row::Drawn => self.region.x,
+            };
             let mut line = String::new();
             let mut skip = 0usize;
             for column in self.region.x..self.region.right() {
@@ -108,13 +126,31 @@ impl Selection {
                 let symbol = symbol(buffer, column, row);
                 // A wide character's second cell belongs to the character, so it adds nothing.
                 skip = UnicodeWidthStr::width(symbol).saturating_sub(1);
-                if self.covers(column, row) {
+                if column >= from && self.covers(column, row) {
                     line.push_str(symbol);
                 }
             }
-            rows.push(line.trim_end().to_string());
+            let line = line.trim_end();
+            match kind {
+                Row::Text {
+                    join: join @ (Join::Space | Join::Cut),
+                    ..
+                } if !first => {
+                    if join == Join::Space {
+                        out.push(' ');
+                    }
+                    out.push_str(line.trim_start());
+                }
+                _ => {
+                    if !first {
+                        out.push('\n');
+                    }
+                    out.push_str(line);
+                }
+            }
+            first = false;
         }
-        rows.join("\n")
+        out
     }
 }
 

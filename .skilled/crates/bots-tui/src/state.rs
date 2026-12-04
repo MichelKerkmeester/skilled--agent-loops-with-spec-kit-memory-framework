@@ -1849,7 +1849,13 @@ fn copy_selection(state: &State) -> Vec<Effect> {
     let Some(selection) = state.selection else {
         return Vec::new();
     };
-    let text = selection.text(&crate::selection::frame(state));
+    let rows = select_rows(state);
+    let row_of = |y: u16| {
+        rows.iter()
+            .find(|(at, _)| *at == y)
+            .map_or(crate::selection::Row::Drawn, |(_, kind)| *kind)
+    };
+    let text = selection.text_in(&crate::selection::frame(state), &row_of);
     if text.trim().is_empty() {
         return Vec::new();
     }
