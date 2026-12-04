@@ -2262,14 +2262,14 @@ fn quit_and_read(mut session: Screen) -> Vec<u8> {
 /// With --mouse the screen turns capture on, a wheel step moves the selection one row and the exit
 /// turns capture off. Without the flag the screen never turns capture on.
 #[test]
-fn tx_26_mouse_capture_only_under_the_flag_and_the_wheel_moves_a_row() {
+fn tx_26_mouse_capture_by_default_off_under_no_mouse_and_the_wheel_moves_a_row() {
     let dir = std::env::temp_dir().join(format!("bots-tui-pty-mouse-{}", std::process::id()));
     if dir.exists() {
         std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let session = start_screen_with(&dir, COLS, ROWS, &["--mouse"]);
+    let session = start_screen_with(&dir, COLS, ROWS, &[]);
     wait_screen(&session.output, "need you", Duration::from_secs(15));
     let started = Instant::now();
     let first = loop {
@@ -2315,7 +2315,7 @@ fn tx_26_mouse_capture_only_under_the_flag_and_the_wheel_moves_a_row() {
     let bytes = quit_and_read(session);
     let on = find(&bytes, b"\x1b[?1000h").unwrap_or_else(|| {
         panic!(
-            "--mouse never turned capture on:\n{}",
+            "the default start never turned capture on:\n{}",
             String::from_utf8_lossy(&bytes)
         )
     });
@@ -2327,13 +2327,13 @@ fn tx_26_mouse_capture_only_under_the_flag_and_the_wheel_moves_a_row() {
 
     let plain_dir = dir.join("plain");
     std::fs::create_dir_all(&plain_dir).expect("the second temp folder is created");
-    let plain = start_screen(&plain_dir);
+    let plain = start_screen_with(&plain_dir, COLS, ROWS, &["--no-mouse"]);
     wait_screen(&plain.output, "need you", Duration::from_secs(15));
     let bytes = quit_and_read(plain);
     assert_eq!(
         count(&bytes, b"\x1b[?1000h"),
         0,
-        "the screen captured the mouse without --mouse"
+        "the screen captured the mouse under --no-mouse"
     );
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");

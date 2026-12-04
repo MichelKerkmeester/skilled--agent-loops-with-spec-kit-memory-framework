@@ -110,6 +110,26 @@ pub fn chat_picker_row_title(state: &State, look: &Look, width: usize) -> Line<'
     chat_picker_line(look, &row, true, width)
 }
 
+/// The picker's highlighted row and the first and past-the-last rows its window draws, so the
+/// lines and a click read one window.
+pub fn picker_window(state: &State, list_rows: usize) -> (usize, usize, usize) {
+    let rows = picker_rows(state);
+    let visible = if list_rows >= 3 {
+        list_rows - 2
+    } else {
+        list_rows
+    };
+    let selected = picker_highlighted_row(state)
+        .and_then(|highlighted| rows.iter().position(|row| row == &highlighted))
+        .unwrap_or(0);
+    let start = window_start(selected, 0, visible);
+    (
+        selected,
+        start,
+        start.saturating_add(visible).min(rows.len()),
+    )
+}
+
 /// The picker's rows and the note under them, with the highlighted row marked.
 ///
 /// Only the window that holds the highlighted row is built, so a list longer than the body keeps
@@ -129,16 +149,8 @@ pub fn chat_picker_lines(
         )];
     }
     // The blank row and the note take two rows, so a body that short draws the rows alone.
-    let (visible, note) = if list_rows >= 3 {
-        (list_rows - 2, true)
-    } else {
-        (list_rows, false)
-    };
-    let selected = picker_highlighted_row(state)
-        .and_then(|highlighted| rows.iter().position(|row| row == &highlighted))
-        .unwrap_or(0);
-    let start = window_start(selected, 0, visible);
-    let end = start.saturating_add(visible).min(rows.len());
+    let note = list_rows >= 3;
+    let (selected, start, end) = picker_window(state, list_rows);
     let mut lines: Vec<Line<'static>> = Vec::new();
     for (position, row) in rows.iter().enumerate().take(end).skip(start) {
         lines.push(chat_picker_line(look, row, position == selected, width));

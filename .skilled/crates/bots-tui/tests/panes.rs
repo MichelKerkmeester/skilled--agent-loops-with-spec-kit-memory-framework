@@ -1904,6 +1904,34 @@ fn tx_08_a_failure_leads_the_line_when_a_done_run_reads_first() {
         (mark_x + 2, y),
         look.role(|roles| roles.status_failed),
     );
+
+    // Two failures in one read: the first failed run read leads, and the second is counted.
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Working, "r2"),
+            row("nightly", RunState::Working, "r3"),
+            row("audit", RunState::Working, "r4"),
+        ])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Done, "r3"),
+            row("audit", RunState::Failed, "r4"),
+        ])),
+    );
+    let cells = drawn_cells(&state, 80, 24, &Options::default());
+    let rows: Vec<String> = (0..24).map(|y| row_at(&cells, y, 80)).collect();
+    assert!(
+        rows.iter()
+            .any(|line| line.contains("\u{2717} digest failed +3")),
+        "the first failed run does not lead the line: {rows:#?}"
+    );
 }
 
 /// A failure holds the finished-run line for its five seconds: a later read in which a run only

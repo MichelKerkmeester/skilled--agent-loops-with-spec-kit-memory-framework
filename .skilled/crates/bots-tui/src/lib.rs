@@ -46,6 +46,7 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use crate::keys::SelectKey;
 use crate::state::EpochMs;
 use crate::style::look::{ThemeName, Tier};
 
@@ -75,8 +76,11 @@ pub struct Args {
     pub tier: Tier,
     /// Ring the terminal bell when a read finds more open inbox items than the read before.
     pub bell: bool,
-    /// Capture the mouse, so the wheel scrolls and a click selects a tab.
+    /// Capture the mouse, so the wheel scrolls and a click acts. On unless `--no-mouse`, a dumb
+    /// terminal or a terminal that is not one turns it off.
     pub mouse: bool,
+    /// The key the terminal takes to select text while the mouse is captured.
+    pub select: SelectKey,
     /// The theme the screen opens in.
     pub theme: ThemeName,
     /// Print the version line and leave.
@@ -94,6 +98,8 @@ pub struct Options {
     pub tier: Tier,
     /// The mouse is captured, so help names the wheel and the click.
     pub mouse: bool,
+    /// The key the terminal takes to select text while the mouse is captured.
+    pub select: SelectKey,
     /// The theme the screen opens in. A forced mono still wins over it.
     pub theme: ThemeName,
 }
@@ -110,8 +116,28 @@ impl Args {
             ascii: self.ascii,
             tier: self.tier,
             mouse: self.mouse,
+            select: self.select,
             theme: self.theme,
         }
+    }
+
+    /// Turns mouse capture off for a dumb terminal, which cannot report the mouse.
+    pub fn with_env_mouse(mut self, term: Option<&OsStr>) -> Args {
+        self.mouse = self.mouse && term != Some(OsStr::new("dumb"));
+        self
+    }
+
+    /// Turns mouse capture off unless both stdout and stdin are terminals, so a piped screen or
+    /// one fed by a program never writes the capture sequence.
+    pub fn with_tty_mouse(mut self, stdout_is_terminal: bool, stdin_is_terminal: bool) -> Args {
+        self.mouse = self.mouse && stdout_is_terminal && stdin_is_terminal;
+        self
+    }
+
+    /// Takes the key the terminal named by `TERM_PROGRAM` selects text with.
+    pub fn with_env_select(mut self, term_program: Option<&OsStr>) -> Args {
+        self.select = select_key(term_program);
+        self
     }
 
     /// Adds mono when the environment asks for it, keeping a `--mono` already parsed.
@@ -138,6 +164,16 @@ impl Args {
     pub fn with_env_tier(mut self, colorterm: Option<&OsStr>, term: Option<&OsStr>) -> Args {
         self.tier = env_tier(colorterm, term);
         self
+    }
+}
+
+/// The key the terminal named by `TERM_PROGRAM` takes to select text past a captured mouse:
+/// Fn in macOS Terminal, Option in iTerm2 and Shift, xterm's own bypass, everywhere else.
+pub fn select_key(term_program: Option<&OsStr>) -> SelectKey {
+    match term_program.and_then(OsStr::to_str) {
+        Some("Apple_Terminal") => SelectKey::Fn,
+        Some("iTerm.app") => SelectKey::Option,
+        _ => SelectKey::Shift,
     }
 }
 
@@ -187,7 +223,10 @@ pub fn version_line() -> String {
 /// Returns an error when the option list names an unknown flag or a flag misses its value or
 /// when `--repo` or `--skilled-tree` is absent and no version was asked for.
 pub fn parse_args(argv: &[String]) -> Result<Args, String> {
-    let mut args = Args::default();
+    let mut args = Args {
+        mouse: true,
+        ..Args::default()
+    };
     let mut rest = argv.iter();
     while let Some(option) = rest.next() {
         match option.as_str() {
@@ -198,7 +237,10 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             "--mono" => args.mono = true,
             "--ascii" => args.ascii = true,
             "--bell" => args.bell = true,
-            "--mouse" => args.mouse = true,
+            // The mouse is on by default, so `--mouse` changes nothing and stays accepted for the
+            // scripts that pass it.
+            "--mouse" => {}
+            "--no-mouse" => args.mouse = false,
             "--theme" => {
                 let value = next_value(&mut rest, "--theme")?;
                 args.theme = ThemeName::parse(value).ok_or_else(|| {
@@ -299,7 +341,7 @@ pub fn run(args: Args) -> i32 {
 
 /// The whole binary, from argv to exit code.
 pub fn main_with(argv: &[String]) -> i32 {
-    main_with_env(argv, None, None, None)
+    main_with_env(argv, None, None, None, None)
 }
 
 /// The whole binary, from argv and the three environment values to exit code.
@@ -312,6 +354,7 @@ pub fn main_with_env(
     no_color: Option<&OsStr>,
     term: Option<&OsStr>,
     colorterm: Option<&OsStr>,
+    term_program: Option<&OsStr>,
 ) -> i32 {
     match parse_args(argv) {
         Ok(args) => {
@@ -324,13 +367,19 @@ pub fn main_with_env(
                 run(args
                     .with_env_mono(no_color, term)
                     .with_tty_mono(std::io::stdout().is_terminal())
-                    .with_env_tier(colorterm, term))
+                    .with_env_tier(colorterm, term)
+                    .with_env_mouse(term)
+                    .with_tty_mouse(
+                        std::io::stdout().is_terminal(),
+                        std::io::stdin().is_terminal(),
+                    )
+                    .with_env_select(term_program))
             }
         }
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--mouse] [--theme system|dark|light|mono] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--no-mouse] [--theme system|dark|light|mono] | --version"
             );
             2
         }
@@ -407,24 +456,53 @@ mod args {
         assert!(ringing.bell);
     }
 
-    /// The mouse stays off until argv asks for it, and the flag reaches the view's options.
+    /// The mouse is captured by default, `--no-mouse` turns it off, `--mouse` is still accepted
+    /// and changes nothing, and the choice reaches the view's options.
     #[test]
-    fn tx_26_mouse_flag_is_off_until_argv_asks_for_it() {
-        let plain = parse_args(&strings(&["--repo", "/r", "--skilled-tree", "/s"]))
-            .expect("the flags parse");
-        assert!(!plain.mouse);
-        assert!(!plain.options().mouse);
+    fn tx_26_the_mouse_is_on_by_default_and_no_mouse_turns_it_off() {
+        let parse = |extra: &[&str]| {
+            let mut argv = vec!["--repo", "/r", "--skilled-tree", "/s"];
+            argv.extend_from_slice(extra);
+            parse_args(&strings(&argv)).expect("the flags parse")
+        };
+        let plain = parse(&[]);
+        assert!(plain.mouse);
+        assert!(plain.options().mouse);
+        assert!(!parse(&["--no-mouse"]).mouse);
+        assert!(!parse(&["--no-mouse"]).options().mouse);
+        assert!(parse(&["--mouse"]).mouse);
+        assert!(!parse(&["--mouse", "--no-mouse"]).mouse);
+    }
 
-        let mouse = parse_args(&strings(&[
-            "--repo",
-            "/r",
-            "--skilled-tree",
-            "/s",
-            "--mouse",
-        ]))
-        .expect("the flags parse");
-        assert!(mouse.mouse);
-        assert!(mouse.options().mouse);
+    /// A dumb terminal, a piped stdout and an input that is not a terminal never capture the
+    /// mouse, whatever argv says.
+    #[test]
+    fn tx_26_a_dumb_piped_or_closed_terminal_never_captures_the_mouse() {
+        let on = parse_args(&strings(&["--repo", "/r", "--skilled-tree", "/s"]))
+            .expect("the flags parse");
+        assert!(!on.clone().with_env_mouse(Some(OsStr::new("dumb"))).mouse);
+        assert!(on.clone().with_env_mouse(Some(OsStr::new("xterm"))).mouse);
+        assert!(on.clone().with_env_mouse(None).mouse);
+        assert!(!on.clone().with_tty_mouse(false, true).mouse);
+        assert!(!on.clone().with_tty_mouse(true, false).mouse);
+        assert!(on.clone().with_tty_mouse(true, true).mouse);
+    }
+
+    /// The key that selects text past the captured mouse follows the terminal: Fn in macOS
+    /// Terminal, Option in iTerm2 and Shift elsewhere, and it reaches the view's options.
+    #[test]
+    fn tx_26_the_selection_key_follows_the_terminal() {
+        assert_eq!(
+            select_key(Some(OsStr::new("Apple_Terminal"))),
+            SelectKey::Fn
+        );
+        assert_eq!(select_key(Some(OsStr::new("iTerm.app"))), SelectKey::Option);
+        assert_eq!(select_key(Some(OsStr::new("WezTerm"))), SelectKey::Shift);
+        assert_eq!(select_key(None), SelectKey::Shift);
+        let args = parse_args(&strings(&["--repo", "/r", "--skilled-tree", "/s"]))
+            .expect("the flags parse")
+            .with_env_select(Some(OsStr::new("iTerm.app")));
+        assert_eq!(args.options().select, SelectKey::Option);
     }
 
     #[test]

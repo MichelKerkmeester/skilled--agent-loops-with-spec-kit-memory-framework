@@ -77,8 +77,9 @@ fn drawn_width(rows: &[&'static Row], kept: &[&'static str], gap: &str) -> usize
     UnicodeWidthStr::width(text.as_str())
 }
 
-/// One footer line, holding the whole labels that fit, kept by priority and drawn in the line's order.
-pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
+/// The rows one footer line keeps at a width, the whole labels that fit kept by priority and
+/// returned in the line's order.
+fn kept_rows(state: &State, line: FooterLine, width: usize) -> Vec<&'static Row> {
     let gap = separator(&plain_look());
     let rows = label_rows(state, line);
     let mut kept: Vec<&'static str> = Vec::new();
@@ -94,11 +95,75 @@ pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
             }
         }
     }
-    rows.iter()
+    rows.into_iter()
+        .filter(|row| kept.contains(&row.label))
+        .collect()
+}
+
+/// One footer line, holding the whole labels that fit, kept by priority and drawn in the line's order.
+pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
+    let gap = separator(&plain_look());
+    kept_rows(state, line, width)
+        .iter()
         .map(|row| row.label)
-        .filter(|label| kept.contains(label))
         .collect::<Vec<&'static str>>()
         .join(gap.as_str())
+}
+
+/// Each label a footer line draws in the band, with the first column it takes and the column
+/// past its last, so a click can name the label under it.
+pub fn hint_spans(state: &State, area: Rect, line: FooterLine) -> Vec<(u16, u16, &'static Row)> {
+    let width = usize::from(area.width.saturating_sub(1));
+    let gap = UnicodeWidthStr::width(separator(&plain_look()).as_str());
+    let mut at = usize::from(area.x).saturating_add(1);
+    let mut spans = Vec::new();
+    for row in kept_rows(state, line, width) {
+        let wide = UnicodeWidthStr::width(row.label);
+        let start = u16::try_from(at).unwrap_or(u16::MAX);
+        let end = u16::try_from(at.saturating_add(wide)).unwrap_or(u16::MAX);
+        spans.push((start, end, row));
+        at = at.saturating_add(wide).saturating_add(gap);
+    }
+    spans
+}
+
+/// The key a click on one footer cell runs: the key of the label drawn there, when every row that
+/// label stands for here runs one action.
+///
+/// A label that names several keys doing different things, such as `↑↓ select` or
+/// `Alt+1..4 tabs`, cannot say which one a click means, so it runs nothing. The blank between two
+/// labels and the band past the last one run nothing either.
+pub fn key_at(state: &State, column: u16, row: u16) -> Option<crate::keys::Key> {
+    let band =
+        crate::layout::frame::bands(Rect::new(0, 0, state.size.cols, state.size.rows)).footer;
+    let line = match row.checked_sub(band.y)? {
+        0 => FooterLine::One,
+        1 if band.height >= 2 => FooterLine::Two,
+        _ => return None,
+    };
+    let (_, _, hit) = hint_spans(state, band, line)
+        .into_iter()
+        .find(|(start, end, _)| column >= *start && column < *end)?;
+    let same = label_rows_all(state, hit.label);
+    if same.iter().any(|row| row.action != hit.action) {
+        return None;
+    }
+    match hit.key {
+        crate::keys::KeyMatch::Exact(key) => Some(key),
+        _ => None,
+    }
+}
+
+/// Every row bound here that carries this label, so a click can tell whether the label names one
+/// action or several.
+fn label_rows_all(state: &State, label: &str) -> Vec<&'static Row> {
+    let stack = crate::state::context_stack(state);
+    let facts = crate::state::cond(state);
+    crate::keys::rows()
+        .filter(|row| row.label == label)
+        .filter(|row| stack.contains(&row.context))
+        .filter(|row| crate::keys::row_holds(row, &facts))
+        .collect()
 }
 
 /// The one-row band a footer line draws in, one column in from the left edge, empty when the area

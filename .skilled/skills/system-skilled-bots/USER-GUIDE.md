@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.23.0
+version: 1.2.25.0
 ---
 
 # Skilled Bots User Guide
@@ -1123,6 +1123,8 @@ The header reads `bots · <n> bots · index <age>`, and `bots · 1 bot · index 
 
 A failed read never blanks a pane that has rows. The rows from the last good read stay on screen and the pane title reads `<Pane> · stale <age>` in place of its counts, where the age is the largest whole unit that fits: `59s`, `2m`, `3h` or `2d`.
 
+The screen shows this repository's bots only. The status read names the checkout's identity and the bots it defines, so another repository's runs, items and bots draw nowhere, and Chat offers only a bot this repository defines. With none, Chat reads `No bots installed.` and reads no transcript.
+
 A repository with no bot draws a check page on the Activity, Inbox and Routines tabs once a status read has landed. Its title reads `First run · no bot in this repository yet`, and its body reads:
 
 ```text
@@ -1357,13 +1359,13 @@ bots ui --theme light
 
 `dark` lifts the quiet text for a dark background, `light` darkens it and gives your own turn a light band, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
 
-`--mouse` lets the screen take the mouse, and it is off by default:
+The screen takes the mouse by default. `--no-mouse` leaves it to the terminal:
 
 ```bash
-bots ui --mouse
+bots ui --no-mouse
 ```
 
-`bots ui --mouse` passes the flag to `bots-ui`, and with it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key or a list row the same as the arrow keys, while a click on the caption line, a heading, a blank row or the detail column selects nothing. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+`--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never take the mouse. While the screen holds it: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key or a list row the same as the arrow keys, while a click on the caption line, a heading, a blank row or the detail column selects nothing. A click keeps the window a list draws, so a second click on the same row selects it again. To select text while the screen holds the mouse, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in xterm and most other terminals. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag select text`, `Option-drag select text` or `Shift-drag select text`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the mouse is captured, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
 

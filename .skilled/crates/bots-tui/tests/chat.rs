@@ -1866,3 +1866,78 @@ fn tx_19_mono_draws_the_block_with_no_colour() {
     assert_eq!(fg_at(&buffer, "let greeting"), Some(Color::Reset));
     assert_eq!(fg_at(&buffer, "\"hello\""), Some(Color::Reset));
 }
+
+/// Each row of a whole frame as text.
+fn frame_rows(state: &State, cols: u16, rows: u16) -> Vec<String> {
+    let mut terminal = ratatui::Terminal::new(ratatui::backend::TestBackend::new(cols, rows))
+        .expect("the test terminal opens");
+    terminal
+        .draw(|frame| bots_tui::screens::draw(frame, state, &bots_tui::Options::default()))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    (0..rows)
+        .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect()
+}
+
+/// A click on the earlier marker jumps to the first message and a click on the newer marker
+/// jumps back to the newest, at four widths, and a click on the row beside a marker moves nothing.
+#[test]
+fn tx_26_a_click_on_a_transcript_marker_jumps_to_that_end() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = chat_state_at(cols, 24, ten_turns());
+        state.active_tab = Tab::Chat;
+        state.mouse = true;
+        state.chat_view.bot = Some(BotId("hello".into()));
+        let most = bots_tui::state::chat_max_scroll(&state);
+        assert!(most >= 2, "{cols}");
+        let frame = frame_rows(&state, cols, 24);
+        let earlier = frame
+            .iter()
+            .position(|row| row.contains("earlier message"))
+            .unwrap_or_else(|| panic!("{cols}: no earlier marker:\n{}", frame.join("\n")));
+        let column = frame[earlier]
+            .find("earlier")
+            .map(|at| frame[earlier][..at].chars().count());
+        let column = column.expect("the marker's words") as u16;
+        // The blank row under the marker moves nothing.
+        update(
+            &mut state,
+            Msg::Click {
+                column,
+                row: earlier as u16 + 1,
+            },
+        );
+        assert_eq!(state.chat_view.scroll_from_bottom, 0, "{cols}");
+        update(
+            &mut state,
+            Msg::Click {
+                column,
+                row: earlier as u16,
+            },
+        );
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, most,
+            "{cols}: no jump to the start"
+        );
+        let frame = frame_rows(&state, cols, 24);
+        let newer = frame
+            .iter()
+            .position(|row| row.contains("newer message"))
+            .unwrap_or_else(|| panic!("{cols}: no newer marker:\n{}", frame.join("\n")));
+        let column = frame[newer]
+            .find("newer")
+            .map(|at| frame[newer][..at].chars().count());
+        update(
+            &mut state,
+            Msg::Click {
+                column: column.expect("the marker's words") as u16,
+                row: newer as u16,
+            },
+        );
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, 0,
+            "{cols}: no jump to the end"
+        );
+    }
+}

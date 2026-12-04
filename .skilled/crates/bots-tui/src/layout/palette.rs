@@ -144,12 +144,116 @@ pub fn themes(state: &State, main: Rect) -> Rect {
     panel
 }
 
+/// Whether the Chat pane draws its input, so a panel that would cover it docks above it instead.
+pub fn chat_input_drawn(state: &State) -> bool {
+    state.active_tab == crate::state::Tab::Chat
+        && state.chat_view.bot.is_some()
+        && state.chat_view.mode != crate::state::ChatMode::Picking
+}
+
+/// The rectangle the command menu, help and the theme list dock into at one main pane.
+///
+/// On the Chat tab a body too short to keep the input under these panels gives them the rows
+/// above the input instead, so they take only the rows left, page their content there and never
+/// cover the input. Elsewhere, and on a body that keeps the input, they dock to the whole pane.
+pub fn panels_main(state: &State, main: Rect) -> Rect {
+    let open = state.palette.is_some() || state.help.is_some() || state.themes.is_some();
+    if !(chat_input_drawn(state) && open) {
+        return main;
+    }
+    let mut kept = main.height;
+    if state.palette.is_some() {
+        kept = kept.min(menu(state, main).panel.y.saturating_sub(main.y));
+    }
+    if state.help.is_some() {
+        kept = kept.min(help(state, main).panel.y.saturating_sub(main.y));
+    }
+    if state.themes.is_some() {
+        kept = kept.min(themes(state, main).y.saturating_sub(main.y));
+    }
+    if kept > 0 {
+        return main;
+    }
+    above_input(state, main)
+}
+
+/// The rows of a main pane above the Chat input: its row and, where the body holds them, the two
+/// rules around it.
+pub fn above_input(state: &State, main: Rect) -> Rect {
+    let input = if crate::state::chat_composer_framed(state) {
+        3
+    } else {
+        1
+    };
+    Rect::new(
+        main.x,
+        main.y,
+        main.width,
+        main.height.saturating_sub(input),
+    )
+}
+
+/// The command menu entry drawn at one screen cell, so a click picks the entry under it. The
+/// menu's head, its confirm line and the cells beside the panel name none.
+pub fn menu_entry_at(state: &State, column: u16, row: u16) -> Option<usize> {
+    let palette = state.palette.as_ref()?;
+    let main = panels_main(state, body_rect(state));
+    let placed = menu(state, main);
+    let panel = placed.panel;
+    if column < panel.x || column >= panel.right() || row < panel.y || row >= panel.bottom() {
+        return None;
+    }
+    let entries = crate::state::palette_listed(state);
+    let note = usize::from(entries.is_empty() && !palette.filter.is_empty());
+    let first = usize::from(panel.y)
+        .saturating_add(usize::from(rule_rows(main)))
+        .saturating_add(MENU_HEAD_ROWS)
+        .saturating_add(note);
+    let at = placed
+        .window
+        .0
+        .checked_add(usize::from(row).checked_sub(first)?)?;
+    (at < placed.window.1).then_some(at)
+}
+
+/// The theme list row drawn at one screen cell, as an index into the theme choices, so a click
+/// picks the theme under it. The title and the rule name none.
+pub fn theme_row_at(state: &State, column: u16, row: u16) -> Option<usize> {
+    let list = state.themes.as_ref()?;
+    let main = panels_main(state, body_rect(state));
+    let rect = themes(state, main);
+    if column < rect.x || column >= rect.right() || row < rect.y || row >= rect.bottom() {
+        return None;
+    }
+    let choices = crate::state::theme_choices(state).len();
+    let top = usize::from(rect.y).saturating_add(usize::from(rule_rows(main)));
+    let offset = usize::from(row).checked_sub(top)?;
+    let room = usize::from(rect.height).saturating_sub(usize::from(rule_rows(main)));
+    // The same window the list draws: the title and every theme when they fit, else the title and
+    // a window around the cursor, else the cursor's rows alone.
+    let at = if choices < room {
+        offset.checked_sub(1)?
+    } else if room <= 1 {
+        list.selected + offset
+    } else {
+        let rows = room - 1;
+        let start = list.selected.saturating_sub(rows - 1).min(choices - rows);
+        start + offset.checked_sub(1)?
+    };
+    (at < choices).then_some(at)
+}
+
 /// The rows of the main pane the pane above keeps while a panel is open.
 ///
 /// The answer panel is already taken off the rectangle the caller passes. The command menu and the
 /// help panel dock to the bottom of what is left, and the help panel draws over the menu, so the
 /// one that starts higher decides where the pane's own rows end.
 pub fn pane(state: &State, main: Rect) -> Rect {
+    // A panel docked above the Chat input leaves the pane every row, because it draws over the
+    // transcript and the input keeps the bottom row.
+    if panels_main(state, main) != main {
+        return main;
+    }
     let mut kept = main.height;
     if state.palette.is_some() {
         kept = kept.min(menu(state, main).panel.y.saturating_sub(main.y));
@@ -239,7 +343,7 @@ pub fn palette_confirm_shown(state: &State) -> bool {
         .palette
         .as_ref()
         .is_some_and(|palette| palette.confirm.is_some())
-        && menu(state, body_rect(state)).confirm
+        && menu(state, panels_main(state, body_rect(state))).confirm
 }
 
 // ───────────────────────────────────────────────────────────────────

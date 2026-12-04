@@ -226,7 +226,8 @@ fn keys_main_lines() {
     assert_labels_drawn(&state, &one, &two);
 }
 
-/// Typing draws the send key and the draft keys, and the quit keys stay on the second line.
+/// Typing draws one line, the send key, the new-line key, the way out and help while the draft is
+/// empty, and the editing keys move to help; the exit key stays on the second line.
 #[test]
 fn keys_typing_lines() {
     let mut state = chat_state(80, 24);
@@ -235,12 +236,9 @@ fn keys_typing_lines() {
     let two = footer_keys::key_line(&state, FooterLine::Two, 80);
     assert_eq!(
         one,
-        "type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear"
+        "Enter send · Ctrl+J new line · Esc leave · ? every key"
     );
-    assert_eq!(
-        two,
-        "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit"
-    );
+    assert_eq!(two, "Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
 }
 
@@ -257,14 +255,8 @@ fn keys_sending_lines() {
     });
     let one = footer_keys::key_line(&state, FooterLine::One, 80);
     let two = footer_keys::key_line(&state, FooterLine::Two, 80);
-    assert_eq!(
-        one,
-        "type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear"
-    );
-    assert_eq!(
-        two,
-        "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit"
-    );
+    assert_eq!(one, "Ctrl+J new line · Esc leave · ? every key");
+    assert_eq!(two, "Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
 }
 

@@ -481,14 +481,14 @@ fn chat_footer_draws_the_four_lines() {
         (
             ChatMode::Typing,
             None,
-            " type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
-            " Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            " Enter send · Ctrl+J new line · Esc leave · ? every key",
+            " Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
-            " type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
-            " Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            " Ctrl+J new line · Esc leave · ? every key",
+            " Ctrl+D exit",
         ),
         (
             ChatMode::Picking,
@@ -536,8 +536,8 @@ fn vr_05_footer_keeps_every_label_in_one_muted_weight() {
     state.chat_view.mode = ChatMode::Typing;
 
     let lines = [
-        " type message \u{b7} Enter send \u{b7} \u{2191}\u{2193} history \u{b7} Bksp delete \u{b7} Esc leave \u{b7} Ctrl+U clear",
-        " Ctrl+J new line \u{b7} \u{2190}\u{2192} Home End move \u{b7} Ctrl+C leave \u{b7} Ctrl+D exit",
+        " Enter send \u{b7} Ctrl+J new line \u{b7} Esc leave \u{b7} ? every key",
+        " Ctrl+D exit",
     ];
     let footer = Look::new(&SHEET, Tier::C16, false, false).role(|roles| roles.footer);
     assert!(
@@ -3153,6 +3153,11 @@ fn tx_26_help_names_the_mouse_only_under_the_flag() {
     let drawn = draw(&state, 80, 60).join("\n");
     assert!(drawn.contains("wheel scroll"), "{drawn}");
     assert!(drawn.contains("click select"), "{drawn}");
+    // The key that selects text past the capture is the terminal's own.
+    assert!(drawn.contains("Shift-drag select text"), "{drawn}");
+    state.select = bots_tui::keys::SelectKey::Fn;
+    let drawn = draw(&state, 80, 60).join("\n");
+    assert!(drawn.contains("Fn-drag select text"), "{drawn}");
 }
 
 /// A left click at one cell under the flag, as the event source maps it.
@@ -3386,10 +3391,17 @@ fn tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does() {
         }
 
         click(&mut state, column, audit_row);
+        let audit = Some(BotId("audit".to_string()));
         assert_eq!(
-            state.routines_view.selected,
-            Some(BotId("audit".to_string())),
+            state.routines_view.selected, audit,
             "{cols}: the click on audit selected nothing"
+        );
+        // With the routine under the gap selected, the gap still names neither neighbour, so a
+        // gap read as the `digest` block above it would move the selection and fail here.
+        click(&mut state, column, gap as u16);
+        assert_eq!(
+            state.routines_view.selected, audit,
+            "{cols}: the gap selected a routine with audit selected"
         );
     }
 }
@@ -3437,6 +3449,19 @@ fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
                 open[rows as usize - 2].contains("d/Esc close"),
                 "{cols}:\n{joined}"
             );
+            // The transcript and the composer keep the rows above the open panel.
+            let title = open
+                .iter()
+                .position(|line| line.contains("Detail"))
+                .unwrap_or_else(|| panic!("{cols}: no panel title:\n{joined}"));
+            let input = open
+                .iter()
+                .position(|line| line.contains("Enter to type"))
+                .unwrap_or_else(|| panic!("{cols}: the composer is covered:\n{joined}"));
+            assert!(
+                input < title,
+                "{cols}: the composer is not above the panel:\n{joined}"
+            );
             assert!(press(&mut state, close).is_empty());
             assert_eq!(
                 bots_tui::state::context_stack(&state),
@@ -3446,6 +3471,18 @@ fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
             assert_eq!(draw(&state, cols, rows).join("\n"), before, "{cols}");
         }
     }
+
+    // With no bot chosen the fields have no conversation to describe, so `d` opens nothing.
+    let mut none = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    press(&mut none, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&none),
+        vec![Context::Main],
+        "d opened the fields with no bot chosen"
+    );
 
     let mut typing = State {
         active_tab: Tab::Chat,
@@ -3459,4 +3496,656 @@ fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
         bots_tui::state::context_stack(&typing),
         vec![Context::Detail]
     );
+}
+
+/// A list of three hundred rows named `zq000` to `zq299` on one tab, the first one selected.
+fn long_list(tab: Tab, cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: tab,
+        ..shell(cols, rows)
+    };
+    let names: Vec<String> = (0..300).map(|n| format!("zq{n:03}")).collect();
+    match tab {
+        Tab::Activity => {
+            let group = ActivityGroup {
+                id: "today".to_string(),
+                title: "Today".to_string(),
+                rows: names
+                    .iter()
+                    .map(|name| ActivityRow {
+                        bot_id: name.clone(),
+                        state: RunState::Done,
+                        at: "2026-11-25T21:00:00.000Z".to_string(),
+                        run_id: Some(format!("r{name}")),
+                        ..ActivityRow::default()
+                    })
+                    .collect(),
+            };
+            let key = bots_tui::state::activity_key(&group, &group.rows[0]);
+            state.activity.rows = vec![group];
+            state.activity.last_ok_at = Some(state.now);
+            state.activity_view.selected = Some(key);
+        }
+        Tab::Inbox => {
+            let items = names
+                .iter()
+                .map(|name| InboxItem {
+                    id: ItemId(format!("i{name}")),
+                    bot_id: name.clone(),
+                    question: format!("Question {name}?"),
+                    state: ItemState::Open,
+                    ..InboxItem::default()
+                })
+                .collect();
+            on_fetched(
+                &mut state,
+                Surface::Inbox,
+                0,
+                Ok(Read {
+                    payload: Payload::Inbox(items),
+                    warning: None,
+                }),
+            );
+        }
+        Tab::Routines => {
+            state.routines.rows = names
+                .iter()
+                .map(|name| Routine {
+                    bot_id: BotId(name.clone()),
+                    last_run: Some(LastRun {
+                        run_id: format!("r{name}"),
+                        ..LastRun::default()
+                    }),
+                    ..Routine::default()
+                })
+                .collect();
+            state.routines.last_ok_at = Some(state.now);
+            state.routines_view.selected = Some(BotId(names[0].clone()));
+        }
+        Tab::Chat => {}
+    }
+    state
+}
+
+/// The `zqNNN` name a body row draws first and the column it starts at.
+fn long_name(line: &str) -> Option<(u16, String)> {
+    let at = line.find("zq")?;
+    let name: String = line[at..].chars().take(5).collect();
+    if name.len() == 5 && name[2..].chars().all(|c| c.is_ascii_digit()) {
+        Some((line[..at].chars().count() as u16, name))
+    } else {
+        None
+    }
+}
+
+/// Whether the tab's selection names the `zqNNN` row.
+fn long_selected(state: &State, name: &str) -> bool {
+    match state.active_tab {
+        Tab::Activity => format!("{:?}", state.activity_view.selected).contains(name),
+        Tab::Inbox => state.inbox_view.selected == Some(ItemId(format!("i{name}"))),
+        Tab::Routines => state.routines_view.selected == Some(BotId(name.to_string())),
+        Tab::Chat => false,
+    }
+}
+
+/// In a list longer than a page and scrolled past its first, a click selects the row under it
+/// and the list keeps its window, so the row stays under the pointer and a second click on the
+/// same cell selects the same row.
+#[test]
+fn tx_26_a_click_keeps_the_drawn_window_so_a_second_click_selects_the_same_row() {
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines] {
+        for (cols, rows) in [(80u16, 24u16), (100, 30), (120, 40), (140, 40)] {
+            let scrolled = || {
+                let mut state = long_list(tab, cols, rows);
+                for _ in 0..60 {
+                    press(&mut state, Key::Down);
+                }
+                state
+            };
+            let frame = draw(&scrolled(), cols, rows);
+            let targets: Vec<(u16, u16, String)> = frame
+                .iter()
+                .enumerate()
+                .take(usize::from(rows) - 3)
+                .skip(3)
+                .filter_map(|(row, line)| {
+                    long_name(line).map(|(column, name)| (column, row as u16, name))
+                })
+                .collect();
+            assert!(
+                targets.len() > 3,
+                "{tab:?} {cols}x{rows}: too few rows drawn:\n{}",
+                frame.join("\n")
+            );
+            for (column, row, name) in targets {
+                let mut state = scrolled();
+                click(&mut state, column, row);
+                assert!(
+                    long_selected(&state, &name),
+                    "{tab:?} {cols}x{rows}: the click on {name} selected another row"
+                );
+                let after = draw(&state, cols, rows);
+                assert_eq!(
+                    long_name(&after[usize::from(row)]).map(|(_, drawn)| drawn),
+                    Some(name.clone()),
+                    "{tab:?} {cols}x{rows}: {name} left the pointer:\n{}",
+                    after.join("\n")
+                );
+                click(&mut state, column, row);
+                assert!(
+                    long_selected(&state, &name),
+                    "{tab:?} {cols}x{rows}: a second click on {name} selected another row"
+                );
+            }
+        }
+    }
+}
+
+/// The cell a `zqNNN` row draws its name on in a frame of the state, read before a panel opens.
+fn long_cell(state: &State, cols: u16, rows: u16, name: &str) -> (u16, u16) {
+    cell_of(&draw(state, cols, rows), 2, name)
+}
+
+/// A row click does nothing while the command menu, the answer prompt, the open detail or the
+/// theme list holds the keys, and the panel stays open.
+#[test]
+fn tx_26_a_row_click_does_nothing_under_a_menu_prompt_detail_or_theme_list() {
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines] {
+        let mut opens: Vec<(&str, Key)> =
+            vec![("the menu", Key::Char('/')), ("the detail", Key::Char('d'))];
+        // The theme key binds on Activity and Routines, and Enter on Inbox opens the prompt.
+        if tab == Tab::Inbox {
+            opens.push(("the prompt", Key::Enter));
+        } else {
+            opens.push(("the theme list", Key::Alt('t')));
+        }
+        for (what, key) in opens {
+            let mut state = long_list(tab, 80, 24);
+            let (column, row) = long_cell(&state, 80, 24, "zq003");
+            let before = context_stack_of(&state);
+            press(&mut state, key);
+            let open = context_stack_of(&state);
+            assert_ne!(open, before, "{tab:?}: {what} did not open");
+            click(&mut state, column, row);
+            assert!(
+                long_selected(&state, "zq000"),
+                "{tab:?}: a click under {what} selected a row"
+            );
+            assert_eq!(
+                context_stack_of(&state),
+                open,
+                "{tab:?}: a click under {what} closed it"
+            );
+        }
+    }
+}
+
+/// The context stack the keys resolve against.
+fn context_stack_of(state: &State) -> Vec<Context> {
+    bots_tui::state::context_stack(state)
+}
+
+/// Under a row filter a click selects the row the filtered list draws on that line, never the row
+/// the unfiltered list would hold there.
+#[test]
+fn tx_26_a_row_click_under_a_filter_selects_the_drawn_row() {
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines] {
+        let mut state = long_list(tab, 80, 24);
+        match tab {
+            Tab::Activity => state.filters.activity = "zq01".to_string(),
+            Tab::Inbox => state.filters.inbox = "zq01".to_string(),
+            Tab::Routines => state.filters.routines = "zq01".to_string(),
+            Tab::Chat => {}
+        }
+        for name in ["zq010", "zq012"] {
+            let (column, row) = long_cell(&state, 80, 24, name);
+            click(&mut state, column, row);
+            assert!(
+                long_selected(&state, name),
+                "{tab:?}: the click on the filtered {name} selected another row"
+            );
+        }
+    }
+}
+
+/// A click writes the row it selects as the anchor, so a read that drops that row selects the
+/// row that took its place, and a first run, whose body draws no list, selects nothing.
+#[test]
+fn tx_26_a_click_sets_the_anchor_and_a_first_run_selects_nothing() {
+    let mut state = long_list(Tab::Inbox, 80, 24);
+    let (column, row) = long_cell(&state, 80, 24, "zq005");
+    click(&mut state, column, row);
+    assert!(long_selected(&state, "zq005"));
+    let kept: Vec<InboxItem> = state
+        .inbox
+        .rows
+        .iter()
+        .filter(|item| item.bot_id != "zq005")
+        .cloned()
+        .collect();
+    let generation = state.inbox.generation;
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        generation,
+        Ok(Read {
+            payload: Payload::Inbox(kept),
+            warning: None,
+        }),
+    );
+    assert!(
+        long_selected(&state, "zq006"),
+        "the read fell back to another row than the clicked one's place: {:?}",
+        state.inbox_view.selected
+    );
+
+    let mut first = long_list(Tab::Activity, 80, 24);
+    let (column, _) = long_cell(&first, 80, 24, "zq003");
+    first.status.rows = bots(0);
+    for row in 2..21u16 {
+        click(&mut first, column, row);
+        assert!(
+            long_selected(&first, "zq000"),
+            "a click on row {row} of a first run selected a row"
+        );
+    }
+}
+
+/// On a narrow tall body the selected row's facts dock under the list, and a click on the dock
+/// selects nothing, also where the dock names a row.
+#[test]
+fn tx_26_a_click_on_the_docked_detail_selects_nothing() {
+    let (cols, rows) = (60u16, 44u16);
+    let mut state = long_list(Tab::Activity, cols, rows);
+    let frame = draw(&state, cols, rows);
+    let rule = frame
+        .iter()
+        .enumerate()
+        .skip(3)
+        .rfind(|(_, line)| line.trim_start().starts_with('─'))
+        .map(|(row, _)| row)
+        .unwrap_or_else(|| panic!("no dock rule:\n{}", frame.join("\n")));
+    for row in rule..usize::from(rows) - 3 {
+        for column in [2u16, 10, 30] {
+            click(&mut state, column, row as u16);
+            assert!(
+                long_selected(&state, "zq000"),
+                "a click on the dock at {column},{row} selected a row:\n{}",
+                frame.join("\n")
+            );
+        }
+    }
+}
+
+/// On a short body the fields panel, the command menu and help dock above the chat input and take
+/// only the rows left, so the input is never covered and nothing of it stands beside the panel.
+#[test]
+fn tx_03_on_a_short_body_a_panel_docks_above_the_chat_input() {
+    for (cols, rows) in [(92u16, 12u16), (80, 10), (140, 8), (160, 8), (80, 24)] {
+        for (panel, key, mark) in [
+            ("fields", Key::Char('d'), "Detail"),
+            ("menu", Key::Char('/'), "Commands"),
+            ("help", Key::Char('?'), "Alt+1..4"),
+        ] {
+            let mut state = State {
+                active_tab: Tab::Chat,
+                ..shell(cols, rows)
+            };
+            state.chat_view.bot = Some(BotId("hello".to_string()));
+            state.chat.last_ok_at = Some(state.now);
+            press(&mut state, key);
+            assert_ne!(
+                bots_tui::state::context_stack(&state),
+                vec![Context::Main],
+                "{panel} at {cols}x{rows} did not open"
+            );
+            let frame = draw(&state, cols, rows);
+            let joined = frame.join("\n");
+            let status = usize::from(rows) - 3;
+            let input = frame[..status]
+                .iter()
+                .rposition(|line| line.contains("\u{276f} Enter to type"))
+                .unwrap_or_else(|| {
+                    panic!("the {panel} at {cols}x{rows} covered the input:\n{joined}")
+                });
+            assert!(input >= 2, "{panel} at {cols}x{rows}:\n{joined}");
+            // On a short body the panel's first line stands above the input wherever it shows.
+            if rows > 12 {
+                continue;
+            }
+            if let Some(top) = frame.iter().position(|line| line.contains(mark)) {
+                assert!(
+                    top < input,
+                    "the {panel} at {cols}x{rows} is under the input:\n{joined}"
+                );
+            } else {
+                assert!(
+                    rows <= 10,
+                    "the {panel} at {cols}x{rows} drew no title:\n{joined}"
+                );
+            }
+            assert!(
+                !frame.iter().any(|line| line.contains("\u{276f}Detail")),
+                "a stray prompt beside the {panel} at {cols}x{rows}:\n{joined}"
+            );
+        }
+    }
+}
+
+/// A status read that names the checkout keeps the screen to this repository: another
+/// repository's bot draws nowhere, Activity is empty, Chat shows the no-bot state and no
+/// transcript read is issued.
+#[test]
+fn tx_26_only_this_checkouts_bots_draw_and_chat() {
+    let mut state = State {
+        checkout: Some("/r/mine".to_string()),
+        active_tab: Tab::Chat,
+        ..shell(140, 30)
+    };
+    state.status = Default::default();
+    state.activity.generation = 1;
+    let foreign_run = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "hello".to_string(),
+            identity: "skilled-scratch/bots-live-consumer".to_string(),
+            state: RunState::Done,
+            run_id: Some("f1".to_string()),
+            at: "2026-11-25T21:00:00.000Z".to_string(),
+            ..ActivityRow::default()
+        }],
+    };
+    update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Activity,
+            generation: 1,
+            outcome: Ok(Read {
+                payload: Payload::Activity(vec![foreign_run]),
+                warning: None,
+            }),
+        },
+    );
+    let payload: StatusPayload = serde_json::from_str(
+        r#"{
+            "version": 1,
+            "updatedAt": "2026-11-25T21:13:52.000Z",
+            "rows": [{"kind": "bot", "identity": "skilled-scratch/bots-live-consumer",
+                      "botId": "hello", "path": "/gone/bots-live-consumer"}],
+            "checkout": {"identity": "own/mine", "bots": []}
+        }"#,
+    )
+    .expect("the status payload parses");
+    state.status.generation = 1;
+    let effects = update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Status,
+            generation: 1,
+            outcome: Ok(Read {
+                payload: Payload::Status(payload),
+                warning: None,
+            }),
+        },
+    );
+    assert!(
+        !effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Chat,
+                ..
+            }
+        )),
+        "a transcript read was issued: {effects:?}"
+    );
+    assert_eq!(state.chat_view.bot, None);
+    assert!(bots_tui::state::chat_bots(&state).is_empty());
+    let chat = draw(&state, 140, 30).join("\n");
+    assert!(chat.contains("No bots installed."), "{chat}");
+    assert!(
+        !chat.contains("hello"),
+        "another repository's bot drew:\n{chat}"
+    );
+    state.active_tab = Tab::Activity;
+    let activity = draw(&state, 140, 30).join("\n");
+    assert!(
+        !activity.contains("hello"),
+        "another repository's run drew:\n{activity}"
+    );
+}
+
+/// The two footer rows of a frame of this height, the first key line and the second.
+fn footer_rows(rows: u16) -> (usize, usize) {
+    (usize::from(rows) - 2, usize::from(rows) - 1)
+}
+
+/// The first and the last column a footer label takes on its row.
+fn label_cells(frame: &[String], row: usize, label: &str) -> (u16, u16) {
+    let line = &frame[row];
+    let at = line
+        .find(label)
+        .unwrap_or_else(|| panic!("no {label:?} on row {row}:\n{}", frame.join("\n")));
+    let first = line[..at].chars().count() as u16;
+    (first, first + label.chars().count() as u16 - 1)
+}
+
+/// A click on a footer key hint runs that key in the current context, on its first and its last
+/// cell, at four widths, and a click on the blank before it, on a hint that names several keys
+/// or on the band past the last hint runs nothing.
+#[test]
+fn tx_26_a_click_on_a_footer_hint_runs_its_key() {
+    for cols in [80u16, 100, 120, 140] {
+        let rows = 24u16;
+        for edge in [0usize, 1] {
+            let mut state = shell(cols, rows);
+            state.mouse = true;
+            let frame = draw(&state, cols, rows);
+            let (_, two) = footer_rows(rows);
+            let (first, last) = label_cells(&frame, two, "? help");
+            let column = if edge == 0 { first } else { last };
+            click(&mut state, column, two as u16);
+            assert!(
+                state.help.is_some(),
+                "{cols}: the ? help hint did not open help"
+            );
+            // Help's own footer names its close key, and a click on it closes help as the key does.
+            let open = draw(&state, cols, rows);
+            let (one, _) = footer_rows(rows);
+            let (close, _) = label_cells(&open, one, "Esc/? close");
+            click(&mut state, close, one as u16);
+            assert!(
+                state.help.is_none(),
+                "{cols}: the close hint left help open"
+            );
+        }
+        let mut state = shell(cols, rows);
+        let frame = draw(&state, cols, rows);
+        let (one, two) = footer_rows(rows);
+        let (first, _) = label_cells(&frame, two, "? help");
+        let before = state.clone();
+        // The blank in front of the label, the hint that names four tabs and the band's far end.
+        click(&mut state, first - 2, two as u16);
+        let (tabs, _) = label_cells(&frame, one, "Alt+1..4 tabs");
+        click(&mut state, tabs, one as u16);
+        click(&mut state, cols - 1, one as u16);
+        state.mouse = before.mouse;
+        assert_eq!(state.help, None, "{cols}");
+        assert_eq!(state.palette, None, "{cols}");
+        assert_eq!(state.active_tab, before.active_tab, "{cols}");
+        // The menu hint opens the menu.
+        let (menu, _) = label_cells(&frame, two, "/ commands");
+        click(&mut state, menu, two as u16);
+        assert!(
+            state.palette.is_some(),
+            "{cols}: the / commands hint did not open the menu"
+        );
+    }
+}
+
+/// While a message is typed the footer is one line of four keys, and `?` opens help on an empty
+/// draft and is a letter once the draft holds text.
+#[test]
+fn tx_26_the_typing_footer_is_one_line_and_question_mark_opens_help_on_an_empty_draft() {
+    for cols in [80u16, 140] {
+        let mut state = State {
+            active_tab: Tab::Chat,
+            ..shell(cols, 24)
+        };
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state.chat.last_ok_at = Some(state.now);
+        press(&mut state, Key::Enter);
+        let frame = draw(&state, cols, 24);
+        assert_eq!(
+            frame[22].trim_end(),
+            " Enter send \u{b7} Ctrl+J new line \u{b7} Esc leave \u{b7} ? every key",
+            "{cols}:\n{}",
+            frame.join("\n")
+        );
+        press(&mut state, Key::Char('?'));
+        assert!(
+            state.help.is_some(),
+            "{cols}: ? on an empty draft did not open help"
+        );
+        press(&mut state, Key::Esc);
+        assert!(state.help.is_none());
+        press(&mut state, Key::Char('a'));
+        press(&mut state, Key::Char('?'));
+        assert_eq!(state.chat_view.draft, "a?", "{cols}");
+        assert!(state.help.is_none(), "{cols}: ? with text opened help");
+    }
+}
+
+/// A held composer takes no typing, so its footer offers no `Enter type`.
+#[test]
+fn tx_26_the_held_composer_footer_offers_no_enter_type() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    let rest = draw(&state, 80, 24);
+    assert!(rest[22].contains("Enter type"), "{}", rest.join("\n"));
+    state.chat.error = Some(
+        "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}"
+            .to_string(),
+    );
+    let held = draw(&state, 80, 24).join("\n");
+    assert!(!held.contains("Enter type"), "{held}");
+}
+
+/// A click on a command menu entry runs it as `Enter` on it would, through its confirm line where
+/// the entry has one, and a click on the menu's head or on the body above it runs nothing.
+#[test]
+fn tx_26_a_click_on_a_menu_entry_runs_it_through_its_confirm_line() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = routines_state();
+        state.size = Size { cols, rows: 30 };
+        state.mouse = true;
+        press(&mut state, Key::Char('/'));
+        let frame = draw(&state, cols, 30);
+        let (column, head) = cell_of(&frame, 2, "Commands");
+        click(&mut state, column + 2, head);
+        assert!(state.palette.is_some(), "{cols}: the head closed the menu");
+        let (column, top) = cell_of(&frame, 2, "\u{2500}\u{2500}\u{2500}");
+        click(&mut state, column, top.saturating_sub(1));
+        assert!(
+            state.palette.is_some(),
+            "{cols}: the body above closed the menu"
+        );
+        let (column, pause) = cell_of(&frame, usize::from(head), "pause");
+        let effects = click(&mut state, column, pause);
+        let confirm = state
+            .palette
+            .as_ref()
+            .and_then(|palette| palette.confirm.clone());
+        assert!(
+            matches!(confirm, Some((Verb::Pause, _))),
+            "{cols}: the pause entry did not stop on its confirm line: {confirm:?}"
+        );
+        assert!(
+            !effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Verb { .. })),
+            "{cols}: the click sent the verb past its confirm line"
+        );
+        // An entry click waits while the confirm line is drawn, as the arrows do.
+        click(&mut state, column, pause + 1);
+        assert!(matches!(
+            state
+                .palette
+                .as_ref()
+                .and_then(|palette| palette.confirm.clone()),
+            Some((Verb::Pause, _))
+        ));
+    }
+}
+
+/// A click on a theme list row keeps that theme, as walking to it and `Enter` would, and a click
+/// on the list's title or on the body above it keeps the list open.
+#[test]
+fn tx_26_a_click_on_a_theme_row_keeps_it() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = shell(cols, 30);
+        state.mouse = true;
+        press(&mut state, Key::Alt('t'));
+        let frame = draw(&state, cols, 30);
+        let (column, title) = cell_of(&frame, 2, "Theme");
+        click(&mut state, column, title);
+        click(&mut state, column, 3);
+        assert!(
+            state.themes.is_some(),
+            "{cols}: the title or the body closed the list"
+        );
+        let (column, light) = cell_of(&frame, usize::from(title), "Light");
+        click(&mut state, column, light);
+        assert!(state.themes.is_none(), "{cols}: the click kept no theme");
+        assert_eq!(
+            state.theme,
+            Some(bots_tui::style::look::ThemeName::Light),
+            "{cols}"
+        );
+    }
+}
+
+/// A click on a bot picker row picks that bot as `Enter` on it would, and a click on the note
+/// under the rows picks nothing.
+#[test]
+fn tx_26_a_click_on_a_picker_row_picks_that_bot() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = State {
+            active_tab: Tab::Chat,
+            ..shell(cols, 24)
+        };
+        state.mouse = true;
+        state.status.rows.rows = ["alpha", "beta", "gamma"]
+            .iter()
+            .map(|bot| StatusRow {
+                kind: "bot".to_string(),
+                bot_id: (*bot).to_string(),
+                ..StatusRow::default()
+            })
+            .collect();
+        press(&mut state, Key::Char('b'));
+        assert_eq!(state.chat_view.mode, ChatMode::Picking, "{cols}");
+        let frame = draw(&state, cols, 24);
+        let below = frame
+            .iter()
+            .rposition(|line| line.contains("gamma"))
+            .expect("the picker draws gamma");
+        click(&mut state, 4, below as u16 + 2);
+        assert_eq!(
+            state.chat_view.mode,
+            ChatMode::Picking,
+            "{cols}: the note picked"
+        );
+        let (column, beta) = cell_of(&frame, 2, "beta");
+        click(&mut state, column, beta);
+        assert_eq!(
+            state.chat_view.bot,
+            Some(BotId("beta".to_string())),
+            "{cols}: the click picked another bot"
+        );
+        assert_ne!(state.chat_view.mode, ChatMode::Picking, "{cols}");
+    }
 }

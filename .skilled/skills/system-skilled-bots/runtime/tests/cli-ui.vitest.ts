@@ -138,20 +138,29 @@ describe('bots ui', () => {
     expect(argv).not.toContain('--ascii');
   });
 
-  it('passes --mouse only when asked', () => {
+  it('passes --no-mouse only when asked, and takes --mouse as the default it already is', () => {
     const bin = stubBinary();
-    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--mouse'], {
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--no-mouse'], {
       BOTS_UI_BIN: bin,
     });
     expect(run.status).toBe(7);
-    expect(recordedArgv(bin)).toContain('--mouse');
+    expect(recordedArgv(bin)).toContain('--no-mouse');
 
     const plain = stubBinary();
     const without = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-')], {
       BOTS_UI_BIN: plain,
     });
     expect(without.status).toBe(7);
+    expect(recordedArgv(plain)).not.toContain('--no-mouse');
     expect(recordedArgv(plain)).not.toContain('--mouse');
+
+    const old = stubBinary();
+    const legacy = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--mouse'], {
+      BOTS_UI_BIN: old,
+    });
+    expect(legacy.status).toBe(7);
+    expect(recordedArgv(old)).not.toContain('--mouse');
+    expect(recordedArgv(old)).not.toContain('--no-mouse');
   });
 
   it('passes --theme and its value through and refuses an unknown theme', () => {

@@ -9246,8 +9246,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
  > caf? ?
  ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
- type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
- Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
+ Enter send - Ctrl+J new line - Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10255,8 +10255,8 @@ cursor 3,4
 
  ❯ zq7
  ● 2 need you · Alt+2 → inbox
- type message · Esc leave
- Ctrl+C leave · Ctrl+D exit
+ Enter send · Esc leave
+ Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=BOLD
 style 0:7-7 fg=Reset bg=Reset mod=DIM
@@ -10284,8 +10284,8 @@ cursor 3,6
 
  ❯ zq7
            ● 2 need you · Alt+2 → inbox
- type message · Enter send · Esc leave
- Ctrl+C leave · Ctrl+D exit
+ Enter send · Esc leave
+ Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=BOLD
 style 0:7-7 fg=Reset bg=Reset mod=DIM
@@ -10317,8 +10317,8 @@ cursor 3,8
  ❯ zq7
  ──────────────────────────────────────────────────────────
                                ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Esc leave
- Ctrl+J new line · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10365,8 +10365,8 @@ cursor 3,11
  ❯ zq7
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10417,8 +10417,8 @@ cursor 3,19
  ❯ zq7
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10469,8 +10469,8 @@ cursor 3,19
  > zq7
  ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
- type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
- Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
+ Enter send - Ctrl+J new line - Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10557,8 +10557,8 @@ cursor 3,4
 
  ❯ zq7
                                                    ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10591,8 +10591,8 @@ cursor 3,8
 
  > zq7
                                                    ! 2 need you - Alt+2 > inbox
- type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
- Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
+ Enter send - Ctrl+J new line - Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10626,8 +10626,8 @@ cursor 3,8
  ❯ zq7
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10664,8 +10664,8 @@ cursor 3,8
  > zq7
  ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
- type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
- Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
+ Enter send - Ctrl+J new line - Esc leave
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -11236,8 +11236,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  ❯   Enter sends
  ──────────────────────────────────────────────────────────────────────────────
 
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -11324,8 +11324,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  ❯
  ──────────────────────────────────────────────────────────────────────────────
 
- type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM

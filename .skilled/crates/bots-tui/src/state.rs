@@ -20,7 +20,7 @@ use crate::style::look::ThemeName;
 use crate::style::metrics::{
     CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_FROM, HELP_CELL,
     HELP_DESCRIPTION_MIN, MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING,
-    ROUTINE_LINES, SIDEBAR_FROM, WIDE,
+    SIDEBAR_FROM, WIDE,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -469,6 +469,8 @@ pub struct State {
     pub answered: Vec<AnsweredRow>,
     /// The checkout passed as `--repo`, which names this screen's own identity.
     pub checkout: Option<String>,
+    /// The key the terminal takes to select text while the mouse is captured.
+    pub select: crate::keys::SelectKey,
     /// The identity of the status bot row whose path is the checkout, once a status read names one.
     pub own_identity: Option<String>,
     /// The needs-you items the last status read lists under another identity.
@@ -517,6 +519,7 @@ impl Default for State {
             pending_verbs: Default::default(),
             answered: Default::default(),
             checkout: Default::default(),
+            select: Default::default(),
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
@@ -1606,14 +1609,36 @@ fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
     }
 }
 
-/// A left click: on the tab bar it selects the tab under the pointer, as its Alt key does, and on
-/// a list row it selects that row, as the arrow keys would.
+/// A left click: on a footer key hint it runs that key, on the tab bar it selects the tab under the
+/// pointer, as its Alt key does, and on a list row it selects that row, as the arrow keys would.
 ///
 /// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys,
 /// and only under `--mouse`, as the wheel.
 fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     if !state.mouse {
         return Vec::new();
+    }
+    // A key hint on the footer runs its key in whatever context the footer draws, so a click on
+    // `Esc close` closes the open panel as `Esc` would.
+    if !state.too_small() {
+        if let Some(key) = crate::components::footer_keys::key_at(state, column, row) {
+            return update(state, Msg::Key(key));
+        }
+    }
+    if let Some(effects) = click_panel(state, column, row) {
+        return effects;
+    }
+    // The Chat pane's own rows take a click while no panel, prompt or fields panel is open, also
+    // while the picker or a draft holds the keys.
+    let bare = state.palette.is_none()
+        && state.help.is_none()
+        && state.themes.is_none()
+        && state.overlay.is_none()
+        && !state.chat_detail;
+    if bare && row != 0 && !state.too_small() {
+        if let Some(effects) = click_chat(state, column, row) {
+            return effects;
+        }
     }
     let stack = context_stack(state);
     if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) {
@@ -1629,6 +1654,62 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     }
 }
 
+/// A click on an open panel's own row: a command menu entry runs as `Enter` on it would, through
+/// its confirm line where the entry has one, and a theme list row is kept as `Enter` keeps it.
+///
+/// Absent when no such row is under the pointer, so the caller's guards decide the rest. The
+/// menu waits on its confirm line, so while that line is drawn an entry click does nothing.
+fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
+    if state.help.is_some() {
+        return None;
+    }
+    if state.themes.is_some() {
+        let at = crate::layout::palette::theme_row_at(state, column, row)?;
+        let steps = at as isize - state.themes.as_ref().map_or(0, |list| list.selected) as isize;
+        // The arrows preview each theme they pass, so the click walks there the same way.
+        let key = if steps < 0 { Key::Up } else { Key::Down };
+        for _ in 0..steps.unsigned_abs() {
+            update(state, Msg::Key(key));
+        }
+        return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    if state
+        .palette
+        .as_ref()
+        .is_some_and(|palette| palette.confirm.is_none())
+    {
+        let at = crate::layout::palette::menu_entry_at(state, column, row)?;
+        if let Some(palette) = state.palette.as_mut() {
+            palette.selected = at;
+            palette.armed_by_move = true;
+        }
+        return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    None
+}
+
+/// A click on the Chat tab's own rows: a picker row picks that bot or conversation as `Enter`
+/// does, and a transcript marker jumps to the end it names.
+fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
+    if state.active_tab != Tab::Chat {
+        return None;
+    }
+    let area = crate::layout::frame::body_rect(state);
+    let look = plain_look();
+    if let Some(picked) = crate::screens::chat::picker_row_at(state, &look, area, column, row) {
+        let (bot, conversation) = match picked {
+            PickerRow::Bot(bot) => (bot, None),
+            PickerRow::Conversation(bot, conversation) => (bot, Some(conversation)),
+        };
+        state.chat_view.picker_selected = Some(bot);
+        state.chat_view.picker_conversation = conversation;
+        return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    let earlier = crate::screens::chat::marker_at(state, &look, area, column, row)?;
+    state.chat_view.scroll_from_bottom = if earlier { chat_max_scroll(state) } else { 0 };
+    Some(Vec::new())
+}
+
 /// Selects the list row drawn under a click, and nothing when the cell draws no row.
 ///
 /// The row comes from the keys each list screen builds beside the lines it draws, so the caption,
@@ -1641,12 +1722,7 @@ fn click_row(state: &mut State, column: u16, row: u16) {
     }
     let shown = filtered_view(state);
     let area = crate::layout::frame::body_rect(state);
-    let look = crate::style::look::Look::new(
-        &crate::style::sheet::SHEET,
-        crate::style::look::Tier::C16,
-        false,
-        false,
-    );
+    let look = plain_look();
     match state.active_tab {
         Tab::Activity => {
             let Some(key) =
@@ -1776,6 +1852,8 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
         picking: chat && state.chat_view.mode == ChatMode::Picking,
         detail_column: state.detail_column(),
         drill_pending: state.drill_origin.is_some(),
+        empty_draft: state.chat_view.draft.is_empty(),
+        held: state.active_tab == Tab::Chat && chat_held(state).is_some(),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0
@@ -2067,9 +2145,12 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
             .collect();
         groups.push(("Answering a prompt".to_string(), labels));
     }
-    // The wheel and the click bind only under `--mouse`, so help names them only then.
+    // The wheel and the click bind only while the mouse is captured, so help names them only
+    // then, with the key that still selects text past the capture.
     if state.mouse {
-        groups.push(("Mouse".to_string(), keys::MOUSE_LABELS.to_vec()));
+        let mut labels = keys::MOUSE_LABELS.to_vec();
+        labels.push(state.select.label());
+        groups.push(("Mouse".to_string(), labels));
     }
     let closed = Cond::default();
     let confirming = Cond {
@@ -2286,10 +2367,10 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::GrantBack => on_overlay_action(state, action),
         Action::Refresh | Action::Drill | Action::DrillBack => on_drill_action(state, action),
         Action::OpenDetail => {
-            // The Chat tab's fields always have a conversation to describe, and a list with no
-            // selected row has no detail to show.
+            // The Chat tab's fields describe the chosen bot's conversation, so with no bot chosen
+            // they open nothing, as a list with no selected row has no detail to show.
             if state.active_tab == Tab::Chat {
-                state.chat_detail = true;
+                state.chat_detail = state.chat_view.bot.is_some();
             } else if selected_row(state) {
                 state.detail = true;
             }
@@ -2495,42 +2576,69 @@ pub fn own_identity(status: &StatusPayload, checkout: &str) -> Option<String> {
         .map(|row| row.identity.clone())
 }
 
+/// Whether the last status read named the checkout it was made from, so every row of another
+/// identity is dropped even while the checkout has no identity of its own.
+fn scoped(state: &State) -> bool {
+    state.status.rows.checkout.is_some()
+}
+
 /// Reads the own identity and the foreign items out of the status rows the last read stored.
+///
+/// A payload that names the checkout gives the identity outright. An older payload leaves it to the
+/// bot row whose path is the checkout.
 fn learn_identity(state: &mut State) {
-    let own = state
-        .checkout
-        .as_deref()
-        .and_then(|checkout| own_identity(&state.status.rows, checkout));
-    state.foreign_items = match &own {
-        Some(own) => state
+    let own = match &state.status.rows.checkout {
+        Some(scope) => scope.identity.clone(),
+        None => state
+            .checkout
+            .as_deref()
+            .and_then(|checkout| own_identity(&state.status.rows, checkout)),
+    };
+    state.foreign_items = if own.is_some() || scoped(state) {
+        state
             .status
             .rows
             .rows
             .iter()
-            .filter(|row| row.kind == "needs-you" && row.identity != *own)
+            .filter(|row| row.kind == "needs-you" && own.as_deref() != Some(row.identity.as_str()))
             .filter_map(|row| row.item_id.clone().map(ItemId))
-            .collect(),
-        None => Vec::new(),
+            .collect()
+    } else {
+        Vec::new()
     };
     state.own_identity = own;
 }
 
 /// Drops every row the last status read places under another identity, so no pane names one.
 fn keep_own_rows(state: &mut State) {
-    let Some(own) = state.own_identity.as_deref() else {
+    if state.own_identity.is_none() && !scoped(state) {
         return;
-    };
-    state.status.rows.rows.retain(|row| row.identity == own);
+    }
+    let own = state.own_identity.clone();
+    let mine = |identity: &str| own.as_deref() == Some(identity);
+    state.status.rows.rows.retain(|row| mine(&row.identity));
     for group in &mut state.activity.rows {
-        group.rows.retain(|row| row.identity == own);
+        group.rows.retain(|row| mine(&row.identity));
     }
     state.activity.rows.retain(|group| !group.rows.is_empty());
     let foreign = &state.foreign_items;
     state.inbox.rows.retain(|item| !foreign.contains(&item.id));
 }
 
-/// The bots the picker lists: every bot row of the last status read, sorted and without repeats.
+/// The bots the picker lists: the bots the checkout defines when the last status read names them,
+/// else every bot row of that read, sorted and without repeats.
 pub fn chat_bots(state: &State) -> Vec<BotId> {
+    if let Some(scope) = &state.status.rows.checkout {
+        let mut bots: Vec<BotId> = scope
+            .bots
+            .iter()
+            .filter(|bot| !bot.is_empty())
+            .map(|bot| BotId(bot.clone()))
+            .collect();
+        bots.sort();
+        bots.dedup();
+        return bots;
+    }
     let mut bots: Vec<BotId> = state
         .status
         .rows
@@ -2650,7 +2758,9 @@ fn reconcile_picker(state: &mut State) {
 fn scroll_help(state: &mut State, up: bool, by: usize) {
     // The rows are the ones the panel draws, read before the panel is borrowed, so the last page
     // starts where a whole page of them still fits.
-    let placed = crate::layout::palette::help(state, crate::layout::frame::body_rect(state));
+    let body = crate::layout::frame::body_rect(state);
+    let placed =
+        crate::layout::palette::help(state, crate::layout::palette::panels_main(state, body));
     let last = placed.rows.len().saturating_sub(placed.room);
     if let Some(help) = state.help.as_mut() {
         help.scroll = if up {
@@ -3526,54 +3636,34 @@ pub fn reconcile_selection(state: &mut State, surface: Surface) {
 
 /// Moves each scroll so its selected row stays visible.
 pub fn clamp_scroll(state: &mut State) {
-    let page = state.page_rows();
-    let keys = activity_keys(state);
-    let position = keys
-        .iter()
-        .position(|key| state.activity_view.selected.as_ref() == Some(key));
-    match position {
-        None => state.activity_view.scroll = 0,
-        Some(index) => {
-            let line = activity_line(state, index);
-            if line < state.activity_view.scroll {
-                state.activity_view.scroll = line;
-            } else if line >= state.activity_view.scroll + page {
-                state.activity_view.scroll = line + 1 - page;
-            }
-        }
-    }
+    // Each list pane decides its own window from the one the state kept, so the number stored here
+    // is the first line the pane draws and a later click or key reads the same window.
+    let shown = filtered_view(state);
+    let area = crate::layout::frame::body_rect(state);
+    let look = plain_look();
+    state.activity_view.scroll = match state.activity_view.selected {
+        None => 0,
+        Some(_) => crate::screens::activity::activity_window_start(&shown, &look, area),
+    };
+    state.inbox_view.scroll = match state.inbox_view.selected {
+        None => 0,
+        Some(_) => crate::screens::inbox::inbox_window_start(&shown, &look, area),
+    };
+    state.routines_view.scroll = match state.routines_view.selected {
+        None => 0,
+        Some(_) => crate::screens::routines::routines_window_start(&shown, &look, area),
+    };
+}
 
-    let keys = inbox_keys(state);
-    let position = keys
-        .iter()
-        .position(|key| state.inbox_view.selected.as_ref() == Some(key));
-    match position {
-        None => state.inbox_view.scroll = 0,
-        Some(index) => {
-            let line = inbox_line(index);
-            if line < state.inbox_view.scroll {
-                state.inbox_view.scroll = line;
-            } else if line >= state.inbox_view.scroll + page {
-                state.inbox_view.scroll = line + 1 - page;
-            }
-        }
-    }
-
-    let keys = routine_keys(state);
-    let position = keys
-        .iter()
-        .position(|key| state.routines_view.selected.as_ref() == Some(key));
-    match position {
-        None => state.routines_view.scroll = 0,
-        Some(index) => {
-            let line = routine_line(index);
-            if line < state.routines_view.scroll {
-                state.routines_view.scroll = line;
-            } else if line >= state.routines_view.scroll + page {
-                state.routines_view.scroll = line + 1 - page;
-            }
-        }
-    }
+/// The look a list is laid out in to find where its rows stand. Where a row stands depends on the
+/// state and the body's size alone, never on colour or glyphs, so any look reads it.
+fn plain_look() -> crate::style::look::Look {
+    crate::style::look::Look::new(
+        &crate::style::sheet::SHEET,
+        crate::style::look::Tier::C16,
+        false,
+        false,
+    )
 }
 
 /// The selection key of one activity row, so the selection follows a run as it moves between groups.
@@ -3630,36 +3720,6 @@ fn routine_keys(state: &State) -> Vec<BotId> {
         .iter()
         .map(|routine| routine.bot_id.clone())
         .collect()
-}
-
-/// The first display line of one activity row, counting the heading line each kept group draws.
-fn activity_line(state: &State, index: usize) -> usize {
-    let shown = filtered_view(state);
-    let mut line = 0;
-    let mut seen = 0;
-    for group in shown
-        .activity
-        .rows
-        .iter()
-        .filter(|group| !group.rows.is_empty())
-    {
-        if index < seen + group.rows.len() {
-            return line + 1 + (index - seen);
-        }
-        seen += group.rows.len();
-        line += 1 + group.rows.len();
-    }
-    line
-}
-
-/// The first display line of one inbox row, one line per item.
-fn inbox_line(index: usize) -> usize {
-    index
-}
-
-/// The first display line of one routine, four lines per routine.
-fn routine_line(index: usize) -> usize {
-    ROUTINE_LINES * index
 }
 
 /// One row of the prompt's numbered list.

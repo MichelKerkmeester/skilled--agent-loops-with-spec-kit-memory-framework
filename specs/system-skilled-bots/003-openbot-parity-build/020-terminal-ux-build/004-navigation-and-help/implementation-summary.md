@@ -11,15 +11,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
     last_updated_at: "2026-12-04T11:30:00Z"
     last_updated_by: "020-004-q118"
-    recent_action: "Q118 round: row click, Chat d, key map at 100 and every acceptance row Met"
-    next_safe_action: "Coordinator's narrow Fable review of the Q118 commits, then merge"
+    recent_action: "Rows 0 to 3 built; rows 4 to 7 held (ADR-015)"
+    next_safe_action: "Build row 0, plan row 3, then rows 1 to 7"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-004-summary"
       parent_session_id: null
-    completion_pct: 100
+    completion_pct: 55
     open_questions: []
     answered_questions: []
 ---
@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-navigation-and-help |
-| **Status** | Complete |
+| **Status** | In Progress |
 | **Completed** | 2026-12-04, Q118 round |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->

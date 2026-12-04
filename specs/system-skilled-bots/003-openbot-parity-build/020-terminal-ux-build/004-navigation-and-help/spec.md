@@ -21,7 +21,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Complete |
+| **Status** | In Progress |
 | **Created** | 2026-12-02 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -91,7 +91,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 ## 3. SCOPE
 
 ### In Scope
-- TX-03: Open the selected list row's detail over the body at any width with `d`, close it with `d` or `Esc`, and leave `d` doing nothing from 120 columns because the detail is already drawn (PD-6). On the Chat tab `d` opens the chat fields as a panel docked under the transcript at every width, added under Q118 as REQ-012.
+- TX-03: Open the selected list row's detail over the body at any width with `d`, close it with `d` or `Esc`, and leave `d` doing nothing from 100 columns because the detail is already drawn (PD-6; 100 as built, ADR-002, Q118). On the Chat tab `d` opens the chat fields as a panel docked under the transcript at every width, added under Q118 as REQ-012.
 - TX-09: Give every help row a longer description beside its key, still grouped by context and scrolled with the same keys, held in a new `description` field on each key row in `$CR/src/keys.rs`.
 - TX-14: List the rows of the context the command menu was opened from, `main`, `inbox` or `list`, ranked by the existing two-tier match, with `Enter` running the chosen action exactly as its key does.
 - TX-20: Draw the letters of each menu entry that match the filter in bold, and keep the bold under ASCII and Mono.
@@ -167,7 +167,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | TX-03 | Detail at any width (PD-6): `d` in a list opens the selected row's detail over the body at any width, `d` or `Esc` closes it, and from 120 columns `d` does nothing because the detail is already drawn. | `ct tx_03_` prints at least `1`, with the row's check: at 80 by 24 on Activity with a row selected, `d` draws the six detail fields and `Esc` returns to the list with the same row selected. It fails today, because no `tx_03_` test exists |
+| REQ-001 | TX-03 | Detail at any width (PD-6): `d` in a list opens the selected row's detail over the body at any width, `d` or `Esc` closes it, and from 100 columns `d` does nothing because the detail is already drawn (100 as built, ADR-002, Q118). | `ct tx_03_` prints at least `1`, with the row's check: at 80 by 24 on Activity with a row selected, `d` draws the six detail fields and `Esc` returns to the list with the same row selected. It fails today, because no `tx_03_` test exists |
 | REQ-002 | TX-09 | Described help: one help row per key, the key then a longer description, still grouped by context and scrolled with the same keys, with the text in a new `description` field on each key row in `$CR/src/keys.rs`. | `ct tx_09_` prints at least `1`, with the row's check: the help panel opened on the Chat tab draws the `Ctrl+J` row with words saying it adds a new line to the draft. It fails today, because no `tx_09_` test exists |
 | REQ-003 | TX-14 | Palette over actions: the command menu lists the rows of the context it was opened from, `main`, `inbox` or `list`, ranked by the existing two-tier match, and `Enter` runs the chosen action exactly as its key does. It never lists a prompt row, so approve and deny never appear, and a verb still waits on the confirm line (D10). 006 adds a sixth entry, `print`, later and updates this child's `tx_14_` test then (PD-20). | `ct tx_14_` prints at least `1`, with the row's check: `Ctrl+P` on the Inbox tab lists `Enter open` and `r refresh` beside the five verbs and no approve or deny entry, and `Enter` on `Enter open` opens the selected item's prompt. It fails today, because no `tx_14_` test exists |
 | REQ-004 | TX-20 | Match highlight: the letters of each menu entry that match the filter draw bold, and ASCII and Mono keep the bold. | `ct tx_20_` prints at least `1`, with the row's check: the filter `pa` draws the `p` and `a` of `pause` in bold. It fails today, because no `tx_20_` test exists |
@@ -179,6 +179,16 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-010 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-011 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
 | REQ-012 | TX-03 | Chat detail (Q118, key map line 49, PD-6): on the Chat tab with no message typed, `d` opens the chat fields as a panel docked under the transcript at every width, and `d` or `Esc` closes it. While a message is typed `d` is a letter of the message. | `ct tx_03_` prints at least `1`, with the row's check: at 80 by 24 and at 140 by 40 on the Chat tab, `d` docks the fields `conversation`, `default bot` and `messages` in the lower half above the status row with `d/Esc close` on the footer, and `d` or `Esc` returns the frame drawn before |
+| REQ-013 | TX-26 | Narrow review fixes (Q118 narrow review r1, Q122): a click keeps the drawn window so a second click on the same cell selects the same row (A-1); tests hold the click guards under a menu, prompt, detail, theme list and row filter, the first-run guard, the anchor and the dock (A-2); the routine gap with each neighbour selected (A-3); Chat `d` opens only with a bot chosen (B-1); on a short body the fields panel leaves the input its row (B-2) and a test and a golden frame hold the rows above the panel (B-3); the spec says 100 columns (C-1); two failures in one read lead with the first (D-1). | `ct tx_26_` and `ct tx_03_` print at least `1` each, with the long-list two-click test, the guard tests and the short-body panel test green |
+| REQ-014 | TX-26 | Only this repository's bots (Q125): the runtime's status payload names the checkout's identity and its defined bot ids, the screen draws Activity, Inbox, Routines and the bot picker for that identity only, Chat offers only defined bots, and with none no transcript read is issued and the no-bot state shows. | A runtime vitest with a state root of another repository's rows yields this checkout's identity and an empty bot list, and a crate `tx_26_` test draws an empty Activity, the no-bot Chat state and issues no transcript fetch |
+| REQ-015 | TX-26 | Mouse on by default (Q122): the binary captures the mouse unless `--no-mouse` is passed, `bots ui` passes `--no-mouse` through, `--mouse` stays accepted, a piped stdout, `TERM=dumb` and a non-tty never enable capture, and help and the guides name the selection modifier per terminal. | `ct tx_26_` prints at least `1` with the default-on and `--no-mouse` cases, the `bots.cjs` vitest passes and the playbook validates at 58/0 |
+| REQ-016 | TX-26 | Footer key hints are click targets (Q122) and the typing footer is one line, `Enter send · Ctrl+J new line · Esc leave · ? every key`, with `?` on an empty draft opening help (Q125). | `ct tx_26_` prints at least `1` with a click on each drawn footer hint at 80, 100, 120 and 140 columns running its key's action, and footer frames at 80 and 140 columns |
+| REQ-017 | TX-26 | Menus and lists take clicks (Q122): a command menu entry runs through its confirm line, a theme list row picks, the help panel's close target closes, a bot picker row picks, a click outside closes nothing a key would not, and the transcript's earlier and newer markers jump to that end. | `ct tx_26_` prints at least `1` with each target, a gap, a label edge and a covered target |
+| REQ-018 | TX-26 | Ask choices take clicks (Q122): approve, deny and answer on a needs-you ask take the key's path, a click never skips a confirmation. | `ct tx_26_` prints at least `1` with each choice and its confirm step |
+| REQ-019 | TX-26 | Chat controls take clicks (Q122, Q125): a click in the composer focuses it and places the caret at the clicked cell, the docked fields panel's controls act as their keys, and chat failures draw on a notice row above the composer with a clickable key. | `ct tx_26_` prints at least `1` with the caret placement over wide characters and wrapped lines and the notice row at 80x24, 141x40 and 92x12 |
+| REQ-020 | TX-26 | Start on Chat (Q123): the app opens on the Chat tab with the composer focused, the bot being the last chatted with, else the only bot, else the first in the picker, and `1` to `4` and a tab click still switch tabs. | `ct tx_26_` prints at least `1` with the start tab, the focused composer and the bot choice |
+| REQ-021 | TX-26 | The welcome block (Q123, Q125): while the transcript is empty a centred text block names the bot, the ready count, the last run and the main keys, each key line a click target, with a form for no bot, loading and refused, always above the composer, and the empty composer's placeholder names the bot. | `ct tx_26_` prints at least `1` with frames per form at 80, 100, 120 and 140 columns and 92x12 |
+| REQ-022 | TX-26 | Short-body panels (Q126): on a short body the fields panel, the command menu and help dock above the chat input and take only the rows left, the held input's footer stops offering `Enter type`, and the composer-surroundings test asserts the input stays with the welcome block, the notice row and the docked fields panel added. | The surroundings gallery test passes with frames at 92x12 and 80x10 |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -246,7 +256,7 @@ None. Every requirement above is P0.
 ## L2: EDGE CASES
 
 - Empty input: TX-24 with no drill pending leaves `Esc` doing nothing in `main` and `inbox`, and TX-09 draws one help row per key with no key left undescribed.
-- Maximum input: TX-03 opens the detail at 80 by 24 and leaves `d` doing nothing from 120 columns, where the detail is already drawn.
+- Maximum input: TX-03 opens the detail at 80 by 24 and leaves `d` doing nothing from 100 columns, where the detail is already drawn (100 as built, ADR-002, Q118).
 - Failure path: TX-26 without `--mouse` never enables capture, so native selection stays and a terminal that cannot capture the mouse is left as it was.
 <!-- /ANCHOR:edge-cases -->
 

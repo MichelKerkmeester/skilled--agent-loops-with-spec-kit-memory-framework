@@ -45,6 +45,11 @@ pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
     routines_listing(state, look, area).0
 }
 
+/// The first display line the routines list draws, so the state can keep the window it shows.
+pub fn routines_window_start(state: &State, look: &Look, area: Rect) -> usize {
+    routines_listing(state, look, area).2
+}
+
 /// The routine drawn at one screen cell of the body, so a click selects the routine under it.
 ///
 /// Every line of a routine's block names it. The caption, the blank rows between routines and the
@@ -56,12 +61,13 @@ pub fn routine_row_at(
     column: u16,
     row: u16,
 ) -> Option<BotId> {
-    let (body, keys) = routines_listing(state, look, area);
+    let (body, keys, _) = routines_listing(state, look, area);
     row_at(area, &body, &keys, column, row)
 }
 
 /// The routines pane's body and, beside each of its list lines, the routine that line draws.
-fn routines_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<BotId>>) {
+fn routines_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<BotId>>, usize) {
+    let mut first = 0;
     let pane = ROUTINES;
     let routines = &state.routines.rows;
     let filter = crate::state::tab_filter(state, Tab::Routines);
@@ -85,12 +91,20 @@ fn routines_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option
         ),
         PaneState::Empty if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
         PaneState::Empty => (routines_empty_body(look, area, pane.name), Vec::new()),
-        PaneState::Rows => routines_body(state, look, area, None),
+        PaneState::Rows => {
+            let (body, keys, start) = routines_body(state, look, area, None);
+            first = start;
+            (body, keys)
+        }
         PaneState::Stale if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
         PaneState::Stale if routines.is_empty() => {
             (routines_empty_body(look, area, pane.name), Vec::new())
         }
-        PaneState::Stale => routines_body(state, look, area, Some(&stale)),
+        PaneState::Stale => {
+            let (body, keys, start) = routines_body(state, look, area, Some(&stale));
+            first = start;
+            (body, keys)
+        }
     };
     // A page beside the bots sidebar starts at the pane's own first column, because the divider in
     // front of it is the margin a page keeps at its sides.
@@ -101,9 +115,10 @@ fn routines_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option
                 ..body
             },
             keys,
+            first,
         );
     }
-    (body, keys)
+    (body, keys, first)
 }
 
 /// Builds the routines pane's visible lines and its detail column.
@@ -115,7 +130,7 @@ fn routines_body(
     look: &Look,
     area: Rect,
     stale: Option<&str>,
-) -> (Body, Vec<Option<BotId>>) {
+) -> (Body, Vec<Option<BotId>>, usize) {
     let kind = if state.sidebar() {
         PaneKind::SidebarList
     } else {
@@ -218,7 +233,7 @@ fn routines_body(
         let page = Body::detail_page(area, state.sidebar(), |width| {
             routines_detail(state, routine, width, look)
         });
-        return (page, Vec::new());
+        return (page, Vec::new(), start);
     }
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
@@ -234,7 +249,7 @@ fn routines_body(
         detail,
         kind,
     };
-    (body, keys)
+    (body, keys, start)
 }
 
 /// Where each block of the list starts and how many display lines the whole list takes.

@@ -77,6 +77,7 @@ impl<'t, B: Backend> App<'t, B> {
             // fire is a time the operator has to act on.
             local_offset: crate::local_offset,
             mouse: opts.mouse,
+            select: opts.select,
             colour_off: opts.mono,
             launch_theme: opts.theme,
             ..State::default()

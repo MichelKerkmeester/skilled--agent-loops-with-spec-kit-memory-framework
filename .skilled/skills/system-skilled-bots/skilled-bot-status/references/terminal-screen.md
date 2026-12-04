@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.26.0
+version: 1.0.29.0
 ---
 
 # Bots Terminal Screen
@@ -76,7 +76,7 @@ A key that is not in a table below is not bound, and a key that is in one is dra
 
 The reducer resolves a key against a stack of contexts, and the stack is one of ten shapes: `[too-small]`, `[overlay]`, `[palette]`, `[help]`, `[themes]`, `[detail]`, `[inbox, list]`, `[main, list]`, `[main]` on the Chat tab and `[chat]` in typing or picking mode. A context is exclusive, so while an overlay is open no `main` key is bound and `Alt+2` does nothing until it closes. That is what keeps one key from meaning two things.
 
-A key with no binding does nothing. It never denies and never approves, so a mistyped key cannot answer an item. `Tab`, `Shift+Tab`, `Delete`, `q` and `Ctrl+Tab` are unbound, and the mouse is unbound unless `--mouse` is passed.
+A key with no binding does nothing. It never denies and never approves, so a mistyped key cannot answer an item. `Tab`, `Shift+Tab`, `Delete`, `q` and `Ctrl+Tab` are unbound, and the mouse is unbound under `--no-mouse`.
 
 A bracketed paste is one message and never a key. In the overlay's typing mode it is appended to the typed line, with each carriage return or line feed written as one space, and in the chat pane's typing mode it is appended to the draft at the caret, keeping its line feeds. A paste of more than ten lines lands in the draft as one chip, `[pasted N lines]`, and the send replaces the chip with the whole paste. The chip is one unit: the caret steps over it, a delete whose range touches it takes it whole, with `Ctrl+W` and `Ctrl+K` keeping it for `Ctrl+Y`, and its paste is kept while the draft, the stash, the draft kept aside during history recall or the put-back text holds it. `Ctrl+U` keeps the whole paste as the history line. Everywhere else it does nothing, so a pasted `y` cannot approve and a pasted line feed cannot open the selected row.
 
@@ -183,7 +183,8 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `PgDn` | main, Chat tab | Move the transcript window down one window | `PgUp/PgDn page` | 1 |
 | `Enter` | main, Chat tab | Enter typing mode, keeping the draft | `Enter type` | 1 |
 | `b` | main, Chat tab | Open the bot picker | `b bot` | 2 |
-| any printable character | chat, typing | Append it to the draft at the caret | `type message` | 1 |
+| `?` | chat, typing, the draft empty | Open help | `? every key` | 1 |
+| any printable character | chat, typing | Append it to the draft at the caret | `type message` | help |
 | `Enter` | chat, typing, no send in flight | Send the draft, unless it is blank after trimming | `Enter send` | 1 |
 | `Up` | chat, typing | Move the caret up a draft row, and recall the previous sent line from the first row | `↑↓ history` | 1 |
 | `Down` | chat, typing | Move the caret down a draft row, and step to the next sent line or the kept draft from the last row | `↑↓ history` | 1 |
@@ -274,8 +275,8 @@ The footer is two lines of whole labels separated by ` · `. A label is drawn on
 | Inbox | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
 | Routines | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
 | Chat, main | `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` | `/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit` |
-| Chat, typing | `type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear` | `Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit` |
-| Chat, typing, a send in flight | `type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear` | `Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit` |
+| Chat, typing | `Enter send · Ctrl+J new line · Esc leave · ? every key`, the last only while the draft is empty, when `?` opens help; with text typed `?` is a letter | `Ctrl+D exit` |
+| Chat, typing, a send in flight | `Ctrl+J new line · Esc leave · ? every key` | `Ctrl+D exit` |
 | Chat, picking | `↑↓ select · Enter choose · Esc close` | `Ctrl+C close · Ctrl+D exit` |
 | Overlay, decision | `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close` | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
 | Overlay, choice | `↑↓ move · 1-9 pick · t type · n deny · Esc close` | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
@@ -320,7 +321,7 @@ A reply in the Chat transcript draws its markdown as structure: a heading draws 
 
 ### The Mouse
 
-`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on either line of a list row on Activity, Inbox or Routines selects that row, the same as the arrow keys. A click on a list's caption line, a group heading, a blank row between groups, the rows under the last row or the detail column beside the list selects nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+The screen captures the mouse by default, and `bots ui --no-mouse` passes `--no-mouse` to `bots-ui`, which leaves the mouse to the terminal. `--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never turn capture on. While the mouse is captured: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on either line of a list row on Activity, Inbox or Routines selects that row, the same as the arrow keys. A click on a list's caption line, a group heading, a blank row between groups, the rows under the last row or the detail column beside the list selects nothing. A click keeps the window the list draws, so in a scrolled list the clicked row stays under the pointer and a second click on the same cell selects the same row. Help lists `wheel scroll`, `click select` and the selection key in a `Mouse` group only while the mouse is captured. To select text while the screen holds the mouse, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in xterm and most other terminals. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag select text`, `Option-drag select text` or `Shift-drag select text`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 ---
 
@@ -571,6 +572,9 @@ Each payload's envelope key, `rows`, `groups`, `items` or `routines`, is require
 | `listeners[].state` | string | A listener is flagged only when this is `down` |
 | `listeners[].identity` | string | Read and not drawn |
 | `listeners[].since` | string or null | Read and not drawn |
+| `checkout` | object or absent | The checkout the read was made from. Present, it decides which rows are this repository's: every row, run and needs-you item of another identity is dropped, and with no identity every one of them is |
+| `checkout.identity` | string or null | The identity whose rows the panes and the sidebar draw. Absent `checkout` leaves the screen to learn it from the bot row whose `path` is the checkout, as older runtimes print no `checkout` |
+| `checkout.bots` | array of strings | The bots the Chat picker offers, the only bots Chat reads a transcript for. Empty, Chat shows `No bots installed.` and issues no transcript read |
 
 Every other key in the payload is ignored, `indexPath`, `staleIdentities`, `duplicateRoots`, `notes` and the launchd block included.
 
