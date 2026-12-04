@@ -1562,22 +1562,32 @@ fn chat_composer_draws_in_every_state_with_a_bot() {
 /// `Enter` does not enter typing.
 #[test]
 fn chat_composer_draws_held_on_a_refusal_typing_cannot_fix() {
-    for (cols, rows) in [(80u16, 24u16), (92, 12), (141, 40)] {
-        let mut state = chat_in("loading", cols, rows);
-        state.chat.error = Some(
-            "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}"
-                .to_string(),
-        );
-        update(&mut state, Msg::Key(Key::Enter));
-        assert_eq!(state.chat_view.mode, ChatMode::Main, "{cols}x{rows}");
-        let (drawn, _) = frame_and_cursor(&state, cols, rows);
-        let composer = drawn
-            .iter()
-            .rfind(|row| row.contains('\u{276f}'))
-            .unwrap_or_else(|| panic!("{cols}x{rows} drew no composer:\n{}", drawn.join("\n")));
-        assert!(composer.contains("hello"), "{composer}");
-        assert!(!composer.contains("Enter to type"), "{composer}");
+    for reason in ["bot-unknown", "identity-unknown"] {
+        for (cols, rows) in [(80u16, 24u16), (92, 12), (141, 40)] {
+            held_composer_case(reason, cols, rows);
+        }
     }
+}
+
+/// One held-composer case: a read refused for `reason` at one terminal size.
+fn held_composer_case(reason: &str, cols: u16, rows: u16) {
+    let mut state = chat_in("loading", cols, rows);
+    state.chat.error = Some(format!(
+        "bots: chat --transcript --json exited 4: {{\"version\":1,\"reason\":\"{reason}\",\"class\":null,\"detail\":\"hello\"}}"
+    ));
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Main,
+        "{reason} at {cols}x{rows}"
+    );
+    let (drawn, _) = frame_and_cursor(&state, cols, rows);
+    let composer = drawn
+        .iter()
+        .rfind(|row| row.contains('\u{276f}'))
+        .unwrap_or_else(|| panic!("{cols}x{rows} drew no composer:\n{}", drawn.join("\n")));
+    assert!(composer.contains("hello"), "{composer}");
+    assert!(!composer.contains("Enter to type"), "{composer}");
 }
 
 /// The theme list is exclusive, so a wheel step under it scrolls no transcript and moves nothing.

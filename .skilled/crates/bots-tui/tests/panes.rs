@@ -2029,6 +2029,39 @@ fn tx_08_a_failure_holds_the_line_for_its_five_seconds() {
         "a done run leads once the window passed: {rows:#?}"
     );
     assert!(!rows.iter().any(|row| row.contains("digest failed")));
+
+    // A newer failure inside a held one's window replaces it rather than join its count.
+    let settled = vec![
+        row("hello", RunState::Done, "r1"),
+        row("digest", RunState::Failed, "r2"),
+        row("nightly", RunState::Done, "r3"),
+    ];
+    let with = |audit: RunState, weekly: RunState| {
+        let mut rows = settled.clone();
+        rows.push(row("audit", audit, "r4"));
+        rows.push(row("weekly", weekly, "r5"));
+        Payload::Activity(today(rows))
+    };
+    land(&mut state, with(RunState::Working, RunState::Working));
+    land(&mut state, with(RunState::Failed, RunState::Working));
+    let held_at = state.now;
+    bots_tui::state::update(
+        &mut state,
+        Msg::Tick {
+            now: held_at + 1_000,
+        },
+    );
+    land(&mut state, with(RunState::Failed, RunState::Failed));
+    let (_, rows) = rows_of(&state);
+    assert!(
+        rows.iter()
+            .any(|row| row.contains("\u{2717} weekly failed")),
+        "the newer failure does not lead: {rows:#?}"
+    );
+    assert!(
+        !rows.iter().any(|row| row.contains("audit failed")),
+        "the older failure kept the line: {rows:#?}"
+    );
 }
 
 // ───────────────────────────────────────────────────────────────────

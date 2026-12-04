@@ -924,6 +924,19 @@ mod tests {
         );
         assert_eq!(lines[0].code.as_deref(), Some("sh"));
         assert_eq!(lines[1].code, None);
+
+        // A fence of the other character is a line of the block, not its end.
+        let mixed = render("```sh\n~~~\necho hi\n```\nafter", 40);
+        assert_eq!(
+            texts(&mixed),
+            vec![
+                "~~~".to_string(),
+                "echo hi".to_string(),
+                "after".to_string()
+            ]
+        );
+        assert_eq!(mixed[1].code.as_deref(), Some("sh"));
+        assert_eq!(mixed[2].code, None);
     }
 
     /// A fence indented under a list item opens a block at that item's indent, and its code
@@ -1051,6 +1064,12 @@ after",
         let three = render("   ```sh\n   echo hi\n   ```", 40);
         assert_eq!(three.len(), 1);
         assert_eq!(three[0].code.as_deref(), Some("sh"));
+
+        // Once a line steps out of the list, the item's reach ends and the deep fence is text.
+        let after = render("- step\nplain\n    ```sh\n    echo hi\n    ```", 40);
+        for line in &after {
+            assert_eq!(line.code, None, "{:?} opened a block", line.text());
+        }
     }
 
     /// A list item indented as deep as the width drops its hang, so no hung row draws past it.
