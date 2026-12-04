@@ -212,18 +212,31 @@ pub fn word_at(buffer: &Buffer, region: Rect, column: u16, row: u16) -> Option<S
 
 /// The first and the last column of the unbroken run of word cells under a cell, absent on a blank.
 fn run_at(buffer: &Buffer, region: Rect, column: u16, row: u16) -> Option<(u16, u16)> {
-    if !region.contains(Position::new(column, row)) || !word_cell(symbol(buffer, column, row)) {
+    let in_word = |column: u16| in_word(buffer, region, column, row);
+    if !region.contains(Position::new(column, row)) || !in_word(column) {
         return None;
     }
     let mut left = column;
-    while left > region.x && word_cell(symbol(buffer, left - 1, row)) {
+    while left > region.x && in_word(left - 1) {
         left -= 1;
     }
     let mut right = column;
-    while right + 1 < region.right() && word_cell(symbol(buffer, right + 1, row)) {
+    while right + 1 < region.right() && in_word(right + 1) {
         right += 1;
     }
     Some((left, right))
+}
+
+/// Whether a cell belongs to a word. The blank cell after a wide character is the character's own
+/// second cell, so it reads as the character does rather than as a break.
+fn in_word(buffer: &Buffer, region: Rect, column: u16, row: u16) -> bool {
+    if column > region.x {
+        let left = symbol(buffer, column - 1, row);
+        if UnicodeWidthStr::width(left) > 1 {
+            return word_cell(left);
+        }
+    }
+    word_cell(symbol(buffer, column, row))
 }
 
 /// The text of the cells from `left` to `right` on one row.
@@ -379,5 +392,31 @@ mod tests {
             Some("https://example.com/a?b=1")
         );
         assert_eq!(url_at(&drawn, region, 6, 0, &plain), None);
+    }
+
+    /// A wide character's blank second cell is part of the character, so a double-click takes a
+    /// word or a path of wide text whole and a copy of it adds no blank.
+    #[test]
+    fn tx_26_a_word_of_wide_text_is_taken_whole() {
+        let mut drawn = Buffer::empty(Rect::new(0, 0, 40, 1));
+        drawn.set_string(
+            0,
+            0,
+            "中文字符 and path/中文.md.",
+            ratatui::style::Style::new(),
+        );
+        let region = Rect::new(0, 0, 40, 1);
+        let word = word_at(&drawn, region, 0, 0).expect("a wide word");
+        assert_eq!(word.text(&drawn), "中文字符");
+        let word = word_at(&drawn, region, 5, 0).expect("a wide word from its second cell");
+        assert_eq!(word.text(&drawn), "中文字符");
+        let path = word_at(&drawn, region, 15, 0).expect("a path");
+        assert_eq!(path.text(&drawn), "path/中文.md");
+        let all = Selection {
+            anchor: (0, 0),
+            head: (39, 0),
+            region,
+        };
+        assert_eq!(all.text(&drawn), "中文字符 and path/中文.md.");
     }
 }
