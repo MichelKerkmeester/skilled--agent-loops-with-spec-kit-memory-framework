@@ -166,7 +166,7 @@ Every write lands under the eleven children's own folders, except the product fi
 |-------|--------|-------|--------|
 | 1 | `001-key-map-delta/` | The key-map delta for the 16 key-changing rows TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, TX-17, TX-18, TX-19, TX-24, TX-26, TX-27 and TX-28, stopped at the operator's approval. It builds no row | Complete |
 | 2 | `002-status-signals/` | TX-01, TX-07, TX-08, TX-21 and TX-23: the desktop notification, the spinner, the finish and fail toast, the startup baseline and colour off when stdout is not a terminal | Complete |
-| 3 | `003-composer-editing/` | TX-02, TX-10, TX-11, TX-13 and TX-27: readline keys, the paste burst, modified Enter, the draft stash and the paste chip | Built; TX-10 ported (operator Q113), narrow re-review pending |
+| 3 | `003-composer-editing/` | TX-02, TX-10, TX-11, TX-13 and TX-27: readline keys, the paste burst, modified Enter, the draft stash and the paste chip | Built; TX-10 ported (operator Q113), its narrow findings fixed, re-check pending |
 | 4 | `004-navigation-and-help/` | TX-03, TX-09, TX-14, TX-20, TX-24 and TX-26: detail at any width, described help, the palette over actions, match highlight, back after a drill and the mouse flag | Built; chat d and row click held (operator) |
 | 5 | `005-rendering-and-theme/` | TX-04, TX-17 and TX-19: markdown replies, themes and code highlight | Pending |
 | 6 | `006-history-and-search/` | TX-05, TX-12, TX-16, TX-18, TX-22 and TX-25: reverse history search, transcript jumps, transcript search, the transcript viewer, the sticky header and print to scrollback | Pending |

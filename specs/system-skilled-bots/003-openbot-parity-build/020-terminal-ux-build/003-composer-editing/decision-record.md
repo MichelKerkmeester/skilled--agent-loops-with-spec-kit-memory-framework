@@ -648,7 +648,7 @@ The coordinator's close ruling says AC-010 and AC-011 become Met on the Z2 round
 ---
 
 <!-- ANCHOR:adr-008 -->
-## ADR-008: The loop feeds every message through the burst detector, which holds a run from its first fast key
+## ADR-008: The loop feeds the burst detector while a typed line holds the keys, and holds a run from its first fast key
 
 ### Metadata
 
@@ -663,7 +663,7 @@ The coordinator's close ruling says AC-010 and AC-011 become Met on the Z2 round
 <!-- ANCHOR:adr-008-context -->
 ### Context
 
-D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This crate keeps the draft in the reducer (`src/state.rs`), and T002 names `app.rs` as the place to route a burst. The lifted machine asks its caller for three things this crate has to supply: a clock, a wake one window after the last key, and, in one rare branch, a retro grab of keys already typed out of the draft. The crate also builds on the 2021 edition, and the manifest's `license` field changed under Q117 after REQ-012 was written.
+D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This crate keeps the draft in the reducer (`src/state.rs`), and T002 names `app.rs` as the place to route a burst. The lifted machine asks its caller for three things this crate has to supply: a clock, a wake one window after the last key, and, in one branch, a retro grab of keys already typed out of the draft. That branch is reached by every run that opens with two characters the machine never holds (non-ASCII), since those land in the draft at once. Unlike the source's composer, most screens here bind their keys and take no text, and the reducer drops a paste there. The crate also builds on the 2021 edition, and the manifest's `license` field changed under Q117 after REQ-012 was written.
 
 ### Constraints
 
@@ -677,7 +677,7 @@ D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This
 <!-- ANCHOR:adr-008-decision -->
 ### Decision
 
-**We chose**: `App::feed(msg, now)` in `src/app.rs` runs every message the loop takes through the detector. A plain character is held or buffered as the lifted decisions say. An Enter inside a run, or inside its 120 ms window, becomes a line feed of the paste. Any other key, and a bracketed paste, lets the held text go first. A run that falls due reaches the reducer as one `Msg::Paste`, so it is one draft edit, takes the chip path past ten lines and acts as no shortcut or confirm. A lone held key reaches the reducer as that key. While the detector holds something the loop waits one window (9 ms) rather than 250 ms. Where the machine asks for a retro grab (`BeginBuffer`), the run is held from that key on and the keys before it stay typed, because only the reducer holds the draft. `App::handle` is unchanged, so tests that drive the reducer key by key keep doing so.
+**We chose**: `App::feed(msg, now)` in `src/app.rs` runs a message through the detector only while a typed line holds the keys: the chat draft while typing, or an open overlay or menu (the answer draft, the filter, the confirm line). Anywhere else it lets go of anything held, clears the window and hands the message straight to the reducer, so keys that reach the loop together on a list each act. Inside a typed line, a plain character is held or buffered as the lifted decisions say. An Enter inside a run, inside its 120 ms window, or within 8 ms of a plain character (the source's `direct_insert_newline_should_insert`, since a non-ASCII character is in the draft at once) becomes a line feed of the paste. Any other key, a bracketed paste and a non-ASCII character the machine does not hold let the held text go first, so a run keeps its order. A run that falls due reaches the reducer as one `Msg::Paste`, so it is one draft edit, takes the chip path past ten lines and acts as no shortcut or confirm. A lone held key reaches the reducer as that key. While the detector holds something the loop waits one window (9 ms) rather than 250 ms. Each message is stamped with the time the loop took it from its channel, not the time the key was read, so messages queued behind a slow draw share one time. Where the machine asks for a retro grab (`BeginBuffer`), the run is held from that key on and the keys before it stay typed, because only the reducer holds the draft. `App::handle` is unchanged, so tests that drive the reducer key by key keep doing so.
 
 **Also**: the `if let ... &&` chain became a nested `if` for the 2021 edition, and the lifted items became `pub` so an unused one raises no dead-code warning; the file's statement of changes names both. REQ-012 and AC-012 read the freeze as covering dependencies, since the operator set the `license` field under Q117, as 020.002 did for its REQ-011.
 <!-- /ANCHOR:adr-008-decision -->
@@ -691,9 +691,10 @@ D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This
 |--------|------|------|-------|
 | **Feed in the loop, paste on flush (chosen)** | one place, the reducer stays pure, the chip and the confirm line need no change | a held key waits 9 ms | 8/10 |
 | Feed in the event source thread | the clock sits next to the read | the source would need its own timer and send a paste, a wider change to `src/event.rs` | 5/10 |
-| Retro grab through the reducer | follows the lifted contract in every branch | a new message that edits the draft from the loop, for a branch only a run that outlives a flushed key reaches | 4/10 |
+| Retro grab through the reducer | follows the lifted contract in every branch | a new message that edits the draft from the loop, for the branch a run that opens with non-ASCII characters reaches | 4/10 |
+| Feed on every screen (the first build) | one rule everywhere | a run is dropped where no text is taken: keys batched by a link, `tmux send-keys` or a loop behind a draw are lost with no notice (the TX-10 narrow re-review, F2) | 3/10 |
 
-**Why this one**: it keeps the lifted file as it is and changes one caller.
+**Why this one**: it keeps the lifted file as it is and changes one caller, and it feeds the detector only where a run can land as text. The narrow re-review's recommended option, taken under Q110.
 <!-- /ANCHOR:adr-008-alternatives -->
 
 ---
@@ -701,12 +702,13 @@ D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This
 <!-- ANCHOR:adr-008-consequences -->
 ### Consequences
 
-**What it costs**: a key and a return sent within 8 ms of each other join as a pasted run, as the source has it. No person types that fast, but a script can: `answers_one_item_in_a_pseudo_terminal` pressed `]` and its return in that window, so it now waits for the Inbox tab's underline before the return. The loop's own wake after a batch is held by reading only: with it removed a run still lands on the next tick, within a second.
+**What it costs**: inside a typed line, a key and a return sent within 8 ms of each other join as a pasted run, as the source has it. On a list they do not: `answers_one_item_in_a_pseudo_terminal` presses `]` and its return together and passes with its original wait. The caller skips the source's `decide_begin_buffer`, so a three-character input-method commit counts as a run and an Enter within 120 ms of it adds a line feed rather than sending. The loop's wake after a batch is held by `tx_10_the_loop_lets_a_lone_held_key_go_on_its_own`.
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
 | The reading is taken as the operator's | M | It cites Q110 and the handoff names it |
-| A tool that types into the screen faster than 8 ms a key sees its keys as a paste | L | Bracketed paste and slow typing are unchanged; the pty tests pace their keys |
+| A tool that types into a typed line faster than 8 ms a key sees its keys as a paste | L | Only typed lines feed the detector; bracketed paste and slow typing are unchanged |
+| Keys batched by a slow link land late or together in a typed line | L | They land as text there, which is what the line takes; on every other screen they pass straight through |
 <!-- /ANCHOR:adr-008-consequences -->
 
 ---
@@ -718,7 +720,7 @@ D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This
 |---|-------|--------|----------|
 | 1 | **Necessary?** | PASS | the lifted machine needs a caller, and REQ-002 asks for one edit |
 | 2 | **Beyond Local Maxima?** | PASS | three placements were weighed |
-| 3 | **Sufficient?** | PASS | six lib `tx_10_` tests and one pty test, five red first |
+| 3 | **Sufficient?** | PASS | thirteen lib `tx_10_` tests and one pty test; the fix round's five behaviour tests red first, the two loop and paste guards red under mutation |
 | 4 | **Fits Goal?** | PASS | D8, D9 and REQ-012 read as written, REQ-012 as amended under Q117 |
 | 5 | **Open Horizons?** | PASS | the retro grab can be added later through the reducer |
 
@@ -730,8 +732,8 @@ D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This
 <!-- ANCHOR:adr-008-impl -->
 ### Implementation
 
-**What changes**: `src/paste_burst.rs` (new), `src/lib.rs`, `src/app.rs` (`feed`, `flush_burst` and the loop's wait), `tests/pty_smoke.rs` (one `tx_10_` test and the paced wait), `README.md` and `THIRD_PARTY_NOTICES.md`, in `b3eef457f74`.
+**What changes**: `src/paste_burst.rs` (new), `src/lib.rs`, `src/app.rs` (`feed`, `flush_burst` and the loop's wait), `tests/pty_smoke.rs` (one `tx_10_` test), `README.md` and `THIRD_PARTY_NOTICES.md`, in `b3eef457f74`. The fix round of the TX-10 narrow re-review adds the release before a non-ASCII character, the typed-line gate (`takes_text`), the direct-insert return check and their tests, and puts the approve pty test's wait back.
 
-**How to roll back**: revert `b3eef457f74`.
+**How to roll back**: revert the fix round's commits, then `b3eef457f74`.
 <!-- /ANCHOR:adr-008-impl -->
 <!-- /ANCHOR:adr-008 -->

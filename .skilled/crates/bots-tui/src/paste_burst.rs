@@ -20,7 +20,7 @@
 // The source project's NOTICE file reads, verbatim:
 //
 // OpenAI Codex
-// Copyright 2025 OpenAI
+// Copyright 2025 OpenAI
 //
 // This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
 // Copyright (c) 2016-2022 Florian Dehau
