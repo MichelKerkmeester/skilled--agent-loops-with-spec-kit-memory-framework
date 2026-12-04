@@ -406,18 +406,6 @@ fn wait_screen_from(
     }
 }
 
-/// Whether the rule under the top bar draws the heavy underline below `label`, the active tab.
-fn tab_underlined(rows: &[String], label: &str) -> bool {
-    let (Some(bar), Some(rule)) = (rows.first(), rows.get(1)) else {
-        return false;
-    };
-    let Some(at) = bar.find(label) else {
-        return false;
-    };
-    let column = bar[..at].chars().count();
-    rule.chars().nth(column) == Some('━')
-}
-
 /// Waits until the top bar names `tab` as the active one, and returns the screen it found.
 ///
 /// The bar draws the active tab's label in every form it takes, so the label is what a press of a
@@ -1091,17 +1079,7 @@ fn answers_one_item_in_a_pseudo_terminal() {
 
     wait_screen(&output, "hello", Duration::from_secs(15));
     press(&mut keys, b"]");
-    // The Activity tab already shows the question, so the wait reads the tab's own underline. A
-    // return sent while the `]` is still held would join it as one pasted run.
-    wait_screen_from(
-        &output,
-        0,
-        COLS,
-        ROWS,
-        "the Inbox tab underlined",
-        Duration::from_secs(10),
-        |rows| tab_underlined(rows, "2 Inbox"),
-    );
+    wait_screen(&output, "Ship the release?", Duration::from_secs(10));
     press(&mut keys, b"\r");
     wait_screen(&output, "Permission needed", Duration::from_secs(10));
     press(&mut keys, b"y");

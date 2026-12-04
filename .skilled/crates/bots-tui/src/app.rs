@@ -213,6 +213,16 @@ impl<'t, B: Backend> App<'t, B> {
     /// shortcut, a confirm or a send. A key typed at a person's pace waits one window and then
     /// reaches the reducer as that key.
     pub fn feed(&mut self, msg: Msg, now: Instant) -> Option<i32> {
+        // A run means a paste only where a paste lands. Every other screen binds its keys and
+        // drops a paste, so there the keys pass straight through and keys that arrive together,
+        // from a link that batches its writes or a loop that fell behind, each still act.
+        if !self.takes_text() {
+            if let Some(code) = self.release_burst() {
+                return Some(code);
+            }
+            self.burst.clear_window_after_non_char();
+            return self.handle(msg);
+        }
         // A held key or a finished run that fell due is let go before the new message, so the
         // detector never drops a held key for the next one.
         if let Some(code) = self.flush_burst(now) {
@@ -246,6 +256,16 @@ impl<'t, B: Backend> App<'t, B> {
             }
             other => self.handle(other),
         }
+    }
+
+    /// Whether a typed line holds the keys: the chat draft while typing, or an open overlay or
+    /// menu, whose answer draft, filter and confirm line read a run as one paste.
+    fn takes_text(&self) -> bool {
+        let state = &self.state;
+        state.overlay.is_some()
+            || state.palette.is_some()
+            || (state.active_tab == crate::state::Tab::Chat
+                && state.chat_view.mode == crate::state::ChatMode::Typing)
     }
 
     /// Lets go of a held key or a finished run once its window has passed.
@@ -1099,6 +1119,49 @@ mod tests {
     #[test]
     fn tx_10_a_held_key_before_two_non_ascii_characters_is_kept() {
         assert_eq!(burst_draft("tx-10-aeeb", "aééb"), "aééb");
+    }
+
+    /// Keys that reach the loop together on a screen that takes no text are keys, not a paste:
+    /// a link that batches its writes still moves the tab and opens the item.
+    #[test]
+    fn tx_10_a_tab_key_and_a_return_together_on_a_list_both_act() {
+        let dir = test_dir("tx-10-list-enter");
+        let program = test_program(&dir.join("argv.log"), "ok");
+        let mut terminal = test_terminal();
+        let mut app = App::new(&mut terminal, program, Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        assert_eq!(
+            app.handle(Msg::Tick {
+                now: 1_795_641_244_000
+            }),
+            None
+        );
+        assert!(app.settle(Duration::from_secs(10)));
+        assert_eq!(app.state.active_tab, Tab::Activity);
+        let t0 = Instant::now();
+        assert_eq!(app.feed(Msg::Key(Key::Char(']')), t0), None);
+        assert_eq!(
+            app.feed(Msg::Key(Key::Enter), t0 + Duration::from_millis(5)),
+            None
+        );
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(200)), None);
+        assert_eq!(app.state.active_tab, Tab::Inbox, "the ] was dropped");
+        assert!(app.state.overlay.is_some(), "the return opened nothing");
+    }
+
+    /// Two tab keys at one instant on a screen that takes no text each move one tab.
+    #[test]
+    fn tx_10_two_tab_keys_at_one_instant_both_act() {
+        let dir = test_dir("tx-10-two-tabs");
+        let program = test_program(&dir.join("argv.log"), "ok");
+        let mut terminal = test_terminal();
+        let mut app = App::new(&mut terminal, program, Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        let t0 = Instant::now();
+        assert_eq!(app.feed(Msg::Key(Key::Char(']')), t0), None);
+        assert_eq!(app.feed(Msg::Key(Key::Char(']')), t0), None);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(200)), None);
+        assert_eq!(app.state.active_tab, Tab::Routines);
     }
 
     #[test]
