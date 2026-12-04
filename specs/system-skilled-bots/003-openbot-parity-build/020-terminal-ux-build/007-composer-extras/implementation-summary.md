@@ -180,9 +180,9 @@ Run on the build head from the worktree root; the numbers are the observed ones.
 
 1. **The review is open.** AC-008 and AC-009 read `Unmet` until the coordinator's Opus medium review records a pass (Q127).
 2. **A queued line takes no edit.** D10 holds, so a click on it focuses the composer. Q131 kept D10 on question 35.
-3. **The file list keys sit on the list's own row.** The key map puts them on footer line 1; ADR-004 keeps them on the list's key row, as the transcript search does, and a click on a file row is not built.
+3. **The file list keys sit on the list's own row.** The key map puts them on footer line 1. ADR-004 keeps them on the list's key row, as the transcript search does, footer line 1 drops the keys the list takes, and a click on a file row is not built. The 200 cap is taken before narrowing, a D9 reading ADR-004 leaves to the operator.
 4. **A tab click while typing switches the tab.** Q131 ruled on question 36 that it does, keeping the draft as `Alt+1..4` does, and the Z2 r1 fix round built it.
-5. **An editor that leaves the terminal in an odd state is not repaired beyond the modes.** The screen turns its own modes back on and repaints; a signal the editor's terminal sends to the whole group, such as `Ctrl+C` in an editor that does not take raw mode, still reaches the screen.
+5. **An editor that leaves the terminal in an odd state is not repaired beyond the modes.** The screen turns its own modes back on and repaints. A `Ctrl+C` typed into an editor that does not take raw mode no longer quits the screen, since the fix round drops that interrupt, but a `Ctrl+\` there still sends the whole group a quit signal the screen does not catch.
 6. **The lifted file is a copy.** A later change in Codex does not arrive on its own (D8).
 7. **No playbook gap is filed.** No existing scenario quotes the three rows; the scenarios lane (Q130) covers new UI scenarios.
 <!-- /ANCHOR:limitations -->
