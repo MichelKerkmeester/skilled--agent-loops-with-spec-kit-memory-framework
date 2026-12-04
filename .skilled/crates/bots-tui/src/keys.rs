@@ -1315,6 +1315,15 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('g')),
+        when: &[When::Typing],
+        action: Action::OpenEditor,
+        label: "Ctrl+G editor",
+        description: "Edit the draft in VISUAL or EDITOR and bring it back when the editor exits",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::ShiftEnter),
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
@@ -1905,6 +1914,8 @@ pub enum Action {
     SendText,
     /// Hold the typed line until the send that is out returns, then send it.
     QueueText,
+    /// Open the chat draft in the operator's editor.
+    OpenEditor,
     /// Open the chat pane's bot picker.
     ChatPick,
     /// Choose the selected bot and read its conversation.
@@ -3037,7 +3048,7 @@ mod tests {
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
     fn chat_rows_keep_their_count() {
-        assert_eq!(CHAT_ROWS.len(), 52);
+        assert_eq!(CHAT_ROWS.len(), 53);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -3050,7 +3061,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            42
+            43
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

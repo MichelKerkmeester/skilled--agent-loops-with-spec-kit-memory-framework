@@ -3520,3 +3520,61 @@ fn tx_16_search_marks_draw_only_on_the_chat_pane() {
     state.active_tab = Tab::Activity;
     assert!(!marked(&state), "a mark landed on another tab");
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: External Editor
+// ───────────────────────────────────────────────────────────────────
+
+/// With neither `VISUAL` nor `EDITOR` set, `Ctrl+G` leaves the draft as it is and the status row
+/// says so; with one set it hands the draft, chips expanded, to that editor.
+#[test]
+fn tx_15_ctrl_g_with_no_editor_says_so_and_with_one_opens_the_draft() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "keep me");
+    state.editor = None;
+    assert_eq!(update(&mut state, Msg::Key(Key::Ctrl('g'))), Vec::new());
+    assert_eq!(state.chat_view.draft, "keep me");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("set VISUAL or EDITOR"), "{drawn}");
+
+    state.editor = Some(vec!["vi".to_string(), "-n".to_string()]);
+    let effects = update(&mut state, Msg::Key(Key::Ctrl('g')));
+    assert_eq!(
+        effects,
+        vec![Effect::OpenEditor {
+            command: vec!["vi".to_string(), "-n".to_string()],
+            draft: "keep me".to_string(),
+        }]
+    );
+}
+
+/// The file comes back as the whole draft without the editor's last line feed, an emptied file
+/// empties the draft, and an editor that failed leaves the draft and says why.
+#[test]
+fn tx_15_the_editor_result_replaces_the_draft_or_names_why_not() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "before");
+    bots_tui::state::on_editor_done(&mut state, Ok("after\nsecond line\n".to_string()));
+    assert_eq!(state.chat_view.draft, "after\nsecond line");
+    assert_eq!(state.chat_view.caret, "after\nsecond line".chars().count());
+
+    bots_tui::state::on_editor_done(&mut state, Err("editor exited with status 1".to_string()));
+    assert_eq!(
+        state.chat_view.draft, "after\nsecond line",
+        "a failure keeps the draft"
+    );
+    let line = state.last_error.as_ref().expect("the status row says why");
+    assert!(line.text.contains("exited with status 1"), "{}", line.text);
+
+    bots_tui::state::on_editor_done(&mut state, Ok(String::new()));
+    assert_eq!(
+        state.chat_view.draft, "",
+        "an emptied file empties the draft"
+    );
+    assert_eq!(
+        state.last_error, None,
+        "a good return clears the editor's failure"
+    );
+}

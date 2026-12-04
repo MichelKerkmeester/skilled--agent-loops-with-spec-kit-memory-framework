@@ -24,7 +24,7 @@ Current state:
 
 - The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and only under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. Every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
-- Licence `MIT AND Apache-2.0`: the crate is MIT, with two Apache-2.0 files, `src/notify_osc.rs` and `src/paste_burst.rs`, named in the licence section.
+- Licence `MIT AND Apache-2.0`: the crate is MIT, with three Apache-2.0 files, `src/notify_osc.rs`, `src/paste_burst.rs` and `src/external_editor.rs`, named in the licence section.
 
 ---
 
@@ -160,7 +160,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Chat tab | `Enter` | Start typing a message to the chosen bot |
 | Chat tab | `b` | Open the bot picker |
 | Chat, typing | Any printable character | Add it to the message |
-| Chat, typing | `Enter` | Send the message, unless a send is already out |
+| Chat, typing | `Enter` | Send the message. While a send is out it holds the message as one queued line, drawn muted right above the composer and sent as typed when the send returns; with a line already queued it does nothing. A send that fails sends no queued line: both go back to the draft |
 | Chat, typing | `Left` and `Right` | Move the caret one character |
 | Chat, typing | `Home` and `End` | Move the caret to the start or the end of its line |
 | Chat, typing | `Up` and `Down` | Move the caret between draft rows, and recall a sent line from the first or the last row |
@@ -175,6 +175,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Chat, typing | `Alt+B` and `Alt+F` | Move the caret one word back or forward where the terminal sends Option as Meta |
 | Chat, typing | `Alt+D` | Delete the word after the caret where the terminal sends Option as Meta |
 | Chat, typing | `Ctrl+U` | Clear the draft and keep it as the newest history line |
+| Chat, typing | `Ctrl+G` | Open the draft in `VISUAL`, else `EDITOR`, on an owner-only temporary file; the screen steps aside until the editor exits, then the file is the draft and is removed. With neither set, or an editor that fails, the status row says so and the draft stays |
 | Chat, typing | `Ctrl+S` | Set the draft aside, bring it back or swap it with the draft. The composer's top rule reads `stash` while it holds text |
 | Chat, typing | `Backspace` | Delete the character before the caret, or the whole paste chip when the caret is just after one |
 | Chat, typing | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
@@ -314,6 +315,7 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
 | `src/notify_osc.rs` | The OSC 9 desktop notification and the check of which terminals show it, an adapted port under Apache-2.0 |
 | `src/paste_burst.rs` | The paste-burst detector that takes a fast run of keys as one paste, an adapted port under Apache-2.0 |
+| `src/external_editor.rs` | The `Ctrl+G` editor run on an owner-only draft file and the start sweep of drafts a crashed screen left, an adapted port under Apache-2.0 |
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
 | `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border and column widths, `look.rs` the types and the resolver, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
 | `src/layout/` | The five bands, a pane's geometry, the answer panel's rows and the palette's fit |
@@ -354,6 +356,8 @@ openhuman's terminal client (licensed GPL-3.0) was read as a design reference fo
 `src/notify_osc.rs` is an adapted port of `codex-rs/tui/src/notifications/osc.rs` from OpenAI Codex at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. The file keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names the source path and the commit and holds the licence text. `Cargo.toml` names both licences in its `license` field, `MIT AND Apache-2.0`; the field changed for that file alone, and the dependencies and `Cargo.lock` did not.
 
 `src/paste_burst.rs` is an adapted port of `codex-rs/tui/src/bottom_pane/paste_burst.rs` from OpenAI Codex at the same commit, `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. It keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names its source path and the commit. It imports only `std`, so it added no dependency, and the `license` field already named Apache-2.0.
+
+`src/external_editor.rs` is an adapted port of `codex-rs/tui/src/external_editor.rs` from OpenAI Codex at the same commit, `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. It keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names its source path and the commit. The source's `tokio`, `tempfile`, `thiserror`, `color_eyre` and `codex_protocol` uses were replaced with `std` and `libc`, so it added no dependency.
 
 ---
 

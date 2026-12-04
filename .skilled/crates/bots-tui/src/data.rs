@@ -172,6 +172,8 @@ impl Worker {
             Effect::Redraw => return,
             // The loop stops the process itself, so no worker ever runs this effect.
             Effect::Suspend => return,
+            // The loop hands the terminal to the editor itself.
+            Effect::OpenEditor { .. } => return,
             // The loop copies on its own, so a copy never reaches the read worker.
             Effect::Copy { .. } => return,
             Effect::OpenUrl { .. } => return,

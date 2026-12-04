@@ -460,6 +460,9 @@ pub struct State {
     pub drill_origin: Option<DrillOrigin>,
     /// The mouse is captured under `--mouse`, so help names the wheel and the click.
     pub mouse: bool,
+    /// The editor command `Ctrl+G` runs, read from `VISUAL` or `EDITOR` at start, absent when
+    /// neither names one.
+    pub editor: Option<Vec<String>>,
     /// The theme picked from the theme list, absent while the screen draws the one it opened with.
     pub theme: Option<ThemeName>,
     /// The theme `--theme` opened the screen in, which the theme list opens on until one is picked.
@@ -554,6 +557,7 @@ impl Default for State {
             chat_detail: false,
             drill_origin: None,
             mouse: false,
+            editor: None,
             theme: None,
             launch_theme: ThemeName::System,
             colour_off: false,
@@ -930,6 +934,14 @@ pub enum Effect {
     Redraw,
     /// Suspend to the shell, then draw whole and read again on return.
     Suspend,
+    /// Hand the terminal to the editor command on a file holding the draft, then put the file
+    /// back as the draft and draw whole.
+    OpenEditor {
+        /// The editor command, its program first.
+        command: Vec<String>,
+        /// The draft the file starts with, its chips holding their whole pastes.
+        draft: String,
+    },
 }
 
 /// The three scopes the screen writes.
@@ -2892,7 +2904,8 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::ChatHistoryUp
         | Action::ChatHistoryDown
         | Action::ChatClear
-        | Action::ChatStash => on_chat_action(state, action),
+        | Action::ChatStash
+        | Action::OpenEditor => on_chat_action(state, action),
     }
 }
 
@@ -4308,6 +4321,17 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 let conversation = state.chat_view.conversation.clone();
                 start_chat_send(state, bot, conversation, text, removed)
             }
+            Action::OpenEditor => {
+                let Some(command) = state.editor.clone() else {
+                    state.last_error = Some(StatusLine {
+                        source: Source::Shell,
+                        text: EDITOR_UNSET.to_string(),
+                    });
+                    return Vec::new();
+                };
+                let draft = expand_pastes(&state.chat_view.draft, &state.chat_view.pastes);
+                vec![Effect::OpenEditor { command, draft }]
+            }
             Action::QueueText => {
                 // One line waits at a time, and it goes to the conversation it was typed in even
                 // when the operator reads another one before the send returns.
@@ -5313,6 +5337,42 @@ fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
         state.chat_view.caret = state.chat_view.draft.chars().count();
     }
     state.chat_view.history_index = None;
+}
+
+/// The status line `Ctrl+G` draws when neither `VISUAL` nor `EDITOR` names an editor.
+pub const EDITOR_UNSET: &str = "Ctrl+G: set VISUAL or EDITOR to edit the draft in an editor";
+
+/// Puts what the editor left in the draft file back as the draft, or names on the status row why
+/// the draft is unchanged.
+///
+/// The file is the whole draft, so a file the operator emptied empties the draft. The one line
+/// feed an editor adds at the end of its last line is dropped, so the caret lands after the text.
+/// The draft's chips were expanded into the file, so the pastes they stood for are dropped too,
+/// and a selection made before the editor ran is cleared, because the frame under it is redrawn.
+pub fn on_editor_done(state: &mut State, outcome: Result<String, String>) {
+    state.selection = None;
+    state.press = None;
+    match outcome {
+        Ok(text) => {
+            let text = text.strip_suffix('\n').unwrap_or(&text);
+            let text = text.strip_suffix('\r').unwrap_or(text);
+            state.chat_view.draft = text.to_string();
+            state.chat_view.pastes.clear();
+            state.chat_view.caret = state.chat_view.draft.chars().count();
+            state.chat_view.history_index = None;
+            if matches!(&state.last_error, Some(line) if line.source == Source::Shell
+                && line.text.starts_with("Ctrl+G"))
+            {
+                state.last_error = None;
+            }
+        }
+        Err(reason) => {
+            state.last_error = Some(StatusLine {
+                source: Source::Shell,
+                text: format!("Ctrl+G: {reason}; the draft is unchanged"),
+            });
+        }
+    }
 }
 
 /// Puts the queued line back in front of the draft instead of sending it, as a failed send's text

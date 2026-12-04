@@ -2611,3 +2611,122 @@ fn tx_06_a_line_queued_during_a_held_send_goes_out_after_it() {
     drop(quit_and_read(session));
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
+
+/// The draft files a screen's temporary folder holds.
+fn drafts_in(dir: &Path) -> Vec<String> {
+    std::fs::read_dir(dir)
+        .map(|entries| {
+            entries
+                .flatten()
+                .filter_map(|entry| entry.file_name().to_str().map(str::to_string))
+                .filter(|name| name.starts_with("bots-ui-draft-"))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// `Ctrl+G` hands the terminal to `EDITOR` on an owner-only draft file and brings the edited file
+/// back as the draft, with the file gone. An editor that exits 1 leaves the draft as it was, the
+/// status row says so and no file is left. Each return puts bracketed paste and mouse capture
+/// back on, and a start removes the draft a dead screen left.
+#[test]
+fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-editor-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    let tmp = dir.join("tmp");
+    std::fs::create_dir_all(&tmp).expect("the temp folder is created");
+    let mut child = Command::new("true").spawn().expect("true starts");
+    let dead = child.id();
+    child.wait().expect("true exits");
+    let stale = tmp.join(format!("bots-ui-draft-{dead}-0.md"));
+    std::fs::write(&stale, "left by a crash").expect("the stale draft is planted");
+
+    let mode = dir.join("mode.txt");
+    let fail = dir.join("fail");
+    let editor = dir.join("edit.sh");
+    std::fs::write(
+        &editor,
+        format!(
+            "#!/bin/sh\nls -l \"$1\" > '{}'\nif [ -f '{}' ]; then exit 1; fi\nprintf '\\nfrom editor\\n' >> \"$1\"\n",
+            mode.display(),
+            fail.display()
+        ),
+    )
+    .expect("the editor script is written");
+    let status = Command::new("chmod")
+        .arg("755")
+        .arg(&editor)
+        .status()
+        .expect("chmod runs");
+    assert!(status.success());
+
+    let editor_path = editor.to_string_lossy().into_owned();
+    let tmp_path = tmp.to_string_lossy().into_owned();
+    let envs = [
+        ("TMPDIR", tmp_path.as_str()),
+        ("EDITOR", editor_path.as_str()),
+        ("VISUAL", ""),
+    ];
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &envs, write_shim);
+    assert!(!stale.exists(), "the start left the dead screen's draft");
+
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+    press(&mut session.keys, b"hello draft");
+    wait_screen(&session.output, "hello draft", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+
+    let before = written(&session.output);
+    press(&mut session.keys, b"\x07");
+    wait_draft_rows(
+        &session.output,
+        "hello draft",
+        "from editor",
+        Duration::from_secs(15),
+    );
+    let listing = std::fs::read_to_string(&mode).expect("the editor listed its file");
+    assert!(
+        listing.starts_with("-rw-------"),
+        "the draft file is not owner-only: {listing}"
+    );
+    assert_eq!(
+        drafts_in(&tmp),
+        Vec::<String>::new(),
+        "a draft file is left"
+    );
+    let back = after(&session.output, before);
+    assert!(
+        find(&back, b"\x1b[?2004h").is_some(),
+        "bracketed paste is not back on after the editor"
+    );
+    assert!(
+        find(&back, b"\x1b[?1006h").is_some(),
+        "mouse capture is not back on after the editor"
+    );
+
+    std::fs::write(&fail, "").expect("the fail marker is written");
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut session.keys, b"\x07");
+    wait_screen(
+        &session.output,
+        "exited with status 1",
+        Duration::from_secs(15),
+    );
+    assert_eq!(
+        drafts_in(&tmp),
+        Vec::<String>::new(),
+        "a failed edit left its file"
+    );
+
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}

@@ -85,6 +85,7 @@ impl<'t, B: Backend> App<'t, B> {
             // fire is a time the operator has to act on.
             local_offset: crate::local_offset,
             mouse: opts.mouse,
+            editor: crate::external_editor::resolve_editor_command().ok(),
             select: opts.select,
             colour_off: opts.mono,
             launch_theme: opts.theme,
@@ -197,6 +198,25 @@ impl<'t, B: Backend> App<'t, B> {
         self.title = Some(open);
     }
 
+    /// Hands the terminal to the editor on a file holding the draft, then puts the file back as the
+    /// draft and paints every cell again.
+    ///
+    /// The input loop stops reading first, so every key typed into the editor reaches it, and the
+    /// modes go off around the editor as they do around a stop, so it inherits none of the
+    /// screen's and the screen gets its mouse capture, bracketed paste and keyboard flags back.
+    fn open_editor(&mut self, command: &[String], draft: &str) {
+        let _idle = crate::event::pause_input(Duration::from_millis(1500));
+        let outcome =
+            crate::terminal::run_outside(|| crate::external_editor::run_editor(draft, command));
+        crate::event::resume_input();
+        self.repaint();
+        // Leaving the modes popped the title the screen pushed, so write it again.
+        if let Some(open) = self.title {
+            self.write_title(open);
+        }
+        crate::state::on_editor_done(&mut self.state, outcome.map_err(|error| error.to_string()));
+    }
+
     /// Paints every cell of the next frame again without asking the terminal anything.
     ///
     /// The clear asks for no cursor position and leaves both buffers blank, so a terminal that
@@ -250,6 +270,7 @@ impl<'t, B: Backend> App<'t, B> {
                         });
                     }
                 }
+                Effect::OpenEditor { command, draft } => self.open_editor(&command, &draft),
                 Effect::Fetch { .. }
                 | Effect::FetchRefresh { .. }
                 | Effect::FetchConversation { .. }
