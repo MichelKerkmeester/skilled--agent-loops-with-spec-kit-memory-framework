@@ -5,7 +5,8 @@
 //! The chat body's pane test.
 
 use super::support::*;
-use bots_tui::state::{BotId, Payload, Tab};
+use bots_tui::ids::{BotId, Tab};
+use bots_tui::state::Payload;
 use bots_tui::Options;
 
 /// The chat body draws the transcript's first turn and never more lines than its window holds.

@@ -20,12 +20,14 @@ use crate::components::loading::loading_body;
 use crate::components::overlay_panel;
 use crate::components::pane_frame::{row_at, Body, Pane};
 use crate::components::pane_title::filtered_title;
+use crate::ids::{ItemId, Tab};
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{InboxItem, ItemState};
-use crate::state::{wrap, ItemId, PaneState, State, Tab};
+use crate::state::{PaneState, State};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
+use crate::text::wrap;
 use crate::text::{clip, count};
 
 // ───────────────────────────────────────────────────────────────────
@@ -526,7 +528,7 @@ mod tests {
         let look = look();
         let mut state = state_with(
             vec![InboxItem {
-                id: crate::state::ItemId("item".to_string()),
+                id: crate::ids::ItemId("item".to_string()),
                 bot_id: "hello".to_string(),
                 state: ItemState::Open,
                 ..InboxItem::default()
@@ -554,7 +556,7 @@ mod tests {
         let separator = look.glyph(|glyphs| glyphs.separator);
         let mut state = state_with(
             vec![InboxItem {
-                id: crate::state::ItemId("item".to_string()),
+                id: crate::ids::ItemId("item".to_string()),
                 bot_id: "hello".to_string(),
                 question: "Ship the release?".to_string(),
                 state: ItemState::Open,
@@ -567,7 +569,7 @@ mod tests {
         );
         // The fixture instant every payload is written at, so the dock reads the ages the frames do.
         state.now = 1_795_641_244_000;
-        state.inbox_view.selected = Some(crate::state::ItemId("item".to_string()));
+        state.inbox_view.selected = Some(crate::ids::ItemId("item".to_string()));
         let body = inbox_pane(&state, &look, Rect::new(0, 0, 46, 31));
         assert_eq!(body.kind, PaneKind::List);
         assert_eq!(body.detail.len(), 4, "the dock holds four lines");
@@ -585,7 +587,7 @@ mod tests {
         // An expired item says how long ago it stopped taking an answer and offers no key, and the
         // dock keeps its fourth row blank rather than moving up the line above it.
         let gone = InboxItem {
-            id: crate::state::ItemId("item".to_string()),
+            id: crate::ids::ItemId("item".to_string()),
             bot_id: "archive".to_string(),
             question: "Delete the old runs?".to_string(),
             state: ItemState::Expired,
@@ -596,7 +598,7 @@ mod tests {
         let mut state = state_with(vec![gone], 46, 36);
         // The fixture instant every payload is written at, so the dock reads the ages the frames do.
         state.now = 1_795_641_244_000;
-        state.inbox_view.selected = Some(crate::state::ItemId("item".to_string()));
+        state.inbox_view.selected = Some(crate::ids::ItemId("item".to_string()));
         let body = inbox_pane(&state, &look, Rect::new(0, 0, 46, 31));
         assert_eq!(body.detail.len(), 4, "an expired dock keeps four lines");
         assert_eq!(words(&body.detail[0]), "archive  Expired");

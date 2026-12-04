@@ -376,8 +376,9 @@ mod tests {
 
     use unicode_width::UnicodeWidthStr;
 
+    use crate::ids::EpochMs;
     use crate::model::{ActivityGroup, ActivityPayload, ActivityRow, InboxPayload, StatusPayload};
-    use crate::state::{EpochMs, Remote};
+    use crate::state::Remote;
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

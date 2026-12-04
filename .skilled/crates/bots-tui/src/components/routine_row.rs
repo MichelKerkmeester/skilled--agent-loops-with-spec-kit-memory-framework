@@ -13,8 +13,8 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::status_mark::{marker, state_color};
+use crate::ids::{BotId, EpochMs};
 use crate::model::{parse_utc, Routine, RunState};
-use crate::state::{BotId, EpochMs};
 use crate::style::look::Look;
 use crate::text::age::{age, when};
 use crate::text::{clip, count, printable};

@@ -15,8 +15,9 @@ use ratatui::text::Line;
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
 
+use crate::ids::BotId;
 use crate::layout::palette::{confirm_text, confirm_view};
-use crate::state::{BotId, Verb};
+use crate::state::Verb;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -42,7 +43,7 @@ pub fn draw_confirm_line(frame: &mut Frame, body: Rect, confirm: &(Verb, BotId),
 /// The wrapped confirm rows, with the menu's label in front of the sentence when it is asked for.
 fn rows(confirm: &(Verb, BotId), labelled: bool, width: usize, style: Style) -> Vec<Line<'static>> {
     let (verb, bot) = confirm;
-    crate::state::wrap(&confirm_text(*verb, bot, labelled), width.max(1))
+    crate::text::wrap(&confirm_text(*verb, bot, labelled), width.max(1))
         .into_iter()
         .map(|row| Line::styled(row, style))
         .collect()

@@ -14,11 +14,12 @@ use ratatui::Frame;
 
 use crate::components::first_run::first_run_body;
 use crate::components::pane_frame::paint;
+use crate::ids::Tab;
 use crate::screens::activity::activity_pane;
 use crate::screens::chat::chat_pane;
 use crate::screens::inbox::inbox_pane;
 use crate::screens::routines::routines_pane;
-use crate::state::{first_run, ChatMode, State, Tab};
+use crate::state::{first_run, ChatMode, State};
 use crate::style::look::Look;
 use crate::style::Theme;
 

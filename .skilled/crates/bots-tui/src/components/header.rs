@@ -227,8 +227,9 @@ mod tests {
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
 
+    use crate::ids::{ItemId, Tab};
     use crate::model::{InboxItem, ItemState, ListenerRow, StatusPayload, StatusRow};
-    use crate::state::{ItemId, Remote, Tab};
+    use crate::state::Remote;
 
     /// A state on one tab with four bots behind a landed status read and two open inbox items,
     /// which is the frame the mockups count.

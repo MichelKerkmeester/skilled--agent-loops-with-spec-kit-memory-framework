@@ -18,11 +18,11 @@ use ratatui::Frame;
 use bots_tui::components::{
     help_panel, overlay_panel, palette_confirm, palette_panel, panel, theme_list,
 };
+use bots_tui::ids::{BotId, ItemId, Tab};
 use bots_tui::model::{Grant, InboxItem, ItemState};
 use bots_tui::state::ThemeList;
 use bots_tui::state::{
-    palette_listed, BotId, Help, ItemId, Overlay, OverlayView, Palette, Payload, Phase, Size,
-    State, Tab, Verb,
+    palette_listed, Help, Overlay, OverlayView, Palette, Payload, Phase, Size, State, Verb,
 };
 use bots_tui::style::look::Look;
 use bots_tui::style::metrics::CHROME_ROWS;

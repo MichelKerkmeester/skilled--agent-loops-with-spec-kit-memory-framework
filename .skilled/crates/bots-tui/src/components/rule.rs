@@ -80,8 +80,9 @@ mod tests {
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
 
+    use crate::ids::{ItemId, Tab};
     use crate::model::{InboxItem, ItemState, StatusPayload, StatusRow};
-    use crate::state::{ItemId, Remote, Size, Tab};
+    use crate::state::{Remote, Size};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

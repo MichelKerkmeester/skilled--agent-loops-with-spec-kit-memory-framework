@@ -1,7 +1,7 @@
 ---
 title: "BOT-060 -- The welcome block, the first run page and the bot last chatted with"
 description: "This scenario proves that a repository with no bot greets the Chat tab with `No bots in this repository yet.` and a list tab with the first run check page titled `Your AI teammate`, that a first visit with two enabled bots chooses one silently and keeps the picker closed, and that after a chat with the other bot the screen opens on the bot last chatted with."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-060 -- The welcome block, the first run page and the bot last chatted with
@@ -148,7 +148,7 @@ The three screen visits with their turns read off the screen, both enable lines 
 2. The first visit's welcome reads `No bot chosen.` or names a bot: a bot folder or a stale status read leaked into the world. Read the no-bot form in `welcome.rs` and rebuild the world fresh.
 3. `Alt+1` keeps drawing `Loading activity…`: the first status read never landed. Leave the screen, run `pbots status --json` by hand and read its refusal.
 4. The page's title or setup line is missing: the first run body changed. Read `first_run.rs` and restore the title row and the line the page keeps at every height.
-5. The picker opens on the second visit: the start-up choice is broken. Read `chat_first_choice` in `state.rs` and its `start_on_chat` branch.
+5. The picker opens on the second visit: the start-up choice is broken. Read `chat_first_choice` in `update/chat.rs` and its `start_on_chat` branch.
 6. The third visit opens `pb-chat`: the send did not record the last bot, or the record does not read. Read the send's record call in the CLI's chat verb and the checkout scope of `pbots status --json`.
 7. The working line never becomes a reply: the stub executor is not on PATH. Read the `penv` PATH line and check the stub folder holds the `codex` stand-in.
 8. The transcript read prints no messages: the screen sent to another conversation id. Read the conversation the send names in the CLI and compare it with the read's id.
@@ -170,8 +170,10 @@ The three screen visits with their turns read off the screen, both enable lines 
 |---|---|
 | `.skilled/crates/bots-tui/src/components/welcome.rs` | The welcome block's forms, its key lines and the folded line |
 | `.skilled/crates/bots-tui/src/components/first_run.rs` | The first run page's title, checks, nested command and setup line |
-| `.skilled/crates/bots-tui/src/state.rs` | The start-up choice, the picker, the send and the exit hint |
-| `.skilled/crates/bots-tui/src/keys.rs` | The key rows the turns press: `Alt+1`, `Esc`, `b`, `Down`, `Enter`, `h`, `i`, `Ctrl+D` |
+| `.skilled/crates/bots-tui/src/update/chat.rs` | The start-up choice and the send |
+| `.skilled/crates/bots-tui/src/state/chat.rs` | The picker |
+| `.skilled/crates/bots-tui/src/state/context.rs` | The exit hint |
+| `.skilled/crates/bots-tui/src/keys/chat.rs` | The key rows the turns press: `Alt+1`, `Esc`, `b`, `Down`, `Enter`, `h`, `i`, `Ctrl+D` |
 | `.skilled/crates/bots-tui/src/components/picker_row.rs` | The picker's bot rows and its note |
 | `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot, the message count and `choose a bot` |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>`, and no hint while a send is out |

@@ -17,13 +17,13 @@ use ratatui::Frame;
 use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
 use bots_tui::components::pane_title::{chat_title, filtered_title, stale_title};
 use bots_tui::components::{banner, footer_keys, header, rule, sidebar, status_line, too_small};
+use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::ExitKey;
 use bots_tui::layout::pane::PaneKind;
 use bots_tui::model::{InboxItem, ItemState, ListenerRow};
 use bots_tui::screens::activity::activity_pane;
 use bots_tui::state::{
-    BotId, ChatMode, ExitHint, Help, ItemId, Overlay, Palette, Payload, Phase, Source, State,
-    StatusLine, Surface, Tab,
+    ChatMode, ExitHint, Help, Overlay, Palette, Payload, Phase, Source, State, StatusLine,
 };
 use bots_tui::style::look::Look;
 use bots_tui::style::metrics::SIDEBAR_WIDTH;

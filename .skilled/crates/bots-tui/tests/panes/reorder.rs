@@ -5,9 +5,11 @@
 //! The selection surviving a reorder of the payload.
 
 use super::support::*;
+use bots_tui::ids::{BotId, ItemId, Tab};
 use bots_tui::keys::Key;
 use bots_tui::model::{ActivityGroup, InboxItem, Routine, RunState};
-use bots_tui::state::{update, ActivityKey, BotId, ItemId, Msg, Payload, Tab};
+use bots_tui::state::{ActivityKey, Msg, Payload};
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// One inbox item carrying the id the selection keys on.

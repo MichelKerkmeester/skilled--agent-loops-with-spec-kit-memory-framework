@@ -1,7 +1,7 @@
 ---
 title: "BOT-074 -- A modified click opens a reply's link and a missing opener says why"
 description: "This scenario proves that a Cmd-click on macOS, or a Ctrl-click elsewhere, opens an `https` link from a reply in the browser, that a plain click on the link selects nothing, that a double-click selects the link as one word and copies it on release, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener reads `Open failed:` with the reason on the status row."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-074 -- A modified click opens a reply's link and a missing opener says why
@@ -191,10 +191,10 @@ Copy the whole frame at five moments: after Turn 1, where the operator's row and
 | File | Role |
 |---|---|
 | `.skilled/crates/bots-tui/src/event.rs` | The one match that turns a left press with `Ctrl` or `Super` held into the open message and a plain left press into the click message |
-| `.skilled/crates/bots-tui/src/state.rs` | The open effect keeps the cell inside the body and hands it to the link read, the multi-click arm selects the double-clicked word, and the click and release arms hold the plain click and the copy on release |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | The open effect keeps the cell inside the body and hands it to the link read, the multi-click arm selects the double-clicked word, and the click and release arms hold the plain click and the copy on release |
 | `.skilled/crates/bots-tui/src/selection.rs` | The word reader that makes a URL one word, the sentence punctuation it drops, and the link read that opens only words starting `https://` or `http://` |
 | `.skilled/crates/bots-tui/src/app.rs` | The opener defaults to `open` on macOS and `xdg-open` elsewhere, the open spawns it on a thread of its own and leaves the `Open failed:` toast on a failure, and the half second a double-click has |
-| `.skilled/crates/bots-tui/src/cli.rs` | The helper runner that spawns the opener program by name, so a program the `PATH` lacks fails as the program's name and `not found` |
+| `.skilled/crates/bots-tui/src/cli/child.rs` | The helper runner that spawns the opener program by name, so a program the `PATH` lacks fails as the program's name and `not found` |
 | `.skilled/crates/bots-tui/src/components/status_line.rs` | Draws the toast on the status row, the failed mark with the text, ahead of every other line the row holds |
 | `.skilled/crates/bots-tui/src/clipboard.rs` | The copy toast's words, `Copied N characters with` and `Copy failed:`, and `no clipboard tool` where it found none |
 | `.skilled/crates/bots-tui/src/components/turn.rs` | The reply's mark and the facts row under a turn |

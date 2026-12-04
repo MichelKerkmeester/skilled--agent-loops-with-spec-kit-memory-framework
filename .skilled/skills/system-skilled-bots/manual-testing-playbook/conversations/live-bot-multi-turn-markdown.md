@@ -1,7 +1,7 @@
 ---
 title: "BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block"
 description: "This scenario proves that a live GLM 5.3 Flash reply through llmgateway lands on the Chat tab drawn as markdown with the sheet's list glyph and a coloured bash block that Alt+H strips and restores, that the second send carries the first exchange to the model so the follow-up answer refers back to the list, that a drag over the block's lines copies them with a Copied N characters toast, and that every send stayed inside the scratch state root under the route llmgateway/glm-5.3-flash."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block
@@ -171,15 +171,19 @@ Copy the smoke send's three lines with `exit=0`. Copy the frame the screen opens
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys.rs` | The rows that bind `Enter send`, `PgUp/PgDn page`, `End bottom` and `Alt+H highlight` on the Chat tab |
-| `.skilled/crates/bots-tui/src/state.rs` | The screen's opening state, the release that copies the drag's selection, the exit hint and the send's warning row |
+| `.skilled/crates/bots-tui/src/keys/chat.rs` | The rows that bind `Enter send`, `PgUp/PgDn page` and `End bottom` on the Chat tab |
+| `.skilled/crates/bots-tui/src/keys/shell.rs` | The `Alt+H highlight` row the Chat tab binds |
+| `.skilled/crates/bots-tui/src/state/mod.rs` | The screen's opening state |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | The release that copies the drag's selection |
+| `.skilled/crates/bots-tui/src/state/context.rs` | The exit hint and its two seconds |
+| `.skilled/crates/bots-tui/src/layout/chat.rs` | The send's warning row |
 | `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
 | `.skilled/crates/bots-tui/src/components/markdown.rs` | The bullet glyph, the coloured block runs and the one plain look when the colouring is off |
 | `.skilled/crates/bots-tui/src/text/highlight.rs` | The tag table that names `bash` a shell language |
 | `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and carries the working word |
 | `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier marker that counts what left the transcript window |
 | `.skilled/crates/bots-tui/src/clipboard.rs` | The toast a copy leaves on the status row |
-| `.skilled/crates/bots-tui/src/cli.rs` | The `bots chat --message -` argv the screen builds for one send |
+| `.skilled/crates/bots-tui/src/cli/argv.rs` | The `bots chat --message -` argv the screen builds for one send |
 | `.skilled/crates/bots-tui/src/lib.rs` | Mouse capture on by default and what turns it off |
 | `.skilled/crates/bots-tui/src/style/sheet.rs` | The prompt mark, the reply mark, the list glyph, the failed glyph and the spinner frames |
 | `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts` | The conversation block that carries the earlier turns and its two caps |

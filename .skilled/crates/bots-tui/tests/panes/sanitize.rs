@@ -5,8 +5,9 @@
 //! Control characters never reaching the buffer.
 
 use super::support::*;
+use bots_tui::ids::{ItemId, Tab};
 use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, RunState};
-use bots_tui::state::{ItemId, Payload, Tab};
+use bots_tui::state::Payload;
 use bots_tui::Options;
 
 /// The column the detail text starts in on a wide body.

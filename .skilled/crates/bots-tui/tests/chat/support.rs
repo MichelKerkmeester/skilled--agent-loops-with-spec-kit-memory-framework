@@ -10,12 +10,13 @@
 use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
+use bots_tui::ids::{BotId, Surface, Tab};
 use bots_tui::model::{parse_utc, InboxItem, InboxPayload, StatusPayload, Transcript};
 use bots_tui::screens;
 use bots_tui::state::{
-    on_fetched, BotId, ChatMode, ChatSending, FailKind, Payload, Read, ReadError, Size, Source,
-    State, StatusLine, Surface, Tab,
+    ChatMode, ChatSending, FailKind, Payload, Read, ReadError, Size, Source, State, StatusLine,
 };
+use bots_tui::update::reads::on_fetched;
 use bots_tui::Options;
 
 /// The instant every fixture is written against.

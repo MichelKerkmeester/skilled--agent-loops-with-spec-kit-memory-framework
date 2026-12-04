@@ -9,22 +9,24 @@ use ratatui::backend::TestBackend;
 use ratatui::style::Modifier;
 use ratatui::Terminal;
 
-// The resize line's module, under the name the resize cases read it by.
-use bots_tui::components::too_small as view;
+// The resize line's words, read by the resize cases that compare a drawn row against them.
+use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
+use bots_tui::layout::frame::TOO_SMALL;
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, ListenerRow, Routine,
     RunState, StatusPayload, StatusRow,
 };
 use bots_tui::screens;
 use bots_tui::state::{
-    on_fetched, update, BotId, ChatMode, ChatSending, Command, Effect, FailKind, Help, ItemId, Msg,
-    Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
-    Surface, Tab, Verb,
+    ChatMode, ChatSending, Command, Effect, FailKind, Help, Msg, Overlay, Palette, Payload, Phase,
+    Read, ReadError, Remote, Size, Source, State, StatusLine, Verb,
 };
 use bots_tui::style::look::{Look, Tier};
 use bots_tui::style::sheet::SHEET;
 use bots_tui::style::Theme;
+use bots_tui::update::reads::on_fetched;
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// The instant a test names, parsed so a bad literal fails loudly.
@@ -637,7 +639,7 @@ fn too_small_draws_resize_line_only() {
     for (cols, rows) in [(23, 8), (24, 7)] {
         let mut state = shell(cols, rows);
         let drawn = draw(&state, cols, rows);
-        assert_eq!(drawn[0], view::TOO_SMALL, "at {cols}x{rows}");
+        assert_eq!(drawn[0], TOO_SMALL, "at {cols}x{rows}");
         for row in &drawn[1..] {
             assert_eq!(row, "", "at {cols}x{rows}");
         }
@@ -658,7 +660,7 @@ fn too_small_draws_resize_line_only() {
             }
             let state = shell(cols, rows);
             let drawn = draw(&state, cols, rows);
-            let expected: String = view::TOO_SMALL.chars().take(usize::from(cols)).collect();
+            let expected: String = TOO_SMALL.chars().take(usize::from(cols)).collect();
             assert_eq!(drawn[0], expected.trim_end(), "at {cols}x{rows}");
         }
     }
@@ -4589,8 +4591,8 @@ fn tx_26_a_composer_click_places_the_caret() {
             "{cols}: the draft did not wrap"
         );
         click(&mut state, column + 2, first + 1);
-        let width = bots_tui::state::chat_draft_width(&state);
-        let rows = bots_tui::state::wrap_draft(&state.chat_view.draft, width);
+        let width = bots_tui::layout::chat::chat_draft_width(&state);
+        let rows = bots_tui::text::draft::wrap_draft(&state.chat_view.draft, width);
         let start = rows[0].chars().count() + 1;
         assert_eq!(
             state.chat_view.caret, start,

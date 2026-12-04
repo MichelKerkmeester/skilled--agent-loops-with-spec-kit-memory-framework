@@ -1,7 +1,7 @@
 ---
 title: "BOT-070 -- The status row, the bell and the terminal title"
 description: "This scenario proves that the terminal title reads `bots` on launch and `! 1 waiting - bots` once one item waits on an answer, that a chat send that finishes draws `✓ pb-chat done` on the status row for about five seconds, that a double-click copy draws `Copied 4 characters with pbcopy` for about three, that a first `Ctrl+C` draws `Second Ctrl+C quits` for about two, that a parked ask raises `● 1 needs you · Alt+2 → inbox` at the row's right side with `2 Inbox (1)` in the tab bar and one `bots: 1 waiting` notification under `--bell`, and that exit puts the old title back."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-070 -- The status row, the bell and the terminal title
@@ -152,7 +152,7 @@ Copy the launch frame with its title reading `bots`. Copy the status row with `�
 ### Failure Triage
 
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate table in the 020 terminal UX build spec before running any turn.
-2. The finish line never draws: the send's run never reached a done read. Read the transcript read first; if the reply is there, read `finished_parts` in `status_line.rs` and the five-second window `FINISHED_MS` in `state.rs`.
+2. The finish line never draws: the send's run never reached a done read. Read the transcript read first; if the reply is there, read `finished_parts` in `status_line.rs` and the five-second window `FINISHED_MS` in `state/status.rs`.
 3. The notice never draws: it hides on the Inbox tab, behind an open panel and beside the bots sidebar from 132 columns. Move back to the Chat tab at 80 columns and read the hide rules at the top of `banner.rs`.
 4. The notice reads `2 need you`: two items are open, so the plural form is the correct draw. Answer or expire one item and read the singular branch for a count of one in `banner.rs`.
 5. The title stays `bots` after the ask: the title is rewritten only when the open count changed, so the inbox read may not have landed yet. Wait one more poll, then read `retitle` in `app.rs`.
@@ -179,7 +179,8 @@ Copy the launch frame with its title reading `bots`. Copy the status row with `�
 |---|---|
 | `.skilled/crates/bots-tui/src/components/status_line.rs` | The row's priority: the exit hint, the toast, the failure, the flag, then the finished line or the working count beside the notice |
 | `.skilled/crates/bots-tui/src/components/banner.rs` | The needs-you notice, its singular verb for one item and the widths it drops the key and itself at |
-| `.skilled/crates/bots-tui/src/state.rs` | The five-second, two-second and three-second windows, the open count and the exit hint's words |
+| `.skilled/crates/bots-tui/src/state/status.rs` | The five-second and three-second windows and the open count |
+| `.skilled/crates/bots-tui/src/state/context.rs` | The two-second window and the exit hint's words |
 | `.skilled/crates/bots-tui/src/app.rs` | `title_text`, the title writes on launch and on a count change, and the rise rule the bell answers |
 | `.skilled/crates/bots-tui/src/notify_osc.rs` | The `TERM_PROGRAM` allow-list, the tmux wrap and the plain-bell fallback |
 | `.skilled/crates/bots-tui/src/terminal.rs` | The `Title` mode saved on entry and popped on exit |

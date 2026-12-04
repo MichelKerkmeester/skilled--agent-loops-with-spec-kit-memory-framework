@@ -12,7 +12,8 @@
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::header::{right_text, RoleName};
-use crate::state::{open_count, State, Tab};
+use crate::ids::Tab;
+use crate::state::{open_count, State};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -300,8 +301,9 @@ pub fn underline_span(state: &State, width: u16) -> (u16, u16) {
 mod tests {
     use super::*;
 
+    use crate::ids::ItemId;
     use crate::model::{InboxItem, ItemState, StatusPayload, StatusRow};
-    use crate::state::{ItemId, Remote};
+    use crate::state::Remote;
 
     /// A state on one tab with a status read of the given bot count and the given open items.
     fn state(active: Tab, bots: usize, open: usize) -> State {

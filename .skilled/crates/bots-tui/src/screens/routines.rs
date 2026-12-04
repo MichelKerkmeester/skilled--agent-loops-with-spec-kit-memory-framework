@@ -19,8 +19,9 @@ use crate::components::overlay_panel;
 use crate::components::pane_frame::{row_at, Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::components::routine_row::{routine_height, routine_line};
+use crate::ids::{BotId, Tab};
 use crate::layout::pane::{geometry, rhythm, PaneKind};
-use crate::state::{BotId, PaneState, State, Tab};
+use crate::state::{PaneState, State};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
@@ -303,8 +304,9 @@ fn window_first(
 mod tests {
     use super::*;
 
+    use crate::ids::BotId;
     use crate::model::{LastRun, Routine, Start};
-    use crate::state::{BotId, Remote};
+    use crate::state::Remote;
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

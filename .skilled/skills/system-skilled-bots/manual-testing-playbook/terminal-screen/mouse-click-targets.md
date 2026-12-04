@@ -1,7 +1,7 @@
 ---
 title: "BOT-072 -- Every mouse click target answers where the pointer names it"
 description: "This scenario proves that a left click runs the target the pointer names: a footer key hint runs its key, a menu entry runs as Enter does and a verb opens its confirm line, a theme row walks the cursor and keeps the theme, a picker row picks its bot, each welcome key line runs its key's action, a composer cell focuses at rest and places the caret while typing, a notice key acts as the `Enter` it names, the transcript markers jump to the ends they name, a tab's label selects the tab, an Inbox row selects its item, an answer panel row answers as Enter would and closes the item, and a group heading, a blank row and a row click with a panel open name nothing."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-072 -- Every mouse click target answers where the pointer names it
@@ -275,7 +275,9 @@ Every turn's screen text as it appeared: the parked conversation of turn 1, the 
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/state.rs` | `on_click` and its gates, `click_panel`, `click_chat`, `click_row`, the notice key and the answer's send |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | `on_click` and its gates, `click_panel`, `click_chat` and `click_row` |
+| `.skilled/crates/bots-tui/src/state/chat.rs` | The notice key, `notice_key_label` |
+| `.skilled/crates/bots-tui/src/update/overlay.rs` | The answer's send, the effect a clicked choice row returns |
 | `.skilled/crates/bots-tui/src/event.rs` | The left click's mapping to `Msg::Click` |
 | `.skilled/crates/bots-tui/src/components/footer_keys.rs` | `key_at`, the key a footer hint runs |
 | `.skilled/crates/bots-tui/src/screens/chat.rs` | `picker_row_at`, `welcome_at`, `composer_index_at`, `notice_at` and `marker_at` |
@@ -285,10 +287,10 @@ Every turn's screen text as it appeared: the parked conversation of turn 1, the 
 | `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The two transcript markers |
 | `.skilled/crates/bots-tui/src/components/tab_bar.rs` | `tab_at` and the tab labels |
 | `.skilled/crates/bots-tui/src/components/welcome.rs` | The key lines and the targets their cells carry |
-| `.skilled/crates/bots-tui/src/keys.rs` | The footer labels the turns click, among them `Esc close` |
+| `.skilled/crates/bots-tui/src/keys/` | The footer labels the turns click, among them `Esc close` |
 | `.skilled/crates/bots-tui/README.md` | The flags table row for `--no-mouse`, the capture the clicks need |
 
-The click targets and the rows that name none are [SOURCE: specs/system-skilled-bots/004-continuous-improvement/001-terminal-uiux-scenarios/scratch/uiux-inventory.md:321]. The capture the clicks need is [SOURCE: .skilled/crates/bots-tui/README.md:132]. The gate that keeps a panel's keys against a row click is [SOURCE: .skilled/crates/bots-tui/src/state.rs:1774].
+The click targets and the rows that name none are [SOURCE: specs/system-skilled-bots/004-continuous-improvement/001-terminal-uiux-scenarios/scratch/uiux-inventory.md:321]. The capture the clicks need is [SOURCE: .skilled/crates/bots-tui/README.md:132]. The gate that keeps a panel's keys against a row click is [SOURCE: .skilled/crates/bots-tui/src/update/mod.rs:421].
 
 ---
 

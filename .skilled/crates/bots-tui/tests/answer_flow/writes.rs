@@ -5,8 +5,8 @@
 //! The answers that write, checked argv by argv.
 
 use super::support::*;
+use bots_tui::ids::ItemId;
 use bots_tui::keys::Key;
-use bots_tui::state::ItemId;
 
 /// The deny key writes the deny scope and the approve key writes once, each with its own word.
 #[test]

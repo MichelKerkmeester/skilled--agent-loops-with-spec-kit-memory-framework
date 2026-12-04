@@ -1,7 +1,7 @@
 ---
 title: "BOT-077 -- The first chat send draws the human turn, the working line and the reply"
 description: "This scenario proves that a first chat send from the composer draws the operator's turn `❯ hello there` with its sender line, the working line `⠋ pb-chat is working… 0s` while the send is out, the reply `• stub done` with `pb-chat · now` under the caption `pb-chat · 2 messages`, and that the transcript read after exit holds two messages, `human` then `bot`."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-077 -- The first chat send draws the human turn, the working line and the reply
@@ -181,7 +181,8 @@ Copy the first landed frame with the caption and the composer row. Copy the fram
 | `.skilled/crates/bots-tui/src/components/composer.rs` | The prompt row that names what Enter does and the bot it sends to |
 | `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
 | `.skilled/crates/bots-tui/src/screens/chat.rs` | The order the caption, the transcript, the notice row and the composer draw in, with its tests for the caption and the turn rows |
-| `.skilled/crates/bots-tui/src/state.rs` | The send, its working line and every transcript line the pane draws |
+| `.skilled/crates/bots-tui/src/update/chat.rs` | The send and its landing |
+| `.skilled/crates/bots-tui/src/layout/chat.rs` | Every transcript line the pane draws |
 | `.skilled/bin/bots.cjs` | The chat verb and the transcript read |
 
 The send the turns prove is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:152]. The message keys, with `runId: null` on a human message and `by: "bot"` on a bot message, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:154]. The transcript envelope is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The spinner frames and the 250 ms tick are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:114].

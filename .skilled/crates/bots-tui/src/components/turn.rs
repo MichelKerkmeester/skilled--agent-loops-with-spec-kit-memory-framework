@@ -15,8 +15,10 @@ use unicode_width::UnicodeWidthStr;
 use crate::components::clip_spans;
 use crate::components::markdown::md_spans;
 use crate::components::status_mark::{marker, state_color};
+use crate::ids::EpochMs;
+use crate::layout::chat::{chat_text_lines, TextLine};
 use crate::model::{parse_utc, Message, Role, RunState};
-use crate::state::{chat_text_lines, chat_unanswered, EpochMs, State, TextLine};
+use crate::state::{chat_unanswered, State};
 use crate::style::look::Look;
 use crate::text::age::age;
 use crate::text::{clip, printable};
@@ -224,8 +226,9 @@ fn reply_mark(message: &Message, look: &Look) -> (&'static str, Style) {
 mod tests {
     use super::*;
 
+    use crate::ids::BotId;
     use crate::model::{parse_utc, Transcript};
-    use crate::state::{BotId, Remote, Size};
+    use crate::state::{Remote, Size};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

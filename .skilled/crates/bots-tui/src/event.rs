@@ -17,8 +17,9 @@ use crossterm::event::{
     Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers, MouseButton, MouseEventKind,
 };
 
+use crate::ids::EpochMs;
 use crate::keys::Key;
-use crate::state::{EpochMs, Msg};
+use crate::state::Msg;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS

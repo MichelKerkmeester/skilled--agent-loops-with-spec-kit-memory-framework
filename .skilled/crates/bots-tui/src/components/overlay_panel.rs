@@ -175,10 +175,11 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ids::{ItemId, Tab};
     use crate::keys::{self, FooterLine};
     use crate::layout::frame::bands;
     use crate::model::{Grant, InboxItem, ItemState};
-    use crate::state::{ItemId, Overlay, Size, Source, StatusLine, Tab};
+    use crate::state::{Overlay, Size, Source, StatusLine};
     use crate::Options;
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
@@ -557,7 +558,7 @@ mod tests {
         assert_eq!(row(&drawn, 3), " \u{276f} 1. Approve once");
         assert_eq!(row(&drawn, 4), " \u{2193}2");
 
-        crate::state::on_key(&mut state, crate::keys::Key::PageDown);
+        crate::update::on_key(&mut state, crate::keys::Key::PageDown);
         let drawn = rows_with(&state, 80, 8);
         assert_eq!(row(&drawn, 2), "   2. Deny", "{drawn:?}");
         assert_eq!(row(&drawn, 3), "   3. Type an answer\u{2026}", "{drawn:?}");

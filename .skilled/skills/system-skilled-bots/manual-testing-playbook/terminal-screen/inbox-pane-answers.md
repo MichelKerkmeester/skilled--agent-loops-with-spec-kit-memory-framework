@@ -1,7 +1,7 @@
 ---
 title: "BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing"
 description: "This scenario proves that the inbox pane lists every open and expired item, that `y` writes `bots answer --scope once` and `n` writes `bots answer --scope deny` with no other key denying, and that a closed input while an item is selected writes no answer and leaves the item open."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing
@@ -140,8 +140,8 @@ The whole `cargo test` output with its exit, the argv log path and its answer li
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/state.rs` | The pure reducer that maps a key to an effect |
-| `.skilled/crates/bots-tui/src/cli.rs` | The only module that spawns `bots answer` |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | The pure reducer that maps a key to an effect |
+| `.skilled/crates/bots-tui/src/cli/write.rs` | The only module that spawns `bots answer` |
 | `.skilled/crates/bots-tui/tests/answer_flow.rs` | The crate root that declares the answer-flow test modules |
 | `.skilled/crates/bots-tui/tests/fixtures/bots` | The fake CLI that records its argv |
 

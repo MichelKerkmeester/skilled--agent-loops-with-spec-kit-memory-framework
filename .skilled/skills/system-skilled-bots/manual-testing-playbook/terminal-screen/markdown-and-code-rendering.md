@@ -1,7 +1,7 @@
 ---
 title: "BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour"
 description: "This scenario proves that a reply's headings draw without their hashes, that its bullets draw on the sheet's `◦`, that bold, italic and inline code take their own look, that a nested list, a numbered list, a rust, a python and a diff fence, an untagged fence, a table, a blockquote and a link each draw as the screen reads them, and that `Alt+H` turns the block colouring off and back on with every character unchanged, while the operator's own line draws as it was typed."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour
@@ -201,8 +201,9 @@ Copy the whole frame at three moments: after Turn 1, where every mark and every 
 | `.skilled/crates/bots-tui/src/text/highlight.rs` | `Token` is the closed set of seven code kinds, `lang` maps `rust`, `python` and `diff` to their tokenizers and returns nothing for any other tag, and the diff walk marks a `-` line removed and a `+` line added |
 | `.skilled/crates/bots-tui/src/style/sheet.rs` | The sheet's `list_bullet` glyph and its ASCII stand-in, the six mark inks, and the six code inks the block runs draw in |
 | `.skilled/crates/bots-tui/src/components/turn.rs` | `text_line` sends a reply to `reply_line` with the highlight flag and an operator turn to `human_line`, which draws the typed text unchanged, and `meta_line` draws the facts row under a turn |
-| `.skilled/crates/bots-tui/src/state.rs` | `chat_turn_lines` renders a reply and leaves the operator's own turn as typed, and the ToggleHighlight arm flips the one field the reply's flag reads |
-| `.skilled/crates/bots-tui/src/keys.rs` | The `Alt+H` row: `Context::Main`, the Chat tab guard, so it is unbound while the composer holds the keys, and the help label `Alt+H highlight` described as `Turn code colouring in replies off or back on` |
+| `.skilled/crates/bots-tui/src/layout/chat.rs` | `chat_turn_lines` renders a reply and leaves the operator's own turn as typed |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | The ToggleHighlight arm flips the one field the reply's flag reads |
+| `.skilled/crates/bots-tui/src/keys/shell.rs` | The `Alt+H` row: `Context::Main`, the Chat tab guard, so it is unbound while the composer holds the keys, and the help label `Alt+H highlight` described as `Turn code colouring in replies off or back on` |
 | `.skilled/crates/bots-tui/tests/chat.rs` | `tx_04_the_operators_own_turn_keeps_its_markers` draws the operator's starred and backticked line as typed while the reply under it drops the same markers |
 | `.skilled/crates/bots-tui/src/lib.rs` | The `--ascii` and `--theme` options, and the four theme names the argument parser accepts |
 | `.skilled/bin/bots.cjs` | `sendMessage` appends the line, queues the run and drains it, so the reply is appended before the send returns, and `--transcript --json` prints both messages back |

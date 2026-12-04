@@ -23,10 +23,10 @@ use bots_tui::components::scroll_marker::{earlier_line, newer_line};
 use bots_tui::components::turn::{meta_line, text_line};
 use bots_tui::components::welcome::{welcome_rows, Form};
 use bots_tui::components::working_line;
+use bots_tui::ids::{BotId, Surface};
+use bots_tui::layout::chat::{chat_composer_framed, chat_turn_lines};
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
-use bots_tui::state::{
-    chat_composer_framed, chat_turn_lines, BotId, ChatMode, ChatSending, Payload, State, Surface,
-};
+use bots_tui::state::{ChatMode, ChatSending, Payload, State};
 use bots_tui::style::look::Look;
 use bots_tui::text::markdown::render;
 

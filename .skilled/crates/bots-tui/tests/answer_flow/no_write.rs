@@ -5,9 +5,10 @@
 //! The paths that must write nothing.
 
 use super::support::*;
+use bots_tui::ids::ItemId;
 use bots_tui::keys::Key;
 use bots_tui::model::ItemState;
-use bots_tui::state::{ItemId, Msg, Phase};
+use bots_tui::state::{Msg, Phase};
 
 /// Esc closes the overlay and leaves the item open, so closing writes nothing.
 #[test]

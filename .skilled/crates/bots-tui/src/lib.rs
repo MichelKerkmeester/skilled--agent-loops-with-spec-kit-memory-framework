@@ -19,6 +19,8 @@ pub mod data;
 pub mod event;
 /// The draft opened in the operator's editor, an adapted port of a Codex file under Apache-2.0.
 pub mod external_editor;
+/// The names every module shares.
+pub mod ids;
 /// The key table.
 pub mod keys;
 /// Where things go on the screen.
@@ -41,6 +43,8 @@ pub mod style;
 pub mod terminal;
 /// Pure functions over strings.
 pub mod text;
+/// How the state changes: the reducer.
+pub mod update;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -52,8 +56,8 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use crate::ids::EpochMs;
 use crate::keys::SelectKey;
-use crate::state::EpochMs;
 use crate::style::look::{ThemeName, Tier};
 
 // ───────────────────────────────────────────────────────────────────

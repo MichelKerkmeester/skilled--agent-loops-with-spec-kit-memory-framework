@@ -15,9 +15,8 @@ use std::sync::Arc;
 use std::thread::JoinHandle;
 
 use crate::cli::{self, Program};
-use crate::state::{
-    AnswerError, BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface, Verb,
-};
+use crate::ids::{BotId, ItemId, Surface};
+use crate::state::{AnswerError, Effect, FailKind, Msg, ReadError, Scope, Verb};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -456,10 +455,6 @@ impl Drop for ThreadGuard {
         }
     }
 }
-
-/// The most matches the at-sign file list shows. The listing itself is not capped, so a typed
-/// name reaches every path.
-pub const FILE_LIST_MAX: usize = 200;
 
 /// The deepest folder level the walk outside a git repository reads, the start folder being one.
 const WALK_DEPTH: usize = 4;

@@ -50,6 +50,11 @@ The crate folder holds three folders, and `tests/` holds seven more.
 bots-tui/
 +-- design/                  # the frame fixtures the tests read, mockups.md and chat-mockups.md, write-frames.sh and a README.md
 +-- src/                     # the binary's modules, listed in KEY FILES below
+|   +-- state/               # the screen state, its messages and the questions the screen asks of it
+|   +-- update/              # the reducer: how a message becomes an effect
+|   +-- keys/                # the key table, its contexts and the footer labels
+|   +-- cli/                 # runs the bots verbs and the helper tools as child processes
+|   +-- ids.rs               # the names every module shares: the ids, the clock, the tabs and the surfaces
 |   +-- text/                # the pure string functions
 |   +-- style/               # the style sheet, its resolver, the theme and the sizes
 |   +-- layout/              # the bands, the rectangles and the measured rows
@@ -307,10 +312,12 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/lib.rs` | The argument parser, the version line and the run entry |
 | `src/main.rs` | Passes argv in and the exit code out |
 | `src/app.rs` | The loop that draws a frame and reads the next message |
-| `src/state.rs` | The screen state, the key dispatch and the merged refresh the reducer plans as one `Effect::FetchRefresh` |
-| `src/keys.rs` | The key table, its seven contexts and the label each row draws |
+| `src/ids.rs` | The names every module shares: the ids, the epoch clock, the tabs and the surfaces |
+| `src/state/` | The screen state, its messages and the questions the screen asks of it |
+| `src/update/` | The reducer: the key dispatch, the merged refresh it plans as one `Effect::FetchRefresh` and one file per area |
+| `src/keys/` | The key table, its contexts and the label each row draws |
 | `src/model.rs` | The four payload shapes, the chat transcript and the conversation list |
-| `src/cli.rs` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included |
+| `src/cli/` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included |
 | `src/data.rs` | The worker thread that runs every read, the merged refresh as `Job::FetchRefresh`, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |

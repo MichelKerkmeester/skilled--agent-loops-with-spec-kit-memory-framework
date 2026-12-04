@@ -1,7 +1,7 @@
 ---
 title: "BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps"
 description: "This scenario proves that one chat send answered with a long markdown document draws its heading, nested bullets, ordered items, task items and fenced code as structure rather than as markers, that the window ends on the reply's newest row, that `Up` and `PgUp` scroll it while `↑ 1 earlier message · PgUp` and `↓ Jump to bottom · End` name the two ends and `End` returns, and that a narrower terminal rewraps the reply with the bullet hangs kept."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps
@@ -250,10 +250,10 @@ Copy the frame with the working line and its caption. Copy the landed frame with
 | `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws with its spinner and elapsed time |
 | `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers, their counts and the `Jump to bottom`, `End` and `PgUp` words |
 | `.skilled/crates/bots-tui/src/screens/chat.rs` | The order the caption, the transcript window, the notice row and the composer draw in |
-| `.skilled/crates/bots-tui/src/state.rs` | The text column, the transcript lines and the scrolled window the pane draws |
+| `.skilled/crates/bots-tui/src/layout/chat.rs` | The text column, the transcript lines and the scrolled window the pane draws |
 | `.skilled/crates/bots-tui/tests/fixtures/conversations/markdown-every-block.json` | The conversation whose second bot message is the reply the stand-in prints |
 
-The reply's mark and the two-column hang are drawn at `.skilled/crates/bots-tui/src/components/turn.rs:43` and `.skilled/crates/bots-tui/src/components/turn.rs:151`, and the facts line at `.skilled/crates/bots-tui/src/components/turn.rs:73`. The list glyph is taken at `.skilled/crates/bots-tui/src/components/markdown.rs:29`, and the wrap that keeps the hang is `.skilled/crates/bots-tui/src/text/markdown.rs:387`. The text column and its wrap are `.skilled/crates/bots-tui/src/state.rs:5331` and `.skilled/crates/bots-tui/src/state.rs:5343`, the transcript lines at `.skilled/crates/bots-tui/src/state.rs:5426`, and the window with its two markers at `.skilled/crates/bots-tui/src/state.rs:5478`. The markers themselves are built at `.skilled/crates/bots-tui/src/components/scroll_marker.rs:26` and `.skilled/crates/bots-tui/src/components/scroll_marker.rs:53`, and the working line at `.skilled/crates/bots-tui/src/components/working_line.rs:29`.
+The reply's mark and the two-column hang are drawn at `.skilled/crates/bots-tui/src/components/turn.rs:43` and `.skilled/crates/bots-tui/src/components/turn.rs:151`, and the facts line at `.skilled/crates/bots-tui/src/components/turn.rs:73`. The list glyph is taken at `.skilled/crates/bots-tui/src/components/markdown.rs:29`, and the wrap that keeps the hang is `.skilled/crates/bots-tui/src/text/markdown.rs:387`. The text column and its wrap are `.skilled/crates/bots-tui/src/layout/chat.rs:312` and `.skilled/crates/bots-tui/src/layout/chat.rs:335`, the transcript lines at `.skilled/crates/bots-tui/src/layout/chat.rs:381`, and the window with its two markers at `.skilled/crates/bots-tui/src/layout/chat.rs:454`. The markers themselves are built at `.skilled/crates/bots-tui/src/components/scroll_marker.rs:26` and `.skilled/crates/bots-tui/src/components/scroll_marker.rs:53`, and the working line at `.skilled/crates/bots-tui/src/components/working_line.rs:29`.
 
 ---
 

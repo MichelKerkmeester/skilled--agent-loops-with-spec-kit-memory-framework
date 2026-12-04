@@ -150,6 +150,64 @@ The parent's amendment is commit 9c9469db752, written by cli-pi DeepSeek V4.1 Fl
 
 Gates at the end of the fixes: `cargo fmt --check` exit 0, clippy `--all-targets -D warnings` exit 0, the whole suite through `suite-lock.sh` 505 passed, 0 failed and 1 ignored with exit 0 (496 at END1, the 9 new tests are the difference), and `write-frames.sh` on the unchanged head exit 0 with nothing written.
 
+### Cut 2 build
+
+Base of cut 2: 2c389fca444
+
+The integration head merged into this worktree as a fast-forward. The base test names, from `cargo test --locked -- --list`, are in `scratch/base-tests-cut2.txt` (1023 tests, 275 of them `tx_` tests). At the base the step guard (fmt, clippy `-D warnings`, the CG test set and the golden twice) and every `tx_` test passed. The line ranges of design sections 10 and 11 were re-read on this base by `scratch/survey/items.py` into `scratch/survey/cut2-items.md` (278, 40 and 51 top-level items in `state.rs`, `keys.rs` and `cli.rs`, each equal to `rg -c` of top-level items). The Cycles paragraph of section 10 keeps its old line cites, because it records what cut 1 already cut.
+
+Every step runs the step guard plus `cargo test tx_`.
+
+| Step | Commit | Executor | Verify |
+|------|--------|----------|--------|
+| C2-01 | e6c71a38d39 | cli-pi DeepSeek V4.1 Flash max, two workers (survey, design) | item counts equal rg -c (278, 40, 51), section 10 names every state item (0 missing of 258), guard ok |
+| C2-02 | 6767b1a0b0e | cli-pi DeepSeek V4.1 Flash max | golden re-taken in write mode with no frame file changed, keys.txt 164 lines, golden 2x pass, two swapped rows in a scratch copy of keys.rs fail keys.txt at line 2, guard ok |
+| C2-03 | 2f191e4c01d | cli-pi DeepSeek V4.1 Flash max, two workers (rows, then a char literal fix in the scanner) | import debt 11 recorded, the char literal case red by mutation then green, guard ok |
+| C2-04 | - | Not run here | deferred to the unit close by the coordinator's cut 2 ruling, with AC-009 and the component PNGs |
+| C2-05 | bf7025f2420 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, import debt 11 to 8 |
+| C2-06 | 57ea03ef42c | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean (visibility lines only) |
+| C2-07 | 054e391b0c2 | Orchestrator (git mv, by hand) | guard ok, golden 2x, tx_ ok, git diff -M shows state.rs => state/mod.rs 0 lines, eight debt paths renamed |
+| C2-08 | 21731c32e23 | cli-pi DeepSeek V4.1 Flash max (first launch stopped by the orchestrator: an empty brief, nothing written) | guard ok, golden 2x, tx_ ok, move check clean |
+| C2-09 | b7b8ddbdab3 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, the four window tests stay with the chat tests (they use that module's helpers) |
+| C2-10 | 35fa1c4e949 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, names ok, debt +state/mod.rs -> update (temporary) +update/lists.rs -> screens (window start of a pane) |
+| C2-11 | d67d6c4003c | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, names ok |
+| C2-12 | 28324cfca56 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, names ok |
+| C2-13 | c88c07f4de9 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, names ok, debt +update/reads.rs -> selection |
+| C2-14 | 131078afe3a | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, names ok |
+| C2-15 | ae55a1d26f1 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, move check clean, names ok, palette_keys widened to pub(crate) |
+| C2-16 | 079e6f367a8 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok, state calls nothing in update (one re-export line), readline_edit and palette_on_paste in update/mod.rs, state debt layout/components/ratatui/screens moved to update/mod.rs |
+| C2-17 | 546222d2194 | cli-pi DeepSeek V4.1 Flash max | guard ok (no fail fast: only the keys tests scan, then fixed), golden 2x, tx_ ok, names ok, clipboard debt follows Msg to state/messages.rs |
+| C2-18 | d04c59f99d5 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok |
+| C2-19 | ef52ce9e765 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok, two debt lines follow the file list into state/chat.rs (applied by hand) |
+| C2-20 | 5961bff93b3 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok, theme_choices placed with the functions |
+| C2-21 | 487616175a1 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok |
+| C2-22 | d112566677e | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok |
+| C2-23 | 1a4a1af472b | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok, state/mod.rs holds exactly the section 10 list |
+| C2-24 | 70641fd3ded | cli-pi DeepSeek V4.1 Flash max (cli-devin refused: weekly quota, no retry spent) | guard ok, golden 2x incl. keys.txt, tx_ ok, names ok |
+| C2-25 | 2882fb640a3 | cli-pi DeepSeek V4.1 Flash max, two workers (move, then the scanner's test-only file skip) | guard ok, golden 2x incl. keys.txt, tx_ ok, names ok, test-only skip red by mutation (three keys/tests.rs breaches) then green |
+| C2-26 | 58f2fadb561 | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok |
+| C2-27 | f76504f77af | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok |
+| C2-28 | bd51c80393f | cli-pi DeepSeek V4.1 Flash max | guard ok, golden 2x, tx_ ok, names ok, cli/mod.rs holds the module list, re-exports, test helpers and tests |
+| C2-29 | b996770021f | cli-pi DeepSeek V4.1 Flash max, five workers (tests imports, src imports, three cycle moves, Selection into state, re-exports out and table settled), one comment sentence fixed by hand | guard ok, golden 2x, tx_ ok, names ok, IMPORT_DEBT empty, rg pub use crate:: empty |
+| C2-30 | eb97668426e | cli-pi DeepSeek V4.1 Flash max, seven workers (four folder READMEs in two, crate READMEs, ARCHITECTURE.md, three playbook and catalog batches) | T019 scan prints nothing, manifest refreshed with --write then no FAILURES, playbook package PASS 88 scenarios 0 violations, sampled cites land on their items |
+| C2-31 | - | Orchestrator | the gate below |
+
+End of cut 2: eb97668426e
+
+The gate at the end of cut 2. `cargo fmt --check` exit 0 and clippy `--all-targets -D warnings` exit 0 at eb97668426e. The whole suite through `suite-lock.sh` at b996770021f, the last code commit, reported 1024 passed, 0 failed and 1 ignored with exit 0 (the 1023 base tests plus the key table golden and the test-only scanner test). `write-frames.sh` through the lock exit 0 with nothing written. `IMPORT_DEBT` and `LOOK_DEBT` are empty and `rg -n 'pub use crate::' src` prints nothing. The golden has not changed since C2-02 (`git diff --stat 6767b1a0b0e eb97668426e -- tests/golden/` prints nothing), `Cargo.toml` and `Cargo.lock` have not changed since the base, and every base test name is still listed. The 87 shots and the component PNGs wait for the unit close, by the coordinator's ruling.
+
+Three removed lines with `assert` in `tests/` are path rewrites with the same assertion: two `bots_tui::state::chat_max_scroll` became `bots_tui::layout::chat::chat_max_scroll` in `tests/render_keys.rs`, and `view::TOO_SMALL` became `TOO_SMALL` in `tests/panes.rs`.
+
+Deviations, each an AUTO-DECISION under the overnight order:
+
+1. The scanner of `tests/architecture.rs` skips a bracket inside a char literal and a file its parent declares `#[cfg(test)]`, each with a scanner test seen red first. Both were false breaches the split exposed.
+2. The import table grew past design section 4: `update` may name `components`, `screens`, `selection`, `clipboard`, `style` and `ratatui::layout`, because the mouse hit tests that 020.002 to 020.007 added ask the drawing code where a cell was drawn, and no drawing module calls `update`. `state` may name `clipboard`, `style::look::ThemeName` and `ratatui::layout`, because the state holds the copy reply, the chosen theme and the rectangle of a selection, and none of them imports the state.
+3. Three cycles were cut by moving items the design did not list: `chat_ask_item`, `chat_notice`, `transcript_matches`, `chat_held_step` and `chat_search_line` to `layout/chat.rs`, `file_list_passes` and `FILE_LIST_MAX` to `state/chat.rs`, and the `Selection` type into `state/mod.rs` with its methods left in `selection.rs`.
+4. `readline_edit` and `palette_on_paste` went to `update/mod.rs` and not to `text/draft.rs` or `state/palette.rs`, because both apply a key action that changes the draft, and `text` may not name `keys`.
+5. The four chat window tests went with the chat tests to `update/chat.rs`, not to `layout/chat.rs`, because they use that test module's helpers.
+6. cli-devin refused C2-24 with a weekly quota message, so every step ran on cli-pi. The first C2-08 launch was stopped by the orchestrator before it wrote anything, because its brief had lost its task body.
+7. The orchestrator wrote by hand: C2-07's `git mv` and its eight debt path renames, two debt lines after C2-19, one `footer_keys.rs` path between C2-20 and C2-29, one false comment sentence in `tests/architecture.rs`, and this record.
+
 <!-- /ANCHOR:what-built -->
 
 ---

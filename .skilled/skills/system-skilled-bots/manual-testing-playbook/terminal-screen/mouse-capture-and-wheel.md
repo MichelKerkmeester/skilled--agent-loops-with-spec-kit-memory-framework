@@ -1,7 +1,7 @@
 ---
 title: "BOT-071 -- The wheel moves one step at a time and the terminal keeps its own selection"
 description: "This scenario proves that with the mouse captured the wheel scrolls the chat transcript one line per notch, also while a draft is typed, moves the Activity selection one row, scrolls the help panel one row and walks the command menu one entry, that the terminal's own selection still works with the drag key the terminal names, and that `--no-mouse`, `--mouse` and `TERM=dumb` each set capture as the flag and the terminal say."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-071 -- The wheel moves one step at a time and the terminal keeps its own selection
@@ -235,11 +235,11 @@ Copy the whole frame at seven decisive moments: after Turn 1 at the bottom of th
 | File | Role |
 |---|---|
 | `.skilled/crates/bots-tui/src/event.rs` | The one match that turns a wheel report into the wheel message, and a drag or a release into its own |
-| `.skilled/crates/bots-tui/src/state.rs` | `on_wheel` holds the whole contract: the capture, too-small, detail and theme-list guards, the help scroll, the menu walk, the transcript's one line and the list's one row |
+| `.skilled/crates/bots-tui/src/update/mod.rs` | `on_wheel` holds the whole contract: the capture, too-small, detail and theme-list guards, the help scroll, the menu walk, the transcript's one line and the list's one row |
 | `.skilled/crates/bots-tui/src/terminal.rs` | Turns capture on and off as a terminal mode, off first on the way out and on again after a stop |
 | `.skilled/crates/bots-tui/src/lib.rs` | `--mouse` accepted and no-op, `--no-mouse` off, and the dumb terminal, piped stdout and non-terminal stdin that turn capture off |
 | `.skilled/crates/bots-tui/src/main.rs` | Reads `TERM_PROGRAM` from the environment, which is what names the terminal's own select key |
-| `.skilled/crates/bots-tui/src/keys.rs` | `MOUSE_LABELS`, `MOUSE_HELP`, the three native-select labels and their one description, and the `Mouse` section's own words |
+| `.skilled/crates/bots-tui/src/keys/mod.rs` | `MOUSE_LABELS`, `MOUSE_HELP`, the three native-select labels and their one description, and the `Mouse` section's own words |
 | `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers, their counts and the `Jump to bottom` and `PgUp` words |
 | `.skilled/crates/bots-tui/src/components/help_panel.rs` | Draws the panel from the state's own help scroll, one row per step |
 | `.skilled/crates/bots-tui/src/components/palette_panel.rs` | The `Commands` title with the selection's position and the entry count |

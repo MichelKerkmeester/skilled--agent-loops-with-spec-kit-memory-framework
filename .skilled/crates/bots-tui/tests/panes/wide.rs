@@ -9,13 +9,14 @@ use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
 use super::support::*;
+use bots_tui::ids::{BotId, ItemId, Tab};
 use bots_tui::keys::Key;
 use bots_tui::model::{
     ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, RunState, StatusLastRun,
     StatusPayload, StatusRow,
 };
 use bots_tui::screens;
-use bots_tui::state::{BotId, ItemId, Payload, State, Tab};
+use bots_tui::state::{Payload, State};
 use bots_tui::style::metrics::SIDEBAR_WIDTH;
 use bots_tui::Options;
 

@@ -5,8 +5,9 @@
 //! The marker column, in both glyph sets.
 
 use super::support::*;
+use bots_tui::ids::Tab;
 use bots_tui::model::{ActivityGroup, ActivityRow, RunState};
-use bots_tui::state::{Payload, Tab};
+use bots_tui::state::Payload;
 use bots_tui::Options;
 
 /// The column the state marker draws in, the focus mark and its space taking the two cells before

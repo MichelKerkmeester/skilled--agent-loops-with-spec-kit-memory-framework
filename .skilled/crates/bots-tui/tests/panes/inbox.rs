@@ -10,12 +10,14 @@ use ratatui::style::Modifier;
 use ratatui::Terminal;
 
 use super::support::*;
+use bots_tui::ids::{ItemId, Tab};
 use bots_tui::keys::Key;
 use bots_tui::layout::frame::bands;
 use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::screens;
-use bots_tui::state::{update, ItemId, Msg, Payload, State, Tab};
+use bots_tui::state::{Msg, Payload, State};
 use bots_tui::style::Theme;
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// The column a row's state mark draws in, the one cell that says a row can be answered.

@@ -20,11 +20,13 @@ use crate::components::group_heading;
 use crate::components::inbox_row::{is_open, item_word};
 use crate::components::routine_row::routine_start;
 use crate::components::status_mark::{marker, state_color};
+use crate::ids::BotId;
 use crate::model::{parse_utc, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
-use crate::state::{chat_bots, chat_unanswered, wrap, BotId, ChatMode, PaneState, State};
+use crate::state::{chat_bots, chat_unanswered, ChatMode, PaneState, State};
 use crate::style::look::Look;
 use crate::style::metrics::DOCK_LINES;
 use crate::text::age::{age, clock, when};
+use crate::text::wrap;
 use crate::text::{clip, count, printable};
 
 // ───────────────────────────────────────────────────────────────────
@@ -897,8 +899,9 @@ pub fn chat_detail(
 mod tests {
     use super::*;
 
+    use crate::ids::EpochMs;
     use crate::model::{ActivityGroup, Grant, LastFire, LastRun, Start};
-    use crate::state::{EpochMs, Remote};
+    use crate::state::Remote;
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

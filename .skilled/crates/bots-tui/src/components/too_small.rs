@@ -12,9 +12,8 @@ use ratatui::layout::Rect;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
+use crate::layout::frame::TOO_SMALL;
 use crate::style::look::Look;
-
-pub use crate::layout::frame::TOO_SMALL;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC

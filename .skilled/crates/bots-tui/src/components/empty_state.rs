@@ -14,9 +14,9 @@ use ratatui::text::Line;
 
 use crate::components::pane_frame::Body;
 use crate::layout::pane::{geometry, PaneKind};
-use crate::state::wrap;
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
+use crate::text::wrap;
 use crate::text::{clip, printable};
 
 // ───────────────────────────────────────────────────────────────────
