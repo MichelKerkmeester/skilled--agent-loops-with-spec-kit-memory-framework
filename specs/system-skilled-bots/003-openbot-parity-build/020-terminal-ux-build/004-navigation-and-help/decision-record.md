@@ -1713,9 +1713,9 @@ Q129 adds the selection set Claude Code's fullscreen docs describe: drag, double
 
 **We chose** these readings where the docs say nothing:
 
-1. **What a selection is.** A run of screen cells in reading order, as a terminal's own selection is, held inside the body rectangle where the press began, so the tab bar, the status row and the footer never join it. Its text is read from the frame the screen draws, each row's trailing blanks dropped, so it copies what the operator sees. A wheel step, a resize or a tab change clears it, since the cells it holds no longer show the same text.
+1. **What a selection is.** A run of screen cells in reading order, as a terminal's own selection is, held inside the body rectangle where the press began, so the tab bar, the status row and the footer never join it. Its text is read from the frame the screen draws, each row's trailing blanks dropped. In the transcript a copy undoes the wrap, as Claude Code's own selection does: a wrapped row joins the row above with the space the wrap dropped or with nothing where it cut a word, and the turn's mark and facts lines stay out (amended by ADR-021). A wheel step, a resize, a tab change or a read that changes the text under it clears it, since the cells it holds no longer show the same text.
 2. **Words.** A double-click takes the run of cells that are not blank, a bracket, a quote or a frame line, so a file path and a URL come whole, and drops the punctuation that ends a sentence. Two presses on one cell within 500 ms count as a double-click and a third as a triple-click, counted in the app loop so the reducer stays clock-free.
-3. **Copy paths.** Over SSH (`SSH_CONNECTION` set) only OSC 52, since a local tool would copy on the remote host. Otherwise `pbcopy` on macOS, and on Linux `wl-copy` under Wayland, then `xclip`, then `xsel`, the first that works. Inside tmux the tmux paste buffer as well. The toast names every path that took the copy, or `Copy failed:` and each reason, for three seconds on the status row.
+3. **Copy paths.** Over SSH (`SSH_CONNECTION` set) only OSC 52, since a local tool would copy on the remote host. Otherwise `pbcopy` on macOS, and on Linux `wl-copy` under Wayland, then `xclip`, then `xsel`, the first that works. Inside tmux the tmux paste buffer as well, loaded with `-w`, and no OSC 52 there (amended by ADR-021). The toast names every path that took the copy, OSC 52 as sent, or `Copy failed:` and each reason, for three seconds on the status row.
 4. **`Ctrl+Shift+C`.** Taken only when the terminal reports Shift with Ctrl, since a capital C alone is what some terminals send for a plain `Ctrl+C`. With nothing selected it does nothing, so it never falls through to the exit key.
 5. **Jump to bottom.** The newer-messages marker above the input becomes the button and stands whenever the window is scrolled, also when only the newest message's own lines are hidden. `End` jumps with the composer at rest, and while typing `End` first ends the line and jumps from the draft's end.
 6. **Links.** Ctrl or Super on a left press opens the link on every platform, because a terminal reports Cmd as Super where it reports it at all; help names Cmd-click on macOS and Ctrl-click elsewhere, as the docs do. Only `http` and `https` open, the link passed as one argument, never through a shell. A failed open leaves a toast.
@@ -1777,3 +1777,92 @@ Q129 adds the selection set Claude Code's fullscreen docs describe: drag, double
 **How to roll back**: revert the five round 2B row commits.
 <!-- /ANCHOR:adr-020-impl -->
 <!-- /ANCHOR:adr-020 -->
+
+
+<!-- ANCHOR:adr-021 -->
+## ADR-021: The Z2 round 3 fixes: wrap joins, tmux `-w` and keys before the first read
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The 020.006 build agent fixing row 0 (Q110, Q127), unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-021-context -->
+### Context
+
+The Opus medium review of the reopened rounds (`review-020-004-reopened-z2-r1.md`, REVISE 0/1/6) found that a wrapped link opened cut off, that a drag copied the row breaks of wrapped text, that a read could move text under a held selection, that wide text broke a double-click, that the tmux path claimed an OSC 52 tmux drops, and that keys typed before the first status read were lost. Each fix needed a reading the review left open.
+<!-- /ANCHOR:adr-021-context -->
+
+---
+
+<!-- ANCHOR:adr-021-decision -->
+### Decision
+
+**We chose**:
+
+1. **Wrap joins.** Every wrapped transcript line records how it joins the line above it: a new line, a dropped space or a cut word, from the reply's markdown wrap and the operator's own wrap alike. The chat screen maps each drawn row to its join and to the column its text starts on. A link lookup carries a run across rows joined by a cut word, and a copy joins a dropped space back as one space and a cut word with nothing, without the continuation indent, leaving out the turn's mark, facts lines and scroll markers. Rows off the transcript still copy as drawn. This replaces ADR-020's "copies with its row breaks", since Q129's reference is Claude Code, which copies the message text.
+2. **A read under a selection.** The selected text is read before and after every read. A changed text clears the selection and the press, and an unchanged one keeps it, so a quiet refresh does not drop a drag.
+3. **tmux.** Inside tmux the buffer is loaded with `tmux load-buffer -w -` and the screen writes no OSC 52. Over SSH the tmux path is named `tmux (set-clipboard on or external)`. A tmux that refuses `-w` is retried without it and named `the tmux buffer`. OSC 52 is worded as sent. Inferred from the tmux manual, not run, since no remote tmux was at hand: `-w` sends the buffer to the client's clipboard with the terminal's clipboard sequence where `set-clipboard` is `on` or `external`, `off` stops it, and `external`, the default, ignores an OSC 52 a program writes. Confirm by copying inside tmux on a remote host with default options.
+4. **Keys before the first read.** While the start-up read is pending, on Chat with no panel open, a typed character waits in the draft and Backspace takes one back; the read keeps the draft when it focuses the composer. On an empty draft `?` and `/` still open help and the menu, as `?` does in a focused composer, so the first key reaches them and the existing start-up tests keep their meaning.
+<!-- /ANCHOR:adr-021-decision -->
+
+---
+
+<!-- ANCHOR:adr-021-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **A join per wrapped line (chosen)** | one map serves the link and the copy, read from the text that was wrapped | a field on two line types | 8/10 |
+| Join a link's next row when it touches the right edge | no new field | guesses the wrap column, and leaves the drag copy broken | 5/10 |
+| Record in the guides that a wrap copies with its breaks | no code | departs from the reference the operator chose | 3/10 |
+
+**Why this one**: it fixes the P1 and the copy finding at their source, the wrap.
+<!-- /ANCHOR:adr-021-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-021-consequences -->
+### Consequences
+
+**What improves**: a wrapped link opens whole and pastes whole, a copy never holds text the operator did not select, wide text selects by word, the tmux toast names only what can work, and no first keystroke is lost.
+
+**What it costs**: a read during a held selection renders the frame twice.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A tmux setting other than the defaults read from the manual | L | the toast names the setting the path relies on |
+| `?` or `/` typed first at start-up opens a panel rather than text | L | as in the focused composer; any later `?` or `/` is text |
+<!-- /ANCHOR:adr-021-consequences -->
+
+---
+
+<!-- ANCHOR:adr-021-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the review's seven findings |
+| 2 | **Beyond Local Maxima?** | PASS | the alternatives above |
+| 3 | **Sufficient?** | PASS | a red-first test per finding, or a mutation run for P2-2 |
+| 4 | **Fits Goal?** | PASS | Q129's reference copies message text |
+| 5 | **Open Horizons?** | PASS | each reading is a small revert |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-021-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-021-impl -->
+### Implementation
+
+**What changes**: `src/text/markdown.rs`, `src/state.rs`, `src/screens/chat.rs`, `src/selection.rs`, `src/clipboard.rs`, tests and the guides.
+
+**How to roll back**: revert `75622582fae` to `9d5ee7b4b0b`.
+<!-- /ANCHOR:adr-021-impl -->
+<!-- /ANCHOR:adr-021 -->
