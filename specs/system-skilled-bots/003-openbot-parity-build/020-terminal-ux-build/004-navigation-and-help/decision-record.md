@@ -210,7 +210,7 @@ The approved key map says `d` opens the detail below 120 columns and does nothin
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted |
+| **Status** | Superseded by Q118: the operator ruled the Chat `d` built in this unit, see ADR-010. The text below is kept as it was decided |
 | **Date** | 2026-12-04 |
 | **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
 
@@ -806,3 +806,100 @@ ADR-004 lists the opening context's keys in the menu, and `Ctrl+C exit` and `Ctr
 **How to roll back**: drop `Action::Exit(_)` from the skip in `palette_keys` and rewrite the golden.
 <!-- /ANCHOR:adr-009-impl -->
 <!-- /ANCHOR:adr-009 -->
+
+---
+
+<!-- ANCHOR:adr-010 -->
+## ADR-010: The Chat tab's d docks the conversation's fields under the transcript
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The operator ruled the row (Q118, question #26: "Build in 020.004"). The unit orchestrator took the readings below, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-010-context -->
+### Context
+
+Line 49 of the approved key map gives `d` on the Chat tab: "Open the chat fields as a docked panel at every width (PD-6). Label `d detail`, help only". PD-6 adds that the Chat tab has no side column once 020.009 merged. ADR-003 held it because no REQ covered it, and Q118 rules it built here with its own REQ (REQ-012) and a red-first test. Three readings were open: what "the chat fields" are, how the panel docks and which keys close it.
+
+### Constraints
+
+- The key map binds `d` in `main` on the Chat tab only, so a typed message keeps `d` as a letter.
+- `Esc` keeps one meaning per context (PD-6, D8).
+- No new dependency, and every colour through the sheet.
+<!-- /ANCHOR:adr-010-context -->
+
+---
+
+<!-- ANCHOR:adr-010-decision -->
+### Decision
+
+**We chose**:
+- **The fields** are the ones the Chat tab's side column drew before the redesign removed it: `detail_block::chat_detail`, which names the conversation, the default bot, the message count and then what is sending, unanswered or the last reply, with its file. It had no caller since the redesign, so the panel brings it back unchanged.
+- **The panel** docks to the bottom of the main pane under one rule through `overlay::dock`, the way the theme list and help do, so the transcript and the composer keep the rows above it. Its title takes the pane title's role and its fields the detail role, both from the sheet.
+- **The keys**: the open panel is the `detail` context the list's page uses, so `d` or `Esc` closes it and `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` act as they do there. A separate `chat_detail` flag holds it, because the list's flag closes whenever a read leaves its tab with no selected row, which the Chat tab never has.
+
+**How it works**: `d` in `main` with `When::ChatTab` runs `OpenDetail`, which sets `chat_detail` on the Chat tab and `detail` on a list. `CloseDetail` clears both. `detail_open` counts the Chat flag on the Chat tab only, so the wheel and a click rest under the panel as they do under the list's page.
+
+**One label, two keys**: the key map labels both keys `d detail`, and help and the command menu read a description by label alone, from the first row that carries it. With the Chat row first, Routines' menu described its `d` as the chat fields (`palette_lists_every_binding` and `ui_23_` went red). `keys::description_in` now reads the first row with the label that is bound in the stack the panel lists, and falls back to the old lookup, so each tab describes its own key and every other help or menu line keeps its text. The golden frames that changed are `help: the keys on chat 80x24` in color, mono and ascii, where help on Chat now lists `d detail`.
+<!-- /ANCHOR:adr-010-decision -->
+
+---
+
+<!-- ANCHOR:adr-010-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Bring back `chat_detail` in a docked panel (chosen)** | the fields the column drew, one rule like every panel | the transcript loses rows while it is open | 9/10 |
+| A full-body page like the list's detail | more rows for the fields | hides the transcript the fields describe, and the key map says docked | 4/10 |
+| Reuse the list's `detail` flag | one flag | a read clears it on a tab with no selected row | 2/10 |
+
+**Why this one**: it follows the key map's words, keeps the transcript in view and reuses the one renderer of the chat fields.
+<!-- /ANCHOR:adr-010-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-010-consequences -->
+### Consequences
+
+**What improves**: the conversation's facts are one key away again at every width.
+
+**What it costs**: while the panel is open the transcript draws in the rows above it, and help on the Chat tab lists `d detail`.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A later read changes the fields under an open panel | L | the panel is rebuilt from the state on every frame |
+<!-- /ANCHOR:adr-010-consequences -->
+
+---
+
+<!-- ANCHOR:adr-010-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Q118 rules the row built here |
+| 2 | **Beyond Local Maxima?** | PASS | the options were weighed |
+| 3 | **Sufficient?** | PASS | `tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them` holds 80 and 140 columns |
+| 4 | **Fits Goal?** | PASS | the key map line 49 lands as approved |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-010-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-010-impl -->
+### Implementation
+
+**What changes**: the `d` row in `src/keys.rs`, `chat_detail` and `chat_fields_open` in `src/state.rs`, the panel in `src/screens/mod.rs`, the test, the guides and any golden frame that lists Chat's keys.
+
+**How to roll back**: remove the `d` row and the panel, and rewrite the golden.
+<!-- /ANCHOR:adr-010-impl -->
+<!-- /ANCHOR:adr-010 -->

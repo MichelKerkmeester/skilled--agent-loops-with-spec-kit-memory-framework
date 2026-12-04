@@ -221,6 +221,15 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Char('d')),
+        when: &[When::ChatTab],
+        action: Action::OpenDetail,
+        label: "d detail",
+        description: "Open the conversation's fields in a panel under the transcript",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('z')),
         when: &[],
         action: Action::Suspend,
@@ -1851,6 +1860,27 @@ pub fn palette_action_in<'a>(
 /// The description of the first row with this label, which the help panel draws beside it. The
 /// mouse labels hold no key row, so their descriptions are read from their own list.
 pub fn description_of(label: &str) -> &'static str {
+    description_with(label, None)
+}
+
+/// The description of a label as it binds in one stack: the first row with the label that is
+/// bound there, else the first row with the label anywhere.
+///
+/// One label can name two keys that do different things where each binds, as `d detail` does in a
+/// list and on the Chat tab, so a panel that lists the keys of one stack describes that stack's key.
+pub fn description_in(label: &str, stack: &[Context], cond: &Cond) -> &'static str {
+    description_with(label, Some((stack, cond)))
+}
+
+/// The description of a label, read from the first row bound in the stack when one is given.
+fn description_with(label: &str, bound: Option<(&[Context], &Cond)>) -> &'static str {
+    if let Some((stack, cond)) = bound {
+        let here = rows()
+            .find(|row| row.label == label && stack.contains(&row.context) && row_holds(row, cond));
+        if let Some(row) = here {
+            return row.description;
+        }
+    }
     rows()
         .find(|row| row.label == label)
         .map(|row| row.description)
@@ -2240,7 +2270,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 56);
+        assert_eq!(SHELL_ROWS.len(), 57);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.

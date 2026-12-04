@@ -183,6 +183,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | A list | `PgUp` and `PgDn` | Page up or down |
 | A list | `Enter` | Open the selected item on the inbox tab, the bot's open prompt from a needs-you Activity row and a routine's last run on Activity from Routines |
 | A list | `d` | Open the selected row's detail over the whole body on the Activity, Inbox and Routines tabs, where the body draws no detail column beside the list, below 100 columns and with no bots sidebar. From 100 columns it does nothing, because the column is already drawn |
+| Chat, no message typed | `d` | Open the conversation's fields in a panel docked under the transcript at every width. `d` or `Esc` closes it, and while a message is typed `d` is a letter of the message |
 | Detail | `d` or `Esc` | Close the detail and return to the list with the same row selected. The footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2 |
 | Command menu | `Up` and `Down` | Select the entry above or below |
 | Command menu | Any printable character | Filter the commands, those whose name or a detail word starts with the text first |

@@ -3382,3 +3382,70 @@ fn tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does() {
         );
     }
 }
+
+/// On the Chat tab `d` docks the chat fields under the transcript at every width, `d` or `Esc`
+/// closes them and the frame is the one before, and while a message is typed `d` is a letter.
+#[test]
+fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
+    for (cols, rows) in [(80, 24), (140, 40)] {
+        let mut state = State {
+            active_tab: Tab::Chat,
+            ..shell(cols, rows)
+        };
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state.chat.last_ok_at = Some(state.now);
+        let before = draw(&state, cols, rows).join("\n");
+        assert!(!before.contains("default bot"), "{cols}: {before}");
+        for close in [Key::Char('d'), Key::Esc] {
+            assert!(press(&mut state, Key::Char('d')).is_empty());
+            assert_eq!(
+                bots_tui::state::context_stack(&state),
+                vec![Context::Detail],
+                "{cols}: d did not open the fields"
+            );
+            let open = draw(&state, cols, rows);
+            let joined = open.join("\n");
+            for field in [
+                "Detail",
+                "conversation  hello",
+                "default bot   hello",
+                "messages",
+            ] {
+                assert!(joined.contains(field), "{cols}: no {field:?}:\n{joined}");
+            }
+            // The fields dock above the status row, under the transcript.
+            let at = open
+                .iter()
+                .position(|line| line.contains("default bot"))
+                .expect("the fields draw");
+            assert!(
+                at > rows as usize / 2,
+                "{cols}: the fields are not docked:\n{joined}"
+            );
+            assert!(
+                open[rows as usize - 2].contains("d/Esc close"),
+                "{cols}:\n{joined}"
+            );
+            assert!(press(&mut state, close).is_empty());
+            assert_eq!(
+                bots_tui::state::context_stack(&state),
+                vec![Context::Main],
+                "{cols}: {close:?} did not close the fields"
+            );
+            assert_eq!(draw(&state, cols, rows).join("\n"), before, "{cols}");
+        }
+    }
+
+    let mut typing = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    typing.chat_view.bot = Some(BotId("hello".to_string()));
+    typing.chat_view.mode = ChatMode::Typing;
+    press(&mut typing, Key::Char('d'));
+    assert_eq!(typing.chat_view.draft, "d");
+    assert_ne!(
+        bots_tui::state::context_stack(&typing),
+        vec![Context::Detail]
+    );
+}

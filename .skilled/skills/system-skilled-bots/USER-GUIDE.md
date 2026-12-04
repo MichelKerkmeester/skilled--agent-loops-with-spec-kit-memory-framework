@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.22.0
+version: 1.2.23.0
 ---
 
 # Skilled Bots User Guide
@@ -1156,6 +1156,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 | `Alt+T` | Open the theme list on the Activity, Routines or Chat tab. `Up` and `Down` preview each theme, `Enter` keeps it and `Esc` puts back the theme the list opened on |
 | `Alt+H` | On the Chat tab, turn the colouring of a reply's fenced code blocks off and back on |
+| `d` | On the Chat tab, open the conversation's fields in a panel docked under the transcript at every width, and `d` or `Esc` closes it |
 
 **The Inbox tab**, with no overlay, no command menu and no help panel:
 

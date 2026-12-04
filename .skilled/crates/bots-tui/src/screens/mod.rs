@@ -21,12 +21,14 @@ pub mod routines;
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
+use ratatui::text::Line;
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
+use crate::components::detail_block::chat_detail;
 use crate::components::{
-    footer_keys, header, overlay_panel, rule, sidebar, status_line, too_small,
+    footer_keys, header, overlay_panel, panel, rule, sidebar, status_line, too_small,
 };
 use crate::layout::frame::{bands, split_body};
 use crate::layout::overlay;
@@ -88,6 +90,13 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     // The command menu and the help panel take the bottom of that rectangle under one rule as
     // well, so the pane above them is laid out in the rows they keep too.
     let main = crate::layout::palette::pane(state, main);
+    // The Chat tab's fields dock to the bottom of that rectangle under one rule as well, so the
+    // transcript and the composer above them keep the rows they leave.
+    let fields = chat_fields(state, &look, split.main);
+    let main = match &fields {
+        Some(lines) => overlay::dock(main, rows_of(lines)).0,
+        None => main,
+    };
     body::draw(frame, main, state, theme);
     // The overlay draws after the pane, so it covers the rows it took.
     overlay_panel::draw(frame, split.main, state, &look);
@@ -101,6 +110,52 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     if state.themes.is_some() {
         crate::components::theme_list::draw_themes(frame, split.main, state, &look);
     }
+    if let Some(lines) = fields {
+        draw_chat_fields(frame, split.main, lines, &look);
+    }
+}
+
+/// The Chat tab's fields while their panel is open: the conversation, its newest reply and what it
+/// holds, laid out at the panel's width, under a title in the pane title's weight.
+fn chat_fields(state: &State, look: &Look, main: Rect) -> Option<Vec<Line<'static>>> {
+    if !crate::state::chat_fields_open(state) {
+        return None;
+    }
+    let width = usize::from(overlay::dock(main, 0).1.width);
+    let mut lines = chat_detail(
+        state,
+        state.chat_view.bot.as_ref(),
+        state.chat.pane_state(),
+        width,
+        look,
+    );
+    if let Some(title) = lines.first_mut() {
+        title.style = look.role(|roles| roles.pane_title);
+    }
+    Some(lines)
+}
+
+/// The rows a panel's lines take, as the dock counts them.
+fn rows_of(lines: &[Line<'static>]) -> u16 {
+    u16::try_from(lines.len()).unwrap_or(u16::MAX)
+}
+
+/// Draws the Chat tab's fields docked to the bottom of the main pane under one rule.
+fn draw_chat_fields(frame: &mut Frame, main: Rect, lines: Vec<Line<'static>>, look: &Look) {
+    let (_, rect) = overlay::dock(main, rows_of(&lines));
+    if rect.width == 0 || rect.height == 0 {
+        return;
+    }
+    frame.render_widget(Clear, rect);
+    let mut drawn: Vec<Line<'static>> = Vec::with_capacity(lines.len() + 1);
+    if overlay::rule_rows(main) > 0 {
+        drawn.push(panel::rule_line(look, rect.width));
+    }
+    drawn.extend(lines);
+    frame.render_widget(
+        Paragraph::new(drawn).style(look.role(|roles| roles.detail)),
+        rect,
+    );
 }
 
 /// Draws the column of bots into its rectangle, marking the bot the main pane draws.

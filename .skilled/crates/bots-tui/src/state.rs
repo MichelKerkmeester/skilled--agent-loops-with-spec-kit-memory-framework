@@ -438,6 +438,8 @@ pub struct State {
     pub help: Option<Help>,
     /// Whether the selected list row's detail is open over the body.
     pub detail: bool,
+    /// Whether the Chat tab's fields are open in the panel docked under the transcript.
+    pub chat_detail: bool,
     /// The tab and row the last drill left, which Esc returns to, absent with no drill pending.
     pub drill_origin: Option<DrillOrigin>,
     /// The mouse is captured under `--mouse`, so help names the wheel and the click.
@@ -498,6 +500,7 @@ impl Default for State {
             palette: Default::default(),
             help: Default::default(),
             detail: false,
+            chat_detail: false,
             drill_origin: None,
             mouse: false,
             theme: None,
@@ -1850,10 +1853,11 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
     }
     // The keys of the opening context follow the commands, each described as the help panel
     // describes it.
+    let (stack, facts) = (help_stack(state), cond_with(state, false));
     for (label, _) in palette_keys(state) {
         entries.push(MenuEntry {
             command: Command::Key(label),
-            detail: keys::description_of(label).to_string(),
+            detail: keys::description_in(label, &stack, &facts).to_string(),
         });
     }
     let needle = palette_needle(state);
@@ -2101,7 +2105,7 @@ pub fn help_lines(state: &State) -> Vec<String> {
         }
         for label in labels {
             rows.extend(
-                help_key_rows(label, width.saturating_sub(2))
+                help_key_rows(state, label, width.saturating_sub(2))
                     .into_iter()
                     .map(|row| format!("  {row}")),
             );
@@ -2113,8 +2117,8 @@ pub fn help_lines(state: &State) -> Vec<String> {
 /// One key's help rows at a width: the key in a cell of `HELP_CELL` columns, then its description,
 /// which wraps under the description's own column. A width too narrow to hold the cell and some
 /// words beside it puts the description on the rows under the key instead, so no word is cut.
-pub fn help_key_rows(label: &str, width: usize) -> Vec<String> {
-    let description = keys::description_of(label);
+pub fn help_key_rows(state: &State, label: &str, width: usize) -> Vec<String> {
+    let description = keys::description_in(label, &help_stack(state), &cond_with(state, false));
     let room = width.saturating_sub(HELP_CELL);
     if description.is_empty() {
         return vec![label.to_string()];
@@ -2277,14 +2281,18 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::GrantBack => on_overlay_action(state, action),
         Action::Refresh | Action::Drill | Action::DrillBack => on_drill_action(state, action),
         Action::OpenDetail => {
-            // A list with no selected row has no detail to show.
-            if selected_row(state) {
+            // The Chat tab's fields always have a conversation to describe, and a list with no
+            // selected row has no detail to show.
+            if state.active_tab == Tab::Chat {
+                state.chat_detail = true;
+            } else if selected_row(state) {
                 state.detail = true;
             }
             Vec::new()
         }
         Action::CloseDetail => {
             state.detail = false;
+            state.chat_detail = false;
             Vec::new()
         }
         Action::ChatPick
@@ -2297,9 +2305,15 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
 }
 
 /// Whether the detail page is what draws: it was opened and its row is still selected. A read
-/// that leaves no row brings the list or its empty state back, so the keys follow that.
+/// that leaves no row brings the list or its empty state back, so the keys follow that. On the
+/// Chat tab the docked fields count as the open detail, so the same keys close them.
 fn detail_open(state: &State) -> bool {
-    state.detail && selected_row(state)
+    (state.detail && selected_row(state)) || chat_fields_open(state)
+}
+
+/// Whether the Chat tab's fields are open in their docked panel.
+pub fn chat_fields_open(state: &State) -> bool {
+    state.active_tab == Tab::Chat && state.chat_detail
 }
 
 /// Whether the active list tab has a selected row.

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.22.0
+version: 1.0.23.0
 ---
 
 # Bots Terminal Screen
@@ -112,6 +112,7 @@ A bracketed paste is one message and never a key. In the overlay's typing mode i
 | `PgUp` | list | Move the selection up one page | `PgUp/PgDn page` | 1 |
 | `PgDn` | list | Move the selection down one page | `PgUp/PgDn page` | 1 |
 | `d` | list, no detail column beside the list, no detail open | Open the selected row's detail over the whole body | `d detail` | help |
+| `d` | main, Chat tab | Open the conversation's fields in a panel docked under the transcript at every width | `d detail` | help |
 | `Enter` | list, Inbox tab only | Open the selected item's overlay | `Enter open` | 1 |
 | `Enter` | list, Activity and Routines tabs | Drill into the selected row | `Enter open` | help |
 | `Esc` | main, inbox, a drill pending | Return to the tab and row the drill left | `Esc back` | 1 |
@@ -124,7 +125,7 @@ After a drill, `Esc` in the main screen or the inbox returns to the tab and row 
 
 ### The Detail Keys
 
-On Activity, Inbox and Routines, `d` opens the selected row's detail over the whole body when the body draws no detail column beside the list, which is below 100 columns with no bots sidebar. `d` or `Esc` closes it and returns to the list with the same row selected, and from 100 columns `d` does nothing, because the detail column is already drawn. The open detail is its own context, named `detail`, and only the keys below bind inside it.
+On Activity, Inbox and Routines, `d` opens the selected row's detail over the whole body when the body draws no detail column beside the list, which is below 100 columns with no bots sidebar. `d` or `Esc` closes it and returns to the list with the same row selected, and from 100 columns `d` does nothing, because the detail column is already drawn. The open detail is its own context, named `detail`, and only the keys below bind inside it. On the Chat tab `d` opens the conversation's fields in a panel docked under the transcript at every width, and the same keys close it.
 
 | Key | Context | Action | Footer label | Line |
 |-----|---------|--------|--------------|------|

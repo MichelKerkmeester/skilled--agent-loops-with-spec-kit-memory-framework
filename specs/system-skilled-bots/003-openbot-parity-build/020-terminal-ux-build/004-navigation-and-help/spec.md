@@ -91,7 +91,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 ## 3. SCOPE
 
 ### In Scope
-- TX-03: Open the selected list row's detail over the body at any width with `d`, close it with `d` or `Esc`, and leave `d` doing nothing from 120 columns because the detail is already drawn (PD-6).
+- TX-03: Open the selected list row's detail over the body at any width with `d`, close it with `d` or `Esc`, and leave `d` doing nothing from 120 columns because the detail is already drawn (PD-6). On the Chat tab `d` opens the chat fields as a panel docked under the transcript at every width, added under Q118 as REQ-012.
 - TX-09: Give every help row a longer description beside its key, still grouped by context and scrolled with the same keys, held in a new `description` field on each key row in `$CR/src/keys.rs`.
 - TX-14: List the rows of the context the command menu was opened from, `main`, `inbox` or `list`, ranked by the existing two-tier match, with `Enter` running the chosen action exactly as its key does.
 - TX-20: Draw the letters of each menu entry that match the filter in bold, and keep the bold under ASCII and Mono.
@@ -178,6 +178,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-009 | All | The manual testing playbook still validates with 58 scenarios and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
 | REQ-010 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-011 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
+| REQ-012 | TX-03 | Chat detail (Q118, key map line 49, PD-6): on the Chat tab with no message typed, `d` opens the chat fields as a panel docked under the transcript at every width, and `d` or `Esc` closes it. While a message is typed `d` is a letter of the message. | `ct tx_03_` prints at least `1`, with the row's check: at 80 by 24 and at 140 by 40 on the Chat tab, `d` docks the fields `conversation`, `default bot` and `messages` in the lower half above the status row with `d/Esc close` on the footer, and `d` or `Esc` returns the frame drawn before |
 
 ### P1 - Required (complete OR user-approved deferral)
 

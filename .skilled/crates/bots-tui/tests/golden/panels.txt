@@ -4404,8 +4404,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
  Alt+T theme             Pick a theme from a list that previews each one
  Alt+H highlight         Turn code colouring in replies off or back on
- Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
-
+ d detail                Open the conversation's fields in a panel under the
+                         transcript
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4446,8 +4446,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
  Alt+T theme             Pick a theme from a list that previews each one
  Alt+H highlight         Turn code colouring in replies off or back on
- Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
-
+ d detail                Open the conversation's fields in a panel under the
+                         transcript
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4488,8 +4488,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
  Alt+T theme             Pick a theme from a list that previews each one
  Alt+H highlight         Turn code colouring in replies off or back on
- Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
-
+ d detail                Open the conversation's fields in a panel under the
+                         transcript
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
