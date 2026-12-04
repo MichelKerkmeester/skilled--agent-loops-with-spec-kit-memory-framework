@@ -3182,6 +3182,22 @@ fn tx_06_the_quit_hint_names_a_queued_line_it_drops() {
     assert!(drawn.contains("queued line is not sent"), "{drawn}");
 }
 
+/// The queued line belongs to its conversation, so another conversation of the same bot draws no
+/// queued row.
+#[test]
+fn tx_06_another_conversation_draws_no_queued_line() {
+    let mut state = hello_sent();
+    type_text(&mut state, "waiting");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(draw_frame(&state, 80, 24).join("\n").contains("waiting"));
+    state.chat_view.conversation = Some("other".to_string());
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(
+        !drawn.contains("queued ·") && !drawn.contains("waiting"),
+        "{drawn}"
+    );
+}
+
 /// A click on the queued line focuses the composer and leaves the line as typed, and with the
 /// queued line drawn under it the notice row's key label still takes its own click.
 #[test]
@@ -3832,6 +3848,22 @@ fn tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_noth
     update(&mut state, Msg::Key(Key::Enter));
     assert!(state.file_list.is_none());
     assert_eq!(state.chat_view.draft, "ab", "a stale index inserts nothing");
+}
+
+/// While the file list holds the keys the footer offers none it takes for itself, so no `Enter
+/// send` or `Esc leave` stands under a list where `Enter` inserts and `Esc` closes.
+#[test]
+fn tx_28_the_footer_offers_no_key_the_open_list_takes() {
+    let mut state = typing_text("");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("Enter send"), "{drawn}");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["a.rs"]);
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    for label in ["Enter send", "Esc leave", "Ctrl+J new line"] {
+        assert!(!drawn.contains(label), "{label}:\n{drawn}");
+    }
+    assert!(drawn.contains("Enter insert"), "{drawn}");
 }
 
 /// A scratch folder named for this process and the case, removed when the test ends.

@@ -5472,8 +5472,10 @@ pub fn file_list_matches(state: &State) -> Vec<String> {
 fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     let list = state.file_list.as_ref()?;
     let at = list.at;
+    if file_list_passes(key) {
+        return None;
+    }
     match key {
-        Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z') => return None,
         Key::Char(' ') => {
             state.file_list = None;
             return Some(on_chat_action(state, Action::TypeChar(' ')));
@@ -5526,6 +5528,12 @@ fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
         _ => {}
     }
     Some(Vec::new())
+}
+
+/// Whether `key` passes through an open file list to the table: only the exit, redraw and
+/// suspend keys do, so the footer offers only those while the list is open.
+pub fn file_list_passes(key: Key) -> bool {
+    matches!(key, Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z'))
 }
 
 /// The status line `Ctrl+G` draws when neither `VISUAL` nor `EDITOR` names an editor.
