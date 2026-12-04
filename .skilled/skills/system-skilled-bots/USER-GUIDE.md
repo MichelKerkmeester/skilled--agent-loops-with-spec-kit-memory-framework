@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.10.0
+version: 1.2.11.0
 ---
 
 # Skilled Bots User Guide
@@ -1383,7 +1383,7 @@ member <name>
 
 The rest of the group:
 
-- `bots channel roster list` with no roster prints `bots: no roster` and exits 0.
+- `bots channel roster list` with no roster prints `bots: no roster`, then `A name appears here once you add it with bots channel roster add <name> --role owner.`, and exits 0.
 - `bots channel roster remove <name>` for a name the roster does not hold prints `bots: <name> is not on the roster` and exits 0.
 - Removing the owner is refused `bots: channel-roster-owner: <name> is the owner` and exits 4, because a roster with no owner would leave the host with no one to hand it to.
 

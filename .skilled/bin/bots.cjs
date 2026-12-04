@@ -219,6 +219,7 @@ const EMPTY_TEACHING = Object.freeze({
   runs: 'A run appears here once a bot has run.',
   channels: 'A channel appears here once a chat is linked with bots channel link <channel>.',
   grants: 'A grant appears here once you answer a question with --scope always --expires <hours>.',
+  roster: 'A name appears here once you add it with bots channel roster add <name> --role owner.',
 });
 const ROSTER_ROLES = ['owner', 'member'];
 // The name grammar a stored secret must match, mirroring SECRET_NAME_PATTERN in the runtime's
@@ -1621,6 +1622,7 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     const roster = link.readRoster(stateRoot, identity);
     if (roster === null) {
       io.stderr.write('bots: no roster\n');
+      io.stderr.write(`${EMPTY_TEACHING.roster}\n`);
       return 0;
     }
     io.stdout.write(`owner ${roster.owner}\n`);

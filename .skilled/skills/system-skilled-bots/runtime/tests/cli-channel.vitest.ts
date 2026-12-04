@@ -282,7 +282,9 @@ describe('bots channel roster', () => {
     const listed = runBots(world, ['channel', 'roster', 'list']);
     expect(listed.status).toBe(0);
     expect(listed.stdout).toBe('');
-    expect(listed.stderr).toBe('bots: no roster\n');
+    expect(listed.stderr).toBe(
+      'bots: no roster\nA name appears here once you add it with bots channel roster add <name> --role owner.\n',
+    );
     expect(existsSync(rosterPath(world))).toBe(false);
 
     const refused = runBots(world, ['channel', 'link', 'telegram']);
