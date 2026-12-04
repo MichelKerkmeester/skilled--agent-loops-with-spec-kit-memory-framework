@@ -13,9 +13,11 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 | Field | Required | Resolution |
 |-------|----------|------------|
 | `action` | Yes | Required. preview, install, uninstall, enable, disable, pause or resume. A preview prints the next fire times and writes nothing. |
-| `bot_id` | Yes | Required. The bot the action applies to. The reserved id `drain` installs this repository's queue-drain job instead of a bot. The id `listen:<channel>` names one bot channel's kept-alive listener job, on install, uninstall, enable and disable. |
+| `bot_id` | Yes | Required. The bot the action applies to. The reserved id `drain` installs this repository's queue-drain job instead of a bot. The id `listen:<channel>` names one bot channel's kept-alive listener job, `daemon:signal` the Signal daemon job, `tunnel:whatsapp` the WhatsApp tunnel job and `intake:<provider>` the webhook listener job for clickup, github or linear. Each of those four takes install, uninstall, enable and disable. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
 | `full_access` | No | Optional. Pass --full-access on schedule install only, when the request asks for it. Without it a definition's danger-full-access sandbox is capped to workspace-write. The flag needs a tty. |
+| `port` | No | Optional. Pass --port <n> on schedule install intake:<provider> only, a whole number from 1024 to 65535. |
+| `team` | No | Optional. Pass --team <id> on schedule install intake:clickup only, a ClickUp team id of 1 to 20 digits. |
 
 ### Consolidated Prompt Template
 
@@ -25,6 +27,8 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 - bot_id: [value or default]
 - repo: [value or default]
 - full_access: [value or default]
+- port: [value or default]
+- team: [value or default]
 
 Reply with the missing value, or "go" to proceed.
 ```
@@ -33,7 +37,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:schedule needs a missing input: [field].
-Usage: /bots:schedule <preview|install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]
+Usage: /bots:schedule <preview|install|uninstall|enable|disable|pause|resume> <bot-id|drain|listen:<channel>|daemon:signal|tunnel:whatsapp|intake:<provider>> [--repo <path>] [--full-access] [--port <n>] [--team <id>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Missing required input: [field]"
 ```
@@ -45,7 +49,7 @@ The confirm workflow stops once, after the action and bot id are resolved and be
 ```text
 /bots:schedule checkpoint
 - Action: {action}
-- Bot or listener: {bot_id}
+- Bot or job: {bot_id}
 - Full access: {full_access}
 - Note: a first install is held disabled until enable
 
@@ -59,10 +63,10 @@ Proceed, Change or Cancel?
 ```text
 /bots:schedule complete
 - Action: {action}
-- Bot or listener: {bot_id}
+- Bot or job: {bot_id}
 - Held disabled: [yes|no]
 - Full access: [yes|no]
-- Status row or listener line: [quoted from bots status]
+- Status row or listener line: [quoted from bots status, or "none: this job draws no status line" for drain, daemon, tunnel and intake jobs]
 
 STATUS=OK
 ```
