@@ -7632,6 +7632,38 @@ mod on_chat_action {
         assert!(state.chat_view.draft.is_empty());
     }
 
+    /// A paste on the open menu types its first line into the filter and drops the rest.
+    #[test]
+    fn tx_10_a_menu_paste_types_its_first_line_only() {
+        let mut state = State {
+            palette: Some(Palette::default()),
+            ..State::default()
+        };
+        let effects = update(&mut state, Msg::Paste("pa\nuse\rx".to_string()));
+        assert!(effects.is_empty());
+        assert_eq!(
+            state.palette.as_ref().map(|palette| palette.filter.as_str()),
+            Some("pa")
+        );
+    }
+
+    /// A paste on the menu's confirm line types nothing and leaves the menu as it was.
+    #[test]
+    fn tx_10_a_menu_paste_on_the_confirm_line_changes_nothing() {
+        let mut state = State {
+            palette: Some(Palette {
+                filter: "pau".to_string(),
+                confirm: Some((Verb::Pause, BotId("hello".to_string()))),
+                ..Palette::default()
+            }),
+            ..State::default()
+        };
+        let before = state.clone();
+        let effects = update(&mut state, Msg::Paste("yes".to_string()));
+        assert!(effects.is_empty());
+        assert_eq!(state.palette, before.palette);
+    }
+
     /// A message's text wraps to the pane less the two columns of the turn's mark and keeps the
     /// indent each of its own lines came with, so a list item and a code line hang inside the
     /// reply's column.
