@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots drain"
   - "drain the bot queue"
   - "bot request quarantine"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Queue drain (bots drain)
@@ -23,7 +23,7 @@ Claims every queued request once, runs it and routes the outcome to done, retry 
 
 ### Routing
 
-Each request is claimed by rename and handed to the bot runner. A completed run or a run parked on a question is done. A refusal is quarantined with its cause, because running it again would be refused the same way. The exceptions are `lease-held` and `awaiting-resume-hold`, "not now" refusals that count an attempt and go back to the inbox until the retry bound, unless the request came from a chat, which is never retried. The second means an answered question of the same bot still waits for its resume, and it lifts once that resume runs. A request for a bot whose definition nobody approved, or whose `BOT.md` or `bots/config.json` changed since approval, is quarantined as `definition-unapproved` or `definition-drifted`. A request for a paused bot or for a bot held by an open question is quarantined too, with the reason `held-needs-you` for the hold, and it is not replayed when the pause lifts or the question is answered. A request whose target repository does not match the drain's is quarantined as `target-mismatch`.
+Each request is claimed by rename and handed to the bot runner. A completed run or a run parked on a question is done. A refusal is quarantined with its cause, because running it again would be refused the same way. The exceptions are `lease-held` and `awaiting-resume-hold`, "not now" refusals that count an attempt and go back to the inbox until the retry bound, unless the request came from a chat, which is never retried. The second means an answered question of the same bot still waits for its resume, and it lifts once that resume runs. A request for a bot whose definition nobody approved, or whose `BOT.md` or `bots/config.json` changed since approval, is quarantined as `definition-unapproved` or `definition-drifted`. A request for a paused bot or for a bot held by an open question is quarantined too, with the reason `held-needs-you` for the hold, and it is not replayed when the pause lifts or the question is answered. A request whose target repository does not match the drain's is quarantined as `target-mismatch`. A request already in `claimed/` when a pass begins is checked against its owner record. When the drain that claimed it is gone or the claim is older than its five-minute grace, the request is quarantined as `claim-orphaned` and never redispatched, and the CLI prints `bots: <name> was already claimed when this pass began; it is not redispatched`.
 
 ### Retry Bound
 
