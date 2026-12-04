@@ -53,7 +53,7 @@ Both flags are read before the verb and only before it. The loop stops at the fi
 | `fixture-chat-stdin <text>` | `chat --message`, after the stdin read. |
 | `fixture-chat-done` | `chat-slow` on `chat --message`, after the reply is appended. |
 
-The fd lines test `/dev/fd/1` and `/dev/fd/2` against `/dev/null` on the descriptor itself, never inside a command substitution, which would make stdout a pipe of its own.
+The fd lines test `/dev/fd/1` and `/dev/fd/2` against `/dev/null` on the descriptor itself, never inside a command substitution, which would make stdout a pipe of its own. Each probe tries up to five times and reads `null` from any try that matches: on macOS a stat of `/dev/fd/N` fails now and then while another process stats the same N, and `-ef` reads that failed stat as "not the same file". A false `null` would need the same device and inode, so the retry cannot hide an open descriptor.
 
 A `chat --message` send also appends to `chat-appended.jsonl`, in the folder that holds the log. Each send writes a human message and the bot reply, both with `schemaVersion` 1 and an id built from the line count. A later `chat --transcript` call reads that file back. It takes `chat-transcript.json` minus its closing bracket lines, splices the appended lines in as array entries and closes the array, so a test sees what it sent on the next call. With no log there is no append file, and the transcript is the payload unchanged.
 
