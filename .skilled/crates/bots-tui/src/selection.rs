@@ -276,6 +276,10 @@ pub fn line_at(buffer: &Buffer, region: Rect, row: u16) -> Option<Selection> {
 
 /// The `http` or `https` link under a cell, absent on any other word.
 ///
+/// A link may follow text with no space between them, as Chinese and Japanese text writes it, so
+/// the link starts at the last `http://` or `https://` that begins at or before the clicked cell,
+/// and a click on the text before it opens nothing.
+///
 /// A link the wrap cut over two or more rows is read whole from either part: the run carries on
 /// into a row that `rows` says continues the one above it with a cut word, as long as the run
 /// reaches the end of the row it is on and the start of the row it carries into.
@@ -288,6 +292,8 @@ pub fn url_at(
 ) -> Option<String> {
     let (left, right) = run_at(buffer, region, column, row)?;
     let mut text = cells(buffer, region, row, left, right);
+    // The bytes of the run up to the end of the clicked cell, moved on as rows are put in front.
+    let mut clicked = cells(buffer, region, row, left, column).len();
     let (mut top, mut start) = (row, left);
     while let Row::Text {
         from,
@@ -306,7 +312,9 @@ pub fn url_at(
         let Some((head, tail)) = run_at(buffer, region, end, above) else {
             break;
         };
-        text.insert_str(0, &cells(buffer, region, above, head, tail));
+        let before = cells(buffer, region, above, head, tail);
+        clicked += before.len();
+        text.insert_str(0, &before);
         (top, start) = (above, head);
     }
     let (mut bottom, mut end) = (row, right);
@@ -334,10 +342,15 @@ pub fn url_at(
         text.push_str(&cells(buffer, region, below, head, tail));
         (bottom, end) = (below, tail);
     }
-    let text = text
+    let begins = ["https://", "http://"]
+        .iter()
+        .flat_map(|scheme| text.match_indices(scheme).map(|(at, _)| at))
+        .filter(|at| *at < clicked)
+        .max()?;
+    let text = text[begins..]
         .trim_end_matches(['.', ',', ';', ':', '!', '?'])
         .to_string();
-    (text.starts_with("https://") || text.starts_with("http://")).then_some(text)
+    Some(text)
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -392,6 +405,29 @@ mod tests {
             Some("https://example.com/a?b=1")
         );
         assert_eq!(url_at(&drawn, region, 6, 0, &plain), None);
+    }
+
+    /// A link glued to CJK text with no space before it opens from any of its own cells, and a
+    /// click on the text before it opens nothing.
+    #[test]
+    fn tx_26_a_link_glued_to_wide_text_opens_from_its_own_cells() {
+        let plain = |_: u16| Row::Drawn;
+        let region = Rect::new(0, 0, 50, 1);
+        for (text, prefix) in [
+            ("请看https://example.com/x/y", 4u16),
+            ("链接：https://example.com/x/y", 6),
+        ] {
+            let mut drawn = Buffer::empty(region);
+            drawn.set_string(0, 0, text, ratatui::style::Style::new());
+            for column in [prefix, prefix + 10, prefix + 22] {
+                assert_eq!(
+                    url_at(&drawn, region, column, 0, &plain).as_deref(),
+                    Some("https://example.com/x/y"),
+                    "{text:?} at column {column}"
+                );
+            }
+            assert_eq!(url_at(&drawn, region, 0, 0, &plain), None, "{text:?}");
+        }
     }
 
     /// A wide character's blank second cell is part of the character, so a double-click takes a
