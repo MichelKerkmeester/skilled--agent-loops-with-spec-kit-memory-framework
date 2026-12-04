@@ -464,7 +464,7 @@ pub const FILE_LIST_MAX: usize = 200;
 /// The deepest folder level the walk outside a git repository reads, the start folder being one.
 const WALK_DEPTH: usize = 4;
 
-/// How long `git ls-files` may run before the list is given up as empty.
+/// How long `git ls-files` or the walk may run before the list is given up as empty.
 const LIST_LIMIT: std::time::Duration = std::time::Duration::from_secs(2);
 
 /// The files the at-sign list offers from `dir`, as paths relative to it, sorted, with every path
@@ -474,12 +474,13 @@ const LIST_LIMIT: std::time::Duration = std::time::Duration::from_secs(2);
 /// Inside a git repository the paths come from one `git ls-files --cached --others
 /// --exclude-standard`, run with stdin closed and a two-second limit; a run past the limit or a
 /// non-zero exit gives an empty list. Outside one, no `git` runs: the folder is walked four levels
-/// deep, leaving out dot entries.
+/// deep, leaving out dot entries, under the same two-second limit, and a walk past it gives an
+/// empty list too.
 pub fn list_files(dir: &std::path::Path) -> Vec<String> {
     let mut paths = if in_git_repo(dir) {
         git_files(std::ffi::OsStr::new("git"), dir).unwrap_or_default()
     } else {
-        walk_files(dir)
+        walk_files(dir, LIST_LIMIT).unwrap_or_default()
     };
     paths.retain(|path| !path.split('/').any(|part| part.starts_with('.')));
     paths.sort();
@@ -547,8 +548,10 @@ fn git_files(git: &std::ffi::OsStr, dir: &std::path::Path) -> Option<Vec<String>
     )
 }
 
-/// The files under `dir` to four levels deep, leaving out dot entries.
-fn walk_files(dir: &std::path::Path) -> Vec<String> {
+/// The files under `dir` to four levels deep, leaving out dot entries, absent once the walk runs
+/// past `limit`, as a slow `git ls-files` is. The limit is an argument so a test can set it short.
+fn walk_files(dir: &std::path::Path, limit: std::time::Duration) -> Option<Vec<String>> {
+    let started = std::time::Instant::now();
     let mut found = Vec::new();
     let mut folders = VecDeque::from([(dir.to_path_buf(), String::new(), 1usize)]);
     while let Some((folder, prefix, depth)) = folders.pop_front() {
@@ -558,6 +561,9 @@ fn walk_files(dir: &std::path::Path) -> Vec<String> {
         let mut entries: Vec<_> = entries.flatten().collect();
         entries.sort_by_key(|entry| entry.file_name());
         for entry in entries {
+            if started.elapsed() >= limit {
+                return None;
+            }
             let name = entry.file_name().to_string_lossy().into_owned();
             if name.starts_with('.') {
                 continue;
@@ -575,7 +581,7 @@ fn walk_files(dir: &std::path::Path) -> Vec<String> {
             }
         }
     }
-    found
+    Some(found)
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1032,6 +1038,21 @@ mod tests {
         let calls = std::fs::read_to_string(&log).unwrap_or_default();
         assert!(calls.is_empty(), "{calls}");
         worker.shutdown();
+    }
+
+    /// A walk outside a repository that runs past its limit is given up as an empty list, as a
+    /// slow `git ls-files` is, so a huge start folder never keeps the list waiting. The stand-in
+    /// folder is walked with a limit already spent, and with time to spare it lists every file.
+    #[test]
+    fn tx_28_a_walk_past_the_limit_gives_no_files() {
+        let dir = test_dir("files-slow-walk");
+        for at in 0..50 {
+            std::fs::write(dir.join(format!("f{at:02}.rs")), "").expect("a file is written");
+        }
+        assert_eq!(walk_files(&dir, Duration::ZERO), None);
+        let listed = walk_files(&dir, LIST_LIMIT).expect("the walk ends inside the limit");
+        assert_eq!(listed.len(), 50);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// A `git ls-files` that runs past the two-second limit is given up, so the list is empty

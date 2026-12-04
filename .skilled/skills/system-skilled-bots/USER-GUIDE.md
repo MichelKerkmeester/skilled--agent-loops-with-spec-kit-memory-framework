@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.39.0
+version: 1.2.40.0
 ---
 
 # Skilled Bots User Guide
@@ -1243,7 +1243,7 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 | Key | Action |
 |---|---|
 | Any printable character | Add it to the message |
-| `@` at a word start | Open the file list: the files of the folder you started `bots ui` in, from `git ls-files` inside a repository or a four-level walk outside one, dot paths left out, every path read and at most 200 matches shown, with no file read. Type to narrow it, so a file deep in a large repository is found by its name, `Up` and `Down` to move, `Enter` to put the highlighted path in place of the `@` and what you typed, without sending. `Esc`, a space or a `Backspace` past the `@` closes it and keeps your text, and with no match it says `no files` |
+| `@` at a word start | Open the file list: the files of the folder you started `bots ui` in, from `git ls-files` inside a repository or a four-level walk outside one, either given up as `no files` after two seconds, dot paths left out, every path read and at most 200 matches shown, with no file read. Type to narrow it, so a file deep in a large repository is found by its name, `Up` and `Down` to move, `Enter` to put the highlighted path in place of the `@` and what you typed, without sending. `Esc`, a space or a `Backspace` past the `@` closes it and keeps your text, and with no match it says `no files` |
 | `Enter` while a reply is still coming | Queue the message: it waits, muted, right above the message line and goes out as typed once the reply is in. One message waits at a time. If the first send fails, both go back into the message line, the failed one first |
 | `Ctrl+G` | Edit the message in your own editor, `VISUAL` or else `EDITOR`. The screen steps aside until the editor exits, then what you saved is the message. With neither set, or an editor that fails, the status row says so and the message stays |
 | `Enter` | Send the message, unless a send is already out |
