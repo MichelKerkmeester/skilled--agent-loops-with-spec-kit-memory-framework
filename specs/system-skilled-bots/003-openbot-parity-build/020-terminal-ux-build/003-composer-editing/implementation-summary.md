@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 20.3: four of the five composer rows are built with fix round 1 of the Z2 review applied; TX-10 is held for the operator."
+description: "Phase 20.3: four of the five composer rows are built, the Z2 review passed in round 2 and its two follow-ups are fixed; TX-10 is held for the operator."
 trigger_phrases:
   - "composer editing implementation summary"
   - "phase 3 composer summary"
@@ -9,10 +9,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing"
-    last_updated_at: "2026-12-04T04:30:00Z"
-    last_updated_by: "020-003-fix-r1"
-    recent_action: "Applied fix round 1 of the Z2 review"
-    next_safe_action: "The coordinator runs the narrow Fable re-review of fix round 1; TX-10 waits on question #20"
+    last_updated_at: "2026-12-04T05:00:00Z"
+    last_updated_by: "020-003-close"
+    recent_action: "Closed the Z2 review: round 2 passed and its N1 and N2 follow-ups landed in one commit"
+    next_safe_action: "The coordinator runs the narrow Fable check of the follow-up commit; TX-10 waits on question #20"
     blockers: []
     key_files: []
     session_dedup:
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Four of the five rows are built and committed on branch `worktrees/649-openbot-020-003-composer-editing`, each with a test named after it: TX-02 (`1fe6b975e5c`), TX-11 (`d1955e22a38`), TX-13 (`c31ef7335fc`) and TX-27 (`19841ba7239`), with the guides in `dcc300cda6e`. Row 0 carried from 020.002 landed first as `6b40694b11d`: a lib test in `src/app.rs` that holds the loop's draw-failure exit through a pending SIGTERM. TX-10 is held (ADR-001), so this unit is not closed. The Fable Z2 review returned REVISE with 0 P0, 1 P1 and 6 P2, and fix round 1 answers every finding in new commits on the integration head `d69bb25f9fc` (see `evidence/review.md`).
+Four of the five rows are built and committed on branch `worktrees/649-openbot-020-003-composer-editing`, each with a test named after it: TX-02 (`1fe6b975e5c`), TX-11 (`d1955e22a38`), TX-13 (`c31ef7335fc`) and TX-27 (`19841ba7239`), with the guides in `dcc300cda6e`. Row 0 carried from 020.002 landed first as `6b40694b11d`: a lib test in `src/app.rs` that holds the loop's draw-failure exit through a pending SIGTERM. TX-10 is held (ADR-001), so this unit is not closed. The Fable Z2 review returned REVISE with 0 P0, 1 P1 and 6 P2, and fix round 1 answers every finding in new commits on the integration head `d69bb25f9fc` (see `evidence/review.md`). Z2 round 2 read fix round 1 and returned PASS with 0 P0, 0 P1 and 2 P2. The close answers both in `167e1dec116`: the send fills the chips in one pass over the draft, so a paste that quotes another chip's label reaches the bot as pasted, and two cases hold the saved draft clause and the every-copy clause of ADR-006. The unit stays In Progress while TX-10 is held.
 
 ### Phase 3: composer-editing
 
@@ -135,6 +135,7 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 - The crate order wait was read from the coordinator's dispatch (ADR-005).
 - The TX-02 commit `1fe6b975e5c` names the golden frame "help: the keys on a short inbox 80x24 mono", but the ascii frame of the same name changed too. The rewrite matches the code; only the commit body leaves the ascii frame out.
 - Fix round 1 chose the chip-as-one-unit rule over expanding a chip before an edit (ADR-006).
+- AC-011 stays Unmet with the three TX-10 rows, where the close ruling named it Met, because its own check counts the Unmet rows (ADR-007).
 - The docs commit `dcc300cda6e` states `rg -c 'Ctrl\+W'` and `rg -c 'Ctrl\+S'` counts of 16 and 1 for `terminal-screen.md`. The observed counts were 4 and 2. The checks still pass, but the commit body's numbers are wrong.
 <!-- /ANCHOR:how-delivered -->
 
@@ -168,12 +169,15 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 | `cargo fmt --check`, `cargo clippy -D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 755 passed and 0 failed at `19841ba7239` |
 | The playbook validator, `scenarios=58` and `violations=0` | `PASS`, `scenarios=58`, `violations=0` |
 | `THIRD_PARTY_NOTICES.md` naming the lifted source path | Held with TX-10 (ADR-001) |
-| The Fable 5.2 medium review rows in `evidence/review.md` | Z2 round 1 returned REVISE 0/1/6. Fix round 1 answers all seven; each `z2-` row reads `open` until the narrow Fable re-review |
+| The Fable 5.2 medium review rows in `evidence/review.md` | Z2 round 1 returned REVISE 0/1/6 and fix round 1 answered all seven. Z2 round 2 returned PASS 0/0/2, so each `z2-` row reads `pass`. The two `z2r2-` rows read `open` until the coordinator's narrow Fable check of `167e1dec116` |
 | Fix round 1 at `39db9e8b300`: `cargo fmt --check`, clippy `-D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 760 passed, 0 failed and 1 ignored (lib 406, answer_flow 45, architecture 4, chat 98, cli_client 17, end_to_end 7, gallery 4, golden 5, panes 99, pty_smoke 15, render_keys 60) |
 | Fix round 1: the npm suite through `suite-lock.sh` | Exit 0, 1628 passed (1628) at `39db9e8b300` |
 | Fix round 1: the playbook validator | `PASS`, `scenarios=58`, `violations=0` |
-| `validate.sh --strict` and the acceptance rows | AC-002, AC-007, AC-012 (held), AC-010 and AC-011 read `Unmet` |
-| N6 watch: `flow::worker_send_has_no_deadline_and_its_own_group` | Passed in all 7 full locked suite runs of this unit, the fix round run included, so no isolation run was needed |
+| Close at `167e1dec116`: `cargo fmt --check`, clippy `-D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 763 passed, 0 failed and 1 ignored (lib 406, answer_flow 45, architecture 4, chat 101, cli_client 17, end_to_end 7, gallery 4, golden 5, panes 99, pty_smoke 15, render_keys 60) |
+| Close: the npm suite through `suite-lock.sh` | Exit 0, 1628 passed (1628), 73 files |
+| Close: the playbook validator | `PASS`, `scenarios=58`, `violations=0` |
+| `validate.sh --strict` and the acceptance rows | AC-002, AC-007 and AC-012 (held) and AC-011 (ADR-007) read `Unmet`; AC-010 reads `Met` on the round 2 pass |
+| N6 watch: `flow::worker_send_has_no_deadline_and_its_own_group` | Passed in all 8 full locked suite runs of this unit, the close run included. The close spent its bounded look on it: 0 of 20 alone, 0 of 24 whole chat binaries four at a time and 0 of 40 ten at a time. Known Limitations row 9 |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -189,6 +193,7 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 6. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.002 has merged, so its five rows run one after another in one worker slot.
 7. **The stash mark needs a framed composer.** The mark sits in the composer's top rule, which a short body does not draw.
 8. **The push after a `Ctrl+Z` continue has no test.** `suspend` stops the whole process group with SIGTSTP behind the process-wide guard and a session check, so a lib test would stop the test runner. The re-push is read in code only.
+9. **One send test has failed twice under load and was not reproduced.** `flow::worker_send_has_no_deadline_and_its_own_group` (`tests/chat/flow.rs`) failed once in the 020.002 round 3 review, where the fake CLI logged `fixture-chat-fds stdout=open` instead of `stdout=null`, and once in this unit's round 2 review, in a mutation run beside a full suite, with no message kept. It holds no fixed sleep or deadline of its own: the two second floor is the fake CLI's own `sleep 2`, which the send waits out with no deadline. The close ran it 0 failed of 20 alone, 0 of 24 whole chat binaries four at a time and 0 of 40 ten at a time, so no cause was confirmed and the test is unchanged. The one captured failure points at the fake CLI's `[ /dev/fd/1 -ef /dev/null ]` probe rather than at the send, which opens stdout on `/dev/null` with `Stdio::null()`. That reading is inferred; a captured failure with the whole fake CLI log would confirm or refute it.
 <!-- /ANCHOR:limitations -->
 
 ---

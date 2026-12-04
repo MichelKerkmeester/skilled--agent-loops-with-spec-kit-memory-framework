@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 3: composer-editing"
-description: "The readings the unit orchestrator took under the overnight order Q110 while building the composer rows: TX-10 held offline, who wrote what, the Shift+Enter help label, the re-anchored files and the crate order wait."
+description: "The readings the unit orchestrator took under the overnight order Q110 while building the composer rows: TX-10 held offline, who wrote what, the Shift+Enter help label, the re-anchored files, the crate order wait, the chip as one unit and AC-011 held with TX-10."
 trigger_phrases:
   - "composer editing decision record"
 importance_tier: "normal"
@@ -8,9 +8,9 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing"
-    last_updated_at: "2026-12-04T03:50:00Z"
-    last_updated_by: "020-003-build"
-    recent_action: "Recorded the build-time readings taken under Q110"
+    last_updated_at: "2026-12-04T05:00:00Z"
+    last_updated_by: "020-003-close"
+    recent_action: "Recorded ADR-007, AC-011 held with TX-10, and the one-pass chip fill in ADR-006"
     next_safe_action: "The operator confirms or reverses each reading"
     blockers: []
     key_files: []
@@ -493,7 +493,7 @@ The Z2 review found four ordinary paths on which a chip sent its own label inste
 <!-- ANCHOR:adr-006-decision -->
 ### Decision
 
-**We chose**: a chip is one unit while a chat draft is typed. After every typed action one step runs: a delete (`Backspace`, `Ctrl+W`, `Alt+D`, `Ctrl+K`) whose range cuts into a chip takes the whole chip, and `Ctrl+W` and `Ctrl+K` keep it for `Ctrl+Y`; a caret left inside a chip moves to the edge the key was heading for, or the nearer edge for the other keys. The store keeps a paste while the draft, the stash, the saved draft or the put back text holds its chip, so a send no longer empties it. `Ctrl+U` keeps the full paste as the history line, as a send already did, and the send expands every copy of a chip.
+**We chose**: a chip is one unit while a chat draft is typed. After every typed action one step runs: a delete (`Backspace`, `Ctrl+W`, `Alt+D`, `Ctrl+K`) whose range cuts into a chip takes the whole chip, and `Ctrl+W` and `Ctrl+K` keep it for `Ctrl+Y`; a caret left inside a chip moves to the edge the key was heading for, or the nearer edge for the other keys. The store keeps a paste while the draft, the stash, the saved draft or the put back text holds its chip, so a send no longer empties it. `Ctrl+U` keeps the full paste as the history line, as a send already did, and the send expands every copy of a chip. The send finds the chips in the draft alone and fills them in one pass, so a paste whose own text quotes another chip's label reaches the bot as pasted.
 <!-- /ANCHOR:adr-006-decision -->
 
 ---
@@ -548,3 +548,97 @@ The Z2 review found four ordinary paths on which a chip sent its own label inste
 **How to roll back**: revert the fix commit; the four tests then fail.
 <!-- /ANCHOR:adr-006-impl -->
 <!-- /ANCHOR:adr-006 -->
+
+---
+
+<!-- ANCHOR:adr-007 -->
+## ADR-007: AC-011 stays Unmet while AC-002, AC-007 and AC-012 do
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-007-context -->
+### Context
+
+The coordinator's close ruling says AC-010 and AC-011 become Met on the Z2 round 2 pass, while AC-002, AC-007 and AC-012 stay Unmet for TX-10. AC-011's own Then asks for strict validation to pass and for no row to read `Unmet`. With the three held rows Unmet its second check prints 4, so it cannot be Met honestly. 020.002 met the same case with its ADR-010. The operator is asleep and the order Q110 asks for the sound option.
+
+### Constraints
+
+- A `Met` row names evidence that was actually observed.
+- The TX-10 hold is the operator's to lift (question #20).
+<!-- /ANCHOR:adr-007-context -->
+
+---
+
+<!-- ANCHOR:adr-007-decision -->
+### Decision
+
+**We chose**: AC-010 turns Met on the round 2 pass, and AC-011 stays `Unmet`, noting that strict validation passes and that its only gap is the three held rows.
+
+**How it works**: AC-011 turns Met on its own once AC-002, AC-007 and AC-012 do, with no other change.
+<!-- /ANCHOR:adr-007-decision -->
+
+---
+
+<!-- ANCHOR:adr-007-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Keep AC-011 Unmet (chosen)** | the row says what its check prints, as 020.002 did | four Unmet rows where the ruling named three | 9/10 |
+| Mark AC-011 Met | matches the ruling's wording | its own check prints 4, so the evidence would be false | 1/10 |
+
+**Why this one**: a Met row on a check that fails is the claim this record exists to prevent.
+<!-- /ANCHOR:adr-007-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-007-consequences -->
+### Consequences
+
+**What improves**:
+- every row reads what its check prints.
+
+**What it costs**:
+- the unit shows four Unmet rows, all from the one TX-10 hold.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A reader counts four open problems where there is one | L | AC-011's cell names the hold as its only gap |
+<!-- /ANCHOR:adr-007-consequences -->
+
+---
+
+<!-- ANCHOR:adr-007-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | AC-011's check prints 4 with the held rows |
+| 2 | **Beyond Local Maxima?** | PASS | both readings were weighed |
+| 3 | **Sufficient?** | PASS | one status cell |
+| 4 | **Fits Goal?** | PASS | the unit stays In Progress either way |
+| 5 | **Open Horizons?** | PASS | the row closes with TX-10 |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-007-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-007-impl -->
+### Implementation
+
+**What changes**: the AC-011 cell in `acceptance-criteria.md`.
+
+**How to roll back**: mark the row Met if the operator rules that the held rows do not count against it.
+<!-- /ANCHOR:adr-007-impl -->
+<!-- /ANCHOR:adr-007 -->

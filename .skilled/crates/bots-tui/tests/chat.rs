@@ -1397,6 +1397,63 @@ fn tx_27_ctrl_u_keeps_the_full_paste_in_the_history() {
     );
 }
 
+/// A paste whose own text quotes the label a later chip gets still sends as pasted, and the later
+/// chip still sends its own paste.
+#[test]
+fn tx_27_a_paste_quoting_a_later_chip_label_sends_unchanged() {
+    let mut quoting = (1..=11)
+        .map(|n| format!("log {n}"))
+        .collect::<Vec<String>>()
+        .join("\n");
+    quoting.push_str("\nthe screen said [pasted 30 lines] here");
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(quoting.clone()));
+    update(&mut state, Msg::Key(Key::Char(' ')));
+    update(&mut state, Msg::Paste(thirty_lines()));
+    assert_eq!(state.chat_view.draft, "[pasted 12 lines] [pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        format!("{quoting} {}", thirty_lines())
+    );
+}
+
+/// A chip draft kept aside while Up recalls a history line comes back with Down and still sends in
+/// full.
+#[test]
+fn tx_27_a_chip_draft_kept_aside_by_up_sends_in_full_after_down() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Key(Key::Char('h')));
+    update(&mut state, Msg::Key(Key::Char('i')));
+    assert_eq!(sent_text(&update(&mut state, Msg::Key(Key::Enter))), "hi");
+    state.chat_view.sending = None;
+
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.draft, "hi");
+    update(&mut state, Msg::Key(Key::Down));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        thirty_lines()
+    );
+}
+
+/// A chip put back twice with Ctrl+Y sends its paste once for each copy.
+#[test]
+fn tx_27_a_chip_put_back_twice_sends_the_paste_twice() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Ctrl('w')));
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    update(&mut state, Msg::Key(Key::Char(' ')));
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines] [pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        format!("{} {}", thirty_lines(), thirty_lines())
+    );
+}
+
 /// A draft set aside with Ctrl+S is an unsent draft too, so with an empty composer the exit hint
 /// still names the draft it would drop.
 #[test]

@@ -9,10 +9,10 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing"
-    last_updated_at: "2026-12-02T02:30:35Z"
-    last_updated_by: "020-plan"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    last_updated_at: "2026-12-04T05:00:00Z"
+    last_updated_by: "020-003-close"
+    recent_action: "Marked AC-010 Met; four rows stay Unmet on TX-10"
+    next_safe_action: "The operator answers question #20 so TX-10 can build"
     blockers: []
     key_files: []
     session_dedup:
@@ -72,8 +72,8 @@ F=$N/003-composer-editing
 | AC-007 | REQ-007 | Given the lifted `$CR/src/paste_burst.rs`, When its header and `THIRD_PARTY_NOTICES.md` are read, Then the file keeps the Codex NOTICE lines, and the notices name the lifted source path and the pinned commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, pointing at the Apache-2.0 text in the 008-vault section | `rg -c 'OpenAI Codex' $CR/src/paste_burst.rs` prints at least `1`, `rg -c 'Copyright 2025 OpenAI' $CR/src/paste_burst.rs` prints at least `1`, `rg -c 'codex-rs/tui/src/bottom_pane/paste_burst\.rs' $TP` prints at least `1`, and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` | Unmet | held: needs the pinned Codex source (question #20), ADR-001 |
 | AC-008 | REQ-008 | Given the crate, When the format check, the lint and the full test suite run through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0. Observed at `19841ba7239`: fmt exit 0, clippy exit 0, the locked suite exit 0 with 755 passed and 0 failed. Fix round 1 at `39db9e8b300`: fmt exit 0, clippy exit 0, the locked suite exit 0 with 760 passed, 0 failed and 1 ignored | Met | - |
 | AC-009 | REQ-009 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=58` and `violations=0` | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`. Observed: `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58` with `violations=0` | Met | - |
-| AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
-| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed at the close: the first printed `8` (the build row, the seven `z2-` rows and the round 2 row, Z2 round 2 VERDICT pass 0/0/2) and the second printed nothing | Met | - |
+| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed at the close: strict validation prints `RESULT: PASSED`, and `rg -c '\| Unmet \|'` prints `4`: AC-002, AC-007 and AC-012, held with TX-10 (ADR-001, question #20), and this row, which turns Met with them and has no other gap (ADR-007) | Unmet | - |
 | AC-012 | REQ-012 | Given the child's diff, When `Cargo.toml` is compared with the `Base:` sha, Then it is unchanged, so the adapted port adds no dependency (PD-14) | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` | Unmet | held: needs the pinned Codex source (question #20), ADR-001 |
 
 ### Status values
@@ -101,5 +101,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** No
 
-Seven rows are Met and five are open. AC-002, AC-007 and AC-012 are held with TX-10 until the operator allows the read of the pinned Codex source (question #20, ADR-001). AC-010 and AC-011 wait for the narrow Fable re-review of fix round 1, whose rows in `evidence/review.md` read `open`.
+Eight rows are Met and four are open. AC-002, AC-007 and AC-012 are held with TX-10 until the operator allows the read of the pinned Codex source (question #20, ADR-001). AC-011 stays Unmet only because those three rows do (ADR-007). Z2 round 2 returned pass, so AC-010 is Met, and the N1 and N2 follow-up waits on the coordinator's narrow Fable check. The unit stays In Progress until the TX-10 hold is lifted.
 <!-- /ANCHOR:closure -->
