@@ -206,7 +206,8 @@ impl<'t, B: Backend> App<'t, B> {
         None
     }
 
-    /// Hands one message to the reducer through the paste-burst detector, at the time it arrived.
+    /// Hands one message to the reducer through the paste-burst detector, at the time the loop
+    /// took it from its channel. Messages that queued behind a slow draw share one time.
     ///
     /// A terminal without bracketed paste sends a paste as a fast run of keys. A run inside the
     /// detector's window reaches the reducer as one paste, so it is one draft edit and never a
