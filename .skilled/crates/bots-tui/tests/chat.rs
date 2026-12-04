@@ -1630,6 +1630,27 @@ fn tx_04_mono_and_ascii_keep_the_structure() {
     assert_eq!(body.1, open.1 + 4);
 }
 
+/// The operator's own turn draws as it was typed, its stars and backticks kept, while the
+/// reply under it draws the same markers as structure.
+#[test]
+fn tx_04_the_operators_own_turn_keeps_its_markers() {
+    let transcript = Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages: vec![
+            message(Role::Human, "keep **x** and `y`", "ada"),
+            message(Role::Bot, "drew **x** and `y`", "bot"),
+        ],
+    };
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    let rows = draw_frame(&state, 80, 24);
+    let shown = rows.join("\n");
+    assert!(find(&rows, "keep **x** and `y`").is_some(), "{shown}");
+    assert!(find(&rows, "drew x and y").is_some(), "{shown}");
+}
+
 /// A reply whose fence never closes, as one still being written, draws its code and no
 /// backtick, and a reply with no markdown draws as its own text.
 #[test]

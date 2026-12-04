@@ -898,6 +898,45 @@ mod tests {
         assert_eq!(texts(&item)[1], "  ijklmnop");
     }
 
+    /// Inline code inside a heading keeps the code mark, the rest of the line the heading one.
+    #[test]
+    fn tx_04_code_in_a_heading_keeps_its_own_mark() {
+        let lines = render("# Run `cargo test` now", 40);
+        assert_eq!(texts(&lines), vec!["Run cargo test now".to_string()]);
+        assert_eq!(
+            marks(&lines[0]),
+            vec![Mark::Heading, Mark::Code, Mark::Heading]
+        );
+    }
+
+    /// Outside a list a fence keeps to three leading spaces, so one indented four is text and
+    /// opens no block.
+    #[test]
+    fn tx_04_a_fence_four_deep_outside_a_list_is_text() {
+        let lines = render("    ```sh\n    echo hi\n    ```\nafter", 40);
+        for line in &lines {
+            assert_eq!(line.code, None, "{:?} opened a block", line.text());
+        }
+        let three = render("   ```sh\n   echo hi\n   ```", 40);
+        assert_eq!(three.len(), 1);
+        assert_eq!(three[0].code.as_deref(), Some("sh"));
+    }
+
+    /// A list item indented as deep as the width drops its hang, so no hung row draws past it.
+    #[test]
+    fn tx_04_a_hang_with_no_room_is_dropped() {
+        let width = 4;
+        let lines = render("      - ab cd ef gh", width);
+        assert!(lines.len() > 1, "the item wraps");
+        for line in &lines {
+            let drawn = line.text();
+            assert!(
+                UnicodeWidthStr::width(drawn.as_str()) <= width,
+                "{drawn:?} is wider than {width}"
+            );
+        }
+    }
+
     /// A reply with nothing to read as structure comes back as its own text.
     #[test]
     fn tx_04_a_plain_reply_comes_back_as_its_text() {
