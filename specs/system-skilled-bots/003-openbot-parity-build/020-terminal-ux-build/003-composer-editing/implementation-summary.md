@@ -12,7 +12,7 @@ _memory:
     last_updated_at: "2026-12-04T09:20:00Z"
     last_updated_by: "020-003-tx10-fix"
     recent_action: "Fixed the seven TX-10 re-review findings"
-    next_safe_action: "The coordinator merges the fix round and runs the narrow Fable re-check"
+    next_safe_action: "None: the unit is closed; the last check's two P2s are built in 020.005 row 0"
     blockers: []
     key_files: []
     session_dedup:
@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 003-composer-editing |
-| **Status** | In Progress |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
