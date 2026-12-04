@@ -1,0 +1,6 @@
+.skilled/bin/bots.cjs
+.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts
+.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts
+.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts
+.skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts
+.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts

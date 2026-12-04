@@ -1,0 +1,25 @@
+The lineage is complete and verified. Summary:
+
+**Review (3/3 iterations, `stopPolicy: max-iterations`)**
+
+| Iter | Dimension | New | Ratio | Conv |
+|---|---|---|---|---|
+| 1 | correctness — parsing, lazy loads, empty-drain fast path, exit codes | 1 P1 + 2 P2 | 1.00 | 0.00 |
+| 2 | security — claim/owner sidecar, seen marker, child-write matrix, secret read | 1 P2 | 0.125 | 0.875 |
+| 3 | traceability — setup steps, undo records, removal plan, tests | 1 P2 | 0.091 | 0.909 |
+
+**Findings (5 active): 0 P0, 1 P1, 4 P2**
+- **R1-P1-001** `.skilled/bin/bots.cjs:407` — an operator `enqueue --source answer --key <item-id>` takes the exact id/marker a later resume needs, so `bots answer` then reports `duplicate: already queued`, exits 0, and the parked run never resumes (confidence 0.62, downgrade trigger recorded).
+- **R1-P2-001** `:2507` keychain-missing reported as usage exit 2; **R1-P2-002** `:635` intake port bound differs from `schedule install`; **R2-P2-001** `request-queue.ts:385` owner sidecar can outlive its claim and strand a request behind a recycled pid; **R3-P2-001** `:127` help text's guided order ≠ `firstRunSteps` order.
+
+**Verified clean:** the empty-drain fast path (repeats `drainQueue`'s first three reads; returns only on empty-vs-empty), seen-marker exclusive-create, rename discipline, setup drain rollback on all five failure paths, `--check` writes nothing, `--remove` never deletes an operator edit.
+
+**Honest stop state:** findings verdict `CONDITIONAL` in every iteration, but the terminal gates recorded **`coverage` FAIL (`traceability-incomplete`)** — the latest `spec_code` is legitimately `partial` (two open doc/code drifts) and `checklist_evidence` is `notApplicable` (the packet's `acceptance-criteria.md` holds only the template placeholder). Under fan-out strongest-restriction that contributes a merged **FAIL**; it is stated at the top of `review-report.md`, not buried.
+
+**Deviations named:** (1) the `step_seed_coverage_graph` seed was not run — running it after the stop would be provenance theater, so the graph stays unseeded and `graphConvergenceScore` is 0; (2) `deep-review-config.json` `status` was set to `complete` (the workflow's `step_update_config_status`), overriding the persona's read-only-config wording; (3) working JSON files were left in place because the surface's banned-operation list forbids deletion.
+
+Proof: `deep-review-state.jsonl` projection holds 3 `iteration` rows with complete route proof plus `terminal_gates` (`stopReason: maxIterationsReached`) and `synthesis_complete`; deltas `iter-001..003.jsonl`; registry `P0 0 / P1 1 / P2 4`, all four dimensions covered, `corruptionCount 0`; reducer ran after every append; `git status` shows no write outside `specs/system-skilled-bots/004-continuous-improvement/review/cycle-01/lineages/deepseek`.
+
+The operator's one decision: whether `--source` is producer-owned (W1 fixes it as a refusal) or an inert label (which downgrades R1-P1-001 to P2).
+
+FANOUT_LINEAGE_COMPLETE:deepseek

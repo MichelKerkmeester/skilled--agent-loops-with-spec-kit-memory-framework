@@ -1,0 +1,1 @@
+{"stem":"deep_review.synthesis_complete","scope":{"runId":"fanout-luna-1796339596530-y6lz3k","sessionId":"fanout-luna-1796339596530-y6lz3k"},"data":{"mode":"review","totalIterations":3,"activeP0":0,"activeP1":1,"activeP2":1,"dimensionCoverage":0.75,"verdict":"FAIL","releaseReadinessState":"in-progress","stopReason":"maxIterationsReached"}}
