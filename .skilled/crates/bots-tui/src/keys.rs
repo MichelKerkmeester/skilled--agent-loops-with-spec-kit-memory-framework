@@ -1089,11 +1089,20 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Home),
+        when: &[When::ChatTab],
+        action: Action::JumpToTop,
+        label: "Home End jump",
+        description: "Jump to the first or the newest message",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::End),
         when: &[When::ChatTab],
         action: Action::JumpToBottom,
-        label: "End bottom",
-        description: "Jump to the newest line and follow new messages again",
+        label: "Home End jump",
+        description: "Jump to the first or the newest message",
         line: FooterLine::Help,
     },
     Row {
@@ -1810,6 +1819,8 @@ pub enum Action {
     CaretEnd,
     /// Jump the transcript to its newest line, which follows new messages again.
     JumpToBottom,
+    /// Jump the transcript to its first message.
+    JumpToTop,
     /// Set the chat draft aside, bring the set-aside draft back, or swap the two.
     ChatStash,
     /// Replace the backslash before the chat caret with a line feed.
@@ -2955,14 +2966,14 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_forty_five_rows() {
-        assert_eq!(CHAT_ROWS.len(), 45);
+    fn chat_rows_keep_their_count() {
+        assert_eq!(CHAT_ROWS.len(), 46);
         assert_eq!(
             CHAT_ROWS
                 .iter()
                 .filter(|row| row.context == Context::Main)
                 .count(),
-            7
+            8
         );
         assert_eq!(
             CHAT_ROWS

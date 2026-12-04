@@ -2539,3 +2539,62 @@ fn tx_26_a_read_that_moves_the_text_under_a_selection_clears_it() {
     assert_eq!(state.selection, None);
     assert!(update(&mut state, Msg::Release).is_empty());
 }
+
+/// A transcript of `n` turns, each one line, numbered so a frame names which ones it draws.
+fn numbered_transcript(n: usize) -> Transcript {
+    let mut transcript = fresh_transcript();
+    transcript.messages = (1..=n)
+        .map(|at| {
+            let mut one = message(Role::Bot, &format!("reply number {at}"), "bot");
+            one.id = format!("m-{at}");
+            one
+        })
+        .collect();
+    transcript
+}
+
+/// A Chat state on `hello` at rest, the composer not focused, with this transcript landed.
+fn chat_at_rest(cols: u16, rows: u16, transcript: Transcript) -> State {
+    let mut state = chat_state_at(cols, rows, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state
+}
+
+/// `Home` at rest jumps to the first message and `End` back to the newest, drawn on the last
+/// transcript row with no newer marker, and the follow holds again. While typing both keys stay
+/// with the caret.
+#[test]
+fn tx_12_home_and_end_jump_to_either_end_of_the_transcript() {
+    for (cols, rows) in [(80u16, 24u16), (120, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        update(&mut state, Msg::Key(Key::Home));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom,
+            bots_tui::state::chat_max_scroll(&state),
+            "{cols}x{rows}: Home reaches the top"
+        );
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        let text = drawn.join("\n");
+        assert!(
+            text.contains("reply number 1\n") || text.contains("reply number 1 "),
+            "{text}"
+        );
+        assert!(!text.contains("reply number 40"), "{text}");
+        update(&mut state, Msg::Key(Key::End));
+        assert_eq!(state.chat_view.scroll_from_bottom, 0);
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        let text = drawn.join("\n");
+        assert!(text.contains("reply number 40"), "{text}");
+        assert!(!text.contains("Jump to bottom"), "{text}");
+        // While typing, Home moves the caret and leaves the scroll alone.
+        let mut typing = state.clone();
+        update(&mut typing, Msg::Key(Key::Enter));
+        for c in "hi".chars() {
+            update(&mut typing, Msg::Key(Key::Char(c)));
+        }
+        update(&mut typing, Msg::Key(Key::Home));
+        assert_eq!(typing.chat_view.caret, 0);
+        assert_eq!(typing.chat_view.scroll_from_bottom, 0);
+    }
+}

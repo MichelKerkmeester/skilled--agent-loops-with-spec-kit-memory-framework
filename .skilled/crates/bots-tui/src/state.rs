@@ -2657,6 +2657,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::CaretHome
         | Action::CaretEnd
         | Action::JumpToBottom
+        | Action::JumpToTop
         | Action::WordLeft
         | Action::WordRight
         | Action::DeleteWordBefore
@@ -3590,6 +3591,10 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Action::JumpToBottom => {
                 state.chat_view.scroll_from_bottom = 0;
+                Vec::new()
+            }
+            Action::JumpToTop => {
+                state.chat_view.scroll_from_bottom = chat_max_scroll(state);
                 Vec::new()
             }
             Action::EnterText => {

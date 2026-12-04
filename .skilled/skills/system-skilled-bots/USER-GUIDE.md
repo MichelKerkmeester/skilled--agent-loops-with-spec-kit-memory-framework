@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.31.0
+version: 1.2.32.0
 ---
 
 # Skilled Bots User Guide
@@ -1231,6 +1231,7 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 |---|---|
 | `Up` and `Down` | Scroll the transcript one line |
 | `PgUp` and `PgDn` | Scroll the transcript one window |
+| `Home` and `End` | Jump to the first message or to the newest, which follows new messages again |
 | `Enter` | Start typing a message to the chosen bot |
 | `b` | Open the bot picker |
 
