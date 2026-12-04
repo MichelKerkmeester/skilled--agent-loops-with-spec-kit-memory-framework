@@ -3342,11 +3342,13 @@ fn tx_26_a_click_on_an_inbox_row_selects_it_and_nothing_else_does() {
 
 /// A click on a routine selects it, also beside the bots sidebar, and a click on the caption, on
 /// the blank row between two routines or below the last one selects nothing.
+///
+/// The click on `digest` comes first, so a blank row read as the `audit` block beside it would
+/// move the selection and fail.
 #[test]
 fn tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does() {
     for (cols, rows) in [(80, 24), (140, 30)] {
         let mut state = routines_with_runs(cols, rows);
-        let audit = state.routines_view.selected.clone();
         let frame = draw(&state, cols, rows);
         let (column, digest_row) = cell_of(&frame, 2, "digest");
         let (_, audit_row) = cell_of(&frame, usize::from(digest_row) + 1, "audit");
@@ -3356,29 +3358,38 @@ fn tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does() {
             "{cols}: no gap:\n{}",
             frame.join("\n")
         );
+        click(&mut state, column, digest_row);
+        let digest = Some(BotId("digest".to_string()));
+        assert_eq!(
+            state.routines_view.selected, digest,
+            "{cols}: the click on digest selected nothing"
+        );
+
         let caption = cell_of(&frame, 2, "2 routines").1;
-        for (what, row) in [("the caption", caption), ("the gap", gap as u16)] {
+        // The row under the last routine's block, whose own blank row belongs to the routine.
+        let below = usize::from(cell_of(&frame, usize::from(audit_row), "last run").1) + 1;
+        assert!(
+            blank_from(&frame[below], column),
+            "{cols}: no blank row under the list:\n{}",
+            frame.join("\n")
+        );
+        for (what, row) in [
+            ("the caption", caption),
+            ("the gap", gap as u16),
+            ("the row below the list", below as u16),
+        ] {
             click(&mut state, column, row);
             assert_eq!(
-                state.routines_view.selected, audit,
+                state.routines_view.selected, digest,
                 "{cols}: {what} selected a routine"
             );
         }
-        // The first blank row under the last routine's block.
-        let below = (usize::from(audit_row)..frame.len() - 3)
-            .find(|row| blank_from(&frame[*row], column))
-            .expect("a blank row under the list");
-        click(&mut state, column, below as u16);
-        assert_eq!(
-            state.routines_view.selected, audit,
-            "{cols}: the row below selected a routine"
-        );
 
-        click(&mut state, column, digest_row);
+        click(&mut state, column, audit_row);
         assert_eq!(
             state.routines_view.selected,
-            Some(BotId("digest".to_string())),
-            "{cols}: the click on digest selected nothing"
+            Some(BotId("audit".to_string())),
+            "{cols}: the click on audit selected nothing"
         );
     }
 }
