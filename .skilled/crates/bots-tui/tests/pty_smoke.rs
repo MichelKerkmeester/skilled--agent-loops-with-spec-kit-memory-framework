@@ -1216,8 +1216,15 @@ fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_co
         write_held_shim,
     );
     // The status row's notice counts the open items, so it proves the first read landed with one
-    // item held back.
-    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    // item held back. Its exact count is waited for, because the Activity caption also says
+    // `need you` and counts activity rows rather than the held inbox read.
+    let held = open - 1;
+    let notice_text = if held == 1 {
+        "1 needs you".to_string()
+    } else {
+        format!("{held} need you")
+    };
+    wait_screen(&session.output, &notice_text, Duration::from_secs(15));
     let offset = written(&session.output);
     std::fs::write(dir.join(SHOWN_MARKER), b"").expect("the marker is written");
     press(&mut session.keys, b"r");
