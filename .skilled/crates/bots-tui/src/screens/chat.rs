@@ -61,7 +61,15 @@ fn chat_line(
     width: usize,
 ) -> Line<'static> {
     match line {
-        ChatLine::Earlier(n) => scroll_marker::earlier_line(*n, width, look),
+        ChatLine::Earlier(n) => {
+            // The newest operator line among the turns cut above the window.
+            let above = state.chat.rows.messages[..(*n).min(state.chat.rows.messages.len())]
+                .iter()
+                .rev()
+                .find(|message| matches!(message.role, crate::model::Role::Human))
+                .map(|message| message.text.as_str());
+            scroll_marker::earlier_line_naming(*n, above, width, look)
+        }
         ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, look),
         ChatLine::Text(text) => turn::text_line(state, look, text, width),
         ChatLine::Meta(index) => turn::meta_line(state, look, *index, width),

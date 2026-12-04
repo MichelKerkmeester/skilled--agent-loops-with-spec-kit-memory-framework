@@ -57,7 +57,7 @@ A message is a label line, then its text on lines indented four columns and wrap
 
 The glyphs are the screen's own: `✓` done, `✗` failed, `!` needs you, `·` working, each with its ASCII fallback from the screen's glyph table. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/glyph-table.md:25-30] `<HH:MM>` is the message's `at` in UTC, read by the crate's existing `model::parse_utc`, because the crate adds no time crate (A6) and every other frame is drawn in UTC.
 
-A window that cannot hold every message drops whole messages from the top and draws `  ↑ <n> earlier messages · PgUp` in their place, followed by a blank line, so no message is ever drawn without its label.
+A window that cannot hold every message drops whole messages from the top and draws `  ↑ <n> earlier messages · PgUp` in their place, followed by a blank line, so no message is ever drawn without its label. When an operator line is among the dropped messages, the marker also names the newest one after a separator, in the muted facts ink and clipped to the row.
 
 The composer shows the tail of a draft that is wider than its row, so the newest typed character is always on screen. A draft is one line, because `Enter` sends it and no key inserts a line feed. A stored message can still hold line feeds, which a bot reply brings (D10 in `contracts/decisions.md`).
 
@@ -403,7 +403,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  hello · 5 messages · working
 
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -478,7 +478,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -554,7 +554,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -632,7 +632,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -706,7 +706,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -782,7 +782,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 5 messages
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -858,7 +858,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages · stale 2m
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago

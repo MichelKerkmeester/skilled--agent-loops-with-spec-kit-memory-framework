@@ -1554,7 +1554,7 @@ cursor 3,35
  hello · 5 messages · working
 
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -1588,6 +1588,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-28 fg=Reset bg=Reset mod=DIM
+style 5:33-69 fg=Reset bg=Reset mod=DIM
 style 8:1-23 fg=Reset bg=Reset mod=DIM
 style 11:1-17 fg=Reset bg=Reset mod=DIM
 style 14:1-22 fg=Reset bg=Reset mod=DIM
@@ -1703,7 +1704,7 @@ cursor 3,4
  hello · 5 messages · working
 
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -1737,6 +1738,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-28 fg=Reset bg=Reset mod=DIM
+style 5:33-69 fg=Reset bg=Reset mod=DIM
 style 8:1-23 fg=Reset bg=Reset mod=DIM
 style 11:1-17 fg=Reset bg=Reset mod=DIM
 style 14:1-22 fg=Reset bg=Reset mod=DIM
@@ -1755,7 +1757,7 @@ cursor 3,19
  hello - 5 messages - working
 
 
-   ^ 2 earlier messages - PgUp
+   ^ 2 earlier messages - PgUp - what changed on main since yesterday?
 
  > @digest summarize the open review threads
    ada > digest - 9m ago
@@ -1789,6 +1791,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-28 fg=Reset bg=Reset mod=DIM
+style 5:33-69 fg=Reset bg=Reset mod=DIM
 style 8:1-23 fg=Reset bg=Reset mod=DIM
 style 11:1-17 fg=Reset bg=Reset mod=DIM
 style 14:1-22 fg=Reset bg=Reset mod=DIM
@@ -1948,7 +1951,7 @@ cursor 3,35
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -1983,6 +1986,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -2091,7 +2095,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -2126,6 +2130,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -2142,7 +2147,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 6 messages
 
-   ^ 2 earlier messages - PgUp
+   ^ 2 earlier messages - PgUp - what changed on main since yesterday?
 
  > @digest summarize the open review threads
    ada > digest - 9m ago
@@ -2177,6 +2182,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -2331,7 +2337,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -2366,6 +2372,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -2476,7 +2483,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -2511,6 +2518,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -2528,7 +2536,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 6 messages
 
-   ^ 2 earlier messages - PgUp
+   ^ 2 earlier messages - PgUp - what changed on main since yesterday?
 
  > @digest summarize the open review threads
    ada > digest - 9m ago
@@ -2563,6 +2571,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -2722,7 +2731,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -2755,6 +2764,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 6:33-73 fg=Reset bg=Reset mod=DIM
 style 9:1-17 fg=Reset bg=Reset mod=DIM
 style 12:1-22 fg=Reset bg=Reset mod=DIM
 style 14:1-2 fg=Red bg=Reset mod=NONE
@@ -2870,7 +2880,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -2903,6 +2913,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 6:33-73 fg=Reset bg=Reset mod=DIM
 style 9:1-17 fg=Reset bg=Reset mod=DIM
 style 12:1-22 fg=Reset bg=Reset mod=DIM
 style 15:1-16 fg=Reset bg=Reset mod=DIM
@@ -2921,7 +2932,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-   ^ 3 earlier messages - PgUp
+   ^ 3 earlier messages - PgUp - @digest summarize the open review threads
 
  + Two threads wait on you: the release notes and the cache key.
    digest - 9m ago
@@ -2954,6 +2965,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 6:33-73 fg=Reset bg=Reset mod=DIM
 style 9:1-17 fg=Reset bg=Reset mod=DIM
 style 12:1-22 fg=Reset bg=Reset mod=DIM
 style 14:1-2 fg=Red bg=Reset mod=NONE
@@ -3114,7 +3126,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -3149,6 +3161,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -3257,7 +3270,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -3292,6 +3305,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -3308,7 +3322,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 6 messages
 
-   ^ 2 earlier messages - PgUp
+   ^ 2 earlier messages - PgUp - what changed on main since yesterday?
 
  > @digest summarize the open review threads
    ada > digest - 9m ago
@@ -3343,6 +3357,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-69 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 style 10:1-17 fg=Reset bg=Reset mod=DIM
 style 13:1-22 fg=Reset bg=Reset mod=DIM
@@ -3497,7 +3512,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 5 messages
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -3532,6 +3547,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:32-68 fg=Reset bg=Reset mod=DIM
 style 7:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-23 fg=Reset bg=Reset mod=DIM
 style 13:1-17 fg=Reset bg=Reset mod=DIM
@@ -3639,7 +3655,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 5 messages
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -3674,6 +3690,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:32-68 fg=Reset bg=Reset mod=DIM
 style 7:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-23 fg=Reset bg=Reset mod=DIM
 style 13:1-17 fg=Reset bg=Reset mod=DIM
@@ -3690,7 +3707,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 5 messages
 
-   ^ 1 earlier message - PgUp
+   ^ 1 earlier message - PgUp - what changed on main since yesterday?
 
  + Three merges: the lint fix, the changelog and the CI cache bump.
    hello - 10m ago
@@ -3725,6 +3742,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:32-68 fg=Reset bg=Reset mod=DIM
 style 7:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-23 fg=Reset bg=Reset mod=DIM
 style 13:1-17 fg=Reset bg=Reset mod=DIM
@@ -3877,7 +3895,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages · stale 2m
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -3912,6 +3930,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-29 fg=Reset bg=Reset mod=DIM
+style 4:32-68 fg=Reset bg=Reset mod=DIM
 style 7:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-23 fg=Reset bg=Reset mod=DIM
 style 13:1-17 fg=Reset bg=Reset mod=DIM
@@ -4020,7 +4039,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages · stale 2m
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -4055,6 +4074,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-29 fg=Reset bg=Reset mod=DIM
+style 4:32-68 fg=Reset bg=Reset mod=DIM
 style 7:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-23 fg=Reset bg=Reset mod=DIM
 style 13:1-17 fg=Reset bg=Reset mod=DIM
@@ -4071,7 +4091,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 4 messages - stale 2m
 
-   ^ 1 earlier message - PgUp
+   ^ 1 earlier message - PgUp - what changed on main since yesterday?
 
  + Three merges: the lint fix, the changelog and the CI cache bump.
    hello - 10m ago
@@ -4106,6 +4126,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-29 fg=Reset bg=Reset mod=DIM
+style 4:32-68 fg=Reset bg=Reset mod=DIM
 style 7:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-23 fg=Reset bg=Reset mod=DIM
 style 13:1-17 fg=Reset bg=Reset mod=DIM
@@ -5673,7 +5694,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -5699,6 +5720,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-73 fg=Reset bg=Reset mod=DIM
 style 7:1-17 fg=Reset bg=Reset mod=DIM
 style 9:1-78 fg=Reset bg=Reset mod=DIM
 style 10:1-15 fg=Reset bg=Reset mod=DIM
@@ -5713,7 +5735,7 @@ style 14:1-79 fg=Reset bg=Reset mod=DIM
  hello · 4 messages
 
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -5739,6 +5761,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 5:33-73 fg=Reset bg=Reset mod=DIM
 style 8:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-78 fg=Reset bg=Reset mod=DIM
 style 11:1-15 fg=Reset bg=Reset mod=DIM
@@ -5754,7 +5777,7 @@ style 15:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -5780,6 +5803,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 6:33-73 fg=Reset bg=Reset mod=DIM
 style 9:1-17 fg=Reset bg=Reset mod=DIM
 style 11:1-78 fg=Reset bg=Reset mod=DIM
 style 12:1-15 fg=Reset bg=Reset mod=DIM
@@ -6223,7 +6247,7 @@ cursor 3,19
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 10 messages
 
-   ↑ 6 earlier messages · PgUp
+   ↑ 6 earlier messages · PgUp · msg-05
 
  ❯ msg-07
    ada → hello · now
@@ -6258,6 +6282,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-19 fg=Reset bg=Reset mod=DIM
+style 4:33-38 fg=Reset bg=Reset mod=DIM
 style 7:1-19 fg=Reset bg=Reset mod=DIM
 style 10:1-13 fg=Reset bg=Reset mod=DIM
 style 13:1-19 fg=Reset bg=Reset mod=DIM
@@ -6624,7 +6649,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 5 messages
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · msg-01
 
  • msg-02
    hello · now
@@ -6659,6 +6684,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:32-37 fg=Reset bg=Reset mod=DIM
 style 7:1-13 fg=Reset bg=Reset mod=DIM
 style 10:1-19 fg=Reset bg=Reset mod=DIM
 style 13:1-13 fg=Reset bg=Reset mod=DIM
@@ -6675,7 +6701,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · msg-01
 
  ❯ msg-03
    ada → hello · now
@@ -6710,6 +6736,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-38 fg=Reset bg=Reset mod=DIM
 style 7:1-19 fg=Reset bg=Reset mod=DIM
 style 10:1-13 fg=Reset bg=Reset mod=DIM
 style 13:1-19 fg=Reset bg=Reset mod=DIM

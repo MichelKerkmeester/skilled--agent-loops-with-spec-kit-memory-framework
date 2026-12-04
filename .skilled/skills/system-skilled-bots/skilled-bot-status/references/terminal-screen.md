@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.36.0
+version: 1.0.37.0
 ---
 
 # Bots Terminal Screen
@@ -493,7 +493,7 @@ A turn is its text and one muted facts line under it. The operator's turn opens 
 
 A facts line gives who wrote the turn, where it went and how long ago, and it never names a clock time or a date: `  <by> → <bot> · <age>` for the operator, with ` · no reply yet` while nothing answers it and no send is out, `  <bot> · <age>` for a reply and `  <raw role> · <bot> · <age>` for a role the build does not know. A human facts line too wide for the pane drops its age before its names.
 
-A window that sits above the bottom draws `  ↑ <n> earlier messages · PgUp` first, and a scrolled window draws `  ↓ <n> newer messages · Jump to bottom · End` last, shortened to `  ↓ <n> newer · Jump to bottom` and then to `  ↓ Jump to bottom` when the width does not hold the full form, or `  ↓ Jump to bottom · End` when only the newest message's own lines are below. A stale transcript draws `  Messages from the last successful read stay on screen.`
+A window that cuts turns from its top draws `  ↑ <n> earlier messages · PgUp` first, followed by ` · ` and the newest operator line among the cut turns, muted and clipped to the row, so a scrolled reader sees which question the turns below answer, and a scrolled window draws `  ↓ <n> newer messages · Jump to bottom · End` last, shortened to `  ↓ <n> newer · Jump to bottom` and then to `  ↓ Jump to bottom` when the width does not hold the full form, or `  ↓ Jump to bottom · End` when only the newest message's own lines are below. A stale transcript draws `  Messages from the last successful read stay on screen.`
 
 While a send is out the transcript ends with a blank row and the working line, which reads `<marker> <bot> · working… <t>`, where the bot is the one the newest human message names and `<t>` is the elapsed time. The marker steps through the spinner frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` every 250 ms, or `| / - \` under `--ascii`, so the line moves while the bot works.
 

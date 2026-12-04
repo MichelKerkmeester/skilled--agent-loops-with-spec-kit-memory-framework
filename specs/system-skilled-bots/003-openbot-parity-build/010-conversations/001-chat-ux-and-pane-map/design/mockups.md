@@ -57,7 +57,7 @@ A message is a label line, then its text on lines indented four columns and wrap
 
 The glyphs are the screen's own: `✓` done, `✗` failed, `!` needs you, `·` working, each with its ASCII fallback from the screen's glyph table. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/glyph-table.md:25-30] `<HH:MM>` is the message's `at` in UTC, read by the crate's existing `model::parse_utc`, because the crate adds no time crate (A6) and every other frame is drawn in UTC.
 
-A window that cannot hold every message drops whole messages from the top and draws `  ↑ <n> earlier messages · PgUp` in their place, followed by a blank line, so no message is ever drawn without its label.
+A window that cannot hold every message drops whole messages from the top and draws `  ↑ <n> earlier messages · PgUp` in their place, followed by a blank line, so no message is ever drawn without its label. When an operator line is among the dropped messages, the marker also names the newest one after a separator, in the muted facts ink and clipped to the row.
 
 The composer shows the tail of a draft that is wider than its row, so the newest typed character is always on screen. A draft is one line, because `Enter` sends it and no key inserts a line feed. A stored message can still hold line feeds, which a bot reply brings (D10 in `contracts/decisions.md`).
 
@@ -98,16 +98,16 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
+                              hello · 4 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -127,7 +127,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
@@ -139,12 +138,13 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+                                                  hello · 4 bots ready
+                                               Loading the conversation.
 
-
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -174,16 +174,16 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
+                              hello · 4 bots ready
+                            ✓ Last run ended 2m ago
 
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -203,8 +203,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
@@ -216,11 +214,13 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+                                                  hello · 4 bots ready
+                                                ✓ Last run ended 2m ago
 
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -344,8 +344,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯ is the release ready?
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 ```
 
 **120x40**
@@ -389,8 +389,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯ is the release ready?
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 ```
 
 ### Chat, sending
@@ -403,7 +403,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  hello · 5 messages · working
 
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -420,8 +420,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
 ```
 
 **120x40**
@@ -465,8 +465,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
- type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
 ```
 
 ### Chat, reply arrived
@@ -478,7 +478,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -554,7 +554,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -630,10 +630,9 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
 
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
+
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -644,10 +643,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ✗ failed: executor exited 1
    hello · 1m ago
 
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -688,11 +688,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -706,7 +706,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
+   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
 
  ❯ @digest summarize the open review threads
    ada → digest · 9m ago
@@ -782,7 +782,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 5 messages
 
-   ↑ 1 earlier message · PgUp
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -858,8 +858,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages · stale 2m
 
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
+   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -872,10 +871,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
    Messages from the last successful read stay on screen.
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -916,11 +916,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -934,24 +934,24 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
 
+                     No messages yet. The last read failed.
+
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
 
-
-
-
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -963,9 +963,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
@@ -978,6 +975,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+                                         No messages yet. The last read failed.
+
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -990,13 +992,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
-
-
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```

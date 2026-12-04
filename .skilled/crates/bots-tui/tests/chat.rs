@@ -2829,3 +2829,37 @@ fn tx_16_ctrl_f_finds_and_steps_through_transcript_matches() {
     update(&mut state, Msg::Key(Key::Esc));
     assert_eq!(state.chat_view.draft, "h", "the draft is kept");
 }
+
+/// While turns are cut from the top of the window, its first row names the newest operator line
+/// above it beside the earlier count, clipped to the row, and names none when no operator line is
+/// above it.
+#[test]
+fn tx_22_the_earlier_marker_names_the_operator_line_above_the_window() {
+    let mut transcript = numbered_transcript(20);
+    transcript.messages.insert(
+        0,
+        message(Role::Human, "status of every bot right now", "ada"),
+    );
+    transcript
+        .messages
+        .insert(1, message(Role::Human, "run triage 中文 please", "ada"));
+    for (cols, rows) in [(80u16, 24u16), (40, 24)] {
+        let state = chat_at_rest(cols, rows, transcript.clone());
+        let drawn = frame_and_cursor(&state, cols, rows).0;
+        let top = drawn
+            .iter()
+            .find(|row| row.contains("earlier"))
+            .unwrap_or_else(|| panic!("no earlier marker:\n{}", drawn.join("\n")));
+        let named = if cols >= 80 { "run triage 中" } else { "run" };
+        assert!(top.contains(named), "{cols}: {top}");
+        assert!(!top.contains("status of every"), "{cols}: only the newest");
+        assert!(UnicodeWidthStr::width(top.trim_end()) <= usize::from(cols));
+    }
+    let state = chat_at_rest(80, 24, numbered_transcript(20));
+    let drawn = frame_and_cursor(&state, 80, 24).0;
+    let top = drawn
+        .iter()
+        .find(|row| row.contains("earlier"))
+        .expect("a marker");
+    assert!(top.trim_end().ends_with("PgUp"), "no operator line: {top}");
+}
