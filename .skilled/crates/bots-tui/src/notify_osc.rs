@@ -36,9 +36,10 @@
 // as a `TERM_PROGRAM` allow-list with a tmux check and a non-terminal check,
 // together with the tmux wrap; the OSC 777 form and its title were dropped, so
 // only OSC 9 is posted; `notify` writes to the writer it is given rather than
-// to stdout; the items are public to the crate's callers; the tests use the
-// standard `assert_eq!`, the OSC 777 snapshot test was dropped with that form
-// and the Ghostty test keeps only its OSC 9 case.
+// to stdout; `passes_through_tmux` was added so the caller can ring the bell
+// after a wrapped sequence; the items are public to the crate's callers; the
+// tests use the standard `assert_eq!`, the OSC 777 snapshot test was dropped
+// with that form and the Ghostty test keeps only its OSC 9 case.
 
 //! Writes terminal desktop notifications, wrapping the OSC sequence for tmux when needed.
 
@@ -150,6 +151,12 @@ impl OscBackend {
     /// notification.
     pub fn detect() -> Option<Self> {
         NotificationCapabilities::detect().map(Self::new)
+    }
+
+    /// Whether the notification is wrapped for tmux, which drops it unless the operator allowed
+    /// passthrough, so the caller still rings the plain bell after it.
+    pub fn passes_through_tmux(&self) -> bool {
+        self.dcs_passthrough
     }
 
     /// Writes one notification for `message` to `out` and flushes it.

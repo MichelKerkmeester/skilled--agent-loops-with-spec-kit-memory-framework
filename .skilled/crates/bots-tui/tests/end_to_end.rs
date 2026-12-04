@@ -310,6 +310,18 @@ fn tx_01_inside_tmux_the_notification_is_wrapped_for_tmux() {
         "{:?}",
         written(&bytes)
     );
+    // tmux drops a passthrough sequence unless the operator allowed it, so the plain bell follows
+    // the wrapped one and the flag always alerts something.
+    assert_eq!(
+        bells(&bytes),
+        2,
+        "one bell byte ends the wrapped sequence and one plain bell follows it"
+    );
+    assert!(
+        written(&bytes).contains("\x1bPtmux;\x1b\x1b]9;bots: 2 waiting\x07\x1b\\\x07"),
+        "the plain bell comes after the wrap: {:?}",
+        written(&bytes)
+    );
 }
 
 /// A terminal off the allow-list, or a stdout that is not a terminal, gets the plain bell on a

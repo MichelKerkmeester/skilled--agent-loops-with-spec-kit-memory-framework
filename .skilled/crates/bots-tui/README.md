@@ -128,7 +128,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--skilled-tree <path>` | The skilled tree the screen runs `bots` from. Required unless `--version` is given. |
 | `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. It draws mono as well when stdout is not a terminal, so a piped or redirected screen writes no colour. |
 | `--ascii` | Draws every cell from the ASCII set. |
-| `--bell` | When a read finds more open inbox items than the read before, posts one OSC 9 desktop notification naming the count on iTerm2, WezTerm or Ghostty, wrapped for tmux inside tmux, and rings the plain bell on any other terminal. A stdout that is not a terminal only ever gets the bell. Off by default. |
+| `--bell` | When a read finds more open inbox items than the read before, posts one OSC 9 desktop notification naming the count on iTerm2, WezTerm or Ghostty, wrapped for tmux inside tmux and followed there by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and rings the plain bell on any other terminal. A stdout that is not a terminal only ever gets the bell. Off by default. |
 | `--mouse` | Captures the mouse so the wheel scrolls and a click selects a tab, off by default, and without it the terminal keeps its own selection. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
