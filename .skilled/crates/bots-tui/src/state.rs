@@ -5123,14 +5123,17 @@ pub fn working_count(state: &State) -> usize {
         .count()
 }
 
-/// The first run that was working in the read before and is done or failed in this one,
-/// matched by bot and run id, with a count of the others that finished in the same read.
+/// A run that was working in the read before and is done or failed in this one, matched by bot
+/// and run id, with a count of the others that finished in the same read.
+///
+/// A failure leads whatever the read order, so a run that failed is never hidden in the count
+/// behind one that finished well. Otherwise the first run in read order leads.
 pub fn finished_run(
     before: &[ActivityGroup],
     after: &[ActivityGroup],
     now: EpochMs,
 ) -> Option<Finished> {
-    let mut finished = after
+    let finished: Vec<&ActivityRow> = after
         .iter()
         .flat_map(|group| group.rows.iter())
         .filter(|row| matches!(row.state, RunState::Done | RunState::Failed))
@@ -5143,13 +5146,16 @@ pub fn finished_run(
                         && old.run_id == row.run_id
                         && old.state == RunState::Working
                 })
-        });
-    let first = finished.next()?;
-    let more = finished.count();
+        })
+        .collect();
+    let first = finished
+        .iter()
+        .find(|row| row.state == RunState::Failed)
+        .or_else(|| finished.first())?;
     Some(Finished {
         bot: first.bot_id.clone(),
         state: first.state.clone(),
-        more,
+        more: finished.len() - 1,
         until: now + FINISHED_MS,
     })
 }

@@ -703,7 +703,7 @@ The Z2 round 1 review's P2-2, "the first spinner step can lag up to a second aft
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted |
+| **Status** | Accepted. Its read-order clause, the first run read leads, is superseded by Q118 (question #21): a failed run leads, see ADR-012. The `+N` count and the failed roles stand. The text below is kept as it was decided |
 | **Date** | 2026-12-04 |
 | **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
 
@@ -1085,3 +1085,94 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 **How to roll back**: edit `OSC9_TERMINALS` to change the list, or revert the TX-01 commit to return to the bell alone.
 <!-- /ANCHOR:adr-011-impl -->
 <!-- /ANCHOR:adr-011 -->
+
+---
+
+<!-- ANCHOR:adr-012 -->
+## ADR-012: A failed run leads the finished-run line whatever the read order
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The operator ruled the row (Q118, question #21: "Lead with the failure"). The unit orchestrator took the reading on the read window, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-012-context -->
+### Context
+
+ADR-008 named the first run in read order and counted the rest. Z2 round 2's N3 showed the cost: when a done run reads before a failed one in the same Activity read, the line says `✓ hello done +1` and the failure hides in the count. Question #21 put it to the operator, and Q118 rules that the line leads with the failure whenever a failed run finished in the same window.
+
+### Constraints
+
+- The line stays one row, with the `+N` count and the failed roles of ADR-008.
+- REQ-003 says what the line names, not in what order, so no requirement changes.
+<!-- /ANCHOR:adr-012-context -->
+
+---
+
+<!-- ANCHOR:adr-012-decision -->
+### Decision
+
+**We chose**: `finished_run` names the first failed run among the runs one read saw finish, and the first run read when none failed. The rest are counted as before, and a failed run draws in `roles.mark_failed` and `roles.status_failed`. `tx_08_a_failure_leads_the_line_when_a_done_run_reads_first` reads a done row first and asserts `✗ digest failed +2` in the failed roles.
+
+**The window read as one Activity read**: the task names the case of a done row read before a failed one, which is one read. A failure standing from an earlier read is still replaced by a later read that only saw runs finish well, as before. Keeping the failure standing across reads changes how long the line stands and what `+N` counts across reads, so it is put to the operator as question #31 rather than built.
+<!-- /ANCHOR:adr-012-decision -->
+
+---
+
+<!-- ANCHOR:adr-012-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **A failure leads within one read (chosen)** | the ruled case, no timer change | a later read can still replace a standing failure | 8/10 |
+| A failure leads across reads until its five seconds end | no failure is ever replaced early | changes REQ-003's five seconds and the count's meaning without a ruling | 5/10 |
+| Keep read order (ADR-008) | no change | reversed by Q118 | 1/10 |
+
+**Why this one**: it builds what Q118 ruled for the case it names, and leaves the wider reading to the operator.
+<!-- /ANCHOR:adr-012-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-012-consequences -->
+### Consequences
+
+**What improves**: a failure that finishes with other runs is never hidden in their count.
+
+**What it costs**: a done run read before the failure is counted, not named, for the five seconds.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A later read replaces a standing failure | L | question #31; the Activity list keeps the failed row |
+<!-- /ANCHOR:adr-012-consequences -->
+
+---
+
+<!-- ANCHOR:adr-012-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Q118 rules it |
+| 2 | **Beyond Local Maxima?** | PASS | the options were weighed |
+| 3 | **Sufficient?** | PASS | the new `tx_08_` test and the three before it pass |
+| 4 | **Fits Goal?** | PASS | REQ-003 holds as written |
+| 5 | **Open Horizons?** | PASS | question #31 keeps the wider reading open |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-012-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-012-impl -->
+### Implementation
+
+**What changes**: `finished_run` in `src/state.rs`, one test in `tests/panes.rs` and the finished-line sentence in the crate README and `terminal-screen.md`.
+
+**How to roll back**: take `finished.first()` again in `finished_run`.
+<!-- /ANCHOR:adr-012-impl -->
+<!-- /ANCHOR:adr-012 -->
