@@ -1,0 +1,367 @@
+{
+  "sessionId": "fanout-deepseek-1796348560447-gbirdp",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 2,
+    "timestamp": "2026-12-04T01:48:54.594Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "A read-only route builds the status index and applies retention: /bots:status writes and deletes while it claims it only reads",
+      "file": ".skilled/commands/bots/status.md",
+      "line": 21,
+      "description": "The /bots:status route states it only reads and never rewrites the status index, but its status and activity verbs build the index when it is missing, which writes a new index file and executes retention deletes.",
+      "findingClass": "behavior-contract",
+      "deltaStatus": "active",
+      "scopeProof": "The claim lives in .skilled/commands/bots/status.md:21, .skilled/commands/bots/assets/bots-status-auto.yaml:17-21 and .skilled/skills/system-skilled-bots/command-metadata.json:157; the contradicting write path is .skilled/skills/system-skilled-bots/runtime/lib/status.ts:490 through status-index.ts:684-757, reached from .skilled/bin/bots.cjs:2897.",
+      "affectedSurfaceHints": [
+        ".skilled/commands/bots/status.md",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml",
+        ".skilled/commands/bots/assets/bots-status-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt",
+        ".skilled/skills/system-skilled-bots/command-metadata.json"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "The /bots:schedule id and flag surface omits the ids and flags the CLI installs for intake jobs",
+      "file": ".skilled/skills/system-skilled-bots/command-metadata.json",
+      "line": 106,
+      "description": "The metadata argument hint lists only <bot-id|listen:<channel>>, the presentation usage line only <bot-id>, and no surface names intake:<provider>, --port or --team, while the CLI documents and accepts bots schedule install intake:<provider> --port <n> and --team <id>.",
+      "findingClass": "metadata-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The drifting surfaces are .skilled/skills/system-skilled-bots/command-metadata.json:106, .skilled/commands/bots/assets/bots-schedule-presentation.txt:36 and .skilled/commands/bots/schedule.md:15; the CLI surface they omit is .skilled/bin/bots.cjs:66-73 with installer.ts:105-150 and installer.ts:1180.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/command-metadata.json",
+        ".skilled/commands/bots/schedule.md",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "--as is exposed by one /bots:run surface, omitted by two others and missing from the metadata hint",
+      "file": ".skilled/commands/bots/run.md",
+      "line": 3,
+      "description": "The /bots:run argument hint and metadata hint omit --as, which the presentation usage line, the workflow inputs and the CLI all expose.",
+      "findingClass": "metadata-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The argument hint at .skilled/commands/bots/run.md:3 and command-metadata.json:53 omit --as, while .skilled/commands/bots/assets/bots-run-presentation.txt:52 and the workflow input at bots-run-auto.yaml:41 include it; the CLI accepts it at .skilled/bin/bots.cjs:238 and prints it at bots.cjs:38.",
+      "affectedSurfaceHints": [
+        ".skilled/commands/bots/run.md",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt",
+        ".skilled/skills/system-skilled-bots/command-metadata.json"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "The mode packet claims a Bash allowlist the command files never declare",
+      "file": ".skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md",
+      "line": 26,
+      "description": "The routing packet says the three CLI routes are limited to the bots CLI by their Bash allowlist and the status router says its Bash grant covers only four verbs, but every router grants bare Bash with no pattern restriction and no generated contract supplies one.",
+      "findingClass": "contract-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The claim is .skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md:26 plus .skilled/commands/bots/status.md:21 and .skilled/commands/bots/assets/bots-status-auto.yaml:20-21; the contradicting frontmatter is line 4 of status.md, run.md, schedule.md and doctor/bots.md, mirrored at .opencode/commands/bots/status.md:4.",
+      "affectedSurfaceHints": [
+        ".skilled/commands/bots/status.md",
+        ".skilled/commands/bots/run.md",
+        ".skilled/commands/bots/schedule.md",
+        ".skilled/commands/doctor/bots.md",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml",
+        ".skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-002",
+      "severity": "P2",
+      "title": "The /bots:create confirm checkpoint sits after the only write, so its Cancel reports a cancelled run on a file that already exists",
+      "file": ".skilled/commands/bots/assets/bots-create-confirm.yaml",
+      "line": 48,
+      "description": "The create confirm workflow writes the BOT.md before its single checkpoint, whose Cancel option ends the run with STATUS=CANCELLED while the written file stays on disk.",
+      "findingClass": "gate-placement",
+      "deltaStatus": "active",
+      "scopeProof": "The write step is .skilled/commands/bots/assets/bots-create-confirm.yaml:45 and the checkpoint that follows it is lines 48-53 with STATUS=CANCELLED at line 62; the doc fixing that placement is .skilled/commands/bots/create.md:73; the four contrasting pre-action checkpoints are in the run, schedule, status and doctor confirm workflows.",
+      "affectedSurfaceHints": [
+        ".skilled/commands/bots/assets/bots-create-confirm.yaml",
+        ".skilled/commands/bots/create.md",
+        ".skilled/commands/bots/assets/bots-create-presentation.txt",
+        ".skilled/skills/system-skilled-bots/command-metadata.json"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-003",
+      "severity": "P2",
+      "title": "The /bots:run channel subverb enumeration omits setup, the one subverb the router documents and the CLI implements",
+      "file": ".skilled/commands/bots/assets/bots-run-auto.yaml",
+      "line": 38,
+      "description": "Two of the three run surfaces enumerate channel subverbs without setup, while the router's required-input section documents channel setup and the CLI implements it.",
+      "findingClass": "surface-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The enumerations are .skilled/commands/bots/assets/bots-run-auto.yaml:38, .skilled/commands/bots/assets/bots-run-confirm.yaml:40 and .skilled/commands/bots/assets/bots-run-presentation.txt:22; the router documents setup at .skilled/commands/bots/run.md:15 and the CLI accepts it at .skilled/bin/bots.cjs:442 and .skilled/bin/bots.cjs:528.",
+      "affectedSurfaceHints": [
+        ".skilled/commands/bots/run.md",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 2,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "scope",
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 5
+  },
+  "openFindingsCount": 6,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {}
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [],
+  "cleanSearchProof": [],
+  "searchCoverage": {
+    "requiredBugClasses": [],
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 4,
+      "executed": 4,
+      "pass": 3,
+      "partial": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 2,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/bin/bots.cjs:442",
+          ".skilled/bin/bots.cjs:528"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "Re-checked the channel parser on the second pass; setup is a first-class subverb, the basis for R2-P2-003, and no other command-line drift was added."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          ".skilled/commands/bots/status.md:2-4"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "No checklist.md governs a command pack; recorded notApplicable rather than a silent pass."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md:26"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "pass",
+        "summary": "Mode-to-command mapping matches command-metadata ownerMode; only the permission claim drifts (R2-P2-001)."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".opencode/commands/bots/status.md:4",
+          ".skilled/commands/bots/status.md:4"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "agent_cross_runtime",
+        "status": "pass",
+        "summary": "The sampled runtime mirror carries the same frontmatter as the canonical command file; no drift in that one mirror."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/feature-catalog/scheduling/launchd-installer.md:61",
+          ".skilled/skills/system-skilled-bots/feature-catalog/status/status-and-inbox-report.md:67",
+          ".skilled/skills/system-skilled-bots/feature-catalog/runs/bot-runner.md:60",
+          ".skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md:26"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "partial",
+        "summary": "Handler rows match the four routers; the routing packet's Bash-allowlist claim has no implementation in the command files (R2-P2-001)."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "notApplicable",
+        "summary": "The playbook covers CLI capability pages; a grep for the four command names returned no page, so no command-surface capability claim applies."
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

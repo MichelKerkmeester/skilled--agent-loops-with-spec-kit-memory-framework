@@ -9,14 +9,15 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "cycle-02"
-    recent_action: "Cycle 02 checked the docs and guides against the code and landed ten doc fixes"
-    next_safe_action: "Cycle 03 reviews the slash commands and their assets"
+    last_updated_by: "cycle-03"
+    recent_action: "Cycle 03 checked the slash commands and their assets against the CLI and landed eight fixes"
+    next_safe_action: "Cycle 04 reviews the CLI UX: help, errors and setup"
     blockers: []
     key_files:
       - "specs/system-skilled-bots/004-continuous-improvement/cycles.md"
       - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-01/review-report.md"
       - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-02/review-report.md"
+      - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/review-report.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "ci-loop-cycle-01"
@@ -39,7 +40,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-continuous-improvement |
-| **Completed** | In progress, cycle 02 of the overnight loop on 2026-12-04 |
+| **Completed** | In progress, cycle 03 of the overnight loop on 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -68,6 +69,13 @@ Cycle 02 checked the docs and guides against the code. You get these fixes, all 
 - The secret errors say Ctrl+C or Ctrl+D at the prompt prints `secret-no-input`, and explain the keychain bound as a hex-encoded command line.
 - The setup answer names every folder an identity holds, the commit leg names the master hook switch, the drain entry names `claim-orphaned`, the status reference points at the test that pins the JSON error shape, and the install guide's manual screen build uses `--locked` like the CLI.
 
+Cycle 03 checked the slash commands and their assets against the CLI. You get these fixes, all in the command docs, their assets and the command metadata:
+
+- `/bots:schedule` names every job id it takes (`drain`, `listen:<channel>`, `daemon:signal`, `tunnel:whatsapp`, `intake:<provider>`) and passes `--port` and `--team` on an intake install; it no longer quotes a status row for a job that draws none.
+- `/bots:run` lists `channel setup`, shows `--as` in its hint and single-quotes operator text in the commands it builds.
+- `/bots:status` says what a read writes on its own (the first read builds the index and applies retention) and that its Bash allowlist is declared, not enforced.
+- `/doctor:bots` shows `workflow-chain` lines in its workflow block, and a `/bots:create` cancel says the draft it already wrote stays on disk.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -78,6 +86,7 @@ Cycle 02 checked the docs and guides against the code. You get these fixes, all 
 | `.skilled/skills/system-skilled-bots/runtime/tests/*.vitest.ts` | Modified | One failing-first test per fix |
 | `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modified | Names the two new enqueue refusals (cycle 01); the secret prompt abort, the keychain bound and every identity folder (cycle 02) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `INSTALL-GUIDE.md`, the run and status references, three request catalog entries | Modified | Cycle 02 doc fixes, one file per commit |
+| `.skilled/commands/bots/**`, `.skilled/commands/doctor/bots.md` and its assets, `command-metadata.json`, the command index rows, the generated command bridge, the hub routing catalog entry | Modified | Cycle 03 command fixes, one fix per commit |
 | `specs/system-skilled-bots/004-continuous-improvement/` | Created | This packet, `cycles.md` and `review/cycle-01/` |
 <!-- /ANCHOR:what-built -->
 
@@ -114,6 +123,8 @@ Each fix went to one CLI worker as a one-change brief. Then the orchestrator ran
 | Packet strict validation | RESULT: PASSED |
 | Cycle 02 runtime suite on `17ba62195f3` | PASS, 73 files, 1628 tests, exit 0 (doc-only cycle, no new tests) |
 | Cycle 02 typecheck and playbook | PASS, exit 0; scenarios=58 violations=0 |
+| Cycle 03 runtime suite on `d68ecdc56a7` | PASS, 73 files, 1628 tests, exit 0 (command-doc cycle, no runtime change; no runtime test reads the command files) |
+| Cycle 03 typecheck, playbook and routes | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---

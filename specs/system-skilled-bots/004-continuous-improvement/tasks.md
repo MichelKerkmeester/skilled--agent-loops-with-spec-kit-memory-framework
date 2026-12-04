@@ -53,6 +53,8 @@ contextType: "general"
 - [x] T014 Run the cycle 02 review fan-out on the docs against the code (`PKT/review/cycle-02/`). Verify: each lineage folder under `review/cycle-02/lineages/` holds `review-report.md`, and `fanout-merge.cjs` prints `active_p1":1`.
 - [x] T015 Move the architecture map's anchors to the current code (`.skilled/skills/system-skilled-bots/ARCHITECTURE.md`). Verify: `sed -n 3287p .skilled/bin/bots.cjs` prints `async function main`, the line the map cites for `main`.
 - [x] T016 Fix the confirmed doc P2s, one file per commit (`USER-GUIDE.md`, `INSTALL-GUIDE.md`, the run and status references, three request catalog entries). Verify: `git log --oneline d178b3546f0..HEAD -- .skilled` lists nine cycle 02 commits.
+- [x] T019 Run the cycle 03 review fan-out on the slash commands and their assets (`PKT/review/cycle-03/`), plus a SWE-2 max pass (`PKT/review/cycle-03-swe/`). Verify: `ls PKT/review/cycle-03/lineages/*/iterations` lists two iterations per lineage.
+- [x] T020 Fix the confirmed command findings, one fix per commit (`.skilled/commands/bots/**`, `.skilled/commands/doctor/bots.md` and its assets, the bots command metadata). Verify: `node .skilled/commands/doctor/scripts/command-catalog-mirror-check.cjs --check` prints no `/bots:` divergence.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -65,6 +67,8 @@ contextType: "general"
 - [x] T012 Validate this packet strictly (`PKT`). Verify: `validate.sh PKT --strict --quiet` prints `RESULT: PASSED`.
 - [x] T017 Run the full gates on the cycle 02 head (`RT`). Verify: `LOCK RT npm test` prints `Tests  1628 passed (1628)` with exit 0, typecheck exits 0, and the playbook validator prints `scenarios=58 violations=0`.
 - [x] T018 Write the cycle 02 row (`PKT/cycles.md`). Verify: `rg -n '^\| 02 ' PKT/cycles.md` prints two lines, the cycle row and the crate hand-off row.
+- [x] T021 Run the full gates on the cycle 03 head (`RT`). Verify: `LOCK RT npm test` prints `Tests  1628 passed (1628)` with exit 0, typecheck exits 0, the playbook validator prints `scenarios=58 violations=0` and `compiled-route-sync.cjs --check` exits 0.
+- [x] T022 Write the cycle 03 row (`PKT/cycles.md`). Verify: `rg -n '^\| 03 ' PKT/cycles.md` prints four lines: the cycle row, the crate hand-off row and two route notes.
 <!-- /ANCHOR:phase-3 -->
 
 ---

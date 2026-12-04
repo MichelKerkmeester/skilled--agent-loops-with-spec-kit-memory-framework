@@ -1,0 +1,537 @@
+{
+  "sessionId": "fanout-luna-1796348560447-gbirdp",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 2,
+    "timestamp": "2026-12-04T02:38:36.677Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "LUNA-R1-P2-001",
+      "severity": "P2",
+      "title": "Channel setup is missing from the /bots:run workflow input contract",
+      "file": ".skilled/commands/bots/assets/bots-run-auto.yaml",
+      "line": 38,
+      "description": "The router, CLI and mode packet expose channel setup, while both workflow inputs and the presentation input list omit it.",
+      "findingClass": "correctness",
+      "deltaStatus": "open",
+      "scopeProof": "The command workflow and presentation lines are in the pre-bound target; code and mode packet are read-only comparators.",
+      "affectedSurfaceHints": [
+        "/bots:run channel setup",
+        "channel first-run onboarding",
+        "auto/confirm input parity"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "LUNA-R2-P2-001",
+      "severity": "P2",
+      "title": "The status argument hint overstates where --all is accepted",
+      "file": ".skilled/commands/bots/status.md",
+      "line": 3,
+      "description": "The command hint and metadata show --all beside every view, while the CLI and mode packet restrict it to status and inbox.",
+      "findingClass": "correctness",
+      "deltaStatus": "open",
+      "scopeProof": "The argument hint and metadata are in the pre-bound command-file target; the status CLI parser and owning mode packet are read-only comparators.",
+      "affectedSurfaceHints": [
+        "/bots:status argument-hint",
+        "command-metadata.json /bots:status entry",
+        "activity and routines flags"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 2,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": false,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 2
+  },
+  "openFindingsCount": 2,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.5,
+  "graphConvergenceScore": 0.875,
+  "graphDecision": "STOP_BLOCKED",
+  "graphBlockers": [
+    {
+      "count": 2,
+      "description": "Dimension coverage (50%) is below threshold (80%). 2 gap(s) found. STOP is blocked until all required dimensions have meaningful coverage.",
+      "severity": "blocking",
+      "type": "uncovered_dimensions"
+    }
+  ],
+  "graphSignals": {
+    "dimensionCoverage": 0.5,
+    "evidenceDensity": 1,
+    "findingStability": 1,
+    "hotspotSaturation": 1,
+    "p0ResolutionRate": 1,
+    "score": 0.875
+  },
+  "candidateCoverage": {
+    "covered": [
+      "subcommand_coverage"
+    ],
+    "ruledOut": [
+      "confirm_gate",
+      "exit_code_mapping",
+      "metadata_alignment",
+      "workflow_parity"
+    ],
+    "deferred": [
+      "remaining_command_families"
+    ],
+    "blocked": [],
+    "byBugClass": {
+      "subcommand_coverage": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "workflow_parity": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "exit_code_mapping": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "confirm_gate": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "metadata_alignment": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "schedule_command_contract": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "status_read_only_contract": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "doctor_checker_contract": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "remaining_metadata_alignment": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "remaining_command_families": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      }
+    }
+  },
+  "searchDebt": [
+    {
+      "iteration": 1,
+      "id": "SL-006",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml",
+        ".skilled/commands/doctor/assets/doctor-bots-auto.yaml"
+      ],
+      "bugClass": "remaining_command_families",
+      "disposition": "deferred",
+      "rationale": "The iteration cap allows one further pass and these command families are in the full pre-bound scope.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/lineages/luna/review-scope-files.txt:7"
+      ],
+      "reason": "Review scheduled for iteration 2 before terminal gates."
+    }
+  ],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-create-auto.yaml",
+        ".skilled/commands/bots/assets/bots-create-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-create-presentation.txt",
+        ".skilled/commands/bots/create.md"
+      ],
+      "bugClass": "workflow_parity",
+      "disposition": "ruled_out",
+      "rationale": "The create assets agree on the mutation target and handoff, with the expected confirm checkpoint.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:21",
+        ".skilled/commands/bots/assets/bots-create-confirm.yaml:23",
+        ".skilled/commands/bots/assets/bots-create-confirm.yaml:48",
+        ".skilled/commands/bots/assets/bots-create-presentation.txt:54"
+      ],
+      "reason": "Direct comparison found no divergence in create auto/confirm behavior."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt",
+        ".skilled/commands/bots/run.md"
+      ],
+      "bugClass": "confirm_gate",
+      "disposition": "ruled_out",
+      "rationale": "The confirm gate exists before CLI execution and aligns with the presentation.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/run.md:43",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:50",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:59",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:59"
+      ],
+      "reason": "The checkpoint precedes the first CLI command."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml"
+      ],
+      "bugClass": "exit_code_mapping",
+      "disposition": "ruled_out",
+      "rationale": "The command assets and mode reference use the same exit-code meanings.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:57",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:68",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:75"
+      ],
+      "reason": "Direct line comparison found no exit-code mismatch."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt",
+        ".skilled/commands/bots/run.md",
+        ".skilled/skills/system-skilled-bots/command-metadata.json"
+      ],
+      "bugClass": "metadata_alignment",
+      "disposition": "ruled_out",
+      "rationale": "Command frontmatter and metadata entry are identical for description and argument hint.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/run.md:2",
+        ".skilled/commands/bots/run.md:3",
+        ".skilled/skills/system-skilled-bots/command-metadata.json:50",
+        ".skilled/skills/system-skilled-bots/command-metadata.json:53"
+      ],
+      "reason": "Direct comparison found exact string equality."
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-create-auto.yaml",
+        ".skilled/commands/bots/assets/bots-create-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-create-presentation.txt",
+        ".skilled/commands/bots/create.md"
+      ],
+      "bugClass": "workflow_parity",
+      "disposition": "ruled_out",
+      "rationale": "The create assets agree on the mutation target and handoff, with the expected confirm checkpoint.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:21",
+        ".skilled/commands/bots/assets/bots-create-confirm.yaml:23",
+        ".skilled/commands/bots/assets/bots-create-confirm.yaml:48",
+        ".skilled/commands/bots/assets/bots-create-presentation.txt:54"
+      ],
+      "proof": "Direct comparison found no divergence in create auto/confirm behavior."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt",
+        ".skilled/commands/bots/run.md"
+      ],
+      "bugClass": "confirm_gate",
+      "disposition": "ruled_out",
+      "rationale": "The confirm gate exists before CLI execution and aligns with the presentation.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/run.md:43",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:50",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:59",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:59"
+      ],
+      "proof": "The checkpoint precedes the first CLI command."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml"
+      ],
+      "bugClass": "exit_code_mapping",
+      "disposition": "ruled_out",
+      "rationale": "The command assets and mode reference use the same exit-code meanings.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:57",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:68",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:75"
+      ],
+      "proof": "Direct line comparison found no exit-code mismatch."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt",
+        ".skilled/commands/bots/run.md",
+        ".skilled/skills/system-skilled-bots/command-metadata.json"
+      ],
+      "bugClass": "metadata_alignment",
+      "disposition": "ruled_out",
+      "rationale": "Command frontmatter and metadata entry are identical for description and argument hint.",
+      "evidenceRefs": [
+        ".skilled/commands/bots/run.md:2",
+        ".skilled/commands/bots/run.md:3",
+        ".skilled/skills/system-skilled-bots/command-metadata.json:50",
+        ".skilled/skills/system-skilled-bots/command-metadata.json:53"
+      ],
+      "proof": "Direct comparison found exact string equality."
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "subcommand_coverage",
+      "workflow_parity",
+      "exit_code_mapping",
+      "confirm_gate",
+      "metadata_alignment"
+    ],
+    "covered": [
+      "subcommand_coverage"
+    ],
+    "ruledOut": [
+      "workflow_parity",
+      "exit_code_mapping",
+      "confirm_gate",
+      "metadata_alignment"
+    ],
+    "deferred": [
+      "schedule_command_contract",
+      "status_read_only_contract",
+      "doctor_checker_contract",
+      "remaining_metadata_alignment"
+    ],
+    "blocked": [],
+    "graphCoverageMode": "graph"
+  },
+  "traceability": {
+    "summary": {
+      "required": 1,
+      "executed": 1,
+      "pass": 0,
+      "partial": 0,
+      "fail": 1,
+      "blocked": 0,
+      "notApplicable": 5,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/commands/bots/status.md:3",
+          ".skilled/skills/system-skilled-bots/command-metadata.json:156",
+          ".skilled/bin/bots.cjs:255",
+          ".skilled/bin/bots.cjs:256",
+          ".skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md:52"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "fail",
+        "summary": "The status argument hint and metadata allow --all for every view, while the CLI and status mode allow it only for status and inbox."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "The pre-bound scope is command docs, workflow/presentation assets and metadata; it contains no acceptance checklist."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "notApplicable",
+        "summary": "No bot agent definition is in the pre-bound target."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "agent_cross_runtime",
+        "status": "notApplicable",
+        "summary": "Runtime mirrors are outside the pre-bound command-file target."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "notApplicable",
+        "summary": "No feature catalog is in the pre-bound target."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "notApplicable",
+        "summary": "The manual testing playbook is outside the pre-bound target."
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}
