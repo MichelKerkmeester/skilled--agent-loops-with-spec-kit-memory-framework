@@ -6308,7 +6308,9 @@ style 12:1-45 fg=Reset bg=Reset mod=DIM
 style 14:1-78 fg=Reset bg=Reset mod=BOLD
 style 15:1-8 fg=Reset bg=Reset mod=BOLD
 style 15:73-78 fg=Reset bg=Reset mod=DIM
+style 19:5-8 fg=Reset bg=Reset mod=BOLD
 style 19:12-32 fg=Reset bg=Reset mod=DIM
+style 20:6-9 fg=Reset bg=Reset mod=BOLD
 style 20:12-33 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -6388,7 +6390,9 @@ style 12:1-45 fg=Reset bg=Reset mod=DIM
 style 29:1-118 fg=Reset bg=Reset mod=BOLD
 style 30:1-8 fg=Reset bg=Reset mod=BOLD
 style 30:113-118 fg=Reset bg=Reset mod=DIM
+style 34:5-8 fg=Reset bg=Reset mod=BOLD
 style 34:12-32 fg=Reset bg=Reset mod=DIM
+style 35:6-9 fg=Reset bg=Reset mod=BOLD
 style 35:12-33 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -6469,7 +6473,9 @@ style 12:1-45 fg=Reset bg=Reset mod=DIM
 style 14:1-78 fg=Reset bg=Reset mod=BOLD
 style 15:1-8 fg=Reset bg=Reset mod=BOLD
 style 15:73-78 fg=Reset bg=Reset mod=DIM
+style 19:5-8 fg=Reset bg=Reset mod=BOLD
 style 19:12-32 fg=Reset bg=Reset mod=DIM
+style 20:6-9 fg=Reset bg=Reset mod=BOLD
 style 20:12-33 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -6529,7 +6535,9 @@ style 12:1-45 fg=Reset bg=Reset mod=DIM
 style 14:1-78 fg=Reset bg=Reset mod=BOLD
 style 15:1-8 fg=Reset bg=Reset mod=BOLD
 style 15:73-78 fg=Reset bg=Reset mod=DIM
+style 19:5-8 fg=Reset bg=Reset mod=BOLD
 style 19:12-32 fg=Reset bg=Reset mod=DIM
+style 20:6-9 fg=Reset bg=Reset mod=BOLD
 style 20:12-33 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -6608,7 +6616,9 @@ style 12:1-45 fg=Reset bg=Reset mod=DIM
 style 29:1-118 fg=Reset bg=Reset mod=BOLD
 style 30:1-8 fg=Reset bg=Reset mod=BOLD
 style 30:113-118 fg=Reset bg=Reset mod=DIM
+style 34:5-8 fg=Reset bg=Reset mod=BOLD
 style 34:12-32 fg=Reset bg=Reset mod=DIM
+style 35:6-9 fg=Reset bg=Reset mod=BOLD
 style 35:12-33 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -6688,7 +6698,9 @@ style 12:1-45 fg=Reset bg=Reset mod=DIM
 style 29:1-118 fg=Reset bg=Reset mod=BOLD
 style 30:1-8 fg=Reset bg=Reset mod=BOLD
 style 30:113-118 fg=Reset bg=Reset mod=DIM
+style 34:5-8 fg=Reset bg=Reset mod=BOLD
 style 34:12-32 fg=Reset bg=Reset mod=DIM
+style 35:6-9 fg=Reset bg=Reset mod=BOLD
 style 35:12-33 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM

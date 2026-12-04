@@ -76,6 +76,8 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
         .max()
         .unwrap_or(0)
         .max(look.spacing().palette_name);
+    // The command word the operator is typing, the part of the filter before its first space.
+    let needle = palette.filter.split(' ').next().unwrap_or("");
     for (at, entry) in entries.iter().enumerate() {
         if at < placed.window.0 || at >= placed.window.1 {
             continue;
@@ -85,6 +87,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
             entry,
             armed && at == palette.selected,
             columns,
+            needle,
         ));
     }
     if placed.confirm {
@@ -120,7 +123,13 @@ fn title_line(look: &Look, entries: &[MenuEntry], selected: usize, width: usize)
 
 /// One entry: the mark the selected row opens with, its verb padded to the sheet's column so every
 /// command starts in the same one, and the command the verb runs, muted.
-fn entry_line(look: &Look, entry: &MenuEntry, marked: bool, columns: usize) -> Line<'static> {
+fn entry_line(
+    look: &Look,
+    entry: &MenuEntry,
+    marked: bool,
+    columns: usize,
+    needle: &str,
+) -> Line<'static> {
     let name = entry.command.name();
     let mark = match marked {
         true => Span::styled(
@@ -129,14 +138,50 @@ fn entry_line(look: &Look, entry: &MenuEntry, marked: bool, columns: usize) -> L
         ),
         false => Span::raw("  "),
     };
-    Line::from(vec![
-        mark,
-        Span::styled(format!("{name:<columns$}"), look.role(|roles| roles.row)),
-        Span::styled(
-            crate::text::printable(&entry.detail),
-            look.role(|roles| roles.row_meta),
-        ),
-    ])
+    let row = look.role(|roles| roles.row);
+    let mut spans = vec![mark];
+    // The letters the filter matched draw in the menu's bold, so the operator sees why the entry
+    // is listed. Ascii and mono keep the weight, since it is a modifier and not a colour.
+    let chars: Vec<char> = name.chars().collect();
+    match match_span(&chars, needle) {
+        Some((from, to)) => {
+            spans.push(Span::styled(chars[..from].iter().collect::<String>(), row));
+            spans.push(Span::styled(
+                chars[from..to].iter().collect::<String>(),
+                strong(look),
+            ));
+            spans.push(Span::styled(chars[to..].iter().collect::<String>(), row));
+        }
+        None => spans.push(Span::styled(name.to_string(), row)),
+    }
+    let pad = columns.saturating_sub(UnicodeWidthStr::width(name));
+    spans.push(Span::styled(" ".repeat(pad), row));
+    spans.push(Span::styled(
+        crate::text::printable(&entry.detail),
+        look.role(|roles| roles.row_meta),
+    ));
+    Line::from(spans)
+}
+
+/// The characters of a name the needle matches, case-blind: at the start of a word where one
+/// matches, as the menu ranks it, and else at the first place it lands inside a word.
+fn match_span(name: &[char], needle: &str) -> Option<(usize, usize)> {
+    let needle: Vec<char> = needle.chars().collect();
+    if needle.is_empty() || needle.len() > name.len() {
+        return None;
+    }
+    let same = |at: usize| {
+        needle
+            .iter()
+            .enumerate()
+            .all(|(k, n)| name[at + k].to_lowercase().eq(n.to_lowercase()))
+    };
+    let starts = 0..=name.len() - needle.len();
+    let at = starts
+        .clone()
+        .find(|&at| (at == 0 || name[at - 1] == ' ') && same(at))
+        .or_else(|| starts.clone().find(|&at| same(at)))?;
+    Some((at, at + needle.len()))
 }
 
 /// The menu's one bold weight: the row role with the weight the sheet adds to a row a key acts on.

@@ -2566,3 +2566,89 @@ fn tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft() {
     press(&mut state, Key::Enter);
     assert_eq!(state.chat_view.mode, ChatMode::Typing);
 }
+
+/// The cells of the drawn row holding `word` from the column where `word` starts, at a look.
+fn word_cells(state: &State, options: &Options, word: &str) -> Vec<(String, bool)> {
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, options))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer().clone();
+    for y in 0..24u16 {
+        let line: String = (0..80u16).map(|x| buffer[(x, y)].symbol()).collect();
+        if let Some(at) = line.find(&format!(" {word} ")) {
+            let start = line[..at + 1].chars().count() as u16;
+            return (0..word.chars().count() as u16)
+                .map(|dx| {
+                    let cell = &buffer[(start + dx, y)];
+                    (
+                        cell.symbol().to_string(),
+                        cell.modifier.contains(Modifier::BOLD),
+                    )
+                })
+                .collect();
+        }
+    }
+    panic!("no row draws {word:?}");
+}
+
+/// The filter pa draws the p and a of pause in bold, and the rest of the name plain, in color,
+/// mono and ascii.
+#[test]
+fn tx_20_the_filter_pa_bolds_the_p_and_a_of_pause() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    type_filter(&mut state, "pa");
+    for options in [
+        Options::default(),
+        Options {
+            mono: true,
+            ..Options::default()
+        },
+        Options {
+            ascii: true,
+            ..Options::default()
+        },
+    ] {
+        let cells = word_cells(&state, &options, "pause");
+        let bold: Vec<bool> = cells.iter().map(|(_, bold)| *bold).collect();
+        assert_eq!(
+            bold,
+            [true, true, false, false, false],
+            "{options:?}: {cells:?}"
+        );
+    }
+}
+
+/// A match inside a word bolds the letters where it lands, and an empty filter bolds nothing.
+#[test]
+fn tx_20_an_inside_match_bolds_its_letters_and_no_filter_bolds_none() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    type_filter(&mut state, "sum");
+    let cells = word_cells(&state, &Options::default(), "resume");
+    let bold: Vec<bool> = cells.iter().map(|(_, bold)| *bold).collect();
+    assert_eq!(bold, [false, false, true, true, true, false], "{cells:?}");
+
+    let mut open = routines_state();
+    press(&mut open, Key::Ctrl('p'));
+    for word in ["pause", "resume"] {
+        let cells = word_cells(&open, &Options::default(), word);
+        assert!(cells.iter().all(|(_, bold)| !bold), "{word}: {cells:?}");
+    }
+}
+
+/// A key entry bolds the letters of the label word the filter starts.
+#[test]
+fn tx_20_a_key_label_bolds_the_word_the_filter_starts() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    type_filter(&mut state, "ref");
+    let cells = word_cells(&state, &Options::default(), "refresh");
+    let bold: Vec<bool> = cells.iter().map(|(_, bold)| *bold).collect();
+    assert_eq!(
+        bold,
+        [true, true, true, false, false, false, false],
+        "{cells:?}"
+    );
+}
