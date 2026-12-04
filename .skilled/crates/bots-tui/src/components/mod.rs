@@ -26,6 +26,8 @@ pub mod group_heading;
 pub mod header;
 /// The help panel, its rows, the tab its border names and the count of rows it hides.
 pub mod help_panel;
+/// One highlighted line of a fenced block.
+pub mod highlight;
 /// One inbox row: the focus mark, the needs-you gutter and the four columns.
 pub mod inbox_row;
 /// The body a pane draws before its first read lands.

@@ -135,6 +135,15 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Alt('h')),
+        when: &[When::ChatTab],
+        action: Action::ToggleHighlight,
+        label: "Alt+H highlight",
+        description: "Turn code colouring in replies off or back on",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('z')),
         when: &[],
         action: Action::Suspend,
@@ -1506,6 +1515,8 @@ pub enum Action {
     Refresh,
     /// Clear the terminal and draw the whole frame again, changing no state.
     Redraw,
+    /// Turn the colouring of a reply's code blocks off or back on.
+    ToggleHighlight,
     /// Suspend the screen to the shell.
     Suspend,
     /// Drill into the selected Activity or Routines row.
@@ -2139,7 +2150,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 54);
+        assert_eq!(SHELL_ROWS.len(), 55);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.

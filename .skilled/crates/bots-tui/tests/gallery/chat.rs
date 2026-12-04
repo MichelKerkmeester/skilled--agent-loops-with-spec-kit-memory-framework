@@ -2,7 +2,7 @@
 // MODULE: Chat Gallery Entries
 // ───────────────────────────────────────────────────────────────────
 
-//! The chat tab: `composer`, `markdown`, `picker_row`, `scroll_marker`, `turn` and `working_line`.
+//! The chat tab: `composer`, `highlight`, `markdown`, `picker_row`, `scroll_marker`, `turn` and `working_line`.
 //! Every entry hands the component the area it draws in, so an entry at the size a part needs
 //! reads the way the pane reads it.
 
@@ -16,6 +16,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use bots_tui::components::composer::chat_composer_block;
+use bots_tui::components::highlight::code_spans;
 use bots_tui::components::markdown::md_spans;
 use bots_tui::components::picker_row::{chat_picker_lines, chat_picker_row_title};
 use bots_tui::components::scroll_marker::{earlier_line, newer_line};
@@ -246,7 +247,7 @@ fn markdown_entry(name: &'static str, text: &'static str) -> Entry {
         move |frame, area, look| {
             let drawn: Vec<Line<'static>> = render(text, usize::from(area.width))
                 .iter()
-                .map(|line| Line::from(md_spans(look, line)))
+                .map(|line| Line::from(md_spans(look, line, false)))
                 .collect();
             lines(frame, area, drawn);
         },
@@ -333,10 +334,45 @@ pub fn entries() -> Vec<Entry> {
     entries.extend(picker_entries());
     entries.extend(turn_entries());
     entries.extend(markdown_entries());
+    entries.extend(highlight_entries());
     entries.extend(marker_entries());
     entries.push(working_entry());
     entries.extend(composer_entries());
     entries
+}
+
+/// Lines of one block tagged `tag`, each drawn with its runs coloured by kind.
+fn highlight_entry(name: &'static str, tag: &'static str, code: &'static [&'static str]) -> Entry {
+    entry(
+        "highlight",
+        name,
+        LINE_COLS,
+        u16::try_from(code.len()).expect("a block fits the gallery's area"),
+        move |frame, area, look| {
+            let drawn: Vec<Line<'static>> = code
+                .iter()
+                .map(|text| Line::from(code_spans(look, tag, text)))
+                .collect();
+            lines(frame, area, drawn);
+        },
+    )
+}
+
+/// The two highlight states: a rust block with every kind of run, and a diff.
+fn highlight_entries() -> Vec<Entry> {
+    vec![
+        highlight_entry(
+            "rust",
+            "rust",
+            &[
+                "fn main() {",
+                "    let n = 42; // the answer",
+                "    print(\"hi\");",
+                "}",
+            ],
+        ),
+        highlight_entry("diff", "diff", &["@@ -1 +1 @@", "-old line", "+new line"]),
+    ]
 }
 
 /// The two markdown states: the inline marks with a heading and a list, and a fenced block.

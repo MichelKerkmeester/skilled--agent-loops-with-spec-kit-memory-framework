@@ -58,8 +58,8 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 133 states.
-const STATES: [(&str, usize); 31] = [
+/// number of gallery entries it holds. The counts add up to the library's 135 states.
+const STATES: [(&str, usize); 32] = [
     ("activity_row", 9),
     ("banner", 2),
     ("composer", 7),
@@ -71,6 +71,7 @@ const STATES: [(&str, usize); 31] = [
     ("group_heading", 2),
     ("header", 5),
     ("help_panel", 2),
+    ("highlight", 2),
     ("inbox_row", 5),
     ("loading", 1),
     ("markdown", 2),
@@ -265,7 +266,7 @@ fn pick_reaches<T: Copy + Debug + PartialEq, S: Copy>(lines: &[Line<T, S>], shee
 }
 
 /// Every ink line of the sheet, destructured so an ink the sheet gains fails to compile here.
-fn every_ink() -> [Line<Colour, Inks>; 19] {
+fn every_ink() -> [Line<Colour, Inks>; 22] {
     let Inks {
         text,
         dim,
@@ -286,8 +287,11 @@ fn every_ink() -> [Line<Colour, Inks>; 19] {
         band_mark,
         band,
         code,
+        keyword,
+        literal,
+        added,
     } = SHEET.colors;
-    let lines: [Line<Colour, Inks>; 19] = [
+    let lines: [Line<Colour, Inks>; 22] = [
         ("text", text, |inks| &mut inks.text),
         ("dim", dim, |inks| &mut inks.dim),
         ("accent", accent, |inks| &mut inks.accent),
@@ -307,13 +311,16 @@ fn every_ink() -> [Line<Colour, Inks>; 19] {
         ("band_mark", band_mark, |inks| &mut inks.band_mark),
         ("band", band, |inks| &mut inks.band),
         ("code", code, |inks| &mut inks.code),
+        ("keyword", keyword, |inks| &mut inks.keyword),
+        ("literal", literal, |inks| &mut inks.literal),
+        ("added", added, |inks| &mut inks.added),
     ];
     pick_reaches(&lines, SHEET.colors);
     lines
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 46] {
+fn every_role() -> [Line<Role, Roles>; 52] {
     let Roles {
         app_title,
         flag_failed,
@@ -361,8 +368,14 @@ fn every_role() -> [Line<Role, Roles>; 46] {
         md_heading,
         md_bullet,
         md_block,
+        code_keyword,
+        code_string,
+        code_comment,
+        code_number,
+        code_added,
+        code_removed,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 46] = [
+    let lines: [Line<Role, Roles>; 52] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -439,6 +452,18 @@ fn every_role() -> [Line<Role, Roles>; 46] {
         ("md_heading", md_heading, |roles| &mut roles.md_heading),
         ("md_bullet", md_bullet, |roles| &mut roles.md_bullet),
         ("md_block", md_block, |roles| &mut roles.md_block),
+        ("code_keyword", code_keyword, |roles| {
+            &mut roles.code_keyword
+        }),
+        ("code_string", code_string, |roles| &mut roles.code_string),
+        ("code_comment", code_comment, |roles| {
+            &mut roles.code_comment
+        }),
+        ("code_number", code_number, |roles| &mut roles.code_number),
+        ("code_added", code_added, |roles| &mut roles.code_added),
+        ("code_removed", code_removed, |roles| {
+            &mut roles.code_removed
+        }),
     ];
     pick_reaches(&lines, SHEET.roles);
     lines

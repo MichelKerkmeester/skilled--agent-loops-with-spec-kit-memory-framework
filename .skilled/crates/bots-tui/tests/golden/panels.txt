@@ -4402,10 +4402,10 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Alt+H highlight         Turn code colouring in replies off or back on
  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Type the message to the bot
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4423,7 +4423,7 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 19:1-16 fg=Reset bg=Reset mod=BOLD
+style 20:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4445,10 +4445,10 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Alt+H highlight         Turn code colouring in replies off or back on
  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Type the message to the bot
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4466,7 +4466,7 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 19:1-16 fg=Reset bg=Reset mod=BOLD
+style 20:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4488,10 +4488,10 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Alt+H highlight         Turn code colouring in replies off or back on
  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Type the message to the bot
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4509,7 +4509,7 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 19:1-16 fg=Reset bg=Reset mod=BOLD
+style 20:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 

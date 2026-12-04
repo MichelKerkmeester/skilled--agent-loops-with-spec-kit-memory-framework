@@ -1626,3 +1626,98 @@ fn tx_04_an_unclosed_fence_and_a_plain_reply_draw_their_text() {
     let rows = draw_frame(&state, 80, 24);
     assert!(find(&rows, "No structure in this reply.").is_some());
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Highlighted Blocks
+// ───────────────────────────────────────────────────────────────────
+
+/// The reply the highlight cases draw: one rust block with a keyword and a string.
+const RUST_BLOCK: &str = "Try this:\n```rust\nlet greeting = \"hello\";\n```";
+
+/// Draws the shell at 80x24 with the given options and returns its buffer.
+fn buffer_with(state: &State, options: &Options) -> Buffer {
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, options))
+        .expect("the frame draws");
+    terminal.backend().buffer().clone()
+}
+
+/// The foreground of the cell where a text starts, on the first row that holds it.
+fn fg_at(buffer: &Buffer, text: &str) -> Option<Color> {
+    (0..buffer.area.height).find_map(|y| {
+        let row: String = (0..buffer.area.width)
+            .map(|x| buffer[(x, y)].symbol())
+            .collect();
+        let byte = row.find(text)?;
+        let x = u16::try_from(UnicodeWidthStr::width(&row[..byte])).ok()?;
+        Some(buffer[(x, y)].fg)
+    })
+}
+
+/// A rust block draws its keyword and its string in two colours, and `Alt+H` on the Chat tab draws
+/// the same block in one colour, and a second `Alt+H` brings the colours back.
+#[test]
+fn tx_19_a_rust_block_draws_two_colours_and_alt_h_draws_one() {
+    let mut state = reply_state(80, 24, RUST_BLOCK);
+    let options = Options::default();
+    let coloured = buffer_with(&state, &options);
+    let keyword = fg_at(&coloured, "let greeting").expect("the keyword is drawn");
+    let literal = fg_at(&coloured, "\"hello\"").expect("the string is drawn");
+    assert_ne!(keyword, Color::Reset, "the keyword takes a colour");
+    assert_ne!(literal, Color::Reset, "the string takes a colour");
+    assert_ne!(keyword, literal, "the keyword and the string differ");
+
+    assert!(update(&mut state, Msg::Key(Key::Alt('h'))).is_empty());
+    let plain = buffer_with(&state, &options);
+    assert_eq!(
+        fg_at(&plain, "let greeting"),
+        fg_at(&plain, "\"hello\""),
+        "with highlighting off the block draws in one colour"
+    );
+
+    update(&mut state, Msg::Key(Key::Alt('h')));
+    let again = buffer_with(&state, &options);
+    assert_eq!(fg_at(&again, "let greeting"), Some(keyword));
+}
+
+/// `Alt+H` binds on the Chat tab only, and a block tagged with a language the tokenizer does not
+/// know, or with none, draws in one colour.
+#[test]
+fn tx_19_alt_h_binds_on_the_chat_tab_only_and_an_untagged_block_stays_plain() {
+    let mut state = reply_state(80, 24, RUST_BLOCK);
+    state.active_tab = Tab::Activity;
+    update(&mut state, Msg::Key(Key::Alt('h')));
+    assert!(
+        !state.chat_view.highlight_off,
+        "Alt+H acted off the Chat tab"
+    );
+
+    for tag in ["", "toml"] {
+        let state = reply_state(
+            80,
+            24,
+            &format!("Try this:\n```{tag}\nlet greeting = \"hello\";\n```"),
+        );
+        let buffer = buffer_with(&state, &Options::default());
+        assert_eq!(
+            fg_at(&buffer, "let greeting"),
+            fg_at(&buffer, "\"hello\""),
+            "the block tagged {tag:?} took a colour"
+        );
+    }
+}
+
+/// Mono and ASCII draw the highlighted block with no colour and the same text.
+#[test]
+fn tx_19_mono_draws_the_block_with_no_colour() {
+    let state = reply_state(80, 24, RUST_BLOCK);
+    let options = Options {
+        mono: true,
+        ascii: true,
+        ..Options::default()
+    };
+    let buffer = buffer_with(&state, &options);
+    assert_eq!(fg_at(&buffer, "let greeting"), Some(Color::Reset));
+    assert_eq!(fg_at(&buffer, "\"hello\""), Some(Color::Reset));
+}

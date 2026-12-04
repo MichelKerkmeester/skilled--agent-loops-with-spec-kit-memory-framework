@@ -300,6 +300,8 @@ pub struct ChatView {
     pub conversations_for: Option<BotId>,
     /// A conversation list read is out.
     pub listing: bool,
+    /// The operator turned code highlighting off, so a fenced block draws in one colour.
+    pub highlight_off: bool,
 }
 
 impl ChatView {
@@ -2054,6 +2056,10 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         Action::Quit => vec![Effect::Quit { code: 0 }],
         // The loop clears the terminal on this effect, so no field of the state moves.
         Action::Redraw => vec![Effect::Redraw],
+        Action::ToggleHighlight => {
+            state.chat_view.highlight_off = !state.chat_view.highlight_off;
+            Vec::new()
+        }
         // The loop stops the process and reads again on return, so no field of the state moves.
         Action::Suspend => vec![Effect::Suspend],
         Action::Exit(key) => match state.exit_hint {

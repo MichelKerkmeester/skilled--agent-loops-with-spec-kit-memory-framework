@@ -46,7 +46,9 @@ pub fn text_line(state: &State, look: &Look, text: &TextLine, width: usize) -> L
     };
     match &message.role {
         Role::Human => human_line(message, look, text, width),
-        Role::Bot | Role::Unknown(_) => reply_line(message, look, text, width),
+        Role::Bot | Role::Unknown(_) => {
+            reply_line(message, look, text, width, !state.chat_view.highlight_off)
+        }
     }
 }
 
@@ -146,7 +148,13 @@ fn human_line(message: &Message, look: &Look, text: &TextLine, width: usize) -> 
 }
 
 /// One line of a bot reply, or of a role this build does not know, opening on its own mark.
-fn reply_line(message: &Message, look: &Look, text: &TextLine, width: usize) -> Line<'static> {
+fn reply_line(
+    message: &Message,
+    look: &Look,
+    text: &TextLine,
+    width: usize,
+    highlight: bool,
+) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let body = look.role(|roles| roles.turn_text);
     let Some(md) = &text.md else {
@@ -173,7 +181,7 @@ fn reply_line(message: &Message, look: &Look, text: &TextLine, width: usize) -> 
         Span::styled("  ", body)
     };
     let mut spans = vec![lead];
-    spans.extend(md_spans(look, md));
+    spans.extend(md_spans(look, md, highlight));
     clip_spans(spans, width, ellipsis)
 }
 

@@ -137,6 +137,12 @@ pub enum Ink {
     Band,
     /// Code a reply quotes inline.
     Code,
+    /// A word a highlighted language reserves.
+    Keyword,
+    /// A quoted literal in highlighted code.
+    Literal,
+    /// A line a highlighted diff adds.
+    Added,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -182,6 +188,12 @@ pub struct Inks {
     pub band: Colour,
     /// Code a reply quotes inline.
     pub code: Colour,
+    /// A word a highlighted language reserves.
+    pub keyword: Colour,
+    /// A quoted literal in highlighted code.
+    pub literal: Colour,
+    /// A line a highlighted diff adds.
+    pub added: Colour,
 }
 
 /// What part of the screen is drawn in: an ink, a background and the weights it adds.
@@ -295,6 +307,18 @@ pub struct Roles {
     pub md_bullet: Role,
     /// A line of a fenced block in a reply.
     pub md_block: Role,
+    /// A reserved word in a highlighted block.
+    pub code_keyword: Role,
+    /// A quoted literal in a highlighted block.
+    pub code_string: Role,
+    /// A comment in a highlighted block.
+    pub code_comment: Role,
+    /// A number in a highlighted block.
+    pub code_number: Role,
+    /// A line a highlighted diff adds.
+    pub code_added: Role,
+    /// A line a highlighted diff removes.
+    pub code_removed: Role,
 }
 
 /// A glyph and the stand-in an ASCII terminal draws in its place.
@@ -550,6 +574,9 @@ impl Inks {
             Ink::BandMark => self.band_mark,
             Ink::Band => self.band,
             Ink::Code => self.code,
+            Ink::Keyword => self.keyword,
+            Ink::Literal => self.literal,
+            Ink::Added => self.added,
         }
     }
 }

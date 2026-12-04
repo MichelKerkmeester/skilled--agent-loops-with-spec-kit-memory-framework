@@ -30,6 +30,9 @@ pub const SHEET: Sheet = Sheet {
         band_mark: tiers(DEFAULT, idx(248), hex("#a8a8a8")),
         band: tiers(DEFAULT, idx(237), hex("#3a3a3a")),
         code: tiers(CYAN, idx(31), hex("#0087af")),
+        keyword: tiers(MAGENTA, idx(133), hex("#af5faf")),
+        literal: tiers(GREEN, idx(64), hex("#5f8700")),
+        added: tiers(GREEN, idx(28), hex("#008700")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -80,6 +83,12 @@ pub const SHEET: Sheet = Sheet {
         md_heading: role(Text).bold().underlined(),
         md_bullet: role(Dim).dim16(),
         md_block: role(Text),
+        code_keyword: role(Keyword),
+        code_string: role(Literal),
+        code_comment: role(Dim).italic(),
+        code_number: role(Code),
+        code_added: role(Added),
+        code_removed: role(Error),
     },
 
     // Glyphs: the glyph, then its --ascii stand-in.
@@ -196,7 +205,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 46] {
+    fn every_role() -> [(&'static str, Role); 52] {
         let Roles {
             app_title,
             flag_failed,
@@ -244,6 +253,12 @@ mod tests {
             md_heading,
             md_bullet,
             md_block,
+            code_keyword,
+            code_string,
+            code_comment,
+            code_number,
+            code_added,
+            code_removed,
         } = SHEET.roles;
         [
             ("app_title", app_title),
@@ -292,6 +307,12 @@ mod tests {
             ("md_heading", md_heading),
             ("md_bullet", md_bullet),
             ("md_block", md_block),
+            ("code_keyword", code_keyword),
+            ("code_string", code_string),
+            ("code_comment", code_comment),
+            ("code_number", code_number),
+            ("code_added", code_added),
+            ("code_removed", code_removed),
         ]
     }
 
