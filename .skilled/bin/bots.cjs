@@ -2477,7 +2477,7 @@ async function runIntakeVerb(argv, io = {}) {
 function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
   const [sub, name] = parsed.args;
   if (sub !== 'list' && (!SECRET_NAME_PATTERN.test(name) || name.length > SECRET_NAME_MAX)) {
-    process.stderr.write(`bots: secret-name-invalid: ${name}\n`);
+    process.stderr.write(`bots: secret-name-invalid: ${name} (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)\n`);
     return 2;
   }
   const config = rt.repoConfig.readRepoConfig(checkoutRoot);

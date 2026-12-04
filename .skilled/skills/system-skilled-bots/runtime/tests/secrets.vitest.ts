@@ -1245,7 +1245,7 @@ describe('secret verb', () => {
 
       const cased = secretCli(fixture, ['set', 'Demo']);
       expect(cased.status).toBe(2);
-      expect(cased.stderr).toContain('secret-name-invalid');
+      expect(cased.stderr).toBe('bots: secret-name-invalid: Demo (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)\n');
       const blank = secretCli(fixture, ['set', '']);
       expect(blank.status).toBe(2);
       expect(blank.stderr).toContain('secret-name-invalid');
