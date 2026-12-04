@@ -3219,7 +3219,7 @@ async function uiVerb(parsed) {
   } else {
     const crateDir = path.join(skilledTree, '.skilled', 'crates', 'bots-tui');
     if (!fs.existsSync(crateDir)) {
-      process.stderr.write(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${skilledTree}. The screen ships only in a source checkout, so build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
+      process.stderr.write(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${skilledTree}. The screen ships only in a source checkout, so build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
       return 4;
     }
     bin = path.join(crateDir, 'target', 'release', 'bots-ui');
@@ -3233,7 +3233,7 @@ async function uiVerb(parsed) {
         stderr: process.stderr,
       });
       if (!built) {
-        process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
+        process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
         return 4;
       }
     }
@@ -3244,7 +3244,7 @@ async function uiVerb(parsed) {
   const match = /\scontract (\d+)\s*$/.exec(firstLine);
   const speaks = version.error !== undefined || firstLine === '' || match === null ? 'unknown' : match[1];
   if (speaks !== String(contract)) {
-    process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract ${contract}. Rebuild it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml\n`);
+    process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract ${contract}. Rebuild it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml\n`);
     return 4;
   }
   // The binary reads no environment variable of its own, so the two display

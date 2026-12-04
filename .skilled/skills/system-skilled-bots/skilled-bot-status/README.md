@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-status"
 description: "Status mode of system-skilled-bots: read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # skilled-bot-status
@@ -43,7 +43,7 @@ node .skilled/bin/bots.cjs routines --repo <path> --json
 
 `--rebuild` and `--unregister` write, so this mode never runs them. When the index looks stale, name `bots status --rebuild` as the operator's next step. `--unregister` hides an identity's rows without deleting anything, and it is the operator's call too.
 
-`bots ui` opens the interactive terminal screen, a live status surface over the same reads that can also answer a needs-you item. This mode names it and points the operator at it, and never runs it, because the screen needs a terminal. The screen ships only in a source checkout, so the operator builds it first with `cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml`. `--ascii` draws plain ASCII glyphs, and `NO_COLOR` draws it without colour. The verb refuses with exit 4 and `ui-unavailable` when the crate is absent, `ui-not-built` when the binary is missing and `ui-contract-mismatch` when the binary speaks another payload contract. Its keys, glyphs, panes, payloads and size floor are in `references/terminal-screen.md`.
+`bots ui` opens the interactive terminal screen, a live status surface over the same reads that can also answer a needs-you item. This mode names it and points the operator at it, and never runs it, because the screen needs a terminal. The screen ships only in a source checkout, so the operator builds it first with `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml`. `--ascii` draws plain ASCII glyphs, and `NO_COLOR` draws it without colour. The verb refuses with exit 4 and `ui-unavailable` when the crate is absent, `ui-not-built` when the binary is missing and `ui-contract-mismatch` when the binary speaks another payload contract. Its keys, glyphs, panes, payloads and size floor are in `references/terminal-screen.md`.
 
 ---
 
