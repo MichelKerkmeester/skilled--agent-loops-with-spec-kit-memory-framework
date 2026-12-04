@@ -284,7 +284,7 @@ The licence is Apache-2.0 (Apache License, Version 2.0), Copyright 2025 OpenAI. 
 
 ```text
 OpenAI Codex
-Copyright 2025 OpenAI
+Copyright 2025 OpenAI
 
 This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
 Copyright (c) 2016-2022 Florian Dehau
