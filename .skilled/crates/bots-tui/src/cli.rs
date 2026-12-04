@@ -953,8 +953,8 @@ fn without_progress(stderr: &str) -> String {
         .lines()
         .filter(|line| {
             let line = line.trim();
-            !(line.starts_with("· ") && line.ends_with(" · working…"))
-                && !line.starts_with("[executor-audit]")
+            let progress = line.starts_with("· ") && line.ends_with(" · working…");
+            !(progress || line.starts_with("[executor-audit]"))
         })
         .collect::<Vec<&str>>()
         .join("\n")
