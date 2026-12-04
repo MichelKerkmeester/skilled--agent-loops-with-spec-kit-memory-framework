@@ -72,6 +72,15 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[When::DrillPending],
+        action: Action::DrillBack,
+        label: "Esc back",
+        description: "Return to the tab and row the last Enter drilled from",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Char('/')),
         when: &[],
         action: Action::OpenPalette,
@@ -194,6 +203,15 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::NextTab,
         label: "[ ] cycle",
         description: "Go to the previous or the next tab",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[When::DrillPending],
+        action: Action::DrillBack,
+        label: "Esc back",
+        description: "Return to the tab and row the last Enter drilled from",
         line: FooterLine::One,
     },
     Row {
@@ -1292,7 +1310,7 @@ pub const CHAT_ROWS: &[Row] = &[
 ];
 
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
-const SHELL_SPLIT: usize = 10;
+const SHELL_SPLIT: usize = 11;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -1398,6 +1416,8 @@ pub enum When {
     Confirming,
     /// No confirm line is drawn.
     NotConfirming,
+    /// A drill left a tab and row that Esc returns to.
+    DrillPending,
     /// The body draws no detail column beside its list.
     NoDetailColumn,
 }
@@ -1478,6 +1498,8 @@ pub enum Action {
     Suspend,
     /// Drill into the selected Activity or Routines row.
     Drill,
+    /// Return to the tab and row the last drill left.
+    DrillBack,
     /// Open the selected list row's detail over the body.
     OpenDetail,
     /// Close the detail and return to the list.
@@ -1593,6 +1615,8 @@ pub struct Cond {
     pub after_backslash: bool,
     /// The body draws the detail column beside its list.
     pub detail_column: bool,
+    /// A drill left a tab and row that Esc returns to.
+    pub drill_pending: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1673,6 +1697,7 @@ pub fn label_priority(row: &Row) -> u8 {
         "? help" => 2,
         _ => match row.action {
             Action::PaletteBack
+            | Action::DrillBack
             | Action::GrantBack
             | Action::Close
             | Action::Quit
@@ -1747,6 +1772,7 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::Confirming => cond.confirming,
         When::NotConfirming => !cond.confirming,
         When::NoDetailColumn => !cond.detail_column,
+        When::DrillPending => cond.drill_pending,
     }
 }
 
@@ -2093,7 +2119,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 52);
+        assert_eq!(SHELL_ROWS.len(), 54);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.

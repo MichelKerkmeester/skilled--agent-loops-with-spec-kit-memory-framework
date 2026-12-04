@@ -204,6 +204,25 @@ pub enum Phase {
     Gone,
 }
 
+/// The tab a drill left and the row selected there, which Esc returns to.
+#[derive(Clone, Debug, PartialEq)]
+pub enum DrillOrigin {
+    /// The Activity tab, with its selected row.
+    Activity(Option<ActivityKey>),
+    /// The Routines tab, with its selected routine.
+    Routines(Option<BotId>),
+}
+
+impl DrillOrigin {
+    /// The tab the drill left.
+    pub fn tab(&self) -> Tab {
+        match self {
+            DrillOrigin::Activity(_) => Tab::Activity,
+            DrillOrigin::Routines(_) => Tab::Routines,
+        }
+    }
+}
+
 /// The command menu's filter, selection and scroll.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Palette {
@@ -398,6 +417,8 @@ pub struct State {
     pub help: Option<Help>,
     /// Whether the selected list row's detail is open over the body.
     pub detail: bool,
+    /// The tab and row the last drill left, which Esc returns to, absent with no drill pending.
+    pub drill_origin: Option<DrillOrigin>,
     /// The row filter of each list tab.
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
@@ -447,6 +468,7 @@ impl Default for State {
             palette: Default::default(),
             help: Default::default(),
             detail: false,
+            drill_origin: None,
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
@@ -1555,6 +1577,7 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
         detail_column: state.detail_column(),
+        drill_pending: state.drill_origin.is_some(),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0
@@ -2018,7 +2041,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::PickRow
         | Action::GrantConfirm
         | Action::GrantBack => on_overlay_action(state, action),
-        Action::Refresh | Action::Drill => on_drill_action(state, action),
+        Action::Refresh | Action::Drill | Action::DrillBack => on_drill_action(state, action),
         Action::OpenDetail => {
             // A list with no selected row has no detail to show.
             if selected_row(state) {
@@ -2369,16 +2392,20 @@ fn scroll_help(state: &mut State, up: bool, by: usize) {
 pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
     match action {
         Action::SelectTab(tab) => {
+            // A tab the operator picks ends the way back, so a later Esc never jumps elsewhere.
+            state.drill_origin = None;
             state.active_tab = tab;
             chat_first_choice(state);
             refresh(state)
         }
         Action::PrevTab => {
+            state.drill_origin = None;
             state.active_tab = state.active_tab.prev();
             chat_first_choice(state);
             refresh(state)
         }
         Action::NextTab => {
+            state.drill_origin = None;
             state.active_tab = state.active_tab.next();
             chat_first_choice(state);
             refresh(state)
@@ -2496,6 +2523,7 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                         return Vec::new();
                     };
                     state.palette = None;
+                    state.drill_origin = None;
                     // The bot is chosen before the tab changes, so the tab opens on it and not on the picker.
                     let effects = choose_chat_bot(state, bot);
                     state.active_tab = Tab::Chat;
@@ -2673,6 +2701,8 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
                 // selection on that item instead of moving to another bot's item and opening its
                 // prompt.
                 state.filters.inbox.clear();
+                state.drill_origin =
+                    Some(DrillOrigin::Activity(state.activity_view.selected.clone()));
                 state.active_tab = Tab::Inbox;
                 state.inbox_view.selected = Some(item);
                 reconcile_selection(state, Surface::Inbox);
@@ -2694,6 +2724,8 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
                 // A row filter could hide the run row the drill names, so it is cleared before the
                 // selection looks for that row.
                 state.filters.activity.clear();
+                state.drill_origin =
+                    Some(DrillOrigin::Routines(state.routines_view.selected.clone()));
                 state.active_tab = Tab::Activity;
                 // The first row carrying the run id is the row the run moved to, so the selection
                 // follows the run rather than the slot the routine fired from.
@@ -2713,6 +2745,27 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Tab::Inbox | Tab::Chat => Vec::new(),
         },
+        Action::DrillBack => {
+            let Some(origin) = state.drill_origin.take() else {
+                return Vec::new();
+            };
+            // The row the drill left is selected again where it still stands, and the reconcile
+            // moves to its neighbour when a read since has dropped it.
+            match origin {
+                DrillOrigin::Activity(selected) => {
+                    state.active_tab = Tab::Activity;
+                    state.activity_view.selected = selected;
+                    reconcile_selection(state, Surface::Activity);
+                }
+                DrillOrigin::Routines(selected) => {
+                    state.active_tab = Tab::Routines;
+                    state.routines_view.selected = selected;
+                    reconcile_selection(state, Surface::Routines);
+                }
+            }
+            clamp_scroll(state);
+            refresh(state)
+        }
         _ => Vec::new(),
     }
 }

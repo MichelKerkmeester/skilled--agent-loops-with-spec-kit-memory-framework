@@ -231,6 +231,22 @@ fn layout(state: &State, form: Form) -> (Vec<Run>, (u16, u16)) {
             active = (digit_at.saturating_sub(1), at + 1);
         }
     }
+    // After a drill the bar names the tab it left, the one Esc returns to, as a short muted crumb.
+    if let Some(origin) = state.drill_origin.as_ref() {
+        let left = TABS
+            .into_iter()
+            .find(|(tab, _)| *tab == origin.tab())
+            .map_or("", |(_, label)| label);
+        at += match form.full() {
+            true => WIDE_GAP,
+            false => NARROW_GAP,
+        };
+        runs.push(Run {
+            column: at,
+            text: format!("from {left}"),
+            role: RoleName::Tab,
+        });
+    }
     (runs, active)
 }
 

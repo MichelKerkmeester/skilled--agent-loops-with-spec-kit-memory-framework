@@ -299,6 +299,10 @@ fn every_bound_label_is_drawn() {
                 (80, 24)
             }
         };
+        // The way back after a drill binds only while a drill left a tab to return to.
+        if row.when.contains(&When::DrillPending) {
+            state.drill_origin = Some(bots_tui::state::DrillOrigin::Routines(None));
+        }
         let drawn = draw(&state, cols, rows).join("\n");
         assert!(
             drawn.contains(row.label),
@@ -2651,4 +2655,167 @@ fn tx_20_a_key_label_bolds_the_word_the_filter_starts() {
         [true, true, true, false, false, false, false],
         "{cells:?}"
     );
+}
+
+/// A routines state with two routines, the second selected, whose last run is a row on Activity.
+fn routines_with_runs(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Routines,
+        ..shell(cols, rows)
+    };
+    state.routines.rows = ["digest", "audit"]
+        .iter()
+        .enumerate()
+        .map(|(n, bot)| Routine {
+            bot_id: BotId((*bot).to_string()),
+            last_run: Some(LastRun {
+                run_id: format!("r{n}"),
+                ..LastRun::default()
+            }),
+            ..Routine::default()
+        })
+        .collect();
+    state.routines.last_ok_at = Some(state.now);
+    state.routines_view.selected = Some(BotId("audit".to_string()));
+    state.routines_view.anchor = 1;
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: ["digest", "audit"]
+            .iter()
+            .enumerate()
+            .map(|(n, bot)| ActivityRow {
+                bot_id: (*bot).to_string(),
+                state: RunState::Done,
+                run_id: Some(format!("r{n}")),
+                ..ActivityRow::default()
+            })
+            .collect(),
+    };
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state
+}
+
+/// Enter on a Routines row opens Activity with the origin as a crumb and Esc back on the footer,
+/// and Esc returns to Routines with the same row selected.
+#[test]
+fn tx_24_enter_on_routines_opens_activity_and_esc_returns_to_the_same_row() {
+    let mut state = routines_with_runs(80, 24);
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Activity);
+    let drawn = draw(&state, 80, 24);
+    assert!(drawn[0].contains("from Routines"), "{:?}", drawn[0]);
+    assert!(drawn[22].contains("Esc back"), "{:?}", drawn[22]);
+
+    press(&mut state, Key::Esc);
+    assert_eq!(state.active_tab, Tab::Routines);
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("audit".to_string()))
+    );
+    let drawn = draw(&state, 80, 24);
+    assert!(!drawn[0].contains("from"), "{:?}", drawn[0]);
+    assert!(!drawn[22].contains("Esc back"), "{:?}", drawn[22]);
+    // With the drill spent, a second Esc asks for nothing and moves neither the tab nor the row.
+    assert!(press(&mut state, Key::Esc).is_empty());
+    assert_eq!(state.active_tab, Tab::Routines);
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("audit".to_string()))
+    );
+}
+
+/// The drill from a needs-you Activity row opens its prompt on the Inbox. The first Esc closes the
+/// prompt and keeps the origin, and the next returns to Activity on the same row.
+#[test]
+fn tx_24_a_drill_to_the_inbox_returns_after_the_prompt_closes() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::NeedsYou,
+            ..ActivityRow::default()
+        }],
+    };
+    let key = bots_tui::state::activity_key(&group, &group.rows[0]);
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.activity_view.selected = Some(key.clone());
+    state.inbox.rows = vec![InboxItem {
+        id: ItemId("i1".to_string()),
+        bot_id: "digest".to_string(),
+        state: ItemState::Open,
+        ..InboxItem::default()
+    }];
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Inbox);
+    assert!(state.overlay.is_some());
+
+    press(&mut state, Key::Esc);
+    assert!(state.overlay.is_none());
+    assert_eq!(state.active_tab, Tab::Inbox);
+    assert!(draw(&state, 80, 24)[0].contains("from Activity"));
+
+    press(&mut state, Key::Esc);
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(state.activity_view.selected, Some(key));
+}
+
+/// With no drill pending Esc does nothing on Activity, Routines and Inbox.
+#[test]
+fn tx_24_esc_with_no_drill_does_nothing() {
+    for mut state in [
+        activity_two_rows(80, 24),
+        routines_with_runs(80, 24),
+        inbox_with_item(),
+    ] {
+        let before = state.clone();
+        assert!(press(&mut state, Key::Esc).is_empty());
+        assert_eq!(state, before);
+    }
+}
+
+/// A tab key after a drill drops the origin, so a later Esc goes nowhere.
+#[test]
+fn tx_24_a_tab_key_after_the_drill_drops_the_origin() {
+    for key in [Key::Alt('2'), Key::Char(']'), Key::Char('[')] {
+        let mut state = routines_with_runs(80, 24);
+        press(&mut state, Key::Enter);
+        press(&mut state, key);
+        let tab = state.active_tab;
+        press(&mut state, Key::Esc);
+        assert_eq!(state.active_tab, tab, "{key:?}");
+        assert!(!draw(&state, 80, 24)[0].contains("from"), "{key:?}");
+    }
+}
+
+/// The detail opened after a drill closes first on Esc, and the next Esc returns to the origin.
+#[test]
+fn tx_24_the_detail_closes_before_the_drill_returns() {
+    let mut state = routines_with_runs(80, 24);
+    press(&mut state, Key::Enter);
+    press(&mut state, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Detail]
+    );
+    press(&mut state, Key::Esc);
+    assert_eq!(state.active_tab, Tab::Activity);
+    press(&mut state, Key::Esc);
+    assert_eq!(state.active_tab, Tab::Routines);
+}
+
+/// The crumb draws at a wide and a narrow terminal, and the narrow bar still names the active tab.
+#[test]
+fn tx_24_the_crumb_draws_wide_and_narrow() {
+    for (cols, rows) in [(120, 40), (60, 24)] {
+        let mut state = routines_with_runs(cols, rows);
+        press(&mut state, Key::Enter);
+        let drawn = draw(&state, cols, rows);
+        assert!(drawn[0].contains("from Routines"), "{cols}: {:?}", drawn[0]);
+        assert!(drawn[0].contains("Activity"), "{cols}: {:?}", drawn[0]);
+    }
 }
