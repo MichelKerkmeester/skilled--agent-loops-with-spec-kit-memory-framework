@@ -745,13 +745,17 @@ fn start_screen_with(dir: &Path, cols: usize, rows: usize, extra: &[&str]) -> Sc
     start_screen_env(dir, cols, rows, extra, &[], write_shim)
 }
 
-/// Starts the screen as `start_screen_with` does, with `envs` set in its environment and the shim
-/// `shim` writes.
+/// Spawns the screen over the fixture CLI on a pseudo-terminal of `cols` by `rows`, with `extra`
+/// after the two paths, `envs` set in its environment and the shim `shim` writes.
+///
+/// It returns as soon as the screen runs, before the first frame, so a test can answer what the
+/// screen asks at start instead of hearing the question after the frame drew. A case that only
+/// presses keys wants `start_screen_env`, which also waits for the Chat start to be left.
 ///
 /// The screen picks its notifier from `TERM_PROGRAM` and `TMUX`, so both are taken out of the
 /// environment the suite runs in, and a test that wants one sets it in `envs`. The suite then
 /// behaves the same in iTerm, in tmux and in CI.
-fn start_screen_env(
+fn spawn_screen_env(
     dir: &Path,
     cols: usize,
     rows: usize,
@@ -805,12 +809,28 @@ fn start_screen_env(
     let reader = start_reader(master, Arc::clone(&output));
     // SAFETY: `master` is the descriptor `open_pty` returned and the writer is its only owner.
     let keys = unsafe { File::from_raw_fd(master) };
-    let mut screen = Screen {
+    Screen {
         running,
         keys,
         output,
         reader,
-    };
+    }
+}
+
+/// Starts the screen as `start_screen_with` does, with `envs` set in its environment and the shim
+/// `shim` writes.
+///
+/// It returns once the screen has left the Chat start, so a case that only presses keys begins on
+/// Activity.
+fn start_screen_env(
+    dir: &Path,
+    cols: usize,
+    rows: usize,
+    extra: &[&str],
+    envs: &[(&str, &str)],
+    shim: fn(&Path, &Path),
+) -> Screen {
+    let mut screen = spawn_screen_env(dir, cols, rows, extra, envs, shim);
     leave_chat_start(&screen.output, &mut screen.keys, cols, rows);
     screen
 }
@@ -2904,6 +2924,60 @@ fn dl_02_query_is_sent_once_before_the_first_frame() {
         find(&switched_off, b"\x1b]11;?").is_none(),
         "the start asked for its background with the query switched off. Wrote:\n{}",
         String::from_utf8_lossy(&switched_off)
+    );
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A terminal that answers the start-up query inside its window is measured, so the first frame
+/// draws the light pairs from the white page it reported.
+#[test]
+fn dl_02_a_pty_that_answers_gets_the_light_pairs() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-bg-answer-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = spawn_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+
+    // The session is spawned before the frame that waits on the query, so the poll can be fast and
+    // the write can follow the question at once. The device attributes reply closes the window, the
+    // way a real terminal ends the answers it gives a start.
+    let asked = Instant::now();
+    loop {
+        if find(&after(&session.output, 0), b"\x1b]11;?").is_some() {
+            break;
+        }
+        assert!(
+            // A loaded machine can take seconds to start the screen, so the wait is the one the
+            // slowest start in this file gets.
+            asked.elapsed() < PHONE_LIMIT,
+            "no background query was seen in time. Wrote:\n{}",
+            String::from_utf8_lossy(&after(&session.output, 0))
+        );
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    press(
+        &mut session.keys,
+        b"\x1b]11;rgb:ffff/ffff/ffff\x1b\\\x1b[?62c",
+    );
+
+    leave_chat_start(&session.output, &mut session.keys, 80, 24);
+    wait_top_tab(&session.output, "Activity");
+    let bytes = quit_and_read(session);
+
+    // Crossterm joins the ink and the fill into one sequence, so the fill is matched without its
+    // escape prefix.
+    assert!(
+        find(&bytes, b"48;5;253m").is_some(),
+        "the answering terminal drew no light chrome fill. Wrote:\n{}",
+        String::from_utf8_lossy(&bytes)
+    );
+    assert!(
+        find(&bytes, b"48;5;236m").is_none(),
+        "the answering terminal also drew the dark chrome fill. Wrote:\n{}",
+        String::from_utf8_lossy(&bytes)
     );
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
