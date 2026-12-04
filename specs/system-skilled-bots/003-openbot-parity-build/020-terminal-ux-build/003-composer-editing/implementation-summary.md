@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 003-composer-editing |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Completed** | Not yet |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 020 plan unit wrote this folder's docs on 2026-12-02.
+Four of the five rows are built and committed on branch `worktrees/649-openbot-020-003-composer-editing`, each with a test named after it: TX-02 (`1fe6b975e5c`), TX-11 (`d1955e22a38`), TX-13 (`c31ef7335fc`) and TX-27 (`19841ba7239`), with the guides in `dcc300cda6e`. Row 0 carried from 020.002 landed first as `6b40694b11d`: a lib test in `src/app.rs` that holds the loop's draw-failure exit through a pending SIGTERM. TX-10 is held (ADR-001), so this unit is not closed. The Fable review has not run.
 
 ### Phase 3: composer-editing
 
@@ -82,13 +82,13 @@ T000 runs these before the first write. Each reads `Not run` until then.
 
 | Gate | Check | Result |
 |------|-------|--------|
-| D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Not run |
-| Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the four key-changing rows may build (REQ-006) | Not run |
-| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Not run |
-| Crate order | No `Unmet` row in `002-status-signals/acceptance-criteria.md`, the previous crate child (PD-1) | Not run |
-| Codex commit (PD-14) | `Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` written after the W10 check | Not run |
-| Cargo.toml unchanged (PD-14) | The W8 check prints nothing | Not run |
-| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | Not run |
+| D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Passed: each `rg -c` printed nothing on the integration head `6a2cd6c9b1f` |
+| Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the four key-changing rows may build (REQ-006) | Passed: the check printed `1` |
+| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Passed on the whole unit: `rg -c '\| Unmet \|'` on 019.003 printed nothing |
+| Crate order | No `Unmet` row in `002-status-signals/acceptance-criteria.md`, the previous crate child (PD-1) | Read from the coordinator's dispatch: 020.002 still holds 3 `Unmet` rows for its held TX-01 (ADR-005) |
+| Codex commit (PD-14) | `Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` written after the W10 check | Not run: `gh api` is a network call the overnight order bars, and TX-10 is held (ADR-001, ADR-005) |
+| Cargo.toml unchanged (PD-14) | The W8 check prints nothing | Passed: `git diff 6a2cd6c9b1f -- .skilled/crates/bots-tui/Cargo.toml` printed nothing |
+| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | Passed: the approval record strikes none of this child's rows |
 
 The commands, from the repository root:
 
@@ -106,7 +106,7 @@ rg -c '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/
 rg '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md | rg -c 'bots-tui'
 ```
 
-Base: (written at T000)
+Base: 6a2cd6c9b1f
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -114,7 +114,7 @@ Base: (written at T000)
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
+Row 0 and the four crate rows were built in order by the unit orchestrator, one commit each, every one with a red run recorded in its commit body, a golden rewrite where a frame changed and a locked full suite before the commit (ADR-002). The three guide edits ran as three cli-pi workers at once, one file each, and their diffs were read before the commit. Vibe was not used: its launcher reads the keychain.
 
 The build runs in six waves, one crate worker in the first and up to four doc workers in the second.
 
@@ -129,7 +129,12 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 
 ### Deviations
 
-None. The plan unit wrote these docs from the 020 plan as it stands.
+- TX-10 is held, with REQ-002, REQ-007 and REQ-012 left `Unmet` (ADR-001, question #20).
+- The crate rows were written by the orchestrator, not by workers (ADR-002).
+- Help lists `Shift+Enter new line` without a terminal support query (ADR-003, question #22).
+- Files beyond the Files list: `src/components/composer.rs` stands in for `view/panes.rs`, plus `src/event.rs`, `src/app.rs`, `tests/fixtures/bots` and `tests/golden/panels.txt` (ADR-004).
+- The crate order wait was read from the coordinator's dispatch (ADR-005).
+- The docs commit `dcc300cda6e` states `rg -c 'Ctrl\+W'` and `rg -c 'Ctrl\+S'` counts of 16 and 1 for `terminal-screen.md`. The observed counts were 4 and 2. The checks still pass, but the commit body's numbers are wrong.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -158,12 +163,13 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 
 | Check | Result |
 |-------|--------|
-| `ct tx_02_`, `ct tx_10_`, `ct tx_11_`, `ct tx_13_` and `ct tx_27_` | Not run. Each fails today, because no `tx_` test exists at `31e19203852`. |
-| `cargo fmt --check`, `cargo clippy -D warnings` and the full `cargo test` through `suite-lock.sh` | Not run |
-| The playbook validator, `scenarios=58` and `violations=0` | Not run |
-| `THIRD_PARTY_NOTICES.md` naming the lifted source path | Not run |
-| The Fable 5.2 medium review rows in `evidence/review.md` | Not run. `evidence/review.md` does not exist yet. |
-| `validate.sh --strict` and the acceptance rows | Not run. Every acceptance row reads `Unmet`. |
+| `ct tx_02_`, `ct tx_10_`, `ct tx_11_`, `ct tx_13_` and `ct tx_27_` | `2`, `fail` (held), `2`, `1` and `1` at `19841ba7239` |
+| `cargo fmt --check`, `cargo clippy -D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 755 passed and 0 failed at `19841ba7239` |
+| The playbook validator, `scenarios=58` and `violations=0` | `PASS`, `scenarios=58`, `violations=0` |
+| `THIRD_PARTY_NOTICES.md` naming the lifted source path | Held with TX-10 (ADR-001) |
+| The Fable 5.2 medium review rows in `evidence/review.md` | Not run. The coordinator runs the Z2 review. |
+| `validate.sh --strict` and the acceptance rows | AC-002, AC-007, AC-012 (held), AC-010 and AC-011 read `Unmet` |
+| N6 watch: `flow::worker_send_has_no_deadline_and_its_own_group` | Passed in all 6 full locked suite runs of this unit, so no isolation run was needed |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -171,12 +177,13 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Nothing is built.** Every row of `acceptance-criteria.md` reads `Unmet` and every task of `tasks.md` reads `[ ]`.
-2. **The four key-changing rows wait on the operator.** TX-02, TX-11, TX-13 and TX-27 bind no key until the last line of `001-key-map-delta/design/key-map.md` reads approved and met.
+1. **TX-10 is held.** No paste-burst module exists until the operator allows the read of the pinned Codex file (question #20).
+2. **N5 stays a known limit.** `TerminalEvents::run` hands `&self.working` to the pump and no test holds that. `run` needs a real terminal, and the TX-11 pty test drives the screen but does not observe the tick rate, so no cheap test fell out of this unit.
 3. **The paste-burst thresholds are the lifted file's.** TX-10 keeps the thresholds of `codex-rs/tui/src/bottom_pane/paste_burst.rs` rather than a value this child picks.
 4. **The Alt keys depend on the terminal.** TX-02's `Alt+B`, `Alt+F` and `Alt+D` arrive only when the terminal sends Option as Meta, and otherwise macOS inserts a plain character such as ∫ or ƒ as draft text.
 5. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 58.
 6. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.002 has merged, so its five rows run one after another in one worker slot.
+7. **The stash mark needs a framed composer.** The mark sits in the composer's top rule, which a short body does not draw.
 <!-- /ANCHOR:limitations -->
 
 ---

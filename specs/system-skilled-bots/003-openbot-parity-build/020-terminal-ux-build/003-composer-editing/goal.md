@@ -84,7 +84,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing` prints `RESULT: PASSED` |
-| Build | Pending | Nothing is built at `31e19203852` |
+| Build | Partial | TX-02 `1fe6b975e5c`, TX-11 `d1955e22a38`, TX-13 `c31ef7335fc`, TX-27 `19841ba7239` and guides `dcc300cda6e` built, each ct prefix passing. TX-10 held (ADR-001, question #20). Z2 review not run |
 
 ### Deviations and findings
 
