@@ -52,9 +52,8 @@
       "scratch/base-tests-cut2.txt",
       "scratch/survey/items.py",
       "scratch/survey/cut2-items.md",
-      ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
-      ".skilled/crates/bots-tui/design/write-frames.sh",
+      "evidence/review.md",
       "research/findings-registry.json",
       "research/lineages/vibe/research.md",
       "research/lineages/pi/research.md",
@@ -134,21 +133,15 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
-        "source": "derived"
-      },
-      {
         "name": "durable-directory-manifest.json",
         "kind": "config",
         "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
         "source": "derived"
       },
       {
-        "name": "write-frames.sh",
-        "kind": "script",
-        "path": ".skilled/crates/bots-tui/design/write-frames.sh",
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
@@ -204,11 +197,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview Stage",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Changing how the terminal app looks means finding the drawing code: 13 lines in `view/panes.rs`, `view/tabs.rs` and `view/mod.rs` name a modifier or a colour beside the 31 in `theme.rs`",
     "created_at": "2026-12-02T22:28:47Z",
-    "last_save_at": "2026-12-04T21:11:55.281Z",
+    "last_save_at": "2026-12-05T12:29:02.748Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,12 +219,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:72c1d78ad5dd8fb48fc0410dc9dce71baa1f10aa8a4e5320829d90ca8d63061e",
+    "source_fingerprint": "sha256:2d33b43929ed3bc3d611832a99cee3ed205aff8622759969f80854cfa69674d8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "785429540762c041c1e5a61606e2e797a4baad9da9d1a58b5d46c897c93c8f78",
       "plan.md": "c8758cb6d6bd0e5146cebe1a5f7a57dc499934e81a67152f32e247321df8c3e3",
-      "tasks.md": "b6e827d8c6c59b8a5f634ff857335d00af24b4ce832534915b8aaae22af0c75a",
+      "tasks.md": "b944b5bd049d580e0462a0e8a0a960b2098e886820fca569e5dcb4d35740e887",
       "implementation-summary.md": "7eaa8addb8ab6059b11789dd432109da2a62bb113ba21067449d80164d28e0b5",
       "research/research.md": "842acbc3f2034c548ab7244bbe23c9205874e4dcbcc2e22aa3934a9e26a33a29"
     },

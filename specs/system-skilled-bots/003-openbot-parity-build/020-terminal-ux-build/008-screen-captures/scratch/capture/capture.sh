@@ -436,12 +436,12 @@ R="$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null)" || {
   printf 'capture: the script is not inside a git work tree\n' >&2
   exit 2
 }
-CR="$R/.skilled/crates/bots-tui"
+CR="$R/.skilled/skills/system-skilled-bots/runtime/bots-tui"
 BIN="$CR/target/release/bots-ui"
 SHOTS="$H/shots-$SET.tsv"
 OUT="$F/captures/$SET"
 
-if [ -n "$(git -C "$R" status --porcelain -- .skilled/crates/bots-tui)" ]; then
+if [ -n "$(git -C "$R" status --porcelain -- .skilled/skills/system-skilled-bots/runtime/bots-tui)" ]; then
   printf 'capture: the crate has uncommitted changes, so the set would not match a sha\n' >&2
   exit 2
 fi

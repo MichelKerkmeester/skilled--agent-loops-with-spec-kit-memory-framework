@@ -1,7 +1,7 @@
 ---
 title: "BOT-080 -- A send to a disabled bot draws the refused run's turn and the send's exit line, and the next send after enable works"
 description: "This scenario proves that a chat send to a bot a disabled switch holds is refused by the run and not by the verb, so the line lands and the refusal comes back as the turn `✗ failed: disabled` with the send's exit line beside `Enter send again` on the notice row, and that after `pbots enable` and a refresh the next send lands `• stub done` while the file after exit holds four messages."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-080 -- A send to a disabled bot draws the refused run's turn and the send's exit line, and the next send after enable works
@@ -57,11 +57,11 @@ Run from the repository root in a POSIX shell. One block, five turns: the block 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -262,17 +262,17 @@ Copy the first landed frame with the caption and the composer row. Copy the fram
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The `✗` mark a reply whose text begins `failed: ` opens on, and the facts line under a turn |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | The notice row's mark, its clipped sentence, the separator and the key label, and the caption's place |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | `on_chat_sent` puts the text back only for a send that appended nothing |
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | `chat_notice` picks the line and the key |
-| `.skilled/crates/bots-tui/src/state/chat.rs` | `notice_key_label` renames the key with the mode |
-| `.skilled/crates/bots-tui/src/update/reads.rs` | `refresh` reads again without clearing a send's line |
-| `.skilled/crates/bots-tui/src/cli/write.rs` | The chat send's exit classes, where exit 2 and 4 mean nothing was appended, and the exit line the row draws |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The words the composer draws in each mode, and the hint a send in flight hides |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and adds `working` |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | The `Enter type`, `Esc leave`, `Up` history, `r refresh` and `Ctrl+D exit` rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The `✗` mark a reply whose text begins `failed: ` opens on, and the facts line under a turn |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The notice row's mark, its clipped sentence, the separator and the key label, and the caption's place |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | `on_chat_sent` puts the text back only for a send that appended nothing |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | `chat_notice` picks the line and the key |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | `notice_key_label` renames the key with the mode |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs` | `refresh` reads again without clearing a send's line |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs` | The chat send's exit classes, where exit 2 and 4 mean nothing was appended, and the exit line the row draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The words the composer draws in each mode, and the hint a send in flight hides |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and adds `working` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | The `Enter type`, `Esc leave`, `Up` history, `r refresh` and `Ctrl+D exit` rows |
 | `.skilled/bin/bots.cjs` | `sendMessage` appends the line, drains the request and returns the run's exit |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | The disabled switch read under the run's lease that refuses the run before any executor starts |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | The single appender: a quarantined chat request appends the bot message whose text is `failed: <reason>` |

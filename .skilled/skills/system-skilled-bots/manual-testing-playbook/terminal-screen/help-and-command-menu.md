@@ -1,7 +1,7 @@
 ---
 title: "BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed"
 description: "This scenario proves that `?` outside typing opens a key panel whose rows are the bound keys of the Chat tab and, after `Alt+1`, of the Activity tab, that PgDn pages it and `?`, Esc or Ctrl+C closes it, that `/` and Ctrl+P open a `Commands` panel with a filter line, an entry count, arrow moves and a filter that narrows the list, that a verb entry draws its confirm line and Esc cancels it without running the verb, and that Ctrl+C draws `Second Ctrl+C quits` before a second press leaves."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed
@@ -51,11 +51,11 @@ Run from the repository root in a POSIX shell. One block, eight turns, the eight
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -88,7 +88,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the launch frame opens on the Chat tab with the composer typing, so `Esc` leaves typing and the composer row becomes ` ❯ Enter to type`.
 - Expected: `?` then opens the help panel: one rule row across the pane's width, and under it the first key row ` Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat`.
 - Expected: the panel keeps the Chat tab's own rows, so ` Enter type              Start typing a message to the bot`, ` b bot                   Choose which bot the chat talks to`, ` End bottom              Jump to the newest line and follow new messages again` and ` Ctrl+P commands         Open the command menu for the tab you are on` are all in the list.
-- Expected: the panel draws no title row. The title the source builds for this tab reads `Keys · Chat tab`, from `format!("Keys \u{b7} {tab} tab")` at `.skilled/crates/bots-tui/src/state/help.rs:137`, and no draw path in the crate calls it: `draw_help` draws the panel's rule and its key rows only. The tab is named by the keys it lists, and the first row under the rule is a key row, not a tab name. The reference prose that titles this panel is therefore ahead of the crate (see Failure Triage 6).
+- Expected: the panel draws no title row. The title the source builds for this tab reads `Keys · Chat tab`, from `format!("Keys \u{b7} {tab} tab")` at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/help.rs:137`, and no draw path in the crate calls it: `draw_help` draws the panel's rule and its key rows only. The tab is named by the keys it lists, and the first row under the rule is a key row, not a tab name. The reference prose that titles this panel is therefore ahead of the crate (see Failure Triage 6).
 - Expected: the panel docks above the composer rather than over it, so the composer row ` ❯ Enter to type` is still on the screen.
 - Expected: the footer switches to the panel's own keys, ` ↑↓ scroll · PgUp/PgDn page · Esc/? close` and ` Ctrl+C close · Ctrl+D exit`.
 
@@ -199,16 +199,16 @@ Each turn's screen text as it appeared: the composer row after Esc, the panel's 
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/help_panel.rs` | Draws the help panel's rule and its paged key rows |
-| `.skilled/crates/bots-tui/src/components/palette_panel.rs` | Draws the `Commands` title, the count, the filter line and the entry rows |
-| `.skilled/crates/bots-tui/src/components/palette_confirm.rs` | Draws the confirm line the menu shows under its entries |
-| `.skilled/crates/bots-tui/src/layout/palette.rs` | Places both panels and builds the help rows and the confirm text |
-| `.skilled/crates/bots-tui/src/state/` | Builds the menu entries, the help groups and the title, and arms the exit hint |
-| `.skilled/crates/bots-tui/src/update/shell.rs` | Sends a confirmed verb |
-| `.skilled/crates/bots-tui/src/keys/` | The palette, help and chat key rows whose labels and actions the menu and panel list |
-| `.skilled/crates/bots-tui/tests/golden/panels.txt` | The drawn frames the expected rows are quoted from |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/help_panel.rs` | Draws the help panel's rule and its paged key rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/palette_panel.rs` | Draws the `Commands` title, the count, the filter line and the entry rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/palette_confirm.rs` | Draws the confirm line the menu shows under its entries |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/palette.rs` | Places both panels and builds the help rows and the confirm text |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/` | Builds the menu entries, the help groups and the title, and arms the exit hint |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs` | Sends a confirmed verb |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | The palette, help and chat key rows whose labels and actions the menu and panel list |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/panels.txt` | The drawn frames the expected rows are quoted from |
 
-The menu entry list is [SOURCE: .skilled/crates/bots-tui/src/state/palette.rs:128], the key list the menu draws beside its commands is [SOURCE: .skilled/crates/bots-tui/src/state/palette.rs:196], the help groups are [SOURCE: .skilled/crates/bots-tui/src/state/help.rs:58], the help title is built at [SOURCE: .skilled/crates/bots-tui/src/state/help.rs:130] and drawn nowhere, the confirmed verb is sent at [SOURCE: .skilled/crates/bots-tui/src/update/shell.rs:249], the confirm line Esc cancels is cleared at [SOURCE: .skilled/crates/bots-tui/src/update/shell.rs:253], and the exit hint is armed at [SOURCE: .skilled/crates/bots-tui/src/update/mod.rs:795].
+The menu entry list is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs:128], the key list the menu draws beside its commands is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs:196], the help groups are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/help.rs:58], the help title is built at [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/help.rs:130] and drawn nowhere, the confirmed verb is sent at [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs:249], the confirm line Esc cancels is cleared at [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs:253], and the exit hint is armed at [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:795].
 
 ---
 

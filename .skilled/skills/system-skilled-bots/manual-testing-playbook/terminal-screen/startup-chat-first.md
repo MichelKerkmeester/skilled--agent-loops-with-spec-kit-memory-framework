@@ -1,7 +1,7 @@
 ---
 title: "BOT-059 -- Start-up opens on Chat with the composer focused"
 description: "This scenario proves that the screen opens on the Chat tab with `pb-chat · 1 bot ready`, `No run yet`, the five key lines `type + Enter`, `Alt+1 2 3`, `?`, `Esc /` and `click`, and `Message pb-chat` in the composer, that typing `1 2 3 ?` keeps every character in the draft with no tab change and no help panel, that Ctrl+U clears the draft and `?` then opens the key list with the `Ctrl+U clear` row, that Esc closes help and Esc again leaves typing to `Enter to type`, that a bare `1` outside typing resolves to no action, and that Ctrl+D twice exits."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-059 -- Start-up opens on Chat with the composer focused
@@ -49,11 +49,11 @@ Run from the repository root in a POSIX shell. One block, five turns.
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -151,17 +151,17 @@ Each turn's screen text as it appeared: the launch frame in full, the composer r
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/state/mod.rs` | The start-up state |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | The composer's typing mode |
-| `.skilled/crates/bots-tui/src/update/shell.rs` | The help close |
-| `.skilled/crates/bots-tui/src/state/context.rs` | The exit hint |
-| `.skilled/crates/bots-tui/src/keys/` | The typing rows, the empty-draft help row, the exit row and the overlay's digit row |
-| `.skilled/crates/bots-tui/src/components/welcome.rs` | The heading, the last-run line and the key lines |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The `Message <bot>` and `Enter to type` composer lines |
-| `.skilled/crates/bots-tui/src/components/tab_bar.rs` | The four tabs and the active cell |
-| `.skilled/crates/bots-tui/src/components/help_panel.rs` | Draws the key list the `?` opens |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs` | The start-up state |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The composer's typing mode |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs` | The help close |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | The exit hint |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | The typing rows, the empty-draft help row, the exit row and the overlay's digit row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | The heading, the last-run line and the key lines |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The `Message <bot>` and `Enter to type` composer lines |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The four tabs and the active cell |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/help_panel.rs` | Draws the key list the `?` opens |
 
-The four tabs, the bracket pair and `Ctrl+D` are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:205]. Digits picking only inside an overlay is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:206]. The start-up state is [SOURCE: .skilled/crates/bots-tui/src/state/mod.rs:459], the typing choice at start-up is [SOURCE: .skilled/crates/bots-tui/src/update/chat.rs:251], and the exit hint is [SOURCE: .skilled/crates/bots-tui/src/state/context.rs:42].
+The four tabs, the bracket pair and `Ctrl+D` are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:205]. Digits picking only inside an overlay is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:206]. The start-up state is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs:459], the typing choice at start-up is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:251], and the exit hint is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:42].
 
 ---
 

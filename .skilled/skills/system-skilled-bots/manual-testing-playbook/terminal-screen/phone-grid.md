@@ -1,7 +1,7 @@
 ---
 title: "BOT-076 -- The phone sizes dock the detail, bare the composer and say the ask in the status row"
 description: "This scenario proves that 46x36 docks four detail lines of the selected row under a rule in the pane's last six rows, that the Chat tab keeps the newest turn above a framed composer, that Inbox Enter swaps the dock for the answer panel under one rule at the bottom of the main pane, that 92x12 draws a body of seven rows with no dock and the chat composer as one bare row with the newest turn still in view, and that on a short body the ask and a chat read failure are said in the status row."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-076 -- The phone sizes dock the detail, bare the composer and say the ask in the status row
@@ -59,11 +59,11 @@ Run from the repository root in a POSIX shell. One block, seven turns: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot and one asking bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/checkout/bots/pb-ask" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -85,8 +85,8 @@ pbots chat pb-chat --message "hello"; echo "exit=$?"
 # 2. Open the screen. Do the turns below in it, then press Ctrl+D twice to leave.
 pui
 # 3. Turn 6: read the constants the turns measured.
-rg -n 'DOCK_FROM_ROWS|DOCK_ROWS|DOCK_LINES|COMPOSER_FRAMED_ROWS|CHAT_ASK_ROWS' "$REPO_ROOT/.skilled/crates/bots-tui/src/style/metrics.rs"; echo "exit=$?"
-rg -n 'TOP_COLS|TOP_ROWS|from_the_top' "$REPO_ROOT/.skilled/crates/bots-tui/src/screens/chat.rs"; echo "exit=$?"
+rg -n 'DOCK_FROM_ROWS|DOCK_ROWS|DOCK_LINES|COMPOSER_FRAMED_ROWS|CHAT_ASK_ROWS' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs"; echo "exit=$?"
+rg -n 'TOP_COLS|TOP_ROWS|from_the_top' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs"; echo "exit=$?"
 # 4. Turn 7: read what the session left in the throwaway state root.
 pbots inbox --json; echo "exit=$?"
 ```
@@ -175,7 +175,7 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 5. The status row carries no needs-you notice: the inbox read has not landed, the item expired or a panel covers the row. Press `r`, wait for the read, and close any panel before reading the row.
 6. The answer panel draws no numbered rows: the item's options did not reach the overlay. Run `pbots inbox --json` and read the `options` the item carries.
 7. The failed read never draws: the drop was not committed, so the checkout still defines the bot. Run `git -C "$W/checkout" log --oneline -1` and confirm the `drop` commit.
-8. The composer keeps `Message pb-chat` at rest after the failed read: the read's refusal was not one the composer holds. Read `HELD_REASONS` in `.skilled/crates/bots-tui/src/state/chat.rs` and confirm `bot-unknown` is among them.
+8. The composer keeps `Message pb-chat` at rest after the failed read: the read's refusal was not one the composer holds. Read `HELD_REASONS` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` and confirm `bot-unknown` is among them.
 9. The reply never landed and the transcript holds one turn: the stub executor did not run. Confirm the fixture folder is on `PATH` as the world block sets it.
 
 ---
@@ -193,22 +193,22 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/style/metrics.rs` | `DOCK_FROM_ROWS` 28 at 49, `DOCK_ROWS` 6 at 53, `DOCK_LINES` 4 at 57, `COMPOSER_FRAMED_ROWS` 8 at 78 and `CHAT_ASK_ROWS` 28 at 82 |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 45, `TOP_ROWS` 20 at 48, `from_the_top` at 79 and the pane assembly at 394 |
-| `.skilled/crates/bots-tui/src/layout/pane.rs` | The dock geometry: `docked` at 95 and the dock rectangle at 107 |
-| `.skilled/crates/bots-tui/src/components/pane_frame.rs` | Draws the dock's rule, its four detail lines and the blank row under them |
-| `.skilled/crates/bots-tui/src/layout/overlay.rs` | `dock` at 178, the panel content at 231, the numbered replies at 350 and `title` at 423 |
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | `chat_composer_framed` at 100, `chat_captioned` at 112, `chat_ask_item` at 122 and `chat_notice` at 147 |
-| `.skilled/crates/bots-tui/src/state/status.rs` | `read_failure_text` at 112 |
-| `.skilled/crates/bots-tui/src/text/mod.rs` | `wrap` at 157 |
-| `.skilled/crates/bots-tui/src/components/status_line.rs` | The failure line at 44, the lead order at 143 and the notice beside the count at 227 |
-| `.skilled/crates/bots-tui/src/components/banner.rs` | The needs-you notice and the forms it shortens to at 51 |
-| `.skilled/crates/bots-tui/src/keys/lists.rs` | The `Enter open` row on an Inbox tab at 74 |
-| `.skilled/crates/bots-tui/src/keys/overlay.rs` | The overlay's `Esc close` row at 149 |
-| `.skilled/crates/bots-tui/tests/panes/wide.rs` | `vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows` at 523, `vr_15_landscape_draws_every_screen_without_a_cut_key` at 615 and `vr_15_a_turn_redraws_the_whole_frame` at 728 |
-| `.skilled/crates/bots-tui/tests/chat.rs` | The folded ask beside the sidebar only at 713 and the short body's bare composer at 779 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `DOCK_FROM_ROWS` 28 at 49, `DOCK_ROWS` 6 at 53, `DOCK_LINES` 4 at 57, `COMPOSER_FRAMED_ROWS` 8 at 78 and `CHAT_ASK_ROWS` 28 at 82 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 45, `TOP_ROWS` 20 at 48, `from_the_top` at 79 and the pane assembly at 394 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs` | The dock geometry: `docked` at 95 and the dock rectangle at 107 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs` | Draws the dock's rule, its four detail lines and the blank row under them |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs` | `dock` at 178, the panel content at 231, the numbered replies at 350 and `title` at 423 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | `chat_composer_framed` at 100, `chat_captioned` at 112, `chat_ask_item` at 122 and `chat_notice` at 147 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs` | `read_failure_text` at 112 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs` | `wrap` at 157 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The failure line at 44, the lead order at 143 and the notice beside the count at 227 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/banner.rs` | The needs-you notice and the forms it shortens to at 51 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/lists.rs` | The `Enter open` row on an Inbox tab at 74 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs` | The overlay's `Esc close` row at 149 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/wide.rs` | `vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows` at 523, `vr_15_landscape_draws_every_screen_without_a_cut_key` at 615 and `vr_15_a_turn_redraws_the_whole_frame` at 728 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | The folded ask beside the sidebar only at 713 and the short body's bare composer at 779 |
 
-The phone sizes and the rows a phone's keyboard leaves are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:279] and [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:282]. The dock, the bare composer and the redraw across the two sizes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:139]. The panel docked under one rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:134]. The two frames the sizes draw are [SOURCE: .skilled/crates/bots-tui/README.md:383] and [SOURCE: .skilled/crates/bots-tui/README.md:384].
+The phone sizes and the rows a phone's keyboard leaves are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:279] and [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:282]. The dock, the bare composer and the redraw across the two sizes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:139]. The panel docked under one rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:134]. The two frames the sizes draw are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/README.md:383] and [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/README.md:384].
 
 ---
 

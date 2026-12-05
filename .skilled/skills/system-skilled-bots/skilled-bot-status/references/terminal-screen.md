@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.44.0
+version: 1.0.45.0
 ---
 
 # Bots Terminal Screen
@@ -37,22 +37,22 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 
 ### Boundaries
 
-- **In scope**: the `bots ui` screen as the crate in `.skilled/crates/bots-tui` draws it today, its keys, its glyphs, its panes, its payloads, its threads and its size floor.
+- **In scope**: the `bots ui` screen as the crate in `.skilled/skills/system-skilled-bots/runtime/bots-tui` draws it today, its keys, its glyphs, its panes, its payloads, its threads and its size floor.
 - **Out of scope**: what the verbs themselves do, which the status, run and create modes own, plus the frame fixtures under `design/` that the frame tests read.
 
 ### Key Sources
 
-- `.skilled/crates/bots-tui/src/keys/` - the key table, the eight contexts and the menu entries.
-- `.skilled/crates/bots-tui/src/style/` - the style sheet, its three colour tiers, its surface pairs, the glyph table and the ASCII stand-ins.
-- `.skilled/crates/bots-tui/src/terminal.rs` - the terminal guard, the start-up background query and the synchronized-output bracket.
-- `.skilled/crates/bots-tui/src/text/` - the sanitiser and the one age formatter.
-- `.skilled/crates/bots-tui/src/layout/` - the five bands, the body split, the pane geometry and the docked panels.
-- `.skilled/crates/bots-tui/src/screens/` - the shell's draw order and the four pane bodies.
-- `.skilled/crates/bots-tui/src/components/` - the top bar, the tab row, the rule, the bots sidebar, the status row, the footer, the composer, the turn and the docked panels.
-- `.skilled/crates/bots-tui/src/state/` and `.skilled/crates/bots-tui/src/update/` - the reducer, the context stack, the pane states and the answer path.
-- `.skilled/crates/bots-tui/src/data.rs` and `.skilled/crates/bots-tui/src/cli/` - the two workers and the calls they run.
-- `.skilled/crates/bots-tui/src/model.rs` - the payload types and the timestamp parser.
-- `.skilled/crates/bots-tui/tests/fixtures/payloads/` - the sample payloads the frame tests draw.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` - the key table, the eight contexts and the menu entries.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/` - the style sheet, its three colour tiers, its surface pairs, the glyph table and the ASCII stand-ins.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` - the terminal guard, the start-up background query and the synchronized-output bracket.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/` - the sanitiser and the one age formatter.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/` - the five bands, the body split, the pane geometry and the docked panels.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/` - the shell's draw order and the four pane bodies.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/` - the top bar, the tab row, the rule, the bots sidebar, the status row, the footer, the composer, the turn and the docked panels.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/` - the reducer, the context stack, the pane states and the answer path.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/` - the two workers and the calls they run.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs` - the payload types and the timestamp parser.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/payloads/` - the sample payloads the frame tests draw.
 
 ---
 

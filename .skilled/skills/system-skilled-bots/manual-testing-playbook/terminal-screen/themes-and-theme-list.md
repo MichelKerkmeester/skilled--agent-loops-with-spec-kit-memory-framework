@@ -1,7 +1,7 @@
 ---
 title: "BOT-067 -- Themes and the theme list"
 description: "This scenario proves that each of the four `--theme` values opens the screen in its own inks, that `--theme neon` is refused with `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line at exit 2, and that the `Theme` list draws `System`, `Dark`, `Light` and `Mono` with the cursor `❯` on the theme the screen opened in, previews each theme on the whole screen as `Down` moves, puts the opening theme back on `Esc`, keeps `Light` on `Enter`, and offers `Mono` alone while colour is off."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-067 -- Themes and the theme list
@@ -55,11 +55,11 @@ Run from the repository root in a POSIX shell. One block, nine turns: the block 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -215,21 +215,21 @@ Copy the frame from each of the three theme launches with the operator's turn on
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/lib.rs` | The `--theme` flag, its four values, the refusal message, the usage line and exit 2, and `NO_COLOR` forcing mono |
-| `.skilled/crates/bots-tui/src/style/look.rs` | `ThemeName`, its four labels, and the look that drops every colour under mono |
-| `.skilled/crates/bots-tui/src/style/sheet.rs` | The system sheet, the `DARK` and `LIGHT` sheets and `sheet_for` |
-| `.skilled/crates/bots-tui/src/state/palette.rs` | The theme list state and the choices it offers |
-| `.skilled/crates/bots-tui/src/update/mod.rs` | The preview, keep and restore arms |
-| `.skilled/crates/bots-tui/src/components/theme_list.rs` | The `Theme` title and the marked theme rows |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The operator turn and the band it draws, dropped where the look keeps no background |
-| `.skilled/crates/bots-tui/src/keys/shell.rs` | The `Alt+T` row |
-| `.skilled/crates/bots-tui/src/keys/theme.rs` | The list's `↑↓ preview`, `Enter keep` and `Esc restore` rows |
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | `Esc leave` on the Chat tab |
-| `.skilled/crates/bots-tui/src/screens/mod.rs` | The theme the frame draws with, read once per frame |
-| `.skilled/crates/bots-tui/src/app.rs` | `colour_off` taken from the mono flag, and the launch theme kept beside it |
-| `.skilled/crates/bots-tui/tests/panes.rs` | The theme tests: the four values, the refusal, the light and dark inks, mono, the preview and restore, and the list's rows |
-| `.skilled/crates/bots-tui/tests/end_to_end.rs` | The list opening on the launch theme, and a mono start offering `Mono` alone |
-| `.skilled/crates/bots-tui/README.md` | The `--theme` row and the `Alt+T` row of the KEYS table |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs` | The `--theme` flag, its four values, the refusal message, the usage line and exit 2, and `NO_COLOR` forcing mono |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/look.rs` | `ThemeName`, its four labels, and the look that drops every colour under mono |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs` | The system sheet, the `DARK` and `LIGHT` sheets and `sheet_for` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs` | The theme list state and the choices it offers |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | The preview, keep and restore arms |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/theme_list.rs` | The `Theme` title and the marked theme rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The operator turn and the band it draws, dropped where the look keeps no background |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The `Alt+T` row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/theme.rs` | The list's `↑↓ preview`, `Enter keep` and `Esc restore` rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | `Esc leave` on the Chat tab |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs` | The theme the frame draws with, read once per frame |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | `colour_off` taken from the mono flag, and the launch theme kept beside it |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs` | The theme tests: the four values, the refusal, the light and dark inks, mono, the preview and restore, and the list's rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/end_to_end.rs` | The list opening on the launch theme, and a mono start offering `Mono` alone |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` | The `--theme` row and the `Alt+T` row of the KEYS table |
 
 The four `--theme` values, the list's preview and the mono-first rule are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:98]. The order in which mono beats a theme, and the list then showing Mono only, is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:122], and the same rule stated for a terminal that draws no colour is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:246]. The two quiet greys and the restore of the opening theme rather than the launch theme are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:155].
 

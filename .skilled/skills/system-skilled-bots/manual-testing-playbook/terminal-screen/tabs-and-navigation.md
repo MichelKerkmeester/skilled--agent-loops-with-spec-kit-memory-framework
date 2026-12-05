@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with footer line 1 reading `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -53,11 +53,11 @@ Run from the repository root in a POSIX shell. One block, ten turns: the block b
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -150,7 +150,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-Copy the frame at five decisive moments: the composer at rest after Turn 1, the Activity pane with its caption, heading and needs-you row after Turn 2, the prompt after Turn 5, the crumb and `Esc back` footer after Turn 6, and the draft held across `Alt+2` in Turn 10. Keep the park line with its `exit=5`, both enable lines with their exits, and the whole inbox read with its `open` and `null` row and its `exit=0`. Every quoted line is checked in `.skilled/crates/bots-tui/src/keys/`, `.skilled/crates/bots-tui/src/components/tab_bar.rs`, `.skilled/crates/bots-tui/src/components/composer.rs` and the other files the anchors table names.
+Copy the frame at five decisive moments: the composer at rest after Turn 1, the Activity pane with its caption, heading and needs-you row after Turn 2, the prompt after Turn 5, the crumb and `Esc back` footer after Turn 6, and the draft held across `Alt+2` in Turn 10. Keep the park line with its `exit=5`, both enable lines with their exits, and the whole inbox read with its `open` and `null` row and its `exit=0`. Every quoted line is checked in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` and the other files the anchors table names.
 
 ### Pass / Fail
 
@@ -165,12 +165,12 @@ Copy the frame at five decisive moments: the composer at rest after Turn 1, the 
 3. `Alt+2` arrives but the tab bar never counts `(1)`: the inbox read has not landed, and the count draws only from the read payload. Wait one poll, or press `r` on the Inbox tab and read again.
 4. `Enter` on the needs-you row does nothing: the inbox read has not landed either, because the drill names the item out of it. Wait for the ask to draw under the row, then press `Enter` again.
 5. The drill opens the wrong item or a prompt for another bot: more than one item is open in the world. Rebuild the world fresh; the drill opens the oldest open item of the row's bot.
-6. The first `Esc` returns to Activity with the prompt still open: the close and the return collapsed into one step. Read the `Esc` rows in `.skilled/crates/bots-tui/src/keys/`: the overlay's close row must resolve before the shell's drill row.
+6. The first `Esc` returns to Activity with the prompt still open: the close and the return collapsed into one step. Read the `Esc` rows in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/`: the overlay's close row must resolve before the shell's drill row.
 7. The return lands on Inbox or on another row: the drill origin was dropped or never set. A tab key pressed between the two `Esc` presses drops the way back; redo the drill without touching a tab key in between.
-8. The crumb `from Activity` never draws: the tab bar's form dropped it for room. Widen the terminal to 100 columns and compare the drawn bar with the crumb rule in `.skilled/crates/bots-tui/src/components/tab_bar.rs`.
+8. The crumb `from Activity` never draws: the tab bar's form dropped it for room. Widen the terminal to 100 columns and compare the drawn bar with the crumb rule in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs`.
 9. `Esc back` is missing from footer line 1: the terminal is narrower than named, so a whole label was dropped. Resize to 100 columns by 30 rows and read the footer again.
-10. `Ctrl+L` leaves the frame broken until the next key: the repaint cleared the buffer but the next draw never came. Read the redraw effect in `.skilled/crates/bots-tui/src/app.rs` and compare the drawn frame with the reducer's effect.
-11. The draft is empty after `Alt+2`: a tab switch cleared the composer. Read the tab action in `.skilled/crates/bots-tui/src/update/shell.rs` and confirm nothing on that path clears `chat_view.draft`.
+10. `Ctrl+L` leaves the frame broken until the next key: the repaint cleared the buffer but the next draw never came. Read the redraw effect in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` and compare the drawn frame with the reducer's effect.
+11. The draft is empty after `Alt+2`: a tab switch cleared the composer. Read the tab action in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs` and confirm nothing on that path clears `chat_view.draft`.
 12. The final inbox read prints an answer: a key on the walk sent one. Read the prompt's choice keys in the key table and find the turn that answered, then rerun the block in a fresh world.
 
 ---
@@ -188,20 +188,20 @@ Copy the frame at five decisive moments: the composer at rest after Turn 1, the 
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys/` | The tab, cycle, drill, refresh, redraw and leave rows, the footer line each lands on and the conditions each one holds under |
-| `.skilled/crates/bots-tui/src/ids.rs` | The tab order and its wrap |
-| `.skilled/crates/bots-tui/src/update/lists.rs` | The drill origin and the return to the same row |
-| `.skilled/crates/bots-tui/src/update/shell.rs` | The draft that survives a tab switch |
-| `.skilled/crates/bots-tui/src/components/tab_bar.rs` | The four labels, the `(N)` count and the `from <tab>` crumb |
-| `.skilled/crates/bots-tui/src/components/footer_keys.rs` | The footer lines the labels land on, kept by priority and drawn whole |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>` and the drawn draft rows |
-| `.skilled/crates/bots-tui/src/components/banner.rs` | The needs-you notice `● 1 needs you · Alt+2 → inbox` on the status row |
-| `.skilled/crates/bots-tui/src/components/status_line.rs` | The `Activity read <age>` line the refresh key resets |
-| `.skilled/crates/bots-tui/src/layout/overlay.rs` | The prompt's title, facts line and numbered choices the drill opens |
-| `.skilled/crates/bots-tui/src/screens/activity.rs` | The `1 needs you` caption and the `Needs you` group the parked row draws under |
-| `.skilled/crates/bots-tui/src/screens/inbox.rs` | The `Waiting for you` group and the two-line item row |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | The `tx_24` and `io_25` cases that drive the same drill, crumb, footer and return |
-| `.skilled/crates/bots-tui/README.md` | The KEYS table rows for the tab keys, the cycle pair and the drill |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | The tab, cycle, drill, refresh, redraw and leave rows, the footer line each lands on and the conditions each one holds under |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/ids.rs` | The tab order and its wrap |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs` | The drill origin and the return to the same row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs` | The draft that survives a tab switch |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The four labels, the `(N)` count and the `from <tab>` crumb |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | The footer lines the labels land on, kept by priority and drawn whole |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>` and the drawn draft rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/banner.rs` | The needs-you notice `● 1 needs you · Alt+2 → inbox` on the status row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The `Activity read <age>` line the refresh key resets |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs` | The prompt's title, facts line and numbered choices the drill opens |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/activity.rs` | The `1 needs you` caption and the `Needs you` group the parked row draws under |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/inbox.rs` | The `Waiting for you` group and the two-line item row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | The `tx_24` and `io_25` cases that drive the same drill, crumb, footer and return |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` | The KEYS table rows for the tab keys, the cycle pair and the drill |
 
 The four tabs with the `[` `]` fallback pair are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:205]. The drill return with the origin crumb is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/spec.md:174]. The wrap at either end is [SOURCE: .skilled/skills/system-skilled-bots/feature-catalog/terminal-screen/terminal-screen.md:32].
 

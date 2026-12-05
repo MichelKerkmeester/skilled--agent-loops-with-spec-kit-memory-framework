@@ -255,7 +255,7 @@ The messaging channels lift no third-party code. The adapter contract, the link 
 
 ## 020-terminal-ux-build: desktop notification
 
-`.skilled/crates/bots-tui/src/notify_osc.rs` lifts the OSC 9 notification writer from OpenAI Codex, at `codex-rs/tui/src/notifications/osc.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`. No line of `codex-rs/tui/src/terminal_capabilities.rs` was copied.
+`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/notify_osc.rs` lifts the OSC 9 notification writer from OpenAI Codex, at `codex-rs/tui/src/notifications/osc.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`. No line of `codex-rs/tui/src/terminal_capabilities.rs` was copied.
 
 What was lifted is the `OscBackend` and `PostNotification` pair: the body that turns control characters into spaces, the cut at the terminal's body limit with an ellipsis on a character boundary, the OSC 9 sequence and the choice to wrap it for tmux, with four of the source's tests.
 
@@ -274,7 +274,7 @@ Copyright (c) 2023-2025 The Ratatui Developers
 
 ## 020-terminal-ux-build: paste burst
 
-`.skilled/crates/bots-tui/src/paste_burst.rs` lifts the paste-burst detector from OpenAI Codex, at `codex-rs/tui/src/bottom_pane/paste_burst.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`.
+`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/paste_burst.rs` lifts the paste-burst detector from OpenAI Codex, at `codex-rs/tui/src/bottom_pane/paste_burst.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`.
 
 What was lifted is the whole file: the `PasteBurst` state machine with its thresholds, the `CharDecision`, `RetroGrab` and `FlushResult` types, `retro_start_index`, the doc comments and the five tests. It imports only `std`.
 
@@ -293,7 +293,7 @@ Copyright (c) 2023-2025 The Ratatui Developers
 
 ## 020-terminal-ux-build: external editor
 
-`.skilled/crates/bots-tui/src/external_editor.rs` lifts the external-editor helper from OpenAI Codex, at `codex-rs/tui/src/external_editor.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`.
+`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/external_editor.rs` lifts the external-editor helper from OpenAI Codex, at `codex-rs/tui/src/external_editor.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`.
 
 What was lifted is the editor resolve and run: the `EditorError` cases, `resolve_editor_command` with `VISUAL` read before `EDITOR`, and `run_editor`, which writes the seed to a `.md` file, runs the command with its arguments and the file, and reads the file back after a successful exit, with three of the source's tests.
 
@@ -312,7 +312,7 @@ Copyright (c) 2023-2025 The Ratatui Developers
 
 ## Orca
 
-`.skilled/crates/bots-tui` takes its look from Orca, by Lovecast Inc., read at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe`. The file names below are names in that project.
+`.skilled/skills/system-skilled-bots/runtime/bots-tui` takes its look from Orca, by Lovecast Inc., read at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe`. The file names below are names in that project.
 
 What was lifted is the following, each item with its path in the Orca source:
 

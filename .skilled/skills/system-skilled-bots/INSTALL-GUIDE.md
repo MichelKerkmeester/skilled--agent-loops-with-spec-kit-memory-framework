@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.7.0
+version: 1.1.8.0
 ---
 
 # Skilled Bots Install Guide
@@ -44,7 +44,7 @@ By the end you have a `bots` command that runs a bot, one bot that has run and a
 | Part | Needed | What it gives you | What it costs |
 |---|---|---|---|
 | The runtime | Required | The `bots` CLI, which runs a bot by hand, queues and drains runs and reads status, activity and routines. `bots setup` installs the two dependency roots, creates the state root, writes `bots/config.json`, writes a first bot from a recipe and installs the drain job, each host change after a typed yes | Two `npm ci` installs, one in `.skilled/skills/system-deep-loop/runtime` and one in `.skilled/skills/system-skilled-bots/runtime`, in that order, plus one executor CLI on your `PATH`. `bots setup` runs both after one typed yes |
-| The terminal screen | Optional | `bots ui`, a live screen over the same reads that can also answer a needs-you item, a question a run parked for you | Rust 1.92 or newer and one `cargo build --release` of `.skilled/crates/bots-tui` |
+| The terminal screen | Optional | `bots ui`, a live screen over the same reads that can also answer a needs-you item, a question a run parked for you | Rust 1.92 or newer and one `cargo build --release` of `.skilled/skills/system-skilled-bots/runtime/bots-tui` |
 | Schedules | Optional | A launchd job that fires a cron bot without you, held disabled until you run `bots enable`. The installer writes five more kinds of job: `drain`, `listen:<channel>`, `intake:<provider>`, `daemon:signal` and `tunnel:whatsapp`. `bots schedule install <id>` installs each of them. `daemon:signal` and `tunnel:whatsapp` need `signal-cli` and `cloudflared` on `PATH`, and a first `tunnel:whatsapp` install is refused `tunnel-kind-invalid` until `bots channel setup whatsapp` has recorded a tunnel | macOS, because the installer writes to `~/Library/LaunchAgents` and calls `/bin/launchctl` |
 | Messaging clients | Optional | `bots channel`, which links a chat on Telegram, Slack, Signal or WhatsApp so a needs-you item is answered from the chat where it was asked. `bots channel setup <channel>` takes a channel from nothing to a linked chat | A bot account or app on the provider plus the vault secrets the channel reads. Signal also needs a local `signal-cli` daemon, and WhatsApp needs an HTTPS tunnel, which the `tunnel:whatsapp` job runs: the named `skilled-bots` tunnel by default, or a quick tunnel on request |
 
@@ -109,7 +109,7 @@ channel:signal missing
 channel:whatsapp missing
 ```
 
-On a host with `cargo` on `PATH` the row reads `tool:cargo done`. In a tree with no `.skilled/crates/bots-tui` the two rows read `tool:cargo skipped: no crate to build in <path>` and `screen unavailable: no .skilled/crates/bots-tui in <path>`. A row reads `<id> <state>` or `<id> <state>: <detail>`. The states are `done`, `missing`, `manual`, `skipped`, `failed` and `unavailable`. `--json` prints the same rows as one document.
+On a host with `cargo` on `PATH` the row reads `tool:cargo done`. In a tree with no `.skilled/skills/system-skilled-bots/runtime/bots-tui` the two rows read `tool:cargo skipped: no crate to build in <path>` and `screen unavailable: no .skilled/skills/system-skilled-bots/runtime/bots-tui in <path>`. A row reads `<id> <state>` or `<id> <state>: <detail>`. The states are `done`, `missing`, `manual`, `skipped`, `failed` and `unavailable`. `--json` prints the same rows as one document.
 
 Then run the setup itself:
 
@@ -299,8 +299,8 @@ You need `bots/config.json` in two cases. The first is an identity that neither 
 The screen is optional. `bots ui` starts a separate binary. The CLI refuses with a named line when that binary is not there. Both refusals exit 4.
 
 ```bash
-cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
-.skilled/crates/bots-tui/target/release/bots-ui --version
+cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
+.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --version
 ```
 
 The build prints one `Compiling` line per crate it compiles. Its last lines, with the version line after them:
@@ -311,11 +311,11 @@ The build prints one `Compiling` line per crate it compiles. Its last lines, wit
 bots-ui 0.1.0 contract 1
 ```
 
-Before the build, a tree with no crate folder prints `bots: ui-unavailable: no .skilled/crates/bots-tui in <path>. The screen ships only in a source checkout, so build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data`. A tree with the crate and no binary prints `bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data`.
+Before the build, a tree with no crate folder prints `bots: ui-unavailable: no .skilled/skills/system-skilled-bots/runtime/bots-tui in <path>. The screen ships only in a source checkout, so build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data`. A tree with the crate and no binary prints `bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data`.
 
 At a terminal, with `cargo` on `PATH` and outside a bot run, `bots ui` offers the build first. It prints `  cargo build --release --locked --manifest-path <manifest>` and `Type yes to run them: `, and a typed yes runs the build and opens the screen.
 
-**Check:** the version line ends `contract 1`, the payload contract the CLI speaks. A different number prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` and exits 4, so run the build again.
+**Check:** the version line ends `contract 1`, the payload contract the CLI speaks. A different number prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` and exits 4, so run the build again.
 
 ### 3.8 Set up a messaging channel in one command (optional)
 
@@ -400,7 +400,7 @@ channel:signal missing
 channel:whatsapp missing
 ```
 
-On a host with `cargo` on `PATH` the row reads `tool:cargo done`. In a tree with no `.skilled/crates/bots-tui` the two rows read `tool:cargo skipped: no crate to build in <path>` and `screen unavailable: no .skilled/crates/bots-tui in <path>`. A built screen reads `screen done`.
+On a host with `cargo` on `PATH` the row reads `tool:cargo done`. In a tree with no `.skilled/skills/system-skilled-bots/runtime/bots-tui` the two rows read `tool:cargo skipped: no crate to build in <path>` and `screen unavailable: no .skilled/skills/system-skilled-bots/runtime/bots-tui in <path>`. A built screen reads `screen done`.
 
 Each line is `<id> <state>` or `<id> <state>: <detail>`. The twelve rows come in the order a setup run walks them. The state word is one of six:
 
@@ -544,10 +544,10 @@ An upgrade is a pull, the same dependency install and a rerun of `bots setup`. T
 
 A rerun leaves alone what it finds already done. A drain job you installed, enabled or not, reads as found and is never taken over. A drain job a stopped setup installed and never enabled is enabled by the rerun. A key `bots/config.json` already holds is kept and reported as `bots: kept <key> as <json>`. A screen build or a `brew install rust` you declined records the step `skipped` with the command that builds it later, and the run goes on to the channels. A tree with no crate reads the screen step `unavailable` and never asks.
 
-`bots ui` compares the payload contract the binary speaks with the contract the CLI speaks. When they differ it prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` and exits 4. Run the build again:
+`bots ui` compares the payload contract the binary speaks with the contract the CLI speaks. When they differ it prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` and exits 4. Run the build again:
 
 ```bash
-cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 ```
 
 ```text
@@ -646,9 +646,9 @@ Each row names the line you see, what produced it and the one thing that clears 
 
 | What you see | What it means | What to do |
 |---|---|---|
-| `bots: ui-unavailable` | The Skilled tree you pointed at holds no `.skilled/crates/bots-tui`, so there is no screen to build. The screen ships only in a source checkout. The line ends `Meanwhile bots status, bots activity, bots inbox and bots routines show the same data` | Run `bots ui --skilled-tree <path>` naming a source checkout |
-| `bots: ui-not-built` | The crate is there and the binary is not, so nothing has been built yet. The line ends with the same fallback sentence | Run `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` |
-| `bots: ui-contract-mismatch` | The binary speaks a payload contract the CLI does not, so the two cannot talk | Run `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` again |
+| `bots: ui-unavailable` | The Skilled tree you pointed at holds no `.skilled/skills/system-skilled-bots/runtime/bots-tui`, so there is no screen to build. The screen ships only in a source checkout. The line ends `Meanwhile bots status, bots activity, bots inbox and bots routines show the same data` | Run `bots ui --skilled-tree <path>` naming a source checkout |
+| `bots: ui-not-built` | The crate is there and the binary is not, so nothing has been built yet. The line ends with the same fallback sentence | Run `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
+| `bots: ui-contract-mismatch` | The binary speaks a payload contract the CLI does not, so the two cannot talk | Run `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` again |
 | `bots: identity-unknown` | The repository has no `identity` in `bots/config.json`, and neither `GITHUB_REPOSITORY` nor an origin remote gives one | Add `"identity": "owner/name"` to `bots/config.json` |
 | `isolation-undeclared` | A `BOT.md` declares no `isolation` and the config declares no `defaultIsolation`. The checker prints `FAIL: isolation-undeclared` and a run refuses it as `posture-refused` | Add `"defaultIsolation": "shared"` to `bots/config.json` |
 | `bots: <id> refused before dispatch (definition-unapproved)` | No approval is recorded for the definition, so an unattended run may not use it | Run `bots enable <id>` |
@@ -659,7 +659,7 @@ Each row names the line you see, what produced it and the one thing that clears 
 | `bots: EAGAIN: resource temporarily unavailable, read` | The secret prompt read the terminal and found no input yet, so the read failed instead of waiting | Pipe the value: `printf '%s\n' "$VALUE" \| bots secret set <name>` |
 | `bots: setup-needs-tty: nothing changed` | The verb needs a typed yes and stdin is not a terminal, so nobody can answer. It writes nothing and exits 4 | Run it from a terminal. Without one, `bots setup` prints every pending command first, one per line with two leading spaces |
 | `install <tool> from <page>, then run this again` | brew is not on `PATH`, so setup cannot install the tool. The three tools are `signal-cli`, `cloudflared` and `cargo`, and the cargo page is the rust formula | Install the tool from the page the line names, then run the same command again. The first-run cargo step records `skipped` with `no cargo and no brew` and the run goes on |
-| `bots: setup-step-failed: screen: cargo build exited <status>` | The screen build failed. The crate declares `rust-version = "1.92"`, so an older cargo cannot build it | Update Rust, then run `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` |
+| `bots: setup-step-failed: screen: cargo build exited <status>` | The screen build failed. The crate declares `rust-version = "1.92"`, so an older cargo cannot build it | Update Rust, then run `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
 | `bots: the code expired, run this again for a new one` | The link code lasts five minutes and the chat did not send it back in time. The step waits and the run ends `bots: setup-waiting: link: setup-waiting` with exit 5 | Run `bots channel setup <channel>` again for a new code |
 | `bots: warning: a quick tunnel gets a new hostname on every start, so the Meta callback URL breaks after a restart; a named tunnel keeps it` | A quick tunnel gets a new hostname on every start, so the Meta callback URL you entered stops working after a restart. A named tunnel keeps one host | Read the new address from the tunnel job's log, where `bots: whatsapp callback URL: the trycloudflare address in the tunnel job's log` points. For a host that survives a restart, create the named tunnel `skilled-bots` first. An installed quick tunnel job is kept whatever `--tunnel` says, so run `bots schedule uninstall tunnel:whatsapp`, then `bots channel setup whatsapp --tunnel named --hostname <host>` |
 | `bots: intake-port-taken: port <n> is held by <holder>; pick another with --port; nothing changed` | The port an intake job would bind is held by another job or by one of the hub's own services, so the second job would restart every minute | Run `bots schedule install intake:<provider> --port <n>` with a free port from 1024 to 65535 |

@@ -1,7 +1,7 @@
 ---
 title: "BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns"
 description: "This scenario proves that a forty-message conversation opens on its newest turn under an `↑ N earlier messages · PgUp` marker, that `Esc` and `PgUp` scroll the window off the bottom and draw `↓ M newer messages · Jump to bottom · End` on its last row, that a reply landing while the window is scrolled leaves the rows in view where they are and still offers the jump, that `End` returns the window to the newest reply and puts the marker away, and that the wheel scrolls the transcript one line per notch."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns
@@ -61,11 +61,11 @@ Run from the repository root in a POSIX shell. One block, four steps: the block 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -79,7 +79,7 @@ pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
 pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
 pbots enable pb-chat >/dev/null 2>&1; echo "exit=$?"
 # 2. Seed the conversation with the crate's forty-message fixture, one JSON line per message, then write the reply the stand-in answers with and the stand-in itself.
-CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"; "$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' "$REPO_ROOT/.skilled/crates/bots-tui/tests/fixtures/conversations/long-wrapped.json" > "$CONV/pb-chat.jsonl"
+CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"; "$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/long-wrapped.json" > "$CONV/pb-chat.jsonl"
 printf 'new reply while you read\n' > "$W/reply.md"
 printf '#!/bin/sh\nif [ "$1" = "--version" ]; then echo "codex-cli 0.0.0-standin"; exit 0; fi\ncat >/dev/null\nsleep 5\ncat "%s/reply.md"\n' "$W" > "$W/bin/codex" && chmod +x "$W/bin/codex"
 # 3. Open the screen. Do the turns below in it, then press Ctrl+D twice to leave.
@@ -233,18 +233,18 @@ Copy the whole frame at six decisive moments: at open, where the caption counts 
 
 ### Failure Triage
 
-1. `error: manifest path ... does not exist`: the crate is missing. Read `.skilled/crates/bots-tui/README.md` before running any turn.
+1. `error: manifest path ... does not exist`: the crate is missing. Read `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` before running any turn.
 2. The caption reads `pb-chat` alone with no count: the chat read has not landed or it failed. Read the status row, then read `pbots chat pb-chat --transcript --json` in the shell.
 3. The transcript is one turn long and no marker stands: the seed wrote to another identity, or the screen read another conversation. Compare the seed path with the `"identity"` value in `$W/checkout/bots/config.json` and with the file the read names.
-4. The earlier marker counts rows rather than turns: the count comes from the turns that open above the window. Read `chat_window` and `chat_marker_rows` at `.skilled/crates/bots-tui/src/layout/chat.rs:454` and `.skilled/crates/bots-tui/src/layout/chat.rs:435`.
-5. The window jumps to the reply when it lands: the scrolled keep runs only when the scroll is above zero and the read succeeded. Read `on_fetched` at `.skilled/crates/bots-tui/src/update/reads.rs:118` and confirm its compensation at `.skilled/crates/bots-tui/src/update/reads.rs:220`.
-6. No jump marker while the window is scrolled: the marker is drawn only for a scroll above zero, so read `chat_view.scroll_from_bottom` after the key and confirm `PgUp` moved it at `.skilled/crates/bots-tui/src/update/chat.rs:380`.
+4. The earlier marker counts rows rather than turns: the count comes from the turns that open above the window. Read `chat_window` and `chat_marker_rows` at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:435`.
+5. The window jumps to the reply when it lands: the scrolled keep runs only when the scroll is above zero and the read succeeded. Read `on_fetched` at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:118` and confirm its compensation at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:220`.
+6. No jump marker while the window is scrolled: the marker is drawn only for a scroll above zero, so read `chat_view.scroll_from_bottom` after the key and confirm `PgUp` moved it at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:380`.
 7. `End` only moves the caret: the composer holds the keys, and the typing row binds `End` to the line's end before the transcript's. Press `Esc` first, then `End`.
 8. One wheel notch moves a page: the transcript's wheel row adds one line per report, so a gesture that sends many reports moves many lines. Roll one detent at a time and read the marker after each.
 9. The wheel moves nothing: the mouse is not captured for this launch, or a detail, prompt, menu or theme list is open. Read the `Mouse` section of help, and press `Esc` to close what holds the keys.
 10. The reply never lands and the caption keeps `working`: the stand-in never printed. Run `cat "$W/reply.md"` and confirm `$W/bin/codex` is the first executor on PATH.
 11. The transcript read prints 41 messages: only the sent line landed. Read the notice row and the reply file before reading the scroll turns as failures.
-12. The earlier count differs between Turn 1 and Turn 4: the window's row count changed between them, because the notice row takes a head row or the terminal was resized. Compare the two frames and read the head and window rows at `.skilled/crates/bots-tui/src/layout/chat.rs:204` and `.skilled/crates/bots-tui/src/layout/chat.rs:259`.
+12. The earlier count differs between Turn 1 and Turn 4: the window's row count changed between them, because the notice row takes a head row or the terminal was resized. Compare the two frames and read the head and window rows at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:204` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:259`.
 
 ---
 
@@ -261,22 +261,22 @@ Copy the whole frame at six decisive moments: at open, where the caption counts 
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | Draws the earlier marker with its count and `PgUp`, and the jump marker with its count and `End`, shortened to the longest form that fits |
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | Builds the transcript's display lines, the window that anchors on a turn's first row and the two marker rows |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | The scroll the page keys take |
-| `.skilled/crates/bots-tui/src/update/mod.rs` | The one row a wheel step takes |
-| `.skilled/crates/bots-tui/src/update/reads.rs` | The read that keeps a scrolled window where it was |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | Assembles the chat pane, draws the caption and the window, and maps a click on a marker to the end it names |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | Draws a turn's text on its mark and the muted facts line under it |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | Draws the working line's spinner and its elapsed count |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | Draws the caption's count and its working word |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | Draws the hint the composer shows at rest and while typing |
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | Binds `PgUp/PgDn page` and `End bottom` on the Chat tab, and `Esc leave` and `Enter send` in the composer |
-| `.skilled/crates/bots-tui/tests/chat.rs` | `tx_26_a_scrolled_transcript_offers_jump_to_bottom` pins the marker above the composer, the click's jump, `End`'s jump and `End`'s caret-first order while typing; `tx_26_a_wheel_step_scrolls_the_transcript_one_step` pins one line per notch |
-| `.skilled/crates/bots-tui/tests/fixtures/conversations/long-wrapped.json` | The forty-message conversation the block seeds, long enough to overflow the transcript window |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | Draws the earlier marker with its count and `PgUp`, and the jump marker with its count and `End`, shortened to the longest form that fits |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | Builds the transcript's display lines, the window that anchors on a turn's first row and the two marker rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The scroll the page keys take |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | The one row a wheel step takes |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs` | The read that keeps a scrolled window where it was |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | Assembles the chat pane, draws the caption and the window, and maps a click on a marker to the end it names |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | Draws a turn's text on its mark and the muted facts line under it |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | Draws the working line's spinner and its elapsed count |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | Draws the caption's count and its working word |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | Draws the hint the composer shows at rest and while typing |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | Binds `PgUp/PgDn page` and `End bottom` on the Chat tab, and `Esc leave` and `Enter send` in the composer |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | `tx_26_a_scrolled_transcript_offers_jump_to_bottom` pins the marker above the composer, the click's jump, `End`'s jump and `End`'s caret-first order while typing; `tx_26_a_wheel_step_scrolls_the_transcript_one_step` pins one line per notch |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/long-wrapped.json` | The forty-message conversation the block seeds, long enough to overflow the transcript window |
 | `.skilled/bin/bots.cjs` | `transcriptVerb` prints the stored messages verbatim, which is how the final read counts them |
 
-The earlier marker's words, count and `PgUp` key are [SOURCE: .skilled/crates/bots-tui/src/components/scroll_marker.rs:57]. The jump marker's shortened forms, including the count-free form a scroll inside the newest turn draws, are [SOURCE: .skilled/crates/bots-tui/src/components/scroll_marker.rs:31]. The window that anchors on a turn's first row and gives the marker its two rows is [SOURCE: .skilled/crates/bots-tui/src/layout/chat.rs:454] and [SOURCE: .skilled/crates/bots-tui/src/layout/chat.rs:435]. The page keys' scroll, the jump `End` takes and the wheel's one line are [SOURCE: .skilled/crates/bots-tui/src/update/chat.rs:380], [SOURCE: .skilled/crates/bots-tui/src/update/chat.rs:393] and [SOURCE: .skilled/crates/bots-tui/src/update/mod.rs:373]. The read that keeps a scrolled window where it was is [SOURCE: .skilled/crates/bots-tui/src/update/reads.rs:118]. The facts line under a turn is [SOURCE: .skilled/crates/bots-tui/src/components/turn.rs:73]. The working line's words and elapsed count are [SOURCE: .skilled/crates/bots-tui/src/components/working_line.rs:50]. The caption's count and working word are [SOURCE: .skilled/crates/bots-tui/src/components/pane_title.rs:74]. The click on a marker is [SOURCE: .skilled/crates/bots-tui/src/screens/chat.rs:168] and [SOURCE: .skilled/crates/bots-tui/src/update/mod.rs:657]. The keys are [SOURCE: .skilled/crates/bots-tui/src/keys/chat.rs:43], [SOURCE: .skilled/crates/bots-tui/src/keys/chat.rs:88] and [SOURCE: .skilled/crates/bots-tui/src/keys/chat.rs:151].
+The earlier marker's words, count and `PgUp` key are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:57]. The jump marker's shortened forms, including the count-free form a scroll inside the newest turn draws, are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:31]. The window that anchors on a turn's first row and gives the marker its two rows is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454] and [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:435]. The page keys' scroll, the jump `End` takes and the wheel's one line are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:380], [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:393] and [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:373]. The read that keeps a scrolled window where it was is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:118]. The facts line under a turn is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73]. The working line's words and elapsed count are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs:50]. The caption's count and working word are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs:74]. The click on a marker is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs:168] and [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:657]. The keys are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:43], [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:88] and [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:151].
 
 ---
 

@@ -48,7 +48,7 @@ _memory:
 
 The before set is taken. `inventory.md` holds the `## Before set` table of 87 `B` rows, every one reachable, each with its scenario, steps, size and source line. The harness under `scratch/capture/` (`capture.sh`, `render.py`, `sheet.py`, `window.sh`, `shots-before.tsv` and two harness payloads) took 87 emulated shots and 7 real-window shots at 140x40 into `captures/before/`, with its `index.md` and `contact-sheet.html`. The after set waits for 020.007 merged.
 
-The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$F` for `$N/008-screen-captures`, `$CR` for `.skilled/crates/bots-tui`, `$H` for `$F/scratch/capture`, `$CB` for `$F/captures/before`, `$CA` for `$F/captures/after` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
+The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$F` for `$N/008-screen-captures`, `$CR` for `.skilled/skills/system-skilled-bots/runtime/bots-tui`, `$H` for `$F/scratch/capture`, `$CB` for `$F/captures/before`, `$CA` for `$F/captures/after` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
 ### Phase 8: screen-captures
 

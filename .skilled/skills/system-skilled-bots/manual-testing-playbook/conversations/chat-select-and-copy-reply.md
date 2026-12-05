@@ -1,7 +1,7 @@
 ---
 title: "BOT-084 -- A copied reply returns through the composer as text or as one chip"
 description: "This scenario proves that a triple click copies the reply's whole drawn row and a double click the file path inside it as one word, each leaving `Copied N characters with pbcopy` on the status row while `pbpaste` in a second shell prints what was taken, that a short paste lands in the composer as its text and a paste over ten lines lands as one chip that one `Backspace` takes whole, and that the send draws the pasted text as typed under its sender line with the stand-in reply under it, and the read after exit holds four messages, human, bot, human, bot."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-084 -- A copied reply returns through the composer as text or as one chip
@@ -59,11 +59,11 @@ Run from the repository root in a POSIX shell. One block, three steps: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -151,7 +151,7 @@ Copied 22 characters with pbcopy
 ❯ target/release/bots-ui
 ```
 
-- Expected: the composer cannot tell a bracketed paste from a fast key run: the bracketed paste arrives as one paste message, and the detector in `.skilled/crates/bots-tui/src/paste_burst.rs` folds a run whose keys arrive within 8 ms of each other into one paste that lands the same way, so the draft holds the path either way.
+- Expected: the composer cannot tell a bracketed paste from a fast key run: the bracketed paste arrives as one paste message, and the detector in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/paste_burst.rs` folds a run whose keys arrive within 8 ms of each other into one paste that lands the same way, so the draft holds the path either way.
 
 ### Turn 5 -- a paste over ten lines draws as one chip, and Backspace takes it whole
 
@@ -229,8 +229,8 @@ Copy the frame that catches the working line and the working caption of the firs
 3. The status row draws no toast after a release: the toast's three seconds passed, or the exit hint held the row. Read the row at once after the release, before touching any key.
 4. The triple click toast names a count other than 80: the terminal is narrower than the size note asks, so the reply wrapped and the triple click took the one drawn row under the pointer. Resize to 100 columns by 30 rows and rerun the scenario from a fresh world.
 5. Either count differs from the row it names while the reply is on one row: the stand-in printed a line other than the one this scenario fixes. Read `$W/reply.md` and the block's stand-in lines.
-6. The short paste drew a chip, or the twelve-line paste drew its own lines: the chip threshold did not hold. Read `PASTE_CHIP_LINES` in `.skilled/crates/bots-tui/src/text/draft.rs:18` and the paste arm in `chat_on_paste` in `.skilled/crates/bots-tui/src/update/chat.rs`.
-7. `Backspace` left part of the chip behind, or took the path with it: the delete did not take the chip whole. Read the `DeleteChar` arm and `keep_chips_whole` in `.skilled/crates/bots-tui/src/update/chat.rs`.
+6. The short paste drew a chip, or the twelve-line paste drew its own lines: the chip threshold did not hold. Read `PASTE_CHIP_LINES` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/draft.rs:18` and the paste arm in `chat_on_paste` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs`.
+7. `Backspace` left part of the chip behind, or took the path with it: the delete did not take the chip whole. Read the `DeleteChar` arm and `keep_chips_whole` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs`.
 8. The human turn draws other text than the path: the draft held something else when `Enter` sent. Read the composer row before the send, then the third message's `"text"` in the read.
 9. The read holds three messages, or five: one send appended nothing, or one sent twice. Read the notice row and the enable step's exit, then the `messages` array's `"at"` order.
 10. The notice row reads `✗ [executor-audit] child stdout 79 bytes, not echoed · Enter send again` after a send that appended both messages: the send's own stderr line became its warning and the pane drew it as a failure. Do not press `Enter` to send again, because the messages are already there and the empty draft sends nothing. Report the row against the notice's warning path.
@@ -251,16 +251,16 @@ Copy the frame that catches the working line and the working caption of the firs
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/selection.rs` | Reads the drawn row a triple click takes and the word a double click takes, with the drop of the punctuation that ends a sentence |
-| `.skilled/crates/bots-tui/src/clipboard.rs` | Runs the copy tools and writes the `Copied N characters with` line |
-| `.skilled/crates/bots-tui/src/components/status_line.rs` | Leads the status row with the copy's toast for its three seconds |
-| `.skilled/crates/bots-tui/src/paste_burst.rs` | Folds a fast run of keys into one paste for terminals without bracketed paste |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | Lands a paste in the draft and takes a chip whole on `Backspace` |
-| `.skilled/crates/bots-tui/src/text/draft.rs` | The chip threshold a paste of more than ten lines crosses and the spans a chip draws in |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | Draws the hint row and the draft row the pastes land in |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The human turn drawn as typed and the reply turn under its mark, with the facts line under each |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
-| `.skilled/crates/bots-tui/src/event.rs` | Turns a bracketed paste into one paste message and never a key |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/selection.rs` | Reads the drawn row a triple click takes and the word a double click takes, with the drop of the punctuation that ends a sentence |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/clipboard.rs` | Runs the copy tools and writes the `Copied N characters with` line |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | Leads the status row with the copy's toast for its three seconds |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/paste_burst.rs` | Folds a fast run of keys into one paste for terminals without bracketed paste |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | Lands a paste in the draft and takes a chip whole on `Backspace` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/draft.rs` | The chip threshold a paste of more than ten lines crosses and the spans a chip draws in |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | Draws the hint row and the draft row the pastes land in |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The human turn drawn as typed and the reply turn under its mark, with the facts line under each |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | Turns a bracketed paste into one paste message and never a key |
 
 The send that appends one human and one bot message is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:152]. The nine message keys, with `runId: null` on a human message and `by: "bot"` on a bot message, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:154]. The transcript read is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The selection gestures are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/spec.md:192] and the copy paths with the toast are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/spec.md:193]. The paste chip and the whole-chip delete are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:115] with the row that builds them at [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing/spec.md:97]. The spinner frames and the 250 ms tick are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:114].
 

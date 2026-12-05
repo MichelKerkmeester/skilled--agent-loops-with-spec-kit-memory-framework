@@ -1,7 +1,7 @@
 ---
 title: "BOT-078 -- A send out draws the working line and the waiting draft sends once the reply lands"
 description: "This scenario proves that a send out draws the working line with its spinner and its elapsed count while the composer draws no hint and Enter sends nothing, that a draft typed meanwhile keeps its text, that the whole reply lands at once after about six seconds with the sender line under the operator's turn, and that the next Enter sends the waiting draft as a second turn."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-078 -- A send out draws the working line and the waiting draft sends once the reply lands
@@ -49,11 +49,11 @@ Run from the repository root in a POSIX shell. One block, seven turns: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -199,13 +199,13 @@ Copy the frame at four decisive moments: the working line with its spinner and e
 
 ### Failure Triage
 
-1. `error: manifest path ... does not exist`: the crate is missing. Read `.skilled/crates/bots-tui/README.md` before running any turn.
+1. `error: manifest path ... does not exist`: the crate is missing. Read `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` before running any turn.
 2. The screen opens on the no-bot welcome and stays there: the first status read failed or lists no bot. Read the status read the screen issues and confirm the checkout lists `pb-chat`.
 3. The working line never draws and the composer keeps its hint: the send never went out. Confirm the executor first on PATH is the stand-in at `$W/bin/codex`, which `penv` puts ahead of the shipped stub.
-4. The working line draws no elapsed count: the send's clock never started. Read the send's start time and the elapsed label the working line formats from it at `.skilled/crates/bots-tui/src/text/age.rs:60`.
-5. A second `Enter` sends a line while the send is out: the `Enter send` row lost its no-send condition. Read the row at `.skilled/crates/bots-tui/src/keys/chat.rs:124` and confirm `When::NotSending` is still on it.
+4. The working line draws no elapsed count: the send's clock never started. Read the send's start time and the elapsed label the working line formats from it at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/age.rs:60`.
+5. A second `Enter` sends a line while the send is out: the `Enter send` row lost its no-send condition. Read the row at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:124` and confirm `When::NotSending` is still on it.
 6. The reply never lands and the send stays out past the six seconds: the stand-in never printed. Run `cat "$W/reply.md"` and confirm the reply file exists and the stand-in prints it.
-7. The draft typed during the send is gone when the reply lands: the send's landing cleared it. Read `on_chat_sent` at `.skilled/crates/bots-tui/src/update/chat.rs:739` and confirm it restores the draft only on a failed send.
+7. The draft typed during the send is gone when the reply lands: the send's landing cleared it. Read `on_chat_sent` at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:739` and confirm it restores the draft only on a failed send.
 8. The transcript read holds another count: an exchange never landed or the read named another conversation. Run the read again and compare it against the four messages the turns drew.
 
 ---
@@ -223,19 +223,19 @@ Copy the frame at four decisive moments: the working line with its spinner and e
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | Draws the working line, its spinner mark and the elapsed count |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | Draws a turn's text and the muted facts line under it |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | Draws the draft and drops the hint while a send is out |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | Draws the caption's count and the working word |
-| `.skilled/crates/bots-tui/src/components/welcome.rs` | Draws the welcome block the pane shows before the first send |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | Assembles the chat pane the turns draw in |
-| `.skilled/crates/bots-tui/src/state/chat.rs` | Holds the send in flight and the draft the composer draws |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | The send's landing and the read it issues |
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | Binds `Enter send` while no send is out |
-| `.skilled/crates/bots-tui/src/event.rs` | Ticks the working mark every 250 ms while a send is out |
-| `.skilled/crates/bots-tui/tests/chat.rs` | Asserts a send stays with its bot and a failed send restores its draft |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | Draws the working line, its spinner mark and the elapsed count |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | Draws a turn's text and the muted facts line under it |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | Draws the draft and drops the hint while a send is out |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | Draws the caption's count and the working word |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | Draws the welcome block the pane shows before the first send |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | Assembles the chat pane the turns draw in |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | Holds the send in flight and the draft the composer draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The send's landing and the read it issues |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | Binds `Enter send` while no send is out |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | Ticks the working mark every 250 ms while a send is out |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | Asserts a send stays with its bot and a failed send restores its draft |
 
-The working line's mark, words and elapsed count are [SOURCE: .skilled/crates/bots-tui/src/components/working_line.rs:29]. The facts line under a turn is [SOURCE: .skilled/crates/bots-tui/src/components/turn.rs:73]. The `Enter send` row bound only while no send is out is [SOURCE: .skilled/crates/bots-tui/src/keys/chat.rs:124]. The hint the composer drops while a send is out is [SOURCE: .skilled/crates/bots-tui/src/components/composer.rs:30]. The caption's count and working word are [SOURCE: .skilled/crates/bots-tui/src/components/pane_title.rs:53]. The spinner frames are [SOURCE: .skilled/crates/bots-tui/src/style/sheet.rs:125] and the 250 ms working tick is [SOURCE: .skilled/crates/bots-tui/src/event.rs:31]. The send's landing and the read it issues are [SOURCE: .skilled/crates/bots-tui/src/update/chat.rs:739].
+The working line's mark, words and elapsed count are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs:29]. The facts line under a turn is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73]. The `Enter send` row bound only while no send is out is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:124]. The hint the composer drops while a send is out is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs:30]. The caption's count and working word are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs:53]. The spinner frames are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs:125] and the 250 ms working tick is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs:31]. The send's landing and the read it issues are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:739].
 
 ---
 

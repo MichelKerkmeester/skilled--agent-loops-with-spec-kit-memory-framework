@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.40.0
+version: 1.2.41.0
 ---
 
 # Skilled Bots User Guide
@@ -1063,7 +1063,7 @@ The screen is optional, and you build it once: `INSTALL-GUIDE.md` section 3.7 ho
 At a terminal, with `cargo` on `PATH`, `bots ui` offers the build when the binary is missing. With no `cargo` on `PATH` it offers nothing and goes straight to the refusal below. The offer prints the command a yes would run, then asks on stderr:
 
 ```text
-  cargo build --release --locked --manifest-path <path>/.skilled/crates/bots-tui/Cargo.toml
+  cargo build --release --locked --manifest-path <path>/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 Type yes to run them:
 ```
 
@@ -1074,7 +1074,7 @@ bots ui
 ```
 
 ```text
-bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
+bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
 ```
 
 The refusal exits 4 and starts nothing. The offer is skipped inside a bot run, with no terminal and with no `cargo` on `PATH`, so a script or a bot child sees that line and exit 4. A typed `yes` runs the build and then starts the screen, so the verb exits with the screen's own code.
@@ -1392,16 +1392,16 @@ You get the cause and the fix for each refusal, and the reads that show the same
 
 | Refusal | Cause | Fix |
 |---|---|---|
-| `bots: ui-unavailable` | the Skilled tree holds no `.skilled/crates/bots-tui` | the screen ships only in a source checkout, so build it with `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` |
+| `bots: ui-unavailable` | the Skilled tree holds no `.skilled/skills/system-skilled-bots/runtime/bots-tui` | the screen ships only in a source checkout, so build it with `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
 | `bots: ui-not-built` | no `bots-ui` binary at the path the verb looked in | build it with the same command |
 | `bots: ui-contract-mismatch` | the binary speaks another payload contract than the verb | rebuild it with the same command |
 
 Each one exits 4 and starts nothing. The three lines read:
 
 ```text
-bots: ui-unavailable: no .skilled/crates/bots-tui in <path>. The screen ships only in a source checkout, so build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
-bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
-bots: ui-contract-mismatch: <path> speaks contract <code>, this verb speaks contract <n>. Rebuild it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+bots: ui-unavailable: no .skilled/skills/system-skilled-bots/runtime/bots-tui in <path>. The screen ships only in a source checkout, so build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
+bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
+bots: ui-contract-mismatch: <path> speaks contract <code>, this verb speaks contract <n>. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 ```
 
 A binary that does not start at all prints `bots: ui did not start: <reason>` and the verb exits 1.

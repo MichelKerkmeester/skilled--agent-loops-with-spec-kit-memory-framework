@@ -1,7 +1,7 @@
 ---
 title: "BOT-075 -- Every size from the floor to a wide desktop draws its own frame"
 description: "This scenario proves that 23x8 and 24x7 draw the one line `Too small · Ctrl+D exit` with `Ctrl+D` the only bound key, that 24x8 draws five bands with a three-row body, that 60x24 draws the list alone while the footer keeps whole labels by priority, that 100x24 stands the detail column beside the list, that 132x30 adds the bots sidebar and its divider, that 140x40 keeps the sidebar and starts the Chat transcript at the top of its pane, that the top bar takes its four forms as the width shrinks, and that a typed draft survives every resize."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-075 -- Every size from the floor to a wide desktop draws its own frame
@@ -51,11 +51,11 @@ Run from the repository root in a POSIX shell. One block, eleven turns: the bloc
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -213,23 +213,23 @@ Copy the frame at each breakpoint: the one line at 23x8, the five bands at 24x8,
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/style/metrics.rs` | `MIN_COLS` 24, `MIN_ROWS` 8, `CHROME_ROWS` 5, `SIDEBAR_FROM` 132, `DETAIL_FROM` 100, `DETAIL_WIDTH` 47 and `DOCK_FROM_ROWS` 28, at lines 12, 15, 19, 23, 35, 44 and 49 |
-| `.skilled/crates/bots-tui/src/screens/mod.rs` | The branch at line 62 that draws the too-small line and returns before any band |
-| `.skilled/crates/bots-tui/src/components/too_small.rs` | The one line, drawn on the first row of an area too small for the shell |
-| `.skilled/crates/bots-tui/src/layout/frame.rs` | `TOO_SMALL` at line 25, the five bands and `split_body` at line 104 |
-| `.skilled/crates/bots-tui/src/state/mod.rs` | `too_small` at 425, `detail_column` at 441 and `sidebar` at 452 |
-| `.skilled/crates/bots-tui/src/update/mod.rs` | `on_resize` at 313 |
-| `.skilled/crates/bots-tui/src/state/context.rs` | `exit_hint_text` at 42 |
-| `.skilled/crates/bots-tui/src/keys/shell.rs` | The too-small row at 524 |
-| `.skilled/crates/bots-tui/src/keys/mod.rs` | `label_priority` at 545 |
-| `.skilled/crates/bots-tui/src/keys/lists.rs` | The `NoDetailColumn` condition on `d detail` at 92 |
-| `.skilled/crates/bots-tui/src/components/footer_keys.rs` | `key_line` at 104, which keeps the whole labels that fit by priority |
-| `.skilled/crates/bots-tui/src/components/tab_bar.rs` | `Form` at 53, `Form::ORDER` at 67 and `row` at 139, the first form that fits |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 45, `TOP_ROWS` 20 at 48 and `from_the_top` at 79 |
-| `.skilled/crates/bots-tui/src/components/sidebar.rs` | The count line at 316, the two lines per bot and the mark `▌` |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | `too_small_draws_resize_line_only` at 627 and `ui_09_too_small_keeps_one_ctrl_d` at 1950 |
-| `.skilled/crates/bots-tui/tests/golden.rs` | `BANDS` at 88 and `small_sizes` at 252, the sweep from 1x1 to 40x10 |
-| `.skilled/crates/bots-tui/README.md` | Section 15, the five bands, the 24x8 floor, the sidebar and the phone sizes |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `MIN_COLS` 24, `MIN_ROWS` 8, `CHROME_ROWS` 5, `SIDEBAR_FROM` 132, `DETAIL_FROM` 100, `DETAIL_WIDTH` 47 and `DOCK_FROM_ROWS` 28, at lines 12, 15, 19, 23, 35, 44 and 49 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs` | The branch at line 62 that draws the too-small line and returns before any band |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/too_small.rs` | The one line, drawn on the first row of an area too small for the shell |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs` | `TOO_SMALL` at line 25, the five bands and `split_body` at line 104 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs` | `too_small` at 425, `detail_column` at 441 and `sidebar` at 452 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | `on_resize` at 313 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | `exit_hint_text` at 42 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The too-small row at 524 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs` | `label_priority` at 545 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/lists.rs` | The `NoDetailColumn` condition on `d detail` at 92 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | `key_line` at 104, which keeps the whole labels that fit by priority |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | `Form` at 53, `Form::ORDER` at 67 and `row` at 139, the first form that fits |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 45, `TOP_ROWS` 20 at 48 and `from_the_top` at 79 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/sidebar.rs` | The count line at 316, the two lines per bot and the mark `▌` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | `too_small_draws_resize_line_only` at 627 and `ui_09_too_small_keeps_one_ctrl_d` at 1950 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden.rs` | `BANDS` at 88 and `small_sizes` at 252, the sweep from 1x1 to 40x10 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` | Section 15, the five bands, the 24x8 floor, the sidebar and the phone sizes |
 
 The size floor and the one too-small line are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/spec.md:113]. The four forms the top bar tries are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:127]. The transcript from the top of its pane on a desktop is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:133]. The sidebar from 132 columns is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:138]. The footer's label priority is [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md:270].
 

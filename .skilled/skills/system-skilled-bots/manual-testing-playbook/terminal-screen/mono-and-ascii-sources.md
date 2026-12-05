@@ -1,7 +1,7 @@
 ---
 title: "BOT-068 -- Mono and ASCII sources"
 description: "This scenario proves that `NO_COLOR` with a value, `TERM=dumb`, the `--mono` flag and a piped stdout each draw the whole frame with no colour while keeping every glyph, weight and label and offering `Mono` alone in the theme list, that a forced mono wins over the theme `--theme dark` names, that `NO_COLOR` set to an empty value is not mono by itself, that a piped screen also captures no mouse, and that `--ascii` draws the ASCII table's fallbacks in place of every symbol."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-068 -- Mono and ASCII sources
@@ -53,11 +53,11 @@ Run from the repository root in a POSIX shell. One block, seven turns: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -194,23 +194,23 @@ Keep the two check lines from the piped run with their `exit=0`, and the piped b
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/lib.rs` | The four mono sources and both mouse gates, wired on one path in `main_with_env` |
-| `.skilled/crates/bots-tui/src/style/mod.rs` | The forced mono a theme pick cannot undo |
-| `.skilled/crates/bots-tui/src/style/look.rs` | The look that drops every colour and keeps both weight sets, and `ThemeName`'s order |
-| `.skilled/crates/bots-tui/src/style/sheet.rs` | The glyph table and its ASCII stand-ins, and the bold tab weights |
-| `.skilled/crates/bots-tui/src/style/ascii.rs` | The ASCII symbol table of the last pass |
-| `.skilled/crates/bots-tui/src/screens/mod.rs` | The draw that reads the theme once per frame and runs the ASCII pass over every cell |
-| `.skilled/crates/bots-tui/src/app.rs` | `colour_off` and `mouse` taken from the options |
-| `.skilled/crates/bots-tui/src/state/` | `theme_choices` and the exit hint |
-| `.skilled/crates/bots-tui/src/update/` | The theme list opening on the drawn theme |
-| `.skilled/crates/bots-tui/src/components/theme_list.rs` | The `Theme` title, the marked rows and the `❯ Mono` test |
-| `.skilled/crates/bots-tui/src/components/welcome.rs` | The key lines and the click line that needs the mouse |
-| `.skilled/crates/bots-tui/src/components/footer_keys.rs` | The separator and the Chat footer line the turns quote |
-| `.skilled/crates/bots-tui/src/components/rule.rs` | The light rule and the heavy underline |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The `❯` prompt and the words at rest and while typing |
-| `.skilled/crates/bots-tui/src/keys/` | The theme list's rows, the `↑↓ scroll` label and `Alt+T` in main |
-| `.skilled/crates/bots-tui/tests/end_to_end.rs` | The piped-screen test and the colour scan the byte check mirrors |
-| `.skilled/crates/bots-tui/tests/panes.rs` | The footer line `↑↓ preview · Enter keep · Esc restore` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs` | The four mono sources and both mouse gates, wired on one path in `main_with_env` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/mod.rs` | The forced mono a theme pick cannot undo |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/look.rs` | The look that drops every colour and keeps both weight sets, and `ThemeName`'s order |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs` | The glyph table and its ASCII stand-ins, and the bold tab weights |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs` | The ASCII symbol table of the last pass |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs` | The draw that reads the theme once per frame and runs the ASCII pass over every cell |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | `colour_off` and `mouse` taken from the options |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/` | `theme_choices` and the exit hint |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/` | The theme list opening on the drawn theme |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/theme_list.rs` | The `Theme` title, the marked rows and the `❯ Mono` test |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | The key lines and the click line that needs the mouse |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | The separator and the Chat footer line the turns quote |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/rule.rs` | The light rule and the heavy underline |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The `❯` prompt and the words at rest and while typing |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | The theme list's rows, the `↑↓ scroll` label and `Alt+T` in main |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/end_to_end.rs` | The piped-screen test and the colour scan the byte check mirrors |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs` | The footer line `↑↓ preview · Enter keep · Esc restore` |
 
 The three mono sources that come from the environment and the pipe, and the list then showing Mono only, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:122], and the same rule stated for a launch that also names a theme is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:246]. The rule that Mono and ASCII keep every glyph and label meaning is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:100].
 

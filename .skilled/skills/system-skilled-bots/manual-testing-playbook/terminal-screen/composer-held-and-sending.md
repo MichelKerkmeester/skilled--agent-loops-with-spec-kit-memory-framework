@@ -1,7 +1,7 @@
 ---
 title: "BOT-062 -- A send out draws the working line and a refusal holds the composer"
 description: "This scenario proves that a send out draws the working line with its spinner and its elapsed count while the composer draws no hint and a second Enter sends nothing, that the reply lands when the stand-in executor answers after eight seconds, and that a bot dropped from the checkout while the screen is open refuses the next send, keeps the draft, draws the refusal and its next step on the notice row, and holds the composer at rest with `Enter` unbound."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-062 -- A send out draws the working line and a refusal holds the composer
@@ -51,11 +51,11 @@ Run from the repository root in a POSIX shell. One block, seven turns: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -151,10 +151,10 @@ Copy the frame at four decisive moments: the working line with its spinner and e
 2. The screen opens on the no-bot welcome and stays there: the first status read failed or lists no bot. Read the status read the screen issues and confirm the checkout lists `pb-chat`.
 3. The working line never draws and the composer keeps its hint: the send never went out. Read the send effect the screen issues and confirm the executor at `$W/bin/codex` is the one first on PATH.
 4. The working line draws no elapsed count: the send's clock never started. Read the send's start time and the elapsed label the working line formats from it.
-5. A second `Enter` sends a second line: the `Enter send` row lost its no-send condition. Read the row in `.skilled/crates/bots-tui/src/keys/chat.rs` and confirm it binds only while no send is out.
+5. A second `Enter` sends a second line: the `Enter send` row lost its no-send condition. Read the row in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` and confirm it binds only while no send is out.
 6. The reply never lands and the send stays out past the eight seconds: the stand-in never printed. Run `cat "$W/reply.md"` and confirm the reply file exists and the stand-in prints it.
 7. The send after the drop is answered: the drop was not committed, so the checkout still defines the bot. Run `git -C "$W/checkout" log --oneline -1` and confirm the `drop` commit.
-8. The composer at rest shows the draft instead of `bot-unknown: pb-chat`: the refusal was not one the composer holds for. Read `HELD_REASONS` and `chat_held` in `.skilled/crates/bots-tui/src/state/chat.rs`.
+8. The composer at rest shows the draft instead of `bot-unknown: pb-chat`: the refusal was not one the composer holds for. Read `HELD_REASONS` and `chat_held` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs`.
 
 ---
 
@@ -171,17 +171,17 @@ Copy the frame at four decisive moments: the working line with its spinner and e
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | Draws the working line, its spinner mark and the elapsed count |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | Draws the composer's hint, drops it while a send is out and draws the held refusal in its place |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | Draws the caption's count and the working word |
-| `.skilled/crates/bots-tui/src/components/welcome.rs` | Draws the welcome block the pane shows before the first send |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | Assembles the chat pane: the welcome block, the notice row, the step row and the composer |
-| `.skilled/crates/bots-tui/src/state/chat.rs` | Holds the send in flight, the held-composer words and the refusal's next step |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | The EnterText guard a held composer refuses |
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | Binds `Enter send` while no send is out and the main `Enter` row while the composer is not held |
-| `.skilled/crates/bots-tui/src/style/sheet.rs` | Holds the spinner frames and the glyphs the turns and the notice draw |
-| `.skilled/crates/bots-tui/src/event.rs` | Ticks the working mark every 250 ms while a send is out |
-| `.skilled/crates/bots-tui/tests/chat.rs` | Asserts a held composer offers no typing and keeps its step |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | Draws the working line, its spinner mark and the elapsed count |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | Draws the composer's hint, drops it while a send is out and draws the held refusal in its place |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | Draws the caption's count and the working word |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | Draws the welcome block the pane shows before the first send |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | Assembles the chat pane: the welcome block, the notice row, the step row and the composer |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | Holds the send in flight, the held-composer words and the refusal's next step |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The EnterText guard a held composer refuses |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | Binds `Enter send` while no send is out and the main `Enter` row while the composer is not held |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs` | Holds the spinner frames and the glyphs the turns and the notice draw |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | Ticks the working mark every 250 ms while a send is out |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | Asserts a held composer offers no typing and keeps its step |
 
 The spinner frames and the 250 ms tick are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals/spec.md:119]. The working line, the caption and the composer's rules are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:133]. The main `Enter` row with no `Enter type` while the composer is held is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:228].
 

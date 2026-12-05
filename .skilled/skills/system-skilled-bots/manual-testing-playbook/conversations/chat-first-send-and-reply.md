@@ -1,7 +1,7 @@
 ---
 title: "BOT-077 -- The first chat send draws the human turn, the working line and the reply"
 description: "This scenario proves that a first chat send from the composer draws the operator's turn `❯ hello there` with its sender line, the working line `⠋ pb-chat is working… 0s` while the send is out, the reply `• stub done` with `pb-chat · now` under the caption `pb-chat · 2 messages`, and that the transcript read after exit holds two messages, `human` then `bot`."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-077 -- The first chat send draws the human turn, the working line and the reply
@@ -53,11 +53,11 @@ Run from the repository root in a POSIX shell. One block, three turns: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -176,13 +176,13 @@ Copy the first landed frame with the caption and the composer row. Copy the fram
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The operator's turn, the reply turn and the facts line under each, with its tests for the band's pad cell and for the sender line |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The prompt row that names what Enter does and the bot it sends to |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | The order the caption, the transcript, the notice row and the composer draw in, with its tests for the caption and the turn rows |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | The send and its landing |
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | Every transcript line the pane draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The operator's turn, the reply turn and the facts line under each, with its tests for the band's pad cell and for the sender line |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The prompt row that names what Enter does and the bot it sends to |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The order the caption, the transcript, the notice row and the composer draw in, with its tests for the caption and the turn rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The send and its landing |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | Every transcript line the pane draws |
 | `.skilled/bin/bots.cjs` | The chat verb and the transcript read |
 
 The send the turns prove is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:152]. The message keys, with `runId: null` on a human message and `by: "bot"` on a bot message, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:154]. The transcript envelope is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The spinner frames and the 250 ms tick are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:114].

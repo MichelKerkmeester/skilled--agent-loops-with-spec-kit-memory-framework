@@ -512,14 +512,14 @@ describe('FS-03 a skilledTree the config step writes is the tree later steps use
     expect(committed.status).toBe(0);
 
     // Both trees hold a crate, so a step that read the wrong tree would still find a manifest.
-    mkdirSync(join(main, '.skilled', 'crates', 'bots-tui'), { recursive: true });
-    writeFileSync(join(main, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
+    mkdirSync(join(main, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
+    writeFileSync(join(main, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
 
     const worktree = join(tempDir('bots-wt-'), 'wt');
     const added = spawnSync('git', ['-C', main, 'worktree', 'add', '-q', worktree, '-b', 'setup-tree-test']);
     expect(added.status).toBe(0);
-    mkdirSync(join(worktree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
-    writeFileSync(join(worktree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
+    mkdirSync(join(worktree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
+    writeFileSync(join(worktree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
 
     // Git records real paths, so every expected path below is the real one.
     const realMain = realpathSync(main);
@@ -606,7 +606,7 @@ describe('FS-03 a skilledTree the config step writes is the tree later steps use
         '--release',
         '--locked',
         '--manifest-path',
-        join(realMain, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'),
+        join(realMain, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'Cargo.toml'),
       ],
     ]);
     expect(jobCalls).toContain(`install drain ${realMain}`);

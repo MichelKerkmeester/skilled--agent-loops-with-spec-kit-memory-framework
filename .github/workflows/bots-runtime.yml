@@ -33,11 +33,6 @@ on:
       - '.skilled/bin/bots.cjs'
       - '.opencode/bin/bots.cjs'
       - '.github/workflows/bots-runtime.yml'
-      - '.skilled/crates/bots-tui/**'
-      # .opencode holds no crates folder, so git reports no changes beneath this path.
-      # The gate-input check requires every source-root filter to name both roots, so
-      # this twin is required and inert.
-      - '.opencode/crates/bots-tui/**'
   push:
     branches: [main, 'skilled/**']
     paths:
@@ -66,11 +61,6 @@ on:
       - '.skilled/bin/bots.cjs'
       - '.opencode/bin/bots.cjs'
       - '.github/workflows/bots-runtime.yml'
-      - '.skilled/crates/bots-tui/**'
-      # .opencode holds no crates folder, so git reports no changes beneath this path.
-      # The gate-input check requires every source-root filter to name both roots, so
-      # this twin is required and inert.
-      - '.opencode/crates/bots-tui/**'
       - 'specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/**'
       - 'specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/**'
       - 'specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/**'
@@ -159,21 +149,21 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            .skilled/crates/bots-tui/target
-          key: bots-tui-${{ runner.os }}-${{ hashFiles('.skilled/crates/bots-tui/Cargo.lock') }}
+            .skilled/skills/system-skilled-bots/runtime/bots-tui/target
+          key: bots-tui-${{ runner.os }}-${{ hashFiles('.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.lock') }}
 
       # cargo fmt rejects --locked, so only the three steps that resolve the lock carry it.
       - name: Check the formatting
-        run: cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml
+        run: cargo fmt --check --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 
       - name: Lint with warnings denied
-        run: cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings
+        run: cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings
 
       - name: Run the crate tests
-        run: cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+        run: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 
       - name: Build the release binary the ui verb starts
-        run: cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+        run: cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 
       # The crate ships two frame fixtures copied from the packet's design files, and its sample payloads, so
       # an edit made on one side only fails here rather than drifting.
@@ -183,8 +173,8 @@ jobs:
           D1=specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design
           D2=specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design
           D3=specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design
-          diff "$D1/mockups.md" .skilled/crates/bots-tui/design/mockups.md
-          diff "$D3/mockups.md" .skilled/crates/bots-tui/design/chat-mockups.md
+          diff "$D1/mockups.md" .skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md
+          diff "$D3/mockups.md" .skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md
           for name in status activity inbox routines; do
-            diff "$D2/payloads/$name.json" ".skilled/crates/bots-tui/tests/fixtures/payloads/$name.json"
+            diff "$D2/payloads/$name.json" ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/payloads/$name.json"
           done

@@ -14,7 +14,8 @@
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture",
-    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look"
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/012-crate-move"
   ],
   "manual": {
     "depends_on": [],
@@ -50,24 +51,24 @@
     "key_files": [
       "spec.md",
       "goal.md",
-      ".skilled/crates/bots-tui/Cargo.toml",
       "009-visual-redesign/design/visual-spec.md",
       ".github/workflows/bots-runtime.yml",
       "010-ui-architecture/design/ui-architecture.md",
       "001-key-map-delta/design/key-map.md",
       "001-key-map-delta/evidence/review.md",
-      ".skilled/crates/bots-tui/src/notify_osc.rs",
-      ".skilled/crates/bots-tui/src/components/markdown.rs",
-      ".skilled/crates/bots-tui/tests/end_to_end.rs",
-      ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/bin/bots.cjs",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
-      ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".skilled/crates/bots-tui/src/model.rs"
+      "009-visual-redesign/spec.md",
+      "008-screen-captures/inventory.md",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+      "001-key-map-delta/goal.md",
+      "002-status-signals/goal.md",
+      "003-composer-editing/goal.md",
+      "004-navigation-and-help/goal.md"
     ],
     "entities": [
       {
@@ -80,12 +81,6 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
-        "source": "derived"
-      },
-      {
-        "name": "Cargo.toml",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/Cargo.toml",
         "source": "derived"
       },
       {
@@ -119,30 +114,6 @@
         "source": "derived"
       },
       {
-        "name": "notify_osc.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/notify_osc.rs",
-        "source": "derived"
-      },
-      {
-        "name": "markdown.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/components/markdown.rs",
-        "source": "derived"
-      },
-      {
-        "name": "end_to_end.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
-        "source": "derived"
-      },
-      {
         "name": "terminal-screen.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
@@ -173,21 +144,21 @@
         "source": "derived"
       },
       {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
         "name": "ARCHITECTURE.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
-        "name": "model.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/model.rs",
+        "name": "inventory.md",
+        "kind": "doc",
+        "path": "008-screen-captures/inventory.md",
+        "source": "derived"
+      },
+      {
+        "name": "validate.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
         "source": "derived"
       },
       {
@@ -213,21 +184,51 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Fable",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "its",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-05T12:06:18.845Z",
+    "last_save_at": "2026-12-05T12:35:28.034Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:c27ec5f2cb896753599a7ad21b8150b7ee55d7aaf7adbfea544964d7a87c137f",
+    "source_fingerprint": "sha256:2156b889ea038b1be105e61373f76b404d966922d1fb02020865b5417aa03639",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "03a3c48070f4e593629575f18f04b586d565e357ea35a77fa9e64642c3866481"
+      "spec.md": "b2292a20da1f5e95e1440e30fa2514983bb08e16e17b4fda2401aada66c7c4aa"
     },
     "last_active_at": null
   }

@@ -1,7 +1,7 @@
 ---
 title: "BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields"
 description: "This scenario proves that at 90x30 with a row selected `d` covers the whole body with the row's detail and `d` or Esc closes it, that from 100 columns the detail column already draws beside the list and `d` does nothing, that from 28 body rows the list docks four detail lines under a rule at the pane's bottom, and that on the Chat tab with no draft `d` docks the conversation's fields panel under the transcript and `d` or Esc closes it."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields
@@ -51,11 +51,11 @@ Run from the repository root in a POSIX shell. One block, eight turns: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -193,17 +193,17 @@ Each turn's screen text as it appeared: the Activity list with the parked row in
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys/` | The list's `d` row with its `NoDetailColumn` condition, the Chat tab's `d` row and the Detail context's `d` and Esc rows |
-| `.skilled/crates/bots-tui/src/update/` | The open and close of the detail and the fields panel, plus the start-up bot choice |
-| `.skilled/crates/bots-tui/src/state/` | The detail column test |
-| `.skilled/crates/bots-tui/src/screens/activity.rs` | The page over the whole body and the dock of four lines beside the list window |
-| `.skilled/crates/bots-tui/src/components/detail_block.rs` | The page's header, ask and facts, the dock's four lines and the Chat fields' lines |
-| `.skilled/crates/bots-tui/src/components/pane_frame.rs` | The paint that puts the page over the body and the rule above the dock's lines |
-| `.skilled/crates/bots-tui/src/screens/mod.rs` | The Chat fields panel docked at the pane's bottom under one rule |
-| `.skilled/crates/bots-tui/src/style/metrics.rs` | `DETAIL_FROM`, `DOCK_FROM_ROWS`, `DOCK_ROWS` and `DOCK_LINES` |
-| `.skilled/crates/bots-tui/README.md` | The KEYS table rows for `d` and the size breakpoints the turns resize across |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | The list's `d` row with its `NoDetailColumn` condition, the Chat tab's `d` row and the Detail context's `d` and Esc rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/` | The open and close of the detail and the fields panel, plus the start-up bot choice |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/` | The detail column test |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/activity.rs` | The page over the whole body and the dock of four lines beside the list window |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs` | The page's header, ask and facts, the dock's four lines and the Chat fields' lines |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs` | The paint that puts the page over the body and the rule above the dock's lines |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs` | The Chat fields panel docked at the pane's bottom under one rule |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `DETAIL_FROM`, `DOCK_FROM_ROWS`, `DOCK_ROWS` and `DOCK_LINES` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` | The KEYS table rows for `d` and the size breakpoints the turns resize across |
 
-The list's `d` row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:48], the Chat fields row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:49], and the close row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:50]. The four-line dock and its 28 body row threshold are [SOURCE: .skilled/crates/bots-tui/src/style/metrics.rs:49] and [SOURCE: .skilled/crates/bots-tui/README.md:379].
+The list's `d` row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:48], the Chat fields row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:49], and the close row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md:50]. The four-line dock and its 28 body row threshold are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:49] and [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/README.md:379].
 
 ---
 

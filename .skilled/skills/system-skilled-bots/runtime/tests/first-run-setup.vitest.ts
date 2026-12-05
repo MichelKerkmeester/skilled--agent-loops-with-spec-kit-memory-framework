@@ -557,8 +557,8 @@ function readyRepo(trigger: string): string {
 /** A Skilled tree that ships the screen's crate, so a build has a manifest to read. */
 function crateTree(): string {
   const tree = tempDir('bots-tree-');
-  mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
-  writeFileSync(join(tree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
+  mkdirSync(join(tree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
+  writeFileSync(join(tree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
   return tree;
 }
 
@@ -871,7 +871,7 @@ describe('FS-07 the screen is built from source after a yes', () => {
         '--release',
         '--locked',
         '--manifest-path',
-        join(tree, '.skilled/crates/bots-tui/Cargo.toml'),
+        join(tree, '.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml'),
       ],
     ]);
     expect(run.runs).toEqual([]);
@@ -903,7 +903,7 @@ describe('FS-07 the screen is built from source after a yes', () => {
   it.each(['no', '', 'y'])('the answer %j spawns no build and the run goes on', async (answer) => {
     const bin = binWith('cargo');
     const tree = crateTree();
-    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml')}`;
     const run = world({
       checkoutRoot: readyRepo('{kind: manual}'),
       answers: ['yes', answer],
@@ -983,7 +983,7 @@ describe('FS-07 the screen is built from source after a yes', () => {
   it('a declined brew install rust skips the screen and the run goes on', async () => {
     const bin = binWith('brew');
     const tree = crateTree();
-    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml')}`;
     const run = world({
       checkoutRoot: readyRepo('{kind: manual}'),
       answers: ['yes', 'no'],
@@ -1032,7 +1032,7 @@ describe('FS-07 the screen is built from source after a yes', () => {
 
   it('with neither cargo nor brew the tool step prints the manual line', async () => {
     const tree = crateTree();
-    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml')}`;
     const run = world({
       checkoutRoot: readyRepo('{kind: manual}'),
       answers: ['yes'],
@@ -1062,7 +1062,7 @@ describe('FS-07 the screen is built from source after a yes', () => {
   it('a declined build still asks every channel and the check then reads exit 0', async () => {
     const bin = binWith('cargo');
     const tree = crateTree();
-    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml')}`;
     const checkout = readyRepo('{kind: manual}');
     const run = world({
       checkoutRoot: checkout,
@@ -1098,7 +1098,7 @@ describe('FS-07 the screen is built from source after a yes', () => {
   it('with neither cargo nor brew every channel is still asked and the check then reads exit 0', async () => {
     const empty = binWith();
     const tree = crateTree();
-    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml')}`;
     const checkout = readyRepo('{kind: manual}');
     const run = world({
       checkoutRoot: checkout,

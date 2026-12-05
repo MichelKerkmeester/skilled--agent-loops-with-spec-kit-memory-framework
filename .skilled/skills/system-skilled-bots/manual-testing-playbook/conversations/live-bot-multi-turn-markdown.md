@@ -1,7 +1,7 @@
 ---
 title: "BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block"
 description: "This scenario proves that a live GLM 5.3 Flash reply through llmgateway lands on the Chat tab drawn as markdown with the sheet's list glyph and a coloured bash block that Alt+H strips and restores, that the second send carries the first exchange to the model so the follow-up answer refers back to the list, that a drag over the block's lines copies them with a Copied N characters toast, and that every send stayed inside the scratch state root under the route llmgateway/glm-5.3-flash."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block
@@ -53,11 +53,11 @@ Run from the repository root in a POSIX shell. One block, six turns: the block b
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-live" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -151,7 +151,7 @@ Copy the smoke send's three lines with `exit=0`. Copy the frame the screen opens
 2. The smoke send prints `No API key found for llmgateway`: the login is missing or stale. Never read the exit code alone, because a failed dispatch has exited both 0 and 1 on record (fanout-run.cjs:4393); read the output text, fix the login, and send again.
 3. `cli-pi model 'glm-5.3-flash' is not in the enforced allowlist`: the runner's roster moved. Read `PI_ALLOWED_MODELS` and the provider map beside it in fanout-run.cjs, then rewrite the bot's model line to a listed literal.
 4. A reply prints `(no reply)`: the model returned nothing. Read the run record under `$W/state` for the exit reason, then send the same turn again, because wording and completeness vary between runs.
-5. The first reply draws as plain text with `-` bullets: the model ignored the markdown ask. Check `Alt+H` first, because a toggle left off draws every block in the one plain look, then send the turn again; three plain replies in a row point at the draw, so read `.skilled/crates/bots-tui/src/components/markdown.rs`.
+5. The first reply draws as plain text with `-` bullets: the model ignored the markdown ask. Check `Alt+H` first, because a toggle left off draws every block in the one plain look, then send the turn again; three plain replies in a row point at the draw, so read `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs`.
 6. The drag copies nothing: the press landed outside the body, or the drag ended on its own anchor, which selects nothing. Drag across at least two cells inside the transcript, and check that mouse capture is on (lib.rs:128).
 7. `bots: bot-unknown: pb-live`: the checkout does not define the bot. Read `$W/checkout/bots/pb-live/BOT.md` and the `exit=` of the enable step.
 8. The caption counts another number: a read landed between a send and its reply, or a send appended nothing. Count the transcript read against the six messages the turns drew; the next poll settles it.
@@ -171,21 +171,21 @@ Copy the smoke send's three lines with `exit=0`. Copy the frame the screen opens
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | The rows that bind `Enter send`, `PgUp/PgDn page` and `End bottom` on the Chat tab |
-| `.skilled/crates/bots-tui/src/keys/shell.rs` | The `Alt+H highlight` row the Chat tab binds |
-| `.skilled/crates/bots-tui/src/state/mod.rs` | The screen's opening state |
-| `.skilled/crates/bots-tui/src/update/mod.rs` | The release that copies the drag's selection |
-| `.skilled/crates/bots-tui/src/state/context.rs` | The exit hint and its two seconds |
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | The send's warning row |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
-| `.skilled/crates/bots-tui/src/components/markdown.rs` | The bullet glyph, the coloured block runs and the one plain look when the colouring is off |
-| `.skilled/crates/bots-tui/src/text/highlight.rs` | The tag table that names `bash` a shell language |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and carries the working word |
-| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier marker that counts what left the transcript window |
-| `.skilled/crates/bots-tui/src/clipboard.rs` | The toast a copy leaves on the status row |
-| `.skilled/crates/bots-tui/src/cli/argv.rs` | The `bots chat --message -` argv the screen builds for one send |
-| `.skilled/crates/bots-tui/src/lib.rs` | Mouse capture on by default and what turns it off |
-| `.skilled/crates/bots-tui/src/style/sheet.rs` | The prompt mark, the reply mark, the list glyph, the failed glyph and the spinner frames |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | The rows that bind `Enter send`, `PgUp/PgDn page` and `End bottom` on the Chat tab |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The `Alt+H highlight` row the Chat tab binds |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs` | The screen's opening state |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | The release that copies the drag's selection |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | The exit hint and its two seconds |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | The send's warning row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | The bullet glyph, the coloured block runs and the one plain look when the colouring is off |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/highlight.rs` | The tag table that names `bash` a shell language |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and carries the working word |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier marker that counts what left the transcript window |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/clipboard.rs` | The toast a copy leaves on the status row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs` | The `bots chat --message -` argv the screen builds for one send |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs` | Mouse capture on by default and what turns it off |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs` | The prompt mark, the reply mark, the list glyph, the failed glyph and the spinner frames |
 | `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts` | The conversation block that carries the earlier turns and its two caps |
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | The provider map that routes `glm-5.3-flash` to llmgateway and the `pi -p` command it builds |
 | `.skilled/bin/bots.cjs` | The chat verb, the working line and the reply line the smoke send prints |

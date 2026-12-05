@@ -167,7 +167,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 ```bash
 P=specs/system-skilled-bots/003-openbot-parity-build; N=$P/020-terminal-ux-build; F=$N/008-screen-captures
-CR=.skilled/crates/bots-tui; H=$F/scratch/capture; CB=$F/captures/before; CA=$F/captures/after
+CR=.skilled/skills/system-skilled-bots/runtime/bots-tui; H=$F/scratch/capture; CB=$F/captures/before; CA=$F/captures/after
 PY=/usr/bin/python3
 ```
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-070 -- The status row, the bell and the terminal title"
 description: "This scenario proves that the terminal title reads `bots` on launch and `! 1 waiting - bots` once one item waits on an answer, that a chat send that finishes draws `✓ pb-chat done` on the status row for about five seconds, that a double-click copy draws `Copied 4 characters with pbcopy` for about three, that a first `Ctrl+C` draws `Second Ctrl+C quits` for about two, that a parked ask raises `● 1 needs you · Alt+2 → inbox` at the row's right side with `2 Inbox (1)` in the tab bar and one `bots: 1 waiting` notification under `--bell`, and that exit puts the old title back."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-070 -- The status row, the bell and the terminal title
@@ -53,11 +53,11 @@ Run from the repository root in a POSIX shell. One block, six turns: the block b
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot and one asking bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/checkout/bots/pb-ask" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -177,16 +177,16 @@ Copy the launch frame with its title reading `bots`. Copy the status row with `�
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/status_line.rs` | The row's priority: the exit hint, the toast, the failure, the flag, then the finished line or the working count beside the notice |
-| `.skilled/crates/bots-tui/src/components/banner.rs` | The needs-you notice, its singular verb for one item and the widths it drops the key and itself at |
-| `.skilled/crates/bots-tui/src/state/status.rs` | The five-second and three-second windows and the open count |
-| `.skilled/crates/bots-tui/src/state/context.rs` | The two-second window and the exit hint's words |
-| `.skilled/crates/bots-tui/src/app.rs` | `title_text`, the title writes on launch and on a count change, and the rise rule the bell answers |
-| `.skilled/crates/bots-tui/src/notify_osc.rs` | The `TERM_PROGRAM` allow-list, the tmux wrap and the plain-bell fallback |
-| `.skilled/crates/bots-tui/src/terminal.rs` | The `Title` mode saved on entry and popped on exit |
-| `.skilled/crates/bots-tui/src/components/tab_bar.rs` | The `(N)` the inbox tab carries while items wait |
-| `.skilled/crates/bots-tui/src/clipboard.rs` | The copy toast's words and the tool list they name |
-| `.skilled/crates/bots-tui/README.md` | The title sentence, the `--bell` flag row and the status row's own section |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The row's priority: the exit hint, the toast, the failure, the flag, then the finished line or the working count beside the notice |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/banner.rs` | The needs-you notice, its singular verb for one item and the widths it drops the key and itself at |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs` | The five-second and three-second windows and the open count |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | The two-second window and the exit hint's words |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | `title_text`, the title writes on launch and on a count change, and the rise rule the bell answers |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/notify_osc.rs` | The `TERM_PROGRAM` allow-list, the tmux wrap and the plain-bell fallback |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` | The `Title` mode saved on entry and popped on exit |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The `(N)` the inbox tab carries while items wait |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/clipboard.rs` | The copy toast's words and the tool list they name |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` | The title sentence, the `--bell` flag row and the status row's own section |
 | `.skilled/bin/bots.cjs` | The chat send that drains a queued run and exits 5 on a parked decision |
 | `.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts` | The exit code table with 5 for `awaiting-decision` |
 

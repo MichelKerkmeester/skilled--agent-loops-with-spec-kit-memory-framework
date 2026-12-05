@@ -60,7 +60,7 @@ build/
 dist/
 .opencode/output/
 .skilled/output/
-/.skilled/crates/bots-tui/target
+/.skilled/skills/system-skilled-bots/runtime/bots-tui/target
 
 # ───────────────────────────────────────────
 # TypeScript compiler output: system-skilled-advisor
