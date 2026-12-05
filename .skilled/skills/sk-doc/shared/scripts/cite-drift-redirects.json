@@ -3910,7 +3910,7 @@
     },
     {
       "from": "crates/",
-      "to": ".skilled/crates/",
+      "to": ".skilled/skills/system-skilled-bots/runtime/",
       "records": 61,
       "agreement": 1
     },

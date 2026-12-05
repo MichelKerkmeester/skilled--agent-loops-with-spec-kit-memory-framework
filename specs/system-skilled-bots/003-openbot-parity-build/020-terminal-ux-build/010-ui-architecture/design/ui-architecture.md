@@ -626,7 +626,7 @@ Cut 2:
 
 **How the map survives 019.003 and 020.002 to 020.007.** It names items, not only lines. Each cut's first step re-reads every range on its own base with the script behind `state.md` and rewrites the line numbers. A function PF-06, PF-12 or PF-13 adds goes to the file of the function it sits beside: the one-child refresh to `update/reads.rs` and `cli/read.rs`, the interval rule to `update/reads.rs`, the poll back-off to `cli/child.rs`. PF-01, PF-12 and PF-15 write files this unit does not move. A drawing item a TX row adds after cut 1 is already in `components/` or `screens/`.
 
-**Known limit, visibility.** Cut 2 made every moved private item `pub(crate)`, not only the 18 this design planned: 133 items across `src/update/`, `src/state/`, `src/cli/` and `src/text/draft.rs`, 104 of them used only inside their own folder. They were not narrowed to `pub(super)`. The import table still guards the folders it has a row for. The count was taken by the cut 2 review.
+**Visibility, closed.** Cut 2 made every moved private item `pub(crate)`, not only the 18 this design planned: 133 items across `src/update/`, `src/state/`, `src/cli/` and `src/text/draft.rs`, 104 of them used only inside their own folder by the cut 2 review's count. Under Q143 the close-out narrowed every folder item the compiler accepts narrower: an item in a folder file is `pub(super)`, an item in a folder's `mod.rs` is private, and a re-export no other folder names is a private `use`. 18 folder items stay `pub(crate)` because another folder calls them. The close-out's own census counted 137 folder items at `pub(crate)` before and 18 after, and `rg -c 'pub\(crate\)' src --glob '*.rs'` sums 145 lines before and 25 after. The limit is closed.
 
 ---
 

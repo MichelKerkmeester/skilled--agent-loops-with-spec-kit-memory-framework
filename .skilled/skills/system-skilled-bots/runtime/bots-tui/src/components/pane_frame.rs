@@ -2,7 +2,8 @@
 // MODULE: Pane Frame
 // ───────────────────────────────────────────────────────────────────
 
-//! One pane's frame: the title row, the list, the detail column and the composer's rows.
+//! One pane's frame: the title row, the list, the detail column and the composer's rows, and the
+//! backend wrapper that sends each web link of a draw once per run of cells.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -10,8 +11,9 @@
 
 use std::num::NonZeroU16;
 
-use ratatui::buffer::CellDiffOption;
-use ratatui::layout::Rect;
+use ratatui::backend::{Backend, ClearType, WindowSize};
+use ratatui::buffer::{Cell, CellDiffOption};
+use ratatui::layout::{Position, Rect, Size};
 use ratatui::text::Line;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
@@ -437,6 +439,144 @@ pub fn paint(
         }
     }
     count
+}
+
+/// The bytes that open a web link before its target.
+const LINK_OPEN: &str = "\x1b]8;;";
+/// The string terminator that ends a link's open.
+const LINK_END: &str = "\x1b\\";
+/// The bytes that close a web link.
+const LINK_CLOSE: &str = "\x1b]8;;\x1b\\";
+
+/// A backend that sends a web link once per run of cells instead of once per cell.
+///
+/// The pane frame writes each link cell as a whole OSC 8 pair around its own character, so any
+/// subset of cells the diff redraws opens and closes on the right target. Sent as is, a full
+/// redraw pays the target's bytes once per cell, which grows with the square of a link's length.
+/// This wrapper reads the cells of one draw and, where neighbouring cells on one row carry the
+/// same target, sends one open before the first, the bare characters and one close after the
+/// last. A run never crosses a draw, so every open still has its close in the same write.
+pub struct LinkRuns<B> {
+    inner: B,
+}
+
+impl<B> LinkRuns<B> {
+    /// Wraps `inner`, the backend that writes to the terminal.
+    pub fn new(inner: B) -> LinkRuns<B> {
+        LinkRuns { inner }
+    }
+
+    /// The wrapped backend.
+    pub fn inner(&self) -> &B {
+        &self.inner
+    }
+}
+
+/// A link cell's target and the character it wraps, or nothing for any other cell.
+fn link_parts(symbol: &str) -> Option<(&str, &str)> {
+    let rest = symbol.strip_prefix(LINK_OPEN)?;
+    let (target, rest) = rest.split_once(LINK_END)?;
+    let body = rest.strip_suffix(LINK_CLOSE)?;
+    (!target.is_empty()).then_some((target, body))
+}
+
+/// The cells of one draw with each run of same-target link cells sent as one open, the bare
+/// characters and one close.
+fn coalesce_links(cells: &[(u16, u16, &Cell)]) -> Vec<(u16, u16, Cell)> {
+    let mut out = Vec::with_capacity(cells.len());
+    let mut index = 0;
+    while index < cells.len() {
+        let (x, y, cell) = cells[index];
+        let Some((target, _)) = link_parts(cell.symbol()) else {
+            out.push((x, y, cell.clone()));
+            index += 1;
+            continue;
+        };
+        // The run ends at a gap, a row change or a cell that is not this target's.
+        let mut end = index + 1;
+        while let Some(&(next_x, next_y, next)) = cells.get(end) {
+            let (last_x, last_y, _) = cells[end - 1];
+            let joins = next_y == last_y
+                && u32::from(next_x) == u32::from(last_x) + 1
+                && link_parts(next.symbol()).is_some_and(|(other, _)| other == target);
+            if !joins {
+                break;
+            }
+            end += 1;
+        }
+        for (offset, &(cell_x, cell_y, run_cell)) in cells[index..end].iter().enumerate() {
+            let body = link_parts(run_cell.symbol()).map_or("", |(_, body)| body);
+            let mut symbol = String::new();
+            if offset == 0 {
+                symbol.push_str(LINK_OPEN);
+                symbol.push_str(target);
+                symbol.push_str(LINK_END);
+            }
+            symbol.push_str(body);
+            if index + offset + 1 == end {
+                symbol.push_str(LINK_CLOSE);
+            }
+            let mut sent = run_cell.clone();
+            sent.set_symbol(&symbol);
+            out.push((cell_x, cell_y, sent));
+        }
+        index = end;
+    }
+    out
+}
+
+impl<B: Backend> Backend for LinkRuns<B> {
+    type Error = B::Error;
+
+    fn draw<'a, I>(&mut self, content: I) -> Result<(), Self::Error>
+    where
+        I: Iterator<Item = (u16, u16, &'a Cell)>,
+    {
+        let cells: Vec<(u16, u16, &Cell)> = content.collect();
+        let sent = coalesce_links(&cells);
+        self.inner
+            .draw(sent.iter().map(|(x, y, cell)| (*x, *y, cell)))
+    }
+
+    fn append_lines(&mut self, n: u16) -> Result<(), Self::Error> {
+        self.inner.append_lines(n)
+    }
+
+    fn hide_cursor(&mut self) -> Result<(), Self::Error> {
+        self.inner.hide_cursor()
+    }
+
+    fn show_cursor(&mut self) -> Result<(), Self::Error> {
+        self.inner.show_cursor()
+    }
+
+    fn get_cursor_position(&mut self) -> Result<Position, Self::Error> {
+        self.inner.get_cursor_position()
+    }
+
+    fn set_cursor_position<P: Into<Position>>(&mut self, position: P) -> Result<(), Self::Error> {
+        self.inner.set_cursor_position(position)
+    }
+
+    fn clear(&mut self) -> Result<(), Self::Error> {
+        self.inner.clear()
+    }
+
+    fn clear_region(&mut self, clear_type: ClearType) -> Result<(), Self::Error> {
+        self.inner.clear_region(clear_type)
+    }
+
+    fn size(&self) -> Result<Size, Self::Error> {
+        self.inner.size()
+    }
+
+    fn window_size(&mut self) -> Result<WindowSize, Self::Error> {
+        self.inner.window_size()
+    }
+
+    fn flush(&mut self) -> Result<(), Self::Error> {
+        self.inner.flush()
+    }
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -937,6 +1077,60 @@ mod tests {
         String::from_utf8(held).expect("the painted bytes are text")
     }
 
+    /// The bytes one full frame of `lines` costs on the backend the screen draws with.
+    fn frame_bytes(look: &Look, area: Rect, lines: &[String]) -> String {
+        let bytes = Arc::new(Mutex::new(Vec::new()));
+        let mut terminal = Terminal::with_options(
+            LinkRuns::new(CrosstermBackend::new(Sink(Arc::clone(&bytes)))),
+            TerminalOptions {
+                viewport: Viewport::Fixed(area),
+            },
+        )
+        .expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                let body = Body {
+                    title: Line::from(""),
+                    lines: lines.iter().cloned().map(Line::from).collect(),
+                    detail: Vec::new(),
+                    kind: PaneKind::Chat,
+                };
+                paint(frame, area, look, body, None, false);
+            })
+            .expect("the frame draws");
+        written(&bytes)
+    }
+
+    /// A long link costs one open and one close per row it fills, so a full redraw grows with the
+    /// link's length once, not once per cell of it.
+    #[test]
+    fn dl_11_a_long_link_costs_one_pair_per_row() {
+        let area = Rect::new(0, 0, 120, 40);
+        let url = format!("https://example.com/{}", "a".repeat(80));
+        let lines: Vec<String> = (0..40).map(|_| url.clone()).collect();
+        let plain = Look::new(&SHEET, Tier::Rgb, false, false);
+        let linked = plain.linked(true);
+        let plain_bytes = frame_bytes(&plain, area, &lines).len();
+        let sent = frame_bytes(&linked, area, &lines);
+        let opens = sent.matches("\x1b]8;;https").count();
+        let rows = lines.len();
+        assert!(opens > 0, "the frame carried no link at all");
+        assert!(opens <= rows, "{opens} opens for {rows} linked rows");
+        // Each row pays one open naming the target and one close, and nothing per cell.
+        let pair = format!("\x1b]8;;{url}\x1b\\").len() + "\x1b]8;;\x1b\\".len();
+        let bound = plain_bytes + rows * pair;
+        assert!(
+            sent.len() <= bound,
+            "a linked frame cost {} bytes against {plain_bytes} plain, over the bound {bound}",
+            sent.len()
+        );
+        assert_eq!(
+            opens,
+            sent.matches("\x1b]8;;\x1b\\").count(),
+            "opens and closes differ"
+        );
+    }
+
     /// A link redrawn with another target sends a whole pair in every cell the diff paints, so the
     /// terminal never holds an open whose close a later redraw dropped.
     #[test]
@@ -945,7 +1139,7 @@ mod tests {
         let bytes = Arc::new(Mutex::new(Vec::new()));
         // A fixed viewport names the area, so the backend is never asked how big its terminal is.
         let mut terminal = Terminal::with_options(
-            CrosstermBackend::new(Sink(Arc::clone(&bytes))),
+            LinkRuns::new(CrosstermBackend::new(Sink(Arc::clone(&bytes)))),
             TerminalOptions {
                 viewport: Viewport::Fixed(area),
             },

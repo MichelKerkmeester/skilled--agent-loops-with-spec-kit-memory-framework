@@ -201,7 +201,7 @@ pub fn chat_search_line(state: &State) -> Option<String> {
 
 /// The rows above the transcript's window: the caption with the blank row under it, then the row
 /// the folded ask takes.
-pub(crate) fn chat_head_rows(state: &State) -> usize {
+pub(super) fn chat_head_rows(state: &State) -> usize {
     let caption = if chat_captioned(state) { 2 } else { 0 };
     caption
         + usize::from(chat_ask_item(state).is_some())
@@ -233,7 +233,7 @@ pub fn chat_file_list_rows(state: &State) -> usize {
 
 /// The rows the composer takes with a one-row draft: its two rules and the line between them, or
 /// its one bare row under the height the rules need.
-pub(crate) fn chat_composer_rows(state: &State) -> usize {
+pub(super) fn chat_composer_rows(state: &State) -> usize {
     if chat_composer_framed(state) {
         3
     } else {
@@ -266,7 +266,7 @@ pub fn chat_window_rows(state: &State) -> usize {
 ///
 /// One blank row sets the transcript off from the composer's rule and the ask above it, and is kept
 /// while the body can spare it, so a body of two rows gives both to the newest lines.
-pub(crate) fn chat_window_rows_one_row(state: &State) -> usize {
+pub(super) fn chat_window_rows_one_row(state: &State) -> usize {
     let room = state
         .body_rows()
         .saturating_sub(chat_head_rows(state) + chat_composer_rows(state));
@@ -302,7 +302,7 @@ pub fn chat_draft_drawn_rows(state: &State) -> usize {
 // ───────────────────────────────────────────────────────────────────
 
 /// The widest the transcript's text column grows, so a line stays readable on a wide terminal.
-pub(crate) const CHAT_TEXT_MAX: usize = 100;
+pub(super) const CHAT_TEXT_MAX: usize = 100;
 
 /// A message's text as the lines its turn draws: split on each line feed, made printable and
 /// wrapped to the text column, with the indent each line came with kept inside that column.
@@ -317,7 +317,7 @@ pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
 }
 
 /// The lines `chat_text_lines` gives, each with how it joins the line above it.
-pub(crate) fn chat_text_rows(
+pub(super) fn chat_text_rows(
     text: &str,
     width: usize,
 ) -> Vec<(String, crate::text::markdown::Join)> {
@@ -332,7 +332,7 @@ pub(crate) fn chat_text_rows(
 
 /// The cells a turn's text takes at a pane width: two fewer for the turn's mark, never past the
 /// column's widest measure.
-pub(crate) fn chat_text_budget(width: usize) -> usize {
+pub(super) fn chat_text_budget(width: usize) -> usize {
     width.saturating_sub(2).clamp(1, CHAT_TEXT_MAX)
 }
 
@@ -432,7 +432,7 @@ pub fn transcript_matches(state: &State) -> Vec<usize> {
 /// marker alone. A three-row window gives it the marker alone too. A shorter window gives it
 /// nothing, so its rows stay with the messages. The rows left for messages are therefore never
 /// exactly three, which is too few to hold the earlier marker, a blank and one message line.
-pub(crate) fn chat_marker_rows(rows: usize) -> usize {
+pub(super) fn chat_marker_rows(rows: usize) -> usize {
     match rows {
         0..=2 => 0,
         3 | 5 => 1,

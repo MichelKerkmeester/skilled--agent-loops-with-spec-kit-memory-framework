@@ -582,6 +582,7 @@ fn io_06_f106_a_send_stays_with_its_bot_when_the_operator_picks_another() {
         &mut state,
         Msg::ChatSent {
             bot: BotId("hello".to_string()),
+            conversation: None,
             text: "hi".to_string(),
             outcome: Err(ChatError {
                 kind: FailKind::Exit(2),
@@ -2894,6 +2895,7 @@ fn reply(state: &mut State, code: i32, warning: Option<&str>) -> Vec<Effect> {
         state,
         Msg::ChatSent {
             bot: support::hello(),
+            conversation: None,
             text: "hi".to_string(),
             outcome: Ok(bots_tui::state::ChatOk {
                 code,
@@ -3101,6 +3103,7 @@ fn tx_06_a_failed_send_returns_the_queued_line_to_the_draft_after_the_failed_one
         &mut state,
         Msg::ChatSent {
             bot: support::hello(),
+            conversation: None,
             text: "hi".to_string(),
             outcome: Err(ChatError {
                 kind: FailKind::Exit(2),
@@ -3156,6 +3159,7 @@ fn tx_06_a_failed_send_names_a_queued_line_written_for_another_conversation() {
             &mut state,
             Msg::ChatSent {
                 bot: support::hello(),
+                conversation: None,
                 text: "hi".to_string(),
                 outcome: Err(refused()),
             },
@@ -3173,6 +3177,50 @@ fn tx_06_a_failed_send_names_a_queued_line_written_for_another_conversation() {
             line.text
         );
     }
+}
+
+/// A send that fails after the operator moved to another conversation of the same bot puts its
+/// line into no draft there, so `Enter` never sends it to a conversation it was not written for,
+/// and the status row still names the failure. A failure on the conversation it came from still
+/// puts the line back.
+#[test]
+fn tx_06_a_failed_line_returns_only_to_the_conversation_it_was_sent_from() {
+    let refused = || ChatError {
+        kind: FailKind::Exit(2),
+        line: "bots: chat --message exited 2: nothing appended".to_string(),
+    };
+    let mut state = hello_sent();
+    let sent_from = state.chat_view.conversation.clone();
+    state.chat_view.conversation = Some("other".to_string());
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            conversation: None,
+            text: "hi".to_string(),
+            outcome: Err(refused()),
+        },
+    );
+    assert!(
+        !state.chat_view.draft.contains("hi"),
+        "another conversation's draft took the failed line: {:?}",
+        state.chat_view.draft
+    );
+    let line = state.last_error.as_ref().expect("the status row speaks");
+    assert!(line.text.contains("nothing appended"), "{}", line.text);
+
+    let mut state = hello_sent();
+    assert_eq!(state.chat_view.conversation, sent_from);
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            conversation: None,
+            text: "hi".to_string(),
+            outcome: Err(refused()),
+        },
+    );
+    assert_eq!(state.chat_view.draft, "hi");
 }
 
 /// The quit hint says a queued line is not sent, so a second exit press never drops it unseen.
@@ -3853,6 +3901,7 @@ fn tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_noth
         &mut state,
         Msg::ChatSent {
             bot: support::hello(),
+            conversation: None,
             text: "hi".to_string(),
             outcome: Err(ChatError {
                 kind: FailKind::Exit(2),
