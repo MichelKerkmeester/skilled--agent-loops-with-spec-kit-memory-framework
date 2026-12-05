@@ -8,17 +8,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look"
-    last_updated_at: "2026-12-03T20:00:00Z"
-    last_updated_by: "020-011-stage-1"
-    recent_action: "Authored the durable directive and ran the stage 1 research"
-    next_safe_action: "Coordinator dispatches the Fable synthesis of stage 2"
+    last_updated_at: "2026-12-05T13:30:00Z"
+    last_updated_by: "020-011-close"
+    recent_action: "Closed the packet after the z2 r2 re-check passed"
+    next_safe_action: "None. AC-011 stays a step the operator runs"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-011-stage-1"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -57,10 +57,10 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 
 - [x] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/lineages/pi/iterations/iteration-*.md | wc -l` prints `12`.
-- [ ] `rg -c '^\| DG-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/research.md` prints at least `1`.
-- [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] `rg -c '\| (Unmet|Pending) \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/acceptance-criteria.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look --strict` prints `RESULT: PASSED`.
+- [x] `rg -c '^\| DG-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/research.md` prints at least `1`.
+- [x] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/visual-spec.md` prints `| **Approved** | Met |`.
+- [x] `rg -c '\| (Unmet|Pending) \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/acceptance-criteria.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -78,9 +78,9 @@ and findings belong here.
 |------|-------|----------|
 | Scaffold | Done | `create.sh --level 3 --with-goal --with-lazy-addons`, after `recommend-level.sh --loc 1500 --files 20 --architectural` printed Level 3 |
 | Research (stage 1) | Done | One `pi` lineage, 12 iterations in 734 s, exit 0, registry status `COMPLETE` with 117 key findings, 24 `DG-` ids and 43 distinct URLs; newInfoRatio fell from 0.95 to 0.3 |
-| Synthesis (stage 2) | Pending | The coordinator dispatches Fable 5.2 medium and the Opus medium review |
-| Design (stage 3) | Pending | Opens after the synthesis |
-| Build (stage 4) | Pending | Opens after the approval and 020.010 cut 2 |
+| Synthesis (stage 2) | Done | `research/research.md` holds 15 ranked `DG-` rows, and the Opus medium review's nine findings read `fixed` |
+| Design (stage 3) | Done | The operator approved the design under Q116, and the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|` |
+| Build (stage 4) | Done | 17 DL rows built, the r1 review's findings fixed and the z2 r2 re-check passed 0/0/1. The packet closed on 2026-12-05 |
 
 ### Deviations and findings
 

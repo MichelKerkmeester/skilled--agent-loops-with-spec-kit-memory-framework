@@ -33,7 +33,7 @@ The bots-ui terminal app reads clean after 020.009's redesign, but it still read
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P2 |
-| **Status** | In Progress |
+| **Status** | Complete (2026-12-05) |
 | **Created** | 2026-12-03 |
 | **Branch** | `worktrees/646-openbot-020-011-desktop-grade-look` |
 | **Parent Spec** | ../spec.md |

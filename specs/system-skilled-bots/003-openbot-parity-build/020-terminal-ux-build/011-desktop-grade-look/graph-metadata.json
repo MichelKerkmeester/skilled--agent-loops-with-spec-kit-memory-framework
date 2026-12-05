@@ -170,12 +170,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -183,6 +177,12 @@
       },
       {
         "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The terminal app draws its screens as plain text regions: a header line, lists, a composer and a footer, with a small truecolor palette and no window chrome, cards, elevation, mouse or rich terminal protocol",
     "created_at": "2026-12-03T19:45:16Z",
-    "last_save_at": "2026-12-05T11:50:31.119Z",
+    "last_save_at": "2026-12-05T12:06:03.575Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,14 +221,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:41cbb374ea9877c5f33611327fadea4500a85419d783f857f4f46ec76e61599a",
+    "source_fingerprint": "sha256:3baab6a9bed67672702bd1d0158e50ed9eb515a8a2b7ec5904bb40ed57fc3d72",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1805188a9f9ef87d3b780c0044a8ee68df63d73634ca047cc2c159da9c322ad7",
+      "spec.md": "15fa2d5326bd423237b45d6fb438c61e2bb5bfc4b1b3de54cc46b13f2d9eae9f",
       "plan.md": "8b313b03fe6016136f53ea4909ddeeb4537d18d083c3c80daf0bd4ebd12d42ae",
-      "tasks.md": "5c0728c80a1111c516403c3b27c8db7d4362387ab23afb7c4dbebc33a42b78f9",
+      "tasks.md": "a8b146f503b6141ab718f3169f5130969a584acc6e82dae1ba3b723daab709f6",
       "decision-record.md": "798091b64acd5d1b0d3ec585cecc82a2b27b089c49c629f3b2375bff69217b6f",
-      "implementation-summary.md": "65fa4b4d998df474dc2be4af982495e1884b57a9e9f0864fe573917ff036234e",
+      "implementation-summary.md": "d4fbce8ed15528c85b20a8b0f6b5186719f9a1dec7ddae6432b59823787486fc",
       "research/research.md": "ddc75e8780f664a7a18b0a793c80077eb7a68d710ced2684b3ec85aefbe1afb7"
     },
     "last_active_at": null
