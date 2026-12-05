@@ -54,7 +54,7 @@ The folder is not a test target of its own. Cargo collects a target from each `.
 Run from the repository root:
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 ```
 
 Expected result: every target prints a `test result: ok` line and cargo exits 0.

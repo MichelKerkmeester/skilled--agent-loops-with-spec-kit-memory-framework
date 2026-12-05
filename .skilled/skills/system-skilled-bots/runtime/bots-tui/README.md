@@ -14,7 +14,7 @@ version: 1.2.1.0
 
 ## 1. OVERVIEW
 
-`.skilled/crates/bots-tui/` builds `bots-ui`, a Rust binary that draws the bots CLI's JSON reads and answers a needs-you item. It reads `status`, `activity`, `inbox` and `routines`, each called as `<verb> --json --repo <checkout>`, and it answers an item with `answer`. The Chat tab reads a conversation with `bots chat <bot> --transcript --json` and sends a line with `bots chat <bot> --message -`, which reads the line from stdin so it never sits in a process table.
+`.skilled/skills/system-skilled-bots/runtime/bots-tui/` builds `bots-ui`, a Rust binary that draws the bots CLI's JSON reads and answers a needs-you item. It reads `status`, `activity`, `inbox` and `routines`, each called as `<verb> --json --repo <checkout>`, and it answers an item with `answer`. The Chat tab reads a conversation with `bots chat <bot> --transcript --json` and sends a line with `bots chat <bot> --message -`, which reads the line from stdin so it never sits in a process table.
 
 When the inbox and at least one other surface are due in one poll, the screen answers them with one child: `bots inbox --json --with <names> --repo <checkout>` prints one document that carries each named verb's own code, stdout and stderr, with the inbox part first and the names as given. A surface that is the only one due keeps its plain `<verb> --json` call, and the chat tab keeps its own `chat --transcript` child beside it. A child that fails, or a document that does not parse, marks every surface it asked for, while a failed part marks only its own.
 
@@ -96,10 +96,10 @@ Each code folder carries its own README:
 Run from the repository root:
 
 ```bash
-cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 ```
 
-The binary lands at `.skilled/crates/bots-tui/target/release/bots-ui`.
+The binary lands at `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui`.
 
 ---
 
@@ -116,7 +116,7 @@ The verb refuses with `ui-unavailable` when the crate folder is missing and `ui-
 The binary also runs directly:
 
 ```bash
-.skilled/crates/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> [--mono] [--ascii] [--bell]
+.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> [--mono] [--ascii] [--bell]
 ```
 
 `bots-ui --version` prints `bots-ui <version> contract <n>`.
@@ -337,10 +337,10 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 Run from the repository root:
 
 ```bash
-cargo fmt --manifest-path .skilled/crates/bots-tui/Cargo.toml --check
-cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke
+cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check
+cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --release --test pty_smoke
 ```
 
 The last command runs the release binary in a pseudo-terminal and approves one item. The `answer_flow`, `chat`, `cli_client`, `end_to_end` and `pty_smoke` targets run the fake bots CLI at `tests/fixtures/bots` instead of the real one. The `panes`, `render_keys`, `golden` and `gallery` targets draw from states the tests build, and `architecture` reads the crate's own sources, so none of them starts a CLI at all.
@@ -353,7 +353,7 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 
 - [`design/mockups.md`](design/mockups.md) holds one frame per screen state at 80x24 and 120x40, and the too-small screen at 30x7.
 - [`design/chat-mockups.md`](design/chat-mockups.md) holds the Chat tab's thirteen states at 80x24 and 120x40, copied from the approved chat design.
-- [`../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md`](../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
+- [`../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md`](../../skilled-bot-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
 
 ---
 
@@ -361,11 +361,11 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 
 openhuman's terminal client (licensed GPL-3.0) was read as a design reference for the screen's shape, the terminal guard, the minimum-size screen, the footer key line, the banner and the two palettes, and no code or text was copied from it. The crate is MIT.
 
-`src/notify_osc.rs` is an adapted port of `codex-rs/tui/src/notifications/osc.rs` from OpenAI Codex at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. The file keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names the source path and the commit and holds the licence text. `Cargo.toml` names both licences in its `license` field, `MIT AND Apache-2.0`; the field changed for that file alone, and the dependencies and `Cargo.lock` did not.
+`src/notify_osc.rs` is an adapted port of `codex-rs/tui/src/notifications/osc.rs` from OpenAI Codex at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. The file keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md) names the source path and the commit and holds the licence text. `Cargo.toml` names both licences in its `license` field, `MIT AND Apache-2.0`; the field changed for that file alone, and the dependencies and `Cargo.lock` did not.
 
-`src/paste_burst.rs` is an adapted port of `codex-rs/tui/src/bottom_pane/paste_burst.rs` from OpenAI Codex at the same commit, `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. It keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names its source path and the commit. It imports only `std`, so it added no dependency, and the `license` field already named Apache-2.0.
+`src/paste_burst.rs` is an adapted port of `codex-rs/tui/src/bottom_pane/paste_burst.rs` from OpenAI Codex at the same commit, `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. It keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md) names its source path and the commit. It imports only `std`, so it added no dependency, and the `license` field already named Apache-2.0.
 
-`src/external_editor.rs` is an adapted port of `codex-rs/tui/src/external_editor.rs` from OpenAI Codex at the same commit, `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. It keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names its source path and the commit. The source's `tokio`, `tempfile`, `thiserror`, `color_eyre` and `codex_protocol` uses were replaced with `std` and `libc`, so it added no dependency.
+`src/external_editor.rs` is an adapted port of `codex-rs/tui/src/external_editor.rs` from OpenAI Codex at the same commit, `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. It keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md) names its source path and the commit. The source's `tokio`, `tempfile`, `thiserror`, `color_eyre` and `codex_protocol` uses were replaced with `std` and `libc`, so it added no dependency.
 
 ---
 

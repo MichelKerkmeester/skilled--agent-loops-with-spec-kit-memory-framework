@@ -113,7 +113,7 @@ The six look tests in the crate root, one line each:
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test chat
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat
 ```
 
 Expected result: every target prints a `test result: ok` line and cargo exits 0.

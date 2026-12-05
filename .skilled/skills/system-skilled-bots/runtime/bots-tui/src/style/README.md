@@ -36,7 +36,7 @@ Every change starts in `sheet.rs`, which holds one line per entry. Change the va
 See the result in every component:
 
 ```bash
-cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
+cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
 The run prints all 34 components in all 142 states with colour, and writes the same frames under the target folder so two runs can be compared.
@@ -60,7 +60,7 @@ A bad hex, a missing or unknown field, an unknown ink and an unknown weight are 
 A glyph wider than one cell or a stand-in with a non-ASCII byte compiles, and the sheet's own tests name the key:
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib sheet_
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib sheet_
 ```
 
 - `sheet_glyphs_are_one_cell` names a glyph that draws wider or narrower than one cell.
@@ -75,7 +75,7 @@ A key that nothing draws fails in the gallery. `every_key_reaches_a_cell` change
 A colour or a weight changes the cells of a frame, so the golden is rewritten on purpose:
 
 ```bash
-BOTS_GOLDEN_WRITE=1 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden
+BOTS_GOLDEN_WRITE=1 cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test golden
 git diff
 ```
 
@@ -84,7 +84,7 @@ The golden records each frame's rows and then the styled run of every row, so a 
 A glyph or a column width also moves the frame documents under `design/`:
 
 ```bash
-bash .skilled/crates/bots-tui/design/write-frames.sh
+bash .skilled/skills/system-skilled-bots/runtime/bots-tui/design/write-frames.sh
 ```
 
 The script turns the frame comparisons into writes, copies each document over the source document it mirrors, then runs those tests plain and prints `still failing: <name>` for each one that is red. It never runs in CI, because a writer in a check would make a design regression pass as a rewrite.
@@ -94,7 +94,7 @@ The script does not own a test that spells a glyph or a width in its own asserti
 ### 2.7 See it in the app
 
 ```bash
-cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 node .skilled/bin/bots.cjs ui
 ```
 
@@ -253,12 +253,12 @@ The folder is flat and holds no subfolder.
 Run from the repository root.
 
 ```bash
-cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml
-cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib sheet_
-cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
+cargo fmt --check --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
+cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib sheet_
+cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test golden
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture
 ```
 
 | Check | What it proves |
@@ -280,4 +280,4 @@ Expected result: each command exits 0, and the gallery's `-- --nocapture` run pr
 - [`../../README.md`](../../README.md) the crate: build, run, keys and exit codes
 - [`../screens/README.md`](../screens/README.md) the screens that build a look and hand it to the components
 - [`../../design/README.md`](../../design/README.md) the frame fixtures the frame tests read, with `write-frames.sh` beside them
-- [`ui-architecture.md`](../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the style model this folder builds
+- [`ui-architecture.md`](../../../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the style model this folder builds

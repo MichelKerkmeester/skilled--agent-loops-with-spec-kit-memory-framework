@@ -1,7 +1,7 @@
 ---
 title: "BOT-087 -- The first live conversation through the screen"
 description: "This scenario proves that a first chat send from the composer to a real model draws the working line with a counting elapsed label, lands one non-empty bot turn under the caption `pb-live · 2 messages`, and leaves a two message transcript and a dispatch receipt that names the route `llmgateway/glm-5.3-flash`."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-087 -- The first live conversation through the screen
@@ -57,10 +57,10 @@ Run from the repository root in a POSIX shell. One block, three turns: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one live chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-live" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -193,15 +193,15 @@ Copy the frame that catches the working line with its elapsed count and the work
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a live call draws for as long as it runs, with the elapsed label under it, and its test for `is working… 3s` |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The prompt row that names the bot the draft will go to, and stays blank while a send is out |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and adds the working word |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The two turn marks, the facts line under each turn and the `now` label a fresh turn carries |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | The order the caption, the transcript, the notice row and the composer draw in, with its tests for the caption and the facts lines |
-| `.skilled/crates/bots-tui/src/cli/write.rs` | The send the screen runs, the progress line it drops and the warning it keeps |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | The send, the empty draft that sends nothing and the read the landing issues |
-| `.skilled/crates/bots-tui/src/text/age.rs` | The elapsed count the working line names |
-| `.skilled/crates/bots-tui/src/state/chat.rs` | The notice row's key |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a live call draws for as long as it runs, with the elapsed label under it, and its test for `is working… 3s` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The prompt row that names the bot the draft will go to, and stays blank while a send is out |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and adds the working word |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The two turn marks, the facts line under each turn and the `now` label a fresh turn carries |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The order the caption, the transcript, the notice row and the composer draw in, with its tests for the caption and the facts lines |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs` | The send the screen runs, the progress line it drops and the warning it keeps |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The send, the empty draft that sends nothing and the read the landing issues |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/age.rs` | The elapsed count the working line names |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | The notice row's key |
 | `.skilled/bin/bots.cjs` | The chat verb, the progress line, the printed reply and the transcript read |
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | The cli-pi command, its model provider map and the selector it composes |
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | The dispatch receipt, its `args` and the child stdout audit line |

@@ -113,10 +113,10 @@ A refusal is read once. `refusal_of` pulls the reason and detail out of the JSON
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test answer_flow
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test panes
 ```
 
 The first command runs the `mod tests` block in `overlay.rs` with the rest of the crate's unit tests. The second runs the import table this folder must keep. The third drives the answer panel and the inbox it answers through the fake CLI. The fourth builds states and draws the pane bodies that read them. Expected result: each target prints a `test result: ok` line and cargo exits 0.

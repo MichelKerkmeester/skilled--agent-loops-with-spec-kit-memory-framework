@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.74.0
+version: 1.0.75.0
 ---
 
 # Architecture: system-skilled-bots
@@ -29,13 +29,13 @@ The package owns five main zones:
 
 - The hub root (`SKILL.md`, `ROUTER.md`, `mode-registry.json`, `hub-router.json`, `graph-metadata.json`) routes a request to one of four modes and holds no bot logic.
 - The four mode folders `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/` carry each mode's contract and its references.
-- `runtime/` carries the library of 62 flat modules, its tests and its own `node_modules`.
+- `runtime/` carries the library of 62 flat modules, its tests and its own `node_modules`, plus the terminal app's Rust crate in `runtime/bots-tui/`.
 - `scripts/` carries the definition checker `bot-check.cjs` and its fixtures.
 - `assets/` carries the bot template and the architecture map.
 
 The remaining folders carry the two guides, the feature catalog, the manual testing playbook, benchmarks and changelogs.
 
-Two parts live outside the skill folder: the CLI at `.skilled/bin/bots.cjs` and the terminal app, a Rust crate at `.skilled/crates/bots-tui/`.
+One part lives outside the skill folder: the CLI at `.skilled/bin/bots.cjs`. The terminal app, a Rust crate, sits inside it at `runtime/bots-tui/`.
 
 **How to read a citation.** Every statement about the code as it is cites `path:line`. A path that starts with `runtime/`, `scripts/` or a file name is relative to this skill folder. A path that starts with `.skilled/` is relative to the repository root. A line number points at the line that holds the named function, constant or sentence.
 
@@ -127,10 +127,6 @@ Three facts hold for every verb:
 ```text
 .skilled/
 ├── bin/bots.cjs                      # The CLI. Every caller enters here
-├── crates/bots-tui/                  # The terminal app, binary bots-ui
-│   ├── src/cli/                      # The only module that starts a child process
-│   ├── src/screens/                  # Drawing: the bands and the pane bodies
-│   └── src/components/               # Drawing: header, tab bar, footer, banner and overlay
 ├── commands/bots/                    # Four slash commands and their workflow assets
 ├── commands/doctor/bots.md           # /doctor:bots, the read-only definition check
 ├── scripts/git-hooks/post-commit     # The opt-in commit trigger
@@ -148,7 +144,11 @@ Three facts hold for every verb:
     └── runtime/
         ├── lib/                      # 62 flat TypeScript modules, no build step
         ├── tests/                    # Vitest suites, one per module and per CLI leg
-        └── package.json              # Its own dependency root: tsx, yaml, better-sqlite3
+        ├── package.json              # Its own dependency root: tsx, yaml, better-sqlite3
+        └── bots-tui/                 # The terminal app crate, binary bots-ui
+            ├── src/cli/              # The only module that starts a child process
+            ├── src/screens/          # Drawing: the bands and the pane bodies
+            └── src/components/       # Drawing: header, tab bar, footer, banner and overlay
 ```
 
 Allowed dependency direction:
@@ -158,7 +158,7 @@ Allowed dependency direction:
 - `runtime/lib/ ──▶ system-deep-loop/runtime/` for atomic file writes, the loop lock, the executor config, the audited executor command and the append gateway (`runtime/lib/runner.ts:48`, `runtime/lib/dispatch.ts:19`, `runtime/lib/result-ledger.ts:35`).
 - `runtime/lib/repo-config.ts ──▶ sk-code` for the shared repository identity resolver (`runtime/lib/repo-config.ts:82`).
 - `runtime/lib/isolation.ts ──▶ sk-git` for the worktree numbering script (`runtime/lib/isolation.ts:47`).
-- `.skilled/crates/bots-tui/ ──▶ .skilled/bin/bots.cjs` as a child process only. The crate imports no runtime code (`.skilled/crates/bots-tui/src/cli/argv.rs:42`).
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/ ──▶ .skilled/bin/bots.cjs` as a child process only. The crate imports no runtime code (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42`).
 - The hub files and the mode folders import no code. A mode names CLI commands for an operator or an AI session to run.
 
 Nothing in `runtime/lib/` imports the CLI or the crate.
@@ -661,33 +661,33 @@ A chat may start a run only when `mayStartFromChat` allows the actor, and an unl
 
 ### The terminal app and its CLI boundary
 
-The terminal app is the binary `bots-ui`, built from the crate `.skilled/crates/bots-tui/`. `bots ui` finds the binary, compares contract numbers and starts it with the repository and the Skilled tree as arguments. It refuses with a named cause when the binary is missing or speaks another contract (`.skilled/bin/bots.cjs:3210`, `.skilled/bin/bots.cjs:3247`, `.skilled/bin/bots.cjs:3257`).
+The terminal app is the binary `bots-ui`, built from the crate `.skilled/skills/system-skilled-bots/runtime/bots-tui/`. `bots ui` finds the binary, compares contract numbers and starts it with the repository and the Skilled tree as arguments. It refuses with a named cause when the binary is missing or speaks another contract (`.skilled/bin/bots.cjs:3210`, `.skilled/bin/bots.cjs:3247`, `.skilled/bin/bots.cjs:3257`).
 
-The boundary is the CLI and nothing else. The crate reads no state file and imports no runtime code. `src/cli/` is the only module that starts a child process, and every child is `node .skilled/bin/bots.cjs` (`.skilled/crates/bots-tui/src/cli/argv.rs:42`).
+The boundary is the CLI and nothing else. The crate reads no state file and imports no runtime code. `src/cli/` is the only module that starts a child process, and every child is `node .skilled/bin/bots.cjs` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42`).
 
 | Direction | Call | Evidence |
 |---|---|---|
-| Read | `bots status --json`, `bots activity --json`, `bots inbox --json`, `bots routines --json`, each with `--repo` | `.skilled/crates/bots-tui/src/cli/argv.rs:56` |
-| Read | `bots inbox --json --with <tab>,status`, with `--repo`, when the inbox and a surface beside it are due together | `.skilled/crates/bots-tui/src/cli/read.rs:138` |
-| Read | `bots chat <id> --transcript --json`, with `--conversation` for a named one | `.skilled/crates/bots-tui/src/cli/argv.rs:96`, `.skilled/crates/bots-tui/src/cli/argv.rs:109` |
-| Read | `bots chat <id> --list --json` | `.skilled/crates/bots-tui/src/cli/argv.rs:124` |
-| Write | `bots answer --scope once`, `--scope deny` or `--scope always --expires <hours>` | `.skilled/crates/bots-tui/src/cli/argv.rs:66` |
-| Write | `bots run`, `bots pause`, `bots resume`, `bots enable` or `bots disable`, each on one bot | `.skilled/crates/bots-tui/src/cli/argv.rs:85` |
-| Write | `bots chat <id> --message -`, with the text on stdin and `--conversation` for a named one | `.skilled/crates/bots-tui/src/cli/argv.rs:137`, `.skilled/crates/bots-tui/src/cli/argv.rs:150` |
+| Read | `bots status --json`, `bots activity --json`, `bots inbox --json`, `bots routines --json`, each with `--repo` | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:56` |
+| Read | `bots inbox --json --with <tab>,status`, with `--repo`, when the inbox and a surface beside it are due together | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:138` |
+| Read | `bots chat <id> --transcript --json`, with `--conversation` for a named one | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:96`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:109` |
+| Read | `bots chat <id> --list --json` | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:124` |
+| Write | `bots answer --scope once`, `--scope deny` or `--scope always --expires <hours>` | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:66` |
+| Write | `bots run`, `bots pause`, `bots resume`, `bots enable` or `bots disable`, each on one bot | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:85` |
+| Write | `bots chat <id> --message -`, with the text on stdin and `--conversation` for a named one | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:137`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:150` |
 
-- **One contract number.** Every `--json` payload carries `PAYLOAD_CONTRACT`, and the crate holds the same number as `CONTRACT`. `bots ui` refuses to start a binary that disagrees (`runtime/lib/contract.ts:15`, `.skilled/crates/bots-tui/src/lib.rs:44`).
-- **The bar still holds.** A child of the screen inherits the screen's environment unchanged, so a screen opened inside a bot run meets the CLI's refusal on every write (`.skilled/crates/bots-tui/src/cli/child.rs:58`).
-- **Four tabs.** Activity, Inbox, Routines and Chat (`.skilled/crates/bots-tui/src/ids.rs:26`).
-- **One child per refresh.** A poll's fetches merge into one `Effect::FetchRefresh` in the reducer and run as one `Job::FetchRefresh` on the read worker, so a refresh that owes the inbox and a surface beside it costs one child. The chat tab keeps its own `chat --transcript` child beside it, a surface that is the only one due keeps its plain read, a failed call or a document that does not parse marks every surface it asked for and a failed part marks only its own. A merged call that times out is the one exception: it marks the other surfaces timed out and reads the inbox once on its own, so a slow part never keeps needs-you items off the inbox (`.skilled/crates/bots-tui/src/update/reads.rs:113`, `.skilled/crates/bots-tui/src/cli/read.rs:138`, `.skilled/crates/bots-tui/src/cli/read.rs:175`).
-- **A quiet screen polls slower.** The screen polls every 5 seconds while something changes and every 10 once a poll found nothing new. A key, a paste, a landed answer, verb or chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away (`.skilled/crates/bots-tui/src/update/reads.rs:68`).
+- **One contract number.** Every `--json` payload carries `PAYLOAD_CONTRACT`, and the crate holds the same number as `CONTRACT`. `bots ui` refuses to start a binary that disagrees (`runtime/lib/contract.ts:15`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:44`).
+- **The bar still holds.** A child of the screen inherits the screen's environment unchanged, so a screen opened inside a bot run meets the CLI's refusal on every write (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/child.rs:58`).
+- **Four tabs.** Activity, Inbox, Routines and Chat (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/ids.rs:26`).
+- **One child per refresh.** A poll's fetches merge into one `Effect::FetchRefresh` in the reducer and run as one `Job::FetchRefresh` on the read worker, so a refresh that owes the inbox and a surface beside it costs one child. The chat tab keeps its own `chat --transcript` child beside it, a surface that is the only one due keeps its plain read, a failed call or a document that does not parse marks every surface it asked for and a failed part marks only its own. A merged call that times out is the one exception: it marks the other surfaces timed out and reads the inbox once on its own, so a slow part never keeps needs-you items off the inbox (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:113`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:138`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:175`).
+- **A quiet screen polls slower.** The screen polls every 5 seconds while something changes and every 10 once a poll found nothing new. A key, a paste, a landed answer, verb or chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:68`).
 
-The answer overlay draws one numbered list with a `❯` cursor, picks a row with Up, Down, Enter or the digits in both list shapes, ends every list with `Type an answer…` that `t` opens in both shapes, wraps its text to the panel width and pages with PgUp and PgDn, counting hidden lines as `↑n` and `↓n` (`.skilled/crates/bots-tui/src/state/overlay.rs:97`, `.skilled/crates/bots-tui/src/layout/overlay.rs:191`, `.skilled/crates/bots-tui/src/keys/overlay.rs:285`) `[built: trust-gates]`.
+The answer overlay draws one numbered list with a `❯` cursor, picks a row with Up, Down, Enter or the digits in both list shapes, ends every list with `Type an answer…` that `t` opens in both shapes, wraps its text to the panel width and pages with PgUp and PgDn, counting hidden lines as `↑n` and `↓n` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/overlay.rs:97`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:191`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:285`) `[built: trust-gates]`.
 
-A payload that lacks its envelope key is a parse error, not an empty view, because the four payload structs carry no container-level default (`.skilled/crates/bots-tui/src/model.rs:22`, `.skilled/crates/bots-tui/src/model.rs:91`, `.skilled/crates/bots-tui/src/model.rs:134`, `.skilled/crates/bots-tui/src/model.rs:180`). A read cancelled at quit is `FailKind::Cancelled` and its line says the read stopped at quit, so it is never shown as a timeout (`.skilled/crates/bots-tui/src/cli/read.rs:83`, `.skilled/crates/bots-tui/src/state/messages.rs:23`). The binary reads two environment variables, `NO_COLOR` and `TERM`, and only to draw mono, so it still reads no state file (`.skilled/crates/bots-tui/src/main.rs:9`, `.skilled/crates/bots-tui/src/lib.rs:128`). Besides the frame it writes two kinds of bytes to the terminal: the title, saved on entry, set to `bots` or `! <n> waiting - bots` and restored on exit, and, with `--bell`, one bell byte when the open inbox count rises (`.skilled/crates/bots-tui/src/terminal.rs:92`, `.skilled/crates/bots-tui/src/terminal.rs:97`, `.skilled/crates/bots-tui/src/app.rs:54`, `.skilled/crates/bots-tui/src/app.rs:208`). Neither starts, queues or answers anything. A timed-out answer's error carries the `bots answer` command that re-runs it (`.skilled/crates/bots-tui/src/cli/write.rs:84`) and the prompt draws it (`.skilled/crates/bots-tui/src/layout/overlay.rs:221`) `[built: screen-fixes]`. The header flags each channel whose listener is down `[built: channel-health]` (`.skilled/crates/bots-tui/src/components/header.rs:117`).
+A payload that lacks its envelope key is a parse error, not an empty view, because the four payload structs carry no container-level default (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs:22`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs:91`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs:134`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs:180`). A read cancelled at quit is `FailKind::Cancelled` and its line says the read stopped at quit, so it is never shown as a timeout (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:83`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/messages.rs:23`). The binary reads two environment variables, `NO_COLOR` and `TERM`, and only to draw mono, so it still reads no state file (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/main.rs:9`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:128`). Besides the frame it writes two kinds of bytes to the terminal: the title, saved on entry, set to `bots` or `! <n> waiting - bots` and restored on exit, and, with `--bell`, one bell byte when the open inbox count rises (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs:92`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs:97`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs:54`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs:208`). Neither starts, queues or answers anything. A timed-out answer's error carries the `bots answer` command that re-runs it (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs:84`) and the prompt draws it (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:221`) `[built: screen-fixes]`. The header flags each channel whose listener is down `[built: channel-health]` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/header.rs:117`).
 
-The screen's command menu opens with `Ctrl+P` or `/` and lists `filter`, the read commands `open` and `bot` and the five verbs `run`, `pause`, `resume`, `enable` and `disable` (`.skilled/crates/bots-tui/src/keys/shell.rs:85`, `.skilled/crates/bots-tui/src/keys/shell.rs:94`, `.skilled/crates/bots-tui/src/state/palette.rs:128`). Each verb draws a confirm line and sends `bots <verb> --repo <checkout> -- <bot>` only on a second `Enter` or `y` while the line is shown (`.skilled/crates/bots-tui/src/cli/argv.rs:85`, `.skilled/crates/bots-tui/src/update/shell.rs:173`, `.skilled/crates/bots-tui/src/keys/shell.rs:373`, `.skilled/crates/bots-tui/src/keys/shell.rs:391`) `[built: screen-commands]`. The Chat tab's bot picker lists the chosen bot's conversations from `bots chat --list --json --repo <checkout> -- <bot>` (`.skilled/crates/bots-tui/src/cli/argv.rs:124`), which `listVerb` answers (`.skilled/bin/bots.cjs:1071`), and the list is a read that stays open inside a bot run (`.skilled/bin/bots.cjs:3345`) `[built: screen-commands]`. The first-run page draws on the Activity, Inbox and Routines tabs once a status read lands and names no bot. It says the CLI answered, whether the status index is built and that no bot is installed, and names `bots status --rebuild` for the index, `/bots:create` for the first bot and `bots setup` for the whole first run. It starts nothing (`.skilled/crates/bots-tui/src/screens/body.rs:38`, `.skilled/crates/bots-tui/src/components/first_run.rs:47`) `[built: screen-commands]`.
+The screen's command menu opens with `Ctrl+P` or `/` and lists `filter`, the read commands `open` and `bot` and the five verbs `run`, `pause`, `resume`, `enable` and `disable` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:85`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:94`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs:128`). Each verb draws a confirm line and sends `bots <verb> --repo <checkout> -- <bot>` only on a second `Enter` or `y` while the line is shown (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:85`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs:173`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:373`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:391`) `[built: screen-commands]`. The Chat tab's bot picker lists the chosen bot's conversations from `bots chat --list --json --repo <checkout> -- <bot>` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:124`), which `listVerb` answers (`.skilled/bin/bots.cjs:1071`), and the list is a read that stays open inside a bot run (`.skilled/bin/bots.cjs:3345`) `[built: screen-commands]`. The first-run page draws on the Activity, Inbox and Routines tabs once a status read lands and names no bot. It says the CLI answered, whether the status index is built and that no bot is installed, and names `bots status --rebuild` for the index, `/bots:create` for the first bot and `bots setup` for the whole first run. It starts nothing (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/body.rs:38`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs:47`) `[built: screen-commands]`.
 
-The first-run page also names `bots setup`, the one command that sets the repository up (`.skilled/crates/bots-tui/src/components/first_run.rs:55`) `[built: first-run-setup]`. The answer overlay has a standing-answer row with a confirm line (`.skilled/crates/bots-tui/src/layout/overlay.rs:225`) `[built: grants-and-skills]`. No tagged change moves the contract number or lets the crate read a file.
+The first-run page also names `bots setup`, the one command that sets the repository up (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs:55`) `[built: first-run-setup]`. The answer overlay has a standing-answer row with a confirm line (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:225`) `[built: grants-and-skills]`. No tagged change moves the contract number or lets the crate read a file.
 
 The Routines tab shows the switch, the streak, the next fire and the last run, and its detail column adds `nextFire`, `lastRun`, `lastFire` and `missed` `[built: routine-clock]`.
 
@@ -738,7 +738,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 | The skill advisor | `graph-metadata.json`, `description.json` and the compiled route | Pick this hub and one of its modes for a prompt. It runs nothing | An unknown intent falls back to a checklist that asks which mode is meant | `ROUTER.md:108` |
 | `/doctor:bots` | `scripts/bot-check.cjs` | Read a repository's `bots/` folder and name each failed invariant. Exit 0 passes, 1 names a failed invariant, 2 is a usage or setup fault | Read-only, so a failure changes nothing | `.skilled/commands/doctor/bots.md:33`, `scripts/bot-check.cjs:159` |
 | launchd | The six job kinds in section 4 | Start `bots run`, `bots drain --scheduled`, `bots channel listen <channel>`, `bots intake listen <provider>` or one of the two service jobs with a pinned environment | A job that dies before the runner writes a record still leaves its output in `agent-logs/` | `runtime/lib/state-root.ts:662` |
-| The terminal app | The CLI calls listed in section 4 | Read four payloads, a conversation list and a transcript, answer an item, send a chat message and send five verbs on one bot | A failed read shows its first stderr line. A read times out after 10 seconds and a write after 30 | `.skilled/crates/bots-tui/src/cli/argv.rs:42` |
+| The terminal app | The CLI calls listed in section 4 | Read four payloads, a conversation list and a transcript, answer an item, send a chat message and send five verbs on one bot | A failed read shows its first stderr line. A read times out after 10 seconds and a write after 30 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42` |
 | A chat network | A transport inside `bots channel listen` | Link a chat, answer a prompt the chat holds or start one run | A direct chat with no link can only pair by sending back the one-time code. Anything else from it is dropped | `runtime/lib/channel-link.ts:531` |
 
 **What the runtime calls out to.**
@@ -820,7 +820,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 | Runtime suites, one per module and per CLI leg | `runtime/tests/` | `npm --prefix .skilled/skills/system-skilled-bots/runtime test` |
 | Type check | `runtime/` | `npm --prefix .skilled/skills/system-skilled-bots/runtime run typecheck` |
 | Commit hook leg | `runtime/tests/post-commit-leg.test.sh` | `bash .skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh` |
-| Terminal app | `.skilled/crates/bots-tui/tests/` | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` |
+| Terminal app | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/` | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
 | Child refusals | `runtime/tests/cli-run.vitest.ts`, `runtime/tests/secrets.vitest.ts` | Part of the runtime suites |
 | Manual scenarios | `manual-testing-playbook/` | Run by hand, one scenario per file |
 
@@ -842,7 +842,7 @@ The numbers below belong to this document. A row marked Built came with the chan
 | 6 | A run that asks a question parks and exits. No process waits for a person (`runtime/lib/runner.ts:17`) | Accepted |
 | 7 | An unattended run uses only bytes an operator approved (`runtime/lib/runner.ts:7`) | Accepted |
 | 8 | One module reads or writes a stored secret value (`runtime/lib/secrets.ts:5`) | Accepted |
-| 9 | The terminal app reaches bot state only through the CLI (`.skilled/crates/bots-tui/src/cli/argv.rs:42`) | Accepted |
+| 9 | The terminal app reaches bot state only through the CLI (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42`) | Accepted |
 | 10 | Every listener binds loopback (`runtime/lib/channel-whatsapp.ts:59`, `runtime/lib/channel-signal.ts:59`) | Accepted |
 | 11 | The hub has four modes and one command for each (`mode-registry.json:23`) | Accepted |
 | 12 | Setup is refused in every form inside a bot run, before the arguments are parsed (`.skilled/bin/bots.cjs:1892`) `[built: channel-setup]` | Built |
@@ -872,5 +872,5 @@ The numbers below belong to this document. A row marked Built came with the chan
 - [skilled-bot-status/references/terminal-screen.md](./skilled-bot-status/references/terminal-screen.md): The terminal app's tabs and keys
 - [feature-catalog/feature-catalog.md](./feature-catalog/feature-catalog.md): Every shipped feature with its source
 - [manual-testing-playbook/manual-testing-playbook.md](./manual-testing-playbook/manual-testing-playbook.md): Manual scenarios
-- [../../crates/bots-tui/README.md](../../crates/bots-tui/README.md): The terminal app crate
+- [runtime/bots-tui/README.md](runtime/bots-tui/README.md): The terminal app crate
 - [../system-deep-loop/ARCHITECTURE.md](../system-deep-loop/ARCHITECTURE.md): The runtime this one builds on

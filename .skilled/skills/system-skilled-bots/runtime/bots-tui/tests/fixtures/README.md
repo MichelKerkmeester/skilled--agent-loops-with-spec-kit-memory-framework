@@ -115,7 +115,7 @@ The `empty` scenario answers the read verbs before `ok_answer` runs, from a payl
 The fixtures have no check of their own. The crate's tests are the check, and they run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 ```
 
 Expected result: every target prints a `test result: ok` line and cargo exits 0.

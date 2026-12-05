@@ -1,7 +1,7 @@
 ---
 title: "BOT-074 -- A modified click opens a reply's link and a missing opener says why"
 description: "This scenario proves that a Cmd-click on macOS, or a Ctrl-click elsewhere, opens an `https` link from a reply in the browser, that a plain click on the link selects nothing, that a double-click selects the link as one word and copies it on release, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener reads `Open failed:` with the reason on the status row."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-074 -- A modified click opens a reply's link and a missing opener says why
@@ -63,11 +63,11 @@ Run from the repository root in a POSIX shell. One block, two launches: the bloc
 ````bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -190,16 +190,16 @@ Copy the whole frame at five moments: after Turn 1, where the operator's row and
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/event.rs` | The one match that turns a left press with `Ctrl` or `Super` held into the open message and a plain left press into the click message |
-| `.skilled/crates/bots-tui/src/update/mod.rs` | The open effect keeps the cell inside the body and hands it to the link read, the multi-click arm selects the double-clicked word, and the click and release arms hold the plain click and the copy on release |
-| `.skilled/crates/bots-tui/src/selection.rs` | The word reader that makes a URL one word, the sentence punctuation it drops, and the link read that opens only words starting `https://` or `http://` |
-| `.skilled/crates/bots-tui/src/app.rs` | The opener defaults to `open` on macOS and `xdg-open` elsewhere, the open spawns it on a thread of its own and leaves the `Open failed:` toast on a failure, and the half second a double-click has |
-| `.skilled/crates/bots-tui/src/cli/child.rs` | The helper runner that spawns the opener program by name, so a program the `PATH` lacks fails as the program's name and `not found` |
-| `.skilled/crates/bots-tui/src/components/status_line.rs` | Draws the toast on the status row, the failed mark with the text, ahead of every other line the row holds |
-| `.skilled/crates/bots-tui/src/clipboard.rs` | The copy toast's words, `Copied N characters with` and `Copy failed:`, and `no clipboard tool` where it found none |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The reply's mark and the facts row under a turn |
-| `.skilled/crates/bots-tui/tests/chat.rs` | `tx_26_a_modified_click_opens_a_web_link_and_a_plain_click_selects_nothing`, which maps `Ctrl` and `Super` to the open and a plain press to a click, and `tx_26_a_double_click_selects_a_word_and_a_triple_click_its_line` |
-| `.skilled/crates/bots-tui/tests/end_to_end.rs` | `tx_26_a_ctrl_click_runs_the_opener_with_the_link`, which runs a fake opener and then a missing one and asserts the `Open failed:` toast |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | The one match that turns a left press with `Ctrl` or `Super` held into the open message and a plain left press into the click message |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | The open effect keeps the cell inside the body and hands it to the link read, the multi-click arm selects the double-clicked word, and the click and release arms hold the plain click and the copy on release |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/selection.rs` | The word reader that makes a URL one word, the sentence punctuation it drops, and the link read that opens only words starting `https://` or `http://` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | The opener defaults to `open` on macOS and `xdg-open` elsewhere, the open spawns it on a thread of its own and leaves the `Open failed:` toast on a failure, and the half second a double-click has |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/child.rs` | The helper runner that spawns the opener program by name, so a program the `PATH` lacks fails as the program's name and `not found` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | Draws the toast on the status row, the failed mark with the text, ahead of every other line the row holds |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/clipboard.rs` | The copy toast's words, `Copied N characters with` and `Copy failed:`, and `no clipboard tool` where it found none |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The reply's mark and the facts row under a turn |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | `tx_26_a_modified_click_opens_a_web_link_and_a_plain_click_selects_nothing`, which maps `Ctrl` and `Super` to the open and a plain press to a click, and `tx_26_a_double_click_selects_a_word_and_a_triple_click_its_line` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/end_to_end.rs` | `tx_26_a_ctrl_click_runs_the_opener_with_the_link`, which runs a fake opener and then a missing one and asserts the `Open failed:` toast |
 | `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | The mouse paragraph, whose sentence names the plain click on a link that selects nothing |
 
 The link rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/spec.md:195]. The open's shape, the schemes that open and the failure toast are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/decision-record.md:1721]. The acceptance row that names the two tests is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/acceptance-criteria.md:91].

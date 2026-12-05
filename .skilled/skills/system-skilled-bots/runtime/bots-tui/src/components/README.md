@@ -154,7 +154,7 @@ src/components/
 Run from the repository root. The first command is the gallery.
 
 ```bash
-cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
+cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
 Expected result: the run prints each component name, each state name and the drawn rows as ANSI, writes the same frames under the crate's target tmpdir as `<component>.ans` and `<component>.txt`, and ends with `test result: ok. 4 passed`.
@@ -169,8 +169,8 @@ The gallery holds four checks:
 The architecture test holds the two rules above.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
 ```
 
 Expected result: `test result: ok. 4 passed` for the architecture target and a `test result: ok` line for the unit tests each part carries in its own `mod tests`.
@@ -182,4 +182,4 @@ Expected result: `test result: ok. 4 passed` for the architecture target and a `
 - [`../README.md`](../README.md) the binary modules that call the library
 - [`../screens/README.md`](../screens/README.md) the panes built from these parts
 - [`../../design/README.md`](../../design/README.md) the frame fixtures the pane tests read
-- [component reference](../../../../skills/system-skilled-bots/assets/screenshots/components/index.md) each part with its inputs, its gallery states and the roles it reads
+- [component reference](../../../../assets/screenshots/components/index.md) each part with its inputs, its gallery states and the roles it reads

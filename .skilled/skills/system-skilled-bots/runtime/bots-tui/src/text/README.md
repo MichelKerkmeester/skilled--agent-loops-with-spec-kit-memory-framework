@@ -77,8 +77,8 @@ Each file keeps its tests in a `mod tests` block at the end. They cover the prin
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture
 ```
 
 The first command runs the `mod tests` blocks of `mod.rs` and `age.rs` with the rest of the crate's unit tests. The second runs the import table that gives this folder its row. Expected result: each target prints a `test result: ok` line and cargo exits 0.
@@ -90,4 +90,4 @@ The first command runs the `mod tests` blocks of `mod.rs` and `age.rs` with the 
 - [`../README.md`](../README.md) the modules of the bots-ui binary
 - [`../../README.md`](../../README.md) the crate: build, run, keys and exit codes
 - [`../../tests/README.md`](../../tests/README.md) the integration tests
-- [the module layout design](../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout
+- [the module layout design](../../../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout

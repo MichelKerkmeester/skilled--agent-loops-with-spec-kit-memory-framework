@@ -40,7 +40,7 @@ The bots runtime stores a conversation as one JSON message per line in `<stateRo
 ```bash
 CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"
 node -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' \
-  .skilled/crates/bots-tui/tests/fixtures/conversations/long-wrapped.json > "$CONV/pb-chat.jsonl"
+  .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/long-wrapped.json > "$CONV/pb-chat.jsonl"
 ```
 
 `bots chat pb-chat --transcript --json` then prints the fixture back, and `bots-ui` draws it on the Chat tab.

@@ -89,8 +89,8 @@ Run it on a quiet machine. A loaded runner can push a draw past the budget witho
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes -- --ignored two_thousand_rows_draw_under_16ms
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test panes
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test panes -- --ignored two_thousand_rows_draw_under_16ms
 ```
 
 Expected result for the first command: a `test result: ok` line that also reports the ignored test, and exit 0.

@@ -115,9 +115,9 @@ Under `#[cfg(test)]`, `mod.rs` also holds `test_dir` and `test_program`: a fresh
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test cli_client
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test cli_client
 ```
 
 The first command runs the test body in `mod.rs` with the rest of the crate's unit tests, the fixture child included. The second runs the import table this folder must keep. The third checks the argv a read and an answer build and a failed call's stderr line. Expected result: each target prints a `test result: ok` line and cargo exits 0.
@@ -129,4 +129,4 @@ The first command runs the test body in `mod.rs` with the rest of the crate's un
 - [`../README.md`](../README.md) the modules of the bots-ui binary
 - [`../../README.md`](../../README.md) the crate: build, run, keys and exit codes
 - [`../../tests/README.md`](../../tests/README.md) the integration tests and the fake bots CLI they run
-- [the module layout design](../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout
+- [the module layout design](../../../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout

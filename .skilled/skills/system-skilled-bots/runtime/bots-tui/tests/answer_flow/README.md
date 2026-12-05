@@ -65,13 +65,13 @@ test body
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test answer_flow
 ```
 
 Expected result: every target prints a `test result: ok` line and cargo exits 0.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow refusal::
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test answer_flow refusal::
 ```
 
 A module path filters the run, so this one runs the tests under `refusal` only.

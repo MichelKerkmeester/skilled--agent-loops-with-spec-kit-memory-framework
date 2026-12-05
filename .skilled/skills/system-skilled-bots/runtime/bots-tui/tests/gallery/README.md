@@ -49,7 +49,7 @@ The five counts add up to the 122 states the `STATES` table in `tests/gallery.rs
 Run from the repository root.
 
 ```bash
-cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
+cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
 The four tests of `tests/gallery.rs`:

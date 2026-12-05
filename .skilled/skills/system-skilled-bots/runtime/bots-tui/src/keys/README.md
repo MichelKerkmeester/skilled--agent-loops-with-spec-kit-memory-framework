@@ -122,9 +122,9 @@ keys/
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test render_keys
 ```
 
 The first command runs the `tests.rs` module with the rest of the crate's unit tests. The second runs the import table this folder must keep. The third proves every bound key draws in the context it binds. Expected result: each target prints a `test result: ok` line and cargo exits 0.
@@ -138,4 +138,4 @@ The first command runs the `tests.rs` module with the rest of the crate's unit t
 - [`../components/README.md`](../components/README.md) the parts that draw the labels this table holds
 - [`../../README.md`](../../README.md) the crate: build, run, keys and exit codes
 - [`../../tests/README.md`](../../tests/README.md) the integration tests
-- [the module layout design](../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout
+- [the module layout design](../../../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout

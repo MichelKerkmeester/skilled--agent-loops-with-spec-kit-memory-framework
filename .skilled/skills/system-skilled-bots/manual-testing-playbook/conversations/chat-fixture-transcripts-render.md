@@ -1,7 +1,7 @@
 ---
 title: "BOT-086 -- The conversation fixtures render their transcript rows as built"
 description: "This scenario proves that each conversation transcript the crate ships as a fixture, seeded one JSON message per line into the world's own state root, draws the rows the built screen draws: markdown as structure with no marker reaching a cell, fenced code coloured per tag with Alt+H putting the colour away, long paragraphs wrapped between words, CJK and emoji holding two cells with no drift in the rows below, the failed, parked and redacted turns on their own marks with the fields panel naming the redacted secret, and a reply with nothing to say drawing a bare bullet over blank rows."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-086 -- The conversation fixtures render their transcript rows as built
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-086`. It names the six fixtures
 
 ## 1. OVERVIEW
 
-The operator builds the release binary, makes a throwaway world holding one chat bot, and defines a `seed` shell function that converts one of the crate's conversation fixtures into the one-JSON-message-per-line file the runtime stores. Six fixtures live at `.skilled/crates/bots-tui/tests/fixtures/conversations/`: `markdown-every-block.json` (6 messages: headings at three levels, bold, italic, inline code, a link, nested bullets, a numbered list, a task list, a blockquote, a table, a rule and a fenced `bash` block), `code-languages.json` (12 messages: fenced blocks tagged `rust`, `python`, `typescript`, `yaml`, `bash`, `json` and `diff`, one untagged log block and one curl line over 120 characters), `long-wrapped.json` (40 messages of single paragraphs over 400 characters), `cjk-and-emoji.json` (8 messages of Japanese, Chinese, Korean and Arabic text, a ZWJ family emoji, a flag, a skin tone, keycaps, a long CJK line with no space and a code block with CJK comments), `failed-turn.json` (12 messages: a failed reply, the same request sent again and answered, a parked `needs you:` reply and a reply holding `[redacted: deploy-token]`) and `empty-reply.json` (6 messages: one reply with empty text and one holding only blank lines and spaces).
+The operator builds the release binary, makes a throwaway world holding one chat bot, and defines a `seed` shell function that converts one of the crate's conversation fixtures into the one-JSON-message-per-line file the runtime stores. Six fixtures live at `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/`: `markdown-every-block.json` (6 messages: headings at three levels, bold, italic, inline code, a link, nested bullets, a numbered list, a task list, a blockquote, a table, a rule and a fenced `bash` block), `code-languages.json` (12 messages: fenced blocks tagged `rust`, `python`, `typescript`, `yaml`, `bash`, `json` and `diff`, one untagged log block and one curl line over 120 characters), `long-wrapped.json` (40 messages of single paragraphs over 400 characters), `cjk-and-emoji.json` (8 messages of Japanese, Chinese, Korean and Arabic text, a ZWJ family emoji, a flag, a skin tone, keycaps, a long CJK line with no space and a code block with CJK comments), `failed-turn.json` (12 messages: a failed reply, the same request sent again and answered, a parked `needs you:` reply and a reply holding `[redacted: deploy-token]`) and `empty-reply.json` (6 messages: one reply with empty text and one holding only blank lines and spaces).
 
 For each fixture the operator seeds the world, opens the screen at 100 columns by 50 rows, reads the rows the transcript draws, and leaves with `Ctrl+D` twice. Every fixture draws under the caption that counts its messages, on the marks, hangs and facts lines the turn builder builds, with the transcript window opening on the newest turns under an `↑ N earlier messages · PgUp` marker whenever the conversation is longer than its window. After the last fixture the operator reads the transcript as JSON, which prints the six messages of the last seeded file.
 
@@ -55,11 +55,11 @@ Run from the repository root in a POSIX shell. One block, eight steps: the block
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -71,7 +71,7 @@ git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playboo
 penv() { env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$@"; }
 pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
 pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
-seed() { CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"; "$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' "$REPO_ROOT/.skilled/crates/bots-tui/tests/fixtures/conversations/$1" > "$CONV/pb-chat.jsonl"; }
+seed() { CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"; "$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/$1" > "$CONV/pb-chat.jsonl"; }
 pbots enable pb-chat >/dev/null 2>&1; echo "exit=$?"
 # 2. Turn 1: seed the markdown fixture, then open the screen. Press Ctrl+D twice to leave.
 seed markdown-every-block.json
@@ -477,20 +477,20 @@ Copy the frame each turn names: the markdown fixture's open rows and its top-of-
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The turn rows: the marks, the two-cell hang, the facts line and the failed and needs-you marks a reply's own text chooses |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The line a send in flight draws where a reply will land, absent here because no turn is sent |
-| `.skilled/crates/bots-tui/src/components/markdown.rs` | The role each mark draws in, and the sheet's list glyph that replaces every bullet and task marker |
-| `.skilled/crates/bots-tui/src/components/highlight.rs` | The per-tag tokenizer and the token looks the fenced blocks draw in |
-| `.skilled/crates/bots-tui/src/components/detail_block.rs` | The chat fields panel, its label column and the redacted line it names |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
-| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers and the counts they name |
-| `.skilled/crates/bots-tui/src/text/markdown.rs` | The parse of every block kind, the fenced blocks and the glyph wrap |
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | The text column, the transcript lines and the scrolled window the pane draws |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | The order the caption, the transcript window, the notice row and the composer draw in |
-| `.skilled/crates/bots-tui/src/cli/read.rs` | The transcript read the screen and the shell both make |
-| `.skilled/crates/bots-tui/tests/fixtures/conversations/` | The six seeded transcripts and their README |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The turn rows: the marks, the two-cell hang, the facts line and the failed and needs-you marks a reply's own text chooses |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The line a send in flight draws where a reply will land, absent here because no turn is sent |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | The role each mark draws in, and the sheet's list glyph that replaces every bullet and task marker |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/highlight.rs` | The per-tag tokenizer and the token looks the fenced blocks draw in |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs` | The chat fields panel, its label column and the redacted line it names |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers and the counts they name |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs` | The parse of every block kind, the fenced blocks and the glyph wrap |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | The text column, the transcript lines and the scrolled window the pane draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The order the caption, the transcript window, the notice row and the composer draw in |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs` | The transcript read the screen and the shell both make |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/` | The six seeded transcripts and their README |
 
-The message keys, with `by` carrying the human actor and `by: "bot"` a bot message, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:153]. The transcript envelope the read prints is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:156]. The `failed: ` and `needs you: ` prefixes a parked or failed run writes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The docked chat fields `d` opens on the Chat tab are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:113]. The marks, the hang and the facts line are drawn at `.skilled/crates/bots-tui/src/components/turn.rs:43`, `.skilled/crates/bots-tui/src/components/turn.rs:151` and `.skilled/crates/bots-tui/src/components/turn.rs:73`, and the mark a failed or parked text chooses at `.skilled/crates/bots-tui/src/components/turn.rs:191`. The per-mark looks are `.skilled/crates/bots-tui/src/components/markdown.rs:29`, the parse is `.skilled/crates/bots-tui/src/text/markdown.rs:100`, the fenced block lines `.skilled/crates/bots-tui/src/text/markdown.rs:195` and the glyph wrap `.skilled/crates/bots-tui/src/text/markdown.rs:415`. The text column and the transcript lines are `.skilled/crates/bots-tui/src/layout/chat.rs:312` and `.skilled/crates/bots-tui/src/layout/chat.rs:381`, the window with its markers `.skilled/crates/bots-tui/src/layout/chat.rs:454`, the caption `.skilled/crates/bots-tui/src/components/pane_title.rs:53`, the fields panel `.skilled/crates/bots-tui/src/components/detail_block.rs:769` with its redacted line at `.skilled/crates/bots-tui/src/components/detail_block.rs:763`, and the transcript read `.skilled/crates/bots-tui/src/cli/read.rs:284`.
+The message keys, with `by` carrying the human actor and `by: "bot"` a bot message, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:153]. The transcript envelope the read prints is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:156]. The `failed: ` and `needs you: ` prefixes a parked or failed run writes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The docked chat fields `d` opens on the Chat tab are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:113]. The marks, the hang and the facts line are drawn at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:43`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:151` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73`, and the mark a failed or parked text chooses at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:191`. The per-mark looks are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs:29`, the parse is `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:100`, the fenced block lines `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:195` and the glyph wrap `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:415`. The text column and the transcript lines are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:312` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:381`, the window with its markers `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454`, the caption `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs:53`, the fields panel `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:769` with its redacted line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:763`, and the transcript read `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:284`.
 
 ---
 

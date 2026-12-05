@@ -879,7 +879,7 @@ function recordedStep(options: FirstRunOptions, id: string): StepEntry | undefin
  */
 function cargoToolStep(options: FirstRunOptions): SetupStep {
   // The tree is read at each call, because the config step earlier in the same run may name another tree.
-  const manifest = (): string => join(options.skilledTree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml');
+  const manifest = (): string => join(options.skilledTree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'Cargo.toml');
   const absent = (): string => `no crate to build in ${options.skilledTree}`;
 
   return {
@@ -930,13 +930,13 @@ function cargoToolStep(options: FirstRunOptions): SetupStep {
 function screenStep(options: FirstRunOptions): SetupStep {
   // The tree is read at each call, because the config step earlier in the same run may name another tree.
   const paths = (): { manifest: string; binary: string; build: string; absent: string } => {
-    const crate = join(options.skilledTree, '.skilled', 'crates', 'bots-tui');
+    const crate = join(options.skilledTree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui');
     const manifest = join(crate, 'Cargo.toml');
     return {
       manifest,
       binary: join(crate, 'target', 'release', 'bots-ui'),
       build: `cargo build --release --locked --manifest-path ${manifest}`,
-      absent: `no .skilled/crates/bots-tui in ${options.skilledTree}`,
+      absent: `no .skilled/skills/system-skilled-bots/runtime/bots-tui in ${options.skilledTree}`,
     };
   };
   const argv = (cargo: string, manifest: string): string[] => [cargo, 'build', '--release', '--locked', '--manifest-path', manifest];

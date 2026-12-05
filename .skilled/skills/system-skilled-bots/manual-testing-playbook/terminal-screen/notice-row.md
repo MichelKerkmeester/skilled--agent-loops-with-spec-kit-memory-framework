@@ -1,7 +1,7 @@
 ---
 title: "BOT-063 -- The notice row above the composer names a failed send and a failed read"
 description: "This scenario proves that a chat send which appends a failed turn draws its exit line and `Enter send again` on the notice row above the composer, that a successful send can still leave the executor's audit note there, and that a failed conversation read draws the row with `r retry`, or `Esc r retry` while typing, until the file is readable again."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-063 -- The notice row above the composer names a failed send and a failed read
@@ -55,11 +55,11 @@ Run from the repository root in a POSIX shell. One block, six turns: the block b
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -179,22 +179,22 @@ Copy the whole frame at five decisive moments: after Turn 1, where the failed tu
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | `chat_notice` picks the line and the key |
-| `.skilled/crates/bots-tui/src/state/chat.rs` | `notice_key_label` names the key in each mode |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | `on_chat_sent` draws the warning and puts the text back only for a send that appended nothing |
-| `.skilled/crates/bots-tui/src/state/status.rs` | `read_failure_text` composes the read's words |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | The notice row's mark, its clipped sentence and the separator before the key label, and the click target on that label |
-| `.skilled/crates/bots-tui/src/cli/write.rs` | `chat_send_in` maps exit 2 and 4 to no appended message and composes the exit line the row draws |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The failed mark a reply whose text begins `failed: ` opens on |
-| `.skilled/crates/bots-tui/src/components/status_line.rs` | The status row leaves out a failure the notice row carries, and folds it in on a short body |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The hint row the composer draws at rest and while typing |
-| `.skilled/crates/bots-tui/src/style/sheet.rs` | The failed glyph, the reply bullet, the separator and the ellipsis |
-| `.skilled/crates/bots-tui/src/keys/shell.rs` | The `r refresh` row |
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | The `Ctrl+Z suspend`, `Up` history and `Esc leave` rows |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | `chat_notice` picks the line and the key |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | `notice_key_label` names the key in each mode |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | `on_chat_sent` draws the warning and puts the text back only for a send that appended nothing |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs` | `read_failure_text` composes the read's words |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The notice row's mark, its clipped sentence and the separator before the key label, and the click target on that label |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs` | `chat_send_in` maps exit 2 and 4 to no appended message and composes the exit line the row draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The failed mark a reply whose text begins `failed: ` opens on |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The status row leaves out a failure the notice row carries, and folds it in on a short body |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The hint row the composer draws at rest and while typing |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs` | The failed glyph, the reply bullet, the separator and the ellipsis |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The `r refresh` row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | The `Ctrl+Z suspend`, `Up` history and `Esc leave` rows |
 | `.skilled/bin/bots.cjs` | `sendMessage` appends the line, writes the working line and returns the run's exit |
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | The audit note the row shows, with the byte count it reports |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/codex-stub.cjs` | The stub's `stub done` line, ten bytes |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | `tx_26_a_chat_failure_draws_on_the_notice_row` pins the row, its key and the fold onto the status row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | `tx_26_a_chat_failure_draws_on_the_notice_row` pins the row, its key and the fold onto the status row |
 
 The row, its key and its two modes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/decision-record.md:1540]. The click that runs the row's key is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/spec.md:188].
 

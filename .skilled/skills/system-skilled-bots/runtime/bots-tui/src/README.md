@@ -133,9 +133,9 @@ The loop thread never starts a process and never blocks on one. A read, a write 
 Run from the repository root.
 
 ```bash
-cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml
-cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
+cargo fmt --check --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
+cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
 ```
 
 The last command runs the unit tests inside `src/`. Expected result: the run prints a `test result: ok` line and cargo exits 0.

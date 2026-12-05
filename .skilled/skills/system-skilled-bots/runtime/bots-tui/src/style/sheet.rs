@@ -1,5 +1,5 @@
 //! How bots-ui looks. One line per entry. Change a value, then see every component with
-//! `cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture`.
+//! `cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture`.
 //! A colour is a terminal word, idx(n) for the 256 table or hex("#rrggbb").
 
 use super::look::*;

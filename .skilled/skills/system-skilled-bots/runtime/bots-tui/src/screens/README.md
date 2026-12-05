@@ -114,9 +114,9 @@ A change to what a key does belongs in the key table, and a change to what a pay
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test panes
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test render_keys
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
 ```
 
 Expected result: each target prints a `test result: ok` line and cargo exits 0. The pane target holds one ignored timing check, which the operator runs locally.

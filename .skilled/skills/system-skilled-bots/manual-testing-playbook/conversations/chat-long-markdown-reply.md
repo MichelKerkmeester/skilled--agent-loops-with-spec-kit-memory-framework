@@ -1,7 +1,7 @@
 ---
 title: "BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps"
 description: "This scenario proves that one chat send answered with a long markdown document draws its heading, nested bullets, ordered items, task items and fenced code as structure rather than as markers, that the window ends on the reply's newest row, that `Up` and `PgUp` scroll it while `↑ 1 earlier message · PgUp` and `↓ Jump to bottom · End` name the two ends and `End` returns, and that a narrower terminal rewraps the reply with the bullet hangs kept."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps
@@ -55,11 +55,11 @@ Run from the repository root in a POSIX shell. One block, four steps: the block 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -73,7 +73,7 @@ pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
 pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
 pbots enable pb-chat >/dev/null 2>&1; echo "exit=$?"
 # 2. Write the long markdown reply the stand-in answers with, and the stand-in itself.
-"$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));const b=t.messages.filter(m=>m.role==="bot");process.stdout.write(b[1].text)' "$REPO_ROOT/.skilled/crates/bots-tui/tests/fixtures/conversations/markdown-every-block.json" > "$W/reply.md"
+"$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));const b=t.messages.filter(m=>m.role==="bot");process.stdout.write(b[1].text)' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/markdown-every-block.json" > "$W/reply.md"
 printf '#!/bin/sh\nif [ "$1" = "--version" ]; then echo "codex-cli 0.0.0-standin"; exit 0; fi\ncat >/dev/null\ncat "%s/reply.md"\n' "$W" > "$W/bin/codex" && chmod +x "$W/bin/codex"
 # 3. Open the screen. Do the turns below in it, then press Ctrl+D twice to leave.
 pui
@@ -244,16 +244,16 @@ Copy the frame with the working line and its caption. Copy the landed frame with
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The operator's turn, the reply line and the facts line under each, with the mark, the hang and the band's pad cell |
-| `.skilled/crates/bots-tui/src/components/markdown.rs` | The role each mark draws in, and the sheet's list glyph that replaces every bullet and task marker |
-| `.skilled/crates/bots-tui/src/text/markdown.rs` | The parse of every block kind, and the wrap that keeps an item's hang under it |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line a send in flight draws with its spinner and elapsed time |
-| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers, their counts and the `Jump to bottom`, `End` and `PgUp` words |
-| `.skilled/crates/bots-tui/src/screens/chat.rs` | The order the caption, the transcript window, the notice row and the composer draw in |
-| `.skilled/crates/bots-tui/src/layout/chat.rs` | The text column, the transcript lines and the scrolled window the pane draws |
-| `.skilled/crates/bots-tui/tests/fixtures/conversations/markdown-every-block.json` | The conversation whose second bot message is the reply the stand-in prints |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The operator's turn, the reply line and the facts line under each, with the mark, the hang and the band's pad cell |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | The role each mark draws in, and the sheet's list glyph that replaces every bullet and task marker |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs` | The parse of every block kind, and the wrap that keeps an item's hang under it |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a send in flight draws with its spinner and elapsed time |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers, their counts and the `Jump to bottom`, `End` and `PgUp` words |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The order the caption, the transcript window, the notice row and the composer draw in |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | The text column, the transcript lines and the scrolled window the pane draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/markdown-every-block.json` | The conversation whose second bot message is the reply the stand-in prints |
 
-The reply's mark and the two-column hang are drawn at `.skilled/crates/bots-tui/src/components/turn.rs:43` and `.skilled/crates/bots-tui/src/components/turn.rs:151`, and the facts line at `.skilled/crates/bots-tui/src/components/turn.rs:73`. The list glyph is taken at `.skilled/crates/bots-tui/src/components/markdown.rs:29`, and the wrap that keeps the hang is `.skilled/crates/bots-tui/src/text/markdown.rs:387`. The text column and its wrap are `.skilled/crates/bots-tui/src/layout/chat.rs:312` and `.skilled/crates/bots-tui/src/layout/chat.rs:335`, the transcript lines at `.skilled/crates/bots-tui/src/layout/chat.rs:381`, and the window with its two markers at `.skilled/crates/bots-tui/src/layout/chat.rs:454`. The markers themselves are built at `.skilled/crates/bots-tui/src/components/scroll_marker.rs:26` and `.skilled/crates/bots-tui/src/components/scroll_marker.rs:53`, and the working line at `.skilled/crates/bots-tui/src/components/working_line.rs:29`.
+The reply's mark and the two-column hang are drawn at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:43` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:151`, and the facts line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73`. The list glyph is taken at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs:29`, and the wrap that keeps the hang is `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:387`. The text column and its wrap are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:312` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:335`, the transcript lines at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:381`, and the window with its two markers at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454`. The markers themselves are built at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:26` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:53`, and the working line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs:29`.
 
 ---
 

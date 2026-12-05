@@ -44,7 +44,7 @@ fn lifted_files_quote_the_notice_line_byte_for_byte() {
             "{file} does not quote the NOTICE line byte for byte"
         );
     }
-    let notices = root.join("../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md");
+    let notices = root.join("../../THIRD_PARTY_NOTICES.md");
     let notices = fs::read_to_string(notices).expect("the notices file is readable");
     let quoted = notices.lines().filter(|line| *line == NOTICE_LINE).count();
     assert_eq!(

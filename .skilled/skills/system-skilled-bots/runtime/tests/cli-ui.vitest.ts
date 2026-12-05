@@ -184,16 +184,16 @@ describe('bots ui', () => {
     const tree = tempDir('bots-tree-');
     const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);
     expect(run.status).toBe(4);
-    expect(run.stderr).toContain(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${tree}.`);
+    expect(run.stderr).toContain(`bots: ui-unavailable: no .skilled/skills/system-skilled-bots/runtime/bots-tui in ${tree}.`);
   });
 
   it('refuses ui-not-built for an absent binary', () => {
     const tree = tempDir('bots-tree-');
-    mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(tree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
     const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);
     expect(run.status).toBe(4);
     expect(run.stderr).toContain(
-      `bots: ui-not-built: no bots-ui binary at ${join(tree, '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
+      `bots: ui-not-built: no bots-ui binary at ${join(tree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
     );
   });
 
@@ -219,7 +219,7 @@ describe('bots ui', () => {
 // A refusal that only names the missing piece leaves the reader without a next
 // step, so each one also names the build command and the verbs that still work.
 describe('IO-07 ui refusal fallback', () => {
-  const BUILD = 'cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml';
+  const BUILD = 'cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml';
   const FALLBACK = 'Meanwhile bots status, bots activity, bots inbox and bots routines show the same data';
 
   it('names the build command and the fallback verbs for ui-unavailable', () => {
@@ -238,7 +238,7 @@ describe('IO-07 ui refusal fallback', () => {
 
   it('names the build command and the fallback verbs for ui-not-built', () => {
     const tree = tempDir('bots-tree-');
-    mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(tree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
     const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);
     expect(run.status).toBe(4);
     expect(run.stderr).toContain(BUILD);
@@ -251,39 +251,39 @@ describe('IO-07 ui refusal fallback', () => {
 describe('IO-05 ui reads the skilledTree key', () => {
   it('uses the key when no flag is given', () => {
     const keyed = tempDir('bots-tree-');
-    mkdirSync(join(keyed, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(keyed, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
     const repo = tempDir('bots-repo-');
     mkdirSync(join(repo, 'bots'), { recursive: true });
     writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: keyed }));
     const run = runUi(['--repo', repo]);
     expect(run.status).toBe(4);
     expect(run.stderr).toContain(
-      `bots: ui-not-built: no bots-ui binary at ${join(keyed, '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
+      `bots: ui-not-built: no bots-ui binary at ${join(keyed, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
     );
   });
 
   it('takes the flag over the key', () => {
     const keyed = tempDir('bots-tree-');
-    mkdirSync(join(keyed, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(keyed, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
     const repo = tempDir('bots-repo-');
     mkdirSync(join(repo, 'bots'), { recursive: true });
     writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: keyed }));
     const flagged = tempDir('bots-tree-');
     const run = runUi(['--repo', repo, '--skilled-tree', flagged]);
     expect(run.status).toBe(4);
-    expect(run.stderr).toContain(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${flagged}.`);
+    expect(run.stderr).toContain(`bots: ui-unavailable: no .skilled/skills/system-skilled-bots/runtime/bots-tui in ${flagged}.`);
     expect(run.stderr).not.toContain(keyed);
   });
 
   it('resolves a relative key against the checkout', () => {
     const repo = tempDir('bots-repo-');
-    mkdirSync(join(repo, 'tree', '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(repo, 'tree', '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
     mkdirSync(join(repo, 'bots'), { recursive: true });
     writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: 'tree' }));
     const run = runUi(['--repo', repo]);
     expect(run.status).toBe(4);
     expect(run.stderr).toContain(
-      `bots: ui-not-built: no bots-ui binary at ${join(repo, 'tree', '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
+      `bots: ui-not-built: no bots-ui binary at ${join(repo, 'tree', '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
     );
   });
 
@@ -486,7 +486,7 @@ describe('FS-07 bots ui offers the cargo build at a tty and only after a typed y
 
   it('bots ui with no binary keeps ui-not-built at exit 4 without a tty and inside a bot run', () => {
     const tree = tempDir('bots-tree-');
-    mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(tree, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'bots-tui'), { recursive: true });
 
     const withoutTty = runUi(['--skilled-tree', tree]);
     const inBotRun = runUi(['--skilled-tree', tree], { SKILLED_BOT_RUN_ID: 'x' });

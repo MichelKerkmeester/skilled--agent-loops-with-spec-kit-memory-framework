@@ -48,16 +48,16 @@ tests/
 
 | Target | What it proves | Command |
 |---|---|---|
-| `answer_flow` | The answer flow, proven from the fake CLI's argv log, so no test needs a terminal. The modules cover the in-flight lock, the paths that must write nothing, the prompt's numbered list and its wrap, the quit path, refusals and expired items, the typed line's caret and the argv each answer writes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow` |
-| `architecture` | The crate's own module layout. Every file under `src/` is cut at its first test-only module and stripped of comments, then two scanners run. The import scanner checks every `crate::` name against a table of the crate modules each folder may name, and the look scanner fails on a colour, a weight, a border, a glyph or a non-ASCII byte in a file under `components/` or `screens/`. Two more tests drive the same scanners on built source, so a scanner cannot go quiet. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture` |
-| `chat` | The chat tab's frames against the approved chat mockups, and the flows behind them: the send's exit routing, the footer lines each chat mode draws, the chat worker beside the reads and the quit with a send out. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test chat` |
-| `cli_client` | The argv `read` and `answer` build for each surface, and that a non-zero exit carries its stderr line while the next read still lands. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test cli_client` |
-| `end_to_end` | The scripted loop, from the fake CLI to a drawn frame, compared cell for cell with the design at 80x24 and 120x40. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test end_to_end` |
-| `gallery` | Every component of the library in every state, drawn from a fixture and a fixed clock. `STATES` holds the 29 component files and their 122 states, `every_component_has_every_state` holds the table and the folder together, `every_state_draws` fails a blank state and a draw that leaves its area, `every_key_reaches_a_cell` proves every ink, role, glyph, stand-in and column width of the sheet moves a cell, and `gallery_shows_every_component` prints the library as ANSI and writes the same frames under the target tmpdir. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery` |
-| `golden` | Every drawn cell, every run of styled cells and the cursor of a fixed list of frames, recorded in `golden/lists.txt`, `golden/chat.txt` and `golden/panels.txt` and compared cell for cell. The three tests are `golden_lists`, `golden_chat` and `golden_panels`, and `state_table_is_complete` holds each entry list and its recorded blocks together so a state cannot drop out unseen. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden` |
-| `panes` | The pane bodies, their states and the frames they must match, plus the row budget, the display-width cut, the control characters that must never reach the buffer, the `filter <text>` command and the first-run check page. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes` |
-| `pty_smoke` | The built binary on a real pseudo-terminal: it answers one inbox item and exits cleanly on `Ctrl+D`, keeps the terminal title, reads `Ctrl+J` as its own key and suspends to a job control shell on `Ctrl+Z`, its launcher parent included, while an orphaned screen keeps running, and a closed terminal with no signal quits with `129`. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke` |
-| `render_keys` | Every bound key drawn in the context it binds, and the shell bands at both sizes, the top bar's failed, stale and listener flags included, with the body rows left to the panes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys` |
+| `answer_flow` | The answer flow, proven from the fake CLI's argv log, so no test needs a terminal. The modules cover the in-flight lock, the paths that must write nothing, the prompt's numbered list and its wrap, the quit path, refusals and expired items, the typed line's caret and the argv each answer writes. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test answer_flow` |
+| `architecture` | The crate's own module layout. Every file under `src/` is cut at its first test-only module and stripped of comments, then two scanners run. The import scanner checks every `crate::` name against a table of the crate modules each folder may name, and the look scanner fails on a colour, a weight, a border, a glyph or a non-ASCII byte in a file under `components/` or `screens/`. Two more tests drive the same scanners on built source, so a scanner cannot go quiet. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture` |
+| `chat` | The chat tab's frames against the approved chat mockups, and the flows behind them: the send's exit routing, the footer lines each chat mode draws, the chat worker beside the reads and the quit with a send out. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat` |
+| `cli_client` | The argv `read` and `answer` build for each surface, and that a non-zero exit carries its stderr line while the next read still lands. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test cli_client` |
+| `end_to_end` | The scripted loop, from the fake CLI to a drawn frame, compared cell for cell with the design at 80x24 and 120x40. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test end_to_end` |
+| `gallery` | Every component of the library in every state, drawn from a fixture and a fixed clock. `STATES` holds the 29 component files and their 122 states, `every_component_has_every_state` holds the table and the folder together, `every_state_draws` fails a blank state and a draw that leaves its area, `every_key_reaches_a_cell` proves every ink, role, glyph, stand-in and column width of the sheet moves a cell, and `gallery_shows_every_component` prints the library as ANSI and writes the same frames under the target tmpdir. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery` |
+| `golden` | Every drawn cell, every run of styled cells and the cursor of a fixed list of frames, recorded in `golden/lists.txt`, `golden/chat.txt` and `golden/panels.txt` and compared cell for cell. The three tests are `golden_lists`, `golden_chat` and `golden_panels`, and `state_table_is_complete` holds each entry list and its recorded blocks together so a state cannot drop out unseen. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test golden` |
+| `panes` | The pane bodies, their states and the frames they must match, plus the row budget, the display-width cut, the control characters that must never reach the buffer, the `filter <text>` command and the first-run check page. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test panes` |
+| `pty_smoke` | The built binary on a real pseudo-terminal: it answers one inbox item and exits cleanly on `Ctrl+D`, keeps the terminal title, reads `Ctrl+J` as its own key and suspends to a job control shell on `Ctrl+Z`, its launcher parent included, while an orphaned screen keeps running, and a closed terminal with no signal quits with `129`. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --release --test pty_smoke` |
+| `render_keys` | Every bound key drawn in the context it binds, and the shell bands at both sizes, the top bar's failed, stale and listener flags included, with the body rows left to the panes. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test render_keys` |
 
 `pty_smoke` opens a pseudo-terminal with `posix_openpt`, sets it to 80x24 with `TIOCSWINSZ` and starts `CARGO_BIN_EXE_bots-ui` with the slave as its controlling terminal, or without that session for the hang-up case whose closed terminal sends no signal. It writes a shim at `<tree>/.skilled/bin/bots.cjs` that hands every call to the fake CLI, presses `]`, `Enter` and `y`, then checks the log holds one `answer --scope once` line before pressing `Ctrl+D` and checking exit code 0.
 
@@ -116,9 +116,9 @@ No test reads a live state root. `common::fixture::fixture` builds a temp folder
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test answer_flow
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --release --test pty_smoke
 ```
 
 The first runs the unit tests and every target. The second is the per-target form, and it works for any target name in the table. The third builds the release binary and runs `pty_smoke`, which starts `bots-ui` in a pseudo-terminal, presses the keys that approve one inbox item and checks the fake CLI logged one `answer` line.
@@ -126,7 +126,7 @@ The first runs the unit tests and every target. The second is the per-target for
 The `golden` files rewrite only when a run asks them to:
 
 ```bash
-BOTS_GOLDEN_WRITE=1 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden
+BOTS_GOLDEN_WRITE=1 cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test golden
 ```
 
 That run records the three files under `golden/` from what the entries draw, and a plain run then compares against them. A golden failure names the file, the line and the block it sits under, and ends with the hint to rewrite only when a drawn change is intended. The frame comparisons write the same way through `BOTS_FRAMES_WRITE=1`, which `panes`, `chat`, `answer_flow` and `end_to_end` pass to `common::frames::write_rows`, and [`../design/write-frames.sh`](../design/write-frames.sh) runs that pass, copies both design documents to the files CI diffs and then runs its targets again plainly.
@@ -134,7 +134,7 @@ That run records the three files under `golden/` from what the entries draw, and
 The `gallery` target prints as well as checks. Run it with `-- --nocapture` to see all 29 components in the terminal:
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
 The same run writes each component's frames as `.ans` and `.txt` under `CARGO_TARGET_TMPDIR/gallery`, so two runs can be compared.
@@ -144,7 +144,7 @@ Expected result: every target prints a `test result: ok` line and cargo exits 0.
 One `panes` test is ignored by default. `two_thousand_rows_draw_under_16ms` in `panes/budget.rs` carries `#[ignore = "a timing check the operator runs locally, so a loaded runner cannot fail the gate"]`. Run it on its own:
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes -- --ignored two_thousand_rows_draw_under_16ms
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test panes -- --ignored two_thousand_rows_draw_under_16ms
 ```
 
 ---

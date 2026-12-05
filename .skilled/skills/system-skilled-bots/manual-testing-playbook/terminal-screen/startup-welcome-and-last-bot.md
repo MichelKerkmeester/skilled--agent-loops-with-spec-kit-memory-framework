@@ -1,7 +1,7 @@
 ---
 title: "BOT-060 -- The welcome block, the first run page and the bot last chatted with"
 description: "This scenario proves that a repository with no bot greets the Chat tab with `No bots in this repository yet.` and a list tab with the first run check page titled `Your AI teammate`, that a first visit with two enabled bots chooses one silently and keeps the picker closed, and that after a chat with the other bot the screen opens on the bot last chatted with."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-060 -- The welcome block, the first run page and the bot last chatted with
@@ -49,11 +49,11 @@ Run from the repository root in a POSIX shell. One block, eight turns; each `pui
 ```bash
 # 1. Build the binary once, then a throwaway world with a config and no bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -134,7 +134,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-The three screen visits with their turns read off the screen, both enable lines with their exits, the third visit's caption and transcript, and the JSON transcript read with its exit. Every quoted line is checked in `.skilled/crates/bots-tui/src/components/welcome.rs` and `.skilled/crates/bots-tui/src/components/first_run.rs` and in the files the anchors table names.
+The three screen visits with their turns read off the screen, both enable lines with their exits, the third visit's caption and transcript, and the JSON transcript read with its exit. Every quoted line is checked in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs` and in the files the anchors table names.
 
 ### Pass / Fail
 
@@ -168,17 +168,17 @@ The three screen visits with their turns read off the screen, both enable lines 
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/components/welcome.rs` | The welcome block's forms, its key lines and the folded line |
-| `.skilled/crates/bots-tui/src/components/first_run.rs` | The first run page's title, checks, nested command and setup line |
-| `.skilled/crates/bots-tui/src/update/chat.rs` | The start-up choice and the send |
-| `.skilled/crates/bots-tui/src/state/chat.rs` | The picker |
-| `.skilled/crates/bots-tui/src/state/context.rs` | The exit hint |
-| `.skilled/crates/bots-tui/src/keys/chat.rs` | The key rows the turns press: `Alt+1`, `Esc`, `b`, `Down`, `Enter`, `h`, `i`, `Ctrl+D` |
-| `.skilled/crates/bots-tui/src/components/picker_row.rs` | The picker's bot rows and its note |
-| `.skilled/crates/bots-tui/src/components/pane_title.rs` | The caption that names the bot, the message count and `choose a bot` |
-| `.skilled/crates/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>`, and no hint while a send is out |
-| `.skilled/crates/bots-tui/src/components/working_line.rs` | The working line drawn where the reply will sit |
-| `.skilled/crates/bots-tui/src/components/turn.rs` | The marks a human turn and a reply open on |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | The welcome block's forms, its key lines and the folded line |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs` | The first run page's title, checks, nested command and setup line |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The start-up choice and the send |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | The picker |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | The exit hint |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | The key rows the turns press: `Alt+1`, `Esc`, `b`, `Down`, `Enter`, `h`, `i`, `Ctrl+D` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/picker_row.rs` | The picker's bot rows and its note |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot, the message count and `choose a bot` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>`, and no hint while a send is out |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line drawn where the reply will sit |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The marks a human turn and a reply open on |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/codex-stub.cjs` | The stub reply `stub done` |
 
 The welcome block's forms and its key lines are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/spec.md:190]. The first run page's plain lines and its kept setup command are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:132]. The last-bot record and the start-up choice are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:164].

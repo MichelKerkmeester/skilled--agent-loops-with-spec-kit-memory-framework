@@ -1,7 +1,7 @@
 ---
 title: "BOT-071 -- The wheel moves one step at a time and the terminal keeps its own selection"
 description: "This scenario proves that with the mouse captured the wheel scrolls the chat transcript one line per notch, also while a draft is typed, moves the Activity selection one row, scrolls the help panel one row and walks the command menu one entry, that the terminal's own selection still works with the drag key the terminal names, and that `--no-mouse`, `--mouse` and `TERM=dumb` each set capture as the flag and the terminal say."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-071 -- The wheel moves one step at a time and the terminal keeps its own selection
@@ -59,11 +59,11 @@ Run from the repository root in a POSIX shell. One block, four launches: the blo
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml"; echo "exit=$?"
+cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-UI="$REPO_ROOT/.skilled/crates/bots-tui/target/release/bots-ui"
+UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
@@ -77,7 +77,7 @@ pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
 pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
 pbots enable pb-chat >/dev/null 2>&1; echo "exit=$?"
 # 2. Seed the transcript with the crate's forty-message fixture, one JSON line per message, and run the bot twice so Activity holds two rows.
-CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"; "$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' "$REPO_ROOT/.skilled/crates/bots-tui/tests/fixtures/conversations/long-wrapped.json" > "$CONV/pb-chat.jsonl"
+CONV="$W/state/local%2Fbots-playbook/conversations"; mkdir -p "$CONV"; "$NODE" -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const m of t.messages)console.log(JSON.stringify(m))' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/long-wrapped.json" > "$CONV/pb-chat.jsonl"
 pbots run pb-chat >/dev/null 2>&1; echo "exit=$?"
 pbots run pb-chat >/dev/null 2>&1; echo "exit=$?"
 # 3. Turns 1 to 6 in a default screen. Then press Ctrl+D twice to leave.
@@ -234,20 +234,20 @@ Copy the whole frame at seven decisive moments: after Turn 1 at the bottom of th
 
 | File | Role |
 |---|---|
-| `.skilled/crates/bots-tui/src/event.rs` | The one match that turns a wheel report into the wheel message, and a drag or a release into its own |
-| `.skilled/crates/bots-tui/src/update/mod.rs` | `on_wheel` holds the whole contract: the capture, too-small, detail and theme-list guards, the help scroll, the menu walk, the transcript's one line and the list's one row |
-| `.skilled/crates/bots-tui/src/terminal.rs` | Turns capture on and off as a terminal mode, off first on the way out and on again after a stop |
-| `.skilled/crates/bots-tui/src/lib.rs` | `--mouse` accepted and no-op, `--no-mouse` off, and the dumb terminal, piped stdout and non-terminal stdin that turn capture off |
-| `.skilled/crates/bots-tui/src/main.rs` | Reads `TERM_PROGRAM` from the environment, which is what names the terminal's own select key |
-| `.skilled/crates/bots-tui/src/keys/mod.rs` | `MOUSE_LABELS`, `MOUSE_HELP`, the three native-select labels and their one description, and the `Mouse` section's own words |
-| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers, their counts and the `Jump to bottom` and `PgUp` words |
-| `.skilled/crates/bots-tui/src/components/help_panel.rs` | Draws the panel from the state's own help scroll, one row per step |
-| `.skilled/crates/bots-tui/src/components/palette_panel.rs` | The `Commands` title with the selection's position and the entry count |
-| `.skilled/crates/bots-tui/src/components/activity_row.rs` | The focus mark `❯` and the weight that name the selected row |
-| `.skilled/crates/bots-tui/src/components/group_heading.rs` | The heading that carries the group's own count, as `Done 2` does |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | `tx_26_the_wheel_moves_the_list_and_scrolls_help`, `tx_26_the_wheel_walks_the_menu_and_stops_at_the_confirm_line`, `tx_26_the_wheel_and_the_click_do_nothing_without_the_flag` and `tx_26_help_names_the_mouse_only_under_the_flag` |
-| `.skilled/crates/bots-tui/tests/chat.rs` | `tx_26_a_wheel_step_scrolls_the_transcript_one_step`, which pins two notches to two lines and one back to one, and the same step while a draft is typed |
-| `.skilled/crates/bots-tui/tests/fixtures/conversations/long-wrapped.json` | The forty-message conversation the block seeds, long enough to overflow the transcript window |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | The one match that turns a wheel report into the wheel message, and a drag or a release into its own |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | `on_wheel` holds the whole contract: the capture, too-small, detail and theme-list guards, the help scroll, the menu walk, the transcript's one line and the list's one row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` | Turns capture on and off as a terminal mode, off first on the way out and on again after a stop |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs` | `--mouse` accepted and no-op, `--no-mouse` off, and the dumb terminal, piped stdout and non-terminal stdin that turn capture off |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/main.rs` | Reads `TERM_PROGRAM` from the environment, which is what names the terminal's own select key |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs` | `MOUSE_LABELS`, `MOUSE_HELP`, the three native-select labels and their one description, and the `Mouse` section's own words |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers, their counts and the `Jump to bottom` and `PgUp` words |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/help_panel.rs` | Draws the panel from the state's own help scroll, one row per step |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/palette_panel.rs` | The `Commands` title with the selection's position and the entry count |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/activity_row.rs` | The focus mark `❯` and the weight that name the selected row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/group_heading.rs` | The heading that carries the group's own count, as `Done 2` does |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | `tx_26_the_wheel_moves_the_list_and_scrolls_help`, `tx_26_the_wheel_walks_the_menu_and_stops_at_the_confirm_line`, `tx_26_the_wheel_and_the_click_do_nothing_without_the_flag` and `tx_26_help_names_the_mouse_only_under_the_flag` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | `tx_26_a_wheel_step_scrolls_the_transcript_one_step`, which pins two notches to two lines and one back to one, and the same step while a draft is typed |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/long-wrapped.json` | The forty-message conversation the block seeds, long enough to overflow the transcript window |
 | `.skilled/skills/system-skilled-bots/runtime/lib/activity.ts` | The seven group ids and titles, of which `done` gives the `Done` heading |
 | `.skilled/bin/bots.cjs` | `transcriptVerb` prints the stored messages verbatim, which is how Turn 10 counts them |
 

@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.14.0
+version: 1.0.15.0
 ---
 
 # Terminal screen
@@ -23,7 +23,7 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 
 ### The verb and the binary
 
-`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` inside the skilled tree and refuses before it touches the terminal when the crate folder or the binary is missing. The two refusals are `ui-unavailable` and `ui-not-built`, each exit 4 and each naming the `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` command that fixes it and the four reads that show the same data meanwhile: `bots status`, `bots activity`, `bots inbox` and `bots routines`. At a terminal and outside a bot run, `ui-not-built` is first an offer: the verb prints `cargo build --release --locked --manifest-path <crate>/Cargo.toml` and runs it only after a typed `yes`, and a declined or failed build ends with the refusal as before. A third refusal, `ui-contract-mismatch`, fires when `bots-ui --version` reports a payload contract other than `PAYLOAD_CONTRACT`, the number the CLI reads, so a screen built against another contract never starts.
+`bots ui` resolves the screen binary at `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui` inside the skilled tree and refuses before it touches the terminal when the crate folder or the binary is missing. The two refusals are `ui-unavailable` and `ui-not-built`, each exit 4 and each naming the `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` command that fixes it and the four reads that show the same data meanwhile: `bots status`, `bots activity`, `bots inbox` and `bots routines`. At a terminal and outside a bot run, `ui-not-built` is first an offer: the verb prints `cargo build --release --locked --manifest-path <crate>/Cargo.toml` and runs it only after a typed `yes`, and a declined or failed build ends with the refusal as before. A third refusal, `ui-contract-mismatch`, fires when `bots-ui --version` reports a payload contract other than `PAYLOAD_CONTRACT`, the number the CLI reads, so a screen built against another contract never starts.
 
 The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set, adds `--ascii` when the operator runs `bots ui --ascii`, adds `--bell` when the operator runs `bots ui --bell` and passes `--theme <name>` when the operator runs `bots ui --theme <name>`, refusing a name other than `system`, `dark`, `light` or `mono`. The binary also reads `NO_COLOR` and `TERM` itself, so it draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and it takes `--bell` to ring the terminal bell once when a read finds more open inbox items than the read before. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
 
@@ -72,37 +72,37 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 |---|---|---|
 | `.skilled/bin/bots.cjs` | Script | The `ui` verb: binary resolution, the three refusals and the exit code passthrough |
 | `.skilled/skills/system-skilled-bots/runtime/lib/contract.ts` | Shared | `PAYLOAD_CONTRACT`, the number the `ui` verb compares against the binary's `--version` line |
-| `.skilled/crates/bots-tui/src/lib.rs` | Shared | The argument parser, the version line and the run entry |
-| `.skilled/crates/bots-tui/src/main.rs` | Shared | Passes argv in and the exit code out |
-| `.skilled/crates/bots-tui/src/app.rs` | Shared | The loop that draws a frame and reads the next message |
-| `.skilled/crates/bots-tui/src/state/` | Shared | The context stack, the pane states and the chat, help and palette facts the frame reads |
-| `.skilled/crates/bots-tui/src/update/` | Shared | The reducer and the answer path, with the wheel and click arms |
-| `.skilled/crates/bots-tui/src/keys/` | Shared | The key table, its ten contexts and the label each row draws |
-| `.skilled/crates/bots-tui/src/style/` | Shared | The style sheet, the System, Dark, Light and Mono themes and the glyph table |
-| `.skilled/crates/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
-| `.skilled/crates/bots-tui/src/cli/` | Shared | Runs the bots verbs as child processes, the three chat calls included |
-| `.skilled/crates/bots-tui/src/data.rs` | Shared | The read worker and the chat worker with the job queues they drain |
-| `.skilled/crates/bots-tui/src/event.rs` | Shared | The terminal events and the clock |
-| `.skilled/crates/bots-tui/src/terminal.rs` | Shared | The terminal guard and the signal handling |
-| `.skilled/crates/bots-tui/src/screens/` | Shared | The frame bands and the Activity, Inbox, Routines and Chat pane bodies |
-| `.skilled/crates/bots-tui/src/components/` | Shared | The header, the tab bar, the footer, the banner and the overlay panel |
-| `.skilled/crates/bots-tui/Cargo.toml` | Shared | The crate manifest, the `bots-ui` binary and the MIT licence |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs` | Shared | The argument parser, the version line and the run entry |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/main.rs` | Shared | Passes argv in and the exit code out |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | Shared | The loop that draws a frame and reads the next message |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/` | Shared | The context stack, the pane states and the chat, help and palette facts the frame reads |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/` | Shared | The reducer and the answer path, with the wheel and click arms |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | Shared | The key table, its ten contexts and the label each row draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/` | Shared | The style sheet, the System, Dark, Light and Mono themes and the glyph table |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/` | Shared | Runs the bots verbs as child processes, the three chat calls included |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs` | Shared | The read worker and the chat worker with the job queues they drain |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | Shared | The terminal events and the clock |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` | Shared | The terminal guard and the signal handling |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/` | Shared | The frame bands and the Activity, Inbox, Routines and Chat pane bodies |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/` | Shared | The header, the tab bar, the footer, the banner and the overlay panel |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` | Shared | The crate manifest, the `bots-ui` binary and the MIT licence |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Vitest | The `ui` verb: the argv it passes, the three refusals and the exit code passthrough |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | Integration | Every bound key drawn in its frame at both widths and the shell bands, with the header's listener flag |
-| `.skilled/crates/bots-tui/tests/panes.rs` | Integration | The pane bodies, their five states and the frames they must match |
-| `.skilled/crates/bots-tui/tests/answer_flow.rs` | Integration | The answer path from the fake CLI's argv log: the two scopes, the in-flight lock, the refusals and the quit |
-| `.skilled/crates/bots-tui/tests/chat.rs` | Integration | The chat tab's frames and the send's exit routing |
-| `.skilled/crates/bots-tui/tests/cli_client.rs` | Integration | The four reads and the answer against the fake CLI |
-| `.skilled/crates/bots-tui/tests/end_to_end.rs` | Integration | The scripted loop from the fake CLI to a drawn frame, compared cell for cell with the design |
-| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Integration | The built binary in a pseudo-terminal, approving one item |
-| `.skilled/crates/bots-tui/tests/common/` | Test harness | The fixture folder, the call log and the frame loader the targets share |
-| `.skilled/crates/bots-tui/tests/fixtures/bots` | Fixture | The fake bots CLI every test runs instead of the real one |
-| `.skilled/crates/bots-tui/tests/fixtures/payloads/` | Fixture | The sample payloads the fake CLI prints |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | Integration | Every bound key drawn in its frame at both widths and the shell bands, with the header's listener flag |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs` | Integration | The pane bodies, their five states and the frames they must match |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/answer_flow.rs` | Integration | The answer path from the fake CLI's argv log: the two scopes, the in-flight lock, the refusals and the quit |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | Integration | The chat tab's frames and the send's exit routing |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/cli_client.rs` | Integration | The four reads and the answer against the fake CLI |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/end_to_end.rs` | Integration | The scripted loop from the fake CLI to a drawn frame, compared cell for cell with the design |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs` | Integration | The built binary in a pseudo-terminal, approving one item |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/common/` | Test harness | The fixture folder, the call log and the frame loader the targets share |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots` | Fixture | The fake bots CLI every test runs instead of the real one |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/payloads/` | Fixture | The sample payloads the fake CLI prints |
 
 ---
 

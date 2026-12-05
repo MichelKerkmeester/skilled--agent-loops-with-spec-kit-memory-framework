@@ -161,9 +161,9 @@ A list row wraps its label at the width left after the number column and the ind
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test panes
 ```
 
 The first command runs the `mod tests` blocks in `frame.rs`, `pane.rs`, `overlay.rs` and `palette.rs` with the rest of the crate's unit tests. The second runs the import table this folder must keep. The third builds states, reads the body band from `bands` and draws the pane bodies through the screens that call this folder. Expected result: each target prints a `test result: ok` line and cargo exits 0.
@@ -177,4 +177,4 @@ The first command runs the `mod tests` blocks in `frame.rs`, `pane.rs`, `overlay
 - [`../../README.md`](../../README.md) the crate: build, run, keys and exit codes
 - [`../../design/README.md`](../../design/README.md) the frame fixtures the drawn frames must match
 - [`../../tests/README.md`](../../tests/README.md) the integration tests
-- [the module layout design](../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout
+- [the module layout design](../../../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the design document for the module layout

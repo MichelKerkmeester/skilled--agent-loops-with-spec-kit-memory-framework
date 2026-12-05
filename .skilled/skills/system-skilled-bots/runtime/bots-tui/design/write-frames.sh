@@ -11,10 +11,10 @@
 
 set -euo pipefail
 
-# The script sits in design/, so the crate is one level up and the repository four.
+# The script sits in design/, so the crate is one level up and the repository six.
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 crate="$(dirname -- "$here")"
-root="$(cd -- "$here/../../../.." && pwd)"
+root="$(cd -- "$here/../../../../../.." && pwd)"
 
 design="$crate/design"
 screen_design="$root/specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design"

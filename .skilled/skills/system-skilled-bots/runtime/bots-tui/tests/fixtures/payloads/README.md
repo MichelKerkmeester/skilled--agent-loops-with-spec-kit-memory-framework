@@ -72,7 +72,7 @@ The pane helpers are `activity_fixture`, `inbox_fixture`, `routines_fixture`, `s
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 ```
 
 Expected result: every target prints a `test result: ok` line and cargo exits 0, which shows every payload still parses and draws.
@@ -85,4 +85,4 @@ Expected result: every target prints a `test result: ok` line and cargo exits 0,
 - [`../../README.md`](../../README.md) the crate integration tests
 - [`../../panes/README.md`](../../panes/README.md) the pane tests that draw them
 - [`../../chat/README.md`](../../chat/README.md) the chat tests that draw them
-- [`terminal-screen.md`](../../../../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md) the payload contracts the screen reads
+- [`terminal-screen.md`](../../../../../skilled-bot-status/references/terminal-screen.md) the payload contracts the screen reads

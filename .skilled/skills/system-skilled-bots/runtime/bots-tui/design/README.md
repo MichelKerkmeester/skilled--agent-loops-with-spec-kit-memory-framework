@@ -35,8 +35,8 @@ The frames come from the crate's own tests. [`write-frames.sh`](write-frames.sh)
 
 | Fixture | Source |
 |---|---|
-| `mockups.md` | [The terminal screen design](../../../../specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md) |
-| `chat-mockups.md` | [The chat pane design](../../../../specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md) |
+| `mockups.md` | [The terminal screen design](../../../../../../specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md) |
+| `chat-mockups.md` | [The chat pane design](../../../../../../specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md) |
 
 ---
 
@@ -52,4 +52,4 @@ The frames come from the crate's own tests. [`write-frames.sh`](write-frames.sh)
 ## 5. RELATED
 
 - [`../README.md`](../README.md) covers the crate, its build, its keys, the screen's look and its validation.
-- [`terminal-screen.md`](../../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md) describes the rest of the screen: the frame grammar, the key map, the glyph table, the component inventory, the architecture and the payload contracts.
+- [`terminal-screen.md`](../../../skilled-bot-status/references/terminal-screen.md) describes the rest of the screen: the frame grammar, the key map, the glyph table, the component inventory, the architecture and the payload contracts.
