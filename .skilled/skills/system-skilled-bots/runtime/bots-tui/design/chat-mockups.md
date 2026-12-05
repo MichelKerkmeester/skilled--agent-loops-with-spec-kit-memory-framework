@@ -94,75 +94,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello
-
-
-
-
-                              hello · 4 bots ready
-                           Loading the conversation.
-
-                     type + Enter   send to hello
-                     Alt+1 2 3      Activity Inbox Routines
-                     ?              every key
-                     Esc /          command menu
-
-
-
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello ────────────────────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                            hello · 4 bots ready                            │
+ │                         Loading the conversation.                          │
+ │                                                                            │
+ │                   type + Enter   send to hello                             │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello
-
-
-
-
-
-
-
-
-
-
-
-
-                                                  hello · 4 bots ready
-                                               Loading the conversation.
-
-                                         type + Enter   send to hello
-                                         Alt+1 2 3      Activity Inbox Routines
-                                         ?              every key
-                                         Esc /          command menu
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                hello · 4 bots ready                                                │
+ │                                             Loading the conversation.                                              │
+ │                                                                                                                    │
+ │                                       type + Enter   send to hello                                                 │
+ │                                       Alt+1 2 3      Activity Inbox Routines                                       │
+ │                                       ?              every key                                                     │
+ │                                       Esc /          command menu                                                  │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, empty
@@ -170,75 +170,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 0 messages
-
-
-
-
-                              hello · 4 bots ready
-                            ✓ Last run ended 2m ago
-
-                     type + Enter   send to hello
-                     Alt+1 2 3      Activity Inbox Routines
-                     ?              every key
-                     Esc /          command menu
-
-
-
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 0 messages ───────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                            hello · 4 bots ready                            │
+ │                          ✓ Last run ended 2m ago                           │
+ │                                                                            │
+ │                   type + Enter   send to hello                             │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 0 messages
-
-
-
-
-
-
-
-
-
-
-
-
-                                                  hello · 4 bots ready
-                                                ✓ Last run ended 2m ago
-
-                                         type + Enter   send to hello
-                                         Alt+1 2 3      Activity Inbox Routines
-                                         ?              every key
-                                         Esc /          command menu
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 0 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                hello · 4 bots ready                                                │
+ │                                              ✓ Last run ended 2m ago                                               │
+ │                                                                                                                    │
+ │                                       type + Enter   send to hello                                                 │
+ │                                       Alt+1 2 3      Activity Inbox Routines                                       │
+ │                                       ?              every key                                                     │
+ │                                       Esc /          command menu                                                  │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, loaded
@@ -246,75 +246,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 4 messages
-
-
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 4 messages ───────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ what changed on main since yesterday?                                    │
+ │   ada → hello · 11m ago                                                    │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 4 messages
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 4 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, composing
@@ -322,75 +322,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 4 messages
-
-
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ is the release ready?
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Enter send · Ctrl+J new line · Esc leave
- Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 4 messages ───────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ what changed on main since yesterday?                                    │
+ │   ada → hello · 11m ago                                                    │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ is the release ready?                                                    │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 4 messages
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ is the release ready?
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Enter send · Ctrl+J new line · Esc leave
- Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 4 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ is the release ready?                                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
 ```
 
 ### Chat, sending
@@ -398,75 +398,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 5 messages · working
-
-
-   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- ⠦ hello is working… 3s
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Enter queue · Ctrl+J new line · Esc leave · ? every key
- Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 5 messages · working ─────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                    │
+ │   ada → hello · 11m ago                                                    │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ❯ is the release ready?                                                    │
+ │   ada → hello · 2m ago                                                     │
+ │                                                                            │
+ │ ⠦ hello is working… 3s                                                     │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 5 messages · working
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- ⠦ hello is working… 3s
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Enter queue · Ctrl+J new line · Esc leave · ? every key
- Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 5 messages · working ─────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ is the release ready?                                                                                            │
+ │   ada → hello · 2m ago                                                                                             │
+ │                                                                                                                    │
+ │ ⠦ hello is working… 3s                                                                                             │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯                                                                                                                  │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 ```
 
 ### Chat, reply arrived
@@ -474,75 +474,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 6 messages
-
-   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- • Yes. CI is green and the changelog is merged.
-   hello · now
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────╮
+ │   ↑ 1 earlier message · PgUp · what changed on main since yesterday?       │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ❯ is the release ready?                                                    │
+ │   ada → hello · 2m ago                                                     │
+ │                                                                            │
+ │ • Yes. CI is green and the changelog is merged.                            │
+ │   hello · now                                                              │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 6 messages
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- • Yes. CI is green and the changelog is merged.
-   hello · now
-
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ is the release ready?                                                                                            │
+ │   ada → hello · 2m ago                                                                                             │
+ │                                                                                                                    │
+ │ • Yes. CI is green and the changelog is merged.                                                                    │
+ │   hello · now                                                                                                      │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, parked with its item id
@@ -550,75 +550,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 6 messages
-
-   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- ● needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
-   hello · 1m ago
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────╮
+ │   ↑ 1 earlier message · PgUp · what changed on main since yesterday?       │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ❯ is the release ready?                                                    │
+ │   ada → hello · 2m ago                                                     │
+ │                                                                            │
+ │ ● needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)            │
+ │   hello · 1m ago                                                           │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 6 messages
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- ● needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
-   hello · 1m ago
-
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ is the release ready?                                                                                            │
+ │   ada → hello · 2m ago                                                                                             │
+ │                                                                                                                    │
+ │ ● needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)                                                    │
+ │   hello · 1m ago                                                                                                   │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, failed with its reason
@@ -626,75 +626,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 6 messages
-
-
-
-   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- ✗ failed: executor exited 1
-   hello · 1m ago
-
- ✗ bots: chat --message exited 1: executor exited 1 · Enter type
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?      │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ❯ is the release ready?                                                    │
+ │   ada → hello · 2m ago                                                     │
+ │                                                                            │
+ │ ✗ failed: executor exited 1                                                │
+ │   hello · 1m ago                                                           │
+ │                                                                            │
+ │ ✗ bots: chat --message exited 1: executor exited 1 · Enter type            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 6 messages
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago
-
- ✗ failed: executor exited 1
-   hello · 1m ago
-
-
-
-
-
-
-
-
-
-
-
-
- ✗ bots: chat --message exited 1: executor exited 1 · Enter type
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ is the release ready?                                                                                            │
+ │   ada → hello · 2m ago                                                                                             │
+ │                                                                                                                    │
+ │ ✗ failed: executor exited 1                                                                                        │
+ │   hello · 1m ago                                                                                                   │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ✗ bots: chat --message exited 1: executor exited 1 · Enter type                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, redacted reply
@@ -702,75 +702,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 6 messages
-
-   ↑ 2 earlier messages · PgUp · what changed on main since yesterday?
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ where is the release token kept?
-   ada → hello · 1m ago
-
- • It is [redacted: release-token], kept in the vault.
-   hello · now
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────╮
+ │   ↑ 1 earlier message · PgUp · what changed on main since yesterday?       │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ❯ where is the release token kept?                                         │
+ │   ada → hello · 1m ago                                                     │
+ │                                                                            │
+ │ • It is [redacted: release-token], kept in the vault.                      │
+ │   hello · now                                                              │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 6 messages
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ where is the release token kept?
-   ada → hello · 1m ago
-
- • It is [redacted: release-token], kept in the vault.
-   hello · now
-
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 6 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ where is the release token kept?                                                                                 │
+ │   ada → hello · 1m ago                                                                                             │
+ │                                                                                                                    │
+ │ • It is [redacted: release-token], kept in the vault.                                                              │
+ │   hello · now                                                                                                      │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, unanswered message
@@ -778,75 +778,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 5 messages
-
-   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago · no reply yet
-
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 5 messages ───────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ what changed on main since yesterday?                                    │
+ │   ada → hello · 11m ago                                                    │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │ ❯ is the release ready?                                                    │
+ │   ada → hello · 2m ago · no reply yet                                      │
+ │                                                                            │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 5 messages
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
- ❯ is the release ready?
-   ada → hello · 2m ago · no reply yet
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 5 messages ───────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ is the release ready?                                                                                            │
+ │   ada → hello · 2m ago · no reply yet                                                                              │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, stale with the rows kept
@@ -854,75 +854,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello · 4 messages · stale 2m
-
-   ↑ 1 earlier message · PgUp · what changed on main since yesterday?
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
-   Messages from the last successful read stay on screen.
-
- ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello · 4 messages · stale 2m ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ what changed on main since yesterday?                                    │
+ │   ada → hello · 11m ago                                                    │
+ │                                                                            │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.         │
+ │   hello · 10m ago                                                          │
+ │                                                                            │
+ │ ❯ @digest summarize the open review threads                                │
+ │   ada → digest · 9m ago                                                    │
+ │                                                                            │
+ │ • Two threads wait on you: the release notes and the cache key.            │
+ │   digest · 9m ago                                                          │
+ │                                                                            │
+ │   Messages from the last successful read stay on screen.                   │
+ │                                                                            │
+ │ ✗ bots: chat --transcript --json exited 1: conversation file u… · r retry  │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello · 4 messages · stale 2m
-
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
-
- • Three merges: the lint fix, the changelog and the CI cache bump.
-   hello · 10m ago
-
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
-
- • Two threads wait on you: the release notes and the cache key.
-   digest · 9m ago
-
-   Messages from the last successful read stay on screen.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello · 4 messages · stale 2m ────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                                            │
+ │   ada → hello · 11m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                                                 │
+ │   hello · 10m ago                                                                                                  │
+ │                                                                                                                    │
+ │ ❯ @digest summarize the open review threads                                                                        │
+ │   ada → digest · 9m ago                                                                                            │
+ │                                                                                                                    │
+ │ • Two threads wait on you: the release notes and the cache key.                                                    │
+ │   digest · 9m ago                                                                                                  │
+ │                                                                                                                    │
+ │   Messages from the last successful read stay on screen.                                                           │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry                                  │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, load error with no rows
@@ -930,75 +930,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- hello
-
-
-
-
-
-                     No messages yet. The last read failed.
-
-                     Alt+1 2 3      Activity Inbox Routines
-                     ?              every key
-                     Esc /          command menu
-
-
-
-
- ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
- ───────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────
-                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ hello ────────────────────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                   No messages yet. The last read failed.                   │
+ │                                                                            │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ✗ bots: chat --transcript --json exited 1: conversation file u… · r retry  │
+ │ ───────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- hello
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                         No messages yet. The last read failed.
-
-                                         Alt+1 2 3      Activity Inbox Routines
-                                         ?              every key
-                                         Esc /          command menu
-
-
-
-
-
-
-
-
-
-
-
-
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
- ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
- ❯ Enter to type
- ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ hello ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                       No messages yet. The last read failed.                                       │
+ │                                                                                                                    │
+ │                                       Alt+1 2 3      Activity Inbox Routines                                       │
+ │                                       ?              every key                                                     │
+ │                                       Esc /          command menu                                                  │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry                                  │
+ │ ───────────────────────────────────────────────────────────────────────────────────────────────────────── hello ── │
+ │ ❯ Enter to type                                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 ```
 
 ### Chat, bot picker
@@ -1006,75 +1006,75 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────
- choose a bot
-
-   archive
-   digest
- ❯ hello
-   nightly-report
-
-   The bot you pick is the default bot of its own conversation.
-
-
-
-
-
-
-
-
-
-
-
-                                                   ● 2 need you · Alt+2 → inbox
- ↑↓ select · Enter choose · Esc close
- Ctrl+C close · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │   archive                                                                  │
+ │   digest                                                                   │
+ │ ❯ hello                                                                    │
+ │   nightly-report                                                           │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
-───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
- choose a bot
-
-   archive
-   digest
- ❯ hello
-   nightly-report
-
-   The bot you pick is the default bot of its own conversation.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                                                           ● 2 need you · Alt+2 → inbox
- ↑↓ select · Enter choose · Esc close
- Ctrl+C close · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │   archive                                                                                                          │
+ │   digest                                                                                                           │
+ │ ❯ hello                                                                                                            │
+ │   nightly-report                                                                                                   │
+ │                                                                                                                    │
+ │   The bot you pick is the default bot of its own conversation.                                                     │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ │                                                                                                                    │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
 ```
 
 ## 5. WHAT THE FRAMES DO NOT SHOW

@@ -20,11 +20,11 @@ use bots_tui::state::{Payload, State};
 use bots_tui::style::metrics::SIDEBAR_WIDTH;
 use bots_tui::Options;
 
-/// The column the detail text starts in on a body of a hundred and twenty columns.
-const DETAIL: usize = 63;
-
-/// The first body row of a frame, the row the pane title draws on.
+/// The first text row of a frame, under the strip and the pane's top rule.
 const FIRST: usize = 2;
+
+/// The row the panes' top rules draw on, each carrying its pane's title.
+const TITLE: usize = 1;
 
 /// The last body row of a 40-row frame.
 const LAST_WIDE: usize = 36;
@@ -32,8 +32,7 @@ const LAST_WIDE: usize = 36;
 /// The last body row of a 24-row frame.
 const LAST_NARROW: usize = 20;
 
-/// The glyph a body that frames its two halves sets between them, which no pane body draws and
-/// which the column that separates the bots from the pane is drawn with.
+/// The side of a pane's rule, which the column of bots closes on too.
 const BAR: char = '\u{2502}';
 
 /// Draws the pane body at one size and returns every row's cells.
@@ -51,9 +50,14 @@ fn body_rows<'a>(drawn: &'a [String], last: usize) -> impl Iterator<Item = (usiz
         .map(|(y, row)| (y, row.as_str()))
 }
 
-/// The detail text of one drawn row, from the column the page starts in.
+/// The detail text of one drawn row, read inside the detail pane's rule.
 fn detail(row: &str) -> String {
-    row.chars().skip(DETAIL).collect()
+    in_second_pane(row).trim_start().to_string()
+}
+
+/// How many pane sides one drawn row crosses, two for each pane.
+fn sides(row: &str) -> usize {
+    row.matches(BAR).count()
 }
 
 /// The row whose detail text holds a phrase.
@@ -63,29 +67,38 @@ fn page_row(drawn: &[String], phrase: &str) -> Option<usize> {
         .map(|(y, _)| y)
 }
 
-/// The page draws beside the list from a hundred columns and never below it. A list body sets no
-/// rule between the two, and a body with no rows to put a page beside draws none.
+/// The page draws beside the list in a pane of its own from a hundred columns and never below it,
+/// and a body with no rows to put a page beside draws one pane.
 #[test]
 fn detail_draws_as_a_text_column_at_120() {
     let state = frame_state("Shell, Activity tab, rows", 120, 40);
     let drawn = body(&state, 120, 40);
+    assert!(
+        drawn[TITLE].contains(" hello \u{b7} 1 needs you "),
+        "the page names the bot and what it does now on its rule: {:?}",
+        drawn[TITLE]
+    );
     assert_eq!(
-        detail(&drawn[FIRST]).trim_end(),
-        "[H]  hello  \u{25cf} 1 needs you",
-        "the page opens on the bot's tile, its id and what it does now"
+        detail(&drawn[FIRST]),
+        "Ship the release?",
+        "the page opens on the ask"
     );
     for (y, row) in body_rows(&drawn, LAST_WIDE) {
-        assert!(!row.contains(BAR), "row {y} holds a rule across the body");
+        assert_eq!(
+            sides(row),
+            4,
+            "row {y} crosses the list and the page: {row:?}"
+        );
     }
 
     // A body short of the split keeps the list whole and draws no page.
     let state = frame_state("Shell, Activity tab, rows", 80, 24);
     let drawn = body(&state, 80, 24);
     for (y, row) in body_rows(&drawn, LAST_NARROW) {
-        assert!(!row.contains(BAR), "row {y} holds no rule at 80 columns");
-        assert!(
-            !detail(row).contains("[H]"),
-            "row {y} holds a page at 80 columns"
+        assert_eq!(
+            sides(row),
+            2,
+            "row {y} holds one pane at 80 columns: {row:?}"
         );
     }
 
@@ -109,7 +122,7 @@ fn detail_draws_as_a_text_column_at_120() {
     let granted =
         page_row(&drawn, "asks because of its kind").expect("the page names why the bot asks");
     assert_eq!(
-        detail(&drawn[granted]).trim_end(),
+        detail(&drawn[granted]),
         "send \u{b7} asks because of its kind"
     );
 
@@ -130,12 +143,12 @@ fn detail_draws_as_a_text_column_at_120() {
         );
     }
 
-    // A page body has no rows to put a page beside, so it draws neither the rule nor the page.
+    // A page body has no rows to put a page beside, so it draws one pane and no page.
     let heading = "Activity, loading";
     let state = frame_state(heading, 120, 40);
     let drawn = body(&state, 120, 40);
     for (y, row) in body_rows(&drawn, LAST_WIDE) {
-        assert!(!row.contains(BAR), "{heading} row {y} holds the rule");
+        assert_eq!(sides(row), 2, "{heading} row {y} holds a second pane");
         assert!(
             detail(row).trim().is_empty(),
             "{heading} row {y} holds a page: {:?}",
@@ -154,21 +167,11 @@ fn detail_draws_as_a_text_column_at_120() {
 /// The bot every case below lists, and the only bot its status read names.
 const BOT: &str = "hello";
 
-/// The first column of the divider that separates the column of bots from the pane, one blank
-/// column past the sidebar's last one.
-const DIVIDER: usize = 30;
+/// The column the bots' pane closes its rule on: the body's margin, then the column's own width.
+const DIVIDER: usize = SIDEBAR_WIDTH as usize;
 
-/// The rule row, which is the row the tee joining the divider to the panel above it draws on.
-const RULE: usize = 1;
-
-/// The columns of a frame row the column of bots draws in.
-const SIDEBAR: usize = SIDEBAR_WIDTH as usize;
-
-/// The tee a light rule draws where the divider rises to it.
-const TEE_LIGHT: char = '\u{252c}';
-
-/// The tee the heavy underline of the active tab draws where the divider rises to it.
-const TEE_HEAVY: char = '\u{2537}';
+/// The corner the bots' pane closes its top rule with.
+const CORNER: char = '\u{256e}';
 
 /// The glyph of a bot at work, which no read too old to describe the screen may draw.
 const WORKING: char = '\u{25d1}';
@@ -226,14 +229,14 @@ fn land_working(state: &mut State, age_ms: i64) {
     state.now = now;
 }
 
-/// The cells the column of bots draws in one frame row.
+/// The text the column of bots draws in one frame row, inside its pane's rule.
 fn column(row: &str) -> String {
-    row.chars().take(SIDEBAR).collect()
+    in_pane(row)
 }
 
-/// The cell the rule draws where the divider rises to it, if it draws a tee there at all.
-fn tee(drawn: &[String]) -> Option<char> {
-    drawn[RULE].chars().nth(DIVIDER)
+/// The cell the top rule draws where the bots' pane closes, a corner where the column draws.
+fn corner(drawn: &[String]) -> Option<char> {
+    drawn[TITLE].chars().nth(DIVIDER)
 }
 
 /// The two lines the only bot draws, each read from the column's own cells and cut where its text
@@ -266,9 +269,9 @@ fn vr_14_sidebar_draws_from_132_columns_and_takes_no_key() {
     assert!(!narrow.sidebar(), "131 columns draws no column of bots");
     let drawn = draw_frame(&narrow, 131, 40, Options::default());
     assert!(
-        !drawn[FIRST].starts_with(" Bots"),
+        !drawn[TITLE].contains(" Bots "),
         "131 columns draws the count: {:?}",
-        drawn[FIRST]
+        drawn[TITLE]
     );
     for (y, row) in body_rows(&drawn, LAST_WIDE) {
         assert_ne!(
@@ -278,16 +281,16 @@ fn vr_14_sidebar_draws_from_132_columns_and_takes_no_key() {
         );
     }
 
-    // From that width the column draws the count, the divider on every body row and the tee that
-    // joins the divider to the panel above it.
+    // From that width the column draws its count on its own rule and closes that rule on every
+    // body row.
     for cols in [132u16, 140] {
         let state = frame_state("Shell, Activity tab, rows", cols, 40);
         assert!(state.sidebar(), "{cols} columns draws the column of bots");
         let drawn = draw_frame(&state, cols, 40, Options::default());
         assert!(
-            drawn[FIRST].starts_with(&format!(" Bots {bots}")),
-            "the first body row at {cols} columns names the count: {:?}",
-            drawn[FIRST]
+            drawn[TITLE].starts_with(&format!(" \u{256d}\u{2500} Bots {bots} ")),
+            "the column's rule at {cols} columns names the count: {:?}",
+            drawn[TITLE]
         );
         for (y, row) in body_rows(&drawn, LAST_WIDE) {
             assert_eq!(
@@ -296,10 +299,11 @@ fn vr_14_sidebar_draws_from_132_columns_and_takes_no_key() {
                 "the divider of row {y} at {cols} columns: {row:?}"
             );
         }
-        assert!(
-            matches!(tee(&drawn), Some(TEE_LIGHT | TEE_HEAVY)),
-            "the rule at {cols} columns draws no tee where the divider rises to it: {:?}",
-            drawn[RULE]
+        assert_eq!(
+            corner(&drawn),
+            Some(CORNER),
+            "the column's rule at {cols} columns closes on no corner: {:?}",
+            drawn[TITLE]
         );
     }
 
@@ -336,9 +340,9 @@ fn vr_14_sidebar_draws_from_132_columns_and_takes_no_key() {
     assert!(!bare.sidebar(), "a status read with no bot draws no column");
     let drawn = draw_frame(&bare, 140, 40, Options::default());
     assert!(
-        !drawn[FIRST].starts_with(" Bots"),
+        !drawn[TITLE].contains(" Bots "),
         "a status read with no bot draws the count: {:?}",
-        drawn[FIRST]
+        drawn[TITLE]
     );
     for (y, row) in body_rows(&drawn, LAST_WIDE) {
         assert_ne!(
@@ -347,10 +351,11 @@ fn vr_14_sidebar_draws_from_132_columns_and_takes_no_key() {
             "row {y} holds a divider with no bot in the status read: {row:?}"
         );
     }
-    assert!(
-        !matches!(tee(&drawn), Some(TEE_LIGHT | TEE_HEAVY)),
-        "the rule joins a divider the body never draws: {:?}",
-        drawn[RULE]
+    assert_ne!(
+        corner(&drawn),
+        Some(CORNER),
+        "the rule closes a column the body never draws: {:?}",
+        drawn[TITLE]
     );
 }
 
@@ -370,9 +375,10 @@ fn vr_14_sidebar_line_follows_the_first_rule_that_applies() {
         let state = one_bot(Tab::Activity, Some(run(class, reason)));
         let drawn = draw_frame(&state, 140, 40, Options::default());
         let (first, second) = bot_lines(&drawn);
+        // The shown bot stands on the band, its tile bare on it and its state mark after its name.
         assert_eq!(
             first,
-            format!(" [H] {BOT}"),
+            format!("  H  {BOT} {FAILED}"),
             "the first line for the exit {class:?} and {reason:?}"
         );
         assert_eq!(
@@ -393,7 +399,7 @@ fn vr_14_sidebar_line_follows_the_first_rule_that_applies() {
         let (first, second) = bot_lines(&drawn);
         assert_eq!(
             first,
-            format!(" [H] {BOT}"),
+            format!("  H  {BOT}"),
             "the first line for the exit {class:?} and {reason:?}"
         );
         assert_eq!(
@@ -477,9 +483,9 @@ const LANDSCAPE_COLS: u16 = 92;
 /// The rows of the landscape phone frame, which is too short to spare the rows a dock takes.
 const LANDSCAPE_ROWS: u16 = 12;
 
-/// The columns a docked line and the rule above it draw in: the pane's width less one column at
-/// each side.
-const DOCKED_COLUMNS: usize = PORTRAIT_COLS as usize - 2;
+/// The columns a docked line and the rule above it draw in: the frame's width less the body's
+/// margin, the pane's rule and its padding at each side.
+const DOCKED_COLUMNS: usize = PORTRAIT_COLS as usize - 6;
 
 /// The glyph of the rule the dock draws above its four lines.
 const DOCK_RULE: char = '\u{2500}';
@@ -490,31 +496,26 @@ const SEPARATOR: char = '\u{b7}';
 /// The glyph a line cut at its width ends on.
 const ELLIPSIS: char = '\u{2026}';
 
-/// The row of a drawn frame whose whole text is a phrase, with the padding trimmed off both ends.
+/// The row of a drawn frame whose whole text inside the pane's rule is a phrase, with the padding
+/// trimmed off both ends.
 fn row_of(drawn: &[String], phrase: &str) -> Option<usize> {
-    drawn.iter().position(|row| row.trim() == phrase)
+    drawn.iter().position(|row| in_pane(row).trim() == phrase)
 }
 
-/// Both key lines of a drawn frame hold whole labels and end no label on an ellipsis, so a phone
+/// The status bar of a drawn frame holds whole labels and ends no label on an ellipsis, so a phone
 /// reader never loses a key to a line that was cut to fit.
 fn assert_whole_footer(drawn: &[String], rows: u16, first_label: &str, second_label: &str) {
-    let first = usize::from(rows) - 2;
-    for (y, row) in drawn.iter().enumerate().skip(first) {
+    let bar = &drawn[usize::from(rows) - 1];
+    assert!(
+        !bar.contains(ELLIPSIS),
+        "the status bar cuts a label: {bar:?}"
+    );
+    for label in [first_label, second_label] {
         assert!(
-            !row.contains(ELLIPSIS),
-            "the key line on row {y} cuts a label: {row:?}"
+            bar.contains(label),
+            "the status bar lost its label {label:?}: {bar:?}"
         );
     }
-    assert!(
-        drawn[first].contains(first_label),
-        "the first key line lost its label {first_label:?}: {:?}",
-        drawn[first]
-    );
-    assert!(
-        drawn[first + 1].contains(second_label),
-        "the second key line lost its label {second_label:?}: {:?}",
-        drawn[first + 1]
-    );
 }
 
 /// The bottom sixteen rows of the portrait frame, which is what a phone shows with its keyboard
@@ -550,7 +551,7 @@ fn vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows() {
             "{heading} docks \"{head}\" on row {line}, above the rows a keyboard leaves"
         );
         assert_eq!(
-            drawn[line - 1].trim(),
+            in_pane(&drawn[line - 1]).trim(),
             dock_rule,
             "{heading} draws no rule over its docked line: {:?}",
             drawn[line - 1]
@@ -611,15 +612,16 @@ fn vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows() {
 }
 
 /// At 92x12 every screen draws without cutting a key: no list tab docks its detail, the chat
-/// composer is one bare row, the approval drops the title its question already says and both key
-/// lines keep whole labels.
+/// composer stands between its two rules, the approval keeps every reply and the status bar keeps
+/// whole labels.
 #[test]
 fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
     let opts = Options::default();
     let (cols, rows) = (LANDSCAPE_COLS, LANDSCAPE_ROWS);
-    let last_body = usize::from(rows) - 4;
+    // The last text row stands above the pane's bottom rule and the status bar.
+    let last_body = usize::from(rows) - 3;
 
-    // A body of seven rows is too short to spare the six a dock takes, so no row is a rule and no
+    // A body of eight rows is too short to spare the six a dock takes, so no row is a rule and no
     // row holds a docked first line.
     for (heading, head) in [
         (
@@ -647,7 +649,8 @@ fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
         assert_whole_footer(&drawn, rows, "Alt+1..4 tabs", "? help");
     }
 
-    // The chat composer takes the body's last row alone, with no rule above it and no caption.
+    // The pane's title moved onto its rule, so the body keeps eight text rows, the height the
+    // composer's two rules start at: the composer stands between them on the row above the last.
     let mut chat = base(cols, rows, Tab::Chat);
     chat.chat_view.bot = Some(BotId("hello".to_string()));
     land(&mut chat, Payload::Inbox(inbox_fixture()));
@@ -658,19 +661,20 @@ fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
         .position(|row| row.contains("Enter to type"))
         .expect("the chat draws no composer");
     assert_eq!(
-        composer, last_body,
-        "the composer is not the body's one bare row: {composer} of {last_body}"
+        composer,
+        last_body - 1,
+        "the composer does not stand between its rules: {composer} of {last_body}"
     );
-    for (y, row) in drawn.iter().enumerate().take(last_body + 1).skip(2) {
+    for y in [composer - 1, composer + 1] {
         assert!(
-            !row.contains(DOCK_RULE),
-            "the chat draws a rule over its bare composer on row {y}: {row:?}"
+            in_pane(&drawn[y]).contains(DOCK_RULE),
+            "the composer keeps no rule on row {y}: {:?}",
+            drawn[y]
         );
     }
     assert_whole_footer(&drawn, rows, "Alt+1..4 tabs", "? help");
 
-    // A panel this short drops its title, because the question and its facts already say the shape
-    // of the ask, and the replies it keeps still reach the reader.
+    // A panel this short still reaches the reader with its question and every reply.
     let mut approval = base(cols, rows, Tab::Inbox);
     land(&mut approval, Payload::Inbox(inbox_fixture()));
     press(&mut approval, Key::Enter);
@@ -679,9 +683,10 @@ fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
         "the Enter key opens no approval"
     );
     let drawn = draw_frame(&approval, cols, rows, opts);
+    // The body's row the strip gave back holds the panel's title, so every reply still fits.
     assert!(
-        !drawn.iter().any(|row| row.contains("Permission needed")),
-        "the approval keeps a title line a 12-row frame cannot hold: {drawn:?}"
+        drawn.iter().any(|row| row.contains("3. Type an answer")),
+        "the approval drops a reply to keep its title: {drawn:?}"
     );
     assert!(
         drawn.iter().any(|row| row.contains("Ship the release?")),

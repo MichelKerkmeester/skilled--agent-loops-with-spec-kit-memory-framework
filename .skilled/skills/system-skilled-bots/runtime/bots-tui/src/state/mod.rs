@@ -39,7 +39,9 @@ use ratatui::layout::Rect;
 use crate::ids::{BotId, EpochMs, ItemId, Tab};
 use crate::model::{ActivityGroup, InboxItem, Routine, StatusPayload, Transcript};
 use crate::style::look::ThemeName;
-use crate::style::metrics::{CHROME_ROWS, DETAIL_FROM, MIN_COLS, MIN_ROWS, SIDEBAR_FROM, WIDE};
+use crate::style::metrics::{
+    BODY_MARGIN, CHROME_ROWS, DETAIL_FROM, MIN_COLS, MIN_ROWS, SIDEBAR_FROM, WIDE,
+};
 
 pub use attention::{
     baseline_seen, bot_working, bots_by_attention, failed_runs, next_needs_you, note_seen,
@@ -454,20 +456,25 @@ impl State {
         self.size.cols < MIN_COLS || self.size.rows < MIN_ROWS
     }
 
-    /// The rows left for the body once the bands are taken.
+    /// The text rows a pane holds once the bands and the pane's own rules are taken.
     pub fn body_rows(&self) -> usize {
-        usize::from(self.size.rows).saturating_sub(usize::from(CHROME_ROWS))
+        // The pane's own rules take a row above and below its text.
+        usize::from(self.size.rows)
+            .saturating_sub(usize::from(CHROME_ROWS))
+            .saturating_sub(2)
     }
 
     /// The list rows a pane can draw, at least one.
     pub fn page_rows(&self) -> usize {
-        self.body_rows().saturating_sub(2).max(1)
+        self.body_rows().max(1)
     }
 
     /// Whether a list body draws the detail column beside its rows, beside the sidebar or from
     /// the width the column needs.
     pub fn detail_column(&self) -> bool {
-        self.sidebar() || self.size.cols >= DETAIL_FROM
+        // The pane split reads the main region, which is the terminal less the body's margins, so
+        // the key logic reads the same width rather than the terminal's.
+        self.sidebar() || self.size.cols.saturating_sub(BODY_MARGIN * 2) >= DETAIL_FROM
     }
 
     /// Whether the terminal is wide enough for the detail column.

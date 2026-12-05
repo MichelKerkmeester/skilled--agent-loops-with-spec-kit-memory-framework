@@ -14,9 +14,9 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::markdown::md_spans;
-use crate::components::status_mark::{marker, state_chip, state_color};
+use crate::components::status_mark::{marker, state_color};
 use crate::ids::EpochMs;
-use crate::layout::chat::{chat_text_lines, TextLine};
+use crate::layout::chat::TextLine;
 use crate::model::{parse_utc, Message, Role, RunState};
 use crate::state::{chat_unanswered, State};
 use crate::style::look::Look;
@@ -24,30 +24,20 @@ use crate::text::age::age;
 use crate::text::{clip, printable};
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CONSTANTS
-// ───────────────────────────────────────────────────────────────────
-
-/// The columns every line of a turn gives to its mark or to the hang under the text, so the text
-/// of every turn starts in the same column and a wrapped line never lines up with a mark.
-const HANG: usize = 2;
-
-// ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// One line of a message's text, drawn as its turn draws it.
 ///
-/// The operator's whole turn sits on one band, so its first line opens on the prompt mark and
-/// every line after it hangs two columns in behind the same band. A reply opens on its own mark
-/// and the text after it hangs under the same column. The band is drawn only where the look shows
-/// a background, so at the 16-colour tier, under mono and in ASCII the prompt mark alone names
-/// the operator's turn.
+/// The operator's turn opens on the prompt mark and every line after it hangs two columns in, and
+/// a reply opens on its own mark with the text after it under the same column, all on the page,
+/// so the prompt mark alone names the operator's turn at every tier.
 pub fn text_line(state: &State, look: &Look, text: &TextLine, width: usize) -> Line<'static> {
     let Some(message) = state.chat.rows.messages.get(text.index) else {
         return Line::from("");
     };
     match &message.role {
-        Role::Human => human_line(message, look, text, width),
+        Role::Human => human_line(text, look, width),
         Role::Bot | Role::Unknown(_) => {
             reply_line(message, look, text, width, !state.chat_view.highlight_off)
         }
@@ -109,12 +99,9 @@ pub fn meta_line(state: &State, look: &Look, index: usize, width: usize) -> Line
     Line::styled(clip(&text, width, ellipsis), look.role(|roles| roles.hint))
 }
 
-/// One line of the operator's turn, on the band the whole turn shares.
-///
-/// The band is as wide as the turn's longest line and one cell more, so its right edge stands one
-/// cell past the text. The cell is the look's to refuse, which is why the band is dropped when the
-/// look shows none rather than drawn on the terminal's own background.
-fn human_line(message: &Message, look: &Look, text: &TextLine, width: usize) -> Line<'static> {
+/// One line of the operator's turn: the prompt mark on its first line and a two-column hang on
+/// the rest, in the transcript's own ink on the page, so the transcript reads as lines.
+fn human_line(text: &TextLine, look: &Look, width: usize) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let prompt = look.glyph(|glyphs| glyphs.composer_prompt);
     let body = printable(&text.line);
@@ -123,30 +110,10 @@ fn human_line(message: &Message, look: &Look, text: &TextLine, width: usize) -> 
     } else {
         "  ".to_string()
     };
-    if !look.banded(|roles| roles.turn_band) {
-        return Line::styled(
-            clip(&format!("{lead}{body}"), width, ellipsis),
-            look.role(|roles| roles.turn_text),
-        );
-    }
-    let longest = chat_text_lines(&message.text, width)
-        .iter()
-        .map(|line| HANG + UnicodeWidthStr::width(line.as_str()))
-        .max()
-        .unwrap_or(HANG);
-    let band = (longest + 1).min(width);
-    let pad = band.saturating_sub(HANG + UnicodeWidthStr::width(body.as_str()));
-    let body = format!("{body}{}", " ".repeat(pad));
-    let band_style = look.role(|roles| roles.turn_band);
-    let spans = if text.first {
-        vec![
-            Span::styled(lead, look.role(|roles| roles.turn_band_mark)),
-            Span::styled(body, band_style),
-        ]
-    } else {
-        vec![Span::styled(format!("{lead}{body}"), band_style)]
-    };
-    clip_spans(spans, width, ellipsis)
+    Line::styled(
+        clip(&format!("{lead}{body}"), width, ellipsis),
+        look.role(|roles| roles.turn_text),
+    )
 }
 
 /// One line of a bot reply, or of a role this build does not know, opening on its own mark.
@@ -214,18 +181,19 @@ fn reply_mark(message: &Message, look: &Look) -> (&'static str, Style) {
     }
     if message.text.starts_with("failed: ") {
         let state = RunState::Failed;
-        return (marker(&state, look), state_chip(look, &state));
+        return (marker(&state, look), state_color(look, &state));
     }
     (look.glyph(|glyphs| glyphs.reply), body)
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 3. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::layout::chat::chat_text_lines;
 
     use crate::ids::BotId;
     use crate::model::{parse_utc, Transcript};
@@ -284,36 +252,39 @@ mod tests {
         }
     }
 
-    /// The band behind a turn is as wide as its longest line and one cell, so its right edge
-    /// stands one cell past the text and the prompt mark inside it takes its own ink.
+    /// The operator's turn is plain text on the page with the prompt mark in front, at every tier,
+    /// so the transcript reads as lines and not as blocks.
     #[test]
-    fn the_band_is_as_wide_as_the_longest_line_and_one_cell() {
-        let look = Look::new(&SHEET, Tier::C256, false, false);
-        let state = state(vec![message(
-            Role::Human,
-            "what changed?\nand since when?",
-            WEEK_AGO,
-        )]);
-        let line = text_line(&state, &look, &text(&state, 0, 80), 80);
-        assert_eq!(line.spans.len(), 2, "the mark and the banded text");
-        assert_eq!(line.spans[0].content.as_ref(), "\u{276f} ");
-        assert_eq!(
-            line.spans[0].style,
-            look.role(|roles| roles.turn_band_mark),
-            "the prompt mark takes the mark ink"
-        );
-        assert_eq!(
-            line.spans[1].content.as_ref(),
-            "what changed?   ",
-            "the first line pads out to the longest line and one cell"
-        );
-        assert_eq!(line.spans[1].style, look.role(|roles| roles.turn_band));
+    fn the_operators_turn_is_plain_text_behind_the_prompt_mark() {
+        for tier in [Tier::Rgb, Tier::C256] {
+            let look = Look::new(&SHEET, tier, false, false);
+            let state = state(vec![message(
+                Role::Human,
+                "what changed?\nand since when?",
+                WEEK_AGO,
+            )]);
+            let line = text_line(&state, &look, &text(&state, 0, 80), 80);
+            let words: String = line
+                .spans
+                .iter()
+                .map(|span| span.content.as_ref())
+                .collect();
+            assert_eq!(words.trim_end(), "\u{276f} what changed?");
+            for span in &line.spans {
+                assert!(
+                    span.style
+                        .bg
+                        .is_none_or(|fill| fill == ratatui::style::Color::Reset),
+                    "a span of the turn draws a fill at {tier:?}"
+                );
+            }
+        }
     }
 
-    /// A wrapped line of the operator's turn hangs two columns in and keeps the same band behind
-    /// it, so the turn reads as one block rather than as a stack of lines.
+    /// A wrapped line of the operator's turn hangs two columns in, under the text and not under
+    /// the prompt mark.
     #[test]
-    fn a_wrapped_line_hangs_on_the_same_band() {
+    fn a_wrapped_line_hangs_under_the_text() {
         let look = Look::new(&SHEET, Tier::Rgb, false, false);
         let state = state(vec![message(
             Role::Human,
@@ -328,9 +299,12 @@ mod tests {
             join: Default::default(),
         };
         let line = text_line(&state, &look, &wrapped, 80);
-        assert_eq!(line.spans.len(), 1);
-        assert_eq!(line.spans[0].content.as_ref(), "  and since when? ");
-        assert_eq!(line.spans[0].style, look.role(|roles| roles.turn_band));
+        let words: String = line
+            .spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect();
+        assert_eq!(words.trim_end(), "  and since when?");
     }
 
     /// At the 16-colour tier, under mono and in ASCII no band draws, so the prompt mark alone
@@ -376,7 +350,7 @@ mod tests {
                 Role::Bot,
                 "failed: environment",
                 "\u{2717} ",
-                state_chip(&look, &RunState::Failed),
+                state_color(&look, &RunState::Failed),
             ),
             (
                 Role::Bot,
@@ -419,7 +393,7 @@ mod tests {
         let line = text_line(&state, &filled, &text(&state, 0, 80), 80);
         assert_eq!(
             line.spans[0].style,
-            state_chip(&filled, &RunState::Failed),
+            state_color(&filled, &RunState::Failed),
             "the failed mark stands on its chip"
         );
         let bare = Look::new(&SHEET, Tier::C16, false, false);

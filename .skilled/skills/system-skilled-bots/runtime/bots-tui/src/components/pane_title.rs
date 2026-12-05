@@ -2,11 +2,15 @@
 // MODULE: Pane Titles
 // ───────────────────────────────────────────────────────────────────
 
-//! The pane titles: the stale title, the filtered title and the chat title.
+//! The pane titles: the stale title, the filtered title, the chat title and the title a list pane
+//! carries on its rule.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
+
+use ratatui::style::Style;
+use ratatui::text::{Line, Span};
 
 use crate::components::pane_frame::Pane;
 use crate::ids::{BotId, EpochMs};
@@ -28,6 +32,38 @@ pub fn stale_title(state: &State, pane: &Pane, last_ok_at: Option<EpochMs>, look
         ),
         None => pane.name.to_string(),
     }
+}
+
+/// The ink one part of a count caption takes on a pane's rule: a needs-you, working or failed
+/// count in its state's hue, any other part in the title's own role.
+fn count_style(part: &str, look: &Look) -> Option<Style> {
+    if part.ends_with("need you") || part.ends_with("needs you") {
+        return Some(look.role(|roles| roles.mark_needs_you));
+    }
+    if part.ends_with(" working") {
+        return Some(look.role(|roles| roles.mark_working));
+    }
+    if part.ends_with(" failed") {
+        return Some(look.role(|roles| roles.mark_failed));
+    }
+    None
+}
+
+/// The title a list pane carries on its rule: the tab's name, then the caption that counts its
+/// rows, each count in its state's hue, so a reader sees what needs them before the rows.
+pub fn rule_title(name: &str, caption: &str, look: &Look) -> Line<'static> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let gap = format!(" {separator} ");
+    let meta = look.role(|roles| roles.row_meta);
+    let mut spans = vec![Span::raw(name.to_string())];
+    for part in caption.split(gap.as_str()).filter(|part| !part.is_empty()) {
+        spans.push(Span::styled(gap.clone(), meta));
+        match count_style(part, look) {
+            Some(style) => spans.push(Span::styled(part.to_string(), style)),
+            None => spans.push(Span::raw(part.to_string())),
+        }
+    }
+    Line::from(spans)
 }
 
 /// A pane title with the tab's filter appended, so a narrowed list says why it is short.

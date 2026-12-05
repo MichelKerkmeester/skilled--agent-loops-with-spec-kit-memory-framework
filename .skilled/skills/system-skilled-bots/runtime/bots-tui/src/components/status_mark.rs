@@ -45,20 +45,6 @@ pub fn state_color(look: &Look, state: &RunState) -> Style {
     }
 }
 
-/// The style of a list row's state glyph: the needs-you and failed glyphs on their chip where the
-/// look draws one, and `state_color` for every other state and wherever the look draws no chip.
-pub fn state_chip(look: &Look, state: &RunState) -> Style {
-    match state {
-        RunState::NeedsYou if look.banded(|roles| roles.chip_needs_you) => {
-            look.role(|roles| roles.chip_needs_you)
-        }
-        RunState::Failed if look.banded(|roles| roles.chip_failed) => {
-            look.role(|roles| roles.chip_failed)
-        }
-        _ => state_color(look, state),
-    }
-}
-
 // ───────────────────────────────────────────────────────────────────
 // 3. TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -66,7 +52,6 @@ pub fn state_chip(look: &Look, state: &RunState) -> Style {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ratatui::style::Color;
 
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
@@ -124,48 +109,5 @@ mod tests {
             marker(&RunState::Unknown("some-new-state".to_string()), &ascii),
             "?"
         );
-    }
-
-    /// The chip is a background, so it draws only where the look keeps one: truecolor fills the two
-    /// state chips, while the 16-colour tier, mono and an ASCII frame keep the bare glyph.
-    #[test]
-    fn state_chip_draws_only_where_the_look_holds_a_background() {
-        let look = Look::new(&SHEET, Tier::Rgb, false, false);
-        for state in [RunState::NeedsYou, RunState::Failed] {
-            let chip = state_chip(&look, &state);
-            assert!(
-                chip.bg.is_some_and(|fill| fill != Color::Reset),
-                "the {state:?} glyph draws on a chip"
-            );
-        }
-        for state in every_state() {
-            if matches!(state, RunState::NeedsYou | RunState::Failed) {
-                continue;
-            }
-            assert_eq!(
-                state_chip(&look, &state),
-                state_color(&look, &state),
-                "the {state:?} glyph keeps the bare style"
-            );
-        }
-        for (case, look) in [
-            (
-                "at the 16-colour tier",
-                Look::new(&SHEET, Tier::C16, false, false),
-            ),
-            ("under mono", Look::new(&SHEET, Tier::Rgb, true, false)),
-            (
-                "in an ASCII frame",
-                Look::new(&SHEET, Tier::Rgb, false, true),
-            ),
-        ] {
-            for state in every_state() {
-                assert_eq!(
-                    state_chip(&look, &state),
-                    state_color(&look, &state),
-                    "the {state:?} glyph keeps the bare style {case}"
-                );
-            }
-        }
     }
 }

@@ -13,7 +13,7 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
-use crate::components::status_mark::{marker, state_chip};
+use crate::components::status_mark::{marker, state_color};
 use crate::model::{ActivityGroup, ActivityRow, ItemState, RunState};
 use crate::state::{activity_key, ActivityKey, State};
 use crate::style::look::{Look, Surface};
@@ -111,7 +111,7 @@ pub fn activity_row_line(
     let mut lines = vec![clip_spans(
         vec![
             Span::styled(format!("{focus} "), name),
-            Span::styled(marker(&row.state, look), state_chip(look, &row.state)),
+            Span::styled(marker(&row.state, look), state_color(look, &row.state)),
             Span::styled(format!(" {bot}"), name),
             Span::styled(format!("{}{time}", " ".repeat(gap)), meta),
         ],

@@ -14,7 +14,7 @@ use unicode_width::UnicodeWidthStr;
 use super::common::frames;
 use bots_tui::ids::{Surface, Tab};
 use bots_tui::keys::Key;
-use bots_tui::layout::frame::bands;
+use bots_tui::layout::frame::{bands, split_body};
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityPayload, InboxItem, InboxPayload, Routine, RoutinesPayload,
     RunState, StatusPayload, Transcript,
@@ -318,7 +318,9 @@ pub fn draw_body(state: &State, cols: u16, rows: u16, opts: Options) -> (Vec<Str
     let mut count = 0usize;
     terminal
         .draw(|frame| {
-            let body = bands(frame.area()).body;
+            // The pane draws into the rectangle the shell gives it: the body less its margins and,
+            // from the sidebar's width, the column of bots.
+            let body = split_body(bands(frame.area()).body, state.sidebar()).main;
             count = screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");
@@ -435,7 +437,42 @@ pub fn assert_body(heading: &str) {
         let state = frame_state(heading, cols, rows);
         let (drawn, _) = draw_body(&state, cols, rows, Options::default());
         let size = format!("{cols}x{rows}");
-        // The body starts under the top bar and the rule, and ends above the status row.
-        assert_rows(heading, &size, &drawn, 2..=usize::from(rows) - 4);
+        // The body starts under the tab strip and ends above the status bar.
+        assert_rows(heading, &size, &drawn, 1..=usize::from(rows) - 2);
     }
+}
+
+/// The text one frame row draws inside the first pane it crosses: everything after that pane's
+/// left rule and before its right rule, with the blank column the rule keeps before the text, so a
+/// case reads the indent and the words where the pane draws them.
+pub fn in_pane(row: &str) -> String {
+    // An ASCII frame draws the rule's side as a bar.
+    let side = if row.contains('\u{2502}') {
+        '\u{2502}'
+    } else {
+        '|'
+    };
+    let Some(start) = row.find(side) else {
+        return row.trim_end().to_string();
+    };
+    let rest = &row[start + side.len_utf8()..];
+    let inside = match rest.find(side) {
+        Some(end) => &rest[..end],
+        None => rest,
+    };
+    inside.trim_end().to_string()
+}
+
+/// The text one frame row draws inside the second pane it crosses, the detail beside a list.
+pub fn in_second_pane(row: &str) -> String {
+    let mut seen = 0;
+    for (at, c) in row.char_indices() {
+        if c == '\u{2502}' {
+            seen += 1;
+            if seen == 2 {
+                return in_pane(&row[at + c.len_utf8()..]);
+            }
+        }
+    }
+    String::new()
 }

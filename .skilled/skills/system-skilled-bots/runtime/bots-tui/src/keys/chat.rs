@@ -42,7 +42,7 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::PageUp,
         label: "PgUp/PgDn page",
         description: "Move up or down one page",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Main,
@@ -51,7 +51,7 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::PageDown,
         label: "PgUp/PgDn page",
         description: "Move up or down one page",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Main,

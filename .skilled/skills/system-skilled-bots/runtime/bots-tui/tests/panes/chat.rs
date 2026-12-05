@@ -19,8 +19,8 @@ fn chat_body_draws_the_first_message() {
 
     for (cols, rows) in [(80u16, 24u16), (120u16, 40u16)] {
         let (drawn, count) = draw_body(&state, cols, rows, Options::default());
-        // The body band runs from the row under the rule to the row above the banner.
-        let body = drawn[3..drawn.len() - 4].join("\n");
+        // The body band runs from the row under the pane's top rule to the row above its bottom one.
+        let body = drawn[2..drawn.len() - 2].join("\n");
         assert!(
             body.contains("ada \u{2192} hello \u{b7} "),
             "the body draws the first turn's facts at {cols}x{rows}: {body}"
@@ -37,8 +37,9 @@ fn chat_body_draws_the_first_message() {
             !body.contains("phase 010"),
             "the body draws no placeholder at {cols}x{rows}: {body}"
         );
-        // The composer keeps the body's last three rows, so the list has the rest of the band.
-        let list_rows = usize::from(rows) - 5 - 3;
+        // The tab strip, the status bar, the pane's two rules and the composer's three rows take
+        // their rows, so the list has the rest of the frame.
+        let list_rows = usize::from(rows) - 2 - 2 - 3;
         assert!(
             count <= list_rows,
             "the body built {count} lines for a {list_rows} line window at {cols}x{rows}"
@@ -50,7 +51,7 @@ fn chat_body_draws_the_first_message() {
     state.chat.rows.messages = vec![first; 1_000];
     let (_, count) = draw_body(&state, 80, 24, Options::default());
     assert!(
-        count <= 16,
-        "a thousand messages built {count} lines for a 16 line window"
+        count <= 17,
+        "a thousand messages built {count} lines for a 17 line window"
     );
 }

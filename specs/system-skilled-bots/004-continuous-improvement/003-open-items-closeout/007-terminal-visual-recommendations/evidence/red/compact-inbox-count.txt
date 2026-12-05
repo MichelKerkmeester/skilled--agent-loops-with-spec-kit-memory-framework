@@ -1,0 +1,9 @@
+thread 'components::tab_bar::tests::a_compact_strip_keeps_the_inbox_count_beside_its_digit' (285347242) panicked at src/components/tab_bar.rs:425:9:
+assertion `left == right` failed
+  left: " 1  2  3  4 Chat"
+ right: " 1  2 (2)  3  4 Chat"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 552 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

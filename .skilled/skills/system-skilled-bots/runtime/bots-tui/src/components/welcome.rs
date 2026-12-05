@@ -20,7 +20,7 @@ use crate::components::status_mark::{marker, state_color};
 use crate::ids::Tab;
 use crate::model::RunState;
 use crate::state::{chat_bots, State};
-use crate::style::look::{Look, Surface};
+use crate::style::look::Look;
 use crate::text::age::age;
 use crate::text::{clip, printable};
 
@@ -91,8 +91,7 @@ pub fn welcome_rows(
         .max()
         .unwrap_or(0);
     if rows < 3 || block > width {
-        let folded = centred(look, &[(FOLDED.to_string(), Kind::Key)], width)
-            .patch_style(look.surface_style(Surface::Raised));
+        let folded = centred(look, &[(FOLDED.to_string(), Kind::Key)], width);
         let mut out = vec![(Line::default(), Vec::new()); (rows - 1) / 2];
         out.push((folded, vec![(0, width, Target::Help)]));
         return out;
@@ -120,18 +119,7 @@ pub fn welcome_rows(
     while built.last().is_some_and(|(line, _)| line.spans.is_empty()) {
         built.pop();
     }
-    // The pane paints a line's row across the body's whole width only where the line stands on the
-    // raised fill, so every line the block keeps carries it, the blank line under the heading
-    // included, and the rows that centre the block stay on the page.
-    let built: Vec<WelcomeRow> = built
-        .into_iter()
-        .map(|(line, targets)| {
-            (
-                line.patch_style(look.surface_style(Surface::Raised)),
-                targets,
-            )
-        })
-        .collect();
+    // The block stands on the page inside the pane's rule, as the transcript it waits for does.
     let mut out = vec![(Line::default(), Vec::new()); (rows - built.len()) / 2];
     out.extend(built);
     out
@@ -375,22 +363,21 @@ mod tests {
         assert_eq!(rows[0].1, vec![(0, 60, Target::Help)]);
     }
 
-    /// Every line of the block stands on the raised fill, the blank line under the heading
-    /// included, while the rows that centre it stay on the page.
+    /// No line of the block, folded or whole, stands on the raised fill, so the block keeps the
+    /// page inside the pane's rule as the transcript does.
     #[test]
-    fn the_block_carries_the_raised_line_style() {
+    fn the_block_stands_on_the_page() {
         let state = State::default();
-        let look = Look::new(&SHEET, Tier::Rgb, false, false).on(Surface::Raised);
-        let rows = welcome_rows(&state, &look, &Form::Ready("hello".to_string()), 80, 12);
-        let block = rows
-            .iter()
-            .position(|(line, _)| !line.spans.is_empty())
-            .expect("the block draws a heading");
-        for (line, _) in &rows[..block] {
-            assert!(!look.stands_on(line, Surface::Raised), "{}", words(line));
-        }
-        for (line, _) in &rows[block..] {
-            assert!(look.stands_on(line, Surface::Raised), "{}", words(line));
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        for rows in [12, 2] {
+            let drawn = welcome_rows(&state, &look, &Form::Ready("hello".to_string()), 80, rows);
+            for (line, _) in &drawn {
+                assert!(
+                    !look.stands_on(line, crate::style::look::Surface::Raised),
+                    "{}",
+                    words(line)
+                );
+            }
         }
     }
 }

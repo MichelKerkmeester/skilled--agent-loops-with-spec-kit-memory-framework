@@ -268,6 +268,20 @@ fn row_parts(
     }
 }
 
+/// What the status bar draws at its right end: the exit hint, a toast, the newest failure, the
+/// flag the tab strip had no room for or a run that just finished, and nothing at all otherwise,
+/// because the tab strip says how old the reads are and the Inbox tab counts what waits.
+pub fn bar_parts(
+    state: &State,
+    look: &Look,
+    width: usize,
+    overflow: Option<&str>,
+) -> Vec<(String, Style)> {
+    lead_parts(state, look, width, overflow)
+        .or_else(|| finished_parts(state, look))
+        .unwrap_or_default()
+}
+
 /// The status row's text at a text width: the exit hint, the failure line with the re-run command
 /// while the whole of it fits, or else the working text.
 ///

@@ -9,7 +9,7 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::text::Line;
+use ratatui::text::{Line, Span};
 
 use crate::components::detail_block::{routines_detail, routines_dock};
 use crate::components::empty_state::{filter_miss_body, routines_empty_body, title_weight};
@@ -22,10 +22,10 @@ use crate::components::routine_row::{routine_height, routine_line};
 use crate::ids::{BotId, Tab};
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::state::{PaneState, State};
-use crate::style::look::{Look, Surface};
+use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
-use crate::text::{clip, count};
+use crate::text::count;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -138,7 +138,6 @@ fn routines_body(
         PaneKind::List
     };
     let g = geometry(area, kind);
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let routines = &state.routines.rows;
     let selected = state.routines_view.selected.as_ref();
     let filter = crate::state::tab_filter(state, Tab::Routines);
@@ -151,13 +150,14 @@ fn routines_body(
             look.role(|roles| roles.row_meta),
         ),
     };
-    let rows = usize::from(area.height).saturating_sub(g.docked_rows());
-    // Every routine is its own block, so the blank rows the pane can afford stand between the
-    // routines and after the caption, and no heading opens a group.
+    let rows = g.visible;
+    // Every routine is its own block, so a blank row stands between two routines and no heading
+    // opens a group. The caption stands on the pane's rule, so its block takes no line.
     let mut heights = Vec::with_capacity(routines.len() + 1);
-    heights.push(1);
+    heights.push(0);
     heights.extend(routines.iter().map(routine_height));
-    let gaps = rhythm(&heights, rows);
+    let mut gaps = rhythm(&heights, rows);
+    gaps[0] = 0;
     let (starts, total) = block_starts(&heights, &gaps);
     let selected_block = selected
         .and_then(|key| routines.iter().position(|routine| &routine.bot_id == key))
@@ -182,33 +182,27 @@ fn routines_body(
         let gap_end = block_end.saturating_add(gaps.get(index).copied().unwrap_or(0));
         let from = at.max(start);
         let to = block_end.min(end);
-        if from < to {
-            if index == 0 {
-                lines.push(Line::styled(clip(&caption, g.width, ellipsis), weight));
-                keys.push(None);
-            } else {
-                let routine = &routines[index - 1];
-                let held =
-                    state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
-                let row_look = if held { look.held() } else { *look };
-                for line_no in from..to {
-                    let mut line = routine_line(
-                        &row_look,
-                        routine,
-                        line_no - at,
-                        selected,
-                        g.width,
-                        state.now,
-                        state.local_offset,
-                    );
-                    // A panel that is open holds the keys, so only its own list says where they act.
-                    // The row is built with the held look, so its band goes with its mark.
-                    if held && line_no == at {
-                        overlay_panel::unmark(&mut line, look);
-                    }
-                    lines.push(line);
-                    keys.push(Some(routine.bot_id.clone()));
+        if from < to && index > 0 {
+            let routine = &routines[index - 1];
+            let held = state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
+            let row_look = if held { look.held() } else { *look };
+            for line_no in from..to {
+                let mut line = routine_line(
+                    &row_look,
+                    routine,
+                    line_no - at,
+                    selected,
+                    g.width,
+                    state.now,
+                    state.local_offset,
+                );
+                // A panel that is open holds the keys, so only its own list says where they act.
+                // The row is built with the held look, so its band goes with its mark.
+                if held && line_no == at {
+                    overlay_panel::unmark(&mut line, look);
                 }
+                lines.push(line);
+                keys.push(Some(routine.bot_id.clone()));
             }
         }
         // The blank rows a block leaves behind belong to the window too, so a view that is
@@ -238,18 +232,34 @@ fn routines_body(
         });
         return (page, Vec::new(), start);
     }
-    // The frame paints the column and the dock on the raised plane, so their inks are chosen there.
-    let raised = look.on(Surface::Raised);
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
             // A body too narrow for the column and tall enough to spare the bottom rows draws four
             // lines of the same page in the dock there, so the selected routine stays in view.
-            Some(routine) if g.dock.is_some() => routines_dock(state, routine, g.width, &raised),
-            Some(routine) => routines_detail(state, routine, detail_width, &raised),
+            Some(routine) if g.dock.is_some() => routines_dock(state, routine, g.width, look),
+            Some(routine) => routines_detail(state, routine, detail_width, look),
             None => Vec::new(),
         };
+    let title = match stale {
+        Some(_) => Line::from(vec![
+            Span::raw(format!(
+                "{} {} ",
+                ROUTINES.name,
+                look.glyph(|glyphs| glyphs.separator)
+            )),
+            Span::styled(caption, weight),
+        ]),
+        None => Line::from(vec![
+            Span::raw(ROUTINES.name.to_string()),
+            Span::styled(
+                format!(" {} ", look.glyph(|glyphs| glyphs.separator)),
+                look.role(|roles| roles.row_meta),
+            ),
+            Span::raw(caption),
+        ]),
+    };
     let body = Body {
-        title: Line::default(),
+        title,
         lines,
         detail,
         kind,
@@ -338,12 +348,9 @@ mod tests {
         state.routines.error = Some("bots: routines --json exited 1: index locked".to_string());
         state.routines.last_ok_at = Some(state.now - 90_000);
         let body = routines_pane(&state, &look, Rect::new(0, 0, 100, 25));
-        assert_eq!(words(&body.lines[0]), "stale 1m");
-        assert_eq!(body.lines[0].style, title_weight(&look));
-        assert!(
-            body.title.spans.is_empty(),
-            "the caption is the list's own row"
-        );
+        // The pane's rule carries the age in the counts' place, so the list starts on its rows.
+        assert_eq!(words(&body.title), "Routines \u{b7} stale 1m");
+        assert_eq!(body.title.spans[1].style, title_weight(&look));
     }
 
     /// The blocks of a list start where the blocks before them and their blank rows end, and the

@@ -142,12 +142,18 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let look = theme.look();
     // A bar too narrow to hold its own warning hands the flag back, and the status row draws it.
     let overflow = header::draw_top_bar(frame, b.top, state, &look);
-    rule::draw(frame, b.rule, state, &look);
-    status_line::draw_status_row(frame, b.status, state, &look, overflow.as_deref());
-    footer_keys::draw(frame, b.footer, state, &look);
+    // The status bar holds the keys at its left and the status line at its right, so the line is
+    // measured first and the keys take the room it leaves.
+    // The status line stands on the chrome strip, so its inks are the ones chosen against it.
+    let status = status_line::bar_parts(
+        state,
+        &look.on(crate::style::look::Surface::Chrome),
+        usize::from(b.footer.width),
+        overflow.as_deref(),
+    );
+    footer_keys::draw(frame, b.footer, state, &look, &status);
     let split = split_body(b.body, state.sidebar());
     draw_sidebar(frame, split.sidebar, state, &look);
-    draw_divider(frame, b.body, split.divider, &look);
     // Every pane and every panel draws into the main rectangle, so a column of bots stays whole
     // and a panel never opens across the divider. A panel that is open takes the bottom of that
     // rectangle, so the pane above it is laid out in the rows it keeps and the list it holds
@@ -159,13 +165,19 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     // The Chat tab's fields dock to the bottom of that rectangle under one rule as well, so the
     // transcript and the composer above them keep the rows they leave.
     let fields = chat_fields(state, &look, split.main);
-    // A fields panel that would leave the pane no row docks above the Chat input instead, so the
-    // input keeps its row and the panel takes the rows over the transcript.
+    // A fields panel that would leave the pane no transcript row above its composer docks above
+    // the Chat input instead, so the input keeps the foot of the pane and the panel takes the
+    // rows over the transcript.
     let mut fields_main = split.main;
     let main = match &fields {
         Some(lines) => {
             let kept = overlay::dock(main, rows_of(lines)).0;
-            if kept.height == 0 && crate::layout::palette::chat_input_drawn(state) {
+            let under = main
+                .height
+                .saturating_sub(crate::layout::palette::above_input(state, main).height);
+            // The pane's top rule and one transcript row stand above the composer and its rules.
+            let short = kept.height < under.saturating_add(2);
+            if short && crate::layout::palette::chat_input_drawn(state) {
                 fields_main = crate::layout::palette::above_input(state, main);
                 main
             } else {
@@ -280,9 +292,12 @@ fn draw_chat_fields(frame: &mut Frame, main: Rect, lines: Vec<Line<'static>>, lo
 
 /// Draws the column of bots into its rectangle, marking the bot the main pane draws.
 fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &Look) {
-    let Some(area) = column else {
+    let Some(pane) = column else {
         return;
     };
+    // The column is a pane of its own that never holds the keys, titled with its count.
+    rule::draw(frame, pane, &sidebar::title(state, look), false, look);
+    let area = crate::layout::pane::inset(pane);
     // The shell's own column keeps every tile, because the design names a bot by it wherever the
     // column has the width to spend on one.
     let lines = sidebar::sidebar_lines_with_tiles(
@@ -295,23 +310,6 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
     );
     crate::components::pane_frame::band(frame, area, &lines, look);
     frame.render_widget(Paragraph::new(lines), area);
-}
-
-/// Draws the divider down every row of the body, so the column of bots and the pane read as two
-/// parts of one screen.
-fn draw_divider(frame: &mut Frame, body: Rect, divider: Option<u16>, look: &Look) {
-    let Some(column) = divider else {
-        return;
-    };
-    let glyph = look.glyph(|glyphs| glyphs.divider);
-    let style = look.role(|roles| roles.divider);
-    let buffer = frame.buffer_mut();
-    for row in 0..body.height {
-        if let Some(cell) = buffer.cell_mut((column, body.y.saturating_add(row))) {
-            cell.set_symbol(glyph);
-            cell.set_style(style);
-        }
-    }
 }
 
 /// Replaces every non-ASCII cell symbol in the frame area with its ASCII fallback.
@@ -419,14 +417,15 @@ mod tests {
         }
     }
 
-    /// The rule fills its band in the glyph the theme names, heavy under the tab it shows.
+    /// The body opens on the pane's rounded rule one column in from each edge, in the glyph the
+    /// theme names, so the tab strip above needs no rule of its own.
     #[test]
     fn rule_spans_the_width() {
         let state = sized(80, 24);
-        let light = "\u{2500}".repeat(7);
-        let heavy = "\u{2501}".repeat(12);
-        let rest = "\u{2500}".repeat(61);
-        assert_eq!(rows(&state, 80, 24)[1], format!("{light}{heavy}{rest}"));
+        assert_eq!(
+            rows(&state, 80, 24)[1],
+            format!(" \u{256d}{}\u{256e} ", "\u{2500}".repeat(76))
+        );
         let ascii = Options {
             mono: false,
             ascii: true,
@@ -434,12 +433,13 @@ mod tests {
         };
         assert_eq!(
             rows_with(&state, &ascii, 80, 24)[1],
-            format!("{}{}{}", "-".repeat(7), "=".repeat(12), "-".repeat(61))
+            format!(" +{}+ ", "-".repeat(76))
         );
     }
 
-    /// The command menu docks under one bold rule at the bottom of the pane, its title line
-    /// counting its entries and the row Enter runs marked, with no box around any of it.
+    /// The command menu docks under one rule at the bottom of the main area, under the pane it
+    /// leaves, its title line counting its entries and the row Enter runs marked, with no box
+    /// around any of it.
     #[test]
     fn palette_panel_docks_under_one_rule_at_the_bottom_of_the_pane() {
         let mut state = sized(80, 24);
@@ -449,36 +449,36 @@ mod tests {
             ..Palette::default()
         });
         let drawn = rows(&state, 80, 24);
-        // The body is rows 2 to 20, and a five-row menu plus its rule takes the last six of them.
-        assert_eq!(drawn[15].trim_end(), format!(" {}", "\u{2500}".repeat(78)));
-        assert!(drawn[16].starts_with(" Commands"), "{}", drawn[16]);
-        assert!(drawn[16].trim_end().ends_with("1 of 1"), "{}", drawn[16]);
-        assert_eq!(drawn[18].trim_end(), " /fil");
+        // The pane above keeps rows 1 to 15 and closes its rule, and the menu takes the rest.
+        assert!(drawn[15].starts_with(" \u{2570}"), "{}", drawn[15]);
+        assert_eq!(drawn[16].trim_end(), format!("  {}", "\u{2500}".repeat(76)));
+        assert!(drawn[17].starts_with("  Commands"), "{}", drawn[17]);
+        assert!(drawn[17].trim_end().ends_with("1 of 1"), "{}", drawn[17]);
+        assert_eq!(drawn[19].trim_end(), "  /fil");
         assert_eq!(
-            drawn[20].trim_end(),
-            " \u{276f} filter   rows whose bot id contains <text>"
+            drawn[21].trim_end(),
+            "  \u{276f} filter   rows whose bot id contains <text>"
         );
-        for row in &drawn[15..] {
-            assert!(!row.contains('\u{250c}'), "{row}");
+        for row in &drawn[16..23] {
+            assert!(!row.contains('\u{256d}'), "{row}");
             assert!(!row.contains('\u{2502}'), "{row}");
         }
-        assert!(!drawn[14].contains("Commands"), "{}", drawn[14]);
     }
 
-    /// The help panel docks under one bold rule as well, so the pane above it keeps its own rows
-    /// and the keys stand at the panel's first column.
+    /// The help panel docks under one rule as well, and the keys stand at the panel's first
+    /// column.
     #[test]
     fn help_panel_docks_under_one_rule_at_the_bottom_of_the_pane() {
         let mut state = sized(80, 24);
         state.help = Some(crate::state::Help::default());
-        let placed = crate::layout::palette::help(&state, Rect::new(0, 2, 80, 19));
+        let placed = crate::layout::palette::help(&state, crate::layout::frame::body_rect(&state));
         let drawn = rows(&state, 80, 24);
         let at = usize::from(placed.panel.y);
-        assert_eq!(drawn[at].trim_end(), format!(" {}", "\u{2500}".repeat(78)));
-        assert!(drawn[at + 1].starts_with(' '), "{}", drawn[at + 1]);
-        assert!(drawn[at + 1].trim_end().len() > 1, "{}", drawn[at + 1]);
-        for row in &drawn[at..] {
-            assert!(!row.contains('\u{250c}'), "{row}");
+        assert_eq!(drawn[at].trim(), "\u{2500}".repeat(76));
+        assert!(drawn[at + 1].starts_with("  "), "{}", drawn[at + 1]);
+        assert!(drawn[at + 1].trim_end().len() > 2, "{}", drawn[at + 1]);
+        for row in &drawn[at..23] {
+            assert!(!row.contains('\u{256d}'), "{row}");
             assert!(!row.contains('\u{2502}'), "{row}");
         }
     }

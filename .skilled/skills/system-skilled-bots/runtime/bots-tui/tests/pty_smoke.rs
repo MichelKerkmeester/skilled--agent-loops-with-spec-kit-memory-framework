@@ -33,9 +33,13 @@ const PHONE_ROWS: usize = 36;
 /// The row the frame draws its top bar on, where the active tab's label stands.
 const TOP_ROW: usize = 0;
 
-/// The row the frame draws its status row on, three rows above the frame's last because the status
-/// row and the two key rows are the rows under the body.
-const STATUS_ROW: usize = PHONE_ROWS - 3;
+/// The row the focused pane draws its title on, the top rule under the tab strip, where the Activity
+/// pane counts what needs you.
+const TITLE_ROW: usize = 1;
+
+/// The row the frame draws its status bar on, the frame's last: the keys and, at its right end, a
+/// failure while one stands.
+const BAR_ROW: usize = PHONE_ROWS - 1;
 
 /// How long a press of the phone rail may take to show on the screen.
 const PHONE_LIMIT: Duration = Duration::from_secs(15);
@@ -519,6 +523,13 @@ fn wait_draft_rows(
     limit: Duration,
 ) -> Vec<String> {
     let prompt = format!("❯ {first}");
+    // A row is read inside the pane's rule, so the rule's own glyphs never join the words.
+    let inner = |row: &str| {
+        let row = row.trim();
+        let row = row.strip_prefix('\u{2502}').unwrap_or(row);
+        let row = row.strip_suffix('\u{2502}').unwrap_or(row);
+        row.trim().to_string()
+    };
     let started = Instant::now();
     loop {
         let rows = {
@@ -529,7 +540,7 @@ fn wait_draft_rows(
         };
         let drawn = rows
             .windows(2)
-            .any(|pair| pair[0].trim() == prompt.as_str() && pair[1].trim() == second);
+            .any(|pair| inner(&pair[0]) == prompt.as_str() && inner(&pair[1]) == second);
         if drawn {
             return rows;
         }
@@ -1355,15 +1366,11 @@ fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_co
         &[("TERM_PROGRAM", "iTerm.app")],
         write_held_shim,
     );
-    // The status row's notice counts the open items, so it proves the first read landed with one
-    // item held back. Its exact count is waited for, because the Activity caption also says
-    // `need you` and counts activity rows rather than the held inbox read.
+    // The Inbox tab counts the open items, so its exact count proves the first read landed with
+    // one item held back. The Activity title also says `need you`, but it counts activity rows
+    // rather than the held inbox read.
     let held = open - 1;
-    let notice_text = if held == 1 {
-        "1 needs you".to_string()
-    } else {
-        format!("{held} need you")
-    };
+    let notice_text = format!("Inbox ({held})");
     wait_screen(&session.output, &notice_text, Duration::from_secs(15));
     let offset = written(&session.output);
     std::fs::write(dir.join(SHOWN_MARKER), b"").expect("the marker is written");
@@ -1790,8 +1797,8 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
 
     let mut held = start_held_screen(&dir, false, true);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal, and the next poll is five seconds away.
@@ -1825,8 +1832,8 @@ fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
 
     let mut held = start_held_screen(&dir, false, true);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // SAFETY: `held.running.child.id()` is the pid of the child this test spawned and `SIGTERM`
     // only asks that process to end.
@@ -1866,8 +1873,8 @@ fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
 
     let mut held = start_held_screen(&dir, true, true);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal, and the next poll is five seconds away.
@@ -1902,8 +1909,8 @@ fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
 
     let mut held = start_held_screen(&dir, false, false);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal.
@@ -1955,7 +1962,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the first frame at the phone's size",
         PHONE_LIMIT,
-        |rows| row_holds(rows, TOP_ROW, "Activity") && row_holds(rows, STATUS_ROW, "need you"),
+        |rows| row_holds(rows, TOP_ROW, "Activity") && row_holds(rows, TITLE_ROW, "need you"),
     );
 
     // Alt plus a digit is what the rail sends for the four tab keys. The Chat tab keeps the bot the
@@ -2030,8 +2037,8 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         |rows| mark_row(rows) == Some(marked),
     );
 
-    // The two paging keys page the same list. The status row keeps the notice it draws while nothing
-    // has failed, so a page that raised a failure is caught by the line it would have replaced.
+    // The two paging keys page the same list. The status bar draws no failure while nothing has
+    // failed, so a page that raised one is caught by the mark it would draw there.
     press(&mut session.keys, b"\x1b[5~");
     press(&mut session.keys, b"\x1b[6~");
     wait_screen_from(
@@ -2041,7 +2048,11 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the paged list with no failure in the status row",
         PHONE_LIMIT,
-        |rows| mark_row(rows) != Some(marked) && row_holds(rows, STATUS_ROW, "need you"),
+        |rows| {
+            mark_row(rows) != Some(marked)
+                && row_holds(rows, TITLE_ROW, "need you")
+                && !row_holds(rows, BAR_ROW, "\u{2717}")
+        },
     );
     press(&mut session.keys, b"\x1b[5~");
     wait_screen_from(
@@ -2051,7 +2062,11 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the list back on its first row",
         PHONE_LIMIT,
-        |rows| mark_row(rows) == Some(marked) && row_holds(rows, STATUS_ROW, "need you"),
+        |rows| {
+            mark_row(rows) == Some(marked)
+                && row_holds(rows, TITLE_ROW, "need you")
+                && !row_holds(rows, BAR_ROW, "\u{2717}")
+        },
     );
 
     // Enter on the inbox opens the answer panel, whose first line puts two spaces between the ask and
@@ -2174,9 +2189,9 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         cleared,
         PHONE_COLS,
         PHONE_ROWS,
-        "the status row the redraw draws again",
+        "the status bar the redraw draws again",
         PHONE_LIMIT,
-        |rows| row_holds(rows, STATUS_ROW, "need you"),
+        |rows| row_holds(rows, BAR_ROW, "exit"),
     );
 
     // The first Ctrl+C draws the exit hint and the second one leaves. The chat draft is kept when the

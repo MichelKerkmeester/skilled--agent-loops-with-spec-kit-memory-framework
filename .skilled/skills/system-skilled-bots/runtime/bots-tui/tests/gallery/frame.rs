@@ -15,7 +15,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
-use bots_tui::components::pane_title::{chat_title, filtered_title, stale_title};
+use bots_tui::components::pane_title::{chat_title, filtered_title, rule_title, stale_title};
 use bots_tui::components::{banner, footer_keys, header, rule, sidebar, status_line, too_small};
 use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::ExitKey;
@@ -85,42 +85,24 @@ pub fn entries() -> Vec<Entry> {
         entry("tab_bar", "an unseen run", 140, 1, |frame, area, look| {
             let _ = header::draw_top_bar(frame, area, &unseen_state(Tab::Chat), look);
         }),
-        entry(
-            "rule",
-            "under the first tab",
-            100,
-            1,
-            |frame, area, look| rule::draw(frame, area, &state_on(Tab::Activity), look),
-        ),
-        // The count widens the label, so the underline reaches further under an open inbox.
-        entry(
-            "rule",
-            "under the inbox count",
-            46,
-            1,
-            |frame, area, look| rule::draw(frame, area, &counts_on(Tab::Inbox), look),
-        ),
-        entry("rule", "under the last tab", 24, 1, |frame, area, look| {
-            rule::draw(frame, area, &counts_on(Tab::Chat), look)
+        // The pane rule that holds the keys: the title on the top edge in the accent, the counts in
+        // their state's colour, and the four rounded corners.
+        entry("rule", "focused with counts", 60, 4, |frame, area, look| {
+            let title = rule_title(
+                "Activity",
+                "1 needs you \u{b7} 2 working \u{b7} 1 failed",
+                look,
+            );
+            rule::draw(frame, area, &title, true, look)
         }),
-        // The column of bots breaks the rule where its divider rises to it, so the tee is drawn in
-        // the weight the cells beside it already carry: the light rule where the active tab leaves
-        // that column light, and the tab's own underline where it covers the column. The state is a
-        // whole 140x40 frame, because the column arrives at a width and never below it.
-        entry(
-            "rule",
-            "over the bots divider",
-            140,
-            1,
-            |frame, area, look| rule::draw(frame, area, &sidebar_state(Tab::Activity), look),
-        ),
-        entry(
-            "rule",
-            "under the tab over the bots divider",
-            140,
-            1,
-            |frame, area, look| rule::draw(frame, area, &sidebar_state(Tab::Inbox), look),
-        ),
+        // Every other pane draws its rule and title quiet.
+        entry("rule", "quiet", 40, 3, |frame, area, look| {
+            rule::draw(frame, area, &Line::from("hello"), false, look)
+        }),
+        // A title too long for the edge is cut with the ellipsis.
+        entry("rule", "a long title", 16, 3, |frame, area, look| {
+            rule::draw(frame, area, &Line::from("Activity and more"), true, look)
+        }),
         // The column draws its own rectangle, which is the one the shell hands it beside the pane.
         entry("sidebar", "four bots", 29, 35, |frame, area, look| {
             let lines = sidebar::sidebar_lines(
@@ -196,7 +178,7 @@ pub fn entries() -> Vec<Entry> {
                 caret: 2,
                 bottom: Some(Line::from(divider.repeat(usize::from(area.width)))),
             };
-            paint(frame, area, look, body, Some(composer), false);
+            paint(frame, area, look, body, Some(composer), false, true);
         }),
         // The list tab's body at a width that splits: the rows at the left and the selected row's
         // page beside them, which is where the tile, the ask and the facts are drawn.
@@ -208,7 +190,7 @@ pub fn entries() -> Vec<Entry> {
                 Payload::Activity(pane_support::activity_fixture()),
             );
             let body = activity_pane(&state, look, area);
-            paint(frame, area, look, body, None, false);
+            paint(frame, area, look, body, None, false, true);
         }),
         // The one body that still sets a rule between its halves, so the divider is drawn here.
         entry("pane_frame", "wide chat", 120, 10, |frame, area, look| {
@@ -226,7 +208,7 @@ pub fn entries() -> Vec<Entry> {
                 ],
                 kind: PaneKind::Chat,
             };
-            paint(frame, area, look, body, None, false);
+            paint(frame, area, look, body, None, false, true);
         }),
         entry("pane_title", "plain", 48, 1, |frame, area, look| {
             let mut state = chat_support::base(80, 24);
@@ -350,7 +332,7 @@ pub fn entries() -> Vec<Entry> {
             status_line::draw_status(frame, area, &state, look)
         }),
         entry("footer_keys", "list", 80, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Routines), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Routines), look, &[])
         }),
         // A selected needs-you row puts the key that answers it first.
         entry(
@@ -358,33 +340,33 @@ pub fn entries() -> Vec<Entry> {
             "needs-you row",
             80,
             2,
-            |frame, area, look| footer_keys::draw(frame, area, &needs_you_row_state(), look),
+            |frame, area, look| footer_keys::draw(frame, area, &needs_you_row_state(), look, &[]),
         ),
         entry("footer_keys", "inbox", 80, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Inbox), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Inbox), look, &[])
         }),
         entry("footer_keys", "chat", 80, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Chat), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Chat), look, &[])
         }),
         entry("footer_keys", "typing", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Chat);
             state.chat_view.mode = ChatMode::Typing;
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         entry("footer_keys", "answer panel", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Inbox);
             state.overlay = Some(overlay());
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         entry("footer_keys", "palette", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Inbox);
             state.palette = Some(Palette::default());
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         entry("footer_keys", "help", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Inbox);
             state.help = Some(Help::default());
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         // A drag over two rows marks the end of the first and the start of the second.
         entry("selection_mark", "two rows", 20, 2, |frame, area, look| {
@@ -404,7 +386,7 @@ pub fn entries() -> Vec<Entry> {
         }),
         // A label that does not fit is dropped whole, so a narrow row keeps the keys that matter.
         entry("footer_keys", "shortened", 30, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Activity), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Activity), look, &[])
         }),
     ]
 }

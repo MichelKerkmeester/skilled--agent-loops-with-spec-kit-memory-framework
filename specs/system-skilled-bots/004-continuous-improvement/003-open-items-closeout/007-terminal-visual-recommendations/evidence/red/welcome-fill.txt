@@ -1,0 +1,6 @@
+Red: the welcome block kept the raised fill under page inks after the transcript moved onto the
+page, so its folded line drew an ink nothing chose against that fill.
+cargo test --locked --test golden
+thread 'dl_sweep_every_recorded_state_keeps_its_cells' panicked at tests/golden.rs:3171:17:
+sizes: the chat tab 24x8 dark (9, 3) draws "?" in Reset on a fill, and no ink a surface chose is that colour
+Fix: welcome_rows draws its block on the page inside the pane's rule.

@@ -14,25 +14,30 @@ pub const MIN_COLS: u16 = 24;
 /// The shortest frame the shell draws, read beside `MIN_COLS` by the frame and the key logic.
 pub const MIN_ROWS: u16 = 8;
 
-/// The rows the five bands around the body take, the top bar, the rule, the status row and the two
-/// footer rows, read by the key logic to work out the body rows.
-pub const CHROME_ROWS: u16 = 5;
+/// The rows the two bands around the body take, the tab strip and the status bar, read by the key
+/// logic to work out the body rows.
+pub const CHROME_ROWS: u16 = 2;
+
+/// The page columns at each side of the body, so a pane's rule never sits on the terminal's own
+/// first or last cell, read by the frame and by the key logic that measures the main region.
+pub const BODY_MARGIN: u16 = 1;
 
 /// The width from which the frame draws the bots sidebar beside the pane, read by the key logic so
 /// a key measures the pane the sidebar leaves rather than the whole terminal.
 pub const SIDEBAR_FROM: u16 = 132;
 
-/// The columns the bots sidebar takes at the body's left edge, read by the body split and by the
-/// rule the divider meets, so the column of bots, the line and the pane stay aligned.
-pub const SIDEBAR_WIDTH: u16 = 29;
+/// The columns the bots column's pane takes at the body's left edge, its rule included, read by
+/// the body split so the column of bots and the panes beside it stay aligned.
+pub const SIDEBAR_WIDTH: u16 = 30;
 
 /// The columns a list keeps beside the sidebar, so its rows stay one width as the frame widens
 /// rather than growing with every column the terminal gains.
 pub const SIDEBAR_LIST: u16 = 48;
 
-/// The width from which a list tab draws its detail text beside the list, so a body narrower
-/// than this one draws the list alone.
-pub const DETAIL_FROM: u16 = 100;
+/// The main region's width from which a list tab draws its detail in a pane beside the list,
+/// which is a 100-column terminal less the body's two margin columns, so a narrower region
+/// draws the list alone.
+pub const DETAIL_FROM: u16 = 98;
 
 /// The width from which the detail column shows, read by the key logic so a key knows it is drawn.
 pub const WIDE: u16 = 120;

@@ -2,10 +2,9 @@
 // MODULE: Raised Welcome Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The welcome block the chat pane centres while the chosen bot's conversation holds no turn
-//! stands on the raised sheet across the body's whole width, its blank row and its key lines
-//! included, while the caption above it, the rows that centre it, the rows under it and the status
-//! row keep the page. A mono screen keeps no fill, so the words alone carry the block.
+//! The welcome block the chat pane centres while the chosen bot's conversation holds no turn keeps
+//! the page inside the pane's rule, as the transcript it waits for does, its blank row and its key
+//! lines included. A mono screen keeps no fill, so the words alone carry the block.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -15,7 +14,6 @@ use ratatui::Terminal;
 
 use super::support::*;
 use bots_tui::ids::{BotId, Tab};
-use bots_tui::layout::chat::chat_captioned;
 use bots_tui::layout::frame::{bands, body_rect};
 use bots_tui::screens::chat::chat_pane;
 use bots_tui::state::{Payload, State};
@@ -116,6 +114,8 @@ fn composer_rows(size: &str, state: &State, body: Rect) -> Rows {
     let look = Theme::new(&colour()).look();
     let (_, block) = chat_pane(state, &look, body);
     let block = block.unwrap_or_else(|| panic!("{size} keeps no composer to read"));
+    // The composer stands at the foot of the text inside the pane's rule.
+    let body = bots_tui::layout::pane::inset(body);
     let lines = block.lines.len().max(1);
     let framed = block.top.is_some() && usize::from(body.height) >= lines + 2;
     let height = u16::try_from(lines)
@@ -142,14 +142,21 @@ fn row_text(cells: &Buffer, y: u16, body: Rect) -> String {
 
 /// The first and the last row the welcome block draws on, read from the text of a frame that keeps
 /// no fill, so a case reads the rows the block fills rather than the rows a paint claims.
-fn block_rows(size: &str, state: &State, body: Rect, taken: Rows, cells: &Buffer) -> (u16, u16) {
-    let first = body.top() + u16::from(chat_captioned(state)) * 2;
+fn block_rows(size: &str, body: Rect, taken: Rows, cells: &Buffer) -> (u16, u16) {
+    // The pane's top rule carries the title, so the block's rows start under it.
+    let first = body.top().saturating_add(1);
     let last = taken.above();
     assert!(
         first <= last,
         "{size} row {first} leaves no row above the composer at row {last}"
     );
-    let drawn = |y: u16| !row_text(cells, y, body).trim().is_empty();
+    let drawn = |y: u16| {
+        !row_text(cells, y, body)
+            .trim()
+            .trim_matches('\u{2502}')
+            .trim()
+            .is_empty()
+    };
     let top = (first..=last).find(|y| drawn(*y)).unwrap_or_else(|| {
         panic!("{size} draws no welcome row between row {first} and row {last}")
     });
@@ -157,25 +164,17 @@ fn block_rows(size: &str, state: &State, body: Rect, taken: Rows, cells: &Buffer
     (top, bottom)
 }
 
-/// Asserts one block row stands on the raised fill across the body's width and every glyph on it
-/// keeps an ink of its own, so no word of the block vanishes into the sheet it was lifted onto.
+/// Asserts one block row keeps the page across the body's width, as the transcript it waits for
+/// does, so the block reads by its words alone.
 fn assert_raised(size: &str, body: Rect, cells: &Buffer, y: u16) {
     for x in body.left()..body.right() {
         let cell = &cells[(x, y)];
-        assert_eq!(
+        assert_ne!(
             cell.bg,
             RAISED,
-            "{size} row {y} cell ({x},{y}) draws {:?} off the raised fill",
+            "{size} row {y} cell ({x},{y}) draws {:?} on the raised fill",
             cell.symbol()
         );
-        if cell.symbol() != " " {
-            assert_ne!(
-                cell.fg,
-                Color::Reset,
-                "{size} row {y} cell ({x},{y}) draws {:?} in the page's ink",
-                cell.symbol()
-            );
-        }
     }
 }
 
@@ -237,23 +236,22 @@ fn assert_mono(size: &str, state: &State, colour: &Buffer) {
 // 5. THE TEST
 // ───────────────────────────────────────────────────────────────────
 
-/// The welcome block reads as one raised sheet across the body's whole width, from its first word
-/// to its last key line and the blank row between them, while the caption, the rows that centre
-/// it, the rows under it and the status row keep the page. A mono screen keeps no fill and adds no
-/// row, so the block alone carries its words.
+/// The welcome block keeps the page inside the pane's rule from its first word to its last key
+/// line, as the rows that centre it, the rows under it and the status bar do. A mono screen keeps
+/// no fill and adds no row, so the block alone carries its words.
 #[test]
 fn dl_17_welcome_block_stands_on_the_raised_pair() {
     for (cols, rows) in SIZES {
         let size = format!("{cols}x{rows}");
         let state = welcome_state(cols, rows);
         let body = body_rect(&state);
-        let status = bands(Rect::new(0, 0, cols, rows)).status;
+        let status = bands(Rect::new(0, 0, cols, rows)).footer;
         let drawn = shell(&state, &colour());
         let plain = shell(&state, &mono());
         let taken = composer_rows(&size, &state, body);
         // The rows are read from a frame that keeps no fill, so the glyphs alone say which rows the
         // block draws on and a blank row inside it is still one of them.
-        let (first, last) = block_rows(&size, &state, body, taken, &plain);
+        let (first, last) = block_rows(&size, body, taken, &plain);
         for y in first..=last {
             assert_raised(&size, body, &drawn, y);
         }

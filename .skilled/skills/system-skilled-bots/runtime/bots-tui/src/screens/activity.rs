@@ -12,7 +12,6 @@ use ratatui::layout::Rect;
 use ratatui::text::{Line, Span};
 
 use crate::components::activity_row::{activity_row_line, activity_row_lines};
-use crate::components::clip_spans;
 use crate::components::detail_block::{activity_detail, activity_dock};
 use crate::components::empty_state::{activity_empty_body, filter_miss_body, title_weight};
 use crate::components::error_body::error_body;
@@ -21,12 +20,13 @@ use crate::components::loading::loading_body;
 use crate::components::overlay_panel;
 use crate::components::pane_frame::{row_at, Body, Pane};
 use crate::components::pane_title::filtered_title;
+use crate::components::pane_title::rule_title;
 use crate::components::sidebar;
 use crate::ids::Tab;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{ActivityGroup, ActivityRow, RunState};
 use crate::state::{activity_key, ActivityKey, PaneState, State};
-use crate::style::look::{Look, Surface};
+use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
 use crate::text::count;
@@ -238,21 +238,20 @@ fn activity_listing(
 /// Adds the column of bots under an empty activity page, in the two-line form the sidebar draws
 /// them in while every bot fits, so a pane too narrow for the sidebar still names its bots.
 ///
-/// The column is a list, so it reads from the pane's first column, and the page's words keep a
-/// margin of their own above it rather than the inset a page normally takes at its sides.
+/// The column is a list, so it reads from the pane's first text column, the column the page's
+/// words above it start in too.
 fn bots_under(state: &State, look: &Look, area: Rect, body: Body) -> Body {
     if state.sidebar() {
         return body;
     }
     let mut body = body;
-    for line in &mut body.lines {
-        line.spans.insert(0, Span::raw(" "));
-    }
     body.kind = PaneKind::SidebarPage;
-    // One blank row stands between the sentence and the first bot, and the column takes whatever
-    // rows the page has left.
-    let rows = usize::from(area.height).saturating_sub(body.lines.len() + 1);
+    // One blank row stands between the sentence and the column's own count, which the side bar
+    // draws on its rule, then a blank, and the column takes whatever rows the page has left.
+    let rows = usize::from(area.height).saturating_sub(body.lines.len() + 3);
     if rows > 0 {
+        body.lines.push(Line::default());
+        body.lines.push(sidebar::title(state, look));
         body.lines.push(Line::default());
         body.lines.extend(sidebar::sidebar_lines_with_tiles(
             state,
@@ -280,18 +279,18 @@ fn activity_body(
         PaneKind::List
     };
     let g = geometry(area, kind);
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let selected = state.activity_view.selected.as_ref();
     // The caption heads the list as its own first line, so it scrolls with the rows it counts and
     // the list draws every row the body holds.
     let (text, weight) = match header {
-        Header::Counts(text) => (text, look.role(|roles| roles.row_meta)),
-        Header::Stale(text) => (text, title_weight(look)),
+        Header::Counts(text) => (text, None),
+        Header::Stale(text) => (text, Some(title_weight(look))),
     };
-    let visible = usize::from(area.height).saturating_sub(g.docked_rows());
-    // One block per part of the list: the caption, then each group's heading and its own rows.
+    let visible = g.visible;
+    // One block per part of the list: the caption, which the pane's rule carries and so takes no
+    // line, then each group's heading and its own rows.
     let mut heights: Vec<usize> = Vec::with_capacity(kept.len() + 1);
-    heights.push(1);
+    heights.push(0);
     for group in kept {
         let rows: usize = group
             .rows
@@ -300,7 +299,8 @@ fn activity_body(
             .sum();
         heights.push(1 + rows);
     }
-    let gaps = rhythm(&heights, visible);
+    let mut gaps = rhythm(&heights, visible);
+    gaps[0] = 0;
     // The display line each block starts on, so the selection can name the lines it needs.
     let mut starts: Vec<usize> = Vec::with_capacity(heights.len());
     let mut total = 0usize;
@@ -339,14 +339,6 @@ fn activity_body(
         lines: Vec::with_capacity(visible),
         keys: Vec::with_capacity(visible),
     };
-    window.add(
-        0,
-        clip_spans(vec![Span::styled(text, weight)], g.width, ellipsis),
-        None,
-    );
-    for gap in 0..gaps[0] {
-        window.add(1 + gap, Line::default(), None);
-    }
     for (index, group) in kept.iter().enumerate() {
         let block = first_group + index;
         let heading = starts[block];
@@ -407,17 +399,26 @@ fn activity_body(
         });
         return (page, Vec::new(), start);
     }
-    // The dock and the column draw on the raised surface, so their ink is chosen against it.
-    let raised = look.on(Surface::Raised);
     let detail = match selected.and_then(|key| find_row(kept, key)) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
         // lines of the same page in the dock there, so the selected row's facts stay on screen.
-        Some(row) if g.dock.is_some() => activity_dock(state, row, g.width, &raised),
-        Some(row) => activity_detail(state, row, detail_width, &raised),
+        Some(row) if g.dock.is_some() => activity_dock(state, row, g.width, look),
+        Some(row) => activity_detail(state, row, detail_width, look),
         None => Vec::new(),
     };
+    let title = match weight {
+        Some(weight) => Line::from(vec![
+            Span::raw(format!(
+                "{} {} ",
+                ACTIVITY.name,
+                look.glyph(|glyphs| glyphs.separator)
+            )),
+            Span::styled(text, weight),
+        ]),
+        None => rule_title(ACTIVITY.name, &text, look),
+    };
     let body = Body {
-        title: Line::default(),
+        title,
         lines: window.lines,
         detail,
         kind,
@@ -558,21 +559,21 @@ mod tests {
         let narrow = state_at(100, 30, Vec::new());
         let body = activity_pane(&narrow, &look, Rect::new(0, 0, 100, 25));
         let drawn: Vec<String> = body.lines.iter().map(words).collect();
-        // The column of bots holds the pane's first column, so the words above it keep a margin of
-        // their own and the column starts where the side bar would stand.
-        assert_eq!(drawn[0], " No items yet");
+        // The words above the column of bots start in the pane's first text column, as the rows
+        // of a list do, and the column's own count heads it there too.
+        assert_eq!(drawn[0], "No items yet");
         assert_eq!(
             drawn[1],
-            " When a bot takes on something for you, it shows up here"
+            "When a bot takes on something for you, it shows up here"
         );
         assert_eq!(
             drawn[2],
-            " with what it is doing and what it needs from you."
+            "with what it is doing and what it needs from you."
         );
         assert_eq!(drawn[3], "", "a blank row stands above the bots list");
-        assert_eq!(drawn[4], " Bots 1");
+        assert_eq!(drawn[4], "Bots 1");
         assert_eq!(drawn[5], "");
-        assert_eq!(drawn[6], "  H  hello");
+        assert_eq!(drawn[6], " H  hello");
         assert_eq!(body.kind, PaneKind::SidebarPage);
 
         // At the width the sidebar draws at the column stands beside the pane, so the page ends
@@ -592,13 +593,10 @@ mod tests {
         state.activity.error = Some("bots: activity --json exited 1: index locked".to_string());
         state.activity.last_ok_at = Some(state.now - 90_000);
         let body = activity_pane(&state, &look, Rect::new(32, 2, 106, 35));
-        assert_eq!(words(&body.lines[0]), "stale 1m");
-        assert_eq!(body.lines[0].spans[0].style, title_weight(&look));
-        assert_eq!(words(&body.lines[2]), "Group 1");
-        assert!(
-            body.title.spans.is_empty(),
-            "the caption is the list's own row"
-        );
+        // The pane's rule carries the age in the counts' place, so the list starts on its rows.
+        assert_eq!(words(&body.title), "Activity \u{b7} stale 1m");
+        assert_eq!(body.title.spans[1].style, title_weight(&look));
+        assert_eq!(words(&body.lines[0]), "Group 1");
     }
 
     /// A body too narrow for the detail column and tall enough to spare the bottom rows docks four

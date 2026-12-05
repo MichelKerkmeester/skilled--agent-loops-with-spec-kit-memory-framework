@@ -18,13 +18,14 @@ use crate::text::printable;
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// The heading line a group draws above its own rows, naming how many rows the group holds.
+/// The heading line a group draws above its own rows: its name in the heading's weight, then how
+/// many rows it holds in the quiet ink, so the name is what the eye lands on.
 pub fn line(title: &str, count: usize, width: usize, look: &Look) -> Line<'static> {
     clip_spans(
-        vec![Span::styled(
-            format!("{} {count}", printable(title)),
-            look.role(|roles| roles.group_heading),
-        )],
+        vec![
+            Span::styled(printable(title), look.role(|roles| roles.group_heading)),
+            Span::styled(format!(" {count}"), look.role(|roles| roles.row_meta)),
+        ],
         width,
         look.glyph(|glyphs| glyphs.ellipsis),
     )
@@ -41,14 +42,15 @@ mod tests {
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 
-    /// The count rides on the heading's own line in the heading's own role, so a group reads as
-    /// one quiet line above its rows and never as a row of its own.
+    /// The name takes the heading's weight and the count after it the quiet ink.
     #[test]
     fn the_heading_names_the_count_of_its_rows() {
         let look = Look::new(&SHEET, Tier::C16, false, false);
         let drawn = line("Needs you", 2, 24, &look);
-        assert_eq!(drawn.spans.len(), 1);
-        assert_eq!(drawn.spans[0].content, "Needs you 2");
+        assert_eq!(drawn.spans.len(), 2);
+        assert_eq!(drawn.spans[0].content, "Needs you");
         assert_eq!(drawn.spans[0].style, look.role(|roles| roles.group_heading));
+        assert_eq!(drawn.spans[1].content, " 2");
+        assert_eq!(drawn.spans[1].style, look.role(|roles| roles.row_meta));
     }
 }

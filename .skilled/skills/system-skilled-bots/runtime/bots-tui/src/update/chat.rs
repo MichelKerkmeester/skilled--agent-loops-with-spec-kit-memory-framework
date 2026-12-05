@@ -1219,7 +1219,7 @@ mod on_chat_action {
     use crate::ids::ItemId;
     use crate::keys::Context;
     use crate::layout::chat::{
-        chat_captioned, chat_composer_framed, chat_text_lines, chat_window, ChatLine, TextLine,
+        chat_composer_framed, chat_text_lines, chat_window, ChatLine, TextLine,
     };
     use crate::model::{InboxItem, ItemState, Message, Role, StatusPayload, StatusRow};
     use crate::state::{context_stack, FailKind, Msg, Palette, Size, Verb};
@@ -1589,7 +1589,9 @@ mod on_chat_action {
         });
 
         // The read never landed, so the pane is loading, and a loading pane frames its composer
-        // as every other state with a bot does.
+        // as every other state with a bot does. Twenty-one terminal rows leave thirteen for the
+        // transcript.
+        state.size.rows = 21;
         let rows = chat_window_rows(&state);
         assert_eq!(rows, 13);
         let window = chat_window(&state, chat_width(&state), rows);
@@ -1608,23 +1610,22 @@ mod on_chat_action {
         assert!(window.len() <= rows);
     }
 
-    /// The caption and the composer's rules cost the transcript their own rows, and the blank row
-    /// above the composer is kept only while the body can spare it, so a body too short for the
-    /// frame gives every row it has to the newest lines.
+    /// The composer's rules cost the transcript their own rows, and the blank row above the
+    /// composer is kept only while the body can spare it, so a body too short for the frame gives
+    /// every row it has to the newest lines. The caption stands on the pane's rule and costs none.
     #[test]
     fn window_rows_leave_room_for_the_caption_and_the_composer() {
         let mut state = state_on_chat();
         state.chat.last_ok_at = Some(0);
-        // Twenty-four terminal rows leave nineteen body rows: the caption's two, the composer's
-        // three, the blank row above the composer and thirteen rows of transcript.
-        assert_eq!(state.body_rows(), 19);
-        assert_eq!(chat_window_rows(&state), 13);
+        // Twenty-four terminal rows leave twenty body rows inside the pane's rule: the composer's
+        // three, the blank row above the composer and sixteen rows of transcript.
+        assert_eq!(state.body_rows(), 20);
+        assert_eq!(chat_window_rows(&state), 16);
 
-        // A phone in landscape leaves seven body rows, which is under the height the caption and
-        // the rules need, so the composer keeps one bare row and the transcript takes the rest.
-        state.size = Size { cols: 92, rows: 12 };
+        // A phone in landscape leaves seven body rows, which is under the height the rules need,
+        // so the composer keeps one bare row and the transcript takes the rest.
+        state.size = Size { cols: 92, rows: 11 };
         assert!(!chat_composer_framed(&state));
-        assert!(!chat_captioned(&state));
         assert_eq!(chat_window_rows(&state), 5);
     }
 
@@ -1649,14 +1650,15 @@ mod on_chat_action {
             state: ItemState::Open,
             ..InboxItem::default()
         }];
-        // Forty terminal rows leave thirty-five body rows: the caption's two, the composer's three,
-        // the ask's one and the blank row above the composer leave twenty-eight for the transcript.
-        assert_eq!(state.body_rows(), 35);
-        assert_eq!(chat_window_rows(&state), 28);
+        // Forty terminal rows leave thirty-six body rows inside the pane's rule: the composer's
+        // three, the ask's one and the blank row above the composer leave thirty-one for the
+        // transcript.
+        assert_eq!(state.body_rows(), 36);
+        assert_eq!(chat_window_rows(&state), 31);
 
         // The same body with the item answered keeps the ask's row for the transcript.
         state.inbox.rows[0].state = ItemState::Answered;
-        assert_eq!(chat_window_rows(&state), 29);
+        assert_eq!(chat_window_rows(&state), 32);
     }
 
     /// The scroll stops at the lines above the window and comes back to the bottom.

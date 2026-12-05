@@ -2,9 +2,9 @@
 // MODULE: Composer Sheet Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The chat composer stands on the raised sheet, its two rules and every input row read as one
-//! surface across the body's width, while a mono screen keeps no fill at all and the bot picker,
-//! which keeps no composer, raises nothing.
+//! The chat composer stands on the page between its two rules inside the pane, its rules and every
+//! input row keeping no fill, while a mono screen draws the same words and the bot picker, which
+//! keeps no composer, raises nothing.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -178,6 +178,8 @@ fn composer_rows(size: &str, input: Input, state: &State, body: Rect) -> Rows {
     let (_, block) = chat_pane(state, &look, body);
     let block =
         block.unwrap_or_else(|| panic!("{size} {} input keeps no composer to read", input.name()));
+    // The composer stands at the foot of the text inside the pane's rule.
+    let body = bots_tui::layout::pane::inset(body);
     let lines = block.lines.len().max(1);
     let framed = block.top.is_some() && usize::from(body.height) >= lines + 2;
     let height = u16::try_from(lines)
@@ -215,28 +217,19 @@ fn prompt_cell(size: &str, input: Input, body: Rect, cells: &Buffer) -> (u16, u1
         })
 }
 
-/// Asserts every cell of the composer's rows stands on the raised fill and every glyph on them
-/// keeps an ink of its own, so no word of the input vanishes into the sheet it was lifted onto.
+/// Asserts every cell of the composer's rows stands on the page inside the pane's rule, as the
+/// transcript above it does, so the input reads by its two rules rather than by a sheet.
 fn assert_sheet(size: &str, input: Input, body: Rect, cells: &Buffer, rows: Rows) {
     for y in rows.all() {
         for x in body.left()..body.right() {
             let cell = &cells[(x, y)];
             assert_eq!(
                 cell.bg,
-                RAISED,
-                "{size} {} input ({x},{y}) draws {:?} off the raised fill",
+                Color::Reset,
+                "{size} {} input ({x},{y}) draws {:?} off the page",
                 input.name(),
                 cell.symbol()
             );
-            if cell.symbol() != " " {
-                assert_ne!(
-                    cell.fg,
-                    Color::Reset,
-                    "{size} {} input ({x},{y}) draws {:?} in the page's ink",
-                    input.name(),
-                    cell.symbol()
-                );
-            }
         }
     }
 }
@@ -262,8 +255,7 @@ fn assert_page_above(size: &str, input: Input, body: Rect, cells: &Buffer, rows:
 }
 
 /// Asserts the welcome block stands over the composer: some body row of it draws a glyph, so the
-/// block really is there, and the row just over the composer stands with the block, on the raised
-/// sheet while one of its rows still draws and on the page once its rows have ended.
+/// block really is there, and the row just over the composer keeps the page as the block does.
 fn assert_welcome_above(size: &str, input: Input, body: Rect, cells: &Buffer, rows: Rows) {
     let above = rows.above();
     let last = above.min(body.bottom().saturating_sub(1));
@@ -274,25 +266,13 @@ fn assert_welcome_above(size: &str, input: Input, body: Rect, cells: &Buffer, ro
         "{size} {} input draws no welcome glyph on a body row above the composer",
         input.name()
     );
-    let blank = (body.left()..body.right()).all(|x| cells[(x, above)].symbol() == " ");
     for x in body.left()..body.right() {
-        let cell = &cells[(x, above)];
-        if blank {
-            assert_ne!(
-                cell.bg,
-                RAISED,
-                "{size} {} input ({x},{above}) raises the page row the welcome ends on",
-                input.name()
-            );
-        } else {
-            assert_eq!(
-                cell.bg,
-                RAISED,
-                "{size} {} input ({x},{above}) draws {:?} off the raised sheet the welcome stands on",
-                input.name(),
-                cell.symbol()
-            );
-        }
+        assert_ne!(
+            cells[(x, above)].bg,
+            RAISED,
+            "{size} {} input ({x},{above}) raises the row above the composer",
+            input.name()
+        );
     }
 }
 
@@ -372,11 +352,10 @@ fn assert_mono(size: &str, input: Input, state: &State, colour: &Drawn) {
 // 5. THE TEST
 // ───────────────────────────────────────────────────────────────────
 
-/// The composer reads as one raised input: its rule above, every row of a draft, its rule below
-/// and the four looks the input takes all stand on the sheet across the body's width, the status
-/// row under it stays on the page, the row above it keeps the page where the welcome block has
-/// ended and stands on the same sheet where the block still draws, a mono screen keeps no fill
-/// and the bot picker, which keeps no composer, raises nothing.
+/// The composer reads as one input between its two rules: its rule above, every row of a draft,
+/// its rule below and the four looks the input takes all stand on the page inside the pane's rule,
+/// the status bar under it keeps its own strip, the row above it keeps the page, a mono screen
+/// keeps no fill and the bot picker, which keeps no composer, raises nothing.
 #[test]
 fn dl_15_composer_stands_on_the_raised_pair() {
     for (cols, rows) in SIZES {
@@ -384,7 +363,7 @@ fn dl_15_composer_stands_on_the_raised_pair() {
         for input in [Input::Resting, Input::Focused, Input::Held, Input::Welcome] {
             let state = chat_state(cols, rows, input);
             let body = body_rect(&state);
-            let status = bands(Rect::new(0, 0, cols, rows)).status;
+            let status = bands(Rect::new(0, 0, cols, rows)).footer;
             let drawn = shell(&state, &colour());
             let taken = composer_rows(&size, input, &state, body);
             // The prompt stands on the first row the pane gives the input, so the rows a case
@@ -428,8 +407,8 @@ fn dl_15_composer_stands_on_the_raised_pair() {
         }
     }
 
-    // A draft that takes five rows keeps every one of them on the sheet, so the input grows inside
-    // the surface it was lifted onto rather than above or below it.
+    // A draft that takes five rows keeps every one of them between the rules, so the input grows
+    // inside its own rows rather than above or below them.
     let size = "80x24";
     let mut state = chat_state(80, 24, Input::Focused);
     state.chat_view.draft = FIVE_ROWS.to_string();

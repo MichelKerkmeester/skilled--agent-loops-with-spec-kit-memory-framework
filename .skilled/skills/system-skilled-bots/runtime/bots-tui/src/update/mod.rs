@@ -495,32 +495,47 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     }
 }
 
-/// The bot whose line in the bots column sits under a cell, absent off the column or on its count,
-/// its blanks and its overflow line.
+/// The bot whose line in the bots column sits under a cell, absent off the column's text, on its
+/// blanks and on its overflow line.
 fn sidebar_bot_at(state: &State, column: u16, row: u16) -> Option<String> {
     let area = ratatui::layout::Rect::new(0, 0, state.size.cols, state.size.rows);
     let body = crate::layout::frame::bands(area).body;
-    let rect = crate::layout::frame::split_body(body, state.sidebar()).sidebar?;
+    let pane = crate::layout::frame::split_body(body, state.sidebar()).sidebar?;
+    let rect = crate::layout::pane::inset(pane);
     if !rect.contains(ratatui::layout::Position::new(column, row)) {
         return None;
     }
     crate::components::sidebar::bot_at(state, usize::from(rect.height), usize::from(row - rect.y))
 }
 
-/// The region a selection is made in: the viewer's whole body while it is open, which runs under
-/// the bots sidebar's column too, and the pane the body draws otherwise.
-fn select_region(state: &State) -> ratatui::layout::Rect {
+/// The region a selection made from one cell is held in: the viewer's whole body while it is open,
+/// which runs under the bots sidebar's column too, and otherwise the text inside the rule of the
+/// pane the cell stands in, so a copy never carries a pane's rule or the gap beside it.
+fn select_region_at(state: &State, column: u16, row: u16) -> ratatui::layout::Rect {
+    use crate::layout::pane::{geometry, inset, PaneKind};
     if state.viewer.is_some() {
         let area = ratatui::layout::Rect::new(0, 0, state.size.cols, state.size.rows);
         return crate::layout::frame::bands(area).body;
     }
-    crate::layout::frame::body_rect(state)
+    let body = crate::layout::frame::body_rect(state);
+    let kind = match (state.active_tab == Tab::Chat, state.sidebar()) {
+        (true, true) => PaneKind::SidebarPage,
+        (true, false) => PaneKind::Chat,
+        (false, true) => PaneKind::SidebarList,
+        (false, false) => PaneKind::List,
+    };
+    let placed = geometry(body, kind);
+    let at = ratatui::layout::Position::new(column, row);
+    match (placed.detail_frame, placed.detail) {
+        (Some(frame), Some(detail)) if frame.contains(at) => detail,
+        _ => inset(placed.frame),
+    }
 }
 
 /// The body cell a press lands on, where a drag may start a selection, absent off the body, too
 /// small a screen, or without capture.
 fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
-    let region = select_region(state);
+    let region = select_region_at(state, column, row);
     let inside = region.contains(ratatui::layout::Position::new(column, row));
     (state.mouse && !state.too_small() && inside).then_some((column, row))
 }
@@ -531,7 +546,7 @@ fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
     if press_cell(state, column, row).is_none() {
         return Vec::new();
     }
-    let region = select_region(state);
+    let region = select_region_at(state, column, row);
     let frame = crate::selection::frame(state);
     let rows = select_rows(state);
     let row_of = |y: u16| {
@@ -551,7 +566,7 @@ fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
     if state.active_tab != Tab::Chat || state.viewer.is_some() {
         return Vec::new();
     }
-    let area = select_region(state);
+    let area = crate::layout::frame::body_rect(state);
     crate::screens::chat::transcript_rows(state, &plain_look(), area)
         .into_iter()
         .map(|(y, kind)| {
@@ -588,7 +603,7 @@ fn on_drag(state: &mut State, column: u16, row: u16) {
     let Some(anchor) = state.press else {
         return;
     };
-    let region = select_region(state);
+    let region = select_region_at(state, anchor.0, anchor.1);
     let head = (
         column.clamp(region.x, region.right().saturating_sub(1)),
         row.clamp(region.y, region.bottom().saturating_sub(1)),
@@ -605,7 +620,7 @@ fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
     if press_cell(state, column, row).is_none() {
         return;
     }
-    let region = select_region(state);
+    let region = select_region_at(state, column, row);
     let frame = crate::selection::frame(state);
     state.selection = if count >= 3 {
         crate::selection::line_at(&frame, region, row)

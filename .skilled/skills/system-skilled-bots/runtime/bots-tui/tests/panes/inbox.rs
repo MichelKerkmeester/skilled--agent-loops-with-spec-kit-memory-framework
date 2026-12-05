@@ -12,7 +12,7 @@ use ratatui::Terminal;
 use super::support::*;
 use bots_tui::ids::{ItemId, Tab};
 use bots_tui::keys::Key;
-use bots_tui::layout::frame::bands;
+use bots_tui::layout::frame::{bands, split_body};
 use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::screens;
 use bots_tui::state::{Msg, Payload, State};
@@ -20,17 +20,22 @@ use bots_tui::style::Theme;
 use bots_tui::update::update;
 use bots_tui::Options;
 
+/// The column a selected row's focus mark draws in: the body's margin, the pane's rule and its
+/// padding column come before it.
+const FOCUS: u16 = 3;
+
 /// The column a row's state mark draws in, the one cell that says a row can be answered.
-const MARK: u16 = 3;
+const MARK: u16 = 5;
 
 /// The column a row's question starts in, four columns in from the list's first column.
-const QUESTION: u16 = 5;
+const QUESTION: u16 = 7;
 
 /// The column the detail text starts in on a body of a hundred and twenty columns.
-const DETAIL: u16 = 63;
+const DETAIL: u16 = 60;
 
-/// The list's width at 100 columns, which is the half the split leaves it.
-const LIST_WIDTH: usize = 49;
+/// The list's text width at 100 columns, the half the split leaves it less the pane's rule and
+/// padding.
+const LIST_WIDTH: usize = 44;
 
 /// Draws the pane body at one size and returns the buffer it wrote.
 fn draw_buffer(state: &State, cols: u16, rows: u16, opts: Options) -> Buffer {
@@ -38,7 +43,7 @@ fn draw_buffer(state: &State, cols: u16, rows: u16, opts: Options) -> Buffer {
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
         .draw(|frame| {
-            let body = bands(frame.area()).body;
+            let body = split_body(bands(frame.area()).body, state.sidebar()).main;
             screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");
@@ -53,7 +58,7 @@ fn row_text(buffer: &Buffer, y: u16, cols: u16) -> String {
 /// The list side of one 100-column frame row, from the list's first column to its last and
 /// without its trailing blanks.
 fn list_row(buffer: &Buffer, y: u16, cols: u16) -> String {
-    row_text(buffer, y, cols)
+    in_pane(&row_text(buffer, y, cols))
         .chars()
         .skip(1)
         .take(LIST_WIDTH)
@@ -137,8 +142,6 @@ fn inbox_groups_draw_below_their_caption_in_order() {
     );
     let buffer = draw_buffer(&state, 100, 30, Options::default());
     let expected = [
-        "2 need you \u{b7} 1 expired".to_string(),
-        String::new(),
         "Permission needed 1".to_string(),
         with_age("\u{276f} \u{25cf} Ship the release?", "2m ago"),
         "    hello".to_string(),
@@ -175,11 +178,11 @@ fn expired_item_draws_dimmed_without_answer_key() {
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
     // The expired item is the last one, so its question stands under the expired heading.
-    assert_eq!(buffer[(MARK, 12)].symbol(), " ");
-    let row = row_text(&buffer, 12, 120);
+    assert_eq!(buffer[(MARK, 10)].symbol(), " ");
+    let row = row_text(&buffer, 10, 120);
     assert!(row.contains("Delete the old runs?"), "{row}");
     assert!(
-        dimmed(&buffer, 12, QUESTION, QUESTION + 19),
+        dimmed(&buffer, 10, QUESTION, QUESTION + 19),
         "the closed question is dimmed"
     );
 
@@ -187,9 +190,9 @@ fn expired_item_draws_dimmed_without_answer_key() {
     assert!(detail.contains("expired 1h ago"), "{detail}");
     assert!(!detail.contains("Enter answers it."), "{detail}");
 
-    assert_eq!(buffer[(MARK, 5)].symbol(), "\u{25cf}");
+    assert_eq!(buffer[(MARK, 3)].symbol(), "\u{25cf}");
     assert!(
-        !dimmed(&buffer, 5, QUESTION, QUESTION + 17),
+        !dimmed(&buffer, 3, QUESTION, QUESTION + 17),
         "the open question is not dimmed"
     );
 }
@@ -203,18 +206,19 @@ fn answered_row_draws_its_outcome_word() {
 
     // A row that cannot be answered draws two blank columns in place of its mark, so the row's
     // weight and its place under the closed heading say what its state word used to.
-    assert_eq!(buffer[(1, 13)].symbol(), "\u{276f}");
-    assert_eq!(buffer[(MARK, 13)].symbol(), " ");
-    let row = row_text(&buffer, 13, 120);
+    assert_eq!(buffer[(FOCUS, 11)].symbol(), "\u{276f}");
+    assert_eq!(buffer[(MARK, 11)].symbol(), " ");
+    let row = row_text(&buffer, 11, 120);
     assert!(row.contains("Ship the release?"), "{row}");
     assert!(
-        dimmed(&buffer, 13, QUESTION, QUESTION + 17),
+        dimmed(&buffer, 11, QUESTION, QUESTION + 17),
         "the closed question is dimmed"
     );
 
-    let caption = row_text(&buffer, 2, 120);
+    // The counts stand on the pane's top rule.
+    let caption = row_text(&buffer, 1, 120);
     assert!(
-        caption.starts_with(" 1 needs you \u{b7} 1 expired \u{b7} 1 closed"),
+        caption.contains(" Inbox \u{b7} 1 needs you \u{b7} 1 expired \u{b7} 1 closed "),
         "{caption}"
     );
 
@@ -240,16 +244,16 @@ fn unknown_state_draws_dimmed_without_answer_key() {
     );
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
-    assert_eq!(buffer[(MARK, 5)].symbol(), " ");
-    let row = row_text(&buffer, 5, 120);
+    assert_eq!(buffer[(MARK, 3)].symbol(), " ");
+    let row = row_text(&buffer, 3, 120);
     assert!(row.contains("What now?"), "{row}");
     assert!(
-        dimmed(&buffer, 5, QUESTION, QUESTION + 9),
+        dimmed(&buffer, 3, QUESTION, QUESTION + 9),
         "the unknown row is dimmed"
     );
 
-    let caption = row_text(&buffer, 2, 120);
-    assert!(caption.starts_with(" 1 closed"), "{caption}");
+    let caption = row_text(&buffer, 1, 120);
+    assert!(caption.contains(" Inbox \u{b7} 1 closed "), "{caption}");
 
     let detail = detail_text(&buffer, 120, 40);
     assert!(detail.contains("some-new-state"), "{detail}");
@@ -263,6 +267,7 @@ fn a_one_row_list_above_a_panel_draws_the_question_line() {
     let mut state = frame_state("Shell, Inbox tab, open and expired items", 92, 12);
     update(&mut state, Msg::Key(Key::Enter));
     assert!(state.overlay.is_some(), "the panel opens");
+    // A body this short draws no pane rule, so the list's one row is the row under the strip.
     let all = draw_frame(&state, 92, 12, Options::default());
-    assert!(all[2].contains("Ship the release?"), "{all:#?}");
+    assert!(all[1].contains("Ship the release?"), "{all:#?}");
 }

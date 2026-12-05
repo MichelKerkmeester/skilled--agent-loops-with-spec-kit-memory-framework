@@ -3238,17 +3238,12 @@ fn pair_only_inks(tier: Tier) -> Vec<Color> {
         inks.unknown,
         inks.tile_ink,
         inks.tile_band,
-        inks.band_text,
-        inks.band_mark,
-        inks.band,
         inks.code,
         inks.keyword,
         inks.literal,
         inks.added,
-        inks.chip_question,
-        inks.chip_question_text,
-        inks.chip_failed,
-        inks.chip_failed_text,
+        inks.tab_ink,
+        inks.tab_fill,
     ]
     .into_iter()
     .map(|colour| ink_at(tier, colour))
@@ -3284,26 +3279,33 @@ fn surface_inks(tier: Tier) -> Vec<Color> {
     let mut surface: Vec<Color> = [
         inks.tile_ink,
         inks.tile_band,
-        inks.band_mark,
-        inks.band,
         inks.code,
         inks.keyword,
         inks.literal,
         inks.added,
-        inks.chip_question,
-        inks.chip_question_text,
-        inks.chip_failed,
-        inks.chip_failed_text,
+        inks.accent,
+        inks.tab_ink,
+        inks.tab_fill,
     ]
     .into_iter()
     .map(|colour| ink_at(tier, colour))
     .collect();
-    // The operator's turn paints its own band on the page instead of taking a pair, and that band
-    // is the colour a plane's fill takes, so the turn's words can land on a fill in the band's own
-    // ink.
-    let band_text = ink_at(tier, inks.band_text);
-    if !surface.contains(&band_text) {
-        surface.push(band_text);
+    // A theme sheet carries its own accent and tab pair, which the keys on the status bar and the
+    // active tab's chip draw on the chrome strip whichever theme is shown or previewed.
+    for sheet in [
+        &bots_tui::style::sheet::DARK,
+        &bots_tui::style::sheet::LIGHT,
+    ] {
+        for colour in [
+            sheet.colors.accent,
+            sheet.colors.tab_ink,
+            sheet.colors.tab_fill,
+        ] {
+            let colour = ink_at(tier, colour);
+            if !surface.contains(&colour) {
+                surface.push(colour);
+            }
+        }
     }
     for set in [SHEET.surfaces.dark, SHEET.surfaces.light] {
         for pair in [set.chrome, set.raised, set.selection] {

@@ -188,9 +188,9 @@ const TAB_LABELS: [(Tab, &str); 4] = [
     (Tab::Chat, "4 Chat"),
 ];
 
-/// The frame row the status row draws on, three rows above the last one.
+/// The frame row the status bar draws on, the last one.
 fn status_row_at(rows: u16) -> usize {
-    usize::from(rows).saturating_sub(3)
+    usize::from(rows).saturating_sub(1)
 }
 
 /// The top bar, the header flag and the chat composer all stay drawn at every size.
@@ -287,16 +287,16 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 80, 24, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with(" \u{276f} zq7"),
+        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
         "the composer row does not start with the prompt: {:?}",
         drawn[row]
     );
-    // The chat keeps one column of margin at each side, so the rule spans the pane and names the
-    // bot in its last cells rather than its first ones.
-    let top = format!(" {} hello \u{2500}\u{2500} ", "\u{2500}".repeat(69));
-    assert_eq!(drawn[row - 1], top, "the top rule");
-    let bottom = format!(" {} ", "\u{2500}".repeat(78));
-    assert_eq!(drawn[row + 1], bottom, "the bottom rule");
+    // The composer keeps the pane's padding column at each side, so the rule spans the text and
+    // names the bot in its last cells rather than its first ones.
+    let top = format!(" {} hello \u{2500}\u{2500}", "\u{2500}".repeat(65));
+    assert_eq!(in_pane(&drawn[row - 1]), top, "the top rule");
+    let bottom = format!(" {}", "\u{2500}".repeat(74));
+    assert_eq!(in_pane(&drawn[row + 1]), bottom, "the bottom rule");
 
     // Under --ascii the same three rows draw with the fallback glyph and no byte at or above 0x80.
     let ascii = Options {
@@ -306,7 +306,11 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 80, 24, ascii);
     let row = draft_row(&drawn);
     assert!(
-        drawn[row - 1].trim_end().ends_with(" hello --"),
+        drawn[row - 1]
+            .trim_end()
+            .trim_end_matches('|')
+            .trim_end()
+            .ends_with(" hello --"),
         "the ascii top rule: {:?}",
         drawn[row - 1]
     );
@@ -317,12 +321,12 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
         );
     }
 
-    // A body of three rows keeps the bare row and draws no rule.
+    // A body of four rows keeps the bare row and draws no rule.
     let state = composer_state(24, 8);
     let drawn = draw_frame(&state, 24, 8, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with(" \u{276f} zq7"),
+        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
         "the short body does not keep the bare composer row: {:?}",
         drawn[row]
     );
@@ -331,30 +335,28 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
 /// The composer's rules start at a body of eight rows, so a body of seven keeps the bare row.
 #[test]
 fn ui_25_the_rules_start_at_a_body_of_eight_rows() {
-    // The body is the terminal's rows less the five the bands take.
-    let state = composer_state(80, 12);
-    assert_eq!(state.body_rows(), 7, "80x12 leaves a body of seven rows");
-    let drawn = draw_frame(&state, 80, 12, Options::default());
+    // The body is the terminal's rows less the two strips and the pane's two rules.
+    let state = composer_state(80, 11);
+    assert_eq!(state.body_rows(), 7, "80x11 leaves a body of seven rows");
+    let drawn = draw_frame(&state, 80, 11, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with(" \u{276f} zq7"),
+        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
         "a body of seven rows does not keep the bare composer row: {:?}",
         drawn[row]
     );
 
-    let state = composer_state(80, 13);
-    assert_eq!(state.body_rows(), 8, "80x13 leaves a body of eight rows");
-    let drawn = draw_frame(&state, 80, 13, Options::default());
+    let state = composer_state(80, 12);
+    assert_eq!(state.body_rows(), 8, "80x12 leaves a body of eight rows");
+    let drawn = draw_frame(&state, 80, 12, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with(" \u{276f} zq7"),
+        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
         "a body of eight rows does not frame the composer: {:?}",
         drawn[row]
     );
     assert!(
-        drawn[row - 1]
-            .trim_end()
-            .ends_with(" hello \u{2500}\u{2500}"),
+        in_pane(&drawn[row - 1]).ends_with(" hello \u{2500}\u{2500}"),
         "the row above the composer is not the titled top rule: {:?}",
         drawn[row - 1]
     );
@@ -368,15 +370,16 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     land(&mut state, Payload::Inbox(inbox_fixture()));
     state.chat_view.bot = Some(BotId("hello".to_string()));
     land(&mut state, Payload::Chat(chat_fixture()));
-    assert_eq!(state.body_rows(), 3, "24x8 leaves a body of three rows");
+    assert_eq!(state.body_rows(), 4, "24x8 leaves a body of four rows");
     assert_eq!(
         state.chat_view.mode,
         ChatMode::Main,
         "the pane draws its transcript, not the composer's typing state"
     );
 
+    // The composer stands on the last text row inside the pane, above its bottom rule.
     let drawn = draw_frame(&state, 24, 8, Options::default());
-    let body = &drawn[4];
+    let body = &drawn[5];
     assert!(
         !body.contains("Chat \u{b7}"),
         "the composer's row keeps a cell of the pane title: {body:?}"
@@ -392,7 +395,7 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     state.size = Size { cols: 80, rows: 8 };
     let drawn = draw_frame(&state, 80, 8, Options::default());
     assert_eq!(
-        drawn[4].trim_end(),
+        in_pane(&drawn[5]),
         " \u{276f} Enter to type",
         "the composer's row keeps a cell of the pane title beside it"
     );
@@ -464,16 +467,18 @@ fn io_11_event_start_draws_no_next_fire() {
         narrow.contains("enabled \u{b7} last run completed"),
         "{narrow}"
     );
-    assert_eq!(
-        count, 5,
-        "the caption, its blank row and the routine's three lines"
-    );
+    // The counts stand on the pane's rule, so the list holds the routine's three lines alone.
+    assert_eq!(count, 3, "the routine's three lines");
 
     let mut state = base(120, 40, Tab::Routines);
     land(&mut state, Payload::Routines(vec![routine]));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     let wide = drawn.join("\n");
-    assert!(wide.contains("[T]  ticket-triage"), "{wide}");
+    // The page beside the list names the bot and its start on its own rule.
+    assert!(
+        wide.contains(" ticket-triage \u{b7} on clickup taskCreated "),
+        "{wide}"
+    );
     assert!(wide.contains("last run completed"), "{wide}");
     assert!(!wide.contains("next"), "{wide}");
 }
@@ -523,7 +528,13 @@ fn column_of(row: &str, text: &str) -> u16 {
 /// The status row of a frame at one size, which is the third row up from the floor.
 fn status_row(state: &State, cols: u16, rows: u16) -> String {
     let cells = drawn_cells(state, cols, rows, &Options::default());
-    row_at(&cells, rows.saturating_sub(3), cols)
+    row_at(&cells, rows.saturating_sub(1), cols)
+}
+
+/// The tab strip, whose right end names how old the screen's read is.
+fn strip_row(state: &State, cols: u16, rows: u16) -> String {
+    let cells = drawn_cells(state, cols, rows, &Options::default());
+    row_at(&cells, 0, cols)
 }
 
 /// A state on one tab with the status, inbox and activity reads all landed.
@@ -537,60 +548,67 @@ fn landed_state(cols: u16, rows: u16, tab: Tab) -> State {
 /// The body takes every row the chrome leaves, so no pane draws over the status row or the keys.
 #[test]
 fn vr_02_bands_give_the_body_every_row_the_chrome_leaves() {
+    // The tab strip and the status bar take a row each, and the pane's own rules take a row
+    // above and below the text the state counts.
     let cases = [
-        (80u16, 24u16, 19u16),
-        (140, 40, 35),
-        (46, 36, 31),
-        (24, 8, 3),
+        (80u16, 24u16, 22u16),
+        (140, 40, 38),
+        (46, 36, 34),
+        (24, 8, 6),
     ];
     for (cols, rows, height) in cases {
         let b = bands(Rect::new(0, 0, cols, rows));
         assert_eq!(
             b.body,
-            Rect::new(0, 2, cols, height),
+            Rect::new(0, 1, cols, height),
             "the body at {cols}x{rows}"
         );
         let state = base(cols, rows, Tab::Activity);
         assert_eq!(
             state.body_rows(),
-            usize::from(height),
+            usize::from(height - 2),
             "the state's body rows at {cols}x{rows}"
         );
     }
 }
 
-/// The tab a frame shows is marked by its label and by the rule under it alone, so a screen with
-/// no colour still names it.
+/// The tab a frame shows stands on a solid chip, and a screen with no colour still names it by
+/// the weight of its label alone.
 #[test]
 fn vr_03_top_bar_marks_the_active_tab_with_glyphs_alone() {
     for (cols, rows) in [(140u16, 40u16), (100, 30), (46, 36), (24, 8)] {
         let state = frame_state("Shell, Activity tab, rows", cols, rows);
         let cells = drawn_cells(&state, cols, rows, &Options::default());
         let top = row_at(&cells, 0, cols);
+        // The active tab stands on its chip, which the label's run fills from the blank before
+        // the digit to the blank after the word, and no other run of the strip carries that fill.
         let start = column_of(&top, ACTIVE_LABEL);
         let label = u16::try_from(ACTIVE_LABEL.chars().count()).expect("the label fits a column");
-        let light = usize::from(start).saturating_sub(1);
-        let heavy = usize::from(label) + 2;
-        let tail = usize::from(cols).saturating_sub(light + heavy);
-        let mut rule = format!(
-            "{}{}{}",
-            "\u{2500}".repeat(light),
-            "\u{2501}".repeat(heavy),
-            "\u{2500}".repeat(tail)
+        let colour = Options {
+            tier: Tier::Rgb,
+            ..Options::default()
+        };
+        let cells = drawn_cells(&state, cols, rows, &colour);
+        let chip = cells[(start, 0)].bg;
+        assert_ne!(
+            chip,
+            Color::Reset,
+            "the active tab draws no chip at {cols}x{rows}"
         );
-        // From 132 columns the column of bots meets the rule at its divider, past this underline.
-        if cols >= 132 {
-            rule = rule
-                .chars()
-                .enumerate()
-                .map(|(at, glyph)| if at == 30 { '\u{252c}' } else { glyph })
-                .collect();
+        for x in start.saturating_sub(1)..start + label + 1 {
+            assert_eq!(
+                cells[(x, 0)].bg,
+                chip,
+                "the chip at {cols}x{rows} column {x}"
+            );
         }
-        assert_eq!(
-            row_at(&cells, 1, cols),
-            rule,
-            "the rule under the tab at {cols}x{rows}"
-        );
+        for x in (0..cols).filter(|x| *x + 1 < start || *x > start + label) {
+            assert_ne!(
+                cells[(x, 0)].bg,
+                chip,
+                "the chip's fill at {cols}x{rows} column {x}"
+            );
+        }
 
         // Mono drops every colour, so the label's weight and the rule's glyph are all that is left.
         // The richer tier is drawn too, because the 16-colour inks are the terminal's own colours
@@ -603,7 +621,7 @@ fn vr_03_top_bar_marks_the_active_tab_with_glyphs_alone() {
             };
             let cells = drawn_cells(&state, cols, rows, &mono);
             let top = row_at(&cells, 0, cols);
-            for y in 0..=1u16 {
+            for y in 0..=0u16 {
                 for x in 0..cols {
                     assert_eq!(
                         cells[(x, y)].fg,
@@ -628,50 +646,44 @@ fn vr_03_top_bar_marks_the_active_tab_with_glyphs_alone() {
     }
 }
 
-/// The status row holds the working count at its left margin and the notice at its right, so what
-/// runs and what waits on an answer are read without leaving the tab.
+/// The Activity pane's title carries the counts of what runs and what waits on an answer, so the
+/// status bar under it holds keys alone and repeats neither count on any tab.
 #[test]
-fn vr_04_status_row_holds_the_notice_beside_the_working_count() {
-    let working = "1 working \u{b7} read 0s ago";
-    let notice = "\u{25cf} 2 need you \u{b7} Alt+2 \u{2192} inbox";
+fn vr_04_the_activity_title_holds_the_counts_the_bar_drops() {
+    let state = landed_state(100, 30, Tab::Activity);
+    let cells = drawn_cells(&state, 100, 30, &Options::default());
+    let title = row_at(&cells, 1, 100);
+    assert!(
+        title.contains(" Activity \u{b7} 2 need you \u{b7} 1 working "),
+        "{title:?}"
+    );
+    let row = status_row(&state, 100, 30);
+    assert!(!row.contains("need you"), "{row:?}");
+    assert!(!row.contains("working"), "{row:?}");
 
-    let row = status_row(&landed_state(100, 30, Tab::Activity), 100, 30);
-    assert!(row.starts_with(&format!(" {working}")), "{row:?}");
-    assert!(row.ends_with(&format!("{notice} ")), "{row:?}");
-
-    // The inbox tab lists the items itself, so the notice would only repeat the pane above it.
     let row = status_row(&landed_state(100, 30, Tab::Inbox), 100, 30);
     assert!(!row.contains("need you"), "{row:?}");
-    assert!(row.starts_with(&format!(" {working}")), "{row:?}");
+    assert!(!row.contains("working"), "{row:?}");
 }
 
-/// A read older than the freshness window names its own age instead of a count, so the row never
-/// says that a count two minutes old describes the screen.
+/// The tab strip names the age of the screen's read at its right end, so a read past the
+/// freshness window says how old it is rather than leaving the counts to stand for now.
 #[test]
-fn vr_04_status_row_gives_the_age_of_an_old_activity_read() {
+fn vr_04_the_strip_gives_the_age_of_an_old_activity_read() {
     let mut state = landed_state(100, 30, Tab::Activity);
     let at = state.activity.last_ok_at.expect("the activity read landed");
 
     state.now = at + 31_000;
-    let row = status_row(&state, 100, 30);
-    assert!(row.starts_with(" Activity read 31s ago"), "{row:?}");
-    assert!(
-        !row.contains("working"),
-        "an old read still counts what runs: {row:?}"
-    );
+    let row = strip_row(&state, 100, 30);
+    assert!(row.trim_end().ends_with("read 31s ago"), "{row:?}");
 
     state.now = at + 29_000;
+    let row = strip_row(&state, 100, 30);
+    assert!(row.trim_end().ends_with("read 29s ago"), "{row:?}");
+
+    // The status bar names no read age, so the age is said once, on the strip.
     let row = status_row(&state, 100, 30);
-    assert!(row.starts_with(" 1 working \u{b7} read 29s ago"), "{row:?}");
-
-    let mut idle = landed_state(100, 30, Tab::Activity);
-    idle.activity.rows.clear();
-    let row = status_row(&idle, 100, 30);
-    assert!(row.starts_with(" Activity read 0s ago"), "{row:?}");
-
-    // A surface that was never read says nothing, rather than naming the age of nothing.
-    let row = status_row(&base(100, 30, Tab::Activity), 100, 30);
-    assert_eq!(row.trim_end(), "", "{row:?}");
+    assert!(!row.contains("read"), "{row:?}");
 }
 
 /// One cell draws in the style a role resolves to, so a case names a role and never a value.
@@ -689,8 +701,8 @@ fn assert_role(buffer: &Buffer, (x, y): (u16, u16), style: Style) {
 }
 
 /// The selected row is named by its focus mark and by the weight of its name alone, so a reader
-/// finds the cursor with no colour and no reverse video, while the caption and the heading over
-/// the rows stay muted and every age ends on the list's last column.
+/// finds the cursor with no colour and no reverse video, while the heading over the rows stays
+/// muted and every age ends on the list's last column.
 #[test]
 fn vr_06_selected_row_reads_by_its_mark_not_reverse_video() {
     let (cols, rows) = (80u16, 24u16);
@@ -723,7 +735,7 @@ fn vr_06_selected_row_reads_by_its_mark_not_reverse_video() {
     let selected = marked[0];
     let row = row_at(&cells, selected, cols);
     assert!(
-        row.trim_start().starts_with('\u{276f}'),
+        in_pane(&row).trim_start().starts_with('\u{276f}'),
         "the selected row starts with its mark: {row:?}"
     );
     let focus = column_of(&row, "\u{276f}");
@@ -762,25 +774,24 @@ fn vr_06_selected_row_reads_by_its_mark_not_reverse_video() {
     }
     assert!(named > 1, "the body names its bots: {named}");
 
-    // The caption heads the list and the heading over the rows names its group, and both draw in
-    // the muted role so neither competes with the rows under them.
+    // The heading over the rows names its group in its own muted role, so it never competes with
+    // the rows under it. The pane's rule stands at the second column and the text two after it.
     let heading = (body.top()..body.bottom())
         .find(|y| {
-            row_at(&cells, *y, cols)
+            in_pane(&row_at(&cells, *y, cols))
                 .trim_start()
                 .starts_with("Needs you")
         })
         .expect("a group heading is drawn");
-    assert_role(&cells, (1, body.top()), meta);
-    assert_role(&cells, (1, heading), look.role(|roles| roles.group_heading));
+    assert_role(&cells, (3, heading), look.role(|roles| roles.group_heading));
 
-    // The age ends on the list's last column with one column of margin after it, so every age
-    // stops on the same column and no row reaches the pane's edge.
+    // The age ends on the list's last column with the pane's padding column after it, so every
+    // age stops on the same column and no row reaches the pane's rule.
     let age = "2m ago";
     let width = u16::try_from(age.chars().count()).expect("the age fits a column");
     let first = column_of(&row, age);
     let last = first + width - 1;
-    assert_eq!(last, 78, "the age ends on the list's last column: {row:?}");
+    assert_eq!(last, 76, "the age ends on the list's last column: {row:?}");
     assert_eq!(
         cells[(last + 1, selected)].symbol(),
         " ",
@@ -796,12 +807,6 @@ fn vr_06_selected_row_reads_by_its_mark_not_reverse_video() {
 // ───────────────────────────────────────────────────────────────────
 
 // The selected row's page beside the list: plain text, with no rule, no field column and no id.
-
-/// The column the detail text starts in on a body of a hundred columns.
-const DETAIL_AT_100: u16 = 53;
-
-/// The column the detail text starts in on a body of a hundred and twenty columns.
-const DETAIL_AT_120: u16 = 63;
 
 /// The box-edge glyphs a framed part draws, none of which the detail text may hold.
 const EDGES: [char; 9] = [
@@ -819,12 +824,18 @@ fn plus_hour(_: i64) -> i64 {
     3_600
 }
 
-/// The page one frame draws beside its list, every body row read from the detail column.
-fn page(drawn: &[String], cols: u16, rows: u16, from: u16) -> String {
+/// The page one frame draws beside its list: the title on the detail pane's top rule, then every
+/// text row inside that pane's rule.
+fn page(drawn: &[String], cols: u16, rows: u16) -> String {
     let body = bands(Rect::new(0, 0, cols, rows)).body;
-    let mut text = String::new();
-    for row in &drawn[usize::from(body.top())..usize::from(body.bottom())] {
-        text.extend(row.chars().skip(usize::from(from)));
+    let top = &drawn[usize::from(body.top())];
+    let mut text = top
+        .rfind('\u{256d}')
+        .map(|at| top[at..].to_string())
+        .unwrap_or_default();
+    text.push('\n');
+    for row in &drawn[usize::from(body.top()) + 1..usize::from(body.bottom()) - 1] {
+        text.push_str(in_second_pane(row).trim_start());
         text.push('\n');
     }
     text
@@ -864,47 +875,50 @@ fn routine_of(bot: &str) -> Routine {
     }
 }
 
-/// The page is plain text: no body cell frames an edge and no row names a field, an id or a path,
-/// so what stands beside the rows reads as the bot's own page rather than as a table.
+/// The page is plain text inside its own rule: no text row frames an edge or names a field, an id
+/// or a path, so what stands beside the rows reads as the bot's own page rather than as a table.
 #[test]
 fn vr_07_detail_is_text_with_no_border() {
     let (cols, rows) = (120u16, 40u16);
     let state = frame_state("Shell, Activity tab, rows", cols, rows);
-    let cells = drawn_cells(&state, cols, rows, &Options::default());
-    let body = bands(Rect::new(0, 0, cols, rows)).body;
-
-    for y in body.top()..body.bottom() {
-        let row = row_at(&cells, y, cols);
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let text = page(&drawn, cols, rows);
+    for (at, line) in text.lines().enumerate().skip(1) {
         for edge in EDGES {
             assert!(
-                !row.contains(edge),
-                "the body frames an edge at row {y}: {row:?}"
+                !line.contains(edge),
+                "the page frames an edge at line {at}: {line:?}"
             );
         }
         for word in ["Detail", "runId", "identity", "/"] {
             assert!(
-                !row.contains(word),
-                "the body names {word:?} at row {y}: {row:?}"
+                !line.contains(word),
+                "the page names {word:?} at line {at}: {line:?}"
             );
         }
     }
 
-    // The page opens on the bot's tile, its id and the line saying what it does now.
-    let drawn: Vec<String> = (0..rows).map(|y| row_at(&cells, y, cols)).collect();
-    let text = page(&drawn, cols, rows, DETAIL_AT_120);
-    let opening = text.lines().next().unwrap_or_default();
-    assert!(opening.starts_with("[H]  hello"), "{opening:?}");
-    assert!(opening.trim_end().ends_with("1 needs you"), "{opening:?}");
+    // The page names the bot and what it does now on its own rule, and opens on the ask.
+    let mut lines = text.lines();
+    let title = lines.next().unwrap_or_default();
+    assert!(title.contains(" hello \u{b7} 1 needs you "), "{title:?}");
+    assert_eq!(lines.next().unwrap_or_default(), "Ship the release?");
 }
 
-/// The page sits three blank columns past the list from a hundred columns, and a body one column
-/// short of that width draws the list alone.
+/// The page stands in a pane of its own one blank column past the list's from a hundred
+/// columns, and a body one column short of that width draws the list alone.
 #[test]
 fn vr_07_detail_sits_beside_the_list_from_100_columns() {
     let (narrow, rows) = (99u16, 30u16);
     let state = frame_state("Shell, Activity tab, rows", narrow, rows);
     let drawn = draw_frame(&state, narrow, rows, Options::default());
     let body = bands(Rect::new(0, 0, narrow, rows)).body;
+    assert_eq!(
+        drawn[usize::from(body.top())].matches('\u{256d}').count(),
+        1,
+        "a body below the split draws a second pane: {:?}",
+        drawn[usize::from(body.top())]
+    );
     for y in body.top()..body.bottom() {
         assert!(
             !drawn[usize::from(y)].contains("asked "),
@@ -913,25 +927,34 @@ fn vr_07_detail_sits_beside_the_list_from_100_columns() {
         );
     }
 
-    for (cols, from) in [(100u16, DETAIL_AT_100), (120u16, DETAIL_AT_120)] {
+    for cols in [100u16, 120] {
         let state = frame_state("Shell, Activity tab, rows", cols, rows);
-        let cells = drawn_cells(&state, cols, rows, &Options::default());
+        let drawn = draw_frame(&state, cols, rows, Options::default());
         let body = bands(Rect::new(0, 0, cols, rows)).body;
-        assert_eq!(
-            column_of(&row_at(&cells, body.top(), cols), "[H]"),
-            from,
-            "the page starts at column {from} on a {cols}-column body"
+        let top: Vec<char> = drawn[usize::from(body.top())].chars().collect();
+        let corner = top
+            .iter()
+            .rposition(|glyph| *glyph == '\u{256d}')
+            .expect("the page draws its own rule");
+        assert!(
+            corner > 2,
+            "the page's rule opens the body at {cols} columns"
         );
-        for y in body.top()..body.bottom() {
-            let row = row_at(&cells, y, cols);
-            for x in from - 3..from {
-                assert_eq!(
-                    cells[(x, y)].symbol(),
-                    " ",
-                    "the gap before the page is drawn at ({x},{y}): {row:?}"
-                );
-            }
-        }
+        assert_eq!(
+            top[corner - 1],
+            ' ',
+            "the gap before the page at {cols} columns"
+        );
+        assert_eq!(
+            top[corner - 2],
+            '\u{256e}',
+            "the list's corner at {cols} columns"
+        );
+        let title: String = top[corner..].iter().collect();
+        assert!(
+            title.contains(" hello \u{b7} 1 needs you "),
+            "the page at {cols} columns: {title:?}"
+        );
     }
 }
 
@@ -948,7 +971,7 @@ fn vr_07_times_read_as_an_age_and_a_local_date() {
         Payload::Activity(vec![needs_you(vec![asked_yesterday()])]),
     );
     let drawn = draw_frame(&state, cols, rows, Options::default());
-    let at_home = page(&drawn, cols, rows, DETAIL_AT_120);
+    let at_home = page(&drawn, cols, rows);
     assert!(
         at_home.contains("asked 1d ago \u{b7} 24 Nov 21:14"),
         "{at_home:?}"
@@ -957,7 +980,7 @@ fn vr_07_times_read_as_an_age_and_a_local_date() {
     // The same instant one hour ahead is the same age on another clock, so the date moves alone.
     state.local_offset = plus_hour;
     let drawn = draw_frame(&state, cols, rows, Options::default());
-    let ahead = page(&drawn, cols, rows, DETAIL_AT_120);
+    let ahead = page(&drawn, cols, rows);
     assert!(
         ahead.contains("asked 1d ago \u{b7} 24 Nov 22:14"),
         "{ahead:?}"
@@ -978,7 +1001,7 @@ fn vr_07_times_read_as_an_age_and_a_local_date() {
         }]),
     );
     let drawn = draw_frame(&state, cols, rows, Options::default());
-    let expired = page(&drawn, cols, rows, DETAIL_AT_120);
+    let expired = page(&drawn, cols, rows);
     assert!(expired.contains("expired 6d ago"), "{expired:?}");
 
     // An ask that names no expiry has no wait to draw, so no line says when it ends.
@@ -996,7 +1019,7 @@ fn vr_07_times_read_as_an_age_and_a_local_date() {
         }]),
     );
     let drawn = draw_frame(&state, cols, rows, Options::default());
-    let open = page(&drawn, cols, rows, DETAIL_AT_120);
+    let open = page(&drawn, cols, rows);
     assert!(!open.contains("expire"), "{open:?}");
 
     // A fire that went by reads as due, a streak is counted rather than named run by run, and a
@@ -1019,7 +1042,7 @@ fn vr_07_times_read_as_an_age_and_a_local_date() {
     let frame = drawn.join("\n");
     assert!(frame.contains("due 1d ago"), "{frame}");
     assert!(frame.contains("last 3 runs failed"), "{frame}");
-    let digest = page(&drawn, cols, rows, DETAIL_AT_120);
+    let digest = page(&drawn, cols, rows);
     assert!(digest.contains("last run failed"), "{digest:?}");
     assert!(digest.contains("25 Nov 2025 21:12"), "{digest:?}");
 }
@@ -1034,13 +1057,16 @@ use std::ops::Range;
 
 use bots_tui::model::StatusPayload;
 
-/// The frame row a body's first row draws on, which the top bar and the rule under it leave free.
+/// The frame row a body's first row draws on, under the tab strip and the pane's top rule.
 const BODY_TOP: u16 = 2;
+
+/// The frame column a pane's text starts in: the body's margin, the pane's rule and its padding.
+const TEXT_LEFT: u16 = 3;
 
 /// The body band's rows at one size, so a page is read inside its band rather than off the top bar.
 fn body_band(cols: u16, rows: u16) -> Range<u16> {
     let body = bands(Rect::new(0, 0, cols, rows)).body;
-    body.top()..body.bottom()
+    body.top() + 1..body.bottom() - 1
 }
 
 /// A state on one tab whose status read landed and names no bot, which draws the first-run page.
@@ -1064,17 +1090,19 @@ fn assert_page_title(cells: &Buffer, cols: u16, name: &str, title: &str) {
     );
     assert_eq!(
         column_of(&first, title),
-        1,
-        "{name} starts {title:?} away from the body's first column: {first:?}"
+        TEXT_LEFT,
+        "{name} starts {title:?} away from the pane's first text column: {first:?}"
     );
     assert!(
-        cells[(1, BODY_TOP)].modifier.contains(Modifier::BOLD),
+        cells[(TEXT_LEFT, BODY_TOP)]
+            .modifier
+            .contains(Modifier::BOLD),
         "{name} draws {title:?} with no bold weight: {first:?}"
     );
 }
 
 /// Asserts no row of a page's prose opens with more than the one column the pane keeps as its
-/// margin, which is what a line centred in the body breaks.
+/// padding inside its rule, which is what a line centred in the body breaks.
 ///
 /// `stop` names the line a column under the prose starts on, so a list drawn under a page's words
 /// is left out of the check.
@@ -1086,7 +1114,7 @@ fn assert_no_centring(
     stop: Option<&str>,
 ) {
     for y in band.clone() {
-        let row = row_at(cells, y, cols);
+        let row = in_pane(&row_at(cells, y, cols));
         if stop.is_some_and(|marker| row.contains(marker)) {
             return;
         }
@@ -1174,7 +1202,7 @@ fn vr_08_empty_panes_start_where_the_first_row_would() {
     // The page's rows are read from the body's first row, so the bots' row is counted from there.
     let drawn: Vec<String> = band
         .clone()
-        .map(|y| row_at(&cells, y, cols).trim_end().to_string())
+        .map(|y| in_pane(&row_at(&cells, y, cols)))
         .collect();
     let at = drawn
         .iter()
@@ -1205,7 +1233,7 @@ fn vr_08_first_run_names_the_next_command() {
     let state = no_bot_state(cols, rows, Tab::Activity);
     let drawn = draw_frame(&state, cols, rows, Options::default());
     let page: Vec<String> = body_band(cols, rows)
-        .map(|y| drawn[usize::from(y)].trim_end().to_string())
+        .map(|y| in_pane(&drawn[usize::from(y)]))
         .collect();
     assert_eq!(
         page.first().map(String::as_str),
@@ -1237,7 +1265,7 @@ fn vr_08_first_run_names_the_next_command() {
     let state = no_bot_state(cols, rows, Tab::Activity);
     let drawn = draw_frame(&state, cols, rows, Options::default());
     let short: Vec<String> = body_band(cols, rows)
-        .map(|y| drawn[usize::from(y)].trim_end().to_string())
+        .map(|y| in_pane(&drawn[usize::from(y)]))
         .collect();
     assert!(
         short.iter().any(|line| line.trim() == setup),
@@ -1260,27 +1288,24 @@ fn vr_08_first_run_names_the_next_command() {
 /// The mark a bot's reply opens with.
 const REPLY_MARK: char = '\u{2022}';
 
-/// The glyph that marks the bot the main pane shows in the sidebar.
-const BOT_MARK: char = '\u{258c}';
-
-/// The tee where the sidebar's divider meets the rule under the tab bar.
-const DIVIDER_TEE: char = '\u{252c}';
-
 /// The glyph that hangs a command under the check it closes.
 const NESTED: char = '\u{23bf}';
 
 /// The mark a selected row and an armed menu row open with, which the panel's cursor repeats.
 const FOCUS: char = '\u{276f}';
 
-/// The underline under the label of the tab the frame shows.
-const ACTIVE_UNDERLINE: char = '\u{2501}';
+/// The rounded corners and the side of the rule a pane stands in.
+const PANE_CORNERS: [char; 4] = ['\u{256d}', '\u{256e}', '\u{2570}', '\u{256f}'];
+const PANE_SIDE: char = '\u{2502}';
 
-/// The five glyphs this redesign adds, each with the stand-in an ASCII terminal draws instead.
-const STAND_INS: [(char, char); 6] = [
+/// The glyphs the redesign draws, each with the stand-in an ASCII terminal draws instead.
+const STAND_INS: [(char, char); 8] = [
     (FOCUS, '>'),
-    (ACTIVE_UNDERLINE, '='),
-    (BOT_MARK, '|'),
-    (DIVIDER_TEE, '+'),
+    (PANE_CORNERS[0], '+'),
+    (PANE_CORNERS[1], '+'),
+    (PANE_CORNERS[2], '+'),
+    (PANE_CORNERS[3], '+'),
+    (PANE_SIDE, '|'),
     (REPLY_MARK, '+'),
     (NESTED, '\\'),
 ];
@@ -1312,8 +1337,7 @@ fn dock_rule(cells: &Buffer, cols: u16, rows: u16) -> (u16, u16, u16) {
                 .take_while(|cell| *cell == '\u{2500}')
                 .count();
             let before = trimmed.chars().nth_back(span);
-            let rule =
-                span >= 8 && before.is_none_or(|cell| cell == ' ') && !trimmed.contains('\u{2501}');
+            let rule = span >= 8 && before.is_none_or(|cell| cell == ' ');
             rule.then(|| {
                 let start = trimmed.chars().count().saturating_sub(span);
                 (
@@ -1452,10 +1476,10 @@ fn vr_10_panels_dock_to_the_bottom_and_fit_their_content() {
         let state = open_panel(cols, rows);
         let cells = drawn_cells(&state, cols, rows, &Options::default());
         let rule = assert_docked("the approval panel", &cells, cols, rows);
-        let status = rows.saturating_sub(3);
-        let gap = u16::from(usize::from(rows.saturating_sub(5)) >= 20);
+        let status = rows.saturating_sub(1);
+        let gap = u16::from(state.body_rows() >= 20);
         let drawn: Vec<String> = (0..rows).map(|y| row_at(&cells, y, cols)).collect();
-        let last = u16::try_from(line_row(&drawn, "   3. Type an answer\u{2026}"))
+        let last = u16::try_from(line_row(&drawn, "    3. Type an answer\u{2026}"))
             .expect("a frame row fits a line number");
         assert_eq!(
             last,
@@ -1489,10 +1513,10 @@ fn vr_10_panels_dock_to_the_bottom_and_fit_their_content() {
         text: "bots: answer-not-approver".to_string(),
     });
     let drawn = draw_frame(&refused, 80, 24, Options::default());
-    line_row(&drawn, " Re-run: bots answer 7c1e9a40 -- text approve");
-    let status = drawn[21].trim_end();
+    line_row(&drawn, "  Re-run: bots answer 7c1e9a40 -- text approve");
+    let status = drawn[23].trim_end();
     assert!(
-        status.starts_with(" \u{2717} bots: answer-not-approver"),
+        status.contains("\u{2717} bots: answer-not-approver"),
         "the status row drops the failure: {status:?}"
     );
     assert!(
@@ -1504,10 +1528,10 @@ fn vr_10_panels_dock_to_the_bottom_and_fit_their_content() {
     // the kind instead of losing a word to the panel's edge.
     let wide = grant_panel(40, 24, "workspace-write-and-run-anything", "kind");
     let drawn = draw_frame(&wide, 40, 24, Options::default());
-    let kind = line_row(&drawn, " workspace-write-and-run-anything \u{b7}");
+    let kind = line_row(&drawn, "  workspace-write-and-run-anything \u{b7}");
     assert_eq!(
         drawn[kind + 1].trim_end(),
-        " asks because of its kind",
+        "  asks because of its kind",
         "the facts do not break at their separator: {drawn:#?}"
     );
 
@@ -1521,7 +1545,7 @@ fn vr_10_panels_dock_to_the_bottom_and_fit_their_content() {
     ] {
         let state = grant_panel(80, 24, "send", rung);
         let drawn = draw_frame(&state, 80, 24, Options::default());
-        let facts = format!(" send \u{b7} {phrase}");
+        let facts = format!("  send \u{b7} {phrase}");
         assert!(
             drawn.iter().any(|row| row.trim_end() == facts),
             "the {rung} grant draws no {phrase:?}: {drawn:#?}"
@@ -1608,13 +1632,14 @@ fn vr_10_ascii_draws_a_stand_in_for_every_new_glyph() {
 
 // The chat's working line steps its mark with the screen's clock while a send is out.
 
-/// The first drawn character of the row holding the chat's working line.
+/// The first drawn character inside the pane's rule of the row holding the chat's working line.
 fn working_mark(drawn: &[String]) -> char {
     let row = drawn
         .iter()
         .find(|row| row.contains("hello is working"))
         .unwrap_or_else(|| panic!("no row draws the working line: {drawn:#?}"));
-    row.chars()
+    in_pane(row)
+        .chars()
         .find(|cell| !cell.is_whitespace())
         .expect("the working row holds a mark")
 }
@@ -2258,10 +2283,10 @@ fn tx_17_alt_t_previews_each_theme_and_esc_restores() {
     let list = state.themes.expect("Alt+T opened the list");
     assert_eq!(list.selected, 0);
     let drawn: Vec<String> = draw_frame(&state, 80, 24, options);
+    // The status bar names the list's keys, each with its label.
+    let bar = drawn.last().expect("the frame draws a status bar");
     assert!(
-        drawn
-            .iter()
-            .any(|row| row.contains("↑↓ preview · Enter keep · Esc restore")),
+        bar.contains("↑↓ preview") && bar.contains("Enter keep") && bar.contains("Esc restore"),
         "{}",
         drawn.join("\n")
     );
@@ -2359,7 +2384,10 @@ fn tx_17_light_takes_blue_for_accent_and_working_and_magenta_for_stale() {
         ..Options::default()
     };
     let look = bots_tui::style::Theme::new(&options).look();
-    assert_eq!(look.role(|roles| roles.tab_underline).fg, Some(Color::Blue));
+    assert_eq!(
+        look.role(|roles| roles.pane_rule_focus).fg,
+        Some(Color::Blue)
+    );
     assert_eq!(look.role(|roles| roles.mark_working).fg, Some(Color::Blue));
     assert_eq!(look.role(|roles| roles.flag_stale).fg, Some(Color::Magenta));
 }

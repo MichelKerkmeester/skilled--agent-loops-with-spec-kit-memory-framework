@@ -22,8 +22,7 @@ use bots_tui::state::{
     ChatMode, ChatSending, Command, Effect, FailKind, Help, Msg, Overlay, Palette, Payload, Phase,
     Read, ReadError, Remote, Size, Source, State, StatusLine, Verb,
 };
-use bots_tui::style::look::{Look, Tier};
-use bots_tui::style::sheet::SHEET;
+use bots_tui::style::look::Tier;
 use bots_tui::style::Theme;
 use bots_tui::update::reads::on_fetched;
 use bots_tui::update::update;
@@ -100,6 +99,11 @@ fn drawn_buffer(state: &State, cols: u16, rows: u16) -> ratatui::buffer::Buffer 
     terminal.backend().buffer().clone()
 }
 
+/// Whether a frame row draws nothing but blanks and the side rules of the panes it crosses.
+fn blank_in_pane(row: &str) -> bool {
+    row.chars().all(|c| c == ' ' || c == '\u{2502}')
+}
+
 /// Reduces one key press and returns the effects it asks for.
 fn press(state: &mut State, key: Key) -> Vec<Effect> {
     update(state, Msg::Key(key))
@@ -166,47 +170,49 @@ fn inbox_with_item() -> State {
     state
 }
 
-/// The shell bands at 80x24, the rows the panes do not own: the bar, the rule under the active
-/// tab, the status row and the two key lines.
-const SHELL_80X24: [(usize, &str); 5] = [
+/// The shell bands at 80x24, the rows the panes do not own: the tab strip with the read age at its
+/// right end, the pane's top and bottom rules, and the status bar of keys.
+const SHELL_80X24: [(usize, &str); 4] = [
     (
         0,
-        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots",
+        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago",
     ),
     (
         1,
-        "───────────────────────────────────────────━━━━━━━━─────────────────────────────",
+        " ╭────────────────────────────────────────────────────────────────────────────╮",
     ),
-    (21, ""),
     (
         22,
-        " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
+        " ╰────────────────────────────────────────────────────────────────────────────╯",
     ),
-    (23, " / commands · ? help · b bot · Ctrl+D exit"),
+    (
+        23,
+        " Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit",
+    ),
 ];
 
-/// The shell bands at 120x40, the same rows at the taller size.
-const SHELL_120X40: [(usize, &str); 5] = [
+/// The shell bands at 120x40, the same rows at the taller size, where the bar's gap widens.
+const SHELL_120X40: [(usize, &str); 4] = [
     (
         0,
-        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots",
+        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago",
     ),
     (
         1,
-        "───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────",
+        " ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
     ),
-    (37, ""),
     (
         38,
-        " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
+        " ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯",
     ),
     (
         39,
-        " / commands · ? help · b bot · Ctrl+D exit",
+        " Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit",
     ),
 ];
 
-/// Every row of the key table draws its label in the context it binds.
+/// Every row of the key table draws its label in the context it binds, on the screen or in the
+/// help list for that context.
 #[test]
 fn every_bound_label_is_drawn() {
     for row in keys::rows() {
@@ -330,9 +336,14 @@ fn every_bound_label_is_drawn() {
             state.drill_origin = Some(bots_tui::state::DrillOrigin::Routines(None));
         }
         let drawn = draw(&state, cols, rows).join("\n");
+        // The status bar draws one key per action and gives way by priority, so a label it leaves
+        // out is still found in the help list for the same place.
+        let listed = bots_tui::state::help_groups(&state)
+            .iter()
+            .any(|(_, labels)| labels.contains(&row.label));
         assert!(
-            drawn.contains(row.label),
-            "the {:?} row labelled {:?} is not drawn at {cols}x{rows}:\n{drawn}",
+            drawn.contains(row.label) || listed,
+            "the {:?} row labelled {:?} is neither drawn at {cols}x{rows} nor listed in help:\n{drawn}",
             row.context,
             row.label
         );
@@ -365,7 +376,8 @@ fn shell_snapshot_120x40() {
     }
 }
 
-/// The footer names the tab keys and the two quit keys on every tab that binds them.
+/// The status bar names the tab keys, help and the exit key on every tab that binds them; the
+/// bracket keys stay in the help list.
 #[test]
 fn footer_names_alt_1_4_brackets_help_ctrl_d() {
     for tab in [Tab::Activity, Tab::Inbox, Tab::Chat] {
@@ -374,8 +386,8 @@ fn footer_names_alt_1_4_brackets_help_ctrl_d() {
             ..shell(80, 24)
         };
         let drawn = draw(&state, 80, 24);
-        let footer = format!("{}\n{}", drawn[22], drawn[23]);
-        for label in ["Alt+1..4 tabs", "[ ] cycle", "? help", "Ctrl+D exit"] {
+        let footer = drawn[23].clone();
+        for label in ["Alt+1..4 tabs", "? help", "Ctrl+D exit"] {
             assert!(
                 footer.contains(label),
                 "{tab:?} does not draw {label:?}:\n{footer}"
@@ -457,9 +469,9 @@ fn ui_02_help_scrolls_when_it_does_not_fit() {
     // The panel fills the body, so its view is the rows under its rule up to the body's last one.
     let rule = drawn
         .iter()
-        .position(|row| row.trim_end() == format!(" {}", "\u{2500}".repeat(78)))
+        .position(|row| row.trim_end() == format!("  {}", "\u{2500}".repeat(76)))
         .expect("the panel draws its rule");
-    let floor = 12 - 4;
+    let floor = 12 - 2;
     let view: Vec<String> = drawn[rule + 1..=floor].to_vec();
 
     assert!(press(&mut state, Key::Down).is_empty());
@@ -479,36 +491,33 @@ fn ui_02_help_scrolls_when_it_does_not_fit() {
     );
 }
 
-/// The chat tab draws its own two footer lines in each of its four modes, inside the footer width.
+/// The chat tab draws its own status bar in each of its four modes, one key per action inside
+/// the footer width.
 #[test]
 fn chat_footer_draws_the_four_lines() {
-    let cases: [(ChatMode, Option<&str>, &str, &str); 4] = [
+    let cases: [(ChatMode, Option<&str>, &str); 4] = [
         (
             ChatMode::Main,
             None,
-            " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
-            " / commands · ? help · b bot · Ctrl+D exit",
+            " Alt+1..4 tabs  \u{2191}\u{2193} scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             None,
-            " Enter send · Ctrl+J new line · Esc leave · ? every key",
-            " Ctrl+D exit",
+            " Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
-            " Enter queue · Ctrl+J new line · Esc leave · ? every key",
-            " Ctrl+D exit",
+            " Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit",
         ),
         (
             ChatMode::Picking,
             None,
-            " ↑↓ select · Enter choose · Esc close",
-            " Ctrl+C close · Ctrl+D exit",
+            " \u{2191}\u{2193} select   Enter choose   Esc close   Ctrl+D exit",
         ),
     ];
-    for (mode, sending, one, two) in cases {
+    for (mode, sending, bar) in cases {
         let mut state = State {
             active_tab: Tab::Chat,
             ..shell(80, 24)
@@ -522,21 +531,18 @@ fn chat_footer_draws_the_four_lines() {
             started_at: state.now,
         });
         let drawn = draw(&state, 80, 24);
-        assert_eq!(drawn[22], one, "{mode:?} line one");
-        assert_eq!(drawn[23], two, "{mode:?} line two");
-        // The labels are single width, so the character count is the display width, and the band
-        // spends its first column on the margin the bands give every row.
-        for line in [one, two] {
-            assert!(
-                line.chars().count() <= 80,
-                "{mode:?} draws {line:?} wider than the footer row"
-            );
-        }
+        assert_eq!(drawn[23], bar, "{mode:?} status bar");
+        // The labels are single width, so the character count is the display width.
+        assert!(
+            bar.chars().count() <= 80,
+            "{mode:?} draws {bar:?} wider than the footer row"
+        );
     }
 }
 
-/// Both key lines draw in the one muted weight, so a footer reads as one voice and no label comes
-/// out lighter or heavier than its neighbour while the lines are redrawn.
+/// The status bar draws each key in the accent, bold, and the words after it in the one quiet
+/// footer weight, all on the chrome strip, so a reader finds the keys first and no label comes out
+/// lighter or heavier than its neighbour.
 #[test]
 fn vr_05_footer_keeps_every_label_in_one_muted_weight() {
     let mut state = State {
@@ -546,39 +552,41 @@ fn vr_05_footer_keeps_every_label_in_one_muted_weight() {
     state.chat_view.bot = Some(BotId("hello".to_string()));
     state.chat_view.mode = ChatMode::Typing;
 
-    let lines = [
-        " Enter send \u{b7} Ctrl+J new line \u{b7} Esc leave \u{b7} ? every key",
-        " Ctrl+D exit",
-    ];
-    let footer = Look::new(&SHEET, Tier::C16, false, false).role(|roles| roles.footer);
-    assert!(
-        footer.add_modifier.contains(Modifier::DIM),
-        "the footer role drops the muted weight: {footer:?}"
-    );
-    assert!(
-        !footer.add_modifier.contains(Modifier::BOLD),
-        "the footer role carries a second weight: {footer:?}"
-    );
+    let look = Theme::new(&Options::default()).look();
+    let strip = look.on(bots_tui::style::look::Surface::Chrome);
+    let key = strip.role(|roles| roles.footer_key);
+    let words = strip.role(|roles| roles.footer);
+    assert!(key.add_modifier.contains(Modifier::BOLD), "{key:?}");
+    assert!(!words.add_modifier.contains(Modifier::BOLD), "{words:?}");
 
-    // A cell holds a colour rather than an option, so a role with no background leaves the default.
-    let fg = footer.fg.unwrap_or_default();
-    let bg = footer.bg.unwrap_or_default();
     let buffer = drawn_buffer(&state, 80, 24);
-    for (row, line) in [(22u16, lines[0]), (23, lines[1])] {
-        let drawn: String = (0..80).map(|x| buffer[(x, row)].symbol()).collect();
-        assert_eq!(drawn, format!("{line:<80}"), "footer row {row}");
-        for x in 0..80u16 {
-            let cell = &buffer[(x, row)];
+    let row: String = (0..80).map(|x| buffer[(x, 23)].symbol()).collect();
+    let line = bots_tui::components::footer_keys::bar_line(&state, 78);
+    assert_eq!(row.trim_end(), format!(" {line}"), "the status bar");
+    for label in ["Enter send", "Esc leave", "Ctrl+D exit"] {
+        let at = row
+            .find(label)
+            .unwrap_or_else(|| panic!("no {label:?}: {row}"));
+        let at = u16::try_from(row[..at].chars().count()).expect("a column");
+        let split = u16::try_from(label.find(' ').expect("a key and its words")).expect("a width");
+        for x in at..at + u16::try_from(label.len()).expect("a width") {
+            let cell = &buffer[(x, 23)];
             if cell.symbol().trim().is_empty() {
                 continue;
             }
-            assert_eq!(cell.fg, fg, "the {:?} cell at {x}", cell.symbol());
-            assert_eq!(cell.bg, bg, "the {:?} cell at {x}", cell.symbol());
+            let (want, part) = match x < at + split {
+                true => (key, "key"),
+                false => (words, "words"),
+            };
             assert_eq!(
-                cell.modifier,
-                footer.add_modifier,
-                "the {:?} cell at {x} carries another weight",
-                cell.symbol()
+                cell.fg,
+                want.fg.unwrap_or_default(),
+                "{label} {part} at {x}"
+            );
+            assert_eq!(
+                cell.modifier.contains(Modifier::BOLD),
+                want.add_modifier.contains(Modifier::BOLD),
+                "{label} {part} at {x} carries another weight"
             );
         }
     }
@@ -609,7 +617,7 @@ fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
     );
 }
 
-/// The chat tab carries the active mark under it and the activity tab does not.
+/// The chat tab stands on the solid accent chip and the activity tab does not.
 #[test]
 fn chat_tab_carries_the_active_mark() {
     let state = State {
@@ -617,19 +625,34 @@ fn chat_tab_carries_the_active_mark() {
         ..shell(80, 24)
     };
     let drawn = draw(&state, 80, 24);
-    // Every label reads the same in the bar, so the rule's weight under one of them is the mark.
-    let rule: Vec<char> = drawn[1].chars().collect();
-    for (label, heavy) in [("4 Chat", true), ("1 Activity", false)] {
+    // The truecolor tier draws every fill, so the chip is told apart by its colour alone.
+    let options = Options {
+        tier: Tier::Rgb,
+        ..Options::default()
+    };
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, &state, &options))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer().clone();
+    let chip = Theme::new(&options)
+        .look()
+        .role(|roles| roles.tab_chip)
+        .bg
+        .expect("the active tab's chip keeps a fill");
+    for (label, active) in [("4 Chat", true), ("1 Activity", false)] {
         let at = drawn[0]
             .find(label)
             .unwrap_or_else(|| panic!("the bar does not draw {label}: {}", drawn[0]));
-        let cells = &rule[at..at + label.chars().count()];
-        assert!(
-            cells.iter().all(|cell| *cell == '\u{2501}') == heavy,
-            "the rule under {label} reads {:?}: {}",
-            cells.iter().collect::<String>(),
-            drawn[1]
-        );
+        let at = u16::try_from(drawn[0][..at].chars().count()).expect("a column");
+        for x in at..at + u16::try_from(label.chars().count()).expect("a width") {
+            assert_eq!(
+                buffer[(x, 0)].bg == chip,
+                active,
+                "the cell {x} of {label} on the chip: {}",
+                drawn[0]
+            );
+        }
     }
 }
 
@@ -666,7 +689,8 @@ fn too_small_draws_resize_line_only() {
     }
 }
 
-/// The bar counts the bot rows at its right edge and leaves the needs-you row out.
+/// The strip ends on the age of the newest read rather than a bot count, because the bots column
+/// already counts the bots.
 #[test]
 fn header_draws_bot_count() {
     let mut state = shell(80, 24);
@@ -674,7 +698,7 @@ fn header_draws_bot_count() {
     let drawn = draw(&state, 80, 24);
     assert_eq!(
         drawn[0],
-        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                       3 bots"
+        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago"
     );
 }
 
@@ -749,7 +773,7 @@ fn io_13_header_flags_each_down_listener() {
         listener.state = "up".to_string();
     }
     let drawn = draw(&state, 120, 24);
-    assert!(drawn[0].ends_with("4 bots"), "{}", drawn[0]);
+    assert!(drawn[0].ends_with("read 0s ago"), "{}", drawn[0]);
     assert!(!drawn[0].contains("listener down"), "{}", drawn[0]);
     assert!(drawn[0].starts_with(" bots   1 Activity"), "{}", drawn[0]);
 
@@ -802,10 +826,14 @@ fn header_keeps_the_count_on_error() {
     assert!(drawn[0].starts_with(" bots   1 Activity"), "{}", drawn[0]);
     assert!(drawn[0].ends_with("status failed"), "{}", drawn[0]);
     assert!(!drawn[0].contains("3 bots"), "{}", drawn[0]);
-    assert_eq!(drawn[21], " \u{2717} bots: index locked");
+    assert!(
+        drawn[23].ends_with("\u{2717} bots: index locked"),
+        "{}",
+        drawn[23]
+    );
 }
 
-/// The status row draws the first stderr line only.
+/// The status bar draws the first stderr line only, at its right end.
 #[test]
 fn status_row_draws_first_stderr_line() {
     let mut state = shell(80, 24);
@@ -814,14 +842,20 @@ fn status_row_draws_first_stderr_line() {
         text: "bots: index locked\nsecond line".to_string(),
     });
     let drawn = draw(&state, 80, 24);
-    assert_eq!(drawn[21], " \u{2717} bots: index locked");
+    assert!(
+        drawn[23].ends_with("\u{2717} bots: index locked"),
+        "{}",
+        drawn[23]
+    );
+    assert!(!drawn.join("\n").contains("second line"));
 }
 
-/// The status row is blank while no failure is recorded.
+/// The status bar holds its keys alone while no failure is recorded.
 #[test]
 fn status_row_is_blank_without_error() {
     let drawn = draw(&shell(80, 24), 80, 24);
-    assert_eq!(drawn[21], "");
+    assert!(drawn[23].ends_with("Ctrl+D exit"), "{}", drawn[23]);
+    assert!(!drawn[23].contains('\u{2717}'), "{}", drawn[23]);
 }
 
 /// The status row replaces control characters so a payload cannot move the cursor.
@@ -833,18 +867,23 @@ fn status_row_strips_control_characters() {
         text: "bots: bad\u{1b}[2Jvalue".to_string(),
     });
     let drawn = draw(&state, 80, 24);
-    assert_eq!(drawn[21], " \u{2717} bots: bad?[2Jvalue");
+    assert!(
+        drawn[23].ends_with("\u{2717} bots: bad?[2Jvalue"),
+        "{}",
+        drawn[23]
+    );
     for row in &drawn {
         assert!(!row.contains('\u{1b}'), "{row:?}");
     }
 }
 
-/// The status row names the working count and the age of the read it came from.
+/// The tab strip names the age of the read at its right end, and the status bar names no working
+/// count, which the Activity title says, while a failure draws at the bar's right end in the
+/// failure ink.
 #[test]
 fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
     let read_at = at("2026-11-25T21:14:04.000Z");
     let mut state = shell(80, 24);
-    // Inside the freshness window, so the row counts what runs beside the age of the read.
     state.now = read_at + 28_000;
     state.activity = Remote {
         rows: vec![ActivityGroup {
@@ -873,25 +912,34 @@ fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
     };
     let theme = Theme::new(&Options::default());
 
-    // The row's words start one column in from the left margin.
-    let buffer = drawn_buffer(&state, 80, 24);
-    let row: String = (0..80).map(|x| buffer[(x, 21)].symbol()).collect();
-    assert_eq!(row.trim(), "2 working \u{b7} read 28s ago");
-    assert_eq!(buffer[(1, 21)].fg, theme.colors().text);
+    let drawn = draw(&state, 80, 24);
+    assert!(drawn[0].ends_with("read 28s ago"), "{}", drawn[0]);
+    assert!(!drawn[23].contains("working"), "{}", drawn[23]);
 
     state.last_error = Some(StatusLine {
         source: Source::Read(Surface::Activity),
         text: "bots: activity failed".to_string(),
     });
     let buffer = drawn_buffer(&state, 80, 24);
-    let row: String = (0..80).map(|x| buffer[(x, 21)].symbol()).collect();
-    assert_eq!(row.trim(), "\u{2717} bots: activity failed");
-    assert_eq!(buffer[(1, 21)].fg, theme.colors().error);
+    let row: String = (0..80).map(|x| buffer[(x, 23)].symbol()).collect();
+    assert!(
+        row.trim_end().ends_with("\u{2717} bots: activity failed"),
+        "{row}"
+    );
+    let mark = row
+        .chars()
+        .position(|c| c == '\u{2717}')
+        .and_then(|at| u16::try_from(at).ok())
+        .expect("the failure mark is drawn");
+    assert_eq!(buffer[(mark, 23)].fg, theme.colors().error);
 
+    // A screen that has read nothing yet names no age at all.
     state.last_error = None;
     state.activity.last_ok_at = None;
+    state.status.last_ok_at = None;
     let drawn = draw(&state, 80, 24);
-    assert_eq!(drawn[21], "");
+    assert!(!drawn[0].contains("read "), "{}", drawn[0]);
+    assert!(!drawn[23].contains('\u{2717}'), "{}", drawn[23]);
 }
 
 /// The menu lists each command once with its own line, and every entry is drawn in the panel.
@@ -935,9 +983,9 @@ fn palette_lists_every_binding() {
         // The panel's own rows start on the line that names it and end on the body's last one.
         let first = drawn
             .iter()
-            .position(|row| row.starts_with(" Commands"))
+            .position(|row| row.starts_with("  Commands"))
             .unwrap_or_else(|| panic!("the menu names itself: {drawn:#?}"));
-        let panel = drawn[first..=usize::from(rows) - 4].join("\n");
+        let panel = drawn[first..=usize::from(rows) - 2].join("\n");
         assert!(
             panel.contains(entry.detail.as_str()),
             "the menu does not draw {:?}:\n{panel}",
@@ -984,16 +1032,21 @@ fn palette_filters_as_the_operator_types() {
     let drawn = draw(&state, 80, 24);
     let first = drawn
         .iter()
-        .position(|row| row.starts_with(" Commands"))
+        .position(|row| row.starts_with("  Commands"))
         .expect("the menu names itself");
-    let panel = drawn[first..=20].join("\n");
+    let panel = drawn[first..=22].join("\n");
     assert!(panel.contains("bots pause -- digest"), "{panel}");
     assert!(!panel.contains("bots run -- digest"), "{panel}");
-    assert_eq!(
-        drawn[22],
-        " ↑↓ select · type to filter · Bksp delete · Enter select · Esc close"
-    );
-    assert_eq!(drawn[23], " Ctrl+C close · Ctrl+D exit");
+    for label in [
+        "↑↓ select",
+        "type to filter",
+        "Bksp delete",
+        "Enter select",
+        "Esc close",
+        "Ctrl+D exit",
+    ] {
+        assert!(drawn[23].contains(label), "{label}: {}", drawn[23]);
+    }
 
     press(&mut state, Key::Char(']'));
     let palette = state.palette.as_ref().expect("the palette is open");
@@ -1132,7 +1185,7 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
     let drawn = draw(&state, cols, rows);
     let title = drawn
         .iter()
-        .position(|row| row.starts_with(" Commands"))
+        .position(|row| row.starts_with("  Commands"))
         .expect("the menu names itself");
     assert!(
         drawn[title]
@@ -1141,8 +1194,8 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         "the title line does not carry the position: {}",
         drawn[title]
     );
-    let panel = drawn[title..=usize::from(rows) - 4].join("\n");
-    let entries = drawn[title..=usize::from(rows) - 4]
+    let panel = drawn[title..=usize::from(rows) - 2].join("\n");
+    let entries = drawn[title..=usize::from(rows) - 2]
         .iter()
         .filter(|row| details.iter().any(|detail| row.contains(detail.as_str())))
         .count();
@@ -1157,7 +1210,7 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
     let drawn = draw(&state, cols, rows);
     let title = drawn
         .iter()
-        .position(|row| row.starts_with(" Commands"))
+        .position(|row| row.starts_with("  Commands"))
         .expect("the menu names itself");
     assert!(
         drawn[title].trim_end().ends_with("0 of 0"),
@@ -1189,7 +1242,8 @@ fn ui_07_slash_on_routines_pauses_only_after_a_second_enter() {
     for text in [
         "/pause",
         "confirm  Send bots pause -- digest? Nothing is sent before Enter or y.",
-        "Enter confirm · Esc back",
+        "Enter confirm",
+        "Esc back",
     ] {
         assert!(
             frame.contains(text),
@@ -1222,7 +1276,7 @@ fn ui_07_slash_is_text_inside_the_menu() {
 
     let drawn = draw(&state, 80, 24);
     assert!(
-        drawn.iter().any(|row| row.trim_end() == " //"),
+        drawn.iter().any(|row| row.trim_end() == "  //"),
         "the filter line holds no second slash:\n{}",
         drawn.join("\n")
     );
@@ -1251,7 +1305,7 @@ fn ui_07_a_short_panel_gives_the_confirm_line_the_whole_view() {
     let drawn = draw(&state, 80, 12);
     assert!(
         drawn.iter().any(|row| row.trim_end()
-            == " confirm  Send bots pause -- digest? Nothing is sent before Enter or y."),
+            == "  confirm  Send bots pause -- digest? Nothing is sent before Enter or y."),
         "the short panel does not draw the whole confirm line: {drawn:#?}"
     );
 }
@@ -1750,7 +1804,7 @@ fn ui_17_an_inside_word_match_arms_no_row_and_enter_sends_nothing() {
     let drawn = draw(&state, 80, 24);
     let title = drawn
         .iter()
-        .position(|row| row.starts_with(" Commands"))
+        .position(|row| row.starts_with("  Commands"))
         .expect("the menu names itself");
     assert!(
         drawn[title].trim_end().ends_with("1 of 2"),
@@ -1844,7 +1898,7 @@ fn ui_17_an_empty_filter_arms_the_top_row() {
     let drawn = draw(&state, 80, 24);
     let title = drawn
         .iter()
-        .position(|row| row.starts_with(" Commands"))
+        .position(|row| row.starts_with("  Commands"))
         .expect("the menu names itself");
     let entries = bots_tui::state::palette_listed(&state).len();
     assert!(
@@ -2033,10 +2087,11 @@ fn ui_26_j_on_routines_moves_down_and_k_moves_up() {
     );
 
     let drawn = draw(&state, 80, 24);
+    // The bar names the arrows, and the help list names the letters beside them.
     assert!(
-        drawn[22].contains("↑↓ jk select"),
-        "the footer line one does not name the four list keys: {:?}",
-        drawn[22]
+        drawn[23].contains("↑↓ select"),
+        "the status bar does not name the list keys: {:?}",
+        drawn[23]
     );
 }
 
@@ -2237,7 +2292,7 @@ fn tx_03_d_opens_the_detail_at_80_and_esc_returns_to_the_same_row() {
         !open[2..21].iter().any(|row| row.contains("digest")),
         "the list still draws under the detail:\n{joined}"
     );
-    assert!(open[22].contains("d/Esc close"), "{joined}");
+    assert!(open[23].contains("d/Esc close"), "{joined}");
     assert!(open[23].contains("Ctrl+D exit"), "{joined}");
 
     // Inside the detail the list keys do not bind, so the selection holds.
@@ -2819,7 +2874,7 @@ fn tx_24_enter_on_routines_opens_activity_and_esc_returns_to_the_same_row() {
     assert_eq!(state.active_tab, Tab::Activity);
     let drawn = draw(&state, 80, 24);
     assert!(drawn[0].contains("from Routines"), "{:?}", drawn[0]);
-    assert!(drawn[22].contains("Esc back"), "{:?}", drawn[22]);
+    assert!(drawn[23].contains("Esc back"), "{:?}", drawn[23]);
 
     press(&mut state, Key::Esc);
     assert_eq!(state.active_tab, Tab::Routines);
@@ -2829,7 +2884,7 @@ fn tx_24_enter_on_routines_opens_activity_and_esc_returns_to_the_same_row() {
     );
     let drawn = draw(&state, 80, 24);
     assert!(!drawn[0].contains("from"), "{:?}", drawn[0]);
-    assert!(!drawn[22].contains("Esc back"), "{:?}", drawn[22]);
+    assert!(!drawn[23].contains("Esc back"), "{:?}", drawn[23]);
     // With the drill spent, a second Esc asks for nothing and moves neither the tab nor the row.
     assert!(press(&mut state, Key::Esc).is_empty());
     assert_eq!(state.active_tab, Tab::Routines);
@@ -2985,7 +3040,9 @@ fn tx_24_the_crumb_never_costs_the_bar_its_labels_or_right_hand_text() {
     for (cols, rows) in [(40, 24), (60, 24)] {
         let mut state = routines_with_runs(cols, rows);
         let before = draw(&state, cols, rows)[0].clone();
-        assert!(before.contains("bots"), "{cols}: {before:?}");
+        if cols == 40 {
+            assert!(before.contains("read 0s ago"), "{cols}: {before:?}");
+        }
         press(&mut state, Key::Enter);
         assert!(state.drill_origin.is_some(), "{cols}: no drill");
         let after = draw(&state, cols, rows)[0].clone();
@@ -3200,7 +3257,7 @@ fn cell_of(frame: &[String], from: usize, words: &str) -> (u16, u16) {
 fn blank_from(line: &str, column: u16) -> bool {
     line.chars()
         .skip(usize::from(column))
-        .all(char::is_whitespace)
+        .all(|c| c.is_whitespace() || c == '\u{2502}')
 }
 
 /// An Activity list with two groups, so a blank row stands between them, and `digest` selected.
@@ -3242,19 +3299,15 @@ fn tx_26_a_click_on_an_activity_row_selects_it_and_nothing_else_does() {
     let (column, audit) = cell_of(&frame, 2, "audit");
     // The caption heads the body, and the gap and the row under the list are blank.
     assert!(
-        !frame[2].trim().is_empty(),
+        !blank_in_pane(&frame[2]),
         "no caption:\n{}",
         frame.join("\n")
     );
     let gap = usize::from(heading) - 1;
-    assert!(
-        frame[gap].trim().is_empty(),
-        "no gap:\n{}",
-        frame.join("\n")
-    );
+    assert!(blank_in_pane(&frame[gap]), "no gap:\n{}", frame.join("\n"));
     let below = usize::from(audit) + 1;
     assert!(
-        frame[below].trim().is_empty(),
+        blank_in_pane(&frame[below]),
         "no blank row:\n{}",
         frame.join("\n")
     );
@@ -3334,14 +3387,10 @@ fn tx_26_a_click_on_an_inbox_row_selects_it_and_nothing_else_does() {
     let (_, expired) = cell_of(&frame, 2, "Expired");
     let (column, question) = cell_of(&frame, 2, "Rotate the key?");
     let gap = usize::from(expired) - 1;
-    assert!(
-        frame[gap].trim().is_empty(),
-        "no gap:\n{}",
-        frame.join("\n")
-    );
+    assert!(blank_in_pane(&frame[gap]), "no gap:\n{}", frame.join("\n"));
     let below = usize::from(question) + 2;
     assert!(
-        frame[below].trim().is_empty(),
+        blank_in_pane(&frame[below]),
         "no blank row:\n{}",
         frame.join("\n")
     );
@@ -3389,7 +3438,7 @@ fn tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does() {
             "{cols}: the click on digest selected nothing"
         );
 
-        let caption = cell_of(&frame, 2, "2 routines").1;
+        let caption = cell_of(&frame, 1, "2 routines").1;
         // The row under the last routine's block, whose own blank row belongs to the routine.
         let below = usize::from(cell_of(&frame, usize::from(audit_row), "last run").1) + 1;
         assert!(
@@ -3465,7 +3514,7 @@ fn tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them() {
                 "{cols}: the fields are not docked:\n{joined}"
             );
             assert!(
-                open[rows as usize - 2].contains("d/Esc close"),
+                open[rows as usize - 1].contains("d/Esc close"),
                 "{cols}:\n{joined}"
             );
             // The transcript and the composer keep the rows above the open panel.
@@ -3782,10 +3831,13 @@ fn tx_26_a_click_on_the_docked_detail_selects_nothing() {
         .iter()
         .enumerate()
         .skip(3)
-        .rfind(|(_, line)| line.trim_start().starts_with('─'))
+        .rfind(|(_, line)| {
+            let inside = line.trim_start().trim_start_matches('\u{2502}');
+            inside.trim_start().starts_with('─')
+        })
         .map(|(row, _)| row)
         .unwrap_or_else(|| panic!("no dock rule:\n{}", frame.join("\n")));
-    for row in rule..usize::from(rows) - 3 {
+    for row in rule..usize::from(rows) - 2 {
         for column in [2u16, 10, 30] {
             click(&mut state, column, row as u16);
             assert!(
@@ -3821,7 +3873,7 @@ fn tx_03_on_a_short_body_a_panel_docks_above_the_chat_input() {
             );
             let frame = draw(&state, cols, rows);
             let joined = frame.join("\n");
-            let status = usize::from(rows) - 3;
+            let status = usize::from(rows) - 1;
             let input = frame[..status]
                 .iter()
                 .rposition(|line| line.contains("\u{276f} Enter to type"))
@@ -3935,9 +3987,10 @@ fn tx_26_only_this_checkouts_bots_draw_and_chat() {
     );
 }
 
-/// The two footer rows of a frame of this height, the first key line and the second.
+/// The status bar's row of a frame of this height, named twice where a case once read two key
+/// lines, since every key now stands on the one bar.
 fn footer_rows(rows: u16) -> (usize, usize) {
-    (usize::from(rows) - 2, usize::from(rows) - 1)
+    (usize::from(rows) - 1, usize::from(rows) - 1)
 }
 
 /// The first and the last column a footer label takes on its row.
@@ -3985,7 +4038,7 @@ fn tx_26_a_click_on_a_footer_hint_runs_its_key() {
         let (first, _) = label_cells(&frame, two, "? help");
         let before = state.clone();
         // The blank in front of the label, the hint that names four tabs and the band's far end.
-        click(&mut state, first - 2, two as u16);
+        click(&mut state, first - 1, two as u16);
         let (tabs, _) = label_cells(&frame, one, "Alt+1..4 tabs");
         click(&mut state, tabs, one as u16);
         click(&mut state, cols - 1, one as u16);
@@ -4016,12 +4069,13 @@ fn tx_26_the_typing_footer_is_one_line_and_question_mark_opens_help_on_an_empty_
         state.chat.last_ok_at = Some(state.now);
         press(&mut state, Key::Enter);
         let frame = draw(&state, cols, 24);
-        assert_eq!(
-            frame[22].trim_end(),
-            " Enter send \u{b7} Ctrl+J new line \u{b7} Esc leave \u{b7} ? every key",
-            "{cols}:\n{}",
-            frame.join("\n")
-        );
+        for label in ["Enter send", "Ctrl+J new line", "Esc leave", "? every key"] {
+            assert!(
+                frame[23].contains(label),
+                "{cols} {label}:\n{}",
+                frame.join("\n")
+            );
+        }
         press(&mut state, Key::Char('?'));
         assert!(
             state.help.is_some(),
@@ -4045,7 +4099,7 @@ fn tx_26_the_held_composer_footer_offers_no_enter_type() {
     };
     state.chat_view.bot = Some(BotId("hello".to_string()));
     let rest = draw(&state, 80, 24);
-    assert!(rest[22].contains("Enter type"), "{}", rest.join("\n"));
+    assert!(rest[23].contains("Enter type"), "{}", rest.join("\n"));
     state.chat.error = Some(
         "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}"
             .to_string(),
@@ -4546,14 +4600,16 @@ fn tx_26_a_chat_failure_draws_on_the_notice_row() {
         source: Source::Read(Surface::Chat),
         text: "bots-ui: index locked".to_string(),
     });
+    // The short body keeps the notice row above its composer, so the failure is said there once.
     let frame = draw(&short, 92, 12);
-    let at = frame
+    let said = frame
         .iter()
-        .position(|row| row.contains("index locked"))
-        .expect("the short body says the failure");
-    assert!(
-        at >= 8,
-        "92x12: the failure is not on the status row:\n{}",
+        .filter(|row| row.contains("index locked"))
+        .count();
+    assert_eq!(
+        said,
+        1,
+        "92x12: the failure is said {said} times:\n{}",
         frame.join("\n")
     );
 }
@@ -4625,11 +4681,9 @@ fn tx_26_the_fields_panel_closes_from_its_footer_hint() {
             "{cols}: d opened no fields"
         );
         let frame = draw(&state, cols, 24);
-        let rule = frame
-            .iter()
-            .rposition(|row| row.trim_start().starts_with('─'))
-            .expect("a rule");
-        let (column, row) = (4u16, rule as u16 + 1);
+        // The blank row under the panel's heading, in the panel's own columns.
+        let (column, heading) = cell_of(&frame, 1, "Detail");
+        let row = heading + 1;
         click(&mut state, column, row);
         assert!(
             bots_tui::state::chat_fields_open(&state),

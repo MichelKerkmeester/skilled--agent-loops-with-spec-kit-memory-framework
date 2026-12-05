@@ -18,27 +18,25 @@ use bots_tui::Options;
 /// The list side of one drawn row at a hundred and twenty columns, the columns left of the
 /// three blank columns that stand before the detail text.
 fn left(line: &str) -> String {
-    line.chars().take(60).collect()
+    in_pane(line)
 }
 
-/// One list row of the 80-wide body: its text, then its age at the right end of the 78 columns the
-/// list draws in, which start one column in from the frame's edge.
+/// One list row of the 80-wide body read inside its pane: its text, then its age at the right end
+/// of the 74 columns the list draws in, after the one blank column the rule keeps.
 fn row_with_age(text: &str, age: &str) -> String {
-    let gap = 79 - text.chars().count() - age.chars().count();
+    let gap = 75 - text.chars().count() - age.chars().count();
     format!("{text}{}{age}", " ".repeat(gap))
 }
 
 /// The drawn body rows, each with the buffer's padding taken off.
 fn body(drawn: &[String], rows: RangeInclusive<usize>) -> Vec<String> {
-    drawn[rows]
-        .iter()
-        .map(|row| row.trim_end().to_string())
-        .collect()
+    drawn[rows].iter().map(|row| in_pane(row)).collect()
 }
 
-/// The frame rows a drawn body leaves blank.
+/// The frame rows a drawn body leaves blank inside its pane.
 fn blank_rows(drawn: &[String], rows: RangeInclusive<usize>) -> Vec<usize> {
-    rows.filter(|row| drawn[*row].trim().is_empty()).collect()
+    rows.filter(|row| in_pane(&drawn[*row]).trim().is_empty())
+        .collect()
 }
 
 /// The activity pane draws its groups in payload order and leaves an empty group out.
@@ -57,9 +55,11 @@ fn activity_groups_draw_in_payload_order() {
     land(&mut state, Payload::Activity(groups));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
 
-    assert_eq!(
-        left(&drawn[2]).trim_end(),
-        " 2 need you \u{b7} 1 working \u{b7} 1 failed"
+    // The counts stand in the pane's title on its top rule.
+    assert!(
+        drawn[1].contains(" Activity \u{b7} 2 need you \u{b7} 1 working \u{b7} 1 failed "),
+        "{}",
+        drawn[1]
     );
 
     let headings = [
@@ -104,84 +104,77 @@ fn activity_groups_draw_in_payload_order() {
 #[test]
 fn activity_body_reads_the_counts_over_its_rows() {
     let state = frame_state("Shell, Activity tab, rows", 80, 24);
-    assert_eq!(state.body_rows(), 19, "80x24 leaves a body of 19 rows");
+    assert_eq!(state.body_rows(), 20, "80x24 leaves a body of 20 rows");
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
     let expected = vec![
-        " 2 need you \u{b7} 1 working \u{b7} 1 failed".to_string(),
         " Needs you 2".to_string(),
         row_with_age(" \u{276f} \u{25cf} hello", "2m ago"),
         "     Ship the release?".to_string(),
         row_with_age("   \u{25cf} digest", "9m ago"),
         "     Which channel?".to_string(),
+        String::new(),
         " Working 1".to_string(),
         row_with_age("   \u{25d1} nightly-report", "now"),
+        String::new(),
         " Scheduled 2".to_string(),
         row_with_age("   \u{25cc} digest", "in 3h"),
         row_with_age("   \u{25cc} nightly-report", "in 4h"),
+        String::new(),
         " Done 1".to_string(),
         row_with_age("   \u{2713} hello", "12m ago"),
+        String::new(),
         " Stopped 1".to_string(),
         row_with_age("   \u{2298} archive", "1h ago"),
-        " Failed 1".to_string(),
-        row_with_age("   \u{2717} nightly-report", "4m ago"),
-        " Recurring 2".to_string(),
-        row_with_age("   \u{21bb} digest", "every 6h"),
+        String::new(),
+        String::new(),
     ];
-    assert_eq!(body(&drawn, 2..=20), expected);
+    assert_eq!(body(&drawn, 2..=21), expected);
 }
 
-/// The blank rows between blocks are as many as fit from the top, so a 25-row body spaces the
-/// caption and three groups, and so does a 31-row phone body, whose last six rows hold the docked
-/// detail of the selected row. A window whose last
-/// line lands on a heading draws that line blank rather than a heading with no row under it.
+/// The blank rows between blocks are as many as fit from the top, so a 26-row body spaces every
+/// group, and so does a 32-row phone body, whose last six rows hold the docked detail of the
+/// selected row. A window whose last line lands on a heading draws that line blank rather than a
+/// heading with no row under it.
 #[test]
 fn activity_blank_rows_follow_the_blocks_that_fit() {
     let state = frame_state("Shell, Activity tab, rows", 100, 30);
-    assert_eq!(state.body_rows(), 25, "100x30 leaves a body of 25 rows");
+    assert_eq!(state.body_rows(), 26, "100x30 leaves a body of 26 rows");
     let (drawn, _) = draw_body(&state, 100, 30, Options::default());
-    assert_eq!(blank_rows(&drawn, 2..=26), vec![3, 9, 12, 16, 26]);
+    assert_eq!(blank_rows(&drawn, 2..=27), vec![7, 10, 14, 17, 20, 23, 27]);
 
     let state = frame_state("Shell, Activity tab, rows", 46, 36);
-    assert_eq!(state.body_rows(), 31, "46x36 leaves a body of 31 rows");
+    assert_eq!(state.body_rows(), 32, "46x36 leaves a body of 32 rows");
     let (drawn, _) = draw_body(&state, 46, 36, Options::default());
-    assert_eq!(blank_rows(&drawn, 2..=32), vec![3, 9, 12, 16, 26, 32]);
+    assert_eq!(
+        blank_rows(&drawn, 2..=33),
+        vec![7, 10, 14, 17, 20, 23, 27, 33]
+    );
 
-    // At 18 body rows the window's last line falls on the Recurring heading, so the heading gives
-    // way to a blank line rather than naming a group whose rows the window hides.
-    let state = frame_state("Shell, Activity tab, rows", 80, 23);
-    assert_eq!(state.body_rows(), 18, "80x23 leaves a body of 18 rows");
-    let (drawn, _) = draw_body(&state, 80, 23, Options::default());
-    assert_eq!(blank_rows(&drawn, 2..=19), vec![19]);
+    // At 20 body rows the window's last line falls on the Failed heading, so the heading gives way
+    // to a blank line rather than naming a group whose rows the window hides.
+    let state = frame_state("Shell, Activity tab, rows", 80, 24);
+    assert_eq!(state.body_rows(), 20, "80x24 leaves a body of 20 rows");
+    let (drawn, _) = draw_body(&state, 80, 24, Options::default());
+    assert_eq!(blank_rows(&drawn, 2..=21), vec![7, 10, 14, 17, 20, 21]);
     assert!(
-        !drawn.iter().any(|row| row.contains("Recurring")),
+        !drawn.iter().any(|row| row.contains("Failed")),
         "the heading under the window's last line is drawn"
     );
 }
 
-/// A body of three rows opens on the selected row and its question, because a scrolled list never
-/// opens on a group heading.
+/// The smallest body, four rows, draws the selected row and its question whole and one focus mark,
+/// because a window never ends on a group heading with no row under it.
 #[test]
 fn activity_scrolls_the_heading_off_the_top() {
     let state = frame_state("Shell, Activity tab, rows", 24, 8);
-    assert_eq!(state.body_rows(), 3, "24x8 leaves a body of three rows");
+    assert_eq!(state.body_rows(), 4, "24x8 leaves a body of four rows");
     let (drawn, _) = draw_body(&state, 24, 8, Options::default());
-    assert!(
-        drawn[2].starts_with(" \u{276f} \u{25cf} hello"),
-        "{}",
-        drawn[2]
-    );
-    assert_eq!(drawn[3].trim_end(), "     Ship the release?");
-    assert!(drawn[4].starts_with("   \u{25cf} digest"), "{}", drawn[4]);
-    // The caption and the group heading are above the window, so no body row repeats either.
-    for row in &drawn[2..=4] {
-        assert!(!row.contains("need you"), "{row}");
-        assert!(!row.contains("Needs you"), "{row}");
-    }
+    let rows: Vec<String> = drawn[2..=5].iter().map(|row| in_pane(row)).collect();
+    assert!(rows[1].starts_with(" \u{276f} \u{25cf} hello"), "{rows:?}");
+    assert!(rows[2].starts_with("     Ship the rele"), "{rows:?}");
+    assert!(rows[3].starts_with("   \u{25cf} digest"), "{rows:?}");
     assert_eq!(
-        drawn[2..=4]
-            .iter()
-            .filter(|row| row.contains('\u{276f}'))
-            .count(),
+        rows.iter().filter(|row| row.contains('\u{276f}')).count(),
         1,
         "one row carries the focus mark"
     );
@@ -194,11 +187,20 @@ fn down_moves_the_mark_and_the_detail() {
     update(&mut state, Msg::Key(Key::Down));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     assert!(
-        drawn[7].starts_with(" \u{276f} \u{25cf} digest"),
+        in_pane(&drawn[5]).starts_with(" \u{276f} \u{25cf} digest"),
         "{}",
-        drawn[7]
+        drawn[5]
     );
-    assert!(drawn[5].starts_with("   \u{25cf} hello"), "{}", drawn[5]);
-    let detail: String = drawn[2].chars().skip(63).collect();
-    assert!(detail.starts_with("[D]  digest"), "{detail}");
+    assert!(
+        in_pane(&drawn[3]).starts_with("   \u{25cf} hello"),
+        "{}",
+        drawn[3]
+    );
+    // The detail pane names the bot on its own rule and opens on the ask.
+    assert!(
+        drawn[1].contains(" digest \u{b7} 1 needs you "),
+        "{}",
+        drawn[1]
+    );
+    assert_eq!(in_second_pane(&drawn[2]).trim(), "Which channel?");
 }

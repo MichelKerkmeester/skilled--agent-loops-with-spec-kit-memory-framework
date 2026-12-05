@@ -107,6 +107,8 @@ pub struct Row {
     pub right: Option<u16>,
     /// The active tab's span: the column before its digit and the column after its last cell.
     pub active: (u16, u16),
+    /// The columns of the chip behind each tab the row is not showing, one blank past each end.
+    pub chips: Vec<(u16, u16)>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -135,25 +137,37 @@ fn text_width(text: &str) -> u16 {
 /// under it on the same form.
 ///
 /// The form is chosen without the drill crumb, and the crumb draws only where that form still fits
-/// with it, so a pending drill never costs the bar its labels or its right-hand text, which is
-/// where the stale age and a down listener are named.
+/// with it, so a pending drill never costs the bar its labels or a warning at its right end, which
+/// is where the stale age and a down listener are named. The read age alone gives way to it.
 pub fn row(state: &State, width: u16) -> Row {
-    let (text, _) = right_text(state);
+    let (text, role) = right_text(state);
     let right_width = text_width(&text);
     let found = Form::ORDER
         .into_iter()
         .find(|form| fits(state, *form, width, right_width, false));
-    let form = found.unwrap_or(Form::CompactBare);
-    let crumb = found.is_some()
+    let mut form = found.unwrap_or(Form::CompactBare);
+    let mut crumb = found.is_some()
         && state.drill_origin.is_some()
         && fits(state, form, width, right_width, true);
-    let (runs, active) = layout(state, form, crumb);
+    // The read age is no warning, so a full row gives it up for the crumb that says where Esc
+    // returns, while a stale or failed flag keeps its place.
+    if !crumb
+        && form == Form::Full
+        && role == RoleName::Tab
+        && state.drill_origin.is_some()
+        && fits(state, Form::FullBare, width, 0, true)
+    {
+        form = Form::FullBare;
+        crumb = true;
+    }
+    let (runs, active, chips) = layout(state, form, crumb);
     let drawn = form.holds_right();
     Row {
         form,
         runs,
         right: drawn.then(|| width.saturating_sub(EDGE + right_width)),
         active,
+        chips,
     }
 }
 
@@ -170,15 +184,19 @@ fn fits(state: &State, form: Form, width: u16, right_width: u16, crumb: bool) ->
     }
 }
 
+/// The runs of one form, the columns the active tab covers and the spans of the quiet chips.
+type Laid = (Vec<Run>, (u16, u16), Vec<(u16, u16)>);
+
 /// The runs of one form and the columns the active tab covers, its own cell on each side included.
 ///
 /// A tab shows its label in every full form and in the compact form only while it is the active
 /// one, which is why an inactive tab of the compact form is its digit alone. The drill crumb is
 /// laid out only when asked for.
-fn layout(state: &State, form: Form, crumb: bool) -> (Vec<Run>, (u16, u16)) {
+fn layout(state: &State, form: Form, crumb: bool) -> Laid {
     let count = open_count(state);
     let mut runs: Vec<Run> = Vec::new();
     let mut active = (0, 0);
+    let mut chips: Vec<(u16, u16)> = Vec::new();
     let mut at = MARGIN;
     if form.full() {
         runs.push(Run {
@@ -203,8 +221,8 @@ fn layout(state: &State, form: Form, crumb: bool) -> (Vec<Run>, (u16, u16)) {
             Tab::Activity => unseen_count(state),
             _ => 0,
         };
-        // A digit reads muted, so the label beside it is what the eye lands on. A hidden Inbox digit
-        // is the only cell left to carry the count, so it takes the marked role instead.
+        // A digit reads muted, so the label beside it is what the eye lands on. A hidden tab that
+        // counts something marks its digit too, so the count is seen before it is read.
         let digit_role = match shown || open == 0 {
             true => RoleName::Tab,
             false => RoleName::TabActive,
@@ -218,6 +236,17 @@ fn layout(state: &State, form: Form, crumb: bool) -> (Vec<Run>, (u16, u16)) {
             role: digit_role,
         });
         if !shown {
+            // The status bar leaves what waits to the Inbox tab, so a hidden Inbox label keeps
+            // its count beside the digit and the count reads under mono too.
+            if tab == Tab::Inbox && open > 0 {
+                let text = format!(" ({open})");
+                runs.push(Run {
+                    column: at,
+                    text: text.clone(),
+                    role: RoleName::TabCount,
+                });
+                at += text_width(&text);
+            }
             continue;
         }
         at += DIGIT_GAP;
@@ -235,12 +264,17 @@ fn layout(state: &State, form: Form, crumb: bool) -> (Vec<Run>, (u16, u16)) {
             runs.push(Run {
                 column: at,
                 text: text.clone(),
-                role: RoleName::TabActive,
+                role: match tab {
+                    Tab::Inbox => RoleName::TabCount,
+                    _ => RoleName::TabActive,
+                },
             });
             at += text_width(&text);
         }
         if tab == state.active_tab {
             active = (digit_at.saturating_sub(1), at + 1);
+        } else {
+            chips.push((digit_at.saturating_sub(1), at + 1));
         }
     }
     // After a drill the bar names the tab it left, the one Esc returns to, as a short muted crumb.
@@ -259,7 +293,7 @@ fn layout(state: &State, form: Form, crumb: bool) -> (Vec<Run>, (u16, u16)) {
             role: RoleName::Tab,
         });
     }
-    (runs, active)
+    (runs, active, chips)
 }
 
 /// The tab whose digit or label sits under a column of the bar at a width, as the bar draws it.
@@ -275,9 +309,11 @@ pub fn tab_at(state: &State, width: u16, column: u16) -> Option<Tab> {
             found = Some(tab);
         }
         let under = column >= run.column && column < run.column + run.width();
-        let tabbed = TABS
-            .into_iter()
-            .any(|(tab, label)| run.text == label || run.text == digit(tab).to_string());
+        // A hidden Inbox keeps its count beside the digit, so the count is the tab's too.
+        let tabbed = run.role == RoleName::TabCount
+            || TABS
+                .into_iter()
+                .any(|(tab, label)| run.text == label || run.text == digit(tab).to_string());
         if under && tabbed {
             return found;
         }
@@ -308,6 +344,9 @@ mod tests {
     use crate::model::{InboxItem, ItemState, StatusPayload, StatusRow};
     use crate::state::Remote;
 
+    /// The clock of every case, so the status read lands twelve seconds before it.
+    const NOW: crate::ids::EpochMs = 1_764_105_244_000;
+
     /// A state on one tab with a status read of the given bot count and the given open items.
     fn state(active: Tab, bots: usize, open: usize) -> State {
         let rows: Vec<StatusRow> = (0..bots)
@@ -330,12 +369,14 @@ mod tests {
                     rows,
                     ..StatusPayload::default()
                 },
+                last_ok_at: Some(NOW - 12_000),
                 ..Remote::default()
             },
             inbox: Remote {
                 rows: items,
                 ..Remote::default()
             },
+            now: NOW,
             ..State::default()
         }
     }
@@ -355,51 +396,63 @@ mod tests {
 
     /// The bar reads no colour, so the cases below compare the words and the columns only.
     #[test]
-    fn full_form_labels_every_tab_and_ends_with_the_bot_count() {
+    fn full_form_labels_every_tab_and_ends_with_the_read_age() {
         let row = row(&state(Tab::Activity, 4, 2), 100);
         assert_eq!(row.form, Form::Full);
         assert_eq!(
             drawn(&row),
             " bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat"
         );
-        assert_eq!(row.right, Some(93));
+        assert_eq!(row.right, Some(87));
         assert_eq!(row.active, (7, 19));
     }
 
-    /// The full form keeps the count at the right edge one column in, so the row ends in a blank.
+    /// The full form keeps the read age at the right edge one column in, so the row ends in a blank.
     #[test]
     fn full_form_holds_the_right_edge_at_every_wide_row() {
         for width in [92, 100, 120] {
             let row = row(&state(Tab::Chat, 4, 2), width);
             assert_eq!(row.form, Form::Full, "at {width}");
-            assert_eq!(row.right, Some(width - 1 - 6), "at {width}");
+            assert_eq!(row.right, Some(width - 1 - 12), "at {width}");
         }
     }
 
-    /// The brand and the labels go before the bot count does, so a middling row keeps every tab.
+    /// The brand and the labels go before the read age does, so a middling row keeps every tab.
     #[test]
     fn compact_form_drops_the_brand_and_the_inactive_labels() {
         let row = row(&state(Tab::Activity, 4, 2), 46);
         assert_eq!(row.form, Form::Compact);
-        assert_eq!(drawn(&row), " 1 Activity  2  3  4");
-        assert_eq!(row.right, Some(39));
+        assert_eq!(drawn(&row), " 1 Activity  2 (2)  3  4");
+        assert_eq!(row.right, Some(33));
 
         let row = self::row(&state(Tab::Inbox, 4, 2), 46);
         assert_eq!(drawn(&row), " 1  2 Inbox (2)  3  4");
         assert_eq!(row.active, (3, 16));
     }
 
-    /// At the narrowest frame the count no longer fits, so both sides give way to the tabs.
+    /// At the narrowest frame the read age no longer fits, so both sides give way to the tabs.
     #[test]
     fn bare_form_drops_the_right_hand_text_at_the_floor() {
         let activity = row(&state(Tab::Activity, 4, 2), 24);
         assert_eq!(activity.form, Form::CompactBare);
-        assert_eq!(drawn(&activity), " 1 Activity  2  3  4");
+        assert_eq!(drawn(&activity), " 1 Activity  2 (2)  3  4");
         assert_eq!(activity.right, None);
 
         let chat = row(&state(Tab::Chat, 4, 2), 24);
-        assert_eq!(drawn(&chat), " 1  2  3  4 Chat");
+        assert_eq!(drawn(&chat), " 1  2 (2)  3  4 Chat");
         assert_eq!(chat.right, None);
+    }
+
+    /// A compact strip still counts what waits beside the Inbox digit, because the status bar
+    /// leaves that count to the tab and a coloured digit alone says nothing under mono.
+    #[test]
+    fn a_compact_strip_keeps_the_inbox_count_beside_its_digit() {
+        let chat = row(&state(Tab::Chat, 4, 2), 46);
+        assert_eq!(chat.form, Form::Compact);
+        assert_eq!(drawn(&chat), " 1  2 (2)  3  4 Chat");
+        let clear = row(&state(Tab::Chat, 4, 0), 46);
+        assert_eq!(drawn(&clear), " 1  2  3  4 Chat");
+        assert_eq!(tab_at(&state(Tab::Chat, 4, 2), 46, 6), Some(Tab::Inbox));
     }
 
     /// The count is drawn only while the inbox holds an open item, on any tab.
@@ -413,12 +466,12 @@ mod tests {
         assert!(!drawn(&clear).contains('('));
     }
 
-    /// One bot reads in the singular, because the count is a sentence and not a number.
+    /// The right-hand text is the age of the newest read, whatever the bot count, because the
+    /// bots column already counts the bots.
     #[test]
-    fn one_bot_reads_in_the_singular() {
-        assert_eq!(right_text(&state(Tab::Activity, 1, 0)).0, "1 bot");
-        assert_eq!(right_text(&state(Tab::Activity, 0, 0)).0, "0 bots");
-        assert_eq!(right_text(&state(Tab::Activity, 4, 0)).0, "4 bots");
+    fn the_right_hand_text_is_the_read_age() {
+        assert_eq!(right_text(&state(Tab::Activity, 1, 0)).0, "read 12s ago");
+        assert_eq!(right_text(&state(Tab::Activity, 4, 0)).0, "read 12s ago");
     }
 
     /// The underline covers the active tab with one cell on each side, so the form decides it.
@@ -430,10 +483,10 @@ mod tests {
             (Tab::Chat, 100, (47, 8)),
             (Tab::Activity, 46, (0, 12)),
             (Tab::Inbox, 46, (3, 13)),
-            (Tab::Chat, 46, (9, 8)),
+            (Tab::Chat, 46, (13, 8)),
             (Tab::Activity, 24, (0, 12)),
             (Tab::Inbox, 24, (3, 13)),
-            (Tab::Chat, 24, (9, 8)),
+            (Tab::Chat, 24, (13, 8)),
         ];
         for (tab, width, expected) in cases {
             let state = state(tab, 4, 2);

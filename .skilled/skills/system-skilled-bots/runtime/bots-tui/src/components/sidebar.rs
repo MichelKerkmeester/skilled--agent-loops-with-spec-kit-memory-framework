@@ -2,8 +2,9 @@
 // MODULE: Bots Sidebar
 // ───────────────────────────────────────────────────────────────────
 
-//! The bots column beside the panes: how many bots there are, then the tile, the name and the
-//! newest line of each one, with the mark that names the bot the main pane draws.
+//! The bots column beside the panes: its title with how many bots there are, then the tile, the
+//! name, the state mark and the newest line of each one, the shown bot on the selection band with
+//! the one filled tile.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -24,16 +25,13 @@ use crate::text::printable;
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// The columns the mark at the left of every bot line takes.
-const MARK_COLUMNS: usize = 1;
-
 /// The columns the tile takes: one letter between two blanks, or between a bracket and the letter,
 /// so a name starts in the same place with a band behind the letter and with no colour.
 const TILE_COLUMNS: usize = 3;
 
-/// The columns before a bot's name and before the words of its second line: the mark, the tile and
-/// the space after it.
-const TEXT_COLUMNS: usize = MARK_COLUMNS + TILE_COLUMNS + 1;
+/// The columns before a bot's name and before the words of its second line: the tile and the space
+/// after it.
+const TEXT_COLUMNS: usize = TILE_COLUMNS + 1;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -130,29 +128,24 @@ fn news(state: &State, row: &StatusRow) -> News {
     }
 }
 
-/// The first column of every line of one bot: its mark while the main pane draws that bot, so the
-/// reader sees which bot the body belongs to, and a blank for every other bot.
-fn mark(look: &Look, marked: bool) -> Span<'static> {
-    if marked {
-        Span::styled(
-            look.glyph(|glyphs| glyphs.bot_mark),
-            look.role(|roles| roles.tab_underline),
-        )
-    } else {
-        Span::raw(" ")
-    }
-}
-
 /// The tile a bot is named by: its first letter on the tier's band, or the same letter in brackets
 /// where the tier holds no band, so the letter stands apart with no colour to spend on it.
-fn tile(look: &Look, row: &StatusRow) -> Span<'static> {
+fn tile(look: &Look, row: &StatusRow, marked: bool) -> Span<'static> {
     let letter = printable(&row.bot_id)
         .chars()
         .next()
         .and_then(|first| first.to_uppercase().next())
         .unwrap_or(' ');
-    if look.filled(|roles| roles.tile) {
+    // Every tile but the shown bot's reads as a quiet letter, so the column is names and one
+    // marked row rather than a stripe of filled blocks.
+    if !marked {
         return Span::styled(format!(" {letter} "), look.role(|roles| roles.tile));
+    }
+    if look.filled(|roles| roles.tile_selected) {
+        return Span::styled(
+            format!(" {letter} "),
+            look.role(|roles| roles.tile_selected),
+        );
     }
     // The bracket has no band to carry the letter, so the row's ink takes the sheet's one weight
     // for text the screen points at, and the letter reads apart without a colour.
@@ -169,8 +162,27 @@ fn name_column(tiles: bool) -> usize {
     if tiles {
         TEXT_COLUMNS
     } else {
-        MARK_COLUMNS + 1
+        1
     }
+}
+
+/// The state a bot's line marks after its name: a waiting item, a run at work or a failed run, so
+/// the column says each bot's state in its hue the way the list does.
+fn news_state(news: &News) -> Option<RunState> {
+    match news {
+        News::NeedsYou { .. } => Some(RunState::NeedsYou),
+        News::Working => Some(RunState::Working),
+        News::Failed(_) => Some(RunState::Failed),
+        _ => None,
+    }
+}
+
+/// The column's title for its pane's top rule: how many bots it lists.
+pub fn title(state: &State, look: &Look) -> Line<'static> {
+    Line::styled(
+        format!("Bots {}", bot_rows(state).len()),
+        look.role(|roles| roles.pane_title),
+    )
 }
 
 /// A bot's first line: the mark, the tile, the name and, while the newest line speaks about now,
@@ -186,12 +198,21 @@ fn first_line(
 ) -> Line<'static> {
     let meta = look.role(|roles| roles.row_meta);
     let name = printable(&row.bot_id);
-    let mut spans = vec![mark(look, marked)];
+    let mut spans = Vec::new();
     if tiles {
-        spans.push(tile(look, row));
+        spans.push(tile(look, row, marked));
     }
     spans.push(Span::raw(" "));
     spans.push(Span::styled(name.clone(), look.role(|roles| roles.row)));
+    let mut name_width = UnicodeWidthStr::width(name.as_str());
+    if let Some(state) = news_state(news) {
+        spans.push(Span::raw(" "));
+        spans.push(Span::styled(
+            marker(&state, look),
+            state_color(look, &state),
+        ));
+        name_width += 2;
+    }
     let age = match news {
         News::NeedsYou { age, .. } => Some(age.as_str()),
         News::Working => Some("now"),
@@ -203,9 +224,7 @@ fn first_line(
     if let Some(age) = age {
         // One blank is kept at least, so the age never runs into the name it belongs to and a cut
         // line shows a gap rather than one word made of two.
-        let used = name_column(tiles)
-            + UnicodeWidthStr::width(name.as_str())
-            + UnicodeWidthStr::width(age);
+        let used = name_column(tiles) + name_width + UnicodeWidthStr::width(age);
         let gap = width.saturating_sub(used).max(1);
         spans.push(Span::styled(format!("{}{age}", " ".repeat(gap)), meta));
     }
@@ -214,7 +233,7 @@ fn first_line(
 
 /// A bot's second line: the mark, then the glyph of what the line says in its own state colour and
 /// the words in the quiet ink, so a state reads with no colour as well as with it.
-fn second_line(look: &Look, news: &News, marked: bool, width: usize) -> Line<'static> {
+fn second_line(look: &Look, news: &News, width: usize) -> Line<'static> {
     let meta = look.role(|roles| roles.row_meta);
     let (state, text) = match news {
         News::NeedsYou { text, .. } => (Some(RunState::NeedsYou), text.clone()),
@@ -224,10 +243,7 @@ fn second_line(look: &Look, news: &News, marked: bool, width: usize) -> Line<'st
         News::NoRun => (None, "No run yet".to_string()),
         News::Ended(age) => (None, format!("Run ended {age}")),
     };
-    let mut spans = vec![
-        mark(look, marked),
-        Span::raw(" ".repeat(TEXT_COLUMNS - MARK_COLUMNS)),
-    ];
+    let mut spans = vec![Span::raw(" ".repeat(TEXT_COLUMNS))];
     if let Some(state) = state {
         spans.push(Span::styled(
             marker(&state, look),
@@ -276,21 +292,11 @@ pub fn sidebar_lines_with_tiles(
     }
     let meta = look.role(|roles| roles.row_meta);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let mut lines = vec![
-        clip_spans(
-            vec![
-                Span::raw(" "),
-                Span::styled(format!("Bots {}", bots.len()), meta),
-            ],
-            width,
-            ellipsis,
-        ),
-        Line::default(),
-    ];
+    let mut lines: Vec<Line<'static>> = Vec::new();
     let news: Vec<News> = bots.iter().map(|row| news(state, row)).collect();
     // The blank under the last bot is a separation and not a line, so a region that is one row
     // short of the whole column keeps the two-line form and gives up only that blank.
-    let whole = 2 + 3 * bots.len() - 1;
+    let whole = 3 * bots.len() - 1;
     // The shown bot is built on the selection surface, so its inks are chosen against the band,
     // and the column paints the band under it.
     let banded = look.on(Surface::Selection);
@@ -307,10 +313,10 @@ pub fn sidebar_lines_with_tiles(
                 true,
                 unseen(state, row),
             ));
-            lines.push(second_line(look, news, marked, width));
+            lines.push(second_line(look, news, width));
             lines.push(Line::default());
         }
-    } else if 2 + bots.len() <= rows {
+    } else if bots.len() <= rows {
         for (row, news) in bots.iter().zip(news.iter()) {
             let marked = shown == Some(row.bot_id.as_str());
             let look = if marked { &banded } else { look };
@@ -328,7 +334,7 @@ pub fn sidebar_lines_with_tiles(
         // The count of the bots the column hides takes a line of its own, so the bots drawn are the
         // ones the rows above it hold, and a region with no room for a single bot still says how
         // many it could not draw rather than showing the count alone.
-        let drawn = bots.len().min(rows.saturating_sub(3));
+        let drawn = bots.len().min(rows.saturating_sub(1));
         for (row, news) in bots.iter().zip(news.iter()).take(drawn) {
             let marked = shown == Some(row.bot_id.as_str());
             let look = if marked { &banded } else { look };
@@ -360,15 +366,15 @@ pub fn sidebar_lines_with_tiles(
 /// draws in, absent on the count, a blank or the overflow line.
 pub fn bot_at(state: &State, rows: usize, index: usize) -> Option<String> {
     let bots = bot_rows(state);
-    let at = index.checked_sub(2)?;
-    let whole = 2 + 3 * bots.len().max(1) - 1;
+    let at = index;
+    let whole = 3 * bots.len().max(1) - 1;
     let slot = if whole <= rows {
         (at % 3 < 2).then_some(at / 3)?
-    } else if 2 + bots.len() <= rows {
+    } else if bots.len() <= rows {
         at
     } else {
         // The overflow form draws the bots that fit above the count of the others.
-        let drawn = bots.len().min(rows.saturating_sub(3));
+        let drawn = bots.len().min(rows.saturating_sub(1));
         (at < drawn).then_some(at)?
     };
     bots.get(slot).map(|row| row.bot_id.clone())
@@ -391,10 +397,6 @@ mod tests {
     use crate::state::Remote;
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
-
-    /// The mark of the bot the main pane draws, written as an escape so this file holds no byte
-    /// above ASCII.
-    const MARK: &str = "\u{258c}";
 
     /// The glyph of an item waiting on an answer.
     const NEEDS_YOU: &str = "\u{25cf}";
@@ -481,13 +483,13 @@ mod tests {
             .collect()
     }
 
-    /// The two lines one bot draws, with the count, the blank under it and the trailing blanks
-    /// dropped.
+    /// The two lines one bot draws, with the trailing blanks dropped. The count is the pane's
+    /// title, so the first bot starts the column.
     fn bot_lines(state: &State, look: &Look) -> (String, String) {
         let column = drawn(&sidebar_lines(state, look, None, 29, 40), 29);
         (
-            column[2].trim_end().to_string(),
-            column[3].trim_end().to_string(),
+            column[0].trim_end().to_string(),
+            column[1].trim_end().to_string(),
         )
     }
 
@@ -580,76 +582,71 @@ mod tests {
     fn the_column_holds_the_four_bots_of_the_mockup() {
         let state = mockup_state();
         let colours = look_at(Tier::C256, false);
-        let column = drawn(&sidebar_lines(&state, &colours, Some("hello"), 29, 14), 29);
+        let column = drawn(&sidebar_lines(&state, &colours, Some("hello"), 29, 12), 29);
         assert_eq!(
             column,
             vec![
-                " Bots 4                      ".to_string(),
+                format!(" H  hello {NEEDS_YOU}            7d ago"),
+                format!("    {NEEDS_YOU} Ship the release?      "),
                 "                             ".to_string(),
-                format!("{MARK} H  hello             7d ago"),
-                format!("{MARK}    {NEEDS_YOU} Ship the release?     "),
+                format!(" D  digest {NEEDS_YOU}           7d ago"),
+                format!("    {NEEDS_YOU} Which channel?         "),
                 "                             ".to_string(),
-                "  D  digest            7d ago".to_string(),
-                format!("     {NEEDS_YOU} Which channel?        "),
+                format!(" N  nightly-report {WORKING}      now"),
+                format!("    {WORKING} Working                "),
                 "                             ".to_string(),
-                "  N  nightly-report       now".to_string(),
-                format!("     {WORKING} Working               "),
-                "                             ".to_string(),
-                "  A  archive                 ".to_string(),
-                "     Run ended 7d ago        ".to_string(),
+                " A  archive                  ".to_string(),
+                "    Run ended 7d ago         ".to_string(),
                 "                             ".to_string(),
             ]
         );
 
         let plain = look_at(Tier::C16, true);
-        let column = drawn(&sidebar_lines(&state, &plain, Some("hello"), 29, 14), 29);
+        let column = drawn(&sidebar_lines(&state, &plain, Some("hello"), 29, 12), 29);
         assert_eq!(
             column,
             vec![
-                " Bots 4                      ".to_string(),
+                "[H] hello !            7d ago".to_string(),
+                "    ! Ship the release?      ".to_string(),
                 "                             ".to_string(),
-                "|[H] hello             7d ago".to_string(),
-                "|    ! Ship the release?     ".to_string(),
+                " D  digest !           7d ago".to_string(),
+                "    ! Which channel?         ".to_string(),
                 "                             ".to_string(),
-                " [D] digest            7d ago".to_string(),
-                "     ! Which channel?        ".to_string(),
+                " N  nightly-report *      now".to_string(),
+                "    * Working                ".to_string(),
                 "                             ".to_string(),
-                " [N] nightly-report       now".to_string(),
-                "     * Working               ".to_string(),
-                "                             ".to_string(),
-                " [A] archive                 ".to_string(),
-                "     Run ended 7d ago        ".to_string(),
+                " A  archive                  ".to_string(),
+                "    Run ended 7d ago         ".to_string(),
                 "                             ".to_string(),
             ]
         );
     }
 
-    /// The mark stands beside the bot the main pane draws and beside that bot alone, in the sheet's
-    /// mark role.
+    /// The shown bot's tile is the one filled tile in the column, and every other tile is a quiet
+    /// letter, so the column reads as names with one marked row.
     #[test]
     fn the_mark_names_the_bot_the_pane_draws() {
         let state = mockup_state();
         let look = look_at(Tier::C256, false);
         let banded = look.on(Surface::Selection);
-        let lines = sidebar_lines(&state, &look, Some("hello"), 29, 14);
-        assert_eq!(lines[8].spans[0].content.as_ref(), " ");
-        assert_eq!(lines[2].spans[0].content.as_ref(), MARK);
-        assert_eq!(lines[3].spans[0].content.as_ref(), MARK);
+        let lines = sidebar_lines(&state, &look, Some("hello"), 29, 12);
+        assert_eq!(lines[0].spans[0].content.as_ref(), " H ");
         assert_eq!(
-            lines[2].spans[0].style,
-            banded.role(|roles| roles.tab_underline)
+            lines[0].spans[0].style,
+            banded.role(|roles| roles.tile_selected)
         );
-        assert_eq!(lines[8].spans[1].style, look.role(|roles| roles.tile));
+        assert_eq!(lines[6].spans[0].style, look.role(|roles| roles.tile));
+        // The shown bot's lines stand on the selection band, so its marks keep their hue on it.
         assert_eq!(
-            lines[3].spans[2].style,
+            lines[1].spans[1].style,
             banded.role(|roles| roles.mark_needs_you)
         );
 
-        let unmarked = sidebar_lines(&state, &look, None, 29, 14);
+        let unmarked = sidebar_lines(&state, &look, None, 29, 12);
         assert!(unmarked.iter().all(|line| {
             line.spans
                 .first()
-                .is_none_or(|span| span.content.as_ref() != MARK)
+                .is_none_or(|span| span.style != banded.role(|roles| roles.tile_selected))
         }));
     }
 
@@ -667,8 +664,8 @@ mod tests {
             )],
         );
         let (first, second) = bot_lines(&one, &look);
-        assert_eq!(first, " [H] hello             7d ago");
-        assert_eq!(second, "     ! Ship the release?");
+        assert_eq!(first, " H  hello !            7d ago");
+        assert_eq!(second, "    ! Ship the release?");
 
         let two = with_open(
             state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
@@ -678,14 +675,14 @@ mod tests {
             ],
         );
         let (first, second) = bot_lines(&two, &look);
-        assert_eq!(first, " [H] hello             6d ago");
-        assert_eq!(second, "     ! 2 need you");
+        assert_eq!(first, " H  hello !            6d ago");
+        assert_eq!(second, "    ! 2 need you");
 
         // The item outranks a working row, because an answer is the reader's move and the read is
         // only news.
         let both = with_working(two, 0, vec!["hello"]);
         let (_, second) = bot_lines(&both, &look);
-        assert_eq!(second, "     ! 2 need you");
+        assert_eq!(second, "    ! 2 need you");
     }
 
     /// The second rule: a working row draws its glyph while the Activity read is under half a
@@ -699,8 +696,8 @@ mod tests {
             vec!["hello"],
         );
         let (first, second) = bot_lines(&fresh, &look);
-        assert_eq!(first, " [H] hello                now");
-        assert_eq!(second, "     * Working");
+        assert_eq!(first, " H  hello *               now");
+        assert_eq!(second, "    * Working");
 
         let stale = with_working(
             state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
@@ -708,8 +705,8 @@ mod tests {
             vec!["hello"],
         );
         let (first, second) = bot_lines(&stale, &look);
-        assert_eq!(first, " [H] hello");
-        assert_eq!(second, "     Run ended 7d ago");
+        assert_eq!(first, " H  hello");
+        assert_eq!(second, "    Run ended 7d ago");
         assert!(!second.contains('*'), "the stale read marks no bot at work");
         assert!(!second.contains("Working"), "the stale read names no work");
 
@@ -720,7 +717,7 @@ mod tests {
             vec!["digest"],
         );
         let (_, second) = bot_lines(&other, &look);
-        assert_eq!(second, "     Run ended 7d ago");
+        assert_eq!(second, "    Run ended 7d ago");
     }
 
     /// The third rule: a status word of its own, which no run line already reads, is drawn alone and
@@ -731,18 +728,15 @@ mod tests {
         for word in ["missing", "blocked", "reinstall-required"] {
             let state = state_of(vec![bot("hello", word, Some(run(None, None)))]);
             let (first, second) = bot_lines(&state, &look);
-            assert_eq!(first, " [H] hello", "the first line for {word}");
-            assert_eq!(second, format!("     {word}"));
+            assert_eq!(first, " H  hello", "the first line for {word}");
+            assert_eq!(second, format!("    {word}"));
         }
 
         // The four words that say nothing beyond the last run leave the line to the run.
         for word in ["ok", "held", "never-run", "completed"] {
             let state = state_of(vec![bot("hello", word, Some(run(None, None)))]);
             let (_, second) = bot_lines(&state, &look);
-            assert_eq!(
-                second, "     Run ended 7d ago",
-                "the second line for {word}"
-            );
+            assert_eq!(second, "    Run ended 7d ago", "the second line for {word}");
         }
     }
 
@@ -752,8 +746,8 @@ mod tests {
         let look = look_at(Tier::C16, true);
         let state = state_of(vec![bot("hello", "ok", None)]);
         let (first, second) = bot_lines(&state, &look);
-        assert_eq!(first, " [H] hello");
-        assert_eq!(second, "     No run yet");
+        assert_eq!(first, " H  hello");
+        assert_eq!(second, "    No run yet");
     }
 
     /// The fifth rule: a failed run names its age, for each class that fails without being asked and
@@ -771,9 +765,9 @@ mod tests {
         ] {
             let state = state_of(vec![bot("hello", "ok", Some(run(class, reason)))]);
             let (first, second) = bot_lines(&state, &look);
-            assert_eq!(first, " [H] hello", "the first line for {class:?}");
+            assert_eq!(first, " H  hello x", "the first line for {class:?}");
             assert_eq!(
-                second, "     x Run failed 7d ago",
+                second, "    x Run failed 7d ago",
                 "the second line for {class:?} and {reason:?}"
             );
         }
@@ -781,10 +775,10 @@ mod tests {
         let state = state_of(vec![bot("hello", "ok", Some(run(Some("author"), None)))]);
         let lines = sidebar_lines(&state, &look, None, 29, 40);
         assert_eq!(
-            lines[3].spans[2].style,
+            lines[1].spans[1].style,
             look.role(|roles| roles.mark_failed)
         );
-        assert_eq!(lines[3].spans[4].style, look.role(|roles| roles.row_meta));
+        assert_eq!(lines[1].spans[3].style, look.role(|roles| roles.row_meta));
     }
 
     /// The sixth rule: a run that ended reads in the past with its age, for a parked run whose ask
@@ -799,8 +793,8 @@ mod tests {
         ] {
             let state = state_of(vec![bot("hello", "ok", Some(run(class, reason)))]);
             let (first, second) = bot_lines(&state, &look);
-            assert_eq!(first, " [H] hello", "the first line for {class:?}");
-            assert_eq!(second, "     Run ended 7d ago");
+            assert_eq!(first, " H  hello", "the first line for {class:?}");
+            assert_eq!(second, "    Run ended 7d ago");
         }
     }
 
@@ -815,17 +809,15 @@ mod tests {
             bot("hello", "ok", Some(run(None, Some("disabled")))),
             bot("nightly-report", "ok", Some(run(None, Some("disabled")))),
         ]);
-        // Four bots in two lines need fourteen, and ten hold one line for each below the count.
+        // Four bots in two lines need twelve rows, and ten hold one line for each.
         let column = drawn(&sidebar_lines(&state, &look, None, 29, 10), 29);
         assert_eq!(
             column,
             vec![
-                " Bots 4                      ".to_string(),
-                "                             ".to_string(),
-                " [A] archive                 ".to_string(),
-                " [D] digest                  ".to_string(),
-                " [H] hello                   ".to_string(),
-                " [N] nightly-report          ".to_string(),
+                " A  archive                  ".to_string(),
+                " D  digest                   ".to_string(),
+                " H  hello                    ".to_string(),
+                " N  nightly-report           ".to_string(),
             ]
         );
     }
@@ -840,16 +832,15 @@ mod tests {
             bot("hello", "ok", Some(run(None, Some("disabled")))),
             bot("nightly-report", "ok", Some(run(None, Some("disabled")))),
         ]);
-        // Five rows hold the count, the blank under it, one blank for the count of the hidden bots
-        // and two bots.
-        let column = drawn(&sidebar_lines(&state, &look, None, 29, 5), 29);
-        assert_eq!(column.len(), 5);
-        assert_eq!(column[3], " [D] digest                  ");
-        assert_eq!(column[4], "     2 more                  ");
+        // Three rows hold two bots and the count of the hidden ones.
+        let column = drawn(&sidebar_lines(&state, &look, None, 29, 3), 29);
+        assert_eq!(column.len(), 3);
+        assert_eq!(column[1], " D  digest                   ");
+        assert_eq!(column[2], "    2 more                   ");
     }
 
     /// A column asked for without tiles drops them in the one-line overflow form alone, so each
-    /// hidden bot's name starts two columns in and the count of the hidden ones lines up with it,
+    /// hidden bot's name starts one column in and the count of the hidden ones lines up with it,
     /// while the two-line form keeps the tiles that say which bot is which.
     #[test]
     fn a_one_line_overflow_drops_its_tiles_where_the_caller_asks() {
@@ -861,19 +852,19 @@ mod tests {
             bot("nightly-report", "ok", Some(run(None, Some("disabled")))),
         ]);
         let with_tiles = drawn(
-            &sidebar_lines_with_tiles(&state, &look, None, 29, 5, true),
+            &sidebar_lines_with_tiles(&state, &look, None, 29, 3, true),
             29,
         );
-        assert_eq!(with_tiles[2], " [A] archive                 ");
-        assert_eq!(with_tiles[4], "     2 more                  ");
+        assert_eq!(with_tiles[0], " A  archive                  ");
+        assert_eq!(with_tiles[2], "    2 more                   ");
 
         let without = drawn(
-            &sidebar_lines_with_tiles(&state, &look, None, 29, 5, false),
+            &sidebar_lines_with_tiles(&state, &look, None, 29, 3, false),
             29,
         );
-        assert_eq!(without[2], "  archive                    ");
-        assert_eq!(without[3], "  digest                     ");
-        assert_eq!(without[4], "  2 more                     ");
+        assert_eq!(without[0], " archive                     ");
+        assert_eq!(without[1], " digest                      ");
+        assert_eq!(without[2], " 2 more                      ");
 
         // The two-line form keeps the tile, because a bot named twice needs the tile more than it
         // needs the column the tile costs.
@@ -881,7 +872,7 @@ mod tests {
             &sidebar_lines_with_tiles(&state, &look, None, 29, 40, false),
             29,
         );
-        assert_eq!(whole[2], " [A] archive                 ");
+        assert_eq!(whole[0], " A  archive                  ");
     }
 
     /// A status read that names no bot draws no column at all, so the frame keeps the rows.

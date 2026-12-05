@@ -1,76 +1,133 @@
 // ───────────────────────────────────────────────────────────────────
-// MODULE: Rule Band
+// MODULE: Pane Rule
 // ───────────────────────────────────────────────────────────────────
 
-//! The rule under the tab bar, drawn in the glyph the style sheet names and broken under the tab
-//! the frame is showing.
+//! The thin rounded rule around a pane, with the pane's title on its top edge: in the accent for
+//! the pane that holds the keys and quiet for every other pane.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
+use ratatui::style::Style;
 use ratatui::text::{Line, Span};
-use ratatui::widgets::Paragraph;
 use ratatui::Frame;
+use unicode_width::UnicodeWidthStr;
 
-use crate::components::tab_bar;
-use crate::state::State;
+use crate::components::clip_spans;
 use crate::style::look::Look;
-use crate::style::metrics::SIDEBAR_WIDTH;
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CORE LOGIC
+// 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// Draws the rule across its band, heavy under the active tab and light everywhere else.
-///
-/// The underline is the one mark of the active tab that survives a terminal with no colour, and it
-/// is laid out by the tab row itself, so the mark sits under the label the bar drew. The bots
-/// sidebar breaks the rule where its divider rises to it, so the column the divider stands in draws
-/// a tee that joins the two in whichever weight the column already carries.
-pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
-    let width = usize::from(area.width);
-    let (start, length) = tab_bar::underline_span(state, area.width);
-    let rule = look.glyph(|glyphs| glyphs.rule);
-    let underline = look.glyph(|glyphs| glyphs.tab_underline);
-    let light = look.role(|roles| roles.rule);
-    let heavy = look.role(|roles| roles.tab_underline);
-    let spans = vec![
-        Span::styled(rule.repeat(start.into()), light),
-        Span::styled(underline.repeat(length.into()), heavy),
-        Span::styled(
-            rule.repeat(width - usize::from(start) - usize::from(length)),
-            light,
-        ),
-    ];
-    frame.render_widget(Paragraph::new(Line::from(spans)), area);
-    if !state.sidebar() {
-        return;
-    }
-    // The divider stands one blank column past the sidebar's last column, so the tee lands on the
-    // cell the line below it rises to rather than on the underline's own break.
-    let column = area.x.saturating_add(SIDEBAR_WIDTH).saturating_add(1);
-    let at = column.saturating_sub(area.x);
-    let under = (start..start.saturating_add(length)).contains(&at);
-    let (glyph, style) = match under {
+/// The cells the top rule keeps around its title: the corner, one rule cell and a blank before it,
+/// and a blank, one rule cell and the corner after it, so a title never meets a corner.
+const TITLE_MARGIN: usize = 6;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// The styles a pane's rule and title take, by whether the pane holds the keys.
+fn styles(focused: bool, look: &Look) -> (Style, Style) {
+    match focused {
         true => (
-            look.glyph(|glyphs| glyphs.underline_tee),
-            look.role(|roles| roles.tab_underline),
+            look.role(|roles| roles.pane_rule_focus),
+            look.role(|roles| roles.pane_title_focus),
         ),
         false => (
-            look.glyph(|glyphs| glyphs.divider_tee),
-            look.role(|roles| roles.rule),
+            look.role(|roles| roles.pane_rule),
+            look.role(|roles| roles.pane_title),
         ),
-    };
-    if let Some(cell) = frame.buffer_mut().cell_mut((column, area.y)) {
-        cell.set_symbol(glyph);
-        cell.set_style(style);
+    }
+}
+
+/// The top edge of a pane at one width: the corner, a rule cell, the title padded with a blank
+/// each side, the rule to the far corner. A span the title styles itself keeps its own ink, such as
+/// a count in its state's colour, and every other span takes the title's role.
+pub fn top_line(width: usize, title: &Line<'static>, focused: bool, look: &Look) -> Line<'static> {
+    let (rule_style, title_style) = styles(focused, look);
+    let rule = look.glyph(|glyphs| glyphs.rule);
+    let left = look.glyph(|glyphs| glyphs.corner_top_left);
+    let right = look.glyph(|glyphs| glyphs.corner_top_right);
+    if width < 2 {
+        return Line::styled(left.repeat(width), rule_style);
+    }
+    let mut spans = vec![Span::styled(format!("{left}{rule}"), rule_style)];
+    let mut used = 2;
+    let room = width.saturating_sub(TITLE_MARGIN);
+    let titled = title
+        .spans
+        .iter()
+        .any(|span| !span.content.trim().is_empty());
+    if titled && room > 0 {
+        let styled: Vec<Span<'static>> = title
+            .spans
+            .iter()
+            .map(|span| Span::styled(span.content.clone(), title_style.patch(span.style)))
+            .collect();
+        let cut = clip_spans(styled, room, look.glyph(|glyphs| glyphs.ellipsis));
+        let cut_width: usize = cut
+            .spans
+            .iter()
+            .map(|span| UnicodeWidthStr::width(span.content.as_ref()))
+            .sum();
+        spans.push(Span::styled(" ", rule_style));
+        spans.extend(cut.spans);
+        spans.push(Span::styled(" ", rule_style));
+        used += cut_width + 2;
+    }
+    let fill = width.saturating_sub(used + 1);
+    spans.push(Span::styled(
+        format!("{}{right}", rule.repeat(fill)),
+        rule_style,
+    ));
+    Line::from(spans)
+}
+
+/// Draws the rounded rule around `area` with `title` on its top edge, leaving the cells inside the
+/// rule as they are.
+pub fn draw(frame: &mut Frame, area: Rect, title: &Line<'static>, focused: bool, look: &Look) {
+    if area.width < 2 || area.height < 2 {
+        return;
+    }
+    let (rule_style, _) = styles(focused, look);
+    let rule = look.glyph(|glyphs| glyphs.rule);
+    let side = look.glyph(|glyphs| glyphs.divider);
+    let bottom_left = look.glyph(|glyphs| glyphs.corner_bottom_left);
+    let bottom_right = look.glyph(|glyphs| glyphs.corner_bottom_right);
+    let width = usize::from(area.width);
+    let buffer = frame.buffer_mut();
+    buffer.set_line(
+        area.x,
+        area.y,
+        &top_line(width, title, focused, look),
+        area.width,
+    );
+    let bottom = area.y.saturating_add(area.height - 1);
+    let bottom_line = Line::styled(
+        format!(
+            "{bottom_left}{}{bottom_right}",
+            rule.repeat(width.saturating_sub(2))
+        ),
+        rule_style,
+    );
+    buffer.set_line(area.x, bottom, &bottom_line, area.width);
+    let right = area.x.saturating_add(area.width - 1);
+    for y in area.y.saturating_add(1)..bottom {
+        for x in [area.x, right] {
+            if let Some(cell) = buffer.cell_mut((x, y)) {
+                cell.set_symbol(side);
+                cell.set_style(rule_style);
+            }
+        }
     }
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. TESTS
+// 4. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
@@ -80,137 +137,45 @@ mod tests {
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
 
-    use crate::ids::{ItemId, Tab};
-    use crate::model::{InboxItem, ItemState, StatusPayload, StatusRow};
-    use crate::state::{Remote, Size};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 
-    /// The row the rule draws at a width, so a case reads as the cells it expects.
-    fn band(state: &State, width: u16) -> String {
-        let look = Look::new(&SHEET, Tier::C16, false, false);
+    /// The drawn rows of a pane rule of one size.
+    fn drawn(width: u16, height: u16, title: &str, ascii: bool) -> Vec<String> {
+        let look = Look::new(&SHEET, Tier::C16, false, ascii);
         let mut terminal =
-            Terminal::new(TestBackend::new(width, 1)).expect("the test terminal opens");
+            Terminal::new(TestBackend::new(width, height)).expect("the test terminal opens");
         terminal
-            .draw(|frame| draw(frame, frame.area(), state, &look))
+            .draw(|frame| {
+                draw(
+                    frame,
+                    Rect::new(0, 0, width, height),
+                    &Line::from(title.to_string()),
+                    true,
+                    &look,
+                )
+            })
             .expect("the frame draws");
         let buffer = terminal.backend().buffer();
-        (0..width).map(|x| buffer[(x, 0)].symbol()).collect()
+        (0..height)
+            .map(|y| (0..width).map(|x| buffer[(x, y)].symbol()).collect())
+            .collect()
     }
 
-    /// The first tab takes the underline from the row's first cell, so the bar and the rule agree
-    /// even where the bar keeps a margin.
+    /// The rule rounds its corners and carries the title on its top edge.
     #[test]
-    fn rule_underlines_the_first_tab_from_the_edge() {
-        let state = State {
-            active_tab: Tab::Activity,
-            ..State::default()
-        };
-        let drawn = band(&state, 46);
-        assert_eq!(drawn.chars().filter(|c| *c == '━').count(), 12);
-        assert_eq!(drawn.chars().take(12).collect::<String>(), "━".repeat(12));
-        assert_eq!(drawn.chars().count(), 46);
+    fn the_rule_rounds_its_corners_and_titles_its_top_edge() {
+        let rows = drawn(16, 3, "Bots 2", false);
+        assert_eq!(rows[0], "╭─ Bots 2 ─────╮");
+        assert_eq!(rows[1], "│              │");
+        assert_eq!(rows[2], "╰──────────────╯");
     }
 
-    /// The underline follows the label a compact tab found, so a count moves it with the label.
+    /// A title too long for the edge is cut with the ellipsis, and the ASCII frame draws stand-ins.
     #[test]
-    fn rule_follows_the_active_tab_across_the_row() {
-        let state = State {
-            active_tab: Tab::Chat,
-            ..State::default()
-        };
-        let drawn = band(&state, 24);
-        assert_eq!(
-            drawn,
-            format!("{}{}{}", "─".repeat(9), "━".repeat(8), "─".repeat(7))
-        );
-
-        let state = State {
-            active_tab: Tab::Activity,
-            ..State::default()
-        };
-        assert_eq!(
-            band(&state, 100),
-            format!("{}{}{}", "─".repeat(7), "━".repeat(12), "─".repeat(81))
-        );
-    }
-
-    /// Under `--ascii` the heavy stretch draws its stand-in, so the mark survives a plain terminal.
-    #[test]
-    fn rule_draws_the_stand_in_under_ascii() {
-        let state = State {
-            active_tab: Tab::Activity,
-            ..State::default()
-        };
-        let look = Look::new(&SHEET, Tier::C16, false, true);
-        let mut terminal = Terminal::new(TestBackend::new(24, 1)).expect("the test terminal opens");
-        terminal
-            .draw(|frame| draw(frame, frame.area(), &state, &look))
-            .expect("the frame draws");
-        let buffer = terminal.backend().buffer();
-        let row: String = (0..24).map(|x| buffer[(x, 0)].symbol()).collect();
-        assert_eq!(row, format!("{}{}", "=".repeat(12), "-".repeat(12)));
-    }
-
-    /// A state at the sidebar width whose status read names four bots and whose inbox read holds
-    /// two open items, so the Inbox tab carries a count that widens its underline.
-    fn with_sidebar(active: Tab) -> State {
-        let rows = (0..4)
-            .map(|_| StatusRow {
-                kind: "bot".to_string(),
-                ..StatusRow::default()
-            })
-            .collect();
-        let items = (0..2)
-            .map(|index| InboxItem {
-                id: ItemId(format!("i{index}")),
-                state: ItemState::Open,
-                ..InboxItem::default()
-            })
-            .collect();
-        State {
-            size: Size {
-                cols: 140,
-                rows: 40,
-            },
-            active_tab: active,
-            status: Remote {
-                rows: StatusPayload {
-                    rows,
-                    ..StatusPayload::default()
-                },
-                ..Remote::default()
-            },
-            inbox: Remote {
-                rows: items,
-                last_ok_at: Some(0),
-                ..Remote::default()
-            },
-            ..State::default()
-        }
-    }
-
-    /// The rule breaks where the sidebar's divider rises to it, and the tee carries the weight of
-    /// the cells beside it: the light rule where the active tab leaves the column light and the
-    /// active tab's own underline where it covers the column.
-    #[test]
-    fn rule_joins_the_sidebar_divider_in_the_weight_the_column_carries() {
-        let look = Look::new(&SHEET, Tier::C16, false, false);
-        for (tab, light, tee) in [(Tab::Activity, 29, "┬"), (Tab::Inbox, 20, "┯")] {
-            let state = with_sidebar(tab);
-            let mut terminal =
-                Terminal::new(TestBackend::new(140, 1)).expect("the test terminal opens");
-            terminal
-                .draw(|frame| draw(frame, frame.area(), &state, &look))
-                .expect("the frame draws");
-            let buffer = terminal.backend().buffer();
-            assert_eq!(buffer[(30, 0)].symbol(), tee, "on {tab:?}");
-            assert_eq!(buffer[(30, 0)].fg, buffer[(light, 0)].fg, "on {tab:?}");
-            assert_eq!(
-                buffer[(30, 0)].modifier,
-                buffer[(light, 0)].modifier,
-                "on {tab:?}"
-            );
-        }
+    fn a_long_title_is_cut_and_ascii_draws_stand_ins() {
+        let rows = drawn(12, 2, "Activity and more", true);
+        assert_eq!(rows[0], "+- Act... -+");
+        assert_eq!(rows[1], "+----------+");
     }
 }

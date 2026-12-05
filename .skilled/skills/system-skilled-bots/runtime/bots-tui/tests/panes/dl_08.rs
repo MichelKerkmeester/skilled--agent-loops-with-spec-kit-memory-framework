@@ -36,9 +36,6 @@ const TILE: Color = Color::Rgb(0xb3, 0xdb, 0xf4);
 /// The glyph a selected row and an armed menu entry open with.
 const FOCUS: char = '\u{276f}';
 
-/// The glyph the sidebar draws beside the bot the main pane shows.
-const BOT_MARK: char = '\u{258c}';
-
 /// The two mockup bodies and the floor, so a band is read at the widest list, the split one and
 /// the narrowest the shell draws.
 const SIZES: [(u16, u16); 3] = [(140, 40), (120, 40), (24, 8)];
@@ -178,7 +175,12 @@ fn band_at(size: &str, case: &str, cells: &Buffer, rect: Rect, mark: char) -> (u
 fn shown_bot_fill(size: &str, case: &str, state: &State, cells: &Buffer) -> Color {
     let sidebar = sidebar_of(state)
         .unwrap_or_else(|| panic!("{case} at {size} draws no sidebar to read the band's fill off"));
-    band_at(size, case, cells, sidebar, BOT_MARK).2
+    // The shown bot's lines stand on the band, the one fill the column draws.
+    (sidebar.top()..sidebar.bottom())
+        .flat_map(|y| (sidebar.left()..sidebar.right()).map(move |x| (x, y)))
+        .map(|(x, y)| cells[(x, y)].bg)
+        .find(|fill| *fill != Color::Reset && *fill != RAISED)
+        .unwrap_or_else(|| panic!("{case} at {size} bands no bot in the column {sidebar:?}"))
 }
 
 /// Asserts every cell of one row of a rectangle stands on the band and every glyph on it keeps an
@@ -232,7 +234,7 @@ fn assert_no_band(
     }
 }
 
-/// Asserts the band stands on one row of the list and on no other row of the frame, but for the
+/// Asserts the band stands on one row of the list and on no other row of the body, but for the
 /// sidebar's shown bot, whose own mark keeps its band where the list's mark goes.
 fn assert_band_only_here(
     size: &str,
@@ -245,7 +247,9 @@ fn assert_band_only_here(
 ) {
     let (cols, rows) = (state.size.cols, state.size.rows);
     let sidebar = sidebar_of(state);
-    for y in 0..rows {
+    // The tab strip's quiet chips stand on the same fill, so the rows the band may stray onto are
+    // the body's, under the strip.
+    for y in 1..rows {
         for x in 0..cols {
             if cells[(x, y)].bg != fill {
                 continue;

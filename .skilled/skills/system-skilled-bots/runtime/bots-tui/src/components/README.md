@@ -90,7 +90,7 @@ src/components/
 ├── selection_mark.rs   # the selection role patched over the cells a selection covers
 ├── sidebar.rs          # the bots sidebar: its count, the tile, the name and the newest line of each bot
 ├── status_line.rs      # the status row: the exit hint, the failure, the unplaced flag, a run that just finished or the working text
-├── status_mark.rs      # the marker glyph one run state draws, the style it draws in and the chip the needs-you and failed glyphs take
+├── status_mark.rs      # the marker glyph one run state draws and the style it draws in
 ├── tab_bar.rs          # the tab row: its four forms and the columns the active tab's cut-out and underline cover
 ├── theme_list.rs       # the theme list: its rule, its title and one row per theme, the cursor marked
 ├── too_small.rs        # the one line drawn below the size floor
@@ -114,7 +114,7 @@ src/components/
 | `pane_frame.rs` | `LinkRuns` | The backend wrapper the screen draws through. It sends each run of neighbouring same-target link cells in one draw as one open, the bare characters and one close, so a link's bytes grow with its length once per row. |
 | `panel.rs` | `raise` | Paints a docked panel's rows, blank rows included, on the raised surface under its rule and returns the rectangle and the look those rows draw with. |
 | `header.rs` | `draw_top_bar` | Draws the top bar on the chrome fill and cuts the active tab's columns back onto the page, so the tab joins the page under it. A look that draws no surface keeps the row as it was. |
-| `status_mark.rs` | `state_chip` | The one place a needs-you or failed glyph takes its one-cell chip. Every other state and every look that keeps no background draws the bare glyph through `state_color`. |
+| `status_mark.rs` | `state_color`, `marker` | A state draws as its glyph in its own colour, never on a chip, at every tier. |
 | `welcome.rs` | `welcome_rows` | The welcome block's rows on the raised fill, with the rows that centre it left on the page. |
 | `turn.rs` | `text_line`, `meta_line` | The lines of one turn and its facts. The chat pane groups them with their replies into one exchange, paints the raised fill under the group and leaves the blank between exchanges on the page. |
 | `composer.rs` | `chat_composer_block` | The composer's rows and caret and, in a tall body, its two rules. `pane_frame::paint` raises the rectangle from the top rule to the bottom rule, or the bare row a short body draws, so the composer reads as an input editor. |

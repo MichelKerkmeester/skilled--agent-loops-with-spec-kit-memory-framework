@@ -11,7 +11,7 @@ use unicode_width::UnicodeWidthStr;
 
 use super::support::*;
 use bots_tui::ids::{ItemId, Tab};
-use bots_tui::layout::frame::bands;
+use bots_tui::layout::frame::{bands, split_body};
 use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::screens;
 use bots_tui::state::{Payload, State};
@@ -24,8 +24,9 @@ const COLS: u16 = 80;
 /// The frame height every case draws at.
 const ROWS: u16 = 24;
 
-/// The frame row the one landed item's question draws on, under the caption and the group heading.
-const ROW: u16 = 5;
+/// The frame row the one landed item's question draws on, under the pane's top rule and the group
+/// heading.
+const ROW: u16 = 3;
 
 /// A question of `a` letters, then the rocket, then a combining mark and a tail.
 fn question(a: usize) -> String {
@@ -61,7 +62,7 @@ fn draw_buffer(state: &State, opts: Options) -> Buffer {
         Terminal::new(TestBackend::new(COLS, ROWS)).expect("the test terminal opens");
     terminal
         .draw(|frame| {
-            let body = bands(frame.area()).body;
+            let body = split_body(bands(frame.area()).body, state.sidebar()).main;
             screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");
@@ -94,7 +95,7 @@ fn clip_never_splits_a_wide_cell() {
     let state = inbox_state(&question(66));
     let cells = row_cells(&draw_buffer(&state, Options::default()));
     assert_eq!(
-        cells[71], "\u{2026}",
+        cells[69], "\u{2026}",
         "the cut mark sits in the last column it may use"
     );
     assert!(
@@ -108,14 +109,14 @@ fn clip_never_splits_a_wide_cell() {
     assert_wide_cells_whole(&cells, "the rocket cut");
 
     // The rocket fits whole, so the cut lands on the text that follows it.
-    let state = inbox_state(&question(64));
+    let state = inbox_state(&question(60));
     let cells = row_cells(&draw_buffer(&state, Options::default()));
     assert_eq!(
-        cells[69], "\u{1f680}",
+        cells[67], "\u{1f680}",
         "the rocket starts in the column it fits in"
     );
     assert_eq!(
-        cells[71], "\u{2026}",
+        cells[69], "\u{2026}",
         "the cut mark sits in the last column it may use"
     );
     assert!(
@@ -134,10 +135,10 @@ fn clip_never_splits_a_wide_cell() {
             ..Options::default()
         },
     ));
-    assert_eq!(cells[69], ".", "the ascii cut starts in column 69");
-    assert_eq!(cells[70], ".", "the ascii cut fills column 70");
+    assert_eq!(cells[67], ".", "the ascii cut starts in column 67");
+    assert_eq!(cells[68], ".", "the ascii cut fills column 68");
     assert_eq!(
-        cells[71], ".",
+        cells[69], ".",
         "the ascii cut ends in the last column it may use"
     );
     assert_wide_cells_whole(&cells, "the ascii cut");

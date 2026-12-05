@@ -49,5 +49,11 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usiz
         && state.chat_view.mode == ChatMode::Typing
         && state.overlay.is_none()
         && state.palette.is_none();
-    paint(frame, area, look, body, composer, caret)
+    // The pane that holds the keys draws its rule in the accent, so while a prompt, the command
+    // menu, the help panel or the theme list takes the keys the pane's rule goes quiet.
+    let focused = state.overlay.is_none()
+        && state.palette.is_none()
+        && state.help.is_none()
+        && state.themes.is_none();
+    paint(frame, area, look, body, composer, caret, focused)
 }

@@ -122,7 +122,10 @@ fn markdown_quotes_tables_and_rules_draw_as_raw_text_today() {
     assert_drawn(&rows, "| p99 | 980 ms | 890 ms |");
     let rule = rows
         .iter()
-        .filter(|row| row.trim_end().ends_with("│   ---"))
+        .filter(|row| {
+            let row = row.trim_end().trim_end_matches('\u{2502}').trim_end();
+            row.ends_with("\u{2502}   ---")
+        })
         .count();
     assert_eq!(rule, 1, "the rule should draw as one literal --- row today");
 }

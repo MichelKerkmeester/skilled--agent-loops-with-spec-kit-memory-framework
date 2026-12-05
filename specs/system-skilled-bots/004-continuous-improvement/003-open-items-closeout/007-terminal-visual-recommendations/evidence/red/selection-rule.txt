@@ -1,0 +1,7 @@
+Red: a drag across two replies copied the pane's side rule once the panes gained their rules.
+cargo test --locked --test chat tx_26
+thread 'tx_26_a_drag_over_wrapped_turns_copies_the_message_text' panicked at tests/chat.rs:2476:5:
+assertion `left == right` failed
+  left: [Copy { text: "Three merges: the lint fix, the changelog and the CI cache bump.         │\n│                                                                            │\nSee ...
+ right: [Copy { text: "Three merges: the lint fix, the changelog and the CI cache bump.\n\nSee https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/wraps/the/row/index.html now." }]
+Fix: the selection region is the text inside the rule of the pane the press stands in (update/mod.rs select_region_at).

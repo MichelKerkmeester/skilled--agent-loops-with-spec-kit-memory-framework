@@ -18,7 +18,6 @@ use ratatui::text::Line;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
-use crate::components::clip_spans;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::style::look::{Look, Surface};
 use crate::style::metrics::DOCK_LINES;
@@ -99,19 +98,8 @@ pub struct Composer {
 /// A body that names itself elsewhere carries no caption, so its list takes the caption row and
 /// the gap row under it as well. A docked detail takes the bottom of the pane, so the list keeps
 /// the rows above it and never draws a row the rule would cover.
-pub fn list_rect(area: Rect, kind: PaneKind, captioned: bool) -> Rect {
-    let g = geometry(area, kind);
-    let caption = if captioned { 2 } else { 0 };
-    let mut list = Rect::new(
-        g.list.x,
-        area.y.saturating_add(caption),
-        g.list.width,
-        area.height.saturating_sub(caption),
-    );
-    list.height = list
-        .height
-        .saturating_sub(u16::try_from(g.docked_rows()).unwrap_or(u16::MAX));
-    list
+pub fn list_rect(area: Rect, kind: PaneKind, _captioned: bool) -> Rect {
+    geometry(area, kind).list
 }
 
 /// The row key drawn at one screen cell, read from the keys a list body built beside its lines.
@@ -230,18 +218,18 @@ pub fn paint(
     body: Body,
     composer: Option<Composer>,
     caret: bool,
+    focused: bool,
 ) -> usize {
     let Body {
         title,
         lines,
-        detail,
+        mut detail,
         kind,
     } = body;
     let count = lines.len();
     let g = geometry(area, kind);
-    // A body that names itself elsewhere carries no caption, so its list takes the caption row
-    // and the gap row under it as well and starts on the body's own first row.
-    let captioned = !title.spans.is_empty();
+    // The composer and the list share the text rows inside the pane's rule.
+    let inner = g.list;
     let has_composer = composer.is_some();
     // A framed composer takes its own rows and the two rules around them.
     let framed = composer
@@ -253,37 +241,40 @@ pub fn paint(
         .max(1);
     // A pane a docked panel left too short for the rules draws the composer's rows alone, so no
     // rule and no row of it lands above the pane, on the top bar.
-    let framed = framed && usize::from(area.height) >= rows + 2;
-    let rows = rows.min(usize::from(area.height).max(1));
+    let framed = framed && usize::from(inner.height) >= rows + 2;
+    let rows = rows.min(usize::from(inner.height).max(1));
     let taken = rows + if framed { 2 } else { 0 };
-    let composer_row = area
+    let composer_row = inner
         .y
-        .saturating_add(area.height.saturating_sub(1))
+        .saturating_add(inner.height.saturating_sub(1))
         .saturating_sub(u16::from(framed));
-    let mut list = list_rect(area, kind, captioned);
+    let mut list = list_rect(area, kind, true);
     if has_composer {
         list.height = list
             .height
             .saturating_sub(u16::try_from(taken).unwrap_or(u16::MAX));
     }
-    let title = clip_spans(title.spans, g.width, look.glyph(|glyphs| glyphs.ellipsis));
-    // A one-row body holds the composer alone, so the title gives way to it.
-    if captioned && (!has_composer || area.height > 1) {
-        frame.render_widget(
-            Paragraph::new(title).style(look.role(|roles| roles.pane_title)),
-            Rect::new(g.list.x, area.y, g.list.width, 1),
-        );
+    // Each pane stands on the page in its own thin rule with its title on the top edge, and the
+    // pane that holds the keys draws its rule in the accent.
+    // A pane a docked panel left with no text row draws no rule, so two edges never stack empty.
+    if g.frame.height >= crate::layout::pane::RULED_FROM_ROWS {
+        crate::components::rule::draw(frame, g.frame, &title, focused, look);
     }
-    // A line raised as part of a block reads as one sheet across the body's whole width, not only
-    // under the list's own columns. Where the look draws no surface nothing stands on the fill and
-    // the frame is as before.
-    sheet_rows(
-        frame,
-        Rect::new(area.x, list.y, area.width, list.height),
-        &lines,
-        look,
-        Surface::Raised,
-    );
+    if let Some(detail_frame) = g.detail_frame {
+        // The detail pane names its bot on its own top rule, so the page's first line, the bot's
+        // name, moves there and the rest of the page starts under the rule.
+        let detail_title = if detail.is_empty() {
+            Line::default()
+        } else {
+            detail.remove(0)
+        };
+        // The blank line that set the name off from the page goes with it, so the page's first
+        // block stands on the pane's first text row.
+        if detail.first().is_some_and(|line| line.width() == 0) {
+            detail.remove(0);
+        }
+        crate::components::rule::draw(frame, detail_frame, &detail_title, false, look);
+    }
     band(frame, list, &lines, look);
     frame.render_widget(Paragraph::new(lines), list);
     // A reply and a detail page may draw a web link and a list of rows never does, so only those
@@ -310,38 +301,24 @@ pub fn paint(
     // The detail reads as a raised sheet beside the list, so the list and the detail stand as two
     // surfaces of one window. The paint covers the blank cells a paragraph leaves unstyled, and
     // where the look draws no surface it is empty and the frame is as before.
-    let raised = look.on(Surface::Raised);
     if let Some(rect) = g.detail {
-        let raised_rect = Rect::new(
-            rect.x.saturating_sub(1),
-            area.y,
-            area.right().saturating_sub(rect.x.saturating_sub(1)),
-            area.height,
-        );
-        frame
-            .buffer_mut()
-            .set_style(raised_rect, look.surface_style(Surface::Raised));
         // A paragraph styles only the cells that hold a glyph, so the ask draws on its own
-        // rectangle, one raised cell in from each edge of the sheet and clear of a band at the
-        // column's edge.
+        // rectangle, a block of chrome across the pane's text columns and one cell past each side.
         for (index, line) in detail.iter().enumerate() {
             if index < usize::from(rect.height) && look.stands_on(line, Surface::Ask) {
                 let row = u16::try_from(index).unwrap_or(u16::MAX);
                 frame.buffer_mut().set_style(
                     Rect::new(
-                        raised_rect.x.saturating_add(1),
+                        rect.x.saturating_sub(1),
                         rect.y.saturating_add(row),
-                        raised_rect.width.saturating_sub(2),
+                        rect.width.saturating_add(2),
                         1,
                     ),
                     look.surface_style(Surface::Ask),
                 );
             }
         }
-        // The sheet's fill is already painted across the whole rectangle, so the paragraph carries
-        // the ink alone. A fill it painted over its own rectangle would wipe out the ask's, and a
-        // span patches the fill under it either way.
-        let mut style = raised.role(|roles| roles.detail);
+        let mut style = look.role(|roles| roles.detail);
         style.bg = None;
         frame.render_widget(Paragraph::new(detail).style(style), rect);
         link_cells(frame, rect, look);
@@ -349,7 +326,7 @@ pub fn paint(
         // The rule sets the docked detail off from the list above it, and the blank row under the
         // four lines keeps them off the status row that follows the pane.
         let rule = look.glyph(|glyphs| glyphs.rule);
-        let style = look.role(|roles| roles.rule);
+        let style = look.role(|roles| roles.pane_rule);
         let buffer = frame.buffer_mut();
         for column in dock.x..dock.x.saturating_add(dock.width) {
             if let Some(cell) = buffer.cell_mut((column, dock.y)) {
@@ -357,18 +334,9 @@ pub fn paint(
                 cell.set_style(style);
             }
         }
-        let raised_rect = Rect::new(
-            dock.x,
-            dock.y.saturating_add(1),
-            dock.width,
-            dock.height.saturating_sub(1),
-        );
-        frame
-            .buffer_mut()
-            .set_style(raised_rect, look.surface_style(Surface::Raised));
         let detail_rect = Rect::new(dock.x, dock.y.saturating_add(1), dock.width, DOCK_LINES);
         frame.render_widget(
-            Paragraph::new(detail).style(raised.role(|roles| roles.detail)),
+            Paragraph::new(detail).style(look.role(|roles| roles.detail)),
             detail_rect,
         );
         link_cells(frame, detail_rect, look);
@@ -387,29 +355,6 @@ pub fn paint(
         let lines: Vec<Line<'static>> = lines.into_iter().skip(skipped).collect();
         let caret_row = caret_row.saturating_sub(skipped);
         let first = composer_row.saturating_sub(height.saturating_sub(1));
-        // The composer reads as an input editor raised over the page, so its rules and its rows
-        // stand on one sheet. The paint covers the blank cells the rows leave unstyled, and where
-        // the look draws no surface it is empty and the frame is as before.
-        let top_row = if framed {
-            first.saturating_sub(1)
-        } else {
-            first
-        };
-        let bottom_row = if framed {
-            composer_row.saturating_add(1)
-        } else {
-            composer_row
-        };
-        frame.buffer_mut().set_style(
-            Rect::new(
-                area.x,
-                top_row,
-                area.width,
-                bottom_row.saturating_sub(top_row).saturating_add(1),
-            )
-            .intersection(area),
-            look.surface_style(Surface::Raised),
-        );
         if let Some(top) = top.filter(|_| framed) {
             frame.render_widget(
                 Paragraph::new(top),
@@ -428,7 +373,7 @@ pub fn paint(
         }
         // A caret with no cell of its own stays hidden, so it never lands on another pane's row.
         let caret_row = first.saturating_add(u16::try_from(caret_row).unwrap_or(u16::MAX));
-        if caret && caret_row < area.y.saturating_add(area.height) {
+        if caret && caret_row < inner.y.saturating_add(inner.height) {
             let x = g
                 .list
                 .x
@@ -603,12 +548,24 @@ mod tests {
         (0..width).map(|x| buffer[(x, y)].symbol()).collect()
     }
 
-    /// A body with no caption keeps the two rows a caption and its gap would take, so a pane that
-    /// names itself elsewhere puts its first row where the title would have been.
+    /// The text a pane row holds inside its rule: the two columns of rule and padding at each side
+    /// taken off, so a case reads as the words the row draws.
+    fn inner_row(terminal: &Terminal<TestBackend>, y: u16, width: u16) -> String {
+        let row: Vec<String> = {
+            let buffer = terminal.backend().buffer();
+            (0..width)
+                .map(|x| buffer[(x, y)].symbol().to_string())
+                .collect()
+        };
+        row[2..usize::from(width) - 2].concat().trim().to_string()
+    }
+
+    /// A body with no caption draws a bare rule around its rows, and its first row stands on the
+    /// first row inside the rule.
     #[test]
     fn a_body_with_no_caption_starts_its_list_on_the_first_row() {
         let look = Look::new(&SHEET, Tier::C16, false, false);
-        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        let mut terminal = Terminal::new(TestBackend::new(20, 5)).expect("the test terminal opens");
         let body = Body {
             title: Line::from(""),
             lines: vec![Line::from("first"), Line::from("second")],
@@ -617,16 +574,30 @@ mod tests {
         };
         terminal
             .draw(|frame| {
-                paint(frame, Rect::new(0, 0, 20, 4), &look, body, None, false);
+                paint(
+                    frame,
+                    Rect::new(0, 0, 20, 5),
+                    &look,
+                    body,
+                    None,
+                    false,
+                    true,
+                );
             })
             .expect("the frame draws");
-        assert_eq!(drawn_row(&terminal, 0, 20).trim(), "first");
-        assert_eq!(drawn_row(&terminal, 1, 20).trim(), "second");
-        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "");
+        assert_eq!(
+            drawn_row(&terminal, 0, 20),
+            format!("\u{256d}{}\u{256e}", "\u{2500}".repeat(18))
+        );
+        assert_eq!(inner_row(&terminal, 1, 20), "first");
+        assert_eq!(inner_row(&terminal, 2, 20), "second");
+        assert_eq!(
+            drawn_row(&terminal, 4, 20),
+            format!("\u{2570}{}\u{256f}", "\u{2500}".repeat(18))
+        );
     }
 
-    /// A body with a caption draws as it always did, so the title keeps the first row and the gap
-    /// under it and the list starts below both.
+    /// A body with a caption carries it on the rule's top edge, so the list keeps every row inside.
     #[test]
     fn a_body_with_a_caption_keeps_the_title_and_its_gap() {
         let look = Look::new(&SHEET, Tier::C16, false, false);
@@ -639,20 +610,30 @@ mod tests {
         };
         terminal
             .draw(|frame| {
-                paint(frame, Rect::new(0, 0, 20, 4), &look, body, None, false);
+                paint(
+                    frame,
+                    Rect::new(0, 0, 20, 4),
+                    &look,
+                    body,
+                    None,
+                    false,
+                    true,
+                );
             })
             .expect("the frame draws");
-        assert_eq!(drawn_row(&terminal, 0, 20).trim(), "Activity");
-        assert_eq!(drawn_row(&terminal, 1, 20).trim(), "");
-        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "first");
+        assert!(
+            drawn_row(&terminal, 0, 20).starts_with("\u{256d}\u{2500} Activity \u{2500}"),
+            "{}",
+            drawn_row(&terminal, 0, 20)
+        );
+        assert_eq!(inner_row(&terminal, 1, 20), "first");
     }
 
-    /// A captionless body with a composer gives the list every row the composer leaves, so the
-    /// rows the caption gave up reach the list rather than the space above it.
+    /// A body with a composer gives the list every row inside the rule the composer leaves.
     #[test]
     fn a_body_with_no_caption_keeps_every_row_above_the_composer() {
         let look = Look::new(&SHEET, Tier::C16, false, false);
-        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        let mut terminal = Terminal::new(TestBackend::new(20, 6)).expect("the test terminal opens");
         let body = Body {
             title: Line::from(""),
             lines: vec![
@@ -675,26 +656,27 @@ mod tests {
             .draw(|frame| {
                 paint(
                     frame,
-                    Rect::new(0, 0, 20, 4),
+                    Rect::new(0, 0, 20, 6),
                     &look,
                     body,
                     Some(composer),
                     false,
+                    true,
                 );
             })
             .expect("the frame draws");
-        assert_eq!(drawn_row(&terminal, 0, 20).trim(), "one");
-        assert_eq!(drawn_row(&terminal, 1, 20).trim(), "two");
-        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "three");
-        assert_eq!(drawn_row(&terminal, 3, 20).trim(), "draft");
+        assert_eq!(inner_row(&terminal, 1, 20), "one");
+        assert_eq!(inner_row(&terminal, 2, 20), "two");
+        assert_eq!(inner_row(&terminal, 3, 20), "three");
+        assert_eq!(inner_row(&terminal, 4, 20), "draft");
     }
 
     /// A composer with more rows than its pane holds draws only the rows that fit, ending on the
-    /// caret's row, so nothing lands above the pane and the caret stays drawn.
+    /// caret's row, so nothing lands outside the pane's rule and the caret stays drawn.
     #[test]
     fn a_composer_taller_than_its_pane_keeps_the_caret_row_inside_the_pane() {
         let look = Look::new(&SHEET, Tier::C16, false, false);
-        let mut terminal = Terminal::new(TestBackend::new(20, 6)).expect("the test terminal opens");
+        let mut terminal = Terminal::new(TestBackend::new(20, 7)).expect("the test terminal opens");
         let body = Body {
             title: Line::from(""),
             lines: Vec::new(),
@@ -712,28 +694,29 @@ mod tests {
             .draw(|frame| {
                 paint(
                     frame,
-                    Rect::new(0, 2, 20, 2),
+                    Rect::new(0, 2, 20, 4),
                     &look,
                     body,
                     Some(composer),
+                    true,
                     true,
                 );
             })
             .expect("the frame draws");
         assert_eq!(drawn_row(&terminal, 0, 20).trim(), "");
         assert_eq!(drawn_row(&terminal, 1, 20).trim(), "");
-        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "row 2");
-        assert_eq!(drawn_row(&terminal, 3, 20).trim(), "row 3");
-        assert_eq!(drawn_row(&terminal, 4, 20).trim(), "");
+        assert_eq!(inner_row(&terminal, 3, 20), "row 2");
+        assert_eq!(inner_row(&terminal, 4, 20), "row 3");
+        assert_eq!(drawn_row(&terminal, 6, 20).trim(), "");
         let backend = terminal.backend();
         assert!(backend.cursor_visible(), "the caret is hidden");
         let at = backend.cursor_position();
-        assert_eq!(at.y, 3, "the caret left its row");
+        assert_eq!(at.y, 4, "the caret left its row");
     }
 
-    /// A narrow and tall list body draws its detail in the dock under the rule, and the list keeps
-    /// every row above that rule, so the facts a phone reader came for stand under the row they
-    /// belong to rather than in a column the body never had.
+    /// A narrow and tall list body draws its detail in the dock under a rule inside the pane, and
+    /// the list keeps every row above that rule, so the facts a phone reader came for stand under
+    /// the row they belong to rather than in a column the body never had.
     #[test]
     fn a_narrow_tall_body_docks_its_detail_under_a_rule() {
         let look = Look::new(&SHEET, Tier::C16, false, false);
@@ -753,41 +736,90 @@ mod tests {
             Terminal::new(TestBackend::new(20, 30)).expect("the test terminal opens");
         terminal
             .draw(|frame| {
-                paint(frame, Rect::new(0, 0, 20, 30), &look, body(), None, false);
+                paint(
+                    frame,
+                    Rect::new(0, 0, 20, 30),
+                    &look,
+                    body(),
+                    None,
+                    false,
+                    true,
+                );
             })
             .expect("the frame draws");
-        // The rule stands one column in from each edge of the pane, like every line it separates.
-        assert_eq!(
-            drawn_row(&terminal, 24, 20),
-            format!(" {} ", rule.repeat(18))
-        );
-        assert_eq!(drawn_row(&terminal, 23, 20).trim(), "line 23");
-        assert_eq!(drawn_row(&terminal, 25, 20).trim(), "first fact");
-        assert_eq!(drawn_row(&terminal, 26, 20).trim(), "second fact");
-        assert_eq!(drawn_row(&terminal, 27, 20).trim(), "third fact");
-        assert_eq!(drawn_row(&terminal, 28, 20).trim(), "fourth fact");
-        assert_eq!(drawn_row(&terminal, 29, 20).trim(), "");
+        assert_eq!(inner_row(&terminal, 22, 20), "line 21");
+        assert_eq!(inner_row(&terminal, 23, 20), rule.repeat(16));
+        assert_eq!(inner_row(&terminal, 24, 20), "first fact");
+        assert_eq!(inner_row(&terminal, 25, 20), "second fact");
+        assert_eq!(inner_row(&terminal, 26, 20), "third fact");
+        assert_eq!(inner_row(&terminal, 27, 20), "fourth fact");
+        assert_eq!(inner_row(&terminal, 28, 20), "");
 
-        // One row short of the dock height the same body draws no rule and no fact, and the list
-        // keeps the rows the dock would have taken.
+        // One row short of the dock height the same body draws no dock rule and no fact, and the
+        // list keeps the rows the dock would have taken.
         let mut terminal =
             Terminal::new(TestBackend::new(20, 27)).expect("the test terminal opens");
         terminal
             .draw(|frame| {
-                paint(frame, Rect::new(0, 0, 20, 27), &look, body(), None, false);
+                paint(
+                    frame,
+                    Rect::new(0, 0, 20, 27),
+                    &look,
+                    body(),
+                    None,
+                    false,
+                    true,
+                );
             })
             .expect("the frame draws");
-        assert_eq!(drawn_row(&terminal, 26, 20).trim(), "line 26");
-        for y in 0..27 {
+        assert_eq!(inner_row(&terminal, 25, 20), "line 24");
+        for y in 1..26 {
             assert!(
-                !drawn_row(&terminal, y, 20).contains(rule),
+                !inner_row(&terminal, y, 20).contains(rule),
                 "row {y} holds a dock rule below the dock height"
             );
             assert!(
-                !drawn_row(&terminal, y, 20).contains("fact"),
+                !inner_row(&terminal, y, 20).contains("fact"),
                 "row {y} holds a docked fact below the dock height"
             );
         }
+    }
+
+    /// A detail pane lifts the page's first line onto its rule as the title, and the blank line
+    /// that set that line off goes with it, so the page's first block stands on the first text
+    /// row inside the rule.
+    #[test]
+    fn a_lifted_detail_title_takes_its_blank_line_with_it() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        let body = Body {
+            title: Line::from("List"),
+            lines: vec![Line::from("row")],
+            detail: vec![
+                Line::from("hello"),
+                Line::from(""),
+                Line::from("Ship the release?"),
+            ],
+            kind: PaneKind::List,
+        };
+        let mut terminal =
+            Terminal::new(TestBackend::new(100, 10)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(
+                    frame,
+                    Rect::new(0, 0, 100, 10),
+                    &look,
+                    body,
+                    None,
+                    false,
+                    true,
+                );
+            })
+            .expect("the frame draws");
+        let top = drawn_row(&terminal, 0, 100);
+        assert!(top.contains(" hello "), "{top}");
+        let first = drawn_row(&terminal, 1, 100);
+        assert!(first.contains("Ship the release?"), "{first}");
     }
 
     /// A row on the selection fill is banded across the list's whole width, so the row reads as one
@@ -815,7 +847,7 @@ mod tests {
         let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
         terminal
             .draw(|frame| {
-                paint(frame, area, &look, body(&look), None, false);
+                paint(frame, area, &look, body(&look), None, false, true);
             })
             .expect("the frame draws");
         let list = list_rect(area, PaneKind::List, false);
@@ -836,7 +868,7 @@ mod tests {
         let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
         terminal
             .draw(|frame| {
-                paint(frame, area, &mono, body(&mono), None, false);
+                paint(frame, area, &mono, body(&mono), None, false, true);
             })
             .expect("the frame draws");
         let buffer = terminal.backend().buffer();
@@ -851,128 +883,60 @@ mod tests {
         }
     }
 
-    /// A line raised as part of a block reads as one sheet across the body's whole width, not only
-    /// under the list's own columns, and a look that draws no surface raises nothing.
-    #[test]
-    fn a_line_on_the_raised_fill_is_raised_across_the_body() {
-        let look = Look::new(&SHEET, Tier::Rgb, false, false);
-        let fill = look
-            .fill(Surface::Raised)
-            .expect("the raised sheet draws a fill at Rgb");
-        let area = Rect::new(0, 0, 20, 4);
-        let body = |look: &Look| Body {
-            title: Line::from(""),
-            lines: vec![
-                Line::from("first"),
-                Line::from(Span::styled(
-                    "block",
-                    look.on(Surface::Raised).role(|roles| roles.row),
-                )),
-                Line::from("third"),
-            ],
-            detail: Vec::new(),
-            kind: PaneKind::Chat,
-        };
-        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
-        terminal
-            .draw(|frame| {
-                paint(frame, area, &look, body(&look), None, false);
-            })
-            .expect("the frame draws");
-        let list = list_rect(area, PaneKind::Chat, false);
-        let buffer = terminal.backend().buffer();
-        for y in area.y..area.bottom() {
-            for x in area.x..area.right() {
-                let bg = buffer[(x, y)].bg;
-                if y == list.y.saturating_add(1) {
-                    assert_eq!(bg, fill, "the raised cell at {x},{y}");
-                } else {
-                    assert_ne!(bg, fill, "a cell off the raised row at {x},{y}");
-                }
-            }
-        }
-
-        // Mono keeps no background at all, so the raised row carries its weight alone.
-        let mono = Look::new(&SHEET, Tier::Rgb, true, false);
-        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
-        terminal
-            .draw(|frame| {
-                paint(frame, area, &mono, body(&mono), None, false);
-            })
-            .expect("the frame draws");
-        let buffer = terminal.backend().buffer();
-        for y in area.y..area.bottom() {
-            for x in area.x..area.right() {
-                assert_eq!(
-                    buffer[(x, y)].bg,
-                    Color::Reset,
-                    "the body holds a background under mono at {x},{y}"
-                );
-            }
-        }
-    }
-
-    /// An ask line in the detail column fills its own rectangle one column in from each edge of
-    /// the raised sheet, so the ask reads as its own block rather than as runs under its glyphs.
+    /// An ask line in the detail pane fills its own rectangle from the padding column after the
+    /// pane's rule to the one before its far edge, so the ask reads as its own block and the rule
+    /// stays on the page.
     #[test]
     fn an_ask_line_in_the_column_is_filled_one_column_in() {
         let look = Look::new(&SHEET, Tier::Rgb, false, false);
         let fill = look
             .fill(Surface::Ask)
             .expect("the ask draws a fill at Rgb");
-        let raised = look
-            .fill(Surface::Raised)
-            .expect("the raised sheet draws a fill at Rgb");
-        let area = Rect::new(0, 0, 120, 6);
+        let area = Rect::new(0, 0, 120, 7);
         let body = |look: &Look| Body {
             title: Line::from(""),
             lines: vec![Line::from("first")],
             detail: vec![
+                Line::from("hello"),
                 Line::from("plain"),
                 Line::from(Span::styled(
                     "Approve the send?",
-                    look.on(Surface::Raised).asking().role(|roles| roles.row),
+                    look.asking().role(|roles| roles.row),
                 )),
                 Line::from(Span::styled(
                     "And stop asking for it?",
-                    look.on(Surface::Raised).asking().role(|roles| roles.row),
+                    look.asking().role(|roles| roles.row),
                 )),
                 Line::from("plain"),
             ],
             kind: PaneKind::List,
         };
         let mut terminal =
-            Terminal::new(TestBackend::new(120, 6)).expect("the test terminal opens");
+            Terminal::new(TestBackend::new(120, 7)).expect("the test terminal opens");
         terminal
             .draw(|frame| {
-                paint(frame, area, &look, body(&look), None, false);
+                paint(frame, area, &look, body(&look), None, false, true);
             })
             .expect("the frame draws");
         let rect = geometry(area, PaneKind::List)
             .detail
-            .expect("the body holds a detail column");
-        let raised_rect = Rect::new(
-            rect.x.saturating_sub(1),
-            area.y,
-            area.right().saturating_sub(rect.x.saturating_sub(1)),
-            area.height,
-        );
-        let ask_row = |y: u16| y == area.y.saturating_add(1) || y == area.y.saturating_add(2);
+            .expect("the body holds a detail pane");
+        let ask_row = |y: u16| y == rect.y.saturating_add(1) || y == rect.y.saturating_add(2);
         let buffer = terminal.backend().buffer();
         for y in area.y..area.bottom() {
             if ask_row(y) {
-                for x in raised_rect.x.saturating_add(1)..raised_rect.right().saturating_sub(1) {
+                for x in rect.x.saturating_sub(1)..rect.right().saturating_add(1) {
                     assert_eq!(buffer[(x, y)].bg, fill, "the ask cell at {x},{y}");
                 }
-                assert_eq!(
-                    buffer[(raised_rect.x, y)].bg,
-                    raised,
-                    "the raised cell before the ask at {y}"
+                assert_ne!(
+                    buffer[(rect.x.saturating_sub(2), y)].bg,
+                    fill,
+                    "the rule before the ask at {y}"
                 );
-                assert_eq!(
-                    buffer[(raised_rect.right().saturating_sub(1), y)].bg,
-                    raised,
-                    "the raised cell after the ask at {y}"
+                assert_ne!(
+                    buffer[(rect.right().saturating_add(1), y)].bg,
+                    fill,
+                    "the rule after the ask at {y}"
                 );
             } else {
                 for x in area.x..area.right() {
@@ -998,7 +962,7 @@ mod tests {
         let mut terminal = Terminal::new(TestBackend::new(40, 3)).expect("the test terminal opens");
         terminal
             .draw(|frame| {
-                paint(frame, area, &linked, body(), None, false);
+                paint(frame, area, &linked, body(), None, false, true);
             })
             .expect("the frame draws");
         let list = list_rect(area, PaneKind::Chat, false);
@@ -1038,7 +1002,7 @@ mod tests {
                 Terminal::new(TestBackend::new(40, 3)).expect("the test terminal opens");
             terminal
                 .draw(|frame| {
-                    paint(frame, area, &plain, body(), None, false);
+                    paint(frame, area, &plain, body(), None, false, true);
                 })
                 .expect("the frame draws");
             let buffer = terminal.backend().buffer();
@@ -1095,7 +1059,7 @@ mod tests {
                     detail: Vec::new(),
                     kind: PaneKind::Chat,
                 };
-                paint(frame, area, look, body, None, false);
+                paint(frame, area, look, body, None, false, true);
             })
             .expect("the frame draws");
         written(&bytes)
@@ -1161,6 +1125,7 @@ mod tests {
                     body("see https://x.com/a now"),
                     None,
                     false,
+                    true,
                 );
             })
             .expect("the first frame draws");
@@ -1175,6 +1140,7 @@ mod tests {
                     body("see https://y.com/a now"),
                     None,
                     false,
+                    true,
                 );
             })
             .expect("the second frame draws");
