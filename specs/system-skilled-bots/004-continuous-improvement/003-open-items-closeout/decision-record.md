@@ -46,6 +46,7 @@ This record holds the operator's rulings for the close-out as a whole. Each chil
 | Q142 | All four items that needed a yes are built: the property test with `fast-check` as a test-only dependency (4.2), the until-continuation (1.12), prebuilt `bots-ui` release binaries with a checksum manifest (4.3) and systemd user timers for Linux (4.8). | The operator ticked all four, including the three not recommended. The install and the first release publish still stop for a yes at the step itself under the blast-radius rule. | Fable's advice to wait on 1.12 and 4.8 | `003-runtime-faults` (4.2), `005-logic-recommendations` (1.12), `008-other-recommendations` (4.3, 4.8) |
 | Q143 | The 104 folder-local items of the 133 that 020.010 cut 2 widened to `pub(crate)` are narrowed back. The 29 used across folders stay. | The operator chose "Narrow the 104 (Recommended)". The compiler checks every narrowing. | 020.010 design section 11's known-limit record | `001-deferred-review-findings` |
 | Q144 | Pending: whether to build the compact bots column (3.4) and the Activity fold (3.5). | The operator answered "i need more context or reference screenshots", so child 007 produces captures of today's screen at those sizes, mockups of both items and the reference screens, then asks again. | None | `007-terminal-visual-recommendations` |
+| Q145 | Each lane builds in its own sk-git worktree cut from `system-skilled-bots` and merges back into worktree 549 through `merge-gate.sh`. | Parallel lanes must not share a checkout or an index. The operator chose "A) Worktree per lane (Recommended)". | None | `spec.md` phase transition rules |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -68,4 +69,7 @@ Each appendix item uses the same id as its operator decision. The options are in
 **Q143.** Asked 2026-12-05 about 14:35: "The 020.010 cut 2 review left 133 crate items widened to pub(crate), 104 of them used only inside their own folder. Narrow them or keep them as the recorded known limit?" Options: "Narrow the 104 (Recommended)", "Keep as recorded". Answer: "Narrow the 104 (Recommended)".
 
 **Q144.** Asked 2026-12-05 about 14:35: "Two visual recommendations are design judgements with no usage data: 3.4 a compact one-line bots column between 100 and 131 columns, and 3.5 folding the quiet Activity groups (Scheduled, Done, Stopped, Recurring) when the list outgrows the screen. Build them?" Options: "Build both (Recommended)", "Only 3.5 folding", "Only 3.4 compact column", "Neither". Answer: "i need more context or reference screenshots".
+
+**Q145.** Asked 2026-12-05 about 14:55: "The close-out runs in three parallel lanes (runtime, crate, shots/records). Where should the lanes build?" Options: "A) Worktree per lane (Recommended)": sk-git cuts one numbered worktree per lane off system-skilled-bots, each lane merges back into worktree 549 through merge-gate.sh. "B) Current branch": every lane works in worktree 549 directly, one after another. Answer: "A) Worktree per lane (Recommended)".
+
 <!-- /ANCHOR:operator-answers-verbatim -->
