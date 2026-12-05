@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/002-reference-repo-review",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/002-reference-repo-review",
+  "parent_id": "system-skilled-bots/004-continuous-improvement",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "reference repo review",
+      "reference repo review agent loop and terminal ui",
+      "agent loop reference repos",
+      "reference repo review plan",
+      "reference repo review tasks",
+      "reference repo review implementation summary"
+    ],
+    "key_topics": [
+      "reference",
+      "repo",
+      "review",
+      "agent",
+      "loop",
+      "terminal",
+      "repos",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "operator"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/research.md",
+      "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/spec.md",
+      "specs/system-skilled-bots/context/REFERENCE-REPOS.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/crates/bots-tui/src/components/detail_block.rs",
+      "feature-catalog/feature-catalog.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "REFERENCE-REPOS.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/context/REFERENCE-REPOS.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "detail_block.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/detail_block.rs",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": "feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Every",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Read",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The operator pasted a prior write-up that names 13 agent loop repos, seven UI/UX repos and three resources, with no URLs, and makes specific claims about their code",
+    "created_at": "2026-12-05T11:17:04Z",
+    "last_save_at": "2026-12-05T11:23:04.321Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:68424166d3c66ec6cb50f968de00525d9e0457e47aa6ce7ee4f21e66de9e0a4b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ad7feecedbe600d41d78c1b397123a433b6a048a7e3a30245657716c8724b46d",
+      "plan.md": "8ebc3c8db6d9cfaf0e307dfbf25884b7cfbcb799eddc4922478cdbe9a4f1e389",
+      "tasks.md": "1d83c0d7d87a48eb307f6efd34bab84a50323fac9328f138e37b1950c3707049",
+      "implementation-summary.md": "deaf40ed9695546b01b61b12e60507a77278d06e8e1db007ac749315221f6dec",
+      "research/research.md": "e1a18e9ddf14586b687115091d494ba41845bf3b63904711c3c95e8a9a79bd9a"
+    },
+    "last_active_at": null
+  }
+}
