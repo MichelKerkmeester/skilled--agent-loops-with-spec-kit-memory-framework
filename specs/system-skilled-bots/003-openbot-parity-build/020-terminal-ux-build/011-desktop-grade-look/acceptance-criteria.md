@@ -8,17 +8,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look"
-    last_updated_at: "2026-12-03T20:00:00Z"
-    last_updated_by: "020-011-stage-1"
-    recent_action: "Authored the acceptance criteria for the four stages"
-    next_safe_action: "Meet AC-001 when the research run completes 12 iterations"
+    last_updated_at: "2026-12-05T13:30:00Z"
+    last_updated_by: "020-011-close"
+    recent_action: "Marked AC-012 Met after the z2 r2 re-check passed and closed the packet"
+    next_safe_action: "None. The packet is closed and AC-011 stays a step the operator runs"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-011-stage-1"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look`
 **Level:** 3
-**Status:** In Progress
+**Status:** Complete (2026-12-05)
 **Date:** 2026-12-03
 <!-- /ANCHOR:metadata -->
 
@@ -64,7 +64,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-010 | REQ-010 | Given the build, When the 16-colour, mono and `--ascii` frames are drawn and the app runs under a pipe and `NO_COLOR`, Then those frames are today's and no query or sync bracket is written | `ct dl_01_surfaces_draw_nothing_at_16_colours_mono_or_ascii`, `ct dl_02_query_is_sent_once_before_the_first_frame` and `ct dl_03_the_bracket_goes_through_modes_and_leave_all_ends_it` each print `1`, and the mono golden in `tests/golden/` is unchanged by the build. Observed 2026-12-05: each test passes, and `git diff 8fdc8cea78c..HEAD -- .skilled/crates/bots-tui/tests/golden/` changes only `tiers.txt`, which holds the 256-colour and truecolor frames, while `lists.txt`, `panels.txt` and `chat.txt`, which hold the mono blocks, are unchanged | Met | - |
 | AC-011 | REQ-011 | Given the build, When the operator runs the real-window check ADR-007 saved, Then the 1.10 step and the derived fills read on the operator's display and macOS Terminal's handling of truecolor and mode 2026 is recorded | A line in `implementation-summary.md` naming the display, the terminal, what was seen and the date, and, if macOS Terminal mishandles mode 2026, the `TERM_PROGRAM` exclusion added to DL-03. Skipped on 2026-12-05: running it would drive the operator's own terminal windows, which the build may not do (ADR-007), and it stays for the operator. The operator confirmed the waiver under Q136 on 2026-12-05, and ADR-007 reads Accepted | Waived | ADR-007 |
 | AC-007 | REQ-007 | Given the build, When it merges, Then `Cargo.toml` gains no dependency without an operator decision and no row lets a bot start, queue, schedule or answer another bot | `git diff <base> -- .skilled/crates/bots-tui/Cargo.toml` prints nothing, or names the Q row that allowed it. Observed 2026-12-05: `git diff 7df6b83805f -- .skilled/crates/bots-tui/Cargo.toml` prints nothing | Met | - |
-| AC-012 | REQ-012 | Given the build's diff, When one Opus 5.5 medium review reads it (Fable 5.2 medium before Q127), Then it records a pass and no open fail | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (Q127) | Pending | - |
+| AC-012 | REQ-012 | Given the build's diff, When one Opus 5.5 medium review reads it (Fable 5.2 medium before Q127), Then it records a pass and no open fail | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (Q127). Observed 2026-12-05: the r1 review returned REVISE 0/1/5, each finding was fixed in its own commit and the narrow z2 r2 re-check on Opus 5.5 medium returned PASS 0/0/1. The pass count prints `10` and the fail count prints nothing. The one new P2 reads `deferred` | Met | - |
 | AC-013 | REQ-013 | Given the build, When the Chat tab draws its welcome at 256 colours and truecolor and then at 16 colours, in mono and under `--ascii`, Then the welcome stands on the raised pair in the first two and draws today's frame in the rest | `ct dl_17_` prints `1`, and `git diff <base> -- .skilled/crates/bots-tui/tests/golden/chat.txt` prints nothing. Observed 2026-12-05: `ct dl_17_` prints `1` and `git diff 8fdc8cea78c..HEAD -- .skilled/crates/bots-tui/tests/golden/chat.txt` prints nothing | Met | - |
 
 ### Status values
@@ -92,7 +92,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-The packet stays open until the research, synthesis, design and build stages each meet their rows.
+Every row reads `Met` except AC-011, which reads `Waived` under ADR-007 and the operator's Q136. The research, synthesis, design and build stages each met their rows on or before 2026-12-05.
 <!-- /ANCHOR:closure -->

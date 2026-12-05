@@ -44,9 +44,9 @@ ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && 
 ### Pre-Task Checklist
 
 Before starting any task, verify:
-1. [ ] The stage's gate holds: the research run done for stage 2, the synthesis reviewed for stage 3, the approval line Met and 020.010 cut 2 merged for stage 4
-2. [ ] The task's files sit inside this folder, unless it is a stage 4 build row
-3. [ ] `spec.md` scope unchanged since the last stage
+1. [x] The stage's gate holds: the research run done for stage 2, the synthesis reviewed for stage 3, the approval line Met and 020.010 cut 2 merged for stage 4. Observed: AC-001 to AC-003 read Met and the build started after 020.010 cut 2 merged
+2. [x] The task's files sit inside this folder, unless it is a stage 4 build row. Observed: AC-005's per-commit check prints nothing under `.skilled/` for stages 1 to 3
+3. [x] `spec.md` scope unchanged since the last stage. Observed: the DL rows changed only through the design review and DL-17, both before the approval under Q116
 
 ### Execution Rules
 
@@ -94,10 +94,10 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] T011 Validate this child and the 020 parent strictly (`$F`, `$P`). Verify: each `validate.sh --strict` run prints `RESULT: PASSED`.
-- [ ] T012 Keep the epic goal counts (`specs/system-skilled-bots/003-openbot-parity-build/goal.md`). Verify: the counts command of its completion criteria prints `20`, `20`, `20` and `19`.
+- [x] T011 Validate this child and the 020 parent strictly (`$F`, `$P`). Verify: each `validate.sh --strict` run prints `RESULT: PASSED`. Observed 2026-12-05 at the close: `$F --strict` and `$P --recursive --strict` each print `RESULT: PASSED`.
+- [x] T012 Keep the epic goal counts (`specs/system-skilled-bots/003-openbot-parity-build/goal.md`). Verify: the counts command of its completion criteria prints `20`, `20`, `20` and `19`. Observed 2026-12-05: `20`, `20`, `20` and `19`.
 - [x] T013 Run the crate gate after the last build row (`.skilled/crates/bots-tui/`). Verify: `cargo test --locked` through `suite-lock.sh`, `cargo fmt --check` and `cargo clippy -D warnings` each exit 0. Observed 2026-12-05 on the final code head: `cargo fmt --check` exit 0, `cargo clippy --locked --all-targets -- -D warnings` exit 0 and the suite through `suite-lock.sh` exit 0 with `1085` passed and `0` failed over 14 test binaries.
-- [ ] T015 Review the build's diff once on Opus 5.5 medium (Q127), with a narrow re-review per fix commit, and record each verdict row (`$F/evidence/review.md`). Verify: `rg -c '\| (fable|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] T015 Review the build's diff once on Opus 5.5 medium (Q127), with a narrow re-review per fix commit, and record each verdict row (`$F/evidence/review.md`). Verify: `rg -c '\| (fable|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed 2026-12-05: r1 returned REVISE 0/1/5, the fix round landed one commit per finding and the narrow z2 r2 re-check returned PASS 0/0/1. The pass count prints `10` and the fail count prints nothing.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -105,9 +105,9 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed on the desktop window and the phone grids
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [ ] Manual verification passed on the desktop window and the phone grids. Open: no window was checked by hand. The phone grids are drawn by the 46x36 and 92x12 captures and the sweep, and the real-window check is a step the operator runs (AC-011 Waived under ADR-007 and Q136)
 <!-- /ANCHOR:completion -->
 
 ---
@@ -151,7 +151,7 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 
 - [x] CHK-010 [P0] The build passes `cargo fmt --check` and `cargo clippy -D warnings`
 - [x] CHK-011 [P0] No warning in the crate build
-- [ ] CHK-012 [P1] A terminal without a protocol draws the plain form
+- [x] CHK-012 [P1] A terminal without a protocol draws the plain form. Observed: `dl_01_surfaces_draw_nothing_at_16_colours_mono_or_ascii`, `dl_02_the_query_is_gated`, `dl_03_a_piped_stdout_gets_no_bracket` and `dl_11_other_schemes_mono_and_ascii_write_none` pass in the 1090-test suite
 - [x] CHK-013 [P1] The build extends 020.010's style sheet and component library rather than adding a parallel one
 <!-- /ANCHOR:code-quality -->
 
@@ -160,10 +160,10 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met
-- [ ] CHK-021 [P0] The desktop window and the phone grids checked by hand
-- [ ] CHK-022 [P1] `NO_COLOR` and `TERM=dumb` draw the mono form (PD-18)
-- [ ] CHK-023 [P1] A narrow terminal keeps every row readable
+- [x] CHK-020 [P0] All acceptance criteria met. Observed: every row reads `Met` except AC-011, `Waived` under ADR-007 and Q136, and `rg -c '\| (Unmet|Pending) \|'` on `acceptance-criteria.md` prints nothing
+- [ ] CHK-021 [P0] The desktop window and the phone grids checked by hand. Open: no agent may drive the operator's windows, so the check stays a step the operator runs (AC-011 Waived under ADR-007, confirmed under Q136)
+- [x] CHK-022 [P1] `NO_COLOR` and `TERM=dumb` draw the mono form (PD-18). Observed: `ui_28_no_color_and_a_dumb_term_draw_mono`, `tx_17_no_color_beats_theme`, `tx_17_term_dumb_and_a_pipe_beat_the_theme_and_the_list` and `dl_12_no_color_beats_theme_for_surfaces` pass
+- [x] CHK-023 [P1] A narrow terminal keeps every row readable. Observed: the surface sweep checks every recorded state at its golden sizes, 46x36 and down to 10x10 included, and the `a_narrow_` component tests pass
 <!-- /ANCHOR:testing -->
 
 ---
@@ -190,7 +190,7 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 ## Documentation
 
 - [x] CHK-040 [P1] Spec/plan/tasks synchronized
-- [ ] CHK-041 [P1] Code comments carry the durable why and no spec, REQ or task ids
+- [x] CHK-041 [P1] Code comments carry the durable why and no spec, REQ or task ids. Observed: an `rg` over the added comment lines of `git diff 7df6b83805f..HEAD` in the crate's `src` and `tests` for DL, REQ, ADR, AC, CHK, DG, PD, Q and T ids and `specs/` prints nothing
 - [x] CHK-042 [P2] Crate `README.md` updated when a row changes a documented look
 <!-- /ANCHOR:docs -->
 
@@ -200,7 +200,7 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 ## File Organization
 
 - [x] CHK-050 [P1] Temp files in scratch/ only
-- [ ] CHK-051 [P1] scratch/ cleaned before completion
+- [x] CHK-051 [P1] scratch/ cleaned before completion. Observed: `scratch/` holds only the capture harness copy and the perf records `implementation-summary.md` cites. It holds no temporary output
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -210,11 +210,13 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 10 | 5/10 |
-| P1 Items | 20 | 7/20 |
-| P2 Items | 4 | 0/4 |
+| P0 Items | 10 | 9/10 |
+| P1 Items | 20 | 20/20 |
+| P2 Items | 4 | 4/4 |
 
-**Verification Date**: 2026-12-03
+CHK-021 stays open: it is the real-window check the operator runs (ADR-007, Q136).
+
+**Verification Date**: 2026-12-05
 <!-- /ANCHOR:summary -->
 
 ---
@@ -225,7 +227,7 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 - [x] CHK-100 [P0] Architecture decisions documented in `decision-record.md`
 - [x] CHK-101 [P1] All ADRs have status (Proposed/Accepted)
 - [x] CHK-102 [P1] Alternatives documented with rejection rationale
-- [ ] CHK-103 [P2] The build's move from today's look to the approved look is named row by row in the design
+- [x] CHK-103 [P2] The build's move from today's look to the approved look is named row by row in the design. Observed: `design/visual-spec.md` sections 7 to 10 name each row's current form and its target, and section 13 points to the 17 DL rows of `spec.md` section 3
 <!-- /ANCHOR:arch-verify -->
 
 ---
@@ -233,8 +235,8 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 <!-- ANCHOR:perf-verify -->
 ## L3+: Performance Verification
 
-- [ ] CHK-110 [P1] Idle redraw unchanged after the build (NFR-P01)
-- [ ] CHK-111 [P1] No busy redraw added by synchronized output or richer frames
+- [x] CHK-110 [P1] Idle redraw unchanged after the build (NFR-P01). Observed: `after-skip` passes its wake-ups bar in `implementation-summary.md` Measurements
+- [x] CHK-111 [P1] No busy redraw added by synchronized output or richer frames. Observed: the bracket writes only around a drawn frame, idle wake-ups pass and CPU per key is 0.45 ms after the fix round, within the 0.55 ms bar
 - [x] CHK-112 [P2] 019's idle check re-run after the build
 - [x] CHK-113 [P2] The result recorded in `implementation-summary.md`
 <!-- /ANCHOR:perf-verify -->
@@ -244,9 +246,9 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-120 [P0] Each build row reverts with its own commit
+- [x] CHK-120 [P0] Each build row reverts with its own commit. Observed: `git log --no-merges 7df6b83805f..57555cad691 -- .skilled/crates/bots-tui` lists 24 commits, one per crate row plus its test and docs commits, DL-14's captures landed alone in `1b719abb2b1` and each review fix has its own commit
 - [x] CHK-121 [P1] The after captures taken with 020.008's harness
-- [ ] CHK-123 [P1] The playbook stays at 88 scenarios (Q130) or records a gap
+- [x] CHK-123 [P1] The playbook stays at 88 scenarios (Q130) or records a gap. Observed 2026-12-05: `validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` and `violations=0`
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -254,8 +256,8 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-130 [P1] The build review passes with no open P0 or P1
-- [ ] CHK-131 [P1] Any lifted pattern or glyph set names its licence in `THIRD_PARTY_NOTICES.md`
+- [x] CHK-130 [P1] The build review passes with no open P0 or P1. Observed: the z2 r2 re-check returned PASS 0/0/1 and `evidence/review.md` holds no `open` or `fail` row
+- [x] CHK-131 [P1] Any lifted pattern or glyph set names its licence in `THIRD_PARTY_NOTICES.md`. Observed: nothing was lifted (`design/visual-spec.md` section 13), and `git diff 7df6b83805f..HEAD` on the notices file prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -274,5 +276,5 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 
 | Approver | Role | Status | Date |
 |----------|------|--------|------|
-| The operator | Design approval at stage 3 | [ ] Approved | |
+| The operator | Design approval at stage 3 | [x] Approved (Q116) | 2026-12-04 |
 <!-- /ANCHOR:sign-off -->

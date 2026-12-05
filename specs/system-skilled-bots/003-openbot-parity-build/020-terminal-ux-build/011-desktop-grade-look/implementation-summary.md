@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "The desktop-grade look through the end of its build: the research, the design and all 17 build rows landed, the crate gate is green and the Opus medium build review is pending."
+description: "The desktop-grade look from research to close: the research, the design and all 17 build rows landed, the crate gate is green and the Opus medium build review passed on its narrow re-check."
 trigger_phrases:
   - "desktop grade look implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look"
-    last_updated_at: "2026-12-03T20:00:00Z"
-    last_updated_by: "020-011-stage-1"
-    recent_action: "Scaffolded the child, amended the parents and ran the research"
-    next_safe_action: "Coordinator dispatches the Fable synthesis of stage 2"
+    last_updated_at: "2026-12-05T13:30:00Z"
+    last_updated_by: "020-011-close"
+    recent_action: "Closed the packet after the z2 r2 re-check passed 0/0/1"
+    next_safe_action: "None. AC-011 stays a step the operator runs"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-011-stage-1"
       parent_session_id: null
-    completion_pct: 20
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-desktop-grade-look |
-| **Completed** | Not yet. Stages 1 to 3 handed off on 2026-12-03 and 2026-12-04, the build landed on 2026-12-05, its Opus medium review returned REVISE 0/1/5 and the fix round landed the same day. The packet stays In Progress until the coordinator re-checks the fixes and AC-012 records a pass |
+| **Status** | Complete (2026-12-05) |
+| **Completed** | 2026-12-05. Stages 1 to 3 handed off on 2026-12-03 and 2026-12-04, the build landed on 2026-12-05, its Opus medium review returned REVISE 0/1/5, the fix round landed the same day and the narrow z2 r2 re-check returned PASS 0/0/1 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -160,6 +161,7 @@ The build review's fix round ran nine `cli-pi` DeepSeek briefs, up to five at on
 | Crate gate | `cargo fmt --check` exit 0, `cargo clippy --locked --all-targets -- -D warnings` exit 0 and the full suite through `suite-lock.sh` exit 0 with 1085 passed and 0 failed over 14 test binaries |
 | Row tests | `ct dl_NN_` counts: `dl_01` 1, `dl_02` 2, `dl_03` 2, `dl_04` to `dl_12` 1 each, `dl_15` 1, `dl_16` 1, `dl_17` 1, matching `spec.md` section 3. `dl_sweep_every_recorded_state_keeps_its_cells` passes |
 | Goldens | `git diff 8fdc8cea78c..HEAD` on `tests/golden/lists.txt`, `panels.txt` and `chat.txt` prints nothing |
+| z2 r2 re-check | PASS with 0 P0, 0 P1 and 1 P2. Nine mutations of the fixed rules each turned a test red, and the full suite through `suite-lock.sh` exited 0 with 1090 passed and 0 failed over 14 test binaries. AC-012 reads Met |
 | Review fix round | `cargo fmt --check` exit 0, `cargo clippy --locked --all-targets -- -D warnings` exit 0 and the full suite through `suite-lock.sh` exit 0 with 1090 passed and 0 failed over 14 test binaries, five tests more than the build. Each finding's commit and red-first test is in `evidence/review.md` |
 | Dependencies | `git diff 7df6b83805f -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
 | Mockups | `/usr/bin/python3 design/mockups/build.py --check` prints `checked=18 stale=0` on the final tree |
@@ -229,4 +231,5 @@ Verdict by PD-21, an after median at most the before median plus the larger max-
 5. **A cut or wrapped link carries only its drawn part.** The OSC 8 pass writes the cells that are drawn, so a link cut by the column edge or wrapped across rows links only its visible part (ADR-018). The link is not a list row and not the full-screen viewer.
 6. **The light shot sits on a dark page.** The capture harness renders the page in its own dark background, so `16-chat-rows-light.png` shows light surfaces on a dark page, not a light page.
 7. **The shots sit in an `emulated/` subfolder.** The harness writes PNGs there, so DL-14's `ls F/captures/after/*.png` finds none. `ls F/captures/after/emulated/*.png | wc -l` prints 16.
+8. **A link's bytes grow with the square of its length.** Every cell of a link carries the whole OSC 8 pair, so a partial redraw never leaves a link open. A 120x40 list whose every row holds a 100-char link writes 460296 bytes against 4296 with links off. The cost falls only on cells the diff repaints. A backend that writes one pair per run of same-target cells, or a length cap on linked targets, is on the 020 follow-up list (z2 r2 P2-1, deferred).
 <!-- /ANCHOR:limitations -->
