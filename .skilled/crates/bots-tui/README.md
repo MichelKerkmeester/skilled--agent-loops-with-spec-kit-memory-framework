@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-ui terminal screen"
   - "bots ui build and run"
   - "terminal screen keys and glyphs"
-version: 1.2.0.0
+version: 1.2.1.0
 ---
 
 # bots-ui: the terminal screen for skilled bots
@@ -22,7 +22,7 @@ The screen polls every 5 seconds while something changes and every 10 once a pol
 
 Current state:
 
-- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and only under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. Every other choice comes from argv.
+- The binary opens no state file. It reads `NO_COLOR`, `TERM`, `COLORTERM` and `TERM_PROGRAM` and whether stdout is a terminal to pick the palette, the colour tier, the key that selects text past a captured mouse and whether a frame may wrap a link, and only under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. `BOTS_NO_BG_QUERY=1` skips the start-up background query, and every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
 - Licence `MIT AND Apache-2.0`: the crate is MIT, with three Apache-2.0 files, `src/notify_osc.rs`, `src/paste_burst.rs` and `src/external_editor.rs`, named in the licence section.
 
@@ -135,7 +135,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--ascii` | Draws every cell from the ASCII set. |
 | `--bell` | When a read finds more open inbox items than the read before, posts one OSC 9 desktop notification naming the count on iTerm2, WezTerm or Ghostty, wrapped for tmux inside tmux and followed there by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and rings the plain bell on any other terminal. A stdout that is not a terminal only ever gets the bell. Off by default. |
 | `--no-mouse` | Leaves the mouse to the terminal. The screen captures it by default, so the wheel scrolls and a click acts, except under `TERM=dumb`, a piped stdout or an input that is not a terminal. `--mouse` is still accepted and changes nothing. While it holds the mouse the screen selects text itself: a drag, a double-click (word, path or link) or a triple-click (line) selects, the release copies through `pbcopy`, `wl-copy`, `xclip` or `xsel`, the tmux buffer inside tmux (loaded with `-w`, so tmux 3.2 and later pass it to the terminal's clipboard) and OSC 52 over SSH outside tmux, a transcript copy joining wrapped lines back as the message reads, `Ctrl+Shift+C` copies again and `Cmd`-click (`Ctrl`-click off macOS) opens an `http` or `https` link. The terminal's own selection still works past the capture: `Fn`-drag in macOS Terminal, `Option`-drag in iTerm2, `Shift`-drag elsewhere. `--no-mouse` gives the terminal back its copy-on-select. |
-| `--theme <system\|dark\|light\|mono>` | Opens the screen in one of four themes, `system` by default. `dark` lifts the quiet text for a dark background, `light` darkens it and gives the operator's band a light pair, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` still draw without colour whatever the theme. Any other value is refused. |
+| `--theme <system\|dark\|light\|mono>` | Opens the screen in one of four themes, `system` by default. `dark` lifts the quiet text for a dark background, `light` darkens it and gives the operator's band a light pair, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` still draw without colour whatever the theme. Any other value is refused. `--theme dark` and `--theme light` also override the start-up background query. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
 ---
@@ -320,12 +320,12 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/cli/` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included |
 | `src/data.rs` | The worker thread that runs every read, the merged refresh as `Job::FetchRefresh`, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
-| `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
+| `src/terminal.rs` | The terminal guard, the signal handling, the start-up OSC 11 background query, the synchronized-output bracket around each frame and the suspend |
 | `src/notify_osc.rs` | The OSC 9 desktop notification and the check of which terminals show it, an adapted port under Apache-2.0 |
 | `src/paste_burst.rs` | The paste-burst detector that takes a fast run of keys as one paste, an adapted port under Apache-2.0 |
 | `src/external_editor.rs` | The `Ctrl+G` editor run on an owner-only draft file and the start sweep of drafts a crashed screen left, an adapted port under Apache-2.0 |
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
-| `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border and column widths, `look.rs` the types and the resolver, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
+| `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border, column widths and the four surface pairs, `look.rs` the types, the resolver and `Look::on`, which scopes a part to one surface, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
 | `src/layout/` | The five bands, a pane's geometry, the answer panel's rows and the palette's fit |
 | `src/components/` | The 30 visual parts of the screen, one part per file |
 | `src/screens/` | The band split, the draw order, the ASCII pass and the four pane screens |
@@ -391,6 +391,27 @@ The palette is decided once in the sheet and the tier is read once at start:
 
 A `COLORTERM` of `truecolor` or `24bit` takes the RGB values, a `TERM` that holds `256color` the indexed ones, and every other terminal takes the 16 words. Mono comes from `--mono`, from a `NO_COLOR` set to a value that is not empty or from `TERM=dumb`, or from a stdout that is not a terminal: every colour and background is dropped and every weight is kept, so the glyph, the weight and the word still carry the meaning.
 
+The four surfaces lift parts of the frame off the page. Each one is a fill with the inks chosen against it, held as a surface pair, and the ask takes the chrome pair. The sheet holds both sets, one for a dark page and one for a light one, and the look takes the set its page calls for.
+
+| Surface | Where it draws |
+|---|---|
+| Chrome | The top bar's strip. |
+| Raised | An open panel, the detail column beside a wide list and its dock under a narrow one, the composer, each chat exchange and the welcome block. |
+| Selection | The selected row's band. |
+| Ask | An open ask in the detail column. |
+
+The fills draw at 256 colours and at truecolor only. A 16-colour terminal draws the page alone, and mono or `--ascii` drops every fill, so a part keeps the style it had. A drawing part names the plane, not a colour: it draws with `Look::on(surface)` and takes its inks from that surface pair, so a fill and its inks move together.
+
+The top bar's strip carries the chrome fill across every cell, the gaps between its runs included, and the active tab's run is cut out of the strip to stand on the page, so the tab reads as joined to the page under it. A panel, the detail column and its dock, the composer, each chat exchange and the welcome block carry the raised fill, and the blank cells between a part's runs are painted with it, so a part reads as one sheet rather than a run of styled words.
+
+The composer reads as an input editor raised over the page, with its rules and its rows on one sheet. A chat exchange, one operator turn with the replies that answer it, is raised as one block, and the blank between two exchanges stands on the page. The selected row's band is painted edge to edge across its list, so the row reads as one band from its first cell to its last, and a wrapped row bands on both its lines. A needs-you or a failed row mark draws on a one-cell chip of its own fill, so the mark keeps its chip wherever it stands. An open ask in the detail column draws on the ask fill, so it reads as the one filled block of the column.
+
+The page is measured at start. The screen writes an OSC 11 query before it draws, then reads the terminal's answer for up to 200 ms, and the first frame follows. A reply of luminance 0.18 or above picks the light pairs, and a reply below that or silence picks the dark pairs. An answer that arrives after the window is swallowed, so the screen never takes it for keys. `BOTS_NO_BG_QUERY=1` skips the query, and `--theme dark` or `--theme light` overrides it.
+
+Each frame sits in a DEC mode 2026 bracket on a terminal, so the terminal swaps a whole frame rather than half of one.
+
+A web link in a chat reply, a detail page or the detail column is wrapped in an OSC 8 pair only where the terminal reads one. `TERM_PROGRAM` has to be `Orca`, `iTerm.app`, `WezTerm` or `ghostty`, and the frame has to be neither mono nor ASCII. Only `http` and `https` links are wrapped, and a link of any other scheme stays plain text.
+
 The bots sidebar draws from 132 columns while a bot is installed. It takes the frame's columns 0 to 28, its divider draws in column 30 and the main pane starts at column 32. It opens with the count of bots, then two lines per bot while the column has the rows for them, and it marks the bot the main pane draws with `▌` in the first column of both lines. No key acts on it.
 
 A phone keeps the selected row on screen. From 28 body rows and a pane narrower than 100 columns a list docks four lines of the selected row's detail under a rule at the bottom of the pane:
@@ -399,3 +420,5 @@ A phone keeps the selected row on screen. From 28 body rows and a pane narrower 
 |---|---|
 | 46x36 portrait | A body of 31 rows with those four lines docked under their rule. The bottom 16 rows, all a phone shows with its keyboard open, hold that detail, an open approval or the composer |
 | 92x12 landscape | A body of seven rows, below the 28 a dock needs, so no detail docks and the chat composer is one bare row |
+
+Both phone grids keep every fill, the 46x36 portrait with its docked detail and the 92x12 landscape with its one-row composer.
