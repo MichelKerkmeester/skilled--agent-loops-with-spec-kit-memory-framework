@@ -54,13 +54,27 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Phase::Idle
             };
             state.overlay_view = OverlayView::default();
+            // A prompt the next-waiting key left with a typed answer opens on that answer.
+            let draft = match phase {
+                Phase::Idle => state
+                    .answer_drafts
+                    .iter()
+                    .position(|(id, _)| id == &item.id)
+                    .map(|at| state.answer_drafts.remove(at).1),
+                _ => None,
+            };
+            let (phase, buffer) = match draft {
+                Some(draft) => (Phase::Typing, draft),
+                None => (phase, String::new()),
+            };
+            let caret = buffer.chars().count();
             state.overlay = Some(Overlay {
                 item_id: item.id.clone(),
                 options: item.options.clone(),
                 item,
                 phase,
-                buffer: String::new(),
-                caret: 0,
+                buffer,
+                caret,
                 rerun: None,
             });
             Vec::new()

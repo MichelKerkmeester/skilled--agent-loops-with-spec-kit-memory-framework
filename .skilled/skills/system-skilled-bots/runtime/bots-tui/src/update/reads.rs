@@ -352,6 +352,9 @@ pub(super) fn store_read(state: &mut State, surface: Surface, payload: Payload) 
         Surface::Status => {
             if let Payload::Status(rows) = payload {
                 state.status.rows = rows;
+                // A new read is a new order, so the bots shown since the last one take their
+                // place in it.
+                state.held_rank.clear();
             }
             state.status.last_ok_at = Some(now);
             state.status.error = None;
@@ -359,7 +362,26 @@ pub(super) fn store_read(state: &mut State, surface: Surface, payload: Payload) 
         Surface::Activity => {
             if let Payload::Activity(rows) = payload {
                 // A run that finished between two reads is news the rows alone would not say.
-                if let Some(fresh) = finished_run(&state.activity.rows, &rows, now) {
+                let fresh = finished_run(&state.activity.rows, &rows, now);
+                let announced = state.announced.take();
+                let named = match (&fresh, &announced) {
+                    (Some(fresh), Some((bot, ended))) => {
+                        fresh.more == 0 && &fresh.bot == bot && &fresh.state == ended
+                    }
+                    _ => false,
+                };
+                // A send whose run this read still shows at work is named again by none of the
+                // reads that follow, so its note waits for the read that sees the run end.
+                if let Some((bot, ended)) = announced.filter(|_| !named) {
+                    let working = rows
+                        .iter()
+                        .flat_map(|group| group.rows.iter())
+                        .any(|row| row.bot_id == bot && row.state == RunState::Working);
+                    if working {
+                        state.announced = Some((bot, ended));
+                    }
+                }
+                if let Some(fresh) = fresh.filter(|_| !named) {
                     note_finished(state, fresh);
                 }
                 state.activity.rows = rows;

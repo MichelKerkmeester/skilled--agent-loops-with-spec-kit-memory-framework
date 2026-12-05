@@ -216,6 +216,9 @@ pub fn note_seen(state: &mut State) {
     if let Some(entry) = state.seen_runs.iter_mut().find(|(bot, _)| bot == &shown) {
         if entry.1 != run {
             entry.1 = run;
+            if !state.held_rank.contains(&shown) {
+                state.held_rank.push(shown);
+            }
         }
     }
 }
@@ -227,7 +230,8 @@ fn rank(state: &State, row: &StatusRow) -> u8 {
     if waiting_items(state).iter().any(|item| item.bot_id == bot) {
         return 0;
     }
-    if row.last_run.as_ref().is_some_and(run_failed) && unseen(state, row) {
+    let held = state.held_rank.iter().any(|held| held == bot);
+    if row.last_run.as_ref().is_some_and(run_failed) && (unseen(state, row) || held) {
         return 1;
     }
     if bot_working(state, bot) {
@@ -344,7 +348,7 @@ mod tests {
     /// The next item is the one after the given one, wrapping, and an answered or pending item is
     /// skipped.
     #[test]
-    fn next_needs_you_steps_in_inbox_order_and_wraps() {
+    fn next_needs_you_steps_oldest_first_and_wraps() {
         let mut state = with_inbox(vec![
             item("a", "x", "2026-12-01T00:00:00Z"),
             item("b", "y", "2026-12-01T00:01:00Z"),

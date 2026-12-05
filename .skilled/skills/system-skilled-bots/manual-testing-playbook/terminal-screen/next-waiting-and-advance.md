@@ -1,7 +1,7 @@
 ---
 title: "BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after"
 description: "This scenario proves that `Alt+N` opens the oldest open question on the Inbox tab from the Chat tab, that a second `Alt+N` in the open prompt moves to the next question and wraps, and that an approve that lands on a prompt the key opened moves straight on to the next waiting question until none waits."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after
@@ -27,7 +27,7 @@ Five waiting questions used to cost five round trips of `Esc`, `Alt+2`, an arrow
 - Objective: Prove that `Alt+N` reaches the next waiting question from any tab, wraps, and that an answer on a prompt it opened moves on to the next one.
 - Real user request: `Take me to the next thing that needs me, and after I answer it take me to the one after.`
 - Prompt: `Take me to the next thing that needs me, and after I answer it take me to the one after.`
-- Expected execution process: build the binary, make the world, park one question from `pb-ask-a` and one from `pb-ask-b`, open the screen, press `Alt+N` three times, approve with `y`, wait for the next prompt, approve with `y` again, leave with `Ctrl+D` twice, then read the inbox.
+- Expected execution process: build the binary, make the world, park one question from `pb-ask-a` and one from `pb-ask-b`, open the screen, press `Alt+N` three times, type a half answer and walk away and back, close it and open it again, approve with `y`, wait for the next prompt, approve with `y` again, leave with `Ctrl+D` twice, then read the inbox.
 - Expected signals: both parks print `exit=5`; the first `Alt+N` shows the Inbox tab with the prompt naming `pb-ask-a`; the second names `pb-ask-b`; the third names `pb-ask-a` again; after the first `y` lands the prompt names `pb-ask-b` with no key pressed; after the second `y` lands no prompt is open and the status row reads `nothing waits on you`; the closing inbox read lists no open item.
 - Desired user-visible outcome: the operator answers two questions with two keys after the first `Alt+N`, never touching the tab bar or the list.
 - Pass/fail: PASS if each `Alt+N` opens the expected prompt, the prompt moves on by itself after the first answer and the inbox ends with no open item. FAIL if `Alt+N` does nothing from the Chat tab, the prompt closes after the first answer or an item stays open.
@@ -115,6 +115,11 @@ rm -rf "$W" && unset -f bot
 - Action: press `Alt+N`, read the prompt, then press `Alt+N` again.
 - Expected: the first press shows the prompt for `pb-ask-b`, the second shows the prompt for `pb-ask-a` again.
 
+### Turn 3b -- a half-typed answer survives the walk
+
+- Action: on the `pb-ask-a` prompt press `t`, type `half`, then press `Alt+N` twice. Then press `Esc` to close the prompt and `Alt+N` to open it again.
+- Expected: the first `Alt+N` shows the `pb-ask-b` prompt, the second brings back the `pb-ask-a` prompt with `half` still in its typed line. After `Esc` and `Alt+N` the `pb-ask-a` prompt opens with no typed line.
+
 ### Turn 4 -- an answer moves on by itself
 
 - Action: press `y` on the `pb-ask-a` prompt and wait up to ten seconds without pressing anything.
@@ -130,6 +135,7 @@ rm -rf "$W" && unset -f bot
 - `exit=5` for both parks.
 - `Alt+N` from Chat opens the `pb-ask-a` prompt on the Inbox tab.
 - `Alt+N` in the prompt shows `pb-ask-b`, then wraps to `pb-ask-a`.
+- A typed `half` on the `pb-ask-a` prompt is still there after `Alt+N` walks away and back.
 - After the first `y` lands the `pb-ask-b` prompt opens with no key pressed.
 - After the second `y` lands the status row reads `nothing waits on you` and the inbox has no open row.
 
@@ -140,7 +146,7 @@ Copy the frame after each turn. Copy both park lines with their exits and the cl
 ### Pass / Fail
 
 - **Pass**: every expected line above holds.
-- **Fail**: `Alt+N` leaves the Chat tab as it was, a prompt names the wrong bot, the prompt closes after the first answer instead of moving on, or an item is still open at the end.
+- **Fail**: `Alt+N` leaves the Chat tab as it was, a prompt names the wrong bot, the typed `half` is gone after the walk comes back, the prompt closes after the first answer instead of moving on, or an item is still open at the end.
 - **Skip**: no interactive terminal or tmux, `cargo` missing or the release build failing, the CLI refusing with `child-write-refused` or exit 3 because the run sits inside an AI session, or for the external variant `pi` missing, not logged in or the model never asking, naming the blocker
 
 ### Failure Triage
@@ -164,7 +170,7 @@ Copy the frame after each turn. Copy both park lines with their exits and the cl
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs` | `next_needs_you` walks the waiting items in inbox order and wraps |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs` | `next_needs_you` walks the waiting items oldest first by the time each was asked, and wraps |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs` | `open_next_waiting` opens the next item on the Inbox tab and marks the prompt to move on |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs` | `overlay_on_answered` opens the next waiting item after a landed answer on a prompt the key opened |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The `Alt+N next waiting` rows of the main and inbox contexts |

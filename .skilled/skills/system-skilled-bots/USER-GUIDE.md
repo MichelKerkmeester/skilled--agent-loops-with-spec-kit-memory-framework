@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.43.0
+version: 1.2.44.0
 ---
 
 # Skilled Bots User Guide
@@ -1170,8 +1170,8 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint. The footer names `Ctrl+D exit` only, and help lists both |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
-| `Alt+N` | Open the next question that waits on you on the Inbox tab, from any tab and while you type a message, as 6.4 describes |
-| `Alt+J` and `Alt+K` | Show the next or the previous bot in the bots column's order, wrapping: on Chat its conversation, on a list its first row |
+| `Alt+N` | Open the next question that waits on you on the Inbox tab, from any tab and while you type a message, as 6.4 describes. On macOS the terminal must send Option as Meta, or Option types a character instead |
+| `Alt+J` and `Alt+K` | Show the next or the previous bot in the bots column's order, wrapping: on Chat its conversation, on a list its first row. On macOS the terminal must send Option as Meta, or Option types a character instead |
 | `Alt+T` | Open the theme list on the Activity, Routines or Chat tab. `Up` and `Down` preview each theme, `Enter` keeps it and `Esc` puts back the theme the list opened on |
 | `Alt+H` | On the Chat tab, turn the colouring of a reply's fenced code blocks off and back on |
 | `d` | On the Chat tab, open the conversation's fields in a panel docked under the transcript at every width, and `d` or `Esc` closes it |
@@ -1190,8 +1190,8 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
-| `Alt+N` | Open the next question that waits on you |
-| `Alt+J` and `Alt+K` | Select the first item of the next or the previous bot in the bots column's order |
+| `Alt+N` | Open the next question that waits on you. On macOS the terminal must send Option as Meta, or Option types a character instead |
+| `Alt+J` and `Alt+K` | Select the first item of the next or the previous bot in the bots column's order. On macOS the terminal must send Option as Meta, or Option types a character instead |
 
 **A list**, on the Activity, Inbox and Routines tabs:
 
@@ -1335,7 +1335,7 @@ You get the item answered without leaving the screen, and the row keeps the outc
 
 The overlay's last line is its `status` field, and it reads one of six things: `ready`, `typing · single-key shortcuts paused`, `sending…  keys locked`, `waiting for Enter · nothing is written yet` while the grant row's confirm line is open, the refusal's first stderr line or `This item is no longer open. Esc closes.` While a send is out every answer key is a no-op. A landed answer closes the overlay and puts the outcome word on the row: `denied` for a deny, `approved` for an approve and `answered` for a typed line or a picked option. The word stays until the next successful inbox read, which is the next 5-second poll.
 
-**Answer one after another.** `Alt+N` opens the next question that waits on you from any tab, the Chat composer included, which keeps its draft. It selects the Inbox tab and opens the oldest waiting item, in the inbox's oldest-first order. Pressed again in the open prompt it moves to the item after, and after the last it wraps to the first. A prompt `Alt+N` opened moves on by itself: once its answer lands, the next waiting item opens instead of the prompt closing, and when nothing waits the status row reads `nothing waits on you` for about three seconds. A prompt opened with `Enter` closes on a landed answer as before.
+**Answer one after another.** `Alt+N` opens the next question that waits on you from any tab, the Chat composer included, which keeps its draft. It selects the Inbox tab and opens the oldest waiting item, in the inbox's oldest-first order. Pressed again in the open prompt it moves to the item after, and after the last it wraps to the first. A prompt `Alt+N` opened moves on by itself: once its answer lands, the next waiting item opens instead of the prompt closing, and when nothing waits the status row reads `nothing waits on you` for about three seconds. A prompt opened with `Enter` closes on a landed answer as before. An answer you were typing when `Alt+N` moved on is kept, and the prompt opens on it again when the walk comes back to its item. `Alt+N` clears an Inbox row filter, so the item it opens is never hidden behind one.
 
 A refusal keeps the overlay open with the first stderr line in the panel and in the status row, and the answer keys are live again with the typed line kept. Three refusals move the overlay to gone instead: `item-unknown`, `item-expired` and `item-answered-differently`. Any other refusal moves it to gone too when the item is no longer listed as open.
 

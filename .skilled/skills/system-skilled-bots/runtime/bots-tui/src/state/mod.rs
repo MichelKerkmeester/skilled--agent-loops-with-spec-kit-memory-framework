@@ -250,6 +250,16 @@ pub struct State {
     pub last_error: Option<StatusLine>,
     /// The run the newest Activity read saw finish, named on the status row for a few seconds.
     pub finished: Option<Finished>,
+    /// The bot and outcome a chat send named when it returned, so the Activity read that later
+    /// sees the same run finish does not name it a second time, however late that read lands.
+    pub announced: Option<(String, crate::model::RunState)>,
+    /// The bots whose failed run stopped being news because the main pane showed them, which keep
+    /// their place in the column until the next status read, so a walk through the column does
+    /// not skip the bots that stood after them and a clicked line does not jump away.
+    pub held_rank: Vec<String>,
+    /// The typed answers a prompt held when the next-waiting key moved past it, by item, so its
+    /// prompt opens on the same words when the walk comes back to it.
+    pub answer_drafts: Vec<(ItemId, String)>,
     /// The exit hint, drawn while a second exit key would quit.
     pub exit_hint: Option<ExitHint>,
     /// Items with an answer out and no reply back yet.
@@ -342,6 +352,9 @@ impl Default for State {
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
+            announced: None,
+            held_rank: Vec::new(),
+            answer_drafts: Vec::new(),
             exit_hint: Default::default(),
             pending_answers: Default::default(),
             pending_verbs: Default::default(),

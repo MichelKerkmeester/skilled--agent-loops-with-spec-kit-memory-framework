@@ -760,6 +760,7 @@ pub fn on_chat_sent(
                 _ => None,
             };
             if let Some(ended) = ended {
+                state.announced = Some((bot.0.clone(), ended.clone()));
                 super::reads::note_finished(
                     state,
                     crate::state::Finished {

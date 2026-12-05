@@ -325,6 +325,15 @@ pub(super) fn open_waiting_after(state: &mut State, after: Option<&ItemId>) -> V
         });
         return Vec::new();
     };
+    // A typed answer the prompt left behind is kept for its item, so the walk loses no words.
+    if let Some(open) = state.overlay.as_ref() {
+        if !open.buffer.is_empty() && open.phase != crate::state::Phase::Sending {
+            let id = open.item_id.clone();
+            let draft = open.buffer.clone();
+            state.answer_drafts.retain(|(item, _)| item != &id);
+            state.answer_drafts.push((id, draft));
+        }
+    }
     // The answer in flight for the prompt left behind still lands, so only the panel goes.
     state.overlay = None;
     state.overlay_view = OverlayView::default();

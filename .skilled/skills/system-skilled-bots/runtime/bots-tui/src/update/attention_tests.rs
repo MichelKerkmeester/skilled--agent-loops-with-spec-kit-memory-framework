@@ -385,3 +385,128 @@ fn a_finished_send_holds_its_window_once() {
         "the read re-armed the line"
     );
 }
+
+/// A chat send names its run once, and the Activity read that later sees the same run finish
+/// stays quiet whether it lands inside the line's window or after it has closed.
+#[test]
+fn a_finished_send_is_named_once_when_the_read_lands_late() {
+    use crate::model::ActivityGroup;
+    for read_at in [13_000, 16_000] {
+        let mut state = desk();
+        state.now = 10_000;
+        let row = |state: RunState| ActivityRow {
+            bot_id: "alpha".to_string(),
+            state,
+            run_id: Some("r9".to_string()),
+            at: "2026-12-01T00:03:00.000Z".to_string(),
+            ..ActivityRow::default()
+        };
+        let group = |state: RunState| ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows: vec![row(state)],
+        };
+        state.activity.rows = vec![group(RunState::Working)];
+        update(
+            &mut state,
+            Msg::ChatSent {
+                bot: BotId("alpha".to_string()),
+                conversation: None,
+                text: "hello".to_string(),
+                outcome: Ok(crate::state::ChatOk {
+                    code: 0,
+                    warning: None,
+                }),
+            },
+        );
+        let until = state.finished.as_ref().map(|finished| finished.until);
+        state.now = read_at;
+        let generation = state.activity.generation;
+        update(
+            &mut state,
+            Msg::Fetched {
+                surface: crate::ids::Surface::Activity,
+                generation,
+                outcome: Ok(crate::state::Read {
+                    payload: crate::state::Payload::Activity(vec![group(RunState::Done)]),
+                    warning: None,
+                }),
+            },
+        );
+        assert_eq!(
+            state.finished.as_ref().map(|finished| finished.until),
+            until,
+            "the read at {read_at} named the run again"
+        );
+    }
+}
+
+/// Alt+J walks the column in the order it stood before each step, so a failed bot that stops
+/// being news once it is shown does not drop to the bottom and make the walk skip the bots after
+/// it.
+#[test]
+fn alt_j_walks_past_an_unseen_bot_without_skipping() {
+    let mut state = desk();
+    state.inbox.rows = vec![open("i1", "w", "2026-12-01T00:01:00.000Z")];
+    let failed = |id: &str, run: &str| {
+        let mut row = bot(id, run);
+        if let Some(last) = row.last_run.as_mut() {
+            last.exit_reason = Some("failed".to_string());
+            last.exit_class = Some("author".to_string());
+        }
+        row
+    };
+    state.status.rows.rows = vec![
+        bot("w", "r1"),
+        bot("x", "r1"),
+        bot("y", "r1"),
+        failed("f", "r1"),
+    ];
+    state.seen_runs.clear();
+    crate::state::baseline_seen(&mut state);
+    state.status.rows.rows[3] = failed("f", "r2");
+    state.chat_view.bot = Some(BotId("w".to_string()));
+    let order: Vec<String> = crate::state::bots_by_attention(&state)
+        .into_iter()
+        .map(|row| row.bot_id.clone())
+        .collect();
+    assert_eq!(order, ["w", "f", "x", "y"]);
+    let mut walk = vec!["w".to_string()];
+    for _ in 0..4 {
+        press(&mut state, Key::Alt('j'));
+        walk.push(
+            state
+                .chat_view
+                .bot
+                .as_ref()
+                .map(|bot| bot.0.clone())
+                .unwrap_or_default(),
+        );
+    }
+    assert_eq!(walk, ["w", "f", "x", "y", "w"]);
+}
+
+/// A half-typed answer left behind by the next-waiting key comes back when its prompt opens again.
+#[test]
+fn alt_n_keeps_a_half_typed_answer() {
+    let mut state = desk();
+    press(&mut state, Key::Alt('n'));
+    press(&mut state, Key::Char('t'));
+    press(&mut state, Key::Char('o'));
+    press(&mut state, Key::Char('k'));
+    assert_eq!(
+        state.overlay.as_ref().map(|open| open.buffer.as_str()),
+        Some("ok")
+    );
+    press(&mut state, Key::Alt('n'));
+    assert_eq!(
+        state.overlay.as_ref().map(|open| open.item_id.0.as_str()),
+        Some("i2")
+    );
+    press(&mut state, Key::Alt('n'));
+    let open = state.overlay.as_ref().expect("the prompt is open");
+    assert_eq!(open.item_id.0, "i1");
+    assert_eq!(open.buffer, "ok", "the typed answer came back");
+    assert_eq!(open.phase, Phase::Typing);
+    assert_eq!(open.caret, 2);
+}

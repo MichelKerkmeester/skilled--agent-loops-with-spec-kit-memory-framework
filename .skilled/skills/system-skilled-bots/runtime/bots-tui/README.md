@@ -148,6 +148,9 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Main screen and inbox | `Alt+1` to `Alt+4` | Pick the Activity, Inbox, Routines or Chat tab |
 | Chat typing | `Alt+1` to `Alt+4` | Pick a tab and keep the draft. A plain digit is text |
 | Main screen and inbox | `[` and `]` | Cycle tabs, the fallback where Alt does not reach the terminal, such as macOS Terminal |
+| Main screen, inbox and Chat | `Alt+N` | Open the next question that waits on you on the Inbox tab, oldest first, keeping a half-typed answer and clearing an Inbox row filter. On macOS the terminal must send Option as Meta |
+| Main screen, inbox and Chat | `Alt+J` and `Alt+K` | Show the next or the previous bot in the bots column's order, wrapping. On macOS the terminal must send Option as Meta |
+| Answer prompt | `Alt+N` | Move to the next waiting item; a prompt it opened moves on by itself once its answer lands |
 | Main screen and inbox | `Ctrl+P` or `/` | Open the command menu |
 | Main screen and inbox | `?` | Open the key help panel |
 | Main screen and inbox | `r` | Read the visible tab again at once |
