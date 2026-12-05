@@ -170,6 +170,7 @@ _memory:
 | Q134 | The crate moves from `.skilled/crates/bots-tui/` under the skill's `runtime/` (Q109) right after the 020.011 review and its fixes, before 008's after set, which does not depend on the path. Goal criterion 6's path is amended in the same change. A separate Opus review of reference repos for agent-loop logic and terminal UI/UX runs beside the build as `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/`, outside this epic so its frozen child count stays 20. | The operator wrote "Btw i still see a crated folder inside skilled Instead of inside the skill" and asked for "fresh opus" to review a list of repos into the context folder, then chose "Right after 011 review (Recommended)" and "C) New child of 004 (Recommended)" on 2026-12-05. | Moving the crate before the 011 review; the review as a new top-level packet or skipped docs | the state folder's ledger |
 | Q135 | One fresh Fable 5.2 high review of the reference repos runs beside the Opus one and gives final recommendations in four parts: Logic, Terminal App UX, Terminal App Visual UI and Other. This is a one-off exception to Q127, scoped to that review; build reviews stay on Opus medium. | The operator wrote "ask fresh fable 5.2 high to review it too and give final recommendations split into Logic, Terminal App UX, Termianl App visual UI, and 'other' not fitting these categories" on 2026-12-05. | Opus only, per Q127 | `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/fable-review.md` |
 | Q136 | 020.011's AC-011 real-window check closes as Waived: ADR-007 is confirmed, because agents may not drive the operator's own terminal windows. The check stays as a step the operator runs when opening the app, and the screenshot harness and the computed contrast cover the drawn colours. | The Opus medium Z2 of 020.011 found ADR-007 still awaiting confirmation. Asked, the operator chose "Confirm the waiver (Recommended)" on 2026-12-05. | AC-011 back to Pending until the operator runs it | `020-terminal-ux-build/011-desktop-grade-look/decision-record.md` ADR-007; the state folder's `review-020-011-z2-r1.md` |
+| Q137 | 020.008's seven real-window shots close as Waived: its ADR-002 is accepted, because agents may not drive the operator's own Terminal windows. The 103 emulated desktop shots, the 16 phone shots and the sheets cover the screens, and the operator may take real-window shots by hand. | The 008 after-set close recorded ADR-002 as Proposed. Asked, the operator chose "Waive them (Recommended)" on 2026-12-05. | AC-009 open until the operator takes the shots | `020-terminal-ux-build/008-screen-captures/decision-record.md` ADR-002 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2382,5 +2383,10 @@ ask fresh fable 5.2 high to review it too and give final recommendations split i
 Question and answer:
 ```text
 AC-011 real-window check -> Confirm the waiver (Recommended)
+```
+### Q137
+Question and answer:
+```text
+008 real-window shots -> Waive them (Recommended)
 ```
 <!-- /ANCHOR:operator-answers-verbatim -->
