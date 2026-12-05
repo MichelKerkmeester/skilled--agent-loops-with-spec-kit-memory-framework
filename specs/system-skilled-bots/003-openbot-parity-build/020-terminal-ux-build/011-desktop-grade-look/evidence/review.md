@@ -1,0 +1,16 @@
+# Review Record
+
+The build's Z2 review is an Opus 5.5 medium read of the build from `7df6b83805f` to `57555cad691`. It returned REVISE with 0 P0, 1 P1 and 5 P2, and two notes on CPU per key and on AC-011. The review is `.skilled/skills/.state/openbot-build/review-020-011-z2-r1.md`. Each finding was fixed in its own commit, and its row stays open until the coordinator's re-check.
+
+| Finding | Where | Model | Effort | Verdict |
+|---------|-------|-------|--------|---------|
+| z2 r1: 7df6b83805f to 57555cad691 | REVISE, P0 0, P1 1, P2 5 | opus | medium | revise |
+| P1-1: an OSC 8 open went out with no close when a redraw changed a link's first cell but not its last | Every cell of a link carries the whole pair in `link_cells`, `src/components/pane_frame.rs`, and `dl_11_a_redrawn_link_closes_every_open` draws `https://x.com/a` then `https://y.com/a` over a crossterm backend, red before the fix, `996a952e7ac` | opus | medium | open |
+| P2-1: a one-parameter device attributes reply was not read as the end of the answers | `is_device_attributes_body` in `src/terminal.rs` accepts a body with no `;`, and `dl_02_the_window_scan_names_how_it_ended` gains `\x1b[?6c` and `\x1b[?62c`, red before the fix, `01b5b64294f` | opus | medium | open |
+| P2-2: three swallow and query rules passed with their rule removed | `dl_02_a_late_reply_ending_in_bel_is_not_typed` (red with the BEL arm removed), `swallow_for` with `dl_02_each_window_end_picks_its_swallow` (red with the inside-reply end mapped to Armed) and `read_window` with `dl_02_a_reply_closes_the_window_early` (red with the early stop removed), `a467f9d621e` | opus | medium | open |
+| P2-3: the lone Alt+] test hung instead of failing when the deadline replay broke | One overall deadline bounds the wait in `src/event.rs`, and with the deadline replay mutated to clear the held keys the test fails in 5 s, `66a09dbc5b2` | opus | medium | open |
+| P2-4: the sweep did not hold two of its four stated points | `check_frame` in `tests/golden.rs` fails a glyph on a fill drawn in any ink no surface chose, and the surfaces-off frame is compared glyph for glyph with the 16-colour draw. The sweep is red with Dim mapped to the page ink on a surface, `4d35d07201c` | opus | medium | open |
+| P2-5: the start-up window's dropped keys and the silent start's cost were open against the swallow doc | The `Swallow` doc in `src/event.rs` names the window as outside its promise, and ADR-020 accepts the drop and the 305 ms, `82c488585c8` | opus | medium | open |
+| (a) CPU per key 0.65 ms against the 0.55 ms bar | `stdout_is_terminal` reads stdout's kind once and the bracket open is queued into the frame's flush, with `dl_03_the_open_rides_in_the_frames_flush` red before the fix. The 019 harness then measured a median of 0.45 ms over three runs (0.25 to 0.55 ms), within the bar, `8a936980899` | opus | medium | open |
+| (b) AC-011 waived on a provisional ADR-007 | ADR-007 reads Accepted under the operator's Q136 and its sentence that AC-011 holds the build open is amended, AC-011 stays Waived, `e3311d87185` | opus | medium | open |
+| AC-005's range diff could not pass | AC-005 checks the nine stage 1 to 3 commits per commit with `git log --name-only`, which prints nothing under `.skilled/`, and cites Q130, Q116 and Q108 for the edits outside the unit, `3ea98c882ac` | opus | medium | open |

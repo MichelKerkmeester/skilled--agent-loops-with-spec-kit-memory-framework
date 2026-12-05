@@ -2,12 +2,12 @@
 // MODULE: Linked Reply Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! A reply that holds a web address carries the terminal's hyperlink pair on the address's first
-//! cell and on its last, so a reader who follows it lands on the page the reply named. Taking a
-//! pair out of every cell leaves the frame the same one drawn with no link at all, so a link adds
-//! a target and never a glyph. An address of another scheme, a mono screen and an ASCII screen
-//! each write no sequence, so nothing a payload holds hands the terminal a target the link pass
-//! never vetted.
+//! A reply that holds a web address writes a whole hyperlink pair into every cell the address
+//! covers, so any part of the address a redraw paints still opens and closes on the page it named.
+//! Taking the pairs out of every cell leaves the frame the same one drawn with no link at all, so
+//! a link adds a target and never a glyph. An address of another scheme, a mono screen and an ASCII
+//! screen each write no sequence, so nothing a payload holds hands the terminal a target the link
+//! pass never vetted.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -138,13 +138,13 @@ fn visible_text(cells: &Buffer) -> Vec<String> {
 // 1. THE TESTS
 // ───────────────────────────────────────────────────────────────────
 
-/// A reply that holds a web address wraps it in one OSC 8 pair, the opening before its first cell
-/// and the closing after its last, so a terminal that reads the pair can follow the address, and
-/// the frame shows the same glyphs with the pair as without it.
+/// A reply that holds a web address writes the whole hyperlink pair into every cell the address
+/// covers, so any part of the address a redraw paints still opens and closes on the page the reply
+/// named, and the frame shows the same glyphs with the pairs as without them.
 #[test]
 fn dl_11_an_http_url_carries_an_osc8_pair() {
     let state = chat_state(&reply(URL));
-    // The address has to stand on a drawn row before its pair can be read, so the frame with no
+    // The address has to stand on a drawn row before its pairs can be read, so the frame with no
     // link proves the reply landed where a case can find it.
     let bare = visible_text(&shell(&state, &colour(false)));
     assert!(
@@ -153,39 +153,50 @@ fn dl_11_an_http_url_carries_an_osc8_pair() {
     );
     let linked = shell(&state, &colour(true));
     let written = escaped(&linked);
+    let address: Vec<char> = URL.chars().collect();
     assert_eq!(
         written.len(),
-        2,
-        "the address is drawn in {} cell(s) holding an escape rather than the pair's two: {:?}",
+        address.len(),
+        "the address covers {} cell(s) holding an escape rather than {}: {:?}",
         written.len(),
+        address.len(),
         written
             .iter()
             .map(|&(x, y)| linked[(x, y)].symbol())
             .collect::<Vec<_>>()
     );
-    let (first, last) = (written[0], written[1]);
-    let opening = linked[first].symbol();
-    assert!(
-        opening.starts_with(&opens(URL)),
-        "the address's first cell at {first:?} draws {opening:?} with no opening sequence"
-    );
-    let closing = linked[last].symbol();
-    assert!(
-        closing.ends_with(CLOSE),
-        "the address's last cell at {last:?} draws {closing:?} with no closing sequence"
-    );
-    assert_eq!(
-        first.1, last.1,
-        "the pair opens at {first:?} and closes at {last:?}, on two rows for one address"
-    );
-    assert!(
-        first.0 < last.0,
-        "the pair opens at {first:?} and closes at {last:?}, so no run joins the opening to the closing"
-    );
+    let (start, row) = written[0];
+    for (index, (&(column, drawn), &expected)) in written.iter().zip(&address).enumerate() {
+        assert_eq!(
+            (column, drawn),
+            (start + index as u16, row),
+            "the address's char {index} sits at {:?} rather than at column {} of row {row}",
+            (column, drawn),
+            start + index as u16
+        );
+        let symbol = linked[(column, drawn)].symbol();
+        assert!(
+            symbol.starts_with(&opens(URL)),
+            "the address's char {index} at {:?} draws {symbol:?} with no opening sequence",
+            (column, drawn)
+        );
+        assert!(
+            symbol.ends_with(CLOSE),
+            "the address's char {index} at {:?} draws {symbol:?} with no closing sequence",
+            (column, drawn)
+        );
+        let glyphs = visible(symbol);
+        assert_eq!(
+            glyphs,
+            expected.to_string(),
+            "the address's char {index} at {:?} shows {glyphs:?} rather than {expected:?}",
+            (column, drawn)
+        );
+    }
     assert_eq!(
         visible_text(&linked),
         bare,
-        "the pair changes the glyphs the frame draws"
+        "the pairs change the glyphs the frame draws"
     );
 }
 

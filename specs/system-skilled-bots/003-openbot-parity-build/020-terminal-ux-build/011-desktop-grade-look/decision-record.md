@@ -610,7 +610,7 @@ Question 5 asked whether `--ascii` keeps the surfaces. Today `banded` drops the 
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted under Q110, awaiting the operator's confirmation at 07:00 on 2026-12-04 |
+| **Status** | Accepted, confirmed by the operator under Q136 on 2026-12-05 |
 | **Date** | 2026-12-04 |
 | **Deciders** | The coordinator, under the epic's overnight order Q110 (nothing waits for the operator), recorded by the unit orchestrator |
 
@@ -647,7 +647,7 @@ Question 6 offered a check of macOS Terminal with 020.008's capture harness. The
 | **Skip and save** | Nothing touches the operator's desktop overnight | Truecolor and mode 2026 in macOS Terminal stay unknown | 8/10 |
 | Run the window harness | Settles the unknowns | Drives the operator's windows while they sleep, which the order rules out | 2/10 |
 
-**Why this one**: the coordinator's choice under Q110, because the only harness that opens macOS Terminal drives the operator's own windows, and the order rules that out while the operator sleeps. The synthesis offered the check and did not recommend skipping it. AC-011 carries the check so the build cannot close without it.
+**Why this one**: the coordinator's choice under Q110, because the only harness that opens macOS Terminal drives the operator's own windows, and the order rules that out while the operator sleeps. The synthesis offered the check and did not recommend skipping it. AC-011 first carried the check as a gate on the build. The operator confirmed the waiver under Q136 on 2026-12-05, so AC-011 closes as Waived and the check stays a step the operator runs when opening the app.
 <!-- /ANCHOR:adr-007-alternatives -->
 
 ---
@@ -659,7 +659,7 @@ Question 6 offered a check of macOS Terminal with 020.008's capture harness. The
 - The design and its build rows can be written and reviewed overnight.
 
 **What it costs**:
-- The choice is provisional until the operator confirms it. Mitigation: If the operator runs the check later and macOS Terminal mishandles mode 2026, DL-03 adds a `TERM_PROGRAM` exclusion.
+- macOS Terminal's handling of truecolor and mode 2026 stays unchecked by the build, which the operator confirmed under Q136. Mitigation: If the operator runs the check later and macOS Terminal mishandles mode 2026, DL-03 adds a `TERM_PROGRAM` exclusion.
 
 **Risks**:
 
@@ -1822,7 +1822,7 @@ The surface sweep was asked to assert that a frame drawn with the surfaces off e
 <!-- ANCHOR:adr-019-decision -->
 ### Decision
 
-**We chose**: The point is held by what already pins it, and the sweep gains the pair-only ink check in its place. The three 16-colour, mono and ASCII golden files `tests/golden/lists.txt`, `tests/golden/panels.txt` and `tests/golden/chat.txt` pin today's surface-free frames and are unchanged across the whole build, since `git diff 8fdc8cea78c..HEAD` on them prints nothing. The sweep's symbol leg asserts that every glyph of each filled frame equals the surfaces-off draw of the same state. `tiers.txt` pins every filled frame, so a change to one shows in review. No surfaces-off draw is compared to a pinned frame, because no pin holds one at truecolor. The second point is built: the sweep now fails when a glyph on the page carries an ink only the surface pairs hold.
+**We chose**: The point is held by what already pins it, and the sweep gains the pair-only ink check in its place. The three 16-colour, mono and ASCII golden files `tests/golden/lists.txt`, `tests/golden/panels.txt` and `tests/golden/chat.txt` pin today's surface-free frames and are unchanged across the whole build, since `git diff 8fdc8cea78c..HEAD` on them prints nothing. The sweep's symbol leg asserts that every glyph of each filled frame equals the surfaces-off draw of the same state. `tiers.txt` pins every filled frame, so a change to one shows in review. No surfaces-off draw is compared to a truecolor pin, because none exists. Since the build review, the surfaces-off draw is compared glyph for glyph with the 16-colour draw of the same state, the frame the three old golden files pin, with a tile edge that holds band air where the 16-colour tile holds a bracket the one allowed difference, and a glyph on a fill must draw an ink a surface chose or an art ink. The second point is built: the sweep now fails when a glyph on the page carries an ink only the surface pairs hold.
 
 **How it works**: `dl_sweep_every_recorded_state_keeps_its_cells` reads every state the three old golden files record and draws it under four option sets: a truecolor dark page, a truecolor light page, the fixed 256-colour table and a mid-grey page the contrast guard refuses, whose draw carries no surface at all and so gives the surfaces-off frame. `check_frame` compares every cell's symbol against that frame, and it fails a glyph drawn on the page in a pair ink, which `pair_only_inks` collects from the sheet's own surface pairs at the tier. Comparing the refused-page draw to `tiers.txt` would fail on every fill and prove nothing, so the sweep compares against the draw rather than against a file.
 <!-- /ANCHOR:adr-019-decision -->
@@ -1895,6 +1895,102 @@ The surface sweep was asked to assert that a frame drawn with the surfaces off e
 
 ---
 
+<!-- ANCHOR:adr-020 -->
+## ADR-020: Keys typed in the start-up read window are dropped, and a silent start costs its window
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at the build review's fix round |
+| **Date** | 2026-12-05 |
+| **Deciders** | The unit orchestrator, on the build review's finding that the drop and the silent-start cost were open against the swallow rule's own doc |
+
+---
+
+<!-- ANCHOR:adr-020-context -->
+### Context
+
+The start-up background query reads the terminal's answers for up to 200 ms before the key loop runs. Bytes in that window that are no reply are dropped, so a key the operator types in the first 200 ms, or one that shares a read with the device attributes reply, never reaches the screen. The swallow rule's doc said a key the operator typed must never be lost, which the window contradicts. A terminal that never answers also costs its start more than the window: ready measured 461 ms against 156 ms with `BOTS_NO_BG_QUERY=1`, 305 ms over where the bar allows 257 ms.
+
+### Constraints
+
+- DL-02 of the approved design: bytes in the window that are not a reply are dropped.
+- Q116: the up to 200 ms later first frame on a terminal that never answers is accepted and measured with the 019 harness.
+<!-- /ANCHOR:adr-020-context -->
+
+---
+
+<!-- ANCHOR:adr-020-decision -->
+### Decision
+
+**We chose**: Accept both, bounded to the start window. The drop stays deliberate, because a start that acted on a key read in the window could take a key the operator meant for the screen as part of a reply, or the other way round. The swallow rule's doc now says it covers keys once the key loop runs and that a key typed inside the read window is dropped by the read. The silent-start cost is recorded with its numbers.
+
+**How it works**: `query_background` in `src/terminal.rs` drops what is no reply, and the `Swallow` doc in `src/event.rs` names the window as outside its promise.
+<!-- /ANCHOR:adr-020-decision -->
+
+---
+
+<!-- ANCHOR:adr-020-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Accept, bounded to the window** | No new code path at start, and the doc no longer promises more than the code does | A key typed in the first 200 ms is lost, and a silent start is 305 ms later | 7/10 |
+| Replay the window's non-reply bytes as keys | No key lost | A cut reply would reach the screen as a tab pick and a menu, the failure the rule exists to stop | 3/10 |
+| Start the read workers before the query | Takes the 305 ms back on a silent terminal | A start-order change across `lib.rs` and `event.rs`, for the operator's call | 5/10 |
+
+**Why this one**: the drop is what DL-02 approved, and the lever for the silent start is a start-order change the operator has not asked for.
+<!-- /ANCHOR:adr-020-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-020-consequences -->
+### Consequences
+
+**What improves**:
+- The swallow rule's doc matches what the start does.
+
+**What it costs**:
+- A key typed in the start-up window is lost. A terminal that never answers shows its first frame about 305 ms later than with the query off.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| An operator types at once on a silent terminal | L | `BOTS_NO_BG_QUERY=1` and `--theme` skip the query, and an answering terminal ends the window at its reply |
+<!-- /ANCHOR:adr-020-consequences -->
+
+---
+
+<!-- ANCHOR:adr-020-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | The doc promised what the code does not do |
+| 2 | **Beyond Local Maxima?** | PASS | Three options were weighed |
+| 3 | **Sufficient?** | PASS | The doc and the record now match the code |
+| 4 | **Fits Goal?** | PASS | DL-02 and Q116 |
+| 5 | **Open Horizons?** | PASS | Starting the read workers first stays open for the operator |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-020-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-020-impl -->
+### Implementation
+
+**What changes**:
+- `.skilled/crates/bots-tui/src/event.rs`: the `Swallow` doc.
+
+**How to roll back**: restore the doc sentence. No behaviour changes.
+<!-- /ANCHOR:adr-020-impl -->
+<!-- /ANCHOR:adr-020 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 
@@ -1902,6 +1998,7 @@ The surface sweep was asked to assert that a frame drawn with the surfaces off e
 |----|---------|-----|------------|------------|
 | Q108 | A new child `020-terminal-ux-build/011-desktop-grade-look` researches how to make the terminal app look like a dedicated desktop app, like the context repos and Warp, while it stays a terminal app, then writes a design for the operator to approve and builds it. The research is 12 DeepSeek flash max iterations through `cli-pi`, then a Fable 5.2 medium synthesis peer-reviewed by Opus medium. The build joins the crate order after 020.010 cut 2. | The operator asked on 2026-12-03 at about 20:55 and chose the three recommended answers the coordinator offered. The epic decision record holds the full row. | None | `spec.md`, REQ-001 to REQ-004, the 020 parent's phase map and PD-1 |
 | Q110 | The epic's overnight order: autonomous work until 07:00 on 2026-12-04, with every open choice taken on its sound option, recorded as an ADR and saved for the operator. | The operator is asleep and ordered the night's work to continue. The epic decision record holds the full row. | None | ADR-002 to ADR-014 |
+| Q136 | 020.011's AC-011 real-window check closes as Waived: ADR-007 is confirmed, because agents may not drive the operator's own terminal windows. The check stays as a step the operator runs when opening the app. | The build review found ADR-007 still awaiting confirmation. Asked, the operator chose "Confirm the waiver (Recommended)" on 2026-12-05. The epic decision record holds the full row. | AC-011 back to Pending until the operator runs it | ADR-007, AC-011 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---

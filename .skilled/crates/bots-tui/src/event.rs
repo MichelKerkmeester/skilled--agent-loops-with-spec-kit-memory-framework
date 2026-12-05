@@ -69,7 +69,9 @@ pub struct SystemClock;
 /// read window becomes key presses: Alt+`]` then the digits, the `rgb` letters, the hex digits,
 /// `/` and Alt+`\`. The screen would take those as a tab pick, a refresh and a command menu, so
 /// the keys are held until they prove to be the answer, and anything that does not prove to be it
-/// is replayed, because a key the operator typed must never be lost.
+/// is replayed, because a key the operator types once the key loop runs must never be lost. A key
+/// typed inside the start-up read window itself is dropped by that read on purpose, and this rule
+/// does not cover it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Swallow {
     /// Off watches for nothing.
@@ -946,6 +948,22 @@ mod tests {
         assert!(typed(&got).is_empty(), "{got:?}");
     }
 
+    /// A reply terminated by BEL instead of `ESC \` is still the terminal's: crossterm reports the
+    /// BEL as Ctrl+g, so that press ends the answer rather than being replayed as a typed key.
+    #[test]
+    fn dl_02_a_late_reply_ending_in_bel_is_not_typed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events = late_reply("1e1e/1e1e/1e1e");
+        events.pop();
+        events.push(press('g', KeyModifiers::CONTROL));
+        let (rx, source) = spawn_scripted(Swallow::Armed, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert!(typed(&got).is_empty(), "{got:?}");
+    }
+
     /// A real Alt+] followed by an ordinary key cannot become a reply, so both keys go out as soon
     /// as the second one settles it, without waiting for the deadline.
     #[test]
@@ -1007,8 +1025,13 @@ mod tests {
                 read,
             )
         });
+        // Ticks keep arriving, so only an overall deadline can end a broken wait.
+        let deadline = Instant::now() + Duration::from_secs(5);
         let message = loop {
-            match rx.recv_timeout(Duration::from_secs(5)) {
+            if Instant::now() >= deadline {
+                panic!("the key did not arrive within five seconds");
+            }
+            match rx.recv_timeout(deadline.saturating_duration_since(Instant::now())) {
                 Ok(Msg::Key(key)) => break key,
                 Ok(_) => {}
                 Err(_) => panic!("the key did not arrive within five seconds"),

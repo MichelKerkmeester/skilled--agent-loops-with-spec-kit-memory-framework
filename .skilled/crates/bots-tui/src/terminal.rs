@@ -11,7 +11,7 @@
 use std::io::IsTerminal as _;
 use std::io::Write as _;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
-use std::sync::{Arc, Mutex, Once};
+use std::sync::{Arc, Mutex, Once, OnceLock};
 use std::time::{Duration, Instant};
 
 // ───────────────────────────────────────────────────────────────────
@@ -25,6 +25,9 @@ static ACTIVE: Mutex<Option<(Arc<dyn Modes>, Arc<AtomicBool>)>> = Mutex::new(Non
 
 /// Guards the one-time panic hook install.
 static HOOK: Once = Once::new();
+
+/// Whether stdout is a terminal, filled on the first frame that brackets a draw.
+static STDOUT_TERMINAL: OnceLock<bool> = OnceLock::new();
 
 /// Whether the installed guard captures the mouse, so every leave turns capture off and a return
 /// from a suspend turns it on again. Without `--mouse` it stays false and capture is never on.
@@ -122,6 +125,33 @@ pub struct BgReply {
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// Whether stdout is a terminal, asked of the operating system once because stdout does not change
+/// what it is while the screen runs, so one answer serves every frame instead of a check per frame.
+fn stdout_is_terminal() -> bool {
+    *STDOUT_TERMINAL.get_or_init(|| std::io::stdout().is_terminal())
+}
+
+/// Writes one end of a frame's synchronized-output bracket to `out`. Nothing is written to a stream
+/// that is not a terminal, because a pipe or a file would keep the bracket bytes as text.
+///
+/// The open is queued, so it rides in the frame's own flush rather than paying a flush of its own.
+/// The close is executed, so it flushes and the terminal shows the frame the open held.
+fn write_sync_bracket(
+    out: &mut impl std::io::Write,
+    on: bool,
+    terminal: bool,
+) -> std::io::Result<()> {
+    // A pipe or a file would keep the bracket bytes as text.
+    if !terminal {
+        return Ok(());
+    }
+    if on {
+        crossterm::queue!(out, crossterm::terminal::BeginSynchronizedUpdate)
+    } else {
+        crossterm::execute!(out, crossterm::terminal::EndSynchronizedUpdate)
+    }
+}
+
 impl Modes for CrosstermModes {
     fn set(&self, mode: Mode, on: bool) -> std::io::Result<()> {
         match (mode, on) {
@@ -173,24 +203,10 @@ impl Modes for CrosstermModes {
                 crossterm::execute!(std::io::stdout(), crossterm::event::DisableMouseCapture)
             }
             (Mode::SyncUpdate, true) => {
-                // A pipe or a file would keep the bracket bytes as text.
-                if !std::io::stdout().is_terminal() {
-                    return Ok(());
-                }
-                crossterm::execute!(
-                    std::io::stdout(),
-                    crossterm::terminal::BeginSynchronizedUpdate
-                )
+                write_sync_bracket(&mut std::io::stdout(), on, stdout_is_terminal())
             }
             (Mode::SyncUpdate, false) => {
-                // A pipe or a file would keep the bracket bytes as text.
-                if !std::io::stdout().is_terminal() {
-                    return Ok(());
-                }
-                crossterm::execute!(
-                    std::io::stdout(),
-                    crossterm::terminal::EndSynchronizedUpdate
-                )
+                write_sync_bracket(&mut std::io::stdout(), on, stdout_is_terminal())
             }
         }
     }
@@ -579,11 +595,14 @@ pub fn parse_bg_reply(bytes: &[u8]) -> Option<(u8, u8, u8)> {
     None
 }
 
-/// Whether one stretch after a device attributes escape is its settings: numbers written as digits
-/// with at least one separator between two of them.
+/// Whether one stretch after a device attributes escape is its settings: numbers written as digits,
+/// separated by ';' when there are several.
+///
+/// A terminal may name a single setting, such as one feature number, so a body with no separator is
+/// a whole reply. Requiring a separator would leave such a terminal looking as though it never
+/// answered.
 fn is_device_attributes_body(body: &[u8]) -> bool {
-    body.contains(&b';')
-        && body.iter().any(u8::is_ascii_digit)
+    body.iter().any(u8::is_ascii_digit)
         && body
             .iter()
             .all(|byte| byte.is_ascii_digit() || *byte == b';')
@@ -656,6 +675,36 @@ fn write_bg_query() {
 /// take a key the operator meant for the screen.
 pub fn query_background(window: Duration) -> BgReply {
     write_bg_query();
+    read_window(
+        window,
+        |wait| {
+            let mut asked = libc::pollfd {
+                fd: 0,
+                events: libc::POLLIN,
+                revents: 0,
+            };
+            // SAFETY: `asked` is one live `pollfd` and the call reads and writes only it.
+            let ready = unsafe { libc::poll(&mut asked, 1, wait) };
+            ready > 0
+        },
+        |buffer| {
+            // SAFETY: `buffer` is a live slice and the count is its own length, so the read writes
+            // no further than the end of that slice.
+            unsafe { libc::read(0, buffer.as_mut_ptr().cast(), buffer.len()) }
+        },
+    )
+}
+
+/// Reads one start-up window, stopping at the first moment the terminal has nothing more to say.
+///
+/// The poll and read calls come from the caller, so the shape of the read can be exercised without
+/// a terminal: `poll` reports whether input is ready within the wait it was given and `read`
+/// returns how many bytes it filled.
+fn read_window(
+    window: Duration,
+    mut poll: impl FnMut(i32) -> bool,
+    mut read: impl FnMut(&mut [u8]) -> isize,
+) -> BgReply {
     let started = Instant::now();
     let mut buffer = [0u8; 256];
     let mut filled = 0;
@@ -667,20 +716,10 @@ pub fn query_background(window: Duration) -> BgReply {
         // `poll` takes whole milliseconds, so a window shorter than one asks for no wait and takes
         // only what the terminal has already written.
         let wait = i32::try_from(left.as_millis()).unwrap_or(i32::MAX);
-        let mut asked = libc::pollfd {
-            fd: 0,
-            events: libc::POLLIN,
-            revents: 0,
-        };
-        // SAFETY: `asked` is one live `pollfd` and the call reads and writes only it.
-        let ready = unsafe { libc::poll(&mut asked, 1, wait) };
-        if ready <= 0 {
+        if !poll(wait) {
             break;
         }
-        let room = buffer.len() - filled;
-        // SAFETY: `buffer[filled..]` is a live slice of `room` bytes and the count is exactly those
-        // bytes, so the read writes no further than the end of the buffer.
-        let count = unsafe { libc::read(0, buffer[filled..].as_mut_ptr().cast(), room) };
+        let count = read(&mut buffer[filled..]);
         if count <= 0 {
             break;
         }
@@ -838,6 +877,48 @@ mod tests {
             2,
             "{entries:?}"
         );
+    }
+
+    /// The stream one bracket write lands in: the bytes it took and how often it was flushed.
+    #[derive(Default)]
+    struct BracketRecorder {
+        bytes: Vec<u8>,
+        flushes: usize,
+    }
+
+    impl std::io::Write for BracketRecorder {
+        fn write(&mut self, buffer: &[u8]) -> std::io::Result<usize> {
+            self.bytes.extend_from_slice(buffer);
+            Ok(buffer.len())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            self.flushes += 1;
+            Ok(())
+        }
+    }
+
+    /// Opening a frame's bracket writes its bytes without flushing, so the open rides in the frame's
+    /// own flush and a frame pays no flush of its own for it. Closing executes, so the frame the
+    /// terminal held becomes visible, and a stream that is not a terminal takes no bracket at all.
+    #[test]
+    fn dl_03_the_open_rides_in_the_frames_flush() {
+        let mut open = BracketRecorder::default();
+        write_sync_bracket(&mut open, true, true).unwrap();
+        assert_eq!(open.bytes, b"\x1b[?2026h");
+        assert_eq!(open.flushes, 0, "the open flushed on its own");
+
+        let mut close = BracketRecorder::default();
+        write_sync_bracket(&mut close, false, true).unwrap();
+        assert_eq!(close.bytes, b"\x1b[?2026l");
+        assert!(close.flushes >= 1, "the close never flushed");
+
+        let mut piped_open = BracketRecorder::default();
+        write_sync_bracket(&mut piped_open, true, false).unwrap();
+        let mut piped_close = BracketRecorder::default();
+        write_sync_bracket(&mut piped_close, false, false).unwrap();
+        assert!(piped_open.bytes.is_empty(), "{:?}", piped_open.bytes);
+        assert!(piped_close.bytes.is_empty(), "{:?}", piped_close.bytes);
     }
 
     /// A panic inside a draw goes through the hook, which ends the frame's bracket before it turns
@@ -1031,13 +1112,28 @@ mod tests {
     }
 
     /// A terminal that answered is told apart from one that said nothing and from one whose answer
-    /// was cut off inside a reply, which is why the scan names how it ended.
+    /// was cut off inside a reply, which is why the scan names how it ended. An answer naming a
+    /// single setting is still an answer, so it ends the read the way a longer list does.
     #[test]
     fn dl_02_the_window_scan_names_how_it_ended() {
         assert_eq!(
             scan_bg_window(b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\\x1b[?62;22c"),
             BgReply {
                 page: Some((30, 30, 30)),
+                end: QueryEnd::Answered,
+            }
+        );
+        assert_eq!(
+            scan_bg_window(b"\x1b[?6c"),
+            BgReply {
+                page: None,
+                end: QueryEnd::Answered,
+            }
+        );
+        assert_eq!(
+            scan_bg_window(b"\x1b[?62c"),
+            BgReply {
+                page: None,
                 end: QueryEnd::Answered,
             }
         );
@@ -1055,5 +1151,38 @@ mod tests {
                 end: QueryEnd::TimedOutInsideReply,
             }
         );
+    }
+
+    /// An answering terminal must not pay the whole window: the device attributes reply every
+    /// terminal sends ends the read there, so a start costs a round trip instead of the deadline.
+    #[test]
+    fn dl_02_a_reply_closes_the_window_early() {
+        let reply = b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\\x1b[?62;22c";
+        let mut polls = 0;
+        let mut reads = 0;
+        let started = Instant::now();
+        let answer = read_window(
+            Duration::from_secs(10),
+            |wait| {
+                polls += 1;
+                if polls == 1 {
+                    return true;
+                }
+                std::thread::sleep(Duration::from_millis(wait as u64));
+                false
+            },
+            |buffer| {
+                reads += 1;
+                if reads == 1 {
+                    buffer[..reply.len()].copy_from_slice(reply);
+                    return reply.len() as isize;
+                }
+                0
+            },
+        );
+        let elapsed = started.elapsed();
+        assert_eq!(answer.page, Some((30, 30, 30)));
+        assert_eq!(answer.end, QueryEnd::Answered);
+        assert!(elapsed < Duration::from_secs(1), "{elapsed:?}");
     }
 }
