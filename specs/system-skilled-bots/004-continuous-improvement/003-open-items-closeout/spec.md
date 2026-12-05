@@ -112,7 +112,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 | 4 | 004-channel-history-system/ | A conversation history for the four network chat transports, researched from the operator's named references (Q141), fault 1.3 | Pending |
 | 5 | 005-logic-recommendations/ | Items 1.5 to 1.13 of `fable-review.md`, including the until-continuation (Q142) | Pending |
 | 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Pending |
-| 7 | 007-terminal-visual-recommendations/ | Items 3.1 to 3.6; 3.4 from 107 columns and 3.5 as mocked (Q147) | Pending |
+| 7 | 007-terminal-visual-recommendations/ | Items 3.1 to 3.6; 3.4 from 107 columns and 3.5 as mocked (Q147); a Herdr-level polish pass, mockups approved first (Q148) | Pending |
 | 8 | 008-other-recommendations/ | Items 4.1 to 4.4 and 4.6 to 4.9, including the release binaries and systemd timers (Q142) | Pending |
 | 9 | 009-docs-refresh/ | Item 4.5, the Activity frame, the chat flow, the "Do not adopt" record, the final screenshot refresh | Pending |
 | 10 | 010-final-gate-and-merge/ | Full gate, the merge into `main`, worktree removal | Pending |
@@ -155,7 +155,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 
 - **Phase children**: See sub-folders `[0-9][0-9][0-9]-*/` for per-phase spec.md, plan.md, tasks.md
 - **Parent Spec**: See `../spec.md`
-- **Operator decisions**: See `decision-record.md` for Q138 to Q147
+- **Operator decisions**: See `decision-record.md` for Q138 to Q148
 - **Graph Metadata**: See `graph-metadata.json` for `derived.last_active_child_id` pointer
 
 ---
