@@ -1,5 +1,5 @@
 {
-  "manifestHash": "070c53910d8ae607103af6792d721ab7fcb0876b51809836e29097eee349c812",
+  "manifestHash": "132756cbdf1432a028245fc502e9795d8cc20bea235860059cd54200c27f0cbd",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -25621,6 +25621,9 @@
     "cli mistral vibe 1 0 0 0": [
       "cli-mistral-vibe 1.0.0.0"
     ],
+    "cli mistral vibe 1 0 1 0": [
+      "cli-mistral-vibe 1.0.1.0"
+    ],
     "cli mistral vibe creation phase parent spec": [
       "cli mistral vibe creation phase parent spec"
     ],
@@ -25662,6 +25665,9 @@
     ],
     "cli mistral vibe v1 0 0 0": [
       "cli-mistral-vibe v1.0.0.0"
+    ],
+    "cli mistral vibe v1 0 1 0": [
+      "cli-mistral-vibe v1.0.1.0"
     ],
     "cli opencode": [
       "cli opencode"
@@ -88249,6 +88255,9 @@
     "phase 25 stop path live proof": [
       "phase 25 stop path live proof"
     ],
+    "phase 25 vibe 3 2 1 repin": [
+      "phase 25 vibe 3 2 1 repin"
+    ],
     "phase 26 alignment findings fixes": [
       "phase 26 alignment findings fixes"
     ],
@@ -139809,6 +139818,28 @@
     "vi usefaketimers envelope latency": [
       "vi.useFakeTimers envelope latency"
     ],
+    "vibe 3 2 1 pin": [
+      "vibe 3.2.1 pin"
+    ],
+    "vibe 3 2 1 repin": [
+      "vibe 3 2 1 repin",
+      "vibe 3.2.1 repin"
+    ],
+    "vibe 3 2 1 repin acceptance criteria": [
+      "vibe 3 2 1 repin acceptance criteria"
+    ],
+    "vibe 3 2 1 repin goal": [
+      "vibe 3 2 1 repin goal"
+    ],
+    "vibe 3 2 1 repin implementation summary": [
+      "vibe 3 2 1 repin implementation summary"
+    ],
+    "vibe 3 2 1 repin plan": [
+      "vibe 3 2 1 repin plan"
+    ],
+    "vibe 3 2 1 repin tasks": [
+      "vibe 3 2 1 repin tasks"
+    ],
     "vibe advisor adapter": [
       "vibe advisor adapter"
     ],
@@ -140394,6 +140425,9 @@
     ],
     "vibe sync generators": [
       "vibe sync generators"
+    ],
+    "vibe thinking flag max": [
+      "vibe thinking flag max"
     ],
     "vibe transcript scorer tool table": [
       "vibe transcript scorer tool table"

@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7463,
-    "ok": 21100,
+    "missing-frontmatter": 7464,
+    "ok": 21107,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30193,
+  "documentsScanned": 30201,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "070c53910d8ae607103af6792d721ab7fcb0876b51809836e29097eee349c812",
+  "manifestHash": "132756cbdf1432a028245fc502e9795d8cc20bea235860059cd54200c27f0cbd",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47333,
+      "ok": 47344,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -36701,6 +36701,12 @@
     {
       "category": "missing-frontmatter",
       "line": 1,
+      "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/evidence/capture-notes.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
       "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/review-archive/2026-11-16T05-57-42Z/fanout-attribution.md",
       "reason": "no opening frontmatter delimiter"
     },
@@ -59041,6 +59047,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/024-vibe-hook-review-2-remediation/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/scratch",
       "reason": "excluded directory"
     },
     {
