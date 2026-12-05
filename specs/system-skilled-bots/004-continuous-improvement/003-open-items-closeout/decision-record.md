@@ -20,8 +20,7 @@ _memory:
       session_id: "89ccf26b-46fe-4aad-ab79-61aad588531b"
       parent_session_id: "1922316a-1307-40a9-b74e-e9cb0dc98a67"
     completion_pct: 85
-    open_questions:
-      - "Q144 waits on reference screenshots"
+    open_questions: []
     answered_questions:
       - "Q138 to Q143"
 ---
@@ -45,9 +44,10 @@ This record holds the operator's rulings for the close-out as a whole. Each chil
 | Q141 | The four network chat transports get a proper conversation history system, designed from the history systems of OpenBot, "grokbot", "codex dots" and Hermes, not the minimal append Fable proposed. | Fable found the stateless chat (item 1.3) and no record says it was deliberate. The operator answered "yes we need a proper history system similar to openbots, grokbot, codex dots, hermes, etc". | Fable's item 1.3 as a size M append | `004-channel-history-system` |
 | Q142 | All four items that needed a yes are built: the property test with `fast-check` as a test-only dependency (4.2), the until-continuation (1.12), prebuilt `bots-ui` release binaries with a checksum manifest (4.3) and systemd user timers for Linux (4.8). | The operator ticked all four, including the three not recommended. The install and the first release publish still stop for a yes at the step itself under the blast-radius rule. | Fable's advice to wait on 1.12 and 4.8 | `003-runtime-faults` (4.2), `005-logic-recommendations` (1.12), `008-other-recommendations` (4.3, 4.8) |
 | Q143 | The 104 folder-local items of the 133 that 020.010 cut 2 widened to `pub(crate)` are narrowed back. The 29 used across folders stay. | The operator chose "Narrow the 104 (Recommended)". The compiler checks every narrowing. | 020.010 design section 11's known-limit record | `001-deferred-review-findings` |
-| Q144 | Pending: whether to build the compact bots column (3.4) and the Activity fold (3.5). | The operator answered "i need more context or reference screenshots", so child 007 produces captures of today's screen at those sizes, mockups of both items and the reference screens, then asks again. | None | `007-terminal-visual-recommendations` |
+| Q144 | Deferred to Q147: whether to build the compact bots column (3.4) and the Activity fold (3.5). | The operator answered "i need more context or reference screenshots", so child 007 produces captures of today's screen at those sizes, mockups of both items and the reference screens, then asks again. | None | `007-terminal-visual-recommendations` |
 | Q145 | Each lane builds in its own sk-git worktree cut from `system-skilled-bots` and merges back into worktree 549 through `merge-gate.sh`. | Parallel lanes must not share a checkout or an index. The operator chose "A) Worktree per lane (Recommended)". | None | `spec.md` phase transition rules |
 | Q146 | Every behaviour the close-out builds or fixes gets a playbook scenario, and every chat-facing behaviour also gets a scripted test conversation. Each one runs for real with an external executor CLI as the bot's executor (DeepSeek or GLM through `pi`, never a native kind), driven by an external agent and never by a Claude sub-agent. Child 010 runs the whole playbook that way and records one row per scenario in `010-final-gate-and-merge/evidence/scenario-runs.md`. | The operator's words, given while the lanes ran. The playbook already runs each scenario with the stub executor, and only BOT-087 and BOT-088 called a real model, so this adds a real external-executor run to every scenario. | None | Parent goal D8 and its playbook criterion, every child's tasks, `010-final-gate-and-merge` |
+| Q147 | Both visual design calls are built. 3.5 folds Scheduled, Done, Stopped and Recurring to a heading and count when the Activity list outgrows the body. 3.4 draws a one-line bots column (tile and state glyph, attention order shared with UX item 2.5) from 107 columns, so the detail band never disappears, and 100 to 106 columns keep today's layout. | The operator saw the Q144 reference pack (`007-terminal-visual-recommendations/scratch/q144/`) and chose "Build both (Recommended)". | Q144's pending state | `007-terminal-visual-recommendations` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -74,5 +74,7 @@ Each appendix item uses the same id as its operator decision. The options are in
 **Q145.** Asked 2026-12-05 about 14:55: "The close-out runs in three parallel lanes (runtime, crate, shots/records). Where should the lanes build?" Options: "A) Worktree per lane (Recommended)": sk-git cuts one numbered worktree per lane off system-skilled-bots, each lane merges back into worktree 549 through merge-gate.sh. "B) Current branch": every lane works in worktree 549 directly, one after another. Answer: "A) Worktree per lane (Recommended)".
 
 **Q146.** Given 2026-12-05 about 15:15, unprompted, while the lanes ran: "Also make syre we have testing conversation and normal testing scenarios for everything and they are all run with external non native agents". No options were offered. The coordinator read "non native" in the playbook's sense, where a `native` executor kind is refused, and "external agents" as the external CLI executors.
+
+**Q147.** Asked 2026-12-05 about 15:50, after the pictures of the Q144 pack were sent: "With the pictures just sent: 3.5 folds Scheduled, Done, Stopped and Recurring to one heading line each when the Activity list is taller than the screen, so Failed and Recurring become visible at 80x24 (select a folded heading to open it). 3.4 adds a one-line bots column (tile + state glyph, attention order) from 100 to 131 columns; at 100-106 columns it would squeeze out the detail band unless the band's threshold counts the column. Build which?" Options: "Build both (Recommended)": 3.5 as mocked, 3.4 from 107 columns so the detail band never disappears. "Only 3.5 fold". "Only 3.4 column". "Neither". Answer: "Build both (Recommended)".
 
 <!-- /ANCHOR:operator-answers-verbatim -->

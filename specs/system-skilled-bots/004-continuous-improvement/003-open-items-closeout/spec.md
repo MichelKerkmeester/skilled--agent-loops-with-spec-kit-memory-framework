@@ -23,8 +23,7 @@ _memory:
       session_id: "89ccf26b-46fe-4aad-ab79-61aad588531b"
       parent_session_id: "1922316a-1307-40a9-b74e-e9cb0dc98a67"
     completion_pct: 2
-    open_questions:
-      - "Q144: build the compact bots column (3.4) and the Activity fold (3.5)? The operator asked for reference screenshots first."
+    open_questions: []
     answered_questions:
       - "Q138 to Q143, see decision-record.md"
 ---
@@ -113,7 +112,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 | 4 | 004-channel-history-system/ | A conversation history for the four network chat transports, researched from the operator's named references (Q141), fault 1.3 | Pending |
 | 5 | 005-logic-recommendations/ | Items 1.5 to 1.13 of `fable-review.md`, including the until-continuation (Q142) | Pending |
 | 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Pending |
-| 7 | 007-terminal-visual-recommendations/ | Items 3.1 to 3.6; 3.4 and 3.5 wait on Q144 | Pending |
+| 7 | 007-terminal-visual-recommendations/ | Items 3.1 to 3.6; 3.4 from 107 columns and 3.5 as mocked (Q147) | Pending |
 | 8 | 008-other-recommendations/ | Items 4.1 to 4.4 and 4.6 to 4.9, including the release binaries and systemd timers (Q142) | Pending |
 | 9 | 009-docs-refresh/ | Item 4.5, the Activity frame, the chat flow, the "Do not adopt" record, the final screenshot refresh | Pending |
 | 10 | 010-final-gate-and-merge/ | Full gate, the merge into `main`, worktree removal | Pending |
@@ -147,7 +146,6 @@ Every open item of the parity work ends built and tested, or recorded as decline
 <!-- ANCHOR:questions -->
 ## 4. OPEN QUESTIONS
 
-- Q144: does the close-out build the compact bots column (3.4) and the Activity fold (3.5)? The operator asked for more context and reference screenshots first, so child 007 produces them and asks again.
 - The operator named "grokbot" and "codex dots" among the history references. Neither is a folder under `specs/system-skilled-bots/context/`, so child 004 confirms what each name points to before it reads them.
 <!-- /ANCHOR:questions -->
 
@@ -157,7 +155,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 
 - **Phase children**: See sub-folders `[0-9][0-9][0-9]-*/` for per-phase spec.md, plan.md, tasks.md
 - **Parent Spec**: See `../spec.md`
-- **Operator decisions**: See `decision-record.md` for Q138 to Q144
+- **Operator decisions**: See `decision-record.md` for Q138 to Q147
 - **Graph Metadata**: See `graph-metadata.json` for `derived.last_active_child_id` pointer
 
 ---
