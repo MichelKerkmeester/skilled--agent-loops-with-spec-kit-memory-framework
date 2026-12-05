@@ -1,7 +1,7 @@
 ---
 title: "cli-mistral-vibe: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, evidence rules, orchestration guidance and per-scenario validation files for the cli-mistral-vibe skill."
-version: 1.0.12.0
+version: 1.0.13.0
 ---
 
 # cli-mistral-vibe: Manual Testing Playbook
@@ -80,7 +80,7 @@ Coverage note: this package covers print-mode invocation, the keyed roster alias
 ## 2. GLOBAL PRECONDITIONS
 
 1. The working directory is the repository root and contains `.git/`.
-2. For any live Vibe step, `command -v vibe` returns a path and `vibe --version </dev/null` reports `vibe 3.1.2`.
+2. For any live Vibe step, `command -v vibe` returns a path and `vibe --version </dev/null` reports `vibe 3.2.1`.
 3. Every live Vibe command runs from a scratch folder created by `mktemp -d`, never from the repository root.
 4. Every live Vibe command sets `VIBE_HOME` to a disposable folder inside that scratch folder, on the same command line as the run.
 5. The dispatch copies `$REPO/.vibe/config.toml` into that home before the run, so the two roster rows and `allowed_models` are present.

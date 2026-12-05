@@ -397,7 +397,7 @@ describe('needs-you decisions', () => {
     expect(stubRunCount(world)).toBe(1);
     const seen = stubReceipt(world, outcome.runId as string) as { argv?: string[]; cwd?: string; env: Record<string, string> } | null;
     const argv = seen?.argv ?? [];
-    expect(argv.flatMap((arg, index) => (arg === '--enabled-tools' ? [argv[index + 1]] : []))).toEqual(['read_file', 'grep']);
+    expect(argv.flatMap((arg, index) => (arg === '--enabled-tools' ? [argv[index + 1]] : []))).toEqual(['read_file']);
     // The builder's lineage-local home reaches the child, and the lineage folder is gone after the run.
     expect(seen?.env.VIBE_HOME).toBe(join(seen?.cwd as string, 'vibe-home'));
     // The session-start hook would otherwise rebuild stale dist output outside any tool.
@@ -414,7 +414,7 @@ describe('needs-you decisions', () => {
     expect(rec.posture).toMatchObject({ sandbox: 'read-only', executorKind: 'cli-mistral-vibe', model: 'deepseek-flash' });
     // The export record is kept beside the receipts, and the run folder holds no prompt.
     const exported = JSON.parse(readFileSync(join(rec.evidence.receiptDir as string, 'vibe-export.json'), 'utf8')) as { config: { enabled_tools: string[] } };
-    expect(exported.config.enabled_tools).toEqual(['read_file', 'grep']);
+    expect(exported.config.enabled_tools).toEqual(['read_file']);
     for (const file of filesUnder(rec.evidence.runFolder)) {
       expect(readFileSync(file, 'utf8'), file).not.toContain('VIBE-PROMPT-TEXT-5d1e');
     }

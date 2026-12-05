@@ -673,7 +673,9 @@ skilled_loop_replay_takes_value() {
       vibe:--system-prompt-file|\
       vibe:--output-dir|\
       vibe:--agent|\
+      vibe:--approval-policy|\
       vibe:--model|\
+      vibe:--thinking|\
       vibe:--enabled-tools|\
       vibe:--disabled-tools|\
       vibe:--worktree|\

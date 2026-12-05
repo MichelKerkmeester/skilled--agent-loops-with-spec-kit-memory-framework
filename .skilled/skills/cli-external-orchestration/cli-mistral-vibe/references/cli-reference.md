@@ -1,6 +1,6 @@
 ---
 title: "Mistral Vibe CLI - Print-Mode Command Reference"
-description: "The pinned vibe 3.1.2 print-mode surface: how a prompt reaches the process, the flag set, the four budgets, the composed dispatch shape, the three output payloads, the export.json outcome record, the exit taxonomy and the process names a recursion guard matches."
+description: "The pinned vibe 3.2.1 print-mode surface: how a prompt reaches the process, the flag set, the four budgets, the composed dispatch shape, the three output payloads, the export.json outcome record, the exit taxonomy and the process names a recursion guard matches."
 trigger_phrases:
   - "vibe print mode flags"
   - "vibe cli reference"
@@ -9,12 +9,12 @@ trigger_phrases:
   - "vibe prompt sources"
 importance_tier: important
 contextType: implementation
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Mistral Vibe CLI - Print-Mode Command Reference
 
-Open this file before composing or checking a `vibe` print-mode command line. Everything it states was captured from a 3.1.2 run in this repository or read from the code that writes the record, so a flag absent here is a flag print mode does not have.
+Open this file before composing or checking a `vibe` print-mode command line. Everything it states was captured from a 3.2.1 run in this repository or read from the code that writes the record, so a flag absent here is a flag print mode does not have. A statement that cites `research.md` or one of the 3.1.2 captures was settled on 3.1.2 and re-proved on 3.2.1 only where the 3.2.1 capture notes say so.
 
 ---
 
@@ -42,6 +42,7 @@ Keeps the observed print-mode contract in one place: how a prompt reaches the pr
 | Streaming payload | The `--output streaming` line shape | `.../004-vibe-contract-pin/evidence/output-streaming.txt` |
 | Outcome record | Every `export.json` field | `.../004-vibe-contract-pin/evidence/export.json` |
 | Text payload and exit | The `text` reply and the process exit | `.../004-vibe-contract-pin/evidence/stdout-text.txt`, `.../004-vibe-contract-pin/evidence/exit-code.txt` |
+| 3.2.1 re-pin capture | The help diff, the `--thinking` override, the print-mode approval posture, `--add-dir`, the catalog and the key diff | `specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/evidence/capture-notes.md` |
 | Contract read | The flag list, the four budgets and the exit taxonomy | `specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/001-deep-research/research/research.md` sections 3 and 4 |
 
 The flag list and the exit taxonomy are a source read of the installed package and its help capture, recorded in `research.md` sections 3 and 4. The payload shapes, the prompt sources, the process names and the `export.json` field set are observations from the captures above.
@@ -50,7 +51,7 @@ The flag list and the exit taxonomy are a source read of the installed package a
 
 | Field | Value | Source |
 |---|---|---|
-| Version | `3.1.2` | `export.json` field `vibe_version` |
+| Version | `3.2.1` | `export.json` field `vibe_version`, saved in `specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/evidence/export-first-turn.json` |
 | Launcher | `~/.local/bin/vibe` | `specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/001-deep-research/research/lineages/mistral-deepseek/research.md` |
 | Install | uv tool venv, package `mistral-vibe` | `research.md` section 2 |
 | Record schema | `schema_version` `1` | `export.json` |
@@ -89,14 +90,16 @@ A `-p TEXT` or `--prompt-file` dispatch ends with `</dev/null`, so an inherited 
 | Flag | Meaning | Grounding |
 |---|---|---|
 | `--model ALIAS` | Picks a model row by alias. An id with no row exits 1 with `Error: Unknown model: <id>. Available: <aliases>` | `catalog.md` |
-| `--agent NAME` | Picks an agent profile for the run | `research.md` section 3 |
-| `--auto-approve` | Pre-approves tool calls so nothing waits on a human | `research.md` section 3 |
+| `--agent NAME` | Picks an agent profile for the run. 3.2.1 still accepts approval-policy names here for compatibility, and a dispatch uses neither | `vibe-help.txt` |
+| `--approval-policy NAME` | New in 3.2.1: `ask`, `accept-edits`, `smart-approve`, `auto-approve` or a custom policy. Not adopted, because the default is `accept-edits` and `--auto-approve` already covers the one other posture a dispatch needs | `capture-notes.md` |
+| `--thinking LEVEL` | New in 3.2.1: overrides the model row's `thinking` for the run. A dispatch omits it, and the closed-roster rule refuses any level but `max` | `export-thinking-low.json` |
+| `--auto-approve` | Pre-approves tool calls so nothing waits on a human. 3.2.1 starts the auto-approve agent for it, and `config.tools` in `export.json` is `{}` | `export-auto-approve-bash.json` |
 | `--smart-approve` | Routes approvals through the smart-approve utility model | `research.md` section 3 |
 | `--trust` | Trusts the working directory for this run. It does not reach a `.vibe/config.toml` in a parent folder, so the repository config applies only through the home's `trusted_folders.toml` | `trust-probe.md` |
 | `--enabled-tools` | Narrows the tool set to the named tools | `research.md` section 3 |
 | `--disabled-tools` | Removes the named tools from the set | `research.md` section 3 |
 | `--workdir` | Sets the working directory; the environment variable `VIBE_CWD` does the same | `research.md` section 3 |
-| `--add-dir` | Grants one more directory to the run | `research.md` section 3 |
+| `--add-dir` | Grants one more directory to the run, and the run's `write_file` and `edit` wrote into it with no approval flag | `export-add-dir-write.json` |
 | `--worktree` | Runs the session in a git worktree | `research.md` section 3 |
 | `--output` | Selects `text`, `json` or `streaming` on stdout | `output-json.txt`, `output-streaming.txt`, `stdout-text.txt` |
 | `--output-dir` | Writes `export.json` and the session journal into the named directory on every exit | `export.json` |
@@ -105,9 +108,9 @@ The export echoes the effective configuration, so a caller confirms what a tool 
 
 ### Model Aliases
 
-`--model` takes an alias, and an alias resolves only against a model row in the run's config. With a fresh empty `VIBE_HOME` and no `config.toml`, both roster ids exit 1 with `Error: Unknown model: <id>. Available: mistral-medium-3.5` (`catalog.md`). With the repository's hand-written rows in place, the same probe answers `Available: deepseek-flash, glm-flash, mistral-medium-3.5`, and the built-in free row is not selectable by its alias (`catalog.md`).
+`--model` takes an alias, and an alias resolves only against a model row in the run's config. With a fresh empty `VIBE_HOME` and no `config.toml`, an alias exits 1 with `Error: Unknown model: <id>. Available: deepseek-v4-1-flash-1017, mistral-large-4-0, zai-glm-5-3, zai-glm-5-3-flash` on vibe 3.2.1, where vibe 3.2.1 listed only `mistral-medium-3.5` (`catalog.md`, `025-vibe-3-2-1-repin/evidence/capture-notes.md`).
 
-So the selectable set is the hand-written aliases plus the built-in `mistral-medium-3.5`, and closing it to the roster takes `allowed_models`. A dispatch names `deepseek-flash` or `glm-flash`, and the roster detail lives in [providers-and-models.md](./providers-and-models.md).
+So the selectable set is the hand-written aliases plus the catalog rows, and closing it to the roster takes `allowed_models`. A dispatch names `deepseek-flash` or `glm-flash`, and the roster detail lives in [providers-and-models.md](./providers-and-models.md).
 
 ### Budgets
 
@@ -124,9 +127,11 @@ A budget that trips stops the run without finishing it, which is exit 3 in the t
 
 ### Reasoning Effort
 
-No reasoning flag exists. Effort lives in the model row's `thinking` field, and the research records the flag's absence from `vibe --help` as merge-verified (`research.md` section 4). The captured config shows the mechanism directly: the `deepseek-flash` row carries `"thinking": "max"` beside a `thinking_levels` ladder of `off`, `low`, `medium`, `high` and `max` (`export.json`).
+The model row's `thinking` field is the effort, and the `deepseek-flash` row carries `"thinking": "max"` beside a `thinking_levels` ladder of `off`, `low`, `medium`, `high` and `max` (`export-first-turn.json`).
 
-A dispatch therefore cannot raise or lower effort on the command line, and an executor that needs the `max` pin rejects an alias whose row does not carry it.
+Vibe 3.2.1 added `--thinking <LEVEL>`, which overrides the row. A run with `--thinking low` recorded the `deepseek-flash` row at `thinking` `low` in its `export.json` (`export-thinking-low.json`), and a run with `--thinking max` recorded `max` (`export-thinking-max-explicit.json`). The 3.1.2 statement that no reasoning flag exists is therefore false on 3.2.1.
+
+A dispatch passes no `--thinking`, so the row's `max` stands. The `vibe-closed-roster` rule refuses any `--thinking` value other than `max`, and a caller confirms the effective level from `config.models["deepseek-flash"].thinking` in `export.json`.
 
 ---
 
@@ -149,6 +154,14 @@ cd "$RUN_DIR" && node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$
 | `--model deepseek-flash` | A roster alias whose row carries `thinking = "max"` | `vibe-closed-roster` |
 | `--output-dir "$RUN_DIR/out"` | The caller reads `out/export.json`, never stdout | `output-dir-required` |
 | `</dev/null` | An inherited stdin cannot hang the run | `stdin-redirect-required` |
+
+A run that must write into a directory outside its cwd adds one flag, `--add-dir DIR`, before `--output-dir`:
+
+```bash
+cd "$RUN_DIR" && node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$RUN_DIR/.vibe-home" && AI_SESSION_CHILD=1 VIBE_SPEC_FOLDER="$REPO/$SPEC_FOLDER" VIBE_HOME="$RUN_DIR/.vibe-home" vibe -p "$PROMPT" --model deepseek-flash --add-dir "$TARGET_DIR" --output-dir "$RUN_DIR/out" </dev/null
+```
+
+`$TARGET_DIR` is a scratch directory outside any checkout, and the run wrote its file there under the default `accept-edits` policy with every guard loading (`export-add-dir-write.json`). A run that needs the shell adds `--auto-approve`, and without it a `bash` call is denied while the run still exits 0. When `$TARGET_DIR` is the checkout itself, start the run from a scratch folder inside the checkout and read the `--add-dir` gotcha in [../SKILL.md](../SKILL.md).
 
 `RUN_DIR` is a fresh temp directory and the dispatch never starts at the repository root. The chained render writes the repository hooks into the home with absolute paths: the project `.vibe/hooks.toml` loads only from a trusted project root, so a scratch-cwd run sees only the home copy. The `mistral` provider takes browser sign-in or `MISTRAL_API_KEY` (`research.md` section 4), so a dispatch passes the key in its own environment rather than relying on the operator's sign-in.
 
@@ -193,7 +206,7 @@ A clean stdout proves nothing about completion. A denied tool call returns to th
 
 | Field | What it holds | Captured value |
 |---|---|---|
-| `vibe_version` | The running version | `3.1.2` |
+| `vibe_version` | The running version | `3.2.1` |
 | `schema_version` | The record schema | `1` |
 | `outcome` | The run's verdict word | `finished` |
 | `stop_reason` | Why the run stopped, when it did not finish | `null` |
@@ -258,7 +271,7 @@ A recursion guard therefore matches `vibe-rs` and `vibe-app-server`. A guard tha
 
 The captured dispatch shows the redirect working. Its `config.session_logging.save_dir` points at `<temp run dir>/logs/session`, not at a home directory (`export.json`), so the journal and the session log both landed inside the disposable run directory.
 
-Isolation also isolates the model roster. A fresh empty `VIBE_HOME` with no `config.toml` offers only the built-in `mistral-medium-3.5`, which is why both roster ids failed in the catalog probe (`catalog.md`). A dispatch that names a roster alias needs a `config.toml` in that home, and the mirror that supplies it is [runtime-folder-and-sync.md](./runtime-folder-and-sync.md).
+Isolation also isolates the model roster. A fresh empty `VIBE_HOME` with no `config.toml` offers only catalog rows, which is why both roster ids failed in the catalog probe (`catalog.md`). A dispatch that names a roster alias needs a `config.toml` in that home, and the mirror that supplies it is [runtime-folder-and-sync.md](./runtime-folder-and-sync.md).
 
 ---
 

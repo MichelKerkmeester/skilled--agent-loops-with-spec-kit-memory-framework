@@ -127,6 +127,23 @@ test('a Vibe hop never replays the headless-only --model flag', (t) => {
   assert.equal(records[1].args.includes('--model'), false);
 });
 
+// Vibe 3.2.1 added two options that take a value. Left out of the wrapper's list, the value
+// reads as the start prompt, the wrapper warns that it cannot tell and the loop never hops.
+for (const [option, value] of [['--thinking', 'max'], ['--approval-policy', 'accept-edits']]) {
+  test(`a Vibe hop replays ${option} with its value and keeps the prompt`, (t) => {
+    const sandbox = createSandbox(t);
+    const { recordPath, handoffPath } = installRuntimeStub(sandbox, { markers: '1' });
+    installVibeStub(sandbox);
+    const result = runWrapper(sandbox, ['vibe', option, value, 'first prompt']);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stderr.includes('cannot tell whether'), false, result.stderr);
+    const records = readRecords(recordPath);
+    assert.equal(records.length, 2);
+    assert.deepEqual(records[0].args, [option, value, 'first prompt']);
+    assert.deepEqual(records[1].args, [`${SEED} ${handoffPath}`, option, value]);
+  });
+}
+
 test('a Vibe loop warns once when MISTRAL_API_KEY is exported and still starts', (t) => {
   const warning = '[skilled-loop] MISTRAL_API_KEY is exported';
   const runs = [];

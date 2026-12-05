@@ -10,7 +10,7 @@ trigger_phrases:
   - "vibe guard porting"
 importance_tier: normal
 contextType: implementation
-version: 1.3.10.0
+version: 1.3.11.0
 ---
 
 # Mistral Vibe - Guards and Hooks
@@ -51,7 +51,7 @@ Records the seven hook types, which accept `strict`, where a project declares on
 | The `post_agent` retry cap and the stable turn id | `specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/014-vibe-journal-fixture-and-reader/scratch/facts.md` Q1 and Q2 |
 | The turn-start, turn-end, decision-capture, compaction and relaunch runs | The `implementation-summary.md` verification tables in `015-vibe-turn-start-advisor-and-dist` through `019-vibe-relaunch-command-tier` |
 
-The package paths are relative to `~/.local/share/uv/tools/mistral-vibe/lib/python3.12/site-packages/`, the install under study at `vibe 3.1.2`.
+The package paths are relative to `~/.local/share/uv/tools/mistral-vibe/lib/python3.12/site-packages/`, and every `_foreign_hooks.py` and `SKILL.md` line citation below is a source read of the 3.1.2 install. On vibe 3.2.1 `_foreign_hooks.py` no longer exists, because the hook runner moved into the bundled Rust runtime, so those line numbers cannot be re-checked and the field table is the 3.1.2 reading. A live 3.2.1 run re-proved the behavior the contract depends on: the rendered home hooks load as `user:` bindings on `pre_agent_turn`, `pre_tool_call`, `post_tool_call` and `post_agent_turn`, a `pre_tool` deny from `env-secret-guard` reached the model as a tool error with no value leaked, and the journal records each hook as a `hook_completed` entry (`025-vibe-3-2-1-repin/evidence/capture-notes.md`). The tool name in the journal is now `file_system.<tool>`, and the guards' matchers still fired on it.
 
 ---
 
@@ -207,7 +207,7 @@ A hook answers with its exit code and stdout; stderr carries diagnostics and is 
 | `0` | anything else | Failure path: free-form text, broken JSON, a scalar or an array. Only a reply that is not JSON or not an object fails (`_foreign_hooks.py:340-355`). |
 | non-zero, timeout or spawn failure | — | Failure path. |
 
-The fields a `0`-exit object may set, by hook type, in the installed 3.1.2 runner:
+The fields a `0`-exit object may set, by hook type, in the 3.1.2 runner, as read from its source:
 
 | Type | Field | Effect |
 |---|---|---|

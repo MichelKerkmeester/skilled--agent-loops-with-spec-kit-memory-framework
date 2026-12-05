@@ -9,7 +9,7 @@ trigger_phrases:
   - "conversation script schema"
 importance_tier: normal
 contextType: implementation
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Manual Testing Playbook Conversation Scenarios
@@ -186,7 +186,7 @@ Chrome sets up its own macOS sandbox when it starts and cannot do that inside th
 | Codex | probed | Version 0.164.0. Start-up can show a folder-trust screen, an update offer (always skipped) and a hook review. Hooks stay untrusted unless the script sets `trust_hooks`; then the runner picks "Trust all and continue" and undoes those trust entries after the run. `request_user_input` offers one choice per question, so several choices or an Other answer are typed as a note on its `None of the above` row. Restart uses `codex resume --last` in the scratch folder. Enter must wait 500 ms after typed text, or it lands inside the paste. |
 | Pi | probed | Version 1.4.0. Two question tools: `question` draws a pick list ending in `Done (...)`, and `ask_user_question` draws a dialog with Space to toggle and a Submit row. The run quits with `/quit`, because `/exit` is sent to the model. `/compact` refuses a session that is still small. |
 | Devin | probed | Version 3000.11.234. A folder-trust screen opens the first run. The dialog toggles a multi-select row with Space and confirms with Enter; the Other row takes typed text directly. Restart uses `devin --continue` in the scratch folder. Enter must wait 500 ms after typed text. |
-| Vibe | probed | Version 3.1.2. Each runtime run gets a private home beside the scratch project, named by `VIBE_HOME`, holding a copy of `.vibe/config.toml` and the hooks rendered from `.vibe/hooks.toml`. A scenario that needs a different model row, an MCP server or a prompt changes that home with `launch_setup`, because the home does not exist yet when `setup` runs. Restart resumes the newest session in the home's journal. The question tool draws a bordered box. |
+| Vibe | probed | Version 3.1.2, with print mode re-proved on 3.2.1. Each runtime run gets a private home beside the scratch project, named by `VIBE_HOME`, holding a copy of `.vibe/config.toml` and the hooks rendered from `.vibe/hooks.toml`. A scenario that needs a different model row, an MCP server or a prompt changes that home with `launch_setup`, because the home does not exist yet when `setup` runs. Restart resumes the newest session in the home's journal. The question tool draws a bordered box. |
 
 Each live MTP-007 run must record the model used by every runtime beside `matrix.md`. If a runtime does not expose its model, record `UNKNOWN` and note what you checked.
 

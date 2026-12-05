@@ -12,7 +12,7 @@ trigger_phrases:
   - "DeepSeek Harness Dispatch Mode"
   - "Mistral Vibe Dispatch Mode"
 last_updated: "2026-11-19"
-version: 1.7.13.0
+version: 1.7.14.0
 ---
 
 # cli-external-orchestration: Feature Catalog
@@ -159,7 +159,7 @@ See [`deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md`](deepsee
 
 #### Description
 
-`cli-mistral-vibe` is the eighth workflow mode. It composes and checks a one-task `vibe -p` print-mode dispatch over a closed two-alias DeepSeek and GLM roster, and it remains experimental. Print mode is pinned on vibe 3.1.2 from captures in this repository; both roster rows are hand-written, `allowed_models` closes the roster by model name, and ACP (`vibe-acp`) is deferred.
+`cli-mistral-vibe` is the eighth workflow mode. It composes and checks a one-task `vibe -p` print-mode dispatch over a closed two-alias DeepSeek and GLM roster, and it remains experimental. Print mode is pinned on vibe 3.2.1 from captures in this repository; both roster rows are hand-written, `allowed_models` closes the roster by model name, and ACP (`vibe-acp`) is deferred.
 
 #### Current Reality
 

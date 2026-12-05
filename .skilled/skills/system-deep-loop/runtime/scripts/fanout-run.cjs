@@ -4654,13 +4654,14 @@ function validateDshCompletion(exitCode, stdout, stderr = '') {
   return null;
 }
 
-const VIBE_VERSION = '3.1.2';
+const VIBE_VERSION = '3.2.1';
 // Mirrors VIBE_SUPPORTED_MODELS in lib/deep-loop/executor-config.ts; the runner and the
 // config validator must refuse the same aliases, and a test asserts the copies agree.
 const VIBE_ALLOWED_MODELS = new Set(['deepseek-flash', 'glm-flash']);
-// The builtin read tools `vibe config schema` lists for vibe 3.1.2. Every other builtin can
+// The one builtin read tool vibe 3.2.1 accepts in `--enabled-tools`: it reports `grep` there
+// as matching no tool, because the agent searches through `bash`. Every other builtin can
 // write a file, run a command, start an agent or reach the network.
-const VIBE_READ_ONLY_TOOLS = Object.freeze(['read_file', 'grep']);
+const VIBE_READ_ONLY_TOOLS = Object.freeze(['read_file']);
 const VIBE_PARTIAL_REASON = 'partial';
 
 /**
@@ -4827,7 +4828,7 @@ function buildVibeLineageCommand(lineage, prompt, resolvedSandbox, resolvedPermi
     '--auto-approve',
   ];
   // In print mode --enabled-tools disables every tool it does not name, so a read-only
-  // lineage runs with the two read tools only. The flag repeats once per tool.
+  // lineage runs with the one read tool only. The flag repeats once per tool.
   const readOnly = resolvedSandbox === 'read-only';
   if (readOnly) {
     for (const tool of VIBE_READ_ONLY_TOOLS) args.push('--enabled-tools', tool);

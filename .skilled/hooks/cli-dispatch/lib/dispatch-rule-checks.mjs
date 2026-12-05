@@ -500,6 +500,8 @@ function parseVibeInvocation(text) {
   let model = '';
   let outputDir = '';
   let workdir = '';
+  // Null means the flag is absent, so the model row's own thinking level stands.
+  let thinking = null;
 
   for (let index = 0; index < args.length; index += 1) {
     const argument = args[index];
@@ -521,6 +523,12 @@ function parseVibeInvocation(text) {
     if (optionName === '--model') {
       const read = vibeFlagValue(args, index, inlineValue);
       model = read.value;
+      index = read.nextIndex;
+      continue;
+    }
+    if (optionName === '--thinking') {
+      const read = vibeFlagValue(args, index, inlineValue);
+      thinking = read.value;
       index = read.nextIndex;
       continue;
     }
@@ -547,6 +555,7 @@ function parseVibeInvocation(text) {
     hasPromptFlag,
     promptFile,
     model,
+    thinking,
     outputDir,
     workdir,
   };
@@ -1067,13 +1076,16 @@ export const CHECKS = {
     });
   },
   // Vibe resolves `--model` against a model row, and its built-in catalog keeps
-  // `mistral-medium-3.5` selectable beside the two hand-written rows, so a value outside the
+  // rows selectable beside the two hand-written rows, so a value outside the
   // roster runs a model the dispatch never approved. An unexpanded variable is refused for the
-  // same reason: command text cannot prove which row it names.
+  // same reason: command text cannot prove which row it names. The roster is closed at max
+  // thinking, and `--thinking` overrides the row's level, so a level other than `max` runs a
+  // row the roster never approved.
   'vibe-closed-roster': (cmd) => {
     const dispatches = vibeDispatches(cmd);
     if (dispatches.length === 0) return true;
-    return dispatches.every((dispatch) => VIBE_ROSTER_ALIASES.has(dispatch.model));
+    return dispatches.every((dispatch) => VIBE_ROSTER_ALIASES.has(dispatch.model)
+      && (dispatch.thinking === null || dispatch.thinking === 'max'));
   },
 };
 

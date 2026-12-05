@@ -11,7 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 if (process.argv.includes('--version')) {
-  process.stdout.write('vibe 3.1.2\n');
+  process.stdout.write('vibe 3.2.1\n');
   process.exit(0);
 }
 
