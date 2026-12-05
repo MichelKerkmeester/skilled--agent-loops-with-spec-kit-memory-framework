@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 12 messages
+                              │
+▌ A  archive                  │   ↑ 4 earlier messages · PgUp · nice. run the integration suite against the staging database and tell me …
+▌    Run ended 9d ago         │
+                              │ ❯ good. now deploy the payments service to staging so I can demo the refund flow
+  D  digest            9d ago │   ada → archive · 5d ago
+     ● Which channel?         │
+                              │ ✗ failed: executor exited 1
+  H  hello             9d ago │   archive · 5d ago
+     ● Ship the release?      │
+                              │ ❯ good. now deploy the payments service to staging so I can demo the refund flow
+  N  nightly-report           │   ada → archive · 5d ago
+     ✗ Run failed 9d ago      │
+                              │ • Retry succeeded. The payments service is deployed to staging, three replicas are healthy, and the
+                              │   refund flow smoke test passed, so you are clear to demo.
+                              │   archive · 5d ago
+                              │
+                              │ ❯ ship the refund flow to staging for the demo too
+                              │   ada → archive · 5d ago
+                              │
+                              │ ● needs you: Deploy to staging now? (item 20261130T101500Z-1a2b3c4d)
+                              │   archive · 5d ago
+                              │
+                              │ ❯ why did the first deploy stall?
+                              │   ada → archive · 5d ago
+                              │
+                              │ • Looked into why the first deploy stalled: the executor pulled credentials as [redacted:
+                              │   deploy-token], hit the health-check gate and backed off. The retry cleared it, so no action is
+                              │   needed.
+                              │   archive · 5d ago
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

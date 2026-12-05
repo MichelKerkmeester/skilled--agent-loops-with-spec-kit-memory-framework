@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 40 messages
+                              │
+▌ A  archive                  │   ↑ 36 earlier messages · PgUp · Good. Prep the handoff notes for whoever is on call during the rollout w…
+▌    Run ended 9d ago         │
+                              │ ❯ Three open questions before tomorrow: do we hold the collaborative-editing flag at five percent
+  D  digest            9d ago │   through the weekend, does the deprecation warning ship in this release or the next, and who owns
+     ● Which channel?         │   the post-release metrics review on Tuesday? Give me your recommendation on each.
+                              │   ada → archive · 4d ago
+  H  hello             9d ago │
+     ● Ship the release?      │ • My recommendations. On the flag: hold at five percent through the weekend, because the cohort is
+                              │   still small enough that a bump to ten adds signal but also adds blast radius during hours when the
+  N  nightly-report           │   full team is not online, and Monday's hundred percent push is the right moment for a bigger step.
+     ✗ Run failed 9d ago      │   On the deprecation warning: ship it in this release, since the format removal is two releases out,
+                              │   warning now gives downstream users two full cycles to migrate, and suppressing it just moves the
+                              │   pain into 2.16 with less runway. On the metrics review: give it to Dana, who covered support triage
+                              │   this week, sees the ticket side of the story, and presents Tuesday at 14:00 with the rollup
+                              │   dashboard, the canary timeline, and the support ticket delta attached.
+                              │   archive · 4d ago
+                              │
+                              │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.
+                              │   ada → archive · 4d ago
+                              │
+                              │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget number,
+                              │   the rollback rehearsal verdict, and the known-issues publication state, each marked true or
+                              │   pending. One watch item for tomorrow: Priya's sync fix review is the only thing standing between us
+                              │   and a quiet freeze, and it closes tonight unless the reviewer raises the conflict-copy edge case
+                              │   again.
+                              │   archive · 4d ago
+                              │
+                              │
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

@@ -1,0 +1,40 @@
+[48;2;48;48;48m [1m[38;2;228;228;228mbots[0m[48;2;48;48;48m   [38;2;168;168;168m1[39m [38;2;168;168;168mActivity[39m   [38;2;168;168;168m2[39m [38;2;168;168;168mInbox[1m[38;2;228;228;228m (2)[0m[48;2;48;48;48m   [38;2;168;168;168m3[39m [38;2;168;168;168mRoutines[39m  [49m [38;2;128;128;128m4[39m [1mChat[0m [48;2;48;48;48m                                                                              [38;2;168;168;168m4 bots[39m
+[38;2;128;128;128m[49m──────────────────────────────┬────────────────[1m[39m━━━━━━━━[0m[38;2;128;128;128m─────────────────────────────────────────────────────────────────────────────────────
+[39m [38;2;128;128;128mBots 4[39m                       [38;2;128;128;128m│[39m [38;2;128;128;128marchive · 40 messages[39m
+                              [38;2;128;128;128m│[39m
+[1m[38;2;238;238;238m[48;2;58;58;58m▌[38;2;0;0;0m[48;2;179;219;244m A [0m[48;2;58;58;58m [38;2;238;238;238marchive[39m                 [49m [38;2;128;128;128m│[39m   ↑ 36 earlier messages · PgUp · [38;2;128;128;128mGood. Prep the handoff notes for whoever is on call during the rollout w…[39m
+[1m[38;2;238;238;238m[48;2;58;58;58m▌[0m[48;2;58;58;58m    [38;2;168;168;168mRun ended 9d ago[39m        [49m [38;2;128;128;128m│[39m
+                              [38;2;128;128;128m│[39m [38;2;168;168;168m[48;2;58;58;58m❯ [38;2;230;230;230mThree open questions before tomorrow: do we hold the collaborative-editing flag at five percent  [39m       [49m
+ [1m[38;2;0;0;0m[48;2;179;219;244m D [0m digest[38;2;128;128;128m            9d ago[39m [38;2;128;128;128m│[39m [38;2;230;230;230m[48;2;58;58;58m  through the weekend, does the deprecation warning ship in this release or the next, and who owns [39m       [49m
+     [38;2;234;88;12m●[39m [38;2;128;128;128mWhich channel?[39m         [38;2;128;128;128m│[39m [38;2;230;230;230m[48;2;58;58;58m  the post-release metrics review on Tuesday? Give me your recommendation on each.                 [39m       [49m
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m[48;2;38;38;38m  ada → archive · 4d ago[39m                                                                                  [49m
+ [1m[38;2;0;0;0m[48;2;179;219;244m H [0m hello[38;2;128;128;128m             9d ago[39m [38;2;128;128;128m│[39m [48;2;38;38;38m                                                                                                          [49m
+     [38;2;234;88;12m●[39m [38;2;128;128;128mShip the release?[39m      [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m• My recommendations. On the flag: hold at five percent through the weekend, because the cohort is[39m        [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  still small enough that a bump to ten adds signal but also adds blast radius during hours when the[39m      [49m
+ [1m[38;2;0;0;0m[48;2;179;219;244m N [0m nightly-report           [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  full team is not online, and Monday's hundred percent push is the right moment for a bigger step.[39m       [49m
+     [38;2;228;0;20m✗[39m [38;2;128;128;128mRun failed 9d ago[39m      [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  On the deprecation warning: ship it in this release, since the format removal is two releases out,[39m      [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  warning now gives downstream users two full cycles to migrate, and suppressing it just moves the[39m        [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  pain into 2.16 with less runway. On the metrics review: give it to Dana, who covered support triage[39m     [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  this week, sees the ticket side of the story, and presents Tuesday at 14:00 with the rollup[39m             [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  dashboard, the canary timeline, and the support ticket delta attached.[39m                                  [49m
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m[48;2;38;38;38m  archive · 4d ago[39m                                                                                        [49m
+                              [38;2;128;128;128m│[39m
+                              [38;2;128;128;128m│[39m [38;2;168;168;168m[48;2;58;58;58m❯ [38;2;230;230;230mAll sensible. Lock it in, and send me the final checklist at 08:00 tomorrow. [39m                           [49m
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m[48;2;38;38;38m  ada → archive · 4d ago[39m                                                                                  [49m
+                              [38;2;128;128;128m│[39m [48;2;38;38;38m                                                                                                          [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m• Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget number,[39m       [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  the rollback rehearsal verdict, and the known-issues publication state, each marked true or[39m             [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  pending. One watch item for tomorrow: Priya's sync fix review is the only thing standing between us[39m     [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  and a quiet freeze, and it closes tonight unless the reviewer raises the conflict-copy edge case[39m        [49m
+                              [38;2;128;128;128m│[39m [38;2;208;208;208m[48;2;38;38;38m  again.[39m                                                                                                  [49m
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m[48;2;38;38;38m  archive · 4d ago[39m                                                                                        [49m
+                              [38;2;128;128;128m│[39m
+                              [38;2;128;128;128m│[39m
+                              [38;2;128;128;128m│[39m
+                              [38;2;128;128;128m│[39m
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m[48;2;38;38;38m─────────────────────────────────────────────────────────────────────────────────────────────── archive ──[39m[49m
+                              [38;2;128;128;128m│[39m [1m[38;2;208;208;208m[48;2;38;38;38m❯[0m[38;2;128;128;128m[48;2;38;38;38m   Message archive[39m                                                                                       [49m
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m[48;2;38;38;38m──────────────────────────────────────────────────────────────────────────────────────────────────────────[39m[49m
+
+ [38;2;128;128;128mEnter send · Ctrl+J new line · Esc leave · ? every key
+[39m [38;2;128;128;128mCtrl+D exit
