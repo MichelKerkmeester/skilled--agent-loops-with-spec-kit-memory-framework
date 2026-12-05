@@ -33,7 +33,7 @@ The `bots-tui` crate that builds the `bots-ui` terminal app lived in `.skilled/c
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-05 |
 | **Branch** | `worktrees/646-openbot-020-011-desktop-grade-look` |
 | **Parent** | `020-terminal-ux-build` |

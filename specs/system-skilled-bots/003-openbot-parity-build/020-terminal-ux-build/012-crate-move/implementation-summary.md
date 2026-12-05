@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 012-crate-move |
-| **Status** | In Progress: built and verified, the coordinator merges and amends the epic goal |
+| **Status** | Complete |
 | **Completed** | 2026-12-05 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
@@ -112,8 +112,11 @@ The worktree fast-forwarded to `316e2cb3fdc`. The rename landed as `75c52a860a7`
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The epic goal still names the old manifest path.** Its criterion 6 reads `.skilled/crates/bots-tui/Cargo.toml` until the coordinator amends it after the merge (Q109), and the state-folder scripts that name the old path change with it.
+1. **The epic goal was amended after the merge.** `2a9388c5ad0` points criterion 6 at the new manifest path, and the state-folder scripts follow it.
 2. **`9f18a27505c`'s message overstates its content.** It holds only the README removal. `5404ab20ac7` holds the rewrites and says so in its body.
+3. **Each checkout removes the old build folder.** `.gitignore` names only the new `target/`, so a checkout that built the crate before the move keeps an untracked `.skilled/crates/bots-tui/target/` until `.skilled/crates/` is removed by hand.
+4. **The packager skips every name under a crate root.** A misnamed doc inside the crate is not flagged by `package_skill.py`.
+5. **One sk-doc redirect still names `.skilled/crates/`.** `cite-drift-redirects.json` is outside this unit and is left for its owner.
 <!-- /ANCHOR:limitations -->
 
 ---

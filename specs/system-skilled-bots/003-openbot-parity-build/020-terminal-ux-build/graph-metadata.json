@@ -51,6 +51,7 @@
     "key_files": [
       "spec.md",
       "goal.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml",
       "009-visual-redesign/design/visual-spec.md",
       ".github/workflows/bots-runtime.yml",
       "010-ui-architecture/design/ui-architecture.md",
@@ -67,8 +68,7 @@
       ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
       "001-key-map-delta/goal.md",
       "002-status-signals/goal.md",
-      "003-composer-editing/goal.md",
-      "004-navigation-and-help/goal.md"
+      "003-composer-editing/goal.md"
     ],
     "entities": [
       {
@@ -81,6 +81,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cargo.toml",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml",
         "source": "derived"
       },
       {
@@ -208,27 +214,21 @@
         "kind": "proper_noun",
         "path": "goal.md",
         "source": "derived"
-      },
-      {
-        "name": "its",
-        "kind": "key_phrase",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-05T12:35:28.034Z",
+    "last_save_at": "2026-12-05T12:53:13.007Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:2156b889ea038b1be105e61373f76b404d966922d1fb02020865b5417aa03639",
+    "source_fingerprint": "sha256:aa2d8ffe187f9463465646f6889faed699a4761c27a5d6231db0aa302eb788f1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b2292a20da1f5e95e1440e30fa2514983bb08e16e17b4fda2401aada66c7c4aa"
+      "spec.md": "12bcd28c4b1650f3e8d59e2490a7f0d4c6489d01a6384fd8f63d0c1a8036cb7d"
     },
     "last_active_at": null
   }

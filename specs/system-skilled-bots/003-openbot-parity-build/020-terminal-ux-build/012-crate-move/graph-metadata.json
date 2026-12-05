@@ -38,7 +38,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -131,12 +131,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Problem Statement The",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -144,6 +138,12 @@
       },
       {
         "name": "Purpose The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior Captured",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -199,7 +199,7 @@
     ],
     "causal_summary": "The crate sat in `.skilled/crates/bots-tui/`, outside the skill folder it belongs to, so a reader of the skill did not find the terminal app beside its runtime",
     "created_at": "2026-12-05T12:15:53Z",
-    "last_save_at": "2026-12-05T12:35:16.541Z",
+    "last_save_at": "2026-12-05T12:53:08.946Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:18744ffcb30fee475556dc84506c1064c1dee0136a31de8b9c95502b0fd1fe18",
+    "source_fingerprint": "sha256:197fb5cd95a8003a02a26ffa4f5a73e6eea73226005b9d936b5823c7733bb6d4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "87417cdc0aa642a0b359346aab629ebc4504d6f3d7e58f0cda7696a4f7188a10",
+      "spec.md": "e35801d50cf2a97625ff50ebc27b41de6fc90e9c50f03b9d86b479226d0158c4",
       "plan.md": "71ad98a91cdb4942da4df57590b247fb1dcf39ad196dc16026dee466f76ce498",
       "tasks.md": "b341523d202b6ad84b9b0ee85547bba36f7ae51351f327127db5010aed01d53f",
-      "implementation-summary.md": "862a665f6eccbe3cc8d3b3630cabe9466b023dbb82ace062817eeba3dec28b24"
+      "implementation-summary.md": "5d07d54f9b1a9b1a48d3c51a21bd7645af7c2a894bbe3a9affc5b6dcd3d9ac57"
     },
     "last_active_at": null
   }

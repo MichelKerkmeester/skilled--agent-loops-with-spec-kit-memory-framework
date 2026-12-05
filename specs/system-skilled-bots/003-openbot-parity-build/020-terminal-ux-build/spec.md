@@ -82,7 +82,7 @@ Build the 28 reviewed TX rows in children 001 to 007, the key-map delta first an
 - The key-map delta for the 16 key-changing rows first, in child 001, stopped at the operator's approval before any child with a key-changing row builds (AUTO-DECISION 3)
 - The three lifted Codex modules, each an adapted port pinned to Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, with its Apache-2.0 header, its NOTICE lines and a `THIRD_PARTY_NOTICES.md` entry naming its source path and that commit, and no new dependency (AUTO-DECISION 6, PD-2, PD-14)
 - The two in-crate renderers, the markdown subset renderer and the code tokenizer, with no new dependency in `Cargo.toml` (PD-3)
-- A pty or snapshot test in `.skilled/crates/bots-tui/tests/` for every behaviour a row changes, named `tx_NN_`, or `ph_NN_` for a phone row, with the crate gate green through `suite-lock.sh` (AUTO-DECISION 7, PD-12)
+- A pty or snapshot test in `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/` for every behaviour a row changes, named `tx_NN_`, or `ph_NN_` for a phone row, with the crate gate green through `suite-lock.sh` (AUTO-DECISION 7, PD-12)
 - One crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.010 cut 1, 020.009, 020.002 to 020.007, 020.010 cut 2, 020.011 and 020.012 (PD-1, Q084, Q085, Q108, Q134)
 - The manual testing playbook at 58 scenarios, where a row that changes visible behaviour updates an existing scenario or records the gap under Known Limitations in its child's `implementation-summary.md` and in the closing `### Playbook gaps` note of this file (AUTO-DECISION 7, PD-13)
 - Screen captures of every screen and UI state of the terminal app in child 008, a before set now and an after set once 007 has merged, through tmux emulation and a real Terminal window, with a harness that writes no file under `.skilled/` other than the skill folder's capture set (Q070 to Q074)
@@ -92,7 +92,7 @@ Build the 28 reviewed TX rows in children 001 to 007, the key-map delta first an
 ### Out of Scope
 - Any row the research's Rejected table lists (AUTO-DECISION 2)
 - Any key change before the operator approves the delta, and any key the delta does not list for a child's rows (AUTO-DECISION 3)
-- Any new dependency in `.skilled/crates/bots-tui/Cargo.toml` (PD-3)
+- Any new dependency in `.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` (PD-3)
 - Any product change in child 001, which writes only its own design and evidence files
 - Any change that lets a bot start, queue, schedule or answer another bot, and any reopening of the build goal's D1 to D6 (D7)
 - Any Anthropic branding, logo or wording (D7)
@@ -154,6 +154,8 @@ Every write lands under the twelve children's own folders, except the product fi
 | `.skilled/crates/bots-tui/` to `.skilled/skills/system-skilled-bots/runtime/bots-tui/`, with every live path to it | Move, Modify | 012 | The crate moves under the skill's `runtime/` in one rename commit, then CI, `bots.cjs`, `.gitignore`, the skill docs, the crate docs and tests and the skill packager's crate ignore follow (Q109, Q134) |
 | `008-screen-captures/scratch/capture/`, `008-screen-captures/inventory.md` and `008-screen-captures/captures/` | Create | 008 | The capture harness, the inventory of every screen and UI state and the before and after shots with their index and contact sheet (Q070 to Q074) |
 | Each child's own `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md`, `implementation-summary.md` and `evidence/review.md` | Create | 001 to 008 | The child's plan, tasks, criteria, goal, close and review rows |
+
+Rows before 020.012 name the crate at `.skilled/crates/bots-tui/`, where it lived when they were built. Since 020.012 it lives at `.skilled/skills/system-skilled-bots/runtime/bots-tui/`.
 <!-- /ANCHOR:scope -->
 
 ---
@@ -176,7 +178,7 @@ Every write lands under the twelve children's own folders, except the product fi
 | 9 | `009-visual-redesign/` | The visual redesign of the four areas the operator named, toward Orca's bots surfaces and Claude Code's conversation text, for the desktop and the Orca mobile app's terminal. The operator approved its mockups with the approve guard folded into VR-10 (Q075 to Q078, Q082). Its build is the crate unit after 020.010 cut 1 | Complete |
 | 10 | `010-ui-architecture/` | One readable Rust style sheet, a library of named components with a gallery and a module layout with one import direction. Cut 1 builds before 020.009 and cut 2, the split of `state.rs`, `keys.rs` and `cli.rs`, after 020.007 (Q083 to Q085). It changes no drawn cell and no key | Pending |
 | 11 | `011-desktop-grade-look/` | Research, design and build of a look that reads like a dedicated desktop app, like the context repos' apps and Warp, while it stays a terminal app: one `/deep:research` run of 12 DeepSeek flash max iterations through `cli-pi`, a Fable 5.2 medium synthesis peer-reviewed by Opus medium, a design the operator approves and a build. The research and design write only its own folder, and its build is the crate unit after 020.010 cut 2 (Q108) | Complete |
-| 12 | `012-crate-move/` | The move of the `bots-tui` crate from `.skilled/crates/bots-tui/` to `.skilled/skills/system-skilled-bots/runtime/bots-tui/` as one rename commit, then every live path, the skill tools' ignores for the crate's `target/` and the open units' commands. It changes no drawn cell and no key, and it is the crate unit after 020.011 (Q109, Q134) | In Progress |
+| 12 | `012-crate-move/` | The move of the `bots-tui` crate from `.skilled/crates/bots-tui/` to `.skilled/skills/system-skilled-bots/runtime/bots-tui/` as one rename commit, then every live path, the skill tools' ignores for the crate's `target/` and the open units' commands. It changes no drawn cell and no key, and it is the crate unit after 020.011 (Q109, Q134) | Complete |
 
 ### Phase Transition Rules
 
