@@ -15,7 +15,8 @@
 // by eventMatchesStart, so every producer that takes an event uses one rule
 // for which event a start takes. The seen marker names the request, its source
 // and when it was enqueued, so a prune can tell a source that signs a timestamp
-// from one that does not.
+// from one that does not. A request that must wait carries a not-before time,
+// the earliest instant a pass may run it.
 
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
@@ -67,6 +68,10 @@ export interface QueuedRequest {
   delivery: string | null;
   /** Runs already attempted for this request. */
   attempts: number;
+  /** The earliest time a drain may run the request, ISO 8601. Absent or null means now. */
+  notBefore?: string | null;
+  /** How many times a busy bot sent the request back without counting an attempt. Absent means none. */
+  deferrals?: number;
   /** The conversation a chat message or its resumed answer belongs to. Absent or null on a request from no conversation. */
   conversationId?: string | null;
 }
@@ -104,6 +109,8 @@ const RECORD_KEYS = [
   'idempotencyKey',
   'delivery',
   'attempts',
+  'notBefore',
+  'deferrals',
   'conversationId',
 ] as const;
 
@@ -289,6 +296,14 @@ export function validateRequest(raw: unknown): Result<QueuedRequest> {
   }
   if (raw.conversationId !== undefined && raw.conversationId !== null && !(typeof raw.conversationId === 'string' && isSafeSegment(raw.conversationId))) {
     return { ok: false, reason: 'request-field-invalid', detail: 'conversationId' };
+  }
+  if (raw.notBefore !== undefined && raw.notBefore !== null) {
+    if (typeof raw.notBefore !== 'string' || Number.isNaN(Date.parse(raw.notBefore))) {
+      return { ok: false, reason: 'request-field-invalid', detail: 'notBefore' };
+    }
+  }
+  if (raw.deferrals !== undefined && (typeof raw.deferrals !== 'number' || !Number.isInteger(raw.deferrals) || raw.deferrals < 0)) {
+    return { ok: false, reason: 'request-field-invalid', detail: 'deferrals' };
   }
   if (raw.id !== requestIdFor(raw.workflowId, raw.idempotencyKey)) return { ok: false, reason: 'request-id-mismatch' };
   return { ok: true, value: raw as unknown as QueuedRequest };

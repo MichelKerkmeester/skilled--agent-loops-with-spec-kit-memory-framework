@@ -9,7 +9,7 @@ trigger_phrases:
   - "graphEvents"
 importance_tier: important
 contextType: implementation
-version: 1.4.1.0
+version: 1.4.2.0
 ---
 
 # Deep Loop Runtime State Format
@@ -107,6 +107,7 @@ export interface LoopLockData {
   lastHeartbeatIso: string;
   packetId: string;
   runtimeKind: ExecutorKind | 'main';
+  ownerStartToken?: string;
 }
 ```
 
@@ -120,11 +121,13 @@ Serialized lock file fields:
 | `last_heartbeat_iso` | `lastHeartbeatIso` | Last heartbeat timestamp. |
 | `packet_id` | `packetId` | Spec-folder packet identifier the lock is scoped to. |
 | `runtime_kind` | `runtimeKind` | Executor kind that owns the lock (or `main` for orchestrator-held locks). |
+| `owner_start_token` | `ownerStartToken` | Owner process start time, which tells the owner apart from a later process that reused its pid. |
 
 Acquire behavior:
 
 - Missing lock creates exclusive lock.
 - Live holder returns held result.
+- Holder whose pid is alive but whose recorded start token differs from the live process is stale. A lock with no recorded token keeps the pid rule, and a token that cannot be read counts as alive.
 - Stale holder is removed and replaced.
 - Race after write verifies current lock still belongs to owner.
 

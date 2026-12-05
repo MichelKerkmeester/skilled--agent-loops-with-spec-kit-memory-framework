@@ -1,14 +1,16 @@
 ---
-title: "Goal: Phase 3: runtime-faults"
+title: "Goal: Phase 3: runtime faults"
 description: "The durable directive this packet executes against and the criteria that decide when it is done."
 trigger_phrases:
   - "runtime faults goal"
+  - "packet goal"
+  - "completion criteria"
 importance_tier: "important"
 contextType: "planning"
 _memory:
   continuity:
-    packet_pointer: "scaffold/003-runtime-faults"
-    last_updated_at: "2026-12-05T14:20:19Z"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults"
+    last_updated_at: "2026-12-05T17:30:00Z"
     last_updated_by: "scaffold"
     recent_action: "Authored the durable directive"
     next_safe_action: "Execute against the completion criteria"
@@ -16,14 +18,14 @@ _memory:
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "[SESSION-ID]"
+      session_id: "runtime-lane-003"
       parent_session_id: null
     completion_pct: 0
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: goal | v2.2 -->
-# Goal: Phase 3: runtime-faults
+# Goal: Phase 3: runtime faults
 
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 <!-- GOAL_AUTHORING: .skilled/skills/sk-doc/sk-create-goal/SKILL.md -->
@@ -32,9 +34,8 @@ _memory:
 
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
-<!-- FILL: Write one sentence: what the packet is for, not how. GOOD: Keep only the newest n archives on request. WEAK: Improve the script. -->
 
-**Objective:** [One sentence. What this packet is for. Not how, not progress.]
+**Objective:** Fix Fable's three runtime faults behind a property test of the request queue: a busy bot makes a request wait instead of failing, a timed-out bot run ends its whole process group while the event loop stays free, and a reused pid never reads as the owner it replaced.
 
 ### Decisions
 
@@ -42,20 +43,25 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | [The decision, stated so a reader can tell whether work honors it] |
+| D1 | The property test lands first, uses `fast-check` as the one test-only install (Q142), is seeded and bounded, and must pass after every later change. |
+| D2 | A busy refusal (`lease-held`, `awaiting-resume-hold`) adds no attempt: it writes `notBefore` and one more `deferrals`, and only an age of six hours since enqueue ends the wait, as `wait-bound`. A failed retry also waits a growing delay. |
+| D3 | A start token from `ps -o lstart=`, read with `LC_ALL=C` and `TZ=UTC`, sits beside the pid in claim owners and lease records. A record without one keeps the pid rule, and an unreadable token counts as alive. |
+| D4 | The bots dispatch awaits the deep-loop asynchronous runner, brought to parity with the blocking one, which stays unchanged for its other callers. The lease is a ten minute heartbeat TTL with a per-run timer. |
+| D5 | No stop verb, lanes or watchdog here, and no change to `channel-terminal.ts`, `conversation.ts` or `bots.cjs`. |
 
 <!-- /ANCHOR:directive -->
 
 ---
 
-
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
-<!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
 
-- [ ] [A check whose answer is an exit code, a count, or a named artifact]
-- [ ] [Another]
-- [ ] [Another]
+- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npx vitest run tests/queue-property.vitest.ts tests/busy-wait.vitest.ts tests/pid-reuse.vitest.ts tests/dispatch-group.vitest.ts` exits 0.
+- [ ] `cd .skilled/skills/system-deep-loop/runtime && npx vitest run tests/unit/loop-lock-start-token.vitest.ts tests/unit/executor-audit-async-parity.vitest.ts tests/unit/executor-audit-process-group.vitest.ts` exits 0.
+- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0, and `cd .skilled/skills/system-deep-loop/runtime && npm test` reports no failed test.
+- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0`, and `rg -c '^\| BOT-(089|090|091) \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/scenario-runs.md` prints `6`.
+- [ ] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/review.md` prints at least `1`.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -72,11 +78,18 @@ and findings belong here.
 
 | Item | State | Evidence |
 |------|-------|----------|
-| [Item] | [Pending/In Progress/Done] | [Command output, file:line, or artifact] |
+| Baselines | Done | Bots runtime 74 files, 1654 passed. Deep-loop 4078 passed, 2 failed, 11 skipped |
+| Property test (4.2) | Done | Passes on the old code. A mutation that re-ran orphaned claims failed it |
+| Busy bot (1.1) | Done | `busy-wait.vitest.ts` 6 red, then 6 green |
+| Pid reuse (1.4) | Done | `pid-reuse.vitest.ts` 2 of 3 red and `loop-lock-start-token.vitest.ts` 4 of 5 red, then green |
+| Async dispatch (1.2) | Done | `dispatch-group.vitest.ts` 3 red, then green. Parity tests 5 red, then green |
+| Full gates | Done | Bots 78 files, 1667 passed. Deep-loop 4090 passed, 0 failed |
+| Scenario runs (Q146) | Done | `evidence/scenario-runs.md`: six PASS rows, after three scenario fixes found by the first live runs |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| [What diverged from the directive] | [Why, and what was done instead] |
+| Drain clock field | Named `clock`, not `now`, because `scheduledDrain` spreads its own `now: Date` into the drain input |
+| Grace timer | The async runner cleared its SIGKILL timer when the leader exited, so a grandchild that ignored SIGTERM survived. Fixed by hand, red test first |
 <!-- /ANCHOR:log -->

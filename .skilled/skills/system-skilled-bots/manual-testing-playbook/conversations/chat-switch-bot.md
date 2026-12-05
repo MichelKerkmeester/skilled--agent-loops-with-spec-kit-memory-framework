@@ -1,7 +1,7 @@
 ---
 title: "BOT-083 -- Switching bots in the chat gives each bot its own conversation"
 description: "This scenario proves that `Esc` then `b` opens the bot picker over the chosen bot with the rows `❯ pb-chat` and `  pb-two` under the note `  The bot you pick is the default bot of its own conversation.`, that `Enter` on `pb-two` draws `pb-two · 0 messages` with its own empty block and `❯   Message pb-two`, that choosing `pb-chat` again brings its `❯ hi one` turns back under `pb-chat · 2 messages`, that `Esc` and `Ctrl+C` in the picker keep the bot chosen before, that a typed draft crosses the switch, and that a line beginning `@pb-two` sent to `pb-chat` appends its two turns to `pb-chat`'s conversation under `pb-two`."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-083 -- Switching bots in the chat gives each bot its own conversation
@@ -127,7 +127,7 @@ pb-chat · 2 messages
 - Expected: `<account>` is the operator's own account name, the name `bots` records in the message's `by` key, so the line reads the login of whoever ran the screen and not a fixed word. The age reads `now` because a turn under a minute old never counts seconds (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:61`).
 - Expected: the operator's row ends one cell past its text with the band's pad cell, which a text block cannot show (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:135`).
 - Expected: if a read lands while the send is still out, the operator's turn may draw alone with `· no reply yet` after its age until the reply lands (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:89`). Record which of the two the run draws.
-- Expected: watch the notice row, the row directly above the composer's top rule. `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning, so the row may read `✗ [executor-audit] child stdout 10 bytes, not echoed · Enter send again` after a send that appended both messages. That line is the executor audit's own note, written by the audited spawn and not by the pane (`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1643`). Record which state the run draws. The row reports an audit line and not a refusal, so it leaves the two messages and the count as they are.
+- Expected: watch the notice row, the row directly above the composer's top rule. `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning, so the row may read `✗ [executor-audit] child stdout 10 bytes, not echoed · Enter send again` after a send that appended both messages. That line is the executor audit's own note, written by the audited spawn and not by the pane (`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1860`). Record which state the run draws. The row reports an audit line and not a refusal, so it leaves the two messages and the count as they are.
 
 ### Turn 3 -- Esc then b opens the picker over the bot already chosen
 

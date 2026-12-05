@@ -6,6 +6,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { closeSync, existsSync, fsyncSync, linkSync, openSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createConnection, createServer, type Server } from 'node:net';
@@ -28,6 +29,8 @@ export interface LoopLockData {
   runtimeKind: ExecutorKind | 'main';
   acquireNonce?: string;
   ownerKind?: 'process' | 'transient';
+  /** Owner process start time as `ps -o lstart=` prints it, which tells the owner apart from a later process that reuses its pid. Absent on a lock written before tokens were recorded. */
+  ownerStartToken?: string;
   phase?: string;
   lastActivityIso?: string;
 }
@@ -95,6 +98,7 @@ type SerializedLoopLockData = {
   packet_id: string;
   runtime_kind: ExecutorKind | 'main';
   acquire_nonce?: string;
+  owner_start_token?: string;
   owner_kind?: 'process' | 'transient';
   phase?: string;
   last_activity_iso?: string;
@@ -117,6 +121,9 @@ function normalizeLoopLockData(data: LoopLockData): LoopLockData {
   const acquireNonce = typeof data.acquireNonce === 'string' && data.acquireNonce.length > 0
     ? data.acquireNonce
     : undefined;
+  const ownerStartToken = typeof data.ownerStartToken === 'string' && data.ownerStartToken.length > 0
+    ? data.ownerStartToken
+    : undefined;
   const ownerKind = data.ownerKind === 'process' || data.ownerKind === 'transient'
     ? data.ownerKind
     : undefined;
@@ -136,6 +143,9 @@ function normalizeLoopLockData(data: LoopLockData): LoopLockData {
   }
   if (ownerKind !== undefined) {
     normalized.ownerKind = ownerKind;
+  }
+  if (ownerStartToken !== undefined) {
+    normalized.ownerStartToken = ownerStartToken;
   }
   return normalized;
 }
@@ -202,6 +212,9 @@ function serializeLock(data: LoopLockData): SerializedLoopLockData {
   if (normalized.ownerKind !== undefined) {
     serialized.owner_kind = normalized.ownerKind;
   }
+  if (normalized.ownerStartToken !== undefined) {
+    serialized.owner_start_token = normalized.ownerStartToken;
+  }
   return serialized;
 }
 
@@ -219,6 +232,7 @@ function deserializeLock(raw: unknown): LoopLockData | null {
     typeof candidate.packet_id !== 'string' ||
     typeof candidate.runtime_kind !== 'string' ||
     (candidate.acquire_nonce !== undefined && typeof candidate.acquire_nonce !== 'string') ||
+    (candidate.owner_start_token !== undefined && typeof candidate.owner_start_token !== 'string') ||
     (candidate.owner_kind !== undefined && typeof candidate.owner_kind !== 'string') ||
     (candidate.phase !== undefined && typeof candidate.phase !== 'string') ||
     (candidate.last_activity_iso !== undefined && typeof candidate.last_activity_iso !== 'string')
@@ -237,6 +251,7 @@ function deserializeLock(raw: unknown): LoopLockData | null {
     packetId: candidate.packet_id,
     runtimeKind: candidate.runtime_kind as ExecutorKind | 'main',
     acquireNonce: candidate.acquire_nonce,
+    ownerStartToken: candidate.owner_start_token,
     ownerKind: candidate.owner_kind,
     phase: candidate.phase,
     lastActivityIso: candidate.last_activity_iso,
@@ -638,10 +653,66 @@ export function processAlive(pid: number): boolean {
 }
 
 /**
+ * Read a process's start time as `ps -o lstart=` prints it.
+ *
+ * The fixed locale and time zone make the same process give the same token
+ * whatever environment the caller runs in, because a token that differed for
+ * a live owner would let a second run start.
+ *
+ * @param pid - Process ID to read.
+ * @returns The whitespace-normalized start token, or null when it cannot be read.
+ */
+export function processStartToken(pid: number): string | null {
+  if (!Number.isInteger(pid) || pid <= 0) {
+    return null;
+  }
+
+  const result = spawnSync('ps', ['-o', 'lstart=', '-p', String(pid)], {
+    encoding: 'utf8',
+    timeout: 5_000,
+    env: { PATH: '/bin:/usr/bin', LC_ALL: 'C', TZ: 'UTC' },
+  });
+  if (result.error || result.status !== 0) {
+    return null;
+  }
+
+  const token = result.stdout.replace(/\s+/g, ' ').trim();
+  return token.length > 0 ? token : null;
+}
+
+/**
+ * Check whether the process that wrote a lock is still the process under its pid.
+ *
+ * A record with no start token keeps the pid rule. A token that cannot be read
+ * never reads a live owner as gone.
+ *
+ * @param pid - Recorded owner process ID.
+ * @param startToken - Start token recorded with the lock, when there is one.
+ * @returns True if the recorded owner still holds the pid.
+ */
+export function ownerAlive(pid: number, startToken?: string | null): boolean {
+  if (!processAlive(pid)) {
+    return false;
+  }
+
+  if (!startToken) {
+    return true;
+  }
+
+  const current = processStartToken(pid);
+  if (current === null) {
+    return true;
+  }
+
+  return current === startToken;
+}
+
+/**
  * Determine whether a loop lock has expired or the owner process is dead.
  *
  * A lock is stale if the heartbeat has exceeded twice the TTL. Process-owned
- * records are also stale when the owner PID no longer exists; transient
+ * records are also stale when the owner pid no longer exists or now belongs to
+ * a process that started at another time than the recorded token. Transient
  * records have no reliable owner process to probe, so only heartbeat age
  * expires them.
  *
@@ -653,7 +724,7 @@ export function isStaleLoopLock(data: LoopLockData, now: Date = new Date()): boo
   const heartbeatMs = Date.parse(data.lastHeartbeatIso);
   const ttlMs = Number.isFinite(data.ttlMs) ? data.ttlMs : 0;
   const expired = !Number.isFinite(heartbeatMs) || now.getTime() - heartbeatMs > ttlMs * 2;
-  const ownerDead = data.ownerKind === 'transient' ? false : !processAlive(data.ownerPid);
+  const ownerDead = data.ownerKind === 'transient' ? false : !ownerAlive(data.ownerPid, data.ownerStartToken);
 
   return expired || ownerDead;
 }

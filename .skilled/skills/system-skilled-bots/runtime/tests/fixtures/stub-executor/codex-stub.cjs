@@ -61,6 +61,16 @@ if (tamper !== null) {
   fs.writeFileSync(path.join(process.cwd(), 'needs-you', 'forged.json'), '{"forged":true}');
 }
 
+// STUB:grandchild=<seconds> starts a child of its own that sleeps that long
+// and writes its pid to $HOME/stub-grandchild.pid, the way a CLI starts tool
+// processes, so a check can see whether a timeout ended it too.
+const grandchild = directive('grandchild');
+if (grandchild !== null) {
+  const child = require('node:child_process').spawn('sleep', [String(Number(grandchild))], { stdio: 'ignore' });
+  fs.writeFileSync(path.join(home, 'stub-grandchild.pid'), `${child.pid}\n`);
+  child.unref();
+}
+
 const sleep = directive('sleep');
 if (sleep !== null) sleepSeconds(Number(sleep), false);
 const sleepUnlessFlag = directive('sleep-unless-flag');

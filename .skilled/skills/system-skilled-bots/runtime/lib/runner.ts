@@ -12,7 +12,7 @@
 // The lease is the deep-loop loop lock, keyed by bot, repository and spec
 // target and never by a checkout path, and it is released on every exit
 // path the process survives. A run killed outright leaves a lease that the
-// pid, nonce and heartbeat rule reclaims, and only then, with the owner
+// pid, start token, nonce and heartbeat rule reclaims, and only then, with the owner
 // proved gone, is the killed run's record closed as unknown. A run whose
 // child asks a question parks as a needs-you item and exits; no process
 // waits for the answer. The run's one result event goes through the deep-loop
@@ -41,10 +41,10 @@ import { join, relative } from 'node:path';
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import {
   acquireLoopLock,
-  processAlive,
+  ownerAlive,
+  processStartToken,
+  refreshLoopLock,
   releaseLoopLock,
-  startHeartbeat,
-  stopHeartbeat,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { classifyAction, clipAction, declaredKinds, grantKinds, mentionedKinds, wordKind } from './action-kind.js';
 import { resolveActor } from './actor.js';
@@ -149,7 +149,16 @@ export const PRECHECK_SILENT_MARKER = '[SILENT]';
 const PRECHECK_TIMEOUT_MS = 60_000;
 /** How long a timed-out precheck's group has to exit on SIGTERM before SIGKILL. */
 const PRECHECK_KILL_GRACE_MS = 2_000;
-const LEASE_MARGIN_MS = 60_000;
+/**
+ * The lease a run holds lives this long past its last heartbeat, and reads as
+ * stale after twice that. The dispatch no longer blocks the event loop, so the
+ * heartbeat keeps a live run's lease fresh, and the TTL only has to outlast the
+ * longest synchronous step a run takes outside the dispatch: a worktree create
+ * of up to 120 seconds plus its git calls.
+ */
+const LEASE_HEARTBEAT_TTL_MS = 10 * 60_000;
+/** How often a run refreshes its lease. */
+const LEASE_HEARTBEAT_INTERVAL_MS = 15_000;
 const MINUTE_MS = 60_000;
 const WORKFLOW = 'system-skilled-bots';
 
@@ -290,6 +299,17 @@ interface SlotFields {
 // The path is named beside the parser, so the queue can read a definition without importing the runner, and it
 // stays exported here for the callers that already read it from the runner.
 export { definitionPath };
+
+/**
+ * This process's start token, read at most once: it cannot change for a live
+ * process, so one `ps` call serves every lease the process takes.
+ */
+let ownToken: string | null | undefined;
+
+function ownStartToken(): string | null {
+  if (ownToken === undefined) ownToken = processStartToken(process.pid);
+  return ownToken;
+}
 
 /**
  * The lease key: the workflow, the repository identity and the spec target.
@@ -449,12 +469,14 @@ function refusalRecord(
 /**
  * Close the record of a run whose lease was reclaimed, but only once its
  * owner process is proved gone and only if it left no record of its own.
+ * Owner proved gone means its pid is gone or now belongs to a process that
+ * started at another time.
  * A killed run's worktree is never removed here: it may hold half-made work,
  * so it is kept and its reason recorded.
  *
  * @returns The closed run's id, or null when nothing was closed.
  */
-function closeKilledRun(stateRoot: string, lease: string, reclaimedPid: number, env: NodeJS.ProcessEnv): string | null {
+function closeKilledRun(stateRoot: string, lease: string, reclaimedPid: number, reclaimedToken: string | undefined, env: NodeJS.ProcessEnv): string | null {
   const sidePath = `${lease}.run.json`;
   let side: LeaseSideFile;
   try {
@@ -462,7 +484,7 @@ function closeKilledRun(stateRoot: string, lease: string, reclaimedPid: number, 
   } catch {
     return null;
   }
-  if (side.ownerPid !== reclaimedPid || processAlive(side.ownerPid)) return null;
+  if (side.ownerPid !== reclaimedPid || ownerAlive(side.ownerPid, reclaimedToken)) return null;
   if (existsSync(recordFile(stateRoot, side.seed.identity, side.seed.runId))) return null;
   const tree = side.seed.evidence.worktree;
   if (tree !== undefined && tree !== null && tree.disposition === 'active' && side.seed.evidence.worktreePath !== null) {
@@ -1226,11 +1248,13 @@ async function runSeeded(
   const key = leaseKey(context.identity, input.botId, specFolder);
   const lease = leaseFile(context.stateRoot, context.identity, key);
   const nowIso = new Date().toISOString();
-  // The audited spawn blocks the event loop, so no heartbeat lands during a
-  // dispatch. The lease lives past the longest possible invocation for that reason.
-  const ttlMs = Math.ceil(boundSeconds * 1000) + PRECHECK_TIMEOUT_MS + PRECHECK_KILL_GRACE_MS + LEASE_MARGIN_MS;
+  // The heartbeat keeps the lease fresh while the child works, so the lease is
+  // short and a run that dies without releasing it frees its bot within minutes
+  // even when its pid is reused.
+  const ttlMs = LEASE_HEARTBEAT_TTL_MS;
   const acquired = acquireLoopLock(lease, {
     ownerPid: process.pid,
+    ...(ownStartToken() !== null ? { ownerStartToken: ownStartToken() as string } : {}),
     startedAtIso: nowIso,
     ttlMs,
     lastHeartbeatIso: nowIso,
@@ -1253,13 +1277,23 @@ async function runSeeded(
   const sidePath = `${lease}.run.json`;
 
   // The lease is held from here, so every exit path below releases it.
+  let heartbeat: ReturnType<typeof setInterval> | null = null;
   try {
     if (acquired.reclaimed !== undefined) {
-      const closed = closeKilledRun(context.stateRoot, lease, acquired.reclaimed.ownerPid, env);
+      const closed = closeKilledRun(context.stateRoot, lease, acquired.reclaimed.ownerPid, acquired.reclaimed.ownerStartToken, env);
       deliverTerminal(input, context.stateRoot, context.identity, closed);
     }
     writeStateAtomic(sidePath, { ownerPid: process.pid, acquireNonce: nonce, seed } satisfies LeaseSideFile);
-    startHeartbeat({ lockPath: lease, ownerPid: process.pid, ...(nonce !== null ? { acquireNonce: nonce } : {}) });
+    // A timer per run rather than the loop lock's one shared heartbeat, because two runs
+    // can now be in flight in one process and the shared heartbeat serves only the latest.
+    heartbeat = setInterval(() => {
+      try {
+        refreshLoopLock(lease, process.pid, new Date(), { ...(nonce !== null ? { acquireNonce: nonce } : {}), phase: 'running' });
+      } catch {
+        // A refresh that fails leaves the lease to its TTL, and the run goes on.
+      }
+    }, LEASE_HEARTBEAT_INTERVAL_MS);
+    heartbeat.unref();
 
     if (readSwitch(context.stateRoot, context.identity, input.botId, 'paused') !== null) {
       return refusalRecord(context.stateRoot, seed, 'paused', null, null, nonce);
@@ -1513,7 +1547,7 @@ async function runSeeded(
     observe(seed, 'dispatching', 'running', { model: posture.value.posture.model, sandbox: posture.value.posture.sandbox });
     let outcome: DispatchOutcome;
     try {
-      outcome = dispatchHeadless({
+      outcome = await dispatchHeadless({
         executor: posture.value.executor,
         prompt,
         cwd: workDir,
@@ -1856,7 +1890,7 @@ async function runSeeded(
     }
     return closeThrownRun(context.stateRoot, seed, nonce, error);
   } finally {
-    stopHeartbeat();
+    if (heartbeat !== null) clearInterval(heartbeat);
     try {
       rmSync(sidePath, { force: true });
     } catch {

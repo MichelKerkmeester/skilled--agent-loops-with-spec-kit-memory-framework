@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.41.0
+version: 1.2.42.0
 ---
 
 # Skilled Bots User Guide
@@ -513,6 +513,8 @@ A `timeoutSeconds` over 3600 is refused:
 FAIL: budget.timeoutSeconds-out-of-bounds: bots/digest/BOT.md: budget.timeoutSeconds-out-of-bounds (Too big: expected number to be <=3600)
 ```
 
+A run that reaches its bound ends the executor and every process the executor started. The executor runs in a process group of its own, so the group gets SIGTERM at the bound and SIGKILL five seconds later, and a CLI that started a child of its own leaves nothing running. The run then records a failure, `maxDurationReached` when the budget was the bound and `timeout` when `timeoutSeconds` was.
+
 A bot that fails in a row is stopped by `fatigueThreshold` in `bots/config.json`, which section 5.7 covers.
 
 ### 3.8 Keep a cursor between runs
@@ -610,7 +612,7 @@ A run ends with one of six exit codes:
 
 Exit 4 is also what a refused `bots answer` or `bots grants` returns, and those are not runs.
 
-Exit 5 is the one to watch. A run that ends there holds the bot. While the item is open, a scheduled fire is refused `bots: <id> refused before dispatch (awaiting-decision-hold)` and a queued request is quarantined `<request-id> quarantined: held-needs-you` and never replayed. Once you answer, a queued request waits until the queued resume has run, and its line reads `<request-id> retry`.
+Exit 5 is the one to watch. A run that ends there holds the bot. While the item is open, a scheduled fire is refused `bots: <id> refused before dispatch (awaiting-decision-hold)` and a queued request is quarantined `<request-id> quarantined: held-needs-you` and never replayed. Once you answer, a queued request waits until the queued resume has run, and its line reads `<request-id> deferred`.
 
 ### 4.2 Answer a bot that is waiting on you
 
@@ -686,7 +688,9 @@ bots drain
 <request-id> ran
 ```
 
-`bots drain` claims every queued request once, runs it and routes the outcome. The line names the request and what happened to it: `<request-id> ran`, `<request-id> retry`, `<request-id> quarantined: <reason>` or `<request-id> lost-claim`. The parked run continues from the answer.
+`bots drain` claims every queued request once, runs it and routes the outcome. The line names the request and what happened to it: `<request-id> ran`, `<request-id> retry`, `<request-id> deferred`, `<request-id> quarantined: <reason>` or `<request-id> lost-claim`. The parked run continues from the answer.
+
+A request for a bot that is already busy waits rather than fails. The bot is busy while another run of it holds the lease, and while an answered question of it waits for its resume. The drain puts the request back in the watched folder with one more deferral and a `notBefore` 30 seconds out, doubling with each deferral up to 15 minutes. The line reads `<request-id> deferred`, and the request spends no attempt, so a long run cannot use up the request's three attempts. A later drain that finds the time has not come prints no line for it and leaves it there, so `bots drain` prints the count left in the watched folder and exits 1. A chat message waits the same way. A request still waiting 6 hours after it was enqueued is quarantined `wait-bound`, with `<cause> after <n> deferrals` as its detail. A failed run counts an attempt, and the request waits before its next try too: 30 seconds after the first failure and 60 after the second, and the third quarantines the request `retry-bound`.
 
 `--scope always` writes a standing grant beside the answer, so the bot can act on that kind of action without asking again. It needs `--expires <hours>`, a whole number from 1 to 24. The item above reads `other`, and a grant on `other` is refused. On an item whose kind reads `send`, ask for one:
 
@@ -941,6 +945,8 @@ bots: digest no longer paused
 ```
 
 `bots pause` holds a bot's runs after the lease, so a paused run still shows who asked. `bots resume` lifts the pause.
+
+A run holds its bot's lease from before its precheck until it ends, and a timer of its own refreshes that lease every 15 seconds while it runs. The lease records the pid of the run and the instant that process started, so it reads stale in two cases: at once when the pid is gone or now belongs to a later process, and after 20 minutes with no refresh. A stale lease is reclaimed, so the next run of the bot takes it over.
 
 `bots disable` stops every run of a bot until you enable it, and stops its installed schedule too. `bots enable` lifts the disable, clears the `completed` switch a routine's until check sets and lets the schedule fire again.
 
@@ -2607,7 +2613,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <id> refused before dispatch (needs-you-unreadable)` | an item file does not read and may be this bot's, and the detail names the ids | repair or remove that item file |
 | `bots: <id> refused before dispatch (needs-you-unlistable)` | the needs-you folder could not be listed, so an open item of this bot may be in it | check the folder's permissions |
 | `bots: <id> refused before dispatch (resume-item-invalid)` | the item a resume names does not read, or its parked prompt does not name the parked tree | `bots inbox`, then answer the item again |
-| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid | wait for that run, or check the pid |
+| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid. A lease whose pid is gone, or whose pid now belongs to a process that started at another time, reads as stale and is reclaimed instead | wait for that run, or check the pid |
 | `bots: <id> refused before dispatch (paused)` | `bots pause <id>` was run | `bots resume <id>` |
 | `bots: <id> refused before dispatch (precheck-failed)` | the precheck exited non-zero, was killed or ran past 60 seconds, and the detail reads `exit <n>`, `killed by <signal>` or `timed out after 60000 ms; its process group was ended` | run the `precheck` command by hand in the checkout |
 | `bots: <id> refused before dispatch (precheck-silent)` | the precheck printed `[SILENT]`, so the run was skipped on purpose | nothing, the skip is the outcome you asked for |
@@ -2655,7 +2661,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <reason>: <detail>` at exit 2 | `bots workflow check` could not run the checker itself, and the reason is `checker-error` when no FAIL line explains it | run `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
 | `bots: setup-needs-tty: nothing changed` at exit 4 | `bots setup`, `bots setup --remove` or `bots channel setup` ran with no terminal, so nobody could answer the yes a write needs, and nothing was written | run it at a terminal |
 | `bots: setup-record-malformed: <path>` at exit 4 | `bots setup --check` could not parse the setup record, so it cannot tell what setup already did. A run or a removal reports the same reason inside `bots: setup-step-failed: <step>: <detail>` at exit 1 | remove that file, then run `bots setup` again |
-| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `result-event-unrecorded`, `decision-marker-empty` or the cause a run was refused for | read the reason, then fix the request or the bot |
+| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `wait-bound`, `result-event-unrecorded`, `decision-marker-empty` or the cause a run was refused for, apart from `lease-held` and `awaiting-resume-hold`, which make the request wait instead. A `wait-bound` request waited 6 hours for a bot that stayed busy | read the reason, then fix the request or the bot |
 | `bots: read failed: <what>` | a read behind a listing failed, so the list is not the whole truth. The shapes are `bots: read failed: <id> BOT.md: <reason>`, `bots: read failed: routine state <id>`, `bots: read failed: the needs-you folder (<code>); open items may be hidden` and `bots: read failed: item <id>` | check the file or folder the line names |
 | `bots: EAGAIN: resource temporarily unavailable, read` | the secret prompt read a terminal that had nothing to give at that instant, and the read failed instead of waiting, so nothing was stored | pipe the value instead: `printf '%s\n' "$VALUE" \| bots secret set <name>` |
 

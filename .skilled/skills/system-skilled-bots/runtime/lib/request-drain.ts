@@ -8,10 +8,13 @@
 // refusal is quarantined with its cause and never retried, because running
 // it again would be refused the same way; a request for a paused bot or a
 // bot held by an open question is quarantined too and is not replayed when
-// the pause lifts or the question is answered. A failure goes back to the
-// watched folder until the retry bound, then to quarantine, except a run that
+// the pause lifts or the question is answered. A failure goes back with a
+// growing delay until the retry bound, then to quarantine, except a run that
 // already ran (its result event went unrecorded) or an author error, which are
-// quarantined at once: a run is never dispatched twice. A pass handles only
+// quarantined at once: a run is never dispatched twice. A busy bot (a held
+// lease or an answered question waiting for its resume) sends the request back
+// with a not-before time and no attempt counted until an age bound, and a pass
+// skips a request that is not yet due. A pass handles only
 // what was in the folder when it started, so a request retried in this pass
 // waits for the next one. Only a setup fault (no identity, no usable run
 // folder, no executor on PATH) stops the pass, with the claimed request put
@@ -35,11 +38,13 @@ import { CHAIN_SOURCE, chainKey, chainStartStep, parseChainKey, planChain, readC
 import {
   atRetryBound,
   claimRequest,
+  deferRequest,
   enqueueRequest,
   finishRequest,
   listClaimed,
   listInbox,
   MALFORMED_REQUEST_REASON,
+  notDueYet,
   orphanedClaimDetail,
   queueFolders,
   quarantineRequest,
@@ -47,6 +52,8 @@ import {
   releaseClaim,
   retryRequest,
   RETRY_BOUND_REASON,
+  WAIT_BOUND_REASON,
+  waitedPastBound,
 } from './request-queue.js';
 import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, failedText, needsYouText, replyText } from './conversation.js';
 import { identityKey } from './identity.js';
@@ -67,14 +74,14 @@ import type { RunBotInput, RunOutcome } from './runner.js';
 // ───────────────────────────────────────────────────────────────────
 
 /** Holds where one request ends after its run. */
-export type DrainOutcome = 'ran' | 'retry' | 'quarantined' | 'lost-claim';
+export type DrainOutcome = 'ran' | 'retry' | 'deferred' | 'quarantined' | 'lost-claim';
 
 /** Holds one request's line in a drain report. */
 export interface DrainLine {
   /** The request id, or the entry's file name when it is not a request. */
   requestId: string;
   outcome: DrainOutcome;
-  /** The quarantine reason; null for every other outcome. */
+  /** The quarantine reason, or for a deferred request the cause that deferred it, null otherwise. */
   reason: string | null;
   runId: string | null;
   /** The run's own outcome, null when no run was attempted or the runner threw. */
@@ -111,6 +118,8 @@ export interface DrainInput {
    * `bots workflow approve`, read from the state root the pass drains, so a test may pass its own.
    */
   approvedWorkflowDigest?: (workflowId: string) => string | null;
+  /** The clock the pass reads for due times, deferrals and the age bound. Defaults to the wall clock. Tests pin it. */
+  clock?: () => Date;
 }
 
 /** The quarantine reason of a request the runner refused because an open question holds its bot. */
@@ -129,9 +138,10 @@ export const ORPHANED_CLAIM_REASON = 'claim-orphaned';
 const ENVIRONMENT_CAUSES = new Set(['identity-unknown', 'run-folder-refused']);
 
 /**
- * Refusals that say "not now" rather than "never": the request counts an attempt and goes back.
- * A bot whose answered question still waits for its resume lifts that hold itself once the
- * queued resume runs, so a request behind it waits rather than being quarantined.
+ * Refusals that say "not now" rather than "never". The request goes back with a not-before time
+ * and no attempt counted, and only its age ends the wait, so a bot inside a long run never sends a
+ * request to quarantine. A bot whose answered question still waits for its resume lifts that hold
+ * itself once the queued resume runs.
  */
 const TRANSIENT_CAUSES = new Set(['lease-held', 'awaiting-resume-hold']);
 
@@ -155,6 +165,7 @@ const ENVIRONMENT_FAILURES = new Set(['executor-unavailable']);
 type Route =
   | { kind: 'done' }
   | { kind: 'retry' }
+  | { kind: 'defer'; cause: string }
   | { kind: 'quarantine'; reason: string; detail: string | null }
   | { kind: 'stop'; detail: string };
 
@@ -181,7 +192,7 @@ export function routeOutcome(outcome: RunOutcome): Route {
       if (ENVIRONMENT_CAUSES.has(cause) && outcome.runId === null) {
         return { kind: 'stop', detail: `${cause}${outcome.detail !== null ? `: ${outcome.detail}` : ''}` };
       }
-      if (TRANSIENT_CAUSES.has(cause)) return { kind: 'retry' };
+      if (TRANSIENT_CAUSES.has(cause)) return { kind: 'defer', cause };
       return { kind: 'quarantine', reason: cause, detail: outcome.detail };
     }
     default:
@@ -343,6 +354,7 @@ export function followChain(context: ChainContext, request: QueuedRequest, runId
 export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>> {
   const env = input.env ?? process.env;
   const run = input.runBot ?? defaultRunBot;
+  const now = input.clock ?? (() => new Date());
   const context = resolveBotContext({ checkoutRoot: input.checkoutRoot, skilledTree: input.skilledTree, env: input.resolveEnv ?? env });
   if (!context.ok) return context;
   const { stateRoot, identity } = context.value;
@@ -361,7 +373,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     const detail = orphanedClaimDetail(folders, name);
     if (detail === null) continue;
     const requestId = name.replace(/\.json$/, '');
-    const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, detail);
+    const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, detail, now());
     // A pass that started beside this one quarantined the orphan first and reports it itself.
     if (!moved.ok && moved.reason === 'request-vanished') continue;
     if (!moved.ok) return moved;
@@ -370,6 +382,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
   const wanted = input.requestIds === undefined ? null : new Set(input.requestIds);
   for (const name of listInbox(folders)) {
     if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) continue;
+    // A request that waits for its not-before time stays where it is, and reports no line.
+    if (notDueYet(folders, name, now())) continue;
     const claimed = claimRequest(folders, name);
     if (!claimed.ok) {
       if (claimed.reason === 'claim-lost') {
@@ -381,14 +395,14 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
 
     const parsed = readClaimed(folders, name);
     if (!parsed.ok) {
-      const moved = quarantineRequest(folders, name, null, MALFORMED_REQUEST_REASON, parsed.reason);
+      const moved = quarantineRequest(folders, name, null, MALFORMED_REQUEST_REASON, parsed.reason, now());
       if (!moved.ok) return moved;
       lines.push({ requestId: name.replace(/\.json$/, ''), outcome: 'quarantined', reason: MALFORMED_REQUEST_REASON, runId: null, run: null, reply: null });
       continue;
     }
     const request = parsed.value;
     if (identityKey(request.target.identity) !== identityKey(identity)) {
-      const moved = quarantineRequest(folders, name, request.id, TARGET_MISMATCH_REASON, request.target.identity);
+      const moved = quarantineRequest(folders, name, request.id, TARGET_MISMATCH_REASON, request.target.identity, now());
       if (!moved.ok) return moved;
       lines.push({ requestId: request.id, outcome: 'quarantined', reason: TARGET_MISMATCH_REASON, runId: null, run: null, reply: null });
       continue;
@@ -430,12 +444,16 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
       // The detail names the last attempt's own cause: a bot that was only busy must not read as a failure.
       route = { kind: 'quarantine', reason: RETRY_BOUND_REASON, detail: `${lastCause(outcome)} on attempt ${request.attempts + 1}` };
     }
+    if (route.kind === 'defer' && waitedPastBound(request, now())) {
+      // A wait ends only by age, so a bot held for ever cannot keep a request in the watched folder for ever.
+      route = { kind: 'quarantine', reason: WAIT_BOUND_REASON, detail: `${route.cause} after ${request.deferrals ?? 0} deferrals` };
+    }
     switch (route.kind) {
       case 'stop': {
         // A chat request is never put back, because a second dispatch would answer the conversation twice.
         if (request.source === CHAT_SOURCE) {
           const quarantine: Route = { kind: 'quarantine', reason: lastCause(outcome), detail: null };
-          const moved = quarantineRequest(folders, name, request.id, quarantine.reason, quarantine.detail);
+          const moved = quarantineRequest(folders, name, request.id, quarantine.reason, quarantine.detail, now());
           if (!moved.ok) return moved;
           lines.push({ requestId: request.id, outcome: 'quarantined', reason: quarantine.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, quarantine) });
         } else {
@@ -456,13 +474,19 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         break;
       }
       case 'retry': {
-        const moved = retryRequest(folders, name, request);
+        const moved = retryRequest(folders, name, request, now());
         if (!moved.ok) return moved;
         lines.push({ requestId: request.id, outcome: 'retry', reason: null, runId, run: outcome, reply: null });
         break;
       }
+      case 'defer': {
+        const moved = deferRequest(folders, name, request, now());
+        if (!moved.ok) return moved;
+        lines.push({ requestId: request.id, outcome: 'deferred', reason: route.cause, runId, run: outcome, reply: null });
+        break;
+      }
       case 'quarantine': {
-        const moved = quarantineRequest(folders, name, request.id, route.reason, route.detail);
+        const moved = quarantineRequest(folders, name, request.id, route.reason, route.detail, now());
         if (!moved.ok) return moved;
         lines.push({ requestId: request.id, outcome: 'quarantined', reason: route.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, route) });
         break;

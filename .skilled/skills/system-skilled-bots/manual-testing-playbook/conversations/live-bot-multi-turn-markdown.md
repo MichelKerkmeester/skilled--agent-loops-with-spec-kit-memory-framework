@@ -1,7 +1,7 @@
 ---
 title: "BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block"
 description: "This scenario proves that a live GLM 5.3 Flash reply through llmgateway lands on the Chat tab drawn as markdown with the sheet's list glyph and a coloured bash block that Alt+H strips and restores, that the second send carries the first exchange to the model so the follow-up answer refers back to the list, that a drag over the block's lines copies them with a Copied N characters toast, and that every send stayed inside the scratch state root under the route llmgateway/glm-5.3-flash."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block
@@ -44,7 +44,7 @@ A stub proves the pipes; it cannot prove what an operator actually reads, becaus
 
 > **A real model answers.** The bot's `runtime: {kind: cli-pi, model: glm-5.3-flash}` maps the bare literal onto llmgateway and composes the two-segment selector `llmgateway/glm-5.3-flash` (fanout-run.cjs:4352, fanout-run.cjs:4394), dispatched as `pi -p --offline --model llmgateway/glm-5.3-flash` with the tool allowlist a read-only bot keeps (fanout-run.cjs:4395, fanout-run.cjs:4402). Each send costs one short GLM 5.3 Flash call; this scenario sends three, and the bot's budget allows one run of 180 seconds at most, so a turn is seconds and not the stand-in's instant.
 
-> **The notice row may speak.** `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning (state.rs:4974), and the executor audit writes `[executor-audit] child stdout N bytes, not echoed` when a child's answer is withheld from the shell (executor-audit.ts:1643), so after a send that appended its two messages the row above the composer's rule may read `✗ [executor-audit] child stdout N bytes, not echoed · Enter send again`. The row reports an audit line and not a refusal, and a press of `Enter` there sends nothing while the draft is empty.
+> **The notice row may speak.** `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning (state.rs:4974), and the executor audit writes `[executor-audit] child stdout N bytes, not echoed` when a child's answer is withheld from the shell (executor-audit.ts:1860), so after a send that appended its two messages the row above the composer's rule may read `✗ [executor-audit] child stdout N bytes, not echoed · Enter send again`. The row reports an audit line and not a refusal, and a press of `Enter` there sends nothing while the draft is empty.
 
 ### Commands
 
@@ -92,7 +92,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- the live route answers from the shell
 
 - Action: in the shell where step 1 defined `pbots`, run the smoke send of step 1c and wait for it to return.
-- Expected: stderr prints `· pb-live · working…` while the model runs (bots.cjs:1285), then the audit line `[executor-audit] child stdout N bytes, not echoed` (executor-audit.ts:1643; on a real run it counted 162 bytes), then the reply on stdout as `pb-live › ` followed by one short sentence, and `exit=0`.
+- Expected: stderr prints `· pb-live · working…` while the model runs (bots.cjs:1285), then the audit line `[executor-audit] child stdout N bytes, not echoed` (executor-audit.ts:1860; on a real run it counted 162 bytes), then the reply on stdout as `pb-live › ` followed by one short sentence, and `exit=0`.
 - Expected: the send appended one human and one bot message to the conversation `pb-live` (spec.md:152), and the run record names the route `llmgateway/glm-5.3-flash`, which the grep of step 3 prints again from the state root.
 
 ### Turn 2 -- the screen opens on the conversation the smoke send wrote
