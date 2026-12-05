@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui screenshots"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Terminal screen captures
@@ -22,7 +22,7 @@ Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is 
 
 The screen opens on the Chat tab with the input focused, so every Activity, Inbox and Routines shot switches tab first with `Alt+1` to `Alt+3` (`key M-1` in the Steps column). A Chat shot that needs the bot `hello` leaves the input with `Esc` and picks it with `b`. Shots 23, 24, 26 and 28 show the welcome block for loading, a refused read, a ready bot and no bot. Shot 29, chat-no-bot, stays gone: start-up always chooses a bot, so the screen does not reach it. A typed line that is sent types one character per step, because the screen reads a fast burst of characters as a paste and holds the `Enter` after it. In Steps, `<Esc>` stands for the escape byte of a mouse report and `<U+200B>` for a zero-width space.
 
-Shots 97 to 104 cover the input and transcript work added since the last refresh: the history search (`Ctrl+R`), the transcript search with its matches (`Ctrl+F`), the transcript viewer (`Ctrl+O`), the earlier-messages line naming the newest operator line above the window while scrolled, the dim queued line under a working send, the `@` file list open and narrowed, and the Chat tab in the Light theme. The `@` file list lists the folder the screen was started in, which for this set is the capture harness's own folder, so its paths are the harness files. The external editor hand-off (`Ctrl+G`) leaves the screen for the editor, so it has no shot.
+Shots 97 to 104 cover the input and transcript work: the history search (`Ctrl+R`), the transcript search with its matches (`Ctrl+F`), the transcript viewer (`Ctrl+O`), the earlier-messages line naming the newest operator line above the window while scrolled, the dim queued line under a working send, the `@` file list open and narrowed, and the Chat tab in the Light theme. The `@` file list lists the folder the screen was started in, which for this set is the capture harness's own folder, so its paths are the harness files. The external editor hand-off (`Ctrl+G`) leaves the screen for the editor, so it has no shot.
 
 A picture whose state ends in `-light` (shots 92 and 104) is drawn on Light's own page, a near-white background with dark default text, because the Light theme leaves the page colour to a light terminal. Every other picture is drawn on the dark default page.
 
