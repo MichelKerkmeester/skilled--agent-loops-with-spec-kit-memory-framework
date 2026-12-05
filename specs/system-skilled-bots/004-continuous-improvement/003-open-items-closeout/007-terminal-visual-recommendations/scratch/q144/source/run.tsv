@@ -1,0 +1,3 @@
+01	activity-80x40	-	-	wait 12 bots ; key M-1	80x40	settled	emulated/01-activity-80x40.png	-
+02	main-93x30	-	-	wait 12 bots ; key M-1	93x30	settled	emulated/02-main-93x30.png	-
+03	main-113x30	-	-	wait 12 bots ; key M-1	113x30	settled	emulated/03-main-113x30.png	-

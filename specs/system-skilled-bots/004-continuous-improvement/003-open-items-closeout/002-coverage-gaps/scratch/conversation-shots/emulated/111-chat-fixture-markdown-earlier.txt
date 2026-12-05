@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 6 messages
+                              │
+▌ A  archive                  │ ❯ @pb-chat give me the sprint 47 wrap-up before the retro
+▌    Run ended 9d ago         │   ada → archive · 5d ago
+                              │
+  D  digest            9d ago │ • Sprint 47 Digest
+     ● Which channel?         │
+                              │   Highlights
+  H  hello             9d ago │
+     ● Ship the release?      │   The release pipeline stayed green all week, and the flaky auth suite finally settled after we
+                              │   pinned vite@5.4.2 in the lockfile. Full notes live in the [team handbook](https://example.com/docs).
+  N  nightly-report           │
+     ✗ Run failed 9d ago      │   > Retro theme of the sprint: fewer handoffs, smaller diffs.
+                              │   archive · 5d ago
+                              │
+                              │ ❯ nice. how is the rollout of the new worker queue being tracked?
+                              │   ada → archive · 5d ago
+                              │
+                              │ • Worker Queue Rollout
+                              │
+                              │   The rollout runs in three passes, and each pass owns its own gate:
+                              │
+                              │   ◦ Shadow traffic mirrors real jobs with no side effects
+                              │     ◦ Compare queue depth against the legacy worker every hour
+                              │   ◦ Canary tenants get the new queue behind WORKER_QUEUE_V2
+                              │   ◦ Full cutover flips the default once canaries hold for 48h
+                              │
+                              │   The steps the on-call owns, in order:
+                              │
+                              │
+                              │   ↓ 2 newer messages · Jump to bottom · End
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯ Enter to type
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 75 32 0

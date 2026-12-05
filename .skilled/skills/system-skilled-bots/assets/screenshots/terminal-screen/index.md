@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui screenshots"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Terminal screen captures
@@ -25,6 +25,8 @@ The screen opens on the Chat tab with the input focused, so every Activity, Inbo
 Shots 97 to 104 cover the input and transcript work: the history search (`Ctrl+R`), the transcript search with its matches (`Ctrl+F`), the transcript viewer (`Ctrl+O`), the earlier-messages line naming the newest operator line above the window while scrolled, the dim queued line under a working send, the `@` file list open and narrowed, and the Chat tab in the Light theme. The `@` file list lists the folder the screen was started in, which for this set is the capture harness's own folder, so its paths are the harness files. The external editor hand-off (`Ctrl+G`) leaves the screen for the editor, so it has no shot.
 
 A picture whose state ends in `-light` (shots 92 and 104) is drawn on Light's own page, a near-white background with dark default text, because the Light theme leaves the page colour to a light terminal. Every other picture is drawn on the dark default page.
+
+Shots 105 to 111 draw the six fixture conversations the scenarios lane seeded, one per conversation and one scrolled up in the markdown one. They were taken later than the rest, at `e84cfbc050c6027f02660a0a2b06a960c989c787`, with the same harness and face. Each serves its conversation as the Chat transcript (`chat-transcript=file:conv-<name>.json`), renamed to the bot the screen opens on, `archive`, because the screen refuses a transcript that names another conversation. Their renderer looks in Arial Unicode last, so the CJK and Arabic of shot 108 draw. Arabic draws in isolated forms from left to right, which says nothing about a real terminal.
 
 Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the capture's own tmux buffer, which no client reads.
 
@@ -133,6 +135,13 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 102 | chat-file-list | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert` | 140x40 | settled | desktop/102-chat-file-list.png | - |
 | 103 | chat-file-list-narrowed | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert ; type s ; wait ❯ @s ; type t ; wait ❯ @st ; type a ; wait ❯ @sta ; type t ; wait ❯ @stat` | 140x40 | settled | desktop/103-chat-file-list-narrowed.png | - |
 | 104 | chat-rows-light | --theme light | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/104-chat-rows-light.png | - |
+| 105 | chat-fixture-markdown-every-block | - | - | `wait Message archive` | 140x40 | settled | desktop/105-chat-fixture-markdown-every-block.png | - |
+| 106 | chat-fixture-code-languages | - | - | `wait Message archive` | 140x40 | settled | desktop/106-chat-fixture-code-languages.png | - |
+| 107 | chat-fixture-long-wrapped | - | - | `wait Message archive` | 140x40 | settled | desktop/107-chat-fixture-long-wrapped.png | - |
+| 108 | chat-fixture-cjk-and-emoji | - | - | `wait Message archive` | 140x40 | settled | desktop/108-chat-fixture-cjk-and-emoji.png | - |
+| 109 | chat-fixture-failed-turn | - | - | `wait Message archive` | 140x40 | settled | desktop/109-chat-fixture-failed-turn.png | - |
+| 110 | chat-fixture-empty-reply | - | - | `wait Message archive` | 140x40 | settled | desktop/110-chat-fixture-empty-reply.png | - |
+| 111 | chat-fixture-markdown-earlier | - | - | `wait archive · 6 messages ; key Escape ; key PPage ; key PPage` | 140x40 | settled | desktop/111-chat-fixture-markdown-earlier.png | - |
 
 Phone shots record the same head. They sit at 46x36 in portrait and 92x12 in landscape.
 
