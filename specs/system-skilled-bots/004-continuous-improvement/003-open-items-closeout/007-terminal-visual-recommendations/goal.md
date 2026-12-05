@@ -7,18 +7,18 @@ importance_tier: "important"
 contextType: "planning"
 _memory:
   continuity:
-    packet_pointer: "scaffold/007-terminal-visual-recommendations"
-    last_updated_at: "2026-12-05T14:20:23Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations"
+    last_updated_at: "2026-12-06T00:40:00Z"
+    last_updated_by: "closeout-007-crate"
+    recent_action: "Built steps 1 to 3 and authored the goal"
+    next_safe_action: "Finish the external scenario runs, then validate and hand off"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "[SESSION-ID]"
+      session_id: "closeout-007"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 90
     open_questions: []
     answered_questions: []
 ---
@@ -32,9 +32,8 @@ _memory:
 
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
-<!-- FILL: Write one sentence: what the packet is for, not how. GOOD: Keep only the newest n archives on request. WEAK: Improve the script. -->
 
-**Objective:** [One sentence. What this packet is for. Not how, not progress.]
+**Objective:** Let the operator read the terminal screen as titled panes, find what needs them on one screen at any common size, and read a bot's reply as laid out text.
 
 ### Decisions
 
@@ -42,27 +41,30 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | [The decision, stated so a reader can tell whether work honors it] |
+| D1 | Only the crate side is built here: direction B with the Q149 polish, fable items 3.1 to 3.5, Q154 and the markdown blocks child 006 handed over. The runtime's `reason` and `detail` fields and `bots ui --no-motion` forwarding go to child 005. |
+| D2 | The quiet Activity groups fold only when the whole list is taller than its pane, and a folded group opens while its heading or one of its rows is selected. |
+| D3 | The compact bots column draws from 107 to 131 columns, six cells wide with its rule, so the detail pane still stands beside the list; 100 to 106 columns keep the earlier layout. |
+| D4 | The column lists every bot the checkout defines, and a bot that never ran stands last with an idle mark. |
+| D5 | This child's scenarios are BOT-120 to BOT-126. |
 
 <!-- /ANCHOR:directive -->
 
 ---
 
-
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
-<!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
 
-- [ ] [A check whose answer is an exit code, a count, or a named artifact]
-- [ ] [Another]
-- [ ] [Another]
+- [x] `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml`, run through `suite-lock.sh`, ends with every target `ok` and 0 failed.
+- [x] `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings` in the bots-tui crate both exit 0.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-skilled-bots/manual-testing-playbook` prints `PASS` with `scenarios=105` and `violations=0`.
+- [ ] `evidence/scenario-runs.md` holds, for each of BOT-120 to BOT-126, a latest stub row and a latest external row that read PASS, or SKIP with a named blocker.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <this child> --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
 
 <!-- ANCHOR:log -->
 ## 4. LOG
-<!-- FILL: Record each step with its command output. Keep this table current. GOOD: T001 Done. `ls logs/archive | wc -l` printed 3. WEAK: Progress is good. -->
 
 Everything below is VOLATILE. It is not part of the directive, it is not copied
 into the objective, and it is expected to grow. Progress, evidence, deviations
@@ -72,11 +74,16 @@ and findings belong here.
 
 | Item | State | Evidence |
 |------|-------|----------|
-| [Item] | [Pending/In Progress/Done] | [Command output, file:line, or artifact] |
+| Step 1: direction B and the polish pass | Done | `75b3b13a07b`, `b16676a1ced`, `462051ae830`; `evidence/screens/step-1/` |
+| Step 2: fold, compact column, every defined bot | Done | `775d76dc1a2`; `evidence/screens/step-2/` |
+| Step 3: reasons, fresh weight, no motion, markdown blocks | Done | `6045d0e01d4`; `evidence/screens/step-3/`; suite 1122 passed |
+| Scenario runs | In Progress | `evidence/scenario-runs.md` |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| [What diverged from the directive] | [Why, and what was done instead] |
+| 3.6 theme follow | Not built: it needs mode-2031 reports through crossterm's input; the DA1 end marker was already in place. |
+| BOT-066 and BOT-076 external runs | Those scenarios define no external variant, so they record SKIP with that blocker. |
+| Suite count | 1122 against 1123 at `a727f995f8c`: 27 tests added, 28 removed with the retired frame, banner and status row. |
 <!-- /ANCHOR:log -->

@@ -1,7 +1,7 @@
 ---
 title: "BOT-124 -- A failed row degrades to one line without a reason, and a fresh done run draws heavier"
 description: "This scenario proves that a failed row from a runtime that names no reason keeps its one line, and that a done run the operator has not looked at draws its glyph and bot name bold until the bot is shown."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-124 -- A failed row degrades to one line without a reason, and a fresh done run draws heavier
@@ -75,7 +75,7 @@ bot() {
     printf -- '---\nid: %s\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\n%b\n' "$1" "$2" > "$W/checkout/bots/$1/BOT.md"
   fi
 }
-bot pb-fail "Fail the run.\nSTUB:exit=1" "You are a test bot. Run the shell command exit 1 and stop." 20
+bot pb-fail "Fail the run.\nSTUB:exit=1" "You are a test bot. Think through the numbers from one to one thousand one at a time before you reply." 4
 bot pb-note "Write the note." "You are a test bot. Do not run tools or edit files. Reply with the one word: done"
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "playbook bots"
@@ -101,7 +101,7 @@ rm -rf "$W" && unset -f bot
 
 ### Turn 2 -- a new done run draws heavier
 
-- Action: in a second shell run `"$W/pbots" run pb-note; echo "exit=$?"`, then wait up to 15 seconds and read the pane with `capture-pane -e -p`.
+- Action: press `Up` or `Down` until the detail pane's title names `pb-fail`, because the bot the selection shows counts as looked at. Then in a second shell run `"$W/pbots" run pb-note; echo "exit=$?"`, wait up to 15 seconds and read the pane with `capture-pane -e -p`.
 - Expected: the run prints `exit=0`; the Done group holds the new `✓ pb-note` row on top, and the escape sequences before its `✓` and before `pb-note` carry bold (`1m` or `;1;`), where the older Done row's do not.
 
 ### Turn 3 -- showing the bot drops the weight
@@ -128,7 +128,7 @@ Copy the Activity pane at each turn, the styled capture of the Done rows before 
 
 ### Failure Triage
 
-1. No bold on the new row: the first status read had not landed before the run, so nothing was seen yet. Leave the screen open longer before turn 2.
+1. No bold on the new row: the selection still showed `pb-note`, which counts as looking at it, or the first status read had not landed before the run. Move the selection to `pb-fail` and leave the screen open a few seconds before the run.
 2. The new row is missing: the read had not landed. Press `r` and wait.
 
 ---

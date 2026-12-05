@@ -15,6 +15,7 @@
       "phase 7 terminal visual recommendations",
       "terminal visual recommendations plan",
       "terminal visual recommendations tasks",
+      "terminal visual recommendations acceptance",
       "terminal visual recommendations goal",
       "terminal visual recommendations implementation summary"
     ],
@@ -25,21 +26,32 @@
       "phase",
       "plan",
       "tasks",
+      "acceptance",
       "goal",
       "implementation",
       "summary",
-      "yourvaluehere",
-      "broken",
-      "missing"
+      "screen",
+      "drew"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "evidence/red-runs.md",
+      "evidence/scenario-runs.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/fold.rs",
+      "evidence/red/activity-fold.txt",
+      "evidence/red/compact-column-and-defined-bots.txt",
+      "evidence/red/walk-skips-rowless-bot.txt",
+      "evidence/red/reasons-and-done-weight.txt",
+      "evidence/red/no-motion.txt",
+      "evidence/red/markdown-blocks.txt"
     ],
     "entities": [
       {
@@ -61,6 +73,12 @@
         "source": "derived"
       },
       {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
@@ -73,13 +91,73 @@
         "source": "derived"
       },
       {
+        "name": "red-runs.md",
+        "kind": "doc",
+        "path": "evidence/red-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "fold.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/fold.rs",
+        "source": "derived"
+      },
+      {
+        "name": "activity-fold.txt",
+        "kind": "file",
+        "path": "evidence/red/activity-fold.txt",
+        "source": "derived"
+      },
+      {
+        "name": "compact-column-and-defined-bots.txt",
+        "kind": "file",
+        "path": "evidence/red/compact-column-and-defined-bots.txt",
+        "source": "derived"
+      },
+      {
+        "name": "walk-skips-rowless-bot.txt",
+        "kind": "file",
+        "path": "evidence/red/walk-skips-rowless-bot.txt",
+        "source": "derived"
+      },
+      {
+        "name": "reasons-and-done-weight.txt",
+        "kind": "file",
+        "path": "evidence/red/reasons-and-done-weight.txt",
+        "source": "derived"
+      },
+      {
+        "name": "no-motion.txt",
+        "kind": "file",
+        "path": "evidence/red/no-motion.txt",
+        "source": "derived"
+      },
+      {
+        "name": "markdown-blocks.txt",
+        "kind": "file",
+        "path": "evidence/red/markdown-blocks.txt",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -119,93 +197,28 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Clean Architecture",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The screen drew five bands with no edges between its parts, counted one question in three places and lost the bots column on every laptop width below 132 columns",
     "created_at": "2026-12-05T14:20:22Z",
-    "last_save_at": "2026-12-05T14:20:27.127Z",
+    "last_save_at": "2026-12-05T23:02:27.889Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:392852a85fab7f5e72a3821a7b0a2c18ab1710253e129a8c2c0fff318b48e9e7",
+    "source_fingerprint": "sha256:c4924179e50a02751bd175149fa99bd898eb72b6a59ed6c36d81581738d57f54",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "67ad50266db53c6d2ed3e75ace2d65bb9d4bf4ced5c17cc10218da262d86a6ae",
-      "plan.md": "fb0216c05caa42e462cf1b1f928284dec0fd4ab532d953c87605e2672e1478f3",
-      "tasks.md": "15ea6213994f2b76dbbdd3a7dc62fecf3198aa0e1ccd19a16acbd6599f090880",
-      "implementation-summary.md": "07f12954d70126e7065f0dc466919591d939389a332039902cfc465027bb83fd"
+      "spec.md": "d7a84baff286434ff8bd6c50f933ebc81f3e0809a92e66e7800b9cd7c6e2c3c6",
+      "plan.md": "f385f6191f7720b78f1078bb3bc29f919d08a3d24dcd89b81cb17d43e53acd6b",
+      "tasks.md": "bcfe33ac91e67dd68d6e83e9e861a0cf34754778e15b5efe70cd46607220f029",
+      "implementation-summary.md": "8ef0e7d891a78eb172208f7464a85d46e0888b367aaeedcababa499eb790ffab"
     },
     "last_active_at": null
   }
