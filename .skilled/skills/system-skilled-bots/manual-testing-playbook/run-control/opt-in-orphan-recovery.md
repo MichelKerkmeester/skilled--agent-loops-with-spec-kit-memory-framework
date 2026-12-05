@@ -1,7 +1,7 @@
 ---
 title: "BOT-154 -- A bot that opts in runs an interrupted request again as a recovery that checks what already happened"
 description: "This scenario validates run control and recovery for `BOT-154`. It focuses on `recovery: true` turning an orphan that had started into a re-queued recovery run whose prompt names the interrupted run, at most twice a day."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-154 -- A bot that opts in runs an interrupted request again as a recovery that checks what already happened
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-An orphaned claim that had started dispatching goes to quarantine, because running it again could repeat work. A bot whose BOT.md says `recovery: true` gets such an orphan run again instead: the drain line says `retry` with the reason `claim-recovered`, the request goes back with `recovery: {runId, at}` naming the interrupted run, and the run that follows carries a prompt line `This run recovers run <run id>` that tells it to check what that run already did before it acts. Its record keeps `request.recoveryOf`. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it. A request recovered twice within 24 hours is quarantined on the third orphan. Without the key the old quarantine holds.
+An orphaned claim that had started dispatching goes to quarantine, because running it again could repeat work. A bot whose BOT.md says `recovery: true` gets such an orphan run again instead: the drain line says `retry` with the reason `claim-recovered`, the request goes back with `recovery: {runId, at}` naming the interrupted run, and the run that follows carries a prompt line `This run recovers run <run id>` that tells it to check what that run already did before it acts. Its record keeps `request.recoveryOf`. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it. A recovery does not spend one of the request's attempts, so the cap is two recoveries per request within 24 hours, and the third orphan in that window is quarantined with `recovered twice in the last day`. A run writes its executor child's pid, start token, process group and deadline into its lease side file, and while that group still works no drain recovers, retries or quarantines the request and no new run takes the bot's lease; past the deadline the dead run would have enforced, the group is ended the way a timeout ends it. Without the key the old quarantine holds.
 
 ### Why This Matters
 
@@ -30,7 +30,7 @@ Operators run the exact prompt and command sequence for `BOT-154` and confirm th
 - Expected execution process: build two bots, one with `recovery: true` and one without, queue one request each, move both into `claimed/` with a dead owner and plant a lease side file naming each with an interrupted run id, drain, bring the recovery forward, drain again, then read the folders, the record and the prompt the run got.
 - Expected signals: `<a> retry` for the opted-in bot and `<b> quarantined: claim-orphaned` for the other, the request with `"recovery": {"runId": "r-interrupted", ...}`, then a run whose record names `recoveryOf r-interrupted` and whose prompt carries the recovery line.
 - Desired user-visible outcome: the operator sees an interrupted request recovered safely without opening the quarantine by hand.
-- Pass/fail: PASS if the opted-in request is re-queued naming the interrupted run and its run carries the recovery line, and the other request is quarantined. FAIL if the opted-in request is quarantined, the run has no recovery line, or the other request is re-run.
+- Pass/fail: PASS if the opted-in request is re-queued naming the interrupted run and its run carries the recovery line, the other request is quarantined, and the request whose child still works is held in its claim until the child is gone. FAIL if the opted-in request is quarantined, the run has no recovery line, the other request is re-run, or the held request is retried or run while its child works.
 
 ---
 
@@ -102,6 +102,18 @@ ls "$Q/inbox" "$Q/quarantine"
 pbots drain; echo "exit=$?"
 "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d).sort()){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log(r.identity.botId+" | "+r.exit.reason+" | recoveryOf "+String(r.request.recoveryOf??null))}' "$W"/state/*/records
 if [ "$VARIANT" = external ]; then RUN="$(ls "$W"/state/*/records | head -1 | sed 's/\.json$//')"; pbots runs show "$RUN" | sed -n '/^answer:/,$p'; else grep -ho 'This run recovers run [^,]*' "$W"/acct/stub-receipts/*.json | head -1; fi
+# A third request whose dead run left its executor child working in a group of its own.
+C="$(pbots enqueue pb-recover --source webhook --event-id evt-live | sed -n 's/^bots: enqueued //p')"; echo "c: $C"
+KID="$("$NODE" -e 'const c=require("child_process").spawn(process.execPath,["-e","setTimeout(()=>{},120000)"],{detached:true,stdio:"ignore"});c.unref();console.log(c.pid)')"
+# The start token is read the way the runtime reads it: ps lstart in the C locale and UTC.
+TOKEN="$(env -i PATH=/bin:/usr/bin LC_ALL=C TZ=UTC ps -o lstart= -p "$KID" | tr -s ' ' | sed 's/^ //;s/ $//')"
+LATER="$("$NODE" -e 'console.log(new Date(Date.now()+3600000).toISOString())')"
+mv "$Q/inbox/$C.json" "$Q/claimed/$C.json"; printf '{"pid": %s, "claimedAt": "%s"}\n' "$DEAD" "$NOW" > "$Q/claimed/$C.json.owner.json"
+printf '{"ownerPid": %s, "acquireNonce": "x", "seed": {"requestId": "%s", "botId": "pb-recover", "runId": "r-live"}, "child": {"pid": %s, "pgid": %s, "startToken": "%s", "deadline": "%s"}}\n' "$DEAD" "$C" "$KID" "$KID" "$TOKEN" "$LATER" > "$L/pb-live.lock.run.json"
+pbots drain; echo "exit=$?"
+ls "$Q/claimed" | grep -c "^$C.json$"; kill -0 -- -"$KID" && echo "child group alive"
+kill -TERM -- -"$KID"; sleep 1
+pbots drain; echo "exit=$?"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots records mkbot commit
 ```
@@ -116,6 +128,8 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 - The record line prints `pb-recover | converged | recoveryOf r-interrupted`.
 - Stub: the receipt line prints `This run recovers run r-interrupted`.
 - External: the answer block reads `RECOVERY CHECKED` or close to it, because the prompt told the model it recovers a run.
+- The live-child step prints `c: <c>`, then a drain line `<c> deferred` with nothing run, the count `1` for `<c>.json` still in `claimed/` and `child group alive`.
+- After the child group is ended, the last drain prints `<c> retry`, the recovery the live child had held back.
 
 ### Evidence
 
@@ -123,8 +137,8 @@ The two ids, both drain lines with exits, the folder listings, the recovery fiel
 
 ### Pass / Fail
 
-- **Pass**: the opted-in request comes back naming the interrupted run, its run is told it recovers it, and the plain bot's request is quarantined.
-- **Fail**: the opted-in request is quarantined, the record has no `recoveryOf`, the prompt has no recovery line, or the plain request is re-run.
+- **Pass**: the opted-in request comes back naming the interrupted run, its run is told it recovers it, the plain bot's request is quarantined, and the request whose child works stays claimed until the child is gone.
+- **Fail**: the opted-in request is quarantined, the record has no `recoveryOf`, the prompt has no recovery line, the plain request is re-run, or the held request leaves `claimed/` while its child works.
 - **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: an answer of `FIRST RUN` is model compliance, a SKIP naming it, when the record still names `recoveryOf r-interrupted`.
 
 ### Failure Triage
@@ -154,7 +168,9 @@ The two ids, both drain lines with exits, the folder listings, the recovery fiel
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts` | The `recovery` field on a request |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | `recoveredHarnessSession` and `recoveryOf` on the record |
 | `.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | `recoveryLine` in `buildBotPrompt` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/run-control.ts` | `settleRunChild` holds or ends a dead run's child |
 | `.skilled/skills/system-skilled-bots/runtime/tests/orphan-recovery.vitest.ts` | Automated coverage |
+| `.skilled/skills/system-skilled-bots/runtime/tests/orphan-live-child.vitest.ts` | A live child holds the claim and the lease |
 
 ---
 

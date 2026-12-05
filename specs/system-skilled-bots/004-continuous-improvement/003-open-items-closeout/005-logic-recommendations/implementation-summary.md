@@ -123,6 +123,7 @@ Red first per item, in the brief's order, each red output kept in `evidence/red/
 | A provider wait is exempt only on a queued or resumed run | Only the queue retries; a scheduled or manual run must count and tell |
 | A continuation is refused only by a newer last run | Run ids sort by start time, and the run that queues a continuation records itself after queueing it |
 | `runs show` scoped to the checkout's identity, refused in a bot run | An answer from another repository's bot must not reach a child |
+| A dead run's live child holds its claim and its bot's lease until it is gone or past its deadline | The drain that owned the child's timeout is gone, so re-running the request beside it would run it twice; past the deadline the group is ended the way a timeout ends it |
 | Recovery is opt-in, twice a day, with a prompt line and the session reopened | A re-run of a dispatched orphan can repeat a side effect, so the bot owner chooses it and the run is told to check first |
 | IO-31 red by a tight hook budget instead of a CPU hog | The hook's time grows with the entries it removes; a 300 ms budget reproduces the failure deterministically; a CPU hog was not tried |
 <!-- /ANCHOR:decisions -->
@@ -134,9 +135,9 @@ Red first per item, in the brief's order, each red output kept in `evidence/red/
 
 | Check | Result |
 |-------|--------|
-| Bots runtime `npm test` through `suite-lock.sh` | r1 with `--no-motion`: 92 files, 1799 passed, exit 0 (r1 1798) (r0 90 files, 1783; baseline 81 files, 1731) |
+| Bots runtime `npm test` through `suite-lock.sh` | r2: 93 files, 1807 passed, exit 0 (r1 with `--no-motion` 1799) (r0 90 files, 1783; baseline 81 files, 1731) |
 | Bots runtime `npm run typecheck` | exit 0 |
-| Deep-loop `npm test` through `suite-lock.sh` | r1: 232 files, 4100 passed, 11 skipped, exit 0 (r0 4099; child 003 reported 231, 4098, 11) |
+| Deep-loop `npm test` through `suite-lock.sh` | r2: 232 files, 4101 passed, r1: 4100, 11 skipped, exit 0 (r0 4099; child 003 reported 231, 4098, 11) |
 | Deep-loop `npm run typecheck` | exit 0 |
 | Playbook validator | r1: scenarios=125 violations=0 warnings=0 (r0 124, baseline 110) |
 | Scenario runs | r0 28 rows: 27 PASS, 1 SKIP (BOT-152 external); r1 reruns 14 rows, 14 PASS |
@@ -148,9 +149,10 @@ Red first per item, in the brief's order, each red output kept in `evidence/red/
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Recovery is opt-in.** Without `recovery: true` an orphan with dispatch evidence still goes to quarantine. A recovery of a run killed before its record was written reopens the session id derived from its run id only when the harness still holds it.
+1. **Recovery is opt-in.** Without `recovery: true` an orphan with dispatch evidence still goes to quarantine. A recovery of a run killed before its record was written reopens the session id derived from its run id only when the harness still holds it, and a recovery whose evidence named no run reopens none.
 2. **BOT-152's external run is a SKIP** until the screen lane ships a `bots-ui` that takes `--bell-failed`.
 3. **A provider outage cannot be forced on a live model,** so BOT-140's external run is a control that a healthy call is not misread.
+4. **A dead run's child is ended only at its deadline.** Until then its request stays claimed and its bot busy, so a hung child of a dead run holds the bot for up to its own timeout plus the grace.
 <!-- /ANCHOR:limitations -->
 
 ---

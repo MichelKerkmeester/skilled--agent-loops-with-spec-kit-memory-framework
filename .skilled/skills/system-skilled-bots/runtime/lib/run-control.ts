@@ -14,7 +14,7 @@ import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, s
 import { join } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
-import { ownerAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
+import { ownerAlive, processStartToken } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { readRunRecord, STALLED, STOPPED_BY_OPERATOR } from './run-record.js';
 import { identityStatePaths } from './state-root.js';
 
@@ -44,6 +44,23 @@ export interface StopRequest {
   by: string;
   at: string;
 }
+
+/**
+ * The executor child a run started, as its lease side file records it. The child leads its own
+ * process group, and the deadline is when the run that started it would have ended it.
+ */
+export interface RunChild {
+  pid: number;
+  pgid: number;
+  startToken: string | null;
+  deadline: string;
+}
+
+/** What became of the child a lease side file records. */
+export type ChildState = 'none' | 'owned' | 'working' | 'ended' | 'gone';
+
+/** How long a past-deadline child gets after SIGTERM before SIGKILL, the dispatch's own grace. */
+export const ORPHAN_CHILD_GRACE_MS = 5_000;
 
 /** How many bytes of a stdout log's tail are read for its last event. */
 const TAIL_BYTES = 8192;
@@ -209,4 +226,100 @@ export function stopOutcomeLine(stateRoot: string, identity: string, botId: stri
   if (!read.ok) return `bots: ${botId} run ${runId} ended; its record does not read yet`;
   const reason = read.value.record.exit.reason;
   return reason === STOPPED_BY_OPERATOR ? `bots: ${botId} run ${runId} stopped` : `bots: ${botId} run ${runId} ended ${reason} before the stop`;
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. CHILDREN OF A DEAD RUN
+// ───────────────────────────────────────────────────────────────────
+
+function readRunChild(raw: unknown): RunChild | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const child = raw as Record<string, unknown>;
+  const { pid, pgid, startToken, deadline } = child;
+  if (!Number.isInteger(pid) || (pid as number) <= 0 || !Number.isInteger(pgid) || (pgid as number) <= 0) return null;
+  if (typeof deadline !== 'string' || Number.isNaN(Date.parse(deadline))) return null;
+  return { pid: pid as number, pgid: pgid as number, startToken: typeof startToken === 'string' ? startToken : null, deadline };
+}
+
+/**
+ * Whether a recorded child's process group still has a member. A group id is not handed out again
+ * while the group has members, so a signal that reaches the group reaches this run's processes,
+ * unless the leader's pid now leads an unrelated group, which its start token tells apart.
+ */
+export function childGroupAlive(child: RunChild): boolean {
+  try {
+    process.kill(-child.pgid, 0);
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException).code !== 'EPERM') return false;
+  }
+  if (child.startToken === null) return true;
+  const current = processStartToken(child.pid);
+  return current === null || current === child.startToken;
+}
+
+function signalGroup(pgid: number, signal: NodeJS.Signals): void {
+  try {
+    process.kill(-pgid, signal);
+  } catch {
+    // The group is already gone.
+  }
+}
+
+async function waitForGroupExit(child: RunChild, ms: number): Promise<boolean> {
+  const until = Date.now() + ms;
+  while (Date.now() < until) {
+    if (!childGroupAlive(child)) return true;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  return !childGroupAlive(child);
+}
+
+/**
+ * Settles the child a lease side file records. A child whose run is alive belongs to that run
+ * (`owned`). A child whose run is dead keeps working until the deadline that run would have
+ * enforced (`working`); past it the group is ended the way a timeout ends it, SIGTERM then
+ * SIGKILL after the grace (`ended`). With no recorded child, or one whose group is gone, the
+ * answer is `none` or `gone`.
+ */
+export async function settleRunChild(sidePath: string, now: Date = new Date(), graceMs = ORPHAN_CHILD_GRACE_MS): Promise<{ state: ChildState; child: RunChild | null }> {
+  let side: { ownerPid?: unknown; child?: unknown };
+  try {
+    side = JSON.parse(readFileSync(sidePath, 'utf8')) as typeof side;
+  } catch {
+    return { state: 'none', child: null };
+  }
+  const child = readRunChild(side.child);
+  if (child === null) return { state: 'none', child: null };
+  if (!childGroupAlive(child)) return { state: 'gone', child };
+  const leasePath = sidePath.replace(/\.run\.json$/, '');
+  const ownerPid = side.ownerPid;
+  if (typeof ownerPid === 'number' && ownerAlive(ownerPid, leaseStartToken(leasePath, ownerPid))) return { state: 'owned', child };
+  if (now.getTime() < Date.parse(child.deadline)) return { state: 'working', child };
+  signalGroup(child.pgid, 'SIGTERM');
+  if (!(await waitForGroupExit(child, graceMs))) {
+    signalGroup(child.pgid, 'SIGKILL');
+    await waitForGroupExit(child, 2_000);
+  }
+  return { state: 'ended', child };
+}
+
+/** The lease side files of an identity whose seed names the request. */
+export function sideFilesNaming(stateRoot: string, identity: string, requestId: string): string[] {
+  const folder = identityStatePaths(stateRoot, identity).leases;
+  let names: string[];
+  try {
+    names = readdirSync(folder).filter((name) => name.endsWith('.lock.run.json')).sort();
+  } catch {
+    return [];
+  }
+  const found: string[] = [];
+  for (const name of names) {
+    try {
+      const side = JSON.parse(readFileSync(join(folder, name), 'utf8')) as { seed?: { requestId?: unknown } };
+      if (side.seed?.requestId === requestId) found.push(join(folder, name));
+    } catch {
+      // An unreadable side file names no request this reader can see.
+    }
+  }
+  return found;
 }

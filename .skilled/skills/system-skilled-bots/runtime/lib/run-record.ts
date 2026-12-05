@@ -134,7 +134,7 @@ export interface RequestJoin {
   grant?: RequestGrant | null;
   /** The idempotency key of the queued request that started the run. Null for a manual, scheduled or resumed run, and absent on a record written before the field. */
   eventKey?: string | null;
-  /** The interrupted run a recovery run re-ran its request for; absent on every other run. */
+  /** The interrupted run a recovery run re-ran its request for, null when the evidence named none; absent on every other run. */
   recoveryOf?: string | null;
 }
 

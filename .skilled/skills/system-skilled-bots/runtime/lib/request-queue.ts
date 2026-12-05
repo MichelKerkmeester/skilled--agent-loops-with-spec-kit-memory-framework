@@ -627,14 +627,16 @@ export function waitedPastBound(request: Pick<QueuedRequest, 'enqueuedAt'>, now:
 
 /**
  * Return a failed request to the watched folder with one more attempt
- * counted and a not-before time a growing delay away. The new version
+ * counted, unless the caller counts it elsewhere, and a not-before time a
+ * growing delay away. The new version
  * replaces the claimed file through `tmp/`, then one rename puts it back,
  * so it is never in two folders at once.
  */
-export function retryRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date()): Result<string> {
+export function retryRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date(), countAttempt = true): Result<string> {
   const claimed = join(folders.claimed, name);
+  const attempts = countAttempt ? request.attempts + 1 : request.attempts;
   try {
-    writeThroughTmp(folders, claimed, { ...request, attempts: request.attempts + 1, notBefore: new Date(now.getTime() + retryDelayMs(request.attempts)).toISOString() } satisfies QueuedRequest);
+    writeThroughTmp(folders, claimed, { ...request, attempts, notBefore: new Date(now.getTime() + retryDelayMs(request.attempts)).toISOString() } satisfies QueuedRequest);
   } catch (error: unknown) {
     return { ok: false, reason: 'queue-move-failed', detail: errorCode(error) };
   }

@@ -174,6 +174,8 @@ export interface DispatchInput {
   abortSignal?: AbortSignal;
   /** Called whenever the child writes to stderr, so a stall watch counts that as work. */
   onActivity?: () => void;
+  /** Called with the child's pid once it is spawned; the child leads its own process group. */
+  onSpawn?: (pid: number) => void;
 }
 
 /** Whether a run starts a harness session of its own or reopens the one an earlier run left. */
@@ -536,6 +538,17 @@ export function checkPromptBudget(prompt: string, block = 'resume', conversation
 }
 
 /**
+ * The fixed line a recovery run reads: what it recovers and that it checks before it acts. A null
+ * run id means the evidence that the request had started named no run, and the line says so.
+ */
+export function recoveryLine(interruptedRunId: string | null): string {
+  const which = interruptedRunId === null
+    ? 'an earlier run of the same request, whose run id is unknown, which a dead drain had started'
+    : `run ${interruptedRunId}, which a dead drain had started for the same request`;
+  return `This run recovers ${which} and which may have done part of the work. Before you change anything, check what that run already did, such as files written, commits, messages sent or tickets opened, and do not repeat an action that already happened. Then finish what is left.`;
+}
+
+/**
  * The prompt one bot run is dispatched with. The exemption and the decision
  * rule sit in the prompt as well as the environment, because a child that
  * stops to ask and exits 0 would otherwise read as a clean run.
@@ -549,11 +562,6 @@ export function checkPromptBudget(prompt: string, block = 'resume', conversation
  * it always did. The bound is checked on the joined output, never on a block,
  * so a refusal names the block that crossed the line.
  */
-/** The fixed line a recovery run reads: what it recovers and that it checks before it acts. */
-export function recoveryLine(interruptedRunId: string): string {
-  return `This run recovers run ${interruptedRunId}, which a dead drain had started for the same request and which may have done part of the work. Before you change anything, check what that run already did, such as files written, commits, messages sent or tickets opened, and do not repeat an action that already happened. Then finish what is left.`;
-}
-
 export function buildBotPrompt(input: {
   body: string;
   specFolder: string | null;
@@ -579,8 +587,8 @@ export function buildBotPrompt(input: {
   requestSource?: string | null;
   /** True for a request that carries a conversation block, which is the only prompt the budget may cut. */
   conversation?: boolean;
-  /** The interrupted run this run recovers, so the prompt tells it to check what already happened. */
-  recoveryOf?: string | null;
+  /** Set for a recovery run: the interrupted run, or null when it is unknown, so the prompt tells it to check what already happened. */
+  recovery?: { runId: string | null } | null;
 }): Result<string> {
   const blocks: Array<{ name: string; lines: string[] }> = [
     {
@@ -618,8 +626,8 @@ export function buildBotPrompt(input: {
     {
       name: 'recovery',
       lines:
-        typeof input.recoveryOf === 'string' && input.recoveryOf !== ''
-          ? ['', recoveryLine(input.recoveryOf)]
+        input.recovery !== undefined && input.recovery !== null
+          ? ['', recoveryLine(input.recovery.runId)]
           : [],
     },
     { name: 'body', lines: ['', input.body] },
@@ -1001,6 +1009,7 @@ async function dispatchInLineage(input: DispatchInput, lineageDir: string | null
     timeoutGraceMs: DISPATCH_KILL_GRACE_MS,
     ...(input.abortSignal !== undefined ? { abortSignal: input.abortSignal } : {}),
     ...(input.onActivity !== undefined ? { onStderrActivity: input.onActivity } : {}),
+    ...(input.onSpawn !== undefined ? { onSpawn: input.onSpawn } : {}),
   });
   const elapsedMs = Date.now() - started;
 

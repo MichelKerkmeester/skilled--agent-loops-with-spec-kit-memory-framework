@@ -60,6 +60,7 @@ import {
   checkPromptBudget,
   collectAllKnownSecrets,
   commonEnv,
+  DISPATCH_KILL_GRACE_MS,
   dispatchHeadless,
   finalAnswerText,
   findSecretLiteral,
@@ -93,7 +94,7 @@ import { EXIT_CODES, REFUSAL_CAUSES, resolveBotContext } from './run-context.js'
 import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
 import { cronExpressions } from './routine.js';
 import { AWAITING_DECISION, POSTCHECK_FAILED, PROVIDER_UNAVAILABLE, readRunRecord, RESULT_EVENT_UNRECORDED, STALLED, STOPPED_BY_OPERATOR, streakExempt, writeRunRecord } from './run-record.js';
-import { readStopRequest, stopFile } from './run-control.js';
+import { readStopRequest, settleRunChild, stopFile } from './run-control.js';
 import { createSecretMatcher } from './secret-matcher.js';
 import { resolveSecret, secretEnvKey } from './secrets.js';
 import { loadSkills, renderSkillsPrompt, resolveSkillPins } from './skills.js';
@@ -121,6 +122,7 @@ import type { ExecutorKind } from '../../../system-deep-loop/runtime/lib/deep-lo
 import type { BotDefinition, Delivery } from './definition.js';
 import type { DeliverySenders } from './delivery.js';
 import type { CommandBuilder, DispatchOutcome, KnownSecrets, SessionPhase, WorkingPlace } from './dispatch.js';
+import type { RunChild } from './run-control.js';
 import type { BotWorktree } from './isolation.js';
 import type { MemoryType } from './memory.js';
 import type { NeedsYouItem } from './needs-you.js';
@@ -195,7 +197,10 @@ export type RunRequest =
       conversationId?: string | null;
       /** The idempotency key of the queued request, written on the record so a run names the event that started it. */
       eventKey?: string | null;
-      /** The run a dead drain had started for this request, set when the request is run again as a recovery. */
+      /**
+       * Present only when the request is run again as a recovery: the run a dead drain had started
+       * for it, or null when the evidence named no run.
+       */
       recoveryOf?: string | null;
     }
   | {
@@ -282,6 +287,8 @@ export interface LeaseSideFile {
   ownerPid: number;
   acquireNonce: string | null;
   seed: RecordSeed;
+  /** The executor child once it is spawned, so a later process can tell whether it still works after this run died. */
+  child?: RunChild;
 }
 
 /** The fields a run's record is built from. */
@@ -301,8 +308,9 @@ export interface RecordSeed {
   grant?: RequestGrant | null;
   /** Absent in a lease side file written before queued runs carried a slot. */
   firedSlot?: string | null;
-  /** The queued request's event key. Absent in a lease side file written before runs carried it. */
+  /** The interrupted run of a recovery, null when unknown; absent on any other run. */
   recoveryOf?: string | null;
+  /** The queued request's event key. Absent in a lease side file written before runs carried it. */
   eventKey?: string | null;
   source: string;
   dispatchedAt: string;
@@ -442,7 +450,7 @@ function buildRecord(
       firedSlot: seed.firedSlot ?? null,
       resumedItemId: seed.resumedItemId,
       eventKey: seed.eventKey ?? null,
-      ...(seed.recoveryOf ? { recoveryOf: seed.recoveryOf } : {}),
+      ...(seed.recoveryOf !== undefined ? { recoveryOf: seed.recoveryOf } : {}),
       ...(seed.grant ? { grant: seed.grant } : {}),
     },
     dispatch: {
@@ -1182,7 +1190,7 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     resumedItemId: request.kind === 'resume' ? request.itemId : null,
     firedSlot: request.kind === 'queued' ? request.firedSlot : null,
     eventKey: request.kind === 'queued' ? request.eventKey ?? null : null,
-    recoveryOf: request.kind === 'queued' ? request.recoveryOf ?? null : null,
+    ...(request.kind === 'queued' && request.recoveryOf !== undefined ? { recoveryOf: request.recoveryOf } : {}),
     source: request.kind === 'queued' ? request.source : request.kind === 'scheduled' ? SCHEDULE_SOURCE : request.kind,
     dispatchedAt: new Date().toISOString(),
     declared: definition?.budget ?? { maxIterations: 0, maxDurationMinutes: 0, timeoutSeconds: 0 },
@@ -1383,6 +1391,13 @@ async function runSeeded(
   // short and a run that dies without releasing it frees its bot within minutes
   // even when its pid is reused.
   const ttlMs = LEASE_HEARTBEAT_TTL_MS;
+  // A run that died can leave its executor child working in a group of its own, with nobody to end
+  // it. Its bot stays busy until that child is gone, or until the deadline its run would have
+  // enforced, when the child is ended the way a timeout ends it.
+  const leftover = await settleRunChild(`${lease}.run.json`);
+  if (leftover.state === 'working' && leftover.child !== null) {
+    return refusalRecord(context.stateRoot, seed, 'lease-held', `held by pid ${leftover.child.pid}, the child of a run that died`, null, null);
+  }
   const acquired = acquireLoopLock(lease, {
     ownerPid: process.pid,
     ...(ownStartToken() !== null ? { ownerStartToken: ownStartToken() as string } : {}),
@@ -1653,7 +1668,7 @@ async function runSeeded(
         memoryBlocks: memory.map(({ block }) => block),
         skillBlocks: renderSkillsPrompt(context.skilledTree, loadedSkills),
         requestPrompt,
-        recoveryOf: request.kind === 'queued' ? request.recoveryOf ?? null : null,
+        recovery: request.kind === 'queued' && request.recoveryOf !== undefined ? { runId: request.recoveryOf } : null,
         conversation: conversationRequest,
       });
       if (!built.ok) {
@@ -1762,6 +1777,20 @@ async function runSeeded(
         // A child that reports on stderr is working even while its stdout log stands still.
         onActivity: () => {
           lastGrowth = Date.now();
+        },
+        // The child outlives this process if it dies, so the side file names it for the drain that comes next.
+        onSpawn: (pid) => {
+          const child: RunChild = {
+            pid,
+            pgid: pid,
+            startToken: processStartToken(pid),
+            deadline: new Date(Date.now() + boundSeconds * 1000 + DISPATCH_KILL_GRACE_MS).toISOString(),
+          };
+          try {
+            writeStateAtomic(sidePath, { ownerPid: process.pid, acquireNonce: nonce, seed, child } satisfies LeaseSideFile);
+          } catch {
+            // A side file that cannot be rewritten keeps its first form, and the run goes on.
+          }
         },
       });
     } finally {

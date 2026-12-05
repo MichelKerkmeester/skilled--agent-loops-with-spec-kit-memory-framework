@@ -93,6 +93,66 @@ describe('opt-in recovery of an orphan that had started', () => {
     expect(inboxRequest(world, requestId).recovery).toMatchObject({ runId, at: [expect.any(String)] });
   });
 
+  it('recovers an orphan twice through real passes without spending attempts, and quarantines the third', async () => {
+    const world = botWorld();
+    writeBot(world, 'reporter', bot('reporter', ['recovery: true']));
+    approveBots(world);
+    const { requestId } = startedOrphan(world, 'reporter', 'evt-cap');
+    const folders = queueOf(world);
+    const name = `${requestId}.json`;
+    const reclaim = () => {
+      renameSync(join(folders.inbox, name), join(folders.claimed, name));
+      writeFileSync(join(folders.claimed, `${name}.owner.json`), `${JSON.stringify({ pid: deadPid(), claimedAt: new Date(Date.now() - 60_000).toISOString() })}\n`);
+    };
+    for (let pass = 0; pass < 2; pass += 1) {
+      const report = await drain(world, { runBot: nothing, clock: () => new Date() });
+      if (!report.ok) throw new Error(report.reason);
+      expect(report.value.lines).toMatchObject([{ requestId, outcome: 'retry', reason: RECOVERED_CLAIM_REASON }]);
+      expect(inboxRequest(world, requestId).attempts).toBe(0);
+      reclaim();
+    }
+    const third = await drain(world, { runBot: nothing, clock: () => new Date() });
+    if (!third.ok) throw new Error(third.reason);
+    expect(readQuarantineReasons(folders)).toMatchObject([{ requestId, reason: ORPHANED_CLAIM_REASON, detail: expect.stringContaining('recovered twice in the last day') }]);
+  });
+
+  it('names no run and reopens no session when the evidence named no run', async () => {
+    const world = botWorld();
+    writeBot(world, 'reporter', bot('reporter', ['recovery: true']));
+    approveBots(world);
+    const { requestId } = startedOrphan(world, 'reporter', 'evt-unread');
+    writeFileSync(join(identityStatePaths(world.stateRoot, IDENTITY).leases, 'reporter.lock.run.json'), '{ not json');
+    const report = await drain(world, { runBot: nothing, clock: () => new Date() });
+    if (!report.ok) throw new Error(report.reason);
+    expect(report.value.lines).toMatchObject([{ requestId, outcome: 'retry', reason: RECOVERED_CLAIM_REASON }]);
+    expect(inboxRequest(world, requestId).recovery).toMatchObject({ runId: null });
+  });
+
+  it('tells a recovery of an unknown run so, and claims no reopened session', async () => {
+    const world = botWorld();
+    writeBot(world, 'reporter', bot('reporter', ['recovery: true'], 'cli-pi'));
+    approveBots(world);
+    const dir = tempDir('bots-recover-');
+    const promptFile = join(dir, 'prompt.txt');
+    const recording: CommandBuilder = (spec) => ({
+      command: process.execPath,
+      args: ['-e', `require('node:fs').writeFileSync(${JSON.stringify(promptFile)}, ${JSON.stringify(spec.prompt)}); process.stdout.write('Sent.')`, '--', 'PROMPT'],
+    });
+    const outcome = await runBot(world.input('reporter', {
+      buildCommand: recording,
+      request: { kind: 'queued', requestId: 'rq-unknown', source: 'webhook', firedSlot: null, prompt: '', delivery: null, conversationId: null, eventKey: 'webhook:evt-5', recoveryOf: null },
+    }));
+    expect(outcome.kind).toBe('completed');
+    const prompt = readFileSync(promptFile, 'utf8');
+    expect(prompt).toContain('whose run id is unknown');
+    expect(prompt).not.toContain('rq-unknown');
+    if (outcome.runId === null) throw new Error('no run id');
+    const read = readRunRecord(world.stateRoot, IDENTITY, outcome.runId);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.record.request.recoveryOf).toBeNull();
+    expect(read.value.record.harnessSession).toMatchObject({ resumed: false });
+  });
+
   it('quarantines the orphan once it was recovered twice within a day', async () => {
     const world = botWorld();
     writeBot(world, 'reporter', bot('reporter', ['recovery: true']));

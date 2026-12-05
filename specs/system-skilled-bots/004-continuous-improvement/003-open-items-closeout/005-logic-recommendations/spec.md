@@ -194,7 +194,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 - **NFR-S02**: `runs show` prints an answer read from the redacted log and checked again against every stored secret.
 
 ### Reliability
-- **NFR-R01**: A stop, a stall and a provider wait never count toward a failure streak.
+- **NFR-R01**: A stop and a stall never count toward a failure streak, and a provider wait does not on a queued or resumed run; on a scheduled or manual run it counts.
 - **NFR-R02**: A stopped request and a postcheck failure are never retried.
 
 <!-- ANCHOR:edge-cases -->

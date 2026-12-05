@@ -310,6 +310,10 @@ type RunAuditedExecutorCommandInput = {
   // is otherwise held whole until the child settles, so a caller that watches for a silent child
   // learns from this that one writing only to stderr is still working.
   onStderrActivity?: () => void;
+  // Called once with the child's pid as soon as the asynchronous runner has spawned it. The child
+  // leads its own process group, so a caller that may die before the child can record the pid and
+  // let a later process tell whether that group still works.
+  onSpawn?: (pid: number) => void;
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -1841,6 +1845,7 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
     // Capture the real child pid before any handler runs; on spawn failure it may
     // be undefined, in which case the COMPLETION records a null pid (no child).
     const childPid = typeof child.pid === 'number' ? child.pid : null;
+    if (childPid !== null) input.onSpawn?.(childPid);
 
     const writeCompletionOnce = (status: number | null, signal: NodeJS.Signals | null): void => {
       if (completionWritten || !receiptCtx) {

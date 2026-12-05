@@ -78,6 +78,7 @@ and findings belong here.
 |------|-------|----------|
 | Items 1.5 to 1.13 and the inherited halves | Done | Red runs in `evidence/red/`, the new test files green |
 | Scenario runs | Done | `evidence/scenario-runs.md` |
+| Review r2 fixes (live child, recovery cap, unknown run) | Done | `evidence/r2/`, BOT-143 and BOT-154 rerun |
 | Review r1 fixes and the Q156 recovery | Done | `evidence/r1/`, BOT-154, 14 rerun rows PASS |
 
 ### Deviations and findings

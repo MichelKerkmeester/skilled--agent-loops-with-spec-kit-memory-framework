@@ -122,4 +122,30 @@ describe('executor-audit abort signal', () => {
       rmSync(tempDir, { recursive: true, force: true });
     }
   }, 30_000);
+
+  it('reports the spawned child pid once, before the child settles', async () => {
+    const tempDir = mkdtempSync(join(tmpdir(), 'executor-spawn-'));
+    const stateLogPath = join(tempDir, 'state.jsonl');
+    const pidPath = join(tempDir, 'pid.txt');
+    try {
+      writeFileSync(stateLogPath, '{"type":"event","event":"start"}\n', 'utf8');
+      const seen: Array<{ pid: number; alive: boolean }> = [];
+      await runAuditedExecutorCommandAsync({
+        command: process.execPath,
+        args: ['-e', `require('node:fs').writeFileSync(${JSON.stringify(pidPath)}, String(process.pid)); setTimeout(() => {}, 300)`],
+        cwd: tempDir,
+        timeoutSeconds: 30,
+        stateLogPath,
+        executor: cliClaudeExecutor(),
+        iteration: 1,
+        guardContext: { env: {}, ancestryCmdlines: [], statePaths: [] },
+        onSpawn: (pid) => seen.push({ pid, alive: processIsAlive(pid) }),
+      });
+      expect(seen).toHaveLength(1);
+      expect(seen[0]?.alive).toBe(true);
+      expect(String(seen[0]?.pid)).toBe(readFileSync(pidPath, 'utf8'));
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  }, 30_000);
 });

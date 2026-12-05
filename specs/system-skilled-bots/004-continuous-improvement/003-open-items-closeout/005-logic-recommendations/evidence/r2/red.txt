@@ -1,0 +1,200 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin/node: -e requires an argument
+[executor-audit] child stdout 3 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+ ❯ |process| tests/orphan-recovery.vitest.ts (8 tests | 3 failed) 7193ms
+     × recovers an orphan twice through real passes without spending attempts, and quarantines the third 1002ms
+     × names no run and reopens no session when the evidence named no run 1027ms
+     × tells a recovery of an unknown run so, and claims no reopened session 1533ms
+ ❯ |process| tests/orphan-live-child.vitest.ts (5 tests | 5 failed) 7970ms
+     × is not recovered while the child's group lives 1140ms
+     × is neither retried nor quarantined for a bot without recovery while the child lives 1000ms
+     × ends a child past its deadline the way a timeout does, then recovers the request 1028ms
+     × keeps a new run off the bot's lease while a dead run's child lives 1552ms
+     × records the child it spawns in the lease side file 3250ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/orphan-live-child.vitest.ts > an orphan whose child still works > is not recovered while the child's group lives
+AssertionError: expected [ { …(6) } ] to match object [ { …(3) } ]
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "outcome": "deferred",
+-     "reason": undefined,
++     "outcome": "retry",
++     "reason": "claim-recovered",
+      "requestId": "rq-6214e5870fd9916f10ea091f2245e62b",
+    },
+  ]
+
+ ❯ tests/orphan-live-child.vitest.ts:107:32
+    105|     const report = await drain(world, { runBot: nothing, clock: () => …
+    106|     if (!report.ok) throw new Error(report.reason);
+    107|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'd…
+       |                                ^
+    108|     expect(entries(queueOf(world).claimed)).toContain(`${requestId}.js…
+    109|     expect(groupAlive(pid)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |process| tests/orphan-live-child.vitest.ts > an orphan whose child still works > is neither retried nor quarantined for a bot without recovery while the child lives
+AssertionError: expected [ { …(6) } ] to match object [ { …(3) } ]
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "outcome": "deferred",
+-     "reason": undefined,
++     "outcome": "quarantined",
++     "reason": "claim-orphaned",
+      "requestId": "rq-caae2eb60173f7862af4f23d270a4a18",
+    },
+  ]
+
+ ❯ tests/orphan-live-child.vitest.ts:120:32
+    118|     const report = await drain(world, { runBot: nothing, clock: () => …
+    119|     if (!report.ok) throw new Error(report.reason);
+    120|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'd…
+       |                                ^
+    121|     expect(readQuarantineReasons(queueOf(world))).toEqual([]);
+    122|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |process| tests/orphan-live-child.vitest.ts > an orphan whose child still works > ends a child past its deadline the way a timeout does, then recovers the request
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/orphan-live-child.vitest.ts:132:29
+    130|     const report = await drain(world, { runBot: nothing, clock: () => …
+    131|     if (!report.ok) throw new Error(report.reason);
+    132|     expect(groupAlive(pid)).toBe(false);
+       |                             ^
+    133|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'r…
+    134|   }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |process| tests/orphan-live-child.vitest.ts > an orphan whose child still works > keeps a new run off the bot's lease while a dead run's child lives
+AssertionError: expected { kind: 'completed', …(3) } to match object { kind: 'refused', …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "kind": "refused",
+-   "reason": "lease-held",
++   "kind": "completed",
+  }
+
+ ❯ tests/orphan-live-child.vitest.ts:144:21
+    142|     const ran: CommandBuilder = () => ({ command: process.execPath, ar…
+    143|     const outcome = await runBot(world.input('reporter', { buildComman…
+    144|     expect(outcome).toMatchObject({ kind: 'refused', reason: 'lease-he…
+       |                     ^
+    145|     expect(groupAlive(pid)).toBe(true);
+    146|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |process| tests/orphan-live-child.vitest.ts > an orphan whose child still works > records the child it spawns in the lease side file
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/orphan-live-child.vitest.ts:166:18
+    164|     }
+    165|     await running;
+    166|     expect(seen).toHaveLength(1);
+       |                  ^
+    167|     expect(seen[0]?.pgid).toBe(seen[0]?.pid);
+    168|     expect(typeof seen[0]?.startToken).toBe('string');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |process| tests/orphan-recovery.vitest.ts > opt-in recovery of an orphan that had started > recovers an orphan twice through real passes without spending attempts, and quarantines the third
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/orphan-recovery.vitest.ts:111:55
+    109|       if (!report.ok) throw new Error(report.reason);
+    110|       expect(report.value.lines).toMatchObject([{ requestId, outcome: …
+    111|       expect(inboxRequest(world, requestId).attempts).toBe(0);
+       |                                                       ^
+    112|       reclaim();
+    113|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |process| tests/orphan-recovery.vitest.ts > opt-in recovery of an orphan that had started > names no run and reopens no session when the evidence named no run
+AssertionError: expected { …(2) } to match object { runId: null }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "runId": null,
++   "runId": "rq-725b1803f534caceec8cd8a1e0c7494c",
+  }
+
+ ❯ tests/orphan-recovery.vitest.ts:128:53
+    126|     if (!report.ok) throw new Error(report.reason);
+    127|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'r…
+    128|     expect(inboxRequest(world, requestId).recovery).toMatchObject({ ru…
+       |                                                     ^
+    129|   });
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |process| tests/orphan-recovery.vitest.ts > opt-in recovery of an orphan that had started > tells a recovery of an unknown run so, and claims no reopened session
+AssertionError: expected 'failed' to be 'completed' // Object.is equality
+
+Expected: "completed"
+Received: "failed"
+
+ ❯ tests/orphan-recovery.vitest.ts:145:26
+    143|       request: { kind: 'queued', requestId: 'rq-unknown', source: 'web…
+    144|     }));
+    145|     expect(outcome.kind).toBe('completed');
+       |                          ^
+    146|     const prompt = readFileSync(promptFile, 'utf8');
+    147|     expect(prompt).toContain('whose run id is unknown');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 5 passed (13)
+   Start at  00:22:47
+   Duration  8.76s (transform 995ms, setup 0ms, import 1.38s, tests 15.16s, environment 0ms)
+
+EXIT 1

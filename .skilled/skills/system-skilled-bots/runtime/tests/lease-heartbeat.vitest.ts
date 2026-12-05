@@ -129,6 +129,22 @@ describe('a reclaimed lease whose pid now belongs to a later process', () => {
     const sidePath = `${lock}.run.json`;
     const side = JSON.parse(readFileSync(sidePath, 'utf8')) as { ownerPid: number };
     writeFileSync(sidePath, JSON.stringify({ ...side, ownerPid: process.pid }));
+    // The killed run's executor child still works in its own group and would keep the bot busy, so it is ended first.
+    if (stubPid !== undefined) {
+      try {
+        process.kill(-stubPid, 'SIGKILL');
+      } catch {
+        // Already gone.
+      }
+      await waitFor(() => {
+        try {
+          process.kill(-(stubPid as number), 0);
+          return false;
+        } catch {
+          return true;
+        }
+      });
+    }
 
     writeFileSync(join(world.home, 'fast-flag'), '');
     const next = await runBot(world.input('slow'));

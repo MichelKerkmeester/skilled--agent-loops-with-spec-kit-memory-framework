@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.52.0
+version: 1.2.53.0
 ---
 
 # Skilled Bots User Guide
@@ -1073,7 +1073,9 @@ The channel is `telegram`, `slack`, `signal` or `whatsapp`, and the provider is 
 
 One pass runs one request at a time by default, so a long run holds every other bot's request. `"drainLanes": <n>` in `bots/config.json`, from 1 to 8, lets a pass run up to that many bots at once. A bot that works in its own worktree or under a read-only sandbox gets a lane of its own, and every bot that writes the shared checkout shares one lane, so two such bots never edit the checkout at once. A bot worktree still links the shared paths into the checkout, `node_modules` and `dist` by default or the `worktreeSharedPaths` list, so two worktree bots in different lanes can write those at once. Leave `drainLanes` unset when your bots build or install into them. One bot's requests always run one after another.
 
-A drain that died after it claimed a request leaves the request claimed. The next pass looks for a sign the request was dispatched: a lease side file that names it, or a run record of it. With none, the request goes back to the queue and counts one attempt. With one, it goes to quarantine as `claim-orphaned` with that sign in its detail, because running it again could repeat what the run already did. A bot that says `recovery: true` in its `BOT.md` gets such a request run again instead, at most twice in a day, and the drain line says `claim-recovered`. The run's prompt names the run it recovers and tells it to check what that run already did, such as files, commits or messages, before it acts. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it. A third orphan within the day is quarantined with `recovered twice in the last day` in its detail.
+A drain that died after it claimed a request leaves the request claimed. The next pass looks for a sign the request was dispatched: a lease side file that names it, or a run record of it. With none, the request goes back to the queue and counts one attempt. With one, it goes to quarantine as `claim-orphaned` with that sign in its detail, because running it again could repeat what the run already did. A bot that says `recovery: true` in its `BOT.md` gets such a request run again instead, at most twice per request in 24 hours, and the drain line says `claim-recovered`. A recovery spends none of the request's attempts, so the day's cap is what bounds it: the third orphan within the day is quarantined with `recovered twice in the last day` in its detail. The run's prompt names the run it recovers and tells it to check what that run already did, such as files, commits or messages, before it acts. When the sign names no run, such as a side file that does not read, the prompt says the run id is unknown and no session is reopened. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it.
+
+A run's executor child works in a process group of its own, so it can outlive a drain that dies. Each run writes the child's pid, start token, group and deadline into its lease side file. While that group still works, the next pass leaves the request in `claimed/`, prints `<request id> deferred`, and neither retries, recovers nor quarantines it, and no new run of the bot takes its lease. Once the deadline the dead run would have enforced has passed, the pass ends the group the way a timeout does, SIGTERM and then SIGKILL after 5 seconds, and judges the request as above.
 
 ### 5.6 Missed slots and full access
 

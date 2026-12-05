@@ -74,6 +74,7 @@ import { identityKey } from './identity.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { buildRequest } from './request-record.js';
 import { POSTCHECK_FAILED, RESULT_EVENT_UNRECORDED, setRunWorkflow, STOPPED_BY_OPERATOR } from './run-record.js';
+import { settleRunChild, sideFilesNaming } from './run-control.js';
 import { resolveBotContext, runBot as defaultRunBot } from './runner.js';
 import { definitionPath, readDefinition, resolveIsolation } from './definition.js';
 import { identityStatePaths, isSafeSegment, readWorkflowApproval } from './state-root.js';
@@ -151,6 +152,9 @@ export const TARGET_MISMATCH_REASON = 'target-mismatch';
  * may already have dispatched it. One with none goes back to the inbox.
  */
 export const ORPHANED_CLAIM_REASON = 'claim-orphaned';
+
+/** The line reason of an orphan held in its claim because the child its dead run started still works. */
+export const CHILD_RUNNING_REASON = 'claim-child-running';
 
 /** The line reason of an orphan that had started and goes back to the queue as a recovery. */
 export const RECOVERED_CLAIM_REASON = 'claim-recovered';
@@ -600,6 +604,17 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     const detail = orphanedClaimDetail(folders, name);
     if (detail === null) continue;
     const requestId = name.replace(/\.json$/, '');
+    // A dead run's executor child may still work in a group of its own. While it does, running the
+    // request again would run it twice, so the claim stays put; past its deadline it is ended first.
+    let childWorking = false;
+    for (const sidePath of sideFilesNaming(stateRoot, identity, requestId)) {
+      const settled = await settleRunChild(sidePath, now());
+      if (settled.state === 'working' || settled.state === 'owned') childWorking = true;
+    }
+    if (childWorking) {
+      lines.push({ requestId, outcome: 'deferred', reason: CHILD_RUNNING_REASON, runId: null, run: null, reply: null });
+      continue;
+    }
     const evidence = dispatchEvidence(stateRoot, identity, requestId, claimOwnerTime(folders, name));
     if (evidence === null) {
       const parsed = readClaimed(folders, name);
@@ -616,12 +631,14 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     let recoveredTwice = false;
     if (evidence !== null) {
       const parsed = readClaimed(folders, name);
-      if (parsed.ok && !atRetryBound(parsed.value) && botRecovers(input.checkoutRoot, parsed.value.workflowId)) {
+      // Recoveries are counted by their own stamps, not by attempts, so the day's cap is what bounds them.
+      if (parsed.ok && botRecovers(input.checkoutRoot, parsed.value.workflowId)) {
         const at = now();
         const recent = (parsed.value.recovery?.at ?? []).filter((stamp) => at.getTime() - Date.parse(stamp) < RECOVERY_WINDOW_MS);
         if (recent.length < RECOVERY_LIMIT) {
+          // Evidence that names no run, such as a side file that does not read, leaves the run unknown.
           const runId = evidence.runId ?? parsed.value.recovery?.runId ?? null;
-          const back = retryRequest(folders, name, { ...parsed.value, recovery: { runId: runId ?? requestId, at: [...recent, at.toISOString()] } }, at);
+          const back = retryRequest(folders, name, { ...parsed.value, recovery: { runId, at: [...recent, at.toISOString()] } }, at, false);
           if (!back.ok && back.reason === 'request-vanished') continue;
           if (!back.ok) return back;
           lines.push({ requestId, outcome: 'retry', reason: RECOVERED_CLAIM_REASON, runId: null, run: null, reply: null });
@@ -699,7 +716,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         // The runner writes the request join in the run's one record. The drain only sets the workflow group of a run it queued for a chain.
         request: request.kind === 'resume'
           ? { kind: 'resume', requestId: request.id, itemId: request.idempotencyKey, conversationId: request.conversationId ?? null, delivery: request.delivery ?? null, askedMessageId: dispatch.messageId }
-          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: dispatch.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey, recoveryOf: request.recovery?.runId ?? null },
+          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: dispatch.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey, ...(request.recovery !== undefined && request.recovery !== null ? { recoveryOf: request.recovery.runId } : {}) },
         ...input.runOptions,
       });
     } catch {

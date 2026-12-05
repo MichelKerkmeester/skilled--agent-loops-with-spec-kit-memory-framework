@@ -80,7 +80,7 @@ export interface QueuedRequest {
    * Set when the request goes back to the queue as a recovery: the run its dead drain had started, and
    * when each recovery of this request was queued, so a day holds at most two. Absent on any other request.
    */
-  recovery?: { runId: string; at: string[] } | null;
+  recovery?: { runId: string | null; at: string[] } | null;
 }
 
 /** The fields a caller gives to build one request. */
@@ -317,7 +317,7 @@ export function validateRequest(raw: unknown): Result<QueuedRequest> {
   if (raw.recovery !== undefined && raw.recovery !== null) {
     const recovery = raw.recovery as { runId?: unknown; at?: unknown };
     const at = recovery.at;
-    if (typeof recovery !== 'object' || typeof recovery.runId !== 'string' || !isSafeSegment(recovery.runId) || !Array.isArray(at) || at.length > 8 || !at.every((item) => typeof item === 'string' && !Number.isNaN(Date.parse(item)))) {
+    if (typeof recovery !== 'object' || (recovery.runId !== null && (typeof recovery.runId !== 'string' || !isSafeSegment(recovery.runId))) || !Array.isArray(at) || at.length > 8 || !at.every((item) => typeof item === 'string' && !Number.isNaN(Date.parse(item)))) {
       return { ok: false, reason: 'request-field-invalid', detail: 'recovery' };
     }
   }

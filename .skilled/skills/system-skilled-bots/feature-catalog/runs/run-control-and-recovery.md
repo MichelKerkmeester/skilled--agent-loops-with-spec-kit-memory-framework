@@ -9,7 +9,7 @@ trigger_phrases:
   - "stall watchdog"
   - "runs show"
   - "activity explain"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Run control and recovery
@@ -42,7 +42,11 @@ A claim whose drain died is judged by dispatch evidence: a lease side file namin
 
 ### Opt-In Recovery
 
-A bot whose `BOT.md` says `recovery: true` gets an orphan with evidence run again instead, at most twice in 24 hours. The request goes back with `recovery: {runId, at}` and the drain line reason `claim-recovered`. The recovery run's prompt names the interrupted run and tells it to check what already happened before it acts, its record keeps `request.recoveryOf`, and a `cli-pi` or `cli-claude-code` run reopens the interrupted run's session when the harness holds it. A third orphan in the window is quarantined with `recovered twice in the last day`.
+A bot whose `BOT.md` says `recovery: true` gets an orphan with evidence run again instead, at most twice per request in 24 hours, counted apart from its attempts. The request goes back with `recovery: {runId, at}` and the drain line reason `claim-recovered`. The recovery run's prompt names the interrupted run and tells it to check what already happened before it acts, its record keeps `request.recoveryOf`, and a `cli-pi` or `cli-claude-code` run reopens the interrupted run's session when the harness holds it. A third orphan in the window is quarantined with `recovered twice in the last day`. When the evidence names no run, the prompt says the run id is unknown, `recoveryOf` is null and no session is reopened.
+
+### A Dead Run's Live Child
+
+A run writes its executor child's pid, start token, process group and deadline into its lease side file once the child spawns. While a dead run's child group still works, the drain leaves its request claimed (`claim-child-running`) and a new run of the bot is refused `lease-held`. Past the deadline the group is ended the way a timeout ends it, and the request is judged as any orphan.
 
 ### Harness Session Resume
 
