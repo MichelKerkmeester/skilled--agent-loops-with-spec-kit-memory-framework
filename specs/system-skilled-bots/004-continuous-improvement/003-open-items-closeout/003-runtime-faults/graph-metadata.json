@@ -39,7 +39,7 @@
       "dispatch"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -202,7 +202,7 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
+        "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A webhook, enqueue or chat request for a bot that is inside a run counts `lease-held` as a failed attempt, so with three attempts and a drain that launchd restarts every 60 seconds it is quarantined `retry-bound` after about three minutes, and a chat request is quarantined on its first `lease-held`",
     "created_at": "2026-12-05T14:20:18Z",
-    "last_save_at": "2026-12-05T16:44:59.332Z",
+    "last_save_at": "2026-12-05T17:13:31.844Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3c98939b73cd25096cc1331df18f82a7f1f5d7a07a176052dd8ec977b493eab1",
+    "source_fingerprint": "sha256:f16abb127150e9aa6f68bf908dedb5b8c729fe2994a256429056d83c06704899",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "de3f625efbcc22906af123dac9c91b43617c5e7b450bf0c02bd5297f9dfeac1b",
+      "spec.md": "8d483bb80ca7a550ce5e896793a0ede0cd4ae335fbf7ec2d9d65b536e71b88b8",
       "plan.md": "5aa6b830375b4f02b5eddd2f82d59886dc8fdc95c8d42bfee5d65fa1f8157c3d",
-      "tasks.md": "3d680935ec73f35a0333e95ea74d235ebaa6e871a1912cc2192ca1ae46d69c17",
-      "implementation-summary.md": "31e048dfa3a6a02bbc14a3d340ec336efa7ec3fbd89dbcf78371a6d84fb1b5e1"
+      "tasks.md": "a2b00d32d7402ba38ba5209bad7b0d5db5dcc5ca9c186fab40dc3a9a141421be",
+      "implementation-summary.md": "e0215fba65baa0533634060634935a7dbaa7bab2ea81924e07906f60dd40f3b1"
     },
     "last_active_at": null
   }

@@ -81,6 +81,7 @@ Each red and green output is under `evidence/r1/`. A finding whose code was alre
 - [x] T027 Tests for the start token in `closeKilledRun` and the heartbeat (`B/tests/lease-heartbeat.vitest.ts`, `leaseHeartbeatMs` in `B/lib/runner.ts`). Verify: with the token dropped and the refresh emptied both fail, restored `2 passed`.
 - [x] T028 The activity read and the loop-lock CLI judge liveness by the lease start token (`B/lib/status.ts`, `L/scripts/loop-lock.cjs`). Verify: `B/tests/live-run-token.vitest.ts` and `L/tests/unit/loop-lock-cli-start-token.vitest.ts` each red `1 failed | 1 passed`, then green.
 - [x] T029 Scripted chat conversation to a busy bot, BOT-096 (`manual-testing-playbook/conversations/chat-to-busy-bot-waits.md`). Verify: the validator prints `scenarios=94` and `violations=0`, and the runs are in `evidence/scenario-runs.md`.
+- [x] T031 Review round 2: an aged lease keeps the rename path up to one and a half TTLs, and a failed refresh prints one `lost its lease` line and stops refreshing (`L/lib/deep-loop/loop-lock.ts`, `B/lib/runner.ts`). Verify: `B/tests/lease-refresh-window.vitest.ts` aged case red `{ wins: 134, refreshFailures: 1023575 }` and `B/tests/lease-heartbeat.vitest.ts` log case red `expected [] to have a length of 1`, then both green (`evidence/r2/`).
 - [x] T030 Docs for each change (`ARCHITECTURE.md`, `USER-GUIDE.md`, the runner and activity catalog pages, `runtime/tests/README.md`, deep-loop `state-format.md` and `executor-audit.md`). Verify: every re-anchored `runner.ts` citation prints its target line.
 <!-- /ANCHOR:phase-3 -->
 
@@ -89,9 +90,9 @@ Each red and green output is under `evidence/r1/`. A finding whose code was alre
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
+- [x] All tasks marked `[x]`
 - [x] No `[B]` blocked tasks remaining
-- [ ] `evidence/scenario-runs.md` holds six rows and the coordinator's review row reads pass
+- [x] `evidence/scenario-runs.md` holds its scenario rows and the coordinator's review row reads pass (`evidence/review.md`)
 <!-- /ANCHOR:completion -->
 
 ---

@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.44.0
+version: 1.2.45.0
 ---
 
 # Skilled Bots User Guide
@@ -2613,7 +2613,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <id> refused before dispatch (needs-you-unreadable)` | an item file does not read and may be this bot's, and the detail names the ids | repair or remove that item file |
 | `bots: <id> refused before dispatch (needs-you-unlistable)` | the needs-you folder could not be listed, so an open item of this bot may be in it | check the folder's permissions |
 | `bots: <id> refused before dispatch (resume-item-invalid)` | the item a resume names does not read, or its parked prompt does not name the parked tree | `bots inbox`, then answer the item again |
-| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid. A lease whose pid is gone, or whose pid now belongs to a process that started at another time, reads as stale and is reclaimed instead. The running bot refreshes its lease in place, so the lease never looks free while that run lives | wait for that run, or check the pid |
+| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid. A lease whose pid is gone, or whose pid now belongs to a process that started at another time, reads as stale and is reclaimed instead. The running bot refreshes its lease in place, so the lease never looks free while that run lives. A run whose refresh fails prints `bots: <bot> run <run id> lost its lease; another run of the bot may start beside it` once and finishes its work | wait for that run, or check the pid |
 | `bots: <id> refused before dispatch (paused)` | `bots pause <id>` was run | `bots resume <id>` |
 | `bots: <id> refused before dispatch (precheck-failed)` | the precheck exited non-zero, was killed or ran past 60 seconds, and the detail reads `exit <n>`, `killed by <signal>` or `timed out after 60000 ms; its process group was ended` | run the `precheck` command by hand in the checkout |
 | `bots: <id> refused before dispatch (precheck-silent)` | the precheck printed `[SILENT]`, so the run was skipped on purpose | nothing, the skip is the outcome you asked for |

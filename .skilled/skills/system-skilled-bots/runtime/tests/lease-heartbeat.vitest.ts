@@ -11,7 +11,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { runBot } from '../lib/runner.js';
 import { readRunRecord } from '../lib/run-record.js';
@@ -66,6 +66,36 @@ describe('run lease heartbeat', () => {
     }
     await running;
     expect(seen.size).toBeGreaterThanOrEqual(3);
+  }, 60_000);
+});
+
+describe('a run whose lease refresh fails', () => {
+  it('says on stderr that the run lost its lease, once', async () => {
+    const world = botWorld();
+    approveBots(world);
+    const leases = identityStatePaths(world.stateRoot, IDENTITY).leases;
+    const written: string[] = [];
+    const spy = vi.spyOn(process.stderr, 'write').mockImplementation((chunk: string | Uint8Array) => {
+      written.push(String(chunk));
+      return true;
+    });
+    try {
+      const running = runBot({
+        ...world.input('slow', { buildCommand: () => ({ command: '/bin/sh', args: ['-c', 'sleep 3'] }) }),
+        leaseHeartbeatMs: 200,
+      });
+      await waitFor(() => leaseLock(leases) !== null);
+      const lock = leaseLock(leases) as string;
+      // Another owner's record now sits at the lease, so this run's refresh no longer matches.
+      const held = JSON.parse(readFileSync(lock, 'utf8')) as Record<string, unknown>;
+      writeFileSync(lock, `${JSON.stringify({ ...held, acquire_nonce: 'another-owner' }, null, 2)}\n`);
+      await running;
+    } finally {
+      spy.mockRestore();
+    }
+    const lost = written.filter((line) => line.includes('lost its lease'));
+    expect(lost).toHaveLength(1);
+    expect(lost[0]).toMatch(/^bots: slow run \S+ lost its lease/);
   }, 60_000);
 });
 

@@ -29,7 +29,7 @@ const loopLockUrl = pathToFileURL(resolve(runtimeRoot, '..', '..', 'system-deep-
 const CONTEST_MS = 4_000;
 
 const HOLDER_SCRIPT = `
-const [runnerUrl, loopLockUrl, lease, contestMs] = process.argv.slice(2);
+const [runnerUrl, loopLockUrl, lease, contestMs, ageMs] = process.argv.slice(2);
 const runner = await import(runnerUrl);
 const lock = await import(loopLockUrl);
 const now = new Date().toISOString();
@@ -44,7 +44,9 @@ const end = Date.now() + Number(contestMs) + 500;
 let refreshes = 0;
 let failures = 0;
 while (Date.now() < end) {
-  if (runner.refreshRunLease(lease, acquired.lock.acquireNonce ?? null)) refreshes += 1;
+  // A positive age keeps every refreshed record that old, the way a run that slept through its
+  // heartbeats meets its lease on wake.
+  if (runner.refreshRunLease(lease, acquired.lock.acquireNonce ?? null, new Date(Date.now() - Number(ageMs)))) refreshes += 1;
   else failures += 1;
 }
 console.log(JSON.stringify({ refreshes, failures }));
@@ -64,52 +66,61 @@ function contender(): LoopLockData {
   } as LoopLockData;
 }
 
+async function contest(ageMs: number): Promise<void> {
+  const dir = mkdtempSync(join(tmpdir(), 'bots-lease-refresh-'));
+  const lease = join(dir, 'lease.lock');
+  const scriptPath = join(dir, 'holder.mjs');
+  writeFileSync(scriptPath, HOLDER_SCRIPT);
+  try {
+    const child = spawn(process.execPath, ['--import', 'tsx', scriptPath, runnerUrl, loopLockUrl, lease, String(CONTEST_MS), String(ageMs)], {
+      cwd: runtimeRoot,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk: string) => { stderr += chunk; });
+    const ready = new Promise<void>((resolveReady, reject) => {
+      child.stdout.on('data', (chunk: string) => {
+        stdout += chunk;
+        if (stdout.includes('"ready":true')) resolveReady();
+        if (stdout.includes('"ready":false')) reject(new Error('holder could not acquire'));
+      });
+      child.on('exit', () => reject(new Error(`holder exited early: ${stderr}`)));
+    });
+    const exited = new Promise<void>((resolveExit) => child.on('exit', () => resolveExit()));
+    await ready;
+
+    let wins = 0;
+    let attempts = 0;
+    const end = Date.now() + CONTEST_MS;
+    while (Date.now() < end) {
+      attempts += 1;
+      const result = acquireLoopLock(lease, contender());
+      if (result.acquired) {
+        wins += 1;
+        releaseLoopLock(lease, process.pid, result.lock.acquireNonce);
+      }
+    }
+    await exited;
+
+    const summary = JSON.parse(stdout.trim().split('\n').pop() ?? '{}') as { refreshes?: number; failures?: number };
+    expect({ wins, refreshFailures: summary.failures }).toEqual({ wins: 0, refreshFailures: 0 });
+    expect(attempts).toBeGreaterThan(100);
+    expect(summary.refreshes ?? 0).toBeGreaterThan(10);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 describe('run lease refresh', () => {
   it('never lets a second run take the lease while the holder refreshes it', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'bots-lease-refresh-'));
-    const lease = join(dir, 'lease.lock');
-    const scriptPath = join(dir, 'holder.mjs');
-    writeFileSync(scriptPath, HOLDER_SCRIPT);
-    try {
-      const child = spawn(process.execPath, ['--import', 'tsx', scriptPath, runnerUrl, loopLockUrl, lease, String(CONTEST_MS)], {
-        cwd: runtimeRoot,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-      let stdout = '';
-      let stderr = '';
-      child.stdout.setEncoding('utf8');
-      child.stderr.setEncoding('utf8');
-      child.stderr.on('data', (chunk: string) => { stderr += chunk; });
-      const ready = new Promise<void>((resolveReady, reject) => {
-        child.stdout.on('data', (chunk: string) => {
-          stdout += chunk;
-          if (stdout.includes('"ready":true')) resolveReady();
-          if (stdout.includes('"ready":false')) reject(new Error('holder could not acquire'));
-        });
-        child.on('exit', () => reject(new Error(`holder exited early: ${stderr}`)));
-      });
-      const exited = new Promise<void>((resolveExit) => child.on('exit', () => resolveExit()));
-      await ready;
+    await contest(0);
+  }, 30_000);
 
-      let wins = 0;
-      let attempts = 0;
-      const end = Date.now() + CONTEST_MS;
-      while (Date.now() < end) {
-        attempts += 1;
-        const result = acquireLoopLock(lease, contender());
-        if (result.acquired) {
-          wins += 1;
-          releaseLoopLock(lease, process.pid, result.lock.acquireNonce);
-        }
-      }
-      await exited;
-
-      const summary = JSON.parse(stdout.trim().split('\n').pop() ?? '{}') as { refreshes?: number; failures?: number };
-      expect({ wins, refreshFailures: summary.failures }).toEqual({ wins: 0, refreshFailures: 0 });
-      expect(attempts).toBeGreaterThan(100);
-      expect(summary.refreshes ?? 0).toBeGreaterThan(10);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
+  it('never lets a second run take a lease that went a TTL without a heartbeat, as after a sleep', async () => {
+    // Twelve minutes is past the ten minute TTL and short of the twenty that make the lease stale.
+    await contest(12 * 60_000);
   }, 30_000);
 });

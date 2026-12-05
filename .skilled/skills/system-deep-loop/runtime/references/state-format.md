@@ -9,7 +9,7 @@ trigger_phrases:
   - "graphEvents"
 importance_tier: important
 contextType: implementation
-version: 1.4.3.0
+version: 1.4.4.0
 ---
 
 # Deep Loop Runtime State Format
@@ -134,7 +134,7 @@ Acquire behavior:
 Refresh behavior:
 
 - `refreshLoopLock` moves the lock to a claim file, rewrites it and links it back, so it never overwrites another owner's lock, and for that moment the lock path is empty.
-- `refreshLoopLockInPlace` writes the new record to a temp file and renames it over the lock, so the path always holds a complete record and a file-only acquirer never finds it free. It does this only while the record it read is younger than its TTL, because a reclaimer replaces only a record it judged stale, which takes twice the TTL. An older record is refreshed through `refreshLoopLock`.
+- `refreshLoopLockInPlace` writes the new record to a temp file and renames it over the lock, so the path always holds a complete record and a file-only acquirer never finds it free. It does this only while the record it read is younger than one and a half TTLs, because a reclaimer replaces a live owner's record only past twice the TTL, which leaves half a TTL between the read and the earliest reclaim. An older record is refreshed through `refreshLoopLock`.
 - The `loop-lock.cjs` status verb carries `owner_start_token` into the same staleness check, and reports `alive` from the pid and that token.
 
 ---

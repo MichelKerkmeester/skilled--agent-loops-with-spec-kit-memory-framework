@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults"
     last_updated_at: "2026-12-05T18:00:00Z"
     last_updated_by: "runtime-lane"
-    recent_action: "Fixed the eight review round 1 findings and ran BOT-092 and BOT-096"
-    next_safe_action: "Coordinator review of round 1 at Opus medium"
+    recent_action: "Fixed the review round 2 P2 and closed the packet"
+    next_safe_action: "Coordinator merges the lane"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "runtime-lane-003"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 003-runtime-faults |
-| **Completed** | 2026-12-05, review pending |
+| **Completed** | 2026-12-05, review round 2 PASS |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -107,6 +107,10 @@ The review returned REVISE with three P1 and five P2 findings. Each was confirme
 
 The shared contract callers were listed before the edit. `runAuditedExecutorCommandAsync` has one production caller, the bots dispatch at `runtime/lib/dispatch.ts:870`, plus tests; the blocking `runAuditedExecutorCommand` and its caller `system-deep-loop/runtime/scripts/dispatch-iteration.cjs:394` are untouched. `refreshLoopLock` keeps its body and its callers (`startHeartbeat` in `loop-lock.ts` and `scripts/loop-lock.cjs`), and the new `refreshLoopLockInPlace` has the bots runner as its one caller. The rename-over design was chosen over changing `refreshLoopLock` itself, because the deep-loop test `does not clobber a lock reclaimed after a stale refresh read` pins the claim path's no-clobber guarantee for its existing callers.
 
+### Review round 2
+
+The second review passed with one P2. A lease whose heartbeat came back more than one TTL late, as after a laptop sleep, still went through the claim-path refresh, which moves the lease aside for a moment, and the heartbeat ignored a refresh that failed. The in-place refresh now renames over the lease while its heartbeat is under one and a half TTLs. A live owner's lease is reclaimable only past two TTLs (`isStaleLoopLock`), so 1.5 leaves half a TTL, five minutes for a bot run, between the read and the earliest reclaim, and covers a sleep of up to fifteen minutes. A failed refresh now prints `bots: <bot> run <run id> lost its lease; another run of the bot may start beside it` once on stderr and stops the timer. The run itself goes on, because ending it mid-dispatch would lose its work, and the line tells the operator a second run may be beside it. The aged case failed `{ wins: 134, refreshFailures: 1023575 }` before the fix and the log case `expected [] to have a length of 1`, and both pass after (`evidence/r2/`). The race cannot be driven from the CLI, which `evidence/scenario-runs.md` records.
+
 The deferred-chat notice the review named belongs in `bots.cjs`, which this round did not edit, so it stays with child 005.
 <!-- /ANCHOR:how-delivered -->
 
@@ -132,9 +136,9 @@ The deferred-chat notice the review named belongs in `bots.cjs`, which this roun
 
 | Check | Result |
 |-------|--------|
-| Bots runtime suite, suite lock | PASS: 78 files, 1667 tests, exit 0 (baseline 74 files, 1654 tests). After review round 1: 81 files, 1672 tests, exit 0 (round 1 start: 78 files, 1667 tests) |
+| Bots runtime suite, suite lock | PASS: 78 files, 1667 tests, exit 0 (baseline 74 files, 1654 tests). After review round 1: 81 files, 1672 tests, exit 0 (round 1 start: 78 files, 1667 tests). After review round 2: 81 files, 1674 tests, exit 0 |
 | Bots runtime typecheck | PASS: no error |
-| Deep-loop suite, suite lock | PASS: 228 files, 4090 passed, 11 skipped, 0 failed (baseline 4078 passed, 2 failed). After review round 1: 231 files, 4098 passed, 11 skipped, 0 failed, exit 0 (round 1 start: 228 files, 4090 passed, 11 skipped) |
+| Deep-loop suite, suite lock | PASS: 228 files, 4090 passed, 11 skipped, 0 failed (baseline 4078 passed, 2 failed). After review round 1: 231 files, 4098 passed, 11 skipped, 0 failed, exit 0 (round 1 start: 228 files, 4090 passed, 11 skipped). After review round 2: the same, 231 files, 4098 passed, 11 skipped, exit 0 |
 | Deep-loop `npm run typecheck` | PASS: no error |
 | Property test mutation check | PASS: releasing orphaned claims made it fail with `dispatched after it was final` |
 | Playbook validator | PASS: `scenarios=91 ... violations=0`. After the merge and BOT-096: `scenarios=94 categories=17 operator=88 ... violations=0` |
@@ -150,7 +154,7 @@ The deferred-chat notice the review named belongs in `bots.cjs`, which this roun
 1. **A deferred chat prints no notice.** `bots chat` reads only `lost-claim` and `ran` from a drain line, so a chat request that defers prints its working line, no reply and exits 1, as BOT-096 records. The notice that says the message waits for a busy bot belongs in `bots.cjs`, which child 005 owns.
 2. **The deep-loop test typecheck carries older errors.** `npm run typecheck:tests` there reports 216 errors, all outside the two new test files. The 23 in executor-audit and loop-lock tests are TS2739 fixtures missing `ExecutorConfig` fields, a type defined in `executor-config.ts`, which this phase did not change, and no file carrying an error is one this phase edited. The review counted 216 on the merge base and 216 at its head, and this round's run also prints 216 with none in its new test files.
 3. **Scenario ids.** This lane's scenarios are BOT-091, BOT-092, BOT-093 and BOT-096 after the merge with child 001. The coverage lane adds BOT-094, BOT-095, BOT-098 and BOT-099 to the same index, and the coordinator reconciles the two when both land.
-4. **The lease refresh in place relies on the TTL margin.** A rename cannot check what it replaces, so the in-place refresh is safe only because a reclaimer replaces a record it judged stale, which takes twice the TTL, while the refresh renames only a record younger than one TTL. A wall clock that jumps forward by more than a TTL between the read and the rename would break that margin.
+4. **The lease refresh in place relies on the TTL margin.** A rename cannot check what it replaces, so the in-place refresh is safe only because a reclaimer replaces a live owner's record only past two TTLs, while the refresh renames only a record younger than one and a half TTLs. A wall clock that jumps forward, or a system suspend that lands, by more than half a TTL between the read and the rename breaks that margin. A run that slept longer than one and a half TTLs refreshes through the claim path, where a drain on wake can take its lease; the run then prints its `lost its lease` line and finishes.
 <!-- /ANCHOR:limitations -->
 
 ---

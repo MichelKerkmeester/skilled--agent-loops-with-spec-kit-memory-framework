@@ -7,7 +7,7 @@ trigger_phrases:
   - "run a bot manually"
   - "/bots:run"
   - "bot run exit codes"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Bot runner (bots run)
@@ -38,7 +38,7 @@ The precheck is a shell command that runs in the checkout in a process group of 
 
 ### Lease, Timeout And Kill
 
-The lease is the deep-loop loop lock, keyed by bot, repository and spec target and never by a checkout path, and it is released on every exit path the process survives. It lives for 10 minutes past its last heartbeat and reads stale after 20 minutes with no heartbeat, or at once when its owner is gone. A timer that belongs to the run refreshes it every 15 seconds, and the dispatch leaves the event loop free, so the heartbeat lands while the child works and the lease stays short. Two runs in flight in one process each hold their own timer, so neither one refreshes the other's lease. The refresh renames a fresh record over the lease rather than moving the lease aside, so a drain or a scheduled fire never finds the lease missing while the run lives.
+The lease is the deep-loop loop lock, keyed by bot, repository and spec target and never by a checkout path, and it is released on every exit path the process survives. It lives for 10 minutes past its last heartbeat and reads stale after 20 minutes with no heartbeat, or at once when its owner is gone. A timer that belongs to the run refreshes it every 15 seconds, and the dispatch leaves the event loop free, so the heartbeat lands while the child works and the lease stays short. Two runs in flight in one process each hold their own timer, so neither one refreshes the other's lease. The refresh renames a fresh record over the lease rather than moving the lease aside, so a drain or a scheduled fire never finds the lease missing while the run lives, including a run that slept through its heartbeats for up to one and a half TTLs. A refresh that fails prints one `lost its lease` line on stderr and the run finishes without refreshing.
 
 The lease records the start token of its owner, the time that process started, read with `ps -o lstart=` under `LC_ALL=C` and `TZ=UTC` so one process always gives the same token. A lease whose pid now belongs to a later process is as stale as one whose pid is gone, because the live process under that pid started at another time than the recorded token. A record with no token keeps the pid-only rule, and a token that cannot be read counts as alive rather than gone.
 

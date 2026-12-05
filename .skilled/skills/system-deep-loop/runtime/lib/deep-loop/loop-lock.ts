@@ -835,17 +835,27 @@ export function refreshLoopLock(
 }
 
 /**
+ * The heartbeat age, in TTLs, under which the in-place refresh renames over the
+ * lock. A reclaim of a live owner's lock needs an age over 2 TTLs, so 1.5 keeps
+ * half a TTL between the read and the earliest reclaim.
+ */
+const IN_PLACE_REFRESH_AGE_FACTOR = 1.5;
+
+/**
  * Refresh the owner's heartbeat without ever leaving the lock path empty.
  *
  * `refreshLoopLock` moves the lock aside while it rewrites it, and for that
  * moment a file-only acquirer finds no lock and takes it. This form writes the
  * new record to a temp file and renames it over the lock, so the path always
  * holds a complete record. A rename cannot check what it replaces, so it is
- * used only while the record it read is fresh: a reclaimer replaces only a
- * record it judged stale, and a record whose heartbeat is younger than its
- * TTL cannot read stale, which needs twice the TTL, in the moment between
- * this read and this rename. A record already past its TTL takes the claim
- * path of `refreshLoopLock`, which never overwrites another owner's lock.
+ * used only while the record it read is short of the reclaim age: a reclaimer
+ * replaces a live owner's record only once its heartbeat is more than twice the
+ * TTL old, and the rename runs while the heartbeat is under one and a half
+ * TTLs, which leaves half a TTL between this read and the earliest reclaim.
+ * That covers a run that slept through its heartbeats for over a TTL and
+ * wakes beside a drain. A record past one and a half TTLs takes the claim path
+ * of `refreshLoopLock`, which never overwrites another owner's lock, and is
+ * near enough to the reclaim age that an acquirer may take it anyway.
  *
  * @param lockPath - File path for the lock file.
  * @param ownerPid - PID of the owning process (must match current owner).
@@ -867,7 +877,7 @@ export function refreshLoopLockInPlace(
   const heartbeatMs = Date.parse(holder.lastHeartbeatIso);
   const ttlMs = Number.isFinite(holder.ttlMs) ? holder.ttlMs : 0;
   const wallNowMs = Date.now();
-  if (!Number.isFinite(heartbeatMs) || wallNowMs - heartbeatMs >= ttlMs) {
+  if (!Number.isFinite(heartbeatMs) || wallNowMs - heartbeatMs >= IN_PLACE_REFRESH_AGE_FACTOR * ttlMs) {
     return refreshLoopLock(lockPath, ownerPid, now, options);
   }
 

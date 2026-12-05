@@ -11,16 +11,16 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults"
     last_updated_at: "2026-12-05T17:30:00Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_by: "runtime-lane"
+    recent_action: "Met every completion criterion and closed the packet"
+    next_safe_action: "Coordinator merges the lane"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "runtime-lane-003"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -56,12 +56,12 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npx vitest run tests/queue-property.vitest.ts tests/busy-wait.vitest.ts tests/pid-reuse.vitest.ts tests/dispatch-group.vitest.ts` exits 0.
-- [ ] `cd .skilled/skills/system-deep-loop/runtime && npx vitest run tests/unit/loop-lock-start-token.vitest.ts tests/unit/executor-audit-async-parity.vitest.ts tests/unit/executor-audit-process-group.vitest.ts` exits 0.
-- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0, and `cd .skilled/skills/system-deep-loop/runtime && npm test` reports no failed test.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0`, and `rg -c '^\| BOT-(091|092|093) \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/scenario-runs.md` prints `8`.
-- [ ] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/review.md` prints at least `1`.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults --strict` prints `RESULT: PASSED`.
+- [x] `cd .skilled/skills/system-skilled-bots/runtime && npx vitest run tests/queue-property.vitest.ts tests/busy-wait.vitest.ts tests/pid-reuse.vitest.ts tests/dispatch-group.vitest.ts` exits 0.
+- [x] `cd .skilled/skills/system-deep-loop/runtime && npx vitest run tests/unit/loop-lock-start-token.vitest.ts tests/unit/executor-audit-async-parity.vitest.ts tests/unit/executor-audit-process-group.vitest.ts` exits 0.
+- [x] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0, and `cd .skilled/skills/system-deep-loop/runtime && npm test` reports no failed test.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0`, and `rg -c '^\| BOT-(091|092|093) \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/scenario-runs.md` prints `8`.
+- [x] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/review.md` prints at least `1`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -85,6 +85,8 @@ and findings belong here.
 | Async dispatch (1.2) | Done | `dispatch-group.vitest.ts` 3 red, then green. Parity tests 5 red, then green |
 | Full gates | Done | Bots 78 files, 1667 passed. Deep-loop 4090 passed, 0 failed |
 | Scenario runs (Q146) | Done | `evidence/scenario-runs.md`: six PASS rows, after three scenario fixes found by the first live runs |
+| Review round 1 | Done | REVISE 0/3/5, all eight fixed in `19ece40b2d6`, each red then green (`evidence/r1/`); BOT-092 rerun and BOT-096 added, four PASS rows |
+| Review round 2 | Done | PASS 0/0/1; the aged-lease P2 fixed red then green (`evidence/r2/`), review rows in `evidence/review.md` |
 
 ### Deviations and findings
 

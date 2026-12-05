@@ -1299,11 +1299,20 @@ async function runSeeded(
     writeStateAtomic(sidePath, { ownerPid: process.pid, acquireNonce: nonce, seed } satisfies LeaseSideFile);
     // A timer per run rather than the loop lock's one shared heartbeat, because two runs
     // can now be in flight in one process and the shared heartbeat serves only the latest.
+    // A refresh that returns false means the lease is no longer this run's, so another run
+    // of the bot may start. The run is not stopped, because ending it mid-dispatch would lose
+    // its work; it says so once on stderr and stops refreshing a lease it no longer holds.
     heartbeat = setInterval(() => {
+      let refreshed: boolean;
       try {
-        refreshRunLease(lease, nonce);
+        refreshed = refreshRunLease(lease, nonce);
       } catch {
-        // A refresh that fails leaves the lease to its TTL, and the run goes on.
+        // A refresh that throws leaves the lease to its TTL, and the next tick tries again.
+        return;
+      }
+      if (!refreshed) {
+        process.stderr.write(`bots: ${input.botId} run ${seed.runId} lost its lease; another run of the bot may start beside it\n`);
+        if (heartbeat !== null) clearInterval(heartbeat);
       }
     }, input.leaseHeartbeatMs ?? LEASE_HEARTBEAT_INTERVAL_MS);
     heartbeat.unref();

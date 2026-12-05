@@ -28,7 +28,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "runtime-lane-003"
       parent_session_id: null
-    completion_pct: 5
+    completion_pct: 100
     open_questions: []
     answered_questions:
       - "Q142: fast-check may be installed as a devDependency of the bots runtime"
@@ -56,7 +56,7 @@ Fable's second review found three runtime faults the first review missed: a requ
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-05 |
 | **Branch** | `worktrees/655-openbot-closeout-runtime` |
 | **Parent Spec** | ../spec.md |
