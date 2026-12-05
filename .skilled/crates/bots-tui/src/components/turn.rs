@@ -14,7 +14,7 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::markdown::md_spans;
-use crate::components::status_mark::{marker, state_color};
+use crate::components::status_mark::{marker, state_chip, state_color};
 use crate::ids::EpochMs;
 use crate::layout::chat::{chat_text_lines, TextLine};
 use crate::model::{parse_utc, Message, Role, RunState};
@@ -161,47 +161,48 @@ fn reply_line(
     let body = look.role(|roles| roles.turn_text);
     // A reply with no text says so in the muted ink, so its mark never stands alone on the row.
     if text.first && message.text.trim().is_empty() {
-        let (mark, style) = reply_mark(message, look);
-        return clip_spans(
-            vec![
-                Span::styled(format!("{mark} "), style),
-                Span::styled("(empty reply)", look.role(|roles| roles.row_meta)),
-            ],
-            width,
-            ellipsis,
-        );
+        let mut spans = mark_spans(message, look, body);
+        spans.push(Span::styled(
+            "(empty reply)",
+            look.role(|roles| roles.row_meta),
+        ));
+        return clip_spans(spans, width, ellipsis);
     }
     let Some(md) = &text.md else {
         let line = printable(&text.line);
         if !text.first {
             return Line::styled(clip(&format!("  {line}"), width, ellipsis), body);
         }
-        let (mark, style) = reply_mark(message, look);
-        return clip_spans(
-            vec![
-                Span::styled(format!("{mark} "), style),
-                Span::styled(line, body),
-            ],
-            width,
-            ellipsis,
-        );
+        let mut spans = mark_spans(message, look, body);
+        spans.push(Span::styled(line, body));
+        return clip_spans(spans, width, ellipsis);
     };
     // A rendered line draws each run in its own role, behind the mark or the hang that keeps the
     // reply's column.
-    let lead = if text.first {
-        let (mark, style) = reply_mark(message, look);
-        Span::styled(format!("{mark} "), style)
+    let mut spans = if text.first {
+        mark_spans(message, look, body)
     } else {
-        Span::styled("  ", body)
+        vec![Span::styled("  ", body)]
     };
-    let mut spans = vec![lead];
     spans.extend(md_spans(look, md, highlight));
     clip_spans(spans, width, ellipsis)
 }
 
+/// The mark a reply opens on and the space after it. A mark on a chip keeps the chip to its own
+/// cell, so the space after it stands on the surface under the reply like the text does.
+fn mark_spans(message: &Message, look: &Look, body: Style) -> Vec<Span<'static>> {
+    let (mark, style) = reply_mark(message, look);
+    if style.bg.is_some() && style.bg != body.bg {
+        vec![Span::styled(mark, style), Span::styled(" ", body)]
+    } else {
+        vec![Span::styled(format!("{mark} "), style)]
+    }
+}
+
 /// The mark a reply opens on and the ink it draws in: the reply bullet for a plain reply, the
-/// failed mark for a text that begins `failed: `, the needs-you mark for one that begins
-/// `needs you: ` and a question mark for a role this build does not know.
+/// failed mark for a text that begins `failed: `, standing on its chip where the look draws one,
+/// the needs-you mark for one that begins `needs you: ` and a question mark for a role this build
+/// does not know.
 fn reply_mark(message: &Message, look: &Look) -> (&'static str, Style) {
     let body = look.role(|roles| roles.turn_text);
     if matches!(message.role, Role::Unknown(_)) {
@@ -213,7 +214,7 @@ fn reply_mark(message: &Message, look: &Look) -> (&'static str, Style) {
     }
     if message.text.starts_with("failed: ") {
         let state = RunState::Failed;
-        return (marker(&state, look), state_color(look, &state));
+        return (marker(&state, look), state_chip(look, &state));
     }
     (look.glyph(|glyphs| glyphs.reply), body)
 }
@@ -358,9 +359,9 @@ mod tests {
         }
     }
 
-    /// A reply opens on the reply bullet, and the mark a failed or a needs-you reply opens on
-    /// carries that state's own ink, so the word after it is not the only thing that tells them
-    /// apart with colour off.
+    /// A reply opens on the reply bullet, a failed reply's mark stands on the failed chip where
+    /// the look draws one, and a needs-you reply's mark carries that state's own ink, so the glyph
+    /// and the word tell the states apart even where no chip draws.
     #[test]
     fn a_reply_opens_on_the_mark_its_state_names() {
         let look = Look::new(&SHEET, Tier::C256, false, false);
@@ -375,7 +376,7 @@ mod tests {
                 Role::Bot,
                 "failed: environment",
                 "\u{2717} ",
-                look.role(|roles| roles.mark_failed),
+                state_chip(&look, &RunState::Failed),
             ),
             (
                 Role::Bot,
@@ -392,9 +393,42 @@ mod tests {
         ] {
             let state = state(vec![message(role, words, WEEK_AGO)]);
             let line = text_line(&state, &look, &text(&state, 0, 80), 80);
-            assert_eq!(line.spans[0].content.as_ref(), mark, "for {words:?}");
+            // A mark on a chip keeps the chip to its own cell, so its space is the next span.
+            let lead: String = line.spans[..line.spans.len().min(2)]
+                .iter()
+                .map(|span| span.content.as_ref())
+                .collect::<String>()
+                .chars()
+                .take(mark.chars().count())
+                .collect();
+            assert_eq!(lead, mark, "for {words:?}");
             assert_eq!(line.spans[0].style, style, "for {words:?}");
         }
+    }
+
+    /// A failed reply's mark stands on the failed chip where the look draws one, so the failure
+    /// reads as a chip on the mark rather than as a fill across the words under it.
+    #[test]
+    fn a_failed_reply_mark_takes_the_failed_chip() {
+        let state = state(vec![message(
+            Role::Bot,
+            "failed: the cache key is gone",
+            WEEK_AGO,
+        )]);
+        let filled = Look::new(&SHEET, Tier::Rgb, false, false);
+        let line = text_line(&state, &filled, &text(&state, 0, 80), 80);
+        assert_eq!(
+            line.spans[0].style,
+            state_chip(&filled, &RunState::Failed),
+            "the failed mark stands on its chip"
+        );
+        let bare = Look::new(&SHEET, Tier::C16, false, false);
+        let line = text_line(&state, &bare, &text(&state, 0, 80), 80);
+        assert_eq!(
+            line.spans[0].style,
+            state_color(&bare, &RunState::Failed),
+            "the 16-colour tier draws no chip"
+        );
     }
 
     /// A reply's second line hangs two columns in with no mark of its own, and a list item or a

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.43.0
+version: 1.0.44.0
 ---
 
 # Bots Terminal Screen
@@ -43,7 +43,8 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 ### Key Sources
 
 - `.skilled/crates/bots-tui/src/keys/` - the key table, the eight contexts and the menu entries.
-- `.skilled/crates/bots-tui/src/style/` - the style sheet, its three colour tiers, the glyph table and the ASCII stand-ins.
+- `.skilled/crates/bots-tui/src/style/` - the style sheet, its three colour tiers, its surface pairs, the glyph table and the ASCII stand-ins.
+- `.skilled/crates/bots-tui/src/terminal.rs` - the terminal guard, the start-up background query and the synchronized-output bracket.
 - `.skilled/crates/bots-tui/src/text/` - the sanitiser and the one age formatter.
 - `.skilled/crates/bots-tui/src/layout/` - the five bands, the body split, the pane geometry and the docked panels.
 - `.skilled/crates/bots-tui/src/screens/` - the shell's draw order and the four pane bodies.
@@ -328,7 +329,7 @@ The panel docks to the bottom of the main pane, and its title line carries `<n> 
 
 ### Themes and Rendered Replies
 
-`--theme` takes `system`, `dark`, `light` or `mono` and defaults to `system`, and `bots ui --theme <name>` passes it to `bots-ui`. `dark` lifts the quiet text to grey for a dark background. `light` darkens the quiet text, draws the accent and the working mark in blue and a stale reading in magenta, keeps the needs-you orange and gives the operator's band its light pair. `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` draw without colour whatever `--theme` says, and the theme list then offers Mono alone. Every theme keeps each glyph and each label.
+`--theme` takes `system`, `dark`, `light` or `mono` and defaults to `system`, and `bots ui --theme <name>` passes it to `bots-ui`. `dark` lifts the quiet text to grey for a dark background. `light` darkens the quiet text, draws the accent and the working mark in blue and a stale reading in magenta, keeps the needs-you orange and gives the operator's band its light pair. `mono` draws no colour and no fill. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` draw without colour and without a fill whatever `--theme` says, and the theme list then offers Mono alone. Every theme keeps each glyph and each label.
 
 `Alt+T` in `main` opens the theme list under the pane. Footer line 1 reads `↑↓ preview · Enter keep · Esc restore`. `Up` and `Down` preview the theme under the cursor on the whole screen, `Enter` keeps it and `Esc` puts back the theme the list opened on. Without Option as Meta `Alt+T` arrives as a plain character that `main` ignores, and the `--theme` flag is the fallback.
 
@@ -360,6 +361,8 @@ A glyph is shorthand for a state and is never the only thing that says which sta
 Two characters are easy to get wrong. `⊘` is U+2298 CIRCLED DIVISION SLASH and not a dash, and `·` is U+00B7 MIDDLE DOT and not a period. The ASCII column's `-` is the hyphen-minus, which is the point of the fallback.
 
 The marker reads the row's own `state` and not its group's `id`, so a row whose `state` disagrees with the group it sits in draws the marker its `state` names. A row with an empty `state` draws `?`, and the bot page beside it names the state `missing`, so an incomplete payload is a visible row rather than a skipped one.
+
+In the Activity and Inbox lists, the `●` of a `needs_you` row and the `✗` of a `failed` row draw on a one-cell chip. The chip costs no cell, because it sits where the glyph already stands, and the detail, the dock, the sidebar, the routines and the status row draw the bare glyph. At 16 colours, under mono and under `--ascii` the glyph alone draws.
 
 The inbox does not use the state markers. An item's `state` is `open`, `answered` or `expired`, and only an open item carries the `●` gutter mark. An expired or answered row draws a blank gutter and its question, dimmed under its own heading, so it cannot be read as a stopped run.
 
@@ -403,6 +406,24 @@ No cell is drawn in reverse video, so a terminal that ignores the attribute lose
 
 Every runtime string passes through one sanitiser before it reaches a cell. Each control character and each bidirectional override becomes `?`, and ordinary Unicode is kept, so a payload cannot move the cursor or reorder a cell.
 
+### The Surface Pairs
+
+Three pairs draw: chrome, raised and selection. Each is a set of six inks, its fill and the five chosen to read on it. A fourth surface, ask, resolves through the chrome pair, so the ask and the selection band never share a fill.
+
+A part draws with `Look::on(surface)`, which gives it that surface's inks, so a panel takes its text, its muted ink and its hue inks from the pair chosen against its own fill and never from the terminal's foreground. A role that carries its own pair, such as the operator's turn band or a chip, keeps it inside a surface.
+
+The pairs draw only at 256 colours and at 24-bit. A 16-colour frame, a mono frame and an `--ascii` frame draw no fill and no chip, so each is today's frame: `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` reach the mono frame, and `--ascii` keeps today's colours and glyphs.
+
+### The Background Query
+
+At start the screen asks the terminal for its background colour with an OSC 11 query and waits up to 200 ms for the reply before it draws the first frame. It asks only when stdin and stdout are both a terminal, the look is not mono and the tier is 256 colours or truecolor, and it never asks under `--ascii`.
+
+A reply of luminance 0.18 or above picks the light pairs, and a reply below it or silence picks the dark pairs. A reply that lands after the window is swallowed. `BOTS_NO_BG_QUERY=1` skips the query and its wait, and with no `--theme` named the fixed dark pairs stand. `--theme dark` and `--theme light` name the polarity and skip the query too.
+
+### Links in the Frame
+
+An `http` or `https` link in a chat reply, a detail page or the detail column is wrapped in an OSC 8 pair only when `TERM_PROGRAM` is `Orca`, `iTerm.app`, `WezTerm` or `ghostty` and the frame is neither mono nor ASCII. Every other case draws the label as plain text, and no other scheme is ever wrapped, so a `file` or a `javascript` link stays text in every terminal.
+
 ---
 
 ## 4. PANES AND COMPONENTS
@@ -421,9 +442,15 @@ The frame splits into five bands. The body takes the rows the other four leave, 
 
 Nothing is drawn until the first resize arrives, so the frame before the loop knows its size stays empty.
 
+### Synchronized Output
+
+On a terminal each drawn frame sits in a DEC mode 2026 bracket, one begin sequence before it and one end sequence after it, so a wide redraw never shows a half-painted frame. A stdout that is not a terminal, such as a pipe or a test backend, sees neither sequence. A terminal that does not know the mode ignores both, so the frame is the same, and a draw that fails between the two still writes the end sequence.
+
 ### The Top Bar
 
 The bar tries four forms and keeps the first that fits: every tab as its digit and label with the brand first and the right-hand text at the edge, then that row without the right-hand text, then the active tab's label alone with every other tab a bare digit and the right-hand text back, then that row without the right-hand text. The brand and the labels give way last, so a middling row keeps every tab and the narrowest row keeps every digit. At 80 columns with four bots the bar draws the full form, at 46 the compact form and at 24 the compact bare form.
+
+The bar draws on the chrome pair across its full width, and the active tab is cut out of it onto the terminal's own background, from the column where its `━` starts to the column where it ends, so the tab joins the background under it.
 
 The full row reads ` bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat` on the left and `4 bots` one column in from the right edge, with one blank column at each edge. The active label draws bold, the digits and the inactive labels draw muted and the Inbox count `(N)` draws bold beside its label while items are open. A tab whose label is collapsed keeps its digit alone, and a collapsed Inbox digit takes the bold weight while items are open, because that digit is the only cell left to carry the count.
 
@@ -452,6 +479,12 @@ Each surface is one value: the rows, when they were last read successfully, the 
 | `stale` | A failure and the rows from the last good read | The `rows` drawing with `stale <n>m` in the caption's place, in the page's own weight |
 
 A page names itself on its own first line, so no title stands above the list, and every page starts at the body's top left corner. A failed read never blanks a pane that has rows, because a screen that empties itself on a transient failure tells the operator their bots vanished.
+
+Where the detail column draws beside the list, from 100 columns, its whole rectangle stands on the raised pair from the body's first row to its last, so the list and the detail beside it read as two surfaces. The docked detail under its rule takes the same pair, from 28 body rows. The open ask in the detail column draws its whole block on the chrome pair, one column in from each edge, while the dock and the open detail page draw the same lines without a fill.
+
+### The Selection Band
+
+A selected row draws on the selection pair edge to edge, from its first cell to the list's last, every line of the row and the gaps between its spans included, and the focus mark and the bold weight stay. The band draws in the lists, in the command menu, in the bot picker and on the sidebar's shown bot. A chip on the band keeps its own pair. The band follows the focus mark, so a list whose mark is hidden while a panel holds the keys draws no band, and the sidebar's shown bot keeps its band because its `▌` stays.
 
 ### The Activity Pane
 
@@ -495,9 +528,11 @@ The column takes no key. Every key that acts on a row acts on the pane beside it
 
 The chat draws one column at every width and no detail column beside it. Its first line names the conversation, `<bot> · <n> messages`, with ` · working` while a send is out and ` · stale <n>m` when the last read failed. In picking mode it reads `choose a bot`, and while the first read is loading or has failed it names the bot alone. A body shorter than the composer's frame drops that line and the blank row under it, so no row is spent on a name the tab already carries.
 
-The body draws one of five things. A loading line reads `  Loading…  bots chat <bot> --transcript --json`. A failed read draws its first stderr line and `  No messages yet. The last read failed.` A read the runtime refused with its JSON object is said once, in words, on the status row, such as `hello is not a bot in this repository.`, and the body draws the next step in its place, `Press b to choose another bot, or run /bots:create.`, or the note when the reason has no step. A reason with no sentence of its own reads as `<reason>: <detail>`. The raw line stays in the Chat fields panel (`d`) as its `error` field. An empty conversation draws `  No messages yet.` and one line saying how to send one. A conversation with messages draws the transcript window and then the composer. With no bot chosen it draws `  No bots installed.` or `  No bot chosen. Press b to choose one.`
+The body draws one of five things. A loading line reads `  Loading…  bots chat <bot> --transcript --json`. A failed read draws its first stderr line and `  No messages yet. The last read failed.` A read the runtime refused with its JSON object is said once, in words, on the status row, such as `hello is not a bot in this repository.`, and the body draws the next step in its place, `Press b to choose another bot, or run /bots:create.`, or the note when the reason has no step. A reason with no sentence of its own reads as `<reason>: <detail>`. The raw line stays in the Chat fields panel (`d`) as its `error` field. An empty conversation draws its welcome block, `  No messages yet.` and one line saying how to send one, on the raised pair across its rectangle, with no rule and no row added. A conversation with messages draws the transcript window and then the composer. With no bot chosen it draws `  No bots installed.` or `  No bot chosen. Press b to choose one.`
 
 A turn is its text and one muted facts line under it. The operator's turn opens `❯` on a band behind the whole turn, and the band draws only where the look keeps a background, so at 16 colours, under mono and in ASCII the mark alone names the turn. A reply opens `•`, or `●` for a text beginning `needs you: `, `✗` for one beginning `failed: ` and `?` for a role the build does not know.
+
+An exchange is an operator turn and the replies that answer it, up to the next operator turn, and a reply with no operator turn above it is a block of its own. Each exchange draws on the raised pair across the body's width, from its first line to the facts line of its last reply, and the blank row between two exchanges stays on the page. The operator's turn keeps its band inside the block, and a failed exchange keeps the raised pair, with its mark on the failed chip instead of a red fill.
 
 A facts line gives who wrote the turn, where it went and how long ago, and it never names a clock time or a date: `  <by> → <bot> · <age>` for the operator, with ` · no reply yet` while nothing answers it and no send is out, `  <bot> · <age>` for a reply and `  <raw role> · <bot> · <age>` for a role the build does not know. A human facts line too wide for the pane drops its age before its names.
 
@@ -507,7 +542,7 @@ While a send is out the transcript ends with a blank row and the working line, w
 
 Beside the bots sidebar, from 28 body rows, the open ask of the chat's bot stands on the row above the composer's rule: `● <bot> asks: <question> · <key> → inbox`, with the question in the row's own ink and the key muted.
 
-The composer draws one of two shapes. From 8 body rows with a bot chosen and no picking mode, it sits between two muted rules, while the read loads, after it failed and once it landed. The top rule names the bot at its right end, and either rule counts the draft rows the composer does not draw, `↑<n>` above the drawn rows and `↓<n>` below them. The draft's first row opens on the bold `❯` while a key is in it, each row after it starts two columns in, and the draft draws at most five rows with the caret's row kept in view. An empty draft says `Enter sends` while typing and `Enter to type` at rest, with the prompt bold while a key is in it. A shorter body and a picking mode keep the bare composer, one row of `❯ <draft row>` with no rule and no bot name. A read the runtime refused in a way no typed line can fix, `bot-unknown` or `identity-unknown`, draws the composer held: the refusal stands in place of `Enter to type` and `Enter` does not start typing.
+The composer draws on the raised pair, from its top rule to its bottom rule and every input row between, as an input editor at the foot of the pane. It draws one of two shapes. From 8 body rows with a bot chosen and no picking mode, it sits between two muted rules, while the read loads, after it failed and once it landed. The top rule names the bot at its right end, and either rule counts the draft rows the composer does not draw, `↑<n>` above the drawn rows and `↓<n>` below them. The draft's first row opens on the bold `❯` while a key is in it, each row after it starts two columns in, and the draft draws at most five rows with the caret's row kept in view. An empty draft says `Enter sends` while typing and `Enter to type` at rest, with the prompt bold while a key is in it. A shorter body and a picking mode keep the bare composer, one row of `❯ <draft row>` with no rule and no bot name, and that row stands on the pair too. A read the runtime refused in a way no typed line can fix, `bot-unknown` or `identity-unknown`, draws the composer held: the refusal stands in place of `Enter to type` and `Enter` does not start typing.
 
 The picker draws one row per bot with the named conversations indented two columns under their bot. The highlighted row carries `❯` and the bold weight and no reverse video, and a body of three list rows or more ends the list with a blank row and `  The bot you pick is the default bot of its own conversation.`
 
@@ -531,7 +566,7 @@ The notice is hidden where it would repeat what the screen already says: on the 
 
 ### The Overlay
 
-The panel docks to the bottom of the main pane, under one bold rule and with no box around it, one column in from each side. Its first line names what the item wants: `Permission needed` on an item with no options and `Question` on one with options, so a choice item is not read as a yes or no decision, with `<bot> · <age>` beside it, the age taken from `expiresAt` on an expired item and from `at` otherwise and the state word added while the item is not open. Its lines are that title, the question, the options, the grant when the item carries one and the answer line while typing, each block after one blank row.
+The panel docks to the bottom of the main pane on the raised pair, every cell of its rectangle under the bold rule filled, its blank rows included, with no box around it and one column in from each side. Its first line names what the item wants: `Permission needed` on an item with no options and `Question` on one with options, so a choice item is not read as a yes or no decision, with `<bot> · <age>` beside it, the age taken from `expiresAt` on an expired item and from `at` otherwise and the state word added while the item is not open. Its lines are that title, the question, the options, the grant when the item carries one and the answer line while typing, each block after one blank row.
 
 A main pane under six rows draws no rule row and no blank row, so the words keep every row a short screen has, and a pane of twenty rows or more leaves one blank row under the content. The panel never takes more than the pane, and content that does not fit pages through its own view, whose marker row reads `↑<n>` or `↓<n>` and stands where the reading goes on.
 
@@ -545,11 +580,11 @@ The overlay's five states are `idle`, `typing`, `sending`, `refused` and `gone`.
 
 ### The Palette Panel
 
-The panel docks to the bottom of the main pane under the same bold rule and with no box. It is as tall as its own content: a title line reading `Commands` on the left and the position of the selection on the right, a blank row, a `/<filter>` line, a blank row, the entries the pane can hold and the confirm line under them. The confirm line takes its rows before the entries do, because a line the operator cannot read whole must not send. An entry is its name padded to nine columns and the detail beside it, muted, with the selected one carrying the focus mark and the bold weight.
+The panel docks to the bottom of the main pane on the raised pair, every cell of its rectangle under the rule filled, with no box. It is as tall as its own content: a title line reading `Commands` on the left and the position of the selection on the right, a blank row, a `/<filter>` line, a blank row, the entries the pane can hold and the confirm line under them. The confirm line takes its rows before the entries do, because a line the operator cannot read whole must not send. An entry is its name padded to nine columns and the detail beside it, muted, with the selected one carrying the focus mark and the bold weight.
 
 The title's right side reads `<n> of <matches>`, the position of the selection and the count of entries, which reads `0 of 0` when the filter matches nothing. A filter that matches nothing draws `Nothing matches <filter>.` under the blank row, so an empty panel never reads as a slow one. A menu whose entries do not fit pages through its own window, which moves only as far as keeps the selection in view.
 
-The key help panel docks the same way, as tall as its own key list, and draws over the menu, so the keys it lists never sit under another panel.
+The key help panel docks the same way on the raised pair, as tall as its own key list, and draws over the menu, so the keys it lists never sit under another panel.
 
 ### The Too-Small Screen
 
@@ -766,7 +801,7 @@ The screen draws in a terminal of at least 24 columns and 8 rows. Below either b
 | 132 columns or wider, with a bot installed | The bots sidebar at the body's left edge, the divider in column 30 and the pane from column 32 |
 | Below 24 columns or below 8 rows | The one too-small line |
 
-The body is the terminal's rows less the five chrome rows, so the floor keeps three rows to draw in. A phone at 46 by 36 keeps 31 body rows, docks the selected row's detail in the bottom six and holds the selected row's facts, an approval or the composer in the bottom sixteen its keyboard leaves visible. A landscape phone at 92 by 12 keeps seven body rows, so it docks nothing, draws the composer in one bare row and draws every key line without cutting a label.
+The body is the terminal's rows less the five chrome rows, so the floor keeps three rows to draw in. A phone at 46 by 36 keeps 31 body rows, docks the selected row's detail in the bottom six and holds the selected row's facts, an approval or the composer in the bottom sixteen its keyboard leaves visible. A landscape phone at 92 by 12 keeps seven body rows, so it docks nothing, draws the composer in one bare row and draws every key line without cutting a label. Both phone grids, 46 by 36 and 92 by 12, keep every fill.
 
 The dock takes the pane's bottom six rows, one rule, four lines of detail and one blank, and the list keeps the rows above them. The list beside the sidebar keeps 48 columns however wide the terminal grows. The panels never take more rows than the main pane, and the overlay's view scrolls inside the panel rather than dropping a line.
 

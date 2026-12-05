@@ -44,7 +44,7 @@ const HELD_LINE: &str =
 // 1. TYPES
 // ───────────────────────────────────────────────────────────────────
 
-/// The three looks the composer's input draws.
+/// The four looks the composer's input draws.
 #[derive(Clone, Copy)]
 enum Input {
     /// The muted hint of a composer no key is in.
@@ -53,6 +53,8 @@ enum Input {
     Focused,
     /// The reason the chosen bot's read gave, in place of a draft no typed line can fix.
     Held,
+    /// The same resting input under the welcome block an empty conversation draws above it.
+    Welcome,
 }
 
 impl Input {
@@ -62,6 +64,7 @@ impl Input {
             Input::Resting => "resting",
             Input::Focused => "focused",
             Input::Held => "held",
+            Input::Welcome => "welcome",
         }
     }
 }
@@ -139,14 +142,19 @@ fn shell(state: &State, options: &Options) -> Drawn {
 // ───────────────────────────────────────────────────────────────────
 
 /// The chat tab at one size with the fixture's bot chosen and its transcript landed, drawn in one
-/// of the three looks its input takes.
+/// of the four looks its input takes.
 fn chat_state(cols: u16, rows: u16, input: Input) -> State {
     let mut state = base(cols, rows, Tab::Chat);
-    let transcript = chat_fixture();
+    let mut transcript = chat_fixture();
+    // The block draws only over a conversation that holds no turn, so the fixture's own turns are
+    // cleared before it lands.
+    if matches!(input, Input::Welcome) {
+        transcript.messages.clear();
+    }
     state.chat_view.bot = Some(BotId(transcript.conversation_id.clone()));
     land(&mut state, Payload::Chat(transcript));
     match input {
-        Input::Resting => {}
+        Input::Resting | Input::Welcome => {}
         Input::Focused => {
             state.chat_view.mode = ChatMode::Typing;
             state.chat_view.draft = "is the release ready?".to_string();
@@ -253,6 +261,41 @@ fn assert_page_above(size: &str, input: Input, body: Rect, cells: &Buffer, rows:
     }
 }
 
+/// Asserts the welcome block stands over the composer: some body row of it draws a glyph, so the
+/// block really is there, and the row just over the composer stands with the block, on the raised
+/// sheet while one of its rows still draws and on the page once its rows have ended.
+fn assert_welcome_above(size: &str, input: Input, body: Rect, cells: &Buffer, rows: Rows) {
+    let above = rows.above();
+    let last = above.min(body.bottom().saturating_sub(1));
+    let drawn = (body.top()..=last)
+        .any(|y| (body.left()..body.right()).any(|x| cells[(x, y)].symbol() != " "));
+    assert!(
+        drawn,
+        "{size} {} input draws no welcome glyph on a body row above the composer",
+        input.name()
+    );
+    let blank = (body.left()..body.right()).all(|x| cells[(x, above)].symbol() == " ");
+    for x in body.left()..body.right() {
+        let cell = &cells[(x, above)];
+        if blank {
+            assert_ne!(
+                cell.bg,
+                RAISED,
+                "{size} {} input ({x},{above}) raises the page row the welcome ends on",
+                input.name()
+            );
+        } else {
+            assert_eq!(
+                cell.bg,
+                RAISED,
+                "{size} {} input ({x},{above}) draws {:?} off the raised sheet the welcome stands on",
+                input.name(),
+                cell.symbol()
+            );
+        }
+    }
+}
+
 /// Asserts the status row under the body keeps the page, so the sheet never reaches a row the
 /// composer does not own.
 fn assert_status_on_page(size: &str, input: Input, status: Rect, cells: &Buffer) {
@@ -330,14 +373,15 @@ fn assert_mono(size: &str, input: Input, state: &State, colour: &Drawn) {
 // ───────────────────────────────────────────────────────────────────
 
 /// The composer reads as one raised input: its rule above, every row of a draft, its rule below
-/// and the three looks the input takes all stand on the sheet across the body's width, the row
-/// above it and the status row under it stay on the page, a mono screen keeps no fill and the bot
-/// picker, which keeps no composer, raises nothing.
+/// and the four looks the input takes all stand on the sheet across the body's width, the status
+/// row under it stays on the page, the row above it keeps the page where the welcome block has
+/// ended and stands on the same sheet where the block still draws, a mono screen keeps no fill
+/// and the bot picker, which keeps no composer, raises nothing.
 #[test]
 fn dl_15_composer_stands_on_the_raised_pair() {
     for (cols, rows) in SIZES {
         let size = format!("{cols}x{rows}");
-        for input in [Input::Resting, Input::Focused, Input::Held] {
+        for input in [Input::Resting, Input::Focused, Input::Held, Input::Welcome] {
             let state = chat_state(cols, rows, input);
             let body = body_rect(&state);
             let status = bands(Rect::new(0, 0, cols, rows)).status;
@@ -355,7 +399,14 @@ fn dl_15_composer_stands_on_the_raised_pair() {
                 taken.last
             );
             assert_sheet(&size, input, body, &drawn.cells, taken);
-            assert_page_above(&size, input, body, &drawn.cells, taken);
+            match input {
+                // The welcome block draws over the composer, so the row just above it stands with
+                // the block rather than with the page every other look leaves there.
+                Input::Welcome => assert_welcome_above(&size, input, body, &drawn.cells, taken),
+                Input::Resting | Input::Focused | Input::Held => {
+                    assert_page_above(&size, input, body, &drawn.cells, taken)
+                }
+            }
             assert_status_on_page(&size, input, status, &drawn.cells);
             match input {
                 Input::Focused => {
@@ -365,9 +416,9 @@ fn dl_15_composer_stands_on_the_raised_pair() {
                     );
                     assert_prompt_bold(&size, input, x, y, &drawn.cells);
                 }
-                // A hint row and a refusal read alone, so neither puts the caret on a cell no key
-                // types into.
-                Input::Resting | Input::Held => assert!(
+                // A hint row, a refusal and the welcome's keys read alone, so none puts the caret
+                // on a cell no key types into.
+                Input::Resting | Input::Held | Input::Welcome => assert!(
                     !drawn.caret,
                     "{size} {} input shows a caret on a row no key types into",
                     input.name()

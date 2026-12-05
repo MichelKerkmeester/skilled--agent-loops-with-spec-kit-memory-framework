@@ -24,7 +24,7 @@ use bots_tui::state::{
     ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Read, Size, Source,
     State, StatusLine,
 };
-use bots_tui::style::look::{Look, Tier};
+use bots_tui::style::look::{Look, Surface as Plane, Tier};
 use bots_tui::style::sheet::SHEET;
 use bots_tui::style::Theme;
 use bots_tui::update::update;
@@ -235,9 +235,13 @@ fn vr_09_reply_metadata_is_one_muted_line_after_the_text() {
     let separator = look.glyph(|glyphs| glyphs.separator);
     let drawn = words(facts);
     assert_eq!(drawn.trim(), format!("{} {separator} now", support::HELLO));
+    // A facts line stands inside its exchange, so it takes the muted ink chosen for the raised
+    // block it sits on.
     assert_eq!(
         facts.style,
-        look.role(|roles| roles.hint),
+        look.on(Plane::Raised)
+            .role(|roles| roles.hint)
+            .patch(look.surface_style(Plane::Raised)),
         "the facts line takes the muted ink"
     );
     assert!(

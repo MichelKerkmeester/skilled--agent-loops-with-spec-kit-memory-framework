@@ -62,6 +62,8 @@ pub struct Theme {
     pub name: ThemeName,
     /// What the terminal reported about its background at start.
     pub ground: Ground,
+    /// The terminal is known to read an OSC 8 hyperlink pair, so a web link may carry one.
+    pub links: bool,
 }
 
 /// One colour per meaning the screen draws.
@@ -117,6 +119,7 @@ impl Theme {
             tier: opts.tier,
             name: opts.theme,
             ground: opts.ground,
+            links: opts.links,
         }
     }
 
@@ -160,6 +163,7 @@ impl Theme {
             self.draws_mono(),
             self.ascii,
         )
+        .linked(self.links)
         .grounded(ground)
     }
 
@@ -231,6 +235,7 @@ mod tests {
             tier: Tier::C16,
             name: ThemeName::System,
             ground: Ground::default(),
+            links: false,
         }
         .colors();
         let pairs = [
@@ -272,6 +277,7 @@ mod tests {
             tier: Tier::C16,
             name: ThemeName::System,
             ground: Ground::default(),
+            links: false,
         }
         .colors();
         let fields = [

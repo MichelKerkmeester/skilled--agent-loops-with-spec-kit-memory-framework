@@ -1,0 +1,40 @@
+ [1mbots[0m   [2m1[0m [2mActivity[0m   [2m2[0m [2mInbox[0;1m (2)[0m   [2m3[0m [2mRoutines[0m   [2m4[0m [1mChat[0m                                                                               [2m4 bots[0m
+[2m──────────────────────────────┬────────────────[0;1m━━━━━━━━[0;2m─────────────────────────────────────────────────────────────────────────────────────
+[0m [2mBots 4[0m                       [2m│[0m [2marchive · 4 messages[0m
+                              [2m│[0m
+[1m▌[A][0m archive                  [2m│[0m ❯ what changed on main since yesterday?
+[1m▌[0m    [2mRun ended 9d ago[0m         [2m│[0m [2m  ada → hello · 9d ago[0m
+                              [2m│[0m
+ [1m[D][0m digest[2m            9d ago[0m [2m│[0m • Three merges: the lint fix, the changelog and the CI cache bump.
+     [1m●[0m [2mWhich channel?[0m         [2m│[0m [2m  hello · 9d ago[0m
+                              [2m│[0m
+ [1m[H][0m hello[2m             9d ago[0m [2m│[0m ❯ @digest summarize the open review threads
+     [1m●[0m [2mShip the release?[0m      [2m│[0m [2m  ada → digest · 9d ago[0m
+                              [2m│[0m
+ [1m[N][0m nightly-report           [2m│[0m • Two threads wait on you: the release notes and the cache key.
+     ✗ [2mRun failed 9d ago[0m      [2m│[0m [2m  digest · 9d ago[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m
+                              [2m│[0m [2m─────────────────────────────────────────────────────────────────────────────────────────────── archive ──[0m
+                              [2m│[0m [1m❯[0;2m   Message archive[0m
+                              [2m│[0m [2m──────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+
+ [2mEnter send · Ctrl+J new line · Esc leave · ? every key
+[0m [2mCtrl+D exit

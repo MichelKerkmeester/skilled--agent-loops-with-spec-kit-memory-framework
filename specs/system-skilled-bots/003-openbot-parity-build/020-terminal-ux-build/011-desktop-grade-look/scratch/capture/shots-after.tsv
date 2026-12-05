@@ -1,0 +1,16 @@
+01	activity-rows	140	40	-	-	-	yes	2 need you · 1 working · 1 failed	key M-1
+02	inbox-rows	140	40	-	-	-	yes	2 need you · 1 expired	key M-2
+03	routines-rows	140	40	-	-	-	yes	2 routines	key M-3
+04	activity-120	120	40	-	-	-	no	2 need you · 1 working · 1 failed	key M-1
+05	activity-80	80	24	-	-	-	no	2 need you · 1 working · 1 failed	key M-1
+06	inbox-phone	46	36	-	-	-	no	2 need you · 1 expired	key M-2
+07	routines-phone	92	12	-	-	-	no	2 routines	key M-3
+08	chat-phone	92	12	-	-	-	no	Two threads wait on you	key M-4 ; wait Two threads wait on you
+09	palette-confirm-panel	140	40	-	-	-	no	Send bots run -- archive? Nothing is sent before Enter or y.	key / ; wait Commands ; type run ; wait ❯ run ; key Down ; key Enter ; wait Send bots run
+10	palette-confirm-compact	140	12	-	-	-	no	Enter confirm · Esc back	key / ; wait Commands ; type run ; wait ❯ run ; key Down ; key Enter ; wait Enter confirm
+11	help-panel	140	40	-	-	-	no	Select the row above or below in the list	key M-1 ; wait 2 need you ; key ?
+12	chat-picker-bots	140	40	-	-	-	no	❯ archive	wait Enter send ; key Escape ; wait Enter type ; key b ; wait choose a bot
+13	detail-wide	140	40	-	-	-	no	Wants your approval	key M-2 ; wait Ship the release?
+14	chat-rows	140	40	-	-	-	yes	what changed on main since yesterday?	key M-4 ; wait what changed on main since yesterday?
+15	no-color	140	40	-	NO_COLOR=1	-	no	[A] archive	-
+16	chat-rows-light	140	40	-	-	--theme light	yes	what changed on main since yesterday?	key M-4 ; wait what changed on main since yesterday?

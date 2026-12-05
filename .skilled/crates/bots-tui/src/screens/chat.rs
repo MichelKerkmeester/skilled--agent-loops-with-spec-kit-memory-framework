@@ -121,6 +121,49 @@ fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Lin
     .into()
 }
 
+/// Which window lines belong to an exchange, one operator turn with the replies that answer it,
+/// which the pane draws as one raised block.
+///
+/// The blanks decide where a block begins and ends, so each takes its neighbours' side. A blank is
+/// inside when a turn or its facts line stands above it and a reply or the working line below, which
+/// leaves the blank before an operator turn, the blanks around the scroll markers and the blank
+/// before the stale note on the page. The markers and the note are page furniture, so neither
+/// carries a block past them.
+fn in_exchange(state: &State, window: &[ChatLine]) -> Vec<bool> {
+    let the_operator_said = |index: usize| {
+        state
+            .chat
+            .rows
+            .messages
+            .get(index)
+            .is_some_and(|message| matches!(message.role, crate::model::Role::Human))
+    };
+    let holds_a_turn = |line: &ChatLine| {
+        matches!(
+            line,
+            ChatLine::Text(_) | ChatLine::Meta(_) | ChatLine::Working
+        )
+    };
+    let answers_a_turn = |line: &ChatLine| match line {
+        ChatLine::Working => true,
+        ChatLine::Text(text) => !the_operator_said(text.index),
+        ChatLine::Meta(index) => !the_operator_said(*index),
+        _ => false,
+    };
+    window
+        .iter()
+        .enumerate()
+        .map(|(at, line)| match line {
+            ChatLine::Blank => {
+                at > 0
+                    && holds_a_turn(&window[at - 1])
+                    && window.get(at + 1).is_some_and(&answers_a_turn)
+            }
+            _ => holds_a_turn(line),
+        })
+        .collect()
+}
+
 /// The transcript's lines, filled out to the rows its window draws in.
 ///
 /// A body that starts at the top leaves the empty rows under the last turn, and one that starts at
@@ -134,9 +177,18 @@ fn transcript_lines(
     rows: usize,
 ) -> Vec<Line<'static>> {
     let window = chat_window(state, width, rows);
+    let raised = look.on(Surface::Raised);
+    let fill = look.surface_style(Surface::Raised);
     let mut lines: Vec<Line<'static>> = window
         .iter()
-        .map(|line| chat_line(state, look, line, bot, width))
+        .zip(in_exchange(state, &window))
+        .map(|(line, inside)| {
+            if !inside {
+                return chat_line(state, look, line, bot, width);
+            }
+            // A span that carries a band of its own keeps it, so the fill goes under the whole line.
+            chat_line(state, &raised, line, bot, width).patch_style(fill)
+        })
         .collect();
     if from_the_top(state) {
         lines.resize(rows, Line::from(""));
@@ -628,7 +680,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             _ if welcome_form(state).is_some() => {
                 if let Some(form) = welcome_form(state) {
                     lines.extend(
-                        welcome_rows(state, look, &form, g.width, rows)
+                        welcome_rows(state, &look.on(Surface::Raised), &form, g.width, rows)
                             .into_iter()
                             .map(|(line, _)| line),
                     );
@@ -685,7 +737,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
     } else {
         let form = form_for_no_bot(state);
         lines.extend(
-            welcome_rows(state, look, &form, g.width, g.visible)
+            welcome_rows(state, &look.on(Surface::Raised), &form, g.width, g.visible)
                 .into_iter()
                 .map(|(line, _)| line),
         );

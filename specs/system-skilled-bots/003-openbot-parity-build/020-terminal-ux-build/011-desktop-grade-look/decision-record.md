@@ -1682,6 +1682,219 @@ The selection band, the state chips and the filled ask each left choices open at
 
 ---
 
+<!-- ANCHOR:adr-018 -->
+## ADR-018: OSC 8 links are written by one pass over the drawn cells
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at build time, under Q116 |
+| **Date** | 2026-12-05 |
+| **Deciders** | The unit orchestrator at build time |
+
+---
+
+<!-- ANCHOR:adr-018-context -->
+### Context
+
+Section 10 of the design wraps an `http` or `https` link in an OSC 8 pair, in a reply and in the detail page, and DL-11 names the row. A span drops control characters, so the pair cannot ride inside the line a component builds. The import table lets `components` name no `lib`, so the terminal's `TERM_PROGRAM` allow-list cannot be read where the link is drawn, and each drawing component would otherwise carry the same bit and its own cell arithmetic.
+
+### Constraints
+
+- The import table of the architecture test: a file under `src/components/` or `src/screens/` may not name `lib`.
+- P13 of the design: mono, 16 colours and `--ascii` draw today's frame cell for cell.
+- REQ-009: each code row carries its passing `dl_NN_` test.
+<!-- /ANCHOR:adr-018-context -->
+
+---
+
+<!-- ANCHOR:adr-018-decision -->
+### Decision
+
+**We chose**: The allow-list is read once in `lib.rs`, by `link_terminal` and `Args::with_env_links`, and its answer is copied into `Options.links` and `Theme.links`, so it rides in the look as one bit. `Look::linked` sets the bit and `Look::links` answers false under mono and under `--ascii`, where no link is written. A pure finder, `text::web_links`, returns the `http` and `https` links in one row of text as char ranges. `pane_frame::link_cells` then makes one pass over the drawn cells, after the paragraph is drawn: it reads each drawn row of the chat list, a detail page, the detail column and the dock, and writes the opening sequence into the link's first cell and the closing one into its last, each with `CellDiffOption::ForcedWidth(1)`, so no cell's visible text, colour or weight changes and the diff never skips the next cell.
+
+**How it works**: `text::web_links` reads the scheme without regard to case, stops a link at any control, space or non-ASCII character and drops the trailing sentence punctuation, so the drawn text keeps its full stop while the target does not. `link_cells` builds each drawn row's text from the buffer, one char per cell, so a link's char range is the run of cells it covers, and a run of one char carries both sequences in that one cell. `pane_frame::band`, `sheet_rows` and the paragraph paint every row before the pass runs, so a link on a fill keeps the fill. The pass runs for the chat list and the two page kinds alone, so a list of rows never links.
+
+**Deviation from the design's file list**: `turn.rs` and `detail_block.rs` are not changed, because the pass reads what they drew.
+<!-- /ANCHOR:adr-018-decision -->
+
+---
+
+<!-- ANCHOR:adr-018-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **One pass over the drawn cells** | Every drawing component keeps the line it built, and the bit and the cell arithmetic live in one place | The pass reads each drawn row's text back out of the buffer | 9/10 |
+| Each component writes its own link cells | No pass after the draw | Every drawing component would need the bit and the cell math | 3/10 |
+| A link field on `Body` | The frame would be told where the links are | About twenty constructors change | 3/10 |
+| Wrap the pair inside the spans | No pass, and no read back | Impossible, because a span drops control characters | 1/10 |
+
+**Why this one**: the pair has to reach the terminal after the paragraph has laid out its cells, so the pass is the one place it can be written without a component knowing the bit or the cell arithmetic, and the design's file list narrows to the files the pass itself reads.
+<!-- /ANCHOR:adr-018-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-018-consequences -->
+### Consequences
+
+**What improves**:
+- A web link in a reply or a detail page carries its target to the terminal, and no drawing component knows the terminal reads links.
+- A terminal the allow-list does not hold, a mono frame and an ASCII frame each write no pair, so the frame is as before.
+
+**What it costs**:
+- The pass reads each drawn row back out of the buffer, one char per cell.
+- A link the column cuts with an ellipsis or wraps onto a second row carries only the part drawn on each row as its target.
+- A list of rows never links, so a URL a row shows stays plain text.
+- The full-screen transcript viewer draws no link, because it draws its lines through its own paragraph and not through the pane.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A row holding a wide glyph or an empty cell shifts a link's cells | L | The pass reads one char per cell, so a wide glyph or an empty cell reads as one space and no column after it moves |
+| A terminal the allow-list holds does not read the pair | L | A terminal that does not know the pair ignores both sequences, so the link text draws as plain text |
+<!-- /ANCHOR:adr-018-consequences -->
+
+---
+
+<!-- ANCHOR:adr-018-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | DL-11 of `spec.md` section 3 names the OSC 8 links, and section 10 of the design names what a link wraps |
+| 2 | **Beyond Local Maxima?** | PASS | The three other options above were weighed |
+| 3 | **Sufficient?** | PASS | A link in a reply and in a detail page is written, and another scheme, mono and `--ascii` write none |
+| 4 | **Fits Goal?** | PASS | Stage 4 of `spec.md` and REQ-009 |
+| 5 | **Open Horizons?** | PASS | A terminal the allow-list does not hold keeps its plain text, and one that reads the pair gets the link |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-018-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-018-impl -->
+### Implementation
+
+**What changes**, all under `.skilled/crates/bots-tui/`:
+- `src/lib.rs`: `link_terminal` and `Args::with_env_links`, which read `TERM_PROGRAM` against `Orca`, `iTerm.app`, `WezTerm` and `ghostty`.
+- `src/style/mod.rs`: `Options.links` and `Theme.links`, and `.linked` on the look the theme builds.
+- `src/style/look.rs`: the `links` bit, `Look::linked` and `Look::links`, which answers false under mono and `--ascii`.
+- `src/text/mod.rs`: `web_links` and the scheme reader behind it.
+- `src/components/pane_frame.rs`: `link_cells`, and its call sites after the paragraph draws.
+- `tests/panes/dl_11.rs`: the pair an `http` url carries, and no pair for another scheme, mono or `--ascii`.
+
+**How to roll back**: remove `link_cells` and its call sites, then return the look to a bit that is never set. A frame drawn with no pair is the frame the three old golden files already pin, so a revert edits no golden file.
+<!-- /ANCHOR:adr-018-impl -->
+<!-- /ANCHOR:adr-018 -->
+
+---
+
+<!-- ANCHOR:adr-019 -->
+## ADR-019: The sweep's "matches the pinned frame" point is held by what already pins it
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at build time, under Q116 |
+| **Date** | 2026-12-05 |
+| **Deciders** | The unit orchestrator at build time |
+
+---
+
+<!-- ANCHOR:adr-019-context -->
+### Context
+
+The surface sweep was asked to assert that a frame drawn with the surfaces off equals the pinned frame, so a fill could be shown to move no glyph. The only pins at 256 colours and truecolor are `tests/golden/tiers.txt`, and each fill row rewrites that file by design. It pins the filled frame, not a surface-free one, and no file pins a truecolor frame with the surfaces off. The sweep holds a second point too: a glyph on the page may not carry an ink only the surface pairs hold.
+
+### Constraints
+
+- AC-009: the surface sweep is part of what a passing code row needs.
+- P13 of the design: mono, 16 colours and `--ascii` keep today's frames.
+- Each fill row rewrites `tests/golden/tiers.txt` by design, so that file always pins the filled frame.
+<!-- /ANCHOR:adr-019-context -->
+
+---
+
+<!-- ANCHOR:adr-019-decision -->
+### Decision
+
+**We chose**: The point is held by what already pins it, and the sweep gains the pair-only ink check in its place. The three 16-colour, mono and ASCII golden files `tests/golden/lists.txt`, `tests/golden/panels.txt` and `tests/golden/chat.txt` pin today's surface-free frames and are unchanged across the whole build, since `git diff 8fdc8cea78c..HEAD` on them prints nothing. The sweep's symbol leg asserts that every glyph of each filled frame equals the surfaces-off draw of the same state. `tiers.txt` pins every filled frame, so a change to one shows in review. No surfaces-off draw is compared to a pinned frame, because no pin holds one at truecolor. The second point is built: the sweep now fails when a glyph on the page carries an ink only the surface pairs hold.
+
+**How it works**: `dl_sweep_every_recorded_state_keeps_its_cells` reads every state the three old golden files record and draws it under four option sets: a truecolor dark page, a truecolor light page, the fixed 256-colour table and a mid-grey page the contrast guard refuses, whose draw carries no surface at all and so gives the surfaces-off frame. `check_frame` compares every cell's symbol against that frame, and it fails a glyph drawn on the page in a pair ink, which `pair_only_inks` collects from the sheet's own surface pairs at the tier. Comparing the refused-page draw to `tiers.txt` would fail on every fill and prove nothing, so the sweep compares against the draw rather than against a file.
+<!-- /ANCHOR:adr-019-decision -->
+
+---
+
+<!-- ANCHOR:adr-019-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **The existing pins, with the pair-only ink check added** | Nothing new to pin, and every glyph of a filled frame is still read against the surfaces-off draw | The sweep holds no single assertion that a surfaces-off draw equals a pin | 8/10 |
+| A new golden file for a truecolor surfaces-off frame | One file that holds the assertion directly | A pin to keep fresh for a draw no fill row touches, and the same frame the refused page already gives the sweep | 4/10 |
+| Compare the surfaces-off draw to `tiers.txt` | No new file | It would fail on every fill and prove nothing, because that file pins the filled frame | 1/10 |
+| Drop the point | No work | Nothing would check the glyphs a fill sits under | 2/10 |
+
+**Why this one**: the three old golden files already pin a surface-free frame of every state, so a fill row that moved a glyph would fail them as well as the sweep, and the second point costs one comparison the sweep already has the cells for.
+<!-- /ANCHOR:adr-019-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-019-consequences -->
+### Consequences
+
+**What improves**:
+- Every glyph of each filled frame is read against the surfaces-off draw of the same state, under four option sets.
+- The three old golden files hold the surface-free frames of the whole build, and none of them moved in it.
+- A page glyph in a pair ink fails the sweep, so a pair ink cannot reach the page unread.
+
+**What it costs**:
+- The sweep holds no assertion that compares a surfaces-off draw against a pinned frame at truecolor.
+- Each state is drawn once per option set, so the sweep draws four frames where a pin check would have read one.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A fill row changes a glyph and rewrites `tiers.txt` with it | L | The sweep compares the same state's glyphs against the surfaces-off draw, which no fill row touches |
+<!-- /ANCHOR:adr-019-consequences -->
+
+---
+
+<!-- ANCHOR:adr-019-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | AC-009 names the surface sweep, and the build's two points each need a check |
+| 2 | **Beyond Local Maxima?** | PASS | The three other options above were weighed |
+| 3 | **Sufficient?** | PASS | Both points are held, one by the existing pins and the symbol leg, one by the pair-only ink check |
+| 4 | **Fits Goal?** | PASS | Stage 4 of `spec.md` and REQ-009 |
+| 5 | **Open Horizons?** | PASS | A truecolor surfaces-off pin can be added when one is worth keeping |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-019-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-019-impl -->
+### Implementation
+
+**What changes**, all under `.skilled/crates/bots-tui/`:
+- `tests/golden.rs`: `dl_sweep_every_recorded_state_keeps_its_cells`, with `option_sets`, `drawn_frame`, `check_frame` and `pair_only_inks`.
+- `tests/golden/lists.txt`, `tests/golden/panels.txt` and `tests/golden/chat.txt`: nothing, since each is unchanged across the build.
+- `tests/golden/tiers.txt`: every filled frame at 256 colours and truecolor, rewritten by each fill row.
+
+**How to roll back**: delete the sweep test and its four helpers. The golden files stay as they are either way, so a revert of this point edits no pin.
+<!-- /ANCHOR:adr-019-impl -->
+<!-- /ANCHOR:adr-019 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 

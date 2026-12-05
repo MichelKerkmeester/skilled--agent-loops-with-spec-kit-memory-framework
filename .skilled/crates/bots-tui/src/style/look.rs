@@ -636,6 +636,9 @@ pub struct Look {
     /// Whether the selection draws no band, as when a panel holds the keys and the list's mark is
     /// hidden.
     held: bool,
+    /// Whether the terminal is known to read an OSC 8 hyperlink pair, which a mono or an ASCII
+    /// frame never writes.
+    links: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1051,6 +1054,7 @@ impl Look {
             guarded: true,
             surface: None,
             held: false,
+            links: false,
         }
     }
 
@@ -1111,6 +1115,7 @@ impl Look {
             guarded: self.guarded,
             surface: Some(surface),
             held: self.held,
+            links: self.links,
         }
     }
 
@@ -1137,7 +1142,35 @@ impl Look {
             guarded: self.guarded,
             surface: self.surface,
             held: true,
+            links: self.links,
         }
+    }
+
+    /// This look with the terminal's link support set to `on`.
+    ///
+    /// The bit records only what the environment learned about the terminal, so `links` still
+    /// answers false under a mono or an ASCII frame, where a link is never written.
+    pub const fn linked(self, on: bool) -> Look {
+        Look {
+            sheet: self.sheet,
+            tier: self.tier,
+            mono: self.mono,
+            ascii: self.ascii,
+            polarity: self.polarity,
+            fills: self.fills,
+            guarded: self.guarded,
+            surface: self.surface,
+            held: self.held,
+            links: on,
+        }
+    }
+
+    /// Whether this look may wrap a web link in an OSC 8 hyperlink pair.
+    ///
+    /// A mono frame draws every meaning in its words and glyphs alone, and an ASCII frame keeps
+    /// every byte below 0x80, so neither one writes a link.
+    pub fn links(&self) -> bool {
+        self.links && !self.mono && !self.ascii
     }
 
     /// Whether the surfaces draw at this look: a set the guard let through, at a tier that can hold
@@ -2029,6 +2062,27 @@ mod tests {
             look.on(Surface::Selection).asking().role(|roles| roles.row),
             look.on(Surface::Selection).role(|roles| roles.row),
             "a selection keeps the row it had"
+        );
+    }
+
+    /// A link needs the terminal's bit and a frame that can carry it, so a mono or an ASCII frame
+    /// writes none while a surface keeps the bit.
+    #[test]
+    fn links_need_the_bit_and_a_coloured_glyph_frame() {
+        let plain = Look::new(&SHEET, Tier::Rgb, false, false);
+        assert!(!plain.links(), "a look starts without the terminal's bit");
+        assert!(plain.linked(true).links(), "the bit turns a link on");
+        for (mono, ascii) in [(true, false), (false, true)] {
+            assert!(
+                !Look::new(&SHEET, Tier::Rgb, mono, ascii)
+                    .linked(true)
+                    .links(),
+                "a frame with mono {mono} and ascii {ascii} writes no link"
+            );
+        }
+        assert!(
+            plain.linked(true).on(Surface::Raised).links(),
+            "a surface keeps the bit"
         );
     }
 }

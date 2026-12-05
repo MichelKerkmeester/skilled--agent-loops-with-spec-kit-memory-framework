@@ -1,0 +1,133 @@
+[
+  {
+    "id": "ui-idle",
+    "surface": "screen",
+    "kind": "soak",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "screen",
+    "setup": "screen-fixture",
+    "cwd": "out",
+    "argv": [
+      "/usr/bin/python3",
+      "{pty}",
+      "--scenario",
+      "idle",
+      "--",
+      "/usr/bin/env",
+      "BOTS_NO_BG_QUERY=1",
+      "{screenBin}",
+      "--repo",
+      "{screenRepo}",
+      "--skilled-tree",
+      "{screenTree}"
+    ],
+    "check": "pty-ready",
+    "metrics": [
+      {
+        "name": "ready",
+        "unit": "ms"
+      },
+      {
+        "name": "cpu-pct",
+        "unit": "%"
+      },
+      {
+        "name": "rss",
+        "unit": "MB"
+      },
+      {
+        "name": "rss-slope",
+        "unit": "MB/h"
+      },
+      {
+        "name": "idle-wakeups",
+        "unit": "per-s"
+      },
+      {
+        "name": "cpu-time",
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "id": "ui-redraw",
+    "surface": "screen",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "screen",
+    "setup": "screen-fixture",
+    "cwd": "out",
+    "argv": [
+      "/usr/bin/python3",
+      "{pty}",
+      "--scenario",
+      "redraw",
+      "--keys",
+      "200",
+      "--rate",
+      "20",
+      "--",
+      "/usr/bin/env",
+      "BOTS_NO_BG_QUERY=1",
+      "{screenBin}",
+      "--repo",
+      "{screenRepo}",
+      "--skilled-tree",
+      "{screenTree}"
+    ],
+    "check": "pty-done",
+    "metrics": [
+      {
+        "name": "cpu-per-key",
+        "unit": "ms"
+      },
+      {
+        "name": "max-rss",
+        "unit": "MB"
+      }
+    ]
+  },
+  {
+    "id": "ui-inbox-large",
+    "surface": "screen",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "screen",
+    "setup": "screen-inbox-5000",
+    "cwd": "out",
+    "argv": [
+      "/usr/bin/python3",
+      "{pty}",
+      "--scenario",
+      "inbox",
+      "--hold",
+      "5",
+      "--",
+      "/usr/bin/env",
+      "BOTS_NO_BG_QUERY=1",
+      "{screenBin}",
+      "--repo",
+      "{screenRepo}",
+      "--skilled-tree",
+      "{screenTree}"
+    ],
+    "check": "pty-done",
+    "metrics": [
+      {
+        "name": "first-frame",
+        "unit": "ms"
+      },
+      {
+        "name": "max-rss",
+        "unit": "MB"
+      },
+      {
+        "name": "cpu",
+        "unit": "ms"
+      }
+    ]
+  }
+]

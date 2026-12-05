@@ -1,0 +1,16 @@
+01	activity-rows	-	-	key M-1	140x40	settled	emulated/01-activity-rows.png	-
+02	inbox-rows	-	-	key M-2	140x40	settled	emulated/02-inbox-rows.png	-
+03	routines-rows	-	-	key M-3	140x40	settled	emulated/03-routines-rows.png	-
+04	activity-120	-	-	key M-1	120x40	settled	emulated/04-activity-120.png	-
+05	activity-80	-	-	key M-1	80x24	settled	emulated/05-activity-80.png	-
+06	inbox-phone	-	-	key M-2	46x36	settled	emulated/06-inbox-phone.png	-
+07	routines-phone	-	-	key M-3	92x12	settled	emulated/07-routines-phone.png	-
+08	chat-phone	-	-	key M-4 ; wait Two threads wait on you	92x12	settled	emulated/08-chat-phone.png	-
+09	palette-confirm-panel	-	-	key / ; wait Commands ; type run ; wait ❯ run ; key Down ; key Enter ; wait Send bots run	140x40	settled	emulated/09-palette-confirm-panel.png	-
+10	palette-confirm-compact	-	-	key / ; wait Commands ; type run ; wait ❯ run ; key Down ; key Enter ; wait Enter confirm	140x12	settled	emulated/10-palette-confirm-compact.png	-
+11	help-panel	-	-	key M-1 ; wait 2 need you ; key ?	140x40	settled	emulated/11-help-panel.png	-
+12	chat-picker-bots	-	-	wait Enter send ; key Escape ; wait Enter type ; key b ; wait choose a bot	140x40	settled	emulated/12-chat-picker-bots.png	-
+13	detail-wide	-	-	key M-2 ; wait Ship the release?	140x40	settled	emulated/13-detail-wide.png	-
+14	chat-rows	-	-	key M-4 ; wait what changed on main since yesterday?	140x40	settled	emulated/14-chat-rows.png	-
+15	no-color	-	NO_COLOR=1	-	140x40	settled	emulated/15-no-color.png	-
+16	chat-rows-light	--theme light	-	key M-4 ; wait what changed on main since yesterday?	140x40	settled	emulated/16-chat-rows-light.png	-

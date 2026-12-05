@@ -43,7 +43,8 @@ use bots_tui::state::{
     AnswerError, AnsweredRow, ChatMode, ChatSending, FailKind, Msg, Outcome, Overlay, Palette,
     Payload, Phase, Read, ReadError, Remote, Scope, Size, Source, State, StatusLine,
 };
-use bots_tui::style::look::{Ground, Polarity, Surface as Plane, Tier};
+use bots_tui::style::look::{Colour, Ground, Polarity, Surface as Plane, Tier};
+use bots_tui::style::sheet::SHEET;
 use bots_tui::style::Theme;
 use bots_tui::update::answers::on_answered;
 use bots_tui::update::reads::on_fetched;
@@ -3028,7 +3029,8 @@ fn golden_tiers() {
 
 /// Whatever a later change puts on a surface, the text over it must stay readable and no glyph may
 /// move, so every state a golden file records is drawn under each terminal a fill has to hold on and
-/// compared cell for cell against the same state drawn with no surface at all.
+/// compared cell for cell against the same state drawn with no surface at all. No cell left on the
+/// page may draw an ink the pairs chose against a fill, because nothing on the page picked it.
 #[test]
 fn dl_sweep_every_recorded_state_keeps_its_cells() {
     let [(dark, dark_opts), (light, light_opts), (c256, c256_opts), (off, off_opts)] =
@@ -3060,8 +3062,9 @@ fn dl_sweep_every_recorded_state_keeps_its_cells() {
                         .into_iter()
                         .filter_map(|plane| look.fill(plane))
                         .collect();
+                let pair_only = pair_only_inks(opts.tier);
                 let drawn = drawn_frame(&state, cols, rows, &opts);
-                check_frame(&entry.name, cols, rows, set, &fills, &drawn, &plain);
+                check_frame(&entry.name, set, &fills, &pair_only, &drawn, &plain);
             }
         }
     }
@@ -3133,19 +3136,26 @@ fn drawn_frame(state: &State, cols: u16, rows: u16, opts: &Options) -> Buffer {
 /// A space over a fill is the fill itself, so it owes no ink.
 fn check_frame(
     name: &str,
-    cols: u16,
-    rows: u16,
     set: &str,
     fills: &[Color],
+    pair_only: &[Color],
     drawn: &Buffer,
     plain: &Buffer,
 ) {
+    // The drawn frame carries its own size, so the cells are read off it.
+    let (cols, rows) = (drawn.area.width, drawn.area.height);
     for y in 0..rows {
         for x in 0..cols {
             let cell = &drawn[(x, y)];
             if fills.contains(&cell.bg) && cell.fg == Color::Reset && cell.symbol() != " " {
                 panic!(
                     "{name} {cols}x{rows} {set} ({x}, {y}) draws {:?} on a fill with no ink behind it",
+                    cell.symbol()
+                );
+            }
+            if cell.bg == Color::Reset && cell.symbol() != " " && pair_only.contains(&cell.fg) {
+                panic!(
+                    "{name} {cols}x{rows} {set} ({x}, {y}) draws {:?} in a pair ink on the page",
                     cell.symbol()
                 );
             }
@@ -3157,6 +3167,72 @@ fn check_frame(
                 );
             }
         }
+    }
+}
+
+/// The colours the surface pairs hold that no page role uses, at one tier.
+///
+/// A pair ink was chosen against its fill, so on the terminal's own background it is a colour whose
+/// contrast nothing measured, which is why a page cell may not draw one.
+fn pair_only_inks(tier: Tier) -> Vec<Color> {
+    let inks = SHEET.colors;
+    let page: Vec<Color> = [
+        inks.text,
+        inks.dim,
+        inks.accent,
+        inks.stale,
+        inks.error,
+        inks.needs_you,
+        inks.working,
+        inks.scheduled,
+        inks.done,
+        inks.stopped,
+        inks.failed,
+        inks.recurring,
+        inks.unknown,
+        inks.tile_ink,
+        inks.tile_band,
+        inks.band_text,
+        inks.band_mark,
+        inks.band,
+        inks.code,
+        inks.keyword,
+        inks.literal,
+        inks.added,
+        inks.chip_question,
+        inks.chip_question_text,
+        inks.chip_failed,
+        inks.chip_failed_text,
+    ]
+    .into_iter()
+    .map(|colour| ink_at(tier, colour))
+    .collect();
+    let mut pair_only: Vec<Color> = Vec::new();
+    for set in [SHEET.surfaces.dark, SHEET.surfaces.light] {
+        for pair in [set.chrome, set.raised, set.selection] {
+            for colour in [
+                pair.text,
+                pair.muted,
+                pair.question,
+                pair.working,
+                pair.failed,
+            ] {
+                let colour = ink_at(tier, colour);
+                if !page.contains(&colour) && !pair_only.contains(&colour) {
+                    pair_only.push(colour);
+                }
+            }
+        }
+    }
+    pair_only
+}
+
+/// The value a tier takes out of a colour, which the sheet's own resolver keeps private.
+fn ink_at(tier: Tier, colour: Colour) -> Color {
+    match tier {
+        Tier::C16 => colour.c16,
+        Tier::C256 => colour.c256,
+        Tier::Rgb => colour.rgb,
     }
 }
 
