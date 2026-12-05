@@ -25,7 +25,7 @@ contextType: "general"
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
-Every command runs from the repository root, with `C` as this folder, `V=.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh`, `CR=.skilled/crates/bots-tui`, `SK=.skilled/skills/system-skilled-bots`, `L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh` and `BASE1=$(sed -n 's/^Base of cut 1: //p' $C/implementation-summary.md)`, with `END1` and `BASE2` read the same way from the lines `End of cut 1: ` and `Base of cut 2: `. `CG`, `C1-` and `C2-` steps are design section 12.
+Every command runs from the repository root, with `C` as this folder, `V=.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh`, `CR=.skilled/skills/system-skilled-bots/runtime/bots-tui`, `SK=.skilled/skills/system-skilled-bots`, `L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh` and `BASE1=$(sed -n 's/^Base of cut 1: //p' $C/implementation-summary.md)`, with `END1` and `BASE2` read the same way from the lines `End of cut 1: ` and `Base of cut 2: `. `CG`, `C1-` and `C2-` steps are design section 12.
 <!-- /ANCHOR:notation -->
 
 ---
