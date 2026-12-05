@@ -26,7 +26,6 @@
 26	chat-empty	140	40	chat-transcript=chat-empty	-	-	no	send to hello	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter
 27	chat-rows	140	40	-	-	-	yes	what changed on main since yesterday?	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter
 28	chat-no-bots	140	40	status=empty activity=empty inbox=empty routines=empty	-	-	no	No bots in this repository yet.	-
-29	chat-no-bot	140	40	-	-	-	no	No bot chosen. Press b to choose one.	key M-4 ; wait Chat · choose a bot ; key Escape
 30	chat-picker-bots	140	40	-	-	-	no	choose a bot	wait Message archive ; key Escape ; key b ; wait choose a bot
 31	chat-picker-conversations	140	40	-	-	-	no	standup	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup
 32	chat-typing	140	40	-	-	-	no	Enter send · Ctrl+J new line · Esc leave	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter

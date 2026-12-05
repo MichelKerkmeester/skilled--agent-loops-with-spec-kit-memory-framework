@@ -1,7 +1,7 @@
 ---
 title: "BOT-095 -- The seven main screens captured by hand from a real terminal window"
 description: "This scenario proves that the seven main screens of the terminal screen can be shot by hand from a 140 by 40 macOS Terminal window, that each of the seven frames holds the rows its published picture holds, and that the seven pictures land in the skill's capture set under the window- prefix the set's index gives a real-window shot."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-095 -- The seven main screens captured by hand from a real terminal window
@@ -162,11 +162,11 @@ cap_send M-2; cap_wait "Ship the release notes now or wait for review?"
 cap_send Enter; cap_wait "Approve once"; cap_send t
 cap_wait "typing · single-key shortcuts paused"; cap_spell "ship it"; cap_wait "ship it"
 cap_save 42-overlay-typing; cap_close
-# Each screen's expected text, its count and its exit. The Routines frame holds the tab's own word,
-# and the pane under it says No routine yet because the throwaway world defines no routine.
+# Each screen's expected text, its count and its exit. The Routines frame is checked on the pane's
+# own empty title, No routine yet, because the tab word Routines is on every screen's tab bar.
 grep -cF "Needs you" "$SHOTS/05-activity-rows.txt"; echo "exit=$?"
 grep -cF "Ship the release notes now or wait for review?" "$SHOTS/10-inbox-rows.txt"; echo "exit=$?"
-grep -cF "Routines" "$SHOTS/15-routines-rows.txt"; echo "exit=$?"
+grep -cF "No routine yet" "$SHOTS/15-routines-rows.txt"; echo "exit=$?"
 grep -cF "No bot in this repository yet." "$SHOTS/16-first-run.txt"; echo "exit=$?"
 grep -cF "pb-chat · 2 messages" "$SHOTS/27-chat-rows.txt"; echo "exit=$?"
 grep -cF "Approve once" "$SHOTS/40-overlay-approval.txt"; echo "exit=$?"
@@ -223,7 +223,8 @@ rm -rf "$W" && unset -f penv penv_empty pbots pui pui_empty
 - `$SHOTS` holds the seven text files `05-activity-rows.txt`, `10-inbox-rows.txt`, `15-routines-rows.txt`, `16-first-run.txt`, `27-chat-rows.txt`, `40-overlay-approval.txt` and `42-overlay-typing.txt`.
 - The Activity frame holds the heading `Needs you 1` and the row of the bot that parked, and the Inbox frame holds the question whole in its detail column.
 - The first-run frame holds `Your AI teammate` and `No bot in this repository yet.`, with a done mark on both checks that passed and the scheduled mark on the bot that is missing.
-- The chat frame holds the caption `pb-chat · 2 messages` over the two turns `❯ hello` and `• stub done`.
+- The Routines frame holds `No routine yet`, the pane's empty title, because the throwaway world defines no routine. A frame saved on any other tab prints `0` with `exit=1` there.
+- The chat frame holds the caption `pb-chat · 2 messages` over the two turns `❯ hello` and the bot's reply, which reads `• stub done` under stub and is a non-empty model reply under pi.
 - The approval frame holds `Permission needed`, the question and `1. Approve once`, and the typing frame holds the same panel with `> ship it` under `typing · single-key shortcuts paused`.
 - Turn 1 prints `140` and `40`, turn 3 prints `7`, and each picture holds the rows of its text file.
 - The copy prints `exit=0` and the seven files stand in `terminal-screen/desktop/` with their `window-` prefix.

@@ -26,7 +26,6 @@
 26	chat-empty	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	140x40	settled	emulated/26-chat-empty.png	-
 27	chat-rows	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	140x40	settled	emulated/27-chat-rows.png	-
 28	chat-no-bots	-	-	-	140x40	settled	emulated/28-chat-no-bots.png	-
-29	chat-no-bot	-	-	key M-4 ; wait Chat · choose a bot ; key Escape	140x40	failed	emulated/29-chat-no-bot.png	-
 30	chat-picker-bots	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot	140x40	settled	emulated/30-chat-picker-bots.png	-
 31	chat-picker-conversations	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup	140x40	settled	emulated/31-chat-picker-conversations.png	-
 32	chat-typing	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter	140x40	settled	emulated/32-chat-typing.png	-

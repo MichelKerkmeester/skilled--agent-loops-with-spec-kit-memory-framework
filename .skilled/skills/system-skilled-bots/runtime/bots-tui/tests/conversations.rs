@@ -1,0 +1,239 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Conversation Fixture Tests
+// ───────────────────────────────────────────────────────────────────
+
+//! The six seeded conversations under `tests/fixtures/conversations/`, each landed on the chat
+//! tab and drawn, so a frame shows what a long, realistic transcript draws today.
+//!
+//! Each test pins the lines a reader would check by eye: the caption's message count, the turns
+//! that must survive whole, and the markers a renderer must strip. Where the markdown renderer
+//! has no handling for a block kind yet (links, block quotes, tables and rules), the test pins the
+//! raw text it draws today, so the day that handling lands this test is the one that changes.
+
+mod common;
+#[path = "chat/support.rs"]
+mod support;
+
+use bots_tui::ids::Surface;
+use bots_tui::model::Transcript;
+use bots_tui::state::{Payload, State};
+
+/// A size tall enough that every turn of the longest reply fits on screen at once.
+const TALL: (u16, u16) = (140, 400);
+
+/// The desktop size the published chat frames are drawn at.
+const DESKTOP: (u16, u16) = (140, 40);
+
+/// One conversation fixture, parsed from the bytes `bots chat --transcript --json` prints.
+fn conversation(name: &str) -> Transcript {
+    let path = format!(
+        "{}/tests/fixtures/conversations/{name}",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let text = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(error) => panic!("{path} did not read: {error}"),
+    };
+    match serde_json::from_str(&text) {
+        Ok(transcript) => transcript,
+        Err(error) => panic!("{path} did not parse: {error}"),
+    }
+}
+
+/// A chat state at one size with one conversation fixture landed on the chat surface.
+fn state_with(name: &str, (cols, rows): (u16, u16)) -> State {
+    let mut state = support::base(cols, rows);
+    support::land(&mut state, Surface::Chat, Payload::Chat(conversation(name)));
+    state
+}
+
+/// The drawn frame of one fixture at one size, one string per row.
+fn frame(name: &str, size: (u16, u16)) -> Vec<String> {
+    let state = state_with(name, size);
+    support::draw_frame(&state, size.0, size.1)
+}
+
+/// The rows that hold a text, so a failure names what the frame drew instead.
+fn rows_with<'a>(rows: &'a [String], text: &str) -> Vec<&'a String> {
+    rows.iter().filter(|row| row.contains(text)).collect()
+}
+
+/// Asserts the frame holds a text on at least one row.
+fn assert_drawn(rows: &[String], text: &str) {
+    assert!(
+        !rows_with(rows, text).is_empty(),
+        "the frame never drew {text:?}:\n{}",
+        rows.join("\n")
+    );
+}
+
+/// Asserts the frame holds a text on no row.
+fn assert_absent(rows: &[String], text: &str) {
+    let found = rows_with(rows, text);
+    assert!(found.is_empty(), "the frame drew {text:?} on {found:?}");
+}
+
+#[test]
+fn markdown_every_block_strips_inline_marks_and_draws_lists_and_code() {
+    let rows = frame("markdown-every-block.json", TALL);
+    assert_drawn(&rows, "· 6 messages");
+    // Headings lose their hashes, inline marks lose their delimiters.
+    assert_drawn(&rows, "• Sprint 47 Digest");
+    assert_absent(&rows, "# Sprint 47");
+    assert_drawn(
+        &rows,
+        "The release pipeline stayed green all week, and the flaky auth suite",
+    );
+    assert_absent(&rows, "**release pipeline**");
+    assert_drawn(&rows, "pinned vite@5.4.2 in the lockfile");
+    // Nested bullets, a numbered list and a task list each keep their own marker.
+    assert_drawn(
+        &rows,
+        "◦ Shadow traffic mirrors real jobs with no side effects",
+    );
+    assert_drawn(
+        &rows,
+        "  ◦ Compare queue depth against the legacy worker every hour",
+    );
+    assert_drawn(
+        &rows,
+        "1. Watch the shadow-diff dashboard during peak hours",
+    );
+    assert_drawn(&rows, "◦ [x] Shadow mode enabled in staging");
+    assert_drawn(&rows, "◦ [ ] Production canary tenants selected");
+    // A fenced block draws its body and none of its fences.
+    assert_drawn(
+        &rows,
+        "node scripts/queue/drain.js --tenant canary --dry-run",
+    );
+    assert_absent(&rows, "```");
+}
+
+#[test]
+fn markdown_links_quotes_tables_and_rules_draw_as_raw_text_today() {
+    let rows = frame("markdown-every-block.json", TALL);
+    assert_drawn(&rows, "[team handbook](https://example.com/docs)");
+    assert_drawn(
+        &rows,
+        "> Retro theme of the sprint: fewer handoffs, smaller diffs.",
+    );
+    assert_drawn(&rows, "| Percentile | Legacy worker | Queue v2 |");
+    assert_drawn(&rows, "| --- | --- | --- |");
+    assert_drawn(&rows, "| p99 | 980 ms | 890 ms |");
+    let rule = rows
+        .iter()
+        .filter(|row| row.trim_end().ends_with("│   ---"))
+        .count();
+    assert_eq!(rule, 1, "the rule should draw as one literal --- row today");
+}
+
+#[test]
+fn code_languages_draw_every_block_body_without_fences_or_tags() {
+    let rows = frame("code-languages.json", TALL);
+    assert_drawn(&rows, "· 12 messages");
+    assert_drawn(
+        &rows,
+        "pub(crate) fn backoff_delay(attempt: u32) -> Duration {",
+    );
+    assert_drawn(&rows, "def backoff_delay(attempt: int, base_ms: int = 250");
+    assert_drawn(&rows, "export function isWebhookEvent(value: unknown)");
+    assert_drawn(&rows, "  base_delay_ms: 250");
+    assert_drawn(&rows, "ERROR ingest::worker giving up after 5 attempts");
+    assert_drawn(
+        &rows,
+        "+        self.max_attempts = cfg.retry.max_attempts.max(1);",
+    );
+    assert_absent(&rows, "```");
+    for tag in [
+        "```rust",
+        "```python",
+        "```typescript",
+        "```yaml",
+        "```diff",
+    ] {
+        assert_absent(&rows, tag);
+    }
+    // The command line over 120 characters wraps at the pane edge rather than running past it.
+    let start = rows_with(
+        &rows,
+        "curl -sS -X POST 'https://ingest.internal.example.com",
+    );
+    assert_eq!(start.len(), 1, "the long command line starts on one row");
+    assert_drawn(
+        &rows,
+        "'content-type: application/json' --data @payload.json",
+    );
+}
+
+#[test]
+fn long_wrapped_follows_the_tail_at_the_desktop_size() {
+    let rows = frame("long-wrapped.json", DESKTOP);
+    assert_drawn(&rows, "· 40 messages");
+    assert_drawn(&rows, "Locked. Final checklist lands at 08:00");
+    assert_absent(&rows, "Release week for 2.14.0 starts today");
+}
+
+#[test]
+fn long_wrapped_wraps_every_long_paragraph_inside_the_pane() {
+    let rows = frame("long-wrapped.json", TALL);
+    assert_drawn(&rows, "Release week for 2.14.0 starts today");
+    assert_drawn(&rows, "Locked. Final checklist lands at 08:00");
+    for row in &rows {
+        let width = row.chars().count();
+        assert!(
+            width <= usize::from(TALL.0),
+            "a row ran past the frame: {row}"
+        );
+    }
+}
+
+#[test]
+fn cjk_and_emoji_draw_wide_text_and_the_turns_after_it() {
+    let rows = frame("cjk-and-emoji.json", TALL);
+    assert_drawn(&rows, "· 8 messages");
+    // A wide character takes two cells and the second cell reads as a space in a row string,
+    // so the wide-text checks compare the row with its spaces taken out.
+    let packed: Vec<String> = rows.iter().map(|row| row.replace(' ', "")).collect();
+    assert_drawn(&packed, "おはようございます");
+    assert_drawn(&packed, "어제머지된PR은세개였고");
+    assert_drawn(&packed, "好的，先把仪表盘的渲染问题定位出来");
+    // The fixture writes the accent as a combining mark, and the frame keeps it on its letter.
+    assert_drawn(&packed, "cafe\u{301}");
+    assert_drawn(&packed, "ممتاز،");
+    assert_drawn(&packed, "exportfunctionnormalizePageSize");
+    // The last turn, after every wide line, still lands whole.
+    assert_drawn(&packed, "両方とも二言語で書きます");
+    assert_drawn(&packed, "16時までにマージできます");
+}
+
+#[test]
+fn failed_turn_marks_the_failure_the_park_and_the_redaction() {
+    let rows = frame("failed-turn.json", TALL);
+    assert_drawn(&rows, "· 12 messages");
+    assert_drawn(&rows, "✗ failed: executor exited 1");
+    assert_drawn(
+        &rows,
+        "● needs you: Deploy to staging now? (item 20261130T101500Z-1a2b3c4d)",
+    );
+    assert_drawn(&rows, "• Retry succeeded.");
+    assert_drawn(&rows, "[redacted:");
+    assert_drawn(&rows, "deploy-token]");
+    let resent = rows_with(
+        &rows,
+        "❯ good. now deploy the payments service to staging so I can demo the refund flow",
+    );
+    assert_eq!(resent.len(), 2, "the failed line and its resend both draw");
+}
+
+#[test]
+fn empty_reply_draws_a_placeholder_for_both_blank_replies() {
+    let rows = frame("empty-reply.json", TALL);
+    assert_drawn(&rows, "· 6 messages");
+    let placeholders = rows_with(&rows, "• (empty reply)");
+    assert_eq!(
+        placeholders.len(),
+        2,
+        "the empty reply and the whitespace-only reply each draw one placeholder"
+    );
+    assert_drawn(&rows, "❯ any flaky tests left in the last CI run?");
+}

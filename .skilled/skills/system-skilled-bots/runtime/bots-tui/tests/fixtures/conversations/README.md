@@ -4,7 +4,7 @@ description: "Realistic chat transcripts in the bots chat --transcript --json sh
 trigger_phrases:
   - "bots-tui conversation fixtures"
   - "seeded chat transcripts for the terminal screen"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 # bots-tui tests/fixtures/conversations: seeded chat transcripts
 
@@ -16,7 +16,7 @@ This folder holds whole conversations, each one document in the shape `bots chat
 
 The payloads in `../payloads/` are short and each proves one state. These files are long and realistic, so a frame shows wrapping, scrolling, every markdown block kind, code in several languages, wide characters and the odd turns a real conversation holds.
 
-No test reads them yet. A reader opens a file by name, so a file added here changes no test until a test names it.
+The `conversations` test target (`tests/conversations.rs`) reads all six and draws each on the chat tab. A reader opens a file by name, so a file added here changes no test until a test names it.
 
 ---
 

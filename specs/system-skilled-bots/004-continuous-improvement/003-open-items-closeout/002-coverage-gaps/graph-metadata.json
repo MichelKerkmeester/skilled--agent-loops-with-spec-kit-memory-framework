@@ -49,11 +49,16 @@
       ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md",
       ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/contact-sheet.html",
       ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/conversations.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/README.md",
       ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
       ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
       "evidence/scenario-runs.md",
       "evidence/cut2/README.md",
-      "scratch/capture/shots-cut2.tsv"
+      "evidence/cut2/equality.sh",
+      "scratch/capture/shots-cut2.tsv",
+      "evidence/cut2/new-list-end-run.tsv",
+      "evidence/cut2/residual-diffs.txt"
     ],
     "entities": [
       {
@@ -111,6 +116,18 @@
         "source": "derived"
       },
       {
+        "name": "conversations.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/conversations.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/README.md",
+        "source": "derived"
+      },
+      {
         "name": "real-window-look.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
@@ -129,15 +146,27 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": "evidence/cut2/README.md",
+        "name": "equality.sh",
+        "kind": "script",
+        "path": "evidence/cut2/equality.sh",
         "source": "derived"
       },
       {
         "name": "shots-cut2.tsv",
         "kind": "file",
         "path": "scratch/capture/shots-cut2.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "new-list-end-run.tsv",
+        "kind": "file",
+        "path": "evidence/cut2/new-list-end-run.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "residual-diffs.txt",
+        "kind": "file",
+        "path": "evidence/cut2/residual-diffs.txt",
         "source": "derived"
       },
       {
@@ -175,35 +204,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview Writes",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Index",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The OpenBot parity build left coverage gaps behind it",
     "created_at": "2026-12-05T14:20:17Z",
-    "last_save_at": "2026-12-05T15:29:07.049Z",
+    "last_save_at": "2026-12-05T16:33:37.427Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2608f7a8cb066501a2c0a56b7a9ecbf4bb6e55e2e10f6150d7fd81f6e1603966",
+    "source_fingerprint": "sha256:5081a19a9230798158d8c0c24a349acd85cfea336179f8412ff26d53e6038de6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a16702c2510bb2a1a312fc4b817a95c4677f273ab839f0ef7882162481f2fb3c",
-      "plan.md": "36eae67684656cee0fa1481381a0ebbdb156486f834834f07a6cc44a8f631930",
-      "tasks.md": "00c7ba2966c8d23cb07e6fbb9a300bf3353e208ac87f59932f9171e5aa5f5d4b",
-      "implementation-summary.md": "abc97064e73d3f8621745891249da249d75cf4fab26856e5fcf9e0c9753d715a"
+      "spec.md": "89ee8133cf120c00030fb5fcee18984c62088293f1eb5f623e82e1e135f3e71c",
+      "plan.md": "a129889beb7452e4273916e867188af369226af67bdee25c86762e50be4d5c55",
+      "tasks.md": "174e004a339a0bebed8ca5d28884cd5f368029e9ada77b51b13b0eacb8c35cc8",
+      "implementation-summary.md": "fcdde7a1d9ef476e3055fec886e894b864aa68577ed8618a2a435ab3a1d4fe64"
     },
     "last_active_at": null
   }

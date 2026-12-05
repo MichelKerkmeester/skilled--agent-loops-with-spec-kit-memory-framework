@@ -16,13 +16,13 @@ contextType: "general"
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-This child closes the coverage gaps the OpenBot parity build left behind, so the phases after it inherit no untested surface. Six component pictures and their index rows land in the component set, the cut 2 shot list is rewritten so each wait and expect string sits on the redesigned screen text and both cut 2 binaries are retaken with it, two real-window scenarios join the playbook with a stub or pi executor switch, and the six fixture conversations become shots 105 to 111. Proof is the gallery test, the playbook validator printing `violations=0`, 35 component pictures, seven shot rows and a strict packet validation that prints `RESULT: PASSED`.
+This child closes the coverage gaps the OpenBot parity build left behind, so the phases after it inherit no untested surface. Six component pictures and their index rows land in the component set, the cut 2 shot list is rewritten so each wait and expect string sits on the redesigned screen text and both cut 2 binaries are retaken with it, two real-window scenarios join the playbook with a stub or pi executor switch, and the six fixture conversations become shots 105 to 111 and, once the crate lane merged, a crate test target. The review r1 fix round dropped the one cut 2 row the redesigned screen cannot reach, committed the equality script with its frames and renumbered the two scenarios to BOT-094 and BOT-095. Proof is the gallery test, the playbook validator printing `violations=0`, 35 component pictures, seven shot rows and a strict packet validation that prints `RESULT: PASSED`.
 
 ### Technical Context
 
 | Aspect | Value |
 |--------|-------|
-| **Language/Stack** | Markdown, TSV, Bash, Python and Node (the Rust crate is read only) |
+| **Language/Stack** | Markdown, TSV, Bash, Python and Node, plus one Rust test target (the crate's `src/` is read only) |
 | **Framework** | system-skilled-bots rubric harness: the capture harness, the playbook validator and the spec-kit gates |
 | **Storage** | In-tree files: the screenshots, the playbook package and `evidence/scenario-runs.md` |
 | **Testing** | `cargo` gallery test, `validate-playbook-package.cjs`, `validate.sh --strict` and twice-run scenario evidence |
@@ -136,7 +136,7 @@ Beyond those, the scenario evidence covers what no single command can: each new 
 
 Required inventories:
 - Same-class producers: `rg -n 'highlight|markdown|selection_mark|sidebar|theme_list|welcome' .skilled/skills/system-skilled-bots/assets/screenshots/components/index.md` must return one row per component.
-- Consumers of changed symbols: `rg -n 'BOT-089|BOT-090' .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` must return the two index rows, and `rg -n '10[5-9]|11[01]' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` the seven shot rows.
+- Consumers of changed symbols: `rg -n 'BOT-094|BOT-095' .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` must return the two index rows, and `rg -n '10[5-9]|11[01]' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` the seven shot rows.
 - Matrix axes: three independent axes, the executor (stub or pi), the window size (140x40, 46x36 or 92x12) and the cut 2 binary (base `2c389fca444` or end `eb97668426e`). Every cut 2 shot takes both binaries, and every sized real-window turn takes both executors where the screen is the subject and SKIP where the window makes it operator only.
 - Algorithm invariant: a shot settles only when both its wait and its expect string appear in the screen text the chosen binary draws. The adversarial cases are the six fixture conversations, whose block quotes, tables, rules and links draw as raw markdown text, so a wait string written from what the design intends rather than from what the renderer prints would hang.
 <!-- /ANCHOR:affected-surfaces -->
