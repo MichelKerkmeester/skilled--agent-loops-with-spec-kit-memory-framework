@@ -555,6 +555,23 @@ fn inline(text: &str) -> Vec<Seg> {
             at += 1;
             continue;
         }
+        // A link draws its text and then its target in brackets, so the reader sees where it goes
+        // and the target is a run a click can open. An image keeps its raw text.
+        if c == '[' && !plain.ends_with('!') {
+            if let Some((end, close)) = link_at(&chars, at) {
+                let label: String = chars[at + 1..end].iter().collect();
+                let target: String = chars[end + 2..close].iter().collect();
+                push_seg(&mut segs, &std::mem::take(&mut plain), Mark::Plain);
+                if label.trim().is_empty() || label == target {
+                    push_seg(&mut segs, &target, Mark::Plain);
+                } else {
+                    push_body(&mut segs, &chars[at + 1..end], Mark::Plain);
+                    push_seg(&mut segs, &format!(" ({target})"), Mark::Plain);
+                }
+                at = close + 1;
+                continue;
+            }
+        }
         if matches!(c, '*' | '_') && chars.get(at + 1) == Some(&c) {
             // A pair before a space opens nothing, so an operator such as `2 ** 3` stays text.
             let opens = matches!(chars.get(at + 2), Some(next) if *next != ' ');
@@ -596,6 +613,21 @@ fn push_body(segs: &mut Vec<Seg>, body: &[char], outer: Mark) {
         };
         push_seg(segs, &seg.text, mark);
     }
+}
+
+/// The closing bracket and the closing parenthesis of a link that opens at `at`, when the bracket
+/// pair is followed at once by a target in parentheses that is not empty and holds no space.
+fn link_at(chars: &[char], at: usize) -> Option<(usize, usize)> {
+    let end = closer(chars, at + 1, ']')?;
+    if chars.get(end + 1) != Some(&'(') {
+        return None;
+    }
+    let close = closer(chars, end + 2, ')')?;
+    let target = &chars[end + 2..close];
+    if target.is_empty() || target.iter().any(|c| c.is_whitespace()) {
+        return None;
+    }
+    Some((end, close))
 }
 
 /// The index of the next `c` at or after `start`.
@@ -1131,6 +1163,31 @@ after",
         for line in &lines {
             assert_eq!(marks(line), vec![Mark::Plain]);
             assert_eq!(line.code, None);
+        }
+    }
+
+    /// A link draws its text and then its target in brackets, so the target stays readable and a
+    /// click on it opens it, and a link whose text is its target draws the target once.
+    #[test]
+    fn a_link_draws_its_text_then_its_target() {
+        let lines = render("See [the **handbook**](https://example.com/docs) now", 80);
+        assert_eq!(
+            texts(&lines),
+            vec!["See the handbook (https://example.com/docs) now".to_string()]
+        );
+        assert!(marks(&lines[0]).contains(&Mark::Bold));
+
+        let same = render("[https://example.com](https://example.com)", 80);
+        assert_eq!(texts(&same), vec!["https://example.com".to_string()]);
+
+        // A bracket pair with no target after it, an image and a target with a space stay text.
+        for raw in [
+            "[x] done",
+            "![logo](https://example.com/a.png)",
+            "[a](b c)",
+            "[a]()",
+        ] {
+            assert_eq!(texts(&render(raw, 80)), vec![raw.to_string()], "{raw}");
         }
     }
 

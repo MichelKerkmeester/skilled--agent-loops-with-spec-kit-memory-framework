@@ -1,0 +1,67 @@
+## Verdict: PASS (BOT-104, VARIANT=stub)
+
+Run folder: `.skilled/skills/.state/vibe-runs/c006/scen-104-stub-run` (detached tmux `-L c006-104-stub`, 120x30, clean `env -i`). World the block printed and I later removed: `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.gF4KM4RqIy`.
+
+### Expected signals, judged against the captures
+
+**Park prints `exit=5`** (`final.txt:11-13`, restored after the screen exited):
+```
+[executor-audit] child stdout 61 bytes, not echoed
+bots: pb-ask run 20261205T173217Z-fac62eb8 is waiting on a decision: item 20261205T173217Z-fac62eb8. See bots inbox.
+exit=5
+```
+Seen. Build line `Finished \`release\` profile [optimized] target(s) in 0.09s`, `exit=0` for cargo.
+
+**Turn 1, Activity first footer line starts `Enter answer ·`** (`turn-1a-activity.txt:29-30`, unchanged after the `Down` in `turn-1b-after-down.txt`):
+```
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
+```
+Seen. The `pb-ask` needs-you row was already selected on `Alt+1` (`❯ ● pb-ask` with `Ship the footer notes?` under it), and one `Down` kept it there.
+
+**Turn 2, `Enter` opens the `pb-ask` prompt with its question** (`turn-2-enter.txt:21-27`):
+```
+ Permission needed  pb-ask · 19s ago
+ Ship the footer notes?
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+```
+Seen. The tab bar read `4 Chat   from Activity` and the right column said `other · asks because its bot always asks` / `Enter answers it.` `Esc` returned to the list (`turn-2b-after-esc.txt`).
+
+**Turn 3, Inbox first footer line starts `Enter open ·`** (`turn-3-inbox-alt2.txt:29-30`, taken right after `Alt+1` then `Alt+2`):
+```
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
+```
+Seen. The list now shows the item as a row (`❯ ● Ship the footer notes?` with `pb-ask` beneath) and the detail carries `P pb-ask`, `expires in 6d · 12 Dec 18:32`, `other · asks because its bot always asks`.
+
+**No `Ctrl+C exit` on the second footer line, both tabs.** Grep over all 23 captures finds exactly one `Ctrl+C`: `turn-2-enter.txt:30` ` Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit`, which is the prompt overlay's own close key, not the tab footer and not the string `Ctrl+C exit`. Both tab footers read `/ commands · ? help · Ctrl+D exit`.
+
+### Two things the playbook should know
+
+1. `Alt+2` needs to be judged from Activity. A drill from an Activity needs-you row moves the app to the Inbox tab itself (the code sets that tab before opening the question), so after `Enter` and `Esc` the app is already on Inbox and later `Alt+2` presses show no visible change. My first `Alt+2` attempts looked like no-ops for that reason; I re-ran the turn from a known Activity state (`Alt+1`, footer `Enter answer ·`, then `Alt+2`) and the Inbox footer above is that capture.
+2. Leaving takes two `Ctrl+D` presses **within about two seconds** (the hint expires at `EXIT_HINT_MS = 2s`). A first pair sent 3.5s apart did not quit; `C-d` 0.4s apart quit on the second press and the shell prompt returned.
+
+### Model
+
+This was the stub variant, so no llmgateway model was dispatched. The receipt in the world state named the stand-in's command: `"command":"codex","args":["exec","--model","gpt-6-luna","-c","model_reasoning_effort=medium","-c","approval_policy=never","--sandbox","workspace-write","-"]`, `executor.kind":"cli-codex"`, `"model":null`, completion `exitStatus:0`, record `exit.reason:"awaiting-decision"`, `class:"operator"`, and needs-you `"question":"Ship the footer notes?"`.
+
+### Cleanup
+
+`tmux -L c006-104-stub kill-server` (no server running now); world removed by `bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/clean-path.sh <world>` (`rc=0`, path gone), never `rm -rf`. No repository file edited; my writes are only in the run folder (plus the gitignored cargo `target/`).
+
+### Files in the run folder
+
+```
+block.sh                      turn-1a-activity.txt        turn-3-inbox.txt
+final.txt                     turn-1b-after-down.txt      turn-3-inbox-alt2.txt
+scrollback-before-exit.txt    turn-2-enter.txt            turn-3b-inbox-retry.txt
+probe-alt2-fast.txt           turn-2b-after-esc.txt       turn-3c-inbox.txt
+probe-alt2-from-chat.txt      turn-3-ctrld-once.txt       probe-alt2-hex.txt
+probe-bracket-next.txt        turn-3-prep-activity.txt    probe-bracket-2.txt
+probe-literal-esc2.txt        probe-M3.txt                probe-M4.txt
+turn-0-initial.txt
+```
+
+Nothing is left for the operator on this scenario unless you want the two playbook notes folded into `footer-row-action.md` (the "judge `Alt+2` from Activity" wording and the two-second `Ctrl+D` window); that file is outside my write scope and I did not touch it.

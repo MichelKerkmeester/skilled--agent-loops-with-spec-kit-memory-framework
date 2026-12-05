@@ -1,0 +1,91 @@
+## Verdict: PASS
+
+Ran BOT-101 once with `VARIANT=stub` in a detached tmux session (`c006r1-101-stub`, clean env, 140x40). All four expected lines held.
+
+### Command phase (from `final.txt`)
+
+```
+    Finished `release` profile [optimized] target(s) in 0.26s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QF1DaxqjeZ
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-alpha run 20261205T183733Z-a884a4ac completed
+exit=0
+[executor-audit] child stdout 58 bytes, not echoed
+bots: pb-zed run 20261205T183735Z-8f6d7d11 is waiting on a decision: item 20261205T183735Z-8f6d7d11. See bots inbox.
+exit=5
+```
+
+- `exit=0` for the `pb-alpha` run: **seen** (`bots: pb-alpha run ... completed` / `exit=0`).
+- `exit=5` for the park: **seen** (`bots: pb-zed run ... is waiting on a decision` / `exit=5`). Corroborated by `needs-you/20261205T183735Z-8f6d7d11.json` with `"botId": "pb-zed"`, `"question": "Ship the zed notes?"`, and the `Inbox (1)` tab count.
+
+### Turn 1 - column lists the waiting bot first: seen
+
+`turn-1.txt`:
+```
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                            2 bots
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           16s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha                 │
+▌    Run ended 11s ago        │
+```
+`Bots 2` is present, the `pb-zed` line sits on row 5 with `● Ship the zed notes?` under it, and `pb-alpha` is on row 8. Order is waiting bot first. Passes.
+
+### Turn 2 - `Alt+J` / `Alt+J` / `Alt+K` step the caption: seen
+
+Caption above the transcript, per capture:
+| Step | Caption line | Column marker |
+|---|---|---|
+| before | `pb-alpha · 0 messages` | row 8 `▌ P  pb-alpha` |
+| `Alt+J` #1 | `pb-zed · 0 messages` | row 5 `▌ P  pb-zed` |
+| `Alt+J` #2 | `pb-alpha · 0 messages` | row 8 `▌ P  pb-alpha` |
+| `Alt+K` #1 | `pb-zed · 0 messages` | row 5 `▌ P  pb-zed` |
+
+Alternates between the two bots in column order and wraps (from `pb-alpha`, the last entry, `Alt+J` wrapped to `pb-zed`). The bottom-right context line follows too, e.g. `type + Enter      send to pb-zed`. Passes.
+
+### Turn 3 - click on the `pb-alpha` line switches the conversation: seen
+
+Caption already read `pb-zed`, so no extra `Alt+J` was needed. Sent the exact bytes `1b 5b 3c 30 3b 37 3b 38 4d 1b 5b 3c 30 3b 37 3b 38 6d` (row 8, col 7, the `pb-alpha` name). `turn-3.txt`:
+```
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           27s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha                 │
+▌    Run ended 29s ago        │
+```
+Caption is `pb-alpha · 0 messages` and both `pb-alpha` lines carry the `▌` marker. Passes.
+
+### Model named
+
+Not applicable: this was the stub variant, and the stub writes no model. I inspected the dispatch receipts before cleanup anyway. `receipts/.../dispatch-20261205T183735Z-8f6d7d11.intent.json` records `facts.executor.kind` `cli-codex` with `"command": "codex"`, `"args": ["exec", "--model", "gpt-6-luna", ...]`, and the record's model field is `"model": null`. That `gpt-6-luna` comes from the stub fixture's canned argv under `runtime/tests/fixtures/stub-executor` (the stub is prepended to `PATH` and shadows the real `codex`); it is not an llmgateway model and nothing in this run talked to llmgateway.
+
+### Observations, not graded signals
+
+1. `Ctrl+D` exit took more presses than the two the scenario names. Presses 1 and 2 (2s apart) left the screen unchanged; a pair sent 300ms apart then exited. I did not verify the cause (a double-press window and a swallowed key are both consistent with what I saw). The footer does say `Ctrl+D exit`.
+2. The first frame, captured 1s after launch, read `0 bots` and `No bots in this repository yet.`. By 3s it read `2 bots` with the full column. A startup transient that Turn 1's "wait for the first reads to land" covers.
+
+### Cleanup
+
+`tmux -L c006r1-101-stub kill-server` returned exit 0 and the socket is gone. The world at `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QF1DaxqjeZ` was removed with `clean-path.sh` (exit 0, path no longer exists), never `rm -rf`. No repository file was edited: `git status --porcelain` is empty.
+
+### Files in the run folder
+
+`.skilled/skills/.state/vibe-runs/c006/scen-101-stub-r1-run/`
+
+| File | Bytes |
+|---|---|
+| `block.sh` | 3240 |
+| `boot.txt` | 721 |
+| `screen-up.txt` | 1217 |
+| `turn-1.txt` | 2979 |
+| `turn-2a-before.txt` | 2979 |
+| `turn-2b-altj1.txt` | 3080 |
+| `turn-2c-altj2.txt` | 3025 |
+| `turn-2d-altk1.txt` | 3080 |
+| `turn-3.txt` | 3025 |
+| `exit-1.txt` | 3025 |
+| `final.txt` | 902 |
+| `block.sh` (37 lines) | copied verbatim from scenario lines 56-92 |
+
+Nothing is pending from me. If you want the `Ctrl+D` press-count oddity chased, that is the one open thread, and it belongs to whoever owns the screen's exit key, not to this scenario's contract.

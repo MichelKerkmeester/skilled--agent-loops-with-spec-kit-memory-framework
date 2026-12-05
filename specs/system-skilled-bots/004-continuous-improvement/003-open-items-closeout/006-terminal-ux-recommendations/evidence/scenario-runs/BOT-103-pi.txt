@@ -1,0 +1,52 @@
+**Verdict: PASS** for BOT-103 with `VARIANT=external`. The count line read `asks=1 failed=1 count=0` and its own `exit=0`.
+
+**Turn 1, screen opens with nothing waiting: seen.**
+`turn-1.txt` shows the composer row as ` ❯   Message pb-ask` (the leading space is the row marker). At that instant the recorded byte file was 8,891 bytes with zero OSC 9 sequences: my live check printed `osc9_total=0`. The only two OSC 9 sequences in the final 16,394-byte record sit at offsets 11,260 and 12,940, both after that prefix. So no notification had posted.
+
+**Turn 2, a question parks and a run fails: seen.**
+The second shell (`run:side`, `side.txt`) printed:
+```
+bots: pb-ask run 20261205T174449Z-ad0f750f is waiting on a decision: item 20261205T174449Z-ad0f750f. See bots inbox.
+exit=5
+```
+then
+```
+bots: pb-fail run 20261205T174452Z-f4e95dbe failed: timeout (class environment)
+exit=1
+```
+So `exit=5` for the park and a non-zero `exit=1` for the failing run. No desktop popup was possible here (the pane is tmux), and the playbook says the bytes are what is checked. The recorded bytes hold both notices, wrapped by the screen's own tmux passthrough branch:
+```
+WRAP 1: \e]9;bots: pb-ask asks: Ship the release notes now?\a
+WRAP 2: \e]9;bots: pb-fail run failed\a
+```
+Both expected texts appear verbatim, and the screen's tab bar went to `2 need you · Alt+2 → inbox` while the notice was posted. The bytes arrived well inside the 15 second window; the side command took roughly 7 seconds end to end.
+
+**Turn 3, the bytes counted: seen.**
+`final.txt` holds the block's own tail:
+```
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.YIvLuhKiY3
+asks=1 failed=1 count=0
+exit=0
+```
+Also above it: `Finished `release` profile [optimized] target(s) in 1.13s` and `exit=0` for the build. The old `waiting` wording was zero.
+
+**Model for the external variant: `glm-5.3-flash` on the llmgateway provider.**
+From `state/local%2Fbots-playbook/receipts/20261205T174449Z-ad0f750f/dispatch-...intent.json` (and the `.completion.json`), both runs carry `"executor":{"kind":"cli-pi","model":"glm-5.3-flash",...}` and the command args `--model llmgateway/glm-5.3-flash`. `pb-ask` child `exitStatus: 0`, `pb-fail` child `exitStatus: 143` (its 3 second SIGTERM).
+
+**Deviations and observations you should know about.**
+The screen ran inside the tmux session the brief required, so the OSC 9 was DCS-wrapped for tmux. The playbook lists that under triage; its single-ESC regex still matched the doubled escape, and the printed numbers were correct. I also ran a wrapped-aware supplementary count on a saved copy of the bytes, same result: `asks=1 failed=1 count=0` in `osc-evidence.txt`.
+
+`pb-fail` failed by timeout, which is the intended failure, so the skip note about it finishing inside its 3 second budget did not apply.
+
+Two unexpected stdout lines appeared on the second shell, `[executor-audit] child stdout 45 bytes, not echoed` / `0 bytes, not echoed` and `Warning: No models match pattern "opencode-go/hy4-flash-free"`. Neither is an expected signal, and neither blocked the run, but they are oddities worth a look upstream.
+
+The first `Ctrl+D` did not exit the screen; the second did, which matches the turn's "press `Ctrl+D` twice".
+
+`git status` showed 61 modified paths in this worktree at the end. I did not take a baseline, so I cannot claim that set is unchanged; what I can say is that every file I wrote sits under the run folder (gitignored) or the throwaway world.
+
+**Cleanup done.** `tmux -L c006-103-external kill-server` printed `no server running` on the follow-up check; `clean-path.sh` on the printed world exited 0 and the directory is gone. I did not run `/doctor:setup` because it writes repository files and this brief forbids that.
+
+**Files in `/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c006/scen-103-external-run`:**
+`block.sh`, `turn-1.txt`, `turn-2.txt`, `turn-3.txt`, `side.txt`, `final.txt`, `screen.bytes`, `osc-evidence.txt`, `dump-osc.pl`, `receipts-facts.txt`.
+
+Nothing is blocked on you for the verdict. The only decision left to the operator is whether the two stray stdout warnings above deserve their own ticket.

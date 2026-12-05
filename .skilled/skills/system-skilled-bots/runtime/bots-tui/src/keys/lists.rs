@@ -83,6 +83,15 @@ pub const LIST_ROWS: &[Row] = &[
     Row {
         context: Context::List,
         key: KeyMatch::Exact(Key::Enter),
+        when: &[When::NeedsYouRow],
+        action: Action::Drill,
+        label: "Enter answer",
+        description: "Open the question the selected row waits on",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Enter),
         when: &[],
         action: Action::Drill,
         label: "Enter open",

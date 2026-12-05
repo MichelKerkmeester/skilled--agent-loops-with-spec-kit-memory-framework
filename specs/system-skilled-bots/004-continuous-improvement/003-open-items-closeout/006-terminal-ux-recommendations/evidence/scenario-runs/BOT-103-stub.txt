@@ -1,0 +1,56 @@
+Run complete, world cleaned, server killed. Report follows.
+
+## Verdict: PASS
+
+Scenario BOT-103, `VARIANT=stub`, one run, 2026-12-05 18:42:07 to 18:43:05.
+World: `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9tPvBBDZsW` (block printed it; removed with `clean-path.sh`, exit 0, path confirmed gone).
+
+### Turn 1, the screen opens with nothing waiting
+Expected: composer row `❯   Message pb-ask` or `❯   Message pb-fail`, no notification posted.
+Seen. `turn-1.txt` line 26:
+```
+ ❯   Message pb-ask
+```
+No notification at that point: the first OSC 9 in the recorded bytes sits at byte 6651, while `screen.bytes` was 4096 bytes when turn 1 was captured.
+Non-signal observation: the tab bar still read `0 bots` while the body read `pb-ask · 2 bots ready`; by turn 2 it read `2 bots`. Resolved before the next turn, not one of the scenario's signals.
+
+### Turn 2, a question parks and a run fails
+Expected: second shell prints `exit=5` for the park and a non-zero exit for the failing run; on iTerm2 two notifications; another terminal shows nothing, the bytes are what is checked.
+Seen in the side window (`side.txt`), the turn's command verbatim:
+```
+bash-3.2$ "$W/pbots" run pb-ask; echo "exit=$?"; "$W/pbots" run pb-fail; echo "exit=$?"
+[executor-audit] child stdout 66 bytes, not echoed
+bots: pb-ask run 20261205T174232Z-371bae81 is waiting on a decision: item 20261205T174232Z-371bae81. See bots inbox.
+exit=5
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-fail run 20261205T174235Z-b19d0d2a failed: crash (class environment)
+exit=1
+```
+So `exit=5` for the park and `exit=1` for the failing run. The screen at t+15s (`turn-2.txt`) showed `1 Activity (1)   2 Inbox (2)` and `● 2 need you · Alt+2 → inbox`. Visible iTerm2 toasts do not appear because the run is inside tmux; the scenario's own triage says the bytes are what is checked, and they carry both notices (next section).
+
+### Turn 3, the bytes are counted
+Expected: one line `asks=1 failed=1 count=0` and `exit=0`.
+Seen in `turn-3.txt` and `final.txt`:
+```
+asks=1 failed=1 count=0
+exit=0
+```
+Re-running the scenario's own perl over the copied bytes gave the same `asks=1 failed=1 count=0` and `exit=0` over 10890 bytes. Every OSC 9 payload in those bytes (`osc9-timeline.txt`):
+```
+OSC9 #1 at byte 6651: [bots: pb-ask asks: Ship the release notes now?]
+OSC9 #2 at byte 7766: [bots: pb-fail run failed]
+```
+Two notices, each naming its bot, the first naming its question, no `waiting` count wording. The waiting items in the world agreed: `pb-ask` question `Ship the release notes now?`, `pb-fail` `failure-notice`.
+
+### Variant and model
+Stub variant, so no llmgateway model applies. The dispatch receipts under the world's state named `"command":"codex"`, `"executor":{"kind":"cli-codex"}`, `"model":null`, the shipped stand-in, not a live model. The external variant (would name `glm-5.3-flash` per the block's `runtime` line) was not run here.
+
+### Caveat worth flagging
+The two waiting items reached the screen in two separate refreshes, at t+2s and t+11s, which is why each got its own notice. Earlier run folders for this same scenario show different counts, `asks=0 failed=1 count=0` and `asks=1 failed=2 count=0`, so the count is sensitive to how many new items land in one poll. My run met the contract exactly, but the signal is timing dependent rather than deterministic. I did not read the poll interval in the code, so that is inference from the two refresh times.
+
+Cleanup: `tmux -L c006-103-stub kill-server` (exit 0, socket gone), world removed as above. I wrote only inside the run folder; the scenario's build touched only gitignored `bots-tui/target` artifacts. The repo's 61 modified files predate my run (app.rs 18:41:31, red-runs.md 18:41:43) or belong to other workers running concurrently in this shared worktree (for example bots-column-attention-order.md at 18:43:35, and the other scen-10x run folders). No commits.
+
+### Files in `.skilled/skills/.state/vibe-runs/c006/scen-103-stub-run`
+`block.sh` (md5 `52c197e4...`, identical to the file's block and to prior copies), `world-path.txt`, `turn-1.txt`, `turn-2.txt`, `turn-3-after-first-ctrld.txt`, `turn-3.txt`, `side.txt`, `side-note.txt`, `final.txt`, `screen.bytes`, `osc9-timeline.txt`, `waiting-items.txt`, `receipts.txt`, and the 15 one-second poll captures `.snap-1.txt` through `.snap-15.txt`.
+
+One provenance note: my first `side.txt` write stored only the blank tail rows of the pane, so I re-saved it verbatim from the capture I read at 18:42:35 and recorded that in `side-note.txt`.

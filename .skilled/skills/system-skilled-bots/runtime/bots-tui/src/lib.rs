@@ -102,8 +102,10 @@ pub struct Args {
     pub ascii: bool,
     /// The colour tier the terminal takes.
     pub tier: Tier,
-    /// Ring the terminal bell when a read finds more open inbox items than the read before.
+    /// Post a notice, or ring the terminal bell, when a read finds a waiting item no notice named.
     pub bell: bool,
+    /// Also post a notice for each failed run, which turns the bell on as well.
+    pub bell_failed: bool,
     /// Capture the mouse, so the wheel scrolls and a click acts. On unless `--no-mouse`, a dumb
     /// terminal or a terminal that is not one turns it off.
     pub mouse: bool,
@@ -300,6 +302,10 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             "--mono" => args.mono = true,
             "--ascii" => args.ascii = true,
             "--bell" => args.bell = true,
+            "--bell-failed" => {
+                args.bell = true;
+                args.bell_failed = true;
+            }
             // The mouse is on by default, so `--mouse` changes nothing and stays accepted for the
             // scripts that pass it.
             "--mouse" => {}
@@ -443,7 +449,10 @@ pub fn run(args: Args) -> i32 {
             ground,
             ..args.options()
         },
-        args.bell,
+        app::Bell {
+            items: args.bell,
+            failed: args.bell_failed,
+        },
         Some(guard.bracket()),
     );
 
@@ -512,7 +521,7 @@ pub fn main_with_env(argv: &[String], env: &Env) -> i32 {
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--no-mouse] [--theme system|dark|light|mono] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--theme system|dark|light|mono] | --version"
             );
             2
         }
@@ -587,6 +596,23 @@ mod args {
         ]))
         .expect("the flags parse");
         assert!(ringing.bell);
+        assert!(
+            !ringing.bell_failed,
+            "the failed kind stays off under --bell"
+        );
+
+        let failed = parse_args(&strings(&[
+            "--repo",
+            "/r",
+            "--skilled-tree",
+            "/s",
+            "--bell-failed",
+        ]))
+        .expect("the flags parse");
+        assert!(
+            failed.bell && failed.bell_failed,
+            "--bell-failed turns both on"
+        );
     }
 
     /// The mouse is captured by default, `--no-mouse` turns it off, `--mouse` is still accepted

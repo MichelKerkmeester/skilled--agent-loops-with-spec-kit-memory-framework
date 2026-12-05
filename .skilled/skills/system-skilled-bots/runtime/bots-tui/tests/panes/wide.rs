@@ -182,6 +182,7 @@ fn run(class: Option<&str>, reason: Option<&str>) -> StatusLastRun {
         dispatched_at: Some("2026-11-18T21:14:04.000Z".to_string()),
         exit_reason: reason.map(str::to_string),
         exit_class: class.map(str::to_string),
+        ..StatusLastRun::default()
     }
 }
 

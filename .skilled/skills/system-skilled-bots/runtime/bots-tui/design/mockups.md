@@ -106,8 +106,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
  Recurring 2
    ↻ digest                                                            every 6h
  1 working · read 0s ago                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -151,8 +151,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
  1 working · read 0s ago                                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Shell, Inbox tab, open and expired items
@@ -182,8 +182,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -227,8 +227,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Shell, Routines tab, rows
@@ -259,7 +259,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -304,7 +304,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Activity, loading
@@ -335,7 +335,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -380,7 +380,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Activity, empty
@@ -396,22 +396,22 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      ✗ Run failed 4m ago
 
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
+
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -425,17 +425,17 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      ✗ Run failed 4m ago
+
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
 
 
 
@@ -456,7 +456,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Activity, stale with the rows kept
@@ -486,8 +486,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
    ↻ digest                                                            every 6h
 
  ✗ bots: activity --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -531,8 +531,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
  ✗ bots: activity --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Activity, error with no rows
@@ -563,7 +563,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -608,7 +608,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Inbox, loading
@@ -638,8 +638,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -683,8 +683,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Inbox, empty, banner hidden
@@ -714,8 +714,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -759,8 +759,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Inbox, stale with the rows kept
@@ -790,8 +790,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -835,8 +835,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Inbox, error with no rows
@@ -866,8 +866,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -911,8 +911,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Routines, loading
@@ -943,7 +943,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -988,7 +988,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Routines, empty
@@ -1019,7 +1019,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -1064,7 +1064,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Routines, stale with the rows kept
@@ -1095,7 +1095,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -1140,7 +1140,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Routines, error with no rows
@@ -1171,7 +1171,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -1216,7 +1216,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Header, status failed, rows kept
@@ -1246,8 +1246,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
  Recurring 2
    ↻ digest                                                            every 6h
  ✗ bots: status --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -1291,8 +1291,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
 
  ✗ bots: status --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ### Decision overlay, idle
@@ -1944,8 +1944,8 @@ Too small · Ctrl+D exit
 
 
  1 working · read 0s ago
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 **120x40**
@@ -1989,8 +1989,8 @@ Too small · Ctrl+D exit
 
 
  1 working · read 0s ago
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 ```
 
 ---

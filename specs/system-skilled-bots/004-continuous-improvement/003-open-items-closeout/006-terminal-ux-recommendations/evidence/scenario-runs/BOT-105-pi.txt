@@ -1,0 +1,63 @@
+## Verdict: **PASS** (VARIANT=external, BOT-105)
+
+Run in tmux socket `c006-105-external` (140x40), clean `env -i`, `VARIANT=external` exported, block sourced unchanged.
+
+### Turn 1 (typed `links please`, Enter, waited)
+Expected: reply row reads `See the handbook (https://example.com/docs) for details.`, no row holds `[the handbook]`.
+**Seen.** `turn-1.txt` line 8:
+```
+                              │ • See the handbook (https://example.com/docs) for details.
+                              │   pb-links · 1m ago
+```
+Above it the human row `│ ❯ links please`. Reply drawn about 2 s after the send (transcript stamp 17:40:34.8 vs human 17:40:31.9); my polls only picked it up once the run row settled to `Run ended 1m ago`.
+
+### Turn 2 (typed `and again`, Enter, waited)
+Expected: the second reply draws the same row, so two rows hold `the handbook (https://example.com/docs)`.
+**Seen.** `turn-2.txt` lines 8 and 14, both rows:
+```
+     8 → │ • See the handbook (https://example.com/docs) for details.
+    14 → │ • See the handbook (https://example.com/docs) for details.
+```
+with `│ ❯ and again` above the second row.
+
+### Turn 3 (Ctrl+D twice, then step 3 ran)
+Expected: transcript JSON holds `[the handbook](https://example.com/docs)` in both bot turns and prints `exit=0`.
+**Seen.** First `C-d` drew the quit hint ` Second Ctrl+D quits` (`turn-3-01-after-ctrld-1.txt`); the second `C-d` left the screen and the block printed the transcript. `final.txt`:
+```
+    32 →       "text": "See [the handbook](https://example.com/docs) for details.",
+    54 →       "text": "See [the handbook](https://example.com/docs) for details.",
+    61 → exit=0
+```
+Two presses were enough, so no deviation from the scenario.
+
+### Raw bracket rule
+`grep '\[the handbook\]\|](https://'` over `turn-1.txt`, `turn-2.txt`, `turn-3-01-after-ctrld-1.txt` found nothing on the drawn screen; the only hits were the two transcript lines above, which is exactly what the scenario wants. No row shows `](https://` and no target is cut from its text.
+
+### External variant: model
+Taken from the world's receipts before cleanup, and copied into `$R/receipts-copy`:
+```
+"command":"pi","args":["-p","--offline","--model","llmgateway/glm-5.3-flash","--tools","read,grep,find,ls", ...
+"executor":{"kind":"cli-pi","model":"glm-5.3-flash","sandboxMode":"read-only","timeoutSeconds":180,...}
+```
+Two dispatches, `20261205T174032Z-9250a851` and `20261205T174203Z-48cdbbda`, each with a completion receipt `"exitStatus":0,"signal":null`. `BOT.md` in the world read `runtime: {kind: cli-pi, model: glm-5.3-flash}`, and `$W/bin` was empty, so the stub `codex` was never installed, which confirms the external path really ran.
+
+### Block outputs
+`final.txt` lines 7 to 10: `Finished 'release' profile [optimized] target(s) in 0.75s`, `exit=0`, `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.DNQ2B3eGYC`, `exit=0` (the enable step).
+
+### One observation, not a signal failure
+Every capture carries one line above the composer:
+```
+                              │ Warning: No models match pattern "opencode-go/hy4-flash-free"
+```
+It is a pi startup warning read from the host pi config (the clean env kept `HOME`, as the launch line required). It did not block the dispatch, both runs returned exit 0, and the reply text was exact.
+
+### Cleanup
+`tmux -L c006-105-external kill-server` returned 0 (socket gone), no process from the world remained, and `bash .../openbot-build/clean-path.sh /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.DNQ2B3eGYC` returned 0 with the path gone. Nothing was removed with `rm -rf`.
+
+### Scope
+No repository file was edited. All my writes are inside `$R` plus the throwaway world. Note that the worktree currently shows 51 tracked modifications and had concurrent edits at 18:40 and 18:41 (for example `runtime/bots-tui/src/app.rs` 18:41:31) from other sessions, not from this run; the only tree change this run caused besides `target/` build output was none.
+
+### Files in `$R` (40 files)
+`block.sh`, `env.txt`, `BOT.md-copy`, `scrollback-1.txt`, `final.txt`, `turn-0-up.txt`, `turn-1-typed.txt`, `turn-1.txt`, `turn-1-poll-1..12.txt`, `turn-2-typed.txt`, `turn-2.txt`, `turn-2-poll-1..10.txt`, `turn-3-01-after-ctrld-1.txt`, `turn-3-02-after-ctrld-2.txt`, `conversation-after-turn1.jsonl`, `conversation-final.jsonl`, and `receipts-copy/20261205T174032Z-9250a851/{intent,completion}.json` plus `receipts-copy/20261205T174203Z-48cdbbda/{intent,completion}.json`.
+
+Nothing is yours to do here.

@@ -255,10 +255,11 @@ fn notifying_app<'t>(
     app
 }
 
-/// On a listed terminal a read that raises the open count posts one OSC 9 notification naming
-/// the count and no separate bell, and a read that keeps or lowers the count posts nothing.
+/// On a listed terminal a read that lists a new waiting item posts one OSC 9 notification naming
+/// its bot and question and no separate bell, a read with no new item posts nothing, and an item a
+/// notice already named stays named after it drops out of a read.
 #[test]
-fn tx_01_a_rise_posts_one_osc9_naming_the_count_and_a_level_or_lower_count_posts_nothing() {
+fn tx_01_a_new_item_posts_one_osc9_naming_it_and_a_read_with_none_new_posts_nothing() {
     let fx = common::fixture::fixture("tx-01-osc9", "ok");
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     let bytes = Arc::new(Mutex::new(Vec::new()));
@@ -273,7 +274,7 @@ fn tx_01_a_rise_posts_one_osc9_naming_the_count_and_a_level_or_lower_count_posts
         land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
         assert_eq!(notices(&bytes), 1, "the rise posts once");
         assert!(
-            written(&bytes).contains("\x1b]9;bots: 2 waiting\x07"),
+            written(&bytes).contains("\x1b]9;bots: hello asks: Ship it?\x07"),
             "{:?}",
             written(&bytes)
         );
@@ -288,10 +289,15 @@ fn tx_01_a_rise_posts_one_osc9_naming_the_count_and_a_level_or_lower_count_posts
 
         land_inbox(
             &mut app,
-            vec![open_item("a"), open_item("b"), open_item("c")],
+            vec![
+                open_item("a"),
+                open_item("b"),
+                open_item("c"),
+                open_item("d"),
+            ],
         );
-        assert_eq!(notices(&bytes), 2, "the next rise posts again");
-        assert!(written(&bytes).contains("\x1b]9;bots: 3 waiting\x07"));
+        assert_eq!(notices(&bytes), 2, "the next new items post again");
+        assert!(written(&bytes).contains("\x1b]9;bots: hello asks: Ship it? (+1 more)\x07"));
     }
 }
 
@@ -313,7 +319,7 @@ fn tx_01_inside_tmux_the_notification_is_wrapped_for_tmux() {
     }
     assert_eq!(notices(&bytes), 1);
     assert!(
-        written(&bytes).contains("\x1bPtmux;\x1b\x1b]9;bots: 2 waiting\x07\x1b\\"),
+        written(&bytes).contains("\x1bPtmux;\x1b\x1b]9;bots: hello asks: Ship it?\x07\x1b\\"),
         "{:?}",
         written(&bytes)
     );
@@ -325,7 +331,7 @@ fn tx_01_inside_tmux_the_notification_is_wrapped_for_tmux() {
         "one bell byte ends the wrapped sequence and one plain bell follows it"
     );
     assert!(
-        written(&bytes).contains("\x1bPtmux;\x1b\x1b]9;bots: 2 waiting\x07\x1b\\\x07"),
+        written(&bytes).contains("\x1bPtmux;\x1b\x1b]9;bots: hello asks: Ship it?\x07\x1b\\\x07"),
         "the plain bell comes after the wrap: {:?}",
         written(&bytes)
     );
@@ -357,6 +363,177 @@ fn tx_01_off_the_list_or_off_a_terminal_the_rise_rings_the_plain_bell() {
         assert_eq!(notices(&bytes), 0, "{case}: no sequence");
         assert_eq!(bells(&bytes), 1, "{case}: one plain bell for the rise");
     }
+}
+
+/// One item answered and another raised between two reads keep the count level, and the new item
+/// still posts a notice naming its bot and its question.
+#[test]
+fn a_new_item_posts_even_when_the_count_stays_level() {
+    let fx = common::fixture::fixture("notice-by-id", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let iterm = NotificationCapabilities::from_env(true, Some(OsStr::new("iTerm.app")), None);
+    {
+        let mut app = notifying_app(&mut terminal, &fx, iterm, &bytes);
+        land_inbox(&mut app, vec![open_item("a")]);
+        let mut other = open_item("b");
+        other.bot_id = "digest".to_string();
+        other.question = "Send the weekly digest to the whole team now?".to_string();
+        land_inbox(&mut app, vec![other.clone()]);
+        assert_eq!(notices(&bytes), 1, "the swap posts once");
+        assert!(
+            written(&bytes).contains(
+                "\x1b]9;bots: digest asks: Send the weekly digest to the whole team now?\x07"
+            ),
+            "{:?}",
+            written(&bytes)
+        );
+        land_inbox(&mut app, vec![other]);
+        assert_eq!(notices(&bytes), 1, "an item already noticed posts nothing");
+    }
+}
+
+/// A question and a failure notice that land in one read post two notices: the question names
+/// its bot and words, and the failure notice rings as a failed run, never as a question. The
+/// failed run's own status read, on the failed kind, adds no second notice for the same run.
+#[test]
+fn a_failure_notice_rings_as_a_failed_run_beside_the_question() {
+    let fx = common::fixture::fixture("notice-failure-item", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let iterm = NotificationCapabilities::from_env(true, Some(OsStr::new("iTerm.app")), None);
+    {
+        let mut app = notifying_app(&mut terminal, &fx, iterm, &bytes);
+        app.set_bell_failed(true);
+        let status = |run: &str| bots_tui::model::StatusPayload {
+            rows: vec![bots_tui::model::StatusRow {
+                kind: "bot".to_string(),
+                bot_id: "pb-fail".to_string(),
+                last_run: Some(bots_tui::model::StatusLastRun {
+                    run_id: Some(run.to_string()),
+                    exit_reason: Some("crash".to_string()),
+                    exit_class: Some("environment".to_string()),
+                    ..bots_tui::model::StatusLastRun::default()
+                }),
+                ..bots_tui::model::StatusRow::default()
+            }],
+            ..bots_tui::model::StatusPayload::default()
+        };
+        let land_status = |app: &mut App<'_, TestBackend>, payload| {
+            let generation = app.state.status.generation;
+            app.handle(Msg::Fetched {
+                surface: Surface::Status,
+                generation,
+                outcome: Ok(Read {
+                    payload: Payload::Status(payload),
+                    warning: None,
+                }),
+            });
+        };
+        land_status(&mut app, status("r0"));
+        land_inbox(&mut app, Vec::new());
+        let mut ask = open_item("a");
+        ask.bot_id = "pb-ask".to_string();
+        ask.question = "Ship the release notes now?".to_string();
+        ask.at = "2026-12-05T17:32:40.000Z".to_string();
+        let mut failure = open_item("b");
+        failure.bot_id = "pb-fail".to_string();
+        failure.kind = Some("failure-notice".to_string());
+        failure.question = "Bot pb-fail failed with crash in run r1.".to_string();
+        failure.at = "2026-12-05T17:32:43.000Z".to_string();
+        land_inbox(&mut app, vec![failure, ask]);
+        let text = written(&bytes);
+        assert_eq!(notices(&bytes), 2, "{text:?}");
+        assert!(
+            text.contains("\x1b]9;bots: pb-ask asks: Ship the release notes now?\x07"),
+            "{text:?}"
+        );
+        assert!(
+            text.contains("\x1b]9;bots: pb-fail run failed\x07"),
+            "{text:?}"
+        );
+        // The status read that names the same failed run, by the failure notice's id, posts
+        // nothing more.
+        land_status(&mut app, status("b"));
+        assert_eq!(notices(&bytes), 2, "{:?}", written(&bytes));
+    }
+}
+
+/// A failed run posts its own notice only when the failed kind is turned on, once per run.
+#[test]
+fn a_failed_run_posts_only_with_the_failed_kind_on() {
+    use bots_tui::model::{StatusLastRun, StatusPayload, StatusRow};
+    let status = |run: &str, class: &str| StatusPayload {
+        rows: vec![StatusRow {
+            kind: "bot".to_string(),
+            bot_id: "nightly".to_string(),
+            last_run: Some(StatusLastRun {
+                run_id: Some(run.to_string()),
+                exit_reason: Some("crash".to_string()),
+                exit_class: Some(class.to_string()),
+                ..StatusLastRun::default()
+            }),
+            ..StatusRow::default()
+        }],
+        ..StatusPayload::default()
+    };
+    let land_status = |app: &mut App<'_, TestBackend>, payload: StatusPayload| {
+        let generation = app.state.status.generation;
+        app.handle(Msg::Fetched {
+            surface: Surface::Status,
+            generation,
+            outcome: Ok(Read {
+                payload: Payload::Status(payload),
+                warning: None,
+            }),
+        });
+    };
+    let fx = common::fixture::fixture("notice-failed", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    for on in [false, true] {
+        let bytes = Arc::new(Mutex::new(Vec::new()));
+        let iterm = NotificationCapabilities::from_env(true, Some(OsStr::new("iTerm.app")), None);
+        {
+            let mut app = notifying_app(&mut terminal, &fx, iterm, &bytes);
+            app.set_bell_failed(on);
+            land_status(&mut app, status("20261201T000000Z-a", "author"));
+            land_status(&mut app, status("20261201T010000Z-b", "author"));
+            land_status(&mut app, status("20261201T010000Z-b", "author"));
+        }
+        let expected = usize::from(on);
+        assert_eq!(notices(&bytes), expected, "failed kind on: {on}");
+        if on {
+            assert!(written(&bytes).contains("\x1b]9;bots: nightly run failed\x07"));
+        }
+    }
+}
+
+/// Kitty takes its own notification sequence, found by its `TERM`, where it sets no
+/// `TERM_PROGRAM`.
+#[test]
+fn kitty_gets_an_osc99_notice() {
+    let fx = common::fixture::fixture("notice-kitty", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let kitty =
+        NotificationCapabilities::from_kitty_env(true, Some(OsStr::new("xterm-kitty")), None);
+    assert!(kitty.is_some(), "kitty is found by its TERM");
+    assert!(NotificationCapabilities::from_kitty_env(
+        true,
+        Some(OsStr::new("xterm-256color")),
+        None
+    )
+    .is_none());
+    {
+        let mut app = notifying_app(&mut terminal, &fx, kitty, &bytes);
+        land_inbox(&mut app, vec![open_item("a")]);
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+    }
+    assert!(
+        written(&bytes).contains("\x1b]99;;bots: hello asks: Ship it?\x1b\\"),
+        "{:?}",
+        written(&bytes)
+    );
 }
 
 /// Without `--bell` a rise posts no notification, even on a listed terminal.

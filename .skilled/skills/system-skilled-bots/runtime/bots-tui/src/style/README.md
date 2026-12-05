@@ -39,7 +39,7 @@ See the result in every component:
 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The run prints all 34 components in all 142 states with colour, and writes the same frames under the target folder so two runs can be compared.
+The run prints all 34 components in all 145 states with colour, and writes the same frames under the target folder so two runs can be compared.
 
 ### 2.2 A weight
 

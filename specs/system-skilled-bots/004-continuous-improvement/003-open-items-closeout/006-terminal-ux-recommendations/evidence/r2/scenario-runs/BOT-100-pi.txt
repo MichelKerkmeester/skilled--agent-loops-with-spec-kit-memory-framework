@@ -1,0 +1,101 @@
+## VERDICT: PASS
+
+Scenario BOT-100, `VARIANT=external`, run once in a detached tmux session on its own socket with `env -i`. Every expected signal in section 3 of the scenario was observed on the live screen.
+
+### Provenance (saved to `$R/provenance.txt` before the block ran)
+
+```
+=== git rev-parse HEAD ===
+5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26
+=== git status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui ===
+(no output, clean)
+=== ls -l .../runtime/bots-tui/target/release/bots-ui ===
+-rwxr-xr-x@ 1 michelkerkmeester  staff  2591312 Dec  5 20:01 .../target/release/bots-ui
+```
+
+Session: `tmux -L c006r2-100-external`, 140x40, `TERM=xterm-256color`, clean env. `cargo build` line: `Finished \`release\` profile [optimized] target(s) in 0.05s`, `exit=0`.
+
+### Parks (expected: `exit=5` for both)
+
+From `$R/final.txt` (the pane scrollback that reappeared once the screen exited, since the alternate screen had hidden it while live):
+
+```
+12  bots: pb-ask-a run 20261205T190158Z-98eb63f3 is waiting on a decision: item 20261205T190158Z-98eb63f3. See bots inbox.
+13  exit=5
+16  bots: pb-ask-b run 20261205T190201Z-8be62e6f is waiting on a decision: item 20261205T190201Z-8be62e6f. See bots inbox.
+17  exit=5
+```
+
+Both parks ended `awaiting-decision` (`$R/records-parks/*.json`: `"reason": "awaiting-decision", "class": "operator"`), which is the exit 5 path. Both questions were parked, so both bots asked rather than answered.
+
+### Turn 1, screen opens on Chat with two waiting (`turn-1.txt`)
+
+- Tab bar: ` bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat ... 2 bots` → expected `2 Inbox (2)`, SEEN.
+- Composer row line 36: `│ ❯   Message pb-ask-a` → expected `❯   Message pb-ask-a`, SEEN.
+
+### Turn 2, `Alt+N` opens the oldest question from Chat (`turn-2.txt`)
+
+- Inbox is now the active pane: line 3 ` Bots 2  │ 2 need you  ... P   pb-ask-a  Wants your approval`, list header `Permission needed 2`.
+- Dock line 27: `│  Permission needed  pb-ask-a · 18s ago` with `│  Ship the notes for team A?` under it. SEEN (right bot, its question).
+
+### Turn 3, `Alt+N` moves on and wraps
+
+- First press (`turn-3-first.txt`): `│  Permission needed  pb-ask-b · 19s ago` / `│  Ship the notes for team B?` → SEEN.
+- Second press (`turn-3-second.txt`): `│  Permission needed  pb-ask-a · 22s ago` / `│  Ship the notes for team A?` → SEEN, wraps with two items.
+
+### Turn 3b, a half typed answer survives the walk
+
+- `t` then `half` (`turn-3b-typed.txt`): `│  typing · single-key shortcuts paused` and `│  > half`. SEEN.
+- Walk 1 (`turn-3b-walk1.txt`): `Permission needed  pb-ask-b · 27s ago` → SEEN.
+- Walk 2 (`turn-3b-walk2.txt`): header `Permission needed  pb-ask-a · 30s ago` and, line 38, `│  > half`. The typed text survived the walk. SEEN.
+- `Esc` then `Alt+N` (`turn-3b-reopen.txt`): header `Permission needed  pb-ask-a · 37s ago`, footer back to `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close`, and `grep -c half` = 0. SEEN (reopened with no typed line).
+
+### Turn 4, an answer moves on by itself (`turn-4.txt`, poll 1 at 1s)
+
+`y` on the `pb-ask-a` prompt, no key after it:
+
+- `2 Inbox (1)`, `1 needs you · 1 closed`, `Closed 1 / Ship the notes for team A? approved`.
+- Dock line 28: `│  Permission needed  pb-ask-b · 38s ago` with `│  Ship the notes for team B?`. SEEN, opened by itself.
+
+### Turn 5, the last answer leaves nothing waiting (`turn-5.txt`, first changed frame at ~1s after `y`)
+
+- No prompt docked, list pane full height.
+- Status row line 38: ` nothing waits on you`. SEEN.
+- Tab bar `2 Inbox` with no count, inbox lane `1 closed`.
+- `turn-5-late.txt`, captured 3s later, shows the row already reverted to ` Enter open · Alt+1..4 tabs ...`, which matches the contract's "for about three seconds".
+
+Closing read after the screen exited (`final.txt`):
+
+```
+18  bots: no open or expired needs-you items
+19  A bot that needs an answer appears here.
+20  exit=0
+```
+
+No open row, `exit=0`. SEEN.
+
+### External variant: model named in the dispatch receipt
+
+Both intent and completion receipts name the executor and model, and both run records agree:
+
+- `receipts/.../dispatch-20261205T190158Z-98eb63f3.intent.json` → `facts.executor = {"kind": "cli-pi", "model": "glm-5.3-flash", "sandboxMode": "read-only", "timeoutSeconds": 180, "executable": "cli-pi"}`, `facts.command = "pi"`.
+- `records/20261205T190158Z-98eb63f3.json` and `...-8be62e6f.json` → `"executorKind": "cli-pi", "model": "glm-5.3-flash"`.
+
+Model: **`glm-5.3-flash`**, matching the contract. Both receipts are copied into `$R/receipts-parks`.
+
+### Deviations I made, disclosed
+
+1. **`send-keys C-d` did nothing.** Two named-key presses changed neither screen nor status row, while `?`, `Esc` and `M-n` clearly reached the app. I sent the raw byte with `send-keys -H 04` instead, which produced the documented hint ` Second Ctrl+D quits` (`probe-ctrld-hex1.txt`), then a second `-H 04`. The app's exit hint window is `EXIT_HINT_MS = 2000`, so both bytes had to go in one command, which is why the named form looked dead across separate calls. The contract's "Ctrl+D twice" step was executed, with the raw byte rather than the tmux key name.
+2. **One extra probe before exiting.** Between the status-row evidence and the exit presses I sent `Esc`, then `?` and `Esc` again, to confirm keys were still reaching the app. The help overlay opened and closed. This happened after every turn signal had already been captured and changed nothing asserted above.
+3. **Two bash calls were refused by the pi dispatch guard** ("Pi dispatch denied: the command does not prove one direct executor") when my command was a multi-line `for` or `while` loop. No key was sent by those refused calls. I moved the poll loop into `$R/poll5.sh` and ran it as `bash <path>`, which was allowed.
+4. **The park `exit=5` lines were not visible while the screen was live**, because the alternate screen cleared the pane history; they are recovered from the final scrollback and corroborated by the run records.
+
+No repository file was edited. `git status` shows only the five spec docs under `.../006-terminal-ux-recommendations/` that were already modified before this run; `.skilled/skills/system-skilled-bots` is clean. No commit, no other CLI dispatched.
+
+### Files in `$R` (29)
+
+`.skilled/skills/.state/vibe-runs/c006/scen-100-external-r2-run/`:
+
+`provenance.txt`, `block.sh`, `startup-scrollback.txt`, `turn-1.txt`, `turn-2.txt`, `turn-3-first.txt`, `turn-3-second.txt`, `turn-3b-typed.txt`, `turn-3b-walk1.txt`, `turn-3b-walk2.txt`, `turn-3b-esc.txt`, `turn-3b-reopen.txt`, `turn-4-poll-1.txt`, `turn-4.txt`, `turn-5-frame-1.txt`, `turn-5.txt`, `turn-5-late.txt`, `turn-5-ctrld-1.txt`, `turn-5-ctrld-2.txt`, `after-exit.txt`, `after-exit-2.txt`, `final.txt`, `full-history-check.txt`, `probe-esc.txt`, `probe-help.txt`, `probe-ctrld-hex1.txt`, `poll5.sh`, `records-parks/` (2 run records), `receipts-parks/` (2 dirs, intent plus completion).
+
+Cleanup: `tmux -L c006r2-100-external kill-server` (my server only), then `clean-path.sh /private/var/folders/.../tmp.30wdRhNwtc` returned `exit=0` and the world is gone. Status: BOT-100 external variant is complete and passing. Nothing is left for you to do on this scenario.

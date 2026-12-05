@@ -33,7 +33,7 @@ use crate::components::{
 use crate::ids::Tab;
 use crate::layout::frame::{bands, split_body};
 use crate::layout::overlay;
-use crate::state::{ActivityKey, Size, State};
+use crate::state::{Size, State};
 use crate::style::ascii::ascii_symbol;
 use crate::style::look::Look;
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
@@ -288,7 +288,7 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
     let lines = sidebar::sidebar_lines_with_tiles(
         state,
         look,
-        shown_bot(state),
+        crate::state::shown_bot(state),
         usize::from(area.width),
         usize::from(area.height),
         true,
@@ -311,31 +311,6 @@ fn draw_divider(frame: &mut Frame, body: Rect, divider: Option<u16>, look: &Look
             cell.set_symbol(glyph);
             cell.set_style(style);
         }
-    }
-}
-
-/// The bot the main pane draws, which the sidebar marks: the bot the selected row belongs to on a
-/// list tab and the bot whose conversation the chat pane shows.
-fn shown_bot(state: &State) -> Option<&str> {
-    match state.active_tab {
-        Tab::Activity => state.activity_view.selected.as_ref().map(|key| match key {
-            ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => bot_id.as_str(),
-        }),
-        Tab::Inbox => {
-            let id = state.inbox_view.selected.as_ref()?;
-            state
-                .inbox
-                .rows
-                .iter()
-                .find(|item| &item.id == id)
-                .map(|item| item.bot_id.as_str())
-        }
-        Tab::Routines => state
-            .routines_view
-            .selected
-            .as_ref()
-            .map(|bot| bot.0.as_str()),
-        Tab::Chat => state.chat_view.bot.as_ref().map(|bot| bot.0.as_str()),
     }
 }
 

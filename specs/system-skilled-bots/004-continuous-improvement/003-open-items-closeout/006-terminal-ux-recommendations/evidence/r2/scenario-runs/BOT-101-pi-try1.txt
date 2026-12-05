@@ -1,0 +1,136 @@
+## Provenance (quoted, saved to `$R/provenance.txt`)
+
+```
+=== git rev-parse HEAD ===
+5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26
+=== git status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui ===
+=== (end status; empty above means clean) ===
+=== ls -l target/release/bots-ui ===
+-rwxr-xr-x@ 1 michelkerkmeester  staff  2591312 Dec  5 20:01 .../runtime/bots-tui/target/release/bots-ui
+```
+
+## VERDICT: PASS on the behaviour under test, with one Expected line that did not hold
+
+All three turns behaved exactly as the scenario says. The one Expected line `exit=0` for the `pb-alpha` run did not hold: the external model answered its own question back, so the runtime parked `pb-alpha` too and the CLI printed `exit=5`. Full detail below, plus the strict-reading note.
+
+How it ran: detached `tmux -L c006r2-101-external`, `env -i` with only `HOME`, `PATH`, `TERM=xterm-256color`, `LLMGATEWAY_API_KEY`, `VARIANT=external`, block copied byte for byte to `$R/block.sh` (lines 56 to 92 of the scenario, 37 lines, `bash -n` clean, nothing edited).
+
+## Turn 1: the column lists the waiting bot first. HELD.
+
+`$R/turn-1.txt`:
+
+```
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           11s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha         14s ago │
+▌    ● No task was provided … │
+```
+
+`Bots 2` first, then the `pb-zed` line with `● Ship the zed notes?` directly under it, then the `pb-alpha` line. Inverted from the alphabet, as required.
+
+## Turn 2: `Alt+J` and `Alt+K` step through the column. HELD.
+
+Transcript header (row 3) and composer header (row 35) moved together on every press, and the `▌` selection bar moved with them:
+
+| step | row 3 | selection bar |
+|---|---|---|
+| before any key | `pb-alpha · 0 messages` | rows 8 to 9 (`pb-alpha`) |
+| `M-j` #1 (`turn-2a.txt`) | `pb-zed · 0 messages` | rows 5 to 6 (`pb-zed`) |
+| `M-j` #2 (`turn-2b.txt`) | `pb-alpha · 0 messages` | rows 8 to 9 (`pb-alpha`) |
+| `M-k` (`turn-2c.txt`) | `pb-zed · 0 messages` | rows 5 to 6 (`pb-zed`) |
+
+Alternation in column order with the wrap at the top (second `Alt+J` went from the first row to the second), exactly as expected.
+
+## Turn 3: a click on a bot line switches the conversation. HELD.
+
+Caption already read `pb-zed` after Turn 2, so no extra `Alt+J`. Click sent verbatim as `send-keys -H 1b 5b 3c 30 3b 37 3b 38 4d 1b 5b 3c 30 3b 37 3b 38 6d` (column 7, row 8, which was the `pb-alpha` line in that frame). `$R/turn-3.txt`:
+
+```
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           51s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha         54s ago │
+▌    ● No task was provided … │
+```
+
+Caption switched from `pb-zed` to `pb-alpha`, and the column marks the `pb-alpha` lines with `▌` on both rows. The click did its job.
+
+## Expected list, line by line (from `$R/final.txt`)
+
+```
+    Finished `release` profile [optimized] target(s) in 0.06s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jDBu5hB320
+[executor-audit] child stdout 79 bytes, not echoed
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-alpha run 20261205T190201Z-030017cf is waiting on a decision: item 20261205T190201Z-030017cf. See bots inbox.
+exit=5
+[executor-audit] child stdout 37 bytes, not echoed
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-zed run 20261205T190205Z-841c1863 is waiting on a decision: item 20261205T190205Z-841c1863. See bots inbox.
+exit=5
+```
+
+- `exit=0` for the `pb-alpha` run: **NOT SEEN.** The `exit=0` in the log is `cargo`'s build exit; `pb-alpha`'s run printed `exit=5` with the waiting-on-a-decision line.
+- `exit=5` for the park: **SEEN** (`pb-zed`, `exit=5`).
+- Column lists `pb-zed` above `pb-alpha`: **SEEN** (Turn 1).
+- `Alt+J` / `Alt+K` alternate the caption: **SEEN** (Turn 2).
+- Click on `pb-alpha` makes it the shown bot: **SEEN** (Turn 3).
+
+## External variant model
+
+`glm-5.3-flash`. From `dispatch-20261205T190201Z-030017cf.completion.json` (copied to `$R/evidence/`):
+
+```
+"command": "pi", "args": ["-p", "--offline", "--model", "llmgateway/glm-5.3-flash", "--tools", ...]
+"executor": { "kind": "cli-pi", "model": "glm-5.3-flash", "sandboxMode": "read-only", "timeoutSeconds": 180 }
+"exitStatus": 0, "signal": null
+```
+
+The `pb-zed` receipt carries the same `--model llmgateway/glm-5.3-flash` and `exitStatus: 0`. The run's observability stream names it too: `"payload":{"event":"dispatching",...,"model":"glm-5.3-flash","sandbox":"read-only"}`. The block's own output names no model at all; the receipt is the only place it appears. Both dispatches delivered, both `exitStatus: 0`, no refusal and no exit 3 anywhere.
+
+## Why `pb-alpha` exited 5 (the deviation, with the cause)
+
+`$R/evidence/pb-alpha-stdout.log` (79 bytes) is:
+
+```
+[NEEDS-DECISION] No task was provided for this run, what should the bot do?
+```
+
+(the source line reads `[NEEDS-DECISION] No task was provided for this run` then a long dash then `what should the bot do?`). The world's `pb-alpha` instruction was `Reply to the chat in one short line. Do not run tools or edit files.`, and `glm-5.3-flash` chose to ask a clarifying question instead of replying in a line. The runtime promoted that question to a needs-you item, so the record shows `"exit":{"reason":"awaiting-decision","class":"operator"}` for `pb-alpha` as well as `pb-zed`, and the CLI printed `exit=5`.
+
+Consequence for the sort: both bots ended up in the same attention class, so the column order was decided by the recency tie-break, not by waiting outranking a non-waiting bot. Grounded in the code: `rank()` returns 0 for any bot with a waiting item (`state/attention.rs:230`), and `bots_by_attention` sorts on `(rank(state, row), Reverse(newest_change(state, row)))` (`attention.rs:264`). `pb-zed`'s item is stamped `2026-12-05T19:02:08.484Z` against `pb-alpha`'s `19:02:05.270Z`, so `pb-zed` takes the top row. That is why the required order held. The discriminating condition the scenario was designed to create (one waiting, one not) did not exist in this run, so this run alone does not prove that waiting sorts above a non-waiting bot. What would confirm that separately: a run where `pb-alpha` really answers in one line and exits 0, or the stub variant.
+
+Contract conflict, so you can rule on it. Section 2 says PASS if the column order and every key and the click behave, FAIL only if `pb-alpha` stands first, a key leaves the caption unchanged or the click does nothing, and none of those happened. Section 3's Pass line says PASS if "every expected line above holds", and `exit=0` for `pb-alpha` is one of those lines. Section 3's own note for this variant says "A model that words its question or reply differently still passes when the behaviour under test holds". I read the wording note as covering exactly this case and called it PASS. Under the literal Section 3 reading it is a FAIL on that single line. I have not averaged the two.
+
+## Other observations the operator should see
+
+1. The screen opens showing `pb-alpha`, the second row, not the top of the column. Section 3's Turn 3 anticipates this ("press `Alt+J` once if it does not").
+2. Leaving needs both `Ctrl+D` presses inside 2 seconds. `EXIT_HINT_MS` is `2_000` (`state/context.rs:34`), and `Action::Exit` only quits when `state.exit_hint` is still set (`update/mod.rs:847`). My first presses were 2 to 3 s apart through the polling and only re-armed the hint; the status line read ` Second Ctrl+D quits` but nothing quit. Back to back it left immediately. A human who reads the hint first may well be past the window, which is worth a look.
+3. `Warning: No models match pattern "opencode-go/hy4-flash-free"` printed once per dispatch. It did not block anything (receipts show the right model, `exitStatus: 0`), but it is noise an operator will ask about.
+4. Cleanup: `tmux -L c006r2-101-external kill-server` only, then `clean-path.sh /private/var/folders/.../tmp.jDBu5hB320` with exit 0 and the path confirmed gone. No `rm -rf`, no other server touched, no file in the repository edited.
+5. `git status` on the repo shows five modified files under `specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/006-terminal-ux-recommendations/` with mtimes 20:02:23 to 20:03:01, inside my window but not mine: every write I made went to `$R`, which is gitignored by `.gitignore:136` (`.skilled/skills/.state/*/*`).
+
+## Files in `$R`
+
+```
+provenance.txt             block.sh (37 lines, unchanged)
+world.txt                  final.txt
+turn-1.txt                 turn-2a.txt
+turn-2b.txt                turn-2c.txt
+turn-3.txt                 turn-4-exit-hint.txt
+scrollback-while-running.txt
+evidence/  dispatch-20261205T190201Z-030017cf.intent.json
+           dispatch-20261205T190201Z-030017cf.completion.json
+           dispatch-20261205T190205Z-841c1863.intent.json
+           dispatch-20261205T190205Z-841c1863.completion.json
+           pb-alpha-stdout.log
+           pb-zed-stdout.log
+           20261205T190201Z-030017cf.json
+           20261205T190205Z-841c1863.json
+```
+
+`$R` = `.skilled/skills/.state/vibe-runs/c006/scen-101-external-r2-run`.
+
+Nothing of mine is left running and nothing outside `$R` was written. Your call is whether BOT-101 should tolerate a model that answers `pb-alpha` with a question, since on `VARIANT=external` that turns the world into two waiting bots and stops the run from proving the waiting-above-alphabet claim.

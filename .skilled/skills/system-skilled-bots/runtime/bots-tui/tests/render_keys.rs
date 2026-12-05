@@ -182,10 +182,7 @@ const SHELL_80X24: [(usize, &str); 5] = [
         22,
         " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
     ),
-    (
-        23,
-        " / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
-    ),
+    (23, " / commands · ? help · b bot · Ctrl+D exit"),
 ];
 
 /// The shell bands at 120x40, the same rows at the taller size.
@@ -205,7 +202,7 @@ const SHELL_120X40: [(usize, &str); 5] = [
     ),
     (
         39,
-        " / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
+        " / commands · ? help · b bot · Ctrl+D exit",
     ),
 ];
 
@@ -238,6 +235,15 @@ fn every_bound_label_is_drawn() {
                 } else {
                     Tab::Activity
                 };
+                // The answer key binds only on a selected needs-you row.
+                if row.when.contains(&When::NeedsYouRow) {
+                    state = activity_two_rows(80, 24);
+                    let mut group = state.activity.rows[0].clone();
+                    group.rows[1].state = RunState::NeedsYou;
+                    state.activity_view.selected =
+                        Some(bots_tui::state::activity_key(&group, &group.rows[1]));
+                    state.activity.rows = vec![group];
+                }
                 (80, 24)
             }
             Context::Palette => {
@@ -369,13 +375,7 @@ fn footer_names_alt_1_4_brackets_help_ctrl_d() {
         };
         let drawn = draw(&state, 80, 24);
         let footer = format!("{}\n{}", drawn[22], drawn[23]);
-        for label in [
-            "Alt+1..4 tabs",
-            "[ ] cycle",
-            "? help",
-            "Ctrl+C exit",
-            "Ctrl+D exit",
-        ] {
+        for label in ["Alt+1..4 tabs", "[ ] cycle", "? help", "Ctrl+D exit"] {
             assert!(
                 footer.contains(label),
                 "{tab:?} does not draw {label:?}:\n{footer}"
@@ -487,7 +487,7 @@ fn chat_footer_draws_the_four_lines() {
             ChatMode::Main,
             None,
             " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
-            " / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
+            " / commands · ? help · b bot · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
@@ -598,7 +598,7 @@ fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
     assert!(narrow.contains("Ctrl+D exit"), "at 30 columns: {narrow:?}");
     assert_eq!(
         bots_tui::components::footer_keys::key_line(&state, FooterLine::Two, 40),
-        "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
+        "/ commands \u{b7} ? help \u{b7} Ctrl+D exit"
     );
 
     let drawn = draw(&state, 30, 24);
@@ -918,6 +918,7 @@ fn palette_lists_every_binding() {
             "Ctrl+L redraw",
             "Alt+T theme",
             "Ctrl+Z suspend",
+            "Alt+N next waiting",
             "Enter open",
             "d detail"
         ]
@@ -1115,14 +1116,14 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 /// as its content the body it docks in holds every entry.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The routines menu holds the five verbs, the chat command, the filter command and the six keys
-    // of the list and the theme key, so the drawn window of a 40-row terminal must hold fourteen rows.
+    // The routines menu holds the five verbs, the chat command, the filter command, the six keys of
+    // the list, the theme key and the next-waiting key, so a 40-row window must hold fifteen rows.
     let (cols, rows) = (80u16, 40u16);
     let mut state = with_bot_row(routines_state());
     state.size = Size { cols, rows };
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 14, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 15, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()
@@ -1823,6 +1824,7 @@ fn ui_17_word_start_matches_rank_first() {
             "Ctrl+L redraw",
             "Alt+T theme",
             "Ctrl+Z suspend",
+            "Alt+N next waiting",
             "d detail"
         ],
         "the matches inside a word do not follow the word-start match in table order"
@@ -3678,7 +3680,8 @@ fn tx_26_a_row_click_does_nothing_under_a_menu_prompt_detail_or_theme_list() {
         }
         for (what, key) in opens {
             let mut state = long_list(tab, 80, 24);
-            let (column, row) = long_cell(&state, 80, 24, "zq003");
+            // A row above the docked menu, so the click lands on the list and not on a menu entry.
+            let (column, row) = long_cell(&state, 80, 24, "zq001");
             let before = context_stack_of(&state);
             press(&mut state, key);
             let open = context_stack_of(&state);

@@ -1,0 +1,14 @@
+# Review r2 scenario reruns (Q146)
+
+The three scenarios the review fixes touch ran again on 2026-12-05 from a release binary built at 20:01 from the clean tree at commit `5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26`, with the next child's uncommitted work set aside first. Every worker saved `git rev-parse HEAD`, an empty `git status --short` for the crate and the binary's `ls -l` (2591312 bytes, Dec 5 20:01) to `provenance.txt` before it started and quotes them at the top of its report. Each run was driven by an external DeepSeek worker through `pi-worker.sh`, never by a Claude agent, in a detached tmux server started with `env -i` (HOME, PATH, TERM and `LLMGATEWAY_API_KEY` only) on its own socket. The prompts are `.skilled/skills/.state/vibe-runs/c006/prompts/r2-scen-<id>-<variant>.md` (gitignored). Each report is copied under `scenario-runs/`.
+
+| Scenario | Executor | Result | Evidence |
+|---|---|---|---|
+| BOT-100 | stub executor (cli-codex stand-in) | PASS | `scenario-runs/BOT-100-stub.txt`: Turn 3b showed `> half` while typing, `pb-ask-b` after one `Alt+N`, then `pb-ask-a` with the typed line back; every other turn held. |
+| BOT-100 | external cli-pi, llmgateway/glm-5.3-flash | PASS | `scenario-runs/BOT-100-pi.txt`: `turn-3b-walk2.txt` holds `> half` after the walk came back; the dispatch receipt names the model. |
+| BOT-101 | stub executor (cli-codex stand-in) | PASS | `scenario-runs/BOT-101-stub.txt`: `pb-zed` above `pb-alpha`, `Alt+J`, `Alt+K` and the click each switched the caption. |
+| BOT-101 | external cli-pi, llmgateway/glm-5.3-flash | FAIL, then PASS | Try 1 (`scenario-runs/BOT-101-pi-try1.txt`): the keys and the click held, but the model answered `pb-alpha`'s task with a question, so `pb-alpha` parked with `exit=5` where the scenario expects `exit=0`; one expected line failed, so it is not a pass. The world, not the screen, broke the premise. Try 2 (`scenario-runs/BOT-101-pi.txt`): `exit=0` then `exit=5`, `pb-zed` above `pb-alpha`, every turn held. |
+| BOT-070 | stub executor (cli-codex stand-in) | PASS | `scenario-runs/BOT-070-stub.txt`: ` ✓ pb-chat done` drew once after the send and gave way to `Activity read <age>`. |
+| BOT-070 | external cli-pi, llmgateway/glm-5.3-flash | PASS | `scenario-runs/BOT-070-pi.txt`: ` ✓ pb-chat done` at row 22, then the read age. The worker aborted its first attempt itself after it sent an extra chat line the scenario does not name, kept that attempt under its run folder's `attempt1-aborted/`, and the run of record is the second, in a fresh world. |
+
+Every external run printed `No models match pattern "opencode-go/hy4-flash-free"` from the host pi settings; no exit code or signal changed. BOT-101 has no failed unseen bot, so it checks the column order and the keys, not the held place; that one is covered by `alt_j_keeps_its_order_across_a_status_read`.

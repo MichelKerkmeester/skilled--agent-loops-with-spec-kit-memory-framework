@@ -1,0 +1,55 @@
+## Verdict: PASS
+
+VARIANT=stub, one run of BOT-100. All five lines of the scenario's Expected section hold, and none of its four Fail conditions happened. One turn-level expectation did not appear; it is a stale line in the scenario, detailed under Turn 1.
+
+### Pre-screen (final.txt)
+```
+    Finished `release` profile [optimized] target(s) in 0.37s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.8K4VfyrQPl
+[executor-audit] child stdout 65 bytes, not echoed
+bots: pb-ask-a run 20261205T173725Z-27926f1d is waiting on a decision: item ... See bots inbox.
+exit=5
+[executor-audit] child stdout 65 bytes, not echoed
+bots: pb-ask-b run 20261205T173730Z-dc3157a4 is waiting on a decision: item ... See bots inbox.
+exit=5
+bots: no open or expired needs-you items
+A bot that needs an answer appears here.
+exit=0
+```
+`exit=5` for both parks: seen twice.
+
+### Turn by turn
+| Turn | Expected | Seen | Quote |
+|---|---|---|---|
+| 1 | tab bar `2 Inbox (2)`, composer `Message pb-chat` | tab bar yes, composer **not as written** | `bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat` and `❯   Message pb-ask-a`; Chat is the active tab (bold on the bar's default background, 1/2/3 dim on the bar background) |
+| 2 | `Alt+N` opens Inbox on `pb-ask-a`'s prompt | yes | `2 need you`, `P   pb-ask-a  Wants your approval`, `Permission needed  pb-ask-a · 29s ago`, `Ship the notes for team A?` |
+| 3 | first press `pb-ask-b`, second wraps to `pb-ask-a` | yes | `Permission needed  pb-ask-b · 31s ago` then `Permission needed  pb-ask-a · 37s ago` |
+| 4 | one `y`, then no key: `pb-ask-b` opens by itself | yes, within 1s | `2 Inbox (1)`, `1 needs you · 1 closed`, `Ship the notes for team A?          approved`, `Permission needed  pb-ask-b · 37s ago` |
+| 5 | no prompt, status `nothing waits on you` ~3s, inbox no open row, `exit=0` | yes | `nothing waits on you` at t=1s, 2s, 3s, then `Nothing needs you` at 5s; both bots `Run ended`; `bots: no open or expired needs-you items` `exit=0` |
+
+First `Ctrl+D` printed `Second Ctrl+D quits`; the second (sent 0.4s later, the first pair 1s apart was too slow and only re-armed the hint) exited the screen.
+
+### Turn 1 mismatch, stated plainly
+The composer read `Message pb-ask-a`, not `Message pb-chat`. It cannot read `pb-chat` in this world: `chat_bots` sorts ids alphabetically (`src/state/chat.rs:229`) and `start_bot` opens the first listed bot when no last-chatted bot exists (`src/update/chat.rs:269-283`). With `pb-ask-a`, `pb-ask-b`, `pb-chat` and a fresh state root, the first is `pb-ask-a`. The screen did what the source says, so this is a stale expectation in the scenario, not a behavior failure, and the Fail list does not cover it. Worth fixing in the doc: either expect `Message pb-ask-a` or name the composer's bot after the selected row.
+
+### Executor and model (stub variant)
+Both receipts name command `codex`, args `exec --model gpt-6-luna`, executor kind `cli-codex`, exit 0. In the stub variant that `codex` is `runtime/tests/fixtures/stub-executor/codex`, "Stand-in for the codex binary in the runner tests: runs the stub next to it, never a model", so `gpt-6-luna` is the configured name only and no model was called.
+
+### Other observations
+- No `exit=3`, no `child-write` refusal, no missing tool; `refus|exit=3|child-write|recursion` matches nothing in final.txt.
+- A stale tmux server already held socket `c006-100-stub`; I killed it and removed the socket first, so the server I killed at the end was this run's own.
+- The tmux server environment carried `MISTRAL_API_KEY`, `CLINE_API_KEY`, `COLORTERM`, `TERM_PROGRAM` even under `env -i`. No AI-executor marker (`CLAUDE*`, `PI_*`, `CODEX*`, `AI_SESSION*`) and the pane parent chain is `tmux` then pid 1.
+- The release build took 0.37s, so it used the cached binary. Other workers changed files in this worktree during the run (`state/attention.rs` at 18:37:02), so this evidence covers the tree as of 18:36:45.
+- I wrote no repository file; `git status` changes are other workers' (61 entries, several with mtimes during my run). Cleanup: server killed, stale socket removed, world removed with `clean-path.sh` (exit 0, path gone), no `rm -rf`.
+
+### Files in the run folder (39)
+`.skilled/skills/.state/vibe-runs/c006/scen-100-stub-run/`
+- `block.sh`, `report.md`, `bootstrap-screen.txt`, `scrollback-now.txt`, `final.txt`
+- `turn-1.txt`, `turn-2.txt`, `turn-3a.txt`, `turn-3b.txt`
+- `turn-4-t1s.txt` through `turn-4-t10s.txt` (10)
+- `turn-5-t1s.txt` through `turn-5-t10s.txt` (10), `turn-5-ctrl-d-1.txt`
+- `after-exit-1s.txt` through `after-exit-5s.txt` (5)
+- `state-copy/`: `20261205T173725Z-27926f1d.json`, `20261205T173730Z-dc3157a4.json`, `dispatch-20261205T173725Z-27926f1d.completion.json`, `dispatch-20261205T173730Z-dc3157a4.completion.json`
+
+The one thing that is the operator's: decide whether to amend Turn 1 of `next-waiting-and-advance.md`, since the composer line as written cannot be satisfied by this scenario's world.

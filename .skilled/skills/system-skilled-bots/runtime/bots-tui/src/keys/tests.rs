@@ -241,8 +241,14 @@ fn palette_filter_keeps_matching_labels() {
             .map(|row| row.label)
             .collect()
     };
-    assert_eq!(labels("ex"), ["Ctrl+C exit", "Ctrl+D exit"]);
-    assert_eq!(labels("EX"), ["Ctrl+C exit", "Ctrl+D exit"]);
+    assert_eq!(
+        labels("ex"),
+        ["Ctrl+C exit", "Ctrl+D exit", "Alt+N next waiting"]
+    );
+    assert_eq!(
+        labels("EX"),
+        ["Ctrl+C exit", "Ctrl+D exit", "Alt+N next waiting"]
+    );
     assert_eq!(palette_filtered("").len(), palette_entries().len());
     assert_eq!(labels("tabs"), ["Alt+1..4 tabs"]);
     assert!(palette_filtered("zzz").is_empty());
@@ -338,7 +344,7 @@ fn every_row_has_a_label() {
             "shell row {key:?} sits in {context:?}"
         );
     }
-    assert_eq!(SHELL_ROWS.len(), 57);
+    assert_eq!(SHELL_ROWS.len(), 63);
 }
 
 /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -513,9 +519,10 @@ fn palette_up_and_down_move_the_selection() {
     }];
     state.routines_view.selected = Some(crate::ids::BotId("digest".to_string()));
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
-    // The five verbs, the filter command, the six keys of the Routines list and the theme key.
+    // The five verbs, the filter command, the six keys of the Routines list, the theme key and the
+    // next-waiting key.
     let count = crate::state::palette_listed(&state).len();
-    assert_eq!(count, 13);
+    assert_eq!(count, 14);
 
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Down));
     let palette = state.palette.as_ref().expect("the palette is open");
@@ -614,11 +621,11 @@ fn list_keys_move_the_selection() {
     assert_eq!(
         crate::components::footer_keys::labels(&state, FooterLine::One),
         [
+            "Enter open",
             "Alt+1..4 tabs",
             "[ ] cycle",
             "↑↓ jk select",
-            "PgUp/PgDn page",
-            "Enter open"
+            "PgUp/PgDn page"
         ]
     );
 
@@ -675,7 +682,7 @@ fn list_keys_move_the_selection() {
 /// Every overlay row binds in the overlay context and carries a label the footer can draw.
 #[test]
 fn overlay_bindings_carry_labels() {
-    assert_eq!(OVERLAY_ROWS.len(), 31);
+    assert_eq!(OVERLAY_ROWS.len(), 32);
     for row in OVERLAY_ROWS {
         let key = row.key;
         assert_eq!(row.context, Context::Overlay, "row {key:?}");
@@ -793,7 +800,8 @@ fn text_mode_pauses_every_single_key_row() {
             "Ctrl+C close",
             "Ctrl+L redraw",
             "Ctrl+Z suspend",
-            "Ctrl+D exit"
+            "Ctrl+D exit",
+            "Alt+N next waiting"
         ]
     );
     for c in ['t', 'y', 'n', '1'] {
@@ -890,7 +898,7 @@ fn shell_split_sits_before_the_main_quit_keys() {
 /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
 #[test]
 fn chat_rows_keep_their_count() {
-    assert_eq!(CHAT_ROWS.len(), 54);
+    assert_eq!(CHAT_ROWS.len(), 57);
     assert_eq!(
         CHAT_ROWS
             .iter()
@@ -903,7 +911,7 @@ fn chat_rows_keep_their_count() {
             .iter()
             .filter(|row| row.context == Context::Chat)
             .count(),
-        44
+        47
     );
     let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
     let shell: Vec<&'static str> = SHELL_ROWS

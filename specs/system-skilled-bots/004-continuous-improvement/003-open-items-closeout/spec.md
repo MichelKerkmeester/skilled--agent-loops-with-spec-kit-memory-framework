@@ -111,7 +111,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 | 3 | 003-runtime-faults/ | The property test over the queue and lease (4.2, Q142) first, then faults 1.1, 1.2 and 1.4, each red first | Complete |
 | 4 | 004-channel-history-system/ | A conversation history for the four network chat transports, researched from the operator's named references (Q141), fault 1.3 | Pending |
 | 5 | 005-logic-recommendations/ | Items 1.5 to 1.13 of `fable-review.md`, including the until-continuation (Q142) | Pending |
-| 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Pending |
+| 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Complete |
 | 7 | 007-terminal-visual-recommendations/ | Items 3.1 to 3.6; 3.4 from 107 columns and 3.5 as mocked (Q147); the six Q148 polish changes (Q149) and a design-led redesign at the ceiling of a terminal UI, approved on mockups first (Q150) | Pending |
 | 8 | 008-other-recommendations/ | Items 4.1 to 4.4 and 4.6 to 4.9, including the release binaries and systemd timers (Q142) | Pending |
 | 9 | 009-docs-refresh/ | Item 4.5, the Activity frame, the chat flow, the "Do not adopt" record, the final screenshot refresh | Pending |

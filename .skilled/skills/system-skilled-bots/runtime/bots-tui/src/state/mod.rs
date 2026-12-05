@@ -4,6 +4,8 @@
 
 //! The screen state and the questions the screen asks of it.
 
+/// What needs the operator next: waiting items, bots in attention order and runs not seen yet.
+mod attention;
 /// The chat's data and the questions the screen asks about it: picker rows, searches, held asks and notices.
 mod chat;
 
@@ -39,6 +41,10 @@ use crate::model::{ActivityGroup, InboxItem, Routine, StatusPayload, Transcript}
 use crate::style::look::ThemeName;
 use crate::style::metrics::{CHROME_ROWS, DETAIL_FROM, MIN_COLS, MIN_ROWS, SIDEBAR_FROM, WIDE};
 
+pub use attention::{
+    baseline_seen, bot_working, bots_by_attention, failed_runs, next_needs_you, note_seen,
+    run_failed, shown_bot, step_bot, unseen, unseen_count, waiting_items,
+};
 pub use chat::{
     chat_bots, chat_held, chat_held_step_words, chat_queued_line, chat_unanswered,
     file_list_filter, file_list_matches, file_list_passes, history_matches, notice_key_label,
@@ -77,8 +83,8 @@ pub(crate) use rows::{activity_keys, inbox_keys, routine_keys};
 
 pub use status::{
     bot_count, finished_run, first_run, is_notice, open_count, read_failure_text, spinner_moving,
-    working_count, AnsweredRow, Finished, Outcome, Source, StatusLine, Toast, FINISHED_MS,
-    TOAST_MS,
+    working_count, Announced, AnsweredRow, Finished, Outcome, Source, StatusLine, Toast,
+    FINISHED_MS, TOAST_MS,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -244,6 +250,16 @@ pub struct State {
     pub last_error: Option<StatusLine>,
     /// The run the newest Activity read saw finish, named on the status row for a few seconds.
     pub finished: Option<Finished>,
+    /// The run a chat send named when it returned, so the Activity read that later sees that run
+    /// finish does not name it a second time, however late that read lands.
+    pub announced: Option<Announced>,
+    /// The bots whose failed run stopped being news because the main pane showed them, which keep
+    /// their place in the column until the walk or click sequence ends with any other key or click, so a walk through the column does
+    /// not skip the bots that stood after them and a clicked line does not jump away.
+    pub held_rank: Vec<String>,
+    /// The typed answers a prompt held when the next-waiting key moved past it, by item, so its
+    /// prompt opens on the same words when the walk comes back to it.
+    pub answer_drafts: Vec<(ItemId, String)>,
     /// The exit hint, drawn while a second exit key would quit.
     pub exit_hint: Option<ExitHint>,
     /// Items with an answer out and no reply back yet.
@@ -265,6 +281,12 @@ pub struct State {
     pub foreign_items: Vec<ItemId>,
     /// The open inbox items the last good inbox read counted, absent before the first one.
     pub open_count: Option<usize>,
+    /// Each bot with the id of the last run the operator has seen for it, so a run that ended
+    /// since reads as unseen until the bot is shown.
+    pub seen_runs: Vec<(String, String)>,
+    /// Whether a status read has set the seen runs yet, so only the first read's runs count as
+    /// seen and a bot a later read adds brings its finished run in as news.
+    pub seen_baselined: bool,
     /// The in-app text selection, absent while nothing is selected.
     pub selection: Option<Selection>,
     /// The full-screen transcript viewer's first drawn line, absent while the viewer is closed.
@@ -330,6 +352,9 @@ impl Default for State {
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
+            announced: None,
+            held_rank: Vec::new(),
+            answer_drafts: Vec::new(),
             exit_hint: Default::default(),
             pending_answers: Default::default(),
             pending_verbs: Default::default(),
@@ -340,6 +365,8 @@ impl Default for State {
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
+            seen_runs: Vec::new(),
+            seen_baselined: false,
             selection: None,
             viewer: None,
             history_search: None,

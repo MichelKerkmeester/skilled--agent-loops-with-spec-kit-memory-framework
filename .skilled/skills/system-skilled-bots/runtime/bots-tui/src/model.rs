@@ -80,6 +80,8 @@ pub struct StatusRow {
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct StatusLastRun {
+    /// The run's id, which sorts by the time the run started. Absent in an older payload.
+    pub run_id: Option<String>,
     /// When the run was dispatched.
     pub dispatched_at: Option<String>,
     /// Why the run ended.

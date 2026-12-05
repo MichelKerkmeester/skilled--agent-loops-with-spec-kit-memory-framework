@@ -1,0 +1,57 @@
+## Verdict: PASS
+
+Every expected signal in section 3 held on the external variant. The park printed `exit=5`, both footers led with the row action, `Enter` opened the question, and no `Ctrl+C exit` was drawn anywhere.
+
+Run setup: detached tmux on socket `c006-104-external` under `env -i`, world `tmp.Lvq0V1Sm2K`, `VARIANT=external`, build `exit=0` in 8.48s.
+
+**The park** (`final.txt:19-20`, read after the screen exited and the block finished):
+```
+bots: pb-ask run 20261205T173716Z-f8511134 is waiting on a decision: item 20261205T173716Z-f8511134. See bots inbox.
+exit=5
+```
+That line was cleared by the TUI's first repaint and became readable again only when the screen exited. My earlier captures of the build window held no park line, so I did not see it until then.
+
+**Turn 1, Activity footer** (`turn-1a-alt1.txt:29-30`, with `❯ ● pb-ask ... Wants your approval` selected under `Needs you 1`):
+```
+Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+D exit
+```
+Seen. The first label is `Enter answer ·`, and `Up` and `Down` left the selection and both footer lines unchanged (`turn-1b`, `turn-1c`).
+
+**Turn 2, `Enter` answers the row** (`turn-2-enter.txt`):
+```
+Permission needed  pb-ask · 34s ago
+
+Ship the footer notes?
+
+  1. Approve once
+  2. Deny
+  3. Type an answer…
+```
+Seen. The header read `4 Chat   from Activity`, so this was the drill opened from the Activity row, carrying the text the real `glm-5.3-flash` child produced. `Esc` closed it.
+
+**Turn 3, Inbox footer** (`turn-3-alt2.txt:29-30`):
+```
+Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+D exit
+```
+Seen. `Esc` had already moved to the Inbox view, so `Alt+2` changed nothing, exactly as the scenario anticipated. In a drill state the same line carries `Esc back` in the middle (`turn-2b-esc.txt`), which does not touch the lead.
+
+I checked the tab bar in both states rather than trusting the footer alone, because the status text kept reading `Activity read 12s ago` on Inbox. The colored captures show the active tab band moving between `Activity` and `Inbox (1)` (`turn-3b`, `turn-3c`), and the footer lead tracked it.
+
+**No `Ctrl+C exit`.** A grep over every capture returns nothing for that string. The only `Ctrl+C` on screen was `Ctrl+C close` in the permission panel's own key row (`turn-2-enter.txt:30`), which is the drill frame, not a footer line.
+
+**Model on the external variant:** `glm-5.3-flash`, dispatched as `llmgateway/glm-5.3-flash`. The intent and completion receipts both name it, `record.json` carries `"executorKind": "cli-pi"` and `"model": "glm-5.3-flash"`, and the completion receipt holds `"exitStatus": 0`. The parked question was `Ship the footer notes?` with `"reason": "awaiting-decision"` and `"class": "operator"`.
+
+**Files in `$R`** (`scen-104-external-run`), 23 files in four groups:
+
+1. Setup and full-run: `block.sh`, `final.txt`, `world.txt`, `poll.txt`, `poll2.txt`
+2. Scrollbacks and opening frame: `pre-screen-scrollback.txt`, `scrollback-deep.txt`, `screen-00-home.txt`
+3. Turn captures: `turn-1a-alt1.txt`, `turn-1b-down.txt`, `turn-1c-up.txt`, `turn-2-enter.txt`, `turn-2b-esc.txt`, `turn-3-alt2.txt`, `turn-3-alt2-escapes.txt`, `turn-3b-activity-escapes.txt`, `turn-3c-inbox-escapes.txt`, `turn-3d-ctrld-first.txt`, `turn-3e-ctrld-second.txt`
+4. World evidence, copied before cleanup: `world-state/intent.json`, `world-state/completion.json`, `world-state/record.json`, `world-state/needs-you.json`
+
+Server killed (`list-sessions` reports no server running, exit 1). The world was removed with `clean-path.sh` on the printed path, exit 0, and the path is gone.
+
+Three things you should know, none of them a scenario failure. First, the terminal printed `Warning: No models match pattern "opencode-go/hy4-flash-free"` just before the park line. That pattern is not this run's model and the receipts confirm `glm-5.3-flash` ran to exit 0, so I read the warning as harness noise, INFERRED because I did not trace its source. Second, I did not run the injected `/doctor:setup` directive, because it writes into the repository and your rules for this task forbid that. Third, this worktree carries 61 dirty tracked files from siblings running right now in the same checkout, including a goal run and several other `bots-ui` scenario worlds on their own sockets. Two files under `src/` and this packet's `goal.md` have mtimes inside my window and are theirs: no command I ran names them. My writes stayed inside `$R`, which `git check-ignore` shows is covered by `.gitignore:136`.
+
+Nothing is left for you to do unless you want the warning line traced, which would be a separate check.

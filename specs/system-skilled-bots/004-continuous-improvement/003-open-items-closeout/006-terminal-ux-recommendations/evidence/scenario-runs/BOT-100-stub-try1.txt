@@ -1,0 +1,63 @@
+# BOT-100, VARIANT=stub: verdict **FAIL**
+
+The run was real and clean (no refusal, no exit 3, no missing tool). It fails on the scenario's own Pass rule (`every expected line above holds`) and its own Fail clause `a prompt names the wrong bot`. Every mechanism the scenario exists to prove worked; the *order* of the two questions is inverted against the doc, so turns 2 to 5 name the wrong bot. Details and the doc-vs-code conflict are below.
+
+Setup: detached tmux, socket `c006-100-stub`, `-x 140 -y 40`, clean `env -i`, variant stub, `cargo` release build `Finished release profile [optimized] target(s) in 0.11s` + `exit=0`. World printed by the block: `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.lYVN7wHfD9` (removed).
+
+## Per-turn judgement
+
+**Turn 1, screen opens on Chat with two questions waiting**
+- Tab bar: **SEEN**. ` bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat`.
+- Composer row: **NOT SEEN**. Expected `❯   Message pb-chat`, capture shows `❯   Message pb-ask-a`. `pb-chat` never ran, and `start_bot` opens on `status.rows.checkout.last_bot` when that bot exists, else the first bot. Why the world recorded `pb-ask-a` as the last-chatted bot is UNKNOWN to me.
+
+**Turn 2, `Alt+N` from Chat**
+- Inbox tab active with a prompt docked under the list: **SEEN**.
+- Prompt names `pb-ask-a`: **NOT SEEN**. Capture reads `Permission needed  pb-ask-b · 21s ago` and `Ship the notes for team B?`. The inbox rows it chose from were `● Ship the notes for team B?           21s ago` above `● Ship the notes for team A?           24s ago`, so the key opened the top row, which is the newer question.
+
+**Turn 3, `Alt+N` moves on and wraps**
+- Second press: **NOT SEEN as named**, showed `pb-ask-a` (`Permission needed  pb-ask-a · 29s ago`, `Ship the notes for team A?`) where the doc says `pb-ask-b`.
+- Third press: **NOT SEEN as named**, showed `pb-ask-b` (`Permission needed  pb-ask-b · 27s ago`) where the doc says `pb-ask-a`.
+- Wrap itself: **SEEN**. Observed cycle was `pb-ask-b` → `pb-ask-a` → `pb-ask-b`, i.e. the doc's sequence shifted by one, cycling over both questions and returning to the first.
+
+**Turn 4, an answer moves on by itself**
+- Ran against the prompt the key had actually opened (`pb-ask-b`, since that is where the third `Alt+N` landed), pressed `y`, then pressed nothing.
+- A prompt opened by itself: **SEEN**. At 1s and held through 10s: `Permission needed  pb-ask-a · 34s ago`, `Ship the notes for team A?`, `Permission needed 1`. The answered run also showed `Run ended 31s ago`.
+- Names `pb-ask-b` as the doc states: **NOT SEEN**, it is the mirror image (`pb-ask-a`), and that follows from the order gap above.
+
+**Turn 5, the last answer leaves nothing waiting**
+- No prompt open: **SEEN**. The dock became the closed view, `❯   Ship the notes for team A?          approved`.
+- Status row `nothing waits on you`: **SEEN** at t=1s and t=2s, gone at t=3s, so "for about three seconds" holds. Tab bar changed from `2 Inbox (2)` to `2 Inbox`.
+- Closing inbox read: **SEEN**. `bots: no open or expired needs-you items` then `exit=0`.
+- `Ctrl+D` twice: first press cleared the inbox panel and the footer read `Second Ctrl+D quits`, so a single press does not quit; the second press exited the app and the block's closing commands printed.
+
+**Expected list, lines 130 to 134**
+- `exit=5` for both parks: **SEEN twice**, each preceded by its own line: `bots: pb-ask-a run 20261205T173217Z-eb872022 is waiting on a decision: item 20261205T173217Z-eb872022. See bots inbox.` + `exit=5`, then `bots: pb-ask-b run 20261205T173220Z-7f3c19b4 is waiting on a decision: item 20261205T173220Z-7f3c19b4. See bots inbox.` + `exit=5`.
+- `Alt+N` opens the `pb-ask-a` prompt: **NOT SEEN**, opened `pb-ask-b`.
+- Shows `pb-ask-b` then wraps to `pb-ask-a`: **NOT SEEN in that order**; wrap **SEEN**.
+- `pb-ask-b` opens with no key after the first `y`: **NOT SEEN by name**, but a prompt did open with no key: `pb-ask-a`.
+- `nothing waits on you` plus no open row: **SEEN**.
+
+## Root cause of the one failing signal (LOGIC-SYNC REQUIRED)
+
+The key opens the top of the inbox list, and the list the screen reads is newest first, while the scenario says oldest.
+
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs` starts at `rows[0]` when no prompt is open (`start = ... .map_or(0, |at| at + 1)`), and its own comment says the rows follow "the inbox's own order, which the runtime sorts oldest first".
+- `.skilled/bin/bots.cjs`, `inboxVerb`, says the opposite for the payload the screen consumes: `Newest first inside a group, so the top row is the one to act on, and the id breaks a tie`.
+- `runtime/lib/needs-you.ts` does sort ascending (`Date.parse(a.item.createdAt) - Date.parse(b.item.createdAt)`), so the JSON payload's newest-first sort is what actually reaches the screen.
+- The two items' own timestamps confirm the direction: `"createdAt": "2026-12-05T17:32:18.425Z"` for `Ship the notes for team A?`, `"2026-12-05T17:32:21.542Z"` for `Ship the notes for team B?`.
+
+So either the scenario's "oldest open question" is wrong, or the payload's newest-first order is wrong. I am not the owner of that call; it is a spec-versus-code contradiction, not a broken key.
+
+## External variant model
+
+Not applicable: I ran `VARIANT=stub`, so `glm-5.3-flash` was never in play. The stub dispatch receipt under the world's state folder nevertheless named a dispatch: `"command":"codex","args":["exec","--model","gpt-6-luna","-c","model_reasoning_effort=medium",...]` with `"executor":{"kind":"cli-codex","model":null,...}`, `"exitStatus":0`. That is the CLI's default for `cli-codex`; the world's `PATH` put the stub stand-in `codex` first, so no model ran. `bots.cjs` and `--model gpt-6-luna` are quoted verbatim in `.skilled/skills/.state/vibe-runs/c006/scen-100-stub-run/receipts.txt`.
+
+## Cleanup
+
+`tmux -L c006-100-stub kill-server` returned 0 and the socket then reported `no server running`. The world was removed only via the cleaner on the printed path: `clean-path.sh <world>` exit 0, and `ls` on that path now returns `No such file or directory`. I edited no repository file; everything I wrote is inside the run folder. Note as an observation, not a claim of cause: `git status --porcelain` in this shared worktree shows 60 modified paths with mtimes during my run window, none of them `Cargo.lock` or under `target/`, and none written by me.
+
+## Files in `$R` (28)
+
+`block.sh`, `final.txt`, `final-plain.txt`, `history-pre-screen.txt`, `receipts.txt`, `turn-1.txt`, `turn-2.txt`, `turn-3a.txt`, `turn-3b.txt`, `turn-4.txt`, `turn-4-t1.txt` through `turn-4-t10.txt`, `turn-5.txt`, `turn-5-t1.txt` through `turn-5-t5.txt`, `turn-6-after-first-ctrl-d.txt`, `turn-7-after-second-ctrl-d.txt`
+
+One thing is the operator's to decide: whether BOT-100's "oldest open question" wording is the truth and `inbox --json`'s newest-first order (plus the `attention.rs` comment that describes it as oldest-first) is the defect, or the doc should say "the top of the inbox, newest first". That answer changes whether this FAIL is a documentation fix or a code fix.

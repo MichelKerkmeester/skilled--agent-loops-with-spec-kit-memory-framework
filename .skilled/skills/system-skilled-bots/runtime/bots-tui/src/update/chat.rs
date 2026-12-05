@@ -14,7 +14,7 @@ use crate::layout::chat::{
     chat_draft_width, chat_lines, chat_max_scroll, chat_width, chat_window_rows,
     transcript_matches, viewer_max, viewer_rows,
 };
-use crate::model::Transcript;
+use crate::model::{RunState, Transcript};
 use crate::text::draft::{
     chip_spans, draft_byte, draft_caret, draft_index_at, expand_pastes, line_end, line_start,
     wrap_draft, PASTE_CHIP_LINES,
@@ -749,9 +749,38 @@ pub fn on_chat_sent(
         Some(sending) => sending.removed,
         None => 0,
     };
+    let since = state
+        .chat_view
+        .sending
+        .as_ref()
+        .filter(|sending| sending.bot == bot)
+        .map(|sending| sending.started_at);
     state.chat_view.sending = None;
     match outcome {
         Ok(ok) => {
+            // The send was a run, so its end is news on the status row of whatever tab is shown.
+            // A send that parked on a question is not finished, and the inbox count says so.
+            let ended = match ok.code {
+                0 => Some(RunState::Done),
+                1 => Some(RunState::Failed),
+                _ => None,
+            };
+            if let Some(ended) = ended {
+                state.announced = Some(crate::state::Announced {
+                    bot: bot.0.clone(),
+                    since,
+                    run: None,
+                });
+                super::reads::note_finished(
+                    state,
+                    crate::state::Finished {
+                        bot: bot.0.clone(),
+                        state: ended,
+                        more: 0,
+                        until: state.now + crate::state::FINISHED_MS,
+                    },
+                );
+            }
             // A run that failed after the message was appended puts the line back, so the
             // notice's resend key sends it again, as a refused send's line is put back below.
             let note = if matches!(ok.code, 0 | 5) {

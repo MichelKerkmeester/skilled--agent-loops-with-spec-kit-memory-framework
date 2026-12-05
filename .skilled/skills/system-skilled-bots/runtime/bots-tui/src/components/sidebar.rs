@@ -14,8 +14,8 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::status_mark::{marker, state_color};
-use crate::model::{parse_utc, InboxItem, ItemState, RunState, StatusLastRun, StatusRow};
-use crate::state::State;
+use crate::model::{parse_utc, InboxItem, ItemState, RunState, StatusRow};
+use crate::state::{bot_working, bots_by_attention, run_failed, unseen, State};
 use crate::style::look::{Look, Surface};
 use crate::text::age::age;
 use crate::text::printable;
@@ -23,10 +23,6 @@ use crate::text::printable;
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
-
-/// The age of the last good Activity read past which its working rows describe the last poll
-/// rather than the screen, so no bot is said to be working from it.
-const FRESH_MS: i64 = 30_000;
 
 /// The columns the mark at the left of every bot line takes.
 const MARK_COLUMNS: usize = 1;
@@ -68,15 +64,11 @@ enum News {
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// Every bot row of the status payload, in payload order, which is the order the column draws.
+/// Every bot row of the status payload in attention order, the order the column draws: the bots
+/// that wait on an answer first, then a failed run not seen yet, then a run at work, then the rest,
+/// each group newest change first.
 fn bot_rows(state: &State) -> Vec<&StatusRow> {
-    state
-        .status
-        .rows
-        .rows
-        .iter()
-        .filter(|row| row.kind == "bot")
-        .collect()
+    bots_by_attention(state)
 }
 
 /// The open items of one bot, in payload order.
@@ -89,23 +81,6 @@ fn open_items<'a>(state: &'a State, bot: &str) -> Vec<&'a InboxItem> {
         .collect()
 }
 
-/// Whether the last good Activity read holds a working row for this bot, while that read is fresh
-/// enough to describe the screen rather than the poll before it.
-fn working(state: &State, bot: &str) -> bool {
-    let Some(at) = state.activity.last_ok_at else {
-        return false;
-    };
-    if state.now - at >= FRESH_MS {
-        return false;
-    }
-    state
-        .activity
-        .rows
-        .iter()
-        .flat_map(|group| group.rows.iter())
-        .any(|row| row.bot_id == bot && row.state == RunState::Working)
-}
-
 /// The status word of a bot row when it says something the last run does not, which is every word
 /// but the healthy ones and the ones a run line already reads.
 fn status_word(row: &StatusRow) -> Option<String> {
@@ -114,18 +89,6 @@ fn status_word(row: &StatusRow) -> Option<String> {
         return None;
     }
     Some(printable(word))
-}
-
-/// Whether a last run failed, by the class its exit carries.
-///
-/// A parked run carries the operator class and waits on an answer, so it has not failed. Every
-/// other operator exit has, and the four automatic classes always have.
-fn failed(run: &StatusLastRun) -> bool {
-    match run.exit_class.as_deref() {
-        Some("author" | "environment" | "hub" | "budget") => true,
-        Some("operator") => run.exit_reason.as_deref() != Some("awaiting-decision"),
-        _ => false,
-    }
 }
 
 /// What one bot's second line says, by the first rule that holds: its open items, a working row in
@@ -148,7 +111,7 @@ fn news(state: &State, row: &StatusRow) -> News {
             age: age(state.now, &newest.at),
         };
     }
-    if working(state, &row.bot_id) {
+    if bot_working(state, &row.bot_id) {
         return News::Working;
     }
     if let Some(word) = status_word(row) {
@@ -160,7 +123,7 @@ fn news(state: &State, row: &StatusRow) -> News {
     // A run the payload names no dispatch time for reads the question mark every instant the age
     // formatter cannot parse reads, so the line still says what the run did.
     let age = age(state.now, run.dispatched_at.as_deref().unwrap_or_default());
-    if failed(run) {
+    if run_failed(run) {
         News::Failed(age)
     } else {
         News::Ended(age)
@@ -219,6 +182,7 @@ fn first_line(
     marked: bool,
     width: usize,
     tiles: bool,
+    fresh: bool,
 ) -> Line<'static> {
     let meta = look.role(|roles| roles.row_meta);
     let name = printable(&row.bot_id);
@@ -231,6 +195,9 @@ fn first_line(
     let age = match news {
         News::NeedsYou { age, .. } => Some(age.as_str()),
         News::Working => Some("now"),
+        // A run that ended since the operator last showed this bot says so where an age would
+        // stand, until the bot is shown.
+        _ if fresh => Some("new"),
         _ => None,
     };
     if let Some(age) = age {
@@ -331,7 +298,15 @@ pub fn sidebar_lines_with_tiles(
         for (row, news) in bots.iter().zip(news.iter()) {
             let marked = shown == Some(row.bot_id.as_str());
             let look = if marked { &banded } else { look };
-            lines.push(first_line(look, row, news, marked, width, true));
+            lines.push(first_line(
+                look,
+                row,
+                news,
+                marked,
+                width,
+                true,
+                unseen(state, row),
+            ));
             lines.push(second_line(look, news, marked, width));
             lines.push(Line::default());
         }
@@ -339,7 +314,15 @@ pub fn sidebar_lines_with_tiles(
         for (row, news) in bots.iter().zip(news.iter()) {
             let marked = shown == Some(row.bot_id.as_str());
             let look = if marked { &banded } else { look };
-            lines.push(first_line(look, row, news, marked, width, true));
+            lines.push(first_line(
+                look,
+                row,
+                news,
+                marked,
+                width,
+                true,
+                unseen(state, row),
+            ));
         }
     } else {
         // The count of the bots the column hides takes a line of its own, so the bots drawn are the
@@ -356,6 +339,7 @@ pub fn sidebar_lines_with_tiles(
                 marked,
                 width,
                 tiles_in_overflow,
+                unseen(state, row),
             ));
         }
         let more = bots.len() - drawn;
@@ -372,6 +356,24 @@ pub fn sidebar_lines_with_tiles(
     lines
 }
 
+/// The bot whose line stands at one row of a column `rows` tall, read with the forms the column
+/// draws in, absent on the count, a blank or the overflow line.
+pub fn bot_at(state: &State, rows: usize, index: usize) -> Option<String> {
+    let bots = bot_rows(state);
+    let at = index.checked_sub(2)?;
+    let whole = 2 + 3 * bots.len().max(1) - 1;
+    let slot = if whole <= rows {
+        (at % 3 < 2).then_some(at / 3)?
+    } else if 2 + bots.len() <= rows {
+        at
+    } else {
+        // The overflow form draws the bots that fit above the count of the others.
+        let drawn = bots.len().min(rows.saturating_sub(3));
+        (at < drawn).then_some(at)?
+    };
+    bots.get(slot).map(|row| row.bot_id.clone())
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 5. TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -383,7 +385,9 @@ mod tests {
     use unicode_width::UnicodeWidthStr;
 
     use crate::ids::EpochMs;
-    use crate::model::{ActivityGroup, ActivityPayload, ActivityRow, InboxPayload, StatusPayload};
+    use crate::model::{
+        ActivityGroup, ActivityPayload, ActivityRow, InboxPayload, StatusLastRun, StatusPayload,
+    };
     use crate::state::Remote;
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
@@ -504,6 +508,7 @@ mod tests {
             dispatched_at: Some("2026-11-25T20:14:04.000Z".to_string()),
             exit_reason: exit_reason.map(str::to_string),
             exit_class: exit_class.map(str::to_string),
+            ..StatusLastRun::default()
         }
     }
 
@@ -581,17 +586,17 @@ mod tests {
             vec![
                 " Bots 4                      ".to_string(),
                 "                             ".to_string(),
-                "  A  archive                 ".to_string(),
-                "     Run ended 7d ago        ".to_string(),
+                format!("{MARK} H  hello             7d ago"),
+                format!("{MARK}    {NEEDS_YOU} Ship the release?     "),
                 "                             ".to_string(),
                 "  D  digest            7d ago".to_string(),
                 format!("     {NEEDS_YOU} Which channel?        "),
                 "                             ".to_string(),
-                format!("{MARK} H  hello             7d ago"),
-                format!("{MARK}    {NEEDS_YOU} Ship the release?     "),
-                "                             ".to_string(),
                 "  N  nightly-report       now".to_string(),
                 format!("     {WORKING} Working               "),
+                "                             ".to_string(),
+                "  A  archive                 ".to_string(),
+                "     Run ended 7d ago        ".to_string(),
                 "                             ".to_string(),
             ]
         );
@@ -603,17 +608,17 @@ mod tests {
             vec![
                 " Bots 4                      ".to_string(),
                 "                             ".to_string(),
-                " [A] archive                 ".to_string(),
-                "     Run ended 7d ago        ".to_string(),
+                "|[H] hello             7d ago".to_string(),
+                "|    ! Ship the release?     ".to_string(),
                 "                             ".to_string(),
                 " [D] digest            7d ago".to_string(),
                 "     ! Which channel?        ".to_string(),
                 "                             ".to_string(),
-                "|[H] hello             7d ago".to_string(),
-                "|    ! Ship the release?     ".to_string(),
-                "                             ".to_string(),
                 " [N] nightly-report       now".to_string(),
                 "     * Working               ".to_string(),
+                "                             ".to_string(),
+                " [A] archive                 ".to_string(),
+                "     Run ended 7d ago        ".to_string(),
                 "                             ".to_string(),
             ]
         );
@@ -627,16 +632,16 @@ mod tests {
         let look = look_at(Tier::C256, false);
         let banded = look.on(Surface::Selection);
         let lines = sidebar_lines(&state, &look, Some("hello"), 29, 14);
-        assert_eq!(lines[2].spans[0].content.as_ref(), " ");
-        assert_eq!(lines[8].spans[0].content.as_ref(), MARK);
-        assert_eq!(lines[9].spans[0].content.as_ref(), MARK);
+        assert_eq!(lines[8].spans[0].content.as_ref(), " ");
+        assert_eq!(lines[2].spans[0].content.as_ref(), MARK);
+        assert_eq!(lines[3].spans[0].content.as_ref(), MARK);
         assert_eq!(
-            lines[8].spans[0].style,
+            lines[2].spans[0].style,
             banded.role(|roles| roles.tab_underline)
         );
-        assert_eq!(lines[2].spans[1].style, look.role(|roles| roles.tile));
+        assert_eq!(lines[8].spans[1].style, look.role(|roles| roles.tile));
         assert_eq!(
-            lines[9].spans[2].style,
+            lines[3].spans[2].style,
             banded.role(|roles| roles.mark_needs_you)
         );
 

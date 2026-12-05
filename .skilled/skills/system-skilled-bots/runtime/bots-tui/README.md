@@ -22,7 +22,7 @@ The screen polls every 5 seconds while something changes and every 10 once a pol
 
 Current state:
 
-- The binary opens no state file. It reads `NO_COLOR`, `TERM`, `COLORTERM` and `TERM_PROGRAM` and whether stdout is a terminal to pick the palette, the colour tier, the key that selects text past a captured mouse and whether a frame may wrap a link, and only under `--bell` it reads `TERM_PROGRAM` and `TMUX` to decide how a rise in the open count is posted. `BOTS_NO_BG_QUERY=1` skips the start-up background query, and every other choice comes from argv.
+- The binary opens no state file. It reads `NO_COLOR`, `TERM`, `COLORTERM` and `TERM_PROGRAM` and whether stdout is a terminal to pick the palette, the colour tier, the key that selects text past a captured mouse and whether a frame may wrap a link, and only under `--bell` it reads `TERM_PROGRAM`, `TMUX`, `TERM` and `KITTY_WINDOW_ID` to decide how a notice for a new waiting item is posted. `BOTS_NO_BG_QUERY=1` skips the start-up background query, and every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
 - Licence `MIT AND Apache-2.0`: the crate is MIT, with three Apache-2.0 files, `src/notify_osc.rs`, `src/paste_burst.rs` and `src/external_editor.rs`, named in the licence section.
 
@@ -116,7 +116,7 @@ The verb refuses with `ui-unavailable` when the crate folder is missing and `ui-
 The binary also runs directly:
 
 ```bash
-.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> [--mono] [--ascii] [--bell]
+.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> [--mono] [--ascii] [--bell] [--bell-failed]
 ```
 
 `bots-ui --version` prints `bots-ui <version> contract <n>`.
@@ -133,7 +133,8 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--skilled-tree <path>` | The skilled tree the screen runs `bots` from. Required unless `--version` is given. |
 | `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. It draws mono as well when stdout is not a terminal, so a piped or redirected screen writes no colour. |
 | `--ascii` | Draws every cell from the ASCII set. |
-| `--bell` | When a read finds more open inbox items than the read before, posts one OSC 9 desktop notification naming the count on iTerm2, WezTerm or Ghostty, wrapped for tmux inside tmux and followed there by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and rings the plain bell on any other terminal. A stdout that is not a terminal only ever gets the bell. Off by default. |
+| `--bell` | When a read lists a waiting item no earlier notice named, posts one desktop notification naming its bot and the first words of its question, `bots: <bot> asks: <question>`, with `(+<n> more)` when one read brings several. An item rings once however many reads list it, and an item answered and another raised between two reads still rings for the new one. iTerm2, WezTerm and Ghostty get OSC 9 and Kitty, found by `TERM=xterm-kitty` or `KITTY_WINDOW_ID`, gets OSC 99. Inside tmux the OSC 9 form is wrapped for tmux and followed by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and any other terminal gets the plain bell. A stdout that is not a terminal only ever gets the bell. Off by default. |
+| `--bell-failed` | Turns `--bell` on and also posts `bots: <bot> run failed` once for each run that fails while the screen is open, sharing one notice with the failure notice the same run files. The runs that had failed before the first status read post nothing. Off by default. |
 | `--no-mouse` | Leaves the mouse to the terminal. The screen captures it by default, so the wheel scrolls and a click acts, except under `TERM=dumb`, a piped stdout or an input that is not a terminal. `--mouse` is still accepted and changes nothing. While it holds the mouse the screen selects text itself: a drag, a double-click (word, path or link) or a triple-click (line) selects, the release copies through `pbcopy`, `wl-copy`, `xclip` or `xsel`, the tmux buffer inside tmux (loaded with `-w`, so tmux 3.2 and later pass it to the terminal's clipboard) and OSC 52 over SSH outside tmux, a transcript copy joining wrapped lines back as the message reads, `Ctrl+Shift+C` copies again and `Cmd`-click (`Ctrl`-click off macOS) opens an `http` or `https` link. The terminal's own selection still works past the capture: `Fn`-drag in macOS Terminal, `Option`-drag in iTerm2, `Shift`-drag elsewhere. `--no-mouse` gives the terminal back its copy-on-select. |
 | `--theme <system\|dark\|light\|mono>` | Opens the screen in one of four themes, `system` by default. `dark` lifts the quiet text for a dark background, `light` darkens it and gives the operator's band a light pair, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` still draw without colour whatever the theme. Any other value is refused. `--theme dark` and `--theme light` also override the start-up background query. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
@@ -147,6 +148,9 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Main screen and inbox | `Alt+1` to `Alt+4` | Pick the Activity, Inbox, Routines or Chat tab |
 | Chat typing | `Alt+1` to `Alt+4` | Pick a tab and keep the draft. A plain digit is text |
 | Main screen and inbox | `[` and `]` | Cycle tabs, the fallback where Alt does not reach the terminal, such as macOS Terminal |
+| Main screen, inbox and Chat | `Alt+N` | Open the next question that waits on you on the Inbox tab, oldest first, keeping a half-typed answer and clearing an Inbox row filter. On macOS the terminal must send Option as Meta |
+| Main screen, inbox and Chat | `Alt+J` and `Alt+K` | Show the next or the previous bot in the bots column's order, wrapping. On macOS the terminal must send Option as Meta |
+| Answer prompt | `Alt+N` | Move to the next waiting item; a prompt it opened moves on by itself once its answer lands |
 | Main screen and inbox | `Ctrl+P` or `/` | Open the command menu |
 | Main screen and inbox | `?` | Open the key help panel |
 | Main screen and inbox | `r` | Read the visible tab again at once |

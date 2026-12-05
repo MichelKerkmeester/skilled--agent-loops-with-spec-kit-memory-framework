@@ -33,6 +33,19 @@ pub struct Finished {
     pub until: EpochMs,
 }
 
+/// The run a chat send named on the status row when it returned, so an Activity read that later
+/// sees that run end does not name it again.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Announced {
+    /// The bot the send went to.
+    pub bot: String,
+    /// When the send started, so a run of the same bot that began before it is never taken for
+    /// the send's own. A send whose start is unknown takes the first run at work.
+    pub since: Option<EpochMs>,
+    /// The send's run once a read has named it.
+    pub run: Option<String>,
+}
+
 /// A short status-row line: its words, whether it reports a failure, and when it goes.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Toast {

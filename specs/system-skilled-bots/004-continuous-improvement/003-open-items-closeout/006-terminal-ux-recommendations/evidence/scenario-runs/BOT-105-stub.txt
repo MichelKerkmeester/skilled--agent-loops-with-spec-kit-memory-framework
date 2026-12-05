@@ -1,0 +1,120 @@
+Verdict and evidence below. I ran the scenario end to end in a detached tmux session on socket `c006-105-stub`, stub variant, and did not edit any repository file (all my writes are under the gitignored run folder).
+
+## VERDICT: PASS (BOT-105, VARIANT=stub)
+
+### Screen came up
+Poll: about 3 s after `source block.sh` the composer row and tab bar were present in `turn-0-screenup.txt`:
+
+```
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                   0 bots
+ pb-links · 0 messages
+ ❯   Message pb-links
+```
+
+Build and world steps behind it, from `final.txt`:
+
+```
+    Finished `release` profile [optimized] target(s) in 0.22s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.5YmbwDuwY4
+exit=0
+```
+
+So `cargo build --release --locked` returned `exit=0` and `enable pb-links` returned `exit=0`.
+
+### Turn 1 (type `links please`, Enter): signal SEEN
+`turn-1-02-wait3.txt`, after a 3 s wait:
+
+```
+ pb-links · 2 messages
+
+ ❯ links please
+   michelkerkmeester → pb-links · now
+
+ • See the handbook (https://example.com/docs) for details.
+   pb-links · now
+```
+
+Expected row `See the handbook (https://example.com/docs) for details.` is present verbatim. No row holds `[the handbook]`.
+
+### Turn 2 (type `and again`, Enter): signal SEEN
+`turn-2-02-wait4.txt`, after a 4 s wait. Two rows, quoted from the transcript column:
+
+```
+ │ ❯ links please
+ │   michelkerkmeester → pb-links · now
+ │
+ │ • See the handbook (https://example.com/docs) for details.
+ │   pb-links · now
+ │
+ │ ❯ and again
+ │   michelkerkmeester → pb-links · now
+ │
+ │ • See the handbook (https://example.com/docs) for details.
+ │   pb-links · now
+```
+
+`grep -n "the handbook (https"` over every capture returns 10 hits, all inside the two reply rows of turns 1 and 2. The screen also gained its list column at this point (`Bots 1`, `▌ P  pb-links`, `▌    Run ended 9s ago`, header `1 bot`), which is the normal post-run state and did not disturb either reply row.
+
+### Expected: no row holds `[the handbook]` or `](https://`: HOLDS
+`grep -n -e '\[the handbook\]' -e '](https://'` over all `turn-*.txt` returns only `turn-3-04-after-quit.txt` lines 10 and 32, which are the post-exit shell printing the transcript JSON, not screen rows. Zero hits in every on-screen capture.
+
+### Turn 3 (Ctrl+D twice, then step 3): signal SEEN
+First attempt: I pressed `C-d`, waited 2 s, captured, pressed `C-d`, waited. The screen stayed up. Cause is a timing window, not a product fault: the key map says `description: "Press twice to leave the screen, the second press quits"` (`src/keys/shell.rs:177`) and the window is `pub const EXIT_HINT_MS: EpochMs = 2_000;` (`src/state/context.rs:34`). My 2 s gap let the hint expire, so each press armed a fresh hint. I pressed twice inside the window instead. The arming is visible in `turn-3-03-hint-armed.txt`:
+
+```
+ Second Ctrl+D quits
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+```
+
+After the second press, the screen quit and step 3 printed, from `final.txt`:
+
+```
+      "role": "bot",
+      "text": "See [the handbook](https://example.com/docs) for details.",
+      "at": "2026-12-05T17:32:24.245Z",
+      "runId": "20261205T173222Z-740ff48a",
+      "by": "bot"
+...
+      "text": "See [the handbook](https://example.com/docs) for details.",
+      "at": "2026-12-05T17:32:30.145Z",
+      "runId": "20261205T173229Z-d3b233a1",
+      "by": "bot"
+  ]
+}
+exit=0
+bash-3.2$
+```
+
+Both bot turns hold the raw markdown link, and the read printed `exit=0`. `grep -c` of the exact raw line in `final.txt` returns 2.
+
+### Click on the target: not done
+The evidence line reads "Optionally Cmd-click the target and name the page that opened". I did not do it: a Cmd-click is a macOS window manager modifier that tmux `send-keys -H` cannot deliver as terminal bytes, and it is optional in the contract.
+
+### Model named
+External variant was not run, so there is no external dispatch model. For completeness the stub run's own receipt names its executor. I copied both receipts into the run folder before cleanup. `receipt-intent.json`:
+
+```
+{"command":"codex","args":["exec","--model","gpt-6-luna","-c","model_reasoning_effort=medium", ...],"executor":{"kind":"cli-codex","model":null,...}}
+```
+
+`receipt-completion.json` adds `"exitStatus":0,"signal":null`. That `codex` is the stand-in script the block writes into `$W/bin`, which swallows stdin and echoes the fixed line, so this names what the runtime asked for, not a real model that answered.
+
+### Cleanup done
+`tmux -L c006-105-stub kill-server` returned 0, and `list-sessions` then reported `no server running on /private/tmp/tmux-501/c006-105-stub`. `clean-path.sh /private/var/folders/3c/.../T/tmp.5YmbwDuwY4` returned 0 and the path is gone. No `rm -rf` was used.
+
+### Files in the run folder
+`.skilled/skills/.state/vibe-runs/c006/scen-105-stub-run/`:
+
+- `block.sh` (lines 56 to 94 of the scenario, unchanged)
+- `final.txt` (scrollback after exit, holds the transcript and `exit=0`)
+- `receipt-intent.json`, `receipt-completion.json` (copied out of the world before removal)
+- `turn-0-screenup.txt`, `turn-0-history.txt`
+- `turn-1-01-after-enter.txt`, `turn-1-02-wait3.txt`
+- `turn-2-01-after-enter.txt`, `turn-2-02-wait4.txt`
+- `turn-3-01-after-ctrld-1.txt`, `turn-3-02-after-ctrld-2.txt`, `turn-3-03-hint-armed.txt`, `turn-3-04-after-quit.txt`
+
+Working tree note: `git status` shows pre-existing modified and untracked files from the packet's own work (for example `runtime/bots-tui/src/keys/shell.rs`, `conversations/chat-markdown-links.md`). I created none of them and touched none of them. The run folder is covered by `.gitignore:136:.skilled/skills/.state/*/*`.
+
+Status: scenario BOT-105 passes on the stub variant, every expected signal confirmed by capture, and nothing is left running. Your item: none from me, unless you want the external variant run for the `glm-5.3-flash` model receipt, which needs `pi` logged in to llmgateway.

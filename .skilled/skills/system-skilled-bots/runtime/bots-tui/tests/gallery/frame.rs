@@ -81,6 +81,10 @@ pub fn entries() -> Vec<Entry> {
             let state = counts_on(Tab::Chat);
             let _ = header::draw_top_bar(frame, area, &state, look);
         }),
+        // A run that ended after the run last seen for its bot counts on the Activity tab.
+        entry("tab_bar", "an unseen run", 140, 1, |frame, area, look| {
+            let _ = header::draw_top_bar(frame, area, &unseen_state(Tab::Chat), look);
+        }),
         entry(
             "rule",
             "under the first tab",
@@ -121,6 +125,17 @@ pub fn entries() -> Vec<Entry> {
         entry("sidebar", "four bots", 29, 35, |frame, area, look| {
             let lines = sidebar::sidebar_lines(
                 &sidebar_state(Tab::Activity),
+                look,
+                Some("hello"),
+                usize::from(area.width),
+                usize::from(area.height),
+            );
+            frame.render_widget(Paragraph::new(lines), area);
+        }),
+        // A bot whose run ended after the run last seen for it ends its first line with `new`.
+        entry("sidebar", "an unseen run", 29, 35, |frame, area, look| {
+            let lines = sidebar::sidebar_lines(
+                &unseen_state(Tab::Activity),
                 look,
                 Some("hello"),
                 usize::from(area.width),
@@ -337,6 +352,14 @@ pub fn entries() -> Vec<Entry> {
         entry("footer_keys", "list", 80, 2, |frame, area, look| {
             footer_keys::draw(frame, area, &state_on(Tab::Routines), look)
         }),
+        // A selected needs-you row puts the key that answers it first.
+        entry(
+            "footer_keys",
+            "needs-you row",
+            80,
+            2,
+            |frame, area, look| footer_keys::draw(frame, area, &needs_you_row_state(), look),
+        ),
         entry("footer_keys", "inbox", 80, 2, |frame, area, look| {
             footer_keys::draw(frame, area, &state_on(Tab::Inbox), look)
         }),
@@ -416,6 +439,36 @@ fn state_on(tab: Tab) -> State {
 fn counts_on(tab: Tab) -> State {
     let mut state = state_on(tab);
     pane_support::land(&mut state, Payload::Inbox(inbox_fixture()));
+    state
+}
+
+/// The column of bots with every last run seen but the one of `archive`, which ended after the
+/// run last seen for it.
+fn unseen_state(tab: Tab) -> State {
+    let mut state = sidebar_state(tab);
+    bots_tui::state::baseline_seen(&mut state);
+    if let Some(entry) = state.seen_runs.iter_mut().find(|(bot, _)| bot == "archive") {
+        entry.1 = String::new();
+    }
+    state
+}
+
+/// The Activity tab with one needs-you row, selected.
+fn needs_you_row_state() -> State {
+    use bots_tui::model::{ActivityGroup, ActivityRow, RunState};
+    let mut state = state_on(Tab::Activity);
+    let group = ActivityGroup {
+        id: "needs_you".to_string(),
+        title: "Needs you".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "hello".to_string(),
+            state: RunState::NeedsYou,
+            at: "2026-11-25T21:00:00.000Z".to_string(),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
     state
 }
 

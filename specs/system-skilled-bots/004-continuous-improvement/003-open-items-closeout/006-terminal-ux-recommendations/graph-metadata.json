@@ -15,6 +15,10 @@
       "phase 6 terminal ux recommendations",
       "terminal ux recommendations plan",
       "terminal ux recommendations tasks",
+      "terminal ux acceptance",
+      "next waiting key acceptance",
+      "bots column attention acceptance",
+      "notice by item acceptance",
       "terminal ux recommendations goal",
       "terminal ux recommendations implementation summary"
     ],
@@ -24,22 +28,29 @@
       "phase",
       "plan",
       "tasks",
-      "goal",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken",
-      "missing",
-      "inefficient"
+      "acceptance",
+      "next",
+      "waiting",
+      "key",
+      "bots",
+      "column",
+      "attention"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "evidence/red-runs.md",
+      "evidence/scenario-runs.md",
+      "evidence/r1/red-runs.md",
+      "evidence/r1/scenario-runs.md",
+      "evidence/r2/red-runs.md",
+      "evidence/r2/scenario-runs.md"
     ],
     "entities": [
       {
@@ -61,6 +72,12 @@
         "source": "derived"
       },
       {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
@@ -73,13 +90,19 @@
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
+        "name": "red-runs.md",
+        "kind": "doc",
+        "path": "evidence/red-runs.md",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -109,6 +132,12 @@
         "source": "derived"
       },
       {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -121,7 +150,13 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Overview One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Elm",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -135,12 +170,6 @@
       {
         "name": "Data Flow",
         "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
         "path": "plan.md",
         "source": "derived"
       },
@@ -163,49 +192,32 @@
         "source": "derived"
       },
       {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
+        "name": "Verification Checklist",
         "kind": "proper_noun",
-        "path": "goal.md",
+        "path": "tasks.md",
         "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The terminal screen made the operator walk to what needed them: no key reached the next waiting question, an answer closed its prompt, the bots column sat in payload order, a run that ended while the operator chatted looked like last week's, and the notice fired on a count rise, so an item swapped for another rang nothing and its text named nothing",
     "created_at": "2026-12-05T14:20:21Z",
-    "last_save_at": "2026-12-05T14:20:26.989Z",
+    "last_save_at": "2026-12-05T19:14:41.968Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9b0d72eb7a14bfa606c23227d70b679c5c180e7faf0ad9ca7fe5a782ad3241c9",
+    "source_fingerprint": "sha256:5fde36b6a483bf4380e117a1a0cc08f14379e984ed1a9470889cf995659c66d4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "300b147eea2bf9d7373c46ae85e0662808b76cf1edcf4de9da13626fd69fc914",
-      "plan.md": "8ded00719b354d345995532817515d746e261bc8c920c10040892294ec403013",
-      "tasks.md": "cf40e8b720f2ce53bb62aa5ed9e4a4689236e3640ee9126eb5f6327b11c7f830",
-      "implementation-summary.md": "84745f126270e6807847df686b4c3bed5eff141f99abded293c54ff490b2fee6"
+      "spec.md": "06203b40367379bb2c118e4dc8d81b5730bd57c16168d0c6ea24b4e2a45f46a7",
+      "plan.md": "e23dccaab10d3ffbb90d7fa36fd04f9bf2441d9192bf72936d836ddb2b2bb46f",
+      "tasks.md": "f89fb7b43b9344e8a04959bda2496950d0c3c48ffdecbf239a8bccdc248f308b",
+      "implementation-summary.md": "bc39b4ba2ccb618c0e7934559ff10a8a20ce3cad87c44fb38901a86b39e1178f"
     },
     "last_active_at": null
   }

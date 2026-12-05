@@ -13,7 +13,7 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::header::{right_text, RoleName};
 use crate::ids::Tab;
-use crate::state::{open_count, State};
+use crate::state::{open_count, unseen_count, State};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -196,8 +196,11 @@ fn layout(state: &State, form: Form, crumb: bool) -> (Vec<Run>, (u16, u16)) {
             };
         }
         let shown = form.full() || tab == state.active_tab;
+        // The Inbox counts what waits on an answer and Activity the runs that ended since their
+        // bot was last shown.
         let open = match tab {
             Tab::Inbox => count,
+            Tab::Activity => unseen_count(state),
             _ => 0,
         };
         // A digit reads muted, so the label beside it is what the eye lands on. A hidden Inbox digit

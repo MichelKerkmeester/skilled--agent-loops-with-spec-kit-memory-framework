@@ -8,16 +8,19 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use crate::ids::{BotId, ItemId, Surface, Tab};
+use crate::ids::{BotId, EpochMs, ItemId, Surface, Tab};
 use crate::layout::chat::{chat_lines, chat_max_scroll, chat_width};
-use crate::model::{ActivityGroup, InboxItem, Role, Routine, RunState, StatusPayload, Transcript};
+use crate::model::{
+    parse_utc, ActivityGroup, ActivityRow, InboxItem, Role, Routine, RunState, StatusPayload,
+    Transcript,
+};
 
 use super::chat::reconcile_picker;
 use super::lists::reconcile_selection;
 use super::overlay::reconcile_overlay;
 use crate::state::{
-    finished_run, open_count, read_failure_text, Effect, Finished, Payload, Read, ReadError,
-    Remote, Source, State, StatusLine,
+    finished_run, open_count, read_failure_text, Announced, Effect, Finished, Payload, Read,
+    ReadError, Remote, Source, State, StatusLine,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -42,12 +45,13 @@ pub fn refresh(state: &mut State) -> Vec<Effect> {
         if let Some(effect) = issue_fetch(&mut state.inbox, Surface::Inbox, None) {
             effects.push(effect);
         }
+        // The status row every tab shares reports the Activity read, so every tab reads it, in
+        // the same call as the inbox.
+        if let Some(effect) = issue_fetch(&mut state.activity, Surface::Activity, None) {
+            effects.push(effect);
+        }
         match state.active_tab {
-            Tab::Activity => {
-                if let Some(effect) = issue_fetch(&mut state.activity, Surface::Activity, None) {
-                    effects.push(effect);
-                }
-            }
+            Tab::Activity => {}
             Tab::Routines => {
                 if let Some(effect) = issue_fetch(&mut state.routines, Surface::Routines, None) {
                     effects.push(effect);
@@ -317,6 +321,85 @@ pub(super) fn set_in_flight(state: &mut State, surface: Surface, in_flight: bool
     }
 }
 
+/// Puts a finished run on the status row. A failure still in its window holds the line against
+/// runs that only finished well, which join its count, and a newer failure replaces it. A line that
+/// already names the same bot and outcome keeps its own window, because a chat send names its run
+/// when it returns and the Activity read that sees the same run finish comes later.
+pub(super) fn note_finished(state: &mut State, fresh: Finished) {
+    let now = state.now;
+    if let Some(held) = &state.finished {
+        if now < held.until && held.bot == fresh.bot && held.state == fresh.state && fresh.more == 0
+        {
+            return;
+        }
+    }
+    state.finished = Some(match state.finished.take() {
+        Some(held)
+            if held.state == RunState::Failed
+                && now < held.until
+                && fresh.state != RunState::Failed =>
+        {
+            Finished {
+                more: held.more + fresh.more + 1,
+                ..held
+            }
+        }
+        _ => fresh,
+    });
+}
+
+/// The clock difference a run's start may show against the send that started it.
+const SEND_SLACK_MS: EpochMs = 2_000;
+
+/// The send's announcement with its run named: the first run of its bot, at work in the last read
+/// or listed in this one, that began no earlier than the send. A run already named stays.
+fn name_send_run(
+    mut announced: Announced,
+    before: &[ActivityGroup],
+    after: &[ActivityGroup],
+) -> Announced {
+    if announced.run.is_some() {
+        return announced;
+    }
+    let began_after_send = |row: &ActivityRow| match announced.since {
+        Some(since) => parse_utc(&row.at).is_some_and(|at| at + SEND_SLACK_MS >= since),
+        None => true,
+    };
+    let rows = |groups: &[ActivityGroup]| -> Vec<ActivityRow> {
+        groups
+            .iter()
+            .flat_map(|group| group.rows.iter())
+            .filter(|row| row.bot_id == announced.bot && row.run_id.is_some())
+            .cloned()
+            .collect()
+    };
+    let working_before = rows(before)
+        .into_iter()
+        .filter(|row| row.state == RunState::Working);
+    let run = working_before
+        .chain(rows(after))
+        .find(|row| began_after_send(row))
+        .and_then(|row| row.run_id);
+    announced.run = run;
+    announced
+}
+
+/// The groups of a read with one bot's run left out, so comparing two reads skips that run.
+fn without_run(groups: &[ActivityGroup], bot: &str, run: &str) -> Vec<ActivityGroup> {
+    groups
+        .iter()
+        .map(|group| ActivityGroup {
+            rows: group
+                .rows
+                .iter()
+                .filter(|row| !(row.bot_id == bot && row.run_id.as_deref() == Some(run)))
+                .cloned()
+                .collect(),
+            ..group.clone()
+        })
+        .collect()
+}
+
 /// Stores a successful read's payload when it belongs to this surface.
 pub(super) fn store_read(state: &mut State, surface: Surface, payload: Payload) {
     let now = state.now;
@@ -330,24 +413,33 @@ pub(super) fn store_read(state: &mut State, surface: Surface, payload: Payload) 
         }
         Surface::Activity => {
             if let Payload::Activity(rows) = payload {
-                // A run that finished between two reads is news the rows alone would not say.
-                if let Some(fresh) = finished_run(&state.activity.rows, &rows, now) {
-                    state.finished = Some(match state.finished.take() {
-                        // A failure still in its window holds the line against runs that only
-                        // finished well, which join its count. A newer failure replaces it.
-                        Some(held)
-                            if held.state == RunState::Failed
-                                && now < held.until
-                                && fresh.state != RunState::Failed =>
-                        {
-                            Finished {
-                                more: held.more + fresh.more + 1,
-                                ..held
-                            }
-                        }
-                        _ => fresh,
-                    });
+                // A run that finished between two reads is news the rows alone would not say,
+                // except the run a chat send already named when it returned.
+                let announced = state
+                    .announced
+                    .take()
+                    .map(|announced| name_send_run(announced, &state.activity.rows, &rows));
+                let before = match announced
+                    .as_ref()
+                    .and_then(|a| a.run.as_ref().map(|r| (a, r)))
+                {
+                    Some((announced, run)) => {
+                        without_run(&state.activity.rows, &announced.bot, run)
+                    }
+                    None => state.activity.rows.clone(),
+                };
+                if let Some(fresh) = finished_run(&before, &rows, now) {
+                    note_finished(state, fresh);
                 }
+                // The note waits only while the send's own run is still at work.
+                state.announced = announced.filter(|announced| {
+                    rows.iter().flat_map(|group| group.rows.iter()).any(|row| {
+                        row.bot_id == announced.bot
+                            && row.run_id.is_some()
+                            && row.run_id == announced.run
+                            && row.state == RunState::Working
+                    })
+                });
                 state.activity.rows = rows;
             }
             state.activity.last_ok_at = Some(now);
@@ -549,8 +641,10 @@ mod tests {
         assert!(!state.inbox.in_flight);
     }
 
+    /// Every tab reads the inbox, Activity and the status in one call, and the Chat tab adds its
+    /// own transcript read beside it.
     #[test]
-    fn refresh_issues_at_most_three_fetches() {
+    fn refresh_reads_activity_on_every_tab() {
         let mut state = State {
             active_tab: Tab::Activity,
             ..State::default()
@@ -576,7 +670,11 @@ mod tests {
         assert_eq!(
             effects,
             vec![Effect::FetchRefresh {
-                reads: vec![(Surface::Inbox, 1), (Surface::Status, 1)],
+                reads: vec![
+                    (Surface::Inbox, 1),
+                    (Surface::Activity, 1),
+                    (Surface::Status, 1)
+                ],
             }]
         );
     }
@@ -647,7 +745,11 @@ mod tests {
             effects,
             vec![
                 Effect::FetchRefresh {
-                    reads: vec![(Surface::Inbox, 1), (Surface::Status, 1)],
+                    reads: vec![
+                        (Surface::Inbox, 1),
+                        (Surface::Activity, 1),
+                        (Surface::Status, 1)
+                    ],
                 },
                 Effect::Fetch {
                     surface: Surface::Chat,

@@ -22,8 +22,8 @@
  Recurring 2
    ↻ digest                                                            every 6h
  1 working · read 0s ago                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -111,8 +111,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  1 working · read 0s ago                                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -178,7 +178,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
      Ship the release?
    ● digest      9m ago
    ● 2 need you · Alt+2
- Alt+1..4 tabs
+ Enter answer
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
@@ -221,8 +221,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
  Recurring 2
    ↻ digest                                                            every 6h
  1 working · read 0s ago                           ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -290,8 +290,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  Recurring 2
    r digest                                                            every 6h
  1 working - read 0s ago                           ! 2 need you - Alt+2 > inbox
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter answer - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -379,8 +379,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  1 working · read 0s ago                                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -474,8 +474,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  1 working - read 0s ago                                                                   ! 2 need you - Alt+2 > inbox
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter answer - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -557,8 +557,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -629,8 +629,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -674,7 +674,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
      hello
 
 
- Alt+1..4 tabs
+ Enter open · [ ] cycle
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -715,8 +715,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -769,8 +769,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -841,8 +841,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -916,8 +916,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -978,7 +978,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -1050,7 +1050,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -1137,7 +1137,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -1192,7 +1192,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -1264,7 +1264,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -1339,7 +1339,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                                                            ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -1399,7 +1399,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1460,7 +1460,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1527,7 +1527,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1572,7 +1572,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1633,7 +1633,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1694,7 +1694,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                                                            ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1724,22 +1724,22 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      ✗ Run failed 4m ago
 
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
+
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1760,12 +1760,12 @@ style 6:1-6 fg=Reset bg=Reset mod=DIM
 style 8:1-3 fg=Reset bg=Reset mod=BOLD
 style 9:5-20 fg=Reset bg=Reset mod=DIM
 style 11:1-3 fg=Reset bg=Reset mod=BOLD
-style 12:5-20 fg=Reset bg=Reset mod=DIM
+style 12:5-5 fg=Red bg=Reset mod=NONE
+style 12:7-23 fg=Reset bg=Reset mod=DIM
 style 14:1-3 fg=Reset bg=Reset mod=BOLD
 style 15:5-20 fg=Reset bg=Reset mod=DIM
 style 17:1-3 fg=Reset bg=Reset mod=BOLD
-style 18:5-5 fg=Red bg=Reset mod=NONE
-style 18:7-23 fg=Reset bg=Reset mod=DIM
+style 18:5-20 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -1778,17 +1778,17 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      ✗ Run failed 4m ago
+
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
 
 
 
@@ -1809,7 +1809,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1830,12 +1830,12 @@ style 6:1-6 fg=Reset bg=Reset mod=DIM
 style 8:1-3 fg=Reset bg=Reset mod=BOLD
 style 9:5-20 fg=Reset bg=Reset mod=DIM
 style 11:1-3 fg=Reset bg=Reset mod=BOLD
-style 12:5-20 fg=Reset bg=Reset mod=DIM
+style 12:5-5 fg=Red bg=Reset mod=NONE
+style 12:7-23 fg=Reset bg=Reset mod=DIM
 style 14:1-3 fg=Reset bg=Reset mod=BOLD
 style 15:5-20 fg=Reset bg=Reset mod=DIM
 style 17:1-3 fg=Reset bg=Reset mod=BOLD
-style 18:5-5 fg=Red bg=Reset mod=NONE
-style 18:7-23 fg=Reset bg=Reset mod=DIM
+style 18:5-20 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -1870,22 +1870,22 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      ✗ Run failed 4m ago
 
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
+
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1906,11 +1906,11 @@ style 6:1-6 fg=Reset bg=Reset mod=DIM
 style 8:1-3 fg=Reset bg=Reset mod=BOLD
 style 9:5-20 fg=Reset bg=Reset mod=DIM
 style 11:1-3 fg=Reset bg=Reset mod=BOLD
-style 12:5-20 fg=Reset bg=Reset mod=DIM
+style 12:7-23 fg=Reset bg=Reset mod=DIM
 style 14:1-3 fg=Reset bg=Reset mod=BOLD
 style 15:5-20 fg=Reset bg=Reset mod=DIM
 style 17:1-3 fg=Reset bg=Reset mod=BOLD
-style 18:7-23 fg=Reset bg=Reset mod=DIM
+style 18:5-20 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -1923,22 +1923,22 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      x Run failed 4m ago
 
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
+
 
  Activity read 0s ago
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -1959,12 +1959,12 @@ style 6:1-6 fg=Reset bg=Reset mod=DIM
 style 8:1-3 fg=Reset bg=Reset mod=BOLD
 style 9:5-20 fg=Reset bg=Reset mod=DIM
 style 11:1-3 fg=Reset bg=Reset mod=BOLD
-style 12:5-20 fg=Reset bg=Reset mod=DIM
+style 12:5-5 fg=Red bg=Reset mod=NONE
+style 12:7-23 fg=Reset bg=Reset mod=DIM
 style 14:1-3 fg=Reset bg=Reset mod=BOLD
 style 15:5-20 fg=Reset bg=Reset mod=DIM
 style 17:1-3 fg=Reset bg=Reset mod=BOLD
-style 18:5-5 fg=Red bg=Reset mod=NONE
-style 18:7-23 fg=Reset bg=Reset mod=DIM
+style 18:5-20 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -1977,17 +1977,17 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      ✗ Run failed 4m ago
+
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
 
 
 
@@ -2008,7 +2008,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2029,11 +2029,11 @@ style 6:1-6 fg=Reset bg=Reset mod=DIM
 style 8:1-3 fg=Reset bg=Reset mod=BOLD
 style 9:5-20 fg=Reset bg=Reset mod=DIM
 style 11:1-3 fg=Reset bg=Reset mod=BOLD
-style 12:5-20 fg=Reset bg=Reset mod=DIM
+style 12:7-23 fg=Reset bg=Reset mod=DIM
 style 14:1-3 fg=Reset bg=Reset mod=BOLD
 style 15:5-20 fg=Reset bg=Reset mod=DIM
 style 17:1-3 fg=Reset bg=Reset mod=BOLD
-style 18:7-23 fg=Reset bg=Reset mod=DIM
+style 18:5-20 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -2046,17 +2046,17 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  Bots 4
 
- [A] archive
-     Run ended 1h ago
-
- [D] digest
-     Run ended 9m ago
-
  [H] hello
      Run ended 2m ago
 
  [N] nightly-report
      x Run failed 4m ago
+
+ [D] digest
+     Run ended 9m ago
+
+ [A] archive
+     Run ended 1h ago
 
 
 
@@ -2077,7 +2077,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2098,12 +2098,12 @@ style 6:1-6 fg=Reset bg=Reset mod=DIM
 style 8:1-3 fg=Reset bg=Reset mod=BOLD
 style 9:5-20 fg=Reset bg=Reset mod=DIM
 style 11:1-3 fg=Reset bg=Reset mod=BOLD
-style 12:5-20 fg=Reset bg=Reset mod=DIM
+style 12:5-5 fg=Red bg=Reset mod=NONE
+style 12:7-23 fg=Reset bg=Reset mod=DIM
 style 14:1-3 fg=Reset bg=Reset mod=BOLD
 style 15:5-20 fg=Reset bg=Reset mod=DIM
 style 17:1-3 fg=Reset bg=Reset mod=BOLD
-style 18:5-5 fg=Red bg=Reset mod=NONE
-style 18:7-23 fg=Reset bg=Reset mod=DIM
+style 18:5-20 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -2130,8 +2130,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
    ↻ digest                                                            every 6h
 
  ✗ bots: activity --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2217,8 +2217,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: activity --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2280,7 +2280,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
      Ship the release?
    ● digest      9m ago
  ✗ bots: activity --jso
- Alt+1..4 tabs
+ Enter answer
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
@@ -2323,8 +2323,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
    ↻ digest                                                            every 6h
 
  ✗ bots: activity --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2389,8 +2389,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
    r digest                                                            every 6h
 
  x bots: activity --json exited 1: index locked
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter answer - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2476,8 +2476,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: activity --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2566,8 +2566,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  x bots: activity --json exited 1: index locked
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter answer - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2646,7 +2646,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2707,7 +2707,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2775,7 +2775,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2819,7 +2819,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  x bots: activity --json exited 1: index locked
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2880,7 +2880,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2940,7 +2940,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  x bots: activity --json exited 1: index locked
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -2984,8 +2984,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3043,8 +3043,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3070,7 +3070,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs
+ Enter open · [ ] cycle
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -3108,8 +3108,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3151,8 +3151,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3210,8 +3210,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3269,8 +3269,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3312,8 +3312,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3371,8 +3371,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3398,7 +3398,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
  A bot that needs an
  answer appears here.
 
- Alt+1..4 tabs
+ Enter open · [ ] cycle
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -3437,8 +3437,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3480,8 +3480,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3539,8 +3539,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3598,8 +3598,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3641,8 +3641,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3714,8 +3714,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3760,7 +3760,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
      hello
 
  ✗ bots: inbox --json e
- Alt+1..4 tabs
+ Enter open · [ ] cycle
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -3802,8 +3802,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3856,8 +3856,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  x bots: inbox --json exited 1: index locked
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -3929,8 +3929,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4004,8 +4004,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  x bots: inbox --json exited 1: index locked
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4066,8 +4066,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4126,8 +4126,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4154,7 +4154,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
  bots: inbox --json
  exited 1: index locked
  ✗ bots: inbox --json e
- Alt+1..4 tabs
+ Enter open · [ ] cycle
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -4194,8 +4194,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4237,8 +4237,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  x bots: inbox --json exited 1: index locked
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4297,8 +4297,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4356,8 +4356,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  x bots: inbox --json exited 1: index locked
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4401,7 +4401,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4462,7 +4462,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4530,7 +4530,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4575,7 +4575,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4636,7 +4636,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4697,7 +4697,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                                                            ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4742,7 +4742,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4805,7 +4805,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4876,7 +4876,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4923,7 +4923,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -4986,7 +4986,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5049,7 +5049,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
                                                                                            ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5096,7 +5096,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5168,7 +5168,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5255,7 +5255,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5309,7 +5309,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  x bots: routines --json exited 1: index locked
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5381,7 +5381,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5455,7 +5455,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  x bots: routines --json exited 1: index locked
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5515,7 +5515,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5576,7 +5576,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5645,7 +5645,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5689,7 +5689,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  x bots: routines --json exited 1: index locked
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5750,7 +5750,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5810,7 +5810,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  x bots: routines --json exited 1: index locked
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5854,8 +5854,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5926,8 +5926,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -5970,7 +5970,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
      hello
      Expired items
 
- Alt+1..4 tabs
+ Enter open · [ ] cycle
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -6012,8 +6012,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -6068,8 +6068,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -6140,8 +6140,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -6216,8 +6216,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -6744,8 +6744,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  1 working · read 0s ago
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -6836,8 +6836,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  1 working · read 0s ago                                                                   ● 2 need you · Alt+2 → inbox
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -6937,7 +6937,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7062,7 +7062,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
    ✓ b32                                              0s ago
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7175,7 +7175,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7242,7 +7242,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7292,8 +7292,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7341,8 +7341,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7390,8 +7390,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7440,7 +7440,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7486,7 +7486,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7533,7 +7533,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7575,7 +7575,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7623,7 +7623,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7670,8 +7670,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7719,7 +7719,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7766,8 +7766,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
    ↻ nightly-report                                                 daily 02:00
 
  1 working · read 0s ago
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7838,7 +7838,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7885,7 +7885,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -7943,8 +7943,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8021,8 +8021,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8097,8 +8097,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8167,7 +8167,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
  1 working - read 0s ago
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -8237,7 +8237,7 @@ style 39:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -8291,7 +8291,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✓ nightly-report done
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -8361,7 +8361,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8410,7 +8410,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8458,7 +8458,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8522,7 +8522,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -8587,8 +8587,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8640,8 +8640,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
    ↻ nightly-report                                                 daily 02:00
 
  ✗ bots: activity --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter answer · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -8712,8 +8712,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  ✗ bots: inbox --json exited 1: index locked
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8785,8 +8785,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8855,8 +8855,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8908,8 +8908,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
  Recurring 2
    r digest                                                            every 6h
  1 working - read 0s ago                           ! 2 need you - Alt+2 > inbox
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter answer - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -8965,7 +8965,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
      Ship the release?
    ! digest      9m ago
    ! 2 need you - Alt+2
- Alt+1..4 tabs
+ Enter answer
  ? help - Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
@@ -9008,8 +9008,8 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ Enter open - Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9048,7 +9048,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
      hello
 
 
- Alt+1..4 tabs
+ Enter open - [ ] cycle
  ? help - Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -9090,7 +9090,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9173,7 +9173,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
  ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
- / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - b bot - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9303,24 +9303,24 @@ cursor 3,4
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -------============-------------------------------------------------------------
  ------------------------------------------------------------------------------
- Commands                                                               1 of 14
+ Commands                                                               1 of 16
 
  /
 
- > run            bots run -- hello
-   pause          bots pause -- hello
-   resume         bots resume -- hello
-   enable         bots enable -- hello
-   disable        bots disable -- hello
-   bot            go to hello on the Chat tab
-   filter         rows whose bot id contains <text>
-   ? help         Open this list of keys for the tab you are on
-   r refresh      Read the tab's data again now
-   Ctrl+L redraw  Clear the terminal and draw the whole screen again
-   Alt+T theme    Pick a theme from a list that previews each one
-   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
-   Enter open     Open the selected row
-   d detail       Open the selected row's detail over the list
+ > run                bots run -- hello
+   pause              bots pause -- hello
+   resume             bots resume -- hello
+   enable             bots enable -- hello
+   disable            bots disable -- hello
+   bot                go to hello on the Chat tab
+   filter             rows whose bot id contains <text>
+   ? help             Open this list of keys for the tab you are on
+   r refresh          Read the tab's data again now
+   Ctrl+L redraw      Clear the terminal and draw the whole screen again
+   Alt+T theme        Pick a theme from a list that previews each one
+   Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+   Alt+N next waiting Open the next question waiting on you
+   Enter answer       Open the question the selected row waits on
  1 working - read 0s ago
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -9342,27 +9342,27 @@ style 2:1-78 fg=Reset bg=Reset mod=BOLD
 style 3:1-8 fg=Reset bg=Reset mod=BOLD
 style 3:72-78 fg=Reset bg=Reset mod=DIM
 style 7:1-2 fg=Reset bg=Reset mod=BOLD
-style 7:18-34 fg=Reset bg=Reset mod=DIM
-style 8:18-36 fg=Reset bg=Reset mod=DIM
-style 9:18-37 fg=Reset bg=Reset mod=DIM
-style 10:18-37 fg=Reset bg=Reset mod=DIM
-style 11:18-38 fg=Reset bg=Reset mod=DIM
-style 12:18-44 fg=Reset bg=Reset mod=DIM
-style 13:18-50 fg=Reset bg=Reset mod=DIM
-style 14:18-62 fg=Reset bg=Reset mod=DIM
-style 15:18-46 fg=Reset bg=Reset mod=DIM
-style 16:18-67 fg=Reset bg=Reset mod=DIM
-style 17:18-64 fg=Reset bg=Reset mod=DIM
-style 18:18-67 fg=Reset bg=Reset mod=DIM
-style 19:18-38 fg=Reset bg=Reset mod=DIM
-style 20:18-61 fg=Reset bg=Reset mod=DIM
+style 7:22-38 fg=Reset bg=Reset mod=DIM
+style 8:22-40 fg=Reset bg=Reset mod=DIM
+style 9:22-41 fg=Reset bg=Reset mod=DIM
+style 10:22-41 fg=Reset bg=Reset mod=DIM
+style 11:22-42 fg=Reset bg=Reset mod=DIM
+style 12:22-48 fg=Reset bg=Reset mod=DIM
+style 13:22-54 fg=Reset bg=Reset mod=DIM
+style 14:22-66 fg=Reset bg=Reset mod=DIM
+style 15:22-50 fg=Reset bg=Reset mod=DIM
+style 16:22-71 fg=Reset bg=Reset mod=DIM
+style 17:22-68 fg=Reset bg=Reset mod=DIM
+style 18:22-71 fg=Reset bg=Reset mod=DIM
+style 19:22-58 fg=Reset bg=Reset mod=DIM
+style 20:22-64 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === sweep: the palette over activity 24x8 ascii
  1 Activity  2  3  4
 ============------------
- Commands       1 of 14
+ Commands       1 of 16
 
  /
  1 working - read 0s ag
@@ -9532,7 +9532,7 @@ style 9:1-29 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -9562,7 +9562,7 @@ style 11:1-39 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -9605,7 +9605,7 @@ style 15:1-59 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -9631,7 +9631,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs
+ Enter open · [ ] cycle
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -9655,7 +9655,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle
+ Enter open · Alt+1..4 tabs
  ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
@@ -9682,8 +9682,8 @@ style 9:1-29 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · Enter open
- ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
 style 0:6-10 fg=Reset bg=Reset mod=BOLD
@@ -9713,8 +9713,8 @@ style 11:1-39 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9756,8 +9756,8 @@ style 15:1-59 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9835,7 +9835,7 @@ style 9:1-29 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
 style 0:7-7 fg=Reset bg=Reset mod=DIM
@@ -9866,7 +9866,7 @@ style 11:1-39 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9909,7 +9909,7 @@ style 15:1-59 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9983,7 +9983,7 @@ style 9:1-29 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=DIM
 style 0:7-7 fg=Reset bg=Reset mod=DIM
@@ -10016,7 +10016,7 @@ style 11:1-39 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10062,7 +10062,7 @@ style 15:1-59 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10142,7 +10142,7 @@ style 9:1-29 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: status --json exited 1: index
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -10173,7 +10173,7 @@ style 11:1-39 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: status --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -10216,7 +10216,7 @@ style 15:1-59 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: status --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -10739,7 +10739,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
  ❯ Enter to type
  ✗ bots: chat --transcript --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10799,7 +10799,7 @@ style 7:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10857,7 +10857,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10911,7 +10911,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -10975,7 +10975,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -11026,7 +11026,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11068,8 +11068,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -11112,7 +11112,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -11174,7 +11174,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -11220,7 +11220,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
  ──────────────────────────────────────────────────────────────────────────────
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -11622,7 +11622,7 @@ cursor 3,20
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11665,7 +11665,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11708,7 +11708,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  listener down: signal, slack, telegram
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11751,7 +11751,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11794,7 +11794,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11838,7 +11838,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11882,7 +11882,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: bad?[2Jvalue
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11926,7 +11926,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  Activity read 38s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -11975,7 +11975,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: activity failed
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -14982,7 +14982,7 @@ Too small · Ctrl+D exit
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15005,7 +15005,7 @@ style 7:1-34 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15029,7 +15029,7 @@ style 8:1-34 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15093,7 +15093,7 @@ Too small · Ctrl+D exit
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15116,7 +15116,7 @@ style 7:1-35 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15140,7 +15140,7 @@ style 8:1-35 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15204,7 +15204,7 @@ Too small · Ctrl+D exit
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15227,7 +15227,7 @@ style 7:1-36 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15251,7 +15251,7 @@ style 8:1-36 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15315,7 +15315,7 @@ Too small · Ctrl+D exit
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15338,7 +15338,7 @@ style 7:1-37 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15362,7 +15362,7 @@ style 8:1-37 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15426,7 +15426,7 @@ Too small · Ctrl+D exit
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15449,7 +15449,7 @@ style 7:1-38 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15473,7 +15473,7 @@ style 8:1-38 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15537,7 +15537,7 @@ Too small · Ctrl+D exit
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15560,7 +15560,7 @@ style 7:1-39 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15584,7 +15584,7 @@ style 8:1-39 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle
- ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:3-10 fg=Reset bg=Reset mod=BOLD
 style 0:13-13 fg=Reset bg=Reset mod=DIM
@@ -15622,7 +15622,7 @@ style 9:1-39 fg=Reset bg=Reset mod=DIM
 
                                                   ● 1 needs you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -15667,7 +15667,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -15712,7 +15712,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
                                                   ● 1 needs you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -15756,8 +15756,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
- Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -15800,7 +15800,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -15843,7 +15843,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · b bot · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -15889,7 +15889,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -15932,7 +15932,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -15991,7 +15991,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -16050,7 +16050,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
  Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
- / commands - ? help - Ctrl+C exit - Ctrl+D exit
+ / commands - ? help - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -16165,7 +16165,7 @@ T
 
  ✗ bots: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD
@@ -16209,7 +16209,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ✗ bots: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
- / commands · ? help · Ctrl+C exit · Ctrl+D exit
+ / commands · ? help · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=BOLD

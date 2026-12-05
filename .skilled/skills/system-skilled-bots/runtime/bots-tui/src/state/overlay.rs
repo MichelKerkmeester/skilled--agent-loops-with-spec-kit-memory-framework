@@ -52,6 +52,9 @@ pub struct OverlayView {
     /// The text the last word or line delete took from the typed answer, which the put back
     /// inserts.
     pub killed: String,
+    /// The prompt was opened by the next-waiting key, so a landed answer opens the next waiting
+    /// item instead of closing.
+    pub advance: bool,
 }
 
 /// Where the overlay is in the answer flow.
