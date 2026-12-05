@@ -51,3 +51,11 @@ $ validate-playbook-package.cjs --package system-skilled-bots
 PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=104 categories=17 operator=98 routing_gold_excluded=6 violations=0 warnings=0
 
 Delta against the round start: +6 tests (1723 to 1729)
+
+Review r3 close (2026-12-05)
+npm test via suite-lock: Test Files 81 passed (81), Tests 1731 passed (1731), exit=0
+npm run typecheck: exit 0
+validate-playbook-package --package system-skilled-bots: PASS scenarios=104 operator=98 violations=0 warnings=0
+validate.sh <child> --strict: Errors 0, Warnings 0, RESULT: PASSED
+check-goal goal.md: RESULT: PASSED (5/5 checks)
+R3-1 targeted: red evidence/r3/red-r3-1-hold.txt (2 failed), green evidence/r3/green-targeted.txt (20 passed)

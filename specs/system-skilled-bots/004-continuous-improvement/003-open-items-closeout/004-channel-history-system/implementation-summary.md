@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/004-channel-history-system"
-    last_updated_at: "2026-12-05T19:00:00Z"
+    last_updated_at: "2026-12-05T20:00:00Z"
     last_updated_by: "build-step"
-    recent_action: "Built the channel history system and ran the scenarios"
-    next_safe_action: "Coordinator review for AC-012"
+    recent_action: "Closed the child after review r3 PASS"
+    next_safe_action: "None: the child is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-004-channel-history-system"
       parent_session_id: null
-    completion_pct: 95
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-channel-history-system |
-| **Completed** | Build done 2026-12-05; the review row AC-012 is pending |
+| **Completed** | 2026-12-05, after review r3 PASS |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -70,7 +70,7 @@ Each chat keeps its own conversation file. A Slack thread or a Telegram topic ke
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The work went red first: four transport cases and two drain cases failed before the build (`evidence/red-*.txt`). Then came the build, the new cases and typecheck. The eight scenarios ran sixteen times, once each on the stub executor and once each on pi GLM 5.3 Flash. Three pi-worker DeepSeek workers drove those runs in detached tmux sessions under `env -i`, and their grades were checked against the raw logs (`evidence/scenario-runs.md`, `evidence/scenario-logs/`). The full suite then ran through `suite-lock.sh` (`evidence/gates.txt`). Review r1 found two P1 and seven P2 issues; each fix went red first (`evidence/r1/`), and the two changed scenarios, BOT-114 and BOT-117, ran again on both executors. Review r2 found one P1 and five P2 issues; each behaviour fix went red first (`evidence/r2/`), BOT-117 gained a busy-bot turn, and both changed scenarios ran again with the harness lines kept in each copied log.
+The work went red first: four transport cases and two drain cases failed before the build (`evidence/red-*.txt`). Then came the build, the new cases and typecheck. The eight scenarios ran sixteen times, once each on the stub executor and once each on pi GLM 5.3 Flash. Three pi-worker DeepSeek workers drove those runs in detached tmux sessions under `env -i`, and their grades were checked against the raw logs (`evidence/scenario-runs.md`, `evidence/scenario-logs/`). The full suite then ran through `suite-lock.sh` (`evidence/gates.txt`). Review r1 found two P1 and seven P2 issues; each fix went red first (`evidence/r1/`), and the two changed scenarios, BOT-114 and BOT-117, ran again on both executors. Review r2 found one P1 and five P2 issues; each behaviour fix went red first (`evidence/r2/`), BOT-117 gained a busy-bot turn, and both changed scenarios ran again with the harness lines kept in each copied log. Review r3 passed with one P2 (a retried resume or a lost claim not holding its conversation), fixed red first (`evidence/r3/`) in the closing commit.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -108,10 +108,9 @@ The work went red first: four transport cases and two drain cases failed before 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The review row is open.** AC-012 waits for the coordinator's Opus 5.5 medium review.
-2. **A request still waiting or running keeps its send-time block after a reset.** The clear rewrites only finished and quarantined requests, because a drain can move a waiting one at any moment. Such a request runs on the old block and appends no reply.
-3. **The Slack run-thread mapping reads the send queue.** A queue entry pruned since the send makes a reply under it a thread conversation of its own again.
-4. **The deferred-chat notice is not built.** It belongs to the later child, and this change does not touch its path.
+1. **A request still waiting or running keeps its send-time block after a reset.** The clear rewrites only finished and quarantined requests, because a drain can move a waiting one at any moment. Such a request runs on the old block and appends no reply.
+2. **The Slack run-thread mapping reads the send queue.** A queue entry pruned since the send makes a reply under it a thread conversation of its own again.
+3. **The deferred-chat notice is not built.** It belongs to the later child, and this change does not touch its path.
 <!-- /ANCHOR:limitations -->
 
 

@@ -510,3 +510,59 @@ describe('a chat line never overtakes an earlier line of its conversation', () =
     expect(runner.prompts[0]).not.toContain('SECOND-LINE');
   }, 120_000);
 });
+
+describe('a request that leaves the pass early still holds its conversation', () => {
+  /** Store one chat line of a conversation and queue it at the given instant. */
+  function chatLine(world: BotWorld, conversationId: string, id: string, text: string, at: Date): string {
+    const file = conversationFile(world.stateRoot, IDENTITY, conversationId);
+    if (!file.ok) throw new Error(file.reason);
+    const appended = appendMessage(file.value, humanMessage({ id, conversationId, botId: 'manual-ok', text, by: 'ada', at }));
+    if (!appended.ok) throw new Error(appended.reason);
+    const queued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: id, prompt: 'SEND-TIME', conversationId, now: at }, world.env);
+    if (!queued.ok) throw new Error(queued.reason);
+    return queued.value.requestId;
+  }
+
+  it('holds a later chat line behind a resume of the same conversation that is retried in the pass', async () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const written = writeNeedsYouItem(world.stateRoot, { ...item, conversationId: 'retried' });
+    if (!written.ok) throw new Error(written.reason);
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'terminal' });
+    if (!answered.ok) throw new Error(answered.reason);
+    const later = chatLine(world, 'retried', 'msg-retried-1', 'LATER-LINE', new Date(Date.now() + 1_000));
+    const kinds: string[] = [];
+    const runBot = async (input: RunBotInput): Promise<RunOutcome> => {
+      kinds.push(input.request?.kind ?? 'none');
+      return input.request?.kind === 'resume'
+        ? { kind: 'failed', reason: 'executor-exit', class: null, runId: 'run-resume-fail', recordPath: null, recursionGuard: false }
+        : { kind: 'completed', runId: 'run-later', recordPath: null, answer: 'LATER-REPLY' };
+    };
+    const drained = await drain(world, { runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(kinds).toEqual(['resume']);
+    expect(entries(queueOf(world).inbox)).toContain(`${later}.json`);
+  }, 120_000);
+
+  it('holds a later chat line behind an earlier line of the same conversation another drain claimed first', async () => {
+    const world = botWorld();
+    const base = Date.now() - 10_000;
+    chatLine(world, 'other', 'msg-other-1', 'OTHER-LINE', new Date(base));
+    const earlier = chatLine(world, 'raced', 'msg-raced-1', 'EARLIER-LINE', new Date(base + 1_000));
+    const later = chatLine(world, 'raced', 'msg-raced-2', 'LATER-LINE', new Date(base + 2_000));
+    const prompts: string[] = [];
+    const runBot = async (input: RunBotInput): Promise<RunOutcome> => {
+      const prompt = input.request?.kind === 'queued' ? input.request.prompt : '';
+      prompts.push(prompt);
+      // While the first run works, a second drain takes the earlier line of the raced conversation.
+      if (prompt.includes('OTHER-LINE')) renameSync(join(queueOf(world).inbox, `${earlier}.json`), join(queueOf(world).claimed, `${earlier}.json`));
+      return { kind: 'completed', runId: `run-race-${prompts.length}`, recordPath: null, answer: `REPLY-${prompts.length}` };
+    };
+    const drained = await drain(world, { runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(prompts.some((prompt) => prompt.includes('LATER-LINE'))).toBe(false);
+    expect(entries(queueOf(world).inbox)).toContain(`${later}.json`);
+  }, 120_000);
+});

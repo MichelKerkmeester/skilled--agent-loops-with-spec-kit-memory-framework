@@ -11,10 +11,10 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/004-channel-history-system"
-    last_updated_at: "2026-12-05T17:40:00Z"
+    last_updated_at: "2026-12-05T20:00:00Z"
     last_updated_by: "design-step"
-    recent_action: "Recorded the eleven design decisions of the channel history system"
-    next_safe_action: "Write the red test per transport (tasks.md T005 to T009)"
+    recent_action: "Closed the child after review r3 PASS"
+    next_safe_action: "None: the child is closed"
     blockers: []
     key_files:
       - ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts"
@@ -23,7 +23,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "design-004-channel-history-system"
       parent_session_id: null
-    completion_pct: 10
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -270,7 +270,7 @@ The terminal renders the block when the message arrives, inside `prepareHumanMes
 **We chose**: the drain renders the block from the file immediately before `run(...)` at `runtime/lib/request-drain.ts:399`, for every queued request with a `conversationId`; the send-time block stays in the request as the record of what was asked and as the fallback.
 
 **How it works**: the drain reads the conversation file, finds the request's own message by id, and builds the block from every message before it in file order, plus every bot message after it, then the request's message last. Human messages after it are left out. In a file `h1, h2, b1`, the run for `h2` sees `h1, b1, h2`. When the message is no longer in the file, because a reset or a delete removed it, the run uses the stored send-time block and the drain appends no reply, so a cleared conversation does not regain a line. The terminal moves to the same rule, so both paths behave alike. A resumed request keeps its parked prompt (`runtime/lib/runner.ts:1490-1492`).
-**Amendment at build review**: the order rule needs the drain to run a conversation's requests in send order. It takes the inbox by `enqueuedAt` and breaks a same-millisecond tie by each message's place in the conversation file. A conversation with an earlier request that is running, not yet due or deferred in the current pass holds every later request of it in the inbox, so a line never runs before an earlier line of its chat. A reply is appended only while the run's own message still stands, checked again just before the append, and that append never creates the file.
+**Amendment at build review**: the order rule needs the drain to run a conversation's requests in send order. It takes the inbox by `enqueuedAt` and breaks a same-millisecond tie by each message's place in the conversation file. A conversation with an earlier request that is running, not yet due, or deferred, retried or claimed by another drain in the current pass holds every later request of it in the inbox, so a line never runs before an earlier line of its chat. A reply is appended only while the run's own message still stands, checked again just before the append, and that append never creates the file.
 <!-- /ANCHOR:adr-003-decision -->
 
 ---

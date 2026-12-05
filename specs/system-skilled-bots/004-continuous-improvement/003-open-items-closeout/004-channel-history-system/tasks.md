@@ -91,6 +91,10 @@ contextType: "implementation"
 - [x] T036 Keep `onFailure` targets for a failed chat run (`L/delivery.ts`). Verify: red then green. Evidence: `evidence/r2/red-n3-n4-delivery.txt`.
 - [x] T037 Append a reply without the create flag (`L/conversation.ts` `appendMessage`, `L/request-drain.ts`). Verify: red then green. Evidence: `evidence/r2/red-n5-append.txt`.
 - [x] T038 Stale references: BOT-114 triage names `resetCommand`, AC-010 cites `conversation.ts:811`. Verify: `rg -n isResetCommand .skilled/skills/system-skilled-bots` prints nothing.
+
+### Review r3 fix
+
+- [x] T039 Hold a conversation when its request is retried or another drain claims it first (`L/request-drain.ts`). Verify: 'a request that leaves the pass early still holds its conversation' red then green. Evidence: `evidence/r3/red-r3-1-hold.txt`, `evidence/r3/green-targeted.txt`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -149,7 +153,7 @@ A blocked task is marked `[B]` with its blocker named in `goal.md` section 4.
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [x] CHK-020 [P0] Every acceptance row except the review row is Met with evidence. Evidence: acceptance-criteria.md AC-001 to AC-011 Met; AC-012 Pending for the coordinator
+- [x] CHK-020 [P0] Every acceptance row except the review row is Met with evidence. Evidence: acceptance-criteria.md AC-001 to AC-012 Met, the review row after r3 PASS
 - [x] CHK-021 [P0] Red output kept for T004 and T005. Evidence: `evidence/red-transports.txt`, `evidence/red-drain-order.txt`
 - [x] CHK-022 [P1] Edge cases: reset between enqueue and dispatch, torn line, missing file. Evidence: cleared-message fallback in `T/queued-run.vitest.ts`; torn line and missing file in `T/conversation.vitest.ts`
 - [x] CHK-023 [P1] `--prune` and `--delete` refusals exit 2 before any remove. Evidence: BOT-116 runs: four refusals exit 2 with the file count still 3

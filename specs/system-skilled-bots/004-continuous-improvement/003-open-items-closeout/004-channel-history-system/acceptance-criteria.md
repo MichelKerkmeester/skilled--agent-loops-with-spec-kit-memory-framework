@@ -9,17 +9,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/004-channel-history-system"
-    last_updated_at: "2026-12-05T19:00:00Z"
+    last_updated_at: "2026-12-05T20:00:00Z"
     last_updated_by: "build-step"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Coordinator runs the review for AC-012"
+    recent_action: "Closed the child after review r3 PASS"
+    next_safe_action: "None: the child is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "design-004-channel-history-system"
       parent_session_id: null
-    completion_pct: 95
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -41,7 +41,7 @@ _memory:
 
 **Packet:** 004-channel-history-system
 **Level:** 3
-**Status:** In Progress
+**Status:** Complete
 **Date:** 2026-12-05
 <!-- /ANCHOR:metadata -->
 
@@ -65,7 +65,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-009 | REQ-009 | Given the new scenarios and test conversations, When each runs with the stub and with pi GLM 5.3 Flash through a pi-worker DeepSeek worker, Then each row reads PASS | `evidence/scenario-runs.md`; playbook validator prints `violations=0`. Evidence: `evidence/scenario-runs.md`: 16 rows, 8 scenarios x 2 executors, all PASS; validator scenarios=104 violations=0 | Met | - |
 | AC-010 | REQ-010 | Given the docs, When they are read against the code, Then ARCHITECTURE, USER-GUIDE and the feature catalog describe the append, the dispatch render and the new flags | `rg` lines recorded in `evidence/`; the Measured Behavior rerun shows `appendMessage=1` per transport. Evidence: `evidence/docs-lines.txt`; `evidence/measured-behavior-after.txt` shows `storeChannelMessage=1` per transport, which appends at `conversation.ts:835` (the literal `appendMessage=` count is 0: goal.md deviations) | Met | - |
 | AC-011 | REQ-001 | Given the finished lane, When the whole gate runs, Then `npm test` and `npm run typecheck` exit 0 against the recorded baseline | `suite-lock.sh` output in `evidence/`. Evidence: `evidence/gates.txt` | Met | - |
-| AC-012 | REQ-003 | Given the finished lane, When an Opus 5.5 medium review runs, Then it leaves no P0 or P1 open (parent D7) | The coordinator's review record | Pending | - |
+| AC-012 | REQ-003 | Given the finished lane, When an Opus 5.5 medium review runs, Then it leaves no P0 or P1 open (parent D7) | The coordinator's review record. Evidence: review r1 REVISE 0/2/7 and r2 REVISE 0/1/5, each fixed red then green (`evidence/r1/`, `evidence/r2/`); r3 PASS 0/0/1, with its one P2 (R3-1) fixed red then green in the closing commit (`evidence/r3/`) | Met | - |
 
 ### Status values
 
@@ -90,7 +90,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-AC-001 to AC-011 are Met with evidence. AC-012, the Opus 5.5 medium review, stays Pending for the coordinator; the packet closes once that row is Met.
+AC-001 to AC-012 are Met with evidence. The review row closed after three rounds: r1 REVISE 0/2/7, r2 REVISE 0/1/5 and r3 PASS 0/0/1, every finding fixed.
 <!-- /ANCHOR:closure -->

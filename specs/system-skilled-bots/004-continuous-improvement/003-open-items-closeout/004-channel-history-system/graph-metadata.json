@@ -39,7 +39,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -202,7 +202,7 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
+        "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A Telegram, Slack, Signal or WhatsApp message reaches its bot as one line with nothing before it, so the bot cannot follow a conversation",
     "created_at": "2026-12-05T14:20:19Z",
-    "last_save_at": "2026-12-05T19:13:23.009Z",
+    "last_save_at": "2026-12-05T19:31:26.172Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:22c8c4b59d1bdf3b1be597f1af4c342ded5545b9afc23f49a25993644cea8c0b",
+    "source_fingerprint": "sha256:a5183a5879e51f335a03cf2eb8bff4519c22bbd346291d7521c5de9342b789c7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f9a5f3e4cb612f4729d1fc5c96766ab2691a25ff7a85c4f7601ce45a2c00029e",
+      "spec.md": "4b152111c93732ab19756b89a57679d95f6b2470d828dcce889f68c5ff5c2610",
       "plan.md": "cd78f93fe3ff53dd7769e16cf29dec234975daa33a5720c19e9b6e2503e50e93",
-      "tasks.md": "140d48028f3a9be21e03ba9a7e638a735948e16783c372dc47c218fe6c7f24d7",
-      "decision-record.md": "0f1f9aa568c3cb10bda60a27f3d49af5e06bdb6b6a03cdc12b4e30e276c03c48",
-      "implementation-summary.md": "de9a2fb2f04b0b4a4ab721b63c188389669030fa70a7540badb2e3e511b917be"
+      "tasks.md": "45beb20d455a09ca6e38f395f961419004911cf7e927016bc0a48c03a54d3e57",
+      "decision-record.md": "74b1fbc7bb28095f7667404c5c974b850d749e9890e159060b5bf1a086b771c3",
+      "implementation-summary.md": "a0408e17b25666b54f62f31eab18a038f6c3c9401b8ea7775cb6fa904950f6d3"
     },
     "last_active_at": null
   }

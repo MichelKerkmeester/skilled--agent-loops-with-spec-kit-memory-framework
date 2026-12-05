@@ -11,17 +11,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/004-channel-history-system"
-    last_updated_at: "2026-12-05T19:00:00Z"
+    last_updated_at: "2026-12-05T20:00:00Z"
     last_updated_by: "build-step"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Coordinator review for AC-012"
+    recent_action: "Closed the child after review r3 PASS"
+    next_safe_action: "None: the child is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "design-004-channel-history-system"
       parent_session_id: null
-    completion_pct: 95
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -94,7 +94,8 @@ and findings belong here.
 | Gates (T018) | Done | `evidence/gates.txt` |
 | Review r1 (REVISE 0/2/7) | Fixed | All nine findings fixed red then green, tasks T024 to T032; red output in `evidence/r1/` |
 | Review r2 (REVISE 0/1/5) | Fixed | All six findings fixed, behaviour fixes red then green, tasks T033 to T038; red output in `evidence/r2/` |
-| Review (AC-012) | Pending | The coordinator's next review round |
+| Review r3 (PASS 0/0/1) | Fixed | R3-1 fixed red then green, task T039; `evidence/r3/` |
+| Review (AC-012) | Met | r1 REVISE 0/2/7, r2 REVISE 0/1/5, r3 PASS 0/0/1; child closed |
 
 ### Deviations and findings
 

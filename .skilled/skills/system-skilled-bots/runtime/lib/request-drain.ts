@@ -461,10 +461,13 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     const conversationId = requestConversation(folders.claimed, name);
     if (conversationId !== null) held.add(conversationId);
   }
-  // Requests run in the order they were queued, so a chat's lines are answered in the order they were sent.
-  for (const name of listInboxInSendOrder(folders, messagePosition(stateRoot, identity))) {
+  // Requests run in the order they were queued, so a chat's lines are answered in the order they were sent. Each entry's
+  // conversation is read with the listing, so an entry another drain claims mid-pass still names the conversation it holds.
+  const listed = listInboxInSendOrder(folders, messagePosition(stateRoot, identity));
+  const conversations = new Map(listed.map((name) => [name, requestConversation(folders.inbox, name)]));
+  for (const name of listed) {
     if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) continue;
-    const conversationId = requestConversation(folders.inbox, name);
+    const conversationId = conversations.get(name) ?? null;
     if (conversationId !== null && held.has(conversationId)) continue;
     // A request that waits for its not-before time stays where it is, and reports no line.
     if (notDueYet(folders, name, now())) {
@@ -474,6 +477,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     const claimed = claimRequest(folders, name);
     if (!claimed.ok) {
       if (claimed.reason === 'claim-lost') {
+        // Another drain runs this line now, so the later lines of its conversation wait for the next pass.
+        if (conversationId !== null) held.add(conversationId);
         lines.push({ requestId: name.replace(/\.json$/, ''), outcome: 'lost-claim', reason: null, runId: null, run: null, reply: null });
         continue;
       }
@@ -564,6 +569,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
       case 'retry': {
         const moved = retryRequest(folders, name, request, now());
         if (!moved.ok) return moved;
+        if (request.conversationId !== undefined && request.conversationId !== null) held.add(request.conversationId);
         lines.push({ requestId: request.id, outcome: 'retry', reason: null, runId, run: outcome, reply: null });
         break;
       }
