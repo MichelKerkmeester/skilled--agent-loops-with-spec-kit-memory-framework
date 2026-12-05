@@ -13,7 +13,8 @@
     "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations",
     "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations",
     "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh",
-    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge"
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
   ],
   "manual": {
     "depends_on": [],
@@ -210,7 +211,7 @@
         "source": "derived"
       },
       {
-        "name": "Verbatim Operator Answers Each",
+        "name": "Claude Code",
         "kind": "proper_noun",
         "path": "decision-record.md",
         "source": "derived"
@@ -218,7 +219,7 @@
     ],
     "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
     "created_at": "2026-12-05T14:20:09Z",
-    "last_save_at": "2026-12-05T23:05:57.624Z",
+    "last_save_at": "2026-12-05T23:09:17.679Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -226,11 +227,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:cbe13cb880a57ca808c9e112c9735fa427dd0cbab3af1a0a7aaced4c71ed3e62",
+    "source_fingerprint": "sha256:4fcfffa7f77f0a326e7b856f95c4d919d17e6e9f46648e70e2af68b54234d49a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "686a34af2ee4fa535ea2ed89e8e58a8b913f4e9c25e72c91f46c805144cd3765",
-      "decision-record.md": "dc595bb28d794dbb39c5e87867626981795fb9ae5e70e385580badcfa99b7ab7"
+      "spec.md": "210962a2a2ddac59b8982c5f5c40b6b1dd5b3476f9ccd36d2a7d5e90e35c55eb",
+      "decision-record.md": "14ae0f8c3e804b78569f0b08ad9ae811c066c59b6d82b6b58ddc502c68289448"
     },
     "last_active_at": null
   }
