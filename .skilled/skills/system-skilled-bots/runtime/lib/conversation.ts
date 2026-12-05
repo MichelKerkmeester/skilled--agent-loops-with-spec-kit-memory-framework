@@ -132,13 +132,16 @@ export function channelConversationId(channel: string, chatId: string, threadId:
 }
 
 /**
- * The channel a conversation id belongs to, read from its shape: a network
- * chat id built by `channelConversationId`, a terminal's own id, or `cli` for
- * a conversation a person named on the command line.
+ * The channel a conversation belongs to. A network chat needs both an id of
+ * the shape `channelConversationId` builds and a stored message whose id that
+ * channel wrote (`<channel>:<platform id>`), because a person may name a
+ * command-line conversation anything, including a name of that shape. A
+ * terminal's own id names the terminal, and anything else is `cli`.
  */
-export function conversationChannel(conversationId: string): string {
+export function conversationChannel(conversationId: string, messages: readonly ConversationMessage[]): string {
   for (const channel of NETWORK_CHAT_CHANNELS) {
-    if (new RegExp(`^${channel}-.+-[0-9a-f]{10}$`).test(conversationId)) return channel;
+    if (!new RegExp(`^${channel}-.+-[0-9a-f]{10}$`).test(conversationId)) continue;
+    if (messages.some((message) => message.id.startsWith(`${channel}:`))) return channel;
   }
   if (conversationId.startsWith('terminal-')) return 'terminal';
   return 'cli';
@@ -732,12 +735,22 @@ export const SECRET_REFUSED_REPLY = 'This message holds a stored secret value, s
 export const TOO_LONG_REPLY = 'This message is too long for the bot to take. Send a shorter one.';
 
 /**
- * Whether a chat line is the reset command: `/reset`, or Telegram's
- * `/reset@<botname>` form, with surrounding space allowed so a client that
- * takes a leading slash as its own command can still send it.
+ * Whether a chat line is the reset command, and whether it is meant for this
+ * host. `/reset` is, with surrounding space allowed so a client that takes a
+ * leading slash as its own command can still send it. Telegram's
+ * `/reset@<botname>` form is only when the name is this host's own account,
+ * matched without case; a group can hold several bot accounts, and a reset
+ * sent to another one must clear nothing here. With no own name known, a
+ * named reset is never this host's.
+ *
+ * @returns `reset` to clear this chat, `other` for a reset meant for another bot, or null for any other line.
  */
-export function isResetCommand(text: string): boolean {
-  return /^\/reset(@[A-Za-z0-9_]+)?$/i.test(cleanMessageText(text).trim());
+export function resetCommand(text: string, ownName: string | null): 'reset' | 'other' | null {
+  const match = /^\/reset(?:@([A-Za-z0-9_]+))?$/i.exec(cleanMessageText(text).trim());
+  if (match === null) return null;
+  const named = match[1];
+  if (named === undefined) return 'reset';
+  return ownName !== null && named.toLowerCase() === ownName.replace(/^@/, '').toLowerCase() ? 'reset' : 'other';
 }
 
 /** What storing one network chat message came to: stored and ready to queue, or refused with the reply the chat hears. */
@@ -854,27 +867,72 @@ export function listConversations(stateRoot: string, identity: string, botId: st
 // 12. REMOVE, SEARCH & PRUNE
 // ───────────────────────────────────────────────────────────────────
 
+/** The prompt a finished request of a cleared conversation keeps in place of the block it was queued with. */
+export const CLEARED_REQUEST_PROMPT = '(cleared with its conversation)';
+
 /**
- * Remove one conversation's file. The file is the whole record of what was
- * said, so a person who clears a chat gets its text gone rather than hidden.
- * Memory is a file of its own and is never touched here. Only the one file
- * the id names is removed, and a link at that path is removed as a link,
- * never followed.
+ * Replace the send-time block every finished or quarantined request of one
+ * conversation kept, because that block repeats up to 40 earlier lines of the
+ * chat. Only `done` and `quarantine` are rewritten: a request still waiting or
+ * running can be moved by a drain at any moment, and a rewrite there could
+ * put back a file the drain just took. Each rewrite is one atomic replace.
+ *
+ * @returns How many request files were rewritten.
+ */
+function clearKeptBlocks(stateRoot: string, identity: string, conversationId: string): number {
+  const requests = identityStatePaths(stateRoot, identity).requests;
+  let cleared = 0;
+  for (const folder of [requests.done, requests.quarantine]) {
+    let names: string[];
+    try {
+      names = readdirSync(folder).filter((name) => /^rq-[0-9a-f]+\.json$/.test(name));
+    } catch {
+      continue;
+    }
+    for (const name of names) {
+      const path = join(folder, name);
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(readFileSync(path, 'utf8'));
+      } catch {
+        continue;
+      }
+      if (!isPlainObject(parsed) || parsed.conversationId !== conversationId || parsed.prompt === CLEARED_REQUEST_PROMPT) continue;
+      writeStateFile(path, { ...parsed, prompt: CLEARED_REQUEST_PROMPT });
+      cleared += 1;
+    }
+  }
+  return cleared;
+}
+
+/**
+ * Remove one conversation's file and clear the blocks its finished requests
+ * kept, so a person who clears a chat gets its text gone from the bots state
+ * rather than hidden. Run records and the platform's own copy stay. Memory is
+ * a file of its own and is never touched here. Only the one file the id names
+ * is removed, and a link at that path is removed as a link, never followed.
  *
  * @returns True when a file was removed, false when there was none, or `conversation-id-invalid`.
  */
 export function removeConversation(stateRoot: string, identity: string, conversationId: string): Result<boolean> {
   const path = conversationFile(stateRoot, identity, conversationId);
   if (!path.ok) return path;
+  let removed: boolean;
   try {
     if (lstatSync(path.value).isDirectory()) return { ok: false, reason: 'conversation-not-a-file', detail: conversationId };
     unlinkSync(path.value);
-    return { ok: true, value: true };
+    removed = true;
   } catch (error: unknown) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
-    if (code === 'ENOENT') return { ok: true, value: false };
-    return { ok: false, reason: 'conversation-remove-failed', detail: code ?? 'unknown' };
+    if (code !== 'ENOENT') return { ok: false, reason: 'conversation-remove-failed', detail: code ?? 'unknown' };
+    removed = false;
   }
+  try {
+    clearKeptBlocks(stateRoot, identity, conversationId);
+  } catch (error: unknown) {
+    return { ok: false, reason: 'conversation-remove-failed', detail: (error as NodeJS.ErrnoException | null)?.code ?? 'kept-blocks' };
+  }
+  return { ok: true, value: removed };
 }
 
 /** One stored message a search matched, with the conversation it sits in. */

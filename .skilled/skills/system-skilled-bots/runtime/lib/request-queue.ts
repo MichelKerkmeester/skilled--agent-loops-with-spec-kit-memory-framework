@@ -385,6 +385,29 @@ export function listInbox(folders: QueueFolders): string[] {
   return listFolder(folders.inbox);
 }
 
+/**
+ * Every entry in the watched folder in the order its requests were queued:
+ * by `enqueuedAt`, then by name. A request id is a hash, so name order alone
+ * would run two quick lines of one chat in either order, and the earlier line
+ * could then be answered after the later one. An entry that does not parse
+ * keeps its place by name, so the drain still meets it and quarantines it.
+ */
+export function listInboxInSendOrder(folders: QueueFolders): string[] {
+  const stamped = listInbox(folders).map((name) => {
+    let at = '';
+    try {
+      const parsed: unknown = JSON.parse(readFileSync(join(folders.inbox, name), 'utf8'));
+      const value = typeof parsed === 'object' && parsed !== null ? (parsed as { enqueuedAt?: unknown }).enqueuedAt : undefined;
+      if (typeof value === 'string' && !Number.isNaN(Date.parse(value))) at = new Date(value).toISOString();
+    } catch {
+      // A request that cannot be read sorts by its name alone.
+    }
+    return { name, at };
+  });
+  stamped.sort((left, right) => (left.at === right.at ? (left.name < right.name ? -1 : left.name > right.name ? 1 : 0) : left.at < right.at ? -1 : 1));
+  return stamped.map((entry) => entry.name);
+}
+
 /** Every entry in the claimed folder: requests a drain took and has not finished. */
 export function listClaimed(folders: QueueFolders): string[] {
   return listFolder(folders.claimed).filter((name) => !name.endsWith(OWNER_SUFFIX));

@@ -31,9 +31,9 @@
 import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
-import { chatTarget, enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
+import { chatTarget, enqueueChannel, listQueueEntries, postedOutsideThread, replyKey } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, drawnButtonLabels, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
-import { botDefined, channelConversationId, CHAT_SOURCE, cleanMessageText, isResetCommand, removeConversation, RESET_REPLY, storeChannelMessage } from './conversation.js';
+import { botDefined, channelConversationId, CHAT_SOURCE, cleanMessageText, removeConversation, resetCommand, RESET_REPLY, storeChannelMessage } from './conversation.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -585,6 +585,10 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
       const addressed = lead.startsWith('@');
       const token = addressed ? lead.slice(1).split(/\s/)[0] : '';
       const rest = addressed ? lead.slice(1 + token.length).replace(/^\s+/, '') : '';
+      const reset = resetCommand(text, null);
+      // A reply under a message this host posted in the chat itself continues the chat, so it keeps the chat's history;
+      // any other thread is a conversation of its own. The reply still goes back into the thread it was typed in.
+      const historyThread = event.threadId !== null && postedOutsideThread(options.stateRoot, options.identity, CHANNEL, event.chatId, event.threadId) ? null : event.threadId;
 
       // An empty message reaches no bot, so it leaves the request and the reply both null.
       if (text.trim() !== '') {
@@ -593,9 +597,11 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
           // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
           // The gate runs before the address check, so the reply is the same for any address.
           replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });
-        } else if (isResetCommand(text)) {
+        } else if (reset === 'other') {
+          // A reset sent to another bot account in a shared chat clears nothing here and is not answered.
+        } else if (reset === 'reset') {
           // A reset removes this chat's conversation file and nothing else: memory and run records stay.
-          const conversationId = channelConversationId(CHANNEL, event.chatId, event.threadId);
+          const conversationId = channelConversationId(CHANNEL, event.chatId, historyThread);
           if (!conversationId.ok) throw new Error(`${conversationId.reason}: ${conversationId.detail ?? ''}`);
           const removed = removeConversation(options.stateRoot, options.identity, conversationId.value);
           if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
@@ -612,7 +618,7 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
             env: options.env ?? process.env,
             channel: CHANNEL,
             chatId: event.chatId,
-            threadId: event.threadId,
+            threadId: historyThread,
             platformMessageId: event.messageId,
             text,
             by: actor,

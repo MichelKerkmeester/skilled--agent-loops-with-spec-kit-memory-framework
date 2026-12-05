@@ -1,7 +1,7 @@
 ---
 title: "BOT-117 -- A chat message queued behind a running one sees that run's reply"
 description: "This scenario validates the conversations for `BOT-117`. It sends a second Telegram line through the local stand-in while the first line's run still holds the bot, then proves the second run is handed the first line, the first reply and its own line last, because the drain renders the conversation at dispatch, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-117 -- A chat message queued behind a running one sees that run's reply
@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `BOT-117` and confirm th
 - Real user request: `I asked my bot something and sent a follow-up before it answered. The follow-up should be answered knowing the first answer.`
 - Prompt: `I asked my bot something and sent a follow-up before it answered. The follow-up should be answered knowing the first answer.`
 - Expected execution process: build the world and the two-line fixture, start the first line's run in the background, send the second line while it works, let the first run finish, drain again, then read the roles, the transcript and the stub prompt order or the live reply.
-- Expected signals: `first run still working`, `roles: human,human,bot` after the first run, `roles: human,human,bot,bot` after the second, with the stub `second prompt order ok: true`, and with the external executor a second reply naming the fruit of the first.
+- Expected signals: `first run still working`, `roles: human,human,bot` after the first run, `roles: human,human,bot,bot` after the second, with the stub `second prompt order ok: true`, and with the external executor a second reply naming the fruit of the first; then two lines sent before any run drain in send order, with the stub `send order ok: true` or a live fourth reply naming the colour of the third.
 - Desired user-visible outcome: the operator sees a quick follow-up answered with the first answer in mind.
 - Pass/fail: PASS if the second line arrived while the first run worked, both runs ran once and the second run saw the first reply before its own line. FAIL if the second run lacks the first reply, sees its line out of place, runs twice or is quarantined.
 
@@ -81,7 +81,7 @@ roles() { pbots chat pb-chat --transcript --json --conversation "$1" | "$NODE" -
 pbots enable pb-chat; echo "exit=$?"
 # The stub run sleeps until the flag exists, so the first run holds the bot while the second line arrives.
 if [ "$VARIANT" = stub ]; then printf 'STUB:sleep-unless-flag=60\n' >> "$W/checkout/bots/pb-chat/BOT.md"; git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -qam "hold"; pbots enable pb-chat >/dev/null 2>&1; fi
-printf '@pb-chat Pick one fruit at random and name it in one word.\n@pb-chat Which fruit did you just name? Answer with the fruit only.\n' > "$W/conversation.txt"
+printf '@pb-chat Pick one fruit at random and name it in one word.\n@pb-chat Which fruit did you just name? Answer with the fruit only.\n@pb-chat Now pick one colour at random and name it in one word.\n@pb-chat Which colour did you just name? Answer with the colour only.\n' > "$W/conversation.txt"
 line() { sed -n "${1}p" "$W/conversation.txt"; }
 # 2. Turn 1: the first line starts a run that holds the bot.
 standin setup telegram; echo "exit=$?"
@@ -100,6 +100,13 @@ pbots drain; echo "exit=$?"
 roles "$CONV"
 pbots chat pb-chat --transcript --conversation "$CONV"
 if [ "$VARIANT" = stub ]; then "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];for(const n of fs.readdirSync(d)){const t=JSON.parse(fs.readFileSync(p.join(d,n),"utf8")).prompt;if(!t.includes("Which fruit"))continue;const a=t.indexOf("Pick one fruit"),b=t.indexOf("<bot> stub done"),c=t.indexOf("Which fruit");console.log("second prompt order ok: "+(a>=0&&b>a&&c>b))}' "$W/acct/stub-receipts"; fi
+# 5. Turn 4: two lines sent before any run starts are answered in the order they were sent.
+standin send telegram "$(line 3)"; echo "exit=$?"
+standin send telegram "$(line 4)"; echo "exit=$?"
+pbots drain; echo "exit=$?"
+roles "$CONV"
+pbots chat pb-chat --transcript --conversation "$CONV" | tail -4
+if [ "$VARIANT" = stub ]; then "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];let first=false,second=false;for(const n of fs.readdirSync(d)){const t=JSON.parse(fs.readFileSync(p.join(d,n),"utf8")).prompt;const a=t.indexOf("Now pick one colour"),c=t.indexOf("Which colour");if(a>=0&&c<0)first=true;if(c>=0){const b=t.lastIndexOf("<bot> stub done",c);second=a>=0&&b>a&&c>b}}console.log("send order ok: "+(first&&second))' "$W/acct/stub-receipts"; fi
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots standin roles
 ```
@@ -121,6 +128,12 @@ rm -rf "$W" && unset -f pbots standin roles
 - Stub: `second prompt order ok: true`: the second run was handed the first line, then the first reply, then its own line last.
 - External: the second reply names the fruit the first reply named.
 
+### Turn 4 -- two lines sent before any run are answered in send order
+
+- Expected: both sends print `exit=0`, the drain names two requests `ran` with `exit=0`, and `roles: human,human,bot,bot,human,human,bot,bot`.
+- Stub: `send order ok: true`: the run of the colour line was handed no later line, and the run of the follow-up was handed the colour line, then its reply, then its own line last.
+- External: the fourth reply names the colour the third reply named.
+
 
 ### Expected
 
@@ -128,6 +141,7 @@ rm -rf "$W" && unset -f pbots standin roles
 - The roles `human,human,bot`, then `human,human,bot,bot`.
 - Stub: `second prompt order ok: true`.
 - External: the second reply names the first reply's fruit.
+- Two lines sent before any run drained in send order: the roles `human,human,bot,bot,human,human,bot,bot`, with the stub `send order ok: true`, or a live fourth reply naming the third reply's colour.
 
 ### Evidence
 
@@ -135,7 +149,7 @@ The setup and both send lines, the holder line, the background drain log, both `
 
 ### Pass / Fail
 
-- **Pass**: the second line was stored while the first run worked and its run saw the first reply before its own line.
+- **Pass**: the second line was stored while the first run worked and its run saw the first reply before its own line, and two lines sent before any run were answered in send order.
 - **Fail**: the second run lacks the first reply, its own line is not last, a request runs twice or is quarantined.
 - **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, when the external holder had already finished before the second send, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 

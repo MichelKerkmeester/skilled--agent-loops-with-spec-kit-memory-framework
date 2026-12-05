@@ -383,9 +383,9 @@ describe('delivery through the runner', () => {
     expect(messages).toHaveLength(2);
   });
 
-  it('queues the asking chat first, so a declared target on its channel is the one left not-attempted', async () => {
+  it('tells only the chat that asked, never the declared targets of the bot', async () => {
     const world = botWorld();
-    writeBot(world, 'notify-chat', bot('notify-chat', '{targets: [telegram:declared]}'));
+    writeBot(world, 'notify-chat', bot('notify-chat', '{targets: [telegram:declared, desktop:team]}'));
     // A queued run uses only approved bytes, so the definition is approved before it runs.
     approveBots(world);
     const outcome = await runBot(
@@ -397,7 +397,6 @@ describe('delivery through the runner', () => {
     const key = noticeKey(outcome.runId as string, 'telegram');
     expect(recordOf(world, outcome.runId).delivery).toEqual([
       { channel: 'telegram', target: 'telegram:asked', state: 'queued', evidence: key },
-      { channel: 'telegram', target: 'telegram:declared', state: 'not-attempted', evidence: `queue-key-taken: ${key}` },
     ]);
     expect(readQueueEntry(world.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { conversationId: 'asked', state: 'queued' } });
   });

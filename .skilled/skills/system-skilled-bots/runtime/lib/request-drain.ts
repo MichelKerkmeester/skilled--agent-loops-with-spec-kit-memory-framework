@@ -45,6 +45,7 @@ import {
   finishRequest,
   listClaimed,
   listInbox,
+  listInboxInSendOrder,
   MALFORMED_REQUEST_REASON,
   notDueYet,
   orphanedClaimDetail,
@@ -224,7 +225,8 @@ export function formatDrainLine(line: DrainLine): string {
  * Append the one bot message a run from a conversation leaves, from the run's own outcome, so every dispatched human
  * message is followed by exactly one reply: the answer, the parked question or the failure. A question a standing grant
  * already answered appends nothing, because its resume replies. A request from no conversation appends nothing, and an
- * append that fails leaves the run's routing as it was.
+ * append that fails leaves the run's routing as it was. A chat run checks its own message again just before the append,
+ * because a reset or a delete can land while the run works, and a cleared conversation must not regain the reply.
  */
 function appendReply(stateRoot: string, identity: string, request: QueuedRequest, outcome: RunOutcome | null, route: Route, dispatch: DispatchPrompt): ConversationMessage | null {
   const conversationId = request.conversationId ?? null;
@@ -242,6 +244,10 @@ function appendReply(stateRoot: string, identity: string, request: QueuedRequest
   else text = failedText(outcome.cause);
   const path = conversationFile(stateRoot, identity, conversationId);
   if (!path.ok) return null;
+  if (dispatch.messageId !== null) {
+    const now = readConversationAtDispatch(path.value);
+    if (now === null || !now.some((message) => message.id === dispatch.messageId)) return null;
+  }
   const appended = appendMessage(path.value, botMessage({ conversationId, botId: request.workflowId, runId: outcome?.runId ?? null, requestId: request.id, text }));
   return appended.ok ? appended.value : null;
 }
@@ -253,6 +259,8 @@ const CHAT_KEY_PREFIX = `${CHAT_SOURCE}:`;
 interface DispatchPrompt {
   prompt: string;
   replyAllowed: boolean;
+  /** The chat message the run answers, checked again before its reply is appended; null for any other request. */
+  messageId: string | null;
 }
 
 /**
@@ -269,11 +277,12 @@ interface DispatchPrompt {
 function promptAtDispatch(stateRoot: string, identity: string, request: QueuedRequest): DispatchPrompt {
   const conversationId = request.conversationId ?? null;
   const chat = conversationId !== null && request.kind === 'run' && request.source === CHAT_SOURCE && request.idempotencyKey.startsWith(CHAT_KEY_PREFIX);
-  if (!chat) return { prompt: request.prompt, replyAllowed: true };
+  if (!chat) return { prompt: request.prompt, replyAllowed: true, messageId: null };
   const path = conversationFile(stateRoot, identity, conversationId);
   const messages = path.ok ? readConversationAtDispatch(path.value) : null;
-  const block = messages === null ? null : renderDispatchBlock(conversationId, messages, request.idempotencyKey.slice(CHAT_KEY_PREFIX.length));
-  return block === null ? { prompt: request.prompt, replyAllowed: false } : { prompt: block, replyAllowed: true };
+  const messageId = request.idempotencyKey.slice(CHAT_KEY_PREFIX.length);
+  const block = messages === null ? null : renderDispatchBlock(conversationId, messages, messageId);
+  return block === null ? { prompt: request.prompt, replyAllowed: false, messageId } : { prompt: block, replyAllowed: true, messageId };
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -412,7 +421,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     lines.push({ requestId, outcome: 'quarantined', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
   }
   const wanted = input.requestIds === undefined ? null : new Set(input.requestIds);
-  for (const name of listInbox(folders)) {
+  // Requests run in the order they were queued, so a chat's lines are answered in the order they were sent.
+  for (const name of listInboxInSendOrder(folders)) {
     if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) continue;
     // A request that waits for its not-before time stays where it is, and reports no line.
     if (notDueYet(folders, name, now())) continue;

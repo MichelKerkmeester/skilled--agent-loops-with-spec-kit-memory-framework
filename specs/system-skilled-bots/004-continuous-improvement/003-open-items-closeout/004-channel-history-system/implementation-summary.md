@@ -56,9 +56,9 @@ Each chat keeps its own conversation file. A Slack thread or a Telegram topic ke
 | File | Action | Purpose |
 |------|--------|---------|
 | `runtime/lib/conversation.ts` | Modified | Channel conversation id, dispatch read and render, cut note, `/reset`, `storeChannelMessage`, remove, search and prune; `renderChannelBlock` removed |
-| `runtime/lib/request-drain.ts` | Modified | `promptAtDispatch` renders the block just before the run, and no reply is appended for a cleared message |
+| `runtime/lib/request-drain.ts`, `request-queue.ts` | Modified | `promptAtDispatch` renders the block just before the run; the inbox drains in send order; no reply is appended for a message cleared before or during its run |
 | `runtime/lib/channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts` | Modified | Store, then queue with the conversation id; `/reset`; the inbound thread on Telegram and Slack |
-| `runtime/lib/channel.ts`, `channel-queue.ts`, `delivery.ts` | Modified | The `<channel>:<chat>#<thread>` reply target, and `chatThreadId` on a queued send |
+| `runtime/lib/channel.ts`, `channel-queue.ts`, `delivery.ts` | Modified | The `<channel>:<chat>#<thread>` reply target, `chatThreadId` on a queued send, `postedOutsideThread`, and a chat run's notice to the asking chat only |
 | `.skilled/bin/bots.cjs` | Modified | `--search`, `--reset`, `--delete`, `--prune --older-than`, and the channel column in `--list` |
 | `runtime/tests/*.vitest.ts` (five files), `tests/fixtures/chat-standin.ts` | Modified, Created | New cases and the local stand-in driver |
 | `manual-testing-playbook/` | Modified, Created | BOT-110 to BOT-117 and the root index |
@@ -70,7 +70,7 @@ Each chat keeps its own conversation file. A Slack thread or a Telegram topic ke
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The work went red first: four transport cases and two drain cases failed before the build (`evidence/red-*.txt`). Then came the build, the new cases and typecheck. The eight scenarios ran sixteen times, once each on the stub executor and once each on pi GLM 5.3 Flash. Three pi-worker DeepSeek workers drove those runs in detached tmux sessions under `env -i`, and their grades were checked against the raw logs (`evidence/scenario-runs.md`, `evidence/scenario-logs/`). The full suite then ran through `suite-lock.sh` (`evidence/gates.txt`).
+The work went red first: four transport cases and two drain cases failed before the build (`evidence/red-*.txt`). Then came the build, the new cases and typecheck. The eight scenarios ran sixteen times, once each on the stub executor and once each on pi GLM 5.3 Flash. Three pi-worker DeepSeek workers drove those runs in detached tmux sessions under `env -i`, and their grades were checked against the raw logs (`evidence/scenario-runs.md`, `evidence/scenario-logs/`). The full suite then ran through `suite-lock.sh` (`evidence/gates.txt`). Review r1 found two P1 and seven P2 issues; each fix went red first (`evidence/r1/`), and the two changed scenarios, BOT-114 and BOT-117, ran again on both executors.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -85,6 +85,7 @@ The work went red first: four transport cases and two drain cases failed before 
 | Reset removes the file and keeps memory | The text is really gone, and memory is a separate store |
 | Message id `<channel>:<platform id>` instead of ADR-002's `msg-<channel>-<id>` | The request key stays `chat:<channel>:<id>`, so a transport's event id and dedupe are unchanged |
 | One `storeChannelMessage` for all four transports | One copy of the address, secret and bound checks before the append, not four |
+| Review r1: drain in send order, recheck before the reply, reply only to the asking chat, clear kept blocks | Each closes a path by which a chat saw or kept text it should not have |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -107,8 +108,9 @@ The work went red first: four transport cases and two drain cases failed before 
 ## Known Limitations
 
 1. **The review row is open.** AC-012 waits for the coordinator's Opus 5.5 medium review.
-2. **Two queued lines drain in request-id order.** `listInbox` sorts by file name, so two chat lines queued for one drain may run in either order. Each still sees every reply that landed before it started.
-3. **The deferred-chat notice is not built.** It belongs to the later child, and this change does not touch its path.
+2. **A request still waiting or running keeps its send-time block after a reset.** The clear rewrites only finished and quarantined requests, because a drain can move a waiting one at any moment. Such a request runs on the old block and appends no reply.
+3. **The Slack run-thread mapping reads the send queue.** A queue entry pruned since the send makes a reply under it a thread conversation of its own again.
+4. **The deferred-chat notice is not built.** It belongs to the later child, and this change does not touch its path.
 <!-- /ANCHOR:limitations -->
 
 

@@ -92,7 +92,8 @@ and findings belong here.
 | Q146 runs (T021) | Done | `evidence/scenario-runs.md`: 16 rows, all PASS, three pi-worker DeepSeek workers in clean tmux sessions |
 | Docs (T022) | Done | `evidence/docs-lines.txt` |
 | Gates (T018) | Done | `evidence/gates.txt` |
-| Review (AC-012) | Pending | The coordinator's Opus 5.5 medium review |
+| Review r1 (REVISE 0/2/7) | Fixed | All nine findings fixed red then green, tasks T024 to T032; red output in `evidence/r1/` |
+| Review (AC-012) | Pending | The coordinator's next review round |
 
 ### Deviations and findings
 
@@ -107,5 +108,7 @@ and findings belong here.
 | Dead export removed | `renderChannelBlock` lost its four callers and was removed with its test |
 | Older tests changed | Three tests built a chat request with no stored human message; under the dispatch rule that reads as a cleared message, so each now stores its message first |
 | Deferred-chat notice | Not built: the render-at-dispatch change does not touch the path that notice needs, so it stays with the later child |
-| Inbox order | `listInbox` drains in request-id order, not send order, so BOT-117 holds the bot with a running first run rather than queueing two lines for one drain |
+| Inbox order | Fixed at review r1: the drain takes the inbox by `enqueuedAt`, then name. BOT-117 turn 4 sends two lines before any run |
+| Finished request blocks | Review r1 choice: a reset, a delete and a prune also replace the send-time block in `done/` and `quarantine/` requests of that conversation. A waiting or running request is left alone, because a drain can move it at any moment; such a request still runs on its send-time block and appends no reply. Recorded in ADR-007 |
+| Slack run thread | Review r1 choice: a reply under a message this host posted in the chat keeps the chat conversation and is answered in that thread. Recorded in ADR-001 |
 <!-- /ANCHOR:log -->

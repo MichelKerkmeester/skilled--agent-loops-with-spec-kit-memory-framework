@@ -1126,10 +1126,13 @@ function listVerb(rt, contextValue, botId, json) {
     process.stdout.write(`${JSON.stringify({ version: 1, botId, conversations }, null, 2)}\n`);
     return 0;
   }
-  // The channel column is read from the id's own shape, so the JSON document keeps the shape the screen reads.
+  // The channel column is read from the id's shape and the ids its messages carry, so a name a person typed is never
+  // shown as a channel, and the JSON document keeps the shape the screen reads.
   for (const conversation of conversations) {
     const at = conversation.lastMessageAt.replace(/\.\d+Z$/, 'Z');
-    process.stdout.write(`${conversation.conversationId}  ${rt.conversation.conversationChannel(conversation.conversationId)}  ${at}\n`);
+    const file = rt.conversation.conversationFile(contextValue.stateRoot, contextValue.identity, conversation.conversationId);
+    const messages = file.ok ? rt.conversation.readConversation(file.value).messages : [];
+    process.stdout.write(`${conversation.conversationId}  ${rt.conversation.conversationChannel(conversation.conversationId, messages)}  ${at}\n`);
   }
   return 0;
 }

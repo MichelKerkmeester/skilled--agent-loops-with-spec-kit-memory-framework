@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.19.0
+version: 1.3.20.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -870,7 +870,7 @@ Verify `/reset` from a chat and `bots chat --reset` remove only the conversation
 #### Scenario Contract
 Prompt: `Clear what I said to my bot in this chat and start over, but keep what it remembers about me.`
 
-Expected signals: `History cleared. Memory kept.`, an empty roles line, `memory unchanged` twice, `child-write-refused` with `exit=2` in a bot run and `removed pb-chat` outside it.
+Expected signals: `History cleared. Memory kept.`, an empty roles line, `memory unchanged` twice, `child-write-refused` with `exit=2` in a bot run and `removed pb-chat` outside it, and an empty roles line after a reset sent while a run works.
 
 #### Test Execution
 > **Feature File:** [BOT-114](conversations/chat-reset-keeps-memory.md)
@@ -912,7 +912,7 @@ Verify a second line sent while the first line's run works is answered with the 
 #### Scenario Contract
 Prompt: `I asked my bot something and sent a follow-up before it answered. The follow-up should be answered knowing the first answer.`
 
-Expected signals: `first run still working`, roles `human,human,bot` then `human,human,bot,bot`, the stub order line `true`, and a live second reply naming the first reply's fruit.
+Expected signals: `first run still working`, roles `human,human,bot` then `human,human,bot,bot`, the stub order line `true`, a live second reply naming the first reply's fruit, then two lines sent before any run answered in send order.
 
 #### Test Execution
 > **Feature File:** [BOT-117](conversations/queued-message-sees-reply-ahead.md)

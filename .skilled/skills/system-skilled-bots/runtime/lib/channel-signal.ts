@@ -36,7 +36,7 @@ import { answerFromChat } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { chatTarget, enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
-import { botDefined, channelConversationId, CHAT_SOURCE, cleanMessageText, isResetCommand, removeConversation, RESET_REPLY, storeChannelMessage } from './conversation.js';
+import { botDefined, channelConversationId, CHAT_SOURCE, cleanMessageText, removeConversation, resetCommand, RESET_REPLY, storeChannelMessage } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
 
@@ -451,6 +451,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
       const addressed = lead.startsWith('@');
       const token = addressed ? lead.slice(1).split(/\s/)[0] : '';
       const rest = addressed ? lead.slice(1 + token.length).replace(/^\s+/, '') : '';
+      const reset = resetCommand(text, null);
 
       // An empty message reaches no bot, so it leaves the request and the reply both null.
       if (text.trim() !== '') {
@@ -459,7 +460,9 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
           // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
           // The gate runs before the address check, so the reply is the same for any address.
           replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });
-        } else if (isResetCommand(text)) {
+        } else if (reset === 'other') {
+          // A reset sent to another bot account in a shared chat clears nothing here and is not answered.
+        } else if (reset === 'reset') {
           // A reset removes this chat's conversation file and nothing else: memory and run records stay.
           const conversationId = channelConversationId(CHANNEL, event.chatId, null);
           if (!conversationId.ok) throw new Error(`${conversationId.reason}: ${conversationId.detail ?? ''}`);

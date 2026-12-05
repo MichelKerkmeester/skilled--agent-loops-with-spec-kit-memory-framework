@@ -1,7 +1,7 @@
 ---
 title: "BOT-114 -- A chat reset clears its conversation and keeps the bot's memory"
 description: "This scenario validates the conversations for `BOT-114`. It holds one Telegram exchange through the local stand-in, writes one memory fact, sends `/reset` from the chat and `bots chat --reset` from the shell, and proves each removes only the conversation file while the memory file keeps its bytes, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-114 -- A chat reset clears its conversation and keeps the bot's memory
@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `BOT-114` and confirm th
 - Real user request: `Clear what I said to my bot in this chat and start over, but keep what it remembers about me.`
 - Prompt: `Clear what I said to my bot in this chat and start over, but keep what it remembers about me.`
 - Expected execution process: build the world, link a Telegram chat through the stand-in, hold one exchange, remember one fact, send `/reset`, read the conversation and the memory digest, send a fresh line and drain, then send one shell message, reset it from inside and outside a bot run, list and read memory.
-- Expected signals: `chat-hears=History cleared. Memory kept.` with `requests=0`, `roles: ` empty after the reset, `memory unchanged` twice, the Friday line gone with a transcript grep of `0`, with the stub `newest prompt names Friday: false`, `child-write-refused` with `exit=2` inside a bot run and `removed pb-chat` with `exit=0` outside it.
+- Expected signals: `chat-hears=History cleared. Memory kept.` with `requests=0`, `roles: ` empty after the reset, `memory unchanged` twice, the Friday line gone with a transcript grep of `0`, with the stub `newest prompt names Friday: false`, `child-write-refused` with `exit=2` inside a bot run and `removed pb-chat` with `exit=0` outside it, and after a reset sent while a run works, `run still working at the reset` then `roles: ` empty.
 - Desired user-visible outcome: the operator clears a chat from the chat or the shell and finds the bot's memory where it was.
 - Pass/fail: PASS if both resets remove the conversation, the next run starts fresh, the in-run reset is refused and the memory digest never changes. FAIL if a reset leaves the file, starts a run, changes the memory file or is allowed inside a bot run.
 
@@ -105,6 +105,18 @@ pbots chat pb-chat --reset; echo "exit=$?"
 pbots chat pb-chat --list
 [ "$(shasum "$MEM" | cut -d' ' -f1)" = "$SUM" ] && echo "memory unchanged"
 pbots remember --list --bot pb-chat
+# 6. Turn 5: a reset that lands while a run works keeps that run's late reply out of the cleared chat.
+if [ "$VARIANT" = stub ]; then printf 'STUB:sleep-unless-flag=60\n' >> "$W/checkout/bots/pb-chat/BOT.md"; git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -qam "hold"; pbots enable pb-chat >/dev/null 2>&1; fi
+tsend "@pb-chat Think about the release plan, then answer in one sentence."; echo "exit=$?"
+pbots drain > "$W/drain5.log" 2>&1 &
+DRAIN=$!
+for _ in $(seq 1 60); do ls "$W"/state/*/leases/*.lock >/dev/null 2>&1 && break; sleep 0.5; done
+tsend "/reset"; echo "exit=$?"
+kill -0 "$DRAIN" 2>/dev/null && echo "run still working at the reset"
+touch "$W/acct/fast-flag"
+wait "$DRAIN"; cat "$W/drain5.log"
+roles "$CONV"
+ls "$W"/state/*/conversations/
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots standin roles
 ```
@@ -129,6 +141,12 @@ rm -rf "$W" && unset -f pbots standin roles
 - Expected: inside a bot run the reset prints `bots: child-write-refused: chat runs no write inside a bot run` and `exit=2`; outside it prints `removed pb-chat` and `exit=0`.
 - Expected: the list holds the Telegram conversation with the channel `telegram` and no `pb-chat` row, `memory unchanged` prints again, and the memory list still shows `Ada prefers short answers`.
 
+### Turn 5 -- a reset while a run works
+
+- Expected: the send prints `chat-hears=Received, run started.`, the `/reset` send prints `chat-hears=History cleared. Memory kept.`, and `run still working at the reset` prints, which proves the reset landed while the run held the bot.
+- Expected: the background drain log names one request `ran`, then `roles: ` with nothing after it and a conversations listing without the chat's `.jsonl` file: the run's late reply was not written back.
+- External: without `run still working at the reset`, the model answered before the reset arrived, so this turn is a SKIP for timing, never a FAIL.
+
 
 ### Expected
 
@@ -136,6 +154,7 @@ rm -rf "$W" && unset -f pbots standin roles
 - `memory unchanged` after both resets, and the fact still listed.
 - A fresh exchange after the reset with no Friday line, and with the stub a prompt that does not name Friday.
 - The in-run reset refused with exit 2, the shell reset printing `removed pb-chat`.
+- A reset that lands while a run works leaves the conversation empty after the run ends.
 
 ### Evidence
 
@@ -143,7 +162,7 @@ The setup and send lines, each drain and exit, each `roles:` line, the conversat
 
 ### Pass / Fail
 
-- **Pass**: both resets remove the conversation and only it, the next exchange starts fresh, the in-run reset is refused and the memory digest is unchanged.
+- **Pass**: both resets remove the conversation and only it, the next exchange starts fresh, the in-run reset is refused, the memory digest is unchanged, and a reset sent while a run works leaves the conversation empty.
 - **Fail**: a reset leaves its file or removes another, a run starts on `/reset`, the memory digest changes, or a reset runs inside a bot run.
 - **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 

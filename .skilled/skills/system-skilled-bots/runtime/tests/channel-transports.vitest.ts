@@ -4055,7 +4055,9 @@ function telegramWire(): { fetch: FetchLike; queue: unknown[]; calls: WireCall[]
   const fetchImpl: FetchLike = async (url, init) => {
     const method = url.slice(url.lastIndexOf('/') + 1);
     calls.push({ url, method, payload: JSON.parse(init.body) as Record<string, unknown>, headers: init.headers });
-    const result = method === 'getUpdates' ? queue.splice(0, queue.length) : method === 'sendMessage' ? { message_id: 900 + calls.length } : true;
+    const result = method === 'getUpdates'
+      ? queue.splice(0, queue.length)
+      : method === 'sendMessage' ? { message_id: 900 + calls.length } : method === 'getMe' ? { id: 1, is_bot: true, username: 'digest_host_bot' } : true;
     const body = JSON.stringify({ ok: true, result });
     return { status: 200, headers: { get: () => null }, text: async () => body };
   };
@@ -4298,5 +4300,52 @@ describe('channel history: threads', () => {
     // Without a chat thread nothing changes: no topic, and a run's own thread as before.
     await telegram.send({ kind: 'text', idempotencyKey: 'k3', conversationId: '81234567', text: 'hello', itemId: null, choices: null });
     expect('message_thread_id' in (telegramWireCalls.calls.at(-1)?.payload ?? {})).toBe(false);
+  }, 120_000);
+});
+
+describe('channel history: which conversation a reply lands in', () => {
+  it('a Slack reply under a message the bot posted in the chat stays in the chat conversation, and is answered there', async () => {
+    const world = botWorld();
+    const chat = await chatDriver(world, 'slack');
+    const runner = scriptedRunner([FIRST_ANSWER, 'ANSWER-TWO']);
+    await chat.send(FIRST_TEXT);
+    expect((await drain(world, { runBot: runner.runBot })).ok).toBe(true);
+    // The receipt goes out as a top-level post in the chat; the scripted runner queues no reply post of its own.
+    const wire = recordedFetch({ 'chat.postMessage': { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } } });
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: slackTransport(world, IDENTITY, wire, fakeSockets().factory) } });
+
+    await chat.send(SECOND_TEXT, '1764104760.000100');
+    const second = chatRequests(world).find((request) => request.prompt.includes('SECOND-MSG-2'));
+    expect(second?.conversationId).toBe(chat.conversationId());
+    expect(second?.delivery).toBe('slack:D07ADA0001#1764104760.000100');
+    expect((await drain(world, { runBot: runner.runBot })).ok).toBe(true);
+    expectFollowUp(runner.prompts[1]);
+  }, 120_000);
+
+  it('telegram: /reset naming another bot clears nothing, and one naming this bot clears the chat', async () => {
+    const world = botWorld();
+    writeBot(world, 'digest', bot('digest', null));
+    storeSecret(world.stateRoot, IDENTITY, 'telegram', 'test-telegram-token-reset-name');
+    linkChat(world.stateRoot, IDENTITY, 'telegram', '81234567', '81234567');
+    const wire = telegramWire();
+    const transport = telegramTransport(world, IDENTITY, wire);
+    expect((await transport.probe()).ok).toBe(true);
+    const conversationId = channelConversationId('telegram', '81234567');
+    if (!conversationId.ok) throw new Error(conversationId.reason);
+    const send = async (id: number, text: string): Promise<void> => {
+      wire.queue.push(messageUpdate(id, text));
+      const polled = await transport.pollOnce();
+      if (!polled.ok) throw new Error(polled.detail);
+    };
+
+    await send(300, FIRST_TEXT);
+    expect((await drain(world, { runBot: scriptedRunner([FIRST_ANSWER]).runBot })).ok).toBe(true);
+    await send(301, '/reset@other_bot');
+    expect(storedMessages(world, conversationId.value)).toHaveLength(2);
+    expect(queuedTexts(world)).not.toContain(RESET_REPLY);
+
+    await send(302, '/reset@digest_host_bot');
+    expect(storedMessages(world, conversationId.value)).toEqual([]);
+    expect(queuedTexts(world)).toContain(RESET_REPLY);
   }, 120_000);
 });

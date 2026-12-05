@@ -70,6 +70,8 @@ A network chat has no conversation today. The four transports render the inbound
 **We chose**: the conversation id is `<channel>-<readable chat part>-<hash>`, built from the channel, the chat id and, on Slack and Telegram, the thread id of the inbound message.
 
 **How it works**: the readable part is the chat id, then `-t` and the thread id when one is present, with every character outside `[A-Za-z0-9._-]` written as `_` and the result cut to 48 characters. The hash is the first 10 hex characters of the SHA-256 of `channel`, `chatId` and `threadId` joined by a NUL byte, so two chats that sanitize alike still get two ids. Slack reads `thread_ts` from the inbound event and Telegram reads `message_thread_id` when the message is a topic message. Signal and WhatsApp have no threads, so their id is channel plus chat. The terminal keeps `terminal-<osUser>` (`runtime/lib/channel-terminal.ts:143-145`) and `bots chat --conversation <name>` keeps its name, so no stored conversation moves. The reply to a threaded message is delivered into the same thread, so the history and what the person sees agree; the reply target is the request's `delivery` (`runtime/lib/runner.ts:1050`), which gains the thread.
+
+**Amendment at build review**: one Slack case maps a thread back to the chat. When a person replies under a message this host posted in the chat itself (a receipt, a reply or a run's first message), the reply continues the chat, so it is stored in the chat's own conversation and still answered in that thread (`runtime/lib/channel-queue.ts` `postedOutsideThread`, `runtime/lib/channel-slack.ts`). The host knows its own posts from the send queue, so a queue entry pruned since the send makes the reply a thread conversation of its own again. A thread a person starts under their own message stays its own conversation.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
@@ -168,7 +170,9 @@ The terminal already stores a conversation: `prepareHumanMessage` checks the add
 
 **We chose**: the four network transports take the terminal's path unchanged: `prepareHumanMessage`, `appendMessage`, then `enqueueFromCheckout` with `conversationId`, so the drain's existing `appendReply` stores the reply.
 
-**How it works**: only an addressed message that starts a run is stored, with its `@bot` prefix kept as the terminal keeps it (`runtime/lib/conversation.ts:444-451`) and `by` set to the linked actor. The human message id is `msg-<channel>-<platform message id>` and the request's event id is that message id, so the request's idempotency key `chat:<message id>` (`runtime/lib/request-record.ts:123-126`) names the message it answers and no request field is added. A message the secret check refuses gets the refusal as its reply and leaves no line. Unaddressed chatter, a stranger's message and an approval answer are never stored, because each leaves the pipeline before the run branch (`runtime/lib/channel-telegram.ts:571-580`, `runtime/lib/channel-signal.ts:331-340`).
+**How it works**: only an addressed message that starts a run is stored, with its `@bot` prefix kept as the terminal keeps it (`runtime/lib/conversation.ts:444-451`) and `by` set to the linked actor. The human message id is `<channel>:<platform message id>` and the request's event id is that message id, so the request's idempotency key `chat:<message id>` (`runtime/lib/request-record.ts:123-126`) names the message it answers and no request field is added. A message the secret check refuses gets the refusal as its reply and leaves no line. Unaddressed chatter, a stranger's message and an approval answer are never stored, because each leaves the pipeline before the run branch (`runtime/lib/channel-telegram.ts:571-580`, `runtime/lib/channel-signal.ts:331-340`).
+
+**Amendment at build**: the design named the message id `msg-<channel>-<platform message id>`. The build uses `<channel>:<platform message id>` (`storeChannelMessage` in `runtime/lib/conversation.ts`) because that string is the event id each transport already sent, so the idempotency key stays `chat:<channel>:<platform id>`, existing request ids and the redelivery dedupe are unchanged, and the drain still finds the message from the key.
 <!-- /ANCHOR:adr-002-decision -->
 
 ---
@@ -649,7 +653,9 @@ A conversation file grows without bound and nothing removes it (`runtime/lib/con
 
 **We chose**: no expiry by default; `bots chat <id> --delete --conversation <name>` removes one conversation and `bots chat <id> --prune --older-than <days>` removes every conversation of that bot whose newest message is older than the given days.
 
-**How it works**: both reuse the remove function of ADR-006 and print one line per removed id. A schedule that wants retention runs `--prune` as a routine. Neither touches memory, run records or the platform's own copy, and the docs say so.
+**How it works**: both reuse the remove function of ADR-006 and print one line per removed id. Retention runs from the operator's shell or the operator's own cron entry, because a bot run may not remove a conversation. Neither touches memory, run records or the platform's own copy, and the docs say so.
+
+**Amendment at build review**: a reset, a delete and a prune also replace the send-time block that every finished or quarantined request of that conversation kept (`done/` and `quarantine/`) with `(cleared with its conversation)`, because that block repeats up to 40 earlier lines of the chat. A request still waiting or running is left alone, because a drain can move it at any moment. Run records and the platform's own copy stay, and the docs say so.
 <!-- /ANCHOR:adr-007-decision -->
 
 ---
@@ -935,7 +941,7 @@ State lives under one folder per repository identity, `<state root>/<identity>/`
 
 **We chose**: a run's block is rendered from exactly one file, the one its request names; every read, list, search, reset, delete and prune resolves its folder from the identity of the checkout it runs in; and the reply goes only to the request's own delivery target.
 
-**How it works**: no function takes two conversation ids. The bot definition lives in the repository and history lives in the state root, so a copied `BOT.md` carries none. Tests: two chats of one bot, where chat A's text never appears in chat B's block, and two identities with the same chat id, where neither lists or renders the other's file.
+**How it works**: no function takes two conversation ids. A run with a reply target delivers its notice to that target alone, never to the bot's declared targets (`resolveDeliveryEntries` in `runtime/lib/delivery.ts`), because the notice of a chat run is built from that chat's conversation. The bot definition lives in the repository and history lives in the state root, so a copied `BOT.md` carries none. Tests: two chats of one bot, where chat A's text never appears in chat B's block, and two identities with the same chat id, where neither lists or renders the other's file.
 <!-- /ANCHOR:adr-010-decision -->
 
 ---

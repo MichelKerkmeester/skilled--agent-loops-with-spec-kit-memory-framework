@@ -51,6 +51,7 @@
       ".skilled/bin/bots.cjs",
       "runtime/lib/README.md",
       "evidence/scenario-runs.md",
+      "evidence/gates.txt",
       ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
@@ -59,8 +60,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      "evidence/red-transports.txt"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -124,6 +124,12 @@
         "source": "derived"
       },
       {
+        "name": "gates.txt",
+        "kind": "file",
+        "path": "evidence/gates.txt",
+        "source": "derived"
+      },
+      {
         "name": "conversation.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
@@ -178,12 +184,6 @@
         "source": "derived"
       },
       {
-        "name": "red-transports.txt",
-        "kind": "file",
-        "path": "evidence/red-transports.txt",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A Telegram, Slack, Signal or WhatsApp message reaches its bot as one line with nothing before it, so the bot cannot follow a conversation",
     "created_at": "2026-12-05T14:20:19Z",
-    "last_save_at": "2026-12-05T18:16:19.352Z",
+    "last_save_at": "2026-12-05T18:47:14.808Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:74b86fb54f7cc9995c2beef6eac3f615a5f851505d801e217532fe34669ae846",
+    "source_fingerprint": "sha256:032ef76e062f6bc8248cb245e50124ee878cae9d69444bc30c36a7b78c55f37b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f9a5f3e4cb612f4729d1fc5c96766ab2691a25ff7a85c4f7601ce45a2c00029e",
       "plan.md": "cd78f93fe3ff53dd7769e16cf29dec234975daa33a5720c19e9b6e2503e50e93",
-      "tasks.md": "ee7a2bb9ba82561ebda754dbd4ed8ad3c5cd1bc0fcfaf4ea454cdcbe158083f8",
-      "decision-record.md": "46915401b57a8fdbb22768ad5af835416c35a1d7097ab4136e4d940e348e4559",
-      "implementation-summary.md": "cb453a4e40e5c1990df5d821b99b02ac17f0a42759cd94e3fc8f7ddc0fc68a06"
+      "tasks.md": "b938842353f35363a4131440ab82282e15a0a603168b4a25b99d03667238fd77",
+      "decision-record.md": "096ad295627f62e43fbffd69261b80e945b462f2a5b44511eb028b199c20c8ad",
+      "implementation-summary.md": "aa0557f87c8f24382492d05f720b91090180fac416e938226da7bab7a7907dce"
     },
     "last_active_at": null
   }

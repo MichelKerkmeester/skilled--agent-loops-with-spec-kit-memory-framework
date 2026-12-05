@@ -12,10 +12,10 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { answerItem } from '../lib/answer.js';
-import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation } from '../lib/conversation.js';
+import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation, removeConversation } from '../lib/conversation.js';
 import { validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
-import { buildRequest, validateRequest } from '../lib/request-record.js';
+import { buildRequest, requestIdFor, validateRequest } from '../lib/request-record.js';
 import { EXIT_CODES, generationStampFile, runBot } from '../lib/runner.js';
 import { recordFile } from '../lib/state-root.js';
 import { approveBots, botWorld, IDENTITY, runCli, stubReceipt, stubRunCount } from './runner-support.js';
@@ -345,5 +345,90 @@ describe('a queued chat run is rendered at dispatch', () => {
     const file = conversationFile(world.stateRoot, IDENTITY, 'cleared');
     if (!file.ok) throw new Error(file.reason);
     expect(readConversation(file.value).messages).toEqual([]);
+  }, 120_000);
+});
+
+describe('chat lines drain in the order they were sent', () => {
+  /** Two message ids whose request ids sort opposite to the order the messages were sent in. */
+  function reversedPair(): [string, string] {
+    for (let index = 0; index < 1000; index += 1) {
+      const first = `msg-order-a${index}`;
+      const second = `msg-order-b${index}`;
+      if (requestIdFor('manual-ok', `${CHAT_SOURCE}:${second}`) < requestIdFor('manual-ok', `${CHAT_SOURCE}:${first}`)) return [first, second];
+    }
+    throw new Error('no reversed pair found');
+  }
+
+  it('runs the earlier line first, so it never sees the answer to a later one', async () => {
+    const world = botWorld();
+    const [first, second] = reversedPair();
+    const file = conversationFile(world.stateRoot, IDENTITY, 'ordered');
+    if (!file.ok) throw new Error(file.reason);
+    const sent = [
+      { id: first, text: 'FIRST-LINE pick a fruit', at: new Date(Date.now() - 2_000) },
+      { id: second, text: 'SECOND-LINE which fruit was it?', at: new Date(Date.now() - 1_000) },
+    ];
+    for (const line of sent) {
+      const appended = appendMessage(file.value, humanMessage({ id: line.id, conversationId: 'ordered', botId: 'manual-ok', text: line.text, by: 'ada', at: line.at }));
+      if (!appended.ok) throw new Error(appended.reason);
+      const queued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: line.id, prompt: 'SEND-TIME', conversationId: 'ordered', now: line.at }, world.env);
+      if (!queued.ok) throw new Error(queued.reason);
+    }
+    const prompts: string[] = [];
+    const runBot = async (input: RunBotInput): Promise<RunOutcome> => {
+      prompts.push(input.request?.kind === 'queued' ? input.request.prompt : '');
+      return { kind: 'completed', runId: `run-order-${prompts.length}`, recordPath: null, answer: `REPLY-${prompts.length}` };
+    };
+    const drained = await drain(world, { runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(prompts).toHaveLength(2);
+    expect(prompts[0]).toContain('FIRST-LINE');
+    expect(prompts[0]).not.toContain('SECOND-LINE');
+    expect(prompts[1]?.indexOf('<bot> REPLY-1')).toBeGreaterThan(prompts[1]?.indexOf('FIRST-LINE') ?? -1);
+    expect(prompts[1]?.indexOf('SECOND-LINE')).toBeGreaterThan(prompts[1]?.indexOf('<bot> REPLY-1') ?? -1);
+  }, 120_000);
+});
+
+describe('a conversation cleared while its run works', () => {
+  /** Store one asked message and queue its chat request. */
+  function asked(world: BotWorld, conversationId: string, messageId: string): void {
+    storeAsked(world, conversationId, messageId, 'manual-ok');
+    const queued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: messageId, prompt: 'SEND-TIME', conversationId }, world.env);
+    if (!queued.ok) throw new Error(queued.reason);
+  }
+
+  it('gets no reply line back when the file is removed mid-run', async () => {
+    const world = botWorld();
+    asked(world, 'midrun', 'msg-midrun-1');
+    const runBot = async (): Promise<RunOutcome> => {
+      const removed = removeConversation(world.stateRoot, IDENTITY, 'midrun');
+      if (!removed.ok) throw new Error(removed.reason);
+      return { kind: 'completed', runId: 'run-midrun-1', recordPath: null, answer: 'LATE-REPLY' };
+    };
+    const drained = await drain(world, { runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    const file = conversationFile(world.stateRoot, IDENTITY, 'midrun');
+    if (!file.ok) throw new Error(file.reason);
+    expect(() => statSync(file.value)).toThrow();
+    expect(drained.value.lines[0]?.reply).toBeNull();
+  }, 120_000);
+
+  it('gets no reply line back when a reset and a new message land mid-run', async () => {
+    const world = botWorld();
+    asked(world, 'midrun-new', 'msg-midrun-old');
+    const runBot = async (): Promise<RunOutcome> => {
+      const removed = removeConversation(world.stateRoot, IDENTITY, 'midrun-new');
+      if (!removed.ok) throw new Error(removed.reason);
+      storeAsked(world, 'midrun-new', 'msg-midrun-fresh', 'manual-ok');
+      return { kind: 'completed', runId: 'run-midrun-2', recordPath: null, answer: 'LATE-REPLY' };
+    };
+    const drained = await drain(world, { runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    const file = conversationFile(world.stateRoot, IDENTITY, 'midrun-new');
+    if (!file.ok) throw new Error(file.reason);
+    expect(readConversation(file.value).messages.map((message) => message.id)).toEqual(['msg-midrun-fresh']);
   }, 120_000);
 });

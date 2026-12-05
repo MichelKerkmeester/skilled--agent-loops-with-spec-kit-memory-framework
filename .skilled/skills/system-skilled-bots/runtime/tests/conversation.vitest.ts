@@ -16,6 +16,7 @@ import {
   botMessage,
   channelConversationId,
   cleanMessageText,
+  CLEARED_REQUEST_PROMPT,
   CONVERSATION_LABEL,
   conversationChannel,
   conversationFile,
@@ -34,6 +35,7 @@ import {
   renderDispatchBlock,
   renderMessageLine,
   replyText,
+  resetCommand,
   searchConversations,
   TRANSCRIPT_MAX_CHARS,
   TRANSCRIPT_MAX_MESSAGES,
@@ -41,6 +43,7 @@ import {
   validateMessage,
 } from '../lib/conversation.js';
 import { buildBotPrompt } from '../lib/dispatch.js';
+import { buildRequest, validateRequest } from '../lib/request-record.js';
 import { identityStatePaths, isSafeSegment } from '../lib/state-root.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
 
@@ -677,11 +680,29 @@ describe('channel conversation id', () => {
   it('names the channel a conversation id belongs to', () => {
     const telegram = channelConversationId('telegram', '81234567');
     if (!telegram.ok) throw new Error(telegram.reason);
-    expect(conversationChannel(telegram.value)).toBe('telegram');
-    expect(conversationChannel('terminal-ada')).toBe('terminal');
-    expect(conversationChannel('standup')).toBe('cli');
+    const fromChat = [humanMessage({ id: 'telegram:update:7', conversationId: telegram.value, botId: 'hello', text: 'hi', by: 'ada' })];
+    expect(conversationChannel(telegram.value, fromChat)).toBe('telegram');
+    expect(conversationChannel('terminal-ada', [])).toBe('terminal');
+    expect(conversationChannel('standup', [])).toBe('cli');
     // A name that only starts like a channel is not one, because it carries no hash.
-    expect(conversationChannel('slack-notes')).toBe('cli');
+    expect(conversationChannel('slack-notes', [])).toBe('cli');
+  });
+
+  it('names no channel for a command-line name shaped like a channel id, because none of its messages came from that channel', () => {
+    const typed = [humanMessage({ id: 'msg-typed-1', conversationId: 'slack-notes-deadbeef00', botId: 'hello', text: 'hi', by: 'ada' })];
+    expect(conversationChannel('slack-notes-deadbeef00', typed)).toBe('cli');
+  });
+});
+
+describe('the reset command', () => {
+  it('resets on a bare command, or on one that names this bot, and names another bot apart', () => {
+    expect(resetCommand('/reset', null)).toBe('reset');
+    expect(resetCommand('  /RESET ', 'HostBot')).toBe('reset');
+    expect(resetCommand('/reset@HostBot', 'hostbot')).toBe('reset');
+    expect(resetCommand('/reset@other_bot', 'hostbot')).toBe('other');
+    expect(resetCommand('/reset@hostbot', null)).toBe('other');
+    expect(resetCommand('/reset now', null)).toBeNull();
+    expect(resetCommand('hello', 'hostbot')).toBeNull();
   });
 });
 
@@ -852,5 +873,44 @@ describe('isolation', () => {
     expect(listConversations(stateRoot, 'acme/one', 'hello')).toHaveLength(1);
     expect(removeConversation(stateRoot, 'acme/one', id.value)).toEqual({ ok: true, value: true });
     expect(searchConversations(stateRoot, 'acme/two', 'hello', 'REPO-TWO')).toHaveLength(1);
+  });
+});
+
+describe('a remove also clears the blocks finished requests kept', () => {
+  /** Write one request of a conversation into a folder of the request queue, holding a send-time block. */
+  function requestIn(stateRoot: string, folder: 'done' | 'quarantine', conversationId: string, eventId: string): string {
+    const built = buildRequest({ workflowId: 'hello', source: 'chat', eventId, prompt: `HISTORY-OF-${conversationId}`, conversationId, target: { identity: 'acme/tool', path: '/repo' } });
+    if (!built.ok) throw new Error(built.reason);
+    const path = join(identityStatePaths(stateRoot, 'acme/tool').requests[folder], `${built.value.id}.json`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, `${JSON.stringify(built.value)}\n`);
+    return path;
+  }
+
+  it('replaces the block of every done or quarantined request of that conversation, and leaves another conversation alone', () => {
+    const stateRoot = tempDir();
+    const file = conversationFile(stateRoot, 'acme/tool', 'cleared');
+    if (!file.ok) throw new Error(file.reason);
+    const appended = appendMessage(file.value, humanMessage({ id: 'h1', conversationId: 'cleared', botId: 'hello', text: 'private', by: 'ada' }));
+    if (!appended.ok) throw new Error(appended.reason);
+    const done = requestIn(stateRoot, 'done', 'cleared', 'chat-1');
+    const quarantined = requestIn(stateRoot, 'quarantine', 'cleared', 'chat-2');
+    const other = requestIn(stateRoot, 'done', 'kept', 'chat-3');
+
+    expect(removeConversation(stateRoot, 'acme/tool', 'cleared')).toEqual({ ok: true, value: true });
+
+    for (const path of [done, quarantined]) {
+      const read = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+      expect(read.prompt).toBe(CLEARED_REQUEST_PROMPT);
+      expect(validateRequest(read).ok).toBe(true);
+    }
+    expect((JSON.parse(readFileSync(other, 'utf8')) as Record<string, unknown>).prompt).toBe('HISTORY-OF-kept');
+  });
+
+  it('clears the kept blocks even when the conversation file is already gone', () => {
+    const stateRoot = tempDir();
+    const done = requestIn(stateRoot, 'done', 'gone', 'chat-4');
+    expect(removeConversation(stateRoot, 'acme/tool', 'gone')).toEqual({ ok: true, value: false });
+    expect((JSON.parse(readFileSync(done, 'utf8')) as Record<string, unknown>).prompt).toBe(CLEARED_REQUEST_PROMPT);
   });
 });

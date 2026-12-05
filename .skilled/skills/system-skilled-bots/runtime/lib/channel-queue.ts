@@ -667,6 +667,21 @@ function releaseClaim(stateRoot: string, identity: string, key: string): void {
 }
 
 /**
+ * Whether one platform message id is a message this host posted in a chat
+ * itself, outside any thread: a receipt, a reply or a run's first message. A
+ * reply a person writes under such a message continues the chat, so its
+ * conversation is the chat's own. A queue entry pruned since the send is no
+ * longer known, and the reply then keeps the thread's own conversation.
+ */
+export function postedOutsideThread(stateRoot: string, identity: string, channel: ChannelName, conversationId: string, platformMessageId: string): boolean {
+  return listQueueEntries(stateRoot, identity).some((entry) =>
+    entry.channel === channel
+    && entry.conversationId === conversationId
+    && (entry.chatThreadId ?? null) === null
+    && entry.platformMessageIds.includes(platformMessageId));
+}
+
+/**
  * The platform id of the first message one run posted in one chat, or null when it posted none.
  *
  * The queue lists entries in enqueue order, so the first delivered entry of the run in the same

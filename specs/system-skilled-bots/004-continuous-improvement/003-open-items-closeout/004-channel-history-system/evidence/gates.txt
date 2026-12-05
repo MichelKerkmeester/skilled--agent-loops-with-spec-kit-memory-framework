@@ -16,3 +16,21 @@ $ validate-playbook-package.cjs --package system-skilled-bots
 PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=104 categories=17 operator=98 routing_gold_excluded=6 violations=0 warnings=0
 
 Delta: +40 tests (41 added, 1 removed with renderChannelBlock), +8 playbook scenarios
+
+Review r1 round, run from the final tree
+
+$ npm run typecheck
+tc-exit=0
+
+$ suite-lock.sh <runtime> npm test
+ Test Files  81 passed (81)
+      Tests  1723 passed (1723)
+   Duration  440.23s (transform 5.54s, setup 0ms, import 18.88s, tests 2602.61s, environment 3ms)
+exit=0
+warning lines: 1, the same cli-opencode lineage WARN line as the baseline
+An earlier run of this round, made while two scenario workers loaded the machine, failed one afterEach cleanup hook in runner.vitest.ts on its 10 s timeout; runner.vitest.ts alone then passed 77 of 77, and this quiet rerun passed whole.
+
+$ validate-playbook-package.cjs --package system-skilled-bots
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=104 categories=17 operator=98 routing_gold_excluded=6 violations=0 warnings=0
+
+Delta against the round start: +9 tests (1714 to 1723)
