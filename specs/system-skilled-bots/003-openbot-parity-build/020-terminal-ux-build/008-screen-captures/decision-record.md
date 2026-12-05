@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 8: screen-captures"
-description: "The decisions of the screen-capture child taken after its plan was written: the desktop and mobile split of the skill folder's screenshots and the proposed skip of the after set's window shots."
+description: "The decisions of the screen-capture child taken after its plan was written: the desktop and mobile split of the skill folder's screenshots and the accepted skip of the after set's window shots."
 trigger_phrases:
   - "screen captures decisions"
   - "screenshots desktop mobile split"
@@ -9,10 +9,10 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
-    last_updated_at: "2026-12-03T12:00:00Z"
-    last_updated_by: "020-008-split"
-    recent_action: "Recorded ADR-001, the desktop and mobile split"
-    next_safe_action: "Take the after set once 020.007 has merged"
+    last_updated_at: "2026-12-05T15:00:00Z"
+    last_updated_by: "020-008-close"
+    recent_action: "Accepted ADR-002 under epic Q137"
+    next_safe_action: "None, the child is closed"
     blockers: []
     key_files: []
     session_dedup:
@@ -136,16 +136,16 @@ The operator asked on 2026-12-03, verbatim: "Screenshots should be split into mo
 
 | Field | Value |
 |-------|-------|
-| **Status** | Proposed |
+| **Status** | Accepted |
 | **Date** | 2026-12-05 |
-| **Deciders** | The coordinator proposes it. The operator accepts or rejects it |
+| **Deciders** | The coordinator proposed it. The operator accepted it on 2026-12-05 (epic Q137) |
 
 ---
 
 <!-- ANCHOR:adr-002-context -->
 ### Context
 
-D9 asks for seven real-window shots per set, each taken by opening a Terminal.app window. The before set took them, and its window launcher wrote lines into the operator's shell history (deviation 13 of `implementation-summary.md`). The screenshot refresh task of 2026-12-04 then ruled that real-window shots stay skipped, because they drive the operator's own terminal windows, and the published refreshes `afc768ad6ed` and `0aa592fa8e4` took none. The after set was taken by an unattended run under the same ruling.
+D9 asks for seven real-window shots per set, each taken by opening a Terminal.app window. The before set took them, and its window launcher wrote lines into the operator's shell history (deviation 13 of `implementation-summary.md`). The screenshot refresh task of 2026-12-04 then ruled that real-window shots stay skipped, because they drive the operator's own terminal windows, and the published refreshes `afc768ad6ed` and `0aa592fa8e4` took none. The after set was taken by an unattended run under the same ruling. Asked on 2026-12-05, the operator chose "Waive them (Recommended)" (epic Q137), because agents may not drive the operator's own Terminal windows.
 
 ### Constraints
 
@@ -158,7 +158,7 @@ D9 asks for seven real-window shots per set, each taken by opening a Terminal.ap
 <!-- ANCHOR:adr-002-decision -->
 ### Decision
 
-**We propose**: The after set takes its 103 emulated shots and no real-window shot. Its `index.md` reads `window: skipped`. Once the operator accepts this record, AC-009 and goal criterion 3 read `Waived` against it for the window half, while the sheet half of AC-009 stays checked as written.
+**We chose**: The after set takes its 103 emulated shots and no real-window shot. Its `index.md` reads `window: skipped`. AC-009 and goal criterion 3 read `Waived` against this record for the window half, while the sheet half of AC-009 stays checked as written and Met. The operator may still take real-window shots by hand (epic Q137).
 
 **How it works**: `capture.sh --set after --no-window` skips `window.sh` and records `window: skipped`. The seven before-set window shots stay as they are.
 <!-- /ANCHOR:adr-002-decision -->
@@ -185,7 +185,7 @@ D9 asks for seven real-window shots per set, each taken by opening a Terminal.ap
 - No after-set run opens a window or writes a shell history line.
 
 **What it costs**:
-- AC-009 and goal criterion 3 stay `Unmet` until the operator accepts this record.
+- The after set has no real-window shot, so AC-009 and goal criterion 3 read `Waived` for the window half.
 
 **Risks**:
 

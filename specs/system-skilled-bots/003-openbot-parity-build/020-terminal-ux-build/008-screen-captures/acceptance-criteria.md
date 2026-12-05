@@ -1,6 +1,6 @@
 ---
 title: "Acceptance Criteria: Phase 8: screen-captures"
-description: "The eleven criteria this packet must satisfy before it may close, one per requirement of the screen-capture build, each with a runnable check and every row Unmet because nothing is captured yet."
+description: "The eleven criteria this packet must satisfy before it may close, one per requirement of the screen-capture build, each with a runnable check and every row Met or Waived against a decision record."
 trigger_phrases:
   - "screen captures acceptance criteria"
 importance_tier: "important"
@@ -8,17 +8,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
-    last_updated_at: "2026-12-02T09:10:53Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    last_updated_at: "2026-12-05T15:00:00Z"
+    last_updated_by: "020-008-close"
+    recent_action: "Closed AC-009 to AC-011 after the z2 review and Q137"
+    next_safe_action: "None, the child is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-008-screen-captures"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures`
 **Level:** 2
-**Status:** Draft
+**Status:** Complete
 **Date:** 2026-12-02
 <!-- /ANCHOR:metadata -->
 
@@ -67,9 +67,9 @@ PY=/usr/bin/python3
 | AC-006 | REQ-006 | Given the before set, When `sheet.py --set before` runs, Then `$CB/index.md` starts with the `Head:`, `bots-ui:` and `window:` lines and holds one row per shot, and `$CB/contact-sheet.html` shows every PNG of the set by relative path, with no script and no external URL | `rg -c '^Head: [0-9a-f]{40}$' $CB/index.md` and `rg -c '^bots-ui: ' $CB/index.md` each print `1`, `rg -c '^\| [0-9]{2} \|' $CB/index.md` equals the emulated PNG count, `rg -o '<img src="(emulated\|window)/[^"]+\.png"' $CB/contact-sheet.html \| rg -c .` equals `ls $CB/emulated/*.png $CB/window/*.png 2>/dev/null \| rg -c .`, and `rg -c 'src="(/\|https?:)\|<script' $CB/contact-sheet.html` prints nothing. Observed 2026-12-02: `Head:` and `bots-ui:` each count 1, 87 index rows match 87 emulated PNGs, the sheet holds 94 `<img>` tags for 94 PNG files, and the script and absolute-URL check prints nothing | Met | - |
 | AC-007 | REQ-007 | Given every commit of this child, When its changed paths are read, Then no commit writes a file under `.skilled/` outside the skill folder's capture set, which the closing change replaces with the after set (D2, operator amendment of 2026-12-03) | `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -v '^\.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/' \| rg -c '^\.skilled/'` prints nothing. Observed 2026-12-03: it prints nothing over the eleven commits that carry the trailer, the two of the desktop and mobile split (Q090) included, whose `.skilled/` paths all sit under `terminal-screen/`. The copy itself is checked by T014 and goal criterion 6 once the after set exists | Met | - |
 | AC-008 | REQ-008 | Given 020.007 merged, When the after set is derived from that head in the fresh worktree of D12, Then `$F/inventory.md` holds the `## After set` table of `A` rows with every required slug that still draws and every state the 020 build adds, and the emulated after set meets the REQ-004 checks | `After base:` under `### Gates` names that head, `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0, and the REQ-004 checks with `$CA` for `$CB`, `A` for `B` and `After base:` for `Base:`, where a row number runs to three digits (`[0-9]{2,3}`) because the after set holds shots 100 to 104. The `fn tx_` check proves the opposite at the after head: it counts the 020 rows that head holds. Observed 2026-12-05: `After base:` reads `2a9388c5ad0`, `git merge-base --is-ancestor 2c389fca444 2a9388c5ad0` exits 0, 103 PNGs match 103 `yes` rows and no row is unreachable, every PNG has its `.ans` and a `.txt` ending in a `cursor` line, `rg -c '\| failed \|' $CA/index.md` prints nothing (92 settled, 11 nosettle) and `git grep -c 'fn tx_'` at `2a9388c5ad0` counts 178 rows over six test files. The set was taken in the detached worktree `git worktree add --detach <scratch> system-skilled-bots`, removed afterwards, from a release binary built there with its own `CARGO_TARGET_DIR`. A full `capture.sh --set after --no-window` run exited 0 | Met | - |
-| AC-009 | REQ-009 | Given the after set, When its window shots and its sheets are taken, Then it meets the REQ-005 and REQ-006 checks | The REQ-005 and REQ-006 checks with `$CA` for `$CB` (and AC-009 for AC-005), with three-digit rows counted as `[0-9]{2,3}`. Observed 2026-12-05: the REQ-006 half passes: `Head:` and `bots-ui:` each count 1, 103 index rows match 103 emulated PNGs, the sheet holds 103 `<img>` tags for 103 PNG files and the script and absolute-URL check prints nothing. The REQ-005 half does not: the after set took no window shot, its `window:` line reads `skipped`, because an unattended run never drives the operator's Terminal windows. ADR-002 proposes the waiver, and the row reads `Waived` against it only once the operator accepts that record | Unmet | - |
-| AC-010 | REQ-010 | Given the before set and the after set, When one review of each set reads them, the before set's on Fable 5.2 medium and the after set's on Opus 5.5 medium since the operator's Q127 ended Fable reviews, Then both record a pass and no open fail (D11) | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Amended 2026-12-05 under Q127 to accept an `opus \| medium` row. Observed 2026-12-05: the first prints `1`, the before-set pass of round 2, and the second prints nothing. The after-set review runs after the after-set handoff, so the row stays `Unmet` until its pass row lands | Unmet | - |
-| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed 2026-12-05: strict validation prints `RESULT: PASSED`, and the second command prints `3`, for AC-009, AC-010 and this row, so the row stays `Unmet` until the after-set review passes and the operator settles ADR-002 | Unmet | - |
+| AC-009 | REQ-009 | Given the after set, When its window shots and its sheets are taken, Then it meets the REQ-005 and REQ-006 checks | The REQ-005 and REQ-006 checks with `$CA` for `$CB` (and AC-009 for AC-005), with three-digit rows counted as `[0-9]{2,3}`. Observed 2026-12-05: the REQ-006 half passes: `Head:` and `bots-ui:` each count 1, 103 index rows match 103 emulated PNGs, the sheet holds 103 `<img>` tags for 103 PNG files and the script and absolute-URL check prints nothing. The REQ-005 half is waived: the after set took no window shot and its `window:` line reads `skipped`, because an unattended run never drives the operator's Terminal windows. The operator accepted ADR-002 on 2026-12-05 (epic Q137), so the sheet half is Met and the window half is Waived. The REQ-005 alternative names a permission line, which this set does not hold, because the skip is the operator's decision rather than a permission failure | Waived | ADR-002 |
+| AC-010 | REQ-010 | Given the before set and the after set, When one review of each set reads them, the before set's on Fable 5.2 medium and the after set's on Opus 5.5 medium since the operator's Q127 ended Fable reviews, Then both record a pass and no open fail (D11) | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Amended 2026-12-05 under Q127 to accept an `opus \| medium` row. Observed 2026-12-05: the first prints `3` (the before-set pass of round 2 and the after-set z2 r1 and z2 r2 passes on Opus 5.5 medium) and the second prints nothing | Met | - |
+| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed 2026-12-05 at the close: strict validation prints `RESULT: PASSED` and the second command prints nothing | Met | - |
 
 ### Status values
 
@@ -94,7 +94,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-AC-001 to AC-008 are Met. AC-009 waits for the operator to accept or reject ADR-002, the skipped after-set window shots. AC-010 waits for the after-set review, which the coordinator runs on Opus 5.5 medium under Q127. AC-011 closes once both are settled.
+AC-001 to AC-008, AC-010 and AC-011 are Met. AC-009 is Waived against ADR-002, which the operator accepted under epic Q137: its sheet half is Met and its window half is Waived.
 <!-- /ANCHOR:closure -->
