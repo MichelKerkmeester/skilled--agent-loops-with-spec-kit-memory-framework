@@ -38,7 +38,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -52,8 +52,10 @@
       "scratch/base-tests-cut2.txt",
       "scratch/survey/items.py",
       "scratch/survey/cut2-items.md",
-      ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+      "scratch/gallery/shoot.sh",
+      "scratch/capture/render.py",
       "evidence/review.md",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
       "research/findings-registry.json",
       "research/lineages/vibe/research.md",
       "research/lineages/pi/research.md",
@@ -133,15 +135,27 @@
         "source": "derived"
       },
       {
-        "name": "durable-directory-manifest.json",
-        "kind": "config",
-        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+        "name": "shoot.sh",
+        "kind": "script",
+        "path": "scratch/gallery/shoot.sh",
+        "source": "derived"
+      },
+      {
+        "name": "render.py",
+        "kind": "file",
+        "path": "scratch/capture/render.py",
         "source": "derived"
       },
       {
         "name": "review.md",
         "kind": "doc",
         "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "durable-directory-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
         "source": "derived"
       },
       {
@@ -152,12 +166,6 @@
       },
       {
         "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -187,19 +195,13 @@
         "source": "derived"
       },
       {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview Stage",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -207,7 +209,7 @@
     ],
     "causal_summary": "Changing how the terminal app looks means finding the drawing code: 13 lines in `view/panes.rs`, `view/tabs.rs` and `view/mod.rs` name a modifier or a colour beside the 31 in `theme.rs`",
     "created_at": "2026-12-02T22:28:47Z",
-    "last_save_at": "2026-12-05T12:29:02.748Z",
+    "last_save_at": "2026-12-05T13:30:32.483Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +221,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:2d33b43929ed3bc3d611832a99cee3ed205aff8622759969f80854cfa69674d8",
+    "source_fingerprint": "sha256:6992dfb05a4321e1776e45962439aea1ec2b740362f78a54d0809d8cf2cbeea7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "785429540762c041c1e5a61606e2e797a4baad9da9d1a58b5d46c897c93c8f78",
+      "spec.md": "245a3efbc473dd03f5d65091511fb2652d6fe1c73bf8a8391a2222d1b66c33d6",
       "plan.md": "c8758cb6d6bd0e5146cebe1a5f7a57dc499934e81a67152f32e247321df8c3e3",
-      "tasks.md": "b944b5bd049d580e0462a0e8a0a960b2098e886820fca569e5dcb4d35740e887",
-      "implementation-summary.md": "7eaa8addb8ab6059b11789dd432109da2a62bb113ba21067449d80164d28e0b5",
+      "tasks.md": "b17e4fc915e55360153480c6c56cbab903e6257d33f8ffeb8929a894343bc498",
+      "implementation-summary.md": "6288e21f7863bd4f2cbf5a860cd584fced8af4674bab1266529490107f3d5058",
       "research/research.md": "842acbc3f2034c548ab7244bbe23c9205874e4dcbcc2e22aa3934a9e26a33a29"
     },
     "last_active_at": null
