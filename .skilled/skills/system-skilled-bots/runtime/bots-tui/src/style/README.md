@@ -127,7 +127,7 @@ The 16-colour weights exist because a colour alone cannot carry a meaning at tha
 
 ### 3.3 Surfaces
 
-A surface is a plane a part draws on. There are four: the frame's chrome, a raised panel or prompt, a row or run of cells the operator picked out and an open ask. The sheet holds a surface pair for chrome, raised and selection, a fill and the inks chosen against it, because a fill changes what every ink over it can hold. The ask draws through the chrome pair, so a question keeps the frame's own colours rather than inventing a fourth fill.
+A surface is a plane a part draws on. There are four: the frame's chrome, which is the tab strip and the status bar, a raised docked panel, a row or run of cells the operator picked out and an open ask. Every pane stands on the page inside its rule. The sheet holds a surface pair for chrome, raised and selection, a fill and the inks chosen against it, because a fill changes what every ink over it can hold. The ask draws through the chrome pair, so a question keeps the frame's own colours rather than inventing a fourth fill.
 
 A part names the plane and never a colour. `Look::on(surface)` returns the look scoped to that plane, and a role drawn under it takes the pair's fill behind it and the pair's ink for every ink that carries a meaning, so a state keeps its contrast on any fill. The inks that are the sheet's own art, such as a tile's letter or a code span, keep their sheet ink, and a role that names its own background keeps it. A later `on` replaces an earlier one, so the innermost plane a part is drawn on decides the fill under it.
 
@@ -177,11 +177,12 @@ A sentence, a label and a key label stay in the file that holds them. A glyph in
 |---|---|---|
 | `MIN_COLS` | 24 | The narrowest frame the shell draws. |
 | `MIN_ROWS` | 8 | The shortest frame the shell draws. |
-| `CHROME_ROWS` | 5 | The rows the five bands around the body take, the top bar, the rule, the status row and the two footer rows. |
+| `CHROME_ROWS` | 2 | The rows the two bands around the body take, the tab strip and the status bar. |
+| `BODY_MARGIN` | 1 | The page columns at each side of the body, so a pane's rule never sits on the terminal's edge. |
 | `SIDEBAR_FROM` | 132 | The width from which the frame draws the bots sidebar beside the pane. |
-| `SIDEBAR_WIDTH` | 29 | The columns the bots sidebar takes at the body's left edge. |
+| `SIDEBAR_WIDTH` | 30 | The columns the bots pane takes at the body's left edge, its rule included. |
 | `SIDEBAR_LIST` | 48 | The columns a list keeps beside the sidebar. |
-| `DETAIL_FROM` | 100 | The width from which a list tab draws its detail text beside the list. |
+| `DETAIL_FROM` | 98 | The main region's width from which a list tab draws its detail in a pane beside the list, a 100-column terminal less the body's margins. |
 | `WIDE` | 120 | The width from which the detail column shows. |
 | `DETAIL_BAND` | 48 | The columns the detail column and its rule took, which `DETAIL_WIDTH` counts from. |
 | `DETAIL_WIDTH` | 47 | The columns a detail line is cut to. |
@@ -194,7 +195,7 @@ A sentence, a label and a key label stay in the file that holds them. A glyph in
 | `PROMPT_MAX_ROWS` | 17 | The rows a prompt covered at its tallest. |
 | `PROMPT_LABEL` | 9 | The columns a prompt field's key took. |
 | `ROUTINE_LINES` | 4 | The display lines one routine takes. |
-| `COMPOSER_FRAMED_ROWS` | 8 | The body rows from which the composer draws its two rules. |
+| `COMPOSER_FRAMED_ROWS` | 9 | The pane's text rows from which the composer draws its two rules. |
 | `CHAT_ASK_ROWS` | 28 | The body rows from which the chat pane folds its bot's open ask above the composer. |
 | `COMPOSER_MAX_ROWS` | 5 | The rows the composer grows to at most. |
 | `HELP_CELL` | 24 | The columns one help label holds. |

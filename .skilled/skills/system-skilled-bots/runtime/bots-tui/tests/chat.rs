@@ -284,15 +284,15 @@ fn vr_09_composer_mark_turns_bold_while_typing() {
     }
 }
 
-/// A body of seven rows gives the composer one bare row and a body of eight gives it the two rules
+/// A body of eight rows gives the composer one bare row and a body of nine gives it the two rules
 /// as well. A rule drawn one row early costs the transcript the row the design spent on the newest
 /// turn, and a bare row drawn one row late costs the transcript its last two rows for nothing.
 #[test]
-fn vr_09_composer_is_one_bare_row_under_eight_body_rows() {
+fn vr_09_composer_is_one_bare_row_under_nine_body_rows() {
     let look = Look::new(&SHEET, Tier::C256, false, false);
 
-    let short = chat_state_at(80, 11, fresh_transcript());
-    assert_eq!(short.body_rows(), 7, "80x11 leaves a body of seven rows");
+    let short = chat_state_at(80, 12, fresh_transcript());
+    assert_eq!(short.body_rows(), 8, "80x12 leaves a body of eight rows");
     let composer = composer_at(&short, &look);
     assert!(
         composer.top.is_none(),
@@ -308,8 +308,8 @@ fn vr_09_composer_is_one_bare_row_under_eight_body_rows() {
         "the short composer takes more than its one row"
     );
 
-    let tall = chat_state_at(80, 12, fresh_transcript());
-    assert_eq!(tall.body_rows(), 8, "80x12 leaves a body of eight rows");
+    let tall = chat_state_at(80, 13, fresh_transcript());
+    assert_eq!(tall.body_rows(), 9, "80x13 leaves a body of nine rows");
     let composer = composer_at(&tall, &look);
     assert!(
         composer.top.is_some(),
@@ -2247,7 +2247,7 @@ fn tx_26_a_release_and_ctrl_shift_c_copy_the_selection() {
 /// transcript at its bottom draws no button.
 #[test]
 fn tx_26_a_scrolled_transcript_offers_jump_to_bottom() {
-    for (cols, rows) in [(80u16, 12u16), (90, 12)] {
+    for (cols, rows) in [(80u16, 10u16), (90, 10)] {
         let mut state = chat_in("rows", cols, rows);
         state.mouse = true;
         update(&mut state, Msg::Key(Key::Esc));

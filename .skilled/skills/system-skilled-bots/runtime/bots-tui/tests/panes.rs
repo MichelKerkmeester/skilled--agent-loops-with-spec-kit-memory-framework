@@ -332,27 +332,27 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     );
 }
 
-/// The composer's rules start at a body of eight rows, so a body of seven keeps the bare row.
+/// The composer's rules start at a body of nine rows, so a body of eight keeps the bare row.
 #[test]
-fn ui_25_the_rules_start_at_a_body_of_eight_rows() {
+fn ui_25_the_rules_start_at_a_body_of_nine_rows() {
     // The body is the terminal's rows less the two strips and the pane's two rules.
-    let state = composer_state(80, 11);
-    assert_eq!(state.body_rows(), 7, "80x11 leaves a body of seven rows");
-    let drawn = draw_frame(&state, 80, 11, Options::default());
-    let row = draft_row(&drawn);
-    assert!(
-        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
-        "a body of seven rows does not keep the bare composer row: {:?}",
-        drawn[row]
-    );
-
     let state = composer_state(80, 12);
     assert_eq!(state.body_rows(), 8, "80x12 leaves a body of eight rows");
     let drawn = draw_frame(&state, 80, 12, Options::default());
     let row = draft_row(&drawn);
     assert!(
         in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
-        "a body of eight rows does not frame the composer: {:?}",
+        "a body of eight rows does not keep the bare composer row: {:?}",
+        drawn[row]
+    );
+
+    let state = composer_state(80, 13);
+    assert_eq!(state.body_rows(), 9, "80x13 leaves a body of nine rows");
+    let drawn = draw_frame(&state, 80, 13, Options::default());
+    let row = draft_row(&drawn);
+    assert!(
+        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
+        "a body of nine rows does not frame the composer: {:?}",
         drawn[row]
     );
     assert!(

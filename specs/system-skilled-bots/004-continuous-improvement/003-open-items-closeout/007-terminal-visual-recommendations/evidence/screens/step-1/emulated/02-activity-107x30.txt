@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                         read 0s ago
+ ╭─ Activity · 2 need you · 1 working · 1 failed ───╮ ╭─ hello · 1 needs you ────────────────────────────╮
+ │ Needs you 2                                      │ │ Ship the release?                                │
+ │ ❯ ● hello                                 9d ago │ │ Wants your approval · Alt+2 → inbox              │
+ │     Ship the release?                            │ │                                                  │
+ │   ● digest                                9d ago │ │ asked 9d ago · 25 Nov 22:12                      │
+ │     Which channel?                               │ │ by ada                                           │
+ │                                                  │ │                                                  │
+ │ Working 1                                        │ │ Activity 1                                       │
+ │   ◑ nightly-report                           now │ │   ✓ Done · 9d ago                                │
+ │                                                  │ │                                                  │
+ │ Scheduled 2                                      │ │                                                  │
+ │   ◌ digest                                9d ago │ │                                                  │
+ │   ◌ nightly-report                        9d ago │ │                                                  │
+ │                                                  │ │                                                  │
+ │ Done 1                                           │ │                                                  │
+ │   ✓ hello                                 9d ago │ │                                                  │
+ │                                                  │ │                                                  │
+ │ Stopped 1                                        │ │                                                  │
+ │   ⊘ archive                              10d ago │ │                                                  │
+ │                                                  │ │                                                  │
+ │ Failed 1                                         │ │                                                  │
+ │   ✗ nightly-report                        9d ago │ │                                                  │
+ │                                                  │ │                                                  │
+ │ Recurring 2                                      │ │                                                  │
+ │   ↻ digest                              every 6h │ │                                                  │
+ │   ↻ nightly-report                   daily 02:00 │ │                                                  │
+ │                                                  │ │                                                  │
+ ╰──────────────────────────────────────────────────╯ ╰──────────────────────────────────────────────────╯
+ Enter answer   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+cursor 77 29 0

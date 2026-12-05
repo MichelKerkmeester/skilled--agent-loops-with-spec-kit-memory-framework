@@ -15,3 +15,5 @@ Every behaviour below was pinned by a test that failed against the code before i
 | `red/welcome-fill.txt` | The welcome block kept the raised fill under page inks after the transcript moved onto the page. | The welcome block stands on the page inside the pane's rule. |
 | `red/lifted-title-blank.txt` | A detail pane drew a blank row under its lifted title, so the page opened one row low. | The blank line that set the lifted line off goes with it. |
 | `red/empty-page-column.txt` | The empty Activity page started its words one column right of the list rows. | The page's words and the bots column start in the pane's first text column. |
+| `red/landscape-bare-composer.txt` | At 92x12 a framed composer took three of the pane's eight text rows and cut a two-turn conversation. | The composer frames itself from nine text rows, so a landscape phone keeps one bare row. |
+| `red/page-title-on-rule.txt` | A detail page drawn over the whole body after `d` left its rule untitled and opened on the bot's name. | The page lifts its first line onto the pane's rule, as the detail pane beside a list does. |

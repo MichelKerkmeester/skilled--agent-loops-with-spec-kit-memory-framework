@@ -6930,15 +6930,15 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
 
 === chat: the fields panel leaves the input its rows 92x12 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                              read 0s ago
+ ╭─ hello · 0 messages ───────────────────────────────────────────────────────────────────╮
   ────────────────────────────────────────────────────────────────────────────────────────
   Detail
 
   conversation  hello
   default bot   hello
   messages      0
- │ ───────────────────────────────────────────────────────────────────────────── hello ── │
+  file          conversations/hello.jsonl
  │ ❯ Enter to type                                                                        │
- │ ────────────────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  d/Esc close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -6952,15 +6952,12 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:80-90 fg=Reset bg=Reset mod=DIM
-style 1:2-89 fg=Blue bg=Reset mod=BOLD
-style 7:1-1 fg=Blue bg=Reset mod=NONE
-style 7:3-88 fg=Reset bg=Reset mod=DIM
-style 7:90-90 fg=Blue bg=Reset mod=NONE
-style 8:1-1 fg=Blue bg=Reset mod=NONE
-style 8:3-17 fg=Reset bg=Reset mod=DIM
-style 8:90-90 fg=Blue bg=Reset mod=NONE
+style 1:1-3 fg=Blue bg=Reset mod=NONE
+style 1:4-21 fg=Blue bg=Reset mod=BOLD
+style 1:22-90 fg=Blue bg=Reset mod=NONE
+style 2:2-89 fg=Blue bg=Reset mod=BOLD
 style 9:1-1 fg=Blue bg=Reset mod=NONE
-style 9:3-88 fg=Reset bg=Reset mod=DIM
+style 9:3-17 fg=Reset bg=Reset mod=DIM
 style 9:90-90 fg=Blue bg=Reset mod=NONE
 style 10:1-90 fg=Blue bg=Reset mod=NONE
 style 11:1-5 fg=Blue bg=Reset mod=BOLD
@@ -7085,9 +7082,9 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
  │/                                                                                       │
  │                                                                                        │
  │❯ run                bots run -- hello                                                  │
- │ ───────────────────────────────────────────────────────────────────────────── hello ── │
+ │  pause              bots pause -- hello                                                │
+ │  resume             bots resume -- hello                                               │
  │ ❯ Enter to type                                                                        │
- │ ────────────────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -7118,13 +7115,13 @@ style 6:2-3 fg=Reset bg=Reset mod=BOLD
 style 6:23-39 fg=Reset bg=Reset mod=DIM
 style 6:90-90 fg=Reset bg=Reset mod=DIM
 style 7:1-1 fg=Reset bg=Reset mod=DIM
-style 7:3-88 fg=Reset bg=Reset mod=DIM
+style 7:23-41 fg=Reset bg=Reset mod=DIM
 style 7:90-90 fg=Reset bg=Reset mod=DIM
 style 8:1-1 fg=Reset bg=Reset mod=DIM
-style 8:3-17 fg=Reset bg=Reset mod=DIM
+style 8:23-42 fg=Reset bg=Reset mod=DIM
 style 8:90-90 fg=Reset bg=Reset mod=DIM
 style 9:1-1 fg=Reset bg=Reset mod=DIM
-style 9:3-88 fg=Reset bg=Reset mod=DIM
+style 9:3-17 fg=Reset bg=Reset mod=DIM
 style 9:90-90 fg=Reset bg=Reset mod=DIM
 style 10:1-90 fg=Reset bg=Reset mod=DIM
 style 11:1-2 fg=Blue bg=Reset mod=BOLD
@@ -7203,9 +7200,9 @@ style 9:72-76 fg=Reset bg=Reset mod=DIM
  │Enter type              Start typing a message to the bot                               │
  │/ commands              Open the command menu for the tab you are on                    │
  │? help                  Open this list of keys for the tab you are on                   │
- │ ───────────────────────────────────────────────────────────────────────────── hello ── │
+ │b bot                   Choose which bot the chat talks to                              │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits         │
  │ ❯ Enter to type                                                                        │
- │ ────────────────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -7233,13 +7230,11 @@ style 5:90-90 fg=Reset bg=Reset mod=DIM
 style 6:1-1 fg=Reset bg=Reset mod=DIM
 style 6:90-90 fg=Reset bg=Reset mod=DIM
 style 7:1-1 fg=Reset bg=Reset mod=DIM
-style 7:3-88 fg=Reset bg=Reset mod=DIM
 style 7:90-90 fg=Reset bg=Reset mod=DIM
 style 8:1-1 fg=Reset bg=Reset mod=DIM
-style 8:3-17 fg=Reset bg=Reset mod=DIM
 style 8:90-90 fg=Reset bg=Reset mod=DIM
 style 9:1-1 fg=Reset bg=Reset mod=DIM
-style 9:3-88 fg=Reset bg=Reset mod=DIM
+style 9:3-17 fg=Reset bg=Reset mod=DIM
 style 9:90-90 fg=Reset bg=Reset mod=DIM
 style 10:1-90 fg=Reset bg=Reset mod=DIM
 style 11:1-2 fg=Blue bg=Reset mod=BOLD

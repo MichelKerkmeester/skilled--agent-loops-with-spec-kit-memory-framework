@@ -1,0 +1,5 @@
+Read /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations/scratch/doc-briefs/rules.md, /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations/scratch/doc-briefs/facts.md and /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations/scratch/doc-briefs/frames.md first, and follow rules.md exactly.
+
+Your one file: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/chat-multi-turn-and-history.md
+
+Update it so every quoted screen string and every claim about the screen matches facts.md and frames.md. Edit only that file. Never write an em dash. End with the short report rules.md asks for.

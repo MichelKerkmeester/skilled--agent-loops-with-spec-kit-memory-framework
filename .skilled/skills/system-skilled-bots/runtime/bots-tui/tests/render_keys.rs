@@ -2383,8 +2383,9 @@ fn tx_03_d_opens_on_inbox_and_routines_and_needs_a_selected_row() {
         bots_tui::state::context_stack(&routines),
         vec![Context::Detail]
     );
+    // The page names the routine's bot on its rule.
     let page = draw(&routines, 80, 24);
-    assert!(page[2].contains("digest"), "{page:#?}");
+    assert!(page[1].contains(" digest "), "{page:#?}");
     assert!(
         !page.join("\n").contains("1 routine"),
         "the list draws under the page:\n{page:#?}"

@@ -274,16 +274,14 @@ These eight rows are the state glyphs of `SHEET.glyphs` in [`src/style/sheet.rs`
 |---|---|---|
 | `❯` | `>` | A selected row's focus mark, a picked bot's mark, the answer panel's cursor mark, the operator's turn and the composer prompt |
 | `•` | `+` | A reply's mark |
-| `━` | `=` | The rule under the active tab |
-| `─` | `-` | The rule outside the active tab's stretch, the rule above a docked detail, a panel's top rule and a composer's rule |
-| `│` | a vertical bar | The divider beside the bots sidebar |
-| `▌` | a vertical bar | The sidebar's mark on the bot the main pane draws |
+| `─` | `-` | A pane's top and bottom rule, the rule above a docked detail, a panel's top rule and a composer's rule |
+| `│` | a vertical bar | The sides of a pane's rule |
+| `╭` `╮` `╰` `╯` | `+` | The rounded corners of a pane's rule |
 | `·` | `-` | The separator between two facts, two footer labels or two parts of a sentence |
 | `⎿` | a backslash | The next step on the page a repository with no bot draws |
 | `→` | `>` | The key that reaches the inbox |
 | `↑` and `↓` | `^` and `v` | A scroll hint and the count of the rows a panel or a composer hides |
 | `…` | `...` | The end of a line cut to its width |
-| `┬` and `┯` | `+` | The tee where the sidebar's divider meets the rule |
 
 The working line in Chat moves while a send is out. Its mark steps through `SHEET.spinner` every 250 ms, and the screen ticks at that rate only while a send is out:
 
@@ -375,13 +373,13 @@ openhuman's terminal client (licensed GPL-3.0) was read as a design reference fo
 
 ## 15. THE SCREEN
 
-The shell splits the frame into five bands: the top bar, the rule under it, the body, the status row and the two footer rows. The body is the terminal's rows less five, so the 24x8 floor still draws, with three body rows. Both footer lines draw in the muted role whole.
+The shell splits the frame into three bands: the tab strip on the first row, the body and the status bar on the last row. The body keeps one page column at each side and draws every pane inside a thin rounded rule with the pane's title on its top edge, one blank column between two panes. A pane of three rows or more draws its rule, so the 24x8 floor still draws a ruled pane with four text rows, and a shorter pane draws its text alone.
 
-The top bar opens with ` bots` and the four tabs `1 Activity` to `4 Chat`. The active tab's label is bold, its digit and the other labels are muted, and the Inbox label carries its open count as `(N)` in bold while an item waits. The bot count, or a warning flag when a read failed, a read went stale or a listener is down, stands at the right edge. A bar too narrow for the full row drops its right-hand text first. A narrower bar keeps the active tab's label, collapses every other tab to its digit and drops the brand, and the warning it cannot hold goes to the status row.
+The tab strip opens with ` bots` and the four tabs `1 Activity` to `4 Chat` on the chrome fill. The active tab stands on a solid chip in the accent, and the Inbox tab carries its open count as `(N)` while an item waits, beside its digit too when the strip has collapsed the label. The age of the screen's read, as `read 4s ago`, or a warning flag when a read failed, a read went stale or a listener is down, stands at the strip's right end. A strip too narrow for the full row drops its right-hand text first. A narrower strip keeps the active tab's label, collapses every other tab to its digit and drops the brand, and the warning it cannot hold goes to the status bar. A mono frame keeps no chip and names the active tab by its bold label.
 
-The rule row draws `━` under the active tab and `─` elsewhere, so the tab the frame shows survives a terminal with no colour.
+Each pane names itself on its rule. The Activity title carries the counts, as `Activity · 2 need you · 1 working · 1 failed`, the Inbox title counts what waits and what expired, the Routines title counts the routines, the chat pane names the bot and its message count, and a detail pane names the bot and what it does now, as `hello · 1 needs you`, then opens on the item's own text.
 
-The status row says one thing per frame, in this order: the exit hint, then the first line of a failure, then the warning the top bar could not hold, then a run that just finished. A run that was working in one Activity read and is done or failed in the next draws `✓ hello done` or `✗ hello failed` for five seconds, with a failed run's mark and words in the same roles the failure line uses, and when several runs finish in one read a failed run is named first whatever the read order, else the first run read, and the rest are counted, as `✓ hello done +1` or `✗ digest failed +1`. A failure holds the line for its five seconds: a later read in which runs only finished well adds them to its count, and only a newer failure replaces it. Otherwise it counts what the last poll saw, as `1 working · read 4s ago`, or names the age of that read alone as `Activity read 2m ago`, which it does once the read is 30 seconds old or nothing in it is running, because a count from an old poll describes that poll and not the screen. The needs-you notice `● 2 need you · Alt+2 → inbox` stands at its right, and it is absent on the Inbox tab, which lists the items itself, behind an open panel and beside the bots sidebar.
+The status bar holds the keys on the chrome fill, each key in the accent and bold and each label quiet, and its right end says one thing per frame, in this order: the exit hint, a toast, the first line of a failure with its re-run command while it fits, the warning the tab strip could not hold, then a run that just finished. A run that was working in one Activity read and is done or failed in the next draws `✓ hello done` or `✗ hello failed` for five seconds, with a failed run's mark and words in the same roles the failure line uses, and when several runs finish in one read a failed run is named first whatever the read order, else the first run read, and the rest are counted, as `✓ hello done +1` or `✗ digest failed +1`. A failure holds the line for its five seconds: a later read in which runs only finished well adds them to its count, and only a newer failure replaces it. Otherwise the right end is blank, because the tab strip names the read's age, the Inbox tab counts what waits and the Activity title counts what works.
 
 The palette is decided once in the sheet and the tier is read once at start:
 
@@ -395,20 +393,18 @@ The palette is decided once in the sheet and the tier is read once at start:
 
 A `COLORTERM` of `truecolor` or `24bit` takes the RGB values, a `TERM` that holds `256color` the indexed ones, and every other terminal takes the 16 words. Mono comes from `--mono`, from a `NO_COLOR` set to a value that is not empty or from `TERM=dumb`, or from a stdout that is not a terminal: every colour and background is dropped and every weight is kept, so the glyph, the weight and the word still carry the meaning.
 
-The four surfaces lift parts of the frame off the page. Each one is a fill with the inks chosen against it, held as a surface pair, and the ask takes the chrome pair. The sheet holds both sets, one for a dark page and one for a light one, and the look takes the set its page calls for.
+Four surfaces carry a fill. Each one is a fill with the inks chosen against it, held as a surface pair, and the ask takes the chrome pair. The sheet holds both sets, one for a dark page and one for a light one, and the look takes the set its page calls for. The active tab's chip is no surface: it is the accent fill with the ink the sheet chose for it.
 
 | Surface | Where it draws |
 |---|---|
-| Chrome | The top bar's strip. |
-| Raised | An open panel, the detail column beside a wide list and its dock under a narrow one, the composer, each chat exchange and the welcome block. |
-| Selection | The selected row's band. |
-| Ask | An open ask in the detail column. |
+| Chrome | The tab strip and the status bar. |
+| Raised | An open docked panel. |
+| Selection | The selected row's band, and the shown bot's lines in the bots pane. |
+| Ask | An open ask in the detail pane. |
 
 The fills draw at 256 colours and at truecolor only. A 16-colour terminal draws the page alone, and mono or `--ascii` drops every fill, so a part keeps the style it had. A drawing part names the plane, not a colour: it draws with `Look::on(surface)` and takes its inks from that surface pair, so a fill and its inks move together.
 
-The top bar's strip carries the chrome fill across every cell, the gaps between its runs included, and the active tab's run is cut out of the strip to stand on the page, so the tab reads as joined to the page under it. A panel, the detail column and its dock, the composer, each chat exchange and the welcome block carry the raised fill, and the blank cells between a part's runs are painted with it, so a part reads as one sheet rather than a run of styled words.
-
-The composer reads as an input editor raised over the page, with its rules and its rows on one sheet. A chat exchange, one operator turn with the replies that answer it, is raised as one block, and the blank between two exchanges stands on the page. The selected row's band is painted edge to edge across its list, so the row reads as one band from its first cell to its last, and a wrapped row bands on both its lines. A needs-you or a failed row mark draws on a one-cell chip of its own fill, so the mark keeps its chip wherever it stands. An open ask in the detail column draws on the ask fill, so it reads as the one filled block of the column.
+Every pane stands on the page inside its rule: the lists, the detail pane and its dock, the chat transcript, the composer between its two rules and the welcome block. The selected row's band is painted edge to edge across its list, so the row reads as one band from its first cell to its last, and a wrapped row bands on both its lines. A state glyph draws in its state's colour with no chip behind it. An open ask fills the detail pane inside its rule from the padding column on one side to the padding column on the other, so it reads as the one filled block of the pane.
 
 The page is measured at start. The screen writes an OSC 11 query before it draws, then reads the terminal's answer for up to 200 ms, and the first frame follows. A reply of luminance 0.18 or above picks the light pairs, and a reply below that or silence picks the dark pairs. An answer that arrives after the window is swallowed, so the screen never takes it for keys. `BOTS_NO_BG_QUERY=1` skips the query, and `--theme dark` or `--theme light` overrides it.
 
@@ -416,13 +412,13 @@ Each frame sits in a DEC mode 2026 bracket on a terminal, so the terminal swaps 
 
 A web link in a chat reply, a detail page or the detail column is wrapped in an OSC 8 pair only where the terminal reads one. `TERM_PROGRAM` has to be `Orca`, `iTerm.app`, `WezTerm` or `ghostty`, and the frame has to be neither mono nor ASCII. Only `http` and `https` links are wrapped, and a link of any other scheme stays plain text.
 
-The bots sidebar draws from 132 columns while a bot is installed. It takes the frame's columns 0 to 28, its divider draws in column 30 and the main pane starts at column 32. It opens with the count of bots, then two lines per bot while the column has the rows for them, and it marks the bot the main pane draws with `▌` in the first column of both lines. No key acts on it.
+The bots pane draws from 132 columns while a bot is installed. It takes the frame's columns 1 to 30, its rule included, under the title `Bots N`, and the main pane starts one blank column after it. It holds two lines per bot while the column has the rows for them, each bot's tile and name with its state mark after the name, and the bot the main pane draws stands on the selection band. No key acts on it.
 
 A phone keeps the selected row on screen. From 28 body rows and a pane narrower than 100 columns a list docks four lines of the selected row's detail under a rule at the bottom of the pane:
 
 | Frame | What it draws |
 |---|---|
-| 46x36 portrait | A body of 31 rows with those four lines docked under their rule. The bottom 16 rows, all a phone shows with its keyboard open, hold that detail, an open approval or the composer |
-| 92x12 landscape | A body of seven rows, below the 28 a dock needs, so no detail docks and the chat composer is one bare row |
+| 46x36 portrait | A pane of 32 text rows with those four lines docked under their rule. The bottom 16 rows, all a phone shows with its keyboard open, hold that detail, an open approval or the composer |
+| 92x12 landscape | A pane of eight text rows, below the 28 a dock needs, so no detail docks, and below the nine the composer's rules need, so the chat composer is one bare row |
 
 Both phone grids keep every fill, the 46x36 portrait with its docked detail and the 92x12 landscape with its one-row composer.

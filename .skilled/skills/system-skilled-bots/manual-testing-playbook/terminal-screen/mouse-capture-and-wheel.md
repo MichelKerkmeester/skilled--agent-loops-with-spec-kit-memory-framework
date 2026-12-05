@@ -1,7 +1,7 @@
 ---
 title: "BOT-071 -- The wheel moves one step at a time and the terminal keeps its own selection"
 description: "This scenario proves that with the mouse captured the wheel scrolls the chat transcript one line per notch, also while a draft is typed, moves the Activity selection one row, scrolls the help panel one row and walks the command menu one entry, that the terminal's own selection still works with the drag key the terminal names, and that `--no-mouse`, `--mouse` and `TERM=dumb` each set capture as the flag and the terminal say."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-071 -- The wheel moves one step at a time and the terminal keeps its own selection
@@ -150,7 +150,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: hold the terminal's own select key, `Fn` in macOS Terminal, `Option` in iTerm2 or `Shift` in most other terminals, drag across a transcript line, then release. Then press `Ctrl+D` twice to leave the screen.
 - Expected: the terminal paints its own selection over the dragged cells, because the terminal handled the drag and the screen never saw it.
-- Expected: the screen draws no selection ink of its own and copies nothing, so the status row names no `Copied` line and no selection is held in the screen.
+- Expected: the screen draws no selection ink of its own and copies nothing, so the status bar names no `Copied` line and no selection is held in the screen.
 - Expected: copying that selection is the terminal's own business, which by default copies on select in some terminals and waits for the terminal's copy key in others.
 - Expected: the first `Ctrl+D` draws the exit hint and the second quits the screen, which is what the hint names.
 
@@ -190,13 +190,13 @@ rm -rf "$W" && unset -f penv pbots pui
 - The focus mark `❯` moves one row per notch between the two `pb-chat` rows under `Done 2`.
 - The help panel moves one row per notch, names the `Mouse` section under capture, and names the one native-select row this terminal uses.
 - The command menu's focus mark `❯` and its title position move one entry per notch while `Commands` and the entry count stay put.
-- A drag with the terminal's select key selects with the terminal and draws no `Copied` line on the status row.
+- A drag with the terminal's select key selects with the terminal and draws no `Copied` line on the status bar.
 - `--no-mouse` and `TERM=dumb` leave the wheel to the terminal and leave the `Mouse` section out of help, and `--mouse` changes nothing.
 - The conversation still holds its forty messages and Activity still holds its two `done` rows.
 
 ### Evidence
 
-Copy the whole frame at seven decisive moments: after Turn 1 at the bottom of the transcript, where no marker stands, and one notch up, where the marker naming `Jump to bottom` and `End` stands; after Turn 2, where `draft line` stands in the composer and the transcript is scrolled; after Turn 3, where the focus mark `❯` stands on each of the two rows; after Turn 4, where the `Mouse` section names `wheel scroll` and this terminal's native-select row; after Turn 5, where the `Commands` title and the focus mark `❯` hold each of the two positions; and after Turn 6, where the terminal's selection is painted and the status row is bare. Keep the `Mouse` section absent, or the frame that shows it absent, for Turns 7 and 9, and the frame that shows it for Turn 8. Keep the build's `exit=0`, the two run exits, the seed line, and both reads with their outputs.
+Copy the whole frame at seven decisive moments: after Turn 1 at the bottom of the transcript, where no marker stands, and one notch up, where the marker naming `Jump to bottom` and `End` stands; after Turn 2, where `draft line` stands in the composer and the transcript is scrolled; after Turn 3, where the focus mark `❯` stands on each of the two rows; after Turn 4, where the `Mouse` section names `wheel scroll` and this terminal's native-select row; after Turn 5, where the `Commands` title and the focus mark `❯` hold each of the two positions; and after Turn 6, where the terminal's selection is painted and the status bar is bare. Keep the `Mouse` section absent, or the frame that shows it absent, for Turns 7 and 9, and the frame that shows it for Turn 8. Keep the build's `exit=0`, the two run exits, the seed line, and both reads with their outputs.
 
 ### Pass / Fail
 

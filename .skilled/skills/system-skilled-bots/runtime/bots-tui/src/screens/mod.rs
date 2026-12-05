@@ -140,7 +140,7 @@ fn draw_selection(frame: &mut Frame, state: &State, look: &Look) {
 fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
     let look = theme.look();
-    // A bar too narrow to hold its own warning hands the flag back, and the status row draws it.
+    // A bar too narrow to hold its own warning hands the flag back, and the status bar draws it.
     let overflow = header::draw_top_bar(frame, b.top, state, &look);
     // The status bar holds the keys at its left and the status line at its right, so the line is
     // measured first and the keys take the room it leaves.

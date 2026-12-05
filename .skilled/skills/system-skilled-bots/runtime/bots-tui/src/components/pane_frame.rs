@@ -56,6 +56,9 @@ pub struct Body {
 impl Body {
     /// A list row's detail page drawn over the whole body, laid out at the width of a page body so
     /// a narrow terminal reads every fact the side column draws.
+    ///
+    /// The page's first line, the bot and what it does now, stands on the pane's rule as its
+    /// title, as it does on the detail pane beside a list, and the blank line under it goes too.
     pub fn detail_page(
         area: Rect,
         sidebar: bool,
@@ -66,9 +69,18 @@ impl Body {
         } else {
             PaneKind::Page
         };
+        let mut lines = page(geometry(area, kind).width);
+        let title = if lines.is_empty() {
+            Line::default()
+        } else {
+            lines.remove(0)
+        };
+        if lines.first().is_some_and(|line| line.width() == 0) {
+            lines.remove(0);
+        }
         Body {
-            title: Line::default(),
-            lines: page(geometry(area, kind).width),
+            title,
+            lines,
             detail: Vec::new(),
             kind,
         }
@@ -783,6 +795,28 @@ mod tests {
                 "row {y} holds a docked fact below the dock height"
             );
         }
+    }
+
+    /// A detail page drawn over the whole body names the bot on its own rule, as the detail pane
+    /// beside a list does, so its first text row opens on the item's own words.
+    #[test]
+    fn a_detail_page_lifts_its_first_line_onto_the_rule() {
+        let body = Body::detail_page(Rect::new(0, 0, 80, 20), false, |_| {
+            vec![
+                Line::from("hello · 1 needs you"),
+                Line::from(""),
+                Line::from("Ship the release?"),
+            ]
+        });
+        let title: String = body
+            .title
+            .spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect();
+        assert_eq!(title, "hello · 1 needs you");
+        assert_eq!(body.lines.len(), 1);
+        assert_eq!(body.lines[0].to_string(), "Ship the release?");
     }
 
     /// A detail pane lifts the page's first line onto its rule as the title, and the blank line

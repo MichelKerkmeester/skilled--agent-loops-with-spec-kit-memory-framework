@@ -44,10 +44,10 @@ The six look tests in the crate root, one line each:
 
 | Test | What it proves |
 |---|---|
-| `vr_09_operator_turn_is_a_band_behind_its_text` | The operator's turn sits on a band behind its whole text and one cell past it at truecolor and 256 colours, and no cell of a mono turn carries a background. |
+| `vr_09_operator_turn_is_plain_text_on_the_page` | The operator's turn draws as plain text on the page, with no band behind it at any tier. |
 | `vr_09_reply_metadata_is_one_muted_line_after_the_text` | A reply's facts line holds the bot, the separator and an age in the muted ink, with no clock time and no month. |
 | `vr_09_composer_mark_turns_bold_while_typing` | The composer's mark takes the typing weight while a draft is written and the resting weight when it is not, and both rules keep one weight. |
-| `vr_09_composer_is_one_bare_row_under_eight_body_rows` | A body of seven rows gives the composer one bare row, and a body of eight gives it the two rules as well. |
+| `vr_09_composer_is_one_bare_row_under_nine_body_rows` | A body of eight text rows gives the composer one bare row, and a body of nine gives it the two rules as well. |
 | `vr_09_folded_ask_draws_from_28_body_rows` | The folded ask stands above the composer's top rule beside the sidebar from 28 body rows, and a narrower body hands the same sentence to the status row. |
 | `vr_09_transcript_starts_at_the_top_on_a_desktop` | A desktop transcript that fits reads from the top, two rows under the caption, while a narrow or short body keeps its newest turn above the composer and a filled desktop window keeps that same bottom edge. |
 

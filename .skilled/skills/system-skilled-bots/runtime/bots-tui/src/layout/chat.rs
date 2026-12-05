@@ -92,7 +92,7 @@ pub fn chat_width(state: &State) -> usize {
     .width
 }
 
-/// Whether the chat composer draws its two rules: a body of eight rows or more with a bot chosen.
+/// Whether the chat composer draws its two rules: a body of nine rows or more with a bot chosen.
 ///
 /// The composer draws in every state a chosen bot's read can leave the pane in, loading and failed
 /// included, so a key that types always types into a row the screen shows.

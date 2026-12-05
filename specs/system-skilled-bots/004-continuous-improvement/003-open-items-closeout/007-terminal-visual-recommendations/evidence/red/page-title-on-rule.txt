@@ -1,0 +1,8 @@
+thread 'components::pane_frame::tests::a_detail_page_lifts_its_first_line_onto_the_rule' (287341344) panicked at src/components/pane_frame.rs:805:9:
+assertion `left == right` failed
+  left: ""
+ right: "hello · 1 needs you"
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 554 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

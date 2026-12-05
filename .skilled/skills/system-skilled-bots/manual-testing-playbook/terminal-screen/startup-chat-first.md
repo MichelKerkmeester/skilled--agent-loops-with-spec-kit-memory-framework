@@ -1,7 +1,7 @@
 ---
 title: "BOT-059 -- Start-up opens on Chat with the composer focused"
 description: "This scenario proves that the screen opens on the Chat tab with `pb-chat · 1 bot ready`, `No run yet`, the five key lines `type + Enter`, `Alt+1 2 3`, `?`, `Esc /` and `click`, and `Message pb-chat` in the composer, that typing `1 2 3 ?` keeps every character in the draft with no tab change and no help panel, that Ctrl+U clears the draft and `?` then opens the key list with the `Ctrl+U clear` row, that Esc closes help and Esc again leaves typing to `Enter to type`, that a bare `1` outside typing resolves to no action, and that Ctrl+D twice exits."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-059 -- Start-up opens on Chat with the composer focused
@@ -101,7 +101,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 5 -- Ctrl+D twice leaves the screen
 
-- Expected: the first Ctrl+D draws `Second Ctrl+D quits` on the status row and the screen stays.
+- Expected: the first Ctrl+D draws `Second Ctrl+D quits` on the status bar and the screen stays.
 - Expected: the second Ctrl+D, pressed inside the two seconds the hint stands, closes the screen and returns to the shell, with `screen exit=0`.
 - Expected: the transcript read prints a JSON object whose `"messages"` array is empty, with `exit=0`, because the screen typed a draft, cleared it and sent nothing.
 
@@ -115,7 +115,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-Each turn's screen text as it appeared: the launch frame in full, the composer row after every key in turn 2, the composer row and the `Ctrl+U clear` row of the key list after Ctrl+U and `?`, the composer row after each Esc and the unchanged frame after `1`, the status row after the first Ctrl+D, the shell prompt with `screen exit=0`, and the transcript JSON with its empty `messages` array and its `exit=0`. The whole terminal transcript of the command block, with every `exit=` line, is the record of the run.
+Each turn's screen text as it appeared: the launch frame in full, the composer row after every key in turn 2, the composer row and the `Ctrl+U clear` row of the key list after Ctrl+U and `?`, the composer row after each Esc and the unchanged frame after `1`, the status bar after the first Ctrl+D, the shell prompt with `screen exit=0`, and the transcript JSON with its empty `messages` array and its `exit=0`. The whole terminal transcript of the command block, with every `exit=` line, is the record of the run.
 
 ### Pass / Fail
 

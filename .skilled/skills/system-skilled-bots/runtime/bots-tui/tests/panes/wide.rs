@@ -612,7 +612,7 @@ fn vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows() {
 }
 
 /// At 92x12 every screen draws without cutting a key: no list tab docks its detail, the chat
-/// composer stands between its two rules, the approval keeps every reply and the status bar keeps
+/// composer is one bare row, the approval keeps every reply and the status bar keeps
 /// whole labels.
 #[test]
 fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
@@ -649,8 +649,8 @@ fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
         assert_whole_footer(&drawn, rows, "Alt+1..4 tabs", "? help");
     }
 
-    // The pane's title moved onto its rule, so the body keeps eight text rows, the height the
-    // composer's two rules start at: the composer stands between them on the row above the last.
+    // The chat composer takes the body's last text row alone, with no rule above or below it, so
+    // the eight text rows keep both turns of a short conversation whole above it.
     let mut chat = base(cols, rows, Tab::Chat);
     chat.chat_view.bot = Some(BotId("hello".to_string()));
     land(&mut chat, Payload::Inbox(inbox_fixture()));
@@ -661,15 +661,13 @@ fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
         .position(|row| row.contains("Enter to type"))
         .expect("the chat draws no composer");
     assert_eq!(
-        composer,
-        last_body - 1,
-        "the composer does not stand between its rules: {composer} of {last_body}"
+        composer, last_body,
+        "the composer is not the body's one bare row: {composer} of {last_body}"
     );
-    for y in [composer - 1, composer + 1] {
+    for (y, row) in drawn.iter().enumerate().take(last_body + 1).skip(2) {
         assert!(
-            in_pane(&drawn[y]).contains(DOCK_RULE),
-            "the composer keeps no rule on row {y}: {:?}",
-            drawn[y]
+            !in_pane(row).contains(DOCK_RULE),
+            "the chat draws a rule over its bare composer on row {y}: {row:?}"
         );
     }
     assert_whole_footer(&drawn, rows, "Alt+1..4 tabs", "? help");

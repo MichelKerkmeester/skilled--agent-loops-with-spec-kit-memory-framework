@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.45.0
+version: 1.2.46.0
 ---
 
 # Skilled Bots User Guide
@@ -1087,9 +1087,9 @@ The screen opens on the Chat tab with the message line ready, so you can type an
 
 While the conversation has no message yet, a welcome block sits in the middle of the transcript space, above the message line. It names the bot, how many bots are ready and the bot's last run, then the main keys: `type + Enter` to send, `Alt+1 2 3` for the other tabs, `?` for every key, `Esc /` for the command menu and, while the screen holds the mouse, `click` for any tab, row or button. Each key line also takes a click. It says so instead when the conversation is still loading, when the read failed, or when the repository has no bot yet, where it names `/bots:create`. On a short window it drops lines from the bottom and then shows only `? help`. The empty message line reads `Message <bot>` while you type.
 
-In an open ask, a click on a choice does what its number and `Enter` do: `Deny` answers at once, and the choice that stops asking for a while opens its confirm line first, which only `Enter` (or a click on `Enter confirm` in the footer) accepts.
+In an open ask, a click on a choice does what its number and `Enter` do: `Deny` answers at once, and the choice that stops asking for a while opens its confirm line first, which only `Enter` (or a click on `Enter confirm` on the status bar) accepts.
 
-A chat failure stands on its own row just above the message line: its mark, what went wrong and the key that acts on it, `Enter send again` for a refused send whose text is back in the line, or `r retry` (`Esc r retry` while you type) for a failed read. A click on that key does the same. The status row at the bottom keeps the notices about the whole screen. On a short window the failure moves to the status row. A click in the message line starts typing, and once you type it puts the caret on the character you clicked.
+A chat failure stands on its own row just above the message line: its mark, what went wrong and the key that acts on it, `Enter send again` for a refused send whose text is back in the line, or `r retry` (`Esc r retry` while you type) for a failed read. A click on that key does the same. The status bar at the bottom keeps the notices about the whole screen. On a short window the failure moves to the status bar. A click in the message line starts typing, and once you type it puts the caret on the character you clicked.
 
 The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you type a message. A terminal sends `Alt+1` as `Esc` then the digit, so `Esc` followed by `1` does the same:
 
@@ -1104,36 +1104,38 @@ From 132 columns a column of bots stands at the left of the body. It lists the b
 
 `bots ui --bell` posts a desktop notification for each question that starts waiting while the screen is open, named by its bot and the first words of the question, such as `bots: pb-ask asks: Ship the release notes now?`, with `(+1 more)` when one read brings two. An item answered and another raised between two reads still rings for the new one, and an item rings once however many reads list it. iTerm2, WezTerm and Ghostty show an OSC 9 notification, Kitty its own OSC 99 one, tmux gets the wrapped form and the plain bell, and any other terminal the plain bell. A failure notice the runtime files for a failed run rings as `bots: <bot> run failed`, never as a question. Started with `--bell-failed`, the binary also posts `bots: <bot> run failed` once for each run that fails while it is open and left no failure notice, so one failure posts one notice. The `bots ui` verb does not pass `--bell-failed` yet, so start the binary directly for it: `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> --bell-failed`.
 
+The frame has three bands. The tab strip on the first row holds the brand, the four tabs with the one you are on standing on a solid accent chip, and at its right end the age of the screen's read, as `read 4s ago`. The panes fill the rows between, each inside a thin rounded rule with its title on the top edge: the Activity title counts what needs you, what works and what failed, the Inbox title counts what waits and what expired, a chat names its bot and its message count, and the pane beside a list names the selected bot and what it does now. The status bar on the last row names the keys that act now, the key in the accent and its label quiet, and its right end holds a failure, a toast, a finished run or the exit hint while one stands.
+
 The frame below is the Activity tab with rows, at 80 columns by 24 rows:
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
-Activity · 7 groups · 10 rows
-
-Needs you
-› ! hello            needs_you   2m ago
-  ! digest           needs_you   9m ago
-Working
-  · nightly-report   working     now
-Scheduled
-  ○ digest           scheduled   in 3h
-  ○ nightly-report   scheduled   in 5h
-Done
-  ✓ hello            done        12m ago
-Stopped
-  – archive          stopped     1h ago
-Failed
-  ✗ nightly-report   failed      4m ago
-Recurring
-! 2 pending approvals · Alt+2 → inbox
-1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ Activity · 2 need you · 1 working · 1 failed ─────────────────────────────╮
+ │ Needs you 2                                                                │
+ │ ❯ ● hello                                                           9d ago │
+ │     Ship the release?                                                      │
+ │   ● digest                                                          9d ago │
+ │     Which channel?                                                         │
+ │                                                                            │
+ │ Working 1                                                                  │
+ │   ◑ nightly-report                                                     now │
+ │                                                                            │
+ │ Scheduled 2                                                                │
+ │   ◌ digest                                                          9d ago │
+ │   ◌ nightly-report                                                  9d ago │
+ │                                                                            │
+ │ Done 1                                                                     │
+ │   ✓ hello                                                           9d ago │
+ │                                                                            │
+ │ Stopped 1                                                                  │
+ │   ⊘ archive                                                        10d ago │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter answer   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
 ```
 
-The header reads `bots · <n> bots · index <age>`, and `bots · 1 bot · index <age>` when the status read lists one bot. The same row carries a right-aligned flag: `status failed` when the status read failed, `stale <age>` when the index is stale or `listener down: <channel>, <channel>` when a listener is down, each channel listed once and sorted. When the title and the flag do not both fit the row, the frame draws the flag alone. The active tab is wrapped in `[ ]`, the banner counts the items waiting on an answer and the footer holds two lines of key labels. The body holds 17 rows at this size, and the pane's title and its blank line leave 15 for the list, so the two Recurring rows sit one page-step below the `Recurring` heading. `PgDn` reaches them.
+From 100 columns the selected row's details stand in a pane of their own beside the list. The strip's right end carries a flag in place of the read age while one stands: `status failed` when the status read failed, `stale <age>` when the index is stale or `listener down: <channel>, <channel>` when a listener is down, each channel listed once and sorted. A strip too narrow for its tabs and the flag drops the brand and collapses the other tabs to their digits, and a flag it still cannot hold moves to the status bar.
 
 A failed read never blanks a pane that has rows. The rows from the last good read stay on screen and the pane title reads `<Pane> · stale <age>` in place of its counts, where the age is the largest whole unit that fits: `59s`, `2m`, `3h` or `2d`.
 
@@ -1167,7 +1169,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `r` | Read the visible tab again at once |
 | `d` | Open the selected row's detail over the whole body on the Activity and Routines tabs, where the body draws no detail column beside the list, and `d` or `Esc` closes it with the same row still selected |
 | `Esc` | Return to the tab and row a drill left, after a first `Esc` closes an open prompt, menu, help panel or detail, and do nothing where no drill is pending |
-| `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint. The footer names `Ctrl+D exit` only, and help lists both |
+| `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint. The status bar names `Ctrl+D exit` only, and help lists both |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 | `Alt+N` | Open the next question that waits on you on the Inbox tab, from any tab and while you type a message, as 6.4 describes. On macOS the terminal must send Option as Meta, or Option types a character instead |
@@ -1202,7 +1204,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `PgUp` and `PgDn` | Page up or down |
 | `Enter` | Open the selected item on the Inbox tab, the bot's open prompt from a needs-you Activity row and a routine's last run on Activity from Routines |
 
-`Enter` opens on the Activity, Inbox and Routines tabs. The Chat tab draws no list, so `Enter` there starts typing a message instead. The footer's first line leads with what `Enter` does on the selected row: `Enter answer` on a needs-you row of the Activity tab and `Enter open` on the Inbox tab. A list offers select, page and open with no filter of its own. The row filter is the menu command `filter <text>`.
+`Enter` opens on the Activity, Inbox and Routines tabs. The Chat tab draws no list, so `Enter` there starts typing a message instead. The status bar leads with what `Enter` does on the selected row: `Enter answer` on a needs-you row of the Activity tab and `Enter open` on the Inbox tab. A list offers select, page and open with no filter of its own. The row filter is the menu command `filter <text>`.
 
 **The command menu**:
 
@@ -1255,7 +1257,7 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 | Any printable character | Add it to the message |
 | `@` at a word start | Open the file list: the files of the folder you started `bots ui` in, from `git ls-files` inside a repository or a four-level walk outside one, either given up as `no files` after two seconds, dot paths left out, every path read and at most 200 matches shown, with no file read. Type to narrow it, so a file deep in a large repository is found by its name, `Up` and `Down` to move, `Enter` to put the highlighted path in place of the `@` and what you typed, without sending. `Esc`, a space or a `Backspace` past the `@` closes it and keeps your text, and with no match it says `no files` |
 | `Enter` while a reply is still coming | Queue the message: it waits, muted, right above the message line and goes out as typed once the reply is in. One message waits at a time. If the first send fails, both go back into the message line, the failed one first |
-| `Ctrl+G` | Edit the message in your own editor, `VISUAL` or else `EDITOR`. The screen steps aside until the editor exits, then what you saved is the message. With neither set, or an editor that fails, the status row says so and the message stays |
+| `Ctrl+G` | Edit the message in your own editor, `VISUAL` or else `EDITOR`. The screen steps aside until the editor exits, then what you saved is the message. With neither set, or an editor that fails, the status bar says so and the message stays |
 | `Enter` | Send the message, unless a send is already out |
 | `Left` and `Right` | Move the caret one character |
 | `Home` and `End` | Move the caret to the start or the end of its line |
@@ -1335,17 +1337,17 @@ You get the item answered without leaving the screen, and the row keeps the outc
 
 The overlay's last line is its `status` field, and it reads one of six things: `ready`, `typing · single-key shortcuts paused`, `sending…  keys locked`, `waiting for Enter · nothing is written yet` while the grant row's confirm line is open, the refusal's first stderr line or `This item is no longer open. Esc closes.` While a send is out every answer key is a no-op. A landed answer closes the overlay and puts the outcome word on the row: `denied` for a deny, `approved` for an approve and `answered` for a typed line or a picked option. The word stays until the next successful inbox read, which is the next 5-second poll.
 
-**Answer one after another.** `Alt+N` opens the next question that waits on you from any tab, the Chat composer included, which keeps its draft. It selects the Inbox tab and opens the oldest waiting item, in the inbox's oldest-first order. Pressed again in the open prompt it moves to the item after, and after the last it wraps to the first. A prompt `Alt+N` opened moves on by itself: once its answer lands, the next waiting item opens instead of the prompt closing, and when nothing waits the status row reads `nothing waits on you` for about three seconds. A prompt opened with `Enter` closes on a landed answer as before. An answer you were typing when `Alt+N` moved on is kept, and the prompt opens on it again when the walk comes back to its item. `Alt+N` clears an Inbox row filter, so the item it opens is never hidden behind one.
+**Answer one after another.** `Alt+N` opens the next question that waits on you from any tab, the Chat composer included, which keeps its draft. It selects the Inbox tab and opens the oldest waiting item, in the inbox's oldest-first order. Pressed again in the open prompt it moves to the item after, and after the last it wraps to the first. A prompt `Alt+N` opened moves on by itself: once its answer lands, the next waiting item opens instead of the prompt closing, and when nothing waits the status bar reads `nothing waits on you` for about three seconds. A prompt opened with `Enter` closes on a landed answer as before. An answer you were typing when `Alt+N` moved on is kept, and the prompt opens on it again when the walk comes back to its item. `Alt+N` clears an Inbox row filter, so the item it opens is never hidden behind one.
 
-A refusal keeps the overlay open with the first stderr line in the panel and in the status row, and the answer keys are live again with the typed line kept. Three refusals move the overlay to gone instead: `item-unknown`, `item-expired` and `item-answered-differently`. Any other refusal moves it to gone too when the item is no longer listed as open.
+A refusal keeps the overlay open with the first stderr line in the panel and in the status bar, and the answer keys are live again with the typed line kept. Three refusals move the overlay to gone instead: `item-unknown`, `item-expired` and `item-answered-differently`. Any other refusal moves it to gone too when the item is no longer listed as open.
 
-On a decision that carries a grant, the list holds one row more. Picking that row opens a confirm line under it, `confirm  Approve this and stop asking for <kind> from <bot> until <time>?`, and the status row reads `waiting for Enter · nothing is written yet`. `Enter` sends `bots answer --scope always --expires 1 --repo <checkout> -- <id> approve`, and the row takes the outcome word `approved`, the same as an approve once. `Esc` writes nothing and puts the cursor back on the grant row.
+On a decision that carries a grant, the list holds one row more. Picking that row opens a confirm line under it, `confirm  Approve this and stop asking for <kind> from <bot> until <time>?`, and the status bar reads `waiting for Enter · nothing is written yet`. `Enter` sends `bots answer --scope always --expires 1 --repo <checkout> -- <id> approve`, and the row takes the outcome word `approved`, the same as an approve once. `Esc` writes nothing and puts the cursor back on the grant row.
 
-An answer has a 30-second deadline and it is not a kill. The screen stops waiting and reports `bots-ui: answer timed out after 30s, it may have landed`, and the answer may still land. A timeout or a cancel leaves the outcome unknown, and only then does the prompt draw the command it sent above its status line, wrapped to the panel width: `Re-run: bots answer --scope <once|deny> --repo <checkout> -- <id> <text>`. A standing grant sends `--scope always --expires 1`, so its line reads `Re-run: bots answer --scope always --expires 1 --repo <checkout> -- <id> <text>`. A panel too short to show it hides the line behind the `↓n` count until `PgDn` pages to it. The status row also shows the same command when the whole line fits. Read the item again with `bots inbox` before you run that command, because the first answer may have landed after the screen stopped waiting.
+An answer has a 30-second deadline and it is not a kill. The screen stops waiting and reports `bots-ui: answer timed out after 30s, it may have landed`, and the answer may still land. A timeout or a cancel leaves the outcome unknown, and only then does the prompt draw the command it sent above its status line, wrapped to the panel width: `Re-run: bots answer --scope <once|deny> --repo <checkout> -- <id> <text>`. A standing grant sends `--scope always --expires 1`, so its line reads `Re-run: bots answer --scope always --expires 1 --repo <checkout> -- <id> <text>`. A panel too short to show it hides the line behind the `↓n` count until `PgDn` pages to it. The status bar also shows the same command when the whole line fits. Read the item again with `bots inbox` before you run that command, because the first answer may have landed after the screen stopped waiting.
 
 `PgUp` and `PgDn` page the view by the panel's own height and drop a cursor whose row the page left behind. A digit on a row out of view moves the cursor there and sends nothing, and `Enter` on a row out of view pages toward it and sends nothing. The same holds for `Enter` on a confirm line out of view. Opening the confirm line moves the view the least it takes to show the grant row and the whole line, and where both do not fit the confirm line comes into view from its first line.
 
-The panel is capped at 100 columns and 17 rows, and it draws the question and each option as its own line. At 80 by 24 the panel is 17 rows, its inner height is 15 and the status row takes one, so 14 content lines show at once. A line break in the question is written as `?`, and text wraps at word breaks to the panel width so nothing is cut.
+The panel is capped at 100 columns and 17 rows, and it draws the question and each option as its own line. At 80 by 24 the panel is 17 rows, its inner height is 15 and the status bar takes one, so 14 content lines show at once. A line break in the question is written as `?`, and text wraps at word breaks to the panel width so nothing is cut.
 
 ### 6.5 Chat from the Chat tab
 
@@ -1358,7 +1360,7 @@ You get one conversation with one bot, read and written from the screen, and the
 
 The first visit chooses the bot for you when the status read lists one and opens the picker when it lists more.
 
-Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status row and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
+Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status bar and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
 The pane reads the conversation when the tab opens, when you choose a bot, on every refresh while the tab is open and after each send, each with a 10-second deadline, and it reads the conversation list when the picker opens. A read that fails keeps the messages from the last successful read on screen and says so.
 
@@ -1374,7 +1376,7 @@ You get a screen that reads on a terminal without colour, without Unicode glyphs
 bots ui --ascii
 ```
 
-`*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - ` and the command menu and overlay borders draw `+`, `-` and `|`. A symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
+`*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so a `·` separator draws ` - ` and the pane rules, the command menu and the overlay borders draw `+`, `-` and `|`. A symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
 
 `--mono` draws the screen without colour, and the binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`. `bots ui` passes `--mono` only when `NO_COLOR` is a value that is not empty, and the binary reads both variables itself, so a direct run draws mono too. In Mono all thirteen colours reset. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
 
@@ -1392,11 +1394,11 @@ The screen takes the mouse by default. `--no-mouse` leaves it to the terminal:
 bots ui --no-mouse
 ```
 
-`--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never take the mouse. While the screen holds it: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key, also while you type a message, which keeps the draft, or a list row the same as the arrow keys, while a click on the caption line, a heading, a blank row or the detail column selects nothing. A click keeps the window a list draws, so a second click on the same row selects it again. While the screen holds the mouse it also selects text itself, as Claude Code's fullscreen mode does: drag across the transcript or a panel to select, double-click a word, a file path or a link to select it and triple-click a line to select the line. The selection draws reversed and is copied when you let go, and `Ctrl+Shift+C` copies it again. A copy from the transcript reads as the messages were written: a wrapped line joins back into one, so a long link pastes whole, and the turns' marks and facts lines stay out. The copy goes to `pbcopy` on macOS and to `wl-copy`, `xclip` or `xsel` on Linux, and inside tmux to the tmux paste buffer as well, loaded with `-w` so tmux 3.2 and later pass it on to your terminal's clipboard while tmux's `set-clipboard` is `on` or `external`, the default. Over SSH (`SSH_CONNECTION` set) outside tmux it goes to your own terminal's clipboard through OSC 52. Inside tmux over SSH the tmux path alone carries it, since tmux drops an OSC 52 a program writes unless `set-clipboard` is `on`. A short line on the status row names where the copy went, says OSC 52 was sent, since a terminal never confirms it, or says why the copy failed. An arrow key, `Enter`, typing, a wheel step, a tab change, a resize or a read that changes the text under the selection clears it. `Cmd`-click on macOS, or `Ctrl`-click elsewhere, opens an `http` or `https` link in a reply in your browser, from either part of a link the transcript wraps, and a plain click on a link selects nothing. While the transcript is scrolled up a `Jump to bottom` line stands above the input, and a click on it or `End` jumps back to the newest message. To use the terminal's own selection instead, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in VS Code, Cursor and most other terminals, as Claude Code's own fullscreen guide lists them. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag native select`, `Option-drag native select` or `Shift-drag native select`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection and its copy-on-select keep working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll`, `click select`, the selection, copy and link keys and the native selection key in a `Mouse` group only while the mouse is captured, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+`--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never take the mouse. While the screen holds it: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key, also while you type a message, which keeps the draft, or a list row the same as the arrow keys, while a click on a pane's rule, a heading, a blank row or the detail pane selects nothing. A click keeps the window a list draws, so a second click on the same row selects it again. While the screen holds the mouse it also selects text itself, as Claude Code's fullscreen mode does: drag across the transcript or a panel to select, double-click a word, a file path or a link to select it and triple-click a line to select the line. The selection draws reversed and is copied when you let go, and `Ctrl+Shift+C` copies it again. A copy from the transcript reads as the messages were written: a wrapped line joins back into one, so a long link pastes whole, and the turns' marks and facts lines stay out. The copy goes to `pbcopy` on macOS and to `wl-copy`, `xclip` or `xsel` on Linux, and inside tmux to the tmux paste buffer as well, loaded with `-w` so tmux 3.2 and later pass it on to your terminal's clipboard while tmux's `set-clipboard` is `on` or `external`, the default. Over SSH (`SSH_CONNECTION` set) outside tmux it goes to your own terminal's clipboard through OSC 52. Inside tmux over SSH the tmux path alone carries it, since tmux drops an OSC 52 a program writes unless `set-clipboard` is `on`. A short line on the status bar names where the copy went, says OSC 52 was sent, since a terminal never confirms it, or says why the copy failed. An arrow key, `Enter`, typing, a wheel step, a tab change, a resize or a read that changes the text under the selection clears it. `Cmd`-click on macOS, or `Ctrl`-click elsewhere, opens an `http` or `https` link in a reply in your browser, from either part of a link the transcript wraps, and a plain click on a link selects nothing. While the transcript is scrolled up a `Jump to bottom` line stands above the input, and a click on it or `End` jumps back to the newest message. To use the terminal's own selection instead, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in VS Code, Cursor and most other terminals, as Claude Code's own fullscreen guide lists them. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag native select`, `Option-drag native select` or `Shift-drag native select`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection and its copy-on-select keep working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll`, `click select`, the selection, copy and link keys and the native selection key in a `Mouse` group only while the mouse is captured, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
-The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
+The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the three bands draw with four text rows inside the pane's rule. Below 100 columns the list draws across the whole width, from 100 columns the selected row's details stand in a pane of their own beside it, one blank column past the list's rule, and from 132 columns the bots pane stands at the left.
 
-A narrow terminal loses whole labels rather than cutting one in half, and it keeps them by priority rather than from the right: `Ctrl+D exit` first, then `? help`, then the other close and quit keys, then the rest in the line's order. So `Ctrl+D exit` survives a footer too narrow for the help key, and a label that does not fit is skipped rather than ending the line. The Chat tab's first footer line is 67 columns and its second is 55. The chat keys all carry the same priority, so below 67 columns they drop from the right: `Enter type` first, then `PgUp/PgDn page`, then `↑↓ scroll`. The Inbox line is 70 columns, and `Enter open` is the first label it loses below that width.
+A narrow terminal loses whole labels rather than cutting one in half, and it keeps them by priority rather than from the right: `Ctrl+D exit` first, then `? help`, then the other close and quit keys, then the rest in the line's order. The selected row's own action, such as `Enter answer`, stays first. So `Ctrl+D exit` survives a status bar too narrow for the help key, and a label that does not fit is skipped rather than ending the line. On Activity with a waiting row selected the bar reads `Enter answer   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit` at 80 columns, `Enter answer  Alt+1..4 tabs  ? help  Ctrl+D exit` at 60 and `Enter answer  ? help  Ctrl+D exit` at 40.
 
 ### 6.7 When it will not open
 

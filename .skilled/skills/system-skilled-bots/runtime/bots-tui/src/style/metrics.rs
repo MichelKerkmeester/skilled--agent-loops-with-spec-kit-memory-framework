@@ -79,8 +79,11 @@ pub const PROMPT_LABEL: usize = 9;
 /// The display lines one routine takes, read by the key logic to find where a routine starts.
 pub const ROUTINE_LINES: usize = 4;
 
-/// The body rows from which the composer draws its rules, read by the key logic to size the view.
-pub const COMPOSER_FRAMED_ROWS: usize = 8;
+/// The text rows from which the composer draws its rules, read by the key logic to size the view.
+///
+/// A landscape phone's pane holds eight text rows, and the three a framed composer takes would cut
+/// a two-turn conversation, so the rules start one row higher.
+pub const COMPOSER_FRAMED_ROWS: usize = 9;
 
 /// The body rows from which the chat pane folds its bot's open ask above the composer, read by the
 /// key logic through the transcript's rows and by the pane through the row it takes.

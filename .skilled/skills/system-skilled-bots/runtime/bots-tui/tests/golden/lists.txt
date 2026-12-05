@@ -21068,14 +21068,14 @@ cursor 5,7
 === sizes: the chat composer 40x12 color
  1  2 (2)  3  4 Chat        read 0s ago
  ╭─ hello · 4 messages ───────────────╮
+ │                                    │
  │   ↑ 3 earlier messages · PgUp · @… │
  │                                    │
  │ • Two threads wait on you: the     │
  │   release notes and the cache key. │
+ │   digest · 9m ago                  │
  │                                    │
- │ ───────────────────────── hello ── │
  │ ❯ zq7                              │
- │ ────────────────────────────────── │
  ╰────────────────────────────────────╯
  Enter send  Esc leave  Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
@@ -21090,9 +21090,9 @@ style 1:1-3 fg=Blue bg=Reset mod=NONE
 style 1:4-21 fg=Blue bg=Reset mod=BOLD
 style 1:22-38 fg=Blue bg=Reset mod=NONE
 style 2:1-1 fg=Blue bg=Reset mod=NONE
-style 2:35-36 fg=Reset bg=Reset mod=DIM
 style 2:38-38 fg=Blue bg=Reset mod=NONE
 style 3:1-1 fg=Blue bg=Reset mod=NONE
+style 3:35-36 fg=Reset bg=Reset mod=DIM
 style 3:38-38 fg=Blue bg=Reset mod=NONE
 style 4:1-1 fg=Blue bg=Reset mod=NONE
 style 4:38-38 fg=Blue bg=Reset mod=NONE
@@ -21101,13 +21101,12 @@ style 5:38-38 fg=Blue bg=Reset mod=NONE
 style 6:1-1 fg=Blue bg=Reset mod=NONE
 style 6:38-38 fg=Blue bg=Reset mod=NONE
 style 7:1-1 fg=Blue bg=Reset mod=NONE
-style 7:3-36 fg=Reset bg=Reset mod=DIM
+style 7:3-19 fg=Reset bg=Reset mod=DIM
 style 7:38-38 fg=Blue bg=Reset mod=NONE
 style 8:1-1 fg=Blue bg=Reset mod=NONE
-style 8:3-3 fg=Blue bg=Reset mod=BOLD
 style 8:38-38 fg=Blue bg=Reset mod=NONE
 style 9:1-1 fg=Blue bg=Reset mod=NONE
-style 9:3-36 fg=Reset bg=Reset mod=DIM
+style 9:3-3 fg=Blue bg=Reset mod=BOLD
 style 9:38-38 fg=Blue bg=Reset mod=NONE
 style 10:1-38 fg=Blue bg=Reset mod=NONE
 style 11:1-5 fg=Blue bg=Reset mod=BOLD
@@ -21116,7 +21115,7 @@ style 11:13-15 fg=Blue bg=Reset mod=BOLD
 style 11:16-21 fg=Reset bg=Reset mod=DIM
 style 11:24-29 fg=Blue bg=Reset mod=BOLD
 style 11:30-34 fg=Reset bg=Reset mod=DIM
-cursor 5,8
+cursor 5,9
 
 === sizes: the chat composer 60x16 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
@@ -21559,14 +21558,14 @@ cursor 5,5
 === composer: the rules at the six-row threshold 80x12 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
  ╭─ hello · 4 messages ───────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
  │   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads  │
  │                                                                            │
  │ • Two threads wait on you: the release notes and the cache key.            │
  │   digest · 9m ago                                                          │
  │                                                                            │
- │ ───────────────────────────────────────────────────────────────── hello ── │
  │ ❯ zq7                                                                      │
- │ ────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────╯
  Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -21585,25 +21584,23 @@ style 1:1-3 fg=Blue bg=Reset mod=NONE
 style 1:4-21 fg=Blue bg=Reset mod=BOLD
 style 1:22-78 fg=Blue bg=Reset mod=NONE
 style 2:1-1 fg=Blue bg=Reset mod=NONE
-style 2:35-75 fg=Reset bg=Reset mod=DIM
 style 2:78-78 fg=Blue bg=Reset mod=NONE
 style 3:1-1 fg=Blue bg=Reset mod=NONE
 style 3:78-78 fg=Blue bg=Reset mod=NONE
 style 4:1-1 fg=Blue bg=Reset mod=NONE
+style 4:35-75 fg=Reset bg=Reset mod=DIM
 style 4:78-78 fg=Blue bg=Reset mod=NONE
 style 5:1-1 fg=Blue bg=Reset mod=NONE
-style 5:3-19 fg=Reset bg=Reset mod=DIM
 style 5:78-78 fg=Blue bg=Reset mod=NONE
 style 6:1-1 fg=Blue bg=Reset mod=NONE
 style 6:78-78 fg=Blue bg=Reset mod=NONE
 style 7:1-1 fg=Blue bg=Reset mod=NONE
-style 7:3-76 fg=Reset bg=Reset mod=DIM
+style 7:3-19 fg=Reset bg=Reset mod=DIM
 style 7:78-78 fg=Blue bg=Reset mod=NONE
 style 8:1-1 fg=Blue bg=Reset mod=NONE
-style 8:3-3 fg=Blue bg=Reset mod=BOLD
 style 8:78-78 fg=Blue bg=Reset mod=NONE
 style 9:1-1 fg=Blue bg=Reset mod=NONE
-style 9:3-76 fg=Reset bg=Reset mod=DIM
+style 9:3-3 fg=Blue bg=Reset mod=BOLD
 style 9:78-78 fg=Blue bg=Reset mod=NONE
 style 10:1-78 fg=Blue bg=Reset mod=NONE
 style 11:1-5 fg=Blue bg=Reset mod=BOLD
@@ -21614,19 +21611,19 @@ style 11:32-34 fg=Blue bg=Reset mod=BOLD
 style 11:35-40 fg=Reset bg=Reset mod=DIM
 style 11:44-49 fg=Blue bg=Reset mod=BOLD
 style 11:50-54 fg=Reset bg=Reset mod=DIM
-cursor 5,8
+cursor 5,9
 
 === composer: the rules at the six-row threshold 80x12 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
  +- hello - 4 messages -------------------------------------------------------+
+ |                                                                            |
+ |                                                                            |
  |   ^ 3 earlier messages - PgUp - @digest summarize the open review threads  |
  |                                                                            |
  | + Two threads wait on you: the release notes and the cache key.            |
  |   digest - 9m ago                                                          |
  |                                                                            |
- | ----------------------------------------------------------------- hello -- |
  | > zq7                                                                      |
- | -------------------------------------------------------------------------- |
  +----------------------------------------------------------------------------+
  Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -21645,25 +21642,23 @@ style 1:1-3 fg=Blue bg=Reset mod=NONE
 style 1:4-21 fg=Blue bg=Reset mod=BOLD
 style 1:22-78 fg=Blue bg=Reset mod=NONE
 style 2:1-1 fg=Blue bg=Reset mod=NONE
-style 2:35-75 fg=Reset bg=Reset mod=DIM
 style 2:78-78 fg=Blue bg=Reset mod=NONE
 style 3:1-1 fg=Blue bg=Reset mod=NONE
 style 3:78-78 fg=Blue bg=Reset mod=NONE
 style 4:1-1 fg=Blue bg=Reset mod=NONE
+style 4:35-75 fg=Reset bg=Reset mod=DIM
 style 4:78-78 fg=Blue bg=Reset mod=NONE
 style 5:1-1 fg=Blue bg=Reset mod=NONE
-style 5:3-19 fg=Reset bg=Reset mod=DIM
 style 5:78-78 fg=Blue bg=Reset mod=NONE
 style 6:1-1 fg=Blue bg=Reset mod=NONE
 style 6:78-78 fg=Blue bg=Reset mod=NONE
 style 7:1-1 fg=Blue bg=Reset mod=NONE
-style 7:3-76 fg=Reset bg=Reset mod=DIM
+style 7:3-19 fg=Reset bg=Reset mod=DIM
 style 7:78-78 fg=Blue bg=Reset mod=NONE
 style 8:1-1 fg=Blue bg=Reset mod=NONE
-style 8:3-3 fg=Blue bg=Reset mod=BOLD
 style 8:78-78 fg=Blue bg=Reset mod=NONE
 style 9:1-1 fg=Blue bg=Reset mod=NONE
-style 9:3-76 fg=Reset bg=Reset mod=DIM
+style 9:3-3 fg=Blue bg=Reset mod=BOLD
 style 9:78-78 fg=Blue bg=Reset mod=NONE
 style 10:1-78 fg=Blue bg=Reset mod=NONE
 style 11:1-5 fg=Blue bg=Reset mod=BOLD
@@ -21674,7 +21669,7 @@ style 11:32-34 fg=Blue bg=Reset mod=BOLD
 style 11:35-40 fg=Reset bg=Reset mod=DIM
 style 11:44-49 fg=Blue bg=Reset mod=BOLD
 style 11:50-54 fg=Reset bg=Reset mod=DIM
-cursor 5,8
+cursor 5,9
 
 === composer: the rules at the six-row threshold 80x13 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago

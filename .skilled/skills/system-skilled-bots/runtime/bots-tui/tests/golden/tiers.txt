@@ -7250,14 +7250,14 @@ style 35:42-45 fg=Reset bg=Indexed(236) mod=NONE
 === tiers: chat 92x12 c256
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                          read 0s ago
  ╭─ hello · 4 messages ───────────────────────────────────────────────────────────────────╮
+ │                                                                                        │
+ │                                                                                        │
  │   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads              │
  │                                                                                        │
  │ • Two threads wait on you: the release notes and the cache key.                        │
  │   digest · 9m ago                                                                      │
  │                                                                                        │
- │ ───────────────────────────────────────────────────────────────────────────── hello ── │
  │ ❯ Enter to type                                                                        │
- │ ────────────────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
@@ -7290,25 +7290,23 @@ style 1:1-3 fg=Indexed(32) bg=Reset mod=NONE
 style 1:4-21 fg=Indexed(32) bg=Reset mod=BOLD
 style 1:22-90 fg=Indexed(32) bg=Reset mod=NONE
 style 2:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 2:35-75 fg=Indexed(244) bg=Reset mod=NONE
 style 2:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 3:1-1 fg=Indexed(32) bg=Reset mod=NONE
 style 3:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 4:1-1 fg=Indexed(32) bg=Reset mod=NONE
+style 4:35-75 fg=Indexed(244) bg=Reset mod=NONE
 style 4:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 5:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 5:3-19 fg=Indexed(244) bg=Reset mod=NONE
 style 5:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 6:1-1 fg=Indexed(32) bg=Reset mod=NONE
 style 6:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 7:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 7:3-88 fg=Indexed(244) bg=Reset mod=NONE
+style 7:3-19 fg=Indexed(244) bg=Reset mod=NONE
 style 7:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 8:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 8:3-17 fg=Indexed(244) bg=Reset mod=NONE
 style 8:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 9:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 9:3-88 fg=Indexed(244) bg=Reset mod=NONE
+style 9:3-17 fg=Indexed(244) bg=Reset mod=NONE
 style 9:90-90 fg=Indexed(32) bg=Reset mod=NONE
 style 10:1-90 fg=Indexed(32) bg=Reset mod=NONE
 style 11:0-0 fg=Reset bg=Indexed(236) mod=NONE
@@ -8086,14 +8084,14 @@ style 35:42-45 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 === tiers: chat 92x12 rgb
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                          read 0s ago
  ╭─ hello · 4 messages ───────────────────────────────────────────────────────────────────╮
+ │                                                                                        │
+ │                                                                                        │
  │   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads              │
  │                                                                                        │
  │ • Two threads wait on you: the release notes and the cache key.                        │
  │   digest · 9m ago                                                                      │
  │                                                                                        │
- │ ───────────────────────────────────────────────────────────────────────────── hello ── │
  │ ❯ Enter to type                                                                        │
- │ ────────────────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
@@ -8126,25 +8124,23 @@ style 1:1-3 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 1:4-21 fg=Rgb(0, 135, 215) bg=Reset mod=BOLD
 style 1:22-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 2:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 2:35-75 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 2:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 3:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 3:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 4:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
+style 4:35-75 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 4:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 5:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 5:3-19 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 5:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 6:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 6:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 7:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 7:3-88 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 7:3-19 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 7:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 8:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 8:3-17 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 8:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 9:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 9:3-88 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 9:3-17 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 9:90-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 10:1-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 11:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
@@ -12377,9 +12373,7 @@ cursor 5,36
 
 === tiers: detail page 80x24 c256
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────╮
- │ hello · 1 needs you                                                        │
- │                                                                            │
+ ╭─ hello · 1 needs you ──────────────────────────────────────────────────────╮
  │ Ship the release?                                                          │
  │ Wants your approval · Alt+2 → inbox                                        │
  │                                                                            │
@@ -12388,6 +12382,8 @@ cursor 5,36
  │                                                                            │
  │ Activity 1                                                                 │
  │   ✓ Done · 12m ago                                                         │
+ │                                                                            │
+ │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -12426,36 +12422,37 @@ style 0:54-54 fg=Reset bg=Indexed(237) mod=NONE
 style 0:55-67 fg=Reset bg=Indexed(236) mod=NONE
 style 0:68-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:79-79 fg=Reset bg=Indexed(236) mod=NONE
-style 1:1-78 fg=Indexed(32) bg=Reset mod=NONE
+style 1:1-3 fg=Indexed(32) bg=Reset mod=NONE
+style 1:4-8 fg=Reset bg=Reset mod=BOLD
+style 1:9-11 fg=Indexed(244) bg=Reset mod=BOLD
+style 1:12-22 fg=Indexed(166) bg=Reset mod=BOLD
+style 1:23-78 fg=Indexed(32) bg=Reset mod=NONE
 style 2:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 2:3-7 fg=Reset bg=Reset mod=BOLD
-style 2:8-10 fg=Indexed(244) bg=Reset mod=NONE
-style 2:11-21 fg=Indexed(166) bg=Reset mod=NONE
+style 2:3-19 fg=Indexed(254) bg=Indexed(236) mod=NONE
 style 2:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 3:1-1 fg=Indexed(32) bg=Reset mod=NONE
+style 3:3-37 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 3:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 4:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 4:3-19 fg=Indexed(254) bg=Indexed(236) mod=NONE
 style 4:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 5:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 5:3-37 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 5:3-22 fg=Indexed(244) bg=Reset mod=NONE
 style 5:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 6:1-1 fg=Indexed(32) bg=Reset mod=NONE
+style 6:3-8 fg=Indexed(244) bg=Reset mod=NONE
 style 6:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 7:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 7:3-22 fg=Indexed(244) bg=Reset mod=NONE
 style 7:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 8:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 8:3-8 fg=Indexed(244) bg=Reset mod=NONE
+style 8:3-10 fg=Reset bg=Reset mod=BOLD
+style 8:11-12 fg=Indexed(244) bg=Reset mod=NONE
 style 8:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 9:1-1 fg=Indexed(32) bg=Reset mod=NONE
+style 9:5-5 fg=Indexed(244) bg=Reset mod=NONE
 style 9:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 10:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 10:3-10 fg=Reset bg=Reset mod=BOLD
-style 10:11-12 fg=Indexed(244) bg=Reset mod=NONE
 style 10:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 11:1-1 fg=Indexed(32) bg=Reset mod=NONE
-style 11:5-5 fg=Indexed(244) bg=Reset mod=NONE
 style 11:78-78 fg=Indexed(32) bg=Reset mod=NONE
 style 12:1-1 fg=Indexed(32) bg=Reset mod=NONE
 style 12:78-78 fg=Indexed(32) bg=Reset mod=NONE
@@ -12488,9 +12485,7 @@ style 23:26-79 fg=Reset bg=Indexed(236) mod=NONE
 
 === tiers: detail page 80x24 rgb
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────╮
- │ hello · 1 needs you                                                        │
- │                                                                            │
+ ╭─ hello · 1 needs you ──────────────────────────────────────────────────────╮
  │ Ship the release?                                                          │
  │ Wants your approval · Alt+2 → inbox                                        │
  │                                                                            │
@@ -12499,6 +12494,8 @@ style 23:26-79 fg=Reset bg=Indexed(236) mod=NONE
  │                                                                            │
  │ Activity 1                                                                 │
  │   ✓ Done · 12m ago                                                         │
+ │                                                                            │
+ │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -12537,36 +12534,37 @@ style 0:54-54 fg=Reset bg=Rgb(58, 58, 58) mod=NONE
 style 0:55-67 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:68-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:79-79 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 1:1-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
+style 1:1-3 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
+style 1:4-8 fg=Reset bg=Reset mod=BOLD
+style 1:9-11 fg=Rgb(128, 128, 128) bg=Reset mod=BOLD
+style 1:12-22 fg=Rgb(234, 88, 12) bg=Reset mod=BOLD
+style 1:23-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 2:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 2:3-7 fg=Reset bg=Reset mod=BOLD
-style 2:8-10 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
-style 2:11-21 fg=Rgb(234, 88, 12) bg=Reset mod=NONE
+style 2:3-19 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=NONE
 style 2:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 3:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
+style 3:3-37 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 3:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 4:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 4:3-19 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=NONE
 style 4:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 5:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 5:3-37 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 5:3-22 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 5:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 6:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
+style 6:3-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 6:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 7:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 7:3-22 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 7:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 8:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 8:3-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 8:3-10 fg=Reset bg=Reset mod=BOLD
+style 8:11-12 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 8:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 9:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
+style 9:5-5 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 9:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 10:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 10:3-10 fg=Reset bg=Reset mod=BOLD
-style 10:11-12 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 10:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 11:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
-style 11:5-5 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 11:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 12:1-1 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 12:78-78 fg=Rgb(0, 135, 215) bg=Reset mod=NONE

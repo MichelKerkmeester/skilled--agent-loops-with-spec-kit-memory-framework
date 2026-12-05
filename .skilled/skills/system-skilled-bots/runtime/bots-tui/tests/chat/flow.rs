@@ -516,17 +516,17 @@ fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
 }
 
 /// A draft past the composer's rows takes them from the transcript window only while the window
-/// keeps three rows, so a body of eight rows still draws three transcript rows.
+/// keeps three rows, so a body of nine rows still draws three transcript rows.
 #[test]
 fn ui_06_a_long_draft_leaves_three_transcript_rows() {
-    let mut state = base(80, 12);
+    let mut state = base(80, 13);
     land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
     state.chat_view.caret = state.chat_view.draft.chars().count();
-    assert_eq!(state.body_rows(), 8, "80x12 leaves a body of eight rows");
+    assert_eq!(state.body_rows(), 9, "80x13 leaves a body of nine rows");
 
-    let frame = draw_frame(&state, 80, 12);
+    let frame = draw_frame(&state, 80, 13);
     let caption = frame
         .iter()
         .position(|row| row.contains("10 messages"))
