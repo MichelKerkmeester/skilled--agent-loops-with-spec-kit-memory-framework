@@ -44,11 +44,11 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | Only `spec.md` is authored at the parent level. Plan, tasks, checklist and decisions live in the phases. |
-| D2 | A phase starts only once each phase in its BUILD ORCHESTRATION Waits for cell has passed `validate.sh --strict` and merged. A file two phases write has one owner at a time, in that order. |
-| D3 | One owner per shared record fixes its shape. Others read it. |
+| D1 | Only `spec.md` is authored at the parent. Plan, tasks, checklist and decisions live in the phases. |
+| D2 | A phase starts once each phase in its BUILD ORCHESTRATION Waits for cell has passed `validate.sh --strict` and merged. A file two phases write has one owner at a time, in that order. |
+| D3 | One owner per shared record fixes its shape. |
 | D4 | The state root stays owner-only: no shared-host 0770 mode, and 011 lands only an `owner`/`members` roster. |
-| D5 | Each MIT or Apache-2.0 lift keeps its notice, and `THIRD_PARTY_NOTICES.md` names its source path. |
+| D5 | Each MIT or Apache-2.0 lift keeps its notice and `THIRD_PARTY_NOTICES.md` names its source path. |
 | D6 | The desktop app, the research skip list and a browser computer per bot stay out of scope. |
 
 <!-- /ANCHOR:directive -->
@@ -101,7 +101,7 @@ string, not these files.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` and `violations=0`.
 - [ ] `rg -l '\| Unmet \|' -g acceptance-criteria.md specs/system-skilled-bots/003-openbot-parity-build | rg -c --include-zero .` prints `0`.
-- [ ] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
+- [ ] `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` exits 0.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -134,6 +134,7 @@ and findings belong here.
 | 018 build 018, 009, 010 merged; 011, 012, 013, 014, 019 open | in progress | c794be3a0e7, Unmet 6 |
 | Performance audit phase added, operator decision Q054 of 2026-12-01 | Done | `019-performance-audit` joins the binding table as a phase parent with three children, criterion 2 now prints 19 three times and then 19, and the objective names the RAM and CPU audit and its approved fixes. `goal.cjs packet` prints `packet_durable_chars=3998` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | Terminal UX build phase added, operator request of 2026-12-01 (Q058) | Done | `020-terminal-ux-build` joins the binding table as a phase parent with seven children, criterion 2 now prints 20 three times and then 19, and the objective names the terminal UI and UX build. `goal.cjs packet` prints `packet_durable_chars=3992` and `packet_budget=ok`. The coordinator resends the session goal from the new chat slice |
+| Criteria 4 and 6 amended, Q130 and Q109/Q134 | Done | Criterion 4 reads `scenarios=88` since the UI/UX scenarios lane (Q130). Criterion 6's `--manifest-path` follows the crate into `.skilled/skills/system-skilled-bots/runtime/bots-tui/` (020.012). D1, D2, D3 and D5 lost words that restated their choice, to keep the slice within 4,000 characters |
 
 **Binding-row count.** It counts the numbered phase folders of the parent.
 
