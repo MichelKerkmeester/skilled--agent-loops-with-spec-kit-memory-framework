@@ -8,6 +8,9 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::num::NonZeroU16;
+
+use ratatui::buffer::CellDiffOption;
 use ratatui::layout::Rect;
 use ratatui::text::Line;
 use ratatui::widgets::Paragraph;
@@ -168,6 +171,64 @@ pub fn band(frame: &mut Frame, rect: Rect, lines: &[Line<'static>], look: &Look)
     sheet_rows(frame, rect, lines, look, Surface::Selection);
 }
 
+/// Wraps every web link drawn in `rect` in one OSC 8 pair, so a click or a tap opens its target.
+///
+/// A span drops control characters, so the pair is written into the buffer's own cells after the
+/// paragraph drew them: the opening sequence rides in the link's first cell with its first
+/// character and the closing one in its last cell with its last character, each cell given a
+/// one-cell width so its escape bytes cost no column and the diff never skips the cell after it.
+/// A cell's colour and weight are left as the paragraph drew them, so a link on a fill keeps the
+/// fill, and no cell's visible text changes. A look the terminal never told about links writes
+/// nothing.
+fn link_cells(frame: &mut Frame, rect: Rect, look: &Look) {
+    if !look.links() {
+        return;
+    }
+    for row in rect.y..rect.bottom() {
+        let buffer = frame.buffer_mut();
+        // One char per cell, so a link's char range is the run of cells it covers: a cell holding
+        // a wide glyph or no glyph at all reads as one space, so no column after it shifts.
+        let mut text = String::new();
+        for column in rect.x..rect.right() {
+            let symbol = buffer.cell((column, row)).map_or(" ", |cell| cell.symbol());
+            let mut symbols = symbol.chars();
+            let only = match (symbols.next(), symbols.next()) {
+                (Some(only), None) => only,
+                _ => ' ',
+            };
+            text.push(only);
+        }
+        let chars: Vec<char> = text.chars().collect();
+        for (start, end) in crate::text::web_links(&text) {
+            let target: String = chars[start..end].iter().collect();
+            let open = format!("\x1b]8;;{target}\x1b\\");
+            let close = "\x1b]8;;\x1b\\";
+            let first = chars[start];
+            let last = chars[end - 1];
+            let left = rect
+                .x
+                .saturating_add(u16::try_from(start).unwrap_or(u16::MAX));
+            let right = rect
+                .x
+                .saturating_add(u16::try_from(end - 1).unwrap_or(u16::MAX));
+            // A one-char link carries both sequences in its one cell, so the pair a terminal
+            // reads always closes.
+            let mut cells = vec![(left, format!("{open}{first}"))];
+            if left == right {
+                cells[0].1.push_str(close);
+            } else {
+                cells.push((right, format!("{last}{close}")));
+            }
+            for (column, symbol) in cells {
+                if let Some(cell) = buffer.cell_mut((column, row)) {
+                    cell.set_symbol(&symbol)
+                        .set_diff_option(CellDiffOption::ForcedWidth(NonZeroU16::MIN));
+                }
+            }
+        }
+    }
+}
+
 /// Draws one pane body and returns the number of list lines it built.
 ///
 /// The composer keeps the body's last row at every height, so the rows above it give way to it.
@@ -235,6 +296,14 @@ pub fn paint(
     );
     band(frame, list, &lines, look);
     frame.render_widget(Paragraph::new(lines), list);
+    // A reply and a detail page may draw a web link and a list of rows never does, so only those
+    // bodies reach for the link pair.
+    if matches!(
+        kind,
+        PaneKind::Chat | PaneKind::Page | PaneKind::SidebarPage
+    ) {
+        link_cells(frame, list, look);
+    }
     if let Some(column) = g.rule {
         let rule = look.glyph(|glyphs| glyphs.divider);
         let divider = look.role(|roles| roles.divider);
@@ -285,6 +354,7 @@ pub fn paint(
         let mut style = raised.role(|roles| roles.detail);
         style.bg = None;
         frame.render_widget(Paragraph::new(detail).style(style), rect);
+        link_cells(frame, rect, look);
     } else if let Some(dock) = g.dock {
         // The rule sets the docked detail off from the list above it, and the blank row under the
         // four lines keeps them off the status row that follows the pane.
@@ -306,10 +376,12 @@ pub fn paint(
         frame
             .buffer_mut()
             .set_style(raised_rect, look.surface_style(Surface::Raised));
+        let detail_rect = Rect::new(dock.x, dock.y.saturating_add(1), dock.width, DOCK_LINES);
         frame.render_widget(
             Paragraph::new(detail).style(raised.role(|roles| roles.detail)),
-            Rect::new(dock.x, dock.y.saturating_add(1), dock.width, DOCK_LINES),
+            detail_rect,
         );
+        link_cells(frame, detail_rect, look);
     }
     if let Some(composer) = composer {
         let Composer {
@@ -775,6 +847,70 @@ mod tests {
             } else {
                 for x in area.x..area.right() {
                     assert_ne!(buffer[(x, y)].bg, fill, "a cell off the ask at {x},{y}");
+                }
+            }
+        }
+    }
+
+    /// A web link in a reply is wrapped in one OSC 8 pair so a click or a tap opens its target,
+    /// and a look the terminal never told about links draws every cell as plain text.
+    #[test]
+    fn a_web_link_is_wrapped_in_one_osc8_pair() {
+        let area = Rect::new(0, 0, 40, 3);
+        let body = || Body {
+            title: Line::from(""),
+            lines: vec![Line::from("see https://a.b/c now")],
+            detail: Vec::new(),
+            kind: PaneKind::Chat,
+        };
+        let linked = Look::new(&SHEET, Tier::Rgb, false, false).linked(true);
+        let mut terminal = Terminal::new(TestBackend::new(40, 3)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &linked, body(), None, false);
+            })
+            .expect("the frame draws");
+        let list = list_rect(area, PaneKind::Chat, false);
+        // The link opens four cells into the line and its last character sits sixteen in.
+        let first = list.x.saturating_add(4);
+        let last = list.x.saturating_add(16);
+        let buffer = terminal.backend().buffer();
+        let open = &buffer[(first, list.y)];
+        assert_eq!(open.symbol(), "\x1b]8;;https://a.b/c\x1b\\h");
+        let close = &buffer[(last, list.y)];
+        assert_eq!(close.symbol(), "c\x1b]8;;\x1b\\");
+        for (column, cell) in [(first, open), (last, close)] {
+            assert_eq!(
+                cell.diff_option,
+                CellDiffOption::ForcedWidth(NonZeroU16::MIN),
+                "the link's cell at {column}"
+            );
+        }
+        let between: String = (first.saturating_add(1)..last)
+            .map(|column| buffer[(column, list.y)].symbol())
+            .collect();
+        assert_eq!(between, "ttps://a.b/");
+
+        // A look the terminal never told about links keeps every cell plain, and so does a mono
+        // frame, which draws its meanings in words and glyphs alone.
+        for plain in [
+            Look::new(&SHEET, Tier::Rgb, false, false),
+            Look::new(&SHEET, Tier::Rgb, true, false).linked(true),
+        ] {
+            let mut terminal =
+                Terminal::new(TestBackend::new(40, 3)).expect("the test terminal opens");
+            terminal
+                .draw(|frame| {
+                    paint(frame, area, &plain, body(), None, false);
+                })
+                .expect("the frame draws");
+            let buffer = terminal.backend().buffer();
+            for row in area.y..area.bottom() {
+                for column in area.x..area.right() {
+                    assert!(
+                        !buffer[(column, row)].symbol().contains('\x1b'),
+                        "the cell at {column},{row} holds a link under a look without links"
+                    );
                 }
             }
         }

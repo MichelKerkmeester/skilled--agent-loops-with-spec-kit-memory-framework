@@ -195,6 +195,66 @@ pub(crate) fn wrap_joined(text: &str, width: usize) -> Vec<(String, crate::text:
     lines
 }
 
+/// The `http` and `https` links in one drawn row, as half-open ranges of char indexes.
+///
+/// Only those two schemes are links, so a payload cannot hand the terminal a target for another
+/// scheme. A range ends at the first character a link cannot hold and leaves off the punctuation
+/// a sentence adds to its end, so the drawn text keeps its full stop while the link does not.
+pub fn web_links(text: &str) -> Vec<(usize, usize)> {
+    let chars: Vec<char> = text.chars().collect();
+    let mut links = Vec::new();
+    let mut at = 0;
+    while at < chars.len() {
+        let opening = match scheme_len(&chars, at) {
+            Some(len) if at == 0 || !chars[at - 1].is_ascii_alphanumeric() => len,
+            _ => {
+                at += 1;
+                continue;
+            }
+        };
+        let body = at + opening;
+        let mut end = body;
+        while end < chars.len() && link_char(chars[end]) {
+            end += 1;
+        }
+        let mut stop = end;
+        while stop > body && matches!(chars[stop - 1], '.' | ',' | ';' | ':' | '!' | '?') {
+            stop -= 1;
+        }
+        if stop > body && chars[stop - 1] == ')' && !chars[at..stop].contains(&'(') {
+            stop -= 1;
+        }
+        if stop > body {
+            links.push((at, stop));
+        }
+        at = end.max(at + 1);
+    }
+    links
+}
+
+/// The width in chars of the scheme that opens a link at `at`, absent when none does.
+fn scheme_len(chars: &[char], at: usize) -> Option<usize> {
+    ["https://", "http://"].into_iter().find_map(|scheme| {
+        let len = scheme.chars().count();
+        let run = chars.get(at..at + len)?;
+        let same = scheme
+            .chars()
+            .zip(run)
+            .all(|(want, got)| want.eq_ignore_ascii_case(got));
+        same.then_some(len)
+    })
+}
+
+/// Whether a character may sit inside a link: ASCII graphic, minus the ones that close a word in
+/// markdown or in shell text.
+fn link_char(c: char) -> bool {
+    c.is_ascii_graphic()
+        && !matches!(
+            c,
+            '<' | '>' | '"' | '\'' | '`' | '{' | '}' | '|' | '\\' | '^'
+        )
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 3. TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -285,6 +345,30 @@ mod tests {
                     );
                 }
             }
+        }
+    }
+
+    /// Only `http` and `https` links are found, as char ranges that leave the sentence's own
+    /// punctuation outside the link.
+    #[test]
+    fn web_links_find_http_and_https_only() {
+        let rows: [(&str, &[(usize, usize)]); 13] = [
+            ("see https://example.com/a?b=1.", &[(4, 29)]),
+            ("http://x.y", &[(0, 10)]),
+            ("HTTPS://EXAMPLE.COM", &[(0, 19)]),
+            ("javascript:alert(1)", &[]),
+            ("file:///etc/passwd", &[]),
+            ("data:text/html,hi", &[]),
+            ("xhttps://a.b", &[]),
+            ("https://", &[]),
+            ("(https://a.b/c)", &[(1, 14)]),
+            ("https://a.b/c_(d)", &[(0, 17)]),
+            ("two https://a.b and http://c.d", &[(4, 15), (20, 30)]),
+            ("https://a.b\u{1b}]8;;evil", &[(0, 11)]),
+            ("caf\u{e9} https://a.b", &[(5, 16)]),
+        ];
+        for (text, want) in rows {
+            assert_eq!(web_links(text), want, "{text:?}");
         }
     }
 }

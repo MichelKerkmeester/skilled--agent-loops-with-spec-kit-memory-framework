@@ -109,6 +109,8 @@ pub struct Args {
     pub mouse: bool,
     /// The key the terminal takes to select text while the mouse is captured.
     pub select: SelectKey,
+    /// The terminal is known to read an OSC 8 hyperlink pair, so a web link may carry one.
+    pub links: bool,
     /// Leave the start-up background query unsent, so the screen draws from the fixed greys.
     pub no_bg_query: bool,
     /// The theme the screen opens in.
@@ -130,6 +132,8 @@ pub struct Options {
     pub mouse: bool,
     /// The key the terminal takes to select text while the mouse is captured.
     pub select: SelectKey,
+    /// The terminal is known to read an OSC 8 hyperlink pair, so a web link may carry one.
+    pub links: bool,
     /// The theme the screen opens in. A forced mono still wins over it.
     pub theme: ThemeName,
     /// What the terminal reported about its background at start.
@@ -149,6 +153,7 @@ impl Args {
             tier: self.tier,
             mouse: self.mouse,
             select: self.select,
+            links: self.links,
             theme: self.theme,
             ground: Ground::default(),
         }
@@ -170,6 +175,12 @@ impl Args {
     /// Takes the key the terminal named by `TERM_PROGRAM` selects text with.
     pub fn with_env_select(mut self, term_program: Option<&OsStr>) -> Args {
         self.select = select_key(term_program);
+        self
+    }
+
+    /// Records whether the terminal named by `TERM_PROGRAM` reads an OSC 8 hyperlink pair.
+    pub fn with_env_links(mut self, term_program: Option<&OsStr>) -> Args {
+        self.links = link_terminal(term_program);
         self
     }
 
@@ -216,6 +227,17 @@ pub fn select_key(term_program: Option<&OsStr>) -> SelectKey {
         Some("iTerm.app") => SelectKey::Option,
         _ => SelectKey::Shift,
     }
+}
+
+/// Whether the terminal named by `TERM_PROGRAM` reads an OSC 8 hyperlink pair.
+///
+/// Only the terminals known to read the pair are listed, by their exact `TERM_PROGRAM` value, so
+/// a name no list holds keeps its link text plain rather than risk bytes it would draw as noise.
+pub fn link_terminal(term_program: Option<&OsStr>) -> bool {
+    matches!(
+        term_program.and_then(OsStr::to_str),
+        Some("Orca" | "iTerm.app" | "WezTerm" | "ghostty")
+    )
 }
 
 /// Whether the environment asks for mono.
@@ -474,6 +496,7 @@ pub fn main_with_env(argv: &[String], env: &Env) -> i32 {
                         std::io::stdin().is_terminal(),
                     )
                     .with_env_select(env.term_program)
+                    .with_env_links(env.term_program)
                     .with_env_no_bg_query(env.no_bg_query))
             }
         }
@@ -604,6 +627,22 @@ mod args {
             .expect("the flags parse")
             .with_env_select(Some(OsStr::new("iTerm.app")));
         assert_eq!(args.options().select, SelectKey::Option);
+    }
+
+    /// Only the terminals that answer an OSC 8 pair are named, so a value the list does not hold
+    /// and a name written in another case both wrap no link.
+    #[test]
+    fn link_terminal_reads_the_allow_list() {
+        for name in ["Orca", "iTerm.app", "WezTerm", "ghostty"] {
+            assert!(link_terminal(Some(OsStr::new(name))), "{name} reads a link");
+        }
+        for name in ["Apple_Terminal", "tmux", "vscode", "iterm.app"] {
+            assert!(
+                !link_terminal(Some(OsStr::new(name))),
+                "{name} reads no link"
+            );
+        }
+        assert!(!link_terminal(None), "no TERM_PROGRAM reads no link");
     }
 
     #[test]
