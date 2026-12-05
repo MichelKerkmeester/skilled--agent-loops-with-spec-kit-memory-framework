@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox  2   3 Routines   4 Chat                                      ● 3 need you   ◑ 2 working   ✗ 2 failed
+
+ ╭─ Bots 12 ──────────────────╮ ╭─ Activity ───────────────────────────────────────╮ ╭─ hello ────────────────────────────────────╮
+ │                            │ │                                                  │ │                                            │
+ │    archive                 │ │ Needs you  3                                     │ │                                            │
+ │    digest           9d ago │ │ ❯ ● hello                                 9d ago │ │  Ship the release?                         │
+ │    hello            9d ago │ │     Ship the release?                            │ │  Wants your approval                       │
+ │    nightly-report      now │ │   ● digest                                9d ago │ │                                            │
+ │    backup              now │ │     Which channel?                               │ │   Enter  answer   Alt+2  inbox             │
+ │    changelog               │ │   ● inbox-triage                          9d ago │ │                                            │
+ │    deps-audit              │ │                                                  │ │                                            │
+ │    inbox-triage            │ │ Working  2                                       │ │ asked 9d ago · 25 Nov 22:12                │
+ │    release-notes           │ │   ◑ nightly-report                           now │ │ by ada                                     │
+ │    standup                 │ │   ◑ backup                                   now │ │                                            │
+ │    uptime                  │ │                                                  │ │ Activity  1                                │
+ │    weekly-digest           │ │ ▸ Scheduled  4                                   │ │  ✓ Done · 9d ago                           │
+ │                            │ │ ▸ Done  4                                        │ │                                            │
+ │                            │ │ ▸ Stopped  1                                     │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │ Failed  2                                        │ │                                            │
+ │                            │ │   ✗ nightly-report                        9d ago │ │                                            │
+ │                            │ │   ✗ deps-audit                            9d ago │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │ ▸ Recurring  5                                   │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ ╰────────────────────────────╯ ╰──────────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯
+  Enter  answer   ↑↓  select   Alt+1..4  tabs   /  commands   ?  help   Ctrl+D  exit                                    read 0s ago
+cursor 0 0 0

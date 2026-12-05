@@ -1,0 +1,24 @@
+[0m [0;1mbots[0m  [0;1;7m 1 Activity [0m [0;2m 2 Inbox [0;1;33m(2)[0m [0;2m 3 Routines [0m [0;2m 4 Chat [0m        [0;1;33m● 3[0m [0;33m◑ 2[0m [0;31m✗ 2[0m       [0m
+[0m ╭─[0;1m Activity[0m ─────────────────────────────────────────────────────────────────╮ [0m
+[0m │ [0;1mNeeds you[0m [0;2m3[0m                                                                │ [0m
+[0m │ [0;1m❯[0m [0;1;33m●[0m [0;1mhello[0m                                                           [0;2m9d ago[0m │ [0m
+[0m │     [0;2mShip the release?[0m                                                      │ [0m
+[0m │   [0;1;33m●[0m digest                                                          [0;2m9d ago[0m │ [0m
+[0m │     [0;2mWhich channel?[0m                                                         │ [0m
+[0m │   [0;1;33m●[0m inbox-triage                                                    [0;2m9d ago[0m │ [0m
+[0m │                                                                            │ [0m
+[0m │ [0;1mWorking[0m [0;2m2[0m                                                                  │ [0m
+[0m │   [0;33m◑[0m nightly-report                                                     [0;2mnow[0m │ [0m
+[0m │   [0;33m◑[0m backup                                                             [0;2mnow[0m │ [0m
+[0m │                                                                            │ [0m
+[0m │ [0;2m▸ [0;1mScheduled[0m [0;2m4[0m                                                              │ [0m
+[0m │ [0;2m▸ [0;1mDone[0m [0;2m4[0m                                                                   │ [0m
+[0m │ [0;2m▸ [0;1mStopped[0m [0;2m1[0m                                                                │ [0m
+[0m │                                                                            │ [0m
+[0m │ [0;1mFailed[0m [0;2m2[0m                                                                   │ [0m
+[0m │   [0;31m✗[0m nightly-report                                                  [0;2m9d ago[0m │ [0m
+[0m │   [0;31m✗[0m deps-audit                                                      [0;2m9d ago[0m │ [0m
+[0m │                                                                            │ [0m
+[0m │ [0;2m▸ [0;1mRecurring[0m [0;2m5[0m                                                              │ [0m
+[0m ╰──────────────────────────────────────────────────────────────[0;2m read 0s ago [0m─╯ [0m
+[0m [0;1mEnter[0;2m answer[0m  [0;1m↑↓[0;2m select[0m  [0;1mAlt+1..4[0;2m tabs[0m  [0;1m/[0;2m commands[0m  [0;1m?[0;2m help[0m  [0;1mCtrl+D[0;2m exit[0m        [0m
