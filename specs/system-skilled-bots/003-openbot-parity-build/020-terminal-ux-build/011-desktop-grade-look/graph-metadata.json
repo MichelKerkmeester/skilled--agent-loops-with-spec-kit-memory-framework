@@ -57,8 +57,8 @@
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/visual-spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/review.md",
-      ".skilled/crates/bots-tui/README.md",
-      "research/frontier-seed.json"
+      "research/frontier-seed.json",
+      "specs/system-skilled-bots/003-openbot-parity-build/spec.md"
     ],
     "entities": [
       {
@@ -140,12 +140,6 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
-        "source": "derived"
-      },
-      {
         "name": "frontier-seed.json",
         "kind": "config",
         "path": "research/frontier-seed.json",
@@ -204,11 +198,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Pattern Gated",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The terminal app draws its screens as plain text regions: a header line, lists, a composer and a footer, with a small truecolor palette and no window chrome, cards, elevation, mouse or rich terminal protocol",
     "created_at": "2026-12-03T19:45:16Z",
-    "last_save_at": "2026-12-05T12:06:03.575Z",
+    "last_save_at": "2026-12-05T15:35:39.147Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,14 +221,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:3baab6a9bed67672702bd1d0158e50ed9eb515a8a2b7ec5904bb40ed57fc3d72",
+    "source_fingerprint": "sha256:8dd075453d1cdde9c859be9c0b2c3b7fa9c3d139c109e6016f028c28ef7943ec",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "15fa2d5326bd423237b45d6fb438c61e2bb5bfc4b1b3de54cc46b13f2d9eae9f",
       "plan.md": "8b313b03fe6016136f53ea4909ddeeb4537d18d083c3c80daf0bd4ebd12d42ae",
       "tasks.md": "a8b146f503b6141ab718f3169f5130969a584acc6e82dae1ba3b723daab709f6",
-      "decision-record.md": "798091b64acd5d1b0d3ec585cecc82a2b27b089c49c629f3b2375bff69217b6f",
-      "implementation-summary.md": "d4fbce8ed15528c85b20a8b0f6b5186719f9a1dec7ddae6432b59823787486fc",
+      "decision-record.md": "ab8bdae6d1656634c401a1f7a5cd043521e60e2902b85eaa5d0d251bdb2620e9",
+      "implementation-summary.md": "cdaf8079d935212c7bd48114e968e7a970d09cc46e80f169a5c9d03964cab5a3",
       "research/research.md": "ddc75e8780f664a7a18b0a793c80077eb7a68d710ced2684b3ec85aefbe1afb7"
     },
     "last_active_at": null

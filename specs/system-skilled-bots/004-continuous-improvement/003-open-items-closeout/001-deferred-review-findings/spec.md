@@ -86,8 +86,23 @@ $ python3 -m pytest -q test_package_skill_regressions.py -k 'crate or cargo'
 FAILED test_package_skill_regressions.py::test_kebab_case_check_still_names_authored_files_inside_a_crate
 1 failed, 2 passed, 46 deselected in 0.08s
 
-$ python3 census.py .   (every pub(crate) item in a crate subfolder)
-TOTAL 137 LOCAL 103 CROSS 34
+$ cargo test --locked --lib chat_job_reply_names   (worker mutated to send conversation: None)
+panicked at src/data.rs:955:51:
+assertion `left == right` failed: the send result lost the conversation it was written in
+  left: None
+ right: Some("side")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 550 filtered out; finished in 0.05s
+
+$ C=.skilled/skills/system-skilled-bots/runtime/bots-tui
+$ for r in 6405b358a11 4a6e2dd831f; do
+    git grep -n 'pub(crate)' $r -- "$C/src/*/*.rs" | grep -v 'pub(crate) use' \
+      | grep -v ':[[:space:]]*//' | wc -l
+    git grep -n 'pub(crate)' $r -- "$C/src/*.rs" "$C/src/**/*.rs" | wc -l
+  done
+137   (folder items at pub(crate) before narrowing)
+145   (pub(crate) lines in Rust files before)
+18    (folder items after)
+25    (lines after)
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -148,7 +163,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|---------------------|
 | REQ-004 | The packager checks authored names inside a crate and skips only cargo-owned names and build output | The new pytest passes, red before the fix, and the bots skill check still prints `Result: PASS` |
 | REQ-005 | The `crates/` redirect names the moved runtime folder | The JSON parses and the drift gate and its tests exit 0 |
-| REQ-006 | Every folder item the compiler accepts narrower is narrowed (Q143) | The census counts 137 folder items at `pub(crate)` before and 18 after, and the build is clean |
+| REQ-006 | Every folder item the compiler accepts narrower is narrowed (Q143) | The `git grep` count in Measured Behavior gives 137 folder items at `pub(crate)` before and 18 after, and the build is clean |
 | REQ-007 | The named open rows of 020.006 and 020.007 are ticked on honest checks | Each amended check prints what its row says, and both folders validate strict |
 | REQ-008 | Each fixed behaviour has a playbook scenario run with the stub and an external executor (Q146) | The validator prints `violations=0` and `evidence/scenario-runs.md` holds a row per scenario and executor |
 | REQ-009 | Commit `9f18a27505c`'s misleading message is recorded | `implementation-summary.md` names it |

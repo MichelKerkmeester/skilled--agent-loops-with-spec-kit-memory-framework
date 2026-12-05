@@ -46,7 +46,7 @@ Every command runs from the repository root. `CR` is `.skilled/skills/system-ski
 - [x] T004 Carry the conversation on `Msg::ChatSent` and restore a failed line only on its own bot and conversation (`$CR/src/state/messages.rs`, `$CR/src/data.rs`, `$CR/src/update/mod.rs`, `$CR/src/update/chat.rs`, tests). Verify: `cargo test --locked --manifest-path $CR/Cargo.toml --test chat` prints `162 passed`. Done: red `another conversation's draft took the failed line: "hi"`, then green.
 - [x] T005 Walk into a crate in the packager and skip only cargo-owned names and `target/` (`.skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py`). Verify: `python3 -m pytest -q .skilled/skills/sk-doc/scripts/tests/test_package_skill_regressions.py` prints `49 passed`. Done: red 1 failed, green 49 passed, the bots skill check `Result: PASS`, kebab warnings 23 before and 23 after with none under the crate.
 - [x] T006 Retarget the `crates/` redirect (`.skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json`). Verify: the JSON parses, `node .skilled/skills/sk-doc/shared/scripts/cite-drift-gate.mjs --base HEAD` exits 0 and both drift test files pass. Done: 294 older citations before and after, gate tests 5 of 5, scan tests 67 of 67.
-- [x] T007 Q143 narrowing on disjoint files by eight cli-pi workers, then the re-export lines and a compiler probe of the name-matched items (`$CR/src/{cli,layout,state,text,update}/`). Verify: the census prints `TOTAL 18 LOCAL 0 CROSS 18` and `cargo clippy --locked --all-targets -- -D warnings` exits 0. Done: 137 folder items at `pub(crate)` before, 18 after; 145 `pub(crate)` lines in Rust files before, 25 after.
+- [x] T007 Q143 narrowing on disjoint files by eight cli-pi workers, then the re-export lines and a compiler probe of the name-matched items (`$CR/src/{cli,layout,state,text,update}/`). Verify: the `git grep` count in spec.md Measured Behavior prints 18 folder items and 25 lines at the fix commit, and `cargo clippy --locked --all-targets -- -D warnings` exits 0. Done: 137 folder items at `pub(crate)` before, 18 after; 145 `pub(crate)` lines in Rust files before, 25 after.
 - [x] T008 Update the docs that describe each change (`$CR/src/components/README.md`, `$CR/src/state/README.md`, `$CR/src/update/README.md`, `.skilled/skills/system-skilled-bots/USER-GUIDE.md`, `$N/010-ui-architecture/design/ui-architecture.md`). Verify: `rg -c 'LinkRuns' $CR/src/components/README.md` prints `2` and `rg -c 'Visibility, closed' $N/010-ui-architecture/design/ui-architecture.md` prints `1`.
 - [x] T009 Tick the open rows of 020.006 (T000, CHK-001, CHK-005, CHK-010, CHK-019, CHK-030) and 020.007 (CHK-001, CHK-020) on honest checks. Verify: `rg -c '^- \[ \] CHK-[0-9]+ \[P0\]' $N/006-history-and-search/tasks.md $N/007-composer-extras/tasks.md` prints nothing, and both folders print `RESULT: PASSED` under `validate.sh --strict`.
 - [x] T010 Record commit `9f18a27505c`'s misleading message (`implementation-summary.md`). Verify: `rg -c '9f18a27505c' implementation-summary.md` prints at least `1`.
@@ -59,7 +59,7 @@ Every command runs from the repository root. `CR` is `.skilled/skills/system-ski
 ## Phase 3: Verification
 
 - [x] T012 Run BOT-089 and BOT-090 each with the stub and with `VARIANT=external`, driven by cli-pi workers in clean tmux sessions (Q146). Verify: `evidence/scenario-runs.md` holds four rows, each PASS or a SKIP naming its blocker. Done: four PASS rows; the first BOT-089 external run failed against the first wording, the scenario was corrected and both BOT-089 variants were rerun.
-- [x] T013 Run the whole gate. Verify: `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0, `cargo fmt --check` and clippy with `-D warnings` exit 0. Done: 1092 passed, 0 failed, 1 ignored over 14 binaries, exit 0 (baseline 1090); fmt 0, clippy 0.
+- [x] T013 Run the whole gate. Verify: `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0, `cargo fmt --check` and clippy with `-D warnings` exit 0. Done: 1092 passed, 0 failed, 1 ignored over 14 binaries, exit 0 (baseline 1090); fmt 0, clippy 0. After review r1: 1093 passed, 0 failed, 1 ignored, exit 0, with the chat worker's conversation test.
 - [x] T014 Validate this child. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <this folder> --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
@@ -117,7 +117,7 @@ Every command runs from the repository root. `CR` is `.skilled/skills/system-ski
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [x] CHK-020 [P0] All acceptance criteria met: `rg -c '\| Unmet \|' acceptance-criteria.md` prints nothing. AC-010 stays Pending for the coordinator's review.
+- [x] CHK-020 [P0] All acceptance criteria met: `rg -c '\| Unmet \|' acceptance-criteria.md` prints nothing. AC-010 is Met on the coordinator's review r1 (opus, medium, pass).
 - [x] CHK-021 [P0] Manual testing complete: four rows in `evidence/scenario-runs.md`.
 - [x] CHK-022 [P1] Edge case: a partial redraw closes every open, `dl_11_a_redrawn_link_closes_every_open` passes through the wrapper.
 - [x] CHK-023 [P1] Error scenario: a failed send on its own conversation still puts the line back, the second half of the `tx_06_` test.

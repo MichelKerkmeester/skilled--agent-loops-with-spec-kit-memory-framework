@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/001-deferred-review-findings"
     last_updated_at: "2026-12-05T16:30:00Z"
     last_updated_by: "claude-opus"
-    recent_action: "Built the five fixes, the narrowing and the two scenarios"
-    next_safe_action: "Coordinator's Opus medium review of the child's commit"
+    recent_action: "Fixed the four P2s of review r1 and pointed the closed 020 records at the fix"
+    next_safe_action: "Coordinator merges the lane"
     blockers: []
     key_files:
       - ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs"
@@ -20,7 +20,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "89ccf26b-46fe-4aad-ab79-61aad588531b"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -69,6 +69,8 @@ The screen now draws through `LinkRuns`, a thin backend wrapper. Each link cell 
 | `020-terminal-ux-build/006-history-and-search/{tasks.md,evidence/review.md,graph-metadata.json}` | Modified | T000, CHK-001, CHK-005, CHK-010, CHK-019, CHK-030 and the P2-7 fix sha |
 | `020-terminal-ux-build/007-composer-extras/{tasks.md,graph-metadata.json}` | Modified | CHK-001 and CHK-020 |
 | `020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md` | Modified | The visibility limit marked closed with both counts |
+| `020-terminal-ux-build/{011-desktop-grade-look/decision-record.md,011-desktop-grade-look/implementation-summary.md,010-ui-architecture/implementation-summary.md,007-composer-extras/evidence/review.md,007-composer-extras/implementation-summary.md}` | Modified | After review r1: each names the fix `4a6e2dd831f` |
+| `runtime/bots-tui/src/data.rs` | Modified | After review r1: the chat worker test for a named conversation |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -102,14 +104,15 @@ Each behaviour fix ran red first, then green: the byte-bound test (`4000 opens f
 | Check | Result |
 |-------|--------|
 | Baseline crate suite through `suite-lock.sh` | exit 0, 1090 passed, 0 failed, 1 ignored, 14 binaries |
-| Final crate suite through `suite-lock.sh` | exit 0, 1092 passed, 0 failed, 1 ignored, 14 binaries (+2, the two new tests) |
+| Final crate suite through `suite-lock.sh` | exit 0, 1093 passed, 0 failed, 1 ignored, 14 binaries (+3: the two new tests at `4a6e2dd831f`, then the chat worker test after review r1) |
 | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` | both exit 0 |
 | Packager tests | 49 passed; bots skill `--check` `Result: PASS`, 0.36 s |
 | Drift gate `--base HEAD` and its tests | exit 0; 5 of 5 and 67 of 67 |
-| Census of folder `pub(crate)` items | 137 before, 18 after |
+| `git grep` count of folder `pub(crate)` items (command in `spec.md` Measured Behavior) | 137 before, 18 after; 145 and 25 lines |
 | Playbook validator | `PASS ... scenarios=90 ... violations=0` |
 | 020.006, 020.007, 010 `validate.sh --strict` | `RESULT: PASSED` each |
-| Scenario runs | BOT-089 and BOT-090, stub and external `glm-5.3-flash` each: four PASS in `evidence/scenario-runs.md` |
+| Scenario runs | BOT-089 and BOT-090, stub and external `glm-5.3-flash` each: four PASS in `evidence/scenario-runs.md`; BOT-089 external rerun as run 3 with its receipts kept |
+| Coordinator review r1 | opus, medium, PASS, P0 0, P1 0, P2 4, all four fixed in the follow-up commit |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -118,7 +121,7 @@ Each behaviour fix ran red first, then green: the byte-bound test (`4000 opens f
 ## Known Limitations
 
 1. **Commit `9f18a27505c`'s message does not match its diff.** It describes the CLI, CI, ignore and doc rewrites of the crate move, but the diff only deletes `.skilled/crates/README.md`; the rewrites are in `5404ab20ac7`, whose body says so. History on the shared branch is not rewritten, so this record is the fix.
-2. **Records outside this lane still describe the old state.** 020.011's ADR-018 and summary name the per-cell OSC 8 cost, 020.010's summary item 7 names 133 widened items, and 020.007's review row for the failed line reads deferred. Those folders are closed units, so the coordinator decides whether to point them here.
+2. **Records outside this lane now point at the fix.** After review r1, 020.011's ADR-018 amendment and summary item 8, 020.010's summary item 7, and 020.007's review row and summary item 8 each name `4a6e2dd831f`; 020.007's CHK-020 check now counts the round 2 row and prints `11`.
 3. **BOT-089 and BOT-090 may clash with lane 002's new scenario ids** at the merge. Renumbering is mechanical.
 4. **The goal workflow's chat slice was not printed,** because this lane's final message has a fixed shape. `goal.cjs packet` prints it on demand.
 <!-- /ANCHOR:limitations -->

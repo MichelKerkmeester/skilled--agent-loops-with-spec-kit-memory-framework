@@ -81,6 +81,7 @@ and findings belong here.
 | Fixes and narrowing | Done | `tasks.md` T003 to T011 |
 | Scenario runs | Done | `evidence/scenario-runs.md`: four PASS rows |
 | Final gate | Done | suite 1092 passed, 0 failed, 1 ignored, exit 0; fmt 0; clippy 0; pytest 49 passed |
+| Review r1 fixes | Done | opus medium PASS 0/0/4; the four P2s fixed; suite 1093 passed, 0 failed, 1 ignored, exit 0 |
 
 ### Deviations and findings
 
