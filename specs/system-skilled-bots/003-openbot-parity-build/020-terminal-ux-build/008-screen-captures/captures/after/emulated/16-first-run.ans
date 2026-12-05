@@ -1,0 +1,40 @@
+[48;2;48;48;48m [1m[38;2;228;228;228mbots[0m[48;2;48;48;48m  [49m [38;2;128;128;128m1[39m [1mActivity[0m [48;2;48;48;48m  [38;2;168;168;168m2[39m [38;2;168;168;168mInbox[39m   [38;2;168;168;168m3[39m [38;2;168;168;168mRoutines[39m   [38;2;168;168;168m4[39m [38;2;168;168;168mChat[39m                                                                                   [38;2;168;168;168m0 bots[39m
+[38;2;128;128;128m[49m───────[1m[39m━━━━━━━━━━━━[0m[38;2;128;128;128m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m [1mYour AI teammate[0m
+ [38;2;128;128;128mNo bot in this repository yet.[39m
+
+ [38;2;128;128;128m✓ [39mbots CLI answered the status read
+ [38;2;128;128;128m◌ [39mstatus index not built yet
+ [38;2;128;128;128m  ⎿  bots status --rebuild[39m
+ [38;2;128;128;128m◌ [39mbot none installed
+ [38;2;128;128;128m  ⎿  /bots:create to write the first one[39m
+
+ bots setup sets up this repository and its first bot.
+
+ [38;2;128;128;128mThe tabs fill in once a bot is installed.[39m
+ 1 Activity  [38;2;128;128;128mA run appears here once a bot has run.[39m
+ 2 Inbox     [38;2;128;128;128mA bot that needs an answer appears here.[39m
+ 3 Routines  [38;2;128;128;128mWhat a bot does, when it starts and when it is done.[39m
+ 4 Chat      [38;2;128;128;128mWrite to a bot and read its reply.[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Activity read 0s ago
+ [38;2;128;128;128mAlt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+[39m [38;2;128;128;128m/ commands · ? help · Ctrl+C exit · Ctrl+D exit

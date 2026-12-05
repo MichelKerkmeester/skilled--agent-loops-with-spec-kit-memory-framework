@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive
+                              │
+▌ A  archive                  │
+▌    Run ended 9d ago         │
+                              │
+  D  digest            9d ago │
+     ● Which channel?         │
+                              │
+  H  hello             9d ago │
+     ● Ship the release?      │
+                              │
+  N  nightly-report           │
+     ✗ Run failed 9d ago      │
+                              │                                   No messages yet. The last read failed.
+                              │
+                              │                                   Alt+1 2 3      Activity Inbox Routines
+                              │                                   ?              every key
+                              │                                   Esc /          command menu
+                              │                                   click          any tab, row, button
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ✗ bots: chat --transcript --json exited 1: index locked · Esc r retry
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

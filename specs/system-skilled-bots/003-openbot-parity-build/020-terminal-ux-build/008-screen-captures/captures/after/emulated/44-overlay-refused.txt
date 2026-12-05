@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ 2 need you · 1 expired                              H   hello  Wants your approval
+                              │
+  A  archive                  │ Permission needed 1                                Ship the release?
+     Run ended 9d ago         │   ● Ship the release?                     9d ago
+                              │     hello                                          asked 9d ago · 25 Nov 22:12
+  D  digest            9d ago │ Waiting for you 1                                  expired 8d ago
+     ● Which channel?         │   ● Which channel?                        9d ago
+                              │     digest                                         Enter answers it.
+▌ H  hello             9d ago │
+▌    ● Ship the release?      │ Expired 1
+                              │     Delete the old runs?                 10d ago
+  N  nightly-report           │     archive
+     ✗ Run failed 9d ago      │
+                              │     Expired items stay listed and cannot be
+                              │     answered.
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │  ────────────────────────────────────────────────────────────────────────────────────────────────────────
+                              │  Permission needed  hello · 9d ago
+                              │
+                              │  Ship the release?
+                              │
+                              │    1. Approve once
+                              │    2. Deny
+                              │    3. Type an answer…
+                              │
+                              │  bots: not-approved
+                              │
+ ✗ bots: not-approved
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+cursor 57 39 0

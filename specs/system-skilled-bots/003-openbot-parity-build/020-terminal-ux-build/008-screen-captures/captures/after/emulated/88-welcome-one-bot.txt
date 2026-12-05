@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                1 bot
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 1                       │ hello · 0 messages
+                              │
+▌ H  hello             9d ago │
+▌    ● Ship the release?      │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │                                            hello · 1 bot ready
+                              │                                          ✓ Last run ended 9d ago
+                              │
+                              │                                   type + Enter   send to hello
+                              │                                   Alt+1 2 3      Activity Inbox Routines
+                              │                                   ?              every key
+                              │                                   Esc /          command menu
+                              │                                   click          any tab, row, button
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ● hello asks: Ship the release? · Alt+2 → inbox
+                              │ ───────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+                              │ ❯   Message hello
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

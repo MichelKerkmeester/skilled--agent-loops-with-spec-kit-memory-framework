@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 8: screen-captures"
-description: "The decisions of the screen-capture child taken after its plan was written: the split of the skill folder's app screenshots into desktop and mobile subfolders."
+description: "The decisions of the screen-capture child taken after its plan was written: the desktop and mobile split of the skill folder's screenshots and the proposed skip of the after set's window shots."
 trigger_phrases:
   - "screen captures decisions"
   - "screenshots desktop mobile split"
@@ -126,3 +126,98 @@ The operator asked on 2026-12-03, verbatim: "Screenshots should be split into mo
 **How to roll back**: Revert the two commits of this amendment.
 <!-- /ANCHOR:adr-001-impl -->
 <!-- /ANCHOR:adr-001 -->
+
+---
+
+<!-- ANCHOR:adr-002 -->
+## ADR-002: The after set takes no real-window shots
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Proposed |
+| **Date** | 2026-12-05 |
+| **Deciders** | The coordinator proposes it. The operator accepts or rejects it |
+
+---
+
+<!-- ANCHOR:adr-002-context -->
+### Context
+
+D9 asks for seven real-window shots per set, each taken by opening a Terminal.app window. The before set took them, and its window launcher wrote lines into the operator's shell history (deviation 13 of `implementation-summary.md`). The screenshot refresh task of 2026-12-04 then ruled that real-window shots stay skipped, because they drive the operator's own terminal windows, and the published refreshes `afc768ad6ed` and `0aa592fa8e4` took none. The after set was taken by an unattended run under the same ruling.
+
+### Constraints
+
+- An unattended run never opens, drives or closes the operator's Terminal windows.
+- D9 lets a window row read `Waived` only against a decision row.
+<!-- /ANCHOR:adr-002-context -->
+
+---
+
+<!-- ANCHOR:adr-002-decision -->
+### Decision
+
+**We propose**: The after set takes its 103 emulated shots and no real-window shot. Its `index.md` reads `window: skipped`. Once the operator accepts this record, AC-009 and goal criterion 3 read `Waived` against it for the window half, while the sheet half of AC-009 stays checked as written.
+
+**How it works**: `capture.sh --set after --no-window` skips `window.sh` and records `window: skipped`. The seven before-set window shots stay as they are.
+<!-- /ANCHOR:adr-002-decision -->
+
+---
+
+<!-- ANCHOR:adr-002-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Skip the after-set window shots** | No run touches the operator's windows | The after set has no real font rendering beside the emulated frames | 7/10 |
+| Take the seven window shots in an attended run | Meets D9 as written | Needs the operator at the machine and drives their Terminal | 5/10 |
+
+**Why this one**: The emulated shots are now drawn in SF Mono Medium 15, the face the operator's terminal uses, so the window shots add less than they did for the Menlo before set.
+<!-- /ANCHOR:adr-002-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-002-consequences -->
+### Consequences
+
+**What improves**:
+- No after-set run opens a window or writes a shell history line.
+
+**What it costs**:
+- AC-009 and goal criterion 3 stay `Unmet` until the operator accepts this record.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A font difference only a real window shows goes unseen | L | The before set's seven window shots still show the real font rendering |
+<!-- /ANCHOR:adr-002-consequences -->
+
+---
+
+<!-- ANCHOR:adr-002-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | The refresh task rules that real-window shots stay skipped |
+| 2 | **Beyond Local Maxima?** | PASS | An attended window run was considered |
+| 3 | **Sufficient?** | PASS | The emulated set covers every reachable state |
+| 4 | **Fits Goal?** | PASS | D9 allows a waiver against a decision row |
+| 5 | **Open Horizons?** | PASS | An attended run can still add the seven shots later |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-002-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-002-impl -->
+### Implementation
+
+**What changes**:
+- Nothing beyond the after set itself, taken with `--no-window`.
+
+**How to roll back**: Reject this record and take the seven after-set window shots in an attended run.
+<!-- /ANCHOR:adr-002-impl -->
+<!-- /ANCHOR:adr-002 -->

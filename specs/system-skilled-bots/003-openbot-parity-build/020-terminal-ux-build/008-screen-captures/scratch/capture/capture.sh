@@ -126,7 +126,19 @@ if (value === 'hang') {
   // The screen's own timeout ends this call, so the shim only has to outlast it.
   setTimeout(() => process.exit(1), 60000);
 } else {
-  const scenario = value === 'fail' ? 'fail-' + verb : value;
+  // One refresh is one inbox call that names the other surfaces after --with, so a surface set to
+  // fail fails its own part of that call, which is the only call that ever reads it.
+  let scenario = value === 'fail' ? 'fail-' + verb : value;
+  const withAt = argv.indexOf('--with');
+  if (verb === 'inbox' && withAt !== -1 && withAt + 1 < argv.length && (value === 'ok' || value === 'fail')) {
+    const parts = ['inbox'].concat(argv[withAt + 1].split(','));
+    for (let i = 0; i < parts.length; i += 1) {
+      if (map[parts[i]] === 'fail') {
+        scenario = 'fail-' + parts[i];
+        break;
+      }
+    }
+  }
   const result = spawnSync(
     'bash',
     [path.join(CRATE, 'tests', 'fixtures', 'bots'), '--fixture-log', path.join(dir, 'log'), '--fixture-scenario', scenario].concat(argv),
@@ -346,8 +358,8 @@ run_shot() {
   fi
   printf 'cursor %s\n' "$cursor" >> "$base.txt"
 
-  if ! /usr/bin/python3 "$H/render.py" "$base.ans" "$base.png"; then
-    printf 'capture: shot %s: render.py failed\n' "$nn" >&2
+  if ! /usr/bin/python3 "$RENDER" "$base.ans" "$base.png"; then
+    printf 'capture: shot %s: the renderer failed\n' "$nn" >&2
     failed=1
   fi
 
@@ -427,8 +439,8 @@ esac
 
 if [ -n "$ONLY" ]; then
   case "$ONLY" in
-    [0-9][0-9]) ;;
-    *) printf 'capture: --only takes a two digit shot number, got: %s\n' "$ONLY" >&2; exit 2 ;;
+    [0-9][0-9]|[0-9][0-9][0-9]) ;;
+    *) printf 'capture: --only takes a two or three digit shot number, got: %s\n' "$ONLY" >&2; exit 2 ;;
   esac
 fi
 
@@ -437,9 +449,17 @@ R="$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null)" || {
   exit 2
 }
 CR="$R/.skilled/skills/system-skilled-bots/runtime/bots-tui"
-BIN="$CR/target/release/bots-ui"
+# A build kept outside the crate, such as one with its own CARGO_TARGET_DIR, is named by BC_BIN.
+BIN="${BC_BIN:-$CR/target/release/bots-ui}"
 SHOTS="$H/shots-$SET.tsv"
 OUT="$F/captures/$SET"
+# The before set keeps the harness's own Menlo renderer it was taken with. The after set is drawn
+# in the face the operator's terminal uses, SF Mono Medium 15, so it pairs like for like with the
+# published captures and the visual redesign's mockups.
+case "$SET" in
+  after) RENDER="$F/../009-visual-redesign/design/mockups/render_sfmono.py" ;;
+  *) RENDER="$H/render.py" ;;
+esac
 
 if [ -n "$(git -C "$R" status --porcelain -- .skilled/skills/system-skilled-bots/runtime/bots-tui)" ]; then
   printf 'capture: the crate has uncommitted changes, so the set would not match a sha\n' >&2
@@ -453,8 +473,8 @@ if [ ! -f "$SHOTS" ]; then
   printf 'capture: the shot list is missing: %s\n' "$SHOTS" >&2
   exit 2
 fi
-if [ ! -f "$H/render.py" ]; then
-  printf 'capture: the renderer is missing: %s\n' "$H/render.py" >&2
+if [ ! -f "$RENDER" ]; then
+  printf 'capture: the renderer is missing: %s\n' "$RENDER" >&2
   exit 2
 fi
 if [ ! -f "$H/window.sh" ]; then
