@@ -13,33 +13,52 @@
     "trigger_phrases": [
       "channel history system",
       "phase 4 channel history system",
+      "network chat conversation history",
+      "render conversation at dispatch",
+      "q141 history system",
       "channel history system plan",
+      "render at dispatch plan",
       "channel history system tasks",
-      "channel history system goal",
-      "channel history system implementation summary"
+      "channel history acceptance",
+      "network chat history acceptance",
+      "packet goal",
+      "durable directive"
     ],
     "key_topics": [
       "channel",
       "history",
       "system",
       "phase",
+      "network",
+      "chat",
+      "conversation",
+      "render",
+      "dispatch",
+      "q141",
       "plan",
-      "tasks",
-      "goal",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken",
-      "missing"
+      "tasks"
     ],
-    "importance_tier": "normal",
-    "status": "draft",
+    "importance_tier": "important",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/repo-rules/prevent-overengineering.md"
     ],
     "entities": [
       {
@@ -61,9 +80,21 @@
         "source": "derived"
       },
       {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -73,13 +104,91 @@
         "source": "derived"
       },
       {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "conversation.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-telegram.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-slack.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-signal.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-whatsapp.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-terminal.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-drain.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-record.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "prevent-overengineering.md",
+        "kind": "doc",
+        "path": ".skilled/repo-rules/prevent-overengineering.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -95,117 +204,30 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Clean Architecture",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "A Telegram, Slack, Signal or WhatsApp message reaches its bot as one line with nothing before it, so the bot cannot follow a conversation",
     "created_at": "2026-12-05T14:20:19Z",
-    "last_save_at": "2026-12-05T14:20:26.705Z",
+    "last_save_at": "2026-12-05T16:27:27.188Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ea7958dab956e1afeb77295df9ef849be007ccfff61012ab3fd284353e822702",
+    "source_fingerprint": "sha256:e327fd0c910b3476b68ca77dd3a663236f6031b89f97154ee9c00e63e869824b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3334af95da77f5827055b83110a4dc507f4fadd840745cf1b8d435ccd53c092c",
-      "plan.md": "7e2599e7d13f6a2b898925b89d7ea857d8775a159508ac557b97e08c26ba6981",
-      "tasks.md": "c5466039db7a30bcf18845000c90e16d37281f96208db26d08623a7c25bd542d",
-      "implementation-summary.md": "621c3f10f45f156892017840c83913bf52c527a3b0b72843565461f46ea18fb3"
+      "spec.md": "f9a5f3e4cb612f4729d1fc5c96766ab2691a25ff7a85c4f7601ce45a2c00029e",
+      "plan.md": "cd78f93fe3ff53dd7769e16cf29dec234975daa33a5720c19e9b6e2503e50e93",
+      "tasks.md": "e52e12a1bac76687bdd78699f6f936938d29d7a390cf5878e8433466a4dfb1af",
+      "decision-record.md": "0705393d2bccf33737548acfa68703fa95b81a376dc35a8f5afdfbfe74802008",
+      "implementation-summary.md": "2fac1244d30fcf989d9c5b2ad516a0bcd520a54837486e10090649548f744f96"
     },
     "last_active_at": null
   }
