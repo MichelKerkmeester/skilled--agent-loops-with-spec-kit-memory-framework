@@ -1,12 +1,12 @@
 ---
 title: "Component reference"
-description: "The 29 visual parts of the bots-ui terminal screen, each with its file, its inputs, its gallery states and the style roles it reads."
+description: "The 35 visual parts of the bots-ui terminal screen, each with its file, its inputs, its gallery states and the style roles it reads."
 trigger_phrases:
   - "bots ui components"
   - "terminal component library"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Component reference
@@ -14,7 +14,7 @@ version: 1.0.2.0
 Head: 2a9388c5ad0f7fac43cebe9bb1411d8e4cc9d806
 font: Menlo 14, the fallback Apple Symbols 14, one cell line plus two pixels
 
-Every visual part of the screen is one file in the component folder, holding plain functions that read their look from the style sheet by role. The gallery draws every state of every part with `cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture`. Each picture is one component's gallery file rendered at the head above. A picture is not a proof, because a font differs by machine. The golden is the proof. No gallery entry is drawn on a phone grid, so every picture sits in `desktop/`.
+Every visual part of the screen is one file in the component folder, holding plain functions that read their look from the style sheet by role. The gallery draws every state of every part with `cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture`. Each picture is one component's gallery file rendered at the head above. A picture is not a proof, because a font differs by machine. The golden is the proof. Rows 30 to 35 were rendered later, at `e84cfbc050c6027f02660a0a2b06a960c989c787`, with the same renderer and font, because their components came after the head above. No gallery entry is drawn on a phone grid, so every picture sits in `desktop/`.
 
 Inputs are the arguments besides the area, the look and the width.
 
@@ -49,3 +49,9 @@ Inputs are the arguments besides the area, the look and the width.
 | 27 | palette_panel | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/palette_panel.rs` | state | all, filtered, no match, none armed, scrolled (5) | panel, row_selected, focus_mark, palette_name | [palette_panel.png](./desktop/palette_panel.png) |
 | 28 | palette_confirm | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/palette_confirm.rs` | verb, bot | in the palette, compact (2) | panel | [palette_confirm.png](./desktop/palette_confirm.png) |
 | 29 | help_panel | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/help_panel.rs` | state | whole, scrolled (2) | panel, arrow_up, arrow_down | [help_panel.png](./desktop/help_panel.png) |
+| 30 | highlight | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/highlight.rs` | line tag, line | rust, diff (2) | md_block, code_keyword, code_string, code_comment, code_number, code_added, code_removed | [highlight.png](./desktop/highlight.png) |
+| 31 | markdown | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | rendered line, highlight | inline, block (2) | turn_text, md_bold, md_italic, md_code, md_heading, md_bullet, md_block, code_keyword, code_string, code_comment | [markdown.png](./desktop/markdown.png) |
+| 32 | selection_mark | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/selection_mark.rs` | the covered cells | two rows (1) | selection | [selection_mark.png](./desktop/selection_mark.png) |
+| 33 | sidebar | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/sidebar.rs` | state, shown bot, width, rows | four bots, beside the pane (2) | row, row_meta, row_selected, tile, tab_underline, mark_needs_you, mark_failed | [sidebar.png](./desktop/sidebar.png) |
+| 34 | theme_list | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/theme_list.rs` | state | four themes, mono alone (2) | pane_title, row, row_selected, focus_mark | [theme_list.png](./desktop/theme_list.png) |
+| 35 | welcome | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | state, form, width | ready, loading, refused, no bot, folded (5) | row, row_meta, row_selected | [welcome.png](./desktop/welcome.png) |
