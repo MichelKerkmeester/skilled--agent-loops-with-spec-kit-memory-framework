@@ -171,15 +171,16 @@ pub fn band(frame: &mut Frame, rect: Rect, lines: &[Line<'static>], look: &Look)
     sheet_rows(frame, rect, lines, look, Surface::Selection);
 }
 
-/// Wraps every web link drawn in `rect` in one OSC 8 pair, so a click or a tap opens its target.
+/// Wraps every web link drawn in `rect` in OSC 8 pairs, so a click or a tap opens its target.
 ///
-/// A span drops control characters, so the pair is written into the buffer's own cells after the
-/// paragraph drew them: the opening sequence rides in the link's first cell with its first
-/// character and the closing one in its last cell with its last character, each cell given a
-/// one-cell width so its escape bytes cost no column and the diff never skips the cell after it.
-/// A cell's colour and weight are left as the paragraph drew them, so a link on a fill keeps the
-/// fill, and no cell's visible text changes. A look the terminal never told about links writes
-/// nothing.
+/// A span drops control characters, so the pairs are written into the buffer's own cells after the
+/// paragraph drew them: each cell carries its whole pair around its own character, so any subset
+/// the diff redraws still opens and closes on the right target. A pair split across the link's
+/// first and last cells would leave an open with no close beside it whenever a redraw changed one
+/// of them alone, and every cell after it would read as a link. Each cell is given a one-cell
+/// width so its escape bytes cost no column and the diff never skips the cell after it. A cell's
+/// colour and weight are left as the paragraph drew them, so a link on a fill keeps the fill, and
+/// no cell's visible text changes. A look the terminal never told about links writes nothing.
 fn link_cells(frame: &mut Frame, rect: Rect, look: &Look) {
     if !look.links() {
         return;
@@ -203,25 +204,12 @@ fn link_cells(frame: &mut Frame, rect: Rect, look: &Look) {
             let target: String = chars[start..end].iter().collect();
             let open = format!("\x1b]8;;{target}\x1b\\");
             let close = "\x1b]8;;\x1b\\";
-            let first = chars[start];
-            let last = chars[end - 1];
-            let left = rect
-                .x
-                .saturating_add(u16::try_from(start).unwrap_or(u16::MAX));
-            let right = rect
-                .x
-                .saturating_add(u16::try_from(end - 1).unwrap_or(u16::MAX));
-            // A one-char link carries both sequences in its one cell, so the pair a terminal
-            // reads always closes.
-            let mut cells = vec![(left, format!("{open}{first}"))];
-            if left == right {
-                cells[0].1.push_str(close);
-            } else {
-                cells.push((right, format!("{last}{close}")));
-            }
-            for (column, symbol) in cells {
+            for (index, ch) in chars[start..end].iter().enumerate() {
+                let column = rect
+                    .x
+                    .saturating_add(u16::try_from(start + index).unwrap_or(u16::MAX));
                 if let Some(cell) = buffer.cell_mut((column, row)) {
-                    cell.set_symbol(&symbol)
+                    cell.set_symbol(&format!("{open}{ch}{close}"))
                         .set_diff_option(CellDiffOption::ForcedWidth(NonZeroU16::MIN));
                 }
             }
@@ -459,10 +447,12 @@ pub fn paint(
 mod tests {
     use super::*;
 
-    use ratatui::backend::TestBackend;
+    use std::sync::{Arc, Mutex};
+
+    use ratatui::backend::{CrosstermBackend, TestBackend};
     use ratatui::style::Color;
     use ratatui::text::Span;
-    use ratatui::Terminal;
+    use ratatui::{Terminal, TerminalOptions, Viewport};
 
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
@@ -852,8 +842,9 @@ mod tests {
         }
     }
 
-    /// A web link in a reply is wrapped in one OSC 8 pair so a click or a tap opens its target,
-    /// and a look the terminal never told about links draws every cell as plain text.
+    /// A web link in a reply carries a whole OSC 8 pair in every one of its cells, so a click or a
+    /// tap opens its target however much of the link a redraw paints, and a look the terminal never
+    /// told about links draws every cell as plain text.
     #[test]
     fn a_web_link_is_wrapped_in_one_osc8_pair() {
         let area = Rect::new(0, 0, 40, 3);
@@ -876,9 +867,9 @@ mod tests {
         let last = list.x.saturating_add(16);
         let buffer = terminal.backend().buffer();
         let open = &buffer[(first, list.y)];
-        assert_eq!(open.symbol(), "\x1b]8;;https://a.b/c\x1b\\h");
+        assert_eq!(open.symbol(), "\x1b]8;;https://a.b/c\x1b\\h\x1b]8;;\x1b\\");
         let close = &buffer[(last, list.y)];
-        assert_eq!(close.symbol(), "c\x1b]8;;\x1b\\");
+        assert_eq!(close.symbol(), "\x1b]8;;https://a.b/c\x1b\\c\x1b]8;;\x1b\\");
         for (column, cell) in [(first, open), (last, close)] {
             assert_eq!(
                 cell.diff_option,
@@ -886,10 +877,16 @@ mod tests {
                 "the link's cell at {column}"
             );
         }
+        // Every cell between carries its own whole pair around its own character, so a redraw that
+        // paints one of them alone leaves the terminal on the link's target.
         let between: String = (first.saturating_add(1)..last)
             .map(|column| buffer[(column, list.y)].symbol())
             .collect();
-        assert_eq!(between, "ttps://a.b/");
+        let wanted: String = "ttps://a.b/"
+            .chars()
+            .map(|ch| format!("\x1b]8;;https://a.b/c\x1b\\{ch}\x1b]8;;\x1b\\"))
+            .collect();
+        assert_eq!(between, wanted);
 
         // A look the terminal never told about links keeps every cell plain, and so does a mono
         // frame, which draws its meanings in words and glyphs alone.
@@ -914,5 +911,93 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// A writer that keeps every byte the backend paints, so a case reads what a terminal would
+    /// receive rather than what the buffer holds.
+    struct Sink(Arc<Mutex<Vec<u8>>>);
+
+    impl std::io::Write for Sink {
+        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+            self.0
+                .lock()
+                .expect("the sink lock is not poisoned")
+                .extend_from_slice(buf);
+            Ok(buf.len())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+
+    /// Every byte a sink holds, as text.
+    fn written(bytes: &Arc<Mutex<Vec<u8>>>) -> String {
+        let held = bytes.lock().expect("the sink lock is not poisoned").clone();
+        String::from_utf8(held).expect("the painted bytes are text")
+    }
+
+    /// A link redrawn with another target sends a whole pair in every cell the diff paints, so the
+    /// terminal never holds an open whose close a later redraw dropped.
+    #[test]
+    fn dl_11_a_redrawn_link_closes_every_open() {
+        let area = Rect::new(0, 0, 40, 3);
+        let bytes = Arc::new(Mutex::new(Vec::new()));
+        // A fixed viewport names the area, so the backend is never asked how big its terminal is.
+        let mut terminal = Terminal::with_options(
+            CrosstermBackend::new(Sink(Arc::clone(&bytes))),
+            TerminalOptions {
+                viewport: Viewport::Fixed(area),
+            },
+        )
+        .expect("the test terminal opens");
+        let linked = Look::new(&SHEET, Tier::Rgb, false, false).linked(true);
+        let body = |line: &'static str| Body {
+            title: Line::from(""),
+            lines: vec![Line::from(line)],
+            detail: Vec::new(),
+            kind: PaneKind::Chat,
+        };
+        terminal
+            .draw(|frame| {
+                paint(
+                    frame,
+                    area,
+                    &linked,
+                    body("see https://x.com/a now"),
+                    None,
+                    false,
+                );
+            })
+            .expect("the first frame draws");
+        // Only the second frame's bytes are read, so the pair it sends stands alone.
+        bytes.lock().expect("the sink lock is not poisoned").clear();
+        terminal
+            .draw(|frame| {
+                paint(
+                    frame,
+                    area,
+                    &linked,
+                    body("see https://y.com/a now"),
+                    None,
+                    false,
+                );
+            })
+            .expect("the second frame draws");
+        let sent = written(&bytes);
+        let opens = sent.matches("\x1b]8;;https").count();
+        let closes = sent.matches("\x1b]8;;\x1b\\").count();
+        assert!(opens >= 1, "the redrawn row sent no link at all");
+        assert_eq!(
+            opens, closes,
+            "the redrawn row sent {opens} opens and {closes} closes"
+        );
+        let last = sent
+            .rfind("\x1b]8;;\x1b\\")
+            .expect("the redrawn row closes a link");
+        assert!(
+            !sent[last..].contains("\x1b]8;;https"),
+            "an open stands after the last close"
+        );
     }
 }
