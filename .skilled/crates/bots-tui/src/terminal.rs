@@ -11,7 +11,7 @@
 use std::io::IsTerminal as _;
 use std::io::Write as _;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
-use std::sync::{Arc, Mutex, Once};
+use std::sync::{Arc, Mutex, Once, OnceLock};
 use std::time::{Duration, Instant};
 
 // ───────────────────────────────────────────────────────────────────
@@ -25,6 +25,9 @@ static ACTIVE: Mutex<Option<(Arc<dyn Modes>, Arc<AtomicBool>)>> = Mutex::new(Non
 
 /// Guards the one-time panic hook install.
 static HOOK: Once = Once::new();
+
+/// Whether stdout is a terminal, filled on the first frame that brackets a draw.
+static STDOUT_TERMINAL: OnceLock<bool> = OnceLock::new();
 
 /// Whether the installed guard captures the mouse, so every leave turns capture off and a return
 /// from a suspend turns it on again. Without `--mouse` it stays false and capture is never on.
@@ -122,6 +125,33 @@ pub struct BgReply {
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// Whether stdout is a terminal, asked of the operating system once because stdout does not change
+/// what it is while the screen runs, so one answer serves every frame instead of a check per frame.
+fn stdout_is_terminal() -> bool {
+    *STDOUT_TERMINAL.get_or_init(|| std::io::stdout().is_terminal())
+}
+
+/// Writes one end of a frame's synchronized-output bracket to `out`. Nothing is written to a stream
+/// that is not a terminal, because a pipe or a file would keep the bracket bytes as text.
+///
+/// The open is queued, so it rides in the frame's own flush rather than paying a flush of its own.
+/// The close is executed, so it flushes and the terminal shows the frame the open held.
+fn write_sync_bracket(
+    out: &mut impl std::io::Write,
+    on: bool,
+    terminal: bool,
+) -> std::io::Result<()> {
+    // A pipe or a file would keep the bracket bytes as text.
+    if !terminal {
+        return Ok(());
+    }
+    if on {
+        crossterm::queue!(out, crossterm::terminal::BeginSynchronizedUpdate)
+    } else {
+        crossterm::execute!(out, crossterm::terminal::EndSynchronizedUpdate)
+    }
+}
+
 impl Modes for CrosstermModes {
     fn set(&self, mode: Mode, on: bool) -> std::io::Result<()> {
         match (mode, on) {
@@ -173,24 +203,10 @@ impl Modes for CrosstermModes {
                 crossterm::execute!(std::io::stdout(), crossterm::event::DisableMouseCapture)
             }
             (Mode::SyncUpdate, true) => {
-                // A pipe or a file would keep the bracket bytes as text.
-                if !std::io::stdout().is_terminal() {
-                    return Ok(());
-                }
-                crossterm::execute!(
-                    std::io::stdout(),
-                    crossterm::terminal::BeginSynchronizedUpdate
-                )
+                write_sync_bracket(&mut std::io::stdout(), on, stdout_is_terminal())
             }
             (Mode::SyncUpdate, false) => {
-                // A pipe or a file would keep the bracket bytes as text.
-                if !std::io::stdout().is_terminal() {
-                    return Ok(());
-                }
-                crossterm::execute!(
-                    std::io::stdout(),
-                    crossterm::terminal::EndSynchronizedUpdate
-                )
+                write_sync_bracket(&mut std::io::stdout(), on, stdout_is_terminal())
             }
         }
     }
@@ -861,6 +877,48 @@ mod tests {
             2,
             "{entries:?}"
         );
+    }
+
+    /// The stream one bracket write lands in: the bytes it took and how often it was flushed.
+    #[derive(Default)]
+    struct BracketRecorder {
+        bytes: Vec<u8>,
+        flushes: usize,
+    }
+
+    impl std::io::Write for BracketRecorder {
+        fn write(&mut self, buffer: &[u8]) -> std::io::Result<usize> {
+            self.bytes.extend_from_slice(buffer);
+            Ok(buffer.len())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            self.flushes += 1;
+            Ok(())
+        }
+    }
+
+    /// Opening a frame's bracket writes its bytes without flushing, so the open rides in the frame's
+    /// own flush and a frame pays no flush of its own for it. Closing executes, so the frame the
+    /// terminal held becomes visible, and a stream that is not a terminal takes no bracket at all.
+    #[test]
+    fn dl_03_the_open_rides_in_the_frames_flush() {
+        let mut open = BracketRecorder::default();
+        write_sync_bracket(&mut open, true, true).unwrap();
+        assert_eq!(open.bytes, b"\x1b[?2026h");
+        assert_eq!(open.flushes, 0, "the open flushed on its own");
+
+        let mut close = BracketRecorder::default();
+        write_sync_bracket(&mut close, false, true).unwrap();
+        assert_eq!(close.bytes, b"\x1b[?2026l");
+        assert!(close.flushes >= 1, "the close never flushed");
+
+        let mut piped_open = BracketRecorder::default();
+        write_sync_bracket(&mut piped_open, true, false).unwrap();
+        let mut piped_close = BracketRecorder::default();
+        write_sync_bracket(&mut piped_close, false, false).unwrap();
+        assert!(piped_open.bytes.is_empty(), "{:?}", piped_open.bytes);
+        assert!(piped_close.bytes.is_empty(), "{:?}", piped_close.bytes);
     }
 
     /// A panic inside a draw goes through the hook, which ends the frame's bracket before it turns
