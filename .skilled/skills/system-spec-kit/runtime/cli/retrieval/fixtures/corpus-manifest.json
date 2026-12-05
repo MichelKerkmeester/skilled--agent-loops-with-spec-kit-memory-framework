@@ -1,5 +1,5 @@
 {
-  "corpusHash": "9fc51d8ebc289def256600f56779044250b69ab0bdbcdc2835f7ee2a4e2ee91e",
+  "corpusHash": "037f25a05bb09085990c54209226ccac87f1dcd103b755136ebc59fd794045cf",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30188,
+  "includedPathCount": 30193,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -10498,6 +10498,11 @@
     "specs/cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion/plan.md",
     "specs/cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion/spec.md",
     "specs/cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion/tasks.md",
+    "specs/cli-external-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands/goal.md",
+    "specs/cli-external-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands/implementation-summary.md",
+    "specs/cli-external-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands/plan.md",
+    "specs/cli-external-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands/spec.md",
+    "specs/cli-external-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands/tasks.md",
     "specs/cli-external-orchestration/model-rosters/001-union-alpha-dual-provider-roster/implementation-summary.md",
     "specs/cli-external-orchestration/model-rosters/001-union-alpha-dual-provider-roster/plan.md",
     "specs/cli-external-orchestration/model-rosters/001-union-alpha-dual-provider-roster/spec.md",
@@ -30220,7 +30225,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "440e7be562f2d4bd3c5cc3ece3aec2b5e048a71893bd52884ec1c02a9d76edf9",
+  "manifestHash": "070c53910d8ae607103af6792d721ab7fcb0876b51809836e29097eee349c812",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -32096,6 +32101,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands/scratch",
       "reason": "excluded directory"
     },
     {

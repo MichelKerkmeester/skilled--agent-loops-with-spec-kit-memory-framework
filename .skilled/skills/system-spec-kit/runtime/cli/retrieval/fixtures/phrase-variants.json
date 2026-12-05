@@ -1,5 +1,5 @@
 {
-  "manifestHash": "440e7be562f2d4bd3c5cc3ece3aec2b5e048a71893bd52884ec1c02a9d76edf9",
+  "manifestHash": "070c53910d8ae607103af6792d721ab7fcb0876b51809836e29097eee349c812",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -16654,11 +16654,35 @@
     "bloated skill description": [
       "bloated skill description"
     ],
+    "block env and printenv": [
+      "block env and printenv"
+    ],
+    "block env dump commands": [
+      "block env dump commands"
+    ],
+    "block env dump commands goal": [
+      "block env dump commands goal"
+    ],
+    "block env dump commands implementation summary": [
+      "block env dump commands implementation summary"
+    ],
+    "block env dump commands plan": [
+      "block env dump commands plan"
+    ],
+    "block env dump commands tasks": [
+      "block env dump commands tasks"
+    ],
     "block env file reads": [
       "block env file reads"
     ],
     "block misaligned commit messages": [
       "block misaligned commit messages"
+    ],
+    "block pgrep fl": [
+      "block pgrep -fl"
+    ],
+    "block shell commands that print a process environment": [
+      "block shell commands that print a process environment"
     ],
     "blocked by": [
       "blocked by"
@@ -94347,6 +94371,9 @@
     ],
     "process diagram layout": [
       "process diagram layout"
+    ],
+    "process environment dump": [
+      "process environment dump"
     ],
     "process group killpg": [
       "process group killpg"
