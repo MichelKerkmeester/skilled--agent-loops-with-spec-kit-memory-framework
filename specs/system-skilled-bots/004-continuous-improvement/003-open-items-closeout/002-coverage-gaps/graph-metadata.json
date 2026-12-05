@@ -15,10 +15,10 @@
       "phase 2 coverage gaps",
       "coverage gaps plan",
       "coverage gaps tasks",
-      "acceptance criteria",
-      "closure gate",
-      "ac traceability",
-      "waiver adr",
+      "coverage gaps acceptance",
+      "cut 2 retake acceptance",
+      "component index closure",
+      "real-window scenario acceptance",
       "coverage gaps goal",
       "coverage gaps implementation summary"
     ],
@@ -29,12 +29,12 @@
       "plan",
       "tasks",
       "acceptance",
-      "criteria",
+      "cut",
+      "retake",
+      "component",
+      "index",
       "closure",
-      "gate",
-      "traceability",
-      "waiver",
-      "adr"
+      "real-window"
     ],
     "importance_tier": "normal",
     "status": "in_progress",
@@ -51,6 +51,8 @@
       ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
       ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
       ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
+      "evidence/scenario-runs.md",
+      "evidence/cut2/README.md",
       "scratch/capture/shots-cut2.tsv"
     ],
     "entities": [
@@ -121,6 +123,18 @@
         "source": "derived"
       },
       {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "evidence/cut2/README.md",
+        "source": "derived"
+      },
+      {
         "name": "shots-cut2.tsv",
         "kind": "file",
         "path": "scratch/capture/shots-cut2.tsv",
@@ -185,23 +199,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The OpenBot parity build left coverage gaps behind it",
     "created_at": "2026-12-05T14:20:17Z",
-    "last_save_at": "2026-12-05T15:13:35.236Z",
+    "last_save_at": "2026-12-05T15:29:07.049Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +214,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6cfda096701871be72feb35aeedb070e4a4baacb64de3b671ca2a6ee4bdbf3e7",
+    "source_fingerprint": "sha256:2608f7a8cb066501a2c0a56b7a9ecbf4bb6e55e2e10f6150d7fd81f6e1603966",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a16702c2510bb2a1a312fc4b817a95c4677f273ab839f0ef7882162481f2fb3c",
       "plan.md": "36eae67684656cee0fa1481381a0ebbdb156486f834834f07a6cc44a8f631930",
-      "tasks.md": "8d14bbd26dce1098b606655169ac9074352962db231852b5906f6627e140091e",
-      "implementation-summary.md": "ce4fdc98694c7e206db98f97b194ff950506e594f2b7aafde759d2cbbbef726b"
+      "tasks.md": "00c7ba2966c8d23cb07e6fbb9a300bf3353e208ac87f59932f9171e5aa5f5d4b",
+      "implementation-summary.md": "abc97064e73d3f8621745891249da249d75cf4fab26856e5fcf9e0c9753d715a"
     },
     "last_active_at": null
   }

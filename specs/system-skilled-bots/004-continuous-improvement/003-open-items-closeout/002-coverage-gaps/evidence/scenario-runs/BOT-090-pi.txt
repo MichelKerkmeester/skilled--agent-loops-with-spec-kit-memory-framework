@@ -1,0 +1,87 @@
+=== driver: EXECUTOR=pi  cwd=/Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage  date=2026-12-05T15:20:39Z
+    Finished `release` profile [optimized] target(s) in 0.14s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dhI771hHBb
+/Users/michelkerkmeester/.local/bin/pi
+exit=0
+ready
+exit=0
+1
+exit=0
+exit=0
+exit=0
+[executor-audit] child stdout 85 bytes, not echoed
+bots: pb-ask run 20261205T152041Z-0aeefdae is waiting on a decision: item 20261205T152041Z-0aeefdae. See bots inbox.
+exit=5
+· pb-chat · working…
+[executor-audit] child stdout 318 bytes, not echoed
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+pb-chat › Hello! I'm running as an autonomous bot on branch `main` in `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dhI771hHBb/checkout`. No task was included with this message, so I haven't made any changes.
+    
+    Let me know what you'd like done — e.g., inspecting files, searching the codebase, or making edits.
+exit=0
+shots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dhI771hHBb/shots
+/opt/homebrew/bin/tmux
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+05-activity-rows     pui        Alt+1
+10-inbox-rows        pui        Alt+2
+15-routines-rows     pui        Alt+3
+16-first-run         pui_empty  Alt+1
+27-chat-rows         pui        no key, the screen opens on the chat
+40-overlay-approval   pui        Alt+2, Enter
+42-overlay-typing     pui        Alt+2, Enter, t then type ship it
+=== extra evidence: shots listing
+05-activity-rows.txt
+10-inbox-rows.txt
+15-routines-rows.txt
+16-first-run.txt
+27-chat-rows.txt
+40-overlay-approval.txt
+42-overlay-typing.txt
+exit=0
+=== extra evidence: chat transcript json
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261205T152042Z-c387e8d5",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "hello",
+      "at": "2026-12-05T15:20:42.143Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261205T152042Z-2f3c118d",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "Hello! I'm running as an autonomous bot on branch `main` in `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dhI771hHBb/checkout`. No task was included with this message, so I haven't made any changes.\n\nLet me know what you'd like done — e.g., inspecting files, searching the codebase, or making edits.",
+      "at": "2026-12-05T15:20:44.368Z",
+      "runId": "20261205T152042Z-2f3c118d",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+=== Last. remove the world
+__BOT090_DONE__ exit=0
