@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+───────━━━━━━━━━━━━───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │  ────────────────────────────────────────────────────────────────────────────────────────────────────────
+                              │  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+  A  archive                  │  [ ] cycle               Go to the previous or the next tab
+     Run ended 9d ago         │  ↑↓ jk select            Select the row above or below in the list
+                              │  PgUp/PgDn page          Move up or down one page
+  D  digest            9d ago │  / commands              Open the command menu for the tab you are on
+     ● Which channel?         │  ? help                  Open this list of keys for the tab you are on
+                              │  Ctrl+C exit             Press twice to leave the screen
+▌ H  hello             9d ago │  Ctrl+D exit             Press twice to leave the screen, the second press quits
+▌    ● Ship the release?      │  Ctrl+P commands         Open the command menu for the tab you are on
+                              │  r refresh               Read the tab's data again now
+  N  nightly-report       now │  Ctrl+L redraw           Clear the terminal and draw the whole screen again
+     ◑ Working                │  Alt+T theme             Pick a theme from a list that previews each one
+                              │  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+                              │  Enter open              Open the selected row
+                              │
+                              │  Mouse
+                              │  wheel scroll            Scroll the open panel, the list or the transcript one step
+                              │  click select            Select the tab or the row under the pointer
+                              │  drag select + copy      Select text in the transcript or a panel; it is copied when you let go
+                              │  double-click word       Select the word, file path or link under the pointer and copy it
+                              │  triple-click line       Select the whole line and copy it
+                              │  Ctrl+Shift+C copy       Copy the current selection again
+                              │  Cmd-click open link     Open the http or https link under the pointer in the browser
+                              │  Shift-drag native selectUse the terminal's own selection while the screen holds the mouse; start with
+                              │                          --no-mouse to get the terminal's copy-on-select back
+                              │
+                              │  Command menu
+                              │  ↑↓ select               Select the entry above or below in the menu
+                              │  type to filter          Type to narrow the menu to matching commands
+                              │  Bksp delete             Delete the character before the caret
+                              │  Enter select            Run the highlighted command
+                              │  Esc close               Close the open panel or prompt
+                              │  Enter confirm           Run the command the confirm line names
+                              │  Esc back                Return to the tab and row the last Enter drilled from
+ 1 working · read 0s ago
+ ↑↓ scroll · PgUp/PgDn page · Esc/? close
+ Ctrl+C close · Ctrl+D exit
+cursor 48 39 0
