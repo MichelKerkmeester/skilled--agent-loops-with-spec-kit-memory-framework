@@ -1,0 +1,30 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                      12 bots
+───────━━━━━━━━━━━━───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 12                      │ 3 need you · 2 working · 2 failed                   H   hello  ● 1 needs you
+                              │ Needs you 3
+  A  archive                  │ ❯ ● hello                                 9d ago   Ship the release?
+  D  digest            9d ago │     Ship the release?                              Wants your approval · Alt+2 → inbox
+▌ H  hello             9d ago │   ● digest                                9d ago
+  N  nightly-report       now │     Which channel?                                 asked 9d ago · 25 Nov 22:12
+  B  backup               now │   ● inbox-triage                          9d ago   by ada
+  C  changelog                │ Working 2
+  D  deps-audit               │   ◑ nightly-report                           now   Activity 1
+  I  inbox-triage             │   ◑ backup                                   now     ✓ Done · 9d ago
+  R  release-notes            │ Scheduled 4
+  S  standup                  │   ◌ digest                                9d ago
+  U  uptime                   │   ◌ nightly-report                        9d ago
+  W  weekly-digest            │   ◌ standup                               9d ago
+                              │   ◌ uptime                                9d ago
+                              │ Done 4
+                              │   ✓ hello                                 9d ago
+                              │   ✓ changelog                             9d ago
+                              │   ✓ release-notes                         9d ago
+                              │   ✓ weekly-digest                        11d ago
+                              │ Stopped 1
+                              │   ⊘ archive                               9d ago
+                              │ Failed 2
+                              │   ✗ nightly-report                        9d ago
+                              │   ✗ deps-audit                            9d ago
+                              │ Recurring 5
+ 2 working · read 0s ago
+ Enter answer · ↑↓ select · Alt+1..4 tabs · / commands · ? help · Ctrl+D exit

@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+ ╭─ Bots 12 ──────────────────╮ ╭─ Inbox · 2 need you · 1 expired ─────────────────╮ ╭─ hello ────────────────────────────────────╮
+ │ A  archive                 │ │ Permission needed 1                              │ │ Ship the release?                          │
+ │ D  digest ●         9d ago │ │   ● Ship the release?                     9d ago │ │ Wants your approval                        │
+ │ H  hello ●          9d ago │ │     hello                                        │ │                                            │
+ │ N  nightly-report ◑    now │ │                                                  │ │ asked 9d ago · 25 Nov 22:12                │
+ │ B  backup ◑            now │ │ Waiting for you 1                                │ │ by ada                                     │
+ │ C  changelog               │ │   ● Which channel?                        9d ago │ │                                            │
+ │ D  deps-audit ✗            │ │     digest                                       │ │                                            │
+ │ I  inbox-triage ●          │ │                                                  │ │                                            │
+ │ R  release-notes           │ │ Expired 1                                        │ │                                            │
+ │ S  standup                 │ │     Delete the old runs?                 10d ago │ │                                            │
+ │ U  uptime                  │ │     archive                                      │ │                                            │
+ │ W  weekly-digest           │ │                                                  │ │                                            │
+ │                            │ │     Expired items stay listed and cannot be      │ │                                            │
+ │                            │ │     answered.                                    │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ ╭─ Permission needed · hello · 9d ago ────────────────────────────────────────────────────────────╮
+ │                            │ │                                                                                                 │
+ │                            │ │  Ship the release?                                                                              │
+ │                            │ │                                                                                                 │
+ │                            │ │  ❯ 1. Approve once                                                                              │
+ │                            │ │    2. Deny                                                                                      │
+ │                            │ │    3. Type an answer…                                                                           │
+ │                            │ │                                                                                                 │
+ │                            │ │                                                                                                 │
+ │                            │ │                                                                                                 │
+ │                            │ │                                                                                    status ready │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter pick   y approve once   n deny   t type   Esc close
+cursor 0 0 0

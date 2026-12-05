@@ -1,0 +1,6 @@
+frame	list_rows	inner_cols	text_cols	ansi_bytes	fill_runs
+P8 approved baseline	18	78	76	5115	24
+A3-activity-80x24	20	76	74	7597	170
+B3-activity-80x24	20	76	74	5811	45
+AF2-activity-80x24-16	20	76	74	3085	0
+BF2-activity-80x24-16	20	76	74	3042	0

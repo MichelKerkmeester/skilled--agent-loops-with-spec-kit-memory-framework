@@ -1,0 +1,12 @@
+=== 33-chat-sending: diff base end, escapes stripped and the equality masks applied
+20c20
+<                               │ ⠸ hello is working… AGE
+---
+>                               │ ⠧ hello is working… AGE
+diff exit=1
+=== 34-chat-working: diff base end, escapes stripped and the equality masks applied
+20c20
+<                               │ ⠹ hello is working… AGE
+---
+>                               │ ⠸ hello is working… AGE
+diff exit=1

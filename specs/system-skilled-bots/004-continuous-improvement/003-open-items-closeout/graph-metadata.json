@@ -67,6 +67,7 @@
       "009-docs-refresh/goal.md",
       "010-final-gate-and-merge/goal.md",
       "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
+      "007-terminal-visual-recommendations/scratch/q148/mockups/P7-all-main-132x30.png",
       ".pi/settings.json"
     ],
     "entities": [
@@ -104,6 +105,12 @@
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "P7-all-main-132x30.png",
+        "kind": "file",
+        "path": "007-terminal-visual-recommendations/scratch/q148/mockups/P7-all-main-132x30.png",
         "source": "derived"
       },
       {
@@ -207,17 +214,11 @@
         "kind": "proper_noun",
         "path": "decision-record.md",
         "source": "derived"
-      },
-      {
-        "name": "Fable",
-        "kind": "key_phrase",
-        "path": "decision-record.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
     "created_at": "2026-12-05T14:20:09Z",
-    "last_save_at": "2026-12-05T16:47:07.295Z",
+    "last_save_at": "2026-12-05T17:01:25.186Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -225,10 +226,10 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:7654179b7b7fcacd79516cad4552da180fa130ccd8201e9e8239154e37629471",
+    "source_fingerprint": "sha256:f46019f791df16a44df80516f1ba7bb8d5c87a54b42942fa130a3aef4e197eb2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0e129bb8a1134d6beb300077f5f834960f50a2c3e28cfeb783d69e3ddda34416",
+      "spec.md": "aad79695919b5945d12f56197b47313a8882ace0a699ddc4b3fd03bf85d3a69c",
       "decision-record.md": "e6ab61f230e238c3fe328b985e4410d9b472efece9f387aa19627013516baf66"
     },
     "last_active_at": null
