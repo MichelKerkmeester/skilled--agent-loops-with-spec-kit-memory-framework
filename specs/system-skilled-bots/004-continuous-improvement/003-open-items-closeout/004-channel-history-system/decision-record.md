@@ -626,9 +626,9 @@ No reset exists: the module exports no delete, archive or truncate (`runtime/lib
 
 | Field | Value |
 |-------|-------|
-| **Status** | Proposed (operator choice, see the design report) |
+| **Status** | Accepted (operator, Q152 in the parent `decision-record.md`) |
 | **Date** | 2026-12-05 |
-| **Deciders** | Design step of child 004; the operator confirms |
+| **Deciders** | Design step of child 004; the operator confirmed it as Q152 |
 
 ---
 
