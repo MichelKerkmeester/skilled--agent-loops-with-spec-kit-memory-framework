@@ -1,0 +1,83 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |light| tests/conversation.vitest.ts (54 tests | 4 failed | 49 skipped) 8ms
+     × names no channel for a command-line name shaped like a channel id, because none of its messages came from that channel 3ms
+     × resets on a bare command, or on one that names this bot, and names another bot apart 0ms
+     × replaces the block of every done or quarantined request of that conversation, and leaves another conversation alone 2ms
+     × clears the kept blocks even when the conversation file is already gone 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |light| tests/conversation.vitest.ts > channel conversation id > names no channel for a command-line name shaped like a channel id, because none of its messages came from that channel
+AssertionError: expected 'slack' to be 'cli' // Object.is equality
+
+Expected: "cli"
+Received: "slack"
+
+ ❯ tests/conversation.vitest.ts:693:66
+    691|   it('names no channel for a command-line name shaped like a channel i…
+    692|     const typed = [humanMessage({ id: 'msg-typed-1', conversationId: '…
+    693|     expect(conversationChannel('slack-notes-deadbeef00', typed)).toBe(…
+       |                                                                  ^
+    694|   });
+    695| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |light| tests/conversation.vitest.ts > the reset command > resets on a bare command, or on one that names this bot, and names another bot apart
+TypeError: resetCommand is not a function
+ ❯ tests/conversation.vitest.ts:699:12
+    697| describe('the reset command', () => {
+    698|   it('resets on a bare command, or on one that names this bot, and nam…
+    699|     expect(resetCommand('/reset', null)).toBe('reset');
+       |            ^
+    700|     expect(resetCommand('  /RESET ', 'HostBot')).toBe('reset');
+    701|     expect(resetCommand('/reset@HostBot', 'hostbot')).toBe('reset');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |light| tests/conversation.vitest.ts > a remove also clears the blocks finished requests kept > replaces the block of every done or quarantined request of that conversation, and leaves another conversation alone
+AssertionError: expected 'HISTORY-OF-cleared' to be undefined // Object.is equality
+
+- Expected:
+undefined
+
++ Received:
+"HISTORY-OF-cleared"
+
+ ❯ tests/conversation.vitest.ts:904:27
+    902|     for (const path of [done, quarantined]) {
+    903|       const read = JSON.parse(readFileSync(path, 'utf8')) as Record<st…
+    904|       expect(read.prompt).toBe(CLEARED_REQUEST_PROMPT);
+       |                           ^
+    905|       expect(validateRequest(read).ok).toBe(true);
+    906|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |light| tests/conversation.vitest.ts > a remove also clears the blocks finished requests kept > clears the kept blocks even when the conversation file is already gone
+AssertionError: expected 'HISTORY-OF-gone' to be undefined // Object.is equality
+
+- Expected:
+undefined
+
++ Received:
+"HISTORY-OF-gone"
+
+ ❯ tests/conversation.vitest.ts:914:88
+    912|     const done = requestIn(stateRoot, 'done', 'gone', 'chat-4');
+    913|     expect(removeConversation(stateRoot, 'acme/tool', 'gone')).toEqual…
+    914|     expect((JSON.parse(readFileSync(done, 'utf8')) as Record<string, u…
+       |                                                                                        ^
+    915|   });
+    916| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed | 49 skipped (54)
+   Start at  19:31:07
+   Duration  199ms (transform 91ms, setup 0ms, import 137ms, tests 8ms, environment 0ms)
+

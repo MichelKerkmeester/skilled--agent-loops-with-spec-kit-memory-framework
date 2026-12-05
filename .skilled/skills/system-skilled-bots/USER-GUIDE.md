@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.46.0
+version: 1.2.49.0
 ---
 
 # Skilled Bots User Guide
@@ -788,7 +788,16 @@ The rest of the verb:
 - `--message -` reads the text from stdin, so a long message or a piped file needs no quoting.
 - A message that starts with `@<bot-id>` goes to that bot instead of the one you named. The address stays in the stored text, so the bot reads who was addressed.
 - `--conversation <name>` keeps the messages in a conversation of that name instead of one named after the bot. A name that is not a safe segment is refused `bots: --conversation takes a safe name` and exits 2.
-- `--list` names the conversations that hold one of the bot's messages, newest first, one `<conversationId>  <at>` line each, and `--list --json` prints `{version, botId, conversations: [{conversationId, lastMessageAt}]}`. It is a read, so it stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. The verb's usage line is `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`.
+- `--list` names the conversations that hold one of the bot's messages, newest first, one `<conversationId>  <channel>  <at>` line each, where the channel is `telegram`, `slack`, `signal`, `whatsapp`, `terminal` or `cli`, and `--list --json` prints `{version, botId, conversations: [{conversationId, lastMessageAt}]}`. It is a read, so it stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. The verb's usage lines are `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`, `chat <id> --search <text> [--json]`, `chat <id> (--reset | --delete) [--conversation <name>]` and `chat <id> --prune --older-than <days>`.
+- `--search <text>` prints every stored message that holds the text in any of the bot's conversations, that is every conversation holding one of its messages, newest first. A shared chat's lines from other people and other bots match too, one `<conversationId>  <at>  <role>  <text>` line each. The match is literal and ignores case, so `.*` finds only the two characters. `--search <text> --json` prints `{version: 1, botId, query, hits: [{conversationId, message}]}`. It is a read, so it stays open inside a bot run, and it takes no `--conversation`.
+- `--reset` removes one conversation, the bot's own or the one `--conversation` names, and prints `removed <id>`. The bot's memory is a different file and stays as it was. The block each finished or quarantined request of that conversation kept is cleared too. Run records, a request still waiting or running, and the chat platform's own copy of the messages stay. `--delete --conversation <name>` does the same for a named conversation. A conversation that is not there prints `bots: no conversation <id>, nothing removed` and still exits 0.
+- `--prune --older-than <days>` removes every conversation of the bot whose newest message is older than that many days, one `removed <id>` line each. The count is a whole number from 1; a missing or bad count is refused with exit 2 before anything is removed. Nothing expires on its own, so this is the one way to age history out. Run it by hand or from your own cron entry, never from a bot: reset, delete and prune are each refused inside a bot run with `bots: child-write-refused: chat runs no write inside a bot run` and exit 2.
+
+```bash
+bots chat digest --search "release date"
+bots chat digest --reset
+bots chat digest --prune --older-than 90
+```
 - With none of `--message`, `--transcript` and `--list`, `bots chat <id>` opens a loop. Each line you type is one message and one run. `/exit` or `/quit` leaves with exit 0, and so do `Ctrl+D` and `Ctrl+C` at an empty prompt. `/help` lists the commands. A line that starts with `/` is a command, so send such a message with `--message`.
 
 ### 4.5 Let one kind of action through for a while
@@ -1594,7 +1603,7 @@ The bot stays, because only BotFather can delete it. The state root stays too, a
 
 **How an approval looks** A prompt arrives with one button per choice, and a press answers it. A yes and no prompt keeps the two words as its labels, and any other prompt numbers its choices.
 
-**What the chat shows** A message that starts a run is answered at once with `Received, run started.`, ahead of the run's own reply. Telegram rewrites an answered prompt in place, so the chat shows who answered and how. It posts each message of a run on its own, so a run is not threaded.
+**What the chat shows** A message that starts a run is answered at once with `Received, run started.`, ahead of the run's own reply. Telegram rewrites an answered prompt in place, so the chat shows who answered and how. It posts each message of a run on its own, so a run is not threaded. A message sent in a forum topic is its own conversation, and its reply goes back into that topic.
 
 ```bash
 printf '%s\n' "$TELEGRAM_BOT_TOKEN" | bots secret set telegram
@@ -1616,7 +1625,7 @@ Documented, not run here.
 
 **How an approval looks** A prompt arrives with one button per choice, and a press answers it. Slack caps a button label at 75 code points, so a prompt whose drawn label is longer arrives as text and takes a typed reply.
 
-**What the chat shows** A message that starts a run is answered at once with `Received, run started.`. Slack rewrites an answered prompt in place, so the chat shows who answered and how. It threads a run, so a run's later messages post under the run's first message. The receipt and a resumed run's outcome post as new top-level messages, because the receipt is queued before any run exists and a resumed run is a new run.
+**What the chat shows** A message that starts a run is answered at once with `Received, run started.`. Slack rewrites an answered prompt in place, so the chat shows who answered and how. It threads a run, so a run's later messages post under the run's first message. The receipt and a resumed run's outcome post as new top-level messages, because the receipt is queued before any run exists and a resumed run is a new run. A message sent inside a thread is its own conversation, and its receipt and reply go back into that thread.
 
 ```bash
 printf '%s\n' "$SLACK_APP_TOKEN" | bots secret set slack
@@ -1682,6 +1691,8 @@ Documented, not run here.
 An approval in a group chat is refused with `Approvals are not taken in a group chat. Answer in a direct chat with the bot.` A recorded answer reads `Answer <choice> recorded for item <id> by <actor>. The run resumes.` A message `@<bot-id> <text>` from a linked direct chat queues one run, and a message that names no bot gets the reply that starts `This message names no bot this host runs`. A second `listen` on one channel is refused `channel-listening`, because two pollers on one channel draw a conflict and two sockets double every event.
 
 A run queued from Telegram, Slack, Signal or WhatsApp waits for `bots drain` or for the drain job, so a listener that is up still leaves the run in the queue. A listener sends only its own channel's queued messages: one pass after each inbound turn and one every 60 seconds. Each chat message is one run, and the chat hears `Received, run started.` at once, ahead of the run's own reply. Telegram and Slack rewrite an answered prompt in place, so the chat shows who answered and how. Signal and WhatsApp leave their prompts as sent. Every drain also rewrites a prompt answered on the host, so an item answered elsewhere does not stay as it was. A different answer sent later from a chat gets the reply `Item <id> was already answered at <instant> from another surface. Your answer was not recorded.`
+
+**Chat history.** Each chat keeps its own conversation, so a follow-up is answered with the earlier lines in view. The bot sees the last 40 messages of that chat, up to 8,000 characters, and when older lines fall off it is told how many it can no longer see. The block is built when the run starts, not when the message arrived, so a second message sent while the first is still running is answered with the first reply in view, and a line never overtakes an earlier line of its chat: lines sent while the bot is busy, or in one burst, are answered in the order they were sent. A Slack thread and a Telegram topic are conversations of their own, and their replies go back into that thread or topic. When more than one person writes in a chat, each line carries its sender's name. A Slack reply typed under a message the bot posted in the chat, such as its receipt or its answer, continues the chat's own conversation and is answered in that thread. A run started from a Telegram, Slack, Signal or WhatsApp chat sends its reply and any question it parks on to that chat alone, also after the question is answered and the run resumes, never to the targets the bot declares for its own runs. A failed chat run also alerts the bot's failure targets, because a failure notice carries no chat text. A run started from the terminal or from `bots chat --message` has no chat to send to: its reply is printed and stored, and a notice goes to the bot's declared targets as for any run. Send `/reset` from the chat to clear its history: an approver gets `History cleared. Memory kept.`, the bot's memory stays as it was, and no run starts. In a Telegram group, `/reset@<bot username>` clears only when the name is this host's bot account; a reset naming another bot clears nothing and gets no answer. A reset that lands while a run is working also keeps that run's late reply out of the cleared conversation. On Slack, type it as a plain message, because a leading `/` opens Slack's own command menu; send ` /reset` with a space in front. A line that holds a stored secret value is not stored or sent, and the chat hears why. `bots chat <id> --list` names each chat's conversation with its channel, and section 4.4 covers search, reset, delete and prune from the shell.
 
 A prompt a chat is holding shows in `bots channel list` as one `held <channel> <conversation> <count>` line per chat, sorted by channel then conversation.
 

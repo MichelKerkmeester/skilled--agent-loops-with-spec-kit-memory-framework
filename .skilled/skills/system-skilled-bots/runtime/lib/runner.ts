@@ -51,6 +51,7 @@ import { resolveActor } from './actor.js';
 import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
 import { resolveApps, restoreTreeUtcpConfig, UTCP_CONFIG_NAME, writeRunUtcpConfig } from './apps.js';
+import { CHAT_SOURCE } from './conversation.js';
 import { definitionPath, parseDefinition } from './definition.js';
 import { deliverRecord, resolveDeliveryEntries } from './delivery.js';
 import {
@@ -190,6 +191,10 @@ export type RunRequest =
       itemId: string;
       /** The conversation the parked run came from, stamped on the resume request by the answer. */
       conversationId?: string | null;
+      /** The chat the parked run answers, carried from its item, so the resumed run tells that chat alone. */
+      delivery?: string | null;
+      /** The chat message the parked run answers, carried to the item a resumed run that parks again writes. */
+      askedMessageId?: string | null;
     }
   | { kind: 'scheduled'; scheduleIndex: number; firedAt?: Date };
 
@@ -1082,7 +1087,7 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     posture: declaredPosture(definition, context.config),
     evidence,
     delivery: definition?.delivery ?? null,
-    replyTarget: request.kind === 'queued' ? request.delivery ?? null : null,
+    replyTarget: request.kind === 'queued' || request.kind === 'resume' ? request.delivery ?? null : null,
     actor: resolvedActor.ok ? resolvedActor.value : null,
     answeredBy: null,
   };
@@ -1661,6 +1666,11 @@ async function runSeeded(
             : { decision: decideApproval({ kind: classified.value }), grant: null };
         // A chat-started run names its conversation on the item, so the resumed answer is appended where the person asked.
         const conversationId = request.kind === 'queued' || request.kind === 'resume' ? request.conversationId ?? null : null;
+        // The chat and the message it answers travel on the item too, so its resume answers that chat and only while that message stands.
+        const replyTarget = request.kind === 'queued' || request.kind === 'resume' ? request.delivery ?? null : null;
+        const askedMessageId = request.kind === 'resume'
+          ? request.askedMessageId ?? null
+          : request.kind === 'queued' && request.source === CHAT_SOURCE && (request.eventKey ?? '').startsWith(`${CHAT_SOURCE}:`) ? (request.eventKey as string).slice(CHAT_SOURCE.length + 1) : null;
         const item: NeedsYouItem = {
           id: runId,
           runId,
@@ -1686,6 +1696,8 @@ async function runSeeded(
             grantedAt: null,
           },
           ...(conversationId !== null ? { conversationId } : {}),
+          ...(replyTarget !== null ? { replyTarget } : {}),
+          ...(askedMessageId !== null ? { askedMessageId } : {}),
         };
         const written = writeNeedsYouItem(context.stateRoot, item);
         if (written.ok) {

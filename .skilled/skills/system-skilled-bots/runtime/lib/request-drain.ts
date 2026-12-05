@@ -20,7 +20,9 @@
 // folder, no executor on PATH) stops the pass, with the claimed request put
 // back, so a broken setup never burns the queue. A request that carries a
 // conversation id gets its one bot message appended here when its run is done
-// or quarantined. A chat request is never retried, because a second dispatch
+// or quarantined. A queued chat request's block is rendered from its
+// conversation file just before the run, so it sees every reply that landed
+// while it waited. A chat request is never retried, because a second dispatch
 // would answer twice. A run the drain dispatched that completes may continue a
 // declared workflow chain. The drain queues each step whose needs are all
 // complete, with source `chain`, only while the workflow file's sha256 equals
@@ -43,8 +45,10 @@ import {
   finishRequest,
   listClaimed,
   listInbox,
+  listInboxInSendOrder,
   MALFORMED_REQUEST_REASON,
   notDueYet,
+  requestConversation,
   orphanedClaimDetail,
   queueFolders,
   quarantineRequest,
@@ -55,7 +59,7 @@ import {
   WAIT_BOUND_REASON,
   waitedPastBound,
 } from './request-queue.js';
-import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, failedText, needsYouText, replyText } from './conversation.js';
+import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, failedText, needsYouText, readConversationAtDispatch, renderDispatchBlock, replyText } from './conversation.js';
 import { identityKey } from './identity.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { buildRequest } from './request-record.js';
@@ -222,11 +226,12 @@ export function formatDrainLine(line: DrainLine): string {
  * Append the one bot message a run from a conversation leaves, from the run's own outcome, so every dispatched human
  * message is followed by exactly one reply: the answer, the parked question or the failure. A question a standing grant
  * already answered appends nothing, because its resume replies. A request from no conversation appends nothing, and an
- * append that fails leaves the run's routing as it was.
+ * append that fails leaves the run's routing as it was. A chat run checks its own message again just before the append,
+ * because a reset or a delete can land while the run works, and a cleared conversation must not regain the reply.
  */
-function appendReply(stateRoot: string, identity: string, request: QueuedRequest, outcome: RunOutcome | null, route: Route): ConversationMessage | null {
+function appendReply(stateRoot: string, identity: string, request: QueuedRequest, outcome: RunOutcome | null, route: Route, dispatch: DispatchPrompt): ConversationMessage | null {
   const conversationId = request.conversationId ?? null;
-  if (conversationId === null) return null;
+  if (conversationId === null || !dispatch.replyAllowed) return null;
   let text: string;
   if (route.kind === 'quarantine') text = failedText(route.reason);
   else if (outcome === null) text = failedText('runner-threw');
@@ -240,8 +245,77 @@ function appendReply(stateRoot: string, identity: string, request: QueuedRequest
   else text = failedText(outcome.cause);
   const path = conversationFile(stateRoot, identity, conversationId);
   if (!path.ok) return null;
-  const appended = appendMessage(path.value, botMessage({ conversationId, botId: request.workflowId, runId: outcome?.runId ?? null, requestId: request.id, text }));
+  if (dispatch.messageId !== null) {
+    const now = readConversationAtDispatch(path.value);
+    if (now === null || !now.some((message) => message.id === dispatch.messageId)) return null;
+  }
+  const appended = appendMessage(path.value, botMessage({ conversationId, botId: request.workflowId, runId: outcome?.runId ?? null, requestId: request.id, text }), { create: dispatch.messageId === null });
   return appended.ok ? appended.value : null;
+}
+
+/** The prefix a chat request's idempotency key carries before the id of the message it answers. */
+const CHAT_KEY_PREFIX = `${CHAT_SOURCE}:`;
+
+/**
+ * The place of a chat request's message in its conversation file, read once
+ * per conversation in a pass, so two lines queued in one millisecond run in
+ * the order they were stored. A request that names no stored message sorts
+ * after those that do.
+ */
+function messagePosition(stateRoot: string, identity: string): (conversationId: string, idempotencyKey: string) => number {
+  const cache = new Map<string, Map<string, number>>();
+  return (conversationId, idempotencyKey) => {
+    let positions = cache.get(conversationId);
+    if (positions === undefined) {
+      positions = new Map();
+      const path = conversationFile(stateRoot, identity, conversationId);
+      const messages = path.ok ? readConversationAtDispatch(path.value) ?? [] : [];
+      messages.forEach((message, index) => positions?.set(message.id, index));
+      cache.set(conversationId, positions);
+    }
+    const id = idempotencyKey.startsWith(CHAT_KEY_PREFIX) ? idempotencyKey.slice(CHAT_KEY_PREFIX.length) : null;
+    return (id === null ? undefined : positions.get(id)) ?? Number.MAX_SAFE_INTEGER;
+  };
+}
+
+/** The prompt one request is dispatched with, and whether its run may append a reply to its conversation. */
+interface DispatchPrompt {
+  prompt: string;
+  replyAllowed: boolean;
+  /** The chat message the run answers, checked again before its reply is appended; null for any other request. */
+  messageId: string | null;
+}
+
+/**
+ * The prompt a queued chat request runs on, rendered from its conversation
+ * file at this moment rather than when the message arrived, so a message
+ * that waited behind another run sees that run's reply. The request names its
+ * message through its idempotency key, `chat:<message id>`, so no request
+ * field is added. When the file no longer holds the message, because a reset
+ * or a delete removed it, the run keeps the block stored at send time and
+ * appends no reply, so a cleared conversation never regains a line. A
+ * resumed run keeps its parked prompt, and appends its reply only while the
+ * chat message its parked run answered is still in the conversation, read
+ * from the item. A request from no conversation runs on its own prompt.
+ */
+function promptAtDispatch(stateRoot: string, identity: string, request: QueuedRequest): DispatchPrompt {
+  const conversationId = request.conversationId ?? null;
+  if (conversationId !== null && request.kind === 'resume') {
+    const item = readNeedsYouItem(stateRoot, identity, request.idempotencyKey);
+    const asked = item.ok ? item.value.askedMessageId ?? null : null;
+    if (asked === null) return { prompt: request.prompt, replyAllowed: true, messageId: null };
+    const path = conversationFile(stateRoot, identity, conversationId);
+    const messages = path.ok ? readConversationAtDispatch(path.value) : null;
+    const standing = messages !== null && messages.some((message) => message.id === asked);
+    return { prompt: request.prompt, replyAllowed: standing, messageId: asked };
+  }
+  const chat = conversationId !== null && request.kind === 'run' && request.source === CHAT_SOURCE && request.idempotencyKey.startsWith(CHAT_KEY_PREFIX);
+  if (!chat) return { prompt: request.prompt, replyAllowed: true, messageId: null };
+  const path = conversationFile(stateRoot, identity, conversationId);
+  const messages = path.ok ? readConversationAtDispatch(path.value) : null;
+  const messageId = request.idempotencyKey.slice(CHAT_KEY_PREFIX.length);
+  const block = messages === null ? null : renderDispatchBlock(conversationId, messages, messageId);
+  return block === null ? { prompt: request.prompt, replyAllowed: false, messageId } : { prompt: block, replyAllowed: true, messageId };
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -380,13 +454,31 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     lines.push({ requestId, outcome: 'quarantined', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
   }
   const wanted = input.requestIds === undefined ? null : new Set(input.requestIds);
-  for (const name of listInbox(folders)) {
+  // A conversation with an earlier request that is still running, waiting for its not-before time or deferred in this
+  // pass holds every later request of that conversation in the inbox, so a later line never overtakes an earlier one.
+  const held = new Set<string>();
+  for (const name of listClaimed(folders)) {
+    const conversationId = requestConversation(folders.claimed, name);
+    if (conversationId !== null) held.add(conversationId);
+  }
+  // Requests run in the order they were queued, so a chat's lines are answered in the order they were sent. Each entry's
+  // conversation is read with the listing, so an entry another drain claims mid-pass still names the conversation it holds.
+  const listed = listInboxInSendOrder(folders, messagePosition(stateRoot, identity));
+  const conversations = new Map(listed.map((name) => [name, requestConversation(folders.inbox, name)]));
+  for (const name of listed) {
     if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) continue;
+    const conversationId = conversations.get(name) ?? null;
+    if (conversationId !== null && held.has(conversationId)) continue;
     // A request that waits for its not-before time stays where it is, and reports no line.
-    if (notDueYet(folders, name, now())) continue;
+    if (notDueYet(folders, name, now())) {
+      if (conversationId !== null) held.add(conversationId);
+      continue;
+    }
     const claimed = claimRequest(folders, name);
     if (!claimed.ok) {
       if (claimed.reason === 'claim-lost') {
+        // Another drain runs this line now, so the later lines of its conversation wait for the next pass.
+        if (conversationId !== null) held.add(conversationId);
         lines.push({ requestId: name.replace(/\.json$/, ''), outcome: 'lost-claim', reason: null, runId: null, run: null, reply: null });
         continue;
       }
@@ -408,6 +500,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
       continue;
     }
 
+    const dispatch = promptAtDispatch(stateRoot, identity, request);
     let outcome: RunOutcome | null;
     try {
       outcome = await run({
@@ -418,8 +511,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         ...(input.resolveEnv !== undefined ? { resolveEnv: input.resolveEnv } : {}),
         // The runner writes the request join in the run's one record. The drain only sets the workflow group of a run it queued for a chain.
         request: request.kind === 'resume'
-          ? { kind: 'resume', requestId: request.id, itemId: request.idempotencyKey, conversationId: request.conversationId ?? null }
-          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: request.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey },
+          ? { kind: 'resume', requestId: request.id, itemId: request.idempotencyKey, conversationId: request.conversationId ?? null, delivery: request.delivery ?? null, askedMessageId: dispatch.messageId }
+          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: dispatch.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey },
         ...input.runOptions,
       });
     } catch {
@@ -455,7 +548,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
           const quarantine: Route = { kind: 'quarantine', reason: lastCause(outcome), detail: null };
           const moved = quarantineRequest(folders, name, request.id, quarantine.reason, quarantine.detail, now());
           if (!moved.ok) return moved;
-          lines.push({ requestId: request.id, outcome: 'quarantined', reason: quarantine.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, quarantine) });
+          lines.push({ requestId: request.id, outcome: 'quarantined', reason: quarantine.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, quarantine, dispatch) });
         } else {
           const released = releaseClaim(folders, name);
           if (!released.ok) return released;
@@ -470,25 +563,27 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         if (outcome?.kind === 'completed') followChain(chainContext, request, outcome.runId);
         const moved = finishRequest(folders, name);
         if (!moved.ok) return moved;
-        lines.push({ requestId: request.id, outcome: 'ran', reason: null, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, route) });
+        lines.push({ requestId: request.id, outcome: 'ran', reason: null, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, route, dispatch) });
         break;
       }
       case 'retry': {
         const moved = retryRequest(folders, name, request, now());
         if (!moved.ok) return moved;
+        if (request.conversationId !== undefined && request.conversationId !== null) held.add(request.conversationId);
         lines.push({ requestId: request.id, outcome: 'retry', reason: null, runId, run: outcome, reply: null });
         break;
       }
       case 'defer': {
         const moved = deferRequest(folders, name, request, now());
         if (!moved.ok) return moved;
+        if (request.conversationId !== undefined && request.conversationId !== null) held.add(request.conversationId);
         lines.push({ requestId: request.id, outcome: 'deferred', reason: route.cause, runId, run: outcome, reply: null });
         break;
       }
       case 'quarantine': {
         const moved = quarantineRequest(folders, name, request.id, route.reason, route.detail, now());
         if (!moved.ok) return moved;
-        lines.push({ requestId: request.id, outcome: 'quarantined', reason: route.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, route) });
+        lines.push({ requestId: request.id, outcome: 'quarantined', reason: route.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, route, dispatch) });
         break;
       }
     }

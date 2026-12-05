@@ -7,12 +7,13 @@
 // the paste.
 
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { appendMessage, CHAT_SOURCE, CONVERSATION_LABEL, conversationFile, humanMessage, lastChatFile, readConversation, readLastChat } from '../lib/conversation.js';
+import { appendMessage, channelConversationId, CHAT_SOURCE, CONVERSATION_LABEL, conversationFile, humanMessage, lastChatFile, readConversation, readLastChat } from '../lib/conversation.js';
+import { botMemoryFile } from '../lib/memory.js';
 import { readNeedsYouItem } from '../lib/needs-you.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { setSecret } from '../lib/secrets.js';
@@ -304,6 +305,9 @@ describe('bots chat', () => {
     expect(existsSync(fileOf(world, 'manual-ok'))).toBe(false);
     expect(stubRunCount(world)).toBe(0);
 
+    // The asked message is stored first, as every chat producer stores it before it enqueues.
+    const asked = appendMessage(fileOf(world, 'manual-ok'), humanMessage({ id: 'msg-echo-1', conversationId: 'manual-ok', botId: 'manual-ok', text: 'echo it', by: 'ada' }));
+    if (!asked.ok) throw new Error(asked.reason);
     const queued = enqueueFromCheckout(
       world.checkoutRoot,
       { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: 'msg-echo-1', prompt: 'echo it', conversationId: 'manual-ok' },
@@ -318,12 +322,12 @@ describe('bots chat', () => {
     });
 
     const messages = messagesOf(world, 'manual-ok');
-    expect(messages).toHaveLength(1);
-    expect(messages[0].role).toBe('bot');
-    expect(messages[0].text).toContain('[redacted: demo]');
-    expect(messages[0].text).not.toContain('skilled-test-value-7f3a');
+    expect(messages).toHaveLength(2);
+    expect(messages[1].role).toBe('bot');
+    expect(messages[1].text).toContain('[redacted: demo]');
+    expect(messages[1].text).not.toContain('skilled-test-value-7f3a');
 
-    const record = records(world).find((entry) => entry.identity.runId === messages[0].runId);
+    const record = records(world).find((entry) => entry.identity.runId === messages[1].runId);
     if (record === undefined) throw new Error('the run left no record');
     expect(record.postRunCauses?.[0]?.cause).toBe('secret-in-output');
   }, 120_000);
@@ -378,7 +382,7 @@ describe('IO-33 chat --list', () => {
 
     const text = chat(world, ['chat', 'manual-ok', '--list']);
     expect(text.status).toBe(0);
-    expect(text.stdout).toBe('standup  2026-11-25T21:10:00Z\nmanual-ok  2026-11-25T21:04:00Z\n');
+    expect(text.stdout).toBe('standup  cli  2026-11-25T21:10:00Z\nmanual-ok  cli  2026-11-25T21:04:00Z\n');
   }, 120_000);
 
   it('a bot with no conversation prints an empty array and creates nothing', () => {
@@ -448,5 +452,95 @@ describe('IO-31 a grant-answered question leaves no needs-you line', () => {
     const item = readNeedsYouItem(world.stateRoot, IDENTITY, (items[0] as string).replace(/\.json$/, ''));
     if (!item.ok) throw new Error(item.reason);
     expect(item.value.answer).toMatchObject({ text: 'approve', by: 'ada' });
+  }, 120_000);
+});
+
+describe('chat history verbs', () => {
+  /** Store one message in one conversation of a world, at the instant a test names. */
+  function store(world: BotWorld, conversationId: string, id: string, text: string, at: string): void {
+    const appended = appendMessage(fileOf(world, conversationId), humanMessage({ id, conversationId, botId: 'manual-ok', text, by: 'ada', at: new Date(at) }));
+    if (!appended.ok) throw new Error(appended.reason);
+  }
+
+  it('lists a channel conversation with its channel, and searches every conversation of the bot', () => {
+    const world = botWorld();
+    approveBots(world);
+    const telegram = channelConversationId('telegram', '81234567');
+    if (!telegram.ok) throw new Error(telegram.reason);
+    store(world, telegram.value, 'telegram:update:1', '@manual-ok Deploy the docs at noon', '2026-12-05T10:00:00.000Z');
+    store(world, 'standup', 'msg-s1', 'the deploy went fine', '2026-12-05T11:00:00.000Z');
+    store(world, 'standup', 'msg-s2', 'regex .* stays literal', '2026-12-05T11:01:00.000Z');
+
+    const listed = chat(world, ['chat', 'manual-ok', '--list']);
+    expect(listed.status).toBe(0);
+    expect(listed.stdout).toBe(`standup  cli  2026-12-05T11:01:00Z\n${telegram.value}  telegram  2026-12-05T10:00:00Z\n`);
+
+    const found = chat(world, ['chat', 'manual-ok', '--search', 'DEPLOY']);
+    expect(found.status).toBe(0);
+    expect(found.stdout).toBe(`standup  2026-12-05T11:00:00Z  human  the deploy went fine\n${telegram.value}  2026-12-05T10:00:00Z  human  @manual-ok Deploy the docs at noon\n`);
+    const literal = chat(world, ['chat', 'manual-ok', '--search', '.*', '--json']);
+    expect(literal.status).toBe(0);
+    const document = JSON.parse(literal.stdout) as { version: number; query: string; hits: Array<{ conversationId: string; message: { id: string } }> };
+    expect(document.version).toBe(1);
+    expect(document.query).toBe('.*');
+    expect(document.hits.map((hit) => hit.message.id)).toEqual(['msg-s2']);
+  }, 120_000);
+
+  it('resets one conversation, leaves its sibling and the memory file, and refuses the remove inside a bot run', () => {
+    const world = botWorld();
+    approveBots(world);
+    store(world, 'manual-ok', 'msg-a', 'keep me out', '2026-12-05T10:00:00.000Z');
+    store(world, 'standup', 'msg-b', 'keep me', '2026-12-05T10:00:00.000Z');
+    const memory = botMemoryFile(world.stateRoot, IDENTITY, 'manual-ok');
+    if (!memory.ok) throw new Error(memory.reason);
+    mkdirSync(dirname(memory.value), { recursive: true });
+    appendFileSync(memory.value, '- 2026-12-05 user: Ada likes tea\n');
+    const before = readFileSync(memory.value);
+
+    const inRun = spawnSync(process.execPath, [BOTS_CLI, 'chat', 'manual-ok', '--reset', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+      cwd: world.checkoutRoot, env: { ...world.env, SKILLED_BOT_RUN_ID: 'x' }, encoding: 'utf8', timeout: 90_000,
+    });
+    expect(inRun.status).toBe(2);
+    expect(inRun.stderr).toContain('child-write-refused');
+    expect(messagesOf(world, 'manual-ok')).toHaveLength(1);
+
+    const reset = chat(world, ['chat', 'manual-ok', '--reset']);
+    expect(reset.status).toBe(0);
+    expect(reset.stdout).toBe('removed manual-ok\n');
+    expect(existsSync(fileOf(world, 'manual-ok'))).toBe(false);
+    expect(messagesOf(world, 'standup')).toHaveLength(1);
+    expect(readFileSync(memory.value).equals(before)).toBe(true);
+
+    const again = chat(world, ['chat', 'manual-ok', '--delete', '--conversation', 'manual-ok']);
+    expect(again.status).toBe(0);
+    expect(again.stderr).toContain('no conversation manual-ok, nothing removed');
+    const deleted = chat(world, ['chat', 'manual-ok', '--delete', '--conversation', 'standup']);
+    expect(deleted.stdout).toBe('removed standup\n');
+
+    // The search is a read, so it stays open inside a bot run.
+    const searched = spawnSync(process.execPath, [BOTS_CLI, 'chat', 'manual-ok', '--search', 'x', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+      cwd: world.checkoutRoot, env: { ...world.env, SKILLED_BOT_RUN_ID: 'x' }, encoding: 'utf8', timeout: 90_000,
+    });
+    expect(searched.status).toBe(0);
+  }, 120_000);
+
+  it('prunes only old conversations, and refuses a missing or bad day count with exit 2 before any remove', () => {
+    const world = botWorld();
+    approveBots(world);
+    store(world, 'old-talk', 'msg-o', 'from long ago', '2020-01-01T00:00:00.000Z');
+    store(world, 'new-talk', 'msg-n', 'from today', new Date().toISOString());
+
+    for (const args of [['--prune'], ['--prune', '--older-than', '0'], ['--prune', '--older-than', '-3'], ['--prune', '--older-than', '1.5'], ['--prune', '--older-than', 'ten'], ['--older-than', '30']]) {
+      const refused = chat(world, ['chat', 'manual-ok', ...args]);
+      expect(refused.status).toBe(2);
+      expect(existsSync(fileOf(world, 'old-talk'))).toBe(true);
+    }
+    expect(chat(world, ['chat', 'manual-ok', '--prune']).stderr).toContain('chat --prune needs --older-than <days>');
+    expect(chat(world, ['chat', 'manual-ok', '--prune', '--older-than', '30', '--reset']).status).toBe(2);
+
+    const pruned = chat(world, ['chat', 'manual-ok', '--prune', '--older-than', '30']);
+    expect(pruned.status).toBe(0);
+    expect(pruned.stdout).toBe('removed old-talk\n');
+    expect(existsSync(fileOf(world, 'new-talk'))).toBe(true);
   }, 120_000);
 });

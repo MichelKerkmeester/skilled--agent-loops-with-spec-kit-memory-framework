@@ -39,7 +39,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -49,6 +49,9 @@
       "decision-record.md",
       "implementation-summary.md",
       ".skilled/bin/bots.cjs",
+      "runtime/lib/README.md",
+      "evidence/scenario-runs.md",
+      "evidence/gates.txt",
       ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
@@ -57,8 +60,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".skilled/repo-rules/prevent-overengineering.md"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -107,6 +109,24 @@
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "gates.txt",
+        "kind": "file",
+        "path": "evidence/gates.txt",
         "source": "derived"
       },
       {
@@ -164,12 +184,6 @@
         "source": "derived"
       },
       {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -188,19 +202,7 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Handoff Criteria",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -208,7 +210,7 @@
     ],
     "causal_summary": "A Telegram, Slack, Signal or WhatsApp message reaches its bot as one line with nothing before it, so the bot cannot follow a conversation",
     "created_at": "2026-12-05T14:20:19Z",
-    "last_save_at": "2026-12-05T16:46:06.324Z",
+    "last_save_at": "2026-12-05T19:31:26.172Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0dbf930cfdac025fb217df45a8dba2b2811d22fea4854627812911f71ebe2d32",
+    "source_fingerprint": "sha256:a5183a5879e51f335a03cf2eb8bff4519c22bbd346291d7521c5de9342b789c7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f9a5f3e4cb612f4729d1fc5c96766ab2691a25ff7a85c4f7601ce45a2c00029e",
+      "spec.md": "4b152111c93732ab19756b89a57679d95f6b2470d828dcce889f68c5ff5c2610",
       "plan.md": "cd78f93fe3ff53dd7769e16cf29dec234975daa33a5720c19e9b6e2503e50e93",
-      "tasks.md": "e52e12a1bac76687bdd78699f6f936938d29d7a390cf5878e8433466a4dfb1af",
-      "decision-record.md": "46915401b57a8fdbb22768ad5af835416c35a1d7097ab4136e4d940e348e4559",
-      "implementation-summary.md": "2fac1244d30fcf989d9c5b2ad516a0bcd520a54837486e10090649548f744f96"
+      "tasks.md": "45beb20d455a09ca6e38f395f961419004911cf7e927016bc0a48c03a54d3e57",
+      "decision-record.md": "74b1fbc7bb28095f7667404c5c974b850d749e9890e159060b5bf1a086b771c3",
+      "implementation-summary.md": "a0408e17b25666b54f62f31eab18a038f6c3c9401b8ea7775cb6fa904950f6d3"
     },
     "last_active_at": null
   }

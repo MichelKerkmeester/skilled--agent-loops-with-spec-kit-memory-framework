@@ -1,0 +1,51 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 10 bytes, not echoed
+ ❯ |process| tests/delivery.vitest.ts (23 tests | 1 failed | 22 skipped) 1247ms
+     × tells only the chat that asked, never the declared targets of the bot 1246ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/delivery.vitest.ts > delivery through the runner > tells only the chat that asked, never the declared targets of the bot
+AssertionError: expected [ { channel: 'telegram', …(3) }, …(2) ] to deeply equal [ { channel: 'telegram', …(3) } ]
+
+- Expected
++ Received
+
+@@ -3,6 +3,18 @@
+      "channel": "telegram",
+      "evidence": "notice-20261205T183040Z-f93f9e20-telegram",
+      "state": "queued",
+      "target": "telegram:asked",
+    },
++   {
++     "channel": "telegram",
++     "evidence": "queue-key-taken: notice-20261205T183040Z-f93f9e20-telegram",
++     "state": "not-attempted",
++     "target": "telegram:declared",
++   },
++   {
++     "channel": "desktop",
++     "evidence": "osascript exit 0",
++     "state": "attempted",
++     "target": "desktop:team",
++   },
+  ]
+
+ ❯ tests/delivery.vitest.ts:398:53
+    396|     expect(outcome.kind).toBe('completed');
+    397|     const key = noticeKey(outcome.runId as string, 'telegram');
+    398|     expect(recordOf(world, outcome.runId).delivery).toEqual([
+       |                                                     ^
+    399|       { channel: 'telegram', target: 'telegram:asked', state: 'queued'…
+    400|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  19:30:39
+   Duration  1.65s (transform 265ms, setup 0ms, import 352ms, tests 1.25s, environment 0ms)
+

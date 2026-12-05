@@ -536,8 +536,10 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     source: ANSWER_SOURCE,
     eventId: item.id,
     origin: `needs-you item ${item.id}`,
-    // The parked run's conversation travels on the resume, so the drain appends the resumed answer where the person asked.
+    // The parked run's conversation and chat travel on the resume, so the drain appends the resumed answer where the person
+    // asked and the resumed run tells that chat alone.
     conversationId: item.conversationId ?? null,
+    delivery: item.replyTarget ?? null,
     target: { identity, path: input.checkoutRoot },
     now,
   });

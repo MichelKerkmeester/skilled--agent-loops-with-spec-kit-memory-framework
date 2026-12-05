@@ -18,6 +18,7 @@ import { BUTTON_LABEL_MAX, drawnButtonLabels } from '../lib/channel.js';
 import { readApprovalIndex, writePromptEntry } from '../lib/channel-approval.js';
 import {
   BACKOFF_MS,
+  chatTarget,
   drainQueue,
   enqueueChannel,
   failDeliveredEntry,
@@ -28,6 +29,7 @@ import {
   queueEntryFile,
   queueFolder,
   readQueueEntry,
+  splitChatThread,
   writeSentRecord,
 } from '../lib/channel-queue.js';
 import { deliverRecord } from '../lib/delivery.js';
@@ -557,5 +559,38 @@ describe('IO-27 a rewrite hook that throws stops no send', () => {
     if (!read.ok) throw new Error(read.reason);
     expect(read.value.state).toBe('delivered');
     expect(fake.calls.filter((call) => call.op === 'send')).toHaveLength(1);
+  });
+});
+
+describe('a reply target that names a thread', () => {
+  it('queues the chat and its thread apart, sends into the thread and records the outcome on the run', async () => {
+    const world = botWorld();
+    const { runId, itemId } = await parked(world, 'ask-thread', null);
+    const target = 'slack:C07ADA0002#1764104800.000100';
+    const record = recordOf(world, runId);
+    const queuedRow = { channel: 'slack', target, state: 'queued' as const, evidence: null, itemId };
+    expect(writeRunRecord(world.stateRoot, { ...record, delivery: [queuedRow] }).ok).toBe(true);
+
+    expect(deliverRecord({ stateRoot: world.stateRoot, identity: IDENTITY, runId, env: world.env, checkoutRoot: world.checkoutRoot }).ok).toBe(true);
+    const entry = entryOf(world, noticeKey(runId, 'slack'));
+    expect(entry.conversationId).toBe('C07ADA0002');
+    expect(entry.chatThreadId).toBe('1764104800.000100');
+
+    const fake = fakeTransport();
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: fake }, hooks: hooks(world) });
+    const sent = sends(fake);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.intent).toMatchObject({ conversationId: 'C07ADA0002', chatThreadId: '1764104800.000100' });
+    expect(recordOf(world, runId).delivery[0]).toMatchObject({ target, state: 'delivered' });
+  });
+
+  it('leaves an entry outside a thread in the shape it always had, and reads a Signal group id whole', () => {
+    const world = botWorld();
+    const plain = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key: `send-${'d'.repeat(32)}`, channel: 'telegram', conversationId: '81234567', text: 'hi' });
+    if (!plain.ok) throw new Error(plain.reason);
+    expect('chatThreadId' in plain.value.entry).toBe(false);
+    expect(splitChatThread('signal', 'group:ab#cd')).toEqual({ chatId: 'group:ab#cd', threadId: null });
+    expect(splitChatThread('telegram', '-100123#7')).toEqual({ chatId: '-100123', threadId: '7' });
+    expect(chatTarget('whatsapp', '15550122', '7')).toBe('whatsapp:15550122');
   });
 });

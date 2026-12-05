@@ -72,6 +72,8 @@ export interface ChannelOutboundIntent {
   editForm?: 'buttons' | 'text' | null;
   /** The platform id of the first message the same run posted in this chat, so a transport that threads a run posts under it. Absent or null when the message starts the run or belongs to none. */
   threadId?: string | null;
+  /** The platform thread the chat message that started the run came from, so every reply of that run lands in the same thread. Absent or null outside a thread. */
+  chatThreadId?: string | null;
 }
 
 /** What a successful send produced, so a later edit can address the same messages. */

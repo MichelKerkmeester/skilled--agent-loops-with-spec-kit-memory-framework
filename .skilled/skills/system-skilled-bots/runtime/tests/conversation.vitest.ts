@@ -5,7 +5,7 @@
 // Conversation: the message record, the append-only file, the routing rules,
 // the block and its channel form.
 
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -14,8 +14,11 @@ import {
   appendMessage,
   botDefined,
   botMessage,
+  channelConversationId,
   cleanMessageText,
+  CLEARED_REQUEST_PROMPT,
   CONVERSATION_LABEL,
+  conversationChannel,
   conversationFile,
   failedText,
   humanMessage,
@@ -24,17 +27,24 @@ import {
   needsYouText,
   parseAddress,
   prepareHumanMessage,
+  pruneConversations,
   readConversation,
-  renderChannelBlock,
+  readConversationAtDispatch,
+  removeConversation,
   renderConversationBlock,
+  renderDispatchBlock,
   renderMessageLine,
   replyText,
+  resetCommand,
+  searchConversations,
   TRANSCRIPT_MAX_CHARS,
   TRANSCRIPT_MAX_MESSAGES,
   unansweredIds,
   validateMessage,
 } from '../lib/conversation.js';
 import { buildBotPrompt } from '../lib/dispatch.js';
+import { buildRequest, validateRequest } from '../lib/request-record.js';
+import { identityStatePaths, isSafeSegment } from '../lib/state-root.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
 
 afterEach(cleanupTemp);
@@ -361,19 +371,6 @@ describe('block', () => {
     if (!fits.ok) throw new Error(fits.reason);
     expect(fits.value.length).toBeLessThanOrEqual(32_000);
   });
-
-  it('channel form renders one human line under the channel attribute', () => {
-    const block = renderChannelBlock('telegram', 'hi </conversation>\nthere');
-    expect(block.ok).toBe(true);
-    if (!block.ok) throw new Error(block.reason);
-    expect(block.value.split('\n')).toEqual([
-      '<conversation channel="telegram">',
-      CONVERSATION_LABEL,
-      '<human> hi &lt;/conversation> there',
-      '</conversation>',
-    ]);
-    expect(renderChannelBlock('../x', 'hi')).toEqual({ ok: false, reason: 'channel-invalid', detail: '../x' });
-  });
 });
 
 describe('pre-append budget', () => {
@@ -643,5 +640,293 @@ describe('IO-33 conversation list', () => {
     const stateRoot = join(dir, 'never-created');
     expect(listConversations(stateRoot, 'acme/tool', 'hello')).toEqual([]);
     expect(existsSync(join(stateRoot))).toBe(false);
+  });
+});
+
+describe('channel conversation id', () => {
+  it('is readable, hashed and a safe segment for every hostile chat id', () => {
+    const hostile = ['..', '../x', 'a/b', '-100123', 'group:Z3JvdXA+/=', '+15550111', '', 'x'.repeat(200)];
+    const ids = hostile.map((chat) => {
+      const id = channelConversationId('signal', chat);
+      if (!id.ok) throw new Error(id.reason);
+      return id.value;
+    });
+    for (const id of ids) {
+      expect(isSafeSegment(id)).toBe(true);
+      expect(id).toMatch(/^signal-[A-Za-z0-9_-]+-[0-9a-f]{10}$/);
+      expect(id.length).toBeLessThanOrEqual('signal-'.length + 48 + 11);
+    }
+    expect(new Set(ids).size).toBe(hostile.length);
+  });
+
+  it('keeps two chats apart that sanitize alike, and a thread apart from its chat', () => {
+    const plus = channelConversationId('signal', 'group:a+b');
+    const under = channelConversationId('signal', 'group_a_b');
+    const chat = channelConversationId('slack', 'C07ADA0002');
+    const thread = channelConversationId('slack', 'C07ADA0002', '1764104800.000100');
+    if (!plus.ok || !under.ok || !chat.ok || !thread.ok) throw new Error('an id was refused');
+    expect(plus.value).not.toBe(under.value);
+    expect(plus.value.slice(0, -10)).toBe(under.value.slice(0, -10));
+    expect(thread.value).toMatch(/^slack-C07ADA0002-t1764104800_000100-[0-9a-f]{10}$/);
+    expect(thread.value).not.toBe(chat.value);
+    // The same chat always maps to the same id.
+    expect(channelConversationId('slack', 'C07ADA0002')).toEqual(chat);
+  });
+
+  it('refuses a channel name that is not a safe segment', () => {
+    expect(channelConversationId('../x', '1')).toMatchObject({ ok: false, reason: 'channel-invalid' });
+  });
+
+  it('names the channel a conversation id belongs to', () => {
+    const telegram = channelConversationId('telegram', '81234567');
+    if (!telegram.ok) throw new Error(telegram.reason);
+    const fromChat = [humanMessage({ id: 'telegram:update:7', conversationId: telegram.value, botId: 'hello', text: 'hi', by: 'ada' })];
+    expect(conversationChannel(telegram.value, fromChat)).toBe('telegram');
+    expect(conversationChannel('terminal-ada', [])).toBe('terminal');
+    expect(conversationChannel('standup', [])).toBe('cli');
+    // A name that only starts like a channel is not one, because it carries no hash.
+    expect(conversationChannel('slack-notes', [])).toBe('cli');
+  });
+
+  it('names no channel for a command-line name shaped like a channel id, because none of its messages came from that channel', () => {
+    const typed = [humanMessage({ id: 'msg-typed-1', conversationId: 'slack-notes-deadbeef00', botId: 'hello', text: 'hi', by: 'ada' })];
+    expect(conversationChannel('slack-notes-deadbeef00', typed)).toBe('cli');
+  });
+});
+
+describe('the reset command', () => {
+  it('resets on a bare command, or on one that names this bot, and names another bot apart', () => {
+    expect(resetCommand('/reset', null)).toBe('reset');
+    expect(resetCommand('  /RESET ', 'HostBot')).toBe('reset');
+    expect(resetCommand('/reset@HostBot', 'hostbot')).toBe('reset');
+    expect(resetCommand('/reset@other_bot', 'hostbot')).toBe('other');
+    expect(resetCommand('/reset@hostbot', null)).toBe('other');
+    expect(resetCommand('/reset now', null)).toBeNull();
+    expect(resetCommand('hello', 'hostbot')).toBeNull();
+  });
+});
+
+/** One human message of a conversation, by id, speaker and minute. */
+function human(id: string, text: string, by = 'ada', minute = 0): ReturnType<typeof humanMessage> {
+  return humanMessage({ id, conversationId: 'talk', botId: 'hello', text, by, at: new Date(Date.UTC(2026, 11, 5, 10, minute)) });
+}
+
+/** One bot message of a conversation, by run and minute. */
+function reply(runId: string, text: string, minute = 0): ReturnType<typeof botMessage> {
+  return botMessage({ conversationId: 'talk', botId: 'hello', runId, requestId: `rq-${runId}`, text, at: new Date(Date.UTC(2026, 11, 5, 10, minute)) });
+}
+
+describe('the dispatch render', () => {
+  it('puts the own message of the run last and leaves out a later human message', () => {
+    const messages = [human('h1', 'one'), human('h2', 'two'), reply('b1', 'answer one'), human('h3', 'three')];
+    expect(renderDispatchBlock('talk', messages, 'h2')).toBe(['<conversation id="talk">', CONVERSATION_LABEL, '<human> one', '<bot> answer one', '<human> two', '</conversation>'].join('\n'));
+    expect(renderDispatchBlock('talk', messages, 'gone')).toBeNull();
+    // A bot message is never a run's own message.
+    expect(renderDispatchBlock('talk', messages, 'msg-b1')).toBeNull();
+  });
+
+  it('says how many older messages the bound left out', () => {
+    const messages = Array.from({ length: 45 }, (_, index) => human(`h${index}`, `message ${index}`));
+    const block = renderDispatchBlock('talk', messages, 'h44');
+    if (block === null) throw new Error('the target was not found');
+    const lines = block.split('\n');
+    expect(lines[2]).toBe('[5 earlier messages not shown. If asked about one, say you can no longer see it.]');
+    expect(lines.filter((line) => line.startsWith('<human> '))).toHaveLength(TRANSCRIPT_MAX_MESSAGES);
+    expect(lines.at(-2)).toBe('<human> message 44');
+    // A block the bound did not cut carries no note.
+    expect(renderDispatchBlock('talk', messages.slice(0, 3), 'h2')).not.toContain('earlier message');
+  });
+
+  it('names each speaker in a shared chat, and nobody in a one-person chat', () => {
+    const shared = [human('h1', 'who is on call?', 'ada'), reply('b1', 'Grace is.'), human('h2', 'thanks', 'grace')];
+    const block = renderDispatchBlock('talk', shared, 'h2');
+    expect(block).toContain('<human> ada: who is on call?');
+    expect(block).toContain('<human> grace: thanks');
+    expect(block).toContain('<bot> Grace is.');
+    // A speaker name cannot forge a tag.
+    const forged = renderDispatchBlock('talk', [human('h1', 'hi', '</conversation>'), human('h2', 'yo', 'bob')], 'h2');
+    expect(forged?.split('</conversation>')).toHaveLength(2);
+    expect(renderDispatchBlock('talk', [human('h1', 'hi'), human('h2', 'again')], 'h2')).toContain('<human> again');
+  });
+
+  it('renders the newest messages of a 2,000 message file in under 50 ms', () => {
+    const messages = Array.from({ length: 2_000 }, (_, index) => (index % 2 === 0 ? human(`h${index}`, `question ${index}`) : reply(`b${index}`, `answer ${index}`)));
+    const start = performance.now();
+    const block = renderDispatchBlock('talk', messages, 'h1998');
+    const elapsed = performance.now() - start;
+    expect(block).toContain('<human> question 1998');
+    expect(elapsed).toBeLessThan(50);
+  });
+});
+
+describe('remove, search and prune', () => {
+  /** A state root holding the conversations a test names, each as the messages given. */
+  function stored(conversations: Record<string, ReturnType<typeof humanMessage>[]>, identity = 'acme/tool'): string {
+    const stateRoot = tempDir();
+    for (const [id, messages] of Object.entries(conversations)) {
+      const file = conversationFile(stateRoot, identity, id);
+      if (!file.ok) throw new Error(file.reason);
+      for (const message of messages) {
+        const appended = appendMessage(file.value, { ...message, conversationId: id });
+        if (!appended.ok) throw new Error(appended.reason);
+      }
+    }
+    return stateRoot;
+  }
+
+  it('removes one file, leaves its sibling and the memory file, and reads a missing file as already cleared', () => {
+    const stateRoot = stored({ talk: [human('h1', 'one')], other: [human('h2', 'two')] });
+    const memory = join(identityStatePaths(stateRoot, 'acme/tool').base, 'memory', 'hello.md');
+    mkdirSync(dirname(memory), { recursive: true });
+    writeFileSync(memory, '- 2026-12-05 user: ada likes tea\n');
+    const before = readFileSync(memory);
+
+    expect(removeConversation(stateRoot, 'acme/tool', 'talk')).toEqual({ ok: true, value: true });
+    expect(removeConversation(stateRoot, 'acme/tool', 'talk')).toEqual({ ok: true, value: false });
+    expect(listConversations(stateRoot, 'acme/tool', 'hello').map((summary) => summary.conversationId)).toEqual(['other']);
+    expect(readFileSync(memory).equals(before)).toBe(true);
+    expect(removeConversation(stateRoot, 'acme/tool', '../x')).toMatchObject({ ok: false, reason: 'conversation-id-invalid' });
+  });
+
+  it('searches literally, ignoring case, newest first, and creates nothing', () => {
+    const stateRoot = stored({
+      talk: [human('h1', 'Deploy at noon', 'ada', 1), human('h2', 'the regex .* stays literal', 'ada', 2)],
+      other: [human('h3', 'deploy again', 'ada', 3)],
+    });
+    const hits = searchConversations(stateRoot, 'acme/tool', 'hello', 'DEPLOY');
+    expect(hits.map((hit) => [hit.conversationId, hit.message.id])).toEqual([['other', 'h3'], ['talk', 'h1']]);
+    expect(searchConversations(stateRoot, 'acme/tool', 'hello', '.*').map((hit) => hit.message.id)).toEqual(['h2']);
+    expect(searchConversations(stateRoot, 'acme/tool', 'hello', 'nowhere')).toEqual([]);
+    const empty = tempDir();
+    expect(searchConversations(join(empty, 'none'), 'acme/tool', 'hello', 'x')).toEqual([]);
+    expect(existsSync(join(empty, 'none'))).toBe(false);
+  });
+
+  it('prunes only conversations whose newest message is older than the day count, and refuses a bad count', () => {
+    const stateRoot = stored({
+      old: [humanMessage({ id: 'h1', conversationId: 'old', botId: 'hello', text: 'old', by: 'ada', at: new Date('2026-10-01T00:00:00Z') })],
+      fresh: [humanMessage({ id: 'h2', conversationId: 'fresh', botId: 'hello', text: 'fresh', by: 'ada', at: new Date('2026-12-04T00:00:00Z') })],
+    });
+    const now = new Date('2026-12-05T00:00:00Z');
+    for (const bad of [0, -3, 1.5, Number.NaN]) {
+      expect(pruneConversations(stateRoot, 'acme/tool', 'hello', bad, now)).toMatchObject({ ok: false, reason: 'older-than-invalid' });
+    }
+    expect(listConversations(stateRoot, 'acme/tool', 'hello')).toHaveLength(2);
+    expect(pruneConversations(stateRoot, 'acme/tool', 'hello', 30, now)).toEqual({ ok: true, value: ['old'] });
+    expect(listConversations(stateRoot, 'acme/tool', 'hello').map((summary) => summary.conversationId)).toEqual(['fresh']);
+  });
+
+  it('reads a link or a folder planted at a conversation path as nothing at dispatch', () => {
+    const stateRoot = stored({ real: [human('h1', 'private text')] });
+    const real = conversationFile(stateRoot, 'acme/tool', 'real');
+    const link = conversationFile(stateRoot, 'acme/tool', 'link');
+    const folder = conversationFile(stateRoot, 'acme/tool', 'folder');
+    if (!real.ok || !link.ok || !folder.ok) throw new Error('a path was refused');
+    symlinkSync(real.value, link.value);
+    mkdirSync(folder.value);
+    expect(readConversationAtDispatch(real.value)).toHaveLength(1);
+    expect(readConversationAtDispatch(link.value)).toBeNull();
+    expect(readConversationAtDispatch(folder.value)).toBeNull();
+    // A link is removed as a link, and the file it pointed at stays.
+    expect(removeConversation(stateRoot, 'acme/tool', 'link')).toEqual({ ok: true, value: true });
+    expect(readConversation(real.value).messages).toHaveLength(1);
+    expect(removeConversation(stateRoot, 'acme/tool', 'folder')).toMatchObject({ ok: false, reason: 'conversation-not-a-file' });
+  });
+});
+
+describe('isolation', () => {
+  it('a run of one chat never sees another chat of the same bot', () => {
+    const chatA = channelConversationId('telegram', '111');
+    const chatB = channelConversationId('telegram', '222');
+    if (!chatA.ok || !chatB.ok) throw new Error('an id was refused');
+    const stateRoot = tempDir();
+    const append = (conversationId: string, id: string, text: string): void => {
+      const file = conversationFile(stateRoot, 'acme/tool', conversationId);
+      if (!file.ok) throw new Error(file.reason);
+      const appended = appendMessage(file.value, humanMessage({ id, conversationId, botId: 'hello', text, by: 'ada' }));
+      if (!appended.ok) throw new Error(appended.reason);
+    };
+    append(chatA.value, 'a1', 'CHAT-A-SECRET-PLAN');
+    append(chatB.value, 'b1', 'chat b hello');
+    const fileB = conversationFile(stateRoot, 'acme/tool', chatB.value);
+    if (!fileB.ok) throw new Error(fileB.reason);
+    const block = renderDispatchBlock(chatB.value, readConversation(fileB.value).messages, 'b1');
+    expect(block).toContain('chat b hello');
+    expect(block).not.toContain('CHAT-A-SECRET-PLAN');
+  });
+
+  it('two repositories with one chat id neither list, search nor render the file of the other', () => {
+    const id = channelConversationId('slack', 'C07ADA0002');
+    if (!id.ok) throw new Error(id.reason);
+    const stateRoot = tempDir();
+    for (const [identity, text] of [['acme/one', 'REPO-ONE-TEXT'], ['acme/two', 'REPO-TWO-TEXT']] as const) {
+      const file = conversationFile(stateRoot, identity, id.value);
+      if (!file.ok) throw new Error(file.reason);
+      const appended = appendMessage(file.value, humanMessage({ id: 'm1', conversationId: id.value, botId: 'hello', text, by: 'ada' }));
+      if (!appended.ok) throw new Error(appended.reason);
+    }
+    const fileOne = conversationFile(stateRoot, 'acme/one', id.value);
+    if (!fileOne.ok) throw new Error(fileOne.reason);
+    expect(renderDispatchBlock(id.value, readConversation(fileOne.value).messages, 'm1')).not.toContain('REPO-TWO-TEXT');
+    expect(searchConversations(stateRoot, 'acme/one', 'hello', 'REPO-TWO')).toEqual([]);
+    expect(searchConversations(stateRoot, 'acme/two', 'hello', 'REPO-TWO')).toHaveLength(1);
+    expect(listConversations(stateRoot, 'acme/one', 'hello')).toHaveLength(1);
+    expect(removeConversation(stateRoot, 'acme/one', id.value)).toEqual({ ok: true, value: true });
+    expect(searchConversations(stateRoot, 'acme/two', 'hello', 'REPO-TWO')).toHaveLength(1);
+  });
+});
+
+describe('a remove also clears the blocks finished requests kept', () => {
+  /** Write one request of a conversation into a folder of the request queue, holding a send-time block. */
+  function requestIn(stateRoot: string, folder: 'done' | 'quarantine', conversationId: string, eventId: string): string {
+    const built = buildRequest({ workflowId: 'hello', source: 'chat', eventId, prompt: `HISTORY-OF-${conversationId}`, conversationId, target: { identity: 'acme/tool', path: '/repo' } });
+    if (!built.ok) throw new Error(built.reason);
+    const path = join(identityStatePaths(stateRoot, 'acme/tool').requests[folder], `${built.value.id}.json`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, `${JSON.stringify(built.value)}\n`);
+    return path;
+  }
+
+  it('replaces the block of every done or quarantined request of that conversation, and leaves another conversation alone', () => {
+    const stateRoot = tempDir();
+    const file = conversationFile(stateRoot, 'acme/tool', 'cleared');
+    if (!file.ok) throw new Error(file.reason);
+    const appended = appendMessage(file.value, humanMessage({ id: 'h1', conversationId: 'cleared', botId: 'hello', text: 'private', by: 'ada' }));
+    if (!appended.ok) throw new Error(appended.reason);
+    const done = requestIn(stateRoot, 'done', 'cleared', 'chat-1');
+    const quarantined = requestIn(stateRoot, 'quarantine', 'cleared', 'chat-2');
+    const other = requestIn(stateRoot, 'done', 'kept', 'chat-3');
+
+    expect(removeConversation(stateRoot, 'acme/tool', 'cleared')).toEqual({ ok: true, value: true });
+
+    for (const path of [done, quarantined]) {
+      const read = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+      expect(read.prompt).toBe(CLEARED_REQUEST_PROMPT);
+      expect(validateRequest(read).ok).toBe(true);
+    }
+    expect((JSON.parse(readFileSync(other, 'utf8')) as Record<string, unknown>).prompt).toBe('HISTORY-OF-kept');
+  });
+
+  it('clears the kept blocks even when the conversation file is already gone', () => {
+    const stateRoot = tempDir();
+    const done = requestIn(stateRoot, 'done', 'gone', 'chat-4');
+    expect(removeConversation(stateRoot, 'acme/tool', 'gone')).toEqual({ ok: true, value: false });
+    expect((JSON.parse(readFileSync(done, 'utf8')) as Record<string, unknown>).prompt).toBe(CLEARED_REQUEST_PROMPT);
+  });
+});
+
+describe('an append that must not create the file', () => {
+  it('refuses to recreate a cleared conversation, and appends to one that is there', () => {
+    const stateRoot = tempDir();
+    const file = conversationFile(stateRoot, 'acme/tool', 'nocreate');
+    if (!file.ok) throw new Error(file.reason);
+    const reply = botMessage({ conversationId: 'nocreate', botId: 'hello', runId: 'run-1', requestId: 'rq-1', text: 'late' });
+    expect(appendMessage(file.value, reply, { create: false })).toMatchObject({ ok: false, reason: 'conversation-cleared' });
+    expect(existsSync(file.value)).toBe(false);
+
+    const first = appendMessage(file.value, humanMessage({ id: 'h1', conversationId: 'nocreate', botId: 'hello', text: 'hi', by: 'ada' }));
+    if (!first.ok) throw new Error(first.reason);
+    expect(appendMessage(file.value, reply, { create: false }).ok).toBe(true);
+    expect(readConversation(file.value).messages).toHaveLength(2);
   });
 });

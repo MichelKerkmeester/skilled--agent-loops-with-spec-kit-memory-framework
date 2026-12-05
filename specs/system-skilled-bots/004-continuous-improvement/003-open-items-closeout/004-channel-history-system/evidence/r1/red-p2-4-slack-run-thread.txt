@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/channel-transports.vitest.ts (76 tests | 1 failed | 75 skipped) 491ms
+     × a Slack reply under a message the bot posted in the chat stays in the chat conversation, and is answered there 490ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel history: which conversation a reply lands in > a Slack reply under a message the bot posted in the chat stays in the chat conversation, and is answered there
+AssertionError: expected 'slack-D07ADA0001-t1764104760_000100-6…' to be 'slack-D07ADA0001-a40bf858e1' // Object.is equality
+
+Expected: "slack-D07ADA0001-a40bf858e1"
+Received: "slack-D07ADA0001-t1764104760_000100-6d0e450ef5"
+
+ ❯ tests/channel-transports.vitest.ts:4319:36
+    4317|     await chat.send(SECOND_TEXT, '1764104760.000100');
+    4318|     const second = chatRequests(world).find((request) => request.promp…
+    4319|     expect(second?.conversationId).toBe(chat.conversationId());
+       |                                    ^
+    4320|     expect(second?.delivery).toBe('slack:D07ADA0001#1764104760.000100'…
+    4321|     expect((await drain(world, { runBot: runner.runBot })).ok).toBe(tr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 75 skipped (76)
+   Start at  19:34:47
+   Duration  1.15s (transform 458ms, setup 0ms, import 602ms, tests 491ms, environment 0ms)
+
