@@ -651,6 +651,11 @@ pub fn scan_bg_window(bytes: &[u8]) -> BgReply {
     BgReply { page, end }
 }
 
+/// The live probe: the background query alone, which the screen's loop writes between frames. The
+/// key loop recognises its answer among the keys crossterm reports, so no read window is needed and
+/// no key is dropped.
+pub const BG_PROBE: &[u8] = b"\x1b]11;?\x1b\\";
+
 /// Writes the start-up query in full, giving up at the first error so a terminal that refuses the
 /// write costs no wait.
 fn write_bg_query() {

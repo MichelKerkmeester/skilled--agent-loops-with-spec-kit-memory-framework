@@ -179,6 +179,16 @@ fn poll_wait(elapsed: Duration, interval: Duration) -> Duration {
     interval.saturating_sub(elapsed)
 }
 
+/// Set by the screen's loop just before it asks the terminal for its background again, so the key
+/// loop watches for the answer the way it watches for a late start-up answer.
+static PROBE_OUT: AtomicBool = AtomicBool::new(false);
+
+/// Tells the key loop a live background probe is going out, before the probe is written, so an
+/// answer that comes at once still finds the loop watching for it.
+pub fn probe_sent() {
+    PROBE_OUT.store(true, Ordering::SeqCst);
+}
+
 /// Set while another program reads the terminal, so the loop stops reading keys from it.
 static INPUT_PAUSED: AtomicBool = AtomicBool::new(false);
 
@@ -226,6 +236,8 @@ fn pump(
     // or flood it.
     let started = Instant::now();
     let mut last_tick = started;
+    // When the rule last started watching, so each answer it waits for has its own deadline.
+    let mut armed_at = started;
     let mut woke = false;
     // The keys held while they may still prove to be a late answer to the start-up query.
     let mut candidate: Vec<KeyEvent> = Vec::new();
@@ -251,7 +263,8 @@ fn pump(
         }
         // Past the deadline the held keys are the operator's own, so they go out before the rule
         // stops watching.
-        if swallow != Swallow::Off && started.elapsed() >= disarm_after {
+        arm_for_probe(&mut swallow, &mut armed_at);
+        if swallow != Swallow::Off && armed_at.elapsed() >= disarm_after {
             if !replay(tx, &mut candidate) {
                 return;
             }
@@ -272,7 +285,7 @@ fn pump(
         // A held candidate waits for the deadline itself, so a lone Alt+`]` is replayed there even
         // when no further key arrives.
         if swallow != Swallow::Off {
-            wait = wait.min(disarm_after.saturating_sub(started.elapsed()));
+            wait = wait.min(disarm_after.saturating_sub(armed_at.elapsed()));
         }
         match poll(wait) {
             Ok(true) => {
@@ -280,6 +293,9 @@ fn pump(
                     let _ = tx.send(Msg::InputClosed);
                     return;
                 };
+                // A probe written while the poll waited is answered by this very event at the
+                // earliest, so the rule is armed before the event is weighed.
+                arm_for_probe(&mut swallow, &mut armed_at);
                 if !admit(tx, event, &mut swallow, &mut candidate) {
                     return;
                 }
@@ -299,6 +315,28 @@ fn pump(
             last_tick = Instant::now();
         }
     }
+}
+
+/// Arms the rule for a live probe's answer when one went out, unless it already watches for one.
+fn arm_for_probe(swallow: &mut Swallow, armed_at: &mut Instant) {
+    if PROBE_OUT.swap(false, Ordering::SeqCst) && *swallow == Swallow::Off {
+        *swallow = Swallow::Armed;
+        *armed_at = Instant::now();
+    }
+}
+
+/// The background a whole answer names, read from the keys that carried it. An answer whose opener
+/// was read in the start-up window has lost its leading part, so it names none.
+fn answered_page(keys: &[KeyEvent], open: bool) -> Option<(u8, u8, u8)> {
+    if open {
+        return None;
+    }
+    let body: String = keys
+        .get(1..keys.len().saturating_sub(1))?
+        .iter()
+        .filter_map(plain_char)
+        .collect();
+    crate::terminal::parse_bg_reply(format!("\x1b]{body}\x1b\\").as_bytes())
 }
 
 /// How the keys held so far read against the answer the terminal sends for its background.
@@ -338,11 +376,13 @@ fn admit(
                 Event::Key(key) => {
                     candidate.push(key);
                     match reply_shape(candidate, open) {
-                        // The whole answer is the late reply the screen must not type.
+                        // The whole answer is the late reply the screen must not type, and the
+                        // background it names goes to the screen instead.
                         Shape::Complete => {
+                            let page = answered_page(candidate, open);
                             candidate.clear();
                             *rule = Swallow::Off;
-                            true
+                            page.is_none_or(|page| tx.send(Msg::Background { page }).is_ok())
                         }
                         Shape::Partial if candidate.len() < CANDIDATE_LIMIT => true,
                         // What was held was the operator typing after all, so it goes out in the
@@ -1146,5 +1186,133 @@ mod tests {
             typed(&got),
             vec![Msg::Key(Key::Alt(']')), Msg::Key(Key::Char('1'))]
         );
+    }
+
+    /// The pump over a script whose reply openers arrive after the screen asked for its
+    /// background again, as a live probe does: the read marks the probe sent just before it hands
+    /// over each opener, the order the screen's write and the terminal's answer take.
+    fn spawn_probed(
+        events: Vec<Event>,
+    ) -> (std::sync::mpsc::Receiver<Msg>, std::thread::JoinHandle<()>) {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let queue = std::sync::Mutex::new(std::collections::VecDeque::from(events));
+        let read = move || -> std::io::Result<Event> {
+            match queue.lock().unwrap().pop_front() {
+                Some(event) => {
+                    if matches!(&event, Event::Key(key) if is_alt_bracket(key)) {
+                        probe_sent();
+                    }
+                    Ok(event)
+                }
+                None => Err(std::io::Error::other("no input")),
+            }
+        };
+        let idle = std::sync::Arc::new(AtomicBool::new(false));
+        let source = std::thread::spawn(move || {
+            pump(
+                &tx,
+                &SystemClock,
+                false,
+                &idle,
+                Swallow::Off,
+                Duration::from_secs(2),
+                |_wait: Duration| -> std::io::Result<bool> { Ok(true) },
+                read,
+            )
+        });
+        (rx, source)
+    }
+
+    /// A wheel step under capture, the mouse event a scripted input carries.
+    fn wheel() -> Event {
+        use crossterm::event::MouseEvent;
+        Event::Mouse(MouseEvent {
+            kind: MouseEventKind::ScrollDown,
+            column: 3,
+            row: 4,
+            modifiers: KeyModifiers::NONE,
+        })
+    }
+
+    /// The answers to live background probes become one background message each, and keys, pastes
+    /// and mouse events around them, and a mouse event and a resize inside one, reach the screen
+    /// whole and in the order they came.
+    #[test]
+    fn a_live_probe_answer_turns_into_a_background_and_keeps_input_whole() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events = vec![
+            press('j', KeyModifiers::NONE),
+            Event::Paste("one".to_string()),
+            wheel(),
+        ];
+        events.extend(late_reply("ffff/ffff/ffff"));
+        events.push(press('k', KeyModifiers::NONE));
+        events.push(Event::Paste("two".to_string()));
+        let mut dark = late_reply("1e1e/1e1e/1e1e");
+        dark.insert(5, wheel());
+        dark.insert(9, Event::Resize(100, 30));
+        events.extend(dark);
+        events.push(press(']', KeyModifiers::ALT));
+        events.push(press('x', KeyModifiers::NONE));
+        let (rx, source) = spawn_probed(events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        let input: Vec<Msg> = got
+            .iter()
+            .filter(|message| {
+                matches!(
+                    message,
+                    Msg::Key(_)
+                        | Msg::Paste(_)
+                        | Msg::Wheel { .. }
+                        | Msg::Resize { cols: 100, .. }
+                        | Msg::Background { .. }
+                )
+            })
+            .cloned()
+            .collect();
+        assert_eq!(
+            input,
+            vec![
+                Msg::Key(Key::Char('j')),
+                Msg::Paste("one".to_string()),
+                Msg::Wheel { up: false },
+                Msg::Background {
+                    page: (255, 255, 255)
+                },
+                Msg::Key(Key::Char('k')),
+                Msg::Paste("two".to_string()),
+                Msg::Wheel { up: false },
+                Msg::Resize {
+                    cols: 100,
+                    rows: 30
+                },
+                Msg::Background { page: (30, 30, 30) },
+                Msg::Key(Key::Alt(']')),
+                Msg::Key(Key::Char('x')),
+            ],
+            "{got:?}"
+        );
+    }
+
+    /// With no probe out, the keys an answer is made of are the operator's own and go out as typed.
+    #[test]
+    fn no_probe_out_means_no_background_is_read() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let events = late_reply("ffff/ffff/ffff");
+        let (rx, source) = spawn_scripted(Swallow::Off, Duration::from_secs(2), events.clone());
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert!(
+            !got.iter()
+                .any(|message| matches!(message, Msg::Background { .. })),
+            "{got:?}"
+        );
+        let expected: Vec<Msg> = events.into_iter().filter_map(map_event).collect();
+        assert_eq!(typed(&got), expected);
     }
 }

@@ -46,6 +46,8 @@ mod filter;
 mod first_run;
 #[path = "panes/fold.rs"]
 mod fold;
+#[path = "panes/ground.rs"]
+mod ground;
 #[path = "panes/inbox.rs"]
 mod inbox;
 #[path = "panes/markers.rs"]

@@ -1,0 +1,96 @@
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+error[E0432]: unresolved import `crate::model::RunProgress`
+   --> src/components/activity_row.rs:291:13
+    |
+291 |         use crate::model::RunProgress;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ no `RunProgress` in `model`
+
+error[E0432]: unresolved import `crate::model::RunProgress`
+   --> src/components/activity_row.rs:322:13
+    |
+322 |         use crate::model::RunProgress;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ no `RunProgress` in `model`
+
+error[E0609]: no field `progress` on type `model::ActivityRow`
+   --> src/components/activity_row.rs:297:14
+    |
+297 |         live.progress = Some(RunProgress {
+    |              ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `bot_id`, `identity`, `state`, `at`, `actor` ... and 4 others
+
+error[E0609]: no field `progress` on type `model::ActivityRow`
+   --> src/components/activity_row.rs:304:14
+    |
+304 |         live.progress = Some(RunProgress {
+    |              ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `bot_id`, `identity`, `state`, `at`, `actor` ... and 4 others
+
+error[E0609]: no field `progress` on type `model::ActivityRow`
+   --> src/components/activity_row.rs:310:14
+    |
+310 |         live.progress = Some(RunProgress {
+    |              ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `bot_id`, `identity`, `state`, `at`, `actor` ... and 4 others
+
+error[E0609]: no field `progress` on type `model::ActivityRow`
+   --> src/components/activity_row.rs:327:14
+    |
+327 |         done.progress = Some(RunProgress {
+    |              ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `bot_id`, `identity`, `state`, `at`, `actor` ... and 4 others
+
+error[E0609]: no field `progress` on type `model::ActivityRow`
+   --> src/model.rs:769:32
+    |
+769 |         let progress = rows[0].progress.clone().unwrap_or_default();
+    |                                ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `bot_id`, `identity`, `state`, `at`, `actor` ... and 4 others
+
+error[E0609]: no field `progress` on type `model::ActivityRow`
+   --> src/model.rs:774:25
+    |
+774 |         assert!(rows[1].progress.is_none());
+    |                         ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `bot_id`, `identity`, `state`, `at`, `actor` ... and 4 others
+
+error[E0609]: no field `waiting_elsewhere` on type `CheckoutScope`
+   --> src/model.rs:782:29
+    |
+782 |         assert_eq!(checkout.waiting_elsewhere.len(), 2);
+    |                             ^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `identity`, `bots`, `last_bot`
+
+error[E0609]: no field `waiting_elsewhere` on type `CheckoutScope`
+   --> src/model.rs:783:29
+    |
+783 |         assert_eq!(checkout.waiting_elsewhere[0].identity, "c/d");
+    |                             ^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `identity`, `bots`, `last_bot`
+
+error[E0609]: no field `waiting_elsewhere` on type `CheckoutScope`
+   --> src/model.rs:784:29
+    |
+784 |         assert_eq!(checkout.waiting_elsewhere[0].waiting, 2);
+    |                             ^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `identity`, `bots`, `last_bot`
+
+error[E0609]: no field `waiting_elsewhere` on type `CheckoutScope`
+   --> src/model.rs:788:52
+    |
+788 |         assert!(older.checkout.unwrap_or_default().waiting_elsewhere.is_empty());
+    |                                                    ^^^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `identity`, `bots`, `last_bot`
+
+Some errors have detailed explanations: E0432, E0609.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `bots-tui` (lib test) due to 12 previous errors

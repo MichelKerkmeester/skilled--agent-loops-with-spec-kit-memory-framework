@@ -235,6 +235,42 @@ fn ui_10_bell_rings_once_when_the_open_count_rises() {
     }
 }
 
+/// A screen whose terminal named its background at start asks for it again on a tick once every
+/// three seconds, and a screen whose terminal stayed silent, or that was given a theme, never asks.
+#[test]
+fn a_following_screen_asks_for_its_background_again() {
+    let fx = common::fixture::fixture("theme-follow", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let probes = |bytes: &Arc<Mutex<Vec<u8>>>| written(bytes).matches("\x1b]11;?\x1b\\").count();
+    let tick = |now| bots_tui::state::Msg::Tick { now };
+
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    {
+        let opts = Options {
+            follow_ground: true,
+            ..Options::default()
+        };
+        let mut app = App::new(&mut terminal, fx.program.clone(), opts);
+        app.set_out(Box::new(Sink(Arc::clone(&bytes))));
+        app.handle(tick(1_000_000));
+        assert_eq!(probes(&bytes), 1, "the first tick asks");
+        app.handle(tick(1_001_000));
+        app.handle(tick(1_002_999));
+        assert_eq!(probes(&bytes), 1, "no second ask inside three seconds");
+        app.handle(tick(1_003_000));
+        assert_eq!(probes(&bytes), 2, "the next ask is three seconds on");
+    }
+
+    let quiet = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_out(Box::new(Sink(Arc::clone(&quiet))));
+        app.handle(tick(1_000_000));
+        app.handle(tick(1_010_000));
+        assert_eq!(probes(&quiet), 0, "a silent terminal is never asked again");
+    }
+}
+
 /// The notification sequences a sink holds, wrapped for tmux or not.
 fn notices(bytes: &Arc<Mutex<Vec<u8>>>) -> usize {
     written(bytes).matches("]9;").count()

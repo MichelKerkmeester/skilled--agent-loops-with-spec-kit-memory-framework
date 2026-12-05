@@ -255,6 +255,23 @@ fn activity_rows() -> Vec<Entry> {
             Paragraph::new(line)
         },
     ));
+    // A working run whose payload says what it is doing draws that under its name.
+    let mut doing = activity_group("working");
+    doing.rows[0].progress = Some(bots_tui::model::RunProgress {
+        output_bytes: 4096,
+        last_output_at: Some("2026-11-25T21:13:58.000Z".to_string()),
+        last_event: Some("assistant".to_string()),
+    });
+    entries.push(paragraph_entry(
+        "activity_row",
+        "working with progress",
+        ROW_COLS,
+        2,
+        move |width, look| {
+            let line = activity_row_line(&fixed_clock(), look, &doing, &doing.rows[0], None, width);
+            Paragraph::new(line)
+        },
+    ));
     // A done run the operator has not looked at yet draws its glyph and name heavier.
     let mut fresh = activity_group("done");
     fresh.rows[0].run_id = Some("r2".to_string());

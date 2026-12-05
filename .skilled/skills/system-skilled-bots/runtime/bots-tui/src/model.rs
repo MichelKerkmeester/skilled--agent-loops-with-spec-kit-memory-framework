@@ -54,6 +54,20 @@ pub struct CheckoutScope {
     /// The defined bot the checkout's identity last chatted with, absent when none is recorded.
     #[serde(rename = "lastBot")]
     pub last_bot: Option<String>,
+    /// How many open items wait in each other identity the state root serves, a count and no
+    /// question text. Empty in an older payload.
+    #[serde(rename = "waitingElsewhere")]
+    pub waiting_elsewhere: Vec<WaitingElsewhere>,
+}
+
+/// The count of open items one other identity holds.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default)]
+pub struct WaitingElsewhere {
+    /// The other identity.
+    pub identity: String,
+    /// How many of its items are open.
+    pub waiting: u64,
 }
 
 /// One bot's row in the status payload.
@@ -151,6 +165,21 @@ pub struct ActivityRow {
     /// What the reason rests on, such as the exit class or the refusal's cause. Absent in an older
     /// payload.
     pub detail: Option<String>,
+    /// What a live run is doing, read from its output log. Absent on every row but a working one,
+    /// and in an older payload.
+    pub progress: Option<RunProgress>,
+}
+
+/// How far a live run has got: what it has written and when, never its text.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct RunProgress {
+    /// Bytes the run has written to its output log so far.
+    pub output_bytes: u64,
+    /// When the log last grew, absent before the run wrote anything.
+    pub last_output_at: Option<String>,
+    /// The type word of the last event the run printed, absent for plain text.
+    pub last_event: Option<String>,
 }
 
 /// The `inbox --json` payload.
@@ -750,6 +779,47 @@ mod tests {
             listed.options,
             vec!["email".to_string(), "chat".to_string()]
         );
+    }
+
+    /// The runtime's activity rows carry a live run's progress and its status read names what
+    /// waits in other identities, under the field names the runtime writes. Each is optional.
+    #[test]
+    fn the_runtime_progress_and_waiting_elsewhere_fields_parse() {
+        let activity: ActivityPayload = serde_json::from_str(
+            r#"{"version":1,"groups":[{"id":"working","title":"Working","rows":[
+                {"botId":"nightly","identity":"a/b","state":"working","at":"x",
+                 "reason":null,"detail":null,
+                 "progress":{"outputBytes":2048,"lastOutputAt":"2026-11-25T21:12:04.000Z","lastEvent":"assistant"}},
+                {"botId":"digest","identity":"a/b","state":"failed","at":"x",
+                 "reason":"timeout","detail":"class runtime","progress":null}]}]}"#,
+        )
+        .unwrap_or_default();
+        let rows = &activity.groups[0].rows;
+        let progress = rows[0].progress.clone().unwrap_or_default();
+        assert_eq!(progress.output_bytes, 2048);
+        assert_eq!(progress.last_event.as_deref(), Some("assistant"));
+        assert_eq!(rows[1].reason.as_deref(), Some("timeout"));
+        assert_eq!(rows[1].detail.as_deref(), Some("class runtime"));
+        assert!(rows[1].progress.is_none());
+
+        let status: StatusPayload = serde_json::from_str(
+            r#"{"version":1,"rows":[],"checkout":{"identity":"a/b","bots":[],"lastBot":null,
+                "waitingElsewhere":[{"identity":"c/d","waiting":2},{"identity":"e/f","waiting":1}]}}"#,
+        )
+        .unwrap_or_default();
+        let checkout = status.checkout.unwrap_or_default();
+        assert_eq!(checkout.waiting_elsewhere.len(), 2);
+        assert_eq!(checkout.waiting_elsewhere[0].identity, "c/d");
+        assert_eq!(checkout.waiting_elsewhere[0].waiting, 2);
+        let older: StatusPayload = serde_json::from_str(
+            r#"{"version":1,"rows":[],"checkout":{"identity":"a/b","bots":[]}}"#,
+        )
+        .unwrap_or_default();
+        assert!(older
+            .checkout
+            .unwrap_or_default()
+            .waiting_elsewhere
+            .is_empty());
     }
 
     #[test]

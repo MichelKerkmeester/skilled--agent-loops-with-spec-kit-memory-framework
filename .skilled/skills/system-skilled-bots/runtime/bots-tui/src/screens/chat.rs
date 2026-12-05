@@ -75,6 +75,7 @@ fn chat_line(
             scroll_marker::earlier_line_naming(*n, above, width, look)
         }
         ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, look),
+        ChatLine::Below(n) => scroll_marker::below_line(*n, width, look),
         ChatLine::Text(text) => turn::text_line(state, look, text, width),
         ChatLine::Meta(index) => turn::meta_line(state, look, *index, width),
         ChatLine::Working => working_line::line(state, look, bot, width),
@@ -540,7 +541,10 @@ pub fn transcript_rows(
         .filter_map(|(at, line)| {
             let kind = match line {
                 ChatLine::Text(text) => Some((from, text.join)),
-                ChatLine::Meta(_) | ChatLine::Earlier(_) | ChatLine::Newer(_) => None,
+                ChatLine::Meta(_)
+                | ChatLine::Earlier(_)
+                | ChatLine::Newer(_)
+                | ChatLine::Below(_) => None,
                 _ => return None,
             };
             let y = list.y.checked_add(u16::try_from(pad + at).ok()?)?;

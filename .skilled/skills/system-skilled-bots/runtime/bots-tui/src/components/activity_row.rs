@@ -77,6 +77,43 @@ pub fn reason(row: &ActivityRow) -> Option<(String, Option<String>)> {
     Some((reason, detail))
 }
 
+/// What a working row's run is doing, from a payload that carries its progress: the last event it
+/// printed and how long ago, then how much it has written, or that it has written nothing yet.
+pub fn progress(state: &State, look: &Look, row: &ActivityRow) -> Option<String> {
+    if row.state != RunState::Working {
+        return None;
+    }
+    let progress = row.progress.as_ref()?;
+    let Some(at) = progress.last_output_at.as_deref() else {
+        return Some("no output yet".to_string());
+    };
+    let event = progress
+        .last_event
+        .as_deref()
+        .map(|event| printable(event.trim()))
+        .filter(|event| !event.is_empty())
+        .unwrap_or_else(|| "output".to_string());
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    Some(format!(
+        "last {event} {} {separator} {}",
+        age(state.now, at),
+        bytes(progress.output_bytes)
+    ))
+}
+
+/// A byte count in the largest unit that keeps it at one decimal place or more.
+fn bytes(n: u64) -> String {
+    const KB: f64 = 1024.0;
+    let value = n as f64;
+    if value < KB {
+        format!("{n} B")
+    } else if value < KB * KB {
+        format!("{:.1} KB", value / KB)
+    } else {
+        format!("{:.1} MB", value / (KB * KB))
+    }
+}
+
 /// Whether a done row's run ended after the run the operator last saw for its bot. Before the
 /// first status read sets what was seen, no run counts as news.
 pub fn done_unseen(state: &State, row: &ActivityRow) -> bool {
@@ -94,10 +131,12 @@ pub fn done_unseen(state: &State, row: &ActivityRow) -> bool {
 }
 
 /// How many display lines one activity row takes: its name line and, under a needs-you row, the
-/// question it waits on, or under a failed or stopped row the reason it ended.
+/// question it waits on, under a failed or stopped row the reason it ended, or under a working row
+/// what its run is doing.
 pub fn activity_row_lines(state: &State, row: &ActivityRow) -> usize {
     let asks = row.state == RunState::NeedsYou && question(state, row).is_some();
-    if asks || reason(row).is_some() {
+    let doing = row.state == RunState::Working && row.progress.is_some();
+    if asks || doing || reason(row).is_some() {
         2
     } else {
         1
@@ -182,6 +221,15 @@ pub fn activity_row_line(
             None => format!("    {reason}"),
         };
         lines.push(clip_spans(vec![Span::styled(text, meta)], width, ellipsis));
+    }
+    if let Some(doing) = progress(state, look, row) {
+        // What the run is doing sits under its name in the quiet ink, so the working glyph above
+        // stays the one moving thing on the row.
+        lines.push(clip_spans(
+            vec![Span::styled(format!("    {doing}"), meta)],
+            width,
+            ellipsis,
+        ));
     }
     lines
 }
@@ -282,6 +330,60 @@ mod tests {
             let lines = drawn(&state, &ended);
             assert_eq!(lines[1], "    timed out after 300s", "{run:?}");
         }
+    }
+
+    /// A working row whose payload says what the run is doing draws that on a second line: the last
+    /// event the run printed, how long ago, and how much it has written.
+    #[test]
+    fn a_working_row_says_what_the_run_is_doing() {
+        use crate::model::RunProgress;
+        let state = State {
+            now: crate::model::parse_utc("2026-11-25T21:12:07.000Z").unwrap_or_default(),
+            ..State::default()
+        };
+        let mut live = row("nightly", RunState::Working);
+        live.progress = Some(RunProgress {
+            output_bytes: 2048,
+            last_output_at: Some("2026-11-25T21:12:04.000Z".to_string()),
+            last_event: Some("assistant".to_string()),
+        });
+        assert_eq!(activity_row_lines(&state, &live), 2);
+        assert_eq!(
+            drawn(&state, &live)[1],
+            "    last assistant 3s ago \u{b7} 2.0 KB"
+        );
+        live.progress = Some(RunProgress {
+            output_bytes: 0,
+            last_output_at: None,
+            last_event: None,
+        });
+        assert_eq!(drawn(&state, &live)[1], "    no output yet");
+        live.progress = Some(RunProgress {
+            output_bytes: 312,
+            last_output_at: Some("2026-11-25T21:12:04.000Z".to_string()),
+            last_event: None,
+        });
+        assert_eq!(
+            drawn(&state, &live)[1],
+            "    last output 3s ago \u{b7} 312 B"
+        );
+    }
+
+    /// A working row from a payload with no progress keeps its one line, and progress on a row that
+    /// is not working draws nothing.
+    #[test]
+    fn a_row_with_no_progress_keeps_one_line() {
+        use crate::model::RunProgress;
+        let state = State::default();
+        let live = row("nightly", RunState::Working);
+        assert_eq!(activity_row_lines(&state, &live), 1);
+        let mut done = row("nightly", RunState::Done);
+        done.progress = Some(RunProgress {
+            output_bytes: 10,
+            last_output_at: None,
+            last_event: None,
+        });
+        assert_eq!(activity_row_lines(&state, &done), 1);
     }
 
     /// A row from a payload with no reason keeps its one line, and a done row never draws one.

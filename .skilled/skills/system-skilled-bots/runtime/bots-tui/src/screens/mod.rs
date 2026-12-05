@@ -55,6 +55,14 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
         return;
     }
     let mut theme = Theme::new(opts);
+    // A background the terminal reported while the screen runs replaces the start-up reading, so
+    // a terminal that switches between light and dark is followed.
+    if let Some(page) = state.live_page {
+        theme.ground = crate::style::look::Ground {
+            polarity: crate::style::look::polarity_of(page),
+            page: Some(page),
+        };
+    }
     // A theme picked from the list replaces the one the screen opened with, and a forced mono
     // still wins over either.
     if let Some(name) = state.theme {

@@ -512,17 +512,17 @@ fn palette_up_and_down_move_the_selection() {
         active_tab: Tab::Routines,
         ..crate::state::State::default()
     };
-    // A landed routine names the bot its five verbs act on, so the menu holds more than two entries.
+    // A landed routine names the bot its six verbs act on, so the menu holds more than two entries.
     state.routines.rows = vec![crate::model::Routine {
         bot_id: crate::ids::BotId("digest".to_string()),
         ..crate::model::Routine::default()
     }];
     state.routines_view.selected = Some(crate::ids::BotId("digest".to_string()));
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
-    // The five verbs, the filter command, the six keys of the Routines list, the theme key and the
+    // The six verbs, the filter command, the six keys of the Routines list, the theme key and the
     // next-waiting key.
     let count = crate::state::palette_listed(&state).len();
-    assert_eq!(count, 14);
+    assert_eq!(count, 15);
 
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Down));
     let palette = state.palette.as_ref().expect("the palette is open");

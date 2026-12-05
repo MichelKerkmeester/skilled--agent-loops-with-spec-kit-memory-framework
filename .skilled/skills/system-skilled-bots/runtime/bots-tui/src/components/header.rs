@@ -153,7 +153,9 @@ fn bot_label(state: &State) -> String {
 /// The text the bar draws at its right edge, with the role it draws in.
 ///
 /// A flag outranks the bot count because it says the numbers on the screen may be wrong, and a
-/// failure outranks a stale reading because it says they may be missing as well.
+/// failure outranks a stale reading because it says they may be missing as well. With no flag, a
+/// count of items open in other identities takes the place of the read age, in the ink of the
+/// Inbox count, so a wait in another repository reads from this screen.
 pub fn right_text(state: &State) -> (String, RoleName) {
     match flag(state) {
         Some(text) => {
@@ -163,8 +165,23 @@ pub fn right_text(state: &State) -> (String, RoleName) {
             };
             (printable(&text), role)
         }
-        None => (read_label(state), RoleName::Tab),
+        None => match waiting_elsewhere(state) {
+            0 => (read_label(state), RoleName::Tab),
+            n => (format!("{n} waiting elsewhere"), RoleName::TabCount),
+        },
     }
+}
+
+/// How many open items the other identities the state root serves hold, none in a payload that
+/// does not say.
+pub fn waiting_elsewhere(state: &State) -> u64 {
+    state.status.rows.checkout.as_ref().map_or(0, |scope| {
+        scope
+            .waiting_elsewhere
+            .iter()
+            .map(|other| other.waiting)
+            .sum()
+    })
 }
 
 /// How old the newest read is, which the tab strip carries at its right end so the status bar
@@ -299,6 +316,40 @@ mod tests {
             now: parse_utc("2026-11-25T21:14:04.000Z").unwrap(),
             ..State::default()
         }
+    }
+
+    /// Open items in other identities the state root serves draw as one count at the right end in
+    /// place of the read age, a count and no question text, and any flag still outranks it.
+    #[test]
+    fn items_waiting_elsewhere_draw_as_one_count() {
+        use crate::model::{CheckoutScope, WaitingElsewhere};
+        let mut state = mockup(Tab::Activity);
+        let quiet = right_text(&state);
+        assert_eq!(quiet.0, "read 12s ago");
+        state.status.rows.checkout = Some(CheckoutScope {
+            waiting_elsewhere: vec![
+                WaitingElsewhere {
+                    identity: "other/one".to_string(),
+                    waiting: 2,
+                },
+                WaitingElsewhere {
+                    identity: "other/two".to_string(),
+                    waiting: 1,
+                },
+                WaitingElsewhere {
+                    identity: "other/none".to_string(),
+                    waiting: 0,
+                },
+            ],
+            ..CheckoutScope::default()
+        });
+        assert_eq!(
+            right_text(&state),
+            ("3 waiting elsewhere".to_string(), RoleName::TabCount)
+        );
+        assert!(bar(&state, 120).0.contains("3 waiting elsewhere"));
+        state.status.rows.stale = true;
+        assert!(right_text(&state).0.starts_with("stale"));
     }
 
     /// The bar's one row at a width and the warning it could not hold.

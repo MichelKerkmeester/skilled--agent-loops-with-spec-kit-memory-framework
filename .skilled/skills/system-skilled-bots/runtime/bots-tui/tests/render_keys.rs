@@ -956,6 +956,7 @@ fn palette_lists_every_binding() {
         names,
         [
             "run",
+            "stop",
             "pause",
             "resume",
             "enable",
@@ -978,6 +979,12 @@ fn palette_lists_every_binding() {
             "two commands share the name {name:?}"
         );
     }
+    // Stop ends the bot's run in flight through the CLI's own verb.
+    assert!(
+        entries[1].detail.starts_with("bots stop -- "),
+        "{:?}",
+        entries[1]
+    );
     let (cols, rows) = (80u16, 24u16);
     for entry in &entries {
         let drawn = draw(&state, cols, rows);
@@ -1170,14 +1177,14 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 /// as its content the body it docks in holds every entry.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The routines menu holds the five verbs, the chat command, the filter command, the six keys of
-    // the list, the theme key and the next-waiting key, so a 40-row window must hold fifteen rows.
+    // The routines menu holds the six verbs, the chat command, the filter command, the six keys of
+    // the list, the theme key and the next-waiting key, so a 40-row window must hold sixteen rows.
     let (cols, rows) = (80u16, 40u16);
     let mut state = with_bot_row(routines_state());
     state.size = Size { cols, rows };
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 15, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 16, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()
@@ -1870,6 +1877,7 @@ fn ui_17_word_start_matches_rank_first() {
             "enable",
             "Enter open",
             "run",
+            "stop",
             "pause",
             "resume",
             "disable",
@@ -2718,7 +2726,7 @@ fn tx_14_multi_key_labels_and_the_menu_keys_are_not_listed() {
     }
 }
 
-/// On the Chat tab the menu lists the five verbs, then `print` as the sixth entry, then the main
+/// On the Chat tab the menu lists the six verbs, then `print` as the seventh entry, then the main
 /// rows of that tab, and Enter type starts a draft.
 #[test]
 fn tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft() {
@@ -2730,8 +2738,8 @@ fn tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft() {
     press(&mut state, Key::Ctrl('p'));
     let names = menu_names(&state);
     assert_eq!(
-        names[..6],
-        ["run", "pause", "resume", "enable", "disable", "print"],
+        names[..7],
+        ["run", "stop", "pause", "resume", "enable", "disable", "print"],
         "{names:?}"
     );
     assert!(names.iter().any(|name| name == "b bot"), "{names:?}");

@@ -147,6 +147,9 @@ pub struct Options {
     pub ground: Ground,
     /// The working mark stands still and the loop never ticks faster for it.
     pub no_motion: bool,
+    /// The terminal answered the start-up background query, so the loop asks again now and then
+    /// and the screen follows a switch between light and dark.
+    pub follow_ground: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -166,6 +169,7 @@ impl Args {
             theme: self.theme,
             ground: Ground::default(),
             no_motion: self.no_motion,
+            follow_ground: false,
         }
     }
 
@@ -429,7 +433,7 @@ pub fn run(args: Args) -> i32 {
     // The query goes out once the guard holds the terminal, so the answer is read before the loop
     // reads a key. A terminal that answers lets the look derive its fills from the page it draws
     // on, and one that stays silent keeps the fixed greys.
-    let (ground, swallow) = if should_query(
+    let (ground, swallow, follow_ground) = if should_query(
         std::io::stdin().is_terminal(),
         std::io::stdout().is_terminal(),
         &args,
@@ -442,9 +446,11 @@ pub fn run(args: Args) -> i32 {
         // An answer that misses the window reaches the loop as key presses, so the loop holds what
         // could be that answer and drops only what proves to be it.
         let swallow = swallow_for(reply.end);
-        (ground, swallow)
+        // Only a terminal that named its background is asked again, so one that stays silent
+        // keeps the start-up choice and no later key waits on an answer that never comes.
+        (ground, swallow, reply.page.is_some())
     } else {
-        (Ground::default(), Swallow::Off)
+        (Ground::default(), Swallow::Off, false)
     };
 
     let mut terminal = match ratatui::Terminal::new(components::pane_frame::LinkRuns::new(
@@ -464,6 +470,7 @@ pub fn run(args: Args) -> i32 {
         cli::Program::production(&args.skilled_tree, &args.repo),
         Options {
             ground,
+            follow_ground,
             ..args.options()
         },
         app::Bell {

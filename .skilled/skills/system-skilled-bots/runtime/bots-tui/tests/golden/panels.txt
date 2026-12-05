@@ -7077,13 +7077,13 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
 === chat: the menu docks above the input on a short body 92x12 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                              read 0s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────╮
- │Commands                                                                         1 of 18│
+ │Commands                                                                         1 of 19│
  │                                                                                        │
  │/                                                                                       │
  │                                                                                        │
  │❯ run                bots run -- hello                                                  │
+ │  stop               bots stop -- hello                                                 │
  │  pause              bots pause -- hello                                                │
- │  resume             bots resume -- hello                                               │
  │ ❯ Enter to type                                                                        │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
@@ -7115,10 +7115,10 @@ style 6:2-3 fg=Reset bg=Reset mod=BOLD
 style 6:23-39 fg=Reset bg=Reset mod=DIM
 style 6:90-90 fg=Reset bg=Reset mod=DIM
 style 7:1-1 fg=Reset bg=Reset mod=DIM
-style 7:23-41 fg=Reset bg=Reset mod=DIM
+style 7:23-40 fg=Reset bg=Reset mod=DIM
 style 7:90-90 fg=Reset bg=Reset mod=DIM
 style 8:1-1 fg=Reset bg=Reset mod=DIM
-style 8:23-42 fg=Reset bg=Reset mod=DIM
+style 8:23-41 fg=Reset bg=Reset mod=DIM
 style 8:90-90 fg=Reset bg=Reset mod=DIM
 style 9:1-1 fg=Reset bg=Reset mod=DIM
 style 9:3-17 fg=Reset bg=Reset mod=DIM
@@ -7140,7 +7140,7 @@ style 11:77-81 fg=Reset bg=Reset mod=DIM
 === chat: the menu docks above the input on a short body 80x10 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
  ╭────────────────────────────────────────────────────────────────────────────╮
- │Commands                                                             1 of 18│
+ │Commands                                                             1 of 19│
  │                                                                            │
  │/                                                                           │
  │                                                                            │
@@ -7414,13 +7414,13 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
-     ↻ digest                                                               -
   ────────────────────────────────────────────────────────────────────────────
-  Commands                                                             1 of 15
+  Commands                                                             1 of 16
 
   /
 
   ❯ run                bots run -- digest
+    stop               bots stop -- digest
     pause              bots pause -- digest
     resume             bots resume -- digest
     enable             bots enable -- digest
@@ -7448,15 +7448,12 @@ style 0:32-41 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:3-4 fg=Reset bg=Reset mod=BOLD
-style 1:5-6 fg=Reset bg=Reset mod=DIM
-style 1:7-12 fg=Reset bg=Reset mod=BOLD
-style 1:76-76 fg=Reset bg=Reset mod=DIM
-style 2:2-77 fg=Blue bg=Reset mod=BOLD
-style 3:2-9 fg=Reset bg=Reset mod=BOLD
-style 3:71-77 fg=Reset bg=Reset mod=DIM
-style 7:2-3 fg=Reset bg=Reset mod=BOLD
-style 7:23-40 fg=Reset bg=Reset mod=DIM
+style 1:2-77 fg=Blue bg=Reset mod=BOLD
+style 2:2-9 fg=Reset bg=Reset mod=BOLD
+style 2:71-77 fg=Reset bg=Reset mod=DIM
+style 6:2-3 fg=Reset bg=Reset mod=BOLD
+style 6:23-40 fg=Reset bg=Reset mod=DIM
+style 7:23-41 fg=Reset bg=Reset mod=DIM
 style 8:23-42 fg=Reset bg=Reset mod=DIM
 style 9:23-43 fg=Reset bg=Reset mod=DIM
 style 10:23-43 fg=Reset bg=Reset mod=DIM
@@ -7486,13 +7483,13 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 mono
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
-     ↻ digest                                                               -
   ────────────────────────────────────────────────────────────────────────────
-  Commands                                                             1 of 15
+  Commands                                                             1 of 16
 
   /
 
   ❯ run                bots run -- digest
+    stop               bots stop -- digest
     pause              bots pause -- digest
     resume             bots resume -- digest
     enable             bots enable -- digest
@@ -7520,15 +7517,12 @@ style 0:32-41 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:3-4 fg=Reset bg=Reset mod=BOLD
-style 1:5-6 fg=Reset bg=Reset mod=DIM
-style 1:7-12 fg=Reset bg=Reset mod=BOLD
-style 1:76-76 fg=Reset bg=Reset mod=DIM
-style 2:2-77 fg=Reset bg=Reset mod=BOLD
-style 3:2-9 fg=Reset bg=Reset mod=BOLD
-style 3:71-77 fg=Reset bg=Reset mod=DIM
-style 7:2-3 fg=Reset bg=Reset mod=BOLD
-style 7:23-40 fg=Reset bg=Reset mod=DIM
+style 1:2-77 fg=Reset bg=Reset mod=BOLD
+style 2:2-9 fg=Reset bg=Reset mod=BOLD
+style 2:71-77 fg=Reset bg=Reset mod=DIM
+style 6:2-3 fg=Reset bg=Reset mod=BOLD
+style 6:23-40 fg=Reset bg=Reset mod=DIM
+style 7:23-41 fg=Reset bg=Reset mod=DIM
 style 8:23-42 fg=Reset bg=Reset mod=DIM
 style 9:23-43 fg=Reset bg=Reset mod=DIM
 style 10:23-43 fg=Reset bg=Reset mod=DIM
@@ -7558,13 +7552,13 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
-     r digest                                                               -
   ----------------------------------------------------------------------------
-  Commands                                                             1 of 15
+  Commands                                                             1 of 16
 
   /
 
   > run                bots run -- digest
+    stop               bots stop -- digest
     pause              bots pause -- digest
     resume             bots resume -- digest
     enable             bots enable -- digest
@@ -7592,15 +7586,12 @@ style 0:32-41 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:3-4 fg=Reset bg=Reset mod=BOLD
-style 1:5-6 fg=Reset bg=Reset mod=DIM
-style 1:7-12 fg=Reset bg=Reset mod=BOLD
-style 1:76-76 fg=Reset bg=Reset mod=DIM
-style 2:2-77 fg=Blue bg=Reset mod=BOLD
-style 3:2-9 fg=Reset bg=Reset mod=BOLD
-style 3:71-77 fg=Reset bg=Reset mod=DIM
-style 7:2-3 fg=Reset bg=Reset mod=BOLD
-style 7:23-40 fg=Reset bg=Reset mod=DIM
+style 1:2-77 fg=Blue bg=Reset mod=BOLD
+style 2:2-9 fg=Reset bg=Reset mod=BOLD
+style 2:71-77 fg=Reset bg=Reset mod=DIM
+style 6:2-3 fg=Reset bg=Reset mod=BOLD
+style 6:23-40 fg=Reset bg=Reset mod=DIM
+style 7:23-41 fg=Reset bg=Reset mod=DIM
 style 8:23-42 fg=Reset bg=Reset mod=DIM
 style 9:23-43 fg=Reset bg=Reset mod=DIM
 style 10:23-43 fg=Reset bg=Reset mod=DIM
@@ -7894,15 +7885,15 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === palette: the body draws blank beside it 80x24 color
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              read 0s ago
- ╭─ Inbox · 1 needs you ──────────────────────────────────────────────────────╮
- │   ● Ship the release?                                                    ? │
- ╰────────────────────────────────────────────────────────────────────────────╯
+     ● Ship the release?                                                    ?
+       hello
   ────────────────────────────────────────────────────────────────────────────
-  Commands                                                             1 of 13
+  Commands                                                             1 of 14
 
   /
 
   ❯ run                bots run -- hello
+    stop               bots stop -- hello
     pause              bots pause -- hello
     resume             bots resume -- hello
     enable             bots enable -- hello
@@ -7928,22 +7919,17 @@ style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-3 fg=Reset bg=Reset mod=DIM
-style 1:9-11 fg=Reset bg=Reset mod=DIM
-style 1:12-22 fg=Yellow bg=Reset mod=BOLD
-style 1:23-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:3-4 fg=Reset bg=Reset mod=BOLD
-style 2:5-6 fg=Yellow bg=Reset mod=BOLD
-style 2:7-23 fg=Reset bg=Reset mod=BOLD
-style 2:76-76 fg=Reset bg=Reset mod=DIM
-style 2:78-78 fg=Reset bg=Reset mod=DIM
-style 3:1-78 fg=Reset bg=Reset mod=DIM
-style 4:2-77 fg=Blue bg=Reset mod=BOLD
-style 5:2-9 fg=Reset bg=Reset mod=BOLD
-style 5:71-77 fg=Reset bg=Reset mod=DIM
-style 9:2-3 fg=Reset bg=Reset mod=BOLD
-style 9:23-39 fg=Reset bg=Reset mod=DIM
+style 1:3-4 fg=Reset bg=Reset mod=BOLD
+style 1:5-6 fg=Yellow bg=Reset mod=BOLD
+style 1:7-23 fg=Reset bg=Reset mod=BOLD
+style 1:76-76 fg=Reset bg=Reset mod=DIM
+style 2:3-11 fg=Reset bg=Reset mod=DIM
+style 3:2-77 fg=Blue bg=Reset mod=BOLD
+style 4:2-9 fg=Reset bg=Reset mod=BOLD
+style 4:71-77 fg=Reset bg=Reset mod=DIM
+style 8:2-3 fg=Reset bg=Reset mod=BOLD
+style 8:23-39 fg=Reset bg=Reset mod=DIM
+style 9:23-40 fg=Reset bg=Reset mod=DIM
 style 10:23-41 fg=Reset bg=Reset mod=DIM
 style 11:23-42 fg=Reset bg=Reset mod=DIM
 style 12:23-42 fg=Reset bg=Reset mod=DIM
@@ -7971,15 +7957,15 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === palette: the body draws blank beside it 80x24 mono
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              read 0s ago
- ╭─ Inbox · 1 needs you ──────────────────────────────────────────────────────╮
- │   ● Ship the release?                                                    ? │
- ╰────────────────────────────────────────────────────────────────────────────╯
+     ● Ship the release?                                                    ?
+       hello
   ────────────────────────────────────────────────────────────────────────────
-  Commands                                                             1 of 13
+  Commands                                                             1 of 14
 
   /
 
   ❯ run                bots run -- hello
+    stop               bots stop -- hello
     pause              bots pause -- hello
     resume             bots resume -- hello
     enable             bots enable -- hello
@@ -8005,20 +7991,15 @@ style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-3 fg=Reset bg=Reset mod=DIM
-style 1:9-11 fg=Reset bg=Reset mod=DIM
-style 1:12-22 fg=Reset bg=Reset mod=BOLD
-style 1:23-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:3-23 fg=Reset bg=Reset mod=BOLD
-style 2:76-76 fg=Reset bg=Reset mod=DIM
-style 2:78-78 fg=Reset bg=Reset mod=DIM
-style 3:1-78 fg=Reset bg=Reset mod=DIM
-style 4:2-77 fg=Reset bg=Reset mod=BOLD
-style 5:2-9 fg=Reset bg=Reset mod=BOLD
-style 5:71-77 fg=Reset bg=Reset mod=DIM
-style 9:2-3 fg=Reset bg=Reset mod=BOLD
-style 9:23-39 fg=Reset bg=Reset mod=DIM
+style 1:3-23 fg=Reset bg=Reset mod=BOLD
+style 1:76-76 fg=Reset bg=Reset mod=DIM
+style 2:3-11 fg=Reset bg=Reset mod=DIM
+style 3:2-77 fg=Reset bg=Reset mod=BOLD
+style 4:2-9 fg=Reset bg=Reset mod=BOLD
+style 4:71-77 fg=Reset bg=Reset mod=DIM
+style 8:2-3 fg=Reset bg=Reset mod=BOLD
+style 8:23-39 fg=Reset bg=Reset mod=DIM
+style 9:23-40 fg=Reset bg=Reset mod=DIM
 style 10:23-41 fg=Reset bg=Reset mod=DIM
 style 11:23-42 fg=Reset bg=Reset mod=DIM
 style 12:23-42 fg=Reset bg=Reset mod=DIM
@@ -8046,15 +8027,15 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === palette: the body draws blank beside it 80x24 ascii
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              read 0s ago
- +- Inbox - 1 needs you ------------------------------------------------------+
- |   ! Ship the release?                                                    ? |
- +----------------------------------------------------------------------------+
+     ! Ship the release?                                                    ?
+       hello
   ----------------------------------------------------------------------------
-  Commands                                                             1 of 13
+  Commands                                                             1 of 14
 
   /
 
   > run                bots run -- hello
+    stop               bots stop -- hello
     pause              bots pause -- hello
     resume             bots resume -- hello
     enable             bots enable -- hello
@@ -8080,22 +8061,17 @@ style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-3 fg=Reset bg=Reset mod=DIM
-style 1:9-11 fg=Reset bg=Reset mod=DIM
-style 1:12-22 fg=Yellow bg=Reset mod=BOLD
-style 1:23-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:3-4 fg=Reset bg=Reset mod=BOLD
-style 2:5-6 fg=Yellow bg=Reset mod=BOLD
-style 2:7-23 fg=Reset bg=Reset mod=BOLD
-style 2:76-76 fg=Reset bg=Reset mod=DIM
-style 2:78-78 fg=Reset bg=Reset mod=DIM
-style 3:1-78 fg=Reset bg=Reset mod=DIM
-style 4:2-77 fg=Blue bg=Reset mod=BOLD
-style 5:2-9 fg=Reset bg=Reset mod=BOLD
-style 5:71-77 fg=Reset bg=Reset mod=DIM
-style 9:2-3 fg=Reset bg=Reset mod=BOLD
-style 9:23-39 fg=Reset bg=Reset mod=DIM
+style 1:3-4 fg=Reset bg=Reset mod=BOLD
+style 1:5-6 fg=Yellow bg=Reset mod=BOLD
+style 1:7-23 fg=Reset bg=Reset mod=BOLD
+style 1:76-76 fg=Reset bg=Reset mod=DIM
+style 2:3-11 fg=Reset bg=Reset mod=DIM
+style 3:2-77 fg=Blue bg=Reset mod=BOLD
+style 4:2-9 fg=Reset bg=Reset mod=BOLD
+style 4:71-77 fg=Reset bg=Reset mod=DIM
+style 8:2-3 fg=Reset bg=Reset mod=BOLD
+style 8:23-39 fg=Reset bg=Reset mod=DIM
+style 9:23-40 fg=Reset bg=Reset mod=DIM
 style 10:23-41 fg=Reset bg=Reset mod=DIM
 style 11:23-42 fg=Reset bg=Reset mod=DIM
 style 12:23-42 fg=Reset bg=Reset mod=DIM

@@ -128,32 +128,107 @@ fn news(state: &State, row: &StatusRow) -> News {
     }
 }
 
-/// The tile a bot is named by: its first letter on the tier's band, or the same letter in brackets
-/// where the tier holds no band, so the letter stands apart with no colour to spend on it.
-fn tile(look: &Look, row: &StatusRow, marked: bool) -> Span<'static> {
-    let letter = printable(&row.bot_id)
+/// The tile a bot is named by: its label on the tier's band, or the same label in brackets where
+/// the tier holds no band, so the label stands apart with no colour to spend on it. A tile is three
+/// cells wide, so a two-character label drops the brackets and leans on the row's weight alone.
+fn tile(look: &Look, label: &str, marked: bool) -> Span<'static> {
+    let text = if label.chars().count() > 1 {
+        format!("{label:<3}")
+    } else {
+        format!(" {label} ")
+    };
+    // Every tile but the shown bot's reads as a quiet label, so the column is names and one
+    // marked row rather than a stripe of filled blocks.
+    if !marked {
+        return Span::styled(text, look.role(|roles| roles.tile));
+    }
+    if look.filled(|roles| roles.tile_selected) {
+        return Span::styled(text, look.role(|roles| roles.tile_selected));
+    }
+    // The bracket has no band to carry the label, so the row's ink takes the sheet's one weight
+    // for text the screen points at, and the label reads apart without a colour.
+    let weight = look.role(|roles| roles.row_selected);
+    let text = if label.chars().count() > 1 {
+        text
+    } else {
+        format!("[{label}]")
+    };
+    Span::styled(text, look.role(|roles| roles.row).patch(weight))
+}
+
+/// The most cells a tile's label may take, so the label, its padding and the state glyph fit the
+/// compact column's four inner cells.
+const LABEL_CELLS: usize = 2;
+
+/// A bot's first letter, upper case, the label the full column draws.
+fn first_letter(bot: &str) -> String {
+    printable(bot)
         .chars()
         .next()
         .and_then(|first| first.to_uppercase().next())
-        .unwrap_or(' ');
-    // Every tile but the shown bot's reads as a quiet letter, so the column is names and one
-    // marked row rather than a stripe of filled blocks.
-    if !marked {
-        return Span::styled(format!(" {letter} "), look.role(|roles| roles.tile));
+        .unwrap_or(' ')
+        .to_string()
+}
+
+/// The two-character label of a bot: its first letter and the first letter of its second word,
+/// or its first two letters where the name is one word.
+fn two_letters(bot: &str) -> Option<String> {
+    let name = printable(bot);
+    let mut words = name
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|word| !word.is_empty());
+    let first = words.next()?;
+    let second = match words.next() {
+        Some(word) => word.chars().next(),
+        None => first.chars().nth(1),
+    }?;
+    Some(first_letter(bot) + &second.to_uppercase().to_string())
+}
+
+/// Each listed bot's tile label: the shortest leading part of its name no other listed bot shares.
+///
+/// One letter names a bot whose first letter is its own. Two characters, the first letters of its
+/// first two words or its first two letters, name a bot that shares the first letter only. A bot
+/// that two cells cannot tell apart takes its first letter and the lowest digit no other tile
+/// holds, and past nine of those its first letter alone, so the label never outgrows the column.
+pub fn tile_labels(bots: &[&str]) -> Vec<String> {
+    let firsts: Vec<String> = bots.iter().map(|bot| first_letter(bot)).collect();
+    let twos: Vec<Option<String>> = bots.iter().map(|bot| two_letters(bot)).collect();
+    // A key is a bot's own when no other listed bot holds the same one.
+    let own = |keys: &[Option<String>], at: usize| {
+        keys[at].is_some() && keys.iter().filter(|key| **key == keys[at]).count() == 1
+    };
+    let ones: Vec<Option<String>> = firsts.iter().cloned().map(Some).collect();
+    let mut labels: Vec<Option<String>> = (0..bots.len())
+        .map(|at| {
+            if own(&ones, at) {
+                ones[at].clone()
+            } else if own(&twos, at) {
+                twos[at].clone()
+            } else {
+                None
+            }
+        })
+        .collect();
+    for at in 0..bots.len() {
+        // A bot with no printable first letter has nothing to tell apart, so its tile stays blank.
+        if labels[at].is_some() || firsts[at] == " " {
+            continue;
+        }
+        let taken: Vec<String> = labels.iter().flatten().cloned().collect();
+        let numbered = (1..=9)
+            .map(|digit| format!("{}{digit}", firsts[at]))
+            .find(|label| !taken.contains(label));
+        labels[at] = Some(numbered.unwrap_or_else(|| firsts[at].clone()));
     }
-    if look.filled(|roles| roles.tile_selected) {
-        return Span::styled(
-            format!(" {letter} "),
-            look.role(|roles| roles.tile_selected),
-        );
-    }
-    // The bracket has no band to carry the letter, so the row's ink takes the sheet's one weight
-    // for text the screen points at, and the letter reads apart without a colour.
-    let weight = look.role(|roles| roles.row_selected);
-    Span::styled(
-        format!("[{letter}]"),
-        look.role(|roles| roles.row).patch(weight),
-    )
+    labels
+        .into_iter()
+        .zip(firsts.iter())
+        .map(|(label, first)| {
+            let label = label.unwrap_or_else(|| first.clone());
+            label.chars().take(LABEL_CELLS).collect()
+        })
+        .collect()
 }
 
 /// The column a bot's name starts in: past the mark, the tile and the space after it, or past the
@@ -217,7 +292,7 @@ fn first_line(
     let name = printable(&row.bot_id);
     let mut spans = Vec::new();
     if tiles {
-        spans.push(tile(look, row, marked));
+        spans.push(tile(look, &first_letter(&row.bot_id), marked));
     }
     spans.push(Span::raw(" "));
     spans.push(Span::styled(name.clone(), look.role(|roles| roles.row)));
@@ -395,14 +470,17 @@ pub fn compact_lines(
     } else {
         rows.saturating_sub(1)
     };
+    let names: Vec<&str> = bots.iter().map(|row| row.bot_id.as_str()).collect();
+    let labels = tile_labels(&names);
     let mut lines: Vec<Line<'static>> = bots
         .iter()
+        .zip(labels.iter())
         .take(drawn)
-        .map(|row| {
+        .map(|(row, label)| {
             let marked = shown == Some(row.bot_id.as_str());
             let look = if marked { &banded } else { look };
             let news = news(state, row);
-            let mut spans = vec![tile(look, row, marked)];
+            let mut spans = vec![tile(look, label, marked)];
             match news_mark(look, &news) {
                 Some(mark) => spans.push(mark),
                 None => spans.push(Span::raw(" ")),

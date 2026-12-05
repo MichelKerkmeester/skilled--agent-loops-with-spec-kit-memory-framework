@@ -31,6 +31,7 @@ fn status_defining_a_new_bot() -> bots_tui::model::StatusPayload {
             .map(|bot| bot.to_string())
             .collect(),
         last_bot: None,
+        ..CheckoutScope::default()
     });
     status
 }
@@ -119,4 +120,68 @@ fn a_click_on_a_compact_tile_shows_its_bot() {
         bots_tui::state::Msg::Click { column: 3, row: 3 },
     );
     assert_eq!(bots_tui::state::shown_bot(&state), Some("digest"));
+}
+
+/// The status fixture with a checkout whose bots share leading letters: two bots whose first
+/// letters match but whose second words differ, and two whose first two letters match too.
+fn status_with_shared_letters() -> bots_tui::model::StatusPayload {
+    let mut status = status_fixture();
+    status.checkout = Some(CheckoutScope {
+        identity: Some("skilled-scratch/hello".to_string()),
+        bots: [
+            "archive",
+            "aria",
+            "digest",
+            "hello",
+            "nightly-report",
+            "pb-alpha",
+            "pb-beta",
+        ]
+        .iter()
+        .map(|bot| bot.to_string())
+        .collect(),
+        last_bot: None,
+        ..CheckoutScope::default()
+    });
+    status
+}
+
+/// The four cells inside the compact column on each row, its rule dropped.
+fn compact_cells(drawn: &[String], rows: usize) -> Vec<String> {
+    drawn
+        .iter()
+        .skip(2)
+        .take(rows)
+        .map(|row| row.chars().skip(2).take(4).collect())
+        .collect()
+}
+
+/// A tile names its bot by the shortest leading part no other listed bot shares: one letter where
+/// the first letter is the bot's alone, the first letters of the first two words where those tell
+/// two bots apart, and the first letter with a digit where no two cells can.
+#[test]
+fn a_compact_tile_reads_the_shortest_unique_leading_part() {
+    let mut state = landed(120, 30);
+    land(&mut state, Payload::Status(status_with_shared_letters()));
+    let drawn = draw_frame(&state, 120, 30, Options::default());
+    let cells = compact_cells(&drawn, 7);
+    let tiles: Vec<String> = cells
+        .iter()
+        .map(|cell| {
+            cell.trim_matches(|c: char| !c.is_alphanumeric())
+                .chars()
+                .filter(|c| c.is_alphanumeric())
+                .collect()
+        })
+        .collect();
+    for expected in ["PA", "PB", "A1", "A2", "D", "H", "N"] {
+        assert!(
+            tiles.iter().any(|tile| tile == expected),
+            "no {expected} tile: {cells:#?}"
+        );
+    }
+    // Every tile still leaves the state glyph its own last cell.
+    for cell in &cells {
+        assert_eq!(cell.chars().count(), 4, "{cells:#?}");
+    }
 }

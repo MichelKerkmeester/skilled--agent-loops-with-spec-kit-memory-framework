@@ -45,6 +45,8 @@ pub enum ChatLine {
     Earlier(usize),
     /// The marker for the messages below the window, holding how many there are.
     Newer(usize),
+    /// The marker under a turn too tall for the window, holding how many of its lines are below.
+    Below(usize),
     /// One line of a message's text.
     Text(TextLine),
     /// The muted facts line under the message at this index.
@@ -496,8 +498,20 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         (lines[end - room..end].to_vec(), end)
     } else if let Some(at) = before.last().copied() {
         let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
-        window.extend(lines[at..at + room - 2].iter().cloned());
-        (window, at + room - 2)
+        // A turn too tall for the window shows from its start, so its last row says how much of
+        // it is below and the key that reads it whole, unless the newer marker already stands
+        // there.
+        let below = if tail == 0 && room > 3 { 1 } else { 0 };
+        let stop = at + room - 2 - below;
+        window.extend(lines[at..stop].iter().cloned());
+        if below > 0 {
+            let hidden = lines[stop..end]
+                .iter()
+                .filter(|line| matches!(line, ChatLine::Text(_)))
+                .count();
+            window.push(ChatLine::Below(hidden));
+        }
+        (window, stop)
     } else {
         (lines[end - room..end].to_vec(), end)
     };

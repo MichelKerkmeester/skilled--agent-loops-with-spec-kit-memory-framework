@@ -247,6 +247,14 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
             on_resize(state, cols, rows);
             Vec::new()
         }
+        // A theme named at start is the operator's choice, so a reported background changes
+        // nothing under it.
+        Msg::Background { page } => {
+            if state.launch_theme == crate::style::look::ThemeName::System {
+                state.live_page = Some(page);
+            }
+            Vec::new()
+        }
         Msg::Tick { now } => on_tick(state, now),
         Msg::InputClosed => vec![Effect::Quit { code: 0 }],
         Msg::Terminate { signal } => vec![Effect::Quit { code: 128 + signal }],

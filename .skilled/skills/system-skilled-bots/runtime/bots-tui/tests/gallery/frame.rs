@@ -56,6 +56,24 @@ pub fn entries() -> Vec<Entry> {
             state.status.rows.listeners = vec![listener("telegram", "down")];
             let _ = header::draw_top_bar(frame, area, &state, look);
         }),
+        // Open items in other identities take the read age's place as one count.
+        entry(
+            "header",
+            "waiting elsewhere",
+            100,
+            1,
+            |frame, area, look| {
+                let mut state = counts();
+                state.status.rows.checkout = Some(bots_tui::model::CheckoutScope {
+                    waiting_elsewhere: vec![bots_tui::model::WaitingElsewhere {
+                        identity: "skilled-scratch/other".to_string(),
+                        waiting: 2,
+                    }],
+                    ..bots_tui::model::CheckoutScope::default()
+                });
+                let _ = header::draw_top_bar(frame, area, &state, look);
+            },
+        ),
         // A row too narrow for the count or the flag keeps the tabs and hands the text back.
         entry("header", "flag overflow", 24, 1, |frame, area, look| {
             let mut state = counts();
@@ -191,6 +209,31 @@ pub fn entries() -> Vec<Entry> {
             );
             frame.render_widget(Paragraph::new(lines), area);
         }),
+        // Bots that share a first letter take the first letters of their first two words.
+        entry(
+            "sidebar",
+            "compact, shared letters",
+            4,
+            6,
+            |frame, area, look| {
+                let mut state = sidebar_state(Tab::Activity);
+                for bot in ["pb-alpha", "pb-beta"] {
+                    state.status.rows.rows.push(bots_tui::model::StatusRow {
+                        kind: "bot".to_string(),
+                        bot_id: bot.to_string(),
+                        state: "idle".to_string(),
+                        ..bots_tui::model::StatusRow::default()
+                    });
+                }
+                let lines = sidebar::compact_lines(
+                    &state,
+                    look,
+                    Some("pb-alpha"),
+                    usize::from(area.height),
+                );
+                frame.render_widget(Paragraph::new(lines), area);
+            },
+        ),
         entry("too_small", "one", 23, 1, too_small::draw),
         entry("pane_frame", "narrow", 80, 10, |frame, area, look| {
             let separator = look.glyph(|glyphs| glyphs.separator);

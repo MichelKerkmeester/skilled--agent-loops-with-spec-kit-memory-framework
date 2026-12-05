@@ -2664,6 +2664,48 @@ fn tx_18_a_turn_taller_than_the_pane_is_read_whole_in_the_viewer() {
     assert_eq!(seen.len(), 61, "{seen:?}");
 }
 
+/// A reply taller than the pane at 80x24 shows from its start and says on its last row that more of
+/// it is below, with the key that reads it whole, and the marker's row is one the reply gave up.
+#[test]
+fn a_reply_taller_than_the_pane_says_more_is_below() {
+    let text: Vec<String> = (1..=40).map(|at| format!("tall line {at:02}")).collect();
+    let mut transcript = numbered_transcript(2);
+    transcript
+        .messages
+        .push(message(Role::Bot, &text.join("\n"), "bot"));
+    let state = chat_at_rest(80, 24, transcript);
+    let rows = frame_and_cursor(&state, 80, 24).0;
+    let text = rows.join("\n");
+    assert!(text.contains("tall line 01"), "{text}");
+    let marker = rows
+        .iter()
+        .position(|row| row.contains("more lines") && row.contains("Ctrl+O"))
+        .unwrap_or_else(|| panic!("no more-below marker: {text}"));
+    let last_shown = rows
+        .iter()
+        .rposition(|row| row.contains("tall line "))
+        .unwrap_or_else(|| panic!("no reply line: {text}"));
+    assert_eq!(marker, last_shown + 1, "{text}");
+    // The marker counts the lines it hides.
+    let shown = rows.iter().filter(|row| row.contains("tall line ")).count();
+    assert!(
+        rows[marker].contains(&format!("{} more lines", 40 - shown)),
+        "{text}"
+    );
+}
+
+/// A reply that fits its pane draws no more-below marker.
+#[test]
+fn a_reply_that_fits_draws_no_more_below_marker() {
+    let mut transcript = numbered_transcript(2);
+    transcript
+        .messages
+        .push(message(Role::Bot, "short one\nshort two", "bot"));
+    let state = chat_at_rest(80, 24, transcript);
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(!text.contains("more lines"), "{text}");
+}
+
 /// A Chat state on `hello` with the composer focused, the draft `keep` and this history.
 fn typing_with_history(history: &[&str]) -> State {
     let mut state = chat_at_rest(80, 24, fresh_transcript());
