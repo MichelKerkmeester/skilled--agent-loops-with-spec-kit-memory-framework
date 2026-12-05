@@ -288,8 +288,9 @@ impl<'t, B: Backend> App<'t, B> {
         let effects = crate::update::update(&mut self.state, msg);
         // The event source ticks faster only while the working mark moves, so the flag follows
         // every message that can start or end a send.
-        self.working
-            .store(crate::state::spinner_moving(&self.state), Ordering::Relaxed);
+        // A still screen draws no steps, so it never asks for them.
+        let moving = crate::state::spinner_moving(&self.state) && !self.opts.no_motion;
+        self.working.store(moving, Ordering::Relaxed);
         self.ring_on_new();
         self.retitle();
         for effect in effects {
@@ -1122,6 +1123,30 @@ mod tests {
         assert!(app.working().load(Ordering::Relaxed));
         assert!(app.settle(Duration::from_secs(10)));
         assert!(!app.working().load(Ordering::Relaxed));
+    }
+
+    /// Under no motion a chat send leaves the working flag off, so the loop stays on its
+    /// one-second clock while the mark stands still.
+    #[test]
+    fn a_still_screen_never_ticks_faster_for_a_send() {
+        let dir = test_dir("a-still-screen-never-ticks-faster-for-a-send");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let mut terminal = test_terminal();
+        let still = Options {
+            no_motion: true,
+            ..Options::default()
+        };
+        let mut app = App::new(&mut terminal, program, still);
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        app.state.active_tab = Tab::Chat;
+        app.state.chat_view.bot = Some(BotId("hello".into()));
+        app.state.chat_view.mode = ChatMode::Typing;
+        app.state.chat_view.draft = "hi".into();
+        assert_eq!(app.handle(Msg::Key(Key::Enter)), None);
+        assert!(app.state.chat_view.sending.is_some(), "the send went out");
+        assert!(!app.working().load(Ordering::Relaxed));
+        assert!(app.settle(Duration::from_secs(10)));
     }
 
     /// The loop gives its working flag to the event source, so the source that ticks is the one

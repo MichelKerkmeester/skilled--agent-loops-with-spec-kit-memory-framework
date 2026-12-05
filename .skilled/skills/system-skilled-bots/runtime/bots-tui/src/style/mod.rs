@@ -64,6 +64,8 @@ pub struct Theme {
     pub ground: Ground,
     /// The terminal is known to read an OSC 8 hyperlink pair, so a web link may carry one.
     pub links: bool,
+    /// The working mark stands still.
+    pub still: bool,
 }
 
 /// One colour per meaning the screen draws.
@@ -120,6 +122,7 @@ impl Theme {
             name: opts.theme,
             ground: opts.ground,
             links: opts.links,
+            still: opts.no_motion,
         }
     }
 
@@ -164,6 +167,7 @@ impl Theme {
             self.ascii,
         )
         .linked(self.links)
+        .stilled(self.still)
         .grounded(ground)
     }
 
@@ -236,6 +240,7 @@ mod tests {
             name: ThemeName::System,
             ground: Ground::default(),
             links: false,
+            still: false,
         }
         .colors();
         let pairs = [
@@ -278,6 +283,7 @@ mod tests {
             name: ThemeName::System,
             ground: Ground::default(),
             links: false,
+            still: false,
         }
         .colors();
         let fields = [

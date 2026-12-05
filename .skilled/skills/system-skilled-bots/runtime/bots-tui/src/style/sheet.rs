@@ -67,6 +67,7 @@ pub const SHEET: Sheet = Sheet {
         mark_working: role(Working),
         mark_scheduled: role(Scheduled).dim16(),
         mark_done: role(Done).dim16(),
+        mark_done_unseen: role(Done).bold(),
         mark_stopped: role(Stopped).dim16(),
         mark_failed: role(Failed),
         mark_recurring: role(Recurring).dim16(),
@@ -122,6 +123,7 @@ pub const SHEET: Sheet = Sheet {
         arrow_down: glyph("↓", "v"),
         ellipsis: glyph("…", "..."),
         list_bullet: glyph("◦", "-"),
+        quote_bar: glyph("▎", "|"),
         idle: glyph("○", "."),
         fold_closed: glyph("▸", "+"),
         fold_open: glyph("▾", "-"),
@@ -255,7 +257,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 28] {
+    fn every_glyph() -> [(&'static str, Glyph); 29] {
         let Glyphs {
             needs_you,
             working,
@@ -278,6 +280,7 @@ mod tests {
             arrow_down,
             ellipsis,
             list_bullet,
+            quote_bar,
             idle,
             fold_closed,
             fold_open,
@@ -308,6 +311,7 @@ mod tests {
             ("arrow_down", arrow_down),
             ("ellipsis", ellipsis),
             ("list_bullet", list_bullet),
+            ("quote_bar", quote_bar),
             ("idle", idle),
             ("fold_closed", fold_closed),
             ("fold_open", fold_open),
@@ -319,7 +323,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 56] {
+    fn every_role() -> [(&'static str, Role); 57] {
         let Roles {
             app_title,
             flag_failed,
@@ -348,6 +352,7 @@ mod tests {
             mark_working,
             mark_scheduled,
             mark_done,
+            mark_done_unseen,
             mark_stopped,
             mark_failed,
             mark_recurring,
@@ -406,6 +411,7 @@ mod tests {
             ("mark_working", mark_working),
             ("mark_scheduled", mark_scheduled),
             ("mark_done", mark_done),
+            ("mark_done_unseen", mark_done_unseen),
             ("mark_stopped", mark_stopped),
             ("mark_failed", mark_failed),
             ("mark_recurring", mark_recurring),

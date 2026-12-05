@@ -458,6 +458,7 @@ fn io_11_event_start_draws_no_next_fire() {
             run_id: "20261130T120000Z-triage".into(),
             at: "2026-11-30T12:00:00.000Z".into(),
             outcome: "completed".into(),
+            reason: None,
         }),
         ..Routine::default()
     };
@@ -1038,6 +1039,7 @@ fn vr_07_times_read_as_an_age_and_a_local_date() {
                 run_id: "20251125T211200Z-digest".to_string(),
                 at: "2025-11-25T21:12:00.000Z".to_string(),
                 outcome: "failed".to_string(),
+                reason: None,
             }),
             ..routine_of("digest")
         }]),
@@ -1728,6 +1730,7 @@ fn tx_08_a_finished_run_is_named_for_five_seconds() {
         actor: Some("ada".to_string()),
         run_id: Some(run_id.to_string()),
         schedule: None,
+        ..ActivityRow::default()
     };
     let today = |rows: Vec<ActivityRow>| {
         vec![ActivityGroup {
@@ -1827,6 +1830,7 @@ fn tx_08_runs_that_finish_together_name_the_first_and_count_the_rest() {
         actor: Some("ada".to_string()),
         run_id: Some(run_id.to_string()),
         schedule: None,
+        ..ActivityRow::default()
     };
     let today = |rows: Vec<ActivityRow>| {
         vec![ActivityGroup {
@@ -1874,6 +1878,7 @@ fn tx_08_a_failed_run_draws_its_mark_in_the_failed_role() {
         actor: Some("ada".to_string()),
         run_id: Some(run_id.to_string()),
         schedule: None,
+        ..ActivityRow::default()
     };
     let today = |rows: Vec<ActivityRow>| {
         vec![ActivityGroup {
@@ -1920,6 +1925,7 @@ fn tx_08_a_failure_leads_the_line_when_a_done_run_reads_first() {
         actor: Some("ada".to_string()),
         run_id: Some(run_id.to_string()),
         schedule: None,
+        ..ActivityRow::default()
     };
     let today = |rows: Vec<ActivityRow>| {
         vec![ActivityGroup {
@@ -2006,6 +2012,7 @@ fn tx_08_a_failure_holds_the_line_for_its_five_seconds() {
         actor: Some("ada".to_string()),
         run_id: Some(run_id.to_string()),
         schedule: None,
+        ..ActivityRow::default()
     };
     let today = |rows: Vec<ActivityRow>| {
         vec![ActivityGroup {

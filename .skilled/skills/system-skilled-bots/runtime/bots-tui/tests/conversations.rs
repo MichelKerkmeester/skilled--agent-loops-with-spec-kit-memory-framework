@@ -6,10 +6,9 @@
 //! tab and drawn, so a frame shows what a long, realistic transcript draws today.
 //!
 //! Each test pins the lines a reader would check by eye: the caption's message count, the turns
-//! that must survive whole, and the markers a renderer must strip. Where the markdown renderer
-//! has no handling for a block kind yet (block quotes, tables and rules), the test pins the raw
-//! text it draws today, so the day that handling lands this test is the one that changes. A link
-//! draws its text and then its target, so the reader can read and open both.
+//! that must survive whole, and the markers a renderer must strip. Block quotes, tables, rules and
+//! task items draw as structure rather than as the characters that typed them. A link draws its
+//! text and then its target, so the reader can read and open both.
 
 mod common;
 #[path = "chat/support.rs"]
@@ -100,8 +99,6 @@ fn markdown_every_block_strips_inline_marks_and_draws_lists_and_code() {
         &rows,
         "1. Watch the shadow-diff dashboard during peak hours",
     );
-    assert_drawn(&rows, "◦ [x] Shadow mode enabled in staging");
-    assert_drawn(&rows, "◦ [ ] Production canary tenants selected");
     // A fenced block draws its body and none of its fences.
     assert_drawn(
         &rows,
@@ -110,24 +107,41 @@ fn markdown_every_block_strips_inline_marks_and_draws_lists_and_code() {
     assert_absent(&rows, "```");
 }
 
+/// A block quote draws behind a bar with no `>`, a table aligns its columns with its header
+/// above a rule and no pipe, and a thematic break draws as a rule across the text.
 #[test]
-fn markdown_quotes_tables_and_rules_draw_as_raw_text_today() {
+fn markdown_quotes_tables_and_rules_draw_as_structure() {
     let rows = frame("markdown-every-block.json", TALL);
     assert_drawn(
         &rows,
-        "> Retro theme of the sprint: fewer handoffs, smaller diffs.",
+        "\u{258e} Retro theme of the sprint: fewer handoffs, smaller diffs.",
     );
-    assert_drawn(&rows, "| Percentile | Legacy worker | Queue v2 |");
-    assert_drawn(&rows, "| --- | --- | --- |");
-    assert_drawn(&rows, "| p99 | 980 ms | 890 ms |");
-    let rule = rows
+    assert_absent(&rows, "> Retro theme");
+    assert_drawn(&rows, "Percentile  Legacy worker  Queue v2");
+    assert_drawn(&rows, &"\u{2500}".repeat(35));
+    assert_drawn(&rows, "p50         120 ms         96 ms");
+    assert_drawn(&rows, "p99         980 ms         890 ms");
+    assert_absent(&rows, "| --- |");
+    assert_absent(&rows, "| p99 |");
+    let literal = rows
         .iter()
         .filter(|row| {
             let row = row.trim_end().trim_end_matches('\u{2502}').trim_end();
             row.ends_with("\u{2502}   ---")
         })
         .count();
-    assert_eq!(rule, 1, "the rule should draw as one literal --- row today");
+    assert_eq!(literal, 0, "the rule still draws as a literal ---");
+}
+
+/// A task item draws its state as a mark in place of the brackets: a done glyph for a checked
+/// item and the idle mark for an open one.
+#[test]
+fn markdown_task_items_draw_a_mark_for_their_state() {
+    let rows = frame("markdown-every-block.json", TALL);
+    assert_drawn(&rows, "\u{2713} Shadow mode enabled in staging");
+    assert_drawn(&rows, "\u{25cb} Production canary tenants selected");
+    assert_absent(&rows, "[x]");
+    assert_absent(&rows, "[ ]");
 }
 
 #[test]

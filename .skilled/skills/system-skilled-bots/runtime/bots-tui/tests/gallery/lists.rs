@@ -240,6 +240,38 @@ fn activity_rows() -> Vec<Entry> {
             Paragraph::new(line)
         },
     ));
+    // A failed run from a payload that carries why it ended draws the reason under its name.
+    let mut failed = activity_group("failed");
+    failed.rows[0].reason = Some("timed out after 300s".to_string());
+    failed.rows[0].detail = Some("timeout".to_string());
+    entries.push(paragraph_entry(
+        "activity_row",
+        "failed with a reason",
+        ROW_COLS,
+        2,
+        move |width, look| {
+            let line =
+                activity_row_line(&fixed_clock(), look, &failed, &failed.rows[0], None, width);
+            Paragraph::new(line)
+        },
+    ));
+    // A done run the operator has not looked at yet draws its glyph and name heavier.
+    let mut fresh = activity_group("done");
+    fresh.rows[0].run_id = Some("r2".to_string());
+    entries.push(paragraph_entry(
+        "activity_row",
+        "done, not yet seen",
+        ROW_COLS,
+        1,
+        move |width, look| {
+            let mut state = fixed_clock();
+            state
+                .seen_runs
+                .push((fresh.rows[0].bot_id.clone(), "r1".to_string()));
+            let line = activity_row_line(&state, look, &fresh, &fresh.rows[0], None, width);
+            Paragraph::new(line)
+        },
+    ));
     entries
 }
 

@@ -226,6 +226,28 @@ fn a_click_or_alt_j_k_selects_a_bot() {
     assert_eq!(state.inbox_view.selected, Some(ItemId("i1".to_string())));
 }
 
+/// On a list tab the walk passes over a bot the list holds no row for, such as a bot that never
+/// ran, so the keys never stall on the last bot that has one.
+#[test]
+fn alt_j_on_a_list_passes_a_bot_with_no_row() {
+    let mut state = desk();
+    state.active_tab = Tab::Inbox;
+    // The column reads beta, gamma, alpha, and alpha has no item on the Inbox tab.
+    state.inbox_view.selected = Some(ItemId("i1".to_string()));
+    press(&mut state, Key::Alt('j'));
+    assert_eq!(
+        state.inbox_view.selected,
+        Some(ItemId("i2".to_string())),
+        "the walk stalled on gamma"
+    );
+    press(&mut state, Key::Alt('k'));
+    assert_eq!(
+        state.inbox_view.selected,
+        Some(ItemId("i1".to_string())),
+        "the walk back stalled on beta"
+    );
+}
+
 /// A run that ends while another bot is shown counts on the Activity tab and marks its bot, and
 /// showing the bot clears both.
 #[test]

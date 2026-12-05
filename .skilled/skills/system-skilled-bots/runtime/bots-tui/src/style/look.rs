@@ -353,6 +353,9 @@ pub struct Roles {
     pub mark_scheduled: Role,
     /// The mark for a run that finished.
     pub mark_done: Role,
+    /// The mark for a run that finished and the operator has not looked at yet: the done ink with
+    /// a weight, so a fresh result reads apart from last week's, and Mono keeps it.
+    pub mark_done_unseen: Role,
     /// The mark for a run that was stopped.
     pub mark_stopped: Role,
     /// The mark for a run that failed.
@@ -467,6 +470,8 @@ pub struct Glyphs {
     pub ellipsis: Glyph,
     /// The mark that opens an item of a reply's list.
     pub list_bullet: Glyph,
+    /// The bar a block quote's lines start with in a reply.
+    pub quote_bar: Glyph,
     /// The mark after a bot that never ran, in the bots column.
     pub idle: Glyph,
     /// The mark before a folded group's heading.
@@ -625,6 +630,8 @@ pub struct Look {
     /// Whether the terminal is known to read an OSC 8 hyperlink pair, which a mono or an ASCII
     /// frame never writes.
     links: bool,
+    /// Whether the working mark stands still, so the spinner returns the working glyph.
+    still: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1033,6 +1040,7 @@ impl Look {
             surface: None,
             held: false,
             links: false,
+            still: false,
         }
     }
 
@@ -1094,6 +1102,7 @@ impl Look {
             surface: Some(surface),
             held: self.held,
             links: self.links,
+            still: self.still,
         }
     }
 
@@ -1121,7 +1130,14 @@ impl Look {
             surface: self.surface,
             held: true,
             links: self.links,
+            still: self.still,
         }
+    }
+
+    /// This look with the working mark held still when `on`, so the spinner returns the working
+    /// glyph rather than a frame.
+    pub const fn stilled(self, on: bool) -> Look {
+        Look { still: on, ..self }
     }
 
     /// This look with the terminal's link support set to `on`.
@@ -1140,6 +1156,7 @@ impl Look {
             surface: self.surface,
             held: self.held,
             links: on,
+            still: self.still,
         }
     }
 
@@ -1278,6 +1295,9 @@ impl Look {
     /// The frame is read from the instant rather than counted, so the same instant always draws
     /// the same frame and a test can name it.
     pub fn spinner(&self, at_ms: i64) -> &'static str {
+        if self.still {
+            return self.glyph(|glyphs| glyphs.working);
+        }
         let frames = if self.ascii {
             self.sheet.spinner.stand_ins
         } else {
@@ -1685,6 +1705,19 @@ mod tests {
         assert_eq!(ascii.spinner(500), "-", "the third ASCII frame");
         assert_eq!(ascii.spinner(750), "\\", "a backslash draws fourth");
         assert_eq!(ascii.spinner(1_000), "|", "four frames wrap");
+    }
+
+    /// A still look draws the working glyph at every instant, its ASCII stand-in under ASCII, so
+    /// the mark never steps.
+    #[test]
+    fn a_still_look_draws_the_working_glyph() {
+        let still = Look::new(&SHEET, Tier::C16, false, false).stilled(true);
+        let working = still.glyph(|glyphs| glyphs.working);
+        for at in [0, 250, 500, 2_500] {
+            assert_eq!(still.spinner(at), working, "at {at}");
+        }
+        let ascii = Look::new(&SHEET, Tier::C16, false, true).stilled(true);
+        assert_eq!(ascii.spinner(250), ascii.glyph(|glyphs| glyphs.working));
     }
 
     /// A role with no background of its own takes the surface fill, and every ink drawn over a

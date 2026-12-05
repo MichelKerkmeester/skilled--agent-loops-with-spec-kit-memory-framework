@@ -11,6 +11,7 @@ fn main() {
     let colorterm = std::env::var_os("COLORTERM");
     let term_program = std::env::var_os("TERM_PROGRAM");
     let no_bg_query = std::env::var_os("BOTS_NO_BG_QUERY");
+    let no_motion = std::env::var_os("BOTS_NO_MOTION");
     std::process::exit(bots_tui::main_with_env(
         &argv,
         &bots_tui::Env {
@@ -19,6 +20,7 @@ fn main() {
             colorterm: colorterm.as_deref(),
             term_program: term_program.as_deref(),
             no_bg_query: no_bg_query.as_deref(),
+            no_motion: no_motion.as_deref(),
         },
     ));
 }

@@ -967,6 +967,7 @@ mod tests {
                 run_id: "20261125T181500Z-digest".to_string(),
                 at: "2026-11-25T18:15:00.000Z".to_string(),
                 outcome: "completed".to_string(),
+                reason: None,
             }),
             last_fire: Some(LastFire {
                 fired_at: "2026-11-25T18:15:04.000Z".to_string(),

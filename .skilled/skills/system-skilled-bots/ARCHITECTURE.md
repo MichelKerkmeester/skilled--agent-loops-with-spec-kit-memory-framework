@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.76.0
+version: 1.0.77.0
 ---
 
 # Architecture: system-skilled-bots
@@ -677,6 +677,7 @@ The boundary is the CLI and nothing else. The crate reads no state file and impo
 
 - **One contract number.** Every `--json` payload carries `PAYLOAD_CONTRACT`, and the crate holds the same number as `CONTRACT`. `bots ui` refuses to start a binary that disagrees (`runtime/lib/contract.ts:15`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:44`).
 - **The bar still holds.** A child of the screen inherits the screen's environment unchanged, so a screen opened inside a bot run meets the CLI's refusal on every write (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/child.rs:58`).
+- **Optional fields read ahead of the runtime.** An activity row may carry `reason` and `detail` and a routine's last run `reason`, which the screen draws on a failed or a stopped row. The runtime's activity and routines reads do not emit them yet, and every field defaults, so a payload without them parses and the row keeps its one line (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs:150`). The status read's `checkout.bots` is how the column lists a bot that never ran.
 - **Four tabs.** Activity, Inbox, Routines and Chat (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/ids.rs:26`).
 - **One child per refresh.** A poll's fetches merge into one `Effect::FetchRefresh` in the reducer and run as one `Job::FetchRefresh` on the read worker, so a refresh that owes the inbox and a surface beside it costs one child. The chat tab keeps its own `chat --transcript` child beside it, a surface that is the only one due keeps its plain read, a failed call or a document that does not parse marks every surface it asked for and a failed part marks only its own. A merged call that times out is the one exception: it marks the other surfaces timed out and reads the inbox once on its own, so a slow part never keeps needs-you items off the inbox (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:113`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:138`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:175`).
 - **A quiet screen polls slower.** The screen polls every 5 seconds while something changes and every 10 once a poll found nothing new. A key, a paste, a landed answer, verb or chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:68`).

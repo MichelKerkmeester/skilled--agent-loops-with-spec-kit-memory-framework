@@ -377,7 +377,8 @@ fn highlight_entries() -> Vec<Entry> {
     ]
 }
 
-/// The two markdown states: the inline marks with a heading and a list, and a fenced block.
+/// The markdown states: the inline marks with a heading and a list, a fenced block, and the quote,
+/// task items, table and rule a reply draws as structure.
 fn markdown_entries() -> Vec<Entry> {
     vec![
         markdown_entry(
@@ -385,6 +386,10 @@ fn markdown_entries() -> Vec<Entry> {
             "# Release\nShips **today** with *one* fix in `ci.yml`:\n- the cache bump",
         ),
         markdown_entry("block", "```rust\nfn main() {\n    let n = 1;\n}\n```"),
+        markdown_entry(
+            "quote, tasks, table and rule",
+            "> Fewer handoffs.\n- [x] staged\n- [ ] canary\n| p | ms |\n| - | - |\n| p99 | 890 |\n---",
+        ),
     ]
 }
 

@@ -587,6 +587,7 @@ fn budget_row(index: usize) -> ActivityRow {
         actor: None,
         run_id: Some(format!("r{index}")),
         schedule: None,
+        ..ActivityRow::default()
     }
 }
 
@@ -886,6 +887,7 @@ fn event_routine() -> Routine {
             run_id: "20261130T120000Z-triage".into(),
             at: "2026-11-30T12:00:00.000Z".into(),
             outcome: "completed".into(),
+            ..LastRun::default()
         }),
         ..Routine::default()
     }

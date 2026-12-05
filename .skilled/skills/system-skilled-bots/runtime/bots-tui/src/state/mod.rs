@@ -46,7 +46,7 @@ use crate::style::metrics::{
 
 pub use attention::{
     baseline_seen, bot_working, bots_by_attention, failed_runs, next_needs_you, note_seen,
-    run_failed, shown_bot, step_bot, unseen, unseen_count, waiting_items,
+    run_failed, shown_bot, step_bot, step_order, unseen, unseen_count, waiting_items,
 };
 pub use chat::{
     chat_bots, chat_held, chat_held_step_words, chat_queued_line, chat_unanswered,

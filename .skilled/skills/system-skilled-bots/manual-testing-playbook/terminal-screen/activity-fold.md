@@ -1,7 +1,7 @@
 ---
 title: "BOT-121 -- The Activity list folds its quiet groups when it outgrows the pane"
 description: "This scenario proves that the Activity list folds Scheduled, Done, Stopped and Recurring to one heading line each when the whole list is taller than its pane, that a folded heading opens while it or one of its rows is selected, that a list that fits draws every group open, and that ASCII draws the fold marks as plus and minus."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-121 -- The Activity list folds its quiet groups when it outgrows the pane
@@ -109,7 +109,7 @@ rm -rf "$W" && unset -f bot
 ### Turn 2 -- a selected heading opens its group
 
 - Action: press `Down` until the selection reaches the Done heading, and read the pane.
-- Expected: the heading reads `❯ Done 4` on the selection band, and the four `✓ pb-note-N` rows draw under it.
+- Expected: the heading reads `❯ Done 4` on the selection band, and the `✓ pb-note-N` rows draw under it, as many as the eight text rows hold; the rest come into view as the selection moves down.
 - Action: press `Down` once more, then read the heading.
 - Expected: the selection is on the first `✓` row and the heading reads `▾ Done 4`.
 

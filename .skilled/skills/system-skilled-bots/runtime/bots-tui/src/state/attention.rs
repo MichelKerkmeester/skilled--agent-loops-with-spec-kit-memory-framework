@@ -275,23 +275,33 @@ pub fn bots_by_attention(state: &State) -> Vec<&StatusRow> {
 /// The bot after or before the shown one in attention order, wrapping, or the first bot when the
 /// main pane shows none.
 pub fn step_bot(state: &State, forward: bool) -> Option<String> {
+    step_order(state, forward).into_iter().next()
+}
+
+/// Every bot but the shown one, in the order a walk meets them from the shown one, wrapping: the
+/// next bot first. With no bot shown the walk starts at the top of the column.
+///
+/// A list tab may hold no row for a bot, so the walk tries each in turn until one can be shown.
+pub fn step_order(state: &State, forward: bool) -> Vec<String> {
     let bots: Vec<&str> = bots_by_attention(state)
         .into_iter()
         .map(|row| row.bot_id.as_str())
         .collect();
-    if bots.is_empty() {
-        return None;
-    }
     let Some(at) = shown_bot(state).and_then(|shown| bots.iter().position(|bot| *bot == shown))
     else {
-        return bots.first().map(|bot| bot.to_string());
+        return bots.iter().map(|bot| bot.to_string()).collect();
     };
-    let next = if forward {
-        (at + 1) % bots.len()
-    } else {
-        (at + bots.len() - 1) % bots.len()
-    };
-    Some(bots[next].to_string())
+    let count = bots.len();
+    (1..count)
+        .map(|step| {
+            let index = if forward {
+                (at + step) % count
+            } else {
+                (at + count - step) % count
+            };
+            bots[index].to_string()
+        })
+        .collect()
 }
 
 /// The bots whose last run failed, each with that run's id, for the notice a failed run posts.

@@ -352,10 +352,15 @@ pub(super) fn open_waiting_after(state: &mut State, after: Option<&ItemId>) -> V
 
 /// Shows the next or the previous bot in the bots column's order, wrapping.
 pub fn show_bot_step(state: &mut State, forward: bool) -> Vec<Effect> {
-    match crate::state::step_bot(state, forward) {
-        Some(bot) => show_bot(state, &bot),
-        None => Vec::new(),
+    // A list with no row for the next bot keeps its selection, so the walk moves on to the bot
+    // after it rather than stalling where it stands.
+    for bot in crate::state::step_order(state, forward) {
+        let effects = show_bot(state, &bot);
+        if crate::state::shown_bot(state) == Some(bot.as_str()) {
+            return effects;
+        }
     }
+    Vec::new()
 }
 
 /// Shows one bot in the main pane: on the Chat tab its conversation, and on a list tab the first row

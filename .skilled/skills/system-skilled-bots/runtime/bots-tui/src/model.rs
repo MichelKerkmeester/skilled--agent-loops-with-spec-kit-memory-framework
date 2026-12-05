@@ -145,6 +145,12 @@ pub struct ActivityRow {
     pub run_id: Option<String>,
     /// The start's summary phrase on a recurring row.
     pub schedule: Option<String>,
+    /// Why a failed or stopped row ended where it did, in a few words. Absent in an older payload,
+    /// which leaves the row on its one line.
+    pub reason: Option<String>,
+    /// What the reason rests on, such as the exit class or the refusal's cause. Absent in an older
+    /// payload.
+    pub detail: Option<String>,
 }
 
 /// The `inbox --json` payload.
@@ -244,6 +250,8 @@ pub struct LastRun {
     pub at: String,
     /// The run's outcome word.
     pub outcome: String,
+    /// Why a failed or stopped run ended, in a few words. Absent in an older payload.
+    pub reason: Option<String>,
 }
 
 /// The last fire a routine recorded.

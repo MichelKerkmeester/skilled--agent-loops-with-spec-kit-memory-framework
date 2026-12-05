@@ -87,6 +87,8 @@ pub struct Env<'a> {
     pub term_program: Option<&'a OsStr>,
     /// `BOTS_NO_BG_QUERY`, which asks the start not to query the terminal's background.
     pub no_bg_query: Option<&'a OsStr>,
+    /// `BOTS_NO_MOTION`, which asks the screen to draw the working mark still.
+    pub no_motion: Option<&'a OsStr>,
 }
 
 /// The parsed command line.
@@ -115,6 +117,9 @@ pub struct Args {
     pub links: bool,
     /// Leave the start-up background query unsent, so the screen draws from the fixed greys.
     pub no_bg_query: bool,
+    /// Draw the working mark still and keep the loop on its one-second clock, for a slow link or a
+    /// screen reader, where each spinner step is a redraw.
+    pub no_motion: bool,
     /// The theme the screen opens in.
     pub theme: ThemeName,
     /// Print the version line and leave.
@@ -140,6 +145,8 @@ pub struct Options {
     pub theme: ThemeName,
     /// What the terminal reported about its background at start.
     pub ground: Ground,
+    /// The working mark stands still and the loop never ticks faster for it.
+    pub no_motion: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -158,6 +165,7 @@ impl Args {
             links: self.links,
             theme: self.theme,
             ground: Ground::default(),
+            no_motion: self.no_motion,
         }
     }
 
@@ -183,6 +191,14 @@ impl Args {
     /// Records whether the terminal named by `TERM_PROGRAM` reads an OSC 8 hyperlink pair.
     pub fn with_env_links(mut self, term_program: Option<&OsStr>) -> Args {
         self.links = link_terminal(term_program);
+        self
+    }
+
+    /// Turns motion off when the environment asks for it, keeping a `--no-motion` already parsed.
+    ///
+    /// The value has to be exactly `1`, as for the background query switch.
+    pub fn with_env_no_motion(mut self, value: Option<&OsStr>) -> Args {
+        self.no_motion = self.no_motion || value == Some(OsStr::new("1"));
         self
     }
 
@@ -301,6 +317,7 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             }
             "--mono" => args.mono = true,
             "--ascii" => args.ascii = true,
+            "--no-motion" => args.no_motion = true,
             "--bell" => args.bell = true,
             "--bell-failed" => {
                 args.bell = true;
@@ -515,13 +532,14 @@ pub fn main_with_env(argv: &[String], env: &Env) -> i32 {
                     )
                     .with_env_select(env.term_program)
                     .with_env_links(env.term_program)
-                    .with_env_no_bg_query(env.no_bg_query))
+                    .with_env_no_bg_query(env.no_bg_query)
+                    .with_env_no_motion(env.no_motion))
             }
         }
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--theme system|dark|light|mono] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme system|dark|light|mono] | --version"
             );
             2
         }
@@ -547,6 +565,28 @@ mod args {
         assert!(parsed.version);
         assert!(version_line().ends_with(" contract 1"));
         assert_eq!(main_with(&strings(&["--version"])), 0);
+    }
+
+    /// `--no-motion` and `BOTS_NO_MOTION=1` each hold the working mark still, and any other value
+    /// of the switch leaves the motion on.
+    #[test]
+    fn no_motion_comes_from_the_flag_or_the_switch() {
+        let base = strings(&["--repo", "/r", "--skilled-tree", "/s"]);
+        let mut flagged = base.clone();
+        flagged.push("--no-motion".to_string());
+        let parsed = parse_args(&flagged).expect("--no-motion parses");
+        assert!(parsed.no_motion);
+        assert!(parsed.options().no_motion);
+        let plain = parse_args(&base).expect("the flags parse");
+        assert!(!plain.options().no_motion);
+        let switched = plain.clone().with_env_no_motion(Some(OsStr::new("1")));
+        assert!(switched.options().no_motion);
+        for value in ["", "0", "yes"] {
+            let kept = plain.clone().with_env_no_motion(Some(OsStr::new(value)));
+            assert!(!kept.no_motion, "{value:?} turned motion off");
+        }
+        // The switch only adds the flag, so an unset switch keeps a parsed `--no-motion`.
+        assert!(parsed.with_env_no_motion(None).no_motion);
     }
 
     #[test]

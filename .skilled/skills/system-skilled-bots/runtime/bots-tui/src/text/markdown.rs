@@ -38,6 +38,14 @@ pub enum Mark {
     /// A run of a fenced block, kept verbatim, with the kind of code its whole source line gave
     /// it. A block whose tag names no language the tokenizer knows is plain throughout.
     Block(Token),
+    /// The bar a block quote's line starts with, one cell.
+    QuoteBar,
+    /// The cells of a horizontal rule: a thematic break, or the line under a table's header.
+    Rule,
+    /// The mark a checked task item starts with, one cell.
+    TaskDone,
+    /// The mark an open task item starts with, one cell.
+    TaskOpen,
 }
 
 /// A run of text with one meaning.
@@ -118,8 +126,14 @@ pub fn render(text: &str, width: usize) -> Vec<MdLine> {
     // The columns the open list items' text starts at, outermost first, so a line that steps
     // out of a nested item still sits inside its parent.
     let mut items: Vec<usize> = Vec::new();
-    for source in text.split('\n') {
-        let source = source.strip_suffix('\r').unwrap_or(source);
+    let sources: Vec<&str> = text
+        .split('\n')
+        .map(|source| source.strip_suffix('\r').unwrap_or(source))
+        .collect();
+    let mut at = 0;
+    while at < sources.len() {
+        let source = sources[at];
+        at += 1;
         if let Some(open) = block.take() {
             // Only a fence of the same character and at least the same length closes a block,
             // so a shorter fence inside a longer one is a line of the block.
@@ -140,6 +154,19 @@ pub fn render(text: &str, width: usize) -> Vec<MdLine> {
         let reach = items.last().map_or(3, |column| column + 3);
         if let Some(open) = fence_at(source, reach) {
             block = Some(open);
+            continue;
+        }
+        // A table is a pipe row with a separator row under it, and it runs while lines start with
+        // a pipe.
+        if table_row(source) && sources.get(at).is_some_and(|next| table_separator(next)) {
+            let mut end = at + 1;
+            while sources.get(end).is_some_and(|next| table_row(next)) {
+                end += 1;
+            }
+            let mut rows = vec![source];
+            rows.extend(sources[at..end].iter().copied());
+            lines.extend(table_lines(&rows, width));
+            at = end;
             continue;
         }
         if let Some(column) = item_column(source) {
@@ -274,13 +301,50 @@ fn inline_lines(line: &str, width: usize) -> Vec<MdLine> {
     if text.is_empty() {
         return vec![MdLine::default()];
     }
+    if is_rule(&text) {
+        return vec![MdLine {
+            segs: vec![Seg {
+                text: "-".repeat(width),
+                mark: Mark::Rule,
+            }],
+            code: None,
+            join: Join::Line,
+        }];
+    }
+    if let Some(body) = quote_body(&text) {
+        // The quote's text wraps two cells narrower, and every row it takes carries the bar.
+        let inner = width.saturating_sub(2).max(1);
+        return inline_lines(body, inner)
+            .into_iter()
+            .map(|line| {
+                let mut segs = vec![
+                    Seg {
+                        text: ">".to_string(),
+                        mark: Mark::QuoteBar,
+                    },
+                    Seg {
+                        text: " ".to_string(),
+                        mark: Mark::Plain,
+                    },
+                ];
+                segs.extend(line.segs);
+                MdLine { segs, ..line }
+            })
+            .collect();
+    }
     if let Some(body) = heading_body(&text) {
         return row_lines(&flatten(&heading_marks(inline(body))), width, None);
     }
     if let Some((indent, item)) = bullet_parts(&text) {
         let mut segs = Vec::new();
         push_seg(&mut segs, indent, Mark::Plain);
-        push_seg(&mut segs, "-", Mark::Bullet);
+        // A task item draws its state as its mark, in place of the bullet and the brackets.
+        let (mark, item) = match task_parts(item) {
+            Some((true, rest)) => (Mark::TaskDone, rest),
+            Some((false, rest)) => (Mark::TaskOpen, rest),
+            None => (Mark::Bullet, item),
+        };
+        push_seg(&mut segs, "-", mark);
         push_seg(&mut segs, " ", Mark::Plain);
         segs.extend(inline(item));
         let hang = format!("{indent}  ");
@@ -291,6 +355,129 @@ fn inline_lines(line: &str, width: usize) -> Vec<MdLine> {
     push_seg(&mut segs, &text[..indent], Mark::Plain);
     segs.extend(inline(&text[indent..]));
     row_lines(&flatten(&segs), width, None)
+}
+
+/// Whether a line is a thematic break: three or more of one of `-`, `*` or `_`, with only spaces
+/// between them.
+fn is_rule(text: &str) -> bool {
+    let marks: Vec<char> = text.chars().filter(|c| *c != ' ').collect();
+    indent_of(text) <= 3
+        && marks.len() >= 3
+        && matches!(marks[0], '-' | '*' | '_')
+        && marks.iter().all(|c| *c == marks[0])
+}
+
+/// The text of a block quote line after its `>` and the one space that may follow, or None when
+/// the line is not one.
+fn quote_body(text: &str) -> Option<&str> {
+    let indent = indent_of(text);
+    if indent > 3 {
+        return None;
+    }
+    let rest = text[indent..].strip_prefix('>')?;
+    Some(rest.strip_prefix(' ').unwrap_or(rest))
+}
+
+/// Whether a task item is checked and the text after its brackets, or None when the item is a
+/// plain one.
+fn task_parts(item: &str) -> Option<(bool, &str)> {
+    if let Some(rest) = item.strip_prefix("[ ] ") {
+        return Some((false, rest));
+    }
+    item.strip_prefix("[x] ")
+        .or_else(|| item.strip_prefix("[X] "))
+        .map(|rest| (true, rest))
+}
+
+/// Whether a line is a row of a pipe table.
+fn table_row(line: &str) -> bool {
+    let text = line.trim();
+    text.starts_with('|') && text.len() > 1
+}
+
+/// The cells of a pipe table row, each trimmed, with the outer pipes dropped.
+fn table_cells(line: &str) -> Vec<String> {
+    let text = line.trim();
+    let text = text.strip_prefix('|').unwrap_or(text);
+    let text = text.strip_suffix('|').unwrap_or(text);
+    text.split('|').map(|cell| printable(cell.trim())).collect()
+}
+
+/// Whether a line is the row under a table's header: every cell dashes with an optional colon
+/// at either end.
+fn table_separator(line: &str) -> bool {
+    table_row(line)
+        && table_cells(line).iter().all(|cell| {
+            let dashes = cell.trim_start_matches(':').trim_end_matches(':');
+            !dashes.is_empty() && dashes.chars().all(|c| c == '-')
+        })
+}
+
+/// The display lines of a pipe table: the header in bold, a rule under it the width of the
+/// columns and each row with its cells padded to their column, two spaces apart.
+///
+/// A table wider than the text keeps each source row as it was typed, wrapped like any line, so
+/// no cell is cut where a reader cannot see the rest of it.
+fn table_lines(rows: &[&str], width: usize) -> Vec<MdLine> {
+    const GAP: usize = 2;
+    let header = table_cells(rows[0]);
+    let body: Vec<Vec<String>> = rows[2..].iter().map(|row| table_cells(row)).collect();
+    let columns = header.len();
+    let cells_of = |row: &[String]| -> Vec<Vec<Glyph>> {
+        (0..columns)
+            .map(|index| flatten(&inline(row.get(index).map_or("", String::as_str))))
+            .collect()
+    };
+    let head = cells_of(&header);
+    let rest: Vec<Vec<Vec<Glyph>>> = body.iter().map(|row| cells_of(row)).collect();
+    let mut widths: Vec<usize> = head.iter().map(|cell| width_of(cell)).collect();
+    for row in &rest {
+        for (index, cell) in row.iter().enumerate() {
+            widths[index] = widths[index].max(width_of(cell));
+        }
+    }
+    let total = widths.iter().sum::<usize>() + GAP * columns.saturating_sub(1);
+    if total > width {
+        return rows
+            .iter()
+            .flat_map(|row| inline_lines(row, width))
+            .collect();
+    }
+    let line_of = |cells: &[Vec<Glyph>], bold: bool| -> MdLine {
+        let mut glyphs: Vec<Glyph> = Vec::new();
+        for (index, cell) in cells.iter().enumerate() {
+            for &(c, mark) in cell {
+                let mark = if bold && mark == Mark::Plain {
+                    Mark::Bold
+                } else {
+                    mark
+                };
+                glyphs.push((c, mark));
+            }
+            if index + 1 < cells.len() {
+                let pad = widths[index] - width_of(cell) + GAP;
+                glyphs.extend(std::iter::repeat_n((' ', Mark::Plain), pad));
+            }
+        }
+        MdLine {
+            segs: segs_of(&glyphs),
+            code: None,
+            join: Join::Line,
+        }
+    };
+    let mut lines = vec![
+        line_of(&head, true),
+        MdLine {
+            segs: vec![Seg {
+                text: "-".repeat(total),
+                mark: Mark::Rule,
+            }],
+            code: None,
+            join: Join::Line,
+        },
+    ];
+    lines.extend(rest.iter().map(|row| line_of(row, false)));
+    lines
 }
 
 /// The byte offset just past the spaces a line starts with.
@@ -1207,5 +1394,33 @@ after",
                 "{drawn:?} drew wider than the width"
             );
         }
+    }
+
+    /// A table wider than the text keeps its rows as typed, and a pipe line with no separator under
+    /// it is a line of text, so neither loses a cell.
+    #[test]
+    fn a_table_too_wide_or_without_a_separator_stays_as_typed() {
+        let table = "| a | bbbbbbbbbb |\n| - | - |\n| c | d |";
+        assert_eq!(texts(&render(table, 8))[0..1], ["| a |".to_string()]);
+        assert_eq!(
+            texts(&render("| a | b |\nplain", 80)),
+            vec!["| a | b |".to_string(), "plain".to_string()]
+        );
+        let fits = render(table, 80);
+        assert_eq!(fits[1].segs[0].mark, Mark::Rule);
+        assert_eq!(texts(&fits)[2], "c  d");
+    }
+
+    /// Every row a long quote wraps to starts with the bar, and `* * *` is a rule while a bullet
+    /// with text is not.
+    #[test]
+    fn a_wrapped_quote_keeps_its_bar_and_spaced_stars_make_a_rule() {
+        let quote = render("> one two three four", 10);
+        assert!(quote.len() > 1);
+        for line in &quote {
+            assert_eq!(line.segs[0].mark, Mark::QuoteBar, "{line:?}");
+        }
+        assert_eq!(render("* * *", 5)[0].segs[0].mark, Mark::Rule);
+        assert_eq!(render("* one", 5)[0].segs[0].mark, Mark::Bullet);
     }
 }

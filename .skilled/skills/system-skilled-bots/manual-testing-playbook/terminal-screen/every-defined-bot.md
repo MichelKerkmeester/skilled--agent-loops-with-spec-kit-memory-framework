@@ -1,7 +1,7 @@
 ---
 title: "BOT-123 -- The bots column lists every defined bot and a bot that never ran stands last"
 description: "This scenario proves that the bots column lists every bot the checkout defines, including one that has never run and was never enabled, and that such a bot stands last with the idle mark after its name and No run yet under it."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-123 -- The bots column lists every defined bot and a bot that never ran stands last
@@ -106,10 +106,12 @@ rm -rf "$W" && unset -f bot
 - Expected: its rule reads `╭─ Bots 3 ─`.
 - Expected: `pb-ask` stands first, with `●` and its question under it, then `pb-note` with `Run ended <age> ago`, then `pb-zeta ○` with `No run yet` under it.
 
-### Turn 2 -- the never-run bot can be shown
+### Turn 2 -- the walk passes the never-run bot on a list and reaches it on Chat
 
-- Action: press `Alt+J` until the main pane shows `pb-zeta`, read the detail pane, then press `Ctrl+D` twice.
-- Expected: the walk reaches `pb-zeta` last, after `pb-note`, and wraps to `pb-ask` on the next press.
+- Action: on the Activity tab press `Alt+J` three times, reading the detail pane's title after each press.
+- Expected: the titles name `pb-note`, then `pb-ask`, then `pb-note`: the Activity list holds no row for `pb-zeta`, so the walk passes it instead of stalling.
+- Action: press `Alt+4`, then `Alt+J` until the chat pane's title names `pb-zeta`, then press `Ctrl+D` twice, quickly.
+- Expected: on Chat the walk reaches `pb-zeta` after `pb-note`, and the chat pane's title names `pb-zeta`.
 
 ### Turn 3 -- ASCII marks
 
@@ -121,7 +123,7 @@ rm -rf "$W" && unset -f bot
 
 - `exit=5` for the park, `exit=0` for the run.
 - The column titles `Bots 3` and lists `pb-zeta` last with `○` and `No run yet`.
-- `Alt+J` reaches `pb-zeta` last.
+- `Alt+J` passes `pb-zeta` on Activity and reaches it last on Chat.
 - ASCII draws `.` as the idle mark.
 
 ### Evidence

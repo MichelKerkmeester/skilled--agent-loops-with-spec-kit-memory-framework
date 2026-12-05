@@ -34,6 +34,7 @@ fn row(index: usize) -> ActivityRow {
         actor: None,
         run_id: Some(format!("r{index}")),
         schedule: None,
+        ..ActivityRow::default()
     }
 }
 
