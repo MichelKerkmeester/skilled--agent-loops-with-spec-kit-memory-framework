@@ -680,7 +680,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             _ if welcome_form(state).is_some() => {
                 if let Some(form) = welcome_form(state) {
                     lines.extend(
-                        welcome_rows(state, look, &form, g.width, rows)
+                        welcome_rows(state, &look.on(Surface::Raised), &form, g.width, rows)
                             .into_iter()
                             .map(|(line, _)| line),
                     );
@@ -737,7 +737,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
     } else {
         let form = form_for_no_bot(state);
         lines.extend(
-            welcome_rows(state, look, &form, g.width, g.visible)
+            welcome_rows(state, &look.on(Surface::Raised), &form, g.width, g.visible)
                 .into_iter()
                 .map(|(line, _)| line),
         );
