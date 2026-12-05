@@ -67,9 +67,9 @@
       "008-other-recommendations/goal.md",
       "009-docs-refresh/goal.md",
       "010-final-gate-and-merge/goal.md",
+      "011-bot-identity-and-sessions/goal.md",
       "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
-      "007-terminal-visual-recommendations/scratch/q148/mockups/P7-all-main-132x30.png",
-      ".pi/settings.json"
+      "007-terminal-visual-recommendations/scratch/q148/mockups/P7-all-main-132x30.png"
     ],
     "entities": [
       {
@@ -115,12 +115,6 @@
         "source": "derived"
       },
       {
-        "name": "settings.json",
-        "kind": "config",
-        "path": ".pi/settings.json",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -163,12 +157,6 @@
         "source": "derived"
       },
       {
-        "name": "its",
-        "kind": "key_phrase",
-        "path": "goal.md",
-        "source": "derived"
-      },
-      {
         "name": "a",
         "kind": "key_phrase",
         "path": "goal.md",
@@ -188,6 +176,12 @@
       },
       {
         "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions",
         "kind": "heading",
         "path": "goal.md",
         "source": "derived"
@@ -215,11 +209,17 @@
         "kind": "proper_noun",
         "path": "decision-record.md",
         "source": "derived"
+      },
+      {
+        "name": "Verbatim Operator Answers Each",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
     "created_at": "2026-12-05T14:20:09Z",
-    "last_save_at": "2026-12-05T23:09:17.679Z",
+    "last_save_at": "2026-12-05T23:15:36.918Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -227,7 +227,7 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:4fcfffa7f77f0a326e7b856f95c4d919d17e6e9f46648e70e2af68b54234d49a",
+    "source_fingerprint": "sha256:c59bb0be98a1155fe2a5537697de73c8a68ef0db06a1e950037dc854aa206936",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "210962a2a2ddac59b8982c5f5c40b6b1dd5b3476f9ccd36d2a7d5e90e35c55eb",

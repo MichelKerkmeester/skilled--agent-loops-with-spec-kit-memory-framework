@@ -7,7 +7,7 @@ importance_tier: "normal"
 contextType: "general"
 _memory:
   continuity:
-    packet_pointer: "scaffold/011-bot-identity-and-sessions"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
     last_updated_at: "2026-12-05T23:08:41Z"
     last_updated_by: "template-author"
     recent_action: "Initialize continuity block"
