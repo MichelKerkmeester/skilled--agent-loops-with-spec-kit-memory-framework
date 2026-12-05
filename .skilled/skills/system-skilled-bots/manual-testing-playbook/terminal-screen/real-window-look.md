@@ -1,12 +1,12 @@
 ---
-title: "BOT-089 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids"
+title: "BOT-094 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids"
 description: "This scenario proves that the desktop-grade look holds in a real terminal window: at 140 columns by 40 rows the raised composer, the sidebar's shown bot band, the list's selection band and the raised detail column each read as distinct from the page, that a 24-bit background fill draws as a grey block, that the four tabs switched ten times and a chat scroll draw no torn frame and no `?2026` text, that 46x36 still docks the detail and 92x12 still draws the bare composer, and that the same three frames are read headless in a private tmux server with the caption `pb-chat · 2 messages` at 140x40 and 46x36 and the composer row `Message pb-chat` at 92x12."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
-# BOT-089 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids
+# BOT-094 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids
 
-This document is the execution contract for `BOT-089`. It names the surfaces the operator grades by eye, the two protocol checks that sit under them and the three frames the block reads without a window, and it gives one bash block an operator runs from a plain terminal.
+This document is the execution contract for `BOT-094`. It names the surfaces the operator grades by eye, the two protocol checks that sit under them and the three frames the block reads without a window, and it gives one bash block an operator runs from a plain terminal.
 
 ---
 
@@ -229,6 +229,6 @@ The real-window check and the waiver that saved it for the operator are [SOURCE:
 ## 5. SOURCE METADATA
 
 - Group: Terminal Screen
-- Playbook ID: BOT-089
+- Playbook ID: BOT-094
 - Canonical root source: `manual-testing-playbook.md`
 - Feature file path: `terminal-screen/real-window-look.md`

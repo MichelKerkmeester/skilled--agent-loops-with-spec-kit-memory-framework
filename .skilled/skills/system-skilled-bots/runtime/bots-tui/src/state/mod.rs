@@ -51,7 +51,8 @@ pub(crate) use chat::history_preview;
 
 pub use context::{chat_fields_open, cond, context_stack, exit_hint_text, ExitHint, EXIT_HINT_MS};
 
-pub(crate) use context::{cond_with, detail_open, help_stack, selected_row, stack_of};
+use context::{cond_with, help_stack, stack_of};
+pub(crate) use context::{detail_open, selected_row};
 
 pub use help::{help_groups, help_key_rows, help_lines, help_title, Help};
 

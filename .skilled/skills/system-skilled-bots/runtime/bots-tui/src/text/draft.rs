@@ -22,11 +22,11 @@ pub(crate) const PASTE_CHIP_LINES: usize = 10;
 // ───────────────────────────────────────────────────────────────────
 
 /// One row of the caret walk: the characters the wrap keeps for it, with their indexes.
-pub(crate) struct DraftRow {
+pub(super) struct DraftRow {
     /// The index of the row's first kept character, or where its line begins when it keeps none.
-    pub(crate) start: usize,
+    pub(super) start: usize,
     /// Every kept character with its index in the draft.
-    pub(crate) kept: Vec<(usize, char)>,
+    pub(super) kept: Vec<(usize, char)>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -203,7 +203,7 @@ pub fn draft_index_at(text: &str, width: usize, row: usize, column: usize) -> us
 }
 
 /// The draft's rows with the index of every character kept, breaking exactly as `wrap_draft` does.
-pub(crate) fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
+pub(super) fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
     let width = width.max(1);
     let mut rows: Vec<DraftRow> = Vec::new();
     let mut line = 0usize;

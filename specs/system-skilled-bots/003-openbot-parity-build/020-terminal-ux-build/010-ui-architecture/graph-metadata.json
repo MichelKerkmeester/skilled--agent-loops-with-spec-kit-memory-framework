@@ -209,7 +209,7 @@
     ],
     "causal_summary": "Changing how the terminal app looks means finding the drawing code: 13 lines in `view/panes.rs`, `view/tabs.rs` and `view/mod.rs` name a modifier or a colour beside the 31 in `theme.rs`",
     "created_at": "2026-12-02T22:28:47Z",
-    "last_save_at": "2026-12-05T13:30:32.483Z",
+    "last_save_at": "2026-12-05T15:35:34.545Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:6992dfb05a4321e1776e45962439aea1ec2b740362f78a54d0809d8cf2cbeea7",
+    "source_fingerprint": "sha256:b1bdec3f688b72883ee2c0b9bb8f2a2dd9f432edc65c4880144d9ec5a658b4a2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "245a3efbc473dd03f5d65091511fb2652d6fe1c73bf8a8391a2222d1b66c33d6",
       "plan.md": "c8758cb6d6bd0e5146cebe1a5f7a57dc499934e81a67152f32e247321df8c3e3",
       "tasks.md": "b17e4fc915e55360153480c6c56cbab903e6257d33f8ffeb8929a894343bc498",
-      "implementation-summary.md": "6288e21f7863bd4f2cbf5a860cd584fced8af4674bab1266529490107f3d5058",
+      "implementation-summary.md": "7a5bc0ea44b5d99817b02eb3fd9e17a891f5afcaac3544729983c60a77090cae",
       "research/research.md": "842acbc3f2034c548ab7244bbe23c9205874e4dcbcc2e22aa3934a9e26a33a29"
     },
     "last_active_at": null

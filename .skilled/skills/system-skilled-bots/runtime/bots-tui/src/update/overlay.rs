@@ -252,7 +252,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
 }
 
 /// Picks one row of the prompt's list: the answer it sends, or the typed line it opens.
-pub(crate) fn pick_row(overlay: &mut Overlay, index: usize) -> Option<(String, Scope)> {
+pub(super) fn pick_row(overlay: &mut Overlay, index: usize) -> Option<(String, Scope)> {
     let row = *list_rows(overlay).get(index)?;
     match row {
         ListRow::Approve => Some(("approve".to_string(), Scope::Once)),
@@ -275,14 +275,14 @@ pub(crate) fn pick_row(overlay: &mut Overlay, index: usize) -> Option<(String, S
 }
 
 /// The last content line the prompt's view can start on and still fill itself.
-pub(crate) fn max_top(layout: &ListLayout) -> usize {
+pub(super) fn max_top(layout: &ListLayout) -> usize {
     layout.lines.len().saturating_sub(layout.room)
 }
 
 /// Whether the whole of one list row is in the view.
 ///
 /// A row taller than the view counts as shown once its last line is the view's last line.
-pub(crate) fn row_shown(layout: &ListLayout, index: usize, top: usize) -> bool {
+pub(super) fn row_shown(layout: &ListLayout, index: usize, top: usize) -> bool {
     layout
         .rows
         .get(index)
@@ -292,7 +292,7 @@ pub(crate) fn row_shown(layout: &ListLayout, index: usize, top: usize) -> bool {
 /// Whether the whole of one line range is in the view.
 ///
 /// A range taller than the view counts as shown once its last line is the view's last line.
-pub(crate) fn range_shown(layout: &ListLayout, range: (usize, usize), top: usize) -> bool {
+pub(super) fn range_shown(layout: &ListLayout, range: (usize, usize), top: usize) -> bool {
     let (start, end) = range;
     let top = top.min(max_top(layout));
     let room = layout.room;
@@ -304,7 +304,7 @@ pub(crate) fn range_shown(layout: &ListLayout, range: (usize, usize), top: usize
 }
 
 /// Moves the view the least it takes to show the whole of one list row.
-pub(crate) fn reveal_row(state: &mut State, layout: &ListLayout, index: usize) {
+pub(super) fn reveal_row(state: &mut State, layout: &ListLayout, index: usize) {
     let Some(&(start, end)) = layout.rows.get(index) else {
         return;
     };
@@ -322,7 +322,7 @@ pub(crate) fn reveal_row(state: &mut State, layout: &ListLayout, index: usize) {
 
 /// Opens the grant row's confirm line and moves the view the least it takes to show the row and
 /// the whole line. Where both do not fit, the confirm line comes into view from its first line.
-pub(crate) fn open_grant_confirm(state: &mut State, overlay: &Overlay, index: usize) {
+pub(super) fn open_grant_confirm(state: &mut State, overlay: &Overlay, index: usize) {
     state.overlay_view.confirm = true;
     state.overlay_view.cursor = Some(index);
     let layout = crate::layout::overlay::layout(state, overlay);
@@ -347,14 +347,14 @@ pub(crate) fn open_grant_confirm(state: &mut State, overlay: &Overlay, index: us
 }
 
 /// Moves the view toward the place where one list row is shown, by no more than a screen.
-pub(crate) fn move_toward_shown(state: &mut State, layout: &ListLayout, index: usize) {
+pub(super) fn move_toward_shown(state: &mut State, layout: &ListLayout, index: usize) {
     if let Some(&range) = layout.rows.get(index) {
         move_range_toward_shown(state, layout, range);
     }
 }
 
 /// Moves the view toward the place where one line range is shown, by no more than a screen.
-pub(crate) fn move_range_toward_shown(
+pub(super) fn move_range_toward_shown(
     state: &mut State,
     layout: &ListLayout,
     range: (usize, usize),
@@ -376,7 +376,7 @@ pub(crate) fn move_range_toward_shown(
 }
 
 /// Pages the view by one screen, and drops a cursor whose row the page left behind.
-pub(crate) fn page_view(state: &mut State, layout: &ListLayout, down: bool) {
+pub(super) fn page_view(state: &mut State, layout: &ListLayout, down: bool) {
     let limit = max_top(layout);
     let top = state.overlay_view.top.min(limit);
     state.overlay_view.top = if down {
@@ -464,7 +464,7 @@ pub fn overlay_on_answered(
 }
 
 /// Inserts a pasted text at the typed line's caret, and does nothing anywhere else.
-pub(crate) fn overlay_on_paste(state: &mut State, text: &str) {
+pub(super) fn overlay_on_paste(state: &mut State, text: &str) {
     let Some(overlay) = state.overlay.as_mut() else {
         return;
     };

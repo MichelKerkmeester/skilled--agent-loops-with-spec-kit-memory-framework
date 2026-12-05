@@ -725,12 +725,36 @@ def _is_exempt_package_path(path: Path, relative_path: Path, repo_paths: frozens
 def _is_cargo_crate(directory: Path) -> bool:
     """Return whether a directory is a Rust crate root.
 
-    Cargo and rustc own every name inside a crate: the manifest names are fixed,
+    Cargo and rustc own many names inside a crate: the manifest names are fixed,
     a module file is named for its snake_case module and `target/` holds build
-    output that can run to tens of thousands of files. A walk that entered one
-    would report names nobody may rename and spend seconds in generated output.
+    output that can run to tens of thousands of files. The kebab-case walk skips
+    those names and the build output, and still checks the crate's authored files.
     """
     return (directory / 'Cargo.toml').is_file()
+
+
+# Names inside a crate that cargo and rustc fix: the manifest and lock file, and
+# under these roots every module folder, which is named for its snake_case module.
+CARGO_MANIFEST_NAMES = {'Cargo.toml', 'Cargo.lock'}
+CARGO_MODULE_ROOTS = {'src', 'tests', 'benches', 'examples'}
+
+
+def _is_cargo_owned(skill_path: Path, relative_path: Path) -> bool:
+    """Return whether cargo or rustc fixes this name inside the nearest crate.
+
+    A `.rs` file, the manifest names and a module folder under `src/`, `tests/`,
+    `benches/` or `examples/` are cargo's. Every other name inside a crate, a
+    design note or a script, is authored and keeps the kebab-case check.
+    """
+    parts = relative_path.parts
+    for index in range(len(parts) - 1, 0, -1):
+        if not _is_cargo_crate(skill_path.joinpath(*parts[:index])):
+            continue
+        inside = parts[index:]
+        if relative_path.suffix == '.rs' or relative_path.name in CARGO_MANIFEST_NAMES:
+            return True
+        return (skill_path / relative_path).is_dir() and inside[0] in CARGO_MODULE_ROOTS
+    return False
 
 
 def _is_cargo_build_output(skill_path: Path, relative_parts: Tuple[str, ...]) -> bool:
@@ -757,14 +781,18 @@ def validate_generated_paths(skill_path: Path) -> Tuple[bool, str, List[str]]:
     paths = []
     for dirpath, dirnames, filenames in os.walk(skill_path):
         current = Path(dirpath)
-        # The crate folder's own name is still checked. Nothing below it is.
+        # A crate's build output is never entered: it is generated and can run to
+        # tens of thousands of files. Its authored names are still checked.
+        if _is_cargo_crate(current):
+            dirnames[:] = [name for name in dirnames if name != 'target']
         paths.extend(current / name for name in dirnames)
         paths.extend(current / name for name in filenames)
-        dirnames[:] = [name for name in dirnames if not _is_cargo_crate(current / name)]
 
     for path in sorted(paths):
         relative_path = path.relative_to(skill_path)
         if _is_exempt_package_path(path, relative_path, repo_paths):
+            continue
+        if _is_cargo_owned(skill_path, relative_path):
             continue
 
         slug = path.name if path.is_dir() else path.name.split('.')[0]

@@ -433,6 +433,7 @@ fn run_chat(program: Program, jobs: Receiver<ChatJob>, tx: Sender<Msg>) {
         let outcome = cli::chat_send_in(&program, &job.bot, job.conversation.as_deref(), &job.text);
         let _ = tx.send(Msg::ChatSent {
             bot: job.bot,
+            conversation: job.conversation,
             text: job.text,
             outcome,
         });
@@ -923,6 +924,7 @@ mod tests {
             next(&rx),
             Msg::ChatSent {
                 bot: BotId("hello".to_string()),
+                conversation: None,
                 text: "hi".to_string(),
                 outcome: Ok(ChatOk {
                     code: 0,
@@ -930,6 +932,33 @@ mod tests {
                 }),
             }
         );
+        worker.shutdown();
+    }
+
+    #[test]
+    fn chat_job_reply_names_the_conversation_it_was_sent_in() {
+        // The failed-line restore compares this field with the open conversation,
+        // so a reply that drops it hands the line back to the wrong draft.
+        let dir = test_dir("chat-job-reply-names-the-conversation");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let (tx, rx) = mpsc::channel::<Msg>();
+        let worker = ChatWorker::spawn(program, tx);
+
+        worker.submit(&Effect::ChatSendTo {
+            bot: BotId("hello".to_string()),
+            conversation: "side".to_string(),
+            text: "hi".to_string(),
+        });
+
+        match next(&rx) {
+            Msg::ChatSent { conversation, .. } => assert_eq!(
+                conversation.as_deref(),
+                Some("side"),
+                "the send result lost the conversation it was written in"
+            ),
+            other => panic!("expected a chat result, got {other:?}"),
+        }
         worker.shutdown();
     }
 

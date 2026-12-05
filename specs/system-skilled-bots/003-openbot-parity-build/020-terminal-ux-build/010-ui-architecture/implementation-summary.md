@@ -282,7 +282,7 @@ The downloaded web pages of the pi lineage (4.4 MB of third-party HTML under its
 4. **The pictures are not a proof.** A font differs by machine, so the golden is the proof and the 29 pictures only show the parts.
 5. **The import check reads text, not Rust.** Two import forms pass it: `use super::{super::...}`, which climbs to the crate root inside a group, and `use ratatui as rt`, which lets a module name any ratatui path through the alias. Good-faith code writes neither, so the check flags the forms code does use (`super::super`, `crate::{` and `crate as`) and leaves these two to review. The module comment at the top of `tests/architecture.rs` names all four forms.
 6. **The look check misses two colour forms.** A colour named by its full path, as in `"red".parse::<ratatui::style::Color>()`, and a colour reached through `use ratatui::style::*` both pass it. Good-faith code writes neither, and review catches them.
-7. **133 items are `pub(crate)` where the design planned 18.** The cut 2 review's P2-1 was ruled no narrowing, and design section 11 records the count.
+7. **133 items are `pub(crate)` where the design planned 18.** The cut 2 review's P2-1 was ruled no narrowing, and design section 11 records the count. Closed 2026-12-05 by `4a6e2dd831f`: under Q143 every folder item the compiler accepts narrower was narrowed, 137 folder items to 18, each survivor called from another folder; design section 11 states both counts.
 <!-- /ANCHOR:limitations -->
 
 ---

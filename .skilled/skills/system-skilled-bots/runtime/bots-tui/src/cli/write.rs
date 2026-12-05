@@ -263,7 +263,7 @@ fn chat_stderr_path() -> PathBuf {
 thread_local! {
     /// The stderr path the last chat send on this thread made, so a test checks its own file
     /// and never another test's send still in flight.
-    pub(crate) static LAST_CHAT_STDERR: std::cell::RefCell<Option<PathBuf>> =
+    pub(super) static LAST_CHAT_STDERR: std::cell::RefCell<Option<PathBuf>> =
         const { std::cell::RefCell::new(None) };
 }
 
@@ -272,7 +272,7 @@ thread_local! {
 /// The screen draws that line itself, so reading it back would put the progress text in the
 /// status row. The executor's audit note is dropped too: it says how much child output the run
 /// kept back, which is a diagnostic of a send that went through and never a failure to show.
-pub(crate) fn without_progress(stderr: &str) -> String {
+pub(super) fn without_progress(stderr: &str) -> String {
     stderr
         .lines()
         .filter(|line| {

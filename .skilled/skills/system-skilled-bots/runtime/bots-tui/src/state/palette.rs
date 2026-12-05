@@ -250,7 +250,7 @@ pub fn palette_armed(state: &State) -> bool {
 }
 
 /// The palette's filter up to its first space, lowercased, which is the command name the operator is typing.
-pub(crate) fn palette_needle(state: &State) -> String {
+pub(super) fn palette_needle(state: &State) -> String {
     state
         .palette
         .as_ref()
@@ -265,7 +265,7 @@ pub(crate) fn palette_needle(state: &State) -> String {
 ///
 /// A key's detail is its help description, prose that would match almost any needle, so a key
 /// entry matches on its label alone.
-pub(crate) fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
+pub(super) fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
     let named = entry
         .command
         .name()
@@ -281,7 +281,7 @@ pub(crate) fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
 
 /// Whether the entry holds the needle inside its name or its detail, the near match that ranks after every
 /// word-start match. A key entry matches on its label alone.
-pub(crate) fn entry_inside_word(entry: &MenuEntry, needle: &str) -> bool {
+pub(super) fn entry_inside_word(entry: &MenuEntry, needle: &str) -> bool {
     entry.command.name().to_lowercase().contains(needle)
         || (!matches!(entry.command, Command::Key(_))
             && entry.detail.to_lowercase().contains(needle))

@@ -832,6 +832,26 @@ def test_kebab_case_check_skips_a_rust_crate_but_names_its_folder(tmp_path):
     assert not any("bad_crate/" in warning for warning in warnings)
 
 
+def test_kebab_case_check_still_names_authored_files_inside_a_crate(tmp_path):
+    module = _load_module()
+    skill_path = _write_valid_skill(tmp_path / "demo-skill")
+    crate = skill_path / "runtime" / "demo-tui"
+    (crate / "src" / "answer_flow").mkdir(parents=True)
+    (crate / "Cargo.toml").write_text('[package]\nname = "demo-tui"\n', encoding="utf-8")
+    (crate / "Cargo.lock").write_text("", encoding="utf-8")
+    (crate / "src" / "answer_flow" / "quit_keys.rs").write_text("", encoding="utf-8")
+    (crate / "design").mkdir()
+    (crate / "design" / "Chat_Mockups.md").write_text("", encoding="utf-8")
+    (crate / "target" / "debug" / "Build_Output").mkdir(parents=True)
+
+    _valid, _message, warnings = module.validate_generated_paths(skill_path)
+
+    assert any("'runtime/demo-tui/design/Chat_Mockups.md'" in warning for warning in warnings)
+    assert not any("answer_flow" in warning for warning in warnings)
+    assert not any("Cargo." in warning for warning in warnings)
+    assert not any("/target/" in warning for warning in warnings)
+
+
 def test_cargo_build_output_is_only_a_crate_target(tmp_path):
     module = _load_module()
     skill_path = tmp_path / "demo-skill"

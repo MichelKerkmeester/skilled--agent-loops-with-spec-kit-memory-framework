@@ -1,12 +1,12 @@
 ---
-title: "BOT-090 -- The seven main screens captured by hand from a real terminal window"
+title: "BOT-095 -- The seven main screens captured by hand from a real terminal window"
 description: "This scenario proves that the seven main screens of the terminal screen can be shot by hand from a 140 by 40 macOS Terminal window, that each of the seven frames holds the rows its published picture holds, and that the seven pictures land in the skill's capture set under the window- prefix the set's index gives a real-window shot."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
-# BOT-090 -- The seven main screens captured by hand from a real terminal window
+# BOT-095 -- The seven main screens captured by hand from a real terminal window
 
-This document is the execution contract for `BOT-090`. It names the seven screens, the frame each one must hold and the window the operator takes them in, and it gives one bash block an operator runs from a plain terminal.
+This document is the execution contract for `BOT-095`. It names the seven screens, the frame each one must hold and the window the operator takes them in, and it gives one bash block an operator runs from a plain terminal.
 
 ---
 
@@ -282,6 +282,6 @@ The seven real-window shots these turns close are waived by [SOURCE: specs/syste
 ## 5. SOURCE METADATA
 
 - Group: Terminal Screen
-- Playbook ID: BOT-090
+- Playbook ID: BOT-095
 - Canonical root source: `manual-testing-playbook.md`
 - Feature file path: `terminal-screen/real-window-captures.md`

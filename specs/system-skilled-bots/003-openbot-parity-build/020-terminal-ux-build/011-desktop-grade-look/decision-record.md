@@ -1749,6 +1749,8 @@ Section 10 of the design wraps an `http` or `https` link in an OSC 8 pair, in a 
 - A list of rows never links, so a URL a row shows stays plain text.
 - The full-screen transcript viewer draws no link, because it draws its lines through its own paragraph and not through the pane.
 
+**Amended 2026-12-05 by `4a6e2dd831f`**: each link cell still holds its whole pair in the buffer, and the terminal's backend, `pane_frame::LinkRuns`, joins each run of same-target cells of one draw into one pair. A 120x40 frame of 100-char links now writes 8856 bytes against 4296 plain, where the per-cell pairs wrote 460296, and a partial redraw still closes every link it opens.
+
 **Risks**:
 
 | Risk | Impact | Mitigation |
