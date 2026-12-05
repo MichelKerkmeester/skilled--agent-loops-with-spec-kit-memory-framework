@@ -13,6 +13,8 @@ mod budget;
 mod chat;
 #[path = "panes/clip.rs"]
 mod clip;
+#[path = "panes/column.rs"]
+mod column;
 mod common;
 #[path = "panes/dl_04.rs"]
 mod dl_04;
@@ -42,6 +44,8 @@ mod dl_17;
 mod filter;
 #[path = "panes/first_run.rs"]
 mod first_run;
+#[path = "panes/fold.rs"]
+mod fold;
 #[path = "panes/inbox.rs"]
 mod inbox;
 #[path = "panes/markers.rs"]
@@ -835,7 +839,7 @@ fn page(drawn: &[String], cols: u16, rows: u16) -> String {
         .unwrap_or_default();
     text.push('\n');
     for row in &drawn[usize::from(body.top()) + 1..usize::from(body.bottom()) - 1] {
-        text.push_str(in_second_pane(row).trim_start());
+        text.push_str(in_last_pane(row).trim_start());
         text.push('\n');
     }
     text
@@ -1478,7 +1482,12 @@ fn vr_10_panels_dock_to_the_bottom_and_fit_their_content() {
         let rule = assert_docked("the approval panel", &cells, cols, rows);
         let status = rows.saturating_sub(1);
         let gap = u16::from(state.body_rows() >= 20);
-        let drawn: Vec<String> = (0..rows).map(|y| row_at(&cells, y, cols)).collect();
+        // From 107 columns the compact column of bots stands at the left of every body row, so the
+        // panel's lines are read past it, from the page column before the main region.
+        let skip = if state.compact_column() { 7 } else { 0 };
+        let drawn: Vec<String> = (0..rows)
+            .map(|y| row_at(&cells, y, cols).chars().skip(skip).collect())
+            .collect();
         let last = u16::try_from(line_row(&drawn, "    3. Type an answer\u{2026}"))
             .expect("a frame row fits a line number");
         assert_eq!(
@@ -1488,7 +1497,7 @@ fn vr_10_panels_dock_to_the_bottom_and_fit_their_content() {
         );
         if gap > 0 {
             assert_eq!(
-                row_at(&cells, status - 1, cols).trim_end(),
+                drawn[usize::from(status - 1)].trim_end(),
                 "",
                 "the tall panel keeps no blank row under its content at {size}"
             );

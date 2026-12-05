@@ -177,6 +177,23 @@ fn news_state(news: &News) -> Option<RunState> {
     }
 }
 
+/// The mark a bot's line carries for what it asks: its state glyph in the state's own ink, or the
+/// idle mark in the quiet ink for a bot that never ran, and nothing for a bot at rest.
+fn news_mark(look: &Look, news: &News) -> Option<Span<'static>> {
+    if let Some(state) = news_state(news) {
+        return Some(Span::styled(
+            marker(&state, look),
+            state_color(look, &state),
+        ));
+    }
+    matches!(news, News::NoRun).then(|| {
+        Span::styled(
+            look.glyph(|glyphs| glyphs.idle),
+            look.role(|roles| roles.row_meta),
+        )
+    })
+}
+
 /// The column's title for its pane's top rule: how many bots it lists.
 pub fn title(state: &State, look: &Look) -> Line<'static> {
     Line::styled(
@@ -205,12 +222,9 @@ fn first_line(
     spans.push(Span::raw(" "));
     spans.push(Span::styled(name.clone(), look.role(|roles| roles.row)));
     let mut name_width = UnicodeWidthStr::width(name.as_str());
-    if let Some(state) = news_state(news) {
+    if let Some(mark) = news_mark(look, news) {
         spans.push(Span::raw(" "));
-        spans.push(Span::styled(
-            marker(&state, look),
-            state_color(look, &state),
-        ));
+        spans.push(mark);
         name_width += 2;
     }
     let age = match news {
@@ -360,6 +374,61 @@ pub fn sidebar_lines_with_tiles(
     }
     lines.truncate(rows);
     lines
+}
+
+/// The compact column: one line per bot in attention order, its tile and its state glyph, and
+/// where the bots outnumber the rows, the bots that fit and then the count of the rest.
+///
+/// The column has no room for a name, so the tile names the bot and the glyph says what it asks
+/// for: a waiting item, a run at work, a failed run or a bot that never ran. The bot the main pane
+/// draws stands on the selection band, as it does in the full column.
+pub fn compact_lines(
+    state: &State,
+    look: &Look,
+    shown: Option<&str>,
+    rows: usize,
+) -> Vec<Line<'static>> {
+    let bots = bot_rows(state);
+    let banded = look.on(Surface::Selection);
+    let drawn = if bots.len() <= rows {
+        bots.len()
+    } else {
+        rows.saturating_sub(1)
+    };
+    let mut lines: Vec<Line<'static>> = bots
+        .iter()
+        .take(drawn)
+        .map(|row| {
+            let marked = shown == Some(row.bot_id.as_str());
+            let look = if marked { &banded } else { look };
+            let news = news(state, row);
+            let mut spans = vec![tile(look, row, marked)];
+            match news_mark(look, &news) {
+                Some(mark) => spans.push(mark),
+                None => spans.push(Span::raw(" ")),
+            }
+            Line::from(spans)
+        })
+        .collect();
+    if drawn < bots.len() {
+        lines.push(Line::styled(
+            format!("+{}", bots.len() - drawn),
+            look.role(|roles| roles.row_meta),
+        ));
+    }
+    lines.truncate(rows);
+    lines
+}
+
+/// The bot whose line stands at one row of the compact column, absent on its count line.
+pub fn compact_bot_at(state: &State, rows: usize, index: usize) -> Option<String> {
+    let bots = bot_rows(state);
+    let drawn = if bots.len() <= rows {
+        bots.len()
+    } else {
+        rows.saturating_sub(1)
+    };
+    (index < drawn).then(|| bots[index].bot_id.clone())
 }
 
 /// The bot whose line stands at one row of a column `rows` tall, read with the forms the column
@@ -740,13 +809,14 @@ mod tests {
         }
     }
 
-    /// The fourth rule: a bot that has recorded no run says so.
+    /// The fourth rule: a bot that has recorded no run says so, and its first line carries the
+    /// idle mark, `.` under ASCII.
     #[test]
     fn a_bot_with_no_run_says_so() {
         let look = look_at(Tier::C16, true);
         let state = state_of(vec![bot("hello", "ok", None)]);
         let (first, second) = bot_lines(&state, &look);
-        assert_eq!(first, " H  hello");
+        assert_eq!(first, " H  hello .");
         assert_eq!(second, "    No run yet");
     }
 

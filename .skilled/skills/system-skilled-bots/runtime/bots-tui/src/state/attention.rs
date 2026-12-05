@@ -154,9 +154,13 @@ pub fn unseen_count(state: &State) -> usize {
 /// to on a list tab and the bot whose conversation the chat pane shows.
 pub fn shown_bot(state: &State) -> Option<&str> {
     match state.active_tab {
-        Tab::Activity => state.activity_view.selected.as_ref().map(|key| match key {
-            ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => bot_id.as_str(),
-        }),
+        // A folded group's heading names no bot.
+        Tab::Activity => match state.activity_view.selected.as_ref()? {
+            ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => {
+                Some(bot_id.as_str())
+            }
+            ActivityKey::Heading { .. } => None,
+        },
         Tab::Inbox => {
             let id = state.inbox_view.selected.as_ref()?;
             state
@@ -224,7 +228,7 @@ pub fn note_seen(state: &mut State) {
 }
 
 /// How much a bot asks for attention, the most first: items waiting on an answer, then a failed
-/// run not seen yet, then a run at work, then the rest.
+/// run not seen yet, then a run at work, then the rest, and last a bot that has never run.
 fn rank(state: &State, row: &StatusRow) -> u8 {
     let bot = row.bot_id.as_str();
     if waiting_items(state).iter().any(|item| item.bot_id == bot) {
@@ -236,6 +240,9 @@ fn rank(state: &State, row: &StatusRow) -> u8 {
     }
     if bot_working(state, bot) {
         return 2;
+    }
+    if row.last_run.is_none() {
+        return 4;
     }
     3
 }

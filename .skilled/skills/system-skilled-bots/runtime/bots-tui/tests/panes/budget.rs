@@ -29,7 +29,7 @@ fn row(index: usize) -> ActivityRow {
     ActivityRow {
         bot_id: format!("b{index}"),
         identity: "x".to_string(),
-        state: RunState::Done,
+        state: RunState::Failed,
         at: NOW.to_string(),
         actor: None,
         run_id: Some(format!("r{index}")),
@@ -46,14 +46,14 @@ fn group(id: String, title: String, first: usize, count: usize) -> ActivityGroup
     }
 }
 
-/// The 2,000 rows in one group, landed on the activity tab at 120x40.
+/// The 2,000 rows in one group that never folds, landed on the activity tab at 120x40.
 fn one_group() -> State {
     let mut state = base(120, 40, Tab::Activity);
     land(
         &mut state,
         Payload::Activity(vec![group(
-            "done".to_string(),
-            "Done".to_string(),
+            "failed".to_string(),
+            "Failed".to_string(),
             0,
             2_000,
         )]),

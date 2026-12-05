@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.19.0
+version: 1.3.20.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 99 scenarios in seventeen categories. The package validator counts 6 routing-gold scenarios and 93 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 91 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 102 scenarios in seventeen categories. The package validator counts 6 routing-gold scenarios and 96 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 94 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -34,7 +34,7 @@ The playbook holds 99 scenarios in seventeen categories. The package validator c
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
 - Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
-- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
+- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-123 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor with exit 3. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
 - Every runtime scenario uses the throwaway identity `local/bots-playbook`, a `pb-` bot id and a state root inside its own temp folder, so it never touches a real bot's state.
@@ -77,9 +77,9 @@ The playbook holds 99 scenarios in seventeen categories. The package validator c
 - Wave 2: BOT-009 to BOT-020 and BOT-022 to BOT-025. Each builds its own temp world, so they can run side by side, but each one runs its block in a single shell from start to finish.
 - Wave 3: BOT-026 to BOT-035, BOT-037, BOT-039 to BOT-042 and BOT-046 to BOT-057. Each builds its own temp world, so they can run side by side, and each one runs its block in a single shell from start to finish.
 - Wave 4: BOT-043 to BOT-045, which need `cargo` and the phase 003 crate. Run them after the crate lands.
-- Wave 4b: BOT-059 to BOT-086, the stub runs of BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120, and BOT-094 and BOT-095, one operator per terminal, each in its own temp world. They need an interactive terminal, so a runner without a tty records them `SKIP` with that blocker.
+- Wave 4b: BOT-059 to BOT-086, the stub runs of BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 to BOT-123, and BOT-094 and BOT-095, one operator per terminal, each in its own temp world. They need an interactive terminal, so a runner without a tty records them `SKIP` with that blocker.
 - Wave 5: BOT-058, which needs one free local port for its stand-in daemon. Run it alone so the port is not taken.
-- Wave 5b: BOT-087 and BOT-088, the live bot conversations, and the `VARIANT=external` runs of BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120, one at a time, because each calls a real model through llmgateway on a scratch state root.
+- Wave 5b: BOT-087 and BOT-088, the live bot conversations, and the `VARIANT=external` runs of BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 to BOT-123, one at a time, because each calls a real model through llmgateway on a scratch state root.
 - Wave 6: BOT-021, BOT-036 and BOT-038, one at a time and last, because each writes into the account's launchd domain. BOT-036 holds that domain for minutes while it waits for its slot, so the three never run side by side. Confirm every removal step ran before the wave ends.
 - No wave may run from inside an AI runtime session, because the CLI refuses `run`, `drain` and `answer` from a bot child with exit 2.
 
@@ -885,9 +885,9 @@ Expected signals: the first record's `actor` is the OS user, the foreign `--as` 
 
 ---
 
-## 17. TERMINAL SCREEN (`BOT-043..BOT-045`, `BOT-059..BOT-076`, `BOT-090`, `BOT-094..BOT-095`, `BOT-100..BOT-104`, `BOT-120`)
+## 17. TERMINAL SCREEN (`BOT-043..BOT-045`, `BOT-059..BOT-076`, `BOT-090`, `BOT-094..BOT-095`, `BOT-100..BOT-104`, `BOT-120..BOT-123`)
 
-30 scenarios. BOT-043 to BOT-045 cover the `ui` refusal, the inbox pane keys and the drawn key set, and run without a tty. BOT-059 to BOT-076 have an operator open `bots-ui` and press the keys: start-up, the welcome forms, the composer, the notice row, tabs, help and the command menu, the detail view, themes, mono and ASCII, markdown, status signals, the mouse, selection and copy, links, small terminals and the phone sizes. BOT-090 checks that a long link costs one OSC 8 pair per row. BOT-094 and BOT-095 are the two real-window checks the operator runs, each with a headless part an agent runner can run, so a run with no display records the window turns `SKIP` and reports the frames it read. BOT-100 to BOT-104 cover the keys that take the operator to what needs them: the next-waiting key and the answer that moves on, the bots column in attention order with its click and keys, the unseen-run mark, the notice that names the item and the footer that leads with the selected row's action. BOT-120 checks the frame itself: the tab strip, the titled panes and the status bar of keys, at two sizes and under mono and ASCII.
+33 scenarios. BOT-043 to BOT-045 cover the `ui` refusal, the inbox pane keys and the drawn key set, and run without a tty. BOT-059 to BOT-076 have an operator open `bots-ui` and press the keys: start-up, the welcome forms, the composer, the notice row, tabs, help and the command menu, the detail view, themes, mono and ASCII, markdown, status signals, the mouse, selection and copy, links, small terminals and the phone sizes. BOT-090 checks that a long link costs one OSC 8 pair per row. BOT-094 and BOT-095 are the two real-window checks the operator runs, each with a headless part an agent runner can run, so a run with no display records the window turns `SKIP` and reports the frames it read. BOT-100 to BOT-104 cover the keys that take the operator to what needs them: the next-waiting key and the answer that moves on, the bots column in attention order with its click and keys, the unseen-run mark, the notice that names the item and the footer that leads with the selected row's action. BOT-120 checks the frame itself: the tab strip, the titled panes and the status bar of keys, at two sizes and under mono and ASCII. BOT-121 folds the quiet Activity groups when the list outgrows its pane, BOT-122 draws the compact bots column from 107 columns, and BOT-123 lists every defined bot with a never-run bot last.
 
 ### BOT-043 | The ui verb refuses a missing crate and a missing binary, and the crate is MIT
 
@@ -1279,6 +1279,45 @@ Expected signals: the park prints `exit=5`; row 0 holds the brand, the tabs with
 #### Test Execution
 > **Feature File:** [BOT-120](terminal-screen/crisp-panes.md)
 
+### BOT-121 | The Activity list folds its quiet groups when it outgrows the pane
+
+#### Description
+Verify the Activity list folds its quiet groups when it outgrows the pane.
+
+#### Scenario Contract
+Prompt: `Keep what needs me on one screen when the activity list gets long.`
+
+Expected signals: the park prints `exit=5` and each finishing run `exit=0`; at 80x12 the list shows `Needs you 1` open and `▸ Done 4` on one line with no `✓` row under it; with the selection on the heading the line reads `❯ Done 4` and the four `✓` rows draw under it; back on the question the heading reads `▸ Done 4` again; at 120x40 `Done 4` draws with no fold mark and its four rows; under `--ascii` the folded heading reads `+ Done 4`.
+
+#### Test Execution
+> **Feature File:** [BOT-121](terminal-screen/activity-fold.md)
+
+### BOT-122 | From 107 columns the bots column draws one line per bot beside the detail pane
+
+#### Description
+Verify from 107 columns the bots column draws one line per bot beside the detail pane.
+
+#### Scenario Contract
+Prompt: `Show me all my bots at a glance on a laptop-width terminal.`
+
+Expected signals: the park prints `exit=5` and the run `exit=0`; at 107x30 row 1 starts ` ╭────╮ ╭─ Activity` and carries `╭─ asker · 1 needs you ─`; row 2 starts ` │ A ●│` with the `A` on the selection band (`[A]` under mono) and row 3 ` │ N  │`; at 120x30 the same; at 106x30 row 1 starts ` ╭─ Activity` with no six-column pane; at 132x30 row 1 starts ` ╭─ Bots 2 ─`; after a click on the `N` tile the detail pane's rule names `noter`.
+
+#### Test Execution
+> **Feature File:** [BOT-122](terminal-screen/compact-bots-column.md)
+
+### BOT-123 | The bots column lists every defined bot and a bot that never ran stands last
+
+#### Description
+Verify the bots column lists every defined bot and a bot that never ran stands last.
+
+#### Scenario Contract
+Prompt: `Show me every bot in this repository, even the ones that have not run yet.`
+
+Expected signals: the park prints `exit=5` and the run `exit=0`; row 1 carries `╭─ Bots 3 ─`; the column lists `pb-ask` first, `pb-note` second and `pb-zeta ○` last with `No run yet` on the line under it; under `--ascii` the last bot reads `pb-zeta .`.
+
+#### Test Execution
+> **Feature File:** [BOT-123](terminal-screen/every-defined-bot.md)
+
 
 ---
 
@@ -1607,3 +1646,6 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-104 | The footer leads with the key that acts on the selected row and names one exit key | Terminal Screen | [BOT-104](terminal-screen/footer-row-action.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
 | BOT-105 | A markdown link in a reply draws its text and then its target, and the target opens | Conversations | [BOT-105](conversations/chat-markdown-links.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
 | BOT-120 | The screen draws three bands, titled panes and a status bar of keys | Terminal Screen | [BOT-120](terminal-screen/crisp-panes.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-121 | The Activity list folds its quiet groups when it outgrows the pane | Terminal Screen | [BOT-121](terminal-screen/activity-fold.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-122 | From 107 columns the bots column draws one line per bot beside the detail pane | Terminal Screen | [BOT-122](terminal-screen/compact-bots-column.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-123 | The bots column lists every defined bot and a bot that never ran stands last | Terminal Screen | [BOT-123](terminal-screen/every-defined-bot.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |

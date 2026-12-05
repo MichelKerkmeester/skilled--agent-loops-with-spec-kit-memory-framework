@@ -152,7 +152,7 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
         overflow.as_deref(),
     );
     footer_keys::draw(frame, b.footer, state, &look, &status);
-    let split = split_body(b.body, state.sidebar());
+    let split = split_body(b.body, state.column_width());
     draw_sidebar(frame, split.sidebar, state, &look);
     // Every pane and every panel draws into the main rectangle, so a column of bots stays whole
     // and a panel never opens across the divider. A panel that is open takes the bottom of that
@@ -295,6 +295,21 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
     let Some(pane) = column else {
         return;
     };
+    // The compact column is a pane too narrow for a title or a name: its rule holds a tile and a
+    // state glyph for each bot, with no blank column inside the sides.
+    if state.compact_column() {
+        rule::draw(frame, pane, &Line::default(), false, look);
+        let area = crate::layout::pane::compact_inset(pane);
+        let lines = sidebar::compact_lines(
+            state,
+            look,
+            crate::state::shown_bot(state),
+            usize::from(area.height),
+        );
+        crate::components::pane_frame::band(frame, area, &lines, look);
+        frame.render_widget(Paragraph::new(lines), area);
+        return;
+    }
     // The column is a pane of its own that never holds the keys, titled with its count.
     rule::draw(frame, pane, &sidebar::title(state, look), false, look);
     let area = crate::layout::pane::inset(pane);

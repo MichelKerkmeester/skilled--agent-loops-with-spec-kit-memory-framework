@@ -283,6 +283,8 @@ pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
         "Inbox, answered row" => {
             let mut state = base(cols, rows, Tab::Inbox);
             land(&mut state, Payload::Inbox(inbox_fixture()));
+            // The running screen reads Activity too, and the column of bots orders the bots by it.
+            land(&mut state, Payload::Activity(activity_fixture()));
             let id = inbox_fixture()
                 .into_iter()
                 .next()
@@ -320,7 +322,7 @@ pub fn draw_body(state: &State, cols: u16, rows: u16, opts: Options) -> (Vec<Str
         .draw(|frame| {
             // The pane draws into the rectangle the shell gives it: the body less its margins and,
             // from the sidebar's width, the column of bots.
-            let body = split_body(bands(frame.area()).body, state.sidebar()).main;
+            let body = split_body(bands(frame.area()).body, state.column_width()).main;
             count = screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");
@@ -435,7 +437,9 @@ pub fn assert_rows(
 pub fn assert_body(heading: &str) {
     for (cols, rows) in [(80u16, 24u16), (120u16, 40u16)] {
         let state = frame_state(heading, cols, rows);
-        let (drawn, _) = draw_body(&state, cols, rows, Options::default());
+        // The whole frame is drawn, so the body rows carry the column of bots beside the pane
+        // wherever the size draws one, as the snapshot of the same frame does.
+        let drawn = draw_frame(&state, cols, rows, Options::default());
         let size = format!("{cols}x{rows}");
         // The body starts under the tab strip and ends above the status bar.
         assert_rows(heading, &size, &drawn, 1..=usize::from(rows) - 2);
@@ -461,6 +465,22 @@ pub fn in_pane(row: &str) -> String {
         None => rest,
     };
     inside.trim_end().to_string()
+}
+
+/// The text one frame row draws inside the last pane it crosses, the detail beside a list whether
+/// or not a column of bots stands before it.
+pub fn in_last_pane(row: &str) -> String {
+    let trimmed = row.trim_end();
+    let Some(close) = trimmed.rfind('\u{2502}') else {
+        return String::new();
+    };
+    let before = &trimmed[..close];
+    match before.rfind('\u{2502}') {
+        Some(open) => before[open + '\u{2502}'.len_utf8()..]
+            .trim_end()
+            .to_string(),
+        None => String::new(),
+    }
 }
 
 /// The text one frame row draws inside the second pane it crosses, the detail beside a list.

@@ -30,6 +30,15 @@ pub const SIDEBAR_FROM: u16 = 132;
 /// the body split so the column of bots and the panes beside it stay aligned.
 pub const SIDEBAR_WIDTH: u16 = 30;
 
+/// The width from which the frame draws the bots column in its one-line compact form, below the
+/// full column's width: the main region it leaves is still wide enough for the detail pane, so
+/// the column never costs the reader the selected row's details.
+pub const COMPACT_COLUMN_FROM: u16 = 107;
+
+/// The columns the compact bots column takes, its rule included: each bot's tile and its state
+/// glyph between the two sides.
+pub const COMPACT_COLUMN_WIDTH: u16 = 6;
+
 /// The columns a list keeps beside the sidebar, so its rows stay one width as the frame widens
 /// rather than growing with every column the terminal gains.
 pub const SIDEBAR_LIST: u16 = 48;
@@ -48,9 +57,9 @@ pub const DETAIL_BAND: u16 = 48;
 /// The columns a detail line is cut to, which is the band less the rule column in front of it.
 pub const DETAIL_WIDTH: usize = 47;
 
-/// The body rows from which a list tab too narrow for the detail column docks four lines of it
-/// under a rule above the status row, read by the geometry so a phone keeps the selected row's
-/// facts on screen where the keyboard hides the top of the frame.
+/// The text rows inside a pane's rules from which a list tab too narrow for the detail pane docks
+/// four lines of it under a rule at the pane's foot, read by the geometry so a phone keeps the
+/// selected row's facts on screen where the keyboard hides the top of the frame.
 pub const DOCK_FROM_ROWS: u16 = 28;
 
 /// The rows a docked detail takes at the pane's bottom: the rule row, the four lines under it and

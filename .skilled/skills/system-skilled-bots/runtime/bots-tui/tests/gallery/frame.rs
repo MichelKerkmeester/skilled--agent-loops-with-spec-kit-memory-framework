@@ -156,6 +156,41 @@ pub fn entries() -> Vec<Entry> {
                 }
             },
         ),
+        // A bot the checkout defines that never ran stands last with its idle mark.
+        entry(
+            "sidebar",
+            "a bot that never ran",
+            29,
+            35,
+            |frame, area, look| {
+                let mut state = sidebar_state(Tab::Activity);
+                state.status.rows.rows.push(bots_tui::model::StatusRow {
+                    kind: "bot".to_string(),
+                    identity: "skilled-scratch/hello".to_string(),
+                    bot_id: "zeta-new".to_string(),
+                    state: "never-run".to_string(),
+                    ..bots_tui::model::StatusRow::default()
+                });
+                let lines = sidebar::sidebar_lines(
+                    &state,
+                    look,
+                    Some("hello"),
+                    usize::from(area.width),
+                    usize::from(area.height),
+                );
+                frame.render_widget(Paragraph::new(lines), area);
+            },
+        ),
+        // From 107 columns to 131 the column draws one line per bot: its tile and its glyph.
+        entry("sidebar", "compact", 4, 6, |frame, area, look| {
+            let lines = sidebar::compact_lines(
+                &sidebar_state(Tab::Activity),
+                look,
+                Some("hello"),
+                usize::from(area.height),
+            );
+            frame.render_widget(Paragraph::new(lines), area);
+        }),
         entry("too_small", "one", 23, 1, too_small::draw),
         entry("pane_frame", "narrow", 80, 10, |frame, area, look| {
             let separator = look.glyph(|glyphs| glyphs.separator);

@@ -1,7 +1,7 @@
 ---
 title: "BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields"
 description: "This scenario proves that at 90x30 with a row selected `d` covers the whole body with the row's detail and `d` or Esc closes it, that from 100 columns the detail pane already draws beside the list and `d` does nothing, that from 28 text rows the list docks four detail lines under a rule at the pane's bottom, and that on the Chat tab with no draft `d` docks the conversation's fields panel under the transcript and `d` or Esc closes it."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields
@@ -40,7 +40,7 @@ The detail is one fact set with three places to draw, and each place serves a di
 
 Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a chat send whose ancestry names an executor.
 
-> **The sizes matter.** Open the terminal at 90 columns by 30 rows before the first turn: a terminal window resize, or under tmux `tmux resize-window -x 90 -y 30`. At 90 columns the body draws no detail column, and 30 rows is under the 28 body rows a dock needs, so the list stands alone and `d` is bound.
+> **The sizes matter.** Open the terminal at 90 columns by 30 rows before the first turn: a terminal window resize, or under tmux `tmux resize-window -x 90 -y 30`. At 90 columns the body draws no detail column, and the 26 text rows a 30-row terminal leaves are under the 28 a dock needs, so the list stands alone and `d` is bound.
 
 > **No live state.** The world holds two bots, `pb-chat` and `pb-ask`, in a throwaway checkout, and the stub executor parks the ask, so no read here touches a real bot.
 
@@ -100,7 +100,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the pane's rule carries the title `pb-ask · 1 needs you`, the bot and what it does now.
 - Expected: the page shows the parked question `Ship the release notes now or wait for review?` and, under it, the line `Waiting for your answer · Alt+2 → inbox`.
 - Expected: the facts line carries `asked` with the row's age and its date, and the line under it names the run's actor.
-- Expected: the footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2.
+- Expected: the status bar reads `d/Esc close` and then `Ctrl+D exit`.
 
 ### Turn 3 -- `d` and Esc each close the page
 
@@ -130,7 +130,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: Esc leaves typing and the composer reads `❯ Enter to type`, because while a message is typed `d` is a letter of the draft and opens nothing.
 - Expected: `d` docks the fields panel at the pane's bottom under one rule, and the transcript and the composer keep the rows above it.
 - Expected: the panel's first line reads `Detail`, and the fields under it read `conversation` and `default bot` with `pb-ask`, a `messages` field reading `2`, a `last reply` field naming `pb-ask` and `needs you` with the reply's clock, `run` and `item` fields carrying the parked run's ids, and `answer in` reading `Inbox, Alt+2`.
-- Expected: the footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2.
+- Expected: the status bar reads `d/Esc close` and then `Ctrl+D exit`.
 
 ### Turn 7 -- `d` and Esc each close the fields panel
 

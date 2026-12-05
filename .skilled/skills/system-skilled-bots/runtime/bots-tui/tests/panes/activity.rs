@@ -62,6 +62,7 @@ fn activity_groups_draw_in_payload_order() {
         drawn[1]
     );
 
+    // The whole list fits the 36 rows, so no group folds.
     let headings = [
         "Needs you 2",
         "Working 1",
@@ -99,8 +100,8 @@ fn activity_groups_draw_in_payload_order() {
     }
 }
 
-/// The 80x24 body is the counts over the rows, then each group's heading over its own rows, with
-/// the question under a needs-you row and every age at the list's right end.
+/// The 80x24 body is each group's heading over its own rows, with the question under a needs-you
+/// row and every age at the list's right end, and the quiet groups folded to their headings.
 #[test]
 fn activity_body_reads_the_counts_over_its_rows() {
     let state = frame_state("Shell, Activity tab, rows", 80, 24);
@@ -116,25 +117,25 @@ fn activity_body_reads_the_counts_over_its_rows() {
         " Working 1".to_string(),
         row_with_age("   \u{25d1} nightly-report", "now"),
         String::new(),
-        " Scheduled 2".to_string(),
-        row_with_age("   \u{25cc} digest", "in 3h"),
-        row_with_age("   \u{25cc} nightly-report", "in 4h"),
+        " \u{25b8} Scheduled 2".to_string(),
+        " \u{25b8} Done 1".to_string(),
+        " \u{25b8} Stopped 1".to_string(),
         String::new(),
-        " Done 1".to_string(),
-        row_with_age("   \u{2713} hello", "12m ago"),
+        " Failed 1".to_string(),
+        row_with_age("   \u{2717} nightly-report", "4m ago"),
         String::new(),
-        " Stopped 1".to_string(),
-        row_with_age("   \u{2298} archive", "1h ago"),
+        " \u{25b8} Recurring 2".to_string(),
+        String::new(),
         String::new(),
         String::new(),
     ];
     assert_eq!(body(&drawn, 2..=21), expected);
 }
 
-/// The blank rows between blocks are as many as fit from the top, so a 26-row body spaces every
-/// group, and so does a 32-row phone body, whose last six rows hold the docked detail of the
-/// selected row. A window whose last line lands on a heading draws that line blank rather than a
-/// heading with no row under it.
+/// The blank rows between blocks stand after every group, so a 26-row body spaces every group and
+/// so does a 32-row phone body, whose last six rows hold the docked detail of the selected row.
+/// Folded headings that follow one another take no blank row between them. A window whose last
+/// line lands on a heading draws that line blank rather than a heading with no row under it.
 #[test]
 fn activity_blank_rows_follow_the_blocks_that_fit() {
     let state = frame_state("Shell, Activity tab, rows", 100, 30);
@@ -150,12 +151,18 @@ fn activity_blank_rows_follow_the_blocks_that_fit() {
         vec![7, 10, 14, 17, 20, 23, 27, 33]
     );
 
-    // At 20 body rows the window's last line falls on the Failed heading, so the heading gives way
-    // to a blank line rather than naming a group whose rows the window hides.
+    // At 20 body rows the list folds, and the three folded headings that follow Working stand
+    // together with no blank row between them.
     let state = frame_state("Shell, Activity tab, rows", 80, 24);
-    assert_eq!(state.body_rows(), 20, "80x24 leaves a body of 20 rows");
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    assert_eq!(blank_rows(&drawn, 2..=21), vec![7, 10, 14, 17, 20, 21]);
+    assert_eq!(blank_rows(&drawn, 2..=21), vec![7, 10, 14, 17, 19, 20, 21]);
+
+    // At 14 body rows the window's last line falls on the Failed heading, so the heading gives way
+    // to a blank line rather than naming a group whose rows the window hides.
+    let state = frame_state("Shell, Activity tab, rows", 80, 18);
+    assert_eq!(state.body_rows(), 14, "80x18 leaves a body of 14 rows");
+    let (drawn, _) = draw_body(&state, 80, 18, Options::default());
+    assert_eq!(blank_rows(&drawn, 2..=15), vec![7, 10, 14, 15]);
     assert!(
         !drawn.iter().any(|row| row.contains("Failed")),
         "the heading under the window's last line is drawn"
@@ -203,4 +210,23 @@ fn down_moves_the_mark_and_the_detail() {
         drawn[1]
     );
     assert_eq!(in_second_pane(&drawn[2]).trim(), "Which channel?");
+}
+
+/// The dock is measured in the text rows inside the pane's rules, as every other row threshold
+/// is, so a 30-row terminal, 26 text rows, draws the list alone and a 32-row one, 28 text rows,
+/// docks the selected row's detail.
+#[test]
+fn the_dock_counts_the_text_rows_inside_the_rules() {
+    let docked = |rows: u16| {
+        let state = frame_state("Shell, Activity tab, rows", 90, rows);
+        let (drawn, _) = draw_body(&state, 90, rows, Options::default());
+        drawn.iter().any(|row| {
+            let inside = in_pane(row);
+            let rule = inside.trim();
+            !rule.is_empty() && rule.chars().all(|c| c == '\u{2500}')
+        })
+    };
+    assert!(!docked(30), "90x30 docks the detail");
+    assert!(!docked(31), "90x31 docks the detail");
+    assert!(docked(32), "90x32 draws no dock");
 }

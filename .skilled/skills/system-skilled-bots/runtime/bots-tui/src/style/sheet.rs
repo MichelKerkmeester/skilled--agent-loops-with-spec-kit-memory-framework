@@ -122,6 +122,9 @@ pub const SHEET: Sheet = Sheet {
         arrow_down: glyph("↓", "v"),
         ellipsis: glyph("…", "..."),
         list_bullet: glyph("◦", "-"),
+        idle: glyph("○", "."),
+        fold_closed: glyph("▸", "+"),
+        fold_open: glyph("▾", "-"),
         corner_top_left: glyph("╭", "+"),
         corner_top_right: glyph("╮", "+"),
         corner_bottom_left: glyph("╰", "+"),
@@ -252,7 +255,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 25] {
+    fn every_glyph() -> [(&'static str, Glyph); 28] {
         let Glyphs {
             needs_you,
             working,
@@ -275,6 +278,9 @@ mod tests {
             arrow_down,
             ellipsis,
             list_bullet,
+            idle,
+            fold_closed,
+            fold_open,
             corner_top_left,
             corner_top_right,
             corner_bottom_left,
@@ -302,6 +308,9 @@ mod tests {
             ("arrow_down", arrow_down),
             ("ellipsis", ellipsis),
             ("list_bullet", list_bullet),
+            ("idle", idle),
+            ("fold_closed", fold_closed),
+            ("fold_open", fold_open),
             ("corner_top_left", corner_top_left),
             ("corner_top_right", corner_top_right),
             ("corner_bottom_left", corner_bottom_left),

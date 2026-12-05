@@ -77,6 +77,18 @@ pub struct Geometry {
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// The text rectangle inside the compact bots column: one row in from its top and bottom rules and
+/// only the side's own column in from each side, because the column is too narrow to spare a blank
+/// beside a tile.
+pub fn compact_inset(frame: Rect) -> Rect {
+    Rect::new(
+        frame.x.saturating_add(1),
+        frame.y.saturating_add(INSET_ROWS),
+        frame.width.saturating_sub(2),
+        frame.height.saturating_sub(INSET_ROWS * 2),
+    )
+}
+
 /// The text rectangle inside a pane: one row under its top rule and over its bottom rule, and the
 /// rule's column and one blank column in from each side. A pane too short for both rules and a row
 /// between them draws no rule, so it keeps every row and only the side columns.
@@ -136,9 +148,10 @@ pub fn geometry(area: Rect, kind: PaneKind) -> Geometry {
     }
     // A list body too narrow for the detail pane and tall enough to spare the bottom rows docks
     // its detail there instead, because a reader whose keyboard covers the top of the frame cannot
-    // page to a pane the body never had.
-    let docked = kind == PaneKind::List && area.height >= DOCK_FROM_ROWS;
+    // page to a pane the body never had. The rows are counted inside the pane's rules, as every
+    // other row threshold of the frame is.
     let inner = inset(area);
+    let docked = kind == PaneKind::List && inner.height >= DOCK_FROM_ROWS;
     let dock = if docked { DOCK_ROWS } else { 0 };
     let list = Rect::new(
         inner.x,

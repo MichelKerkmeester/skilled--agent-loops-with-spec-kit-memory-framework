@@ -62,7 +62,7 @@ fn draw_buffer(state: &State, opts: Options) -> Buffer {
         Terminal::new(TestBackend::new(COLS, ROWS)).expect("the test terminal opens");
     terminal
         .draw(|frame| {
-            let body = split_body(bands(frame.area()).body, state.sidebar()).main;
+            let body = split_body(bands(frame.area()).body, state.column_width()).main;
             screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");

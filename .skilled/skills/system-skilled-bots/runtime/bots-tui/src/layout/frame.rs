@@ -11,7 +11,7 @@
 use ratatui::layout::Rect;
 
 use crate::state::State;
-use crate::style::metrics::{BODY_MARGIN as MARGIN, CHROME_ROWS, SIDEBAR_WIDTH};
+use crate::style::metrics::{BODY_MARGIN as MARGIN, CHROME_ROWS};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -76,26 +76,27 @@ pub fn bands(area: Rect) -> Bands {
     }
 }
 
-/// The body split into the bots column's pane and the region the main panes take.
+/// The body split into the bots column's pane, `column` columns wide with its rule, and the region
+/// the main panes take. A `column` of 0 draws no column.
 ///
 /// The body keeps one page column at each side, and beside the column one more between the two
 /// panes, so the rules stand apart as separate panes on the page.
-pub fn split_body(body: Rect, sidebar: bool) -> BodySplit {
+pub fn split_body(body: Rect, column: u16) -> BodySplit {
     let inner = Rect::new(
         body.x.saturating_add(MARGIN),
         body.y,
         body.width.saturating_sub(MARGIN * 2),
         body.height,
     );
-    if !sidebar {
+    if column == 0 {
         return BodySplit {
             sidebar: None,
             main: inner,
         };
     }
-    let taken = SIDEBAR_WIDTH.saturating_add(PANE_GAP);
+    let taken = column.saturating_add(PANE_GAP);
     BodySplit {
-        sidebar: Some(Rect::new(inner.x, inner.y, SIDEBAR_WIDTH, inner.height)),
+        sidebar: Some(Rect::new(inner.x, inner.y, column, inner.height)),
         main: Rect::new(
             inner.x.saturating_add(taken),
             inner.y,
@@ -111,7 +112,7 @@ pub fn split_body(body: Rect, sidebar: bool) -> BodySplit {
 /// disagree about where the panes sit or how wide a line in them is.
 pub fn body_rect(state: &State) -> Rect {
     let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
-    split_body(body, state.sidebar()).main
+    split_body(body, state.column_width()).main
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -150,7 +151,7 @@ mod tests {
     /// A body with no column keeps one page column at each side for the main panes.
     #[test]
     fn split_body_keeps_a_margin_without_the_sidebar() {
-        let split = split_body(Rect::new(0, 1, 140, 35), false);
+        let split = split_body(Rect::new(0, 1, 140, 35), 0);
         assert_eq!(split.sidebar, None);
         assert_eq!(split.main, Rect::new(1, 1, 138, 35));
     }
@@ -158,11 +159,11 @@ mod tests {
     /// Beside the column the body holds the column's pane, one page column and the main region.
     #[test]
     fn split_body_seats_the_sidebar_and_the_main_region() {
-        let split = split_body(Rect::new(0, 1, 140, 35), true);
+        let split = split_body(Rect::new(0, 1, 140, 35), 30);
         assert_eq!(split.sidebar, Some(Rect::new(1, 1, 30, 35)));
         assert_eq!(split.main, Rect::new(32, 1, 107, 35));
 
-        let split = split_body(Rect::new(0, 1, 132, 35), true);
+        let split = split_body(Rect::new(0, 1, 132, 35), 30);
         assert_eq!(split.main, Rect::new(32, 1, 99, 35));
     }
 
@@ -172,7 +173,10 @@ mod tests {
     fn body_rect_takes_the_pane_from_the_sidebar_width_up() {
         assert_eq!(body_rect(&state(140, 1)), Rect::new(32, 1, 107, 38));
         assert_eq!(body_rect(&state(132, 1)), Rect::new(32, 1, 99, 38));
-        assert_eq!(body_rect(&state(131, 1)), Rect::new(1, 1, 129, 38));
+        // From 107 to 131 columns the compact column takes six columns and the gap after it.
+        assert_eq!(body_rect(&state(131, 1)), Rect::new(8, 1, 122, 38));
+        assert_eq!(body_rect(&state(107, 1)), Rect::new(8, 1, 98, 38));
+        assert_eq!(body_rect(&state(106, 1)), Rect::new(1, 1, 104, 38));
     }
 
     /// A state at one size whose status read names this many bot rows.

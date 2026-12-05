@@ -104,7 +104,7 @@ fn list_of(state: &State) -> Rect {
 /// The column of bots, present where the body is wide enough to spare it and has read one.
 fn sidebar_of(state: &State) -> Option<Rect> {
     let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
-    split_body(body, state.sidebar()).sidebar
+    split_body(body, state.column_width()).sidebar
 }
 
 /// The rectangle a docked panel draws in: the answer panel's own split, or the menu's and the help
@@ -276,6 +276,7 @@ fn selected_bot(state: &State) -> String {
         .expect("the activity list holds a selected row")
     {
         ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => bot_id.clone(),
+        ActivityKey::Heading { group } => panic!("the selection stands on the {group} heading"),
     }
 }
 

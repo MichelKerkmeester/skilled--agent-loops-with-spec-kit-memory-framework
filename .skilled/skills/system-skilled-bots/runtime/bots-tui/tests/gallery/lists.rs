@@ -117,6 +117,35 @@ fn group_headings() -> Vec<Entry> {
                 look,
             ))
         }),
+        // A quiet group draws folded to its heading, open while the selection is in it, and on
+        // the selection band with the focus mark while the heading itself is selected.
+        paragraph_entry("group_heading", "folded", 24, 1, |width, look| {
+            Paragraph::new(group_heading::fold_line(
+                "Done",
+                4,
+                group_heading::Fold::Closed,
+                width,
+                look,
+            ))
+        }),
+        paragraph_entry("group_heading", "open", 24, 1, |width, look| {
+            Paragraph::new(group_heading::fold_line(
+                "Done",
+                4,
+                group_heading::Fold::Open,
+                width,
+                look,
+            ))
+        }),
+        paragraph_entry("group_heading", "selected", 24, 1, |width, look| {
+            Paragraph::new(group_heading::fold_line(
+                "Done",
+                4,
+                group_heading::Fold::Selected,
+                width,
+                look,
+            ))
+        }),
     ]
 }
 

@@ -13,12 +13,12 @@ use bots_tui::Options;
 /// One activity group whose title and row carry control characters.
 fn evil_activity() -> Vec<ActivityGroup> {
     vec![ActivityGroup {
-        id: "done".to_string(),
-        title: "Done\u{7}".to_string(),
+        id: "failed".to_string(),
+        title: "Failed\u{7}".to_string(),
         rows: vec![ActivityRow {
             bot_id: "evil\u{1b}[2J".to_string(),
             identity: "x\u{0}y".to_string(),
-            state: RunState::Done,
+            state: RunState::Failed,
             at: NOW.to_string(),
             actor: Some("a\u{9b}b".to_string()),
             run_id: Some("r1".to_string()),
@@ -75,7 +75,7 @@ fn control_characters_never_reach_the_buffer() {
         "the activity row draws its bot id with the escape replaced: {drawn:?}"
     );
     assert!(
-        drawn.iter().any(|row| row.contains("Done?")),
+        drawn.iter().any(|row| row.contains("Failed?")),
         "the activity heading draws its title with the bell replaced: {drawn:?}"
     );
     let detail = detail_column(&drawn);

@@ -20,18 +20,18 @@ use bots_tui::style::Theme;
 use bots_tui::update::update;
 use bots_tui::Options;
 
-/// The column a selected row's focus mark draws in: the body's margin, the pane's rule and its
-/// padding column come before it.
-const FOCUS: u16 = 3;
+/// The column a selected row's focus mark draws in at 120 columns: the body's margin, the compact
+/// bots column and the gap after it, then the pane's rule and its padding column come before it.
+const FOCUS: u16 = 10;
 
 /// The column a row's state mark draws in, the one cell that says a row can be answered.
-const MARK: u16 = 5;
+const MARK: u16 = 12;
 
 /// The column a row's question starts in, four columns in from the list's first column.
-const QUESTION: u16 = 7;
+const QUESTION: u16 = 14;
 
 /// The column the detail text starts in on a body of a hundred and twenty columns.
-const DETAIL: u16 = 60;
+const DETAIL: u16 = 66;
 
 /// The list's text width at 100 columns, the half the split leaves it less the pane's rule and
 /// padding.
@@ -43,7 +43,7 @@ fn draw_buffer(state: &State, cols: u16, rows: u16, opts: Options) -> Buffer {
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
         .draw(|frame| {
-            let body = split_body(bands(frame.area()).body, state.sidebar()).main;
+            let body = split_body(bands(frame.area()).body, state.column_width()).main;
             screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");

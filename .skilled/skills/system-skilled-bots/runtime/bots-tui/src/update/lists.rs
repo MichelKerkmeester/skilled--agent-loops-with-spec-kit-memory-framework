@@ -17,8 +17,8 @@ use super::plain_look;
 use super::reads::refresh;
 use crate::ids::{BotId, ItemId};
 use crate::state::{
-    activity_key, activity_keys, filtered_view, inbox_keys, next_needs_you, routine_keys,
-    selected_row, DrillOrigin, Effect, OverlayView, State, Toast, TOAST_MS,
+    activity_key, activity_keys, activity_row_keys, filtered_view, inbox_keys, next_needs_you,
+    routine_keys, selected_row, DrillOrigin, Effect, OverlayView, State, Toast, TOAST_MS,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -375,9 +375,11 @@ pub fn show_bot(state: &mut State, bot: &str) -> Vec<Effect> {
             super::chat::choose_chat_bot(state, BotId(bot.to_string()))
         }
         Tab::Activity => {
-            let key = activity_keys(state).into_iter().find(|key| match key {
+            // A row a folded group holds is found too, and selecting it opens the group.
+            let key = activity_row_keys(state).into_iter().find(|key| match key {
                 crate::state::ActivityKey::Run { bot_id, .. }
                 | crate::state::ActivityKey::Slot { bot_id, .. } => bot_id == bot,
+                crate::state::ActivityKey::Heading { .. } => false,
             });
             if let Some(key) = key {
                 state.activity_view.selected = Some(key);

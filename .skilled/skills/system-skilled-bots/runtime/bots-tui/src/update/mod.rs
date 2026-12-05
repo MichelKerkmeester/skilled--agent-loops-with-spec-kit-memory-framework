@@ -500,12 +500,21 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
 fn sidebar_bot_at(state: &State, column: u16, row: u16) -> Option<String> {
     let area = ratatui::layout::Rect::new(0, 0, state.size.cols, state.size.rows);
     let body = crate::layout::frame::bands(area).body;
-    let pane = crate::layout::frame::split_body(body, state.sidebar()).sidebar?;
-    let rect = crate::layout::pane::inset(pane);
+    let pane = crate::layout::frame::split_body(body, state.column_width()).sidebar?;
+    let compact = state.compact_column();
+    let rect = if compact {
+        crate::layout::pane::compact_inset(pane)
+    } else {
+        crate::layout::pane::inset(pane)
+    };
     if !rect.contains(ratatui::layout::Position::new(column, row)) {
         return None;
     }
-    crate::components::sidebar::bot_at(state, usize::from(rect.height), usize::from(row - rect.y))
+    let (rows, index) = (usize::from(rect.height), usize::from(row - rect.y));
+    if compact {
+        return crate::components::sidebar::compact_bot_at(state, rows, index);
+    }
+    crate::components::sidebar::bot_at(state, rows, index)
 }
 
 /// The region a selection made from one cell is held in: the viewer's whole body while it is open,
@@ -732,8 +741,8 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
 /// Selects the list row drawn under a click, and nothing when the cell draws no row.
 ///
 /// The row comes from the keys each list screen builds beside the lines it draws, so the caption,
-/// a group's heading, the blank rows between groups and the rows under the last one select
-/// nothing. Where a row stands depends on the state and the body's size alone, never on colour or
+/// a heading that never folds, the blank rows between groups and the rows under the last one
+/// select nothing, while a folding group's heading selects itself and opens the group. Where a row stands depends on the state and the body's size alone, never on colour or
 /// glyphs, so any look reads it.
 fn click_row(state: &mut State, column: u16, row: u16) {
     if first_run(state) {

@@ -58,7 +58,7 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 143 states.
+/// number of gallery entries it holds. The counts add up to the library's 148 states.
 const STATES: [(&str, usize); 34] = [
     ("activity_row", 9),
     ("composer", 7),
@@ -67,7 +67,7 @@ const STATES: [(&str, usize); 34] = [
     ("error_body", 2),
     ("first_run", 2),
     ("footer_keys", 9),
-    ("group_heading", 2),
+    ("group_heading", 5),
     ("header", 5),
     ("help_panel", 2),
     ("highlight", 2),
@@ -85,7 +85,7 @@ const STATES: [(&str, usize); 34] = [
     ("rule", 3),
     ("scroll_marker", 4),
     ("selection_mark", 1),
-    ("sidebar", 3),
+    ("sidebar", 5),
     ("status_line", 7),
     ("status_mark", 8),
     ("tab_bar", 4),
@@ -480,7 +480,7 @@ fn every_role() -> [Line<Role, Roles>; 56] {
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 25] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 28] {
     let Glyphs {
         needs_you,
         working,
@@ -503,12 +503,15 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 25] {
         arrow_down,
         ellipsis,
         list_bullet,
+        idle,
+        fold_closed,
+        fold_open,
         corner_top_left,
         corner_top_right,
         corner_bottom_left,
         corner_bottom_right,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 25] = [
+    let lines: [Line<Glyph, Glyphs>; 28] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -534,6 +537,9 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 25] {
         ("arrow_down", arrow_down, |glyphs| &mut glyphs.arrow_down),
         ("ellipsis", ellipsis, |glyphs| &mut glyphs.ellipsis),
         ("list_bullet", list_bullet, |glyphs| &mut glyphs.list_bullet),
+        ("idle", idle, |glyphs| &mut glyphs.idle),
+        ("fold_closed", fold_closed, |glyphs| &mut glyphs.fold_closed),
+        ("fold_open", fold_open, |glyphs| &mut glyphs.fold_open),
         ("corner_top_left", corner_top_left, |glyphs| {
             &mut glyphs.corner_top_left
         }),

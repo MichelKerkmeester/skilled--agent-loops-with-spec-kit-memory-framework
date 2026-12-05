@@ -1,0 +1,8 @@
+thread 'column::a_click_on_a_compact_tile_shows_its_bot' (289636378) panicked at tests/panes/column.rs:121:5:
+assertion `left == right` failed
+  left: Some("hello")
+ right: Some("digest")
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 138 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test panes`

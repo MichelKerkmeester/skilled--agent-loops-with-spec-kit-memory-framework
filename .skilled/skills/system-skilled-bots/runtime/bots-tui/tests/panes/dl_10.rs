@@ -98,7 +98,9 @@ fn needs_you(cols: u16, rows: u16) -> State {
 fn selected_bot(size: &str, case: &str, state: &State) -> String {
     match state.activity_view.selected.as_ref() {
         Some(ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. }) => bot_id.clone(),
-        None => panic!("{case} at {size} selects no activity row to read the ask off"),
+        Some(ActivityKey::Heading { .. }) | None => {
+            panic!("{case} at {size} selects no activity row to read the ask off")
+        }
     }
 }
 

@@ -196,6 +196,9 @@ pub(super) fn on_read(
                 learn_identity(state);
             }
             keep_own_rows(state);
+            if surface == Surface::Status {
+                add_defined_bots(state);
+            }
             // A read that finds rows the surface did not hold is news, so the next poll waits five
             // seconds. The comparison runs after the own-rows filter, so another checkout's rows do
             // not count as news.
@@ -586,6 +589,33 @@ pub(super) fn learn_identity(state: &mut State) {
         Vec::new()
     };
     state.own_identity = own;
+}
+
+/// Adds a bot row for every bot the checkout defines that the status read lists no row for, a bot
+/// that has never run or been installed, so the column of bots names every bot the repository
+/// holds. The row carries no run, so the column draws it last with its idle mark.
+pub(super) fn add_defined_bots(state: &mut State) {
+    let Some(scope) = state.status.rows.checkout.clone() else {
+        return;
+    };
+    let identity = state.own_identity.clone().unwrap_or_default();
+    for bot in scope.bots {
+        let listed = state
+            .status
+            .rows
+            .rows
+            .iter()
+            .any(|row| row.kind == "bot" && row.bot_id == bot);
+        if !listed {
+            state.status.rows.rows.push(crate::model::StatusRow {
+                kind: "bot".to_string(),
+                identity: identity.clone(),
+                bot_id: bot,
+                state: "never-run".to_string(),
+                ..crate::model::StatusRow::default()
+            });
+        }
+    }
 }
 
 /// Drops every row the last status read places under another identity, so no pane names one.

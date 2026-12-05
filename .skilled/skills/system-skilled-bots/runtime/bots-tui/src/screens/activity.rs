@@ -25,7 +25,9 @@ use crate::components::sidebar;
 use crate::ids::Tab;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{ActivityGroup, ActivityRow, RunState};
-use crate::state::{activity_key, ActivityKey, PaneState, State};
+use crate::state::{
+    activity_folding, activity_key, folds, group_open, ActivityKey, PaneState, State,
+};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
@@ -149,8 +151,9 @@ pub fn activity_window_start(state: &State, look: &Look, area: Rect) -> usize {
 
 /// The activity row drawn at one screen cell of the body, so a click selects the row under it.
 ///
-/// It reads the keys the same build draws its lines from, so the caption, a group's heading, the
-/// blank rows between groups and the rows under the last one name no row.
+/// It reads the keys the same build draws its lines from, so a heading that never folds, the blank
+/// rows between groups and the rows under the last one name no row, and a folding heading names
+/// itself.
 pub fn activity_row_at(
     state: &State,
     look: &Look,
@@ -289,18 +292,33 @@ fn activity_body(
     let visible = g.visible;
     // One block per part of the list: the caption, which the pane's rule carries and so takes no
     // line, then each group's heading and its own rows.
+    // A folded group takes its heading's line alone.
+    let folding = activity_folding(state);
+    let open: Vec<bool> = kept
+        .iter()
+        .map(|group| group_open(group, selected, folding))
+        .collect();
     let mut heights: Vec<usize> = Vec::with_capacity(kept.len() + 1);
     heights.push(0);
-    for group in kept {
-        let rows: usize = group
-            .rows
-            .iter()
-            .map(|row| activity_row_lines(state, row))
-            .sum();
+    for (group, open) in kept.iter().zip(&open) {
+        let rows: usize = match open {
+            true => group
+                .rows
+                .iter()
+                .map(|row| activity_row_lines(state, row))
+                .sum(),
+            false => 0,
+        };
         heights.push(1 + rows);
     }
     let mut gaps = rhythm(&heights, visible);
     gaps[0] = 0;
+    // Folded headings that follow one another stand as one block, with no blank row between them.
+    for index in 0..kept.len().saturating_sub(1) {
+        if !open[index] && !open[index + 1] {
+            gaps[1 + index] = 0;
+        }
+    }
     // The display line each block starts on, so the selection can name the lines it needs.
     let mut starts: Vec<usize> = Vec::with_capacity(heights.len());
     let mut total = 0usize;
@@ -317,7 +335,8 @@ fn activity_body(
         .scroll
         .min(total.saturating_sub(visible));
     if let Some(key) = selected {
-        if let Some((first, lines)) = selected_lines(state, kept, &starts, first_group, key) {
+        if let Some((first, lines)) = selected_lines(state, kept, &open, &starts, first_group, key)
+        {
             let last = first + lines - 1;
             // Scroll as little as keeps the selected row whole, and the top wins a tie.
             if first < start {
@@ -326,8 +345,9 @@ fn activity_body(
                 start = last + 1 - visible;
             }
             // A scrolled view opens on a row rather than on a heading that would name a group the
-            // window pushes off the bottom.
-            if start > 0 && starts[first_group..].contains(&start) {
+            // window pushes off the bottom, unless the heading is what the selection stands on.
+            let on_heading = matches!(key, ActivityKey::Heading { .. });
+            if start > 0 && !on_heading && starts[first_group..].contains(&start) {
                 start += 1;
             }
         }
@@ -348,18 +368,32 @@ fn activity_body(
         if heading + heights[block] <= window.start {
             continue;
         }
+        let is_open = open[index];
+        let heading_key = (folding && folds(group)).then(|| ActivityKey::Heading {
+            group: group.id.clone(),
+        });
         if heading >= window.start {
             // A heading under the window's last line would name a group whose rows the window
-            // hides, so that line stays blank.
-            let line = if heading + 1 == window.end {
+            // hides, so that line stays blank; a folded heading hides no row and still draws.
+            let line = if heading + 1 == window.end && is_open && heading_key.is_none() {
                 Line::default()
+            } else if let Some(key) = &heading_key {
+                let fold = if selected == Some(key) {
+                    group_heading::Fold::Selected
+                } else if is_open {
+                    group_heading::Fold::Open
+                } else {
+                    group_heading::Fold::Closed
+                };
+                group_heading::fold_line(&group.title, group.rows.len(), fold, g.width, look)
             } else {
                 group_heading::line(&group.title, group.rows.len(), g.width, look)
             };
-            window.add(heading, line, None);
+            window.add(heading, line, heading_key.as_ref());
         }
         let mut line = heading + 1;
-        for row in &group.rows {
+        let rows: &[ActivityRow] = if is_open { &group.rows } else { &[] };
+        for row in rows {
             if line >= window.end || window.full() {
                 break;
             }
@@ -426,15 +460,26 @@ fn activity_body(
     (body, window.keys, start)
 }
 
-/// The first display line of the selected activity row and how many lines it takes.
+/// The first display line of the selected activity row or folding heading and how many lines it
+/// takes.
 fn selected_lines(
     state: &State,
     kept: &[&ActivityGroup],
+    open: &[bool],
     starts: &[usize],
     first_group: usize,
     selected: &ActivityKey,
 ) -> Option<(usize, usize)> {
     for (index, group) in kept.iter().enumerate() {
+        if let ActivityKey::Heading { group: id } = selected {
+            if id == &group.id {
+                return Some((starts[first_group + index], 1));
+            }
+            continue;
+        }
+        if !open[index] {
+            continue;
+        }
         let mut line = starts[first_group + index] + 1;
         for row in &group.rows {
             let lines = activity_row_lines(state, row);
@@ -573,7 +618,8 @@ mod tests {
         assert_eq!(drawn[3], "", "a blank row stands above the bots list");
         assert_eq!(drawn[4], "Bots 1");
         assert_eq!(drawn[5], "");
-        assert_eq!(drawn[6], " H  hello");
+        // The bot has never run, so its line carries the idle mark.
+        assert_eq!(drawn[6], " H  hello \u{25cb}");
         assert_eq!(body.kind, PaneKind::SidebarPage);
 
         // At the width the sidebar draws at the column stands beside the pane, so the page ends

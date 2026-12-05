@@ -109,7 +109,7 @@ fn list_geometry(state: &State) -> Geometry {
 /// The column of bots, present where the body is wide enough to spare it and has read one.
 fn sidebar_of(size: &str, state: &State) -> Rect {
     let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
-    split_body(body, state.sidebar())
+    split_body(body, state.column_width())
         .sidebar
         .unwrap_or_else(|| panic!("{size} draws no sidebar column"))
 }
@@ -263,6 +263,14 @@ fn dl_09_needs_you_and_failed_glyphs_sit_on_a_chip() {
             FAILED_CHIP,
             FAILED_INK,
         );
+        // The Done group draws folded until the selection opens it, so its row is read with the
+        // heading selected.
+        let mut opened = reading(cols, rows, Tab::Activity);
+        opened.activity_view.selected = Some(bots_tui::state::ActivityKey::Heading {
+            group: "done".to_string(),
+        });
+        let cells = shell(&opened, &colour());
+        let list = list_geometry(&opened).list;
         let done = glyph_cells(&cells, list, &[DONE]);
         assert!(
             !done.is_empty(),

@@ -137,7 +137,7 @@ impl Docked {
 /// them: the body's main pane, then the panel the layout gives that pane.
 fn place(state: &State, docked: Docked) -> (Rect, u16) {
     let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
-    let main = split_body(body, state.sidebar()).main;
+    let main = split_body(body, state.column_width()).main;
     if let Docked::Answer = docked {
         // The answer panel splits the pane itself rather than docking into it, so its own rule
         // count is the one the pane reads.

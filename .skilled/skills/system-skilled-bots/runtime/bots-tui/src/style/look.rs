@@ -467,6 +467,12 @@ pub struct Glyphs {
     pub ellipsis: Glyph,
     /// The mark that opens an item of a reply's list.
     pub list_bullet: Glyph,
+    /// The mark after a bot that never ran, in the bots column.
+    pub idle: Glyph,
+    /// The mark before a folded group's heading.
+    pub fold_closed: Glyph,
+    /// The mark before a folded group's heading while the group is open.
+    pub fold_open: Glyph,
     /// The top left corner of a pane's rounded rule.
     pub corner_top_left: Glyph,
     /// The top right corner of a pane's rounded rule.
