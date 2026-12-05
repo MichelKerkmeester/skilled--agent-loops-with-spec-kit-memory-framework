@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The terminal app draws its screens as plain text regions: a header line, lists, a composer and a footer, with a small truecolor palette and no window chrome, cards, elevation, mouse or rich terminal protocol",
     "created_at": "2026-12-03T19:45:16Z",
-    "last_save_at": "2026-12-05T11:35:37.167Z",
+    "last_save_at": "2026-12-05T11:35:52.378Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,7 +221,7 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:8c9376f1f02f3808e4730a1e2e16f0489db71b0c0e8b3c368a21f41e749858bc",
+    "source_fingerprint": "sha256:1092baf406177546e0af2a728c2f510bf864df211b5a711a1c3e6fc92e77d065",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1805188a9f9ef87d3b780c0044a8ee68df63d73634ca047cc2c159da9c322ad7",
