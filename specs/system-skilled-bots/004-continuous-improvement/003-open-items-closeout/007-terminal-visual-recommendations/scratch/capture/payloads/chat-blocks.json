@@ -1,12 +1,12 @@
 {
  "version": 1,
- "conversationId": "hello",
+ "conversationId": "archive",
  "messages": [
   {
    "schemaVersion": 1,
    "id": "msg-20261125T210212Z-3f9a0c11",
-   "conversationId": "hello",
-   "botId": "hello",
+   "conversationId": "archive",
+   "botId": "archive",
    "role": "human",
    "text": "how did the shadow week go?",
    "at": "2026-11-25T21:02:12.000Z",
@@ -16,8 +16,8 @@
   {
    "schemaVersion": 1,
    "id": "msg-20261125T210214Z-5d7e2a90",
-   "conversationId": "hello",
-   "botId": "hello",
+   "conversationId": "archive",
+   "botId": "archive",
    "role": "bot",
    "text": "Latency held steady while shadow mode ran:\n\n| Percentile | Legacy worker | Queue v2 |\n| --- | --- | --- |\n| p50 | 120 ms | 96 ms |\n| p99 | 980 ms | 890 ms |\n\n> Retro theme: fewer handoffs, smaller diffs.\n\n- [x] Shadow mode enabled in staging\n- [ ] Production canary tenants selected\n\n---\n\nTreat the p99 gap as noise until the canary week closes.",
    "at": "2026-11-25T21:03:40.000Z",
