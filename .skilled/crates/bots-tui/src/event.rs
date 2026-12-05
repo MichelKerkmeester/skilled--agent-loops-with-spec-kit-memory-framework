@@ -69,7 +69,9 @@ pub struct SystemClock;
 /// read window becomes key presses: Alt+`]` then the digits, the `rgb` letters, the hex digits,
 /// `/` and Alt+`\`. The screen would take those as a tab pick, a refresh and a command menu, so
 /// the keys are held until they prove to be the answer, and anything that does not prove to be it
-/// is replayed, because a key the operator typed must never be lost.
+/// is replayed, because a key the operator types once the key loop runs must never be lost. A key
+/// typed inside the start-up read window itself is dropped by that read on purpose, and this rule
+/// does not cover it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Swallow {
     /// Off watches for nothing.

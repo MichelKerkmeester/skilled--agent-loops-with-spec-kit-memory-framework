@@ -1895,6 +1895,102 @@ The surface sweep was asked to assert that a frame drawn with the surfaces off e
 
 ---
 
+<!-- ANCHOR:adr-020 -->
+## ADR-020: Keys typed in the start-up read window are dropped, and a silent start costs its window
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at the build review's fix round |
+| **Date** | 2026-12-05 |
+| **Deciders** | The unit orchestrator, on the build review's finding that the drop and the silent-start cost were open against the swallow rule's own doc |
+
+---
+
+<!-- ANCHOR:adr-020-context -->
+### Context
+
+The start-up background query reads the terminal's answers for up to 200 ms before the key loop runs. Bytes in that window that are no reply are dropped, so a key the operator types in the first 200 ms, or one that shares a read with the device attributes reply, never reaches the screen. The swallow rule's doc said a key the operator typed must never be lost, which the window contradicts. A terminal that never answers also costs its start more than the window: ready measured 461 ms against 156 ms with `BOTS_NO_BG_QUERY=1`, 305 ms over where the bar allows 257 ms.
+
+### Constraints
+
+- DL-02 of the approved design: bytes in the window that are not a reply are dropped.
+- Q116: the up to 200 ms later first frame on a terminal that never answers is accepted and measured with the 019 harness.
+<!-- /ANCHOR:adr-020-context -->
+
+---
+
+<!-- ANCHOR:adr-020-decision -->
+### Decision
+
+**We chose**: Accept both, bounded to the start window. The drop stays deliberate, because a start that acted on a key read in the window could take a key the operator meant for the screen as part of a reply, or the other way round. The swallow rule's doc now says it covers keys once the key loop runs and that a key typed inside the read window is dropped by the read. The silent-start cost is recorded with its numbers.
+
+**How it works**: `query_background` in `src/terminal.rs` drops what is no reply, and the `Swallow` doc in `src/event.rs` names the window as outside its promise.
+<!-- /ANCHOR:adr-020-decision -->
+
+---
+
+<!-- ANCHOR:adr-020-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Accept, bounded to the window** | No new code path at start, and the doc no longer promises more than the code does | A key typed in the first 200 ms is lost, and a silent start is 305 ms later | 7/10 |
+| Replay the window's non-reply bytes as keys | No key lost | A cut reply would reach the screen as a tab pick and a menu, the failure the rule exists to stop | 3/10 |
+| Start the read workers before the query | Takes the 305 ms back on a silent terminal | A start-order change across `lib.rs` and `event.rs`, for the operator's call | 5/10 |
+
+**Why this one**: the drop is what DL-02 approved, and the lever for the silent start is a start-order change the operator has not asked for.
+<!-- /ANCHOR:adr-020-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-020-consequences -->
+### Consequences
+
+**What improves**:
+- The swallow rule's doc matches what the start does.
+
+**What it costs**:
+- A key typed in the start-up window is lost. A terminal that never answers shows its first frame about 305 ms later than with the query off.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| An operator types at once on a silent terminal | L | `BOTS_NO_BG_QUERY=1` and `--theme` skip the query, and an answering terminal ends the window at its reply |
+<!-- /ANCHOR:adr-020-consequences -->
+
+---
+
+<!-- ANCHOR:adr-020-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | The doc promised what the code does not do |
+| 2 | **Beyond Local Maxima?** | PASS | Three options were weighed |
+| 3 | **Sufficient?** | PASS | The doc and the record now match the code |
+| 4 | **Fits Goal?** | PASS | DL-02 and Q116 |
+| 5 | **Open Horizons?** | PASS | Starting the read workers first stays open for the operator |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-020-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-020-impl -->
+### Implementation
+
+**What changes**:
+- `.skilled/crates/bots-tui/src/event.rs`: the `Swallow` doc.
+
+**How to roll back**: restore the doc sentence. No behaviour changes.
+<!-- /ANCHOR:adr-020-impl -->
+<!-- /ANCHOR:adr-020 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 
