@@ -15,6 +15,10 @@
       "phase 2 coverage gaps",
       "coverage gaps plan",
       "coverage gaps tasks",
+      "acceptance criteria",
+      "closure gate",
+      "ac traceability",
+      "waiver adr",
       "coverage gaps goal",
       "coverage gaps implementation summary"
     ],
@@ -24,22 +28,30 @@
       "phase",
       "plan",
       "tasks",
-      "goal",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken",
-      "missing",
-      "inefficient"
+      "acceptance",
+      "criteria",
+      "closure",
+      "gate",
+      "traceability",
+      "waiver",
+      "adr"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/assets/screenshots/components/index.md",
+      ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md",
+      ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/contact-sheet.html",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
+      "scratch/capture/shots-cut2.tsv"
     ],
     "entities": [
       {
@@ -61,6 +73,12 @@
         "source": "derived"
       },
       {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
@@ -73,13 +91,49 @@
         "source": "derived"
       },
       {
+        "name": "index.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/assets/screenshots/components/index.md",
+        "source": "derived"
+      },
+      {
+        "name": "contact-sheet.html",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/contact-sheet.html",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "real-window-look.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
+        "source": "derived"
+      },
+      {
+        "name": "real-window-captures.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
+        "source": "derived"
+      },
+      {
+        "name": "shots-cut2.tsv",
+        "kind": "file",
+        "path": "scratch/capture/shots-cut2.tsv",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -121,7 +175,13 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Overview Writes",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Index",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -137,75 +197,28 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The OpenBot parity build left coverage gaps behind it",
     "created_at": "2026-12-05T14:20:17Z",
-    "last_save_at": "2026-12-05T14:20:26.425Z",
+    "last_save_at": "2026-12-05T15:13:35.236Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:59dd7015fb4d563099af31eb0dfa86a3e9b6c55a293cba98db72090c0500e8a6",
+    "source_fingerprint": "sha256:6cfda096701871be72feb35aeedb070e4a4baacb64de3b671ca2a6ee4bdbf3e7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1bac4c6166b12d516139c74de0098cbb17687058ef81ba2ef60284c5e2a63274",
-      "plan.md": "93589cb785de165fb7de30c608d8bec4ee4666a95e9cc474d1c8568e4945d067",
-      "tasks.md": "6107a66bce13b2fec3f297bf9acb347381119a13cf448b064a6c3123985fa6b0",
-      "implementation-summary.md": "78185d90d6765ecc865c274762c0f561a7783450c6967471a4572784e616a799"
+      "spec.md": "a16702c2510bb2a1a312fc4b817a95c4677f273ab839f0ef7882162481f2fb3c",
+      "plan.md": "36eae67684656cee0fa1481381a0ebbdb156486f834834f07a6cc44a8f631930",
+      "tasks.md": "8d14bbd26dce1098b606655169ac9074352962db231852b5906f6627e140091e",
+      "implementation-summary.md": "ce4fdc98694c7e206db98f97b194ff950506e594f2b7aafde759d2cbbbef726b"
     },
     "last_active_at": null
   }

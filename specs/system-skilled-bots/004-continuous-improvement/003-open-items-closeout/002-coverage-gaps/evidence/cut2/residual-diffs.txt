@@ -1,0 +1,14 @@
+1c1
+<  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+---
+>  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                   4 bots
+8,9c8,9
+<   D  digest            9d ago │
+20c20
+<                               │ ⠧ hello is working… 0s
+---
+>                               │ ⠇ hello is working… 0s
+20c20
+<                               │ ⠹ hello is working… 0s
+---
+>                               │ ⠋ hello is working… 0s

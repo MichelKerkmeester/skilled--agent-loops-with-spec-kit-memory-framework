@@ -7,7 +7,7 @@ importance_tier: "normal"
 contextType: "general"
 _memory:
   continuity:
-    packet_pointer: "scaffold/002-coverage-gaps"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps"
     last_updated_at: "2026-12-05T14:20:18Z"
     last_updated_by: "template-author"
     recent_action: "Initialize continuity block"
@@ -25,7 +25,7 @@ _memory:
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 2 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 
 ---
@@ -38,7 +38,7 @@ _memory:
 |-------|-------|
 | **Spec Folder** | 002-coverage-gaps |
 | **Completed** | 2026-12-05 |
-| **Level** | 1 |
+| **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
 ---

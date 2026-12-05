@@ -7,7 +7,7 @@ importance_tier: "important"
 contextType: "planning"
 _memory:
   continuity:
-    packet_pointer: "scaffold/002-coverage-gaps"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps"
     last_updated_at: "2026-12-05T14:20:18Z"
     last_updated_by: "scaffold"
     recent_action: "Authored the durable directive"
