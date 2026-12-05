@@ -132,6 +132,31 @@ pub fn row_at<K: Clone>(
     keys.get(line).cloned().flatten()
 }
 
+/// Paints every line standing on `surface` across the whole width of `rect`, the first line on its
+/// first row.
+///
+/// A `Paragraph` styles only the cells that hold a glyph and only inside its own rectangle, so a
+/// row that should read as one sheet is painted across the rectangle first and painted over after.
+/// Where the surface draws no fill no line stands on it, so nothing is painted and the frame is as
+/// before.
+fn sheet_rows(
+    frame: &mut Frame,
+    rect: Rect,
+    lines: &[Line<'static>],
+    look: &Look,
+    surface: Surface,
+) {
+    for (index, line) in lines.iter().enumerate() {
+        if index < usize::from(rect.height) && look.stands_on(line, surface) {
+            let row = u16::try_from(index).unwrap_or(u16::MAX);
+            frame.buffer_mut().set_style(
+                Rect::new(rect.x, rect.y.saturating_add(row), rect.width, 1),
+                look.surface_style(surface),
+            );
+        }
+    }
+}
+
 /// Paints the selection band under every line that stands on the selection fill, across the
 /// whole width of `rect`, the first line on its first row.
 ///
@@ -140,15 +165,7 @@ pub fn row_at<K: Clone>(
 /// from its first cell to the last, a wrapped row on both lines. Where the look draws no surface
 /// there is no fill to find and the frame is as before. Call it before the lines are rendered.
 pub fn band(frame: &mut Frame, rect: Rect, lines: &[Line<'static>], look: &Look) {
-    for (index, line) in lines.iter().enumerate() {
-        if index < usize::from(rect.height) && look.stands_on(line, Surface::Selection) {
-            let row = u16::try_from(index).unwrap_or(u16::MAX);
-            frame.buffer_mut().set_style(
-                Rect::new(rect.x, rect.y.saturating_add(row), rect.width, 1),
-                look.surface_style(Surface::Selection),
-            );
-        }
-    }
+    sheet_rows(frame, rect, lines, look, Surface::Selection);
 }
 
 /// Draws one pane body and returns the number of list lines it built.
@@ -206,6 +223,16 @@ pub fn paint(
             Rect::new(g.list.x, area.y, g.list.width, 1),
         );
     }
+    // A line raised as part of a block reads as one sheet across the body's whole width, not only
+    // under the list's own columns. Where the look draws no surface nothing stands on the fill and
+    // the frame is as before.
+    sheet_rows(
+        frame,
+        Rect::new(area.x, list.y, area.width, list.height),
+        &lines,
+        look,
+        Surface::Raised,
+    );
     band(frame, list, &lines, look);
     frame.render_widget(Paragraph::new(lines), list);
     if let Some(column) = g.rule {
@@ -603,6 +630,67 @@ mod tests {
         }
 
         // Mono keeps no background at all, so the selected row carries its weight alone.
+        let mono = Look::new(&SHEET, Tier::Rgb, true, false);
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &mono, body(&mono), None, false);
+            })
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        for y in area.y..area.bottom() {
+            for x in area.x..area.right() {
+                assert_eq!(
+                    buffer[(x, y)].bg,
+                    Color::Reset,
+                    "the body holds a background under mono at {x},{y}"
+                );
+            }
+        }
+    }
+
+    /// A line raised as part of a block reads as one sheet across the body's whole width, not only
+    /// under the list's own columns, and a look that draws no surface raises nothing.
+    #[test]
+    fn a_line_on_the_raised_fill_is_raised_across_the_body() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let fill = look
+            .fill(Surface::Raised)
+            .expect("the raised sheet draws a fill at Rgb");
+        let area = Rect::new(0, 0, 20, 4);
+        let body = |look: &Look| Body {
+            title: Line::from(""),
+            lines: vec![
+                Line::from("first"),
+                Line::from(Span::styled(
+                    "block",
+                    look.on(Surface::Raised).role(|roles| roles.row),
+                )),
+                Line::from("third"),
+            ],
+            detail: Vec::new(),
+            kind: PaneKind::Chat,
+        };
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &look, body(&look), None, false);
+            })
+            .expect("the frame draws");
+        let list = list_rect(area, PaneKind::Chat, false);
+        let buffer = terminal.backend().buffer();
+        for y in area.y..area.bottom() {
+            for x in area.x..area.right() {
+                let bg = buffer[(x, y)].bg;
+                if y == list.y.saturating_add(1) {
+                    assert_eq!(bg, fill, "the raised cell at {x},{y}");
+                } else {
+                    assert_ne!(bg, fill, "a cell off the raised row at {x},{y}");
+                }
+            }
+        }
+
+        // Mono keeps no background at all, so the raised row carries its weight alone.
         let mono = Look::new(&SHEET, Tier::Rgb, true, false);
         let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
         terminal
