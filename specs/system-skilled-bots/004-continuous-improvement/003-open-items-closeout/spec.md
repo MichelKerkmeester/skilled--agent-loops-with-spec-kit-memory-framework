@@ -106,7 +106,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-deferred-review-findings/ | The five deferred review findings, the `pub(crate)` narrowing (Q143) and the open checklist rows of 020.006 and 020.007 | Pending |
+| 1 | 001-deferred-review-findings/ | The five deferred review findings, the `pub(crate)` narrowing (Q143) and the open checklist rows of 020.006 and 020.007 | Complete |
 | 2 | 002-coverage-gaps/ | Six component pictures, the 59 timed-out shots retaken, manual checks as playbook steps, six scenario fixtures wired in | Pending |
 | 3 | 003-runtime-faults/ | The property test over the queue and lease (4.2, Q142) first, then faults 1.1, 1.2 and 1.4, each red first | Pending |
 | 4 | 004-channel-history-system/ | A conversation history for the four network chat transports, researched from the operator's named references (Q141), fault 1.3 | Pending |
@@ -155,7 +155,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 
 - **Phase children**: See sub-folders `[0-9][0-9][0-9]-*/` for per-phase spec.md, plan.md, tasks.md
 - **Parent Spec**: See `../spec.md`
-- **Operator decisions**: See `decision-record.md` for Q138 to Q150
+- **Operator decisions**: See `decision-record.md` for Q138 to Q151
 - **Graph Metadata**: See `graph-metadata.json` for `derived.last_active_child_id` pointer
 
 ---
