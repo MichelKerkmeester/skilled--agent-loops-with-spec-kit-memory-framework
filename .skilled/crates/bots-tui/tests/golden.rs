@@ -3029,8 +3029,12 @@ fn golden_tiers() {
 
 /// Whatever a later change puts on a surface, the text over it must stay readable and no glyph may
 /// move, so every state a golden file records is drawn under each terminal a fill has to hold on and
-/// compared cell for cell against the same state drawn with no surface at all. No cell left on the
-/// page may draw an ink the pairs chose against a fill, because nothing on the page picked it.
+/// compared cell for cell against the same state drawn with no surface at all. A word on a fill
+/// draws only an ink the surface holds or the sheet's own art ink, since an ink picked for the page
+/// is the one colour nothing measured against that fill. No cell left on the page may draw an ink
+/// the pairs chose against a fill, because nothing on the page picked it. The surface-free frame
+/// holds the same glyphs as the 16 colour golden draw of the same state, so a fill can colour a cell
+/// and never move one.
 #[test]
 fn dl_sweep_every_recorded_state_keeps_its_cells() {
     let [(dark, dark_opts), (light, light_opts), (c256, c256_opts), (off, off_opts)] =
@@ -3055,6 +3059,10 @@ fn dl_sweep_every_recorded_state_keeps_its_cells() {
             sizes.push((cols, rows));
             let state = (entry.build)(cols, rows);
             let plain = drawn_frame(&state, cols, rows, &off_opts);
+            // The colour block draws at the default tier, which is the 16 colour drawing every other
+            // golden file records, so its glyphs are the ones a fill may never move.
+            let colour = drawn_frame(&state, cols, rows, &Mode::Color.options());
+            check_plain_glyphs(&entry.name, &plain, &colour);
             for (set, opts) in [(dark, dark_opts), (light, light_opts), (c256, c256_opts)] {
                 let look = Theme::new(&opts).look();
                 let fills: Vec<Color> =
@@ -3063,8 +3071,17 @@ fn dl_sweep_every_recorded_state_keeps_its_cells() {
                         .filter_map(|plane| look.fill(plane))
                         .collect();
                 let pair_only = pair_only_inks(opts.tier);
+                let surface = surface_inks(opts.tier);
                 let drawn = drawn_frame(&state, cols, rows, &opts);
-                check_frame(&entry.name, set, &fills, &pair_only, &drawn, &plain);
+                check_frame(
+                    &entry.name,
+                    set,
+                    &fills,
+                    &pair_only,
+                    &surface,
+                    &drawn,
+                    &plain,
+                );
             }
         }
     }
@@ -3128,17 +3145,20 @@ fn drawn_frame(state: &State, cols: u16, rows: u16, opts: &Options) -> Buffer {
     terminal.backend().buffer().clone()
 }
 
-/// The two debts a drawn cell owes a fill it sits on: an ink over it and the glyph the surface-free
-/// draw put in the same cell.
+/// The two debts a drawn cell owes a fill it sits on: an ink the surface chose and the glyph the
+/// surface-free draw put in the same cell.
 ///
-/// A fill may paint the cells under a glyph and may never move one, and a word may never land on a
-/// fill in the terminal's own ink, which on a graded plane is the one ink nothing chose against it.
-/// A space over a fill is the fill itself, so it owes no ink.
+/// A fill may paint the cells under a glyph and may never move one, and a word on a fill may draw only
+/// an ink the pair holds or the art ink the sheet keeps whatever lies under it. The terminal's own
+/// ink and the inks a page role picked against the page are neither, which on a graded plane makes
+/// them the colours nothing chose against that fill. A space over a fill is the fill itself, so it
+/// owes no ink.
 fn check_frame(
     name: &str,
     set: &str,
     fills: &[Color],
     pair_only: &[Color],
+    surface: &[Color],
     drawn: &Buffer,
     plain: &Buffer,
 ) {
@@ -3147,10 +3167,11 @@ fn check_frame(
     for y in 0..rows {
         for x in 0..cols {
             let cell = &drawn[(x, y)];
-            if fills.contains(&cell.bg) && cell.fg == Color::Reset && cell.symbol() != " " {
+            if fills.contains(&cell.bg) && cell.symbol() != " " && !surface.contains(&cell.fg) {
                 panic!(
-                    "{name} {cols}x{rows} {set} ({x}, {y}) draws {:?} on a fill with no ink behind it",
-                    cell.symbol()
+                    "{name} {cols}x{rows} {set} ({x}, {y}) draws {:?} in {:?} on a fill, and no ink a surface chose is that colour",
+                    cell.symbol(),
+                    cell.fg
                 );
             }
             if cell.bg == Color::Reset && cell.symbol() != " " && pair_only.contains(&cell.fg) {
@@ -3164,6 +3185,31 @@ fn check_frame(
                 panic!(
                     "{name} {cols}x{rows} {set} ({x}, {y}) draws {:?} where the surface-free draw has {want:?}",
                     cell.symbol()
+                );
+            }
+        }
+    }
+}
+
+/// Every glyph the surface-free draw holds, which the 16 colour draw of the same state must hold
+/// too.
+///
+/// A fill may change the ink under a word and never the word, so a glyph that reads differently on
+/// the page from the same glyph at the default tier is a fill that moved it. The tile is the one
+/// glyph the drawing tier picks: a tier that holds a band draws a bot's letter with air at each
+/// side, and a tier without one brackets it. A refused page drops the band and keeps the tier, so
+/// its tile keeps the banded form where the 16 colour draw holds the bracketed one.
+fn check_plain_glyphs(name: &str, plain: &Buffer, colour: &Buffer) {
+    let (cols, rows) = (plain.area.width, plain.area.height);
+    for y in 0..rows {
+        for x in 0..cols {
+            let want = colour[(x, y)].symbol();
+            let got = plain[(x, y)].symbol();
+            let bracketed =
+                got == " " && matches!(want, "[" | "]") && plain[(x, y)].bg != Color::Reset;
+            if got != want && !bracketed {
+                panic!(
+                    "{name} {cols}x{rows} ({x}, {y}) draws {got:?} with no surface where the 16 colour draw has {want:?}"
                 );
             }
         }
@@ -3225,6 +3271,57 @@ fn pair_only_inks(tier: Tier) -> Vec<Color> {
         }
     }
     pair_only
+}
+
+/// The inks a role may draw on a fill at one tier.
+///
+/// A role takes its ink on a surface either from the pair that surface holds, so a state keeps its
+/// contrast on any fill, or from the sheet's own art inks, which keep their colour wherever they
+/// land. A page ink the pairs replace is in neither, so a cell on a fill may draw one of these and
+/// nothing else.
+fn surface_inks(tier: Tier) -> Vec<Color> {
+    let inks = SHEET.colors;
+    let mut surface: Vec<Color> = [
+        inks.tile_ink,
+        inks.tile_band,
+        inks.band_mark,
+        inks.band,
+        inks.code,
+        inks.keyword,
+        inks.literal,
+        inks.added,
+        inks.chip_question,
+        inks.chip_question_text,
+        inks.chip_failed,
+        inks.chip_failed_text,
+    ]
+    .into_iter()
+    .map(|colour| ink_at(tier, colour))
+    .collect();
+    // The operator's turn paints its own band on the page instead of taking a pair, and that band
+    // is the colour a plane's fill takes, so the turn's words can land on a fill in the band's own
+    // ink.
+    let band_text = ink_at(tier, inks.band_text);
+    if !surface.contains(&band_text) {
+        surface.push(band_text);
+    }
+    for set in [SHEET.surfaces.dark, SHEET.surfaces.light] {
+        for pair in [set.chrome, set.raised, set.selection] {
+            for colour in [
+                pair.text,
+                pair.muted,
+                pair.question,
+                pair.working,
+                pair.failed,
+            ] {
+                let colour = ink_at(tier, colour);
+                if !surface.contains(&colour) {
+                    surface.push(colour);
+                }
+            }
+        }
+    }
+    surface
 }
 
 /// The value a tier takes out of a colour, which the sheet's own resolver keeps private.
