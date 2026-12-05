@@ -69,6 +69,7 @@ contextType: "implementation"
 - [x] T019 Bots runtime gate. Verify: `suite-lock.sh ... npm test` and `npm run typecheck`. Evidence: `E/gates.txt`, 90 files, 1783 passed, exit 0; typecheck exit 0.
 - [x] T021 Review r1 fixes: P1-1 stall out of the streak, P1-2 stderr counts as work and silent kinds refuse `stall_minutes`, P1-3 logs committed as `.txt`, P2-1 to P2-7. Verify: `T/run-logic-review.vitest.ts`. Evidence: `E/r1/red.txt` (13 failed of 15 with the recovery file), `E/r1/green.txt` (15 passed).
 - [x] T022 Changed scenarios rerun on stub and pi: BOT-140, 143, 145, 147, 148, 150, 154. Verify: `E/scenario-runs.md` section Review r1 reruns. Evidence: 14 rows, 14 PASS.
+- [x] T023 `bots ui --no-motion` passthrough (`.skilled/bin/bots.cjs`). Verify: `T/cli-ui.vitest.ts`, BOT-152 stub. Evidence: `E/r1/no-motion-red.txt` (`unknown option: --no-motion`, exit 1), `E/r1/no-motion-green.txt` (26 passed); BOT-152 stub PASS, pi row left to child 010's rerun.
 - [x] T020 Deep-loop gate. Verify: `suite-lock.sh ... npm test` and `npm run typecheck`. Evidence: `E/gates.txt`, 232 files, 4099 passed, 11 skipped, exit 0; typecheck exit 0.
 <!-- /ANCHOR:phase-3 -->
 

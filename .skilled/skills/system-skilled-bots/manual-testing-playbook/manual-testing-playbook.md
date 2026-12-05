@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.24.0
+version: 1.3.25.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1797,15 +1797,15 @@ Expected signals: `waitingElsewhere: [{"identity":"local/bots-other","waiting":1
 #### Test Execution
 > **Feature File:** [BOT-151](run-control/status-counts-items-elsewhere.md)
 
-### BOT-152 | bots ui --bell-failed passes the switch to the screen binary
+### BOT-152 | bots ui --bell-failed and --no-motion pass their switches to the screen binary
 
 #### Description
-Verify `--bell-failed` reaches the binary when typed and not otherwise.
+Verify `--bell-failed` and `--no-motion` reach the binary when typed and not otherwise.
 
 #### Scenario Contract
 Prompt: `Ring the bell when one of my bots fails.`
 
-Expected signals: `argv:` with `--bell-failed` for the first open, and without it for the second.
+Expected signals: `argv:` with `--bell-failed` for the first open, without it for the second, and with `--no-motion` for the third.
 
 #### Test Execution
 > **Feature File:** [BOT-152](run-control/ui-bell-failed-passthrough.md)
@@ -1990,6 +1990,6 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-149 | bots activity --explain prints why each of a bot's rows is where it is | Run Control | [BOT-149](run-control/activity-explains-each-row.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-150 | bots runs show prints what one run did, its answer included | Run Control | [BOT-150](run-control/runs-show-one-run.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-151 | bots status --json counts the questions waiting in other repositories without naming them | Run Control | [BOT-151](run-control/status-counts-items-elsewhere.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
-| BOT-152 | bots ui --bell-failed passes the switch to the screen binary | Run Control | [BOT-152](run-control/ui-bell-failed-passthrough.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-152 | bots ui --bell-failed and --no-motion pass their switches to the screen binary | Run Control | [BOT-152](run-control/ui-bell-failed-passthrough.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-153 | A chat message to a busy bot says it waits instead of ending with no reply | Run Control | [BOT-153](run-control/chat-to-busy-bot-waits.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-154 | A bot that opts in runs an interrupted request again as a recovery that checks what already happened | Run Control | [BOT-154](run-control/opt-in-orphan-recovery.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |

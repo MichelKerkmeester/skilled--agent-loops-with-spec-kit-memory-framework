@@ -67,6 +67,7 @@ Eight of Fable's nine run logic items and the safe half of the ninth, plus every
 | 2.3 `bots runs show` | Built | `cli-logic.vitest.ts`, BOT-150 |
 | 2.8 `waitingElsewhere` | Built | `cli-logic.vitest.ts`, BOT-151 |
 | `bots ui --bell-failed` | Built | `cli-ui.vitest.ts`, BOT-152 |
+| `bots ui --no-motion` passthrough | Built | `cli-ui.vitest.ts`, BOT-152 stub; pi row left to child 010 |
 | Deferred-chat notice | Built | `cli-logic.vitest.ts`, BOT-153 |
 | Send-order drain | Already built by child 004 | `listInboxInSendOrder`, BOT-117 turn 4 |
 | IO-31 flake | Fixed | Red and green under a 300 ms hook budget |
@@ -133,7 +134,7 @@ Red first per item, in the brief's order, each red output kept in `evidence/red/
 
 | Check | Result |
 |-------|--------|
-| Bots runtime `npm test` through `suite-lock.sh` | r1: 92 files, 1798 passed, exit 0 (r0 90 files, 1783; baseline 81 files, 1731) |
+| Bots runtime `npm test` through `suite-lock.sh` | r1 with `--no-motion`: 92 files, 1799 passed, exit 0 (r1 1798) (r0 90 files, 1783; baseline 81 files, 1731) |
 | Bots runtime `npm run typecheck` | exit 0 |
 | Deep-loop `npm test` through `suite-lock.sh` | r1: 232 files, 4100 passed, 11 skipped, exit 0 (r0 4099; child 003 reported 231, 4098, 11) |
 | Deep-loop `npm run typecheck` | exit 0 |

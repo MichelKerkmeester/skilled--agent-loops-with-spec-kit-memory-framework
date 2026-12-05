@@ -72,6 +72,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-016 | REQ-003 | Given the finished lane, When the coordinator's Opus 5.5 medium review runs, Then it leaves no P0 or P1 open | The coordinator's review record | Pending | - |
 | AC-017 | REQ-015 | Given review r1's ten findings, When each fix lands, Then its test or check fails on the base and passes after | `evidence/r1/red.txt` exit 1, `evidence/r1/green.txt` exit 0; logs in `evidence/runs/` are `.txt` and tracked; bots suite 92 files, 1798 passed | Met | - |
 | AC-018 | REQ-016 | Given `recovery: true` and an orphan whose run had started, When a drain finds it, Then it is re-queued naming the interrupted run, the run's prompt carries the recovery line, and a third orphan in a day is quarantined | `T/orphan-recovery.vitest.ts` 5 passed; BOT-154 PASS on stub and pi (`RECOVERY CHECKED`) | Met | - |
+| AC-019 | REQ-011 | Given `bots ui --no-motion`, When the verb starts the binary, Then `--no-motion` is in its argv only when typed | `evidence/r1/no-motion-red.txt` exit 1, `evidence/r1/no-motion-green.txt` exit 0; BOT-152 stub PASS | Met | - |
 
 ### Status values
 
@@ -96,5 +97,5 @@ Write `-` when the row is `Met`, `Unmet` or `Pending`. Write `ADR-NNN` when the 
 
 **Closeable:** No, until the review row closes.
 
-AC-001 to AC-015, AC-017 and AC-018 are Met with evidence. AC-016 waits for the coordinator's r2 review. The 1.6 recovery preamble is AC-018, built by operator ruling Q156.
+AC-001 to AC-015 and AC-017 to AC-019 are Met with evidence. AC-016 waits for the coordinator's r2 review. The 1.6 recovery preamble is AC-018, built by operator ruling Q156.
 <!-- /ANCHOR:closure -->

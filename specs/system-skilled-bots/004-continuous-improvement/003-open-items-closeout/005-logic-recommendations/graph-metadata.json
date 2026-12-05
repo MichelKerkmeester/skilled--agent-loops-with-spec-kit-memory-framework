@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A run could be ended only by finding and killing its process, which left no record of why it ended, and a run whose model call hung held its bot for the whole budget",
     "created_at": "2026-12-05T14:20:20Z",
-    "last_save_at": "2026-12-05T22:51:26.801Z",
+    "last_save_at": "2026-12-05T23:15:00.770Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4235c45e09062124d824a21485730fe361c46a777cb95b3e282162137e9dd583",
+    "source_fingerprint": "sha256:673586677ec8b5a619a85a4c3e3793a249327e869e87dde0f557746ba02933ae",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f0dcd84ddf745e498c4b65bc47784e0d5be80058e0bfe10fe64921585bcc7a3d",
       "plan.md": "0f999ae18b156ffae87734f985c02868e31411f32bb99dbf974b7e756261380c",
-      "tasks.md": "fb5481195df0da3eeb462373fe2ab30cb8e12b8afa6666973ccaa1ef7b7fd186",
-      "implementation-summary.md": "1d7515e980dc1a5262ee08cc260d4c7282b175301f44c2c0dd276f7cb248e925"
+      "tasks.md": "8e56d285e25ef1319a18b22cd59955994d217deceef3f84a0f003eb62758ea30",
+      "implementation-summary.md": "99e342cdfc7713f7e5f49f097cab4dce3fea0a5a4f42c618e515832136ce88b4"
     },
     "last_active_at": null
   }

@@ -1,10 +1,10 @@
 ---
-title: "BOT-152 -- bots ui --bell-failed passes the switch to the screen binary"
-description: "This scenario validates run control and recovery for `BOT-152`. It focuses on the `--bell-failed` switch travelling from `bots ui` to the `bots-ui` binary, and only when asked."
-version: 1.0.0.0
+title: "BOT-152 -- bots ui --bell-failed and --no-motion pass their switches to the screen binary"
+description: "This scenario validates run control and recovery for `BOT-152`. It focuses on the `--bell-failed` and `--no-motion` switches travelling from `bots ui` to the `bots-ui` binary, and only when asked."
+version: 1.0.1.0
 ---
 
-# BOT-152 -- bots ui --bell-failed passes the switch to the screen binary
+# BOT-152 -- bots ui --bell-failed and --no-motion pass their switches to the screen binary
 
 This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `BOT-152`.
 
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-`bots ui --bell-failed` asks the screen to ring the terminal bell once for each failed run. The verb passes `--bell-failed` to the binary only when the operator typed it. The stub variant points `BOTS_UI_BIN`, the verb's test seam, at a small script that speaks the payload contract and records the arguments it was given, so no terminal is needed. The external variant opens the real built screen, which is the screen lane's to teach the switch.
+`bots ui --bell-failed` asks the screen to ring the terminal bell once for each failed run. The verb passes `--bell-failed` to the binary only when the operator typed it, and `--no-motion`, which draws the screen without animation as `BOTS_NO_MOTION=1` does, the same way. The stub variant points `BOTS_UI_BIN`, the verb's test seam, at a small script that speaks the payload contract and records the arguments it was given, so no terminal is needed. The external variant opens the real built screen, which is the screen lane's to teach the switch.
 
 ### Why This Matters
 
@@ -24,11 +24,11 @@ A failed run in the night is easy to miss on a screen nobody is watching; a bell
 
 Operators run the exact prompt and command sequence for `BOT-152` and confirm the expected signals without contradictory evidence.
 
-- Objective: Prove `--bell-failed` reaches the binary when typed and not otherwise.
+- Objective: Prove `--bell-failed` and `--no-motion` reach the binary when typed and not otherwise.
 - Real user request: `Ring the bell when one of my bots fails.`
 - Prompt: `Ring the bell when one of my bots fails.`
 - Expected execution process: write a stand-in binary, open the screen with and without the switch, and read the recorded arguments.
-- Expected signals: `argv:` with `--bell-failed` for the first open, and without it for the second.
+- Expected signals: `argv:` with `--bell-failed` for the first open, without it for the second, and with `--no-motion` for the third.
 - Desired user-visible outcome: the operator's switch reaches the screen.
 - Pass/fail: PASS if the switch appears once and only when typed. FAIL otherwise.
 
@@ -86,6 +86,7 @@ if [ "$VARIANT" = external ]; then
 else
   BOTS_UI_BIN="$W/bots-ui-standin" "$NODE" "$BOTS_CLI" ui --bell --bell-failed --repo "$W/checkout" --skilled-tree "$W/skilled"; echo "exit=$?"
   BOTS_UI_BIN="$W/bots-ui-standin" "$NODE" "$BOTS_CLI" ui --bell --repo "$W/checkout" --skilled-tree "$W/skilled"; echo "exit=$?"
+  BOTS_UI_BIN="$W/bots-ui-standin" "$NODE" "$BOTS_CLI" ui --no-motion --repo "$W/checkout" --skilled-tree "$W/skilled"; echo "exit=$?"
   cat "$W/ui-argv.log"
 fi
 # Last. Remove the throwaway world.
@@ -94,8 +95,8 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 
 ### Expected
 
-- Stub: both opens print `exit=0`.
-- Stub: the log holds two `argv:` lines; the first contains `--bell --bell-failed`, the second contains `--bell` and not `--bell-failed`.
+- Stub: all three opens print `exit=0`.
+- Stub: the log holds three `argv:` lines; the first contains `--bell --bell-failed`, the second contains `--bell` and neither `--bell-failed` nor `--no-motion`, and the third contains `--no-motion`.
 - External: the built binary's help names `--bell-failed` once, which needs the screen lane's build. Without that build, or when the help does not name it, the external run is a SKIP naming that blocker.
 
 ### Evidence
@@ -106,7 +107,7 @@ The contract line, both opens with exits and the two `argv:` lines, or the exter
 
 - **Pass**: the switch reaches the binary when typed and is absent when not.
 - **Fail**: the switch is missing from the first open or present in the second.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. The external variant needs the screen lane's built binary with the switch, and is a SKIP naming that blocker until it lands.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. The external variant needs the screen lane's built binary with the switch, and is a SKIP naming that blocker until it lands. The `--no-motion` binary also lands with the screen lane, so its external check is left to that lane's rerun.
 
 ### Failure Triage
 
@@ -128,8 +129,8 @@ The contract line, both opens with exits and the two `argv:` lines, or the exter
 
 | File | Role |
 |---|---|
-| `.skilled/bin/bots.cjs` | `uiVerb` passes `--bell-failed` |
-| `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | CLI coverage |
+| `.skilled/bin/bots.cjs` | `uiVerb` passes `--bell-failed` and `--no-motion` |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | CLI coverage, `--bell-failed` and `--no-motion` |
 
 ---
 

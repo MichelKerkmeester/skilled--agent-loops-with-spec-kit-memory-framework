@@ -183,7 +183,7 @@ const USAGE = [
   '  workflow approve <workflow-id> [--json]',
   '                 approve one workflow file by its sha256 under the state root, so the',
   '                 drain follows its chain until the file changes; refused inside a bot run',
-  '  ui [--ascii] [--bell] [--bell-failed] [--no-mouse] [--theme <system|dark|light|mono>]',
+  '  ui [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme <system|dark|light|mono>]',
   '                 open the terminal screen; the binary is built from .skilled/skills/system-skilled-bots/runtime/bots-tui',
   '                 with cargo build --release --locked, NO_COLOR draws it without colour',
   '                 and --ascii draws plain ASCII glyphs',
@@ -191,6 +191,7 @@ const USAGE = [
   '                 --bell-failed also rings it once for each failed run',
   '                 the mouse is captured, so the wheel scrolls and a click acts as its key;',
   '                 --no-mouse leaves the mouse to the terminal (--mouse is still accepted)',
+  '                 --no-motion draws no animation, as BOTS_NO_MOTION=1 does',
   '                 --theme opens in that theme, system by default; NO_COLOR still wins',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
@@ -203,7 +204,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 // The themes the terminal screen's --theme takes, mirroring ThemeName::parse in the crate.
 const UI_THEMES = ['system', 'dark', 'light', 'mono'];
@@ -280,7 +281,7 @@ const VERB_SPECS = {
   routines: { ids: 0, options: ['json'] },
   runs: { ids: 2, options: ['json', 'all'] },
   workflow: { ids: 1, options: ['json'] },
-  ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'theme'] },
+  ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'theme'] },
   setup: { ids: 0, options: ['check', 'remove', 'json'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
@@ -3507,6 +3508,7 @@ async function uiVerb(parsed) {
   // The screen captures the mouse by default, so only the way out travels; `--mouse` is the
   // default already and is accepted for the scripts that still pass it.
   if (parsed.options['no-mouse'] === true) args.push('--no-mouse');
+  if (parsed.options['no-motion'] === true) args.push('--no-motion');
   if (typeof parsed.options.theme === 'string') args.push('--theme', parsed.options.theme);
   const run = spawnSync(bin, args, { stdio: 'inherit' });
   if (run.error) {

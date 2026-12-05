@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.51.0
+version: 1.2.52.0
 ---
 
 # Skilled Bots User Guide
@@ -1164,7 +1164,7 @@ The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you ty
 
 From 132 columns a column of bots stands at the left of the body. It lists the bots by what they ask of you: the bots with a question waiting first, then a bot whose run failed and you have not looked at, then the bots at work, then the rest, each group with the newest change first. A bot whose run ended since you last looked at it ends its first line with `new`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do: on Chat its conversation, and on a list its first row. While you step or click through the column, a failed bot you have just looked at keeps its place, so the walk never skips the bots after it; any other key or click ends the walk and the bot moves down.
 
-`bots ui --bell` posts a desktop notification for each question that starts waiting while the screen is open, named by its bot and the first words of the question, such as `bots: pb-ask asks: Ship the release notes now?`, with `(+1 more)` when one read brings two. An item answered and another raised between two reads still rings for the new one, and an item rings once however many reads list it. iTerm2, WezTerm and Ghostty show an OSC 9 notification, Kitty its own OSC 99 one, tmux gets the wrapped form and the plain bell, and any other terminal the plain bell. A failure notice the runtime files for a failed run rings as `bots: <bot> run failed`, never as a question. Started with `--bell-failed`, the binary also posts `bots: <bot> run failed` once for each run that fails while it is open and left no failure notice, so one failure posts one notice. The `bots ui` verb does not pass `--bell-failed` yet, so start the binary directly for it: `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> --bell-failed`.
+`bots ui --bell` posts a desktop notification for each question that starts waiting while the screen is open, named by its bot and the first words of the question, such as `bots: pb-ask asks: Ship the release notes now?`, with `(+1 more)` when one read brings two. An item answered and another raised between two reads still rings for the new one, and an item rings once however many reads list it. iTerm2, WezTerm and Ghostty show an OSC 9 notification, Kitty its own OSC 99 one, tmux gets the wrapped form and the plain bell, and any other terminal the plain bell. A failure notice the runtime files for a failed run rings as `bots: <bot> run failed`, never as a question. Started with `--bell-failed`, the binary also posts `bots: <bot> run failed` once for each run that fails while it is open and left no failure notice, so one failure posts one notice. `bots ui --bell-failed` passes the switch to the binary.
 
 The frame below is the Activity tab with rows, at 80 columns by 24 rows:
 
@@ -1447,6 +1447,8 @@ bots ui --theme light
 ```
 
 `dark` lifts the quiet text for a dark background, `light` darkens it and gives your own turn a light band, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
+
+`bots ui --no-motion` passes `--no-motion` to the binary, which then draws no animation, the same as `BOTS_NO_MOTION=1`, which `bots ui` also passes through.
 
 The screen takes the mouse by default. `--no-mouse` leaves it to the terminal:
 

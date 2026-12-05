@@ -30,3 +30,13 @@ EXIT 0
 TC EXIT 0
 PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=125 categories=18 operator=119 routing_gold_excluded=6 violations=0 warnings=0
 exit=0
+
+== --no-motion passthrough
+== bots runtime npm test (suite-lock)
+ Test Files  92 passed (92)
+      Tests  1799 passed (1799)
+EXIT 0
+== bots runtime typecheck
+TC EXIT 0
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=125 categories=18 operator=119 routing_gold_excluded=6 violations=0 warnings=0
+exit=0
