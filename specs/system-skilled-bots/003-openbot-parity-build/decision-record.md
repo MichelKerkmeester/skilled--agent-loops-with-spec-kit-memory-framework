@@ -167,6 +167,7 @@ _memory:
 | Q131 | Two 020.007 questions. #35: a queued line stays exactly as typed, so D10 holds and a click on it only focuses the composer; nothing takes it back into the draft. #36: a click on a tab switches the tab even while the composer has focus, keeping the unsent draft as `Alt+1..4` does, which Q128 already lists among the ways tabs switch. The #36 change is built in the 020.007 fix round, the crate's current owner. | The 020.007 builder raised both from its row 0 and ADR-002 and ADR-006. Asked, the operator chose "Keep as typed (Recommended)" and "Switch, keep draft (Recommended)" on 2026-12-04 at about 17:45. | Taking the queued line back on a click or on `Up` with an empty draft, amending D10; leaving tab clicks inert while typing | the state folder's `questions-for-0700.md` #35 and #36; `020-terminal-ux-build/007-composer-extras/decision-record.md` ADR-002 and ADR-006 |
 | Q132 | The `@` file list caps what it shows, not what it reads: the lister reads every path (still under the two-second `git ls-files` limit or the four-level walk), narrows them by the typed text, and draws at most 200 matches, so any file in the folder can be found by typing its name. This reads 020.007's D9 cap of 200 as a display cap and amends D9's wording. Built as a follow-up row of 020.007 before the crate passes to 020.010 cut 2. | The Opus medium Z2 review of 020.007 (P2-5) found a file past the first 200 listed paths could not be found, and the fix round left the choice to the operator in ADR-004. Asked, the operator chose "Cap the matches (Recommended)" on 2026-12-04 at about 18:40. | Keeping the cap before narrowing, as D9 was written | the state folder's `review-020-007-z2-r1.md` P2-5; `020-terminal-ux-build/007-composer-extras/decision-record.md` ADR-004 |
 | Q133 | The 020 build runs more DeepSeek Flash max workers at once: the 020 goal's D5 cap rises from 4 to 8, one change per brief, never two live workers on one file, and every full suite still runs through `suite-lock.sh`. The cut 2 orchestrator fans out its steps on separate files, and the 020.011 build plans its waves for the wider cap. | The operator wrote "Increase parallelism if possible with deepseeks" on 2026-12-04 at about 20:45. The coordinator set 8, not unlimited, because parallel full suites pushed the machine load to 12 to 15 on 2026-11-30 and made timing tests fail falsely. | Unlimited workers; keeping 4 | the state folder's `unit-brief.md` and `unit-020-010-task.md`; `020-terminal-ux-build/goal.md` D5 |
+| Q134 | The crate moves from `.skilled/crates/bots-tui/` under the skill's `runtime/` (Q109) right after the 020.011 review and its fixes, before 008's after set, which does not depend on the path. Goal criterion 6's path is amended in the same change. A separate Opus review of reference repos for agent-loop logic and terminal UI/UX runs beside the build as `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/`, outside this epic so its frozen child count stays 20. | The operator wrote "Btw i still see a crated folder inside skilled Instead of inside the skill" and asked for "fresh opus" to review a list of repos into the context folder, then chose "Right after 011 review (Recommended)" and "C) New child of 004 (Recommended)" on 2026-12-05. | Moving the crate before the 011 review; the review as a new top-level packet or skipped docs | the state folder's ledger |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2362,5 +2363,12 @@ Question and answer:
 Instruction (chat):
 ```text
 Increase parallelism if possible with deepseeks
+```
+### Q134
+Instruction and answers:
+```text
+Btw i still see a crated folder inside skilled Instead of inside the skill
+Where the reference repo review records findings -> C) New child of 004 (Recommended)
+When the crate moves -> Right after 011 review (Recommended)
 ```
 <!-- /ANCHOR:operator-answers-verbatim -->
