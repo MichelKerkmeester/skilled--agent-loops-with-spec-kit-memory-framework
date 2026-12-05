@@ -168,6 +168,8 @@ _memory:
 | Q132 | The `@` file list caps what it shows, not what it reads: the lister reads every path (still under the two-second `git ls-files` limit or the four-level walk), narrows them by the typed text, and draws at most 200 matches, so any file in the folder can be found by typing its name. This reads 020.007's D9 cap of 200 as a display cap and amends D9's wording. Built as a follow-up row of 020.007 before the crate passes to 020.010 cut 2. | The Opus medium Z2 review of 020.007 (P2-5) found a file past the first 200 listed paths could not be found, and the fix round left the choice to the operator in ADR-004. Asked, the operator chose "Cap the matches (Recommended)" on 2026-12-04 at about 18:40. | Keeping the cap before narrowing, as D9 was written | the state folder's `review-020-007-z2-r1.md` P2-5; `020-terminal-ux-build/007-composer-extras/decision-record.md` ADR-004 |
 | Q133 | The 020 build runs more DeepSeek Flash max workers at once: the 020 goal's D5 cap rises from 4 to 8, one change per brief, never two live workers on one file, and every full suite still runs through `suite-lock.sh`. The cut 2 orchestrator fans out its steps on separate files, and the 020.011 build plans its waves for the wider cap. | The operator wrote "Increase parallelism if possible with deepseeks" on 2026-12-04 at about 20:45. The coordinator set 8, not unlimited, because parallel full suites pushed the machine load to 12 to 15 on 2026-11-30 and made timing tests fail falsely. | Unlimited workers; keeping 4 | the state folder's `unit-brief.md` and `unit-020-010-task.md`; `020-terminal-ux-build/goal.md` D5 |
 | Q134 | The crate moves from `.skilled/crates/bots-tui/` under the skill's `runtime/` (Q109) right after the 020.011 review and its fixes, before 008's after set, which does not depend on the path. Goal criterion 6's path is amended in the same change. A separate Opus review of reference repos for agent-loop logic and terminal UI/UX runs beside the build as `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/`, outside this epic so its frozen child count stays 20. | The operator wrote "Btw i still see a crated folder inside skilled Instead of inside the skill" and asked for "fresh opus" to review a list of repos into the context folder, then chose "Right after 011 review (Recommended)" and "C) New child of 004 (Recommended)" on 2026-12-05. | Moving the crate before the 011 review; the review as a new top-level packet or skipped docs | the state folder's ledger |
+| Q135 | One fresh Fable 5.2 high review of the reference repos runs beside the Opus one and gives final recommendations in four parts: Logic, Terminal App UX, Terminal App Visual UI and Other. This is a one-off exception to Q127, scoped to that review; build reviews stay on Opus medium. | The operator wrote "ask fresh fable 5.2 high to review it too and give final recommendations split into Logic, Terminal App UX, Termianl App visual UI, and 'other' not fitting these categories" on 2026-12-05. | Opus only, per Q127 | `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/fable-review.md` |
+| Q136 | 020.011's AC-011 real-window check closes as Waived: ADR-007 is confirmed, because agents may not drive the operator's own terminal windows. The check stays as a step the operator runs when opening the app, and the screenshot harness and the computed contrast cover the drawn colours. | The Opus medium Z2 of 020.011 found ADR-007 still awaiting confirmation. Asked, the operator chose "Confirm the waiver (Recommended)" on 2026-12-05. | AC-011 back to Pending until the operator runs it | `020-terminal-ux-build/011-desktop-grade-look/decision-record.md` ADR-007; the state folder's `review-020-011-z2-r1.md` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2370,5 +2372,15 @@ Instruction and answers:
 Btw i still see a crated folder inside skilled Instead of inside the skill
 Where the reference repo review records findings -> C) New child of 004 (Recommended)
 When the crate moves -> Right after 011 review (Recommended)
+```
+### Q135
+Instruction (chat):
+```text
+ask fresh fable 5.2 high to review it too and give final recommendations split into Logic, Terminal App UX, Termianl App visual UI, and 'other' not fitting these categories
+```
+### Q136
+Question and answer:
+```text
+AC-011 real-window check -> Confirm the waiver (Recommended)
 ```
 <!-- /ANCHOR:operator-answers-verbatim -->
