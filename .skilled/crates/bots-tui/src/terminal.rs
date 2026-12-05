@@ -579,11 +579,14 @@ pub fn parse_bg_reply(bytes: &[u8]) -> Option<(u8, u8, u8)> {
     None
 }
 
-/// Whether one stretch after a device attributes escape is its settings: numbers written as digits
-/// with at least one separator between two of them.
+/// Whether one stretch after a device attributes escape is its settings: numbers written as digits,
+/// separated by ';' when there are several.
+///
+/// A terminal may name a single setting, such as one feature number, so a body with no separator is
+/// a whole reply. Requiring a separator would leave such a terminal looking as though it never
+/// answered.
 fn is_device_attributes_body(body: &[u8]) -> bool {
-    body.contains(&b';')
-        && body.iter().any(u8::is_ascii_digit)
+    body.iter().any(u8::is_ascii_digit)
         && body
             .iter()
             .all(|byte| byte.is_ascii_digit() || *byte == b';')
@@ -1031,13 +1034,28 @@ mod tests {
     }
 
     /// A terminal that answered is told apart from one that said nothing and from one whose answer
-    /// was cut off inside a reply, which is why the scan names how it ended.
+    /// was cut off inside a reply, which is why the scan names how it ended. An answer naming a
+    /// single setting is still an answer, so it ends the read the way a longer list does.
     #[test]
     fn dl_02_the_window_scan_names_how_it_ended() {
         assert_eq!(
             scan_bg_window(b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\\x1b[?62;22c"),
             BgReply {
                 page: Some((30, 30, 30)),
+                end: QueryEnd::Answered,
+            }
+        );
+        assert_eq!(
+            scan_bg_window(b"\x1b[?6c"),
+            BgReply {
+                page: None,
+                end: QueryEnd::Answered,
+            }
+        );
+        assert_eq!(
+            scan_bg_window(b"\x1b[?62c"),
+            BgReply {
+                page: None,
                 end: QueryEnd::Answered,
             }
         );
