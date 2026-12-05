@@ -432,3 +432,81 @@ describe('a conversation cleared while its run works', () => {
     expect(readConversation(file.value).messages.map((message) => message.id)).toEqual(['msg-midrun-fresh']);
   }, 120_000);
 });
+
+describe('a chat line never overtakes an earlier line of its conversation', () => {
+  /** Store two lines of one conversation and queue both, the first queued `at`, the second `later`, with ids that sort against send order. */
+  function twoLines(world: BotWorld, conversationId: string, at: Date, later: Date): { first: string; second: string; firstRequest: string } {
+    let pair: [string, string] | null = null;
+    for (let index = 0; index < 1000 && pair === null; index += 1) {
+      const a = `msg-${conversationId}-a${index}`;
+      const b = `msg-${conversationId}-b${index}`;
+      if (requestIdFor('manual-ok', `${CHAT_SOURCE}:${b}`) < requestIdFor('manual-ok', `${CHAT_SOURCE}:${a}`)) pair = [a, b];
+    }
+    if (pair === null) throw new Error('no reversed pair found');
+    const [first, second] = pair;
+    const file = conversationFile(world.stateRoot, IDENTITY, conversationId);
+    if (!file.ok) throw new Error(file.reason);
+    let firstRequest = '';
+    for (const [id, text, when] of [[first, 'FIRST-LINE', at], [second, 'SECOND-LINE', later]] as const) {
+      const appended = appendMessage(file.value, humanMessage({ id, conversationId, botId: 'manual-ok', text, by: 'ada', at: when }));
+      if (!appended.ok) throw new Error(appended.reason);
+      const queued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: id, prompt: 'SEND-TIME', conversationId, now: when }, world.env);
+      if (!queued.ok) throw new Error(queued.reason);
+      if (id === first) firstRequest = queued.value.requestId;
+    }
+    return { first, second, firstRequest };
+  }
+
+  /** A runner that records each prompt, answering with the outcome the script names for that call. */
+  function scripted(outcomes: Array<'busy' | 'done'>): { prompts: string[]; runBot: (input: RunBotInput) => Promise<RunOutcome> } {
+    const prompts: string[] = [];
+    return {
+      prompts,
+      runBot: async (input) => {
+        prompts.push(input.request?.kind === 'queued' ? input.request.prompt : '');
+        const next = outcomes[prompts.length - 1] ?? 'done';
+        return next === 'busy'
+          ? { kind: 'refused', cause: 'lease-held', detail: 'held by pid 1', runId: null, recordPath: null, itemId: null }
+          : { kind: 'completed', runId: `run-hold-${prompts.length}`, recordPath: null, answer: `REPLY-${prompts.length}` };
+      },
+    };
+  }
+
+  it('leaves a later line in the inbox while an earlier line of the same conversation waits for its not-before time', async () => {
+    const world = botWorld();
+    const lines = twoLines(world, 'held', new Date(Date.now() - 2_000), new Date(Date.now() - 1_000));
+    const inboxFile = join(queueOf(world).inbox, `${lines.firstRequest}.json`);
+    const waiting = JSON.parse(readFileSync(inboxFile, 'utf8')) as Record<string, unknown>;
+    writeFileSync(inboxFile, JSON.stringify({ ...waiting, notBefore: new Date(Date.now() + 60_000).toISOString() }));
+    const runner = scripted(['done']);
+    const drained = await drain(world, { runBot: runner.runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(runner.prompts).toEqual([]);
+    expect(entries(queueOf(world).inbox)).toHaveLength(2);
+  }, 120_000);
+
+  it('leaves a later line in the inbox once an earlier line of the same conversation is deferred in the same pass', async () => {
+    const world = botWorld();
+    twoLines(world, 'busy', new Date(Date.now() - 2_000), new Date(Date.now() - 1_000));
+    const runner = scripted(['busy', 'done']);
+    const drained = await drain(world, { runBot: runner.runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(runner.prompts).toHaveLength(1);
+    expect(runner.prompts[0]).toContain('FIRST-LINE');
+    expect(entries(queueOf(world).inbox)).toHaveLength(2);
+  }, 120_000);
+
+  it('runs two lines queued in the same millisecond in the order the conversation file holds them', async () => {
+    const world = botWorld();
+    const same = new Date(Date.now() - 1_000);
+    twoLines(world, 'tied', same, same);
+    const runner = scripted(['done', 'done']);
+    const drained = await drain(world, { runBot: runner.runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(runner.prompts[0]).toContain('FIRST-LINE');
+    expect(runner.prompts[0]).not.toContain('SECOND-LINE');
+  }, 120_000);
+});

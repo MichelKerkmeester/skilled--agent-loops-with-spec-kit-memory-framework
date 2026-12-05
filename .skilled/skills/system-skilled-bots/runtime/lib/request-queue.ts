@@ -385,26 +385,70 @@ export function listInbox(folders: QueueFolders): string[] {
   return listFolder(folders.inbox);
 }
 
+/** The few fields of a queued request the drain orders and holds by, read without validating the whole request. */
+interface RequestPeek {
+  at: string;
+  conversationId: string | null;
+  idempotencyKey: string | null;
+}
+
+function peekRequest(path: string): RequestPeek {
+  const peek: RequestPeek = { at: '', conversationId: null, idempotencyKey: null };
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
+    if (typeof parsed !== 'object' || parsed === null) return peek;
+    const raw = parsed as { enqueuedAt?: unknown; conversationId?: unknown; idempotencyKey?: unknown };
+    if (typeof raw.enqueuedAt === 'string' && !Number.isNaN(Date.parse(raw.enqueuedAt))) peek.at = new Date(raw.enqueuedAt).toISOString();
+    if (typeof raw.conversationId === 'string' && raw.conversationId !== '') peek.conversationId = raw.conversationId;
+    if (typeof raw.idempotencyKey === 'string') peek.idempotencyKey = raw.idempotencyKey;
+  } catch {
+    // A request that cannot be read sorts by its name alone and belongs to no conversation.
+  }
+  return peek;
+}
+
+/** The conversation a queued request in one queue folder belongs to, or null for none or for a file that cannot be read. */
+export function requestConversation(folder: string, name: string): string | null {
+  return peekRequest(join(folder, name)).conversationId;
+}
+
 /**
  * Every entry in the watched folder in the order its requests were queued:
  * by `enqueuedAt`, then by name. A request id is a hash, so name order alone
  * would run two quick lines of one chat in either order, and the earlier line
- * could then be answered after the later one. An entry that does not parse
- * keeps its place by name, so the drain still meets it and quarantines it.
+ * could then be answered after the later one. Requests of one conversation
+ * that share a millisecond are put in the order `positionOf` gives, the place
+ * of each one's message in the conversation file, so a burst queued in one
+ * loop still runs in send order. An entry that does not parse keeps its place
+ * by name, so the drain still meets it and quarantines it.
  */
-export function listInboxInSendOrder(folders: QueueFolders): string[] {
-  const stamped = listInbox(folders).map((name) => {
-    let at = '';
-    try {
-      const parsed: unknown = JSON.parse(readFileSync(join(folders.inbox, name), 'utf8'));
-      const value = typeof parsed === 'object' && parsed !== null ? (parsed as { enqueuedAt?: unknown }).enqueuedAt : undefined;
-      if (typeof value === 'string' && !Number.isNaN(Date.parse(value))) at = new Date(value).toISOString();
-    } catch {
-      // A request that cannot be read sorts by its name alone.
-    }
-    return { name, at };
-  });
+export function listInboxInSendOrder(folders: QueueFolders, positionOf?: (conversationId: string, idempotencyKey: string) => number): string[] {
+  const stamped = listInbox(folders).map((name) => ({ name, ...peekRequest(join(folders.inbox, name)) }));
   stamped.sort((left, right) => (left.at === right.at ? (left.name < right.name ? -1 : left.name > right.name ? 1 : 0) : left.at < right.at ? -1 : 1));
+  if (positionOf !== undefined) {
+    // Within one millisecond, each conversation's entries keep the slots they hold and are dealt into them in file order.
+    let start = 0;
+    while (start < stamped.length) {
+      let end = start;
+      while (end < stamped.length && stamped[end].at === stamped[start].at) end += 1;
+      const byConversation = new Map<string, number[]>();
+      for (let index = start; index < end; index += 1) {
+        const entry = stamped[index];
+        if (entry.conversationId === null || entry.idempotencyKey === null) continue;
+        byConversation.set(entry.conversationId, [...(byConversation.get(entry.conversationId) ?? []), index]);
+      }
+      for (const [conversationId, slots] of byConversation) {
+        if (slots.length < 2) continue;
+        const ordered = slots
+          .map((slot) => stamped[slot])
+          .sort((left, right) => positionOf(conversationId, left.idempotencyKey as string) - positionOf(conversationId, right.idempotencyKey as string));
+        slots.forEach((slot, index) => {
+          stamped[slot] = ordered[index];
+        });
+      }
+      start = end;
+    }
+  }
   return stamped.map((entry) => entry.name);
 }
 

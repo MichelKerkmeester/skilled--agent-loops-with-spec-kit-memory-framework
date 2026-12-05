@@ -10,16 +10,20 @@ import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { answerItem } from '../lib/answer.js';
 import { noticeKey, readQueueEntry } from '../lib/channel-queue.js';
+import { appendMessage, CHAT_SOURCE, conversationFile, humanMessage, removeConversation } from '../lib/conversation.js';
 import { createDesktopSender, deliverRecord, NO_SEND_ENTRY, QUIET_FAILURE_EVIDENCE, resolveDeliveryEntries } from '../lib/delivery.js';
 import { holdForBot, listNeedsYouItems } from '../lib/needs-you.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { failureNoticeQuestion, readRoutineState } from '../lib/routine-state.js';
+import { enqueueFromCheckout, queuePaths } from '../lib/request-queue.js';
 import { runBot } from '../lib/runner.js';
 import { deliveryClaimFolder, generationStampFile, identityStatePaths, recordFile } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { cleanupTemp, tempDir, writeConfig } from './support.js';
 import { approveBots, botWorld, IDENTITY, writeBot } from './runner-support.js';
+import { drain } from './queue-support.js';
 
 import type { DeliveryMessage, DeliverySenders, SendResult } from '../lib/delivery.js';
 import type { RunExit, RunRecord } from '../lib/run-record.js';
@@ -111,6 +115,14 @@ describe('IO-03 one failure notice per streak', () => {
     expect(asked[0]).toMatchObject({ channel: 'telegram', state: 'queued' });
     expect(resolveDeliveryEntries(delivery, completed, null, 3)).toEqual([{ channel: 'desktop', target: 'desktop:team', state: 'queued', evidence: null }]);
     expect(resolveDeliveryEntries(delivery, failed, null, null)).toEqual([{ channel: 'desktop', target: 'desktop:oncall', state: 'queued', evidence: null }]);
+  });
+
+  it('sends a chat run its reply alone, and a failed chat run also to the failure targets, which carry no chat text', () => {
+    const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall'] };
+    expect(resolveDeliveryEntries(delivery, completed, 'telegram:42', null).map((entry) => entry.target)).toEqual(['telegram:42']);
+    expect(resolveDeliveryEntries(delivery, failed, 'telegram:42', null).map((entry) => entry.target)).toEqual(['telegram:42', 'desktop:oncall']);
+    const noOverride = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: null };
+    expect(resolveDeliveryEntries(noOverride, failed, 'telegram:42', null).map((entry) => entry.target)).toEqual(['telegram:42']);
   });
 
   it('sends one failure notice over three failed runs of one bot and records each as the last run', async () => {
@@ -474,3 +486,32 @@ describe('delivery through the runner', () => {
   });
 });
 
+describe('a resumed chat run', () => {
+  it('answers the chat that asked, and appends nothing to a conversation reset while it was parked', async () => {
+    const world = botWorld();
+    writeBot(world, 'chat-ask', bot('chat-ask', '{targets: [desktop:team]}', 'STUB:decide=Merge the fix branch or open a PR?\nSTUB:option=merge\n'));
+    const file = conversationFile(world.stateRoot, IDENTITY, 'chat-parked');
+    if (!file.ok) throw new Error(file.reason);
+    const asked = appendMessage(file.value, humanMessage({ id: 'telegram:update:500', conversationId: 'chat-parked', botId: 'chat-ask', text: '@chat-ask ship it?', by: 'ada' }));
+    if (!asked.ok) throw new Error(asked.reason);
+    const queued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'chat-ask', source: CHAT_SOURCE, eventId: 'telegram:update:500', prompt: 'SEND-TIME', delivery: 'telegram:42', conversationId: 'chat-parked' }, world.env);
+    if (!queued.ok) throw new Error(queued.reason);
+    const parked = await drain(world);
+    if (!parked.ok) throw new Error(parked.reason);
+    const item = listNeedsYouItems(world.stateRoot, IDENTITY).items[0]?.item;
+    if (item === undefined) throw new Error('the chat run did not park');
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'terminal' });
+    if (!answered.ok) throw new Error(answered.reason);
+    const resume = JSON.parse(readFileSync(join(queuePaths(world.stateRoot, IDENTITY).inbox, `${answered.value.requestId}.json`), 'utf8')) as Record<string, unknown>;
+    expect(resume.delivery).toBe('telegram:42');
+
+    const removed = removeConversation(world.stateRoot, IDENTITY, 'chat-parked');
+    if (!removed.ok) throw new Error(removed.reason);
+    const resumed = await drain(world);
+    if (!resumed.ok) throw new Error(resumed.reason);
+    expect(existsSync(file.value)).toBe(false);
+    const runId = resumed.value.lines[0]?.runId ?? null;
+    expect(recordOf(world, runId).delivery.map((entry) => entry.target)).toEqual(['telegram:42']);
+  }, 120_000);
+});

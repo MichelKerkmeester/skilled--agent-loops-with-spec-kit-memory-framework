@@ -70,7 +70,7 @@ Each chat keeps its own conversation file. A Slack thread or a Telegram topic ke
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The work went red first: four transport cases and two drain cases failed before the build (`evidence/red-*.txt`). Then came the build, the new cases and typecheck. The eight scenarios ran sixteen times, once each on the stub executor and once each on pi GLM 5.3 Flash. Three pi-worker DeepSeek workers drove those runs in detached tmux sessions under `env -i`, and their grades were checked against the raw logs (`evidence/scenario-runs.md`, `evidence/scenario-logs/`). The full suite then ran through `suite-lock.sh` (`evidence/gates.txt`). Review r1 found two P1 and seven P2 issues; each fix went red first (`evidence/r1/`), and the two changed scenarios, BOT-114 and BOT-117, ran again on both executors.
+The work went red first: four transport cases and two drain cases failed before the build (`evidence/red-*.txt`). Then came the build, the new cases and typecheck. The eight scenarios ran sixteen times, once each on the stub executor and once each on pi GLM 5.3 Flash. Three pi-worker DeepSeek workers drove those runs in detached tmux sessions under `env -i`, and their grades were checked against the raw logs (`evidence/scenario-runs.md`, `evidence/scenario-logs/`). The full suite then ran through `suite-lock.sh` (`evidence/gates.txt`). Review r1 found two P1 and seven P2 issues; each fix went red first (`evidence/r1/`), and the two changed scenarios, BOT-114 and BOT-117, ran again on both executors. Review r2 found one P1 and five P2 issues; each behaviour fix went red first (`evidence/r2/`), BOT-117 gained a busy-bot turn, and both changed scenarios ran again with the harness lines kept in each copied log.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -86,6 +86,7 @@ The work went red first: four transport cases and two drain cases failed before 
 | Message id `<channel>:<platform id>` instead of ADR-002's `msg-<channel>-<id>` | The request key stays `chat:<channel>:<id>`, so a transport's event id and dedupe are unchanged |
 | One `storeChannelMessage` for all four transports | One copy of the address, secret and bound checks before the append, not four |
 | Review r1: drain in send order, recheck before the reply, reply only to the asking chat, clear kept blocks | Each closes a path by which a chat saw or kept text it should not have |
+| Review r2: hold a conversation's later lines, carry the chat through a resume, keep failure alerts, append without create | No line overtakes an earlier one, a resumed run answers the same chat, and a cleared conversation stays cleared |
 <!-- /ANCHOR:decisions -->
 
 ---

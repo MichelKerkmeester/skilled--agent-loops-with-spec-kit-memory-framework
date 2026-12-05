@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |light| tests/conversation.vitest.ts (55 tests | 1 failed | 54 skipped) 6ms
+     × refuses to recreate a cleared conversation, and appends to one that is there 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |light| tests/conversation.vitest.ts > an append that must not create the file > refuses to recreate a cleared conversation, and appends to one that is there
+AssertionError: expected { ok: true, value: { …(9) } } to match object { ok: false, …(1) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "conversation-cleared",
++   "ok": true,
+  }
+
+ ❯ tests/conversation.vitest.ts:924:65
+    922|     if (!file.ok) throw new Error(file.reason);
+    923|     const reply = botMessage({ conversationId: 'nocreate', botId: 'hel…
+    924|     expect(appendMessage(file.value, reply, { create: false })).toMatc…
+       |                                                                 ^
+    925|     expect(existsSync(file.value)).toBe(false);
+    926|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  20:05:58
+   Duration  199ms (transform 91ms, setup 0ms, import 138ms, tests 6ms, environment 0ms)
+

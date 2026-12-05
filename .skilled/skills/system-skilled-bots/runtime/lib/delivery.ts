@@ -159,9 +159,11 @@ export function parseTarget(target: string): { channel: string; known: boolean }
  * every send.
  *
  * The reply target is the request's, never the definition's, so a
- * chat-started run answers the chat that asked and nobody else: the notice
- * of a chat run is built from that chat's own conversation, so a declared
- * target, which may be another chat or a team channel, never receives it.
+ * chat-started run answers the chat that asked: its reply and a parked
+ * question are built from that chat's own conversation, so the bot's
+ * declared targets, which may be another chat or a team channel, never get
+ * them. A failed chat run still alerts the failure targets, because a failure
+ * notice carries no chat text.
  *
  * @returns One `queued` entry per target, or the single no-send entry.
  */
@@ -171,7 +173,11 @@ export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit,
   const failed = exit.class !== null && !parked;
   // A refusal is not part of the streak, so a classed one always tells its targets.
   const quiet = failed && (exit.refusal === undefined || exit.refusal === null) && failureStreak !== null && failureStreak > 1;
-  const declared = replyTarget !== null || delivery === null || delivery.mode === 'local-only' || quiet ? [] : (failed && delivery.onFailure !== null ? delivery.onFailure : delivery.targets);
+  const declared = delivery === null || delivery.mode === 'local-only' || quiet
+    ? []
+    : failed && delivery.onFailure !== null
+      ? delivery.onFailure
+      : replyTarget !== null ? [] : delivery.targets;
   const asked = replyTarget === null ? [] : [replyTarget];
   const targets = [...new Set([...asked, ...declared].map((target) => target.trim()).filter((target) => target !== ''))];
   if (targets.length === 0) return quiet ? [{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }] : [{ ...NO_SEND_ENTRY }];

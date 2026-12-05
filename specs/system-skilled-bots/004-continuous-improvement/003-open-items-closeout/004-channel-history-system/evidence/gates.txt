@@ -34,3 +34,20 @@ $ validate-playbook-package.cjs --package system-skilled-bots
 PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=104 categories=17 operator=98 routing_gold_excluded=6 violations=0 warnings=0
 
 Delta against the round start: +9 tests (1714 to 1723)
+
+Review r2 round, run from the final tree
+
+$ npm run typecheck
+tc-exit=0
+
+$ suite-lock.sh <runtime> npm test
+ Test Files  81 passed (81)
+      Tests  1729 passed (1729)
+   Duration  340.95s (transform 4.34s, setup 0ms, import 11.68s, tests 2005.54s, environment 3ms)
+exit=0
+warning lines: 1, the same cli-opencode lineage WARN line as the baseline
+
+$ validate-playbook-package.cjs --package system-skilled-bots
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=104 categories=17 operator=98 routing_gold_excluded=6 violations=0 warnings=0
+
+Delta against the round start: +6 tests (1723 to 1729)

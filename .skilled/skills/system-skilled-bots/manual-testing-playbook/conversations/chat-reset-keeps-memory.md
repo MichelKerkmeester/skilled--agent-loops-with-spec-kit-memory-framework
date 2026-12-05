@@ -1,7 +1,7 @@
 ---
 title: "BOT-114 -- A chat reset clears its conversation and keeps the bot's memory"
 description: "This scenario validates the conversations for `BOT-114`. It holds one Telegram exchange through the local stand-in, writes one memory fact, sends `/reset` from the chat and `bots chat --reset` from the shell, and proves each removes only the conversation file while the memory file keeps its bytes, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-114 -- A chat reset clears its conversation and keeps the bot's memory
@@ -168,7 +168,7 @@ The setup and send lines, each drain and exit, each `roles:` line, the conversat
 
 ### Failure Triage
 
-1. `chat-hears=This message names no bot` after `/reset`: the reset branch did not match. Read `isResetCommand` in `runtime/lib/conversation.ts`.
+1. `chat-hears=This message names no bot` after `/reset`: the reset branch did not match. Read `resetCommand` in `runtime/lib/conversation.ts`.
 2. `memory unchanged` missing: something wrote the memory file. Read `removeConversation`, which touches one conversation file.
 3. The in-run reset exits 0: the chat bar in `.skilled/bin/bots.cjs` no longer lists the reset as a write.
 4. Exit 3 on a drain: the recursion guard fired. Start the block from a clean shell.

@@ -93,6 +93,7 @@ and findings belong here.
 | Docs (T022) | Done | `evidence/docs-lines.txt` |
 | Gates (T018) | Done | `evidence/gates.txt` |
 | Review r1 (REVISE 0/2/7) | Fixed | All nine findings fixed red then green, tasks T024 to T032; red output in `evidence/r1/` |
+| Review r2 (REVISE 0/1/5) | Fixed | All six findings fixed, behaviour fixes red then green, tasks T033 to T038; red output in `evidence/r2/` |
 | Review (AC-012) | Pending | The coordinator's next review round |
 
 ### Deviations and findings
@@ -108,6 +109,9 @@ and findings belong here.
 | Dead export removed | `renderChannelBlock` lost its four callers and was removed with its test |
 | Older tests changed | Three tests built a chat request with no stored human message; under the dispatch rule that reads as a cleared message, so each now stores its message first |
 | Deferred-chat notice | Not built: the render-at-dispatch change does not touch the path that notice needs, so it stays with the later child |
+| Busy-bot order | Fixed at review r2: a conversation with an earlier request running, not yet due or deferred holds its later requests; a same-millisecond tie goes by the place in the file |
+| Resumed chat runs | Fixed at review r2: the item carries `replyTarget` and `askedMessageId`, so a resume answers the same chat and only while its message stands. Terminal and `bots chat --message` runs have no reply target, and the docs say their notices reach the declared targets |
+| Failure alerts | Coordinator decision at review r2: a failed chat run keeps the bot's `onFailure` targets; only the reply and a parked question are limited to the asking chat |
 | Inbox order | Fixed at review r1: the drain takes the inbox by `enqueuedAt`, then name. BOT-117 turn 4 sends two lines before any run |
 | Finished request blocks | Review r1 choice: a reset, a delete and a prune also replace the send-time block in `done/` and `quarantine/` requests of that conversation. A waiting or running request is left alone, because a drain can move it at any moment; such a request still runs on its send-time block and appends no reply. Recorded in ADR-007 |
 | Slack run thread | Review r1 choice: a reply under a message this host posted in the chat keeps the chat conversation and is answered in that thread. Recorded in ADR-001 |

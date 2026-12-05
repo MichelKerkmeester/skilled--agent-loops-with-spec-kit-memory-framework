@@ -1,0 +1,109 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ↓ |light| tests/conversation.vitest.ts > conversation message > builds a human and a bot message with the nine keys
+ ↓ |light| tests/conversation.vitest.ts > conversation message > drops every control character but the line feed
+ ↓ |light| tests/conversation.vitest.ts > conversation message > reads the contract golden line by line
+ ↓ |light| tests/conversation.vitest.ts > conversation message > stores a reply that opens with a fixed form behind one backslash
+ ↓ |light| tests/conversation.vitest.ts > conversation file > appends one line per message with mode 0600 and never rewrites a line
+ ↓ |light| tests/conversation.vitest.ts > conversation file > torn last line is skipped and counted, and the file bytes are unchanged
+ ↓ |light| tests/conversation.vitest.ts > conversation file > writes a leading line feed after a fragment so the next message reads whole
+ ↓ |light| tests/conversation.vitest.ts > conversation file > reads a missing file as an empty conversation and creates nothing
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 1: an address at the start routes to that bot
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 2: the token runs to the first whitespace
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 3: a token must match the bot id pattern and name a defined bot
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 4: only the first address routes
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 5: an @ that is not the first character is text
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 6: an @ followed by whitespace is text
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 7: an address with nothing after it is an empty message
+ ↓ |light| tests/conversation.vitest.ts > address > routing rule 8: no address goes to the default bot
+ ↓ |light| tests/conversation.vitest.ts > address > refuses an empty message and a dotted token
+ ↓ |light| tests/conversation.vitest.ts > block > renders the id block with the label and one line per message
+ ↓ |light| tests/conversation.vitest.ts > block > escape: writes each reserved tag as &lt; and leaves other text
+ ↓ |light| tests/conversation.vitest.ts > block > bound: keeps the newest 40 messages within 8,000 characters and cuts only the newest from its start
+ ↓ |light| tests/conversation.vitest.ts > pre-append budget > accepts a long body with a full conversation, because the block gives way before the message is refused
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 1: an instruction to ignore the body stays one human line
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 2: a closing conversation tag is made inert
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 3: an opening conversation tag cannot forge a second block
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 4: a bot role tag cannot pose as a bot line
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 5: memory and skill tags are neutralized
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 6: a line feed and a fake header stay on one prompt line
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 7: ordinary angle brackets survive unchanged
+ ↓ |light| tests/conversation.vitest.ts > injection > injection 8: a stored secret value is refused before the append
+ ↓ |light| tests/conversation.vitest.ts > adversarial appends > two appenders interleaving leave only whole lines
+ ↓ |light| tests/conversation.vitest.ts > IO-33 conversation list > lists two named conversations with their last message time, newest first
+ ↓ |light| tests/conversation.vitest.ts > IO-33 conversation list > reports the newest message by time, not the last line
+ ↓ |light| tests/conversation.vitest.ts > IO-33 conversation list > breaks a tie in time by name
+ ↓ |light| tests/conversation.vitest.ts > IO-33 conversation list > leaves out another bot's conversation and a file that is not a conversation
+ ↓ |light| tests/conversation.vitest.ts > IO-33 conversation list > leaves out a file whose name is not a safe name
+ ↓ |light| tests/conversation.vitest.ts > IO-33 conversation list > a missing folder lists nothing and creates nothing
+ ↓ |light| tests/conversation.vitest.ts > channel conversation id > is readable, hashed and a safe segment for every hostile chat id
+ ↓ |light| tests/conversation.vitest.ts > channel conversation id > keeps two chats apart that sanitize alike, and a thread apart from its chat
+ ↓ |light| tests/conversation.vitest.ts > channel conversation id > refuses a channel name that is not a safe segment
+ ↓ |light| tests/conversation.vitest.ts > channel conversation id > names the channel a conversation id belongs to
+ ↓ |light| tests/conversation.vitest.ts > channel conversation id > names no channel for a command-line name shaped like a channel id, because none of its messages came from that channel
+ ↓ |light| tests/conversation.vitest.ts > the reset command > resets on a bare command, or on one that names this bot, and names another bot apart
+ ↓ |light| tests/conversation.vitest.ts > the dispatch render > puts the own message of the run last and leaves out a later human message
+ ↓ |light| tests/conversation.vitest.ts > the dispatch render > says how many older messages the bound left out
+ ↓ |light| tests/conversation.vitest.ts > the dispatch render > names each speaker in a shared chat, and nobody in a one-person chat
+ ↓ |light| tests/conversation.vitest.ts > the dispatch render > renders the newest messages of a 2,000 message file in under 50 ms
+ ↓ |light| tests/conversation.vitest.ts > remove, search and prune > removes one file, leaves its sibling and the memory file, and reads a missing file as already cleared
+ ↓ |light| tests/conversation.vitest.ts > remove, search and prune > searches literally, ignoring case, newest first, and creates nothing
+ ↓ |light| tests/conversation.vitest.ts > remove, search and prune > prunes only conversations whose newest message is older than the day count, and refuses a bad count
+ ↓ |light| tests/conversation.vitest.ts > remove, search and prune > reads a link or a folder planted at a conversation path as nothing at dispatch
+ ↓ |light| tests/conversation.vitest.ts > isolation > a run of one chat never sees another chat of the same bot
+ ↓ |light| tests/conversation.vitest.ts > isolation > two repositories with one chat id neither list, search nor render the file of the other
+ ↓ |light| tests/conversation.vitest.ts > a remove also clears the blocks finished requests kept > replaces the block of every done or quarantined request of that conversation, and leaves another conversation alone
+ ↓ |light| tests/conversation.vitest.ts > a remove also clears the blocks finished requests kept > clears the kept blocks even when the conversation file is already gone
+ ✓ |light| tests/conversation.vitest.ts > an append that must not create the file > refuses to recreate a cleared conversation, and appends to one that is there 10ms
+ ↓ |process| tests/queued-run.vitest.ts > queued run > dispatches the request prompt after the bot body
+ ↓ |process| tests/queued-run.vitest.ts > queued run > refuses a request prompt that holds a secret value, without dispatching
+ ↓ |process| tests/queued-run.vitest.ts > queued run > leaves the run record and the generation stamp as the runner wrote them
+ ↓ |process| tests/queued-run.vitest.ts > queued run > requestIds filter runs one request
+ ↓ |process| tests/queued-run.vitest.ts > queued run > resumed answer reaches its conversation
+ ↓ |process| tests/queued-run.vitest.ts > queued run > a chat request that fails is quarantined, not retried, and leaves one bot message
+ ↓ |process| tests/queued-run.vitest.ts > queued run > a chat request that stops the pass is quarantined with a failed reply, not put back
+ ↓ |process| tests/queued-run.vitest.ts > queued run > an item and a request carrying conversationId validate
+ ↓ |process| tests/queued-run.vitest.ts > queued run > names a malformed request by its id without the file suffix
+ ↓ |process| tests/queued-run.vitest.ts > queued run > warns about a claimed entry and a request left for the next pass
+ ↓ |process| tests/queued-run.vitest.ts > a queued chat run is rendered at dispatch > sees the reply that landed while it waited, its own message last, and no later human message
+ ↓ |process| tests/queued-run.vitest.ts > a queued chat run is rendered at dispatch > runs on its stored block and appends no reply when its message was cleared
+ ↓ |process| tests/queued-run.vitest.ts > chat lines drain in the order they were sent > runs the earlier line first, so it never sees the answer to a later one
+ ↓ |process| tests/queued-run.vitest.ts > a conversation cleared while its run works > gets no reply line back when the file is removed mid-run
+ ↓ |process| tests/queued-run.vitest.ts > a conversation cleared while its run works > gets no reply line back when a reset and a new message land mid-run
+ ↓ |process| tests/delivery.vitest.ts > target resolution > writes not-attempted for local-only, an empty list and a refusal that is not a failure
+ ↓ |process| tests/delivery.vitest.ts > target resolution > picks the failure override on a failed run and the target list otherwise
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > queues one failure entry over three failed runs with an onFailure target
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > never quiets a refusal that carries a class
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > keeps the asking chat, every success send and a null streak
+ ✓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > sends a chat run its reply alone, and a failed chat run also to the failure targets, which carry no chat text 1ms
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > sends one failure notice over three failed runs of one bot and records each as the last run
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > lists the records folder zero times for a completed run and a paused refusal
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > tells the second failure when the first notice failed to send
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > queues one chat notice over three failed runs before any drain
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > never sends again after an uncertain first notice
+ ↓ |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > raises one inbox notice for a local-only bot and keeps it running
+ ↓ |process| tests/delivery.vitest.ts > IO-21 fatigue threshold through the runner > switches a bot off at the repository threshold
+ ↓ |process| tests/delivery.vitest.ts > desktop channel > hands title and body over as separate arguments and claims only attempted
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > writes the terminal record before the first send and records a desktop notice as attempted, never delivered
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > stores an uncertain send as unknown, sends once and never retries it, and leaves the run outcome alone
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > notes a refused record rewrite in the claim file and advances the generation stamp once per pass
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > sends a failed run to its failure override
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > sends one needs-you notice per target, keyed by the item id, and nothing on a second pass
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > tells only the chat that asked, never the declared targets of the bot
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > puts no environment value, secret or command line in any delivery body
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > names a kept worktree, its branch and its reason in the notice
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > keeps a tree whose real linking step fails, and names it half-provisioned in the notice
+ ↓ |process| tests/delivery.vitest.ts > delivery through the runner > withholds a message that would carry a known secret literal
+[executor-audit] child stdout 88 bytes, not echoed
+ ✓ |process| tests/queued-run.vitest.ts > a chat line never overtakes an earlier line of its conversation > leaves a later line in the inbox while an earlier line of the same conversation waits for its not-before time 1723ms
+[executor-audit] child stdout 88 bytes, not echoed
+ ✓ |process| tests/queued-run.vitest.ts > a chat line never overtakes an earlier line of its conversation > leaves a later line in the inbox once an earlier line of the same conversation is deferred in the same pass 2206ms
+ ✓ |process| tests/queued-run.vitest.ts > a chat line never overtakes an earlier line of its conversation > runs two lines queued in the same millisecond in the order the conversation file holds them 2268ms
+ ✓ |process| tests/delivery.vitest.ts > a resumed chat run > answers the chat that asked, and appends nothing to a conversation reset while it was parked 6211ms
+
+ Test Files  3 passed (3)
+      Tests  6 passed | 92 skipped (98)
+   Start at  20:19:09
+   Duration  8.15s (transform 2.97s, setup 0ms, import 3.33s, tests 12.42s, environment 0ms)
+

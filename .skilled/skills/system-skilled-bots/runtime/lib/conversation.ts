@@ -11,7 +11,7 @@
 // of what was said and a rewrite would be a second version of it.
 
 import { createHash } from 'node:crypto';
-import { appendFileSync, closeSync, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, unlinkSync } from 'node:fs';
+import { appendFileSync, closeSync, constants as fsConstants, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, unlinkSync, writeSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { BOT_ID_PATTERN, readDefinition } from './definition.js';
@@ -322,15 +322,39 @@ function endsWithoutLineFeed(path: string): boolean {
  * written once and never rewritten, and the leading line feed after a torn
  * fragment keeps that fragment from swallowing the next message.
  *
- * @returns The message that was written, or `conversation-append-failed` with the errno code.
+ * With `create: false` the file is opened for append without the create flag,
+ * so a conversation a reset removed is never brought back by a late reply: a
+ * missing file is `conversation-cleared`, and a write that races an unlink
+ * lands on the removed file, never in a new one.
+ *
+ * @returns The message that was written, `conversation-cleared`, or `conversation-append-failed` with the errno code.
  */
-export function appendMessage(path: string, message: ConversationMessage): Result<ConversationMessage> {
+export function appendMessage(path: string, message: ConversationMessage, options: { create?: boolean } = {}): Result<ConversationMessage> {
   const valid = validateMessage(message);
   if (!valid.ok) return valid;
+  const line = (lead: string): string => `${lead}${JSON.stringify(valid.value)}\n`;
+  if (options.create === false) {
+    let fd: number;
+    try {
+      fd = openSync(path, fsConstants.O_WRONLY | fsConstants.O_APPEND);
+    } catch (error: unknown) {
+      const code = (error as NodeJS.ErrnoException | null)?.code;
+      if (code === 'ENOENT') return { ok: false, reason: 'conversation-cleared', detail: path };
+      return { ok: false, reason: 'conversation-append-failed', detail: code ?? 'unknown' };
+    }
+    try {
+      writeSync(fd, line(endsWithoutLineFeed(path) ? '\n' : ''));
+    } catch (error: unknown) {
+      const code = (error as NodeJS.ErrnoException | null)?.code;
+      return { ok: false, reason: 'conversation-append-failed', detail: code ?? 'unknown' };
+    } finally {
+      closeSync(fd);
+    }
+    return { ok: true, value: valid.value };
+  }
   try {
     mkdirSync(dirname(path), { recursive: true, mode: STATE_DIR_MODE });
-    const lead = endsWithoutLineFeed(path) ? '\n' : '';
-    appendFileSync(path, `${lead}${JSON.stringify(valid.value)}\n`, { encoding: 'utf8', mode: 0o600 });
+    appendFileSync(path, line(endsWithoutLineFeed(path) ? '\n' : ''), { encoding: 'utf8', mode: 0o600 });
   } catch (error: unknown) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
     return { ok: false, reason: 'conversation-append-failed', detail: code ?? 'unknown' };

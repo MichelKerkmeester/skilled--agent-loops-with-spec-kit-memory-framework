@@ -1,7 +1,7 @@
 ---
 title: "BOT-117 -- A chat message queued behind a running one sees that run's reply"
 description: "This scenario validates the conversations for `BOT-117`. It sends a second Telegram line through the local stand-in while the first line's run still holds the bot, then proves the second run is handed the first line, the first reply and its own line last, because the drain renders the conversation at dispatch, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-117 -- A chat message queued behind a running one sees that run's reply
@@ -81,7 +81,7 @@ roles() { pbots chat pb-chat --transcript --json --conversation "$1" | "$NODE" -
 pbots enable pb-chat; echo "exit=$?"
 # The stub run sleeps until the flag exists, so the first run holds the bot while the second line arrives.
 if [ "$VARIANT" = stub ]; then printf 'STUB:sleep-unless-flag=60\n' >> "$W/checkout/bots/pb-chat/BOT.md"; git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -qam "hold"; pbots enable pb-chat >/dev/null 2>&1; fi
-printf '@pb-chat Pick one fruit at random and name it in one word.\n@pb-chat Which fruit did you just name? Answer with the fruit only.\n@pb-chat Now pick one colour at random and name it in one word.\n@pb-chat Which colour did you just name? Answer with the colour only.\n' > "$W/conversation.txt"
+printf '@pb-chat Pick one fruit at random and name it in one word.\n@pb-chat Which fruit did you just name? Answer with the fruit only.\n@pb-chat Now pick one colour at random and name it in one word.\n@pb-chat Which colour did you just name? Answer with the colour only.\n@pb-chat Count from one to five in words.\n@pb-chat Name one planet in one word.\n@pb-chat Which planet did you just name? Answer with the planet only.\n' > "$W/conversation.txt"
 line() { sed -n "${1}p" "$W/conversation.txt"; }
 # 2. Turn 1: the first line starts a run that holds the bot.
 standin setup telegram; echo "exit=$?"
@@ -107,6 +107,23 @@ pbots drain; echo "exit=$?"
 roles "$CONV"
 pbots chat pb-chat --transcript --conversation "$CONV" | tail -4
 if [ "$VARIANT" = stub ]; then "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];let first=false,second=false;for(const n of fs.readdirSync(d)){const t=JSON.parse(fs.readFileSync(p.join(d,n),"utf8")).prompt;const a=t.indexOf("Now pick one colour"),c=t.indexOf("Which colour");if(a>=0&&c<0)first=true;if(c>=0){const b=t.lastIndexOf("<bot> stub done",c);second=a>=0&&b>a&&c>b}}console.log("send order ok: "+(first&&second))' "$W/acct/stub-receipts"; fi
+# 6. Turn 5: a line sent while the bot is busy is never overtaken by a later line of the same chat.
+rm -f "$W/acct/fast-flag"
+standin send telegram "$(line 5)"; echo "exit=$?"
+pbots drain > "$W/drain5.log" 2>&1 &
+DRAIN=$!
+for _ in $(seq 1 60); do ls "$W"/state/*/leases/*.lock >/dev/null 2>&1 && break; sleep 0.5; done
+standin send telegram "$(line 6)"; echo "exit=$?"
+pbots drain; echo "exit=$?"
+kill -0 "$DRAIN" 2>/dev/null && echo "bot still busy at the planet line"
+touch "$W/acct/fast-flag"
+wait "$DRAIN"; cat "$W/drain5.log"
+standin send telegram "$(line 7)"; echo "exit=$?"
+pbots drain; echo "exit=$?"
+echo "waiting in the inbox: $(ls "$W"/state/*/requests/inbox | wc -l | tr -d ' ')"
+roles "$CONV"
+pbots chat pb-chat --transcript --conversation "$CONV" | tail -4
+if [ "$VARIANT" = stub ]; then "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];for(const n of fs.readdirSync(d)){const t=JSON.parse(fs.readFileSync(p.join(d,n),"utf8")).prompt;const a=t.indexOf("Name one planet"),c=t.indexOf("Which planet");if(a<0||c<0)continue;console.log("bot lines between the planet line and its follow-up: "+(t.slice(a,c).match(/<bot> /g)||[]).length)}' "$W/acct/stub-receipts"; fi
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots standin roles
 ```
@@ -135,12 +152,20 @@ rm -rf "$W" && unset -f pbots standin roles
 - External: the fourth reply names the colour the third reply named.
 
 
+### Turn 5 -- a line sent while the bot is busy is never overtaken
+
+- Expected: the planet line's drain runs nothing: it names the counting request `already claimed when this pass began`, prints `1 request(s) remain in the watched folder for the next pass` and `exit=1`, because a conversation with a running request holds its later lines in the inbox. `bot still busy at the planet line` prints.
+- Expected: the follow-up's drain names two requests `ran` with `exit=0`, the planet line first, then `waiting in the inbox: 0`, and the roles end `human,human,bot,human,bot,bot`.
+- Stub: `bot lines between the planet line and its follow-up: 2`, the counting reply and the planet reply, so the follow-up was handed the planet answer.
+- External: the last reply names the planet the reply before it named. Without `bot still busy at the planet line`, the model finished before the planet line arrived, so this turn is a SKIP for timing, never a FAIL.
+
 ### Expected
 
 - `first run still working` before the flag is set.
 - The roles `human,human,bot`, then `human,human,bot,bot`.
 - Stub: `second prompt order ok: true`.
 - External: the second reply names the first reply's fruit.
+- A line sent while the bot is busy waits in the inbox and runs before the later line of its chat.
 - Two lines sent before any run drained in send order: the roles `human,human,bot,bot,human,human,bot,bot`, with the stub `send order ok: true`, or a live fourth reply naming the third reply's colour.
 
 ### Evidence
@@ -149,7 +174,7 @@ The setup and both send lines, the holder line, the background drain log, both `
 
 ### Pass / Fail
 
-- **Pass**: the second line was stored while the first run worked and its run saw the first reply before its own line, and two lines sent before any run were answered in send order.
+- **Pass**: the second line was stored while the first run worked and its run saw the first reply before its own line, two lines sent before any run were answered in send order, and a line sent while the bot was busy was answered before the later line of its chat.
 - **Fail**: the second run lacks the first reply, its own line is not last, a request runs twice or is quarantined.
 - **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, when the external holder had already finished before the second send, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 

@@ -914,3 +914,19 @@ describe('a remove also clears the blocks finished requests kept', () => {
     expect((JSON.parse(readFileSync(done, 'utf8')) as Record<string, unknown>).prompt).toBe(CLEARED_REQUEST_PROMPT);
   });
 });
+
+describe('an append that must not create the file', () => {
+  it('refuses to recreate a cleared conversation, and appends to one that is there', () => {
+    const stateRoot = tempDir();
+    const file = conversationFile(stateRoot, 'acme/tool', 'nocreate');
+    if (!file.ok) throw new Error(file.reason);
+    const reply = botMessage({ conversationId: 'nocreate', botId: 'hello', runId: 'run-1', requestId: 'rq-1', text: 'late' });
+    expect(appendMessage(file.value, reply, { create: false })).toMatchObject({ ok: false, reason: 'conversation-cleared' });
+    expect(existsSync(file.value)).toBe(false);
+
+    const first = appendMessage(file.value, humanMessage({ id: 'h1', conversationId: 'nocreate', botId: 'hello', text: 'hi', by: 'ada' }));
+    if (!first.ok) throw new Error(first.reason);
+    expect(appendMessage(file.value, reply, { create: false }).ok).toBe(true);
+    expect(readConversation(file.value).messages).toHaveLength(2);
+  });
+});
