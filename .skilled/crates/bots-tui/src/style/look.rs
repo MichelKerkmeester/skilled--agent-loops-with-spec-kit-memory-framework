@@ -143,6 +143,14 @@ pub enum Ink {
     Literal,
     /// A line a highlighted diff adds.
     Added,
+    /// The chip behind a needs-you glyph.
+    ChipQuestion,
+    /// The needs-you glyph on its chip.
+    ChipQuestionText,
+    /// The chip behind a failed glyph.
+    ChipFailed,
+    /// The failed glyph on its chip.
+    ChipFailedText,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -194,6 +202,14 @@ pub struct Inks {
     pub literal: Colour,
     /// A line a highlighted diff adds.
     pub added: Colour,
+    /// The chip behind a needs-you glyph.
+    pub chip_question: Colour,
+    /// The needs-you glyph on its chip.
+    pub chip_question_text: Colour,
+    /// The chip behind a failed glyph.
+    pub chip_failed: Colour,
+    /// The failed glyph on its chip.
+    pub chip_failed_text: Colour,
 }
 
 /// Which side of mid grey the terminal's background sits on.
@@ -331,6 +347,10 @@ pub struct Roles {
     pub tile: Role,
     /// The row the cursor is on, which patches the row it lies over.
     pub row_selected: Role,
+    /// The selected row on its band: the selected weight, drawn through the selection surface, which
+    /// carries the band's fill, so the parts that use the selected weight as plain bold stay
+    /// unbanded.
+    pub row_band: Role,
     /// The cells an in-app text selection covers, which patches the cells it lies over.
     pub selection: Role,
     /// A line of a detail column.
@@ -351,6 +371,10 @@ pub struct Roles {
     pub mark_recurring: Role,
     /// The mark for a state word this build does not know.
     pub mark_unknown: Role,
+    /// The needs-you glyph on its chip.
+    pub chip_needs_you: Role,
+    /// The failed glyph on its chip.
+    pub chip_failed: Role,
     /// The text of the operator's turn, drawn on the band behind it.
     pub turn_band: Role,
     /// The prompt mark that opens the operator's turn, drawn on the band behind it.
@@ -609,6 +633,9 @@ pub struct Look {
     guarded: bool,
     /// The surface this look is scoped to, or none for the page itself.
     surface: Option<Surface>,
+    /// Whether the selection draws no band, as when a panel holds the keys and the list's mark is
+    /// hidden.
+    held: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -876,7 +903,11 @@ fn surface_ink(pair: Pair, inks: &Inks, ink: Ink) -> Colour {
         | Ink::Code
         | Ink::Keyword
         | Ink::Literal
-        | Ink::Added => inks.get(ink),
+        | Ink::Added
+        | Ink::ChipQuestion
+        | Ink::ChipQuestionText
+        | Ink::ChipFailed
+        | Ink::ChipFailedText => inks.get(ink),
     }
 }
 
@@ -906,6 +937,10 @@ impl Inks {
             Ink::Keyword => self.keyword,
             Ink::Literal => self.literal,
             Ink::Added => self.added,
+            Ink::ChipQuestion => self.chip_question,
+            Ink::ChipQuestionText => self.chip_question_text,
+            Ink::ChipFailed => self.chip_failed,
+            Ink::ChipFailedText => self.chip_failed_text,
         }
     }
 }
@@ -1015,6 +1050,7 @@ impl Look {
             fills: None,
             guarded: true,
             surface: None,
+            held: false,
         }
     }
 
@@ -1074,6 +1110,33 @@ impl Look {
             fills: self.fills,
             guarded: self.guarded,
             surface: Some(surface),
+            held: self.held,
+        }
+    }
+
+    /// The look an open ask draws with: the ask surface where this look stands on a raised
+    /// sheet, so the ask reads as the one filled block of the detail column, and this look
+    /// unchanged anywhere else, so a page or a dock draws its ask with no fill.
+    pub const fn asking(self) -> Look {
+        match self.surface {
+            Some(Surface::Raised) => self.on(Surface::Ask),
+            _ => self,
+        }
+    }
+
+    /// The look a list behind an open panel draws with, where the selection surface draws no band,
+    /// so the selected row keeps its weight and its page inks and no fill marks it.
+    pub const fn held(self) -> Look {
+        Look {
+            sheet: self.sheet,
+            tier: self.tier,
+            mono: self.mono,
+            ascii: self.ascii,
+            polarity: self.polarity,
+            fills: self.fills,
+            guarded: self.guarded,
+            surface: self.surface,
+            held: true,
         }
     }
 
@@ -1093,6 +1156,11 @@ impl Look {
     /// The two table tiers hold no page to measure, so they take the sheet's fixed grey for the
     /// surface.
     pub fn fill(&self, surface: Surface) -> Option<Color> {
+        // A held look draws a list behind an open panel, where the focus mark is hidden, so the
+        // band under it goes too and the row keeps its selected weight alone.
+        if self.held && surface == Surface::Selection {
+            return None;
+        }
         if !self.surfaces() {
             return None;
         }
@@ -1101,6 +1169,15 @@ impl Look {
             return Some(Color::Rgb(red, green, blue));
         }
         Some(self.tier.of(self.pair(surface).fill))
+    }
+
+    /// Whether a line stands on a surface's fill: its own style carries it, as a line styled whole
+    /// does, or one of its spans does. Where the surface draws no fill no line stands on it.
+    pub fn stands_on(&self, line: &ratatui::text::Line<'_>, surface: Surface) -> bool {
+        let Some(fill) = self.fill(surface) else {
+            return false;
+        };
+        line.style.bg == Some(fill) || line.spans.iter().any(|span| span.style.bg == Some(fill))
     }
 
     /// The style a surface's whole rectangle is painted with: its fill, or none where the surfaces
@@ -1250,7 +1327,7 @@ mod tests {
     use crate::style::sheet::SHEET;
 
     /// Every ink, so a sweep can try each one without naming a role.
-    const INKS: [Ink; 22] = [
+    const INKS: [Ink; 26] = [
         Ink::Text,
         Ink::Dim,
         Ink::Accent,
@@ -1273,6 +1350,10 @@ mod tests {
         Ink::Keyword,
         Ink::Literal,
         Ink::Added,
+        Ink::ChipQuestion,
+        Ink::ChipQuestionText,
+        Ink::ChipFailed,
+        Ink::ChipFailedText,
     ];
 
     /// Every surface, so a sweep can try each one.
@@ -1892,5 +1973,62 @@ mod tests {
         ] {
             assert_eq!(polarity_of(page), want, "the polarity of {page:?}");
         }
+    }
+
+    /// A list behind an open panel keeps the weight and the page inks of its selected row while
+    /// the band goes, because the mark that would have named the band is hidden with it.
+    #[test]
+    fn held_selection_draws_no_band() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let held = look.held();
+        assert!(
+            look.fill(Surface::Selection).is_some(),
+            "the selection draws a fill at Rgb"
+        );
+        assert_eq!(
+            held.fill(Surface::Selection),
+            None,
+            "the held selection draws no band"
+        );
+        assert_eq!(
+            held.fill(Surface::Raised),
+            look.fill(Surface::Raised),
+            "a held look keeps the other surfaces"
+        );
+        assert_eq!(
+            held.on(Surface::Selection).role(|roles| roles.row),
+            look.role(|roles| roles.row),
+            "the selected row keeps its weight and its page inks"
+        );
+    }
+
+    /// An ask reads as the one filled block of the detail column where the detail stands on a
+    /// raised sheet, so the ask takes the ask surface there and keeps its own look elsewhere.
+    #[test]
+    fn asking_fills_only_a_raised_ask() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let ask = look.fill(Surface::Ask);
+        assert!(ask.is_some(), "the ask draws a fill at Rgb");
+        let raised = look.on(Surface::Raised).asking();
+        assert_eq!(
+            raised.fill(Surface::Ask),
+            ask,
+            "the raised ask keeps the ask fill"
+        );
+        assert_eq!(
+            raised.role(|roles| roles.row).bg,
+            ask,
+            "the row on the raised ask sits on the ask fill"
+        );
+        assert_eq!(
+            look.asking().role(|roles| roles.row),
+            look.role(|roles| roles.row),
+            "a page keeps the row it had"
+        );
+        assert_eq!(
+            look.on(Surface::Selection).asking().role(|roles| roles.row),
+            look.on(Surface::Selection).role(|roles| roles.row),
+            "a selection keeps the row it had"
+        );
     }
 }

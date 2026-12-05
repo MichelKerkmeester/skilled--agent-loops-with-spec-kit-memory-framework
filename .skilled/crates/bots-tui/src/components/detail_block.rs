@@ -294,8 +294,16 @@ pub fn activity_detail(
     let arrow = look.glyph(|glyphs| glyphs.arrow_to);
     let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![activity_header(state, row, width, look)]];
     // The ask is what the page exists to answer, so it stands above the facts that explain it.
+    // The open ask is the one block the eye lands on, so it stands on the ask surface in the
+    // raised column, and a page or dock look draws it as before.
     if let Some(item) = open_item(state, &row.bot_id) {
-        let mut ask = prose(&item.question, width, look.role(|roles| roles.row), look);
+        let asking = look.asking();
+        let mut ask = prose(
+            &item.question,
+            width,
+            asking.role(|roles| roles.row),
+            &asking,
+        );
         let words = format!(
             "{} {separator} {} {arrow} inbox",
             ask_word(item),
@@ -304,8 +312,8 @@ pub fn activity_detail(
         ask.extend(prose(
             &words,
             width,
-            look.role(|roles| roles.row_meta),
-            look,
+            asking.role(|roles| roles.row_meta),
+            &asking,
         ));
         blocks.push(ask);
     }
@@ -510,10 +518,13 @@ pub fn inbox_detail(
     let open = is_open(state, item);
     let mut blocks: Vec<Vec<Line<'static>>> =
         vec![vec![inbox_header(state, item, open, width, look)]];
-    let mut ask = prose(&item.question, width, strong(look), look);
+    // The open ask is the one block the eye lands on, so it stands on the ask surface in the
+    // raised column, and a page or dock look draws it as before.
+    let asking = if open { look.asking() } else { *look };
+    let mut ask = prose(&item.question, width, strong(&asking), &asking);
     for (index, option) in item.options.iter().enumerate() {
         let line = format!("  {}. {}", index + 1, printable(option));
-        ask.extend(prose(&line, width, look.role(|roles| roles.row), look));
+        ask.extend(prose(&line, width, asking.role(|roles| roles.row), &asking));
     }
     blocks.push(ask);
     let mut facts: Vec<Line<'static>> = Vec::new();

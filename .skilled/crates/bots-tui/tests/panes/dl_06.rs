@@ -215,6 +215,22 @@ fn assert_rectangle_raised(docked: Docked, state: &State) {
                     drawn.symbol()
                 );
             } else {
+                // The command menu's armed entry stands on the selection band, which runs across
+                // the panel's whole row, so that row is checked as banded rather than raised.
+                let armed = matches!(docked, Docked::Menu)
+                    && (rect.x..rect.right()).any(|column| colour[(column, y)].symbol() == "❯");
+                if armed {
+                    assert_ne!(
+                        drawn.bg, RAISED,
+                        "{name} at {size} {cell} leaves the armed entry unbanded"
+                    );
+                    assert_ne!(
+                        drawn.bg,
+                        Color::Reset,
+                        "{name} at {size} {cell} on the page"
+                    );
+                    continue;
+                }
                 assert_eq!(
                     drawn.bg,
                     RAISED,

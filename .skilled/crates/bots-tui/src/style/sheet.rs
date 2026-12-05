@@ -33,6 +33,11 @@ pub const SHEET: Sheet = Sheet {
         keyword: tiers(MAGENTA, idx(133), hex("#af5faf")),
         literal: tiers(GREEN, idx(64), hex("#5f8700")),
         added: tiers(GREEN, idx(28), hex("#008700")),
+        // The two state chips: a fill and the glyph ink on it, with no 16-colour value, so the glyph alone draws there.
+        chip_question: tiers(DEFAULT, idx(166), hex("#ea580c")),
+        chip_question_text: tiers(DEFAULT, idx(16), hex("#000000")),
+        chip_failed: tiers(DEFAULT, idx(160), hex("#e40014")),
+        chip_failed_text: tiers(DEFAULT, idx(231), hex("#ffffff")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -52,6 +57,7 @@ pub const SHEET: Sheet = Sheet {
         row_meta: role(Dim).dim16(),
         tile: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD_PARTY_NOTICES.md.
         row_selected: on_top().bold(),           // no ink: it patches the row it lies on
+        row_band: on_top().bold(),               // no ink: the selection surface fills its band
         selection: on_top().reversed(),          // no ink: it patches the cells it lies on
         detail: role(Text),
         mark_needs_you: role(NeedsYou).bold16(),
@@ -62,6 +68,8 @@ pub const SHEET: Sheet = Sheet {
         mark_failed: role(Failed),
         mark_recurring: role(Recurring).dim16(),
         mark_unknown: role(Unknown),
+        chip_needs_you: role(ChipQuestionText).on(ChipQuestion).bold(),
+        chip_failed: role(ChipFailedText).on(ChipFailed).bold(),
         turn_band: role(BandText).on(Band),
         turn_band_mark: role(BandMark).on(Band),
         turn_text: role(Text),
@@ -301,7 +309,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 53] {
+    fn every_role() -> [(&'static str, Role); 56] {
         let Roles {
             app_title,
             flag_failed,
@@ -318,6 +326,7 @@ mod tests {
             row_meta,
             tile,
             row_selected,
+            row_band,
             selection,
             detail,
             mark_needs_you,
@@ -328,6 +337,8 @@ mod tests {
             mark_failed,
             mark_recurring,
             mark_unknown,
+            chip_needs_you,
+            chip_failed,
             turn_band,
             turn_band_mark,
             turn_text,
@@ -373,6 +384,7 @@ mod tests {
             ("row_meta", row_meta),
             ("tile", tile),
             ("row_selected", row_selected),
+            ("row_band", row_band),
             ("selection", selection),
             ("detail", detail),
             ("mark_needs_you", mark_needs_you),
@@ -383,6 +395,8 @@ mod tests {
             ("mark_failed", mark_failed),
             ("mark_recurring", mark_recurring),
             ("mark_unknown", mark_unknown),
+            ("chip_needs_you", chip_needs_you),
+            ("chip_failed", chip_failed),
             ("turn_band", turn_band),
             ("turn_band_mark", turn_band_mark),
             ("turn_text", turn_text),

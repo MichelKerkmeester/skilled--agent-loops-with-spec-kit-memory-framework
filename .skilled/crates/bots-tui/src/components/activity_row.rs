@@ -13,10 +13,10 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
-use crate::components::status_mark::{marker, state_color};
+use crate::components::status_mark::{marker, state_chip};
 use crate::model::{ActivityGroup, ActivityRow, ItemState, RunState};
 use crate::state::{activity_key, ActivityKey, State};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::text::age::age;
 use crate::text::printable;
 
@@ -80,13 +80,17 @@ pub fn activity_row_line(
     width: usize,
 ) -> Vec<Line<'static>> {
     let is_selected = selected == Some(&activity_key(group, row));
+    // The selected row is built on the selection surface, so its inks are the ones chosen against
+    // the band, and the list paints that band under the whole row.
+    let banded = look.on(Surface::Selection);
+    let look = if is_selected { &banded } else { look };
     let text = look.role(|roles| roles.row);
     let meta = look.role(|roles| roles.row_meta);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     // The selected row is named by its focus glyph and by the weight of the name alone, so the row
     // still reads with no colour and with no background to spend on a mark.
     let name = if is_selected {
-        text.patch(look.role(|roles| roles.row_selected))
+        text.patch(look.role(|roles| roles.row_band))
     } else {
         text
     };
@@ -107,7 +111,7 @@ pub fn activity_row_line(
     let mut lines = vec![clip_spans(
         vec![
             Span::styled(format!("{focus} "), name),
-            Span::styled(marker(&row.state, look), state_color(look, &row.state)),
+            Span::styled(marker(&row.state, look), state_chip(look, &row.state)),
             Span::styled(format!(" {bot}"), name),
             Span::styled(format!("{}{time}", " ".repeat(gap)), meta),
         ],

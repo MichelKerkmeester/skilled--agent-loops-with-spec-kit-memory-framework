@@ -188,9 +188,12 @@ fn routines_body(
                 keys.push(None);
             } else {
                 let routine = &routines[index - 1];
+                let held =
+                    state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
+                let row_look = if held { look.held() } else { *look };
                 for line_no in from..to {
                     let mut line = routine_line(
-                        look,
+                        &row_look,
                         routine,
                         line_no - at,
                         selected,
@@ -199,9 +202,8 @@ fn routines_body(
                         state.local_offset,
                     );
                     // A panel that is open holds the keys, so only its own list says where they act.
-                    if (state.overlay.is_some() || state.palette.is_some() || state.help.is_some())
-                        && line_no == at
-                    {
+                    // The row is built with the held look, so its band goes with its mark.
+                    if held && line_no == at {
                         overlay_panel::unmark(&mut line, look);
                     }
                     lines.push(line);

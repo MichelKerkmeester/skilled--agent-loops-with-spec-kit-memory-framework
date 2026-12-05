@@ -1467,6 +1467,221 @@ Section 6 of the design puts each drawn frame between `CSI ? 2026 h` and `CSI ? 
 
 ---
 
+<!-- ANCHOR:adr-016 -->
+## ADR-016: Raised panels keep their edge on the page, and the detail column is raised from the body's first row to its last
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at build time, under Q116 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator at build time, after the operator approved the design as it stands and ratified its Q110 choices (Q116) |
+
+---
+
+<!-- ANCHOR:adr-016-context -->
+### Context
+
+Section 8 of the design raises the docked panel, the command menu, help and the theme list, and it raises the detail beside the list and the dock under a narrow list. The build reached those rows with five choices still open. What a panel's rule row stands on. What the menu's confirm line stands on when it is drawn alone. What exact rectangle the raised detail column takes. What the open detail page stands on. How a component paints a fill when the architecture test keeps `Style::new(` and `.bg(` out of `src/components/`.
+
+### Constraints
+
+- P5 of the design: a fill is not a box, and no new rule is drawn.
+- P13 of the design: mono, 16 colours and `--ascii` draw today's frame cell for cell.
+- REQ-009: each code row carries its passing `dl_NN_` test.
+- The architecture test of the crate keeps `Style::new(` and `.bg(` in the style module.
+<!-- /ANCHOR:adr-016-context -->
+
+---
+
+<!-- ANCHOR:adr-016-decision -->
+### Decision
+
+**We chose**: A docked panel's rule row stays on the page as the edge the sheet stands under, and only the rows below it are raised, blank rows included. A panel too short for a rule is raised from its first row. The command menu's confirm line, when it is drawn alone with no menu above it, stays on the page with page inks, because it is a one-line question and not a sheet. The raised detail column is the detail's text rectangle plus one column on its left, out to the body's right edge, from the body's first row to its last, where the extra column keeps the text off the fill's edge and the full height reads as one sheet beside the list. The dock's rule row stays on the page and the rows under it are raised, the same rule as a docked panel. The open detail page takes the whole body, so it stays on the page with page inks: nothing stands beside it, and a raised sheet there would only tint the screen. Two helpers carry the paint. `Look::surface_style(surface)` in `src/style/look.rs` returns the fill style of a surface, or an empty style where the look draws no surface, so the style module stays the one place that writes `Style::new()` and `.bg(`. `panel::raise(frame, rect, rule_rows, look)` in `src/components/panel.rs` paints a panel's rows under its rule with that style and returns the rows' rectangle and the raised look, so every panel raises the same way.
+
+**How it works**: each panel names the rule rows it draws and hands its rectangle to `panel::raise`, then draws its own rows and its rule with the look the helper returns. `pane_frame` takes the detail's text rectangle, adds the one column on the left and runs the fill out to the body's right edge from the body's first row to its last, and it raises the dock's rows below the dock's rule on the same terms as a panel. The lone confirm line draws with page inks, and the open detail page draws with no fill at all. `tests/panes/dl_06.rs` and `tests/panes/dl_07.rs` hold the raised rows, the rule left on the page and the empty paint where the look draws no surface.
+<!-- /ANCHOR:adr-016-decision -->
+
+---
+
+<!-- ANCHOR:adr-016-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Rule on the page, rows raised, full-height detail, two paint helpers** | A panel keeps the edge that shows where it starts, the detail reads as one sheet, and one helper keeps every panel's paint the same | Each panel names its rule rows and each caller names its rectangles | 9/10 |
+| Raise the rule row with the panel | One rectangle to paint | The panel loses the edge that shows where it starts | 3/10 |
+| Raise the confirm line alone | The line reads as a surface | A one-row fill reads as a stray band, not a sheet | 3/10 |
+| Raise only the detail's text rectangle | The fill hugs the text | The text would touch the fill's left edge, and the rows above and below the text would stay on the page, so the column would not read as one sheet | 4/10 |
+| Raise the open detail page | The page gains a fill | A fill under the whole body adds no depth | 2/10 |
+| Let each component build its own fill style | Each component paints as it likes | The architecture test keeps `Style::new(` and `.bg(` out of components, and one helper keeps every panel's paint the same | 3/10 |
+
+**Why this one**: the rule stays the edge the sheet stands under, the full height makes the detail read as one surface beside the list, and the two helpers keep the style module the only place that writes a fill.
+<!-- /ANCHOR:adr-016-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-016-consequences -->
+### Consequences
+
+**What improves**:
+- A panel reads as a sheet standing under its rule, and the detail reads as one surface beside the list.
+- The style module stays the one place that writes `Style::new()` and `.bg(`.
+- Where the look draws no surface the paint is empty and the frame is as before, so the three old golden files are unchanged and the tier golden shows the raised rows.
+
+**What it costs**:
+- Each panel names the rule rows it draws, so that count has to follow the panel's own height.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A panel's rule-row count drifts from the rule it draws | L | The count is clamped to the panel's height, so a count past the panel raises no row and the rule still draws |
+<!-- /ANCHOR:adr-016-consequences -->
+
+---
+
+<!-- ANCHOR:adr-016-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | DL-06 and DL-07 of `spec.md` section 3 name the raised rows, and sections 8.1 and 8.2 of the design name the rectangles |
+| 2 | **Beyond Local Maxima?** | PASS | The five other options above were weighed |
+| 3 | **Sufficient?** | PASS | Each of the five open choices is settled, and a panel and the detail column raise the same way |
+| 4 | **Fits Goal?** | PASS | Stage 4 of `spec.md` and REQ-009 |
+| 5 | **Open Horizons?** | PASS | Where the look draws no surface the paint is empty, so mono, `--ascii` and 16 colours keep today's frames |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-016-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-016-impl -->
+### Implementation
+
+**What changes**, all under `.skilled/crates/bots-tui/`:
+- `src/style/look.rs`: `Look::surface_style`, the one place that builds a fill style.
+- `src/components/panel.rs`: `panel::raise`, which paints a panel's rows under its rule and returns the rows' rectangle and the raised look.
+- `src/components/overlay_panel.rs`, `src/components/palette_panel.rs`, `src/components/help_panel.rs`, `src/components/theme_list.rs`: each raises its rows through the helper.
+- `src/components/pane_frame.rs`: the raised detail column and the dock, and the open detail page left on the page.
+- `src/screens/activity.rs`, `src/screens/inbox.rs`, `src/screens/routines.rs`: each names the detail rectangle and the dock rule row it raises.
+- `tests/panes/dl_06.rs` and `tests/panes/dl_07.rs`: the raised rows, the rule left on the page and the empty paint where the look draws no surface.
+
+**How to roll back**: remove `Look::surface_style` and `panel::raise`, then return each panel and the pane frame to the page's look. The three old golden files stay as they are either way, so a revert reads no surface and edits no frame.
+<!-- /ANCHOR:adr-016-impl -->
+<!-- /ANCHOR:adr-016 -->
+
+---
+
+<!-- ANCHOR:adr-017 -->
+## ADR-017: The band, the chips and the ask find their rows by the fill a line stands on
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at build time, under Q116 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator at build time, after the operator approved the design as it stands and ratified its Q110 choices (Q116) |
+
+---
+
+<!-- ANCHOR:adr-017-context -->
+### Context
+
+The selection band, the state chips and the filled ask each left choices open at build time. The pane frame holds only lines, with no row rectangles of its own, so it could not know which row is selected and which lines are the ask. The list's focus mark is hidden while a panel holds the keys, and the band must go with it while the row keeps its weight. The ask must fill only in the raised column, never in the dock and never on the open detail page. The chips must not reach the parts that share `state_color`.
+
+### Constraints
+
+- P5 of the design: a fill is not a box, and no new rule is drawn.
+- P13 of the design: mono, 16 colours and `--ascii` draw today's frame cell for cell.
+- REQ-009: each code row carries its passing `dl_NN_` test.
+- The architecture test of the crate keeps `Style::new(` and `.bg(` in the style module.
+<!-- /ANCHOR:adr-017-context -->
+
+---
+
+<!-- ANCHOR:adr-017-decision -->
+### Decision
+
+**We chose**: A builder draws a row or an ask with a look scoped to its surface, `look.on(Surface::Selection)` for a selected row and `look.asking()` for an open ask, so its inks are the ones chosen against the fill. The painter then asks `Look::stands_on(line, surface)` whether a line's own style or one of its spans carries that surface's fill, and paints the whole row: the band across the list's or the panel's width through `pane_frame::band`, the ask across the raised rectangle less one column on each side. A look that draws no surface carries no fill, so mono, ASCII and 16 colours paint nothing. A new `row_band` role carries the selected weight through the selection surface, and `row_selected` stays the plain bold the panels, the detail and the empty states use. `Look::held()` gives a look whose selection draws no fill, and the three list screens build the row with it while a panel holds the keys, so the band goes with the hidden mark and the row keeps its bold. The command menu's armed entry is banded, and an empty filter arms the top entry, as the existing key tests pin, so the menu opens with its top entry banded while a filter that matches nothing arms none and draws no band. `Look::asking()` returns the ask surface only where the look stands on the raised surface, so the detail column fills its ask while the dock, the open detail page and a closed item draw it as before. `state_chip` in `src/components/status_mark.rs` draws the needs-you and the failed chips for the Activity and Inbox list rows alone, and `state_color` is unchanged, so the detail header, the dock, the sidebar, chat, the routine rows and the status line keep the bare glyph. A chip names its own background, so it keeps its pair on the band and in a raised sheet.
+
+**How it works**: each row builder patches its selected weight through `row_band` under the selection surface and its other inks through the pair chosen against that fill, so a selected row's spans carry the fill the band looks for. `pane_frame::band` walks a pane's lines before the paragraph draws and paints the whole width of every row whose line stands on the selection fill, so a wrapped row bands on both its lines. The detail column paints its ask across the raised rectangle less one column on each side, which keeps the ask clear of a band that ends at the column's edge. `Look::held` sets one flag on the look, and `Look::fill` returns no colour for the selection surface while the flag is set, so the band's paint and its test both come out empty. The three list screens take the flag from the same held condition that hides the focus mark. The palette arms its top entry on an empty filter, so the band follows the arm the key tests already read. `tests/panes/dl_08.rs`, `dl_09.rs` and `dl_10.rs` hold the band edge to edge on a selected row, the chips on the band and the ask's fill in the raised column.
+<!-- /ANCHOR:adr-017-decision -->
+
+---
+
+<!-- ANCHOR:adr-017-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **The fill a line stands on, a band role, a held look and a chip of their own** | The band follows the row the list already built, the ask fills its column alone and the chips stay on the list rows | Each builder names its surface, and the pane walks its lines once more before it draws | 9/10 |
+| Give `Body` a row range for the band | The frame would know the selected row without reading a line | About twenty constructors to change, and the line already says what it stands on | 3/10 |
+| Give `row_selected` the fill | One role carries the band | It would band every part that uses it as bold, the panels, the detail and the empty states among them | 3/10 |
+| Pass a selected flag of none while a panel is open | No new role and no new look | The row would lose its bold and the old golden frames would change | 2/10 |
+| Return the chip from `state_color` | No second function to call | The chip would reach the detail header, the sidebar and chat | 2/10 |
+
+**Why this one**: the line already carries the fill a row stands on, so the frame reads the row it has instead of being told about it, and every fill stays in the style module.
+<!-- /ANCHOR:adr-017-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-017-consequences -->
+### Consequences
+
+**What improves**:
+- The band, the chips and the ask follow the row and the column they belong to, read off the fill the drawn line already carries.
+- Where the look draws no surface no line stands on any fill, so the three old golden files are unchanged and the tier golden shows the band, the chips and the ask.
+
+**What it costs**:
+- One selection move repaints two full rows, the row that lost the band and the row that took it.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A row builder draws without the selection surface | L | The look falls back to the page's inks, so no line stands on a fill, the band draws nothing and the frame is as before |
+<!-- /ANCHOR:adr-017-consequences -->
+
+---
+
+<!-- ANCHOR:adr-017-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | DL-08, DL-09 and DL-10 of `spec.md` section 3 name the band, the chips and the filled ask, and sections 8.3, 8.4 and 9 of the design name the rows |
+| 2 | **Beyond Local Maxima?** | PASS | The four other options above were weighed |
+| 3 | **Sufficient?** | PASS | Each of the three open choices is settled, and a band, a chip and an ask each have one rule to follow |
+| 4 | **Fits Goal?** | PASS | Stage 4 of `spec.md` and REQ-009 |
+| 5 | **Open Horizons?** | PASS | A look that draws no surface carries no fill, so mono, `--ascii` and 16 colours keep today's frames |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-017-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-017-impl -->
+### Implementation
+
+**What changes**, all under `.skilled/crates/bots-tui/`:
+- `src/style/look.rs`: `Look::held`, `Look::asking` and `Look::stands_on`, and the held flag that empties a selection's fill.
+- `src/style/sheet.rs`: the `row_band` role, bold with no ink of its own, and `row_selected` left as plain bold.
+- `src/components/pane_frame.rs`: `pane_frame::band`, and the ask's paint across the raised rectangle less one column on each side.
+- `src/components/status_mark.rs`: `state_chip`, with `state_color` unchanged.
+- `src/components/activity_row.rs`, `inbox_row.rs`, `routine_row.rs`, `picker_row.rs`, `palette_panel.rs`, `sidebar.rs` and `detail_block.rs`: each builds its row or its ask with the look scoped to its surface.
+- `src/screens/mod.rs` and the screens `src/screens/activity.rs`, `inbox.rs` and `routines.rs`: the held look while a panel holds the keys.
+- `tests/panes/dl_08.rs`, `dl_09.rs` and `dl_10.rs`: the band edge to edge on a selected row, the chips and the ask's fill in the raised column.
+
+**How to roll back**: remove `Look::stands_on`, `Look::held`, `Look::asking` and `pane_frame::band`, then return each row builder and the ask to the page's look. The three old golden files stay as they are either way, so a revert reads no fill and edits no frame, and the tier golden returns to the raised rows alone.
+<!-- /ANCHOR:adr-017-impl -->
+<!-- /ANCHOR:adr-017 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 

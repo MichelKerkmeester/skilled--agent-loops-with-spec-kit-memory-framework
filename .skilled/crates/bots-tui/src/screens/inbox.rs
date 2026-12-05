@@ -420,9 +420,13 @@ fn inbox_body(
             Entry::Gap => Line::from(""),
             Entry::Heading(title, rows) => group_heading::line(title, *rows, g.width, look),
             Entry::Question(item) => {
-                let mut line = inbox_row_line(state, look, item, g.width);
+                let held =
+                    state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
+                let row_look = if held { look.held() } else { *look };
+                let mut line = inbox_row_line(state, &row_look, item, g.width);
                 // A panel that is open holds the keys, so only its own list says where they act.
-                if state.overlay.is_some() || state.palette.is_some() || state.help.is_some() {
+                // The row is built with the held look, so its band goes with its mark.
+                if held {
                     overlay_panel::unmark(&mut line, look);
                 }
                 line

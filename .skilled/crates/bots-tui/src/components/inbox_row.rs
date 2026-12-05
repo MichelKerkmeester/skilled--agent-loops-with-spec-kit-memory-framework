@@ -12,9 +12,10 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
-use crate::model::{InboxItem, ItemState};
+use crate::components::status_mark::state_chip;
+use crate::model::{InboxItem, ItemState, RunState};
 use crate::state::{Outcome, State};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::text::age::age;
 use crate::text::{clip, printable};
 
@@ -79,6 +80,10 @@ fn item_age(state: &State, item: &InboxItem) -> String {
 pub fn inbox_row_line(state: &State, look: &Look, item: &InboxItem, width: usize) -> Line<'static> {
     let open = is_open(state, item);
     let selected = state.inbox_view.selected.as_ref() == Some(&item.id);
+    // The selected row is built on the selection surface, so its inks are the ones chosen against
+    // the band the list paints under it.
+    let banded = look.on(Surface::Selection);
+    let look = if selected { &banded } else { look };
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     // A row that cannot be answered draws in the closed role, so the weight alone says which rows
     // can still take an answer.
@@ -89,7 +94,7 @@ pub fn inbox_row_line(state: &State, look: &Look, item: &InboxItem, width: usize
     };
     // The selection adds weight to the focus mark and to the question alone, so the row needs no
     // reverse video and the age keeps the muted role it has on every other row.
-    let over = text.patch(look.role(|roles| roles.row_selected));
+    let over = text.patch(look.role(|roles| roles.row_band));
     let focus = if selected {
         format!("{} ", look.glyph(|glyphs| glyphs.focus_mark))
     } else {
@@ -101,7 +106,7 @@ pub fn inbox_row_line(state: &State, look: &Look, item: &InboxItem, width: usize
         " ".repeat(2)
     };
     let mark_style = if open {
-        look.role(|roles| roles.mark_needs_you)
+        state_chip(look, &RunState::NeedsYou)
     } else {
         text
     };

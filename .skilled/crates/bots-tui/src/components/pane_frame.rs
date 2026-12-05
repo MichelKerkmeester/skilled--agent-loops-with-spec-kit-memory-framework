@@ -132,6 +132,25 @@ pub fn row_at<K: Clone>(
     keys.get(line).cloned().flatten()
 }
 
+/// Paints the selection band under every line that stands on the selection fill, across the
+/// whole width of `rect`, the first line on its first row.
+///
+/// The selected row's spans stand on the selection fill, and a `Paragraph` styles only the cells
+/// that hold a glyph, so the band is painted across the rectangle and the row reads as one band
+/// from its first cell to the last, a wrapped row on both lines. Where the look draws no surface
+/// there is no fill to find and the frame is as before. Call it before the lines are rendered.
+pub fn band(frame: &mut Frame, rect: Rect, lines: &[Line<'static>], look: &Look) {
+    for (index, line) in lines.iter().enumerate() {
+        if index < usize::from(rect.height) && look.stands_on(line, Surface::Selection) {
+            let row = u16::try_from(index).unwrap_or(u16::MAX);
+            frame.buffer_mut().set_style(
+                Rect::new(rect.x, rect.y.saturating_add(row), rect.width, 1),
+                look.surface_style(Surface::Selection),
+            );
+        }
+    }
+}
+
 /// Draws one pane body and returns the number of list lines it built.
 ///
 /// The composer keeps the body's last row at every height, so the rows above it give way to it.
@@ -187,6 +206,7 @@ pub fn paint(
             Rect::new(g.list.x, area.y, g.list.width, 1),
         );
     }
+    band(frame, list, &lines, look);
     frame.render_widget(Paragraph::new(lines), list);
     if let Some(column) = g.rule {
         let rule = look.glyph(|glyphs| glyphs.divider);
@@ -215,10 +235,29 @@ pub fn paint(
         frame
             .buffer_mut()
             .set_style(raised_rect, look.surface_style(Surface::Raised));
-        frame.render_widget(
-            Paragraph::new(detail).style(raised.role(|roles| roles.detail)),
-            rect,
-        );
+        // A paragraph styles only the cells that hold a glyph, so the ask draws on its own
+        // rectangle, one raised cell in from each edge of the sheet and clear of a band at the
+        // column's edge.
+        for (index, line) in detail.iter().enumerate() {
+            if index < usize::from(rect.height) && look.stands_on(line, Surface::Ask) {
+                let row = u16::try_from(index).unwrap_or(u16::MAX);
+                frame.buffer_mut().set_style(
+                    Rect::new(
+                        raised_rect.x.saturating_add(1),
+                        rect.y.saturating_add(row),
+                        raised_rect.width.saturating_sub(2),
+                        1,
+                    ),
+                    look.surface_style(Surface::Ask),
+                );
+            }
+        }
+        // The sheet's fill is already painted across the whole rectangle, so the paragraph carries
+        // the ink alone. A fill it painted over its own rectangle would wipe out the ask's, and a
+        // span patches the fill under it either way.
+        let mut style = raised.role(|roles| roles.detail);
+        style.bg = None;
+        frame.render_widget(Paragraph::new(detail).style(style), rect);
     } else if let Some(dock) = g.dock {
         // The rule sets the docked detail off from the list above it, and the blank row under the
         // four lines keeps them off the status row that follows the pane.
@@ -259,6 +298,29 @@ pub fn paint(
         let lines: Vec<Line<'static>> = lines.into_iter().skip(skipped).collect();
         let caret_row = caret_row.saturating_sub(skipped);
         let first = composer_row.saturating_sub(height.saturating_sub(1));
+        // The composer reads as an input editor raised over the page, so its rules and its rows
+        // stand on one sheet. The paint covers the blank cells the rows leave unstyled, and where
+        // the look draws no surface it is empty and the frame is as before.
+        let top_row = if framed {
+            first.saturating_sub(1)
+        } else {
+            first
+        };
+        let bottom_row = if framed {
+            composer_row.saturating_add(1)
+        } else {
+            composer_row
+        };
+        frame.buffer_mut().set_style(
+            Rect::new(
+                area.x,
+                top_row,
+                area.width,
+                bottom_row.saturating_sub(top_row).saturating_add(1),
+            )
+            .intersection(area),
+            look.surface_style(Surface::Raised),
+        );
         if let Some(top) = top.filter(|_| framed) {
             frame.render_widget(
                 Paragraph::new(top),
@@ -299,6 +361,8 @@ mod tests {
     use super::*;
 
     use ratatui::backend::TestBackend;
+    use ratatui::style::Color;
+    use ratatui::text::Span;
     use ratatui::Terminal;
 
     use crate::style::look::Tier;
@@ -494,6 +558,137 @@ mod tests {
                 !drawn_row(&terminal, y, 20).contains("fact"),
                 "row {y} holds a docked fact below the dock height"
             );
+        }
+    }
+
+    /// A row on the selection fill is banded across the list's whole width, so the row reads as one
+    /// band rather than as runs under its glyphs, and a look that draws no surface bands nothing.
+    #[test]
+    fn a_line_on_the_selection_fill_is_banded_across_the_list() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let fill = look
+            .fill(Surface::Selection)
+            .expect("the selection draws a fill at Rgb");
+        let area = Rect::new(0, 0, 20, 4);
+        let body = |look: &Look| Body {
+            title: Line::from(""),
+            lines: vec![
+                Line::from("first"),
+                Line::from(Span::styled(
+                    "selected",
+                    look.on(Surface::Selection).role(|roles| roles.row_band),
+                )),
+                Line::from("third"),
+            ],
+            detail: Vec::new(),
+            kind: PaneKind::List,
+        };
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &look, body(&look), None, false);
+            })
+            .expect("the frame draws");
+        let list = list_rect(area, PaneKind::List, false);
+        let buffer = terminal.backend().buffer();
+        for y in list.y..list.bottom() {
+            for x in list.x..list.right() {
+                let bg = buffer[(x, y)].bg;
+                if y == list.y.saturating_add(1) {
+                    assert_eq!(bg, fill, "the banded cell at {x},{y}");
+                } else {
+                    assert_ne!(bg, fill, "a cell off the band at {x},{y}");
+                }
+            }
+        }
+
+        // Mono keeps no background at all, so the selected row carries its weight alone.
+        let mono = Look::new(&SHEET, Tier::Rgb, true, false);
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &mono, body(&mono), None, false);
+            })
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        for y in area.y..area.bottom() {
+            for x in area.x..area.right() {
+                assert_eq!(
+                    buffer[(x, y)].bg,
+                    Color::Reset,
+                    "the body holds a background under mono at {x},{y}"
+                );
+            }
+        }
+    }
+
+    /// An ask line in the detail column fills its own rectangle one column in from each edge of
+    /// the raised sheet, so the ask reads as its own block rather than as runs under its glyphs.
+    #[test]
+    fn an_ask_line_in_the_column_is_filled_one_column_in() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let fill = look
+            .fill(Surface::Ask)
+            .expect("the ask draws a fill at Rgb");
+        let raised = look
+            .fill(Surface::Raised)
+            .expect("the raised sheet draws a fill at Rgb");
+        let area = Rect::new(0, 0, 120, 6);
+        let body = |look: &Look| Body {
+            title: Line::from(""),
+            lines: vec![Line::from("first")],
+            detail: vec![
+                Line::from("plain"),
+                Line::from(Span::styled(
+                    "Approve the send?",
+                    look.on(Surface::Raised).asking().role(|roles| roles.row),
+                )),
+                Line::from(Span::styled(
+                    "And stop asking for it?",
+                    look.on(Surface::Raised).asking().role(|roles| roles.row),
+                )),
+                Line::from("plain"),
+            ],
+            kind: PaneKind::List,
+        };
+        let mut terminal =
+            Terminal::new(TestBackend::new(120, 6)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &look, body(&look), None, false);
+            })
+            .expect("the frame draws");
+        let rect = geometry(area, PaneKind::List)
+            .detail
+            .expect("the body holds a detail column");
+        let raised_rect = Rect::new(
+            rect.x.saturating_sub(1),
+            area.y,
+            area.right().saturating_sub(rect.x.saturating_sub(1)),
+            area.height,
+        );
+        let ask_row = |y: u16| y == area.y.saturating_add(1) || y == area.y.saturating_add(2);
+        let buffer = terminal.backend().buffer();
+        for y in area.y..area.bottom() {
+            if ask_row(y) {
+                for x in raised_rect.x.saturating_add(1)..raised_rect.right().saturating_sub(1) {
+                    assert_eq!(buffer[(x, y)].bg, fill, "the ask cell at {x},{y}");
+                }
+                assert_eq!(
+                    buffer[(raised_rect.x, y)].bg,
+                    raised,
+                    "the raised cell before the ask at {y}"
+                );
+                assert_eq!(
+                    buffer[(raised_rect.right().saturating_sub(1), y)].bg,
+                    raised,
+                    "the raised cell after the ask at {y}"
+                );
+            } else {
+                for x in area.x..area.right() {
+                    assert_ne!(buffer[(x, y)].bg, fill, "a cell off the ask at {x},{y}");
+                }
+            }
         }
     }
 }

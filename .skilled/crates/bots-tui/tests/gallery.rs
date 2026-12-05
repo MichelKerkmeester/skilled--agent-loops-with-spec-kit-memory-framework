@@ -269,7 +269,7 @@ fn pick_reaches<T: Copy + Debug + PartialEq, S: Copy>(lines: &[Line<T, S>], shee
 }
 
 /// Every ink line of the sheet, destructured so an ink the sheet gains fails to compile here.
-fn every_ink() -> [Line<Colour, Inks>; 22] {
+fn every_ink() -> [Line<Colour, Inks>; 26] {
     let Inks {
         text,
         dim,
@@ -293,8 +293,12 @@ fn every_ink() -> [Line<Colour, Inks>; 22] {
         keyword,
         literal,
         added,
+        chip_question,
+        chip_question_text,
+        chip_failed,
+        chip_failed_text,
     } = SHEET.colors;
-    let lines: [Line<Colour, Inks>; 22] = [
+    let lines: [Line<Colour, Inks>; 26] = [
         ("text", text, |inks| &mut inks.text),
         ("dim", dim, |inks| &mut inks.dim),
         ("accent", accent, |inks| &mut inks.accent),
@@ -317,13 +321,23 @@ fn every_ink() -> [Line<Colour, Inks>; 22] {
         ("keyword", keyword, |inks| &mut inks.keyword),
         ("literal", literal, |inks| &mut inks.literal),
         ("added", added, |inks| &mut inks.added),
+        ("chip_question", chip_question, |inks| {
+            &mut inks.chip_question
+        }),
+        ("chip_question_text", chip_question_text, |inks| {
+            &mut inks.chip_question_text
+        }),
+        ("chip_failed", chip_failed, |inks| &mut inks.chip_failed),
+        ("chip_failed_text", chip_failed_text, |inks| {
+            &mut inks.chip_failed_text
+        }),
     ];
     pick_reaches(&lines, SHEET.colors);
     lines
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 53] {
+fn every_role() -> [Line<Role, Roles>; 56] {
     let Roles {
         app_title,
         flag_failed,
@@ -340,6 +354,7 @@ fn every_role() -> [Line<Role, Roles>; 53] {
         row_meta,
         tile,
         row_selected,
+        row_band,
         selection,
         detail,
         mark_needs_you,
@@ -350,6 +365,8 @@ fn every_role() -> [Line<Role, Roles>; 53] {
         mark_failed,
         mark_recurring,
         mark_unknown,
+        chip_needs_you,
+        chip_failed,
         turn_band,
         turn_band_mark,
         turn_text,
@@ -379,7 +396,7 @@ fn every_role() -> [Line<Role, Roles>; 53] {
         code_added,
         code_removed,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 53] = [
+    let lines: [Line<Role, Roles>; 56] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -401,6 +418,7 @@ fn every_role() -> [Line<Role, Roles>; 53] {
         ("row_selected", row_selected, |roles| {
             &mut roles.row_selected
         }),
+        ("row_band", row_band, |roles| &mut roles.row_band),
         ("selection", selection, |roles| &mut roles.selection),
         ("detail", detail, |roles| &mut roles.detail),
         ("mark_needs_you", mark_needs_you, |roles| {
@@ -423,6 +441,10 @@ fn every_role() -> [Line<Role, Roles>; 53] {
         ("mark_unknown", mark_unknown, |roles| {
             &mut roles.mark_unknown
         }),
+        ("chip_needs_you", chip_needs_you, |roles| {
+            &mut roles.chip_needs_you
+        }),
+        ("chip_failed", chip_failed, |roles| &mut roles.chip_failed),
         ("turn_band", turn_band, |roles| &mut roles.turn_band),
         ("turn_band_mark", turn_band_mark, |roles| {
             &mut roles.turn_band_mark

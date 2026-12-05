@@ -34,7 +34,7 @@ use crate::state::{
     chat_held, chat_held_step_words, chat_queued_line, file_list_matches, notice_key_label,
     picker_rows, refusal_of, refusal_words, ChatMode, NoticeKey, PaneState, PickerRow, State,
 };
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::text::draft::{draft_caret, draft_index_at};
 use crate::text::{clip, printable};
 
@@ -633,7 +633,13 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                             .map(|(line, _)| line),
                     );
                 }
-                composer = Some(chat_composer_block(state, look, bot, g.width, framed));
+                composer = Some(chat_composer_block(
+                    state,
+                    &look.on(Surface::Raised),
+                    bot,
+                    g.width,
+                    framed,
+                ));
             }
             _ => {
                 lines.extend(transcript_lines(
@@ -643,7 +649,13 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                     g.width,
                     chat_window_rows(state),
                 ));
-                composer = Some(chat_composer_block(state, look, bot, g.width, framed));
+                composer = Some(chat_composer_block(
+                    state,
+                    &look.on(Surface::Raised),
+                    bot,
+                    g.width,
+                    framed,
+                ));
             }
         }
         // Every state that keeps a composer ends on the same rows, so the rule above it and the ask

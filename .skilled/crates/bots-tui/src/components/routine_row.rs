@@ -15,7 +15,7 @@ use unicode_width::UnicodeWidthStr;
 use crate::components::status_mark::{marker, state_color};
 use crate::ids::{BotId, EpochMs};
 use crate::model::{parse_utc, Routine, RunState};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::text::age::{age, when};
 use crate::text::{clip, count, printable};
 
@@ -80,7 +80,7 @@ fn name_line(look: &Look, routine: &Routine, selected: bool, width: usize) -> Li
     // The focus mark and the name carry the selection's weight alone, so the state marker keeps
     // the ink its own state draws in.
     let marked = if selected {
-        row.patch(look.role(|roles| roles.row_selected))
+        row.patch(look.role(|roles| roles.row_band))
     } else {
         row
     };
@@ -211,6 +211,10 @@ pub fn routine_line(
     zone: fn(EpochMs) -> i64,
 ) -> Line<'static> {
     let is_selected = selected == Some(&routine.bot_id);
+    // The selected row is built on the selection surface, so its inks are the ones chosen against
+    // the band and the list paints the band under it.
+    let banded = look.on(Surface::Selection);
+    let look = if is_selected { &banded } else { look };
     match (offset, routine.next_fire_at.as_deref()) {
         (0, _) => name_line(look, routine, is_selected, width),
         (1, _) => sentence_line(look, routine, width),
