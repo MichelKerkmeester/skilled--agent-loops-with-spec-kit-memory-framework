@@ -1,7 +1,7 @@
 ---
 title: "cli-codex: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the cli-codex skill."
-version: 1.9.7.0
+version: 1.9.8.0
 ---
 
 # cli-codex: Manual Testing Playbook
@@ -67,7 +67,7 @@ Coverage note (2026-04-26): Covers the canonical default invocation (`gpt-6-luna
 1. Working directory is project root and contains `.git/`.
 2. Codex CLI is installed and on PATH: `command -v codex` returns a non-empty path. If not installed, run `npm i -g @openai/codex` first.
 3. Codex CLI is authenticated via ChatGPT OAuth: `codex login` has succeeded (ChatGPT Plus/Pro/Business/Edu/Enterprise account).
-4. The active runtime is NOT Codex CLI itself - the self-invocation guard in ../ROUTER.md §3 must not trip. Verify by running `env | grep -i codex_` and confirming no `CODEX_SESSION_ID` or `CODEX_*` vars are set.
+4. The active runtime is NOT Codex CLI itself - the self-invocation guard in ../ROUTER.md §3 must not trip. Verify by running `awk 'BEGIN{for(k in ENVIRON) print k}' | grep -i codex_` and confirming no `CODEX_SESSION_ID` or `CODEX_*` vars are set.
 5. The skill's reference and asset files exist at `.skilled/skills/cli-external-orchestration/cli-codex/{references,assets}/` so prompt-quality and template scenarios resolve.
 6. `gpt-6-luna` is the documented default model; `gpt-5.5`, `gpt-5.6-terra`, `gpt-6.1-terra`, and `gpt-6-sol` are the documented alternates (each with its own reasoning-effort ceiling — see SKILL.md §3 / `references/cli-reference.md` §5). Use the model a scenario names; do not substitute IDs outside this roster. A ChatGPT-account login accepts only the models its plan lists, so pass `-m` when in doubt.
 7. `service_tier="fast"` MUST be passed explicitly on every `codex exec` invocation in this playbook (per the auto-memory rule). Never rely on a global config default.

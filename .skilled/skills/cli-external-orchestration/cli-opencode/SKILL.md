@@ -88,7 +88,8 @@ OC=${OPENCODE_BIN:-opencode}
 "$OC" --version   # `opencode v2.3.2` = OpenCode 2; any other line is unknown, and a deep-loop lineage refuses it
 
 # Self-invocation guard. OPENCODE_API_KEY is a provider key an operator exports, not a session marker.
-env | grep -v '^OPENCODE_API_KEY=' | grep -q '^OPENCODE_' && echo "ERROR: Already inside OpenCode session"
+# The awk lists variable names only, because the preflight refuses `env` and a name check needs no value.
+awk 'BEGIN{for(k in ENVIRON) print k}' | grep -v '^OPENCODE_API_KEY$' | grep -q '^OPENCODE_' && echo "ERROR: Already inside OpenCode session"
 
 # Authentication.
 opencode auth list

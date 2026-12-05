@@ -1,7 +1,7 @@
 ---
 title: "ASD-015 -- Dead MCP process (DESTRUCTIVE)"
 description: "This scenario validates dead-child recovery for `ASD-015`. It kills a probe-owned aside mcp process, verifies the failure classification, and confirms a clean respawn with no leaks."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # ASD-015 -- Dead MCP process (DESTRUCTIVE)
@@ -45,11 +45,11 @@ Operators run the exact prompt and command sequence for `ASD-015` and confirm th
 ### Commands
 
 1. `bash:` spawn a throwaway server with a held-open stdin: `mkfifo /tmp/asd015-in; (aside mcp </tmp/asd015-in >/tmp/asd015-out 2>/tmp/asd015-err &) ; exec 9>/tmp/asd015-in` then send the `initialize` request through fd 9 and confirm a response in `/tmp/asd015-out`.
-2. `bash: pgrep -fl "aside mcp"` — record the probe-owned PID (and ONLY that PID).
+2. `bash: pgrep -f "aside mcp"` — record the probe-owned PID (and ONLY that PID).
 3. `bash: kill <probe-owned-pid>` — the destructive step.
 4. `bash:` attempt a further request through fd 9; observe the broken-pipe/EOF failure; inspect `/tmp/asd015-err`.
 5. `bash: bash examples/mcp-handshake-probe.sh /tmp/asd015-recovery` — fresh spawn recovers.
-6. `bash: pgrep -fl "aside mcp" || echo "no leaked process"` — final leak check; `bash: exec 9>&-; rm -f /tmp/asd015-in /tmp/asd015-out /tmp/asd015-err`
+6. `bash: pgrep -f "aside mcp" || echo "no leaked process"` — final leak check; `bash: exec 9>&-; rm -f /tmp/asd015-in /tmp/asd015-out /tmp/asd015-err`
 
 ### Expected
 

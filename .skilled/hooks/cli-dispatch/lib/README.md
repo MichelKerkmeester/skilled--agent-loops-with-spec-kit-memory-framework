@@ -32,10 +32,12 @@ Failures stay local. A rule check that throws counts as satisfied. A version pro
 ```text
 dispatch-rule-checks.mjs ───▶ dispatch-audit.mjs
           │
-          └───────────────▶ opencode-version.mjs
+          ├───────────────▶ opencode-version.mjs
+          │
+          └───────────────▶ process-env-dump.mjs
 ```
 
-The arrow points one way. `dispatch-audit.mjs` and `opencode-version.mjs` import nothing from this folder, so either one loads on its own. The rule engine needs both. The audit core answers which packet governs a dispatch, and the version resolver decides which rules apply to a binary.
+The arrow points one way. `dispatch-audit.mjs`, `opencode-version.mjs` and `process-env-dump.mjs` import nothing from this folder, so each one loads on its own. The rule engine needs all three. The audit core answers which packet governs a dispatch, and the version resolver decides which rules apply to a binary.
 
 The test files sit outside that order. Each one imports all three modules so it can build a fixture from the real cores. A core never imports a test.
 
@@ -48,7 +50,9 @@ The test files sit outside that order. Each one imports all three modules so it 
 | `dispatch-rule-checks.mjs` | Reads the rule sidecars and grades a command against them. |
 | `dispatch-audit.mjs` | Recognizes a dispatch and writes one redacted JSONL line per call. |
 | `opencode-version.mjs` | Resolves an OpenCode binary to a supported family or `unknown`. |
+| `process-env-dump.mjs` | Reads a shell command and names the form that would print a process environment. The rule engine appends its verdict for every command. |
 | `dispatch-rule-checks.test.mjs` | `node --test` suite for the rule engine. |
+| `process-env-dump.test.mjs` | `node --test` suite for the environment dump rule, with one run of the Claude preflight. |
 | `dispatch-audit.test.mjs` | `vitest` suite for the audit core. |
 | `opencode-version-corpus.json` | Version-output samples the rule engine suite parses. |
 
@@ -61,7 +65,7 @@ The test files cover one core each. The corpus file holds sample version output 
 | Boundary | Rule |
 |---|---|
 | Imports | Node builtins, plus the sibling cores the rule engine needs. Nothing from `node_modules`. |
-| Ownership | A rule about a dispatch belongs in a skill's sidecar. The code that reads it belongs here. |
+| Ownership | A rule about a dispatch belongs in a skill's sidecar. The code that reads it belongs here. The one rule about no dispatch, the process-environment rule, is code in `process-env-dump.mjs`. |
 | Output | No stdout and no stderr. The audit path reports through its return value. |
 | Failure | A throwing check counts as satisfied. A failed write returns `false`. |
 
@@ -143,9 +147,17 @@ Run the first command from the repository root.
 node --test .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs
 ```
 
-Expected result: `pass 64` with `fail 0`. The runner exits 0.
+Expected result: `pass 66` with `fail 0`. The runner exits 0.
 
-Run the second command from the repository root.
+Run the environment dump suite the same way.
+
+```bash
+node --test .skilled/hooks/cli-dispatch/lib/process-env-dump.test.mjs
+```
+
+Expected result: `pass 7` with `fail 0`. The runner exits 0.
+
+Run the next command from the repository root.
 
 ```bash
 cd .skilled/hooks/cli-dispatch/lib && ../../../node_modules/.bin/vitest run dispatch-audit.test.mjs

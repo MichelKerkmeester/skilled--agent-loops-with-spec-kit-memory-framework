@@ -1,7 +1,7 @@
 ---
 title: "MCP Aside Devtools: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, review/orchestration guidance, execution expectations, and per-feature validation files for the mcp-aside-devtools skill."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # MCP Aside Devtools: Manual Testing Playbook
@@ -68,7 +68,7 @@ This playbook provides deterministic scenarios across the operator categories pl
 - Captured artifacts: screenshot file paths with PNG-magic confirmation, help/version fixtures, tools/list fixtures.
 - The user request that triggered the orchestration flow and the orchestrator prompt (verbatim).
 - Final user-facing outcome and PASS / FAIL / SKIP verdict (SKIP requires a specific, documented blocker).
-- For ASD-015, evidence of process cleanup (no leaked `aside mcp` processes via `pgrep -fl "aside mcp"` or equivalent).
+- For ASD-015, evidence of process cleanup (no leaked `aside mcp` processes via `pgrep -f "aside mcp"` or equivalent).
 - Redaction: no cookies, credentials, private DOM, or request headers/bodies in saved evidence.
 - Captures stay in scratch paths outside the repository and are never committed (SKILL.md ALWAYS rule 6).
 

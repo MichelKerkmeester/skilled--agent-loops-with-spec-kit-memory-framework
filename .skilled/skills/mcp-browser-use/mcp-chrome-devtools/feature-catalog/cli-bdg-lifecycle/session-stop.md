@@ -5,7 +5,7 @@ trigger_phrases:
   - "bdg stop"
   - "stop browser session"
   - "session cleanup trap"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Session Stop
@@ -20,7 +20,7 @@ version: 1.0.0.0
 
 ## 2. HOW IT WORKS
 
-In shell scripts, register cleanup with `trap "bdg stop 2>&1" EXIT INT TERM` so the session stops even on errors or interrupts. Verify shutdown with `bdg status` reporting no active session and `pgrep -fl chrome` showing no leaked processes.
+In shell scripts, register cleanup with `trap "bdg stop 2>&1" EXIT INT TERM` so the session stops even on errors or interrupts. Verify shutdown with `bdg status` reporting no active session and `pgrep -f chrome` showing no leaked processes.
 
 ---
 

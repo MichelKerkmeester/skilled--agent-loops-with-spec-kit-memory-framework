@@ -1,7 +1,7 @@
 ---
 title: "BDG-004 -- Session stop"
 description: "This scenario validates bdg session termination for `BDG-004`. It focuses on confirming `bdg stop` cleanly terminates an active session and no Chrome processes leak."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BDG-004 -- Session stop
@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `BDG-004` and confirm th
 - Real user request: `"Stop my debug session and clean up."`
 - Prompt: `Stop my active bdg session and confirm status shows no active session.`
 - Expected execution process: assumes active session from BDG-002; run stop; verify status; check for leaked processes.
-- Expected signals: stop exits 0; status shows no active session; `pgrep -fl chrome` does not show bdg-launched Chrome processes (or count returns to baseline).
+- Expected signals: stop exits 0; status shows no active session; `pgrep -f chrome` does not show bdg-launched Chrome processes (or count returns to baseline).
 - Desired user-visible outcome: A short report confirming cleanup with a PASS verdict.
 - Pass/fail: PASS if all three signals hold; FAIL if stop errors or session persists or leaked processes detected.
 
@@ -43,10 +43,10 @@ Operators run the exact prompt and command sequence for `BDG-004` and confirm th
 ### Commands
 
 1. Precondition: BDG-002 has started a session
-2. `bash: pgrep -fl chrome | wc -l` — baseline post-session Chrome process count
+2. `bash: pgrep -f chrome | wc -l` — baseline post-session Chrome process count
 3. `bash: bdg stop`
 4. `bash: bdg status 2>&1`
-5. `bash: pgrep -fl chrome | wc -l` — post-stop count
+5. `bash: pgrep -f chrome | wc -l` — post-stop count
 
 ### Expected
 
@@ -67,7 +67,7 @@ Capture all command outputs and process counts.
 
 1. If stop errors with "no active session": cross-reference BDG-021 (dead session); session may have already terminated externally.
 2. If `bdg status` still shows active after stop: the state file may be stale — check `~/.bdg/` or equivalent and remove manually if needed.
-3. If process count grew despite stop: identify the leaked Chrome process via `pgrep -fl chrome` output; kill manually with `pkill -f "chrome.*--remote-debugging"` (cross-reference BDG-022).
+3. If process count grew despite stop: identify the leaked Chrome process via `ps -ww -o pid=,command= -p "$(pgrep -f chrome | paste -sd, -)"`; kill manually with `pkill -f "chrome.*--remote-debugging"` (cross-reference BDG-022).
 
 ---
 

@@ -7,7 +7,8 @@
     "cli-external-orchestration/dispatch-surface-maintenance/001-cli-pi-build-brief-and-blackhole",
     "cli-external-orchestration/dispatch-surface-maintenance/002-cli-runtime-readme-refresh",
     "cli-external-orchestration/dispatch-surface-maintenance/003-claude-code-native-dispatch",
-    "cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion"
+    "cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion",
+    "cli-external-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands"
   ],
   "manual": {
     "depends_on": [],

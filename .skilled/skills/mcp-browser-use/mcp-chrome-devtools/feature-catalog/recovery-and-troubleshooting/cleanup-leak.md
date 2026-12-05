@@ -1,11 +1,11 @@
 ---
 title: "Cleanup Leak Detection"
-description: "pgrep -fl chrome before/after bdg stop — detect and clear leaked browser processes."
+description: "pgrep -f chrome before/after bdg stop — detect and clear leaked browser processes."
 trigger_phrases:
   - "leaked chrome process"
   - "orphaned browser process"
   - "session leak detection"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Cleanup Leak Detection
@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-Omitting `bdg stop` leaks a Chrome process. Detection: baseline `pgrep -fl chrome` count, start a session (count rises), run `bdg stop` (count returns to baseline or below). The playbook treats a persistent post-stop increase as a FAIL.
+Omitting `bdg stop` leaks a Chrome process. Detection: baseline `pgrep -f chrome` count, start a session (count rises), run `bdg stop` (count returns to baseline or below). The playbook treats a persistent post-stop increase as a FAIL.
 
 ---
 

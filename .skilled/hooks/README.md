@@ -142,7 +142,7 @@ hooks/
 +-- vitest.config.ts                 # the vitest config for hook suites
 +-- ask-surface-guard/               # prose option menus sent back to the question tool
 +-- classifier-injection-screen/     # Jev screen of fetched web text
-+-- cli-dispatch/                    # CLI dispatch preflight and audit
++-- cli-dispatch/                    # CLI dispatch preflight, environment dump refusal and audit
 +-- codex-global-hooks-check/        # Codex user-global hook file drift check
 +-- completion-evidence/             # advisories on completion claims
 +-- decision-capture/                # operator answers queued for the next save

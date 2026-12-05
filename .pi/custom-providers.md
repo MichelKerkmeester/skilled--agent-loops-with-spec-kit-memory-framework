@@ -67,12 +67,21 @@ The gateway rewrites the id upstream: a `deepseek-v4.1-flash` request comes back
 
 ## 3. SUPPLYING THE API KEY
 
-No secret is stored in this repo. The provider's `apiKey` is an environment reference, `"${LLMGATEWAY_API_KEY}"`, so the key comes from the environment at runtime. Two ways to provide it:
+No secret is stored in this repo. The provider's `apiKey` is pi's `!command` form, `"!security find-generic-password -s llmgateway-api-key -w"`, so the key comes from the macOS Keychain. pi runs the command at request time and does not cache the result, so the key is read on each request and never sits in a process environment. Three ways to provide it, in the order to prefer:
 
-1. **Environment variable**: export the key in `~/.zshenv`, so non-interactive and dispatched shells inherit it too, not only interactive logins.
-2. **pi login**: run `pi /login <provider>` and paste the key into the api-key dialog. pi stores it in its own auth store (`~/.pi/agent/auth.json`), separate from opencode's. Note pi does **not** import opencode's key, even where both tools hold a credential for the same account.
+1. **macOS Keychain (recommended)**: run this once and paste the key at the prompt.
 
-The stored credential wins over the config value, and it is the more fragile of the two: it lives under the resolved pi agent directory, so any session running with a different `PI_CODING_AGENT_DIR` or `HOME` cannot see it. The environment route is the portable one; prefer it and treat `/login` as the interactive convenience.
+   ```bash
+   security add-generic-password -U -s llmgateway-api-key -w
+   ```
+
+   `-w` with no value makes `security` prompt for the key, so the key never appears in shell history or in a command's arguments. `-U` updates the item when it exists, so the same command rotates the key.
+2. **Environment variable**: for a machine with no Keychain, set `apiKey` back to `"${LLMGATEWAY_API_KEY}"` and export the key in `~/.zshenv`, so non-interactive and dispatched shells inherit it too. The fan-out runner still passes `LLMGATEWAY_API_KEY` through to a `cli-pi` child for a machine on this setup.
+3. **pi login**: run `pi /login <provider>` and paste the key into the api-key dialog. pi stores it in its own auth store (`~/.pi/agent/auth.json`), separate from opencode's. Note pi does **not** import opencode's key, even where both tools hold a credential for the same account.
+
+**Why the Keychain beats an exported variable.** An exported key sits in the environment of every process the shell starts. On macOS `pgrep -fl`, `pkill -fl` and `ps eww` print that environment next to the command line, so a routine "is pi still running" check once put the key in a session transcript. A key that lives in the Keychain is in no process environment, so those listings have nothing to show. The repository also refuses those listings for an agent, as [the dispatch hooks README](../.skilled/hooks/cli-dispatch/README.md) says. That refusal is a second layer and not a reason to keep the key in the environment.
+
+The stored credential wins over the config value, and it is the more fragile of the two: it lives under the resolved pi agent directory, so any session running with a different `PI_CODING_AGENT_DIR` or `HOME` cannot see it. The Keychain and environment routes are the portable ones. Treat `/login` as the interactive convenience.
 
 Until a key is present the provider reports as unattached at stream time. It does not break pi startup, `/login` or the other models.
 
@@ -80,7 +89,7 @@ Until a key is present the provider reports as unattached at stream time. It doe
 
 pi resolves config values with `$ENV_VAR`, `${ENV_VAR}`, `!command`, `$$` and `$!`, documented under "config value syntax" in pi's own `docs/custom-provider.md`. It has **no** `{env:VAR}` form; that is opencode's syntax, and opencode's provider blocks are where it is easy to copy from.
 
-Writing `{env:LLMGATEWAY_API_KEY}` does not fail loudly. pi accepts it as a **literal** API key and sends that exact string to the provider, which answers `401 Unauthorized` on the first real dispatch. A `/login`-stored credential masks the whole thing, so the provider looks healthy in an interactive session while every session with its own agent directory fails. An A/B test confirmed the behavior: with an identical isolated agent dir, an empty `auth.json` and the key exported, `{env:...}` returned the 401 and `${...}` returned a real model reply.
+Writing `{env:LLMGATEWAY_API_KEY}` does not fail loudly. pi accepts it as a **literal** API key and sends that exact string to the provider, which answers `401 Unauthorized` on the first real dispatch. A `/login`-stored credential masks the whole thing, so the provider looks healthy in an interactive session while every session with its own agent directory fails. An A/B test confirmed the behavior: with an identical isolated agent dir, an empty `auth.json` and the key exported, `{env:...}` returned the 401 and `${...}` returned a real model reply. The `!command` form was checked the same way with the Keychain command and no key variable in a clean environment, and pi answered normally.
 
 pi keeps its own auth store. Opencode's existing credential (`~/.local/share/opencode/auth.json`) is not shared or auto-imported into pi. You give the key to pi once.
 

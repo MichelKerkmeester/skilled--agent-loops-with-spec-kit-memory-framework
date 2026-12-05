@@ -1,7 +1,7 @@
 ---
 title: "MCP Code Mode Installation Guide"
 description: "Installation and configuration for the Code Mode MCP server, which orchestrates external MCP tools through TypeScript."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # MCP Code Mode Installation Guide
@@ -1504,7 +1504,7 @@ EOF
 python3 -m json.tool < .utcp_config.json
 
 # Check environment variables
-env | grep -E "(CLICKUP|FIGMA|GITHUB)"
+awk 'BEGIN{for(k in ENVIRON) print k}' | grep -E "(CLICKUP|FIGMA|GITHUB)"
 ```
 
 ### NAMING PATTERN

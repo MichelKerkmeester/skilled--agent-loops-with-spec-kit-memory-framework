@@ -1,7 +1,7 @@
 ---
 title: "ASD-008 -- MCP stdio handshake"
 description: "This scenario validates the MCP transport for `ASD-008`. It focuses on completing a JSON-RPC initialize against a spawned `aside mcp` process and closing it cleanly."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # ASD-008 -- MCP stdio handshake
@@ -43,7 +43,7 @@ Operators run the exact prompt and command sequence for `ASD-008` and confirm th
 ### Commands
 
 1. `bash: bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/mcp-handshake-probe.sh /tmp/aside-mcp-fixtures`
-2. `bash: pgrep -fl "aside mcp" || echo "no leaked process"`
+2. `bash: pgrep -f "aside mcp" || echo "no leaked process"`
 
 ### Expected
 

@@ -10,7 +10,7 @@ trigger_phrases:
   - "obsidian mcp npx failed"
 importance_tier: "normal"
 contextType: "general"
-version: 0.1.1.0
+version: 0.1.2.0
 ---
 
 # mcp-obsidian Troubleshooting Guide
@@ -249,7 +249,7 @@ Use `format=json` where a command offers it, so a parse failure gives a second i
 **Diagnosis:**
 ```bash
 # Is the key present in the environment Code Mode sees?
-printenv OBSIDIAN_API_KEY >/dev/null && echo "set" || echo "UNSET"
+[ -n "${OBSIDIAN_API_KEY+x}" ] && echo "set" || echo "UNSET"
 ```
 
 **Fix:**

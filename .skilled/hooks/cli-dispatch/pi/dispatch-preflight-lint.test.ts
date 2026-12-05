@@ -641,6 +641,16 @@ describe('registered Pi extension boundary', () => {
     expect(result?.block).toBe(true);
   });
 
+  // A command with no dispatch in it returns before the dispatch rules run, and a process
+  // environment dump has to be refused on that path too.
+  it('blocks a process-environment dump that carries no dispatch and passes a pid lookup', async () => {
+    const blocked = await invokeFactory('check on the run', 'pgrep -fl pi');
+    expect(blocked.result?.block).toBe(true);
+    expect(blocked.result?.reason).toContain('kill -0 <pid>');
+    const allowed = await invokeFactory('check on the run', 'pgrep -f pi');
+    expect(allowed.result).toBeUndefined();
+  });
+
   it('does not evaluate non-bash tools', async () => {
     resetRawPiUserInputCapture();
     const { api, handlers } = makeExtensionApi();

@@ -26,6 +26,12 @@ import {
   VIBE_SESSION_FREE_FLAGS,
   VIBE_SESSION_FREE_SUBCOMMANDS,
 } from './dispatch-audit.mjs';
+import {
+  PROCESS_ENV_DUMP_GUARD,
+  PROCESS_ENV_DUMP_RULE_ID,
+  processEnvDumpMessage,
+  processEnvDumpTarget,
+} from './process-env-dump.mjs';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 2. RULE LOADING
@@ -1165,8 +1171,14 @@ export function evaluate(command, rules, options = {}) {
  * @param {string} command - raw command text.
  * @param {string} skillsRoot - directory holding the `cli-*` packets.
  * @param {Object} [options] - forwarded to `evaluate` (checks, context, version).
+ * One more verdict applies to every shell command, dispatch or not: a command that would print a
+ * process environment is refused, because a key passed to a process sits in that listing. It
+ * carries the pseudo-skill name `env-dump-guard`, so each adapter that denies on a `block`
+ * violation denies it with no change of its own.
+ *
  * @returns {Array<{skill: string, violations: Array<object>}>} one item per packet with at
- *   least one violation, in command order; empty when nothing resolves or nothing is violated.
+ *   least one violation, in command order, then the process-environment verdict when it applies;
+ *   empty when nothing resolves or nothing is violated.
  */
 export function evaluateDispatch(command, skillsRoot, options = {}) {
   const verdicts = [];
@@ -1176,5 +1188,34 @@ export function evaluateDispatch(command, skillsRoot, options = {}) {
     const violations = evaluate(command, rules, options);
     if (violations.length > 0) verdicts.push({ skill, violations });
   }
+  const dump = evaluateProcessEnvDump(command);
+  if (dump) verdicts.push(dump);
   return verdicts;
+}
+
+/**
+ * The process-environment verdict for one shell command, or null. A throw counts as satisfied.
+ * `evaluateDispatch` appends it for every adapter. An adapter that returns before it calls
+ * `evaluateDispatch` on a command that is no dispatch calls this instead.
+ * @param {string} command
+ * @returns {{skill: string, violations: Array<object>}|null}
+ */
+export function evaluateProcessEnvDump(command) {
+  let target = null;
+  try {
+    target = processEnvDumpTarget(String(command || ''));
+  } catch {
+    return null; // a check that throws must never block a command (fail-open)
+  }
+  if (!target) return null;
+  return {
+    skill: PROCESS_ENV_DUMP_GUARD,
+    violations: [{
+      id: PROCESS_ENV_DUMP_RULE_ID,
+      severity: 'block',
+      message: processEnvDumpMessage(target),
+      check: 'processEnvDumpTarget',
+      passed: false,
+    }],
+  };
 }

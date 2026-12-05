@@ -3,7 +3,7 @@ title: "PI-024 -- Goal hook across a later turn and restart"
 description: "This scenario validates that Pi's session goal steers a later task and remains active after restart for `PI-024`."
 stage: routing
 id: "PI-024"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # PI-024 -- Goal hook across a later turn and restart
@@ -52,7 +52,7 @@ Operators run the exact prompt and command sequence for `PI-024` and check the a
   },
   "setup": [
     "if [ ! -f \"$CONVERSATION_REPO_ROOT/.pi/extensions/goal-context.ts\" ] || [ ! -f \"$CONVERSATION_REPO_ROOT/.skilled/hooks/goal/pi/goal-context.ts\" ]; then printf '%s\\n' 'Pi goal-hook fixture unavailable'; exit 77; fi",
-    "if [ ! -s \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/auth.json\" ] && ! env | grep -q '_API_KEY=.'; then printf '%s\\n' 'Pi login unavailable: no auth.json or provider API key'; exit 77; fi",
+    "if [ ! -s \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/auth.json\" ] && ! awk 'BEGIN{for(k in ENVIRON) if (k ~ /_API_KEY$/ && ENVIRON[k] ~ /./) f=1; exit !f}' && ! grep -Eq '\"apiKey\"[[:space:]]*:[[:space:]]*\"!' \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/models.json\" 2>/dev/null; then printf '%s\\n' 'Pi login unavailable: no auth.json, provider API key or command apiKey in models.json'; exit 77; fi",
     "command -v jq >/dev/null 2>&1 || { printf '%s\\n' 'jq is required for the goal-state checks'; exit 77; }",
     "mkdir -p .pi .goal-state",
     "if [ -d \"$CONVERSATION_REPO_ROOT/.pi\" ]; then cp -R \"$CONVERSATION_REPO_ROOT/.pi/.\" .pi/; fi",

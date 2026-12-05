@@ -1,7 +1,7 @@
 ---
 title: "BDG-022 -- Cleanup leak detection (DESTRUCTIVE)"
 description: "This scenario validates the cleanup contract for `BDG-022`. It focuses on confirming that omitting `bdg stop` leaks a Chrome process and that calling `bdg stop` returns the process count to baseline. DESTRUCTIVE: spawns and counts real Chrome processes."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BDG-022 -- Cleanup leak detection (DESTRUCTIVE)
@@ -44,13 +44,13 @@ Operators run the exact prompt and command sequence for `BDG-022` and confirm th
 
 ### Commands
 
-1. `bash: pgrep -fl chrome | wc -l` — pre-session baseline (call this `B`)
+1. `bash: pgrep -f chrome | wc -l` — pre-session baseline (call this `B`)
 2. `bash: bdg https://example.com 2>&1; echo "EXIT=$?"` — start session (DO NOT stop yet)
-3. `bash: pgrep -fl chrome | wc -l` — post-session count (call this `S`); expect `S > B`
-4. `bash: pgrep -fl chrome` — list to confirm the new process is bdg-owned (look for `--remote-debugging` flag)
+3. `bash: pgrep -f chrome | wc -l` — post-session count (call this `S`); expect `S > B`
+4. `bash: ps -ww -o pid=,command= -p "$(pgrep -f chrome | paste -sd, -)"` — list to confirm the new process is bdg-owned (look for `--remote-debugging` flag)
 5. `bash: bdg stop 2>&1; echo "EXIT=$?"`
-6. `bash: pgrep -fl chrome | wc -l` — post-stop count (call this `P`); expect `P <= B`
-7. `bash: pgrep -fl chrome` — list to confirm no bdg-owned processes remain
+6. `bash: pgrep -f chrome | wc -l` — post-stop count (call this `P`); expect `P <= B`
+7. `bash: ps -ww -o pid=,command= -p "$(pgrep -f chrome | paste -sd, -)"` — list to confirm no bdg-owned processes remain
 
 ### Expected
 

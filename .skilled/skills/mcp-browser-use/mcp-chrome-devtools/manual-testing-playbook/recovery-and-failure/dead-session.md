@@ -1,7 +1,7 @@
 ---
 title: "BDG-021 -- Dead session (DESTRUCTIVE)"
 description: "This scenario validates dead-session recovery for `BDG-021`. It focuses on confirming that killing the underlying Chrome process produces a clear bdg error and that a fresh session restart fully recovers. DESTRUCTIVE: kills the active Chrome process."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BDG-021 -- Dead session (DESTRUCTIVE)
@@ -73,7 +73,7 @@ Capture all command outputs, exit codes, the post-kill error message verbatim, a
 
 ### Failure Triage
 
-1. If no bdg-owned PID is found (EXIT=1): confirm a session was actually started (cross-reference BDG-002) and that bdg is using its default profile; if a custom `-u`/`--user-data-dir` was passed to `bdg`, match that path instead of the default `~/.bdg/chrome-profile`. List candidates with `bash: pgrep -afl "chrome.*--user-data-dir"` before adjusting the pattern, and never fall back to the broad `chrome.*--remote-debugging` match.
+1. If no bdg-owned PID is found (EXIT=1): confirm a session was actually started (cross-reference BDG-002) and that bdg is using its default profile; if a custom `-u`/`--user-data-dir` was passed to `bdg`, match that path instead of the default `~/.bdg/chrome-profile`. List candidates with `bash: ps -ww -o pid=,command= -p "$(pgrep -f "chrome.*--user-data-dir" | paste -sd, -)"` before adjusting the pattern, and never fall back to the broad `chrome.*--remote-debugging` match.
 2. If post-kill screenshot returns success or hangs: bdg's state file may be stale — clean up manually with `bash: rm -rf ~/.bdg/ 2>/dev/null; bdg status 2>&1` and re-run from step 5; cross-reference BDG-022 for cleanup-leak detection on the previous session.
 
 ### Optional Supplemental Checks
