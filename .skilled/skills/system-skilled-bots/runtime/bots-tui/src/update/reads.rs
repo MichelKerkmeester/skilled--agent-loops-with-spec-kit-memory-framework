@@ -42,12 +42,13 @@ pub fn refresh(state: &mut State) -> Vec<Effect> {
         if let Some(effect) = issue_fetch(&mut state.inbox, Surface::Inbox, None) {
             effects.push(effect);
         }
+        // The status row every tab shares reports the Activity read, so every tab reads it, in
+        // the same call as the inbox.
+        if let Some(effect) = issue_fetch(&mut state.activity, Surface::Activity, None) {
+            effects.push(effect);
+        }
         match state.active_tab {
-            Tab::Activity => {
-                if let Some(effect) = issue_fetch(&mut state.activity, Surface::Activity, None) {
-                    effects.push(effect);
-                }
-            }
+            Tab::Activity => {}
             Tab::Routines => {
                 if let Some(effect) = issue_fetch(&mut state.routines, Surface::Routines, None) {
                     effects.push(effect);
@@ -317,6 +318,33 @@ pub(super) fn set_in_flight(state: &mut State, surface: Surface, in_flight: bool
     }
 }
 
+/// Puts a finished run on the status row. A failure still in its window holds the line against
+/// runs that only finished well, which join its count, and a newer failure replaces it. A line that
+/// already names the same bot and outcome keeps its own window, because a chat send names its run
+/// when it returns and the Activity read that sees the same run finish comes later.
+pub(super) fn note_finished(state: &mut State, fresh: Finished) {
+    let now = state.now;
+    if let Some(held) = &state.finished {
+        if now < held.until && held.bot == fresh.bot && held.state == fresh.state && fresh.more == 0
+        {
+            return;
+        }
+    }
+    state.finished = Some(match state.finished.take() {
+        Some(held)
+            if held.state == RunState::Failed
+                && now < held.until
+                && fresh.state != RunState::Failed =>
+        {
+            Finished {
+                more: held.more + fresh.more + 1,
+                ..held
+            }
+        }
+        _ => fresh,
+    });
+}
+
 /// Stores a successful read's payload when it belongs to this surface.
 pub(super) fn store_read(state: &mut State, surface: Surface, payload: Payload) {
     let now = state.now;
@@ -332,21 +360,7 @@ pub(super) fn store_read(state: &mut State, surface: Surface, payload: Payload) 
             if let Payload::Activity(rows) = payload {
                 // A run that finished between two reads is news the rows alone would not say.
                 if let Some(fresh) = finished_run(&state.activity.rows, &rows, now) {
-                    state.finished = Some(match state.finished.take() {
-                        // A failure still in its window holds the line against runs that only
-                        // finished well, which join its count. A newer failure replaces it.
-                        Some(held)
-                            if held.state == RunState::Failed
-                                && now < held.until
-                                && fresh.state != RunState::Failed =>
-                        {
-                            Finished {
-                                more: held.more + fresh.more + 1,
-                                ..held
-                            }
-                        }
-                        _ => fresh,
-                    });
+                    note_finished(state, fresh);
                 }
                 state.activity.rows = rows;
             }
@@ -549,8 +563,10 @@ mod tests {
         assert!(!state.inbox.in_flight);
     }
 
+    /// Every tab reads the inbox, Activity and the status in one call, and the Chat tab adds its
+    /// own transcript read beside it.
     #[test]
-    fn refresh_issues_at_most_three_fetches() {
+    fn refresh_reads_activity_on_every_tab() {
         let mut state = State {
             active_tab: Tab::Activity,
             ..State::default()
@@ -576,7 +592,11 @@ mod tests {
         assert_eq!(
             effects,
             vec![Effect::FetchRefresh {
-                reads: vec![(Surface::Inbox, 1), (Surface::Status, 1)],
+                reads: vec![
+                    (Surface::Inbox, 1),
+                    (Surface::Activity, 1),
+                    (Surface::Status, 1)
+                ],
             }]
         );
     }
@@ -647,7 +667,11 @@ mod tests {
             effects,
             vec![
                 Effect::FetchRefresh {
-                    reads: vec![(Surface::Inbox, 1), (Surface::Status, 1)],
+                    reads: vec![
+                        (Surface::Inbox, 1),
+                        (Surface::Activity, 1),
+                        (Surface::Status, 1)
+                    ],
                 },
                 Effect::Fetch {
                     surface: Surface::Chat,

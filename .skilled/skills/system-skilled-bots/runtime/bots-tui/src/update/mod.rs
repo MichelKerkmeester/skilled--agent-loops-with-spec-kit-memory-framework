@@ -266,10 +266,9 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
             // reads, so the panes' own reads are issued now instead of at the next poll.
             if surface == Surface::Status && pending && !state.identity_pending() {
                 effects.extend(issue_fetch(&mut state.inbox, Surface::Inbox, None));
+                effects.extend(issue_fetch(&mut state.activity, Surface::Activity, None));
                 match state.active_tab {
-                    Tab::Activity => {
-                        effects.extend(issue_fetch(&mut state.activity, Surface::Activity, None));
-                    }
+                    Tab::Activity => {}
                     Tab::Routines => {
                         effects.extend(issue_fetch(&mut state.routines, Surface::Routines, None));
                     }

@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The terminal screen made the operator walk to what needed them: no key reached the next waiting question, an answer closed its prompt, the bots column sat in payload order, a run that ended while the operator chatted looked like last week's, and the notice fired on a count rise, so an item swapped for another rang nothing and its text named nothing",
     "created_at": "2026-12-05T14:20:21Z",
-    "last_save_at": "2026-12-05T17:50:16.282Z",
+    "last_save_at": "2026-12-05T18:24:48.476Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +207,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:edc9e98ebfc622b5d7eceb6ecb943e2a2a1cc4d071d01698462b41d5e947db48",
+    "source_fingerprint": "sha256:2193bd8d1db14a7ce3e68250b8d9f34b8ee9f48b05af2bd64d9aaf11729b15e5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b7bcf6e1ed14cf60f449fd5c535abf3c033ce4ba442f715cc7cd3187366769bb",
+      "spec.md": "da201312cccebfb541a401c05f8dd2b3fdbfffcfa392fb9d8062b8844cb5dd25",
       "plan.md": "e23dccaab10d3ffbb90d7fa36fd04f9bf2441d9192bf72936d836ddb2b2bb46f",
-      "tasks.md": "f4fc87cebb69362ec8b2b1104303a95115723dca3214b851d371b82744623888",
-      "implementation-summary.md": "af3e974749cd3ecf7bd2060fe2f29d4af73a7c6567e25c0dcfde76ef6e368f66"
+      "tasks.md": "f89fb7b43b9344e8a04959bda2496950d0c3c48ffdecbf239a8bccdc248f308b",
+      "implementation-summary.md": "c7740c565ebd10398bf809473c60d410516bc04972816e9bd9d9d78448be5085"
     },
     "last_active_at": null
   }

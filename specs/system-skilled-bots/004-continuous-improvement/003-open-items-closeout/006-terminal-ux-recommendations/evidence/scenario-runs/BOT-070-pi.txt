@@ -1,0 +1,86 @@
+Scenario run finished, screen closed, own tmux server and world cleaned up.
+
+# BOT-070 (VARIANT=external): PASS
+
+## How it ran
+- Detached tmux on socket `c006-070-external`, `env -i` with `HOME`, the given PATH, `TERM=xterm-256color`, `LLMGATEWAY_API_KEY`, 80x24.
+- `pi` resolved on that PATH (`/Users/michelkerkmeester/.local/bin/pi` -> `~/.pi/agent/bin/pi`, version 1.8.0), logged in (`~/.pi/agent/auth.json` present), so the external blocker rule did not apply.
+- Pane ancestry of the screen was `bots-ui` <- `bash --noprofile --norc` <- tmux server (parent 1), so no AI executor in the ancestry. No exit 3 and no child-write refusal at any point.
+- World: `/private/var/folders/.../T/tmp.l1A2tba9RH` (found from the `bots-ui --repo` argument, then confirmed by the block's own `world:` line in `final.txt`).
+
+## Turn 1, launch: PASS
+- Title: `tmux display -p '#{pane_title}'` returned `bots` (tmux's record of the title; a detached session cannot show the outer terminal title).
+- Chat tab drawn: header line ` pb-chat · 0 messages`, footer ` Esc leave · ? every key`.
+- Composer row: ` ❯   Message pb-chat`.
+- Limitation, stated: the claim "written before the first read lands" was not measurable here, because the launch bytes predate the `pipe-pane` capture I attached at Turn 4. What is proven is that the title read `bots` on the first frame I captured.
+
+## Turn 2, finished send: PASS
+- Typed `hello` (` ❯ hello`), Enter, working row ` 1 working · read 0s ago`.
+- Reply landed under the sent line: ` • Hello! 👋 I'm a bot in autonomous mode` (wrapped, second line `   back and stand down.`, attributed `   pb-chat · now`), header became ` pb-chat · 2 messages`.
+- Status row: ` ✓ pb-chat done`, first captured 7110 ms after Enter, last frame with it 7110 ms, gone by 12036 ms where the row read ` Activity read 3s ago`. On-screen life 4926 ms, "about five seconds".
+- Minutes later (Turn 5 and 6 frames) the row never showed the finish line again, only ` Activity read Ns ago`.
+
+## Turn 3, copy toast: PASS with a measured note
+- Double-clicked `autonomous` on the reply's first line (display columns 27 to 36, pane row 14), sent as two SGR press/release pairs at cell (30,14).
+- Toast: ` Copied 10 characters with pbcopy and tmux`. Right words, right count (the word is 10 characters), and inside tmux the tool list is `pbcopy and tmux` (`clipboard.rs` joins them with "and").
+- Clipboard checked outside the screen: `pbpaste` returned `autonomous`, 10 characters; the tmux buffer on the same socket held `autonomous`.
+- Window: first captured at 911 ms, gone by 3155 ms, so 2244 ms of screen time against `TOAST_MS = 3000`. The row then read ` Activity read 1s ago`. This does not trip any named fail (not missing, not wrong words, does not outlast its window), but the visible window came in under three seconds. Note the playbook itself says the hint window is "counted from the tick before the press", and the same tick lag explains this; flagging the number rather than the verdict.
+- Composer, transcript unchanged across the copy: ` ❯   Message pb-chat` before and after.
+
+## Turn 4, ask raises notice, count, title, one bell: PASS
+Second shell, window `run:side`, `W` set to the world path:
+```
+· pb-release · working…
+[executor-audit] child stdout 64 bytes, not echoed
+pb-release › needs you: Ship the release notes now or wait for review? (item 20261205T181936Z-24eba02a)
+bots: answer it with: bots answer 20261205T181936Z-24eba02a <text>
+exit=5
+```
+- Last stderr line names the item id, and `exit=5` is the parked-decision code.
+- Screen 3726 ms after the ask (one poll, well inside ten seconds):
+```
+ bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots
+ Activity read 0s ago                             ● 1 needs you · Alt+2 → inbox
+```
+  Singular verb for one item, key named after the separator, left side still the read age.
+- Tab bar contains `2 Inbox (1)`.
+- Title: `#{pane_title}` returned `! 1 waiting - bots`.
+- Bell: `#{window_bell_flag}` went from `0` to `1`. A `pipe-pane` capture of the pane's raw output holds exactly one notification, wrapped for tmux passthrough, and one plain bell after it:
+  `\x1bPtmux;\x1b\x1b]9;bots: pb-release asks: Ship the release notes now or wait for review?\x07\x1b\\\x07`
+  (the 0x07 inside the DCS terminates the OSC body; the second 0x07 is the deliberate ring, which is the documented tmux behaviour in `notify_osc.rs`, since `TMUX` is set the sequence is wrapped and the bell is rung after it).
+- "Nothing more at the same count": over roughly four minutes of further polls at count 1, the raw capture held OSC 9 count 1 and 0x07 count 2, unchanged.
+
+## Turn 5, Ctrl+C hint: PASS
+- The composer was still focused (` ❯   Message pb-chat`, footer `Enter send · Ctrl+J new line · Esc leave`), the caret is not visible in a text capture, so my first `Ctrl+C` was consumed leaving the composer, exactly as the turn's own note describes: the row went to ` ❯ Enter to type` with footer `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` and no hint drew.
+- Second `Ctrl+C`, from the unfocused state: row read ` Second Ctrl+C quits` alone, first captured 457 ms after the press (press at about 400 ms), gone by 1803 ms, so 1350 ms, inside the stated one to two seconds. Then ` Activity read 2s ago` with `● 1 needs you · Alt+2 → inbox` back beside it, and the screen stayed open.
+
+## Turn 6, exit and title restore: PASS
+- First `Ctrl+D`: ` Second Ctrl+D quits` at 453 ms.
+- Second `Ctrl+D` 0.52 s later: screen closed, shell prompt back.
+- Title restored: `#{pane_title}` after exit read `M633Zg24.local`, the same value the untouched plain `bash` pane `run:side` carries in that server, so the hostname the screen pushed `bots` on top of came back, not `bots` and not `! 1 waiting - bots`. The raw capture records the pop `\x1b[23;0t` immediately before the alternate-screen exit `\x1b[?1049l`.
+- Closing reads, both `exit=0`: transcript JSON holds the human `"text": "hello"` and the bot reply with its `runId`, and the inbox lists one open item:
+```
+open	20261205T181936Z-24eba02a	pb-release	post	kind	-	created 2026-12-05T18:19:38.813Z	expires 2026-12-12T18:19:38.813Z
+	Ship the release notes now or wait for review?
+```
+
+## Model on the external variant
+Both dispatch receipts under the world's state folder name the same model, before cleanup:
+- chat run `20261205T181535Z-5cbfd9e9`: `"command":"pi"`, `--model llmgateway/glm-5.3-flash`, `"executor":{"kind":"cli-pi","model":"glm-5.3-flash",...}`, completion `"exitStatus":0`.
+- release run `20261205T181936Z-24eba02a`: same model and `"exitStatus":0`.
+
+Observation, reported because it is visible on screen: pi printed `Warning: No models match pattern "opencode-go/hy4-flash-free"`. That pattern is not the dispatched model; it comes from the operator's own pi config in `HOME` (the external variant keeps `HOME` and `PATH`), the run still completed with exit 0 and the reply, and the screen surfaced the line twice (in the transcript and as a `✗ Warning: ... · Enter type` notice). The bot's own `models-store.json` does not carry that pattern, so it is a local config leftover, not a scenario blocker.
+
+## Deviations and artifacts
+- One extra `Ctrl+C` (Turn 5) and one extra line in my notes: the composer was focused, which the turn anticipates.
+- `bash: child setpgid (...) Operation not permitted` printed twice in the pane while the block ran under the detached harness; harmless, it did not change any exit code.
+- No repository file was written. `git status --porcelain` listed the same 13 modified paths before and after the run. Everything I wrote is inside the run folder, which is gitignored by `.gitignore:136`.
+- Cleanup: `tmux -L c006-070-external kill-server` (only my socket; other sockets were left alone), then `clean-path.sh` on the exact `world:` path, which exited 0 and left nothing behind. The scenario's own `rm -rf` block was not run.
+
+## Files in `$R` (`.skilled/skills/.state/vibe-runs/c006/scen-070-external-run`)
+- `block.sh`, `poll.sh`
+- `boot.txt`, `turn-1.txt`, `turn-2-typed.txt`, `turn-2.txt`, `turn-3-before.txt`, `turn-3.txt`, `turn-4.txt`, `turn-4-signals.txt`, `turn-5-before.txt`, `turn-5.txt`, `turn-6.txt`, `final.txt`, `side.txt`, `clipboard.txt`, `raw-turn4.out` (raw pty bytes: OSC 9, bell, title pop)
+- `p2/` (163 frames + `changes.log` for Turn 2), `p3/` (29 + log, Turn 3), `p4/` (68 + log, Turn 4), `p5/` (13 + log, first Ctrl+C), `p5b/` (11 + log, hint), `p6/` (6 + log, exit)
+- `p3.poll.log`, `p5.poll.log`, `p5b.poll.log`, `p6.poll.log`
+
+Nothing is outstanding on your side except reading the two measurements I flagged: the toast stood 2.24 s against `TOAST_MS = 3000`, and the exit hint stood 1.35 s against `EXIT_HINT_MS = 2000`, both consistent with the "counted from the tick before the press" wording the playbook already uses.

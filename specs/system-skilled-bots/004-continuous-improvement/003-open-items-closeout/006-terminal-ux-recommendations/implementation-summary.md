@@ -49,7 +49,7 @@ You can now answer everything that waits on you without hunting for it. `Alt+N` 
 
 ### Phase 6: terminal-ux-recommendations
 
-The bots column puts the bot that needs you at the top, then failed and unseen runs, then working bots, then the rest. A click on a bot line or `Alt+J` and `Alt+K` switch to that bot. A run that ends while you look at another bot marks its bot `new` and counts on the Activity tab until you look at it. Under `--bell` a notice names the bot and the question, `bots: pb-ask asks: Ship the release notes now?`, rings once per item rather than on a count rise, and a failed run rings as `bots: <bot> run failed`, once. Kitty gets its own notice sequence. Footer line 1 starts with what `Enter` does on the selected row, and line 2 names one exit key. A link in a reply reads `the handbook (https://example.com/docs)`.
+The bots column puts the bot that needs you at the top, then failed and unseen runs, then working bots, then the rest. A click on a bot line or `Alt+J` and `Alt+K` switch to that bot. A run that ends while you look at another bot marks its bot `new` and counts on the Activity tab until you look at it. Under `--bell` a notice names the bot and the question, `bots: pb-ask asks: Ship the release notes now?`, rings once per item rather than on a count rise, and a failed run rings as `bots: <bot> run failed`, once. Kitty gets its own notice sequence. Footer line 1 starts with what `Enter` does on the selected row, and line 2 names one exit key. A link in a reply reads `the handbook (https://example.com/docs)`. The `✓ <bot> done` finish line now draws on every tab, the Chat tab included, once per run.
 
 ### Files Changed
 
@@ -62,9 +62,10 @@ The bots column puts the bot that needs you at the top, then failed and unseen r
 | `runtime/bots-tui/src/components/{sidebar,tab_bar,footer_keys}.rs` | Modified | Attention order, `new`, the Activity count, the footer lead |
 | `runtime/bots-tui/src/{app,notify_osc,lib,model}.rs` | Modified | Notices by item and by failed run, `--bell-failed`, OSC 99, `runId` |
 | `runtime/bots-tui/src/text/markdown.rs` | Modified | Links |
+| `runtime/bots-tui/src/update/{reads,chat}.rs` | Modified | Activity read on every poll, the finish line from a chat send, one window per run |
 | `runtime/bots-tui/tests/`, `design/`, `tests/golden/` | Modified | Pins, goldens, design frames and three new gallery states |
 | `USER-GUIDE.md`, `ARCHITECTURE.md`, `skilled-bot-status/references/terminal-screen.md`, `feature-catalog/terminal-screen/terminal-screen.md`, crate READMEs | Modified | The changed behaviour |
-| `manual-testing-playbook/` | Created and modified | BOT-100 to BOT-105, the index, and the changed lines of BOT-070 and BOT-075 |
+| `manual-testing-playbook/` | Created and modified | BOT-100 to BOT-105, the index, and BOT-070 and BOT-075 reworked to run on both executors |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -87,6 +88,8 @@ Each item was confirmed against the code and pinned by a failing test first (`ev
 | A failure notice rings as `run failed`, and run ids dedupe it | The runtime files a failure notice for a failed run, and the item and the status row arrive on two reads, so without the id check one failure rang twice |
 | Only the first status read counts runs as seen | A bot that first appears after a run is exactly the news the mark is for |
 | `Ctrl+C exit` stays bound but leaves the footer | Two exit labels cost the footer a slot, and `Ctrl+D` works everywhere |
+| Every poll reads Activity, and a returned chat send names its run | The status row is shared by every tab, so its data cannot come from one tab's read; the read joins the inbox's call, so no extra process starts |
+| A held finish line keeps its window | A cli-pi send is seen both when it returns and by the next read, which restarted the five seconds |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -96,11 +99,11 @@ Each item was confirmed against the code and pinned by a failing test first (`ev
 
 | Check | Result |
 |-------|--------|
-| `cargo test --locked` through `suite-lock.sh` | PASS, 1116 passed, 0 failed, 1 ignored over 15 targets, `EXIT 0`. Baseline at the merged head: 1101 passed |
+| `cargo test --locked` through `suite-lock.sh` | PASS, 1118 passed, 0 failed, 1 ignored over 15 targets, `EXIT 0`. Baseline at the merged head: 1101 passed |
 | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` | PASS, both exit 0 with no warning |
 | `validate-playbook-package.cjs --package system-skilled-bots` | PASS, `scenarios=98`, `violations=0 warnings=0` |
 | Scenario runs BOT-100 to BOT-105 | PASS, 12 of 12, `evidence/scenario-runs.md` |
-| BOT-070 and BOT-075 stub reruns | The lines this child changed drew as written; both FAIL on defects outside this child, listed in `evidence/scenario-runs.md` |
+| BOT-070 and BOT-075 on both executors | PASS, 4 of 4, `evidence/scenario-runs.md` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -110,7 +113,7 @@ Each item was confirmed against the code and pinned by a failing test first (`ev
 
 1. **`bots ui` does not pass `--bell-failed`.** Start the binary directly with the flag until the runtime verb learns it.
 2. **A bot with no run and no install has no column line.** The column reads status rows only, so a defined bot that never ran is absent and `Alt+J` cannot reach it. Its chat still works through `b`.
-3. **The finish line never draws on the Chat tab.** BOT-070 and BOT-075 both show it: the line comes from an Activity read, which the Chat tab does not make. Not changed here.
+3. **A pi settings warning shows as a failed send.** The BOT-075 cli-pi run drew `✗ Warning: No models match pattern ...` with `Enter send again` after a send that succeeded, because the runtime passes pi's stderr through as the send's warning. Handed on as a finding.
 <!-- /ANCHOR:limitations -->
 
 ---

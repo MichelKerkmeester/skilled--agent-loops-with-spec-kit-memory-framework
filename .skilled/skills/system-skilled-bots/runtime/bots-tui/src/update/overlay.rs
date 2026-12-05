@@ -1085,7 +1085,11 @@ mod on_overlay_action {
         assert_eq!(
             effects,
             vec![Effect::FetchRefresh {
-                reads: vec![(Surface::Inbox, 2), (Surface::Status, 1)],
+                reads: vec![
+                    (Surface::Inbox, 2),
+                    (Surface::Activity, 1),
+                    (Surface::Status, 1)
+                ],
             }]
         );
 

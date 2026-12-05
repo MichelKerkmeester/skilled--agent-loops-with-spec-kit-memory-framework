@@ -58,11 +58,14 @@ contextType: "general"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T012 Run the whole crate suite through `suite-lock.sh`. Verify: 15 targets `ok`, 1116 passed, 0 failed, 1 ignored, `EXIT 0`, against the baseline 1101 passed.
+- [x] T012 Run the whole crate suite through `suite-lock.sh`. Verify: 15 targets `ok`, 1118 passed, 0 failed, 1 ignored, `EXIT 0`, against the baseline 1101 passed.
 - [x] T013 Run `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings`. Verify: both exit 0 with no warning printed.
 - [x] T014 Run BOT-100 to BOT-105 twice each through `pi-worker.sh` (`evidence/scenario-runs.md`). Verify: `rg -c '^\| BOT-10[0-5] \|.*\| PASS \|' evidence/scenario-runs.md` prints `12`.
 - [x] T015 Fix what the first runs found, each with a test (`evidence/red-runs.md`). Verify: the oldest-first walk, the later-named bot and the one-notice-per-failed-run cases each have a test that passes, and the dedupe test failed `left: 3, right: 2` with the check switched off.
 - [x] T016 Rerun BOT-070 and BOT-075, whose wording changed, on the stub. Verify: both reports are in `evidence/scenario-runs/`, and the lines this child changed drew as written.
+- [x] T017 Draw the finish line on every tab (`C/src/update/reads.rs`, `C/src/update/chat.rs`). Verify: `the_finish_line_draws_on_the_chat_tab` and `a_finished_send_holds_its_window_once` failed first and pass now, as `evidence/red-runs.md` records.
+- [x] T018 Fix the BOT-070 and BOT-075 worlds and add their external variant (`PB/terminal-screen/`). Verify: the validator prints `violations=0`.
+- [x] T019 Rerun BOT-070 and BOT-075 on both executors. Verify: `rg -c '^\| BOT-07[05] \|.*\| PASS \|' evidence/scenario-runs.md` prints `4`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -72,8 +75,8 @@ contextType: "general"
 
 - [x] All tasks marked `[x]`
 - [x] No `[B]` blocked tasks remaining
-- [x] Manual verification passed: twelve scenario runs PASS, one stub and one cli-pi run per scenario
-- [x] The package validator prints `scenarios=98` and `violations=0`, and the crate suite prints 1116 passed.
+- [x] Manual verification passed: sixteen scenario runs PASS, one stub and one cli-pi run for each of BOT-070, BOT-075 and BOT-100 to BOT-105
+- [x] The package validator prints `scenarios=98` and `violations=0`, and the crate suite prints 1118 passed.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -128,7 +131,7 @@ contextType: "general"
 ## Testing Checklist
 
 - [x] CHK-020 [P0] All acceptance criteria met. Evidence: `acceptance-criteria.md` rows AC-001 to AC-007 are `Met`; the review row stays open by design.
-- [x] CHK-021 [P0] Manual testing complete. Evidence: `evidence/scenario-runs.md`, twelve PASS rows.
+- [x] CHK-021 [P0] Manual testing complete. Evidence: `evidence/scenario-runs.md`, sixteen PASS rows and no FAIL row.
 - [x] CHK-022 [P1] Edge cases tested. Evidence: the empty walk (toast), the wrap, a newest-first inbox and a bot named by a later read each have a test.
 - [x] CHK-023 [P1] Error scenarios validated. Evidence: BOT-103's failing run, a crash on the stub and a timeout on cli-pi, posts one `run failed` notice.
 <!-- /ANCHOR:testing -->

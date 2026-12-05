@@ -321,7 +321,11 @@ mod on_shell_action {
         assert_eq!(
             effects,
             vec![Effect::FetchRefresh {
-                reads: vec![(Surface::Inbox, 1), (Surface::Status, 1)],
+                reads: vec![
+                    (Surface::Inbox, 1),
+                    (Surface::Activity, 1),
+                    (Surface::Status, 1)
+                ],
             }]
         );
 

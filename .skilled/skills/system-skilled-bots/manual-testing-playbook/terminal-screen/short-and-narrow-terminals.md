@@ -1,7 +1,7 @@
 ---
 title: "BOT-075 -- Every size from the floor to a wide desktop draws its own frame"
 description: "This scenario proves that 23x8 and 24x7 draw the one line `Too small · Ctrl+D exit` with `Ctrl+D` the only bound key, that 24x8 draws five bands with a three-row body, that 60x24 draws the list alone while the footer keeps whole labels by priority, that 100x24 stands the detail column beside the list, that 132x30 adds the bots sidebar and its divider, that 140x40 keeps the sidebar and starts the Chat transcript at the top of its pane, that the top bar takes its four forms as the width shrinks, and that a typed draft survives every resize."
-version: 1.0.3.0
+version: 1.1.0.0
 ---
 
 # BOT-075 -- Every size from the floor to a wide desktop draws its own frame
@@ -42,6 +42,8 @@ Every one of these sizes is a real window: a tmux pane beside an editor, a phone
 
 > **No live state.** The world holds one chat bot of its own under a throwaway folder, and `pbots` and `pui` both read that folder's state root, so nothing here touches the operator's own bots.
 
+> **Two executor variants.** Set `VARIANT=stub` for the shipped stand-in executor, or `VARIANT=external` for a real `cli-pi` bot on llmgateway `glm-5.3-flash`, which needs the `pi` CLI logged in to llmgateway and network access. Only the reply's words differ between the two.
+
 > **The sizes are exact.** Every turn names the columns and rows the frame is read at, because each breakpoint sits on a constant. A window one column or one row away from the size a turn names draws the neighbouring frame, so read the size the terminal reports before reading the frame.
 
 ### Commands
@@ -49,7 +51,9 @@ Every one of these sizes is a real window: a tmux pane beside an editor, a phone
 Run from the repository root in a POSIX shell. One block, eleven turns: the block builds the binary once, opens the screen, and reads the conversation once the screen has exited. The second block removes the world.
 
 ```bash
-# 1. Build the binary once, then a throwaway world with one chat bot.
+# 1. Build the binary once, then a throwaway world with one chat bot. VARIANT=stub uses the
+#    shipped stand-in executor and VARIANT=external a cli-pi bot on llmgateway glm-5.3-flash.
+VARIANT="${VARIANT:-stub}"
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cargo build --release --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml"; echo "exit=$?"
 NODE="$(command -v node)"
@@ -61,13 +65,25 @@ mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/sk
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s", "skilledTree": "%s"}\n' "$W/state" "$W/skilled" > "$W/checkout/bots/config.json"
-printf -- '---\nid: pb-chat\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nAnswer the chat.\n' > "$W/checkout/bots/pb-chat/BOT.md"
+if [ "$VARIANT" = external ]; then
+  printf -- '---\nid: pb-chat\ntrigger: {kind: manual}\nruntime: {kind: cli-pi, model: glm-5.3-flash}\nsandbox: read-only\nisolation: shared\ndelivery: local-only\nbudget: {maxIterations: 1, maxDurationMinutes: 5, timeoutSeconds: 180}\n---\nYou are a test bot. Do not run tools, edit files or ask a question. Reply with exactly this one word and nothing else: done\n' > "$W/checkout/bots/pb-chat/BOT.md"
+else
+  printf -- '---\nid: pb-chat\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nAnswer the chat.\n' > "$W/checkout/bots/pb-chat/BOT.md"
+fi
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "chat bot"
-penv() { env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$@"; }
+# The external variant keeps the operator's HOME and PATH, where pi and its login live.
+if [ "$VARIANT" = external ]; then
+  penv() { env SKILLED_BOTS_STATE_ROOT="$W/state" "$@"; }
+else
+  penv() { env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$@"; }
+fi
 pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
 pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
 pbots enable pb-chat >/dev/null 2>&1; echo "exit=$?"
+# One run before the screen opens, so the first status read already names pb-chat and the top
+# bar's right-hand text reads `1 bot` from the first frame.
+pbots run pb-chat; echo "exit=$?"
 # 2. Open the screen. Do the turns below in it, then press Ctrl+D twice to leave.
 pui
 # 3. While the screen is open, resize the terminal window to each size the turns name, and read the
@@ -100,21 +116,21 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: resize to 24 columns by 8 rows and read the frame from its first row to its last.
 - Expected: five bands draw: the top bar on its own row, the rule under it, a three-row body, the status row and the two footer rows, because the body is the terminal's rows less the five chrome rows.
-- Expected: the screen opens on the Chat tab, so the tab bar takes its compact form ` 1  2  3  4 Chat` with `1 bot` at its right edge: every tab keeps its digit, only the active tab keeps its label and the brand is gone. The compact form fits here because the Chat label is short; Turn 9 shows the bare form, which drops the right-hand text, once the longer `1 Activity` label is the active one.
+- Expected: the screen opens on the Chat tab, so once the first status read has landed, which the composer's `Message pb-chat` shows, the tab bar takes its compact form ` 1  2  3  4 Chat` with `1 bot` at its right edge: every tab keeps its digit, only the active tab keeps its label and the brand is gone. The compact form fits here because the Chat label is short; Turn 9 shows the bare form, which drops the right-hand text, once the longer `1 Activity` label is the active one.
 - Expected: the composer's one bare row reads `❯   Message pb-chat`, so the floor still names the bot the send will go to, and no caption draws above it, because a caption needs the 8 body rows that draw the composer's two rules and this body has 3.
 
 ### Turn 4 -- one send puts a row in Activity and a turn in the transcript
 
 - Action: at 100 columns by 24 rows on the Chat tab, press `Enter` if the composer reads `❯ Enter to type`, type `resize check`, press `Enter`, and wait for the reply.
 - Expected: while the send is out the working line reads `pb-chat is working…` with the elapsed time after it, drawn where the reply will land.
-- Expected: the reply lands under the sent line marked `•` with the text `stub done`, the caption reads `pb-chat · 2 messages`, one message for the send and one for the reply.
+- Expected: the reply lands under the sent line marked `•`, with the text `stub done` on the stub variant and the model's one line on the external one, and the caption reads `pb-chat · 2 messages`, one message for the send and one for the reply.
 - Expected: the status row names the finished send as `✓ pb-chat done` for about five seconds, then falls back to the age of the last read.
-- Expected: within one poll the Activity tab holds one row for that run, which is what the next two turns read the detail column from.
+- Expected: within one poll the Activity tab holds a row for that run beside the row of the block's own run, which is what the next two turns read the detail column from.
 
 ### Turn 5 -- 60 columns by 24 rows draws the list alone and keeps whole footer labels
 
 - Action: at 60 columns by 24 rows press `Alt+1` for the Activity tab, read the pane and both footer lines, press `d`, read the footer, press `Esc`, then resize to 40 columns by 24 rows and read both footer lines again.
-- Expected: the pane's caption reads `1 row` for the one finished run, and the list draws under it with no detail column beside it and no detail docked under it, because 60 columns is under the 100 the column needs and the 19 body rows are under the 28 a dock needs.
+- Expected: the pane's caption reads `2 rows`, the block's run and the send's, and the list draws under it with no detail column beside it and no detail docked under it, because 60 columns is under the 100 the column needs and the 19 body rows are under the 28 a dock needs.
 - Expected: line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` and line 2 reads `/ commands · ? help · Ctrl+D exit`, so no label is dropped at this width and the footer names one exit key.
 - Expected: `d` draws the selected row's detail over the body and line 1 becomes `d/Esc close`, because `d detail` binds only where no detail column is drawn; `Esc` returns to the list with the same row selected.
 - Expected: at 40 columns line 1 reads `Alt+1..4 tabs · [ ] cycle` and line 2 still reads `/ commands · ? help · Ctrl+D exit`, so `↑↓ jk select` and `PgUp/PgDn page` are dropped whole, because a line draws in one column less than the frame, and line 2 keeps all three labels.
@@ -162,13 +178,13 @@ rm -rf "$W" && unset -f penv pbots pui
 - Action: at 140 columns by 40 rows press `Ctrl+D`, read the status row, press `Ctrl+D` again inside the two seconds, then run the read of step 4 in the shell.
 - Expected: the first press draws `Second Ctrl+D quits and drops the unsent draft to pb-chat` on the status row and does not leave, because the draft counts as unsent.
 - Expected: the second press closes the screen and the shell prompt comes back.
-- Expected: `pbots chat pb-chat --transcript --json` holds the sent `resize check`, its `stub done` reply and `exit=0`.
+- Expected: `pbots chat pb-chat --transcript --json` holds the sent `resize check`, its reply (`stub done` on the stub variant) and `exit=0`.
 
 ### Expected
 
 - `Too small · Ctrl+D exit` alone at 23x8 and at 24x7, with every other row blank.
 - Five bands with a three-row body at 24x8, the tab bar in its compact bare form and the composer in one bare row.
-- The list alone at 60x24 with both footer lines whole, and `PgUp/PgDn page` and `/ commands` dropped whole at 40 columns.
+- The list alone at 60x24 with both footer lines whole, and `↑↓ jk select` and `PgUp/PgDn page` dropped whole from line 1 at 40 columns while line 2 keeps `/ commands · ? help · Ctrl+D exit`.
 - The detail column beside the list at 100x24 with `d` drawing nothing, and `d` opening the detail over the body at 60x24.
 - `Bots 1`, `pb-chat`, the `│` divider in column 30 and the `┬` tee at 132x30, with the pane from column 32.
 - The caption `pb-chat · 2 messages` with the turns from the top at 140x40 and above the composer at 60x24.
@@ -177,13 +193,13 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-Copy the frame at each breakpoint: the one line at 23x8, the five bands at 24x8, the list alone at 60x24, the detail column at 100x24, the sidebar with its divider at 132x30, the transcript at the top at 140x40 and above the composer at 60x24. Copy both footer lines at 60 and at 40 columns, the top bar at 140, 55, 40 and 24 columns, the composer after the round trip with `❯ draft survives`, and the exit hint before the second press. Keep the build's `exit=0` and the whole transcript read with its sent line, its `stub done` line and its `exit=0`.
+Copy the frame at each breakpoint: the one line at 23x8, the five bands at 24x8, the list alone at 60x24, the detail column at 100x24, the sidebar with its divider at 132x30, the transcript at the top at 140x40 and above the composer at 60x24. Copy both footer lines at 60 and at 40 columns, the top bar at 140, 55, 40 and 24 columns, the composer after the round trip with `❯ draft survives`, and the exit hint before the second press. Keep the build's and the run's `exit=0`, the whole transcript read with its sent line, its reply and its `exit=0`, and for the external variant the model the dispatch receipt names.
 
 ### Pass / Fail
 
 - **Pass**: every turn draws the line, the form and the column named for its size, the footer keeps whole labels by priority, `d` opens the detail below 100 columns and does nothing at 100, the sidebar and the detail column draw only from their own widths, the top bar takes its four forms in order, the draft is still in the composer after the round trip, and the transcript read holds the send and its reply.
 - **Fail**: a size draws another size's frame, a footer cuts a label in half, the sidebar or the detail column draws at a width that does not allow it, the top bar takes a form out of order, a resize loses the draft, the too-small frame draws more than its one line, or the transcript read holds no reply.
-- **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
+- **Skip**: only when there is no interactive terminal, when `cargo` is missing, when the release binary fails to build, or for the external variant when `pi` is missing or not logged in to llmgateway, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage
 
@@ -196,7 +212,7 @@ Copy the frame at each breakpoint: the one line at 23x8, the five bands at 24x8,
 7. The bots sidebar never draws at 132 columns: the status read names no bot, so the column stays away. Wait one poll or press `r`, then read the frame again.
 8. The transcript sits above the composer at 140 by 40 rows: the window did not reach 40 rows, so the body is under the 20 the top form needs. Resize to 40 rows and read the pane again.
 9. The composer's row is empty after a resize: the draft was sent, cleared with `Ctrl+U` or set aside with `Ctrl+S`. Read the composer's hint and type the draft again.
-10. The reply never lands and the notice row offers `Enter send again`: the stub executor did not run. Read the notice's first stderr line, and check that the fixture folder is on `PATH` as the world block sets it.
+10. The reply never lands and the notice row offers `Enter send again`: the executor did not run, the stub on the stub variant or `pi` on the external one. Read the notice's first stderr line, and check that the fixture folder is on `PATH` as the world block sets it.
 
 ---
 

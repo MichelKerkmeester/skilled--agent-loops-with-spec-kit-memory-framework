@@ -1,34 +1,56 @@
-**Verdict: FAIL.** Two of the expected signals never drew as the block and turns are written, and a third is unreachable as launched. Every signal that did draw drew the exact words the scenario names.
+All six turns are done and the environment is cleaned up. Here is the run report.
 
-Three defects explain the misses.
+## Verdict: **PASS**
 
-1. The launch targets `pb-ask`, not `pb-chat`. Turn 1's composer read ` ❯   Message pb-ask`, and the empty state said `pb-ask · 2 bots ready` and `type + Enter   send to pb-ask`. Both bots are in the checkout, `chat_bots` sorts them and `start_bot` takes the first, so `pb-ask` wins over `pb-chat`. The `b` picker listed `❯ pb-ask` above `  pb-chat`. Turn 1 therefore fails on its named composer line, and Turn 2 would have sent `hello` to the asking bot.
+One caveat is stated in Turn 5. Everything else drew exactly the named words, in the named window, and gave way on time.
 
-2. The finished line cannot draw while the operator stays on the Chat tab. At the reply landing the status row (the 22nd row, the one the notice frame later fills) was blank, and it stayed blank through 24 samples at half second intervals. `state.finished` is written only in the Activity branch of the read store (`update/reads.rs:334`), and the refresh issues the Activity read only when the Activity tab is active, so on Chat both `✓ pb-chat done` and the `Activity read <age>` fallback are absent. One visit to Activity filled the row with ` Activity read 4s ago`. This one is a product question, not only a playbook one, because the row is described in `status_line.rs` as one line every tab shares.
+Run: `VARIANT=stub`, 80x24, `--bell`, world `/private/var/.../T/tmp.unMBpEUV4S` (removed), build `exit=0` (`Finished release profile [optimized] target(s) in 0.18s`).
 
-3. The block enables only `pb-chat`, so Turn 4's ask never parks. The second shell printed `pb-ask › failed: definition-unapproved` and `exit=1`, and `approvals/` held `pb-chat.json` alone. After `pbots enable pb-ask`, the same send printed `pb-ask › needs you: Ship the release notes now or wait for review? (item 20261205T174039Z-8b23a1de)`, then `bots: answer it with: bots answer 20261205T174039Z-8b23a1de <text>`, then `exit=5`.
+### Turn 1 - title and launch frame
+- Title `bots` from the first frame: `tmux display -p '#{pane_title}'` -> `80x24 title=[bots]` (`turn-1-title.txt`). It stayed `bots` through every tick before the ask (`t4-timeline.txt` ticks 1-22, `title=[bots]`). The "written before the first read lands" half was not separately observable: my first capture came once the frame was complete, so the read had already landed. The title is written independent of the frame, which the later flip shows: title `! 1 waiting - bots` at `763.171` while the frame still drew the old tab bar until `763.741`.
+- Chat tab: frame line 1 ` bots   1 Activity   2 Inbox   3 Routines   4 Chat`, transcript header `pb-chat · 0 messages`, composer line 20 exact: ` ❯   Message pb-chat`. Which tab is highlighted is not visible in a plain capture; the drawn composer and transcript identify Chat.
 
-Turn 3 is also unreachable as launched. `pui --bell` carries no `--mouse`, and `terminal.rs` enables mouse capture only under that flag, so a real terminal never reports a double click. I injected the SGR click bytes to test the toast anyway, and it drew ` Copied 4 characters with pbcopy`, so the words and the window are real, the gesture is not.
+### Turn 2 - finished send
+- Reply under the sent line (`t2-3.txt`): line 13 ` ❯ hello`, line 16 ` • stub done`.
+- Status row `✓ pb-chat done`: `t2-2.txt` to `t2-8.txt` line 22, exact ` ✓ pb-chat done`.
+- Window: `t2b-timeline.txt` first sighting `1796494703.007 ✓ pb-chat done`, last `1796494707.742`, gone at `1796494707.960 Activity read 5s ago`. That is 4.7 to 5.0 seconds, matching `FINISHED_MS = 5_000`. Later frames carry only the age (`turn-4-notice.txt` line 22 ` Activity read 5s ago ...`).
 
-**Turns 1 to 3.**
+### Turn 3 - copy toast
+- Double-click on `done` (row 16, character column 9-12) produced, in `t3-1..t3-4.txt` and `t3b-timeline.txt` line 22: ` Copied 4 characters with pbcopy` exactly as named.
+- Window: first sighting `1796494665.204`, last `1796494667.530`, gone `1796494667.748`, so 2.4 to 2.7 seconds, then ` Activity read 6s ago`. That is short of a full three seconds. Cause: the toast's `until` is stamped from `state.now`, which only moves on the one second tick (`update/mod.rs:198,207`, `on_tick` at `311`), so on an idle screen it can clear up to a second early. The finish line does not share this, it is stamped from the read's own `now`.
+- Frame otherwise unchanged: `diff t3-pre2.txt t3-2.txt` shows only the row plus two age labels (`now` became `1m ago`). Composer, transcript and layout identical.
 
-1. Turn 1, title and tab: the title drew. tmux records the OSC title and read `title=[bots]`, and the styled capture showed `4 Chat` in the active weight. The composer line failed: ` ❯   Message pb-ask` where `❯   Message pb-chat` was named.
-2. Turn 2, reply and finish line: the reply drew as ` • stub done` under ` ❯ hello`. The finish line never drew. The row was blank at t+2.5s and at every sample to t+12s, so neither `✓ pb-chat done` nor `Activity read <age>` appeared.
-3. Turn 3, toast: ` Copied 4 characters with pbcopy` stood for samples 2 to 7 (about 2.5 to 3 seconds) and then the row returned to ` Activity read 1m ago`. The clipboard itself is not observable in tmux.
+### Turn 4 - the parked ask
+- Side shell (`side.txt`), last stderr line exact: `bots: answer it with: bots answer 20261205T181913Z-2d69dd6c <text>`, naming the item's own id, and `exit=5`.
+- Notice, `turn-4-notice.txt` line 22: ` Activity read 5s ago                             ● 1 needs you · Alt+2 → inbox`. Singular verb, key named after the separator, age kept on the left.
+- Tab bar, line 1: ` bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots`. `2 Inbox (1)` exact. The `1 Activity (1)` and `2 bots` are extra counts the scenario does not name, not in conflict.
+- Title: `title=[! 1 waiting - bots]` from `t4-timeline.txt` tick 23 (`1796494763.171`).
+- Latency: item record `created 2026-12-05T18:19:13.636Z`, title flipped at `18:19:23.17Z`, 9.5 s, and the drawn frame at `18:19:23.74Z`, 10.1 s. That is one idle poll.
+- Bell: `window_bell_flag` went `0` to `1` at the same tick the title flipped, so exactly one bell alert for the item. No `TERM_PROGRAM` in the clean environment, so the OSC 9 allow-list cannot match and the plain bell is the documented path. Judged from tmux's record, not from sound. Repeat test: `alert-bell` hook armed and proven with a test bell (recorded), file truncated, then 32 seconds across three idle polls recorded nothing, and the notice stayed at a count of one. No second ring at the same count.
 
-**Turns 4 to 6**, run after I enabled `pb-ask` so the park could happen.
+### Turn 5 - the exit hint
+- Composer was empty and showed the placeholder, so no `Esc` was needed. Four presses of `Ctrl+C` drew the row alone, with the notice hidden: `t5b-timeline.txt` ` Second Ctrl+C quits` from `868.145` to `869.752` (1.9 s); `t5c` `4881.880` to `4882.758` (1.1 s); `t5d-presses.txt` three more, 1.0 to 1.6 s each. The row then returned to ` Activity read ... ● 1 needs you · Alt+2 → inbox`. Screen stayed open throughout. Re-arm after the hint had gone worked (`t5c`).
+- **Caveat:** the very first `Ctrl+C` of the run drew nothing at all (`t5-timeline.txt`, 40 ticks over 8.9 s, only the age and the notice). The next identical press drew the hint within 0.22 s. I cannot attribute the miss: tmux accepted the key (`rc=0`), and a key that reaches the app in that state draws the hint, so I cannot separate a dropped key in my injection from a dropped key in the app. Four of five presses were correct, so I did not fail the scenario on it, but it is a real observation and the only signal in the run that ever went missing.
 
-1. Turn 4, ask exit: `exit=5` with the answer line above. Taken literally, before the enable, it was `exit=1` with `failed: definition-unapproved`.
-2. Turn 4, notice and counts: the row's right side read ` ● 1 needs you · Alt+2 → inbox` with ` Activity read 2m ago` kept on the left, about four seconds after the send, inside one poll. The tab bar read ` bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots`. The title read `title=[! 1 waiting - bots]`. The bell fired once, `bell 18:40:40`, and not again over the next 38 seconds and several polls at the same count. Only the plain bell could fire here, because `TERM_PROGRAM` was unset, so the notification text was never rendered. The source would send `bots: pb-ask asks: Ship the release notes now or wait for review?` (`app.rs:564`).
-3. Turn 5, exit hint: the first `Ctrl+C` did not draw it. With an empty draft but the composer in typing mode, the press only left typing, ` ❯   Message pb-ask` became ` ❯ Enter to type`. `keys/chat.rs` binds `Ctrl+C` under `When::Typing` to `Action::Close`, labelled `Ctrl+C leave`. Pressed from the main context, the row read ` Second Ctrl+C quits` alone for samples 1 to 7 (about 2 seconds), then ` Activity read 3m ago                             ● 1 needs you · Alt+2 → inbox` returned.
-4. Turn 6, exit and reads: the first `Ctrl+D` drew ` Second Ctrl+D quits`. The second closed the screen and `bash-3.2$` came back. The title came back as `title=[M633Zg24.local]`, the same default a plain shell holds in that server. The transcript read held `"text": "hello"` and `"text": "stub done"` with `exit=0`, and the inbox read held `open	20261205T174039Z-8b23a1de	pb-ask	post	kind	-	created` with `	Ship the release notes now or wait for review?` and `exit=0`.
+### Turn 6 - exit and the closing reads
+- First `Ctrl+D`, `turn-6-first-ctrl-d.txt` line 22 exact: ` Second Ctrl+D quits`. Second press inside that window closed the screen, and `final.txt` ends with `exit=0` and `bash-3.2$`.
+- Title restored: `pane_title=[M633Zg24.local]`, byte identical to the untouched second shell's `side pane_title=[M633Zg24.local]`. `bots` is gone.
+- Transcript (`final.txt`): `"text": "hello"`, `"text": "stub done"`, `exit=0`. Inbox: `open 20261205T181913Z-2d69dd6c pb-release post ... Ship the release notes now or wait for review?` with `- ship now` and `- wait for review`, `exit=0`.
 
-Two deviations from the turns, both named above so you can discount them: I switched the chat target to `pb-chat` with `Esc`, `b`, `Down`, `Enter` before Turn 2, and I ran `pbots enable pb-ask` before retrying Turn 4. I also made two diagnostics outside the turns, a visit to the Activity tab that proved the blank row, and the injected click.
+### Model / dispatch receipt
+`VARIANT=stub`, so the external variant's model question does not apply. The stub still wrote receipts; `receipts/chat-run-8a0071de/...completion.json` names `"command":"codex"`, `"args":["exec","--model","gpt-6-luna",...]`, `"executor":{"kind":"cli-codex","model":null,...}`, `exitStatus:0`. The `codex` on PATH was the stub fixture, which ignored the model and answered `stub done`. The pb-release receipt is `receipts/release-run-2d69dd6c/`.
 
-No external variant here, so there is no model to report. The run used the stub executor, and its only output was `[executor-audit] child stdout 128 bytes, not echoed`. No dispatch receipt holds a model name.
+### Deviations from the script
+- I sent one extra chat message (`again`) and repeated the copy once, so the windows could be bracketed with wall clock samples instead of a single snapshot. The transcript therefore holds a second chat turn; the Turn 6 expectation (`hello`, its reply, `exit=0`) still holds.
+- The side shell ran the step 3 line with `echo MARKER-START;` in front of it, to delimit the output. The ask command itself is unchanged.
+- The scenario's own `rm -rf` block was not run.
 
-Files in `$R`, 29 in total: `bells.txt`, `block.sh`, `boot-early.txt`, `diag-activity-tab.txt`, `diag-back-on-chat.txt`, `final.txt`, `side.txt`, `t1-after-esc.txt`, `t1-picker.txt`, `t1-picker-down.txt`, `t1-target-pb-chat.txt`, `turn-1.txt`, `turn-2-typed.txt`, `turn-2-timeline.txt`, `turn-3-pre.txt`, `turn-3-pre2.txt`, `turn-3-attempt1.txt`, `turn-3-attempt1b.txt`, `turn-3-timeline.txt`, `turn-3-window.txt`, `turn-4-after-failed-ask.txt`, `turn-4-watch.txt`, `turn-4-notice.txt`, `turn-5-before.txt`, `turn-5-after.txt`, `turn-5-window.txt`, `turn-5-second.txt`, `turn-6-first-cd.txt`, `turn-6-exited.txt`.
+### Files in the run folder
+`/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c006/scen-070-stub-run/`
 
-Cleanup is done. My tmux server is killed, the world `tmp.o7zlFLZyV5` was removed with `clean-path.sh` and is gone, and no repository file was written by me.
+`block.sh`, `final.txt`, `side.txt`, `turn-1.txt`, `turn-1-title.txt`, `turn-2-late.txt`, `turn-4-notice.txt`, `turn-6-first-ctrl-d.txt`, `turn-6-title-after.txt`, `t2-1.txt` ... `t2-8.txt`, `t2b-timeline.txt`, `t3-1.txt` ... `t3-4.txt`, `t3-pre.txt`, `t3-pre2.txt`, `t3-timeline.txt`, `t3b-pre.txt`, `t3b-timeline.txt`, `t4-timeline.txt`, `t4-repeat.txt`, `t5-timeline.txt`, `t5b-timeline.txt`, `t5c-timeline.txt`, `t5d-presses.txt`, `help-open.txt`, `probe.txt`, `bells.txt`, `bell.sh`, `sample.sh`, `sample-ask.sh`, `press-probe.sh`, `receipts/chat-run-8a0071de/` (intent and completion JSON), `receipts/release-run-2d69dd6c/` (intent and completion JSON).
 
-One path I recommend for the packet: fix the two unambiguous scenario defects in the block, that is enable both bots and set the chat target, and treat the finish line on Chat as a product gap rather than a test tweak, because the row is supposed to carry news from every tab. Whether Turn 3 gains `--mouse` is yours to call, since that changes what the scenario claims to test.
+45 files, 41 top-level entries plus the 4 receipt files.
+
+### Cleanup
+`tmux -L c006-070-stub kill-server` then `no server running on /private/tmp/tmux-501/c006-070-stub`. `clean-path.sh` on the world returned `0` and the path no longer exists. No file in the repository was written, no commit made; `git status --porcelain` shows the same 13 pre-existing modified files as before the run, and the run folder is under the gitignored `.skilled/skills/.state/` path.

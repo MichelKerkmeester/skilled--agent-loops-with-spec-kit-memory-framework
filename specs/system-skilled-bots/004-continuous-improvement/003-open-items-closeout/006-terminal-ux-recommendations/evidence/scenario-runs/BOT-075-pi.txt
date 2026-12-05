@@ -1,0 +1,83 @@
+## Verdict: **PASS**
+
+Scenario BOT-075, `VARIANT=external`, run once in a detached tmux server on socket `c006-075-external` with a clean environment. One expected signal (the `pb-chat is working…` line in Turn 4) was **not captured**; everything else was observed on the pane.
+
+### How it ran
+- World printed by the block: `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qnhopZqSpa`
+- Build: `Finished \`release\` profile [optimized] target(s) in 0.60s` then `exit=0` (target was warm, no compile).
+- Block's pre-screen run: `[executor-audit] child stdout 5 bytes, not echoed`, `bots: pb-chat run 20261205T181504Z-6dec7f6b completed`, `exit=0`.
+- I set `window-size manual` on the server before the turns (the scenario's own triage item 3 names this remedy). Every resize reported back the exact size asked: `size=23x8`, `24x7`, `100x24`, `24x8`, `60x24`, `40x24`, `132x30`, `140x40`, `55x40`, `40x40`, `24x40`, `24x8`, `23x8`, `140x40`.
+- Composer hint at every draft point was `❯   Message pb-chat`, never `❯ Enter to type`, so the conditional `Enter` in Turns 4 and 10 was correctly not pressed.
+
+### Turn by turn
+**Turn 1, 23x8 (PASS).** Row 1: `Too small · Ctrl+D exit`, rows 2 to 8 blank. The line is 23 characters (24 bytes), so it fits the frame's 23 columns with no wrap and no cut.
+
+**Turn 2, 24x7 (PASS).** Same one line, nothing else. After `?`, `/`, `r`, `j` one at a time the pane was byte-identical each time (captures saved per key). Widened to 100x24 the frame was the ordinary Chat page with no help panel and no command menu: `❯   Message pb-chat` and the footer `Enter send · Ctrl+J new line · Esc leave · ? every key`. No `Ctrl+D` was pressed at the floor.
+
+**Turn 3, 24x8 (PASS).** Exactly five bands, body three rows:
+```
+ 1  2  3  4 Chat  1 bot
+─────────━━━━━━━━───────
+         ? help
+                          (blank)
+ ❯   Message pb-chat
+ Activity read 4s ago
+ Enter send · Esc leave
+ Ctrl+D exit
+```
+Compact tab bar with `1 bot` at the right edge, brand gone, composer's one bare row naming the bot, no caption above it.
+
+**Turn 4, 100x24 send (PASS on 4 of 5, one unobserved).**
+- Reply and caption: `❯ resize check` / `michelkerkmeester → pb-chat · now`, then `• done` / `pb-chat · now`, caption `pb-chat · 2 messages`. External variant, so the reply is the model's one line `done`.
+- Status row: `✓ pb-chat done` (held across the 4.0s to 6.0s polls).
+- Activity gained the row: Turn 5's caption reads `2 rows`.
+- **Not observed:** the `pb-chat is working…` line. My poll during the send printed rows 1 to 10 and 21 to 24 only, and the working line fell in rows 11 to 20. **UNKNOWN from my captures.** What I did see while the send was out: caption `pb-chat · 0 messages · working` and status `1 working · read 0s ago`, both consistent with an in-flight send. The reply landed 3.5s after `Enter`.
+
+**Turn 5, 60x24 then 40x24 (PASS).**
+- Caption `2 rows`, list only, no detail column beside or docked.
+- Line 1 `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page`, line 2 `/ commands · ? help · Ctrl+D exit`.
+- `d` opened the detail over the body (`  P   pb-chat` with `done · 1m ago · 19:15`, `by michelkerkmeester`, `Activity 1`, `✓ Done · 35s ago`) and line 1 became `d/Esc close`. `Esc` returned to the list with the same row still selected (`❯ ✓ pb-chat   1m ago`, same detail facts).
+- At 40x24: line 1 `Alt+1..4 tabs · [ ] cycle`, line 2 `/ commands · ? help · Ctrl+D exit`. Both labels dropped whole, line 2 intact.
+
+**Turn 6, 100x24 (PASS).** Facts draw beside the list with no rule between: ` 2 rows` on the left and `P   pb-chat` on the right, detail text starting at column 53, so 47 columns of room. Both footer lines whole. `d` changed only the age text (`47s ago` to `51s ago`): no overlay, no footer change. `Esc` changed nothing and the screen stayed up.
+
+**Turn 7, 132x30 (PASS).**
+```
+ Bots 1                       │ 2 rows                                              P   pb-chat
+▌ P  pb-chat                  │ Done 2                                             done · 1m ago · 19:15
+▌    Run ended 1m ago         │   ✓ pb-chat                               1m ago   by michelkerkmeester
+```
+`Bots 1` at the body's left edge, `pb-chat` two lines under it with `▌` in the first cell. Measured: `┬` at column 30 in the rule, `│` at column 30 on all 25 body rows, main pane text starting at column 32, detail at column 84 (32 + 52, the 48-column list plus its air).
+
+**Turn 8, 140x40 then 60x24 (PASS).** Sidebar kept. Caption `pb-chat · 2 messages` on the pane's first row, `❯ resize check` two rows below it, `• done` under that, transcript rows empty down to the composer. One caveat on the literal wording: row 37, the notice band, holds `✗ Warning: …` (below), so the single row directly above the composer is not empty. The transcript itself starts at the top as promised. At 60x24 the same turns sit at the bottom just above the composer with empty rows above them.
+
+**Turn 9, top bar forms (PASS, in order).**
+- 140: ` bots   1 Activity   2 Inbox   3 Routines   4 Chat … 1 bot`, row length 139, so `1 bot` is one column in from the right edge.
+- 55: ` bots   1 Activity   2 Inbox   3 Routines   4 Chat`, same labels, right text gone.
+- 40: ` 1 Activity  2  3  4              1 bot`, row length 39, brand gone, `1 bot` back at the right edge.
+- 24: ` 1 Activity  2  3  4`, no right text.
+- `Alt+2` at 24: ` 1  2 Inbox  3  4`, the label follows digit `2`, every other tab a bare digit.
+
+**Turn 10, draft round trip (PASS).** `❯ draft survives` at 140x40, then at 100x24, at 60x24, and in the one bare composer row at 24x8. At 23x8 the frame was the one line `Too small · Ctrl+D exit` with the draft out of sight. Back at 140x40: `❯ draft survives` with caption `pb-chat · 2 messages` and the transcript still at the top. Nothing sent, cleared or re-read it.
+
+**Turn 11, exit and read (PASS).** First `Ctrl+D` drew `Second Ctrl+D quits and drops the unsent draft to pb-chat` on the status row and did not leave. Second press: `bash-3.2$`. The read printed the human turn `"text": "resize check"`, the reply `"text": "done"` with `"runId": "20261205T181537Z-3e34fd1f"`, and `exit=0`.
+
+### External variant model
+From the dispatch receipt for the Turn 4 send (`…/state/local%2Fbots-playbook/receipts/20261205T181537Z-3e34fd1f/`), saved before cleanup:
+- `facts.command = "pi"`, `facts.args` opens `["-p","--offline","--model","llmgateway/glm-5.3-flash", …]`
+- `facts.executor.kind = "cli-pi"`, `facts.executor.model = "glm-5.3-flash"`, `facts.executor.sandboxMode = "read-only"`
+- `facts.exitStatus = 0`, `facts.signal = None`
+
+The pre-screen run receipt (`20261205T181504Z-6dec7f6b`) names the same model and the same `exitStatus = 0`.
+
+### Two things outside the scenario's contract
+1. **A `✗` notice band, present at every size.** `✗ Warning: No models match pattern "opencode-go/hy4-flash-free"`, elided at 60 columns (`…"opencode-go/hy4-flash-f…`) and at 24 (`✗ Warning: No models m`), and after the send it carried `· Enter send again` at 100 and 140 columns. It is the child's stderr shown as a failure notice on a conversation whose reply actually landed (`2 messages`, `✓ pb-chat done`). The warning names the pi CLI's own stale default model, not the dispatched one, since both receipts name `llmgateway/glm-5.3-flash` and both exited 0. It costs one body row at every size. Not in the scenario's FAIL list, so it does not change the verdict, but it is a real user-visible anomaly on the external variant.
+2. **The working line was never on a captured row** (Turn 4, above). If that signal must be closed with a quote, the send has to be watched again with the full pane captured.
+
+### Cleanup
+`tmux -L c006-075-external kill-server` (server gone: `no server running`), then `bash …/openbot-build/clean-path.sh /private/var/folders/3c/…/tmp.qnhopZqSpa` (exit 0, path no longer exists). The scenario's own `rm -rf` block was not run. No repository file was touched: `git status --porcelain` shows only the pre-existing modifications from earlier work in this worktree, and the run folder sits under the gitignored runtime state.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c006/scen-075-external-run`, 136K)
+`block.sh`, `opened.txt`, `turn-1.txt`, `turn-2-a.txt`, `turn-2-keys.txt`, `turn-2-b.txt`, `turn-3.txt`, `turn-4-typed.txt`, `turn-4-working.txt`, `turn-4-after.txt`, `turn-5-activity.txt`, `turn-5-d.txt`, `turn-5-esc.txt`, `turn-5-40cols.txt`, `turn-6-100cols.txt`, `turn-6-d.txt`, `turn-6-esc.txt`, `turn-7.txt`, `turn-8-140x40.txt`, `turn-8-60x24.txt`, `turn-9-140.txt`, `turn-9-forms.txt`, `turn-9-alt2-24cols.txt`, `turn-10-typed.txt`, `turn-10-resizes.txt`, `turn-10-back-140x40.txt`, `turn-11-first-ctrl-d.txt`, `turn-11-after-second.txt`, `final.txt`, `receipt-intent-turn4.txt`, `receipt-turn4-completion.txt`, `receipts.txt`
+
+Operator's next step, if you want it: decide whether the `✗ … · Enter send again` notice for a successful external run is a finding to file in this packet, and say the word if the Turn 4 working line must be re-watched with a full-pane capture.

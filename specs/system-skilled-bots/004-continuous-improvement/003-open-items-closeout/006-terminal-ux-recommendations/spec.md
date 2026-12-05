@@ -103,6 +103,7 @@ $ cargo test --locked --lib a_link_draws
 - Mark a bot `new` while its last run ended after the run last seen for it, count those bots on the Activity tab and clear the mark when the bot is shown (2.4).
 - Ring once per new waiting item by id, naming bot and question, add a failed-run kind behind `--bell-failed` and Kitty's OSC 99 (2.6).
 - Lead footer line 1 with the selected row's action and list `Ctrl+C exit` in help only (2.7), and draw a markdown link as its text then its target.
+- Draw the `✓ <bot> done` finish line on every tab: a chat send that ends names its bot at once, every poll reads Activity, and one run is named once (coordinator ruling on the BOT-070 and BOT-075 reruns).
 
 ### Out of Scope
 - 2.2's runtime half (`reason` and `detail` on activity rows, the contract bump, `bots activity --explain`) and its drawing, which is item 3.1 - runtime files and child 007's visual item.
@@ -122,9 +123,10 @@ $ cargo test --locked --lib a_link_draws
 | `runtime/bots-tui/src/components/{sidebar,tab_bar,footer_keys}.rs` | Modify | Attention order, `new`, Activity count, footer lead |
 | `runtime/bots-tui/src/{app,notify_osc,lib,model}.rs` | Modify | Notices by id, failed kind, `--bell-failed`, OSC 99, `runId` |
 | `runtime/bots-tui/src/text/markdown.rs` | Modify | A link draws its text then its target |
+| `runtime/bots-tui/src/update/{reads,chat}.rs` | Modify | Activity read on every tab, the finish line from a chat send, one window per run |
 | `runtime/bots-tui/tests/*`, `runtime/bots-tui/design/*.md`, `tests/golden/*.txt` | Modify | Pinned frames, goldens and expectations |
 | `USER-GUIDE.md`, `ARCHITECTURE.md`, `skilled-bot-status/references/terminal-screen.md`, `runtime/bots-tui/README.md`, `feature-catalog/terminal-screen/terminal-screen.md` | Modify | The changed behaviour |
-| `manual-testing-playbook/` | Create and modify | BOT-100 to BOT-105, the index and BOT-070's notice text |
+| `manual-testing-playbook/` | Create and modify | BOT-100 to BOT-105, the index, and BOT-070 and BOT-075 reworked for both executors |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -150,6 +152,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-005 | Footer line 1 leads with the selected row's action and line 2 names one exit key | `the_footer_leads_with_the_selected_rows_action` passes, and BOT-104 passes on both executors |
 | REQ-006 | A markdown link in a reply draws its text then its target | `a_link_draws_its_text_then_its_target` and `markdown_link_draws_its_text_then_its_target` pass, and BOT-105 passes on both executors |
 | REQ-007 | Every changed frame, golden and doc matches the code | the whole crate suite, fmt, clippy and the playbook validator pass |
+| REQ-008 | The `✓ <bot> done` finish line draws on every tab and holds one window per run | `the_finish_line_draws_on_the_chat_tab` and `a_finished_send_holds_its_window_once` pass, and BOT-070 and BOT-075 pass on both executors |
 <!-- /ANCHOR:requirements -->
 
 ---
@@ -158,7 +161,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ## 5. SUCCESS CRITERIA
 
 - **SC-001**: `cargo test --locked` over the crate passes with more tests than the 1101 the head before this child passed.
-- **SC-002**: `evidence/scenario-runs.md` holds a PASS row for the stub and the external executor of each of BOT-100 to BOT-105.
+- **SC-002**: `evidence/scenario-runs.md` holds a PASS row for the stub and the external executor of each of BOT-070, BOT-075 and BOT-100 to BOT-105, and no FAIL row.
 <!-- /ANCHOR:success-criteria -->
 
 ---

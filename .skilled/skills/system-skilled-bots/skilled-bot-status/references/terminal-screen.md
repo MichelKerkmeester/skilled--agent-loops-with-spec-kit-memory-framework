@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.46.0
+version: 1.0.47.0
 ---
 
 # Bots Terminal Screen
@@ -559,7 +559,7 @@ A failure draws its first line behind the `✗` mark in the error colour, with e
 
 The flag the top bar could not hold draws alone, by the bar's own rule: a failed read or a listener that is down draws in the error colour and a stale age draws in the stale colour.
 
-A run that was working in the last Activity read and is done or failed in the next one draws `✓ <bot> done` or `✗ <bot> failed` for five seconds, then the row goes back to the working text. A failed run draws its `✗` in the failed mark role and its words in the failed status role, the same pair the failure line uses. When several runs finish in one read, a failed run is named first whatever the read order, else the first run read, and the rest are counted, as `✓ <bot> done +1` or `✗ <bot> failed +1`.
+A run that was working in the last Activity read and is done or failed in the next one draws `✓ <bot> done` or `✗ <bot> failed` for five seconds on whichever tab is shown, because every tab reads Activity, and a chat send that ends with exit 0 or 1 draws the same line for its bot at once, then the row goes back to the working text. A failed run draws its `✗` in the failed mark role and its words in the failed status role, the same pair the failure line uses. When several runs finish in one read, a failed run is named first whatever the read order, else the first run read, and the rest are counted, as `✓ <bot> done +1` or `✗ <bot> failed +1`.
 
 At rest the row reads `<n> working · read <age> ago` while the last good Activity read is younger than 30 seconds and holds a working row. A fresh read with nothing working, and any read past 30 seconds, gives way to `Activity read <age> ago`, because a count from a poll two minutes ago describes the last read and not the screen. The row draws nothing until an activity read lands.
 
@@ -751,7 +751,7 @@ A read that exits 0 and writes stderr still returns its payload, with the first 
 
 The input thread sends a `Tick` every 250 ms while a chat send is out, and each second otherwise, and the reducer's own cadence issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. A key, a paste, a landed answer, a verb or a chat send, a failed read and a read whose rows changed all bring the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. The tick is once a second rather than once every 5 seconds so the status row's read age moves in whole seconds.
 
-The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload. The chat surface is read only when a bot is chosen.
+The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, Activity, the Routines surface on that tab and then the status payload, in one call. Activity is read on every tab because the status row every tab shares reports it. The chat surface is read only when a bot is chosen.
 
 When the inbox and at least one other surface are due, the refresh issues one `inbox --json --with <tab>,status` call, so one child answers them all and a refresh costs one process rather than one per surface. The chat tab keeps its own `chat --transcript` child beside it, and a surface that is the only one due keeps its plain read.
 

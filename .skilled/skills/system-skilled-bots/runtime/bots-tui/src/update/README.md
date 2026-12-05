@@ -68,7 +68,7 @@ The mouse lives here too. `on_click` runs a footer key hint, selects a tab or a 
 
 ### The reads
 
-`refresh` issues a read for every surface that is due and not already in flight. While `identity_pending` holds it reads the status surface alone, because no other read can be filtered to this checkout yet. Otherwise it reads the inbox, the active tab's surface and the status surface, and `merge_refresh` turns those into one `FetchRefresh` when the inbox and at least one other surface are due. A chat read names one bot, so it keeps its own effect. The call sets `next_poll_at` five seconds on, or ten after a quiet poll, and marks the screen quiet.
+`refresh` issues a read for every surface that is due and not already in flight. While `identity_pending` holds it reads the status surface alone, because no other read can be filtered to this checkout yet. Otherwise it reads the inbox, Activity on every tab because the shared status row reports it, the Routines surface on that tab and the status surface, and `merge_refresh` turns those into one `FetchRefresh` when the inbox and at least one other surface are due. A chat read names one bot, so it keeps its own effect. The call sets `next_poll_at` five seconds on, or ten after a quiet poll, and marks the screen quiet.
 
 `on_fetched` drops a reply whose generation is not the surface's newest, clears the in-flight flag, remembers the selected text and stores the reply. A read that moves other text under the selection clears it, so a later release copies nothing stale.
 

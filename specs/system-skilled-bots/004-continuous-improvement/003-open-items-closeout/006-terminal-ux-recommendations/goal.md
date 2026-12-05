@@ -79,6 +79,7 @@ and findings belong here.
 | Items built with their unit tests | Done | `cargo test --locked --lib` 561 passed |
 | Items built with the scenario-found fixes | Done | suite 1116 passed, 0 failed, 1 ignored, `EXIT 0` |
 | Scenario runs | Done | `evidence/scenario-runs.md`, 12 PASS rows |
+| Finish line on every tab, BOT-070 and BOT-075 on both executors | Done | coordinator ruling; 4 PASS rows, suite 1118 passed |
 
 ### Deviations and findings
 
@@ -86,5 +87,5 @@ and findings belong here.
 |------|------|
 | The first stub runs of BOT-100, BOT-102 and BOT-103 failed | The walk followed the newest-first inbox order, a bot a later read added never read as unseen, and a failure notice rang as a question. A second BOT-103 run then rang one failure twice across two reads. Each was fixed with a test and the scenario rerun. |
 | BOT-101's world gave `pb-alpha` no status row | The column lists only bots a run or install has named, so the block now runs `pb-alpha` once. Listing never-run bots is handed on. |
-| BOT-070 and BOT-075 reruns | The changed lines drew as written; other signals fail on defects outside this child, in `evidence/scenario-runs.md`. |
+| BOT-070 and BOT-075 | Their first reruns failed on the Chat tab's blank finish line and on their worlds. On the coordinator's ruling both were fixed here and pass on both executors. |
 <!-- /ANCHOR:log -->

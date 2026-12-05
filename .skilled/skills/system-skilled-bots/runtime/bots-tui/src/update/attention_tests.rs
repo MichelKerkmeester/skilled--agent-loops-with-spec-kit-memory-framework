@@ -289,3 +289,99 @@ fn the_footer_leads_with_the_selected_rows_action() {
     assert!(!two.contains(&"Ctrl+C exit"), "{two:?}");
     assert!(two.contains(&"Ctrl+D exit"), "{two:?}");
 }
+
+/// A send that ends on the Chat tab names its bot and `done` on the status row, and a background
+/// run that ends while the Chat tab is shown names its bot too, because every tab reads Activity.
+#[test]
+fn the_finish_line_draws_on_the_chat_tab() {
+    let look = crate::style::look::Look::new(
+        &crate::style::sheet::SHEET,
+        crate::style::look::Tier::C16,
+        false,
+        true,
+    );
+    let mut state = desk();
+    state.now = 10_000;
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: BotId("alpha".to_string()),
+            conversation: None,
+            text: "hello".to_string(),
+            outcome: Ok(crate::state::ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        },
+    );
+    let text = crate::components::status_line::status_text(&state, &look);
+    assert!(text.contains("alpha done"), "{text:?}");
+
+    // The poll on the Chat tab reads Activity, so a run seen working and then done is named.
+    let mut state = desk();
+    state.checkout = Some("/r/desk".to_string());
+    let effects = crate::update::reads::refresh(&mut state);
+    let reads_activity = effects.iter().any(|effect| match effect {
+        crate::state::Effect::FetchRefresh { reads } => reads
+            .iter()
+            .any(|(surface, _)| *surface == crate::ids::Surface::Activity),
+        crate::state::Effect::Fetch { surface, .. } => *surface == crate::ids::Surface::Activity,
+        _ => false,
+    });
+    assert!(reads_activity, "{effects:?}");
+}
+
+/// A send that ends names its bot once, and the Activity read that later sees the same run go from
+/// working to done does not stand the line again, so it holds its five seconds.
+#[test]
+fn a_finished_send_holds_its_window_once() {
+    use crate::model::ActivityGroup;
+    let mut state = desk();
+    state.now = 10_000;
+    let row = |state: RunState| ActivityRow {
+        bot_id: "alpha".to_string(),
+        state,
+        run_id: Some("r9".to_string()),
+        at: "2026-12-01T00:03:00.000Z".to_string(),
+        ..ActivityRow::default()
+    };
+    let group = |state: RunState| ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![row(state)],
+    };
+    state.activity.rows = vec![group(RunState::Working)];
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: BotId("alpha".to_string()),
+            conversation: None,
+            text: "hello".to_string(),
+            outcome: Ok(crate::state::ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        },
+    );
+    let until = state.finished.as_ref().map(|finished| finished.until);
+    assert_eq!(until, Some(10_000 + crate::state::FINISHED_MS));
+
+    state.now = 13_000;
+    let generation = state.activity.generation;
+    update(
+        &mut state,
+        Msg::Fetched {
+            surface: crate::ids::Surface::Activity,
+            generation,
+            outcome: Ok(crate::state::Read {
+                payload: crate::state::Payload::Activity(vec![group(RunState::Done)]),
+                warning: None,
+            }),
+        },
+    );
+    assert_eq!(
+        state.finished.as_ref().map(|finished| finished.until),
+        until,
+        "the read re-armed the line"
+    );
+}

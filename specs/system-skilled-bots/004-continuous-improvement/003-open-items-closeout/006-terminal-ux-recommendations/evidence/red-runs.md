@@ -60,3 +60,18 @@ The first stub runs of three scenarios failed on the built binary, so each becam
 - BOT-102: the `pb-note` run that ended while `pb-chat` was shown never drew `new` or `Activity (1)`, across 86 captures at 0.5 seconds. `pb-note` was first named by a status read after the first one, and the seen runs counted any newly named bot's run as seen. The fix counts only the first read's runs as seen, and `an_unseen_run_counts_on_the_activity_tab_until_its_bot_is_shown` now adds a bot in a later read and expects one unseen run.
 - BOT-103: the byte count printed `asks=0 failed=1 count=0`. The two notices were `bots: pb-fail asks: Bot pb-fail failed with crash in run... (+1 more)` and `bots: pb-fail run failed`, so the runtime's failure notice rang as a question and hid `pb-ask`'s. The fix rings a failure notice as `run failed`, shared with the `--bell-failed` kind, and `a_failure_notice_rings_as_a_failed_run_beside_the_question` in `tests/end_to_end.rs` pins two notices.
 - BOT-103, second stub run: the byte count printed `asks=1 failed=2 count=0`. The failure notice and the failed run's status row arrive on two different reads, so each rang `bots: pb-fail run failed`. The fix keeps the run ids a `run failed` notice has named, the failure notice's item id being its run's id. With that check switched off, `a_failure_notice_rings_as_a_failed_run_beside_the_question` failed with `left: 3, right: 2` and the bytes held `bots: pb-fail run failed` twice; with it on the test passes.
+
+## The finish line on the Chat tab
+
+The BOT-070 and BOT-075 stub runs showed the status row blank on the Chat tab after a send, with neither `✓ pb-chat done` nor `Activity read <age>`. Two causes, both confirmed in the code: the finish line was set only when an Activity read saw a run go from working to done (`store_read` in `update/reads.rs`), and `refresh` read Activity only while the Activity tab was shown. A chat send is a run that the stub ends in milliseconds, so no read ever saw it working. `the_finish_line_draws_on_the_chat_tab` in `src/update/attention_tests.rs` failed on both halves before the fix:
+
+```text
+thread 'update::attention_tests::the_finish_line_draws_on_the_chat_tab' panicked at src/update/attention_tests.rs:318:5:
+""
+thread 'update::attention_tests::the_finish_line_draws_on_the_chat_tab' panicked at src/update/attention_tests.rs:331:5:
+[FetchRefresh { reads: [(Inbox, 1), (Status, 1)] }, Fetch { surface: Chat, bot: Some(BotId("alpha")), generation: 1 }]
+```
+
+The first panic is the status row's text after a send that exited 0. The second, reached once the send half was fixed, is the poll on the Chat tab issuing no Activity read. The fix names a send that exits 0 or 1 on the status row at once, and every tab now reads Activity in the same call as the inbox. The test passes.
+
+The BOT-070 cli-pi run then held `✓ pb-chat done` about 8.8 seconds. A real model's run lasts long enough for an Activity read to see it working, so the send named the run when it returned and the next read named it again, restarting the five seconds. `a_finished_send_holds_its_window_once` failed before the fix with `left: Some(18000), right: Some(15000)` (`the read re-armed the line`). The fix keeps a held line that already names the same bot and outcome, and the test passes.

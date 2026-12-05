@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.16.0
+version: 1.0.17.0
 ---
 
 # Terminal screen
@@ -33,7 +33,7 @@ Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `A
 
 Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. The header reads `bots · <n> bots · index <age>` and carries one flag on the right, in priority order: `status failed` when the read failed, the stale label `stale <age>` when the index is behind, then `listener down: <channels>` naming each channel whose listener is down in sorted order. The listener flag draws in the error colour and draws nothing while every listener is up. The banner counts the items waiting on an answer and names the inbox key it reads from the key table.
 
-The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload, and the chat surface only when a bot is chosen. The input thread sends a tick each second and the reducer issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new, so the header's index age moves in whole seconds.
+The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, Activity, the Routines surface on that tab and then the status payload, and the chat surface only when a bot is chosen. Activity is read on every tab because the status row every tab shares reports it, so a run's finish line draws on the Chat tab too. The input thread sends a tick each second and the reducer issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new, so the header's index age moves in whole seconds.
 
 ### The answer path
 
