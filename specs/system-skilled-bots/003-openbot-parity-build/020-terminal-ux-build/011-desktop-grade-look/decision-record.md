@@ -610,7 +610,7 @@ Question 5 asked whether `--ascii` keeps the surfaces. Today `banded` drops the 
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted under Q110, awaiting the operator's confirmation at 07:00 on 2026-12-04 |
+| **Status** | Accepted, confirmed by the operator under Q136 on 2026-12-05 |
 | **Date** | 2026-12-04 |
 | **Deciders** | The coordinator, under the epic's overnight order Q110 (nothing waits for the operator), recorded by the unit orchestrator |
 
@@ -647,7 +647,7 @@ Question 6 offered a check of macOS Terminal with 020.008's capture harness. The
 | **Skip and save** | Nothing touches the operator's desktop overnight | Truecolor and mode 2026 in macOS Terminal stay unknown | 8/10 |
 | Run the window harness | Settles the unknowns | Drives the operator's windows while they sleep, which the order rules out | 2/10 |
 
-**Why this one**: the coordinator's choice under Q110, because the only harness that opens macOS Terminal drives the operator's own windows, and the order rules that out while the operator sleeps. The synthesis offered the check and did not recommend skipping it. AC-011 carries the check so the build cannot close without it.
+**Why this one**: the coordinator's choice under Q110, because the only harness that opens macOS Terminal drives the operator's own windows, and the order rules that out while the operator sleeps. The synthesis offered the check and did not recommend skipping it. AC-011 first carried the check as a gate on the build. The operator confirmed the waiver under Q136 on 2026-12-05, so AC-011 closes as Waived and the check stays a step the operator runs when opening the app.
 <!-- /ANCHOR:adr-007-alternatives -->
 
 ---
@@ -659,7 +659,7 @@ Question 6 offered a check of macOS Terminal with 020.008's capture harness. The
 - The design and its build rows can be written and reviewed overnight.
 
 **What it costs**:
-- The choice is provisional until the operator confirms it. Mitigation: If the operator runs the check later and macOS Terminal mishandles mode 2026, DL-03 adds a `TERM_PROGRAM` exclusion.
+- macOS Terminal's handling of truecolor and mode 2026 stays unchecked by the build, which the operator confirmed under Q136. Mitigation: If the operator runs the check later and macOS Terminal mishandles mode 2026, DL-03 adds a `TERM_PROGRAM` exclusion.
 
 **Risks**:
 
@@ -1902,6 +1902,7 @@ The surface sweep was asked to assert that a frame drawn with the surfaces off e
 |----|---------|-----|------------|------------|
 | Q108 | A new child `020-terminal-ux-build/011-desktop-grade-look` researches how to make the terminal app look like a dedicated desktop app, like the context repos and Warp, while it stays a terminal app, then writes a design for the operator to approve and builds it. The research is 12 DeepSeek flash max iterations through `cli-pi`, then a Fable 5.2 medium synthesis peer-reviewed by Opus medium. The build joins the crate order after 020.010 cut 2. | The operator asked on 2026-12-03 at about 20:55 and chose the three recommended answers the coordinator offered. The epic decision record holds the full row. | None | `spec.md`, REQ-001 to REQ-004, the 020 parent's phase map and PD-1 |
 | Q110 | The epic's overnight order: autonomous work until 07:00 on 2026-12-04, with every open choice taken on its sound option, recorded as an ADR and saved for the operator. | The operator is asleep and ordered the night's work to continue. The epic decision record holds the full row. | None | ADR-002 to ADR-014 |
+| Q136 | 020.011's AC-011 real-window check closes as Waived: ADR-007 is confirmed, because agents may not drive the operator's own terminal windows. The check stays as a step the operator runs when opening the app. | The build review found ADR-007 still awaiting confirmation. Asked, the operator chose "Confirm the waiver (Recommended)" on 2026-12-05. The epic decision record holds the full row. | AC-011 back to Pending until the operator runs it | ADR-007, AC-011 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
