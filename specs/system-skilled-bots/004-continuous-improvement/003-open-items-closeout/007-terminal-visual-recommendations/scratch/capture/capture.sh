@@ -21,7 +21,7 @@ WINDOW_BLOCKED=0
 FAILED_SHOTS=0
 
 usage() {
-  printf 'usage: bash capture.sh --set step-1|step-2|step-3 [--only <nn>] [--no-window]\n' >&2
+  printf 'usage: bash capture.sh --set step-1|step-2|step-3|step-4 [--only <nn>] [--no-window]\n' >&2
   exit 2
 }
 
@@ -69,6 +69,9 @@ const verb = argv.length > 0 ? argv[0] : '';
 
 // The screen names a surface, not a verb, so the map key comes from the argv it sent.
 function mapKey(name, args) {
+  // A refresh is an inbox call that names other surfaces, so a shot can serve it apart from the
+  // plain inbox read.
+  if (name === 'inbox' && args.indexOf('--with') !== -1) return 'refresh';
   if (name === 'chat') {
     if (args.indexOf('--message') !== -1) return 'chat-message';
     if (args.indexOf('--list') !== -1) return 'chat-list';
@@ -270,8 +273,26 @@ run_shot() {
   fi
   cmd="$cmd --repo $ROOT/repo --skilled-tree $ROOT/tree"
 
+  # A shot whose steps open with "ground <colour>" sets the pane background tmux reports to the
+  # background query, so the screen's start-up query is answered. The screen waits half a second
+  # so the colour is set before it asks.
+  local ground=""
+  case "$steps" in
+    'ground '*)
+      ground="${steps#ground }"
+      case "$ground" in
+        *' ; '*) steps="${ground#* ; }"; ground="${ground%% ; *}" ;;
+        *) steps="-" ;;
+      esac
+      cmd="sleep 0.5; exec $cmd"
+      ;;
+  esac
+
   if ! tmux -L "$SOCK" -f /dev/null new-session -d -s shot -x "$cols" -y "$rows" "$cmd"; then
     fatal "shot $nn: tmux could not start the session"
+  fi
+  if [ -n "$ground" ]; then
+    tmux -L "$SOCK" set-option -p -t shot window-style "bg=$ground" || fatal "shot $nn: tmux could not set the background"
   fi
   tmux -L "$SOCK" set-option -t shot status off || fatal "shot $nn: tmux could not turn the status line off"
   tmux -L "$SOCK" set-option -t shot default-terminal xterm-256color || fatal "shot $nn: tmux could not set the terminal name"
@@ -330,6 +351,15 @@ run_shot() {
         ;;
       'nosettle')
         nosettle=1
+        ;;
+      'background '*)
+        tmux -L "$SOCK" set-option -p -t shot window-style "bg=${step#background }" || failed=1
+        ;;
+      'pause '*)
+        sleep "${step#pause }" || failed=1
+        ;;
+      'paste '*)
+        tmux -L "$SOCK" set-buffer -- "${step#paste }" && tmux -L "$SOCK" paste-buffer -p -t shot || failed=1
         ;;
       *)
         printf 'capture: shot %s: unknown step: %s\n' "$nn" "$step" >&2
@@ -433,8 +463,8 @@ while [ "$#" -gt 0 ]; do
 done
 
 case "$SET" in
-  step-1|step-2|step-3) ;;
-  *) printf 'capture: --set step-1, step-2 or step-3 is required\n' >&2; usage ;;
+  step-1|step-2|step-3|step-4) ;;
+  *) printf 'capture: --set step-1, step-2, step-3 or step-4 is required\n' >&2; usage ;;
 esac
 
 if [ -n "$ONLY" ]; then

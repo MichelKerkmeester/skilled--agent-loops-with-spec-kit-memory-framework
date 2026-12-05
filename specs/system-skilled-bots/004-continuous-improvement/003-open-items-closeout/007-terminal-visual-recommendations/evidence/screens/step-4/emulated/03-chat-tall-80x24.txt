@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ archive · 2 messages ─────────────────────────────────────────────────────╮
+ │   ↑ 1 earlier message · PgUp · list the forty checks                       │
+ │                                                                            │
+ │ • tall line 01                                                             │
+ │   tall line 02                                                             │
+ │   tall line 03                                                             │
+ │   tall line 04                                                             │
+ │   tall line 05                                                             │
+ │   tall line 06                                                             │
+ │   tall line 07                                                             │
+ │   tall line 08                                                             │
+ │   tall line 09                                                             │
+ │   tall line 10                                                             │
+ │   tall line 11                                                             │
+ │   tall line 12                                                             │
+ │   tall line 13                                                             │
+ │   ↓ 27 more lines · Ctrl+O read all                                        │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── archive ── │
+ │ ❯   Message archive                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+cursor 5 20 1

@@ -1,0 +1,6 @@
+01	activity-120x30	120	30	refresh=file:refresh-step4.json status=file:status-step4.json activity=file:activity-step4.json	-	-	no	2 waiting elsewhere	wait Message archive ; key M-1
+02	activity-80x24	80	24	refresh=file:refresh-step4.json status=file:status-step4.json activity=file:activity-step4.json	-	-	no	last assistant	wait Message archive ; key M-1
+03	chat-tall-80x24	80	24	chat-transcript=file:chat-tall.json	-	-	no	more lines	key M-4
+04	menu-stop-100x30	100	30	refresh=file:refresh-step4.json status=file:status-step4.json activity=file:activity-step4.json	-	-	no	bots stop --	wait Message archive ; key M-1 ; wait 2 waiting elsewhere ; key /
+05	follow-dark-100x30	100	30	-	-	-	no	Message archive	ground #1e1e1e ; wait Message archive ; key Enter ; type abc
+06	follow-light-100x30	100	30	-	-	-	no	abcdefghi	ground #1e1e1e ; wait Message archive ; key Enter ; type abc ; background #fafafa ; type def ; paste ghi ; pause 4
