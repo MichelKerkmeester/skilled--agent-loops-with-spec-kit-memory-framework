@@ -1,12 +1,12 @@
 ---
-title: "BOT-090 -- A run past its timeout ends every process its executor started"
-description: "This scenario validates the manual runner for `BOT-090`. It focuses on a run that outlives `timeoutSeconds` ending the executor and every process it started, not only the direct child."
-version: 1.0.0.0
+title: "BOT-092 -- A run past its timeout ends every process its executor started"
+description: "This scenario validates the manual runner for `BOT-092`. It focuses on a run that outlives `timeoutSeconds` ending the executor and every process it started, not only the direct child."
+version: 1.0.1.0
 ---
 
-# BOT-090 -- A run past its timeout ends every process its executor started
+# BOT-092 -- A run past its timeout ends every process its executor started
 
-This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `BOT-090`.
+This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `BOT-092`.
 
 ---
 
@@ -24,7 +24,7 @@ An executor CLI starts tool processes of its own. Before this change the dispatc
 
 ## 2. SCENARIO CONTRACT
 
-Operators run the exact prompt and command sequence for `BOT-090` and confirm the expected signals without contradictory evidence.
+Operators run the exact prompt and command sequence for `BOT-092` and confirm the expected signals without contradictory evidence.
 
 - Objective: Prove a timed-out run ends the executor and every process it started, and records the stop as a timeout in the environment class.
 - Real user request: `My bot hangs. Show me its timeout also stops whatever the bot started, not only the bot.`
@@ -168,6 +168,6 @@ The run line, the `exit=` and `seconds=` values, the `grandchild gone` or `grand
 ## 5. SOURCE METADATA
 
 - Group: Manual Run
-- Playbook ID: BOT-090
+- Playbook ID: BOT-092
 - Canonical root source: `manual-testing-playbook.md`
 - Feature file path: `manual-run/timeout-ends-process-group.md`

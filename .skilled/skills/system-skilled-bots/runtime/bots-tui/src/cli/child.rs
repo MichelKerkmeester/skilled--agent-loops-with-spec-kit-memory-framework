@@ -23,14 +23,14 @@ use super::argv::Program;
 // ───────────────────────────────────────────────────────────────────
 
 /// The number of chat sends this process has started, so two sends never share a stderr file.
-pub(crate) static CHAT_SEND_COUNT: AtomicU64 = AtomicU64::new(0);
+pub(super) static CHAT_SEND_COUNT: AtomicU64 = AtomicU64::new(0);
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
 
 /// How one child stopped.
-pub(crate) enum Stop {
+pub(super) enum Stop {
     /// The child exited with this code, -1 when a signal ended it.
     Exited(i32),
     /// The deadline passed first.
@@ -40,13 +40,13 @@ pub(crate) enum Stop {
 }
 
 /// One read child's output and how it stopped.
-pub(crate) struct ReadOutput {
+pub(super) struct ReadOutput {
     /// Everything the child wrote to stdout.
-    pub(crate) stdout: String,
+    pub(super) stdout: String,
     /// Everything the child wrote to stderr.
-    pub(crate) stderr: String,
+    pub(super) stderr: String,
     /// How the child stopped.
-    pub(crate) stop: Stop,
+    pub(super) stop: Stop,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ pub(crate) struct ReadOutput {
 /// The environment is inherited unchanged, so the child reads the same
 /// variables the screen does, and stdin is null so no call can wait on a
 /// terminal the screen already owns.
-pub(crate) fn command(program: &Program, argv: &[String]) -> Command {
+pub(super) fn command(program: &Program, argv: &[String]) -> Command {
     let mut command = Command::new(&program.program);
     command.args(argv);
     command.stdin(Stdio::null());
@@ -70,7 +70,7 @@ pub(crate) fn command(program: &Program, argv: &[String]) -> Command {
 /// The wait backs off because a read that lasts a few hundred milliseconds is
 /// checked fewer times, while the first checks stay quick for a child that ends
 /// at once.
-pub(crate) fn poll_step(round: u32) -> Duration {
+pub(super) fn poll_step(round: u32) -> Duration {
     match round {
         0 => Duration::from_millis(10),
         1 => Duration::from_millis(25),
@@ -79,12 +79,12 @@ pub(crate) fn poll_step(round: u32) -> Duration {
 }
 
 /// Waits for one child, polling so a deadline and a quit flag are both seen.
-pub(crate) fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
+pub(super) fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
     wait_with(child, timeout, cancel, std::thread::sleep)
 }
 
 /// The same wait, with the sleep passed in so a test can see each step.
-pub(crate) fn wait_with(
+pub(super) fn wait_with(
     child: &mut Child,
     timeout: Duration,
     cancel: &AtomicBool,
@@ -139,7 +139,7 @@ fn kill_tree(child: &mut Child) {
 /// Every read shares this path, so a deadline, a quit and a killed process
 /// group behave the same for a refresh as for one surface. The spawn line
 /// names the whole call.
-pub(crate) fn read_output(
+pub(super) fn read_output(
     program: &Program,
     argv: &[String],
     call: &str,

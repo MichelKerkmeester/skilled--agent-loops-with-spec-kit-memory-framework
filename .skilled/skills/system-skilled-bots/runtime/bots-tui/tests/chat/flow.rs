@@ -94,6 +94,7 @@ fn sent(name: &str, scenario: &str) -> (State, Vec<Effect>) {
         &mut state,
         Msg::ChatSent {
             bot: hello(),
+            conversation: None,
             text: "is the release ready?".to_string(),
             outcome,
         },
@@ -706,6 +707,7 @@ fn ui_13_enter_removes_a_zero_width_space_and_names_the_count() {
         &mut state,
         Msg::ChatSent {
             bot: hello(),
+            conversation: None,
             text: "hithere".to_string(),
             outcome: Ok(ChatOk {
                 code: 0,
@@ -751,6 +753,7 @@ fn ui_13_enter_removes_a_zero_width_space_and_names_the_count() {
         &mut state,
         Msg::ChatSent {
             bot: hello(),
+            conversation: None,
             text: "plain".to_string(),
             outcome: Ok(ChatOk {
                 code: 0,

@@ -158,7 +158,7 @@ pub struct TranscriptSearch {
 }
 
 /// The refusals of a chat read that no typed line can fix, so the composer draws held.
-pub(crate) const HELD_REASONS: &[&str] = &["bot-unknown", "identity-unknown"];
+pub(super) const HELD_REASONS: &[&str] = &["bot-unknown", "identity-unknown"];
 
 /// The most matches the at-sign file list shows. The listing itself is not capped, so a typed
 /// name reaches every path.

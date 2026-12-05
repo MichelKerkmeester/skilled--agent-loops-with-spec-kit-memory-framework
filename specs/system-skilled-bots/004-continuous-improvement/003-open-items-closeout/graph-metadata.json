@@ -190,6 +190,12 @@
         "source": "derived"
       },
       {
+        "name": "Nerd Font",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "Verbatim Operator Answers Each",
         "kind": "proper_noun",
         "path": "decision-record.md",
@@ -206,17 +212,11 @@
         "kind": "key_phrase",
         "path": "decision-record.md",
         "source": "derived"
-      },
-      {
-        "name": "sk-git",
-        "kind": "key_phrase",
-        "path": "decision-record.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
     "created_at": "2026-12-05T14:20:09Z",
-    "last_save_at": "2026-12-05T14:31:28.979Z",
+    "last_save_at": "2026-12-05T16:01:09.729Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -224,11 +224,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:1569a1ff2d719c05a7828c20ab93fecfe1b772865123948c576502c0a14aca74",
+    "source_fingerprint": "sha256:67c8a41f0306b91703dc826fed78e1f3a1371026bc4f49fc62c1d35b1ebbe583",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cffc03796a5d1dc2b8f2d3b134b22210adc030365f1764f79349ddef80808917",
-      "decision-record.md": "3005f747c6a45cf017766a1ed17b3f73d24da75ff55d8d06c10cba29b22d2c36"
+      "spec.md": "0e129bb8a1134d6beb300077f5f834960f50a2c3e28cfeb783d69e3ddda34416",
+      "decision-record.md": "29661f98d54c81934fc6d2a5a1f1cec7881561d0adb63a14c9ac6b05cc657b83"
     },
     "last_active_at": null
   }

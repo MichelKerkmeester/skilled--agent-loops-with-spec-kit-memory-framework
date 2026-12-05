@@ -1,12 +1,12 @@
 ---
-title: "BOT-089 -- A request for a busy bot waits for the bot instead of going to quarantine"
-description: "This scenario validates the request queue for `BOT-089`. It focuses on a request queued while the bot is inside another run being deferred with no attempt counted until the bot is free, then run by a later drain."
-version: 1.0.0.0
+title: "BOT-091 -- A request for a busy bot waits for the bot instead of going to quarantine"
+description: "This scenario validates the request queue for `BOT-091`. It focuses on a request queued while the bot is inside another run being deferred with no attempt counted until the bot is free, then run by a later drain."
+version: 1.0.1.0
 ---
 
-# BOT-089 -- A request for a busy bot waits for the bot instead of going to quarantine
+# BOT-091 -- A request for a busy bot waits for the bot instead of going to quarantine
 
-This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `BOT-089`.
+This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `BOT-091`.
 
 ---
 
@@ -22,7 +22,7 @@ A queue agent started every minute would otherwise spend a request's attempts on
 
 ## 2. SCENARIO CONTRACT
 
-Operators run the exact prompt and command sequence for `BOT-089` and confirm the expected signals without contradictory evidence.
+Operators run the exact prompt and command sequence for `BOT-091` and confirm the expected signals without contradictory evidence.
 
 - Objective: Prove a request queued for a bot inside another run waits for the bot and is never quarantined for being busy.
 - Real user request: `An event came in while my bot was still working. Make sure it runs when the bot is free and is not set aside for being busy.`
@@ -207,6 +207,6 @@ The enable lines, the line in `$W/run.log`, the enqueue line, all three drains w
 ## 5. SOURCE METADATA
 
 - Group: Request Queue
-- Playbook ID: BOT-089
+- Playbook ID: BOT-091
 - Canonical root source: `manual-testing-playbook.md`
 - Feature file path: `request-queue/busy-bot-request-waits.md`

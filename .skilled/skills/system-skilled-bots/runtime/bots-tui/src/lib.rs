@@ -424,15 +424,16 @@ pub fn run(args: Args) -> i32 {
         (Ground::default(), Swallow::Off)
     };
 
-    let mut terminal =
-        match ratatui::Terminal::new(ratatui::backend::CrosstermBackend::new(std::io::stdout())) {
-            Ok(terminal) => terminal,
-            Err(error) => {
-                drop(guard);
-                eprintln!("bots-ui: the terminal did not open: {error}");
-                return 1;
-            }
-        };
+    let mut terminal = match ratatui::Terminal::new(components::pane_frame::LinkRuns::new(
+        ratatui::backend::CrosstermBackend::new(std::io::stdout()),
+    )) {
+        Ok(terminal) => terminal,
+        Err(error) => {
+            drop(guard);
+            eprintln!("bots-ui: the terminal did not open: {error}");
+            return 1;
+        }
+    };
 
     let exit = app::run_to_exit(
         &mut terminal,

@@ -185,7 +185,7 @@ Run on the build head from the worktree root; the numbers are the observed ones.
 5. **An editor that leaves the terminal in an odd state is not repaired beyond the modes.** The screen turns its own modes back on and repaints. A `Ctrl+C` typed into an editor that does not take raw mode no longer quits the screen, since the fix round drops that interrupt, but a `Ctrl+\` there still sends the whole group a quit signal the screen does not catch.
 6. **The lifted file is a copy.** A later change in Codex does not arrive on its own (D8).
 7. **No playbook gap is filed.** No existing scenario quotes the three rows; the scenarios lane (Q130) covers new UI scenarios.
-8. **A line written for another conversation of the same bot.** A failed send's text still goes into the draft shown for its bot whatever the conversation, since the send result carries none, and a queued line for elsewhere survives only as the status note `queued line to <bot> not sent`. Z2 r2 recorded it as a deferred P2 for the next crate unit that touches the send path.
+8. **A line written for another conversation of the same bot.** A failed send's text still goes into the draft shown for its bot whatever the conversation, since the send result carries none, and a queued line for elsewhere survives only as the status note `queued line to <bot> not sent`. Z2 r2 recorded it as a deferred P2 for the next crate unit that touches the send path. Closed 2026-12-05 by `4a6e2dd831f`: the send result carries its conversation, and the failed line returns only to the draft it was sent from.
 <!-- /ANCHOR:limitations -->
 
 ---

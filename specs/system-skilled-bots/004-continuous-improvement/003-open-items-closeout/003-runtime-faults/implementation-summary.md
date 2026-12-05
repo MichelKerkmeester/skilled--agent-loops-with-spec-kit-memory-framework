@@ -69,7 +69,7 @@ The property test came first. It drives random sequences of enqueue, drain, cras
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/codex-stub.cjs` | Modified | `STUB:grandchild=<seconds>` directive |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `USER-GUIDE.md`, two feature catalog pages, `runtime/tests/README.md` | Modified | The new behaviour, and citations re-anchored to the moved code |
 | `.skilled/skills/system-deep-loop/runtime/references/state-format.md`, `.skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md` | Modified | The lease token and the async runner |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` BOT-089, BOT-090, BOT-091 and the root page | Created, Modified | One scenario per fixed behaviour, with a stub and a live variant |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` BOT-091, BOT-092, BOT-093 and the root page | Created, Modified | One scenario per fixed behaviour, with a stub and a live variant |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -89,7 +89,7 @@ Each fault was confirmed in code, then a test showed it on the old code. The red
 
 The fixes were briefed to DeepSeek V4.1 Flash workers through `pi-worker.sh` on disjoint files (w1 to w6), and the docs (d1 to d7) and scenarios (s1 to s4) the same way. Each worker finished. The orchestrator verified every diff, ran the targeted tests after each, then both full suites under the suite lock. Each scenario was then run by a DeepSeek worker in a detached tmux session with a clean environment, once with the stub and once with `cli-pi` on GLM 5.3 Flash (`evidence/scenario-runs.md`). Nothing was pushed or merged.
 
-The orchestrator did these by hand rather than through a worker, each small and verified: the spec, plan and test files; the `STUB:grandchild` directive; the grace timer fix; the `now` to `clock` rename and the request id union guard; removing the unused `isDue`; one runner comment; the test mock moves; the citation re-anchoring; and the three live-variant fixes in BOT-089, BOT-090 and BOT-091 that the first live runs called for.
+The orchestrator did these by hand rather than through a worker, each small and verified: the spec, plan and test files; the `STUB:grandchild` directive; the grace timer fix; the `now` to `clock` rename and the request id union guard; removing the unused `isDue`; one runner comment; the test mock moves; the citation re-anchoring; and the three live-variant fixes in BOT-091, BOT-092 and BOT-093 that the first live runs called for.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -131,7 +131,7 @@ The orchestrator did these by hand rather than through a worker, each small and 
 
 1. **A deferred chat prints no notice.** `bots chat` reads only `lost-claim` and `ran` from a drain line, so a chat request that defers falls through to the run failure text. `bots.cjs` belongs to child 005, which owns the chat surface.
 2. **The deep-loop test typecheck carries older errors.** `npm run typecheck:tests` there reports 216 errors, all outside the two new test files. The 23 in executor-audit and loop-lock tests are TS2739 fixtures missing `ExecutorConfig` fields, a type defined in `executor-config.ts`, which this phase did not change, and no file carrying an error is one this phase edited. This is inferred as pre-existing; a run of the same command on the merge base would confirm it.
-3. **Scenario ids may collide.** Another lane may also add BOT-089 and up. The coordinator renumbers at merge.
+3. **Scenario ids may collide.** Another lane may also add BOT-091 and up. The coordinator renumbers at merge.
 <!-- /ANCHOR:limitations -->
 
 ---

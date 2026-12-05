@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.42.0
+version: 1.2.43.0
 ---
 
 # Skilled Bots User Guide
@@ -1352,7 +1352,7 @@ You get one conversation with one bot, read and written from the screen, and the
 
 The first visit chooses the bot for you when the status read lists one and opens the picker when it lists more.
 
-Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so the line goes back into the draft and its first stderr line shows in the status row. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
+Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status row and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
 The pane reads the conversation when the tab opens, when you choose a bot, on every refresh while the tab is open and after each send, each with a 10-second deadline, and it reads the conversation list when the picker opens. A read that fails keeps the messages from the last successful read on screen and says so.
 

@@ -130,6 +130,8 @@ pub enum Msg {
     ChatSent {
         /// The bot the send was addressed to.
         bot: BotId,
+        /// The named conversation the send was written in, absent for the bot's own.
+        conversation: Option<String>,
         /// The text the send carried.
         text: String,
         /// The exit the send ended with, or the reason nothing was appended.

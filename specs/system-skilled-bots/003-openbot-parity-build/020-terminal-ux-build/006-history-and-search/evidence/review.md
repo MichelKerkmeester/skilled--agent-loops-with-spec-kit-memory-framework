@@ -20,5 +20,5 @@ The coordinator's Opus 5.5 medium Z2 review (`review-020-006-z2-r1.md` in the bu
 | P2-4: matches renumbered while replies landed | `7bfc01cda87`, red first `tx_16_matches_keep_their_place_while_replies_land` | opus | medium | pass |
 | P2-5: `print` wrote a tab as `?` | `90f773f9747`, red first `tx_25_print_keeps_a_tab_and_masks_other_controls` | opus | medium | pass |
 | P2-6: eight rules passed with the rule removed | `201b5312ca4`, six new tests, each red under its mutation (M1, M4, M5, M8, M9, M18); M7 and M17 held by the P2-3 and P2-1 tests | opus | medium | pass |
-| P2-7: the implementation summary's file table named files that do not exist or did not change | this records commit: the table rewritten from each unit commit's `git show --stat` | opus | medium | pass |
+| P2-7: the implementation summary's file table named files that do not exist or did not change | `70ad92a5ac2`, the records commit: the table rewritten from each unit commit's `git show --stat` | opus | medium | pass |
 | z2 r1 narrow re-check: the eight fixes | PASS, eight of eight fixed (review-020-007-z2-r1.md part B) | opus | medium | pass |

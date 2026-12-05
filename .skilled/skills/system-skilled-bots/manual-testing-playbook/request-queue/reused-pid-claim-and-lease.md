@@ -1,12 +1,12 @@
 ---
-title: "BOT-091 -- A reused pid leaves an orphaned claim and a stale lease recoverable"
-description: "This scenario validates the request queue for `BOT-091`. It focuses on a claim and a lease whose pid now belongs to a later process reading as orphaned and reclaimable instead of live."
-version: 1.0.0.0
+title: "BOT-093 -- A reused pid leaves an orphaned claim and a stale lease recoverable"
+description: "This scenario validates the request queue for `BOT-093`. It focuses on a claim and a lease whose pid now belongs to a later process reading as orphaned and reclaimable instead of live."
+version: 1.0.1.0
 ---
 
-# BOT-091 -- A reused pid leaves an orphaned claim and a stale lease recoverable
+# BOT-093 -- A reused pid leaves an orphaned claim and a stale lease recoverable
 
-This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `BOT-091`.
+This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `BOT-093`.
 
 ---
 
@@ -22,7 +22,7 @@ Pids are reused after a reboot. A check that reads only the pid trusts a strange
 
 ## 2. SCENARIO CONTRACT
 
-Operators run the exact prompt and command sequence for `BOT-091` and confirm the expected signals without contradictory evidence.
+Operators run the exact prompt and command sequence for `BOT-093` and confirm the expected signals without contradictory evidence.
 
 - Objective: Prove a claim whose pid belongs to a later process is quarantined as `claim-orphaned` and a lease in that same state is reclaimed by the next run.
 - Real user request: `My request is stuck in the claimed folder and my bot says its lease is held. Show me a reused pid is recovered.`
@@ -197,6 +197,6 @@ The enable lines, the enqueue line, the drain stderr and stdout lines with their
 ## 5. SOURCE METADATA
 
 - Group: Request Queue
-- Playbook ID: BOT-091
+- Playbook ID: BOT-093
 - Canonical root source: `manual-testing-playbook.md`
 - Feature file path: `request-queue/reused-pid-claim-and-lease.md`

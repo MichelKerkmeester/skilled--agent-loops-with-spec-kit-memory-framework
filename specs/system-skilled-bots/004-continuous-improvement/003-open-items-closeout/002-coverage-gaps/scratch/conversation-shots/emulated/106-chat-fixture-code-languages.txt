@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 12 messages
+                              │
+▌ A  archive                  │   ↑ 10 earlier messages · PgUp · Staging just failed its smoke test after the deploy.
+▌    Run ended 9d ago         │
+                              │ ❯ Merged, and staging is green again.
+  D  digest            9d ago │   Last thing for the runbook: what body does the events endpoint actually accept?
+     ● Which channel?         │   ada → archive · 5d ago
+                              │
+  H  hello             9d ago │ • The parser takes these four fields and silently ignores anything else, so senders can attach extra
+     ● Ship the release?      │   context freely:
+                              │
+  N  nightly-report           │   {
+     ✗ Run failed 9d ago      │     "kind": "webhook.delivered",
+                              │     "source": "checkout",
+                              │     "dedupeKey": "session-4471",
+                              │     "deliveredAt": "2026-11-30T14:12:00Z"
+                              │   }
+                              │   archive · 5d ago
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

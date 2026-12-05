@@ -55,7 +55,7 @@ contextType: "implementation"
 - [x] T013 Grace timer keeps the group SIGKILL after the leader exits (`L/lib/deep-loop/executor-audit.ts`), red first. Verify: the SIGTERM-ignoring grandchild case passes.
 - [x] T014 Rename the drain clock to `clock` so `scheduledDrain`'s `now: Date` cannot reach it (`B/lib/request-drain.ts`). Verify: `npm run typecheck` prints no error.
 - [x] T015 Move the runner and apps test mocks to the async runner (`B/tests/runner.vitest.ts`, `B/tests/apps.vitest.ts`). Verify: both pass.
-- [x] T016 Stub directive `STUB:grandchild=<seconds>` for the scenario (`B/tests/fixtures/stub-executor/codex-stub.cjs`). Verify: BOT-090 stub run reads a real grandchild pid.
+- [x] T016 Stub directive `STUB:grandchild=<seconds>` for the scenario (`B/tests/fixtures/stub-executor/codex-stub.cjs`). Verify: BOT-092 stub run reads a real grandchild pid.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -66,7 +66,7 @@ contextType: "implementation"
 - [x] T017 Full gates under the suite lock. Verify: bots `78 passed` files, `1667 passed` tests, typecheck clean. Deep-loop `4090 passed`, `0 failed`.
 - [x] T018 [P] Docs, workers d1 to d7 (`ARCHITECTURE.md`, `USER-GUIDE.md`, `feature-catalog/requests/queue-drain.md`, `feature-catalog/runs/bot-runner.md`, `runtime/tests/README.md`, deep-loop `references/state-format.md` and `feature-catalog/executor/executor-audit.md`). Verify: each ARCHITECTURE citation into a changed file prints its target line.
 - [x] T019 Re-anchor the citations the code changes shifted (`ARCHITECTURE.md`, two playbook files). Verify: 41 moved by exact line text, two by hand.
-- [x] T020 [P] Playbook scenarios BOT-089 to BOT-091 and their root entries, workers s1 to s4. Verify: the validator prints `scenarios=91` and `violations=0`.
+- [x] T020 [P] Playbook scenarios BOT-091 to BOT-093 and their root entries, workers s1 to s4. Verify: the validator prints `scenarios=91` and `violations=0`.
 - [x] T021 Run each scenario with the stub and with `cli-pi` GLM 5.3 Flash through DeepSeek workers in clean detached tmux sessions (`evidence/scenario-runs.md`). Verify: `rg -c '^\| BOT-(089|090|091) \|' evidence/scenario-runs.md` prints `6`, each PASS. The first live attempts exposed three scenario defects, fixed and rerun.
 - [x] T022 Strict validation of this folder. Verify: `RESULT: PASSED` with `Errors: 0  Warnings: 0`.
 <!-- /ANCHOR:phase-3 -->
