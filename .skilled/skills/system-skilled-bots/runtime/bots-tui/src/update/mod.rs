@@ -24,7 +24,7 @@ pub mod shell;
 
 #[cfg(test)]
 /// Fixtures the reducer tests share.
-pub(crate) mod test_support;
+mod test_support;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -271,9 +271,14 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             mark_touched(state);
             on_verb_sent(state, verb, bot, outcome)
         }
-        Msg::ChatSent { bot, text, outcome } => {
+        Msg::ChatSent {
+            bot,
+            conversation,
+            text,
+            outcome,
+        } => {
             mark_touched(state);
-            on_chat_sent(state, bot, text, outcome)
+            on_chat_sent(state, bot, conversation, text, outcome)
         }
         Msg::ConversationsListed { bot, outcome } => on_conversations_listed(state, bot, outcome),
         Msg::ThreadLost { .. } => vec![Effect::Quit { code: 1 }],
@@ -281,7 +286,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
 }
 
 /// Ends the quiet wait on a key, a paste or a landed write, and pulls the next poll in to five seconds from now.
-pub(crate) fn mark_touched(state: &mut State) {
+fn mark_touched(state: &mut State) {
     state.quiet = false;
     state.next_poll_at = state.next_poll_at.min(state.now + 5_000);
 }
@@ -300,7 +305,7 @@ pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
 /// Clears the exit hint once two seconds have passed since the tick before the press, so a press
 /// the operator walked away from stops offering to quit, and the hint stands as long while a send
 /// ticks fast as on the idle tick.
-pub(crate) fn tick_exit_hint(state: &mut State, now: EpochMs) {
+fn tick_exit_hint(state: &mut State, now: EpochMs) {
     let Some(hint) = state.exit_hint.as_ref() else {
         return;
     };
@@ -341,7 +346,7 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
 /// The help panel, the menu and the prompt each hold the keys while open, so the wheel moves what
 /// the operator is reading there. The open detail has nothing to scroll. Without `--mouse` the
 /// wheel is unbound, so a report from a terminal another program left in mouse mode moves nothing.
-pub(crate) fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
+fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
     // The theme list is exclusive, so the wheel moves nothing under it.
     if !state.mouse || state.too_small() || detail_open(state) || state.themes.is_some() {
         return Vec::new();
@@ -389,7 +394,7 @@ pub(crate) fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
 ///
 /// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys,
 /// and only under `--mouse`, as the wheel.
-pub(crate) fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
+fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     if !state.mouse {
         return Vec::new();
     }
@@ -453,7 +458,7 @@ pub(crate) fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> 
 
 /// The region a selection is made in: the viewer's whole body while it is open, which runs under
 /// the bots sidebar's column too, and the pane the body draws otherwise.
-pub(crate) fn select_region(state: &State) -> ratatui::layout::Rect {
+fn select_region(state: &State) -> ratatui::layout::Rect {
     if state.viewer.is_some() {
         let area = ratatui::layout::Rect::new(0, 0, state.size.cols, state.size.rows);
         return crate::layout::frame::bands(area).body;
@@ -463,7 +468,7 @@ pub(crate) fn select_region(state: &State) -> ratatui::layout::Rect {
 
 /// The body cell a press lands on, where a drag may start a selection, absent off the body, too
 /// small a screen, or without capture.
-pub(crate) fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
+fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
     let region = select_region(state);
     let inside = region.contains(ratatui::layout::Position::new(column, row));
     (state.mouse && !state.too_small() && inside).then_some((column, row))
@@ -471,7 +476,7 @@ pub(crate) fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u
 
 /// The effect that opens the web link under a Cmd-click or Ctrl-click in the body. Only `http`
 /// and `https` links open, and a modified click on anything else does nothing.
-pub(crate) fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
+fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
     if press_cell(state, column, row).is_none() {
         return Vec::new();
     }
@@ -491,7 +496,7 @@ pub(crate) fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
 
 /// What each drawn row of the body holds for a copy or a link: the transcript's rows on the Chat
 /// tab, and nothing elsewhere, where every row copies as it is drawn.
-pub(crate) fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
+fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
     if state.active_tab != Tab::Chat || state.viewer.is_some() {
         return Vec::new();
     }
@@ -509,7 +514,7 @@ pub(crate) fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
 }
 
 /// The effect that copies the selection's text, none while nothing or only blanks are selected.
-pub(crate) fn copy_selection(state: &State) -> Vec<Effect> {
+fn copy_selection(state: &State) -> Vec<Effect> {
     let Some(selection) = state.selection else {
         return Vec::new();
     };
@@ -528,7 +533,7 @@ pub(crate) fn copy_selection(state: &State) -> Vec<Effect> {
 
 /// A drag from a body press selects every cell from the press to the pointer in reading order,
 /// held inside the body.
-pub(crate) fn on_drag(state: &mut State, column: u16, row: u16) {
+fn on_drag(state: &mut State, column: u16, row: u16) {
     let Some(anchor) = state.press else {
         return;
     };
@@ -545,7 +550,7 @@ pub(crate) fn on_drag(state: &mut State, column: u16, row: u16) {
 }
 
 /// A double-click selects the word, file path or URL under the pointer, a triple-click its row.
-pub(crate) fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
+fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
     if press_cell(state, column, row).is_none() {
         return;
     }
@@ -564,7 +569,7 @@ pub(crate) fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8
 ///
 /// Absent when no such row is under the pointer, so the caller's guards decide the rest. The
 /// menu waits on its confirm line, so while that line is drawn an entry click does nothing.
-pub(crate) fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
+fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
     if state.help.is_some() {
         return None;
     }
@@ -596,7 +601,7 @@ pub(crate) fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Ve
 /// A click on the Chat tab's own rows: a picker row picks that bot or conversation as `Enter`
 /// does, a welcome key line runs its key's action, and a transcript marker jumps to the end it
 /// names.
-pub(crate) fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
+fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
     if state.active_tab != Tab::Chat {
         return None;
     }
@@ -664,7 +669,7 @@ pub(crate) fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec
 /// a group's heading, the blank rows between groups and the rows under the last one select
 /// nothing. Where a row stands depends on the state and the body's size alone, never on colour or
 /// glyphs, so any look reads it.
-pub(crate) fn click_row(state: &mut State, column: u16, row: u16) {
+fn click_row(state: &mut State, column: u16, row: u16) {
     if first_run(state) {
         return;
     }
@@ -903,7 +908,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
 
 /// The look a list is laid out in to find where its rows stand. Where a row stands depends on the
 /// state and the body's size alone, never on colour or glyphs, so any look reads it.
-pub(crate) fn plain_look() -> crate::style::look::Look {
+fn plain_look() -> crate::style::look::Look {
     crate::style::look::Look::new(
         &crate::style::sheet::SHEET,
         crate::style::look::Tier::C16,
@@ -918,7 +923,7 @@ pub(crate) fn plain_look() -> crate::style::look::Look {
 /// anything but white space for the word delete before the caret, as a shell reads them. The word
 /// delete before the caret and the delete to the line end keep what they removed in `killed`, so
 /// the put back can insert it again. A delete that removed nothing leaves the kept text alone.
-pub(crate) fn readline_edit(
+fn readline_edit(
     text: &mut String,
     caret: &mut usize,
     killed: &mut String,
@@ -985,7 +990,7 @@ pub(crate) fn readline_edit(
 /// Types the first line of a paste into the menu's filter, each character as a typed key would,
 /// so keys that reach the loop together land there in order. The confirm line takes no paste,
 /// so a run never confirms a verb.
-pub(crate) fn palette_on_paste(state: &mut State, text: &str) {
+fn palette_on_paste(state: &mut State, text: &str) {
     if state.overlay.is_some() {
         return;
     }

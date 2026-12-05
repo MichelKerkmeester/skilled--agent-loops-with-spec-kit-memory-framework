@@ -433,6 +433,7 @@ fn run_chat(program: Program, jobs: Receiver<ChatJob>, tx: Sender<Msg>) {
         let outcome = cli::chat_send_in(&program, &job.bot, job.conversation.as_deref(), &job.text);
         let _ = tx.send(Msg::ChatSent {
             bot: job.bot,
+            conversation: job.conversation,
             text: job.text,
             outcome,
         });
@@ -923,6 +924,7 @@ mod tests {
             next(&rx),
             Msg::ChatSent {
                 bot: BotId("hello".to_string()),
+                conversation: None,
                 text: "hi".to_string(),
                 outcome: Ok(ChatOk {
                     code: 0,

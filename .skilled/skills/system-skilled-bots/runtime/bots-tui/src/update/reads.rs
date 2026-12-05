@@ -75,7 +75,7 @@ pub fn refresh(state: &mut State) -> Vec<Effect> {
 /// The inbox read is the call's own verb, so a merge needs it, and a surface that is the only one
 /// due keeps its plain fetch. A chat read names one bot, so it never joins the call and keeps its
 /// own effect where it was.
-pub(crate) fn merge_refresh(effects: Vec<Effect>) -> Vec<Effect> {
+pub(super) fn merge_refresh(effects: Vec<Effect>) -> Vec<Effect> {
     let reads: Vec<(Surface, u64)> = effects
         .iter()
         .filter_map(|effect| match effect {
@@ -141,7 +141,7 @@ pub fn on_fetched(
 }
 
 /// Stores one read's reply, once `on_fetched` has matched its generation.
-pub(crate) fn on_read(
+pub(super) fn on_read(
     state: &mut State,
     surface: Surface,
     generation: u64,
@@ -236,7 +236,7 @@ pub(crate) fn on_read(
 }
 
 /// The rows one surface held before a read landed, so the read's own rows can be compared to them.
-pub(crate) enum RowsSnapshot {
+pub(super) enum RowsSnapshot {
     /// The `status --json` rows.
     Status(StatusPayload),
     /// The `activity --json` groups.
@@ -250,7 +250,7 @@ pub(crate) enum RowsSnapshot {
 }
 
 /// The rows the surface holds now, cloned so a landed read can be compared to them.
-pub(crate) fn rows_snapshot(state: &State, surface: Surface) -> RowsSnapshot {
+pub(super) fn rows_snapshot(state: &State, surface: Surface) -> RowsSnapshot {
     match surface {
         Surface::Status => RowsSnapshot::Status(state.status.rows.clone()),
         Surface::Activity => RowsSnapshot::Activity(state.activity.rows.clone()),
@@ -261,7 +261,7 @@ pub(crate) fn rows_snapshot(state: &State, surface: Surface) -> RowsSnapshot {
 }
 
 /// Whether the surface's rows differ from the snapshot taken before the read landed.
-pub(crate) fn rows_changed(state: &State, snapshot: &RowsSnapshot) -> bool {
+pub(super) fn rows_changed(state: &State, snapshot: &RowsSnapshot) -> bool {
     match snapshot {
         RowsSnapshot::Status(rows) => state.status.rows != *rows,
         RowsSnapshot::Activity(rows) => state.activity.rows != *rows,
@@ -275,7 +275,7 @@ pub(crate) fn rows_changed(state: &State, snapshot: &RowsSnapshot) -> bool {
 ///
 /// A line equal to the one before it is stored once, so a repeated line does not fill the history.
 /// A later read of the same bot leaves the history alone, so the lines sent since stay in it.
-pub(crate) fn seed_history(state: &mut State) {
+pub(super) fn seed_history(state: &mut State) {
     let bot = state.chat_view.bot.clone();
     if state.chat_view.history_bot == bot {
         return;
@@ -296,7 +296,7 @@ pub(crate) fn seed_history(state: &mut State) {
 }
 
 /// The generation the newest fetch for this surface was issued at.
-pub(crate) fn generation_of(state: &State, surface: Surface) -> u64 {
+pub(super) fn generation_of(state: &State, surface: Surface) -> u64 {
     match surface {
         Surface::Status => state.status.generation,
         Surface::Activity => state.activity.generation,
@@ -307,7 +307,7 @@ pub(crate) fn generation_of(state: &State, surface: Surface) -> u64 {
 }
 
 /// Marks whether a fetch for this surface is still out.
-pub(crate) fn set_in_flight(state: &mut State, surface: Surface, in_flight: bool) {
+pub(super) fn set_in_flight(state: &mut State, surface: Surface, in_flight: bool) {
     match surface {
         Surface::Status => state.status.in_flight = in_flight,
         Surface::Activity => state.activity.in_flight = in_flight,
@@ -318,7 +318,7 @@ pub(crate) fn set_in_flight(state: &mut State, surface: Surface, in_flight: bool
 }
 
 /// Stores a successful read's payload when it belongs to this surface.
-pub(crate) fn store_read(state: &mut State, surface: Surface, payload: Payload) {
+pub(super) fn store_read(state: &mut State, surface: Surface, payload: Payload) {
     let now = state.now;
     match surface {
         Surface::Status => {
@@ -378,7 +378,7 @@ pub(crate) fn store_read(state: &mut State, surface: Surface, payload: Payload) 
 }
 
 /// Records one failed read's composed line on its surface.
-pub(crate) fn mark_read_failed(state: &mut State, surface: Surface, line: String) {
+pub(super) fn mark_read_failed(state: &mut State, surface: Surface, line: String) {
     match surface {
         Surface::Status => state.status.error = Some(line),
         Surface::Activity => state.activity.error = Some(line),
@@ -389,7 +389,7 @@ pub(crate) fn mark_read_failed(state: &mut State, surface: Surface, line: String
 }
 
 /// Issues one fetch for a surface that is not already in flight.
-pub(crate) fn issue_fetch<T>(
+pub(super) fn issue_fetch<T>(
     remote: &mut Remote<T>,
     surface: Surface,
     bot: Option<BotId>,
@@ -408,7 +408,7 @@ pub(crate) fn issue_fetch<T>(
 
 /// Issues the chat read of the chosen conversation: the named one when the picker chose one, the
 /// bot's own otherwise.
-pub(crate) fn issue_chat_fetch(state: &mut State) -> Option<Effect> {
+pub(super) fn issue_chat_fetch(state: &mut State) -> Option<Effect> {
     let bot = state.chat_view.bot.clone()?;
     let conversation = match state.chat_view.conversation.clone() {
         Some(conversation) => conversation,
@@ -427,7 +427,7 @@ pub(crate) fn issue_chat_fetch(state: &mut State) -> Option<Effect> {
 }
 
 /// Keeps the answered marks a read issued after the answer can clear, and the rows they mark.
-pub(crate) fn keep_answered_rows(state: &mut State, generation: u64, previous: Vec<InboxItem>) {
+pub(super) fn keep_answered_rows(state: &mut State, generation: u64, previous: Vec<InboxItem>) {
     state
         .answered
         .retain(|mark| mark.inbox_generation >= generation);
@@ -444,7 +444,7 @@ pub(crate) fn keep_answered_rows(state: &mut State, generation: u64, previous: V
 }
 
 /// A path with one trailing slash removed, so two spellings of one checkout compare equal.
-pub(crate) fn trim_slash(path: &str) -> &str {
+pub(super) fn trim_slash(path: &str) -> &str {
     path.strip_suffix('/').unwrap_or(path)
 }
 
@@ -465,7 +465,7 @@ pub fn own_identity(status: &StatusPayload, checkout: &str) -> Option<String> {
 
 /// Whether the last status read named the checkout it was made from, so every row of another
 /// identity is dropped even while the checkout has no identity of its own.
-pub(crate) fn scoped(state: &State) -> bool {
+pub(super) fn scoped(state: &State) -> bool {
     state.status.rows.checkout.is_some()
 }
 
@@ -473,7 +473,7 @@ pub(crate) fn scoped(state: &State) -> bool {
 ///
 /// A payload that names the checkout gives the identity outright. An older payload leaves it to the
 /// bot row whose path is the checkout.
-pub(crate) fn learn_identity(state: &mut State) {
+pub(super) fn learn_identity(state: &mut State) {
     let own = match &state.status.rows.checkout {
         Some(scope) => scope.identity.clone(),
         None => state
@@ -497,7 +497,7 @@ pub(crate) fn learn_identity(state: &mut State) {
 }
 
 /// Drops every row the last status read places under another identity, so no pane names one.
-pub(crate) fn keep_own_rows(state: &mut State) {
+pub(super) fn keep_own_rows(state: &mut State) {
     if state.own_identity.is_none() && !scoped(state) {
         return;
     }
@@ -780,6 +780,7 @@ mod tests {
             &mut state,
             Msg::ChatSent {
                 bot: BotId("hello".to_string()),
+                conversation: None,
                 text: "hi".to_string(),
                 outcome: Ok(ChatOk {
                     code: 0,

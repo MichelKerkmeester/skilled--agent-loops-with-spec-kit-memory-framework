@@ -35,7 +35,7 @@ pub struct Help {
 // ───────────────────────────────────────────────────────────────────
 
 /// The labels one help group lists: the rows a stack and a set of facts bind, one footer line at a time, each label once.
-pub(crate) fn help_labels(stack: &[Context], facts: &[Cond]) -> Vec<&'static str> {
+pub(super) fn help_labels(stack: &[Context], facts: &[Cond]) -> Vec<&'static str> {
     let mut labels: Vec<&'static str> = Vec::new();
     for line in [FooterLine::One, FooterLine::Two, FooterLine::Help] {
         for cond in facts {

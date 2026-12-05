@@ -146,7 +146,7 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 A P0 item blocks closure. A P1 item needs a recorded reason before it may defer. A P2 item may defer with its reason written in `implementation-summary.md`.
 
-- [ ] CHK-001 [P0] Every P0 item below is checked before Z4 runs the gates. Close 2026-12-04: left open, because CHK-020 stays open.
+- [x] CHK-001 [P0] Every P0 item below is checked before Z4 runs the gates. Close 2026-12-04: left open, because CHK-020 stays open. Close-out 2026-12-05: ticked, CHK-020 is ticked on its amended check, and `rg -c '^- \[ \] CHK-[0-9]+ \[P0\]' tasks.md` prints nothing (exit 1).
 - [x] CHK-002 [P1] Every deferred P1 item names its reason in `implementation-summary.md`. Close 2026-12-04: no P1 item is deferred. CHK-026 and CHK-027 were read at Z2.
 <!-- /ANCHOR:protocol -->
 
@@ -193,7 +193,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-020 [P0] Each finding has a row in `$F/evidence/review.md` pinned to a fix sha: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`. Close 2026-12-04: left open. The command prints nothing, since the record puts each fix sha in its Fix column rather than the first column. Every finding row does name its fix sha (`76c788cf0d8` to `c9df1400737`), so the intent holds but the check as written does not.
+- [x] CHK-020 [P0] Each finding has a row in `$F/evidence/review.md` pinned to a fix sha: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`. Close 2026-12-04: left open. The command prints nothing, since the record puts each fix sha in its Fix column rather than the first column. Every finding row does name its fix sha (`76c788cf0d8` to `c9df1400737`), so the intent holds but the check as written does not. Close-out 2026-12-05: ticked on a check that reads the Fix column: `rg '^\| (P[0-9]-[0-9]+|Q13[0-9])' $F/evidence/review.md | rg -c '\| `[0-9a-f]{7,}`'` prints `10`, equal to `rg -c '^\| (P[0-9]-[0-9]+|Q13[0-9])' $F/evidence/review.md`. The round 2 P2-1 row, deferred there, is built by `004-continuous-improvement/003-open-items-closeout/001-deferred-review-findings`.
 - [x] CHK-021 [P0] Each fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Close 2026-12-04: prints nothing, and the r2 re-check read every fix test red under its mutation.
 - [x] CHK-022 [P1] Z5 left no connection of this child marked planned: `rg -c -F '[planned: composer-extras]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [x] CHK-023 [P0] The consumer inventory covers the seven crate source files the Files list names: `external_editor.rs`, `keys.rs`, `state.rs`, `data.rs`, `view/panes.rs`, `terminal.rs` and `lib.rs`. `view/panes.rs` no longer exists; its drawing is in `screens/chat.rs` (ADR-001).

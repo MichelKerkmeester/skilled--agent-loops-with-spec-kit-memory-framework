@@ -42,7 +42,7 @@ pub use write::{
     send_verb_unbounded,
 };
 
-pub(crate) use parse::{check_version_for, exit_line, no_payload_for};
+use parse::{check_version_for, exit_line, no_payload_for};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TESTS

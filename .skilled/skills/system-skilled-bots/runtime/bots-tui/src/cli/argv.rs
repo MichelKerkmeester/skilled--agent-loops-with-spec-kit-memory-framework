@@ -203,7 +203,7 @@ fn shell_word(argument: &str) -> String {
 ///
 /// The program's own leading arguments are dropped, so the line names the `bots` verb and its
 /// arguments rather than the interpreter that runs them.
-pub(crate) fn rerun_command(program: &Program, argv: &[String]) -> String {
+pub(super) fn rerun_command(program: &Program, argv: &[String]) -> String {
     let mut words = vec!["bots".to_string()];
     words.extend(
         argv.iter()

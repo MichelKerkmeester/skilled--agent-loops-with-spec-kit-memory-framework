@@ -36,7 +36,7 @@ use crate::state::{
 /// Closes the Chat tab's own lines before a tab change: the transcript search, the history search
 /// with its draft put back, and the viewer with any selection made in it. Each is drawn only on
 /// the Chat tab yet takes the keys on every tab, so one left open would swallow the new tab's keys.
-pub(crate) fn close_chat_lines(state: &mut State) {
+pub(super) fn close_chat_lines(state: &mut State) {
     state.transcript_search = None;
     state.file_list = None;
     if let Some(search) = state.history_search.take() {
@@ -52,7 +52,7 @@ pub(crate) fn close_chat_lines(state: &mut State) {
 /// A key while the history search is open: a character and Backspace edit the search text, `Ctrl+R`
 /// steps to the next older match, `Enter` keeps the match in the draft and `Esc` puts the draft
 /// back. The exit keys fall through to the shell; every other key does nothing.
-pub(crate) fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+pub(super) fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     let search = state.history_search.as_mut()?;
     match key {
         Key::Ctrl('c') | Key::Ctrl('d') | Key::Ctrl('z') | Key::Ctrl('l') => return None,
@@ -93,7 +93,7 @@ pub(crate) fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effe
 
 /// Scrolls the transcript so the match the search stands on is in view, a line above the window's
 /// end so the turn's facts line shows under it.
-pub(crate) fn transcript_search_jump(state: &mut State) {
+pub(super) fn transcript_search_jump(state: &mut State) {
     let Some(at) = state.transcript_search.as_ref().map(|search| search.at) else {
         return;
     };
@@ -111,7 +111,7 @@ pub(crate) fn transcript_search_jump(state: &mut State) {
 /// edit the search text and `Enter` jumps to the newest match; after that `n` and `N` step to the
 /// next older and newer match and `Ctrl+F` takes typing again. `Esc` closes it with the scroll put
 /// back. The scroll keys and the exit keys fall through; every other key does nothing.
-pub(crate) fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+pub(super) fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     state.transcript_search.as_ref()?;
     // From the focused input the table would give the scroll keys to the caret and the history,
     // so they run as the transcript's own scroll keys at rest do, and the draft stays as it is.
@@ -186,7 +186,7 @@ pub(crate) fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<E
 /// A key while the viewer is open: the arrows and the page keys scroll it, `Home` and `End` jump
 /// to either end, and `Esc` or `Ctrl+O` close it, leaving the Chat window where it was. The exit
 /// keys fall through to the shell; every other key does nothing.
-pub(crate) fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+pub(super) fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     if matches!(
         key,
         Key::Ctrl('c') | Key::Ctrl('d') | Key::Ctrl('z') | Key::Ctrl('l')
@@ -221,7 +221,7 @@ pub(crate) fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
 ///
 /// The window ends when the first status read lands, whatever it returns: a read that lists no
 /// bot or fails focuses no composer, so its keys must keep their bindings.
-pub(crate) fn early_draft(state: &State) -> bool {
+pub(super) fn early_draft(state: &State) -> bool {
     state.start_on_chat
         && state.status.last_ok_at.is_none()
         && state.status.error.is_none()
@@ -236,7 +236,7 @@ pub(crate) fn early_draft(state: &State) -> bool {
 ///
 /// At start-up a bot is chosen whatever the count, the last one chatted with first, and the
 /// composer takes the keys, so typing and Enter talk to a bot at once.
-pub(crate) fn chat_first_choice(state: &mut State) -> bool {
+pub(super) fn chat_first_choice(state: &mut State) -> bool {
     if state.active_tab != Tab::Chat
         || state.chat_view.bot.is_some()
         || state.chat_view.mode != ChatMode::Main
@@ -268,7 +268,7 @@ pub(crate) fn chat_first_choice(state: &mut State) -> bool {
 
 /// The bot the screen opens a chat with: the one last chatted with while the checkout still
 /// defines it, else the only bot, else the first in the picker's order.
-pub(crate) fn start_bot(state: &State, bots: &[BotId]) -> Option<BotId> {
+pub(super) fn start_bot(state: &State, bots: &[BotId]) -> Option<BotId> {
     let last = state
         .status
         .rows
@@ -283,13 +283,13 @@ pub(crate) fn start_bot(state: &State, bots: &[BotId]) -> Option<BotId> {
 }
 
 /// The highlighted row's place in the picker's list, absent when the list no longer holds it.
-pub(crate) fn picker_position(state: &State, rows: &[PickerRow]) -> Option<usize> {
+pub(super) fn picker_position(state: &State, rows: &[PickerRow]) -> Option<usize> {
     let highlighted = picker_highlighted_row(state)?;
     rows.iter().position(|row| row == &highlighted)
 }
 
 /// Puts the picker's highlight on one row of its list, and on no row when the list holds none.
-pub(crate) fn picker_select(state: &mut State, row: Option<&PickerRow>) {
+pub(super) fn picker_select(state: &mut State, row: Option<&PickerRow>) {
     match row {
         Some(PickerRow::Bot(bot)) => {
             state.chat_view.picker_selected = Some(bot.clone());
@@ -307,7 +307,7 @@ pub(crate) fn picker_select(state: &mut State, row: Option<&PickerRow>) {
 }
 
 /// Keeps the picker's highlight on a listed bot, falling to the first listed one when it is gone.
-pub(crate) fn reconcile_picker(state: &mut State) {
+pub(super) fn reconcile_picker(state: &mut State) {
     if state.chat_view.mode != ChatMode::Picking {
         return;
     }
@@ -326,7 +326,7 @@ pub(crate) fn reconcile_picker(state: &mut State) {
 
 /// Clears the transcript, as a change of bot or of conversation does, so the lines of the
 /// conversation left behind are not drawn under the newest one.
-pub(crate) fn clear_transcript(state: &mut State) {
+pub(super) fn clear_transcript(state: &mut State) {
     // The generation is kept, so a reply for the conversation left behind is dropped.
     state.chat.rows = Transcript::default();
     state.chat.last_ok_at = None;
@@ -336,7 +336,7 @@ pub(crate) fn clear_transcript(state: &mut State) {
 }
 
 /// Chooses one bot for the Chat tab and reads its conversation, as the picker's Enter does.
-pub(crate) fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
+pub(super) fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
     if state.chat_view.bot.as_ref() != Some(&bot) {
         state.chat_view.bot = Some(bot);
         // A named conversation belongs to the bot it was chosen on, so another bot starts on its own.
@@ -364,7 +364,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
 }
 
 /// The chat pane's actions before the chip rule is applied.
-pub(crate) fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
+pub(super) fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
     match state.chat_view.mode {
         ChatMode::Main => match action {
             Action::MoveUp => {
@@ -724,7 +724,7 @@ pub(crate) fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
 }
 
 /// The status line a send draws when it removed hidden characters from the draft.
-pub(crate) fn removed_notice(count: usize) -> String {
+pub(super) fn removed_notice(count: usize) -> String {
     if count == 1 {
         "Removed 1 hidden character before sending.".to_string()
     } else {
@@ -739,6 +739,7 @@ pub(crate) fn removed_notice(count: usize) -> String {
 pub fn on_chat_sent(
     state: &mut State,
     bot: BotId,
+    conversation: Option<String>,
     text: String,
     outcome: Result<ChatOk, ChatError>,
 ) -> Vec<Effect> {
@@ -757,7 +758,7 @@ pub fn on_chat_sent(
                 None
             } else {
                 let note = restore_queued_text(state);
-                restore_failed_text(state, &bot, text);
+                restore_failed_text(state, &bot, conversation.as_ref(), text);
                 note
             };
             match ok.warning {
@@ -802,7 +803,7 @@ pub fn on_chat_sent(
             // into the conversation it was written for. A line queued behind it is not sent out
             // of order: it goes back too, after the failed one.
             let note = restore_queued_text(state);
-            restore_failed_text(state, &bot, text);
+            restore_failed_text(state, &bot, conversation.as_ref(), text);
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
                 text: error.line,
@@ -820,7 +821,7 @@ pub fn on_chat_sent(
 /// The hidden characters leave the draft first, so the line that goes out and the line the
 /// history keeps are the one the reader can see, and a chip carries the whole paste it stands for,
 /// cleaned the same way. A removal draws its notice.
-pub(crate) fn draft_for_send(state: &mut State) -> (String, usize) {
+pub(super) fn draft_for_send(state: &mut State) -> (String, usize) {
     let (cleaned, mut removed) = crate::text::strip_hidden(&state.chat_view.draft);
     state.chat_view.draft = cleaned;
     state.chat_view.caret = state.chat_view.draft.chars().count();
@@ -840,7 +841,7 @@ pub(crate) fn draft_for_send(state: &mut State) -> (String, usize) {
 
 /// Empties the draft a line was sent or queued from and keeps the line as the newest history
 /// line, once, so a retry does not fill the history.
-pub(crate) fn take_sent_draft(state: &mut State, text: &str) {
+pub(super) fn take_sent_draft(state: &mut State, text: &str) {
     if state.chat_view.history.last().map(String::as_str) != Some(text) {
         state.chat_view.history.push(text.to_string());
     }
@@ -851,7 +852,7 @@ pub(crate) fn take_sent_draft(state: &mut State, text: &str) {
 }
 
 /// Marks a send as out and gives the effect that runs it.
-pub(crate) fn start_chat_send(
+pub(super) fn start_chat_send(
     state: &mut State,
     bot: BotId,
     conversation: Option<String>,
@@ -875,19 +876,34 @@ pub(crate) fn start_chat_send(
 }
 
 /// Puts a failed send's text back in front of the draft, so `Enter` sends it again, but only into
-/// the conversation it was written for.
-pub(crate) fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
-    if state.chat_view.bot.as_ref() == Some(bot) {
-        // The text goes in front of the draft, so an open file list's `@` index no longer
-        // stands on its `@`.
-        state.file_list = None;
-        if state.chat_view.draft.trim().is_empty() {
-            state.chat_view.draft = text;
-        } else {
-            state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
-        }
-        state.chat_view.caret = state.chat_view.draft.chars().count();
+/// the conversation it was written for: the same bot and the same named conversation, or the bot's
+/// own when the send named none.
+///
+/// While the operator reads another bot or another conversation of the same bot the text goes into
+/// no draft there, because `Enter` would send it where it was never written. The send's failure
+/// line still names what happened, and on another conversation of the same bot the sent text is
+/// still the newest history line, because the history belongs to the bot.
+pub(super) fn restore_failed_text(
+    state: &mut State,
+    bot: &BotId,
+    conversation: Option<&String>,
+    text: String,
+) {
+    let here = state.chat_view.bot.as_ref() == Some(bot)
+        && state.chat_view.conversation.as_ref() == conversation;
+    if !here {
+        state.chat_view.history_index = None;
+        return;
     }
+    // The text goes in front of the draft, so an open file list's `@` index no longer stands on
+    // its `@`.
+    state.file_list = None;
+    if state.chat_view.draft.trim().is_empty() {
+        state.chat_view.draft = text;
+    } else {
+        state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
+    }
+    state.chat_view.caret = state.chat_view.draft.chars().count();
     state.chat_view.history_index = None;
 }
 
@@ -896,7 +912,7 @@ pub(crate) fn restore_failed_text(state: &mut State, bot: &BotId, text: String) 
 /// arrows move the highlight, `Enter` replaces the `@` and its text with the highlighted path, or
 /// with no match closes the list and keeps the text, and `Esc` closes it and keeps the text. The
 /// exit, redraw and suspend keys pass through; every other key does nothing.
-pub(crate) fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+pub(super) fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     let list = state.file_list.as_ref()?;
     let at = list.at;
     if file_list_passes(key) {
@@ -998,19 +1014,24 @@ pub fn on_editor_done(state: &mut State, outcome: Result<String, String>) {
 ///
 /// The line belongs to its bot and conversation, so while the operator reads another one it goes
 /// into no draft there, and the status note this returns names it instead.
-pub(crate) fn restore_queued_text(state: &mut State) -> Option<String> {
+pub(super) fn restore_queued_text(state: &mut State) -> Option<String> {
     let queued = state.chat_view.queued.take()?;
     if state.chat_view.bot.as_ref() == Some(&queued.bot)
         && state.chat_view.conversation == queued.conversation
     {
-        restore_failed_text(state, &queued.bot, queued.text);
+        restore_failed_text(
+            state,
+            &queued.bot,
+            queued.conversation.as_ref(),
+            queued.text,
+        );
         return None;
     }
     Some(format!("queued line to {} not sent", queued.bot.0))
 }
 
 /// Adds `note` to the send's status line, or makes it the line when the send drew none.
-pub(crate) fn add_send_note(state: &mut State, note: String) {
+pub(super) fn add_send_note(state: &mut State, note: String) {
     let text = match &state.last_error {
         Some(line) if line.source == Source::ChatSend => format!("{} · {note}", line.text),
         _ => note,
@@ -1069,7 +1090,7 @@ pub fn on_conversations_listed(
 /// it for the put back. A caret left inside a chip moves to the edge the key was heading for, so
 /// typed text never lands in one. A paste leaves the store only once no draft, stash, saved draft
 /// or put back text holds its chip, so a chip that comes back still sends in full.
-pub(crate) fn keep_chips_whole(view: &mut ChatView, before: &str, action: Action) {
+pub(super) fn keep_chips_whole(view: &mut ChatView, before: &str, action: Action) {
     let old: Vec<char> = before.chars().collect();
     let new_len = view.draft.chars().count();
     let delete = matches!(
@@ -1121,7 +1142,7 @@ pub(crate) fn keep_chips_whole(view: &mut ChatView, before: &str, action: Action
 /// carriage return and line feed pair or a lone carriage return each reads as one line feed. A
 /// paste of more than ten lines lands as one chip naming its line count, which the send replaces
 /// with the whole paste. A paste never sends.
-pub(crate) fn chat_on_paste(state: &mut State, text: &str) {
+pub(super) fn chat_on_paste(state: &mut State, text: &str) {
     if state.active_tab != Tab::Chat || state.overlay.is_some() || state.palette.is_some() {
         return;
     }
@@ -1280,6 +1301,7 @@ mod on_chat_action {
             on_chat_sent(
                 &mut state,
                 BotId("hello".to_string()),
+                None,
                 text.to_string(),
                 Ok(ChatOk {
                     code: 0,
@@ -1318,6 +1340,7 @@ mod on_chat_action {
         let effects = on_chat_sent(
             &mut state,
             BotId("hello".to_string()),
+            None,
             "hi".to_string(),
             Err(ChatError {
                 kind: FailKind::Exit(4),
@@ -1351,6 +1374,7 @@ mod on_chat_action {
         let effects = on_chat_sent(
             &mut state,
             BotId("hello".to_string()),
+            None,
             "hi".to_string(),
             Ok(ChatOk {
                 code: 1,

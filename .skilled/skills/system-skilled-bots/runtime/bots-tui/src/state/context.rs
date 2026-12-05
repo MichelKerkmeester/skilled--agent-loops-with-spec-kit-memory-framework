@@ -71,7 +71,7 @@ pub fn context_stack(state: &State) -> Vec<Context> {
 }
 
 /// The context stack, counting the palette and the help panel as open or closed.
-pub(crate) fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> {
+pub(super) fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> {
     if state.too_small() {
         return vec![Context::TooSmall];
     }
@@ -101,12 +101,12 @@ pub(crate) fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Ve
 }
 
 /// The context stack, counting the palette as open or closed.
-pub(crate) fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
+pub(super) fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
     stack_of(state, palette_open, state.help.is_some())
 }
 
 /// The context stack the help panel lists, the one it was opened from, with its own context left out.
-pub(crate) fn help_stack(state: &State) -> Vec<Context> {
+pub(super) fn help_stack(state: &State) -> Vec<Context> {
     stack_of(state, false, false)
 }
 
@@ -116,7 +116,7 @@ pub fn cond(state: &State) -> Cond {
 }
 
 /// The facts a row's conditions read, counting the palette as open or closed.
-pub(crate) fn cond_with(state: &State, palette_open: bool) -> Cond {
+pub(super) fn cond_with(state: &State, palette_open: bool) -> Cond {
     let overlay = state.overlay.as_ref();
     // The chat pane's own modes count only while no overlay and no palette hold the keys.
     let chat = state.overlay.is_none() && !palette_open && state.active_tab == Tab::Chat;

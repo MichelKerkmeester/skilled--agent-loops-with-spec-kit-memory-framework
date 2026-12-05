@@ -120,7 +120,7 @@ fn no_payload(verb: &str, error: &serde_json::Error) -> String {
 }
 
 /// The line a call composes when its stdout does not parse, named by its whole call.
-pub(crate) fn no_payload_for(call: &str, error: &serde_json::Error) -> String {
+pub(super) fn no_payload_for(call: &str, error: &serde_json::Error) -> String {
     format!("bots-ui: {call} printed no payload: {error}")
 }
 
@@ -130,7 +130,7 @@ fn check_version(verb: &str, version: u32) -> Result<(), String> {
 }
 
 /// Rejects a document whose contract major is newer than this build reads, named by its whole call.
-pub(crate) fn check_version_for(call: &str, version: u32) -> Result<(), String> {
+pub(super) fn check_version_for(call: &str, version: u32) -> Result<(), String> {
     if version > crate::CONTRACT {
         Err(format!(
             "bots-ui: {call} speaks version {version}, the screen reads version {}",
@@ -142,7 +142,7 @@ pub(crate) fn check_version_for(call: &str, version: u32) -> Result<(), String> 
 }
 
 /// The failure line one call composes from its exit code and its stderr.
-pub(crate) fn exit_line(call: &str, code: i32, stderr: &str) -> String {
+pub(super) fn exit_line(call: &str, code: i32, stderr: &str) -> String {
     match first_line(stderr) {
         Some(line) => {
             let rest = line.strip_prefix("bots: ").unwrap_or(line.as_str());

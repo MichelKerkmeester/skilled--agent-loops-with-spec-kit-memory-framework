@@ -1,49 +1,47 @@
 ---
 title: "Implementation Plan: Phase 1: deferred-review-findings"
-description: "[2-3 sentences: what this implements and the technical approach]"
+description: "Fixes the deferred findings of the terminal UX build in the bots-tui crate, the sk-doc packager and the redirect census, narrows the crate's folder visibility under Q143 and ticks the open rows of 020.006 and 020.007, each behaviour fix red first and each one run as a playbook scenario."
 trigger_phrases:
   - "deferred review findings plan"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: plan-core | v2.4 -->
 # Implementation Plan: Phase 1: deferred-review-findings
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 2 -->
 
 ---
 
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
-<!-- FILL: Fill the stack row and write three sentences: what changes, where, and how you will prove it. GOOD: Change one bash script. Add one `--keep <n>` option. Prove it with an archive count. WEAK: This plan describes the implementation. -->
 
 ### Technical Context
 
 | Aspect | Value |
 |--------|-------|
-| **Language/Stack** | [YOUR_VALUE_HERE: e.g., TypeScript, Python 3.11] |
-| **Framework** | [YOUR_VALUE_HERE: e.g., React, FastAPI] |
-| **Storage** | [YOUR_VALUE_HERE: e.g., PostgreSQL, None] |
-| **Testing** | [YOUR_VALUE_HERE: e.g., Jest, pytest] |
+| **Language/Stack** | Rust 2021 (bots-tui), Python 3 (packager), JSON |
+| **Framework** | ratatui 0.30 with the crossterm backend |
+| **Storage** | None |
+| **Testing** | `cargo test`, pytest, `node --test`, the playbook validator |
 
 ### Overview
-[2-3 sentences: what this implements and the technical approach]
+The crate gains a thin backend wrapper that joins each run of same-target link cells into one OSC 8 pair, and the chat send's reply names its conversation so a failed line goes back only where it was written. The packager walks into crates and skips only what cargo owns, the redirect names the moved folder, and the visibility of folder items narrows where the compiler allows. Each fix is proven by a test that failed first and, for the two crate behaviours, by a playbook scenario run twice.
 <!-- /ANCHOR:summary -->
 
 ---
 
 <!-- ANCHOR:quality-gates -->
 ## 2. QUALITY GATES
-<!-- FILL: Turn each gate into a check a command can answer. Keep the boxes unticked until they pass. GOOD: `ls scripts/rotate-logs.sh` prints the path and `ls logs/archive | wc -l` prints 10 before the task starts. WEAK: The team agrees the plan is ready. -->
 
 ### Definition of Ready
-- [ ] Problem statement clear and scope documented
-- [ ] Success criteria measurable
-- [ ] Dependencies identified
+- [x] Problem statement clear and scope documented
+- [x] Success criteria measurable
+- [x] Dependencies identified
 
 ### Definition of Done
 - [ ] All acceptance criteria met
-- [ ] [YOUR_VALUE_HERE: The test command and the output it must print]
+- [ ] `suite-lock.sh <WT> cargo test --locked --manifest-path <crate>/Cargo.toml` exits 0, and fmt and clippy with `-D warnings` exit 0
 - [ ] Docs updated (spec/plan/tasks)
 <!-- /ANCHOR:quality-gates -->
 
@@ -51,55 +49,79 @@ contextType: "general"
 
 <!-- ANCHOR:architecture -->
 ## 3. ARCHITECTURE
-<!-- FILL: Name the pattern in three words, then list the one component that changes. Name what fails today without each component you add, or drop it. GOOD: Single script branch. The component is `scripts/rotate-logs.sh`. WEAK: Standard architecture. -->
 
 ### Pattern
-[YOUR_VALUE_HERE: MVC | MVVM | Clean Architecture | Serverless | Monolith | Other]
+Backend decorator and message field.
 
 ### Key Components
-- **[YOUR_VALUE_HERE: Component 1]**: [YOUR_VALUE_HERE: Purpose]
-- **[YOUR_VALUE_HERE: Component 2]**: [YOUR_VALUE_HERE: Purpose]
+- **`pane_frame::LinkRuns`**: wraps the crossterm backend and rewrites each draw's link cells into runs, because the buffer must keep a whole pair per cell for the diff to stay correct.
+- **`Msg::ChatSent.conversation`**: names the conversation the send was written in, because the restore had only the bot to compare.
 
 ### Data Flow
-[YOUR_VALUE_HERE: Brief description of how data moves through the system]
+`link_cells` writes a whole pair into each link cell, ratatui's diff picks the changed cells, `LinkRuns::draw` joins neighbouring same-target cells of that draw into one open, the characters and one close, and the crossterm backend writes them. The chat worker copies the job's conversation onto `Msg::ChatSent`, and `on_chat_sent` passes it to `restore_failed_text`, which compares bot and conversation.
 <!-- /ANCHOR:architecture -->
-
 
 ---
 
 <!-- ANCHOR:phases -->
 ## 4. IMPLEMENTATION PHASES
-<!-- FILL: Point to `tasks.md` and name the three phases in one line. GOOD: Setup reads `scripts/rotate-logs.sh` and counts the archives. Implementation adds `--keep` to `scripts/rotate-logs.sh`. Verification runs `scripts/rotate-logs.sh --keep 3` and counts 3. WEAK: See tasks. -->
 
-Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state.
+Follow the ordered tasks in `tasks.md`. Setup measures the baseline and confirms each finding, Implementation runs red, fix, green per item, and Verification runs the whole gate, the scenarios and the strict validations.
 <!-- /ANCHOR:phases -->
 
 ---
 
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
-<!-- FILL: Name the one command you will run and the output it must print. GOOD: `ls logs/archive | wc -l` prints 3 after `--keep 3` and 10 after a plain run. WEAK: Test it manually. -->
 
-N/A — record any testing beyond the verification tasks in `tasks.md` here.
+Each behaviour fix has one test that failed before the fix: `dl_11_a_long_link_costs_one_pair_per_row`, `tx_06_a_failed_line_returns_only_to_the_conversation_it_was_sent_from` and `test_kebab_case_check_still_names_authored_files_inside_a_crate`. The split-link test `dl_11_a_redrawn_link_closes_every_open` runs through the wrapper too. The narrowing is checked by the compiler, one item at a time for the items a name search could not settle.
 <!-- /ANCHOR:testing -->
 
 ---
 
 <!-- ANCHOR:dependencies -->
 ## 6. DEPENDENCIES
-<!-- FILL: List each tool the change needs, or write `None`. GOOD: `bash` and `awk`. No new package. WEAK: Usual dependencies. -->
 
-N/A — record dependencies beyond the components named in the architecture here.
+`cargo`, `python3` with pytest, `node`, `tmux` and `script` for the scenario runs, and the `pi` CLI on llmgateway for the external runs. No new package.
 <!-- /ANCHOR:dependencies -->
 
 ---
 
 <!-- ANCHOR:rollback -->
 ## 7. ROLLBACK PLAN
-<!-- FILL: Name the trigger and the one command that reverts the change. GOOD: Trigger: `--keep 3` removes an archive newer than the three kept. Revert the one commit. WEAK: Roll back if needed. -->
 
-N/A — record rollback steps beyond reverting the scoped change here.
+Trigger: a terminal shows a link left open or a garbled frame after the merge. Revert the child's commit. Every change is in that one commit, and none touches stored state.
 <!-- /ANCHOR:rollback -->
 
 ---
 
+<!-- ANCHOR:affected-surfaces -->
+## FIX ADDENDUM: AFFECTED SURFACES
+
+| Surface | Current Role | Action | Verification |
+|---------|--------------|--------|--------------|
+| `pane_frame::link_cells` | Writes the per-cell pair the diff needs | unchanged | `dl_11_a_redrawn_link_closes_every_open` |
+| `pane_frame::LinkRuns` and `lib.rs` | The backend the screen draws through | update | `dl_11_a_long_link_costs_one_pair_per_row`, BOT-090 |
+| `update::chat::restore_failed_text` and `restore_queued_text` | Put a line back into the draft | update | `tx_06_` tests, BOT-089 |
+| `data::run_chat` | Produces `Msg::ChatSent` | update | `data::tests::chat_job_replies_with_its_outcome` |
+| `package_skill.py validate_generated_paths` | Kebab-case walk | update | pytest and the bots skill `--check` |
+| `cite-drift-redirects.json` | Redirect census read by the drift scan and gate | update | gate and its tests |
+
+Same-class producers: `rg -n 'Msg::ChatSent \{' src tests` lists every constructor, each updated. `rg -n 'CrosstermBackend::new' src` names the one production terminal, now wrapped.
+<!-- /ANCHOR:affected-surfaces -->
+
+<!-- ANCHOR:phase-deps -->
+## L2: PHASE DEPENDENCIES
+
+```
+Setup ──► Implementation ──► Verification
+```
+
+| Phase | Depends On | Blocks |
+|-------|------------|--------|
+| Setup | The fast-forward to `system-skilled-bots` | Implementation |
+| Implementation | The baseline and each red run | Verification |
+| Verification | Every fix green | The close and the handoff |
+<!-- /ANCHOR:phase-deps -->
+
+---

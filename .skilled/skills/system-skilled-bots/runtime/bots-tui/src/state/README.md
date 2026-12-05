@@ -54,7 +54,7 @@ state/
 | `rows.rs` | `ActivityKey`, `tab_filter`, `filtered_view`, `activity_key` |
 | `status.rs` | `FINISHED_MS`, `Finished`, `Toast`, `TOAST_MS`, `StatusLine`, `Source`, `Outcome`, `AnsweredRow`, `is_notice`, `read_failure_text`, `open_count`, `bot_count`, `working_count`, `finished_run`, `spinner_moving`, `first_run` |
 
-`mod.rs` declares the eight modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other seven are private and reached through their re-exports. A few helpers stay `pub(crate)`: `utc`, `history_preview`, `stack_of`, `stack_with`, `help_stack`, `cond_with`, `detail_open`, `selected_row`, `help_labels`, `palette_keys`, `palette_needle`, `entry_at_word_start`, `entry_inside_word`, `activity_keys`, `inbox_keys` and `routine_keys`.
+`mod.rs` declares the eight modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other seven are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
 
 ### The state, the remote payload and the pane view
 

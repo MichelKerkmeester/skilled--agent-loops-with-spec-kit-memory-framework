@@ -28,7 +28,7 @@ use crate::state::{
 
 /// Arms the first row of the open menu when an arrow is pressed with no row armed, so the move lands on a row
 /// Enter runs.
-pub(crate) fn arm_first_row(state: &mut State) {
+pub(super) fn arm_first_row(state: &mut State) {
     if palette_listed(state).is_empty() {
         return;
     }
@@ -39,7 +39,7 @@ pub(crate) fn arm_first_row(state: &mut State) {
 }
 
 /// Moves the help panel's first row by one row or one page, kept between the first row and the last page.
-pub(crate) fn scroll_help(state: &mut State, up: bool, by: usize) {
+pub(super) fn scroll_help(state: &mut State, up: bool, by: usize) {
     // The rows are the ones the panel draws, read before the panel is borrowed, so the last page
     // starts where a whole page of them still fits.
     let body = crate::layout::frame::body_rect(state);
