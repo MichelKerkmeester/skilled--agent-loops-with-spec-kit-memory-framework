@@ -749,6 +749,12 @@ pub fn on_chat_sent(
         Some(sending) => sending.removed,
         None => 0,
     };
+    let since = state
+        .chat_view
+        .sending
+        .as_ref()
+        .filter(|sending| sending.bot == bot)
+        .map(|sending| sending.started_at);
     state.chat_view.sending = None;
     match outcome {
         Ok(ok) => {
@@ -760,7 +766,11 @@ pub fn on_chat_sent(
                 _ => None,
             };
             if let Some(ended) = ended {
-                state.announced = Some((bot.0.clone(), ended.clone()));
+                state.announced = Some(crate::state::Announced {
+                    bot: bot.0.clone(),
+                    since,
+                    run: None,
+                });
                 super::reads::note_finished(
                     state,
                     crate::state::Finished {

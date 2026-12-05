@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.44.0
+version: 1.2.45.0
 ---
 
 # Skilled Bots User Guide
@@ -1100,7 +1100,7 @@ The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you ty
 
 `2 Inbox` counts the items waiting on you, as `2 Inbox (2)`. `1 Activity` counts the bots whose run ended since you last looked at that bot, as `1 Activity (1)`. A bot counts as looked at while the main pane shows it: the chat is that bot's, or the selected row belongs to it. The runs that were already there when the screen opened count as seen.
 
-From 132 columns a column of bots stands at the left of the body. It lists the bots by what they ask of you: the bots with a question waiting first, then a bot whose run failed and you have not looked at, then the bots at work, then the rest, each group with the newest change first. A bot whose run ended since you last looked at it ends its first line with `new`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do: on Chat its conversation, and on a list its first row.
+From 132 columns a column of bots stands at the left of the body. It lists the bots by what they ask of you: the bots with a question waiting first, then a bot whose run failed and you have not looked at, then the bots at work, then the rest, each group with the newest change first. A bot whose run ended since you last looked at it ends its first line with `new`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do: on Chat its conversation, and on a list its first row. While you step or click through the column, a failed bot you have just looked at keeps its place, so the walk never skips the bots after it; any other key or click ends the walk and the bot moves down.
 
 `bots ui --bell` posts a desktop notification for each question that starts waiting while the screen is open, named by its bot and the first words of the question, such as `bots: pb-ask asks: Ship the release notes now?`, with `(+1 more)` when one read brings two. An item answered and another raised between two reads still rings for the new one, and an item rings once however many reads list it. iTerm2, WezTerm and Ghostty show an OSC 9 notification, Kitty its own OSC 99 one, tmux gets the wrapped form and the plain bell, and any other terminal the plain bell. A failure notice the runtime files for a failed run rings as `bots: <bot> run failed`, never as a question. Started with `--bell-failed`, the binary also posts `bots: <bot> run failed` once for each run that fails while it is open and left no failure notice, so one failure posts one notice. The `bots ui` verb does not pass `--bell-failed` yet, so start the binary directly for it: `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> --bell-failed`.
 

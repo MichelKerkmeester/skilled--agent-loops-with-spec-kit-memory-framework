@@ -441,6 +441,148 @@ fn a_finished_send_is_named_once_when_the_read_lands_late() {
     }
 }
 
+/// A send names only its own run: another run of the same bot that was at work when the send
+/// returned still draws its own finish when a later read sees it end.
+#[test]
+fn a_send_leaves_another_run_of_its_bot_to_finish_on_its_own() {
+    use crate::model::{parse_utc, ActivityGroup};
+    let mut state = desk();
+    state.now = 10_000;
+    let row = |run: &str, state: RunState, at: &str| ActivityRow {
+        bot_id: "alpha".to_string(),
+        state,
+        run_id: Some(run.to_string()),
+        at: at.to_string(),
+        ..ActivityRow::default()
+    };
+    let group = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+    let scheduled = "2026-12-01T00:01:00.000Z";
+    let sent = "2026-12-01T00:05:00.000Z";
+    state.activity.rows = group(vec![row("s1", RunState::Working, scheduled)]);
+    state.chat_view.sending = Some(crate::state::ChatSending {
+        bot: BotId("alpha".to_string()),
+        text: "hello".to_string(),
+        removed: 0,
+        started_at: parse_utc(sent).expect("the time parses"),
+    });
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: BotId("alpha".to_string()),
+            conversation: None,
+            text: "hello".to_string(),
+            outcome: Ok(crate::state::ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        },
+    );
+    let read = |state: &mut State, rows: Vec<ActivityGroup>| {
+        let generation = state.activity.generation;
+        update(
+            state,
+            Msg::Fetched {
+                surface: crate::ids::Surface::Activity,
+                generation,
+                outcome: Ok(crate::state::Read {
+                    payload: crate::state::Payload::Activity(rows),
+                    warning: None,
+                }),
+            },
+        );
+    };
+    state.now = 13_000;
+    read(
+        &mut state,
+        group(vec![
+            row("r9", RunState::Done, "2026-12-01T00:05:30.000Z"),
+            row("s1", RunState::Working, scheduled),
+        ]),
+    );
+    state.now = 73_000;
+    read(
+        &mut state,
+        group(vec![
+            row("r9", RunState::Done, "2026-12-01T00:05:30.000Z"),
+            row("s1", RunState::Done, scheduled),
+        ]),
+    );
+    assert_eq!(
+        state.finished.as_ref().map(|finished| finished.until),
+        Some(73_000 + crate::state::FINISHED_MS),
+        "the scheduled run's finish was taken for the send's"
+    );
+}
+
+/// The walk keeps its order across a status read that lands between two steps, so a failed bot
+/// shown on the way still holds its place until the walk ends.
+#[test]
+fn alt_j_keeps_its_order_across_a_status_read() {
+    let mut state = desk();
+    state.inbox.rows = vec![open("i1", "w", "2026-12-01T00:01:00.000Z")];
+    let failed = |id: &str, run: &str| {
+        let mut row = bot(id, run);
+        if let Some(last) = row.last_run.as_mut() {
+            last.exit_reason = Some("failed".to_string());
+            last.exit_class = Some("author".to_string());
+        }
+        row
+    };
+    state.status.rows.rows = vec![
+        bot("w", "r1"),
+        bot("x", "r1"),
+        bot("y", "r1"),
+        failed("f", "r1"),
+    ];
+    state.seen_runs.clear();
+    crate::state::baseline_seen(&mut state);
+    state.status.rows.rows[3] = failed("f", "r2");
+    state.chat_view.bot = Some(BotId("w".to_string()));
+    let shown = |state: &State| {
+        state
+            .chat_view
+            .bot
+            .as_ref()
+            .map(|bot| bot.0.clone())
+            .unwrap_or_default()
+    };
+    let mut walk = vec![shown(&state)];
+    for step in 0..4 {
+        press(&mut state, Key::Alt('j'));
+        walk.push(shown(&state));
+        if step == 0 {
+            let rows = state.status.rows.clone();
+            let generation = state.status.generation;
+            update(
+                &mut state,
+                Msg::Fetched {
+                    surface: crate::ids::Surface::Status,
+                    generation,
+                    outcome: Ok(crate::state::Read {
+                        payload: crate::state::Payload::Status(rows),
+                        warning: None,
+                    }),
+                },
+            );
+        }
+    }
+    assert_eq!(walk, ["w", "f", "x", "y", "w"]);
+
+    // Any other key ends the walk, and the failed bot it showed takes its seen place.
+    press(&mut state, Key::Down);
+    let order: Vec<String> = crate::state::bots_by_attention(&state)
+        .into_iter()
+        .map(|row| row.bot_id.clone())
+        .collect();
+    assert_eq!(order.last().map(String::as_str), Some("f"));
+}
+
 /// Alt+J walks the column in the order it stood before each step, so a failed bot that stops
 /// being news once it is shown does not drop to the bottom and make the walk skip the bots after
 /// it.

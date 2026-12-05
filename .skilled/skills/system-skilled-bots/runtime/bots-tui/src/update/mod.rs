@@ -359,6 +359,11 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
     if !matches!(action, Some(Action::Exit(_))) {
         state.exit_hint = None;
     }
+    // Any key but a step through the column ends the walk, so the bots it showed take the place
+    // their seen runs give them.
+    if !matches!(action, Some(Action::NextBot | Action::PrevBot)) {
+        state.held_rank.clear();
+    }
     match action {
         Some(action) => apply(state, action),
         None => Vec::new(),
@@ -421,6 +426,10 @@ fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
 fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     if !state.mouse {
         return Vec::new();
+    }
+    // A click anywhere but on a bot's line ends a walk through the column, as a key does.
+    if sidebar_bot_at(state, column, row).is_none() {
+        state.held_rank.clear();
     }
     // A key hint on the footer runs its key in whatever context the footer draws, so a click on
     // `Esc close` closes the open panel as `Esc` would.

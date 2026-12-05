@@ -52,7 +52,7 @@ state/
 | `overlay.rs` | `GRANT_HOURS`, `Overlay`, `OverlayView`, `Phase`, `grant_expiry`, `ListRow`, `list_rows`, `row_label` |
 | `palette.rs` | `Palette`, `ThemeList`, `Command`, `MenuEntry`, `theme_choices`, `Command::name`, `menu_bot`, `palette_listed`, `palette_armed` |
 | `rows.rs` | `ActivityKey`, `tab_filter`, `filtered_view`, `activity_key` |
-| `status.rs` | `FINISHED_MS`, `Finished`, `Toast`, `TOAST_MS`, `StatusLine`, `Source`, `Outcome`, `AnsweredRow`, `is_notice`, `read_failure_text`, `open_count`, `bot_count`, `working_count`, `finished_run`, `spinner_moving`, `first_run` |
+| `status.rs` | `FINISHED_MS`, `Finished`, `Announced`, `Toast`, `TOAST_MS`, `StatusLine`, `Source`, `Outcome`, `AnsweredRow`, `is_notice`, `read_failure_text`, `open_count`, `bot_count`, `working_count`, `finished_run`, `spinner_moving`, `first_run` |
 
 `mod.rs` declares the eight modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other seven are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
 
@@ -88,7 +88,7 @@ A refusal is read once. `refusal_of` pulls the reason and detail out of the JSON
 
 `rows.rs` owns the filters and the selection keys. `filtered_view` clones the state with every list payload narrowed to rows whose bot id contains that tab's filter, and `activity_key` builds a run key or a slot key so the selection follows a run as it moves between groups.
 
-`status.rs` owns what the status row and the header count. `Source` names the call a line came from and `StatusLine` holds it. `Toast` ages out after `TOAST_MS` and `Finished` after `FINISHED_MS`. `AnsweredRow` marks an answered item with its outcome and the inbox generation. `finished_run` compares two activity reads by bot and run id and reports a run that went from working to done or failed, with a failure leading. `open_count`, `bot_count` and `working_count` count the rows the header, banner and title draw, `spinner_moving` is true while a chat send is out and `first_run` is a status read that names no bot.
+`status.rs` owns what the status row and the header count. `Source` names the call a line came from and `StatusLine` holds it. `Toast` ages out after `TOAST_MS` and `Finished` after `FINISHED_MS`. `Announced` holds the run a chat send named, so a later Activity read does not name that run again. `AnsweredRow` marks an answered item with its outcome and the inbox generation. `finished_run` compares two activity reads by bot and run id and reports a run that went from working to done or failed, with a failure leading. `open_count`, `bot_count` and `working_count` count the rows the header, banner and title draw, `spinner_moving` is true while a chat send is out and `first_run` is a status read that names no bot.
 
 ---
 

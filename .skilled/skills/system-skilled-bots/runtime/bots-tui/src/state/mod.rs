@@ -83,8 +83,8 @@ pub(crate) use rows::{activity_keys, inbox_keys, routine_keys};
 
 pub use status::{
     bot_count, finished_run, first_run, is_notice, open_count, read_failure_text, spinner_moving,
-    working_count, AnsweredRow, Finished, Outcome, Source, StatusLine, Toast, FINISHED_MS,
-    TOAST_MS,
+    working_count, Announced, AnsweredRow, Finished, Outcome, Source, StatusLine, Toast,
+    FINISHED_MS, TOAST_MS,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -250,11 +250,11 @@ pub struct State {
     pub last_error: Option<StatusLine>,
     /// The run the newest Activity read saw finish, named on the status row for a few seconds.
     pub finished: Option<Finished>,
-    /// The bot and outcome a chat send named when it returned, so the Activity read that later
-    /// sees the same run finish does not name it a second time, however late that read lands.
-    pub announced: Option<(String, crate::model::RunState)>,
+    /// The run a chat send named when it returned, so the Activity read that later sees that run
+    /// finish does not name it a second time, however late that read lands.
+    pub announced: Option<Announced>,
     /// The bots whose failed run stopped being news because the main pane showed them, which keep
-    /// their place in the column until the next status read, so a walk through the column does
+    /// their place in the column until the walk or click sequence ends with any other key or click, so a walk through the column does
     /// not skip the bots that stood after them and a clicked line does not jump away.
     pub held_rank: Vec<String>,
     /// The typed answers a prompt held when the next-waiting key moved past it, by item, so its
