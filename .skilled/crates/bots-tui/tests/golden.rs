@@ -3064,16 +3064,7 @@ fn dl_sweep_every_recorded_state_keeps_its_cells() {
                         .collect();
                 let pair_only = pair_only_inks(opts.tier);
                 let drawn = drawn_frame(&state, cols, rows, &opts);
-                check_frame(
-                    &entry.name,
-                    cols,
-                    rows,
-                    set,
-                    &fills,
-                    &pair_only,
-                    &drawn,
-                    &plain,
-                );
+                check_frame(&entry.name, set, &fills, &pair_only, &drawn, &plain);
             }
         }
     }
@@ -3145,14 +3136,14 @@ fn drawn_frame(state: &State, cols: u16, rows: u16, opts: &Options) -> Buffer {
 /// A space over a fill is the fill itself, so it owes no ink.
 fn check_frame(
     name: &str,
-    cols: u16,
-    rows: u16,
     set: &str,
     fills: &[Color],
     pair_only: &[Color],
     drawn: &Buffer,
     plain: &Buffer,
 ) {
+    // The drawn frame carries its own size, so the cells are read off it.
+    let (cols, rows) = (drawn.area.width, drawn.area.height);
     for y in 0..rows {
         for x in 0..cols {
             let cell = &drawn[(x, y)];
