@@ -1,0 +1,107 @@
+Scenario BOT-070 run complete. Verdict below.
+
+## VERDICT: PASS
+
+Variant: `stub`. Session: detached `tmux -L c006r1-070-stub`, `/dev/null` config, `env -i`, 80x24, launched as `"$W/pui" --bell`. No exit 3, no child-write refusal, no missing tool. The bots-ui process ran outside my own tree (pane pid 67103, its child 69304).
+
+World from the block: `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.PlAhpx2CMj` (matched to my pane by process parentage, then removed with `clean-path.sh`, exit 0, path confirmed gone).
+
+Build line, from `final.txt`:
+
+```
+    Finished `release` profile [optimized] target(s) in 0.12s
+exit=0
+```
+
+Nothing recompiled, so the binary matched the working tree at that moment. That tree carries 4 uncommitted modifications under `bots-tui/src/` (`layout/frame.rs`, `style/look.rs`, `style/metrics.rs`, `style/sheet.rs`). I did not open or edit them, and I edited nothing in the repository.
+
+## Turn 1, title `bots` on the launch frame
+
+- `tmux display -p '#{pane_title}'` on the launch frame: `bots`.
+- Composer row, quoted: ` ❯   Message pb-chat`
+- Tab bar, quoted: ` bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots`, with the pb-chat conversation and its composer on screen, so the Chat tab is the open one.
+- CAVEAT, honestly sampled: the launch instant was not captured. With the crate already built the screen was up before my first capture (5 s after the keys), so "written before the first read lands" is not directly observed. What is observed is the title reading `bots` on the first frame I took, the status row already at `Activity read 0s ago`, and the title staying `bots` through every later read until the ask.
+
+## Turn 2, `✓ pb-chat done` for five seconds
+
+- Reply, quoted (`turn-2.txt`): ` • stub done` under ` ❯ hello`.
+- Finish line, quoted: ` ✓ pb-chat done`
+- Window: first drawn at the 0.5 s poll at 19:37:58, still drawn at 19:38:02, gone at 19:38:03 where the row read ` Activity read 1s ago`. About 5.0 s.
+- It never came back: later frames read ` Activity read 0s..8s ago`.
+- Note: on that one frame the finish line drew about 0.5 s before the message list did (finish line at 19:37:58, `stub done` at 19:37:59). The reply was written at `2026-12-05T18:37:58.493Z`, so both landed inside the same second; it reads as a draw-order artefact, not a missing signal.
+
+## Turn 3, `Copied 4 characters with pbcopy` for three seconds
+
+- Double-click: two SGR left presses plus a release at column 10, row 16, the cell holding the `o` of `done` (`send-keys -H 1b 5b 3c 30 3b 31 30 3b 31 36 4d` twice, then `... 6d`), inside the 500 ms multi-click window.
+- Toast, quoted (`turn-3.txt`), the whole row: ` Copied 4 characters with pbcopy`
+- Window: first seen on the poll immediately after the click at 19:38:46, still there at 19:38:48, gone at 19:38:48 where the row read ` Activity read 6s ago`. About 2.7 s.
+- Composer and transcript unchanged in the toast frame (` ❯   Message pb-chat` and ` • stub done` both still there), so the copy was screen news alone.
+
+## Turn 4, notice, count, title and one bell
+
+Second shell, `side.txt`, quoted:
+
+```
+pb-release › needs you: Ship the release notes now or wait for review? (item 20261205T183906Z-b047d940)
+bots: answer it with: bots answer 20261205T183906Z-b047d940 <text>
+exit=5
+```
+
+- Status row right side, quoted (`turn-4.txt`): ` Activity read 0s ago                             ● 1 needs you · Alt+2 → inbox`, singular `needs`, left side keeping the read age.
+- Tab bar, quoted: ` bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots`
+- Title: `! 1 waiting - bots`, from `tmux display -p '#{pane_title}'`.
+- Bell: `window_bell_flag` went 0 to 1. The pane's raw bytes (`raw.out`) hold exactly one notification, wrapped for tmux, and one plain bell:
+
+```
+\ePtmux;\e\e]9;bots: pb-release asks: Ship the release notes now or wait for review?\a\e\\a
+```
+
+So the name is exactly `bots: pb-release asks: Ship the release notes now or wait for review?`, written as an OSC 9 inside a tmux DCS passthrough (because `TMUX` is set, `passes_through_tmux` is true), followed by a bare `BEL`, the documented plain-bell after a wrapped sequence. Reading `notify_osc.rs`, lines 193 to 197, says exactly that: "the caller still rings the plain bell after it".
+- Never again at the same count: across the whole raw stream (which runs from before the ask to past the exit, about 3 minutes) there is one `]9;` occurrence and two `0x07` bytes total, one terminating the OSC 9 string and one the plain bell. Nothing on the following polls at one open item.
+- Timing, transparently: all four signals flipped between two consecutive 0.5 s polls at 19:39:15. The measured delay from item creation (`2026-12-05T18:39:07.345Z`, so 19:39:07 local) to the drawn notice is about 8 s, which is inside the up-to-ten-seconds one poll the block itself allows. My first poll landed at 19:39:13 rather than immediately, because one of my own harness commands was refused by the dispatch guard and cost a few seconds; that was my harness, not the bots runtime.
+
+## Turn 5, `Second Ctrl+C quits`
+
+- Composer after `Esc`, quoted: ` ❯ Enter to type`, cursor hidden (`cursor_flag` 0), so `Ctrl+C` reached the screen's own key rather than the typing stop.
+- Status row, quoted: ` Second Ctrl+C quits` alone on the row, with the notice removed from the right side for the duration.
+- Window: first seen at 19:39:55.678, last seen at 19:39:57.365, gone at 19:39:57.638 where the row read ` Activity read 1s ago ... ● 1 needs you · Alt+2 → inbox`. About 2.0 s, one to two as expected. The screen stayed open.
+
+## Turn 6, exit restores the old title
+
+- First `Ctrl+D`, quoted (`turn-6-first-ctrl-d.txt`): ` Second Ctrl+D quits`
+- Second `Ctrl+D` 0.25 s later: the screen closed and the shell prompt came back as `bash-3.2$`, then the block's closing reads ran.
+- Title restored: the pane stream holds exactly one title-stack write on the way out, `\e[23;0t` (pop), together with `\e[?1000l ... \e[?1049l`. `tmux display -p '#{pane_title}'` then read `M633Zg24.local`, identical to an untouched `bash --noprofile --norc` pane in the same server (`run:side`), and the waiting title `! 1 waiting - bots` is gone. Note that the guard restores through the xterm title stack, not an OSC 2 rewrite: the only `]2;` in the stream is the waiting title.
+- Closing reads, quoted from `final.txt`, both `exit=0`:
+
+```
+      "text": "hello",
+      "text": "stub done",
+...
+open	20261205T183906Z-b047d940	pb-release	post	kind	-	created 2026-12-05T18:39:07.345Z	expires 2026-12-12T18:39:07.345Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+exit=0
+```
+
+## Model named
+
+`VARIANT=stub`, so no real model ran. The dispatch receipts under the world's state folder name the stub's stand-in only: `"kind": "cli-codex"`, `"model": null`, with the stand-in command line `codex exec --model gpt-6-luna -c model_reasoning_effort=medium ...`, `"childPid": 22674`, `"exitStatus": 0`. The external variant's `glm-5.3-flash` was not exercised in this run.
+
+## Files in `$R`
+
+`/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c006/scen-070-stub-r1-run`
+
+- `block.sh`
+- `turn-1.txt`, `turn-1-title.txt`
+- `turn-2.txt`, `turn-2-after-5s.txt`, `t2-poll-1.txt` to `t2-poll-24.txt`
+- `pre-click.txt`, `turn-3.txt`, `turn-3-after-3s.txt`, `t3-poll-1.txt` to `t3-poll-22.txt`
+- `side.txt`, `turn-4.txt`, `t4-poll-1.txt` to `t4-poll-20.txt`, `t4-times.txt`, `t4-titles.txt`, `t4-bells.txt`, `raw.out`
+- `t5-after-esc.txt`, `cursor-before-esc.txt`, `cursor-after-esc.txt`, `turn-5.txt`, `t5-poll-1.txt` to `t5-poll-16.txt`, `t5-times.txt`
+- `turn-6-first-ctrl-d.txt`, `turn-6-after-exit.txt`, `t6-poll-1.txt`, `t6-poll-2.txt`, `t6-times.txt`
+- `final.txt`
+- `release-intent.json`, `release-completion.json`
+
+Cleanup: my server killed (`no server running on /private/tmp/tmux-501/c006r1-070-stub`), world removed with `clean-path.sh` (exit 0, path confirmed gone). The scenario's own `rm -rf` block was not run.
+
+Nothing is left for you to do on this scenario.

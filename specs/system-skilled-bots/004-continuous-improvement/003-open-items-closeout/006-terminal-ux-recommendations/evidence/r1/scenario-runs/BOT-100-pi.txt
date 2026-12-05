@@ -1,0 +1,47 @@
+BOT-100 run with `VARIANT=external`, scenario file read in full first, run in its own tmux socket with a clean env.
+
+## Verdict: PASS
+
+**Run facts**
+- Block built as shipped: `Finished \`release\` profile [optimized] target(s) in 0.08s` / `exit=0`.
+- World printed: `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.MVFGQbh7FU`.
+- Both parks landed and both exited 5 (see final.txt below), so it was a real external run and not a refused one.
+
+**Turn by turn, expected signal against the capture**
+
+| Turn | Expected | Seen | Quote |
+|---|---|---|---|
+| 1 | tab bar `2 Inbox (2)`, composer `❯   Message pb-ask-a` | yes | `bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat` … `❯   Message pb-ask-a` (turn-1.txt) |
+| 2 | Inbox active, prompt names `pb-ask-a` | yes | `│ 2 need you` … `Permission needed  pb-ask-a · 29s ago` / `Ship the notes for team A?` (turn-2.txt) |
+| 3a | first `Alt+N` shows `pb-ask-b` | yes | `Permission needed  pb-ask-b · 30s ago` / `Ship the notes for team B?` (turn-3a.txt) |
+| 3b | second `Alt+N` wraps to `pb-ask-a` | yes | `Permission needed  pb-ask-a · 36s ago` / `Ship the notes for team A?` (turn-3b.txt) |
+| 3b-typed | `half` typed on the `pb-ask-a` prompt | yes | `typing · single-key shortcuts paused` / `> half` (turn-3b-typed.txt) |
+| 3b-away | `Alt+N` away shows `pb-ask-b`, no typed line | yes | `Permission needed  pb-ask-b · 43s ago`, no `> half` (turn-3b-away.txt) |
+| 3b-back | back on `pb-ask-a` with `half` still there | yes | `Permission needed  pb-ask-a · 49s ago` / `> half` (turn-3b-back.txt) |
+| 3b-reopen | after `Esc` + `Alt+N`, `pb-ask-a` with no typed line | yes | `Permission needed  pb-ask-a · 56s ago`, no `> half`, footer back to `↑↓ move · 1-9 pick · t type …` (turn-3b-reopen.txt) |
+| 4 | after `y`, `pb-ask-b` opens by itself within ten seconds | yes, inside 1s | `2 Inbox (1)` and `Permission needed  pb-ask-b · 57s ago` at 1s with no key pressed (turn-4-1s.txt) |
+| 5 | no prompt open, status row `nothing waits on you`, inbox no open row, `exit=0` | yes | `nothing waits on you` at 1s and 2s, prompt gone (turn-5-1s.txt, turn-5-2s.txt); at 3s the row is back to `Activity read 7s ago`. Final: `bots: no open or expired needs-you items` / `A bot that needs an answer appears here.` / `exit=0` |
+
+**Parks and closing read, verbatim from final.txt**
+```
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-ask-a run 20261205T183809Z-0c630487 is waiting on a decision: item 20261205T183809Z-0c630487. See bots inbox.
+exit=5
+bots: pb-ask-b run 20261205T183814Z-1f0ed2c0 is waiting on a decision: item 20261205T183814Z-1f0ed2c0. See bots inbox.
+exit=5
+bots: no open or expired needs-you items
+A bot that needs an answer appears here.
+exit=0
+```
+
+**External variant model.** Named in the dispatch receipts, copied to `receipts/` before cleanup: `command: "pi"`, args `-p --offline --model llmgateway/glm-5.3-flash --tools read,grep,find,ls --no-extensions --no-skills --no-prompt-templates --thinking max`, `executor: {kind: "cli-pi", model: "glm-5.3-flash", sandboxMode: "read-only", timeoutSeconds: 180}`, completion `exitStatus: 0`. `pi` also printed the warning `No models match pattern "opencode-go/hy4-flash-free"` before each park; it did not stop either run and the dispatch itself used `llmgateway/glm-5.3-flash`.
+
+**Two deviations worth the operator's eye, neither a failure of a signal**
+- Ctrl+D needed its two presses closer together than my first pair: the footer showed `Second Ctrl+D quits`, and a later lone press cleared that arm without quitting. Two presses 0.3s apart exited cleanly. Captures: after-cd3.txt, after-cd5.txt.
+- Another process edited `bots-tui/src/style/look.rs`, `sheet.rs`, `update/lists.rs`, `update/overlay.rs`, `state/attention.rs`, plus docs, at 19:40:21 while this run was on screen. The binary under test is the one the block built at 19:38 (`Finished … in 0.08s`). This run wrote no repository file; `git status` shows only those two style files, touched by that other process, not by me.
+
+**Cleanup.** `tmux -L c006r1-100-external kill-server` (server gone), then `clean-path.sh /private/var/.../tmp.MVFGQbh7FU` → exit 0, path confirmed absent. No `rm -rf`.
+
+**Files in `$R`** (`.skilled/skills/.state/vibe-runs/c006/scen-100-external-r1-run`, 35 files, 140K): `block.sh`, `notes.txt`, `turn-1.txt`, `history-1.txt`, `turn-2.txt`, `turn-3a.txt`, `turn-3b.txt`, `turn-3b-typed.txt`, `turn-3b-away.txt`, `turn-3b-back.txt`, `turn-3b-esc.txt`, `turn-3b-reopen.txt`, `turn-4-1s.txt` … `turn-4-10s.txt`, `turn-5-1s.txt` … `turn-5-6s.txt`, `after-cd3.txt`, `after-cd5.txt`, `final.txt`, and `receipts/<dispatch-id>/{intent,completion}.json` for both dispatches.
+
+Nothing is waiting on you from this run.

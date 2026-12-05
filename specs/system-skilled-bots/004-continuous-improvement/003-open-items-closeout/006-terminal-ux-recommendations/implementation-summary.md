@@ -114,6 +114,11 @@ Each item was confirmed against the code and pinned by a failing test first (`ev
 1. **`bots ui` does not pass `--bell-failed`.** Start the binary directly with the flag until the runtime verb learns it.
 2. **A bot with no run and no install has no column line.** The column reads status rows only, so a defined bot that never ran is absent and `Alt+J` cannot reach it. Its chat still works through `b`.
 3. **A pi settings warning shows as a failed send.** The BOT-075 cli-pi run drew `✗ Warning: No models match pattern ...` with `Enter send again` after a send that succeeded, because the runtime passes pi's stderr through as the send's warning. Handed on as a finding.
+
+### Review r1 fixes
+
+Review r1 returned REVISE with one P1 and four P2 findings, all fixed in commit `42a7fb3062c`, each behaviour red first (`evidence/r1/red-runs.md`). A chat send now records the run it named, so an Activity read that lands after the five-second window no longer names the same run again. A bot whose failed run stops being news because it was shown keeps its place in the column until the next status read, so `Alt+J` no longer skips bots. `Alt+N` keeps a half-typed answer by item and opens the prompt on it again. The guide and the crate key table carry the Option-as-Meta clause and the three Alt rows, and the walk is named oldest first. BOT-100, BOT-101 and BOT-070 reran PASS on both executors (`evidence/r1/scenario-runs.md`), and the suite printed 1121 passed, 0 failed, 1 ignored.
+
 <!-- /ANCHOR:limitations -->
 
 ---

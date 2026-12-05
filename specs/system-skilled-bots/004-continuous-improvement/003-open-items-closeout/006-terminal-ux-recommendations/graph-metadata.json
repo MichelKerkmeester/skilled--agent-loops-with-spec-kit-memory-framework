@@ -46,7 +46,9 @@
       "goal.md",
       "implementation-summary.md",
       "evidence/red-runs.md",
-      "evidence/scenario-runs.md"
+      "evidence/scenario-runs.md",
+      "evidence/r1/red-runs.md",
+      "evidence/r1/scenario-runs.md"
     ],
     "entities": [
       {
@@ -196,7 +198,7 @@
     ],
     "causal_summary": "The terminal screen made the operator walk to what needed them: no key reached the next waiting question, an answer closed its prompt, the bots column sat in payload order, a run that ended while the operator chatted looked like last week's, and the notice fired on a count rise, so an item swapped for another rang nothing and its text named nothing",
     "created_at": "2026-12-05T14:20:21Z",
-    "last_save_at": "2026-12-05T18:24:48.476Z",
+    "last_save_at": "2026-12-05T18:51:15.495Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +209,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2193bd8d1db14a7ce3e68250b8d9f34b8ee9f48b05af2bd64d9aaf11729b15e5",
+    "source_fingerprint": "sha256:b0be9d9f72418db335d54e9c4d3b8bf3fd2a69f78851050f45b3ee9823ba17f1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "da201312cccebfb541a401c05f8dd2b3fdbfffcfa392fb9d8062b8844cb5dd25",
       "plan.md": "e23dccaab10d3ffbb90d7fa36fd04f9bf2441d9192bf72936d836ddb2b2bb46f",
       "tasks.md": "f89fb7b43b9344e8a04959bda2496950d0c3c48ffdecbf239a8bccdc248f308b",
-      "implementation-summary.md": "c7740c565ebd10398bf809473c60d410516bc04972816e9bd9d9d78448be5085"
+      "implementation-summary.md": "b74ae75a7e11ec9e586b9d21dffb50bf44b2083eaeff8552b24d9c6e96f004d7"
     },
     "last_active_at": null
   }

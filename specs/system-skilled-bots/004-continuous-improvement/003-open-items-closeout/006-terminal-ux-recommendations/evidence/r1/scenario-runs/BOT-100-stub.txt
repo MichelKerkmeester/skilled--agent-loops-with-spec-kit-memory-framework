@@ -1,0 +1,43 @@
+PASS for BOT-100, stub variant. Every expected signal held, and the closing inbox read shows no open item.
+
+**Setup receipts.** `cargo build` printed `exit=0`, and the world was `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.SqMh9x6rCh`. Both parks printed `exit=5`:
+`bots: pb-ask-a run 20261205T183736Z-0cbd0314 is waiting on a decision: item 20261205T183736Z-0cbd0314. See bots inbox.` then `exit=5`, and
+`bots: pb-ask-b run 20261205T183739Z-78adc796 is waiting on a decision: item 20261205T183739Z-78adc796. See bots inbox.` then `exit=5`.
+The screen was up about three seconds after the second park, so there was no long wait.
+
+**Turns 1 to 4, each expected signal against the capture.**
+
+- Turn 1: saw it. The tab bar read `bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat` and the composer row read `❯   Message pb-ask-a`.
+- Turn 2: saw it. One `Alt+N` switched the middle pane to the inbox (`2 need you`, `Permission needed 2`), the active-tab underline moved to columns 21 to 30, which sits under `2 Inbox (2)` at column 22 (in turn 1 the underline was at columns 48 to 55, under `4 Chat`), and the docked prompt read `Permission needed  pb-ask-a · 18s ago` with `Ship the notes for team A?`.
+- Turn 3: saw it. The first press showed `Permission needed  pb-ask-b · 22s ago` with `Ship the notes for team B?`, the second showed `Permission needed  pb-ask-a · 27s ago` with `Ship the notes for team A?`, so the walk wrapped.
+- Turn 3b: saw it. While typing the prompt showed `typing · single-key shortcuts paused` and `> half`. The first `Alt+N` showed `Permission needed  pb-ask-b · 36s ago`. The second showed `Permission needed  pb-ask-a · 39s ago` with `typing · single-key shortcuts paused` and `> half` still in the line. After `Esc` and `Alt+N` the `pb-ask-a` prompt opened as `Permission needed  pb-ask-a · 47s ago` with the list footer `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close`, and no `> half` and no `typing` row.
+- Turn 4: saw it. One second after `y`, with no other key sent, the prompt read `Permission needed  pb-ask-b · 49s ago`, the tab bar read `2 Inbox (1)`, the middle pane read `1 needs you · 1 closed`, and the closed entry read `Closed 1` then `Ship the notes for team A?          approved`.
+
+**Turn 5 and the close.**
+
+- Turn 5: saw it. At plus one and plus two seconds the prompt was gone (the footer was the list footer, `Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page`), the tab bar read `2 Inbox` with no count, and the status row read `nothing waits on you`. By plus three seconds that row read `Activity read 6s ago`, so the message lasted about three seconds as the scenario says.
+- Closing read: saw it. After the two `Ctrl+D` presses the block printed `bots: no open or expired needs-you items`, `A bot that needs an answer appears here.` and `exit=0`, with no `open` row.
+- State cross-check before cleanup: both needs-you records hold `"answer": {"text": "approve", ... "surface": "terminal"}`, at `18:38:28.598Z` for `pb-ask-a` and `18:38:44.059Z` for `pb-ask-b`, which matches the two `y` presses.
+
+**Variant and model.** This was the stub variant, so no model ran. The dispatch receipt in the world named `"executor":{"kind":"cli-codex","model":null,...}` with args `["exec","--model","gpt-6-luna",...]`, and the `codex` on PATH was the fixture shim, whose own comment reads `Stand-in for the codex binary in the runner tests: runs the stub next to it, never a model.` So `gpt-6-luna` is the flag the runtime composes for `cli-codex`, and the process that answered was `codex-stub.cjs`. No external-variant model name exists for this run.
+
+**Two observations outside the pass criteria, offered once.** `Ctrl+D` does not exit on the second press unless the presses come close together: a press, 0.3 seconds, press exited, while presses two to three seconds apart left the screen running, and the first press shows `Second Ctrl+D quits` above the footer. The middle pane also dropped the `Closed 1` list about five seconds after the last approval and showed `Nothing needs you`. Neither contradicts a scenario signal.
+
+**Status.** Read only against the repository, and `git status --porcelain` in the worktree is empty. Cleanup ran: `tmux -L c006r1-100-stub kill-server` returned 0 and the session list reports no server, then `clean-path.sh` returned 0 and the world path no longer exists. Inferred rather than observed: I read the active tab from the underline glyph and the pane content in a plain-text capture, not from colour. Only you can verify that a colour-only highlight difference would not have changed that. Residual risk: none known beyond that.
+
+Your next action is to record this as the BOT-100 stub verdict in the closeout packet, citing the captures below.
+
+**Files in the run folder** (38, all inside `.skilled/skills/.state/vibe-runs/c006/scen-100-stub-r1-run`):
+```
+after-exit-poll1.txt      turn-3b-away.txt     turn-4-5.txt     turn-5-3.txt
+block.sh                  turn-3b-back.txt     turn-4-6.txt     turn-5-4.txt
+ctrld-arm.txt             turn-3b-esc.txt      turn-4-7.txt     turn-5-5.txt
+ctrld-exit.txt            turn-3b-reopen.txt   turn-4-8.txt     turn-5-6.txt
+final.txt                 turn-3b-typed.txt    turn-4-9.txt     turn-5-ctrld-1.txt
+history-before-turns.txt  turn-3b.txt          turn-4-10.txt    turn-5-ctrld-2.txt
+parks-preboot.txt         turn-4-1.txt         turn-5-1.txt     turn-5-ctrld-3.txt
+turn-0-initial.txt        turn-4-2.txt         turn-5-2.txt     turn-5-ctrld-4.txt
+turn-1.txt                turn-4-3.txt         world-state-excerpt.txt
+turn-2.txt                turn-4-4.txt
+turn-3a.txt
+```

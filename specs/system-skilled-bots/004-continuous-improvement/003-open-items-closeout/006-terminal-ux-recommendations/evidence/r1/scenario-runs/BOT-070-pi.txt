@@ -1,0 +1,51 @@
+## Verdict: PASS
+
+One session, one world, 80x24, `VARIANT=external`, run at 19:38-19:47 local. Every named signal drew, held its documented window and gave way; the ask exited 5; one bell for the session; the old title came back. Deviations from a pristine single pass are listed at the end, none of them a screen defect.
+
+### Turn 1, title and launch frame
+- Title `bots`: `pane_title=bots` read on the launch frame (`turn-1-probe.txt`). Caveat: my probe landed in the same second as the first read, so the "written before the first read lands" ordering is not independently sampled. The frame itself was pre-read: `bots   1 Activity   2 Inbox   3 Routines   4 Chat                        0 bots` with `No bots in this repository yet.`
+- Chat tab and composer: `pb-chat · 2 bots ready` with `❯   Message pb-chat` (`boot-scroll.txt`). Seen.
+
+### Turn 2, finished send line
+- Reply (external variant, the model's one line): ` • Hello! 👋 How can I help you today?`, transcript `"at": "2026-12-05T18:38:14.046Z"`.
+- Status row: ` ✓ pb-chat done`, first seen 1796496159.5 and gone 1796496164.3, so 4.8 seconds, and it appeared 0.1s after that reply landed.
+- Fallback to the age: ` Activity read 4s ago` (`turn-2b-after.txt`). Seen.
+
+### Turn 3, copy toast
+- Double-click landed on `again` of ` • Hi again! 👋 What would you like help with?` at row 15 col 9 (`BYTES press=[1b 5b 3c 30 3b 39 3b 31 35 4d]`), and the row drew ` Copied 5 characters with pbcopy and tmux`.
+- Held 2.95 seconds (1796496216.507 to 1796496219.459), then ` Activity read 4s ago`. Composer, transcript unchanged. Seen.
+- Count judgement, inference not fact: 5 is `again` with the `!` outside the word boundary. `toast_text` joins the tool list with " and ", which is why the tool reads `pbcopy and tmux` inside tmux (`clipboard.rs:206`).
+
+### Turn 4, notice, count, title, bell
+- Second shell: `pb-release › needs you: Ship the release notes now or wait for review? (item 20261205T184408Z-b1da3578)` then `bots: answer it with: bots answer 20261205T184408Z-b1da3578 <text>` and `exit=5`.
+- Row right side, singular: ` Activity read 1s ago                             ● 1 needs you · Alt+2 → inbox`, left side keeping the age.
+- Tab bar: ` bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots`, so `2 Inbox (1)`.
+- Title: `TITLE[! 1 waiting - bots]`.
+- Bell, named as tmux records it: `bells.log` holds exactly one line, `1796496257`, from an `alert-bell` hook; the window flag reads `FLAGS[!*]`; the total for the whole session stayed `bells_total=1`. This is the plain-bell path, and the reason is in the screen's own environment: `TERM_PROGRAM=tmux`, which is not on the OSC 9 allow-list. The notice was first seen at 1796496257.464, 9.4s after the ask was sent, inside one status poll.
+
+### Turn 5, exit hint
+- First `Ctrl+C` drew no hint and instead left text entry, giving ` ❯ Enter to type`. That is the turn's own caveat ("Ctrl+C while typing only stops typing") firing because the composer still held the caret even though it showed the placeholder `❯   Message pb-chat`.
+- Second `Ctrl+C` with the composer in the `Enter to type` state: ` Second Ctrl+C quits` alone on the row, first seen 1796496371.604, gone 1796496373.591, so 1.99 seconds, then ` Activity read 8s ago                             ● 1 needs you · Alt+2 → inbox`. Screen stayed open. Seen.
+
+### Turn 6, exit and restored title
+- Title going in: `! 1 waiting - bots`.
+- First `Ctrl+D` at 1796496405.066 drew ` Second Ctrl+D quits` (first seen 1796496405.123). Second press at 1796496405.384, inside the 2 second window, and the pane's command became `node` at 1796496405.386, so the screen closed and the block's next read started.
+- Title after exit: `title_run0=M633Zg24.local`, identical to `title_runside=M633Zg24.local`, the control pane that never ran the UI. The screen's `bots` title did not survive.
+- Closing reads: transcript holds `"text": "hello"` and `"text": "Hello! 👋 How can I help you today?"` with `exit=0`; inbox holds `open  20261205T184408Z-b1da3578  pb-release  post  kind  -  created 2026-12-05T18:44:12.298Z  expires 2026-12-12T18:44:12.298Z  Ship the release notes now or wait for review?` with `exit=0`.
+
+### Model for the external variant
+`glm-5.3-flash`. The dispatch receipt records `"command":"pi","args":["-p","--offline","--model","llmgateway/glm-5.3-flash",...]` with `executor = {'kind': 'cli-pi', 'model': 'glm-5.3-flash', 'sandboxMode': 'read-only', 'timeoutSeconds': 180}`, and the run record has `posture.model = glm-5.3-flash`. Both transcripts also carry pi's own warning, `Warning: No models match pattern "opencode-go/hy4-flash-free"`, a model id from pi's bundled provider data rather than from the bot file. Which model actually produced the words is UNKNOWN, since no usage is recorded; what would confirm it is a usage or provider field in the run record, and there is none.
+
+### Deviations and caveats, stated plainly
+1. Turn 2's first send was missed by my own tooling: the reply landed at 19:38:14 and my poller only started at 19:38:22, three seconds after the five second window closed. That was an observation gap, not a missing line. I closed it by sending `hello` a second time in the same session with the poller armed before `Enter`, which is the run I quote above, and the transcript therefore holds four messages instead of two.
+2. Turn 1's "before the first read lands" ordering was not sampled; only the title value was.
+3. Turn 5 needed two presses, for the documented reason quoted above.
+4. Environment: 28 tracked files under `bots-tui/src` carry modifications from a parallel session, mtimes 19:40 to 19:49, all after the tested binary was built at 19:36:39. My `cargo build` reported `Finished `release` profile [optimized] target(s) in 0.09s`, so nothing was rebuilt and this evidence covers that build only. I made no repository edit.
+5. Incidental, not judged: the top right counter moved `0 bots`, `2 bots ready`, `1 bot`, `2 bots`, and the Activity tab gained `(1)` beside the inbox's `(1)`.
+
+### Cleanup
+Server killed on my own socket only (`no server running on /private/tmp/tmux-501/c006r1-070-external`), and the world removed on the exact printed path `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.PWKOlVFGqz` with `clean-path.sh`, which reports it gone. The scenario's `rm -rf` block was not run. `git status` is unchanged by me.
+
+### Files in `$R` (61 files)
+
+`block.sh`, `boot.txt`, `boot-scroll.txt`, `server-env.txt`, `screen-proc-env.txt`, `bells.log`, `turn-1-probe.txt`, `turn-2-typed.txt`, `turn-2-submitted.txt`, `turn-2-poll.log`, `turn-2-now.txt`, `turn-2b-finish.txt`, `turn-2b-after.txt`, `turn-2b-timeline.log`, `turn-3-pre.txt`, `turn-3-before.txt`, `turn-3-toast.txt`, `turn-3-after.txt`, `turn-3-timeline.log`, `turn-3b-pre.txt`, `turn-3b-toast.txt`, `turn-3b-after.txt`, `turn-3b-timeline.log`, `turn-4-notice.txt`, `turn-4-late.txt`, `turn-4-timeline.log`, `turn-4-askdone`, `turn-5-pre.txt`, `turn-5-now.txt`, `turn-5-timeline.log`, `turn-5b-hint.txt`, `turn-5b-after.txt`, `turn-5b-timeline.log`, `turn-6-hint.txt`, `turn-6-exited.txt`, `turn-6-timeline.log`, `turn-6-titles.txt`, `final.txt`, `side.txt`, `side-env.txt`, `side-ask.txt`, `side-ask-2.txt`, `side-transcript-early.txt`, `receipt-files.txt`, `receipt-ask.txt`, `receipts-copy/20261205T183810Z-439f7ad3.json`, `receipts-copy/20261205T184235Z-4cd7679e.json`, `receipts-copy/20261205T184408Z-b1da3578.json`, `receipts-copy/dispatch-20261205T183810Z-439f7ad3.intent.json`, `receipts-copy/dispatch-20261205T183810Z-439f7ad3.completion.json`, `receipts-copy/dispatch-20261205T184408Z-b1da3578.intent.json`, `receipts-copy/dispatch-20261205T184408Z-b1da3578.completion.json`, and the helper scripts `poll.sh`, `send2.sh`, `copy.sh`, `copy2.sh`, `turn4.sh`, `turn5.sh`, `turn5b.sh`, `turn6.sh`, `wrapup.sh`.
