@@ -374,6 +374,18 @@ pub fn should_query(stdin_tty: bool, stdout_tty: bool, args: &Args) -> bool {
         && args.theme == ThemeName::System
 }
 
+/// How the background read ended picks the rule the key loop starts under.
+///
+/// A window that ended inside a reply must start the rule already open, because the reply's
+/// opener was read in the window and never reaches the key loop.
+fn swallow_for(end: QueryEnd) -> Swallow {
+    match end {
+        QueryEnd::Answered => Swallow::Off,
+        QueryEnd::TimedOut => Swallow::Armed,
+        QueryEnd::TimedOutInsideReply => Swallow::Open,
+    }
+}
+
 /// Runs the screen and returns its exit code.
 ///
 /// The guard restores the terminal however the loop leaves, so it outlives the terminal and
@@ -406,11 +418,7 @@ pub fn run(args: Args) -> i32 {
         };
         // An answer that misses the window reaches the loop as key presses, so the loop holds what
         // could be that answer and drops only what proves to be it.
-        let swallow = match reply.end {
-            QueryEnd::Answered => Swallow::Off,
-            QueryEnd::TimedOut => Swallow::Armed,
-            QueryEnd::TimedOutInsideReply => Swallow::Open,
-        };
+        let swallow = swallow_for(reply.end);
         (ground, swallow)
     } else {
         (Ground::default(), Swallow::Off)
@@ -739,5 +747,14 @@ mod args {
         assert!(asked("1").no_bg_query);
         assert!(!asked("0").no_bg_query);
         assert!(!Args::default().with_env_no_bg_query(None).no_bg_query);
+    }
+
+    /// Only a window that ended inside a reply starts the rule open, and each other end keeps its
+    /// own rule, so a change to the map reaches a test rather than passing unseen.
+    #[test]
+    fn dl_02_each_window_end_picks_its_swallow() {
+        assert_eq!(swallow_for(QueryEnd::Answered), Swallow::Off);
+        assert_eq!(swallow_for(QueryEnd::TimedOut), Swallow::Armed);
+        assert_eq!(swallow_for(QueryEnd::TimedOutInsideReply), Swallow::Open);
     }
 }

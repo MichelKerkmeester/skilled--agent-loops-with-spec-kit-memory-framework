@@ -659,6 +659,36 @@ fn write_bg_query() {
 /// take a key the operator meant for the screen.
 pub fn query_background(window: Duration) -> BgReply {
     write_bg_query();
+    read_window(
+        window,
+        |wait| {
+            let mut asked = libc::pollfd {
+                fd: 0,
+                events: libc::POLLIN,
+                revents: 0,
+            };
+            // SAFETY: `asked` is one live `pollfd` and the call reads and writes only it.
+            let ready = unsafe { libc::poll(&mut asked, 1, wait) };
+            ready > 0
+        },
+        |buffer| {
+            // SAFETY: `buffer` is a live slice and the count is its own length, so the read writes
+            // no further than the end of that slice.
+            unsafe { libc::read(0, buffer.as_mut_ptr().cast(), buffer.len()) }
+        },
+    )
+}
+
+/// Reads one start-up window, stopping at the first moment the terminal has nothing more to say.
+///
+/// The poll and read calls come from the caller, so the shape of the read can be exercised without
+/// a terminal: `poll` reports whether input is ready within the wait it was given and `read`
+/// returns how many bytes it filled.
+fn read_window(
+    window: Duration,
+    mut poll: impl FnMut(i32) -> bool,
+    mut read: impl FnMut(&mut [u8]) -> isize,
+) -> BgReply {
     let started = Instant::now();
     let mut buffer = [0u8; 256];
     let mut filled = 0;
@@ -670,20 +700,10 @@ pub fn query_background(window: Duration) -> BgReply {
         // `poll` takes whole milliseconds, so a window shorter than one asks for no wait and takes
         // only what the terminal has already written.
         let wait = i32::try_from(left.as_millis()).unwrap_or(i32::MAX);
-        let mut asked = libc::pollfd {
-            fd: 0,
-            events: libc::POLLIN,
-            revents: 0,
-        };
-        // SAFETY: `asked` is one live `pollfd` and the call reads and writes only it.
-        let ready = unsafe { libc::poll(&mut asked, 1, wait) };
-        if ready <= 0 {
+        if !poll(wait) {
             break;
         }
-        let room = buffer.len() - filled;
-        // SAFETY: `buffer[filled..]` is a live slice of `room` bytes and the count is exactly those
-        // bytes, so the read writes no further than the end of the buffer.
-        let count = unsafe { libc::read(0, buffer[filled..].as_mut_ptr().cast(), room) };
+        let count = read(&mut buffer[filled..]);
         if count <= 0 {
             break;
         }
@@ -1073,5 +1093,38 @@ mod tests {
                 end: QueryEnd::TimedOutInsideReply,
             }
         );
+    }
+
+    /// An answering terminal must not pay the whole window: the device attributes reply every
+    /// terminal sends ends the read there, so a start costs a round trip instead of the deadline.
+    #[test]
+    fn dl_02_a_reply_closes_the_window_early() {
+        let reply = b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\\x1b[?62;22c";
+        let mut polls = 0;
+        let mut reads = 0;
+        let started = Instant::now();
+        let answer = read_window(
+            Duration::from_secs(10),
+            |wait| {
+                polls += 1;
+                if polls == 1 {
+                    return true;
+                }
+                std::thread::sleep(Duration::from_millis(wait as u64));
+                false
+            },
+            |buffer| {
+                reads += 1;
+                if reads == 1 {
+                    buffer[..reply.len()].copy_from_slice(reply);
+                    return reply.len() as isize;
+                }
+                0
+            },
+        );
+        let elapsed = started.elapsed();
+        assert_eq!(answer.page, Some((30, 30, 30)));
+        assert_eq!(answer.end, QueryEnd::Answered);
+        assert!(elapsed < Duration::from_secs(1), "{elapsed:?}");
     }
 }

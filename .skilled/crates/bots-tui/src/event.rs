@@ -946,6 +946,22 @@ mod tests {
         assert!(typed(&got).is_empty(), "{got:?}");
     }
 
+    /// A reply terminated by BEL instead of `ESC \` is still the terminal's: crossterm reports the
+    /// BEL as Ctrl+g, so that press ends the answer rather than being replayed as a typed key.
+    #[test]
+    fn dl_02_a_late_reply_ending_in_bel_is_not_typed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events = late_reply("1e1e/1e1e/1e1e");
+        events.pop();
+        events.push(press('g', KeyModifiers::CONTROL));
+        let (rx, source) = spawn_scripted(Swallow::Armed, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert!(typed(&got).is_empty(), "{got:?}");
+    }
+
     /// A real Alt+] followed by an ordinary key cannot become a reply, so both keys go out as soon
     /// as the second one settles it, without waiting for the deadline.
     #[test]
