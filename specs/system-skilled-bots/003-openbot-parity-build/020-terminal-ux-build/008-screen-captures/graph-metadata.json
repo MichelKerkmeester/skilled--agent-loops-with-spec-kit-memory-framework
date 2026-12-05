@@ -39,7 +39,7 @@
       "desktop"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -178,12 +178,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The operator asked on 2026-12-02: \"Also we need to make screenshots of every single screen and ui ux part of the custom terminal app we made, do this through computer use or emulation\"",
     "created_at": "2026-12-02T09:10:52Z",
-    "last_save_at": "2026-12-05T13:01:53.070Z",
+    "last_save_at": "2026-12-05T13:32:56.681Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2217873af72641a7d47e631378d7286d5d584d0eec617fc8896f19cc30d324c4",
+    "source_fingerprint": "sha256:2d1a8edee1e86709629ba919f5f4eb25a14579286850082941136ba3a320bea8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "23f9f414440a6fa8fb770284329c336650bd3b512dd592b766b5e9180effeaa0",
+      "spec.md": "41cfba23a1169b2797a72c4d573ad9872a11c17a798e646394bf5a5404f62d96",
       "plan.md": "25d70f7c9a10959c69ca95a2413223b5e7bd62704130d0bc4564e5723c089774",
-      "tasks.md": "25daf6d8bf85746c2b4873d2dd7c934137bb31a662d7dcef98b35cf008ef6343",
-      "decision-record.md": "8ed75e9c80a2d1072104078403a34fed2099e732f22a2ce6db93eebd3ba178cb",
-      "implementation-summary.md": "46ea51d51edf0ff404ffe6afbd1f0a368cfdbb1c76f399308b88653fd1ed082d"
+      "tasks.md": "511dd6144da5c3fc410878dc03596b2a570f49a2dc4bd2b93fc4e1fe2c02536a",
+      "decision-record.md": "240b3a5bec3ec3ba8d3db2b62ffcf06671ad25f2d04f2a059694047a9fe5cf28",
+      "implementation-summary.md": "bca140d491e2f66effa407714d80384caa83123c73da0787f8c84509cc79f407"
     },
     "last_active_at": null
   }

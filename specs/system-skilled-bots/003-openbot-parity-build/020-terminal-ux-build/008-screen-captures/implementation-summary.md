@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
-    last_updated_at: "2026-12-05T14:00:00Z"
-    last_updated_by: "020-008-after-set"
-    recent_action: "Took the after set at 2a9388c5ad0 and published it to the skill folder"
-    next_safe_action: "The coordinator reviews the after set on Opus 5.5 medium and the operator settles ADR-002"
+    last_updated_at: "2026-12-05T15:00:00Z"
+    last_updated_by: "020-008-close"
+    recent_action: "Closed the child after the z2 review passed and Q137 accepted ADR-002"
+    next_safe_action: "None, the child is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-008-summary"
       parent_session_id: null
-    completion_pct: 85
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 008-screen-captures |
-| **Status** | In Progress |
-| **Completed** | Not yet |
+| **Status** | Complete (2026-12-05) |
+| **Completed** | 2026-12-05 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -48,7 +48,7 @@ _memory:
 
 The before set is taken. `inventory.md` holds the `## Before set` table of 87 `B` rows, every one reachable, each with its scenario, steps, size and source line. The harness under `scratch/capture/` (`capture.sh`, `render.py`, `sheet.py`, `window.sh`, `shots-before.tsv` and two harness payloads) took 87 emulated shots and 7 real-window shots at 140x40 into `captures/before/`, with its `index.md` and `contact-sheet.html`.
 
-The after set is taken too. `inventory.md` holds the `## After set` table of 103 `A` rows at the `After base:` sha, which holds 020.007 and every later crate unit through the crate move, every row reachable. The harness took 103 emulated shots into `captures/after/`, drawn in SF Mono Medium 15 by the visual redesign's renderer, with no window shot (ADR-002, proposed). The same run's pictures replaced the 103 desktop captures under `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/desktop/`, and a phone run of the visual redesign's harness at the same head replaced the 16 captures under `mobile/`, with the folder's `index.md` and `contact-sheet.html` naming the new head.
+The after set is taken too. `inventory.md` holds the `## After set` table of 103 `A` rows at the `After base:` sha, which holds 020.007 and every later crate unit through the crate move, every row reachable. The harness took 103 emulated shots into `captures/after/`, drawn in SF Mono Medium 15 by the visual redesign's renderer, with no window shot (ADR-002, accepted under epic Q137). The same run's pictures replaced the 103 desktop captures under `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/desktop/`, and a phone run of the visual redesign's harness at the same head replaced the 16 captures under `mobile/`, with the folder's `index.md` and `contact-sheet.html` naming the new head.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$F` for `$N/008-screen-captures`, `$CR` for `.skilled/skills/system-skilled-bots/runtime/bots-tui`, `$H` for `$F/scratch/capture`, `$CB` for `$F/captures/before`, `$CA` for `$F/captures/after` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -86,7 +86,7 @@ T000 confirms the `Base:` line and the absence of `fn tx_` at that sha, and T007
 | No 020 row at Base | `rg -c 'fn tx_' $CR/tests` prints nothing at that sha | Passed: `git grep -c 'fn tx_'` at the `Base:` sha prints nothing |
 | Screen Recording permission | The outcome of the first `window.sh` shot, recorded once and never retried in a loop (D9) | Granted: 7 window shots at 140x40, `window: ok` on every final run, no retry loop |
 | After base | The head that holds 020.007, written as `After base: <sha>` at T012, and `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0 | Passed 2026-12-05: `After base:` is the integration head `2a9388c5ad0`, and `git merge-base --is-ancestor 2c389fca444 2a9388c5ad0` exits 0, where `2c389fca444` is the merge that closed 020.007 |
-| After-set window shots | The seven window shots of D9 | Skipped: the run passed `--no-window`, because an unattended run never drives the operator's Terminal windows. ADR-002 proposes the waiver |
+| After-set window shots | The seven window shots of D9 | Waived: the run passed `--no-window`, because an unattended run never drives the operator's Terminal windows. The operator accepted ADR-002 on 2026-12-05 (epic Q137) |
 
 Base: 7c60db54594a9f49e948e52d4949bdf54e4cdddc
 After base: 2a9388c5ad0f7fac43cebe9bb1411d8e4cc9d806
@@ -144,6 +144,7 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | 19 | The REQ-004 check that `git grep -c 'fn tx_'` prints nothing cannot hold at the after head, which carries the 020 rows by design. At `2a9388c5ad0` it counts 178 rows, recorded as proof that the head holds the build | AC-008 |
 | 20 | The first full run failed two shots: shot 01 drew Chat because its first `Alt+1` came before the screen took keys, and shot 103 listed the repository root because the run started there. Both passed on a rerun from the harness folder, and a second full run from that folder exited 0 | Run logs |
 | 21 | The after-set review runs on Opus 5.5 medium after this handoff, since the operator's Q127 ended Fable reviews. AC-010 and goal criterion 5 accept an `opus \| medium` row | Q127 |
+| 22 | The z2 review passed with two P2 record findings: a stale sentence in the published index and T014 silent on the retaken phone pictures. Both were fixed in `60a1f81231e` and the z2 r2 re-check passed. The operator accepted ADR-002 under epic Q137, so the after-set window half reads `Waived` | `evidence/review.md`, Q137 |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -183,9 +184,9 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | REQ-006 `$CB/index.md` starts with the `Head:`, `bots-ui:` and `window:` lines and holds one row per shot, and `$CB/contact-sheet.html` shows every PNG by relative path with no script and no external URL | Passed 2026-12-02: one `Head:` and one `bots-ui:` line, 87 rows, 94 images for 94 files, no bad path |
 | REQ-007 `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -c '^\.skilled/'` prints nothing | Passed 2026-12-05: every `.skilled/` path of the trailer's commits sits under `assets/screenshots/terminal-screen/`, the closing change included, whose `.skilled/` paths are the 117 retaken pictures whose bytes changed (two of the 119 came out identical), `index.md` and `contact-sheet.html` |
 | REQ-008 `After base:` names the head, `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0, and the REQ-004 checks pass with `$CA`, `A` rows and `After base:` in place of `$CB`, `B` rows and `Base:` | Passed 2026-12-05: `After base:` is `2a9388c5ad0`, the ancestor check exits 0, 103 PNGs for 103 `yes` rows, each with its `.ans` and `cursor` line, none failed. The `fn tx_` count is 178, as deviation 19 explains |
-| REQ-009 The REQ-005 and REQ-006 checks with `$CA` in place of `$CB` and AC-009 in place of AC-005 | Partly: the sheet checks pass (one `Head:` and one `bots-ui:` line, 103 rows, 103 images for 103 files, no bad path). No window shot was taken, and ADR-002 proposes the waiver |
-| REQ-010 `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Partly: the first command prints `1`, the before-set pass of round 2, and the second prints nothing. The after-set review runs on Opus 5.5 medium after this handoff (Q127) |
-| REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Partly: strict validation passes, and three rows stay `Unmet` (AC-009, AC-010 and AC-011) |
+| REQ-009 The REQ-005 and REQ-006 checks with `$CA` in place of `$CB` and AC-009 in place of AC-005 | Sheet half passed 2026-12-05 (one `Head:` and one `bots-ui:` line, 103 rows, 103 images for 103 files, no bad path). Window half Waived: no window shot was taken, under ADR-002 as the operator accepted it (epic Q137) |
+| REQ-010 `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Passed 2026-12-05: the first command prints `3` (the before-set pass of round 2 and the after-set z2 r1 and z2 r2 passes on Opus 5.5 medium under Q127) and the second prints nothing |
+| REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Passed 2026-12-05: strict validation prints `RESULT: PASSED` and no row reads `Unmet`. AC-009 reads `Waived` against ADR-002 |
 <!-- /ANCHOR:verification -->
 
 ---

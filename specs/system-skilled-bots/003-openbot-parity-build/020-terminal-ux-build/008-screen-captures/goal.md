@@ -19,7 +19,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-008-goal"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -59,11 +59,11 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/acceptance-criteria.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/acceptance-criteria.md` prints nothing.
 - [x] `cd specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures && for s in before:B after:A; do n=$(ls captures/${s%:*}/emulated/*.png | rg -c .); y=$(rg -c "^\| ${s#*:}[0-9]{2,3} \|.*\| yes \|$" inventory.md); [ "$n" = "$y" ] || echo "mismatch $s"; done` prints nothing.
-- [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/*/window/*.png | rg -c .` prints `14`, or AC-005 and AC-009 read `Waived` against a decision row.
+- [x] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/*/window/*.png | rg -c .` prints `14`, or AC-005 and AC-009 read `Waived` against a decision row.
 - [x] `/usr/bin/python3 $PWD/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/scratch/capture/render.py --self-test` prints `self-test ok`.
-- [ ] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints nothing.
+- [x] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints nothing.
 - [x] `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' | while read c; do git show --name-only --format= $c; done | rg -v '^\.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/' | rg -c '^\.skilled/'` prints nothing, and `diff <(ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/after/emulated | rg '\.png$') <(ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/desktop | rg '\.png$' | rg -v '^window-')` prints nothing.
 <!-- /ANCHOR:completion -->
 
@@ -83,6 +83,7 @@ and findings belong here.
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED`, and `goal.cjs packet` prints `packet_budget=unknown`, as a child slice does |
 | Before set | Done | 87 emulated and 7 window shots at the `Base:` crate tree, Fable 5.2 medium review round 2 passed, the window shots retaken with no new `bots-cap` line in `~/.zsh_history` (0 before, 0 after) |
 | After set | Done | 103 emulated shots at `After base:` `2a9388c5ad0`, published to the skill folder with the same head's 16 phone shots. No window shot, ADR-002 proposed. The Opus 5.5 medium review is the coordinator's after this handoff |
+| Close | Done | 2026-12-05: z2 r1 and z2 r2 passed on Opus 5.5 medium. ADR-002 was accepted under epic Q137, so criterion 3 holds by AC-009 `Waived`. Strict validation prints `RESULT: PASSED` with no `Unmet` row |
 
 ### Deviations and findings
 

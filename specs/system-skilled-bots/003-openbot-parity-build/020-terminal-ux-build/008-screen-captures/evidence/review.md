@@ -1,6 +1,6 @@
 # Review record
 
-Every Fable review of this child, in order. The plan rounds below ran before any shot existed. Their last cell is the commit that fixed them, so no plan row ends in a verdict cell and none is counted by the before-set or after-set checks.
+Every review of this child, in order. The plan rounds below ran before any shot existed. Their last cell is the commit that fixed them, so no plan row ends in a verdict cell and none is counted by the before-set or after-set checks.
 
 ## Plan review rounds
 
@@ -25,3 +25,5 @@ Each round's last cell names the commit that fixed it, so these rows are not cou
 | Commit | Finding | Model | Effort | Verdict |
 | --- | --- | --- | --- | --- |
 | `40bcf40eb75` | Before set, round 2: 2 P2 (shell history from the window launcher, the no-automation note), both fixed in the commit that follows | fable | medium | pass |
+| z2 r1: Opus medium review of the before and after sets at `ea6fdf3f5a2` | PASS, P0 0, P1 0, P2 2 (a stale sentence in the published index, T014 silent on the retaken phone pictures), both fixed in `60a1f81231e` | opus | medium | pass |
+| z2 r2: narrow re-check of `60a1f81231e` | PASS, P0 0, P1 0, P2 0 | opus | medium | pass |
