@@ -1,0 +1,24 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                  12 bots
+       ━━━━━━━━━━━━
+╭─ Activity · 3 need you · 2 working · 2 failed ───────────────────────────────╮
+│ Needs you 3                                                                  │
+│ ❯ ● hello                                                             9d ago │
+│     Ship the release?                                                        │
+│   ● digest                                                            9d ago │
+│     Which channel?                                                           │
+│   ● inbox-triage                                                      9d ago │
+│                                                                              │
+│ Working 2                                                                    │
+│   ◑ nightly-report                                                       now │
+│   ◑ backup                                                               now │
+│                                                                              │
+│ Scheduled 4                                                                  │
+│   ◌ digest                                                            9d ago │
+│   ◌ nightly-report                                                    9d ago │
+│   ◌ standup                                                           9d ago │
+│   ◌ uptime                                                            9d ago │
+│                                                                              │
+│ Done 4                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ read 0s ago
+ Enter answer · ↑↓ select · Alt+1..4 tabs · / commands · ? help · Ctrl+D exit
