@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations",
+  "description": "Phase 7: terminal-visual-recommendations",
+  "keywords": [
+    "phase",
+    "terminal-visual-recommendations"
+  ],
+  "lastUpdated": "2026-12-05T14:20:23.092Z",
+  "specId": "007",
+  "folderSlug": "terminal-visual-recommendations",
+  "parentChain": [
+    "system-skilled-bots",
+    "004-continuous-improvement",
+    "003-open-items-closeout"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

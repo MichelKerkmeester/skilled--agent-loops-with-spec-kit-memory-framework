@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "parent_id": "system-skilled-bots/004-continuous-improvement",
+  "children_ids": [
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/001-deferred-review-findings",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/004-channel-history-system",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/005-logic-recommendations",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/006-terminal-ux-recommendations",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "open items closeout phase parent spec",
+      "skilled bots open items closeout",
+      "leave nothing open untested unverified undocumented",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "open items closeout decision record",
+      "open items closeout operator decisions"
+    ],
+    "key_topics": [
+      "open",
+      "items",
+      "closeout",
+      "phase",
+      "parent",
+      "spec",
+      "skilled",
+      "bots",
+      "leave",
+      "nothing",
+      "untested",
+      "unverified"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md",
+      "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/fable-review.md",
+      "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/research.md",
+      ".skilled/bin/bots.cjs",
+      ".github/workflows/bots-runtime.yml",
+      "001-deferred-review-findings/goal.md",
+      "002-coverage-gaps/goal.md",
+      "003-runtime-faults/goal.md",
+      "004-channel-history-system/goal.md",
+      "005-logic-recommendations/goal.md",
+      "006-terminal-ux-recommendations/goal.md",
+      "007-terminal-visual-recommendations/goal.md",
+      "008-other-recommendations/goal.md",
+      "009-docs-refresh/goal.md",
+      "010-final-gate-and-merge/goal.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "fable-review.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/fable-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "its",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "one",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "their",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "ten",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Operator Decisions",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verbatim Operator Answers Each",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Fable",
+        "kind": "key_phrase",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "sk-git",
+        "kind": "key_phrase",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
+    "created_at": "2026-12-05T14:20:09Z",
+    "last_save_at": "2026-12-05T14:23:55.251Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md"
+    ],
+    "source_fingerprint": "sha256:3a80554175122fda30707cd503a33d980ae51925bd5a7aa56790243096a89112",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "cffc03796a5d1dc2b8f2d3b134b22210adc030365f1764f79349ddef80808917",
+      "decision-record.md": "3cea224f6007e7369cdf095717a496e3b5a2cec6031a25e3242a228c56b337d5"
+    },
+    "last_active_at": null
+  }
+}

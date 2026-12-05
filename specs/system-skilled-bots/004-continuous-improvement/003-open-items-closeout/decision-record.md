@@ -1,0 +1,71 @@
+---
+title: "Decision Record: Open items close-out for the skilled-bots OpenBot parity work"
+description: "The operator's rulings on the close-out's scope, its spec folder, the main merge, the channel history system, the four items that needed a yes, the pub(crate) narrowing and the two design calls."
+trigger_phrases:
+  - "open items closeout decision record"
+  - "open items closeout operator decisions"
+importance_tier: "normal"
+contextType: "general"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout"
+    last_updated_at: "2026-12-05T14:40:00Z"
+    last_updated_by: "coordinator"
+    recent_action: "Recorded Q138 to Q144 by hand"
+    next_safe_action: "Record Q144's answer once child 007 has shown the reference screenshots"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "89ccf26b-46fe-4aad-ab79-61aad588531b"
+      parent_session_id: "1922316a-1307-40a9-b74e-e9cb0dc98a67"
+    completion_pct: 85
+    open_questions:
+      - "Q144 waits on reference screenshots"
+    answered_questions:
+      - "Q138 to Q143"
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: decision-record | v2.2 -->
+# Decision Record: Open items close-out for the skilled-bots OpenBot parity work
+
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+
+This record holds the operator's rulings for the close-out as a whole. Each child records its own design decisions as ADRs in its own folder. Ids continue the numbering of `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md`, which ends at Q137, so one id names one ruling across both packets.
+
+---
+
+<!-- ANCHOR:operator-decisions -->
+## Operator Decisions
+
+| ID | Decided | Why | Supersedes | Carried by |
+|----|---------|-----|------------|------------|
+| Q138 | The close-out covers every deferred review finding, every coverage gap and the reference repo recommendations, built, with Fable's four faults first. | The operator's standing words on 2026-12-05 were "leave nothing open or untested or unverified or undocumented", and the operator chose "Findings + gaps + recs (Recommended)". | The epic's note that the recommendations were unscheduled | `spec.md` scope, children 001 to 008 |
+| Q139 | The close-out lives in a new child of 004, `004-continuous-improvement/003-open-items-closeout/`, phased. | The 003 epic's child count is frozen at 20. The operator chose "C) New 004 child (Recommended)". | None | This folder |
+| Q140 | After everything passes, `system-skilled-bots` merges into `main` with the push asked again, then worktrees 640 to 654 are archived and removed with sk-git, confirming untracked content first. | The operator chose "Yes, at the end (Recommended)". | None | `010-final-gate-and-merge` |
+| Q141 | The four network chat transports get a proper conversation history system, designed from the history systems of OpenBot, "grokbot", "codex dots" and Hermes, not the minimal append Fable proposed. | Fable found the stateless chat (item 1.3) and no record says it was deliberate. The operator answered "yes we need a proper history system similar to openbots, grokbot, codex dots, hermes, etc". | Fable's item 1.3 as a size M append | `004-channel-history-system` |
+| Q142 | All four items that needed a yes are built: the property test with `fast-check` as a test-only dependency (4.2), the until-continuation (1.12), prebuilt `bots-ui` release binaries with a checksum manifest (4.3) and systemd user timers for Linux (4.8). | The operator ticked all four, including the three not recommended. The install and the first release publish still stop for a yes at the step itself under the blast-radius rule. | Fable's advice to wait on 1.12 and 4.8 | `003-runtime-faults` (4.2), `005-logic-recommendations` (1.12), `008-other-recommendations` (4.3, 4.8) |
+| Q143 | The 104 folder-local items of the 133 that 020.010 cut 2 widened to `pub(crate)` are narrowed back. The 29 used across folders stay. | The operator chose "Narrow the 104 (Recommended)". The compiler checks every narrowing. | 020.010 design section 11's known-limit record | `001-deferred-review-findings` |
+| Q144 | Pending: whether to build the compact bots column (3.4) and the Activity fold (3.5). | The operator answered "i need more context or reference screenshots", so child 007 produces captures of today's screen at those sizes, mockups of both items and the reference screens, then asks again. | None | `007-terminal-visual-recommendations` |
+<!-- /ANCHOR:operator-decisions -->
+
+---
+
+<!-- ANCHOR:operator-answers-verbatim -->
+## Appendix: Verbatim Operator Answers
+
+Each appendix item uses the same id as its operator decision. The options are included so the record preserves the full offered choice set.
+
+**Q138.** Asked 2026-12-05 about 14:01: "'Leave nothing open': which open items should the next session close?" Options: "Findings + gaps + recs (Recommended)": all deferred review findings, the coverage gaps and build the reference-repo recommendations, Fable's four faults first. "Findings + gaps only": fix every deferred finding and coverage gap, the recommendations stay a written backlog. Answer: "Findings + gaps + recs (Recommended)".
+
+**Q139.** Asked 2026-12-05 about 14:01: "Where should this close-out work be documented? (spec folder, required for file changes)" Options: "C) New 004 child (Recommended)": `specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/`, phased if the recommendations are built. "B) New top-level packet": `specs/system-skilled-bots/005-open-items-closeout/`. Answer: "C) New 004 child (Recommended)".
+
+**Q140.** Asked 2026-12-05 about 14:01: "The integration branch system-skilled-bots is not merged to main, and worktrees 640-654 still exist (some with untracked files, e.g. a 3.2 GB build cache). Include those in the close-out?" Options: "Yes, at the end (Recommended)": merge into main after everything passes, asked again for the push, then archive and remove the worktrees with sk-git, confirming untracked content first. "Not yet": keep the branch unmerged and the worktrees in place. Answer: "Yes, at the end (Recommended)".
+
+**Q141.** Asked 2026-12-05 about 14:35: "Fable found that a bot reached from Telegram, Slack, Signal or WhatsApp answers every message with no memory of the previous one (only the terminal chat keeps history). No decision record says this was deliberate. Should the close-out give those chats a thread with history, built at dispatch time?" Options: "Add history (Recommended)": a conversation id from channel and chat id, appended like the terminal chat, rendered just before the run, same 40-message and 8,000-character cut. "Keep stateless": record it as a deliberate trust choice and fix `ARCHITECTURE.md`. Answer: "yes we need a proper history system similar to openbots, grokbot, codex dots, hermes, etc".
+
+**Q142.** Asked 2026-12-05 about 14:35, several could be chosen: "Four recommendations cross a line that needs your yes (an install, a publish, or a large optional platform). Which should the close-out build? Unchecked ones get recorded as declined with the reason." Options: "Property test (+fast-check)" (recommended), "Until-continuation" (not recommended now), "Prebuilt bots-ui release" (not recommended now), "Linux systemd timers" (not recommended now). Answer: "Property test (+fast-check), Until-continuation, Prebuilt bots-ui release, Linux systemd timers".
+
+**Q143.** Asked 2026-12-05 about 14:35: "The 020.010 cut 2 review left 133 crate items widened to pub(crate), 104 of them used only inside their own folder. Narrow them or keep them as the recorded known limit?" Options: "Narrow the 104 (Recommended)", "Keep as recorded". Answer: "Narrow the 104 (Recommended)".
+
+**Q144.** Asked 2026-12-05 about 14:35: "Two visual recommendations are design judgements with no usage data: 3.4 a compact one-line bots column between 100 and 131 columns, and 3.5 folding the quiet Activity groups (Scheduled, Done, Stopped, Recurring) when the list outgrows the screen. Build them?" Options: "Build both (Recommended)", "Only 3.5 folding", "Only 3.4 compact column", "Neither". Answer: "i need more context or reference screenshots".
+<!-- /ANCHOR:operator-answers-verbatim -->
