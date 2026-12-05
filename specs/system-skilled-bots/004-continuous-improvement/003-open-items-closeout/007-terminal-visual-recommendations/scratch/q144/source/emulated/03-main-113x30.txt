@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                   12 bots
+───────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────────────────
+ 3 need you · 2 working · 2 failed                          H   hello  ● 1 needs you
+ Needs you 3
+ ❯ ● hello                                        9d ago   Ship the release?
+     Ship the release?                                     Wants your approval · Alt+2 → inbox
+   ● digest                                       9d ago
+     Which channel?                                        asked 9d ago · 25 Nov 22:12
+   ● inbox-triage                                 9d ago   by ada
+ Working 2
+   ◑ nightly-report                                  now   Activity 1
+   ◑ backup                                          now     ✓ Done · 9d ago
+ Scheduled 4
+   ◌ digest                                       9d ago
+   ◌ nightly-report                               9d ago
+   ◌ standup                                      9d ago
+   ◌ uptime                                       9d ago
+ Done 4
+   ✓ hello                                        9d ago
+   ✓ changelog                                    9d ago
+   ✓ release-notes                                9d ago
+   ✓ weekly-digest                               11d ago
+ Stopped 1
+   ⊘ archive                                      9d ago
+ Failed 2
+   ✗ nightly-report                               9d ago
+   ✗ deps-audit                                   9d ago
+ 2 working · read 0s ago                                                            ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 24 27 0
