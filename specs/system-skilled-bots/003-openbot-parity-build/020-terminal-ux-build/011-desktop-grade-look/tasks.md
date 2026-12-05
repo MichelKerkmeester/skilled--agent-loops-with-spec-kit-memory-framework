@@ -86,7 +86,7 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 - [x] T008 Write the visual spec, the mockups and the DL build rows (`$F/design/visual-spec.md`, `$F/design/mockups/`, `$F/spec.md`). The build rows sit in `spec.md`, the one copy, as 009's VR rows do, so the check reads `spec.md`. Verify: `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `14`, and `/usr/bin/python3 $F/design/mockups/build.py --check` prints `checked=12 stale=0`. Observed at `cf0c61c26f5`: `14` and `checked=12 stale=0`.
 - [x] T014 Fix the 13 findings of the design review, round 1 (`$F/design/review.md`, `$F/design/`, `$F/spec.md`, `$F/decision-record.md`). Verify: `rg -c '\| fixed \|' $F/design/review.md` prints `13`, `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `16`, and `build.py --check` prints `checked=18 stale=0`.
 - [x] T009 Record the operator's approval as a Q row and set the approval line (`$F/design/visual-spec.md`). Verify: `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] T010 Build DL-01 to DL-16 in the order of `spec.md` section 3, each approved row in its own commit with its test, after 020.010 cut 2 has merged (`.skilled/crates/bots-tui/src/`). Verify: each row's Verify cell in `spec.md` section 3 prints what it names.
+- [x] T010 Build DL-01 to DL-17, DL-11, DL-13 and DL-14 included, in the order of `spec.md` section 3, each approved row in its own commit with its test, after 020.010 cut 2 has merged (`.skilled/crates/bots-tui/src/`). Verify: each row's Verify cell in `spec.md` section 3 prints what it names. Observed 2026-12-05: DL-11, DL-13 and DL-14 landed in `29ffee88676`, `767857a242a` and `1b719abb2b1`, DL-16 and DL-17 in `e7bb245ab8a` and `a3d7e83a95d`, the rest across `7df6b83805f..HEAD`, and the `ct dl_NN_` counts match `spec.md` section 3.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -96,7 +96,7 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 
 - [ ] T011 Validate this child and the 020 parent strictly (`$F`, `$P`). Verify: each `validate.sh --strict` run prints `RESULT: PASSED`.
 - [ ] T012 Keep the epic goal counts (`specs/system-skilled-bots/003-openbot-parity-build/goal.md`). Verify: the counts command of its completion criteria prints `20`, `20`, `20` and `19`.
-- [ ] T013 Run the crate gate after the last build row (`.skilled/crates/bots-tui/`). Verify: `cargo test --locked` through `suite-lock.sh`, `cargo fmt --check` and `cargo clippy -D warnings` each exit 0.
+- [x] T013 Run the crate gate after the last build row (`.skilled/crates/bots-tui/`). Verify: `cargo test --locked` through `suite-lock.sh`, `cargo fmt --check` and `cargo clippy -D warnings` each exit 0. Observed 2026-12-05 on the final code head: `cargo fmt --check` exit 0, `cargo clippy --locked --all-targets -- -D warnings` exit 0 and the suite through `suite-lock.sh` exit 0 with `1085` passed and `0` failed over 14 test binaries.
 - [ ] T015 Review the build's diff once on Opus 5.5 medium (Q127), with a narrow re-review per fix commit, and record each verdict row (`$F/evidence/review.md`). Verify: `rg -c '\| (fable|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 <!-- /ANCHOR:phase-3 -->
 
@@ -149,10 +149,10 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] The build passes `cargo fmt --check` and `cargo clippy -D warnings`
-- [ ] CHK-011 [P0] No warning in the crate build
+- [x] CHK-010 [P0] The build passes `cargo fmt --check` and `cargo clippy -D warnings`
+- [x] CHK-011 [P0] No warning in the crate build
 - [ ] CHK-012 [P1] A terminal without a protocol draws the plain form
-- [ ] CHK-013 [P1] The build extends 020.010's style sheet and component library rather than adding a parallel one
+- [x] CHK-013 [P1] The build extends 020.010's style sheet and component library rather than adding a parallel one
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -191,7 +191,7 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 
 - [x] CHK-040 [P1] Spec/plan/tasks synchronized
 - [ ] CHK-041 [P1] Code comments carry the durable why and no spec, REQ or task ids
-- [ ] CHK-042 [P2] Crate `README.md` updated when a row changes a documented look
+- [x] CHK-042 [P2] Crate `README.md` updated when a row changes a documented look
 <!-- /ANCHOR:docs -->
 
 ---
@@ -235,8 +235,8 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 
 - [ ] CHK-110 [P1] Idle redraw unchanged after the build (NFR-P01)
 - [ ] CHK-111 [P1] No busy redraw added by synchronized output or richer frames
-- [ ] CHK-112 [P2] 019's idle check re-run after the build
-- [ ] CHK-113 [P2] The result recorded in `implementation-summary.md`
+- [x] CHK-112 [P2] 019's idle check re-run after the build
+- [x] CHK-113 [P2] The result recorded in `implementation-summary.md`
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -245,7 +245,7 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 ## L3+: Deployment Readiness
 
 - [ ] CHK-120 [P0] Each build row reverts with its own commit
-- [ ] CHK-121 [P1] The after captures taken with 020.008's harness
+- [x] CHK-121 [P1] The after captures taken with 020.008's harness
 - [ ] CHK-123 [P1] The playbook stays at 88 scenarios (Q130) or records a gap
 <!-- /ANCHOR:deploy-ready -->
 
@@ -264,7 +264,7 @@ N/A. This child fixes no finding. A review fix of the build, if any, follows the
 ## L3+: Documentation Verification
 
 - [x] CHK-140 [P1] All spec documents synchronized
-- [ ] CHK-141 [P1] `terminal-screen.md` updated when a row changes a documented screen
+- [x] CHK-141 [P1] `terminal-screen.md` updated when a row changes a documented screen
 <!-- /ANCHOR:docs-verify -->
 
 ---
