@@ -95,4 +95,31 @@ describe('executor-audit abort signal', () => {
       rmSync(tempDir, { recursive: true, force: true });
     }
   }, 30_000);
+
+  it('reports each stderr chunk as it arrives, before the child settles', async () => {
+    const tempDir = mkdtempSync(join(tmpdir(), 'executor-activity-'));
+    const stateLogPath = join(tempDir, 'state.jsonl');
+    try {
+      writeFileSync(stateLogPath, '{"type":"event","event":"start"}\n', 'utf8');
+      const seen: number[] = [];
+      const started = Date.now();
+      await runAuditedExecutorCommandAsync({
+        command: process.execPath,
+        args: ['-e', "let n = 0; const t = setInterval(() => { process.stderr.write('tick\\n'); if (++n === 3) { clearInterval(t); setTimeout(() => {}, 300); } }, 100)"],
+        cwd: tempDir,
+        timeoutSeconds: 30,
+        stateLogPath,
+        executor: cliClaudeExecutor(),
+        iteration: 1,
+        guardContext: { env: {}, ancestryCmdlines: [], statePaths: [] },
+        onStderrActivity: () => seen.push(Date.now() - started),
+      });
+      const settled = Date.now() - started;
+      expect(seen.length).toBeGreaterThanOrEqual(1);
+      // The first chunk is reported while the child still runs, not only when it ends.
+      expect(seen[0]).toBeLessThan(settled - 200);
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  }, 30_000);
 });

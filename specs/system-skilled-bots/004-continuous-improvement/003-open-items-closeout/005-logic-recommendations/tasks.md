@@ -55,7 +55,7 @@ contextType: "implementation"
 - [x] T012 1.12 until continuation (`L/routine.ts`, `L/runner.ts`, `L/run-context.ts`). Verify: `T/until-continue.vitest.ts`. Evidence: `E/red/until-continue-red.txt`; 5 pass.
 - [x] T013 Inherited CLI and payload pieces (`.skilled/bin/bots.cjs`, `L/activity.ts`, `L/run-history.ts`, `L/status.ts`, `L/runner.ts`). Verify: `T/cli-logic.vitest.ts`, `T/cli-ui.vitest.ts`. Evidence: `E/red/cli-red.txt` (9 failed), then 33 pass.
 - [x] T014 IO-31 flake (`T/runner.vitest.ts`). Verify: the case under a 300 ms hook budget. Evidence: `E/red/io31-hook-300-red.txt` (`Hook timed out in 300ms`), `E/io31-hook-300-green.txt` (passed).
-- [ ] T015 1.6 recovery preamble. Not built; `spec.md` section 12.
+- [x] T015 1.6 recovery preamble, opt-in by Q156 (`L/request-drain.ts`, `L/request-record.ts`, `L/runner.ts`, `L/dispatch.ts`, `L/definition.ts`). Verify: `T/orphan-recovery.vitest.ts`, BOT-154. Evidence: `E/r1/red.txt` 5 of 5 red, `E/r1/green.txt`; BOT-154 PASS on stub and pi.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -67,6 +67,8 @@ contextType: "implementation"
 - [x] T017 Each scenario run on the stub and on pi GLM 5.3 Flash by a pi-worker DeepSeek worker. Verify: `E/scenario-runs.md`. Evidence: 28 final rows, 27 PASS and 1 SKIP (BOT-152 external, no built screen binary with the switch); two first-run FAILs on scenario text, fixed and rerun PASS.
 - [x] T018 Docs: ARCHITECTURE, USER-GUIDE, creation reference, bots and deep-loop catalogs, drain header. Verify: `rg -n "stop|drainLanes|stall_minutes|postcheck" USER-GUIDE.md ARCHITECTURE.md`. Evidence: each names the new keys and verbs.
 - [x] T019 Bots runtime gate. Verify: `suite-lock.sh ... npm test` and `npm run typecheck`. Evidence: `E/gates.txt`, 90 files, 1783 passed, exit 0; typecheck exit 0.
+- [x] T021 Review r1 fixes: P1-1 stall out of the streak, P1-2 stderr counts as work and silent kinds refuse `stall_minutes`, P1-3 logs committed as `.txt`, P2-1 to P2-7. Verify: `T/run-logic-review.vitest.ts`. Evidence: `E/r1/red.txt` (13 failed of 15 with the recovery file), `E/r1/green.txt` (15 passed).
+- [x] T022 Changed scenarios rerun on stub and pi: BOT-140, 143, 145, 147, 148, 150, 154. Verify: `E/scenario-runs.md` section Review r1 reruns. Evidence: 14 rows, 14 PASS.
 - [x] T020 Deep-loop gate. Verify: `suite-lock.sh ... npm test` and `npm run typecheck`. Evidence: `E/gates.txt`, 232 files, 4099 passed, 11 skipped, exit 0; typecheck exit 0.
 <!-- /ANCHOR:phase-3 -->
 
@@ -75,7 +77,7 @@ contextType: "implementation"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [x] All tasks but T015 are `[x]`, and T015 is named not built.
+- [x] All tasks are `[x]`.
 - [x] Every acceptance row but the review row is Met.
 - [x] `validate.sh <child> --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
@@ -156,7 +158,7 @@ A blocked task is marked `[B]` with its blocker; a P0 blocker holds the handoff.
 ## File Organization
 
 - [x] CHK-050 [P1] Temp files in the session scratchpad or the gitignored run folder only. Evidence: worker runs under `.skilled/skills/.state/vibe-runs/005-scen/`
-- [x] CHK-051 [P1] Raw scenario logs kept in `E/runs/` with the key redacted. Evidence: every `LLMGATEWAY_API_KEY=` line reads `<redacted>`
+- [x] CHK-051 [P1] Raw scenario logs kept in `E/runs/` as committed `.txt` files with the key redacted. Evidence: every `LLMGATEWAY_API_KEY=` line reads `<redacted>`, and no file holds the key value
 <!-- /ANCHOR:file-org -->
 
 <!-- ANCHOR:summary -->

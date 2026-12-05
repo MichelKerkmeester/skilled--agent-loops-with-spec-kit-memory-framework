@@ -174,8 +174,9 @@ const USAGE = [
   '  runs [--json]',
   '                 every run record newest first: when it was dispatched, the',
   '                 repository, bot, run, exit, duration and cost, read-only',
-  '  runs show <run-id> [--json]',
-  '                 what one run did: its exit, delivery, kept worktree and answer, read-only',
+  '  runs show <run-id> [--json] [--all]',
+  '                 what one run did: its exit, delivery, kept worktree and answer, read-only;',
+  '                 a run of this repository unless --all, and refused inside a bot run',
   '  workflow check [--json]',
   '                 check the workflow files under bots/ with the definition checker,',
   '                 read-only, and print only their lines; --json prints one document',
@@ -277,7 +278,7 @@ const VERB_SPECS = {
   activity: { ids: 0, options: ['json', 'explain'] },
   stop: { ids: 1, options: [] },
   routines: { ids: 0, options: ['json'] },
-  runs: { ids: 2, options: ['json'] },
+  runs: { ids: 2, options: ['json', 'all'] },
   workflow: { ids: 1, options: ['json'] },
   ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'theme'] },
   setup: { ids: 0, options: ['check', 'remove', 'json'] },
@@ -310,11 +311,11 @@ const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disabl
 // a chat message is free text too. A value that is itself one of this CLI's flags still means the
 // value was left out.
 const FREE_TEXT_OPTIONS = new Set(['prompt', 'origin', 'key', 'message', 'search']);
-// A terminal wraps a pasted block in these two sequences once bracketed paste is on, so the chat
-// loop can tell a paste from a person pressing Enter on each line.
 // How long bots stop waits for a run to close before it says the run is still ending. A run reads
 // its stop request once a second and gives its child's group a few seconds' grace before SIGKILL.
 const STOP_WAIT_MS = 20_000;
+// A terminal wraps a pasted block in these two sequences once bracketed paste is on, so the chat
+// loop can tell a paste from a person pressing Enter on each line.
 const PASTE_START = '\x1b[200~';
 const PASTE_END = '\x1b[201~';
 
@@ -1306,9 +1307,6 @@ function chatCommand(text) {
   return 'unknown';
 }
 
-// The append is the commit point, so every refusal runs before it and a refused message leaves no line and
-// starts no run. From the append on, a failure still leaves the human message in the file, which the
-// transcript reports as unanswered rather than dispatching it a second time.
 // The words a person reads when their chat message waits rather than runs, by the cause it waits on.
 function deferredNotice(botId, cause) {
   if (cause === 'provider-unavailable') return `${botId}'s model provider is not answering; your message waits and runs when it is back`;
@@ -1316,6 +1314,9 @@ function deferredNotice(botId, cause) {
   return `${botId} is busy with another run; your message waits and runs when it is free`;
 }
 
+// The append is the commit point, so every refusal runs before it and a refused message leaves no line and
+// starts no run. From the append on, a failure still leaves the human message in the file, which the
+// transcript reports as unanswered rather than dispatching it a second time.
 async function sendMessage(chat, rawText, inLoop) {
   const known = chat.rt.dispatch.collectAllKnownSecrets(process.env, chat.checkoutRoot, chat.stateRoot, chat.identity);
   if (!known.ok) {
@@ -3170,7 +3171,17 @@ async function runShowVerb(rt, parsed, checkoutRoot, resolveEnv) {
     return rt.runner.EXIT_CODES.refused;
   }
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
-  const record = runHistory.findRunRecord(stateRoot, parsed.id);
+  // One run is looked up in this checkout's own repository; --all widens it to every identity.
+  let scope = null;
+  if (options.all !== true) {
+    const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree: skilledTreeFor(rt, parsed, checkoutRoot), env: resolveEnv });
+    if (!context.ok) {
+      writeRefusal(process.stderr, rt, context, options.json === true);
+      return rt.runner.EXIT_CODES.refused;
+    }
+    scope = context.value.identity;
+  }
+  const record = runHistory.findRunRecord(stateRoot, parsed.id, scope);
   if (record === null) {
     writeRefusal(process.stderr, rt, { ok: false, reason: 'run-unknown', detail: parsed.id }, options.json === true);
     return rt.runner.EXIT_CODES.refused;
@@ -3220,7 +3231,8 @@ async function stopVerb(rt, parsed, checkoutRoot, resolveEnv) {
     for (const runId of [...pending]) {
       if (!live.has(runId)) {
         pending.delete(runId);
-        process.stdout.write(`bots: ${parsed.id} run ${runId} stopped\n`);
+        // A run that left before reading the request ended on its own reason, so the record says which.
+        process.stdout.write(`${control.stopOutcomeLine(stateRoot, identity, parsed.id, runId)}\n`);
       }
     }
     if (pending.size > 0) await new Promise((resolve) => setTimeout(resolve, 200));
@@ -3587,6 +3599,12 @@ async function main(argv) {
   // reads and stay open.
   if (parsed.verb === 'chat' && parsed.options.transcript !== true && parsed.options.list !== true && parsed.options.search === undefined && isBotChild(process.env)) {
     process.stderr.write('bots: child-write-refused: chat runs no write inside a bot run\n');
+    return 2;
+  }
+  // One run's detail prints a bot's answer, which may come from another repository's bot, so a bot
+  // run may list runs but never open one.
+  if (parsed.verb === 'runs' && parsed.args[0] === 'show' && isBotChild(process.env)) {
+    process.stderr.write('bots: child-read-refused: runs show prints run answers and runs no form inside a bot run\n');
     return 2;
   }
   // --unregister and --rebuild rewrite the status index, so they run no write inside a bot run.

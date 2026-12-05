@@ -1,7 +1,7 @@
 ---
 title: "BOT-150 -- bots runs show prints what one run did, its answer included"
-description: "This scenario validates run control and recovery for `BOT-150`. It focuses on `bots runs show <run-id> [--json]` printing a run's exit, delivery, kept worktree and redacted answer, and refusing an unknown id."
-version: 1.0.0.0
+description: "This scenario validates run control and recovery for `BOT-150`. It focuses on `bots runs show <run-id> [--json] [--all]` printing a run's exit, delivery, kept worktree and redacted answer, staying within the checkout's repository, and being refused inside a bot run."
+version: 1.0.1.0
 ---
 
 # BOT-150 -- bots runs show prints what one run did, its answer included
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-`bots runs show <run-id>` finds the run's record under any identity of the state root and prints one fact per line: the run, the bot and identity, the dispatch time and source, the exit with class and detail, duration and cost, each delivery entry, a kept worktree with its branch and `git diff --shortstat`, the run folder, then the answer. The answer is read back from the run folder's stdout log, which the post-run scan already redacted, and checked again against every stored secret. `--json` prints `{version, run}`. An id no record names exits 4 with `run-unknown`. The read writes nothing.
+`bots runs show <run-id>` finds the run's record under the checkout's identity, or under any identity of the state root with `--all`, and prints one fact per line: the run, the bot and identity, the dispatch time and source, the exit with class and detail, duration and cost, each delivery entry, a kept worktree with its branch and `git diff --shortstat`, the run folder, then the answer. The answer is read back from the run folder's stdout log, which the post-run scan already redacted, and checked again against every stored secret. `--json` prints `{version, run}`. An id no record names exits 4 with `run-unknown`. A bot run, marked by `SKILLED_BOT_RUN_ID`, is refused with exit 2 and `child-read-refused`, because the answer may be another bot's. The read writes nothing.
 
 ### Why This Matters
 
@@ -87,6 +87,8 @@ RUN="$(records | cut -d' ' -f1)"
 pbots runs show "$RUN"; echo "exit=$?"
 pbots runs show "$RUN" --json | "$NODE" -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log("json: version="+j.version+" bot="+j.run.botId+" exit="+j.run.exit.reason+" answer="+JSON.stringify(j.run.answer))})'
 pbots runs show 20261205T000000Z-00000000; echo "exit=$?"
+pbots runs show "$RUN" --all | head -1; echo "all: exit=$?"
+SKILLED_BOT_RUN_ID=r-child pbots runs show "$RUN"; echo "child: exit=$?"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots records mkbot commit
 ```
@@ -97,6 +99,8 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 - The text form prints `run <run id>`, `bot pb-answer (local/bots-playbook)`, `exit converged`, a `run folder` line and `answer:` followed by the answer, then `exit=0`. The stub answer is `stub done`; the external answer is `Tidied four notes.` or close to it.
 - The JSON line prints `json: version=1 bot=pb-answer exit=converged answer="<the same answer>"`.
 - The unknown id prints `run-unknown` on stderr and `exit=4`.
+- `--all` prints `run <run id>` and `all: exit=0`.
+- The bot-run read prints `bots: child-read-refused: runs show prints run answers and runs no form inside a bot run` and `child: exit=2`.
 
 ### Evidence
 
@@ -104,7 +108,7 @@ The run line, the text form with exit, the JSON line and the unknown id with exi
 
 ### Pass / Fail
 
-- **Pass**: both forms carry the exit and the answer and the unknown id exits 4.
+- **Pass**: both forms carry the exit and the answer, the unknown id exits 4, `--all` finds the run and the bot-run read exits 2.
 - **Fail**: the answer is missing from either form, or the unknown id exits 0.
 - **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
@@ -130,7 +134,7 @@ The run line, the text form with exit, the JSON line and the unknown id with exi
 | File | Role |
 |---|---|
 | `.skilled/bin/bots.cjs` | `runShowVerb` and `keptTreeDiffStat` |
-| `.skilled/skills/system-skilled-bots/runtime/lib/run-history.ts` | `findRunRecord`, `runDetail` and `formatRunDetail` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/run-history.ts` | `findRunRecord` scoped to one identity, `runDetail` and `formatRunDetail` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | `readRunAnswer` reads and rescans the answer |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-logic.vitest.ts` | CLI coverage |
 

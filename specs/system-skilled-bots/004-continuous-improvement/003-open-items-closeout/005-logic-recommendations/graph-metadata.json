@@ -57,10 +57,10 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+      "evidence/r1/red.txt",
+      "evidence/r1/green.txt",
       "evidence/red/provider-wait-red.txt",
-      "evidence/red/property-mutation.txt",
-      "evidence/gates.txt",
-      "evidence/red/cli-red.txt"
+      "evidence/red/property-mutation.txt"
     ],
     "entities": [
       {
@@ -160,6 +160,18 @@
         "source": "derived"
       },
       {
+        "name": "red.txt",
+        "kind": "file",
+        "path": "evidence/r1/red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green.txt",
+        "kind": "file",
+        "path": "evidence/r1/green.txt",
+        "source": "derived"
+      },
+      {
         "name": "provider-wait-red.txt",
         "kind": "file",
         "path": "evidence/red/provider-wait-red.txt",
@@ -169,18 +181,6 @@
         "name": "property-mutation.txt",
         "kind": "file",
         "path": "evidence/red/property-mutation.txt",
-        "source": "derived"
-      },
-      {
-        "name": "gates.txt",
-        "kind": "file",
-        "path": "evidence/gates.txt",
-        "source": "derived"
-      },
-      {
-        "name": "cli-red.txt",
-        "kind": "file",
-        "path": "evidence/red/cli-red.txt",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A run could be ended only by finding and killing its process, which left no record of why it ended, and a run whose model call hung held its bot for the whole budget",
     "created_at": "2026-12-05T14:20:20Z",
-    "last_save_at": "2026-12-05T21:02:21.526Z",
+    "last_save_at": "2026-12-05T22:51:26.801Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7d68c0b0e4dbd45c7e45781f0bd694c3c7b0e295471ea08fd3568a3de1cdf04d",
+    "source_fingerprint": "sha256:4235c45e09062124d824a21485730fe361c46a777cb95b3e282162137e9dd583",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e055b7b106af03c0bd4f937b7597071561e9d1d666b8aac4427c3812ef18496a",
+      "spec.md": "f0dcd84ddf745e498c4b65bc47784e0d5be80058e0bfe10fe64921585bcc7a3d",
       "plan.md": "0f999ae18b156ffae87734f985c02868e31411f32bb99dbf974b7e756261380c",
-      "tasks.md": "9262a6327b152720cc8163608aec5e8673d0caecd09c45ece63ccff80b579792",
-      "implementation-summary.md": "a9d7bb9e738e38b492f3684900728aa4b7bb4b92b5d4344c1b69c20d00493bcb"
+      "tasks.md": "fb5481195df0da3eeb462373fe2ab30cb8e12b8afa6666973ccaa1ef7b7fd186",
+      "implementation-summary.md": "1d7515e980dc1a5262ee08cc260d4c7282b175301f44c2c0dd276f7cb248e925"
     },
     "last_active_at": null
   }

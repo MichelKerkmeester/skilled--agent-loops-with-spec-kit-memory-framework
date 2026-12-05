@@ -1,7 +1,7 @@
 ---
 title: "BOT-140 -- A run refused by its model provider waits for the provider instead of failing"
 description: "This scenario validates run control and recovery for `BOT-140`. It focuses on a usage-limit or outage refusal being recorded as `provider-unavailable`, the request waiting at least ten minutes with no attempt counted, and a chat sender being told the message waits."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-140 -- A run refused by its model provider waits for the provider instead of failing
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-A run whose executor reports a usage limit, a rate limit or an outage is recorded with exit `provider-unavailable`, class `environment`, and the marker the executor printed as its detail. A queued request that met it is put back with `"waitCause": "provider-unavailable"`, no attempt counted and a not-before time at least ten minutes later, so the drain does not spend its retries on a provider that is down. Such a run never counts toward the bot's failure streak. A chat message that meets it tells its sender the message waits until the provider is back. The stub variant makes the provider refuse with `STUB:stderr=usage limit reached for this account` and `STUB:exit=1`; the external variant is the control, where a healthy live call must not be read as an outage.
+A run whose executor reports a usage limit, a rate limit or an outage is recorded with exit `provider-unavailable`, class `environment`, and the marker the executor printed as its detail. A queued request that met it is put back with `"waitCause": "provider-unavailable"`, no attempt counted and a not-before time at least ten minutes later, so the drain does not spend its retries on a provider that is down. Because the queue runs it again, such a queued run counts toward no failure streak and tells nobody; a scheduled fire or a `bots run` has no retry behind it, so there the refusal counts and tells the failure targets like any failure. A chat message that meets it tells its sender the message waits until the provider is back. The stub variant makes the provider refuse with `STUB:stderr=usage limit reached for this account` and `STUB:exit=1`; the external variant is the control, where a healthy live call must not be read as an outage.
 
 ### Why This Matters
 

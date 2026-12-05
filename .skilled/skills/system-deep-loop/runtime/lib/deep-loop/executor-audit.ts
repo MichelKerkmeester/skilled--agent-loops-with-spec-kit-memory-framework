@@ -306,6 +306,10 @@ type RunAuditedExecutorCommandInput = {
   // and the run is recorded by how the child exited. The caller knows why it aborted, so it
   // names the reason itself.
   abortSignal?: AbortSignal;
+  // Called on every stderr chunk the child writes, read only by the asynchronous runner. Stderr
+  // is otherwise held whole until the child settles, so a caller that watches for a silent child
+  // learns from this that one writing only to stderr is still working.
+  onStderrActivity?: () => void;
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -2015,6 +2019,7 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
     // The cap bounds what this process holds for a chatty child, the same cap the
     // blocking runner gives the stream it captures.
     child.stderr?.on('data', (chunk: Buffer) => {
+      input.onStderrActivity?.();
       if (stderrBytes >= 10 * 1024 * 1024) {
         return;
       }

@@ -9,10 +9,10 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/005-logic-recommendations"
-    last_updated_at: "2026-12-05T22:45:00Z"
+    last_updated_at: "2026-12-05T23:10:00Z"
     last_updated_by: "build-step"
-    recent_action: "Built items 1.5 to 1.13 bar the recovery preamble, the inherited pieces and the flake fix"
-    next_safe_action: "Coordinator review of the lane commit"
+    recent_action: "Fixed review r1 (3 P1, 7 P2) and built the opt-in 1.6 recovery preamble by Q156"
+    next_safe_action: "Coordinator r2 review of the lane commit"
     blockers: []
     key_files: []
     session_dedup:
@@ -20,9 +20,9 @@ _memory:
       session_id: "build-005-logic-recommendations"
       parent_session_id: null
     completion_pct: 90
-    open_questions:
-      - "Build the 1.6 recovery preamble in a later child, or waive it?"
-    answered_questions: []
+    open_questions: []
+    answered_questions:
+      - "Q156: build the 1.6 recovery preamble now, opt-in, at most two re-runs a day"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary
@@ -49,7 +49,7 @@ _memory:
 
 ### Phase 5: logic-recommendations
 
-Eight of Fable's nine run logic items and the safe half of the ninth, plus every inherited runtime piece. Each started with a test that failed on the base. The 1.6 recovery preamble is the one piece not built.
+Eight of Fable's nine run logic items and the safe half of the ninth, plus every inherited runtime piece. Each started with a test that failed on the base. Review r1's ten findings were fixed red first, and the 1.6 recovery preamble was built opt-in by operator ruling Q156.
 
 | Item | State | Evidence |
 |------|-------|----------|
@@ -57,7 +57,7 @@ Eight of Fable's nine run logic items and the safe half of the ninth, plus every
 | 1.11 postcheck | Built | `postcheck.vitest.ts`, BOT-141 |
 | 1.7 no-update outcome | Built | `no-update.vitest.ts`, BOT-142 |
 | 1.6 orphan triage, safe half | Built | `orphan-triage.vitest.ts`, BOT-143 |
-| 1.6 recovery preamble | Not built | Open question; its premise holds, the lane left it for the operator |
+| 1.6 recovery preamble | Built, opt-in (Q156) | `orphan-recovery.vitest.ts`, BOT-154 |
 | 1.8 harness session resume | Built | `session-resume.vitest.ts`, BOT-144 |
 | 1.9 `bots stop` | Built | `run-control.vitest.ts`, `cli-logic.vitest.ts`, BOT-145 |
 | 1.10 drain lanes | Built | `drain-lanes.vitest.ts`, BOT-146 |
@@ -85,6 +85,8 @@ Eight of Fable's nine run logic items and the safe half of the ninth, plus every
 | `runtime/tests/` | Created, Modified | Ten new test files, payload-shape updates, the stub's `say` and `stderr` directives, the IO-31 fix |
 | `manual-testing-playbook/run-control/` and the root page | Created, Modified | BOT-140 to BOT-153 |
 | ARCHITECTURE, USER-GUIDE, creation reference, both catalogs | Modified | Each behaviour described |
+| `runtime/tests/run-logic-review.vitest.ts`, `orphan-recovery.vitest.ts` | Created | The review r1 fixes and the recovery, red first |
+| `skilled-bot-creation/assets/bot-template.txt` | Modified | Commented `postcheck`, `stall_minutes`, `recovery` and `routine.continue` |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -116,6 +118,11 @@ Red first per item, in the brief's order, each red output kept in `evidence/red/
 | Session id derived from the run id | The resume can compute it without a new stored key, and pi creates a session for an unknown id |
 | Lanes only for worktree or read-only bots | Two bots writing the shared checkout must never run at once |
 | Stop and stall abort through the audited runner | One process-group kill path for timeouts, stops and stalls |
+| Stderr chunks count as stall activity; silent kinds refuse `stall_minutes` | The runner's stdout log grows only at settle for text kinds; pi, cursor, devin and vibe write nothing while working, so no signal can tell their work from a hang |
+| A provider wait is exempt only on a queued or resumed run | Only the queue retries; a scheduled or manual run must count and tell |
+| A continuation is refused only by a newer last run | Run ids sort by start time, and the run that queues a continuation records itself after queueing it |
+| `runs show` scoped to the checkout's identity, refused in a bot run | An answer from another repository's bot must not reach a child |
+| Recovery is opt-in, twice a day, with a prompt line and the session reopened | A re-run of a dispatched orphan can repeat a side effect, so the bot owner chooses it and the run is told to check first |
 | IO-31 red by a tight hook budget instead of a CPU hog | The hook's time grows with the entries it removes; a 300 ms budget reproduces the failure deterministically; a CPU hog was not tried |
 <!-- /ANCHOR:decisions -->
 
@@ -126,12 +133,12 @@ Red first per item, in the brief's order, each red output kept in `evidence/red/
 
 | Check | Result |
 |-------|--------|
-| Bots runtime `npm test` through `suite-lock.sh` | 90 files, 1783 passed, exit 0 (baseline 81 files, 1731) |
+| Bots runtime `npm test` through `suite-lock.sh` | r1: 92 files, 1798 passed, exit 0 (r0 90 files, 1783; baseline 81 files, 1731) |
 | Bots runtime `npm run typecheck` | exit 0 |
-| Deep-loop `npm test` through `suite-lock.sh` | 232 files, 4099 passed, 11 skipped, exit 0 (child 003 reported 231, 4098, 11) |
+| Deep-loop `npm test` through `suite-lock.sh` | r1: 232 files, 4100 passed, 11 skipped, exit 0 (r0 4099; child 003 reported 231, 4098, 11) |
 | Deep-loop `npm run typecheck` | exit 0 |
-| Playbook validator | scenarios=124 violations=0 warnings=0 (baseline 110) |
-| Scenario runs | 28 rows: 27 PASS, 1 SKIP (BOT-152 external) |
+| Playbook validator | r1: scenarios=125 violations=0 warnings=0 (r0 124, baseline 110) |
+| Scenario runs | r0 28 rows: 27 PASS, 1 SKIP (BOT-152 external); r1 reruns 14 rows, 14 PASS |
 | `validate.sh <child> --strict` | See the handoff |
 <!-- /ANCHOR:verification -->
 
@@ -140,7 +147,7 @@ Red first per item, in the brief's order, each red output kept in `evidence/red/
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The 1.6 recovery preamble is not built.** An orphan with dispatch evidence still goes to quarantine.
+1. **Recovery is opt-in.** Without `recovery: true` an orphan with dispatch evidence still goes to quarantine. A recovery of a run killed before its record was written reopens the session id derived from its run id only when the harness still holds it.
 2. **BOT-152's external run is a SKIP** until the screen lane ships a `bots-ui` that takes `--bell-failed`.
 3. **A provider outage cannot be forced on a live model,** so BOT-140's external run is a control that a healthy call is not misread.
 <!-- /ANCHOR:limitations -->

@@ -9,7 +9,7 @@ trigger_phrases:
   - "stall watchdog"
   - "runs show"
   - "activity explain"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Run control and recovery
@@ -26,7 +26,7 @@ A run that went wrong used to be found by its process id and ended by hand, a pr
 
 ### Provider Outage Waits
 
-A run whose executor printed a usage-limit, rate-limit or outage marker on a failed exit is recorded with exit `provider-unavailable`, class `environment`, and the marker as `exit.detail`. The drain puts its request back with `"waitCause": "provider-unavailable"`, no attempt counted and a not-before time at least ten minutes on. Such a run counts toward no failure streak and raises no failure notice, and it sends nothing to the bot's targets. A chat sender is told the message waits until the provider is back.
+A run whose executor printed a usage-limit, rate-limit or outage marker on a failed exit is recorded with exit `provider-unavailable`, class `environment`, and the marker as `exit.detail`. The drain puts its request back with `"waitCause": "provider-unavailable"`, no attempt counted and a not-before time at least ten minutes on. Such a queued run counts toward no failure streak, raises no failure notice and sends nothing to the bot's targets, because the queue runs it again. A scheduled or manual run has no retry, so its provider refusal counts and tells the failure targets. A chat sender is told the message waits until the provider is back.
 
 ### Postcheck
 
@@ -40,21 +40,25 @@ An answer with a line starting `[NO-UPDATE]` completes the run and sets `"noUpda
 
 A claim whose drain died is judged by dispatch evidence: a lease side file naming the request, or a record of the request from a run that started after the claim. With none, the request goes back to the inbox with one attempt counted, while attempts remain. With evidence it is quarantined as `claim-orphaned` with the evidence in its detail, because running it again could repeat work that already happened.
 
+### Opt-In Recovery
+
+A bot whose `BOT.md` says `recovery: true` gets an orphan with evidence run again instead, at most twice in 24 hours. The request goes back with `recovery: {runId, at}` and the drain line reason `claim-recovered`. The recovery run's prompt names the interrupted run and tells it to check what already happened before it acts, its record keeps `request.recoveryOf`, and a `cli-pi` or `cli-claude-code` run reopens the interrupted run's session when the harness holds it. A third orphan in the window is quarantined with `recovered twice in the last day`.
+
 ### Harness Session Resume
 
 A `cli-pi` or `cli-claude-code` run starts its harness with a session id derived from its run id and records `harnessSession: {kind, id, resumed}`. The resume of an answered run reopens that session, `--session-id <id>` for pi and `--resume <id>` for Claude Code, when the parked run's kind and folder match and the harness still holds the session. Otherwise the resume starts a fresh session.
 
 ### Stop, Stall And Progress
 
-`bots stop <bot>` writes `<lease>.stop.json` naming each live run. The run's control timer reads it once a second and aborts the dispatch, which ends the child's process group, SIGTERM then SIGKILL after the grace, and records `stopped-by-operator`, class `operator`, with `by <name>` as detail. A bot may declare `stall_minutes: <n>`; a run whose stdout log has not grown for that long is ended the same way and recorded as `stalled`, class `environment`. Neither counts toward a failure streak, and a stopped request is not retried. A live run's activity row carries `progress`: `outputBytes`, `lastOutputAt` and `lastEvent`, the type word of the last JSON event, never the output text.
+`bots stop <bot>` writes `<lease>.stop.json` naming each live run. The run's control timer reads it once a second and aborts the dispatch, which ends the child's process group, SIGTERM then SIGKILL after the grace, and records `stopped-by-operator`, class `operator`, with `by <name>` as detail. A bot may declare `stall_minutes: <n>`; a run whose child has written nothing to stdout or stderr for that long is ended the same way and recorded as `stalled`, class `environment`. The key is refused for `cli-pi`, `cli-cursor`, `cli-devin` and `cli-mistral-vibe`, which write nothing until they end. `bots stop` prints `stopped` only for a run its stop ended, and `ended <reason> before the stop` otherwise. Neither counts toward a failure streak, and a stopped request is not retried. A live run's activity row carries `progress`: `outputBytes`, `lastOutputAt` and `lastEvent`, the type word of the last JSON event, never the output text.
 
 ### Drain Lanes
 
-`"drainLanes": <1..8>` in `bots/config.json` lets one drain pass run that many bots side by side. A bot in its own worktree or under a read-only sandbox gets a lane of its own; every bot that writes the shared checkout shares one serial lane. One bot's requests always run one at a time. Without the key a pass stays serial.
+`"drainLanes": <1..8>` in `bots/config.json` lets one drain pass run that many bots side by side. A bot in its own worktree or under a read-only sandbox gets a lane of its own; every bot that writes the shared checkout shares one serial lane. A bot worktree still links the shared paths such as `node_modules` and `dist`, so two worktree lanes can write those at once. One bot's requests always run one at a time. Without the key a pass stays serial.
 
 ### Until Continuation
 
-A routine block may carry `continue: <1..10>`, which needs an `until_check`. After a completed run whose check is not met, the runner queues one continuation with source `continue` and key `continue:<first run>:<count>:<previous run>`, and the series stops at the count or when the check passes. A continuation that finds a newer run of its bot than the one it continues is refused as `continuation-superseded`.
+A routine block may carry `continue: <1..10>`, which needs an `until_check`. After a completed run whose check is not met, the runner queues one continuation with source `continue` and key `continue:<first run>:<count>:<previous run>`, and the series stops at the count or when the check passes. A continuation that finds a newer run of its bot than the one it continues is refused as `continuation-superseded`; an older last run, which the run that queued it has not yet replaced, does not refuse it. A resume of a parked continuation keeps its series and count.
 
 ### Reads
 

@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.23.0
+version: 1.3.24.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1637,9 +1637,9 @@ Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-i
 > **Feature File:** [BOT-058](channels/queue-unknown-not-retried.md)
 
 ---
-## 24. RUN CONTROL (`BOT-140..BOT-153`)
+## 24. RUN CONTROL (`BOT-140..BOT-154`)
 
-Fourteen scenarios on controlling and recovering runs: a provider outage that waits, a postcheck that decides the run, a no-update answer that sends nothing, an orphaned claim judged by its dispatch evidence, a resumed run that reopens its harness session, `bots stop`, drain lanes, the stall watchdog and live progress, a routine that continues to its count, `bots activity --explain`, `bots runs show`, the count of items waiting in other repositories, the screen's failed-run bell and the notice a chat sender gets when the bot is busy. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and BOT-140 and BOT-153 carry a scripted test conversation.
+Fifteen scenarios on controlling and recovering runs: a provider outage that waits, a postcheck that decides the run, a no-update answer that sends nothing, an orphaned claim judged by its dispatch evidence, a resumed run that reopens its harness session, `bots stop`, drain lanes, the stall watchdog and live progress, a routine that continues to its count, `bots activity --explain`, `bots runs show`, the count of items waiting in other repositories, the screen's failed-run bell the notice a chat sender gets when the bot is busy, and the opt-in recovery of an interrupted request. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and BOT-140 and BOT-153 carry a scripted test conversation.
 
 ### BOT-140 | A run refused by its model provider waits for the provider instead of failing
 
@@ -1740,7 +1740,7 @@ Verify a silent run is ended as `stalled` after its bound and that a working row
 #### Scenario Contract
 Prompt: `Tell me when my bot is stuck, and stop it when it has been silent too long.`
 
-Expected signals: a working row with `progress` and `no output yet`, then a run ended as `stalled` about 60 seconds in.
+Expected signals: stub: a working row with `progress` and `no output yet`, then a run ended as `stalled` about 60 seconds in; external: a `cli-pi` bot refused `stall_minutes-unsupported`.
 
 #### Test Execution
 > **Feature File:** [BOT-147](run-control/stall-watchdog-and-progress.md)
@@ -1822,6 +1822,19 @@ Expected signals: the busy notice with exit 4, then `ran` from the later drain a
 
 #### Test Execution
 > **Feature File:** [BOT-153](run-control/chat-to-busy-bot-waits.md)
+
+### BOT-154 | A bot that opts in runs an interrupted request again as a recovery that checks what already happened
+
+#### Description
+Verify an opted-in orphan with dispatch evidence is re-queued as a recovery and the recovery run is told what it recovers, while a bot without the key still quarantines.
+
+#### Scenario Contract
+Prompt: `My report bot was interrupted. Run it again, but have it check what it already sent first.`
+
+Expected signals: `<a> retry` and `<b> quarantined: claim-orphaned`, the request naming `r-interrupted`, then a run whose record names `recoveryOf r-interrupted` and whose prompt carries the recovery line.
+
+#### Test Execution
+> **Feature File:** [BOT-154](run-control/opt-in-orphan-recovery.md)
 
 ## 25. AUTOMATED TEST CROSS-REFERENCE
 
@@ -1979,3 +1992,4 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-151 | bots status --json counts the questions waiting in other repositories without naming them | Run Control | [BOT-151](run-control/status-counts-items-elsewhere.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-152 | bots ui --bell-failed passes the switch to the screen binary | Run Control | [BOT-152](run-control/ui-bell-failed-passthrough.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-153 | A chat message to a busy bot says it waits instead of ending with no reply | Run Control | [BOT-153](run-control/chat-to-busy-bot-waits.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-154 | A bot that opts in runs an interrupted request again as a recovery that checks what already happened | Run Control | [BOT-154](run-control/opt-in-orphan-recovery.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |

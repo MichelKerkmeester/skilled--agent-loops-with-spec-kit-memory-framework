@@ -20,7 +20,7 @@ import { runBot } from '../lib/runner.js';
 import { readRunRecord } from '../lib/run-record.js';
 import { activityReport } from '../lib/status.js';
 import { drain, entries, queueOf } from './queue-support.js';
-import { botWorld, IDENTITY } from './runner-support.js';
+import { approveBots, botWorld, IDENTITY } from './runner-support.js';
 import { cleanupTemp } from './support.js';
 
 import type { CommandBuilder } from '../lib/dispatch.js';
@@ -68,9 +68,13 @@ describe('a provider outage waits instead of failing', () => {
     expect(outcome).toMatchObject({ kind: 'failed', reason: 'crash' });
   });
 
-  it('leaves provider waits out of the failure streak', async () => {
+  it('leaves a queued run\'s provider waits out of the failure streak', async () => {
     const world = botWorld();
-    for (let run = 0; run < 3; run += 1) await runBot(world.input('manual-ok', { buildCommand: rateLimited }));
+    approveBots(world);
+    for (let run = 0; run < 3; run += 1) {
+      const request = { kind: 'queued' as const, requestId: `rq-wait-${run}`, source: 'webhook', firedSlot: null, prompt: '', delivery: null, conversationId: null, eventKey: `webhook:wait-${run}` };
+      await runBot(world.input('manual-ok', { buildCommand: rateLimited, request }));
+    }
     expect(failureStreak(world.stateRoot, IDENTITY, 'manual-ok')).toBe(0);
     await runBot(world.input('manual-ok', { buildCommand: crashed }));
     expect(failureStreak(world.stateRoot, IDENTITY, 'manual-ok')).toBe(1);

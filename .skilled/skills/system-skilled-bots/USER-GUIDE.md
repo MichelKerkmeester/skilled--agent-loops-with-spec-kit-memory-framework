@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.50.0
+version: 1.2.51.0
 ---
 
 # Skilled Bots User Guide
@@ -523,9 +523,9 @@ FAIL: budget.timeoutSeconds-out-of-bounds: bots/digest/BOT.md: budget.timeoutSec
 
 A run that reaches its bound ends the executor and every process the executor started. The executor runs in a process group of its own, so the group gets SIGTERM at the bound and SIGKILL five seconds later, and a CLI that started a child of its own leaves nothing running. `bots run` waits out those five seconds before it exits when the run timed out, so the SIGKILL still lands on a child that ignored SIGTERM. The run then records a failure, `maxDurationReached` when the budget was the bound and `timeout` when `timeoutSeconds` was.
 
-`stall_minutes: <n>` ends a run whose output has not grown for that many minutes, the same way as a timeout, and records `stalled`, class `environment`, with `no output for <n> s` as detail. Use it for an executor that can hang without exiting.
+`stall_minutes: <n>` ends a run whose child has written nothing to stdout or stderr for that many minutes, the same way as a timeout, and records `stalled`, class `environment`, with `no output for <n> s` as detail. Use it for an executor that can hang without exiting. The child's stderr counts as output, so a run that reports progress there is not ended. `cli-pi`, `cli-cursor`, `cli-devin` and `cli-mistral-vibe` write nothing until they end, so the key is refused `stall_minutes-unsupported` for them.
 
-A run that the model provider refused, because of a usage limit, a rate limit or an outage, records `provider-unavailable`, class `environment`, with the provider's words as detail. A queued request that met it waits at least ten minutes and counts no attempt, and a chat sender reads `bots: <bot>'s model provider is not answering; your message waits and runs when it is back`. A provider refusal, a stop and a stall never count toward the failure streak.
+A run that the model provider refused, because of a usage limit, a rate limit or an outage, records `provider-unavailable`, class `environment`, with the provider's words as detail. A queued request that met it waits at least ten minutes and counts no attempt, and a chat sender reads `bots: <bot>'s model provider is not answering; your message waits and runs when it is back`. That queued run tells nobody and stays out of the failure streak, because the queue runs it again. A scheduled fire or a `bots run` has no retry behind it, so its provider refusal counts toward the streak and tells the failure targets like any failure. A stop and a stall never count toward the streak.
 
 A bot that fails in a row is stopped by `fatigueThreshold` in `bots/config.json`, which section 5.7 covers.
 
@@ -852,7 +852,7 @@ The seven fields are the dispatch instant, the repository, the bot, the run, the
 
 A record that did not read is named on stderr rather than dropped: `bots: <file> did not read and was left out`. A history with no run prints `bots: no runs recorded` then `A run appears here once a bot has run.` `bots runs` is a read, so it stays open inside a bot run.
 
-`bots runs show <run-id>` prints what one run did, one fact per line, then its answer:
+`bots runs show <run-id>` prints what one run did, one fact per line, then its answer. It finds runs of this checkout's repository only; `--all` looks in every repository under the state root. A bot run is refused it, `child-read-refused`, because it prints answers:
 
 ```text
 run <run-id>
@@ -1002,6 +1002,8 @@ bots stop digest
 bots: digest run <run-id> stopped
 ```
 
+A run that ended on its own before it read the stop, such as one that had already finished, prints `bots: digest run <run-id> ended <reason> before the stop` with the reason its record names.
+
 With no run in flight it prints `bots: no-live-run: digest has no run in flight` and exits 4. A stopped run counts toward no failure streak, and a stopped queued request is not retried.
 
 ### 5.4 Remove a schedule
@@ -1069,9 +1071,9 @@ Four other job ids install a job of their own. Each is held disabled on a first 
 
 The channel is `telegram`, `slack`, `signal` or `whatsapp`, and the provider is `clickup`, `github` or `linear`. `bots channel setup signal` installs the daemon job and `bots channel setup whatsapp` installs the tunnel job, because each needs its host tool and the channel's own settings first.
 
-One pass runs one request at a time by default, so a long run holds every other bot's request. `"drainLanes": <n>` in `bots/config.json`, from 1 to 8, lets a pass run up to that many bots at once. A bot that works in its own worktree or under a read-only sandbox gets a lane of its own, and every bot that writes the shared checkout shares one lane, so two such bots never edit the checkout at once. One bot's requests always run one after another.
+One pass runs one request at a time by default, so a long run holds every other bot's request. `"drainLanes": <n>` in `bots/config.json`, from 1 to 8, lets a pass run up to that many bots at once. A bot that works in its own worktree or under a read-only sandbox gets a lane of its own, and every bot that writes the shared checkout shares one lane, so two such bots never edit the checkout at once. A bot worktree still links the shared paths into the checkout, `node_modules` and `dist` by default or the `worktreeSharedPaths` list, so two worktree bots in different lanes can write those at once. Leave `drainLanes` unset when your bots build or install into them. One bot's requests always run one after another.
 
-A drain that died after it claimed a request leaves the request claimed. The next pass looks for a sign the request was dispatched: a lease side file that names it, or a run record of it. With none, the request goes back to the queue and counts one attempt. With one, it goes to quarantine as `claim-orphaned` with that sign in its detail, because running it again could repeat what the run already did.
+A drain that died after it claimed a request leaves the request claimed. The next pass looks for a sign the request was dispatched: a lease side file that names it, or a run record of it. With none, the request goes back to the queue and counts one attempt. With one, it goes to quarantine as `claim-orphaned` with that sign in its detail, because running it again could repeat what the run already did. A bot that says `recovery: true` in its `BOT.md` gets such a request run again instead, at most twice in a day, and the drain line says `claim-recovered`. The run's prompt names the run it recovers and tells it to check what that run already did, such as files, commits or messages, before it acts. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it. A third orphan within the day is quarantined with `recovered twice in the last day` in its detail.
 
 ### 5.6 Missed slots and full access
 

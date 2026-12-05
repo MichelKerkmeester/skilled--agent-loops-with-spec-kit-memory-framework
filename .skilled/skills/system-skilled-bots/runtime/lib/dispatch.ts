@@ -172,6 +172,8 @@ export interface DispatchInput {
   session?: { id: string; phase: SessionPhase };
   /** Ends the child early; the caller names why. */
   abortSignal?: AbortSignal;
+  /** Called whenever the child writes to stderr, so a stall watch counts that as work. */
+  onActivity?: () => void;
 }
 
 /** Whether a run starts a harness session of its own or reopens the one an earlier run left. */
@@ -547,6 +549,11 @@ export function checkPromptBudget(prompt: string, block = 'resume', conversation
  * it always did. The bound is checked on the joined output, never on a block,
  * so a refusal names the block that crossed the line.
  */
+/** The fixed line a recovery run reads: what it recovers and that it checks before it acts. */
+export function recoveryLine(interruptedRunId: string): string {
+  return `This run recovers run ${interruptedRunId}, which a dead drain had started for the same request and which may have done part of the work. Before you change anything, check what that run already did, such as files written, commits, messages sent or tickets opened, and do not repeat an action that already happened. Then finish what is left.`;
+}
+
 export function buildBotPrompt(input: {
   body: string;
   specFolder: string | null;
@@ -572,6 +579,8 @@ export function buildBotPrompt(input: {
   requestSource?: string | null;
   /** True for a request that carries a conversation block, which is the only prompt the budget may cut. */
   conversation?: boolean;
+  /** The interrupted run this run recovers, so the prompt tells it to check what already happened. */
+  recoveryOf?: string | null;
 }): Result<string> {
   const blocks: Array<{ name: string; lines: string[] }> = [
     {
@@ -605,6 +614,13 @@ export function buildBotPrompt(input: {
       lines: [
         `If you reach a decision only a person can make, print one line that starts with ${DECISION_MARKER.trim()} followed by the question, then optionally one ${OPTION_MARKER.trim()} line per choice, and stop. Do not guess.`,
       ],
+    },
+    {
+      name: 'recovery',
+      lines:
+        typeof input.recoveryOf === 'string' && input.recoveryOf !== ''
+          ? ['', recoveryLine(input.recoveryOf)]
+          : [],
     },
     { name: 'body', lines: ['', input.body] },
     {
@@ -984,6 +1000,7 @@ async function dispatchInLineage(input: DispatchInput, lineageDir: string | null
     },
     timeoutGraceMs: DISPATCH_KILL_GRACE_MS,
     ...(input.abortSignal !== undefined ? { abortSignal: input.abortSignal } : {}),
+    ...(input.onActivity !== undefined ? { onStderrActivity: input.onActivity } : {}),
   });
   const elapsedMs = Date.now() - started;
 

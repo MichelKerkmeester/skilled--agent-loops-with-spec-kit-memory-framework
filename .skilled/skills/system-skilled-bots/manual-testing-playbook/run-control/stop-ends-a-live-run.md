@@ -1,7 +1,7 @@
 ---
 title: "BOT-145 -- bots stop ends a live run and records it as stopped by the operator"
 description: "This scenario validates run control and recovery for `BOT-145`. It focuses on `bots stop <bot>` ending the bot's run in flight, the run recording `stopped-by-operator`, and a second stop finding nothing to stop."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-145 -- bots stop ends a live run and records it as stopped by the operator
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-`bots stop <bot>` writes a stop request beside each live run's lease. The run reads it within a second, ends its child's process group, SIGTERM first and SIGKILL after a grace, and records exit `stopped-by-operator`, class `operator`, with `by <name>` as detail. The verb waits up to 20 seconds and prints `bots: <bot> run <run id> stopped` once the run has closed. A stop with no live run exits 4 with `no-live-run`. A stopped run counts toward no failure streak and a stopped request is not retried.
+`bots stop <bot>` writes a stop request beside each live run's lease. The run reads it within a second, ends its child's process group, SIGTERM first and SIGKILL after a grace, and records exit `stopped-by-operator`, class `operator`, with `by <name>` as detail. The verb waits up to 20 seconds and, once the run has closed, reads its record: it prints `bots: <bot> run <run id> stopped` only when the record names `stopped-by-operator`, and `bots: <bot> run <run id> ended <reason> before the stop` for a run that ended on its own first. A stop with no live run exits 4 with `no-live-run`. A stopped run counts toward no failure streak and a stopped request is not retried.
 
 ### Why This Matters
 
@@ -111,7 +111,7 @@ The stop line and exit, the run exit and seconds, `$W/run.log`, the `records` ro
 
 - **Pass**: the stop ends the run, the record names `stopped-by-operator` with class `operator`, and the second stop exits 4.
 - **Fail**: the run continues past the stop, the record names another reason, or the second stop exits 0.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: when the model finished before the stop, the stop exits 4 and the run is a SKIP for timing, never a FAIL.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: when the model finished before the stop, the stop exits 4 or prints `ended converged before the stop`, and the run is a SKIP for timing, never a FAIL.
 
 ### Failure Triage
 

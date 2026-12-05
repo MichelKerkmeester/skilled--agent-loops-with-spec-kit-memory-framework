@@ -97,10 +97,10 @@ $ git show b9800a3dc31:.skilled/skills/system-skilled-bots/runtime/lib/request-d
 ### In Scope
 - 1.5 provider outage class that waits; 1.11 postcheck; 1.7 no-update outcome; 1.6 orphan triage by dispatch evidence (the safe half); 1.8 harness session resume; 1.9 `bots stop`; 1.10 drain lanes with a cap; 1.13 stall watchdog and live progress; 1.12 until continuation with a count cap (operator ruling Q142).
 - Inherited: activity `reason`, `detail` and `bots activity --explain`; `bots runs show`; the `waitingElsewhere` count; `bots ui --bell-failed`; the deferred-chat notice; the IO-31 flake.
-- Scenarios BOT-140 to BOT-153 and the docs that describe each behaviour.
+- Scenarios BOT-140 to BOT-154 and the docs that describe each behaviour.
+- The review r1 fixes (three P1, seven P2) and the 1.6 recovery preamble, built opt-in by operator ruling Q156.
 
 ### Out of Scope
-- The 1.6 recovery preamble, a bounded opt-in re-run of an orphan with evidence. Not built in this lane; section 12 asks the operator.
 - The screen halves of 1.9, 1.13, 2.2, 2.3 and 2.8, which child 007 draws from the fields listed in `implementation-summary.md`.
 - The send-order drain, already built by child 004 as `listInboxInSendOrder` and run by BOT-117 turn 4.
 
@@ -152,6 +152,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-012 | The IO-31 flake's cause is fixed | Red under a tight hook budget, green after |
 | REQ-013 | Every behaviour has a scenario run twice by an external worker | `evidence/scenario-runs.md` rows; validator `violations=0` |
 | REQ-014 | The docs describe what the code does | ARCHITECTURE, USER-GUIDE, the catalogs and the creation reference |
+| REQ-015 | Every review r1 finding is fixed, the behaviour ones red first | `evidence/r1/red.txt` red, `evidence/r1/green.txt` green |
+| REQ-016 | `recovery: true` re-runs an orphan that had started, at most twice a day, as a run told it recovers | `T/orphan-recovery.vitest.ts`, BOT-154 |
 <!-- /ANCHOR:requirements -->
 
 ---
@@ -161,7 +163,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - **SC-001**: The Measured Behavior grep prints a count for each new name in the lane's tree.
 - **SC-002**: `npm test` and `npm run typecheck` in the bots runtime exit 0 through `suite-lock.sh`, and so do the deep-loop suite and typecheck.
-- **SC-003**: Each scenario BOT-140 to BOT-153 has a stub row and an external row in `evidence/scenario-runs.md`.
+- **SC-003**: Each scenario BOT-140 to BOT-154 has a stub row and an external row in `evidence/scenario-runs.md`.
 <!-- /ANCHOR:success-criteria -->
 
 ---
@@ -253,7 +255,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 ## 12. OPEN QUESTIONS
 
-- The 1.6 recovery preamble: build it in a later child as an opt-in per-bot key with at most two recoveries a day, reopening the harness session through the seed, or waive it? The lane recommends a later child, because a re-run of an orphan that did dispatch can repeat a side effect and needs its own review.
+- Resolved by operator ruling Q156: the 1.6 recovery preamble is built in the r1 fix round, opt-in with `recovery: true`, at most two recoveries a day, and goes through the r2 review.
 <!-- /ANCHOR:questions -->
 
 ---

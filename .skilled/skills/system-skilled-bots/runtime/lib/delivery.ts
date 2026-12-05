@@ -168,10 +168,11 @@ export function parseTarget(target: string): { channel: string; known: boolean }
  *
  * @returns One `queued` entry per target, or the single no-send entry.
  */
-export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit, replyTarget: string | null = null, failureStreak: number | null = null, noUpdate = false): DeliveryEntry[] {
+export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit, replyTarget: string | null = null, failureStreak: number | null = null, noUpdate = false, queued = false): DeliveryEntry[] {
   if (exit.refusal !== undefined && exit.refusal !== null && exit.class === null) return [{ ...NO_SEND_ENTRY }];
-  // A provider outage sends the request back to wait, so its run tells nobody: the retry answers.
-  if (exit.reason === PROVIDER_UNAVAILABLE) return [{ ...NO_SEND_ENTRY, evidence: PROVIDER_UNAVAILABLE }];
+  // A queued request that met a provider outage waits in the queue and its retry answers, so its run tells
+  // nobody. A scheduled or manual run has no retry behind it, so it tells its targets like any failure.
+  if (exit.reason === PROVIDER_UNAVAILABLE && queued) return [{ ...NO_SEND_ENTRY, evidence: PROVIDER_UNAVAILABLE }];
   const parked = exit.reason === AWAITING_DECISION && exit.needsYouItemId !== null;
   const failed = exit.class !== null && !parked;
   // A refusal is not part of the streak, so a classed one always tells its targets.

@@ -92,8 +92,8 @@ import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledg
 import { EXIT_CODES, REFUSAL_CAUSES, resolveBotContext } from './run-context.js';
 import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
 import { cronExpressions } from './routine.js';
-import { AWAITING_DECISION, POSTCHECK_FAILED, PROVIDER_UNAVAILABLE, readRunRecord, RESULT_EVENT_UNRECORDED, STOPPED_BY_OPERATOR, STREAK_EXEMPT_REASONS, writeRunRecord } from './run-record.js';
-import { readStopRequest, STALLED, stopFile } from './run-control.js';
+import { AWAITING_DECISION, POSTCHECK_FAILED, PROVIDER_UNAVAILABLE, readRunRecord, RESULT_EVENT_UNRECORDED, STALLED, STOPPED_BY_OPERATOR, streakExempt, writeRunRecord } from './run-record.js';
+import { readStopRequest, stopFile } from './run-control.js';
 import { createSecretMatcher } from './secret-matcher.js';
 import { resolveSecret, secretEnvKey } from './secrets.js';
 import { loadSkills, renderSkillsPrompt, resolveSkillPins } from './skills.js';
@@ -195,6 +195,8 @@ export type RunRequest =
       conversationId?: string | null;
       /** The idempotency key of the queued request, written on the record so a run names the event that started it. */
       eventKey?: string | null;
+      /** The run a dead drain had started for this request, set when the request is run again as a recovery. */
+      recoveryOf?: string | null;
     }
   | {
       kind: 'resume';
@@ -300,6 +302,7 @@ export interface RecordSeed {
   /** Absent in a lease side file written before queued runs carried a slot. */
   firedSlot?: string | null;
   /** The queued request's event key. Absent in a lease side file written before runs carried it. */
+  recoveryOf?: string | null;
   eventKey?: string | null;
   source: string;
   dispatchedAt: string;
@@ -439,6 +442,7 @@ function buildRecord(
       firedSlot: seed.firedSlot ?? null,
       resumedItemId: seed.resumedItemId,
       eventKey: seed.eventKey ?? null,
+      ...(seed.recoveryOf ? { recoveryOf: seed.recoveryOf } : {}),
       ...(seed.grant ? { grant: seed.grant } : {}),
     },
     dispatch: {
@@ -463,7 +467,7 @@ function buildRecord(
     posture: seed.posture,
     exit,
     evidence: seed.evidence,
-    delivery: resolveDeliveryEntries(seed.delivery ?? null, exit, seed.replyTarget ?? null, seed.failureStreak ?? null, seed.noUpdate === true),
+    delivery: resolveDeliveryEntries(seed.delivery ?? null, exit, seed.replyTarget ?? null, seed.failureStreak ?? null, seed.noUpdate === true, seed.requestId !== null && seed.requestId !== undefined),
     actor: seed.actor ?? null,
     answeredBy: seed.answeredBy ?? null,
     until: extra.until ?? null,
@@ -1039,6 +1043,33 @@ function placeWorkingLine(prompt: string, place: WorkingPlace): Result<string> {
   return { ok: true, value: lines.join('\n') };
 }
 
+/**
+ * The harness session of an interrupted run a recovery reopens. A record that names its session
+ * gives it when the kind and folder match. A run killed before its record was written has none,
+ * and its session id is the one derived from its run id, the same id it was started under.
+ */
+function recoveredHarnessSession(context: BotContext, interruptedRunId: string, kind: string, workDir: string): { kind: string; id: string; folder: string } | null {
+  if (!isSafeSegment(interruptedRunId)) return null;
+  const read = readRunRecord(context.stateRoot, context.identity, interruptedRunId);
+  if (!read.ok) return { kind, id: sessionIdFor(interruptedRunId), folder: workDir };
+  const session = read.value.record.harnessSession;
+  if (session === undefined) return null;
+  return { kind: session.kind, id: session.id, folder: read.value.record.evidence.worktreePath ?? read.value.record.identity.repositoryPath };
+}
+
+/**
+ * The continuation series a run belongs to: the key of the queued continuation it was, or, for
+ * the resume of a parked run, the series that parked run belonged to, or a series rooted at the
+ * parked run when it was the first of one. A resume therefore never starts a fresh count.
+ */
+function continuationSeries(context: BotContext, request: RunRequest, resumeItem: NeedsYouItem | null): { root: string; count: number } | null {
+  if (request.kind === 'queued') return request.source === CONTINUE_SOURCE ? parseContinueKey(request.eventKey) : null;
+  if (request.kind !== 'resume' || resumeItem === null) return null;
+  const parked = readRunRecord(context.stateRoot, context.identity, resumeItem.runId);
+  if (!parked.ok) return null;
+  return parseContinueKey(parked.value.record.request.eventKey) ?? { root: resumeItem.runId, count: 0 };
+}
+
 /** The harness session a parked run's child ran in and the folder it worked in, or null when its record names none. */
 function parkedHarnessSession(context: BotContext, parkedRunId: string): { kind: string; id: string; folder: string } | null {
   const parked = readRunRecord(context.stateRoot, context.identity, parkedRunId);
@@ -1151,6 +1182,7 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     resumedItemId: request.kind === 'resume' ? request.itemId : null,
     firedSlot: request.kind === 'queued' ? request.firedSlot : null,
     eventKey: request.kind === 'queued' ? request.eventKey ?? null : null,
+    recoveryOf: request.kind === 'queued' ? request.recoveryOf ?? null : null,
     source: request.kind === 'queued' ? request.source : request.kind === 'scheduled' ? SCHEDULE_SOURCE : request.kind,
     dispatchedAt: new Date().toISOString(),
     declared: definition?.budget ?? { maxIterations: 0, maxDurationMinutes: 0, timeoutSeconds: 0 },
@@ -1312,11 +1344,13 @@ async function runSeeded(
     );
   }
   // A continuation goes on from the run it names. A newer run of the bot since then has already
-  // gone on from there, so the continuation is refused rather than repeat that work.
+  // gone on from there, so the continuation is refused rather than repeat that work. Run ids sort
+  // by their start, and only a newer one counts: the run that queued this continuation records
+  // itself after queueing it, so a drain may read an older last run here.
   const series = request.kind === 'queued' && request.source === CONTINUE_SOURCE ? parseContinueKey(request.eventKey) : null;
   if (series !== null) {
     const last = readRoutineState(context.stateRoot, context.identity, input.botId).state.lastRunId;
-    if (last !== null && last !== series.previous) {
+    if (last !== null && last > series.previous) {
       return refusalRecord(context.stateRoot, seed, 'continuation-superseded', `run ${last} is newer than run ${series.previous}`, null, null);
     }
   }
@@ -1619,6 +1653,7 @@ async function runSeeded(
         memoryBlocks: memory.map(({ block }) => block),
         skillBlocks: renderSkillsPrompt(context.skilledTree, loadedSkills),
         requestPrompt,
+        recoveryOf: request.kind === 'queued' ? request.recoveryOf ?? null : null,
         conversation: conversationRequest,
       });
       if (!built.ok) {
@@ -1653,7 +1688,11 @@ async function runSeeded(
     // else starts cold, which is the resumed prompt alone.
     let session: { id: string; phase: SessionPhase } | undefined;
     if (harnessSessionArgs(kind, runId, 'start') !== null) {
-      const parkedSession = resumeItem !== null ? parkedHarnessSession(context, resumeItem.runId) : null;
+      const recovering = request.kind === 'queued' ? request.recoveryOf ?? null : null;
+      // A recovery reopens the session of the run it recovers, so the child sees what that run had done.
+      const parkedSession = resumeItem !== null
+        ? parkedHarnessSession(context, resumeItem.runId)
+        : recovering !== null ? recoveredHarnessSession(context, recovering, kind, workDir) : null;
       const reopen = parkedSession !== null
         && parkedSession.kind === kind
         && parkedSession.folder === workDir
@@ -1667,7 +1706,7 @@ async function runSeeded(
     observe(seed, 'dispatching', 'running', { model: posture.value.posture.model, sandbox: posture.value.posture.sandbox });
     // The control timer reads two things while the child works: a stop request an operator wrote
     // beside the lease for this run, and, for a bot that declares a stall bound, how long the
-    // child's output log has not grown. Either ends the child's group through the abort signal,
+    // child has written nothing, neither to its output log nor to stderr. Either ends the child's group through the abort signal,
     // and the run is recorded under its own reason rather than as the crash the kill would read as.
     const control = new AbortController();
     let ended: { reason: string; class: FailureClass; detail: string } | null = null;
@@ -1720,6 +1759,10 @@ async function runSeeded(
         ...(input.guard !== undefined ? { guard: input.guard } : {}),
         ...(session !== undefined ? { session } : {}),
         abortSignal: control.signal,
+        // A child that reports on stderr is working even while its stdout log stands still.
+        onActivity: () => {
+          lastGrowth = Date.now();
+        },
       });
     } finally {
       clearInterval(controlTimer);
@@ -2012,7 +2055,7 @@ async function runSeeded(
       // slot. The key names the series and the count, so a series is queued at most once per count.
       const continues = definition.routine?.continues ?? null;
       if (!met && continues !== null) {
-        const current = request.kind === 'queued' && request.source === CONTINUE_SOURCE ? parseContinueKey(request.eventKey) : null;
+        const current = continuationSeries(context, request, resumeItem);
         const next = { root: current?.root ?? runId, count: (current?.count ?? 0) + 1 };
         if (next.count <= continues) {
           const built = buildRequest({
@@ -2029,8 +2072,8 @@ async function runSeeded(
     }
     // The streak is read only for a failed run, so a fire that completes or is refused never lists the records.
     let failureCount = 0;
-    // A provider outage or an operator's stop is not the bot's failure, so it neither counts nor tells anyone about a streak.
-    const counted = result.kind === 'failed' && !STREAK_EXEMPT_REASONS.has(result.reason);
+    // An operator's stop, a stall and a queued run's provider outage are not the bot's failure, so none counts or tells anyone about a streak.
+    const counted = result.kind === 'failed' && !streakExempt(result.reason, request.kind === 'queued' || request.kind === 'resume');
     if (counted) {
       failureCount = failureStreak(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold) + 1;
       // A first notice that never went out leaves the streak untold, so this failure tells its targets again.

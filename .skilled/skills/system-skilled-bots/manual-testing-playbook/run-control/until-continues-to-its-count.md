@@ -1,7 +1,7 @@
 ---
 title: "BOT-148 -- A routine whose until check is not met continues at once, up to its count"
 description: "This scenario validates run control and recovery for `BOT-148`. It focuses on `continue: <n>` in a routine block queuing one continuation after an unmet until check, keyed by the series, and stopping at the count."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-148 -- A routine whose until check is not met continues at once, up to its count
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-A routine whose `until_check` exits non-zero after a completed run used to wait for its next slot. With `continue: <n>` in its routine block, from 1 to 10, the run queues one continuation with source `continue`, keyed `continue:<first run>:<count>:<this run>`, and the next drain runs it. The series stops when the check passes or the count is spent. A continuation that finds a newer run of the bot than the one it continues is refused as `continuation-superseded`, so it never repeats work a later run did. `continue` without an `until_check` is refused by the checker.
+A routine whose `until_check` exits non-zero after a completed run used to wait for its next slot. With `continue: <n>` in its routine block, from 1 to 10, the run queues one continuation with source `continue`, keyed `continue:<first run>:<count>:<this run>`, and the next drain runs it. The series stops when the check passes or the count is spent. A continuation that finds a newer run of the bot than the one it continues is refused as `continuation-superseded`, so it never repeats work a later run did; a last run older than the one it continues does not refuse it, and a resumed continuation keeps its series and count. `continue` without an `until_check` is refused by the checker.
 
 ### Why This Matters
 

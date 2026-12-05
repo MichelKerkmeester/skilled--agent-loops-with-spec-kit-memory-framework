@@ -15,7 +15,7 @@ import { join } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { ownerAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
-import { STOPPED_BY_OPERATOR } from './run-record.js';
+import { readRunRecord, STALLED, STOPPED_BY_OPERATOR } from './run-record.js';
 import { identityStatePaths } from './state-root.js';
 
 import type { RunProgress } from './activity.js';
@@ -25,10 +25,7 @@ import type { Result } from './repo-config.js';
 // 1. TYPES & CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-export { STOPPED_BY_OPERATOR };
-
-/** The exit of a run whose child wrote nothing to its output for the bot's stall bound. */
-export const STALLED = 'stalled';
+export { STALLED, STOPPED_BY_OPERATOR };
 
 /** One run in flight, read from its lease side file, whose owner is alive. */
 export interface LiveRunFile {
@@ -200,4 +197,16 @@ function lastEventWord(path: string, size: number): string | null {
     return word !== null && EVENT_WORD.test(word) ? word : null;
   }
   return null;
+}
+
+/**
+ * The line `bots stop` prints for a run that has left the live list. A stop is
+ * read only while the child works, so a run that was already past its dispatch,
+ * or that finished before the request landed, ended on its own reason.
+ */
+export function stopOutcomeLine(stateRoot: string, identity: string, botId: string, runId: string): string {
+  const read = readRunRecord(stateRoot, identity, runId);
+  if (!read.ok) return `bots: ${botId} run ${runId} ended; its record does not read yet`;
+  const reason = read.value.record.exit.reason;
+  return reason === STOPPED_BY_OPERATOR ? `bots: ${botId} run ${runId} stopped` : `bots: ${botId} run ${runId} ended ${reason} before the stop`;
 }

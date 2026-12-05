@@ -1,7 +1,7 @@
 ---
 title: "BOT-146 -- With drainLanes set, a quick bot runs beside a slow one instead of waiting for it"
 description: "This scenario validates run control and recovery for `BOT-146`. It focuses on `drainLanes` in the bots config letting one drain pass run bots that cannot collide side by side, capped at the count."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-146 -- With drainLanes set, a quick bot runs beside a slow one instead of waiting for it
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-One drain pass used to run each request in turn, so a slow run held every other bot's request, a chat reply included. With `"drainLanes": <1..8>` in bots/config.json, a pass groups the inbox by bot and runs up to that many bots at once. Only a bot that works in its own worktree or under a read-only sandbox gets a lane of its own; every bot that writes the shared checkout shares one serial lane. Without the key the pass stays serial. The block runs the same two requests twice, once with `drainLanes: 2` and once without, and compares when each run was dispatched.
+One drain pass used to run each request in turn, so a slow run held every other bot's request, a chat reply included. With `"drainLanes": <1..8>` in bots/config.json, a pass groups the inbox by bot and runs up to that many bots at once. Only a bot that works in its own worktree or under a read-only sandbox gets a lane of its own; every bot that writes the shared checkout shares one serial lane. A bot worktree still links the shared paths such as `node_modules` and `dist`, so lanes do not keep two worktree bots from writing those at once. Without the key the pass stays serial. The block runs the same two requests twice, once with `drainLanes: 2` and once without, and compares when each run was dispatched.
 
 ### Why This Matters
 

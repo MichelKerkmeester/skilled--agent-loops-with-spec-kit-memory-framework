@@ -152,6 +152,20 @@ export const TARGET_MISMATCH_REASON = 'target-mismatch';
  */
 export const ORPHANED_CLAIM_REASON = 'claim-orphaned';
 
+/** The line reason of an orphan that had started and goes back to the queue as a recovery. */
+export const RECOVERED_CLAIM_REASON = 'claim-recovered';
+
+/** How many recoveries one request may have within RECOVERY_WINDOW_MS. */
+const RECOVERY_LIMIT = 2;
+const RECOVERY_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** Whether a bot's definition opts in to recovery; a definition that does not read does not. */
+function botRecovers(checkoutRoot: string, botId: string): boolean {
+  if (!isSafeSegment(botId)) return false;
+  const definition = readDefinition(definitionPath(checkoutRoot, botId));
+  return definition.ok && definition.value.recovery === true;
+}
+
 /** Refusals that would hit every request alike, so the pass stops instead of quarantining. */
 const ENVIRONMENT_CAUSES = new Set(['identity-unknown', 'run-folder-refused']);
 
@@ -343,7 +357,7 @@ function promptAtDispatch(stateRoot: string, identity: string, request: QueuedRe
  * request with neither was never dispatched. Run ids sort by their start time, so only records
  * of runs that started after the claim, less a minute of clock slack, are read.
  */
-export function dispatchEvidence(stateRoot: string, identity: string, requestId: string, claimedAt: string | null): string | null {
+export function dispatchEvidence(stateRoot: string, identity: string, requestId: string, claimedAt: string | null): { text: string; runId: string | null } | null {
   const paths = identityStatePaths(stateRoot, identity);
   let leases: string[] = [];
   try {
@@ -353,11 +367,14 @@ export function dispatchEvidence(stateRoot: string, identity: string, requestId:
   }
   for (const name of leases) {
     try {
-      const side = JSON.parse(readFileSync(join(paths.leases, name), 'utf8')) as { seed?: { requestId?: unknown } };
-      if (side.seed?.requestId === requestId) return `lease side file ${name}`;
+      const side = JSON.parse(readFileSync(join(paths.leases, name), 'utf8')) as { seed?: { requestId?: unknown; runId?: unknown } };
+      if (side.seed?.requestId === requestId) {
+        const runId = typeof side.seed.runId === 'string' && isSafeSegment(side.seed.runId) ? side.seed.runId : null;
+        return { text: `lease side file ${name}`, runId };
+      }
     } catch {
       // A side file that does not read may still be a run of this request, so it counts.
-      return `unreadable lease side file ${name}`;
+      return { text: `unreadable lease side file ${name}`, runId: null };
     }
   }
   const since = claimedAt === null || Number.isNaN(Date.parse(claimedAt)) ? '' : runIdStamp(new Date(Date.parse(claimedAt) - 60_000));
@@ -370,7 +387,7 @@ export function dispatchEvidence(stateRoot: string, identity: string, requestId:
   for (const name of records) {
     try {
       const record = JSON.parse(readFileSync(join(paths.records, name), 'utf8')) as { request?: { requestId?: unknown } };
-      if (record.request?.requestId === requestId) return `run record ${name.replace(/\.json$/, '')}`;
+      if (record.request?.requestId === requestId) return { text: `run record ${name.replace(/\.json$/, '')}`, runId: name.replace(/\.json$/, '') };
     } catch {
       // A torn record is no evidence of this request.
     }
@@ -388,9 +405,11 @@ const SHARED_LANE = 'shared';
 
 /**
  * The lane one inbox entry runs in. A bot that works in a worktree of its own or under a
- * read-only sandbox cannot write what another bot works on, so it gets a lane of its own and
- * may run beside other bots. Every other bot, and an entry whose bot or definition does not
- * read, runs in the shared lane, one request at a time, as a serial pass would run it.
+ * read-only sandbox does not edit the shared checkout's tracked files, so it gets a lane of its
+ * own and may run beside other bots. A bot worktree still links the shared paths, such as
+ * node_modules and dist, so two lanes may write those at once. Every other bot, and an entry
+ * whose bot or definition does not read, runs in the shared lane, one request at a time, as a
+ * serial pass would run it.
  */
 function laneOf(checkoutRoot: string, config: RepoConfig, inbox: string, name: string): string {
   let botId: unknown;
@@ -592,7 +611,28 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         continue;
       }
     }
-    const why = evidence === null ? `${detail}; never dispatched, no attempt left` : `${detail}; ${evidence}`;
+    // A bot that opted in to recovery gets an orphan that had started run again, at most twice a day,
+    // and its run is told it recovers the interrupted one so it checks what already happened.
+    let recoveredTwice = false;
+    if (evidence !== null) {
+      const parsed = readClaimed(folders, name);
+      if (parsed.ok && !atRetryBound(parsed.value) && botRecovers(input.checkoutRoot, parsed.value.workflowId)) {
+        const at = now();
+        const recent = (parsed.value.recovery?.at ?? []).filter((stamp) => at.getTime() - Date.parse(stamp) < RECOVERY_WINDOW_MS);
+        if (recent.length < RECOVERY_LIMIT) {
+          const runId = evidence.runId ?? parsed.value.recovery?.runId ?? null;
+          const back = retryRequest(folders, name, { ...parsed.value, recovery: { runId: runId ?? requestId, at: [...recent, at.toISOString()] } }, at);
+          if (!back.ok && back.reason === 'request-vanished') continue;
+          if (!back.ok) return back;
+          lines.push({ requestId, outcome: 'retry', reason: RECOVERED_CLAIM_REASON, runId: null, run: null, reply: null });
+          continue;
+        }
+        recoveredTwice = true;
+      }
+    }
+    const why = evidence === null
+      ? `${detail}; never dispatched, no attempt left`
+      : `${detail}; ${evidence.text}${recoveredTwice ? `; recovered twice in the last day` : ''}`;
     const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, why, now());
     // A pass that started beside this one quarantined the orphan first and reports it itself.
     if (!moved.ok && moved.reason === 'request-vanished') continue;
@@ -659,7 +699,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         // The runner writes the request join in the run's one record. The drain only sets the workflow group of a run it queued for a chain.
         request: request.kind === 'resume'
           ? { kind: 'resume', requestId: request.id, itemId: request.idempotencyKey, conversationId: request.conversationId ?? null, delivery: request.delivery ?? null, askedMessageId: dispatch.messageId }
-          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: dispatch.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey },
+          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: dispatch.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey, recoveryOf: request.recovery?.runId ?? null },
         ...input.runOptions,
       });
     } catch {

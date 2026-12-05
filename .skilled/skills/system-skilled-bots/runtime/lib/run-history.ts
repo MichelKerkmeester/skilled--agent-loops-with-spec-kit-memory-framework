@@ -132,9 +132,13 @@ export interface RunDetail {
   answer: string | null;
 }
 
-/** The record of one run, looked up by its id across every identity, or null when none holds it. */
-export function findRunRecord(stateRoot: string, runId: string): RunRecord | null {
+/** The record of one run, looked up by its id in one identity, or across every identity when none is named; null when none holds it. */
+export function findRunRecord(stateRoot: string, runId: string, identity: string | null = null): RunRecord | null {
   if (!isSafeSegment(runId)) return null;
+  if (identity !== null) {
+    const read = readRunRecord(stateRoot, identity, runId);
+    return read.ok ? read.value.record : null;
+  }
   for (const key of identityKeys(stateRoot)) {
     const read = readRunRecord(stateRoot, decodeURIComponent(key), runId);
     if (read.ok) return read.value.record;

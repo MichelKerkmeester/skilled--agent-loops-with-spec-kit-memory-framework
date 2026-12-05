@@ -14,3 +14,19 @@ TC EXIT 0
 EXIT 0
 PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=124 categories=18 operator=118 routing_gold_excluded=6 violations=0 warnings=0
 exit=0
+
+== review r1 round
+== bots runtime npm test (suite-lock)
+ Test Files  92 passed (92)
+      Tests  1798 passed (1798)
+EXIT 0
+== bots runtime typecheck
+TC EXIT 0
+== deep-loop npm test (suite-lock)
+ Test Files  232 passed (232)
+      Tests  4100 passed | 11 skipped (4111)
+EXIT 0
+== deep-loop typecheck
+TC EXIT 0
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=125 categories=18 operator=119 routing_gold_excluded=6 violations=0 warnings=0
+exit=0

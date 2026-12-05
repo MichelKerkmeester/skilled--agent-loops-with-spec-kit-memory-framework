@@ -87,7 +87,8 @@ describe('bots stop and the stall watchdog', () => {
     // One budget minute lasts 200 ms here, so the bound is 400 ms of silence.
     const outcome = await runBot(world.input('stall-bot', { buildCommand: longRun, controlPollMs: 50, minuteMs: 200 }));
     expect(outcome).toMatchObject({ kind: 'failed', reason: STALLED, class: 'environment' });
-    expect(failureStreak(world.stateRoot, IDENTITY, 'stall-bot')).toBe(1);
+    // A stall says the child went quiet, not that the bot is broken, so it stays out of the streak.
+    expect(failureStreak(world.stateRoot, IDENTITY, 'stall-bot')).toBe(0);
   }, 60_000);
 
   it('quarantines the request of a run an operator stopped, rather than running it again', async () => {

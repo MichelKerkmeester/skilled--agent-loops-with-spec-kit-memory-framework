@@ -17,7 +17,7 @@ import { classifyAction, clipAction } from './action-kind.js';
 import { decideApproval } from './approval-ladder.js';
 import { LOCAL_ONLY } from './definition.js';
 import { listNeedsYouItems, needsYouExpiry, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
-import { AWAITING_DECISION, readRunRecord, STREAK_EXEMPT_REASONS } from './run-record.js';
+import { AWAITING_DECISION, readRunRecord, streakExempt } from './run-record.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE } from './state-root.js';
 import { readSwitch, setSwitch } from './switches.js';
 
@@ -337,8 +337,8 @@ function streakRunsByBot(stateRoot: string, identity: string, botIds: readonly s
     const list: RunRecord[] = [];
     for (const record of records) {
       if (cutoff !== null && Date.parse(record.dispatch.dispatchedAt) <= cutoff) break;
-      // A provider outage or an operator's stop says nothing about the bot, so the count passes over it.
-      if (STREAK_EXEMPT_REASONS.has(record.exit.reason)) continue;
+      // An operator's stop, a stall and a queued run's provider outage say nothing about the bot, so the count passes over them.
+      if (streakExempt(record.exit.reason, record.request.requestId !== null)) continue;
       if (isFailedRun(record)) {
         list.push(record);
         if (list.length >= threshold) break;

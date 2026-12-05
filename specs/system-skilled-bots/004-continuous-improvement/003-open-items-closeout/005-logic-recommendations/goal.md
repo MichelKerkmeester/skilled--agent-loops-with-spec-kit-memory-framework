@@ -77,12 +77,13 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Items 1.5 to 1.13 and the inherited halves | Done | Red runs in `evidence/red/`, the new test files green |
-| Scenario runs | In Progress | `evidence/scenario-runs.md` |
+| Scenario runs | Done | `evidence/scenario-runs.md` |
+| Review r1 fixes and the Q156 recovery | Done | `evidence/r1/`, BOT-154, 14 rerun rows PASS |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| 1.6 recovery preamble | Not built in this phase; an operator question in `spec.md` section 12 |
+| 1.6 recovery preamble | Built opt-in in the r1 round by operator ruling Q156 |
 | Payload contract | The major was not bumped, because every field is additive (D1) |
 <!-- /ANCHOR:log -->

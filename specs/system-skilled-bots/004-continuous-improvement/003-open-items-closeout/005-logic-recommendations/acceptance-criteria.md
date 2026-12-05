@@ -70,6 +70,8 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-014 | REQ-014 | Given the docs, When read against the code, Then they describe each key, verb and field | ARCHITECTURE, USER-GUIDE, `skilled-bot-creation/references/bot-definition.md`, `feature-catalog/runs/run-control-and-recovery.md`, the deep-loop `executor-audit.md` | Met | - |
 | AC-015 | REQ-001 | Given the finished lane, When the bots runtime gate runs, Then `npm test` and `npm run typecheck` exit 0 | `evidence/gates.txt`: 90 files, 1783 passed, exit 0 (baseline 81, 1731); typecheck exit 0 | Met | - |
 | AC-016 | REQ-003 | Given the finished lane, When the coordinator's Opus 5.5 medium review runs, Then it leaves no P0 or P1 open | The coordinator's review record | Pending | - |
+| AC-017 | REQ-015 | Given review r1's ten findings, When each fix lands, Then its test or check fails on the base and passes after | `evidence/r1/red.txt` exit 1, `evidence/r1/green.txt` exit 0; logs in `evidence/runs/` are `.txt` and tracked; bots suite 92 files, 1798 passed | Met | - |
+| AC-018 | REQ-016 | Given `recovery: true` and an orphan whose run had started, When a drain finds it, Then it is re-queued naming the interrupted run, the run's prompt carries the recovery line, and a third orphan in a day is quarantined | `T/orphan-recovery.vitest.ts` 5 passed; BOT-154 PASS on stub and pi (`RECOVERY CHECKED`) | Met | - |
 
 ### Status values
 
@@ -94,5 +96,5 @@ Write `-` when the row is `Met`, `Unmet` or `Pending`. Write `ADR-NNN` when the 
 
 **Closeable:** No, until the review row closes.
 
-AC-001 to AC-015 are Met with evidence. AC-016 waits for the coordinator's review. The 1.6 recovery preamble has no row, because it is out of scope for this lane and asked of the operator in `spec.md` section 12.
+AC-001 to AC-015, AC-017 and AC-018 are Met with evidence. AC-016 waits for the coordinator's r2 review. The 1.6 recovery preamble is AC-018, built by operator ruling Q156.
 <!-- /ANCHOR:closure -->

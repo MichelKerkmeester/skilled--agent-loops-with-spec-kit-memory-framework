@@ -56,12 +56,25 @@ export const POSTCHECK_FAILED = 'postcheck-failed';
 /** The exit of a run an operator ended with `bots stop`. */
 export const STOPPED_BY_OPERATOR = 'stopped-by-operator';
 
+/** The exit of a run whose child wrote nothing for the bot's stall bound. */
+export const STALLED = 'stalled';
+
 /**
- * Failed exits that say nothing about the bot itself: the provider was down or
- * an operator ended the run. The failure streak passes over them, so neither
- * can switch a routine off.
+ * Failed exits that say nothing about the bot itself: an operator ended the run
+ * or its child went silent. The failure streak passes over them, so neither can
+ * switch a routine off.
  */
-export const STREAK_EXEMPT_REASONS: ReadonlySet<string> = new Set([PROVIDER_UNAVAILABLE, STOPPED_BY_OPERATOR]);
+export const STREAK_EXEMPT_REASONS: ReadonlySet<string> = new Set([STOPPED_BY_OPERATOR, STALLED]);
+
+/**
+ * Whether a failed run stays out of the failure streak. A provider outage does
+ * only for a queued run, because the queue waits and retries it; a scheduled or
+ * manual run has nothing behind it, so a provider that keeps refusing it counts
+ * and tells its targets like any other failure.
+ */
+export function streakExempt(reason: string, queued: boolean): boolean {
+  return STREAK_EXEMPT_REASONS.has(reason) || (reason === PROVIDER_UNAVAILABLE && queued);
+}
 
 /**
  * Readers that speak the loop stop-reason vocabulary see a parked run as
@@ -121,6 +134,8 @@ export interface RequestJoin {
   grant?: RequestGrant | null;
   /** The idempotency key of the queued request that started the run. Null for a manual, scheduled or resumed run, and absent on a record written before the field. */
   eventKey?: string | null;
+  /** The interrupted run a recovery run re-ran its request for; absent on every other run. */
+  recoveryOf?: string | null;
 }
 
 /** When a run was scheduled and dispatched, how late it was and which slots it skipped or held. */
@@ -446,6 +461,10 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
   }
   if (!isNullableString(record.request.resumedItemId ?? null)) {
     return { ok: false, reason: 'record-field-invalid', detail: 'request.resumedItemId' };
+  }
+  const recoveryOf = record.request.recoveryOf as unknown;
+  if (recoveryOf !== undefined && recoveryOf !== null && (typeof recoveryOf !== 'string' || !isSafeSegment(recoveryOf))) {
+    return { ok: false, reason: 'record-field-invalid', detail: 'request.recoveryOf' };
   }
   const eventKey = record.request.eventKey as unknown;
   if (eventKey !== undefined && eventKey !== null && (typeof eventKey !== 'string' || eventKey === '')) {
