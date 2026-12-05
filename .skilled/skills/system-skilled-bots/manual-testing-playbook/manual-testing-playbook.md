@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.22.0
+version: 1.3.23.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1391,7 +1391,7 @@ Verify the screen follows a light or dark switch of the terminal while keys pass
 #### Scenario Contract
 Prompt: `Make the bots screen follow my terminal when it switches between light and dark.`
 
-Expected signals: turn 1: the two `capture-pane -e -p` reads taken before and four seconds after the switch differ in their `48;2;` or `38;2;` colour sequences, the composer reads `abcdefghi`, and no row holds `11;rgb`; turn 2 under `--theme dark`: the two reads are identical; turn 3 with no background set before the start: the two reads are identical.
+Expected signals: turn 1: the two `capture-pane -e -p` reads taken before and four seconds after the switch differ in their `48;2;` or `38;2;` colour sequences, the composer reads `abcdefghi`, and no row holds `11;rgb`; turn 2 under `--theme dark`: the two reads are identical apart from the `read <age> ago` label; turn 3 with no background set before the start: the two reads are identical apart from that label.
 
 #### Test Execution
 > **Feature File:** [BOT-129](terminal-screen/theme-follow.md)

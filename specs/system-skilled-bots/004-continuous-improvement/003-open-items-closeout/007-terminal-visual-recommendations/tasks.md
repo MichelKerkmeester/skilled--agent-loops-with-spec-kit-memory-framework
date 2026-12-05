@@ -55,6 +55,11 @@ contextType: "general"
 - [x] T013 Pass a bot a list cannot show in the `Alt+J` and `Alt+K` walk (`C/src/update/lists.rs`, `C/src/state/attention.rs`). Verify: `alt_j_on_a_list_passes_a_bot_with_no_row` passes.
 - [x] T014 Rewrite the goldens, design frames and gallery, and update the docs. Verify: `BOTS_GOLDEN_WRITE=1 cargo test --locked --test golden` passes, and the gallery test passes at 151 states.
 - [x] T015 Author BOT-120 to BOT-126 and index them (`PB/`). Verify: the package validator prints `scenarios=105` and `violations=0`.
+- [x] T022 Name compact tiles by their shortest unique leading part (`C/src/components/sidebar.rs`). Verify: `a_compact_tile_reads_the_shortest_unique_leading_part` failed first (`evidence/red/compact-tile-prefix.txt`) and passes.
+- [x] T023 Mark a reply taller than the transcript (`C/src/layout/chat.rs`, `C/src/components/scroll_marker.rs`). Verify: `a_reply_taller_than_the_pane_says_more_is_below` failed first (`evidence/red/more-below-marker.txt`) and passes.
+- [x] T024 Read child 005's fields and offer `stop` (`C/src/model.rs`, `C/src/components/{activity_row,header}.rs`, `C/src/state/{messages,palette}.rs`). Verify: the field, progress, waiting-elsewhere and menu tests failed first (`evidence/red/progress-and-elsewhere-fields.txt`, `waiting-elsewhere-count.txt`, `stop-in-menu.txt`) and pass.
+- [x] T025 Follow the terminal's background live (`C/src/{app,event,terminal,lib}.rs`, `C/src/screens/mod.rs`). Verify: `a_live_probe_answer_turns_into_a_background_and_keeps_input_whole` failed first (`evidence/red/theme-follow.txt`) and passes, with `tests/panes/ground.rs` and `a_following_screen_asks_for_its_background_again`.
+- [x] T026 Author BOT-127 to BOT-130, capture `evidence/screens/step-4/`. Verify: the validator prints `scenarios=109` and `violations=0`; commits `b524a2edafb` and `551a56adb71`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -62,12 +67,12 @@ contextType: "general"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T016 Run the whole crate suite through `suite-lock.sh`. Verify: 1122 passed, 0 failed, 1 ignored at `6045d0e01d4`, against the baseline 1123; `git diff a727f995f8c HEAD` adds 27 tests and removes 28 with the retired frame, banner and status row.
+- [x] T016 Run the whole crate suite through `suite-lock.sh`. Verify: 1122 passed, 0 failed, 1 ignored at `6045d0e01d4`, and 1134 passed, 0 failed, 1 ignored with the step 4 code of `b524a2edafb`, against the baseline 1123; `git diff a727f995f8c 6045d0e01d4` adds 27 tests and removes 28 with the retired frame, banner and status row.
 - [x] T017 Run `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings`. Verify: both exit 0 with no warning printed.
-- [x] T018 Capture real frames per step (`evidence/screens/step-1/`, `step-2/`, `step-3/`). Verify: each folder holds an `index.md` and the PNGs it names.
-- [ ] T019 Run every new or changed scenario twice through `pi-worker.sh` (`evidence/scenario-runs.md`). Verify: the file holds a stub row and an external row per scenario.
+- [x] T018 Capture real frames per step (`evidence/screens/step-1/`, `step-2/`, `step-3/`, `step-4/`). Verify: each folder holds an `index.md` and the PNGs it names.
+- [x] T019 Run every new or changed scenario twice through `pi-worker.sh` (`evidence/scenario-runs.md`). Verify: the file holds a stub row and an external row per scenario.
 - [x] T020 Fix what the runs found, each with a test. Verify: `dock-text-rows.txt` and `walk-skips-rowless-bot.txt` under `evidence/red/` failed first and their tests pass now.
-- [ ] T021 Pass `validate.sh --strict` on this child. Verify: it prints `RESULT: PASSED`.
+- [x] T021 Pass `validate.sh --strict` on this child. Verify: it prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---

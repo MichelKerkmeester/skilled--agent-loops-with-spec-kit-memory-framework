@@ -1,7 +1,7 @@
 ---
 title: "BOT-129 -- The screen follows a light or dark switch of the terminal while keys pass through whole"
 description: "This scenario proves that under the system theme a terminal that answered the start-up background query is asked again, so the frame redraws for a light or dark switch within a few seconds, keys and a paste typed across the switch land whole, a theme named with --theme never changes, and a terminal that never answered keeps its start-up choice."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-129 -- The screen follows a light or dark switch of the terminal while keys pass through whole
@@ -28,7 +28,7 @@ A terminal that switches with the system light or dark mode left the screen draw
 - Real user request: `Make the bots screen follow my terminal when it switches between light and dark.`
 - Prompt: `Make the bots screen follow my terminal when it switches between light and dark.`
 - Expected execution process: build the binary, make the world, run the screen in tmux on a dark pane background, type, switch the pane to a light background, type and paste, then read the pane with its colours; repeat under --theme dark and with no background set at start.
-- Expected signals: turn 1: the two `capture-pane -e -p` reads taken before and four seconds after the switch differ in their `48;2;` or `38;2;` colour sequences, the composer reads `abcdefghi`, and no row holds `11;rgb`; turn 2 under `--theme dark`: the two reads are identical; turn 3 with no background set before the start: the two reads are identical.
+- Expected signals: turn 1: the two `capture-pane -e -p` reads taken before and four seconds after the switch differ in their `48;2;` or `38;2;` colour sequences, the composer reads `abcdefghi`, and no row holds `11;rgb`; turn 2 under `--theme dark`: the two reads are identical apart from the `read <age> ago` label; turn 3 with no background set before the start: the two reads are identical apart from that label.
 - Desired user-visible outcome: the screen redraws for the terminal's new background and keeps every key the operator typed.
 - Pass/fail: PASS if every expected signal holds. FAIL if the frame stays the same after the switch under the system theme, a key or the paste is lost or doubled, `11;rgb` text lands anywhere, or the frame changes under `--theme dark` or for a terminal that never answered.
 
@@ -83,7 +83,7 @@ printf '#!/bin/sh\nexec env %s "%s" "%s" "$@" --repo "%s"\n' "$WENV" "$NODE" "$B
 printf '#!/bin/sh\nexec env %s TERM="${TERM:-xterm-256color}" "%s" --repo "%s" --skilled-tree "%s" "$@"\n' "$WENV" "$UI" "$W/checkout" "$REPO_ROOT" > "$W/pui" && chmod +x "$W/pui"
 "$W/pbots" enable pb-chat >/dev/null 2>&1; echo "exit=$?"
 # 2. One tmux server per turn. dark and light set the pane background tmux reports.
-T="tmux -L bots-follow"
+T="tmux -L bots-follow-$$"
 dark() { $T set -p -t follow window-style 'bg=#1e1e1e'; }
 light() { $T set -p -t follow window-style 'bg=#fafafa'; }
 # Turn 1: system theme on a dark pane.
@@ -105,12 +105,12 @@ rm -rf "$W" && unset -f bot
 ### Turn 2 -- a named theme ignores the switch
 
 - Action: a new server, `dark`, then `"$W/pui" --theme dark`. Read the pane, run `light`, wait four seconds and read it again.
-- Expected: the two reads are identical.
+- Expected: the two reads are identical apart from the `read <age> ago` label, and no `48;2;` or `38;2;` sequence changed.
 
 ### Turn 3 -- a terminal that never answered keeps its choice
 
 - Action: a new server with no `dark` before the start, then `"$W/pui"`. Read the pane, run `light`, wait four seconds and read it again.
-- Expected: the two reads are identical.
+- Expected: the two reads are identical apart from the `read <age> ago` label, and no `48;2;` or `38;2;` sequence changed.
 
 ### Expected
 

@@ -95,11 +95,13 @@ test markdown_quotes_tables_and_rules_draw_as_structure ... FAILED
 - Draw a compact six-column bots column from 107 to 131 columns that keeps the detail pane, and list every defined bot with a never-run bot last and an idle mark (3.4, Q154).
 - Draw a failed or stopped row's reason on a second line from optional payload fields, and a fresh done run in bold (3.1, 2.2, 3.2).
 - Add `--no-motion` and `BOTS_NO_MOTION=1`, and draw a reply's quotes, task items, tables and rules as structure (3.3, the 006 handover).
+- Name each compact tile by the shortest leading part no other listed bot shares (Q157), follow a light or dark switch of the terminal live (3.6, Q158), and mark a reply taller than the transcript with what is below it.
+- Read child 005's runtime fields: a working row's `progress` as a now-doing line (1.13), `checkout.waitingElsewhere` as one count on the tab strip (2.8), and `stop` in the command menu sending `bots stop` (1.9), each drawing nothing where absent.
 
 ### Out of Scope
 - The runtime half of 2.2: `reason` and `detail` on activity rows, a routine's last-run reason and `bots activity --explain` - runtime files, handed to child 005.
 - `bots ui --no-motion` forwarding in `.skilled/bin/bots.cjs` - a runtime file, handed to child 005; the environment switch already passes through.
-- 3.6's re-read of the background after a theme change - needs mode-2031 reports through crossterm's input stream; the fable rates it low priority with nothing broken, and the DA1 end marker it pairs with was already in place.
+- Reading mode-2031 and DSR 996 colour-scheme reports - crossterm 0.29 holds a `CSI ?` sequence ending in `n` until a later `u` or `c` and loses every key in between (`evidence/red/crossterm-scheme-report-wedge.txt`), so the live follow asks with the OSC 11 query instead.
 - The Q148 Herdr polish mockups - built only once the operator approves them in the coverage lane.
 
 ### Files to Change
@@ -114,7 +116,8 @@ test markdown_quotes_tables_and_rules_draw_as_structure ... FAILED
 | `runtime/bots-tui/src/text/markdown.rs` | Modify | Quotes, task items, tables and rules |
 | `runtime/bots-tui/tests/*`, `design/*.md`, `tests/golden/*.txt` | Create and modify | The red tests, pinned frames, goldens and gallery states |
 | `USER-GUIDE.md`, `ARCHITECTURE.md`, `runtime/bots-tui/README.md` and the crate READMEs, `feature-catalog/terminal-screen/terminal-screen.md` | Modify | The changed behaviour |
-| `manual-testing-playbook/` | Create and modify | BOT-120 to BOT-126, the index, and the wording the runs corrected |
+| `runtime/bots-tui/src/{event,terminal}.rs`, `src/components/{header,scroll_marker}.rs`, `src/layout/chat.rs`, `src/state/{messages,palette}.rs` | Modify | The live background probe, the waiting-elsewhere count, the more-below marker and the stop verb |
+| `manual-testing-playbook/` | Create and modify | BOT-120 to BOT-130, the index, and the wording the runs corrected |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -141,6 +144,10 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-006 | `--no-motion` and `BOTS_NO_MOTION=1` hold the working mark still and the tick slow | the three no-motion tests pass and BOT-125 passes on both executors |
 | REQ-007 | A reply draws quotes, task items, tables and rules as structure | the conversation and markdown unit tests pass and BOT-126 passes on both executors |
 | REQ-008 | Every changed frame, golden, gallery state and doc matches the code | the whole crate suite, fmt, clippy and the playbook validator pass |
+| REQ-009 | A compact tile names its bot by the shortest leading part no other listed bot shares, within two cells | `a_compact_tile_reads_the_shortest_unique_leading_part` passes and BOT-127 passes on both executors |
+| REQ-010 | A reply taller than the transcript ends its last row on a marker counting the lines below and naming `Ctrl+O` | the two more-below tests in `tests/chat.rs` pass and BOT-128 passes on both executors |
+| REQ-011 | Under the system theme a terminal that answered at start is asked again, the frame follows its background, and keys, pastes and mouse events stay whole | the probe tests in `src/event.rs`, `tests/panes/ground.rs` and `a_following_screen_asks_for_its_background_again` pass and BOT-129 passes on both executors |
+| REQ-012 | A working row draws its progress, the tab strip counts waits elsewhere and the menu offers `stop`, each only where the runtime names it | the progress, field, waiting-elsewhere and menu tests pass and BOT-130 runs on both executors |
 <!-- /ANCHOR:requirements -->
 
 ---
@@ -201,8 +208,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
 
-- Should the compact column draw two letters per bot, so bots that share a first letter read apart? Recommendation: keep one letter and the glyph, and name it in the guide.
-- Should 3.6's theme follow be built? Recommendation: leave it out until a terminal user reports a stale page.
+- Resolved by Q157: a compact tile draws the shortest unique leading part, two cells at most, with a first letter and digit where two letters cannot tell bots apart.
+- Resolved by Q158: the theme follow is built, through the OSC 11 re-probe rather than mode-2031 reports.
 <!-- /ANCHOR:questions -->
 
 ---

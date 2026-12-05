@@ -56,9 +56,9 @@ Frozen choices. Changing one is an amendment.
 
 - [x] `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml`, run through `suite-lock.sh`, ends with every target `ok` and 0 failed.
 - [x] `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings` in the bots-tui crate both exit 0.
-- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-skilled-bots/manual-testing-playbook` prints `PASS` with `scenarios=105` and `violations=0`.
-- [ ] `evidence/scenario-runs.md` holds, for each of BOT-120 to BOT-126, a latest stub row and a latest external row that read PASS, or SKIP with a named blocker.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <this child> --strict` prints `RESULT: PASSED`.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-skilled-bots/manual-testing-playbook` prints `PASS` with `scenarios=109` and `violations=0`.
+- [x] `evidence/scenario-runs.md` holds, for each of BOT-120 to BOT-130, a latest stub row and a latest external row that read PASS, or SKIP with a named blocker.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <this child> --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---

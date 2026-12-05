@@ -28,3 +28,32 @@ Each run was made by a `pi-worker.sh` DeepSeek worker in a detached tmux session
 | BOT-122 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s2-122-external/stdout.txt`: the receipt names `glm-5.3-flash` |
 | BOT-123 | stub (cli-codex stand-in) | FAIL | `s2-123-stub/stdout.txt`: `Alt+J` stalled on `pb-note` on the Activity tab and never reached `pb-zeta`. Fixed red-first in step 3 (`red/walk-skips-rowless-bot.txt`), and turn 2 now reaches `pb-zeta` on the Chat tab |
 | BOT-123 | external cli-pi, llmgateway glm-5.3-flash | FAIL | `s2-123-external/stdout.txt`: the same stall, traced to `show_bot` keeping the selection; same fix |
+
+## Step 3 (release binary from `6045d0e01d4`, and the BOT-124 rerun after its turn 2 fix in `3a717ed4eae`)
+
+| Scenario | Executor/model | Result | Evidence |
+|---|---|---|---|
+| BOT-121 | external cli-pi, llmgateway glm-5.3-flash (rerun of the step 2 FAIL) | PASS | `s3-121-external/stdout.txt`: every expected signal held after the wording fix |
+| BOT-123 | stub (cli-codex stand-in) | PASS | `s3-123-stub/stdout.txt`: `Alt+J` reaches `pb-zeta` after the walk fix |
+| BOT-123 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s3-123-external/stdout.txt` |
+| BOT-124 | stub (cli-codex stand-in) | PASS | `s3-124-stub/stdout.txt` |
+| BOT-124 | external cli-pi, llmgateway glm-5.3-flash | FAIL | `s3-124-external/stdout.txt`: the selection stood on pb-note, which counts as seen, and the model did not fail its run. Turn 2 now moves the selection to pb-fail first and the external pb-fail body times out |
+| BOT-124 | stub, rerun | PASS | `s3b-124-stub/stdout.txt`: bold on the fresh row, gone once shown; it suggests reading bold off the selected row, a wording point and no defect |
+| BOT-124 | external cli-pi, llmgateway glm-5.3-flash, rerun | PASS | `s3b-124-external/stdout.txt` |
+| BOT-125 | stub (cli-codex stand-in) | PASS | `s3-125-stub/stdout.txt` |
+| BOT-125 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s3-125-external/stdout.txt`: `◑` held under both switches, the default stepped `⠴` then `⠇`; receipts name `glm-5.3-flash`. The external bot has no shell tool, so its run lasted 2.2 s, not the 8 s the body asks for; both reads still landed during the run |
+| BOT-126 | stub (cli-codex stand-in) | PASS | `s3-126-stub/stdout.txt` |
+| BOT-126 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s3-126-external/stdout.txt` |
+
+## Step 4 (release binary from `b524a2edafb`)
+
+| Scenario | Executor/model | Result | Evidence |
+|---|---|---|---|
+| BOT-127 | stub (cli-codex stand-in) | PASS | `s4-127-stub/stdout.txt`: tiles `PA`, `PB`, `A1`, `A2`, `D`, each with `○` |
+| BOT-127 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s4-127-external/stdout.txt`: same tiles; no bot runs in this scenario, so no dispatch names the model |
+| BOT-128 | stub (cli-codex stand-in) | PASS | `s4-128-stub/stdout.txt` |
+| BOT-128 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s4-128-external/stdout.txt` |
+| BOT-129 | stub (cli-codex stand-in) | PASS | `s4-129-stub/stdout.txt`: the frame's fills changed after the switch, the composer read `abcdefghi`, no `11;rgb` text. It found the playbook's fixed `tmux -L bots-follow` socket colliding with the parallel external run, and the turn 2 and 3 reads differing only on the `read <age> ago` clock; the scenario now names a per-run socket and excludes that label (wording only, not rerun) |
+| BOT-129 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s4-129-external/stdout.txt`; the scenario sends nothing to a model |
+| BOT-130 | stub (cli-codex stand-in) | PASS, 3 signals SKIP | `s4-130-stub/stdout.txt`: `stop` after `run`, the confirm line and the CLI's refusal held. SKIP with blocker for the progress line (`activity --json` names no `progress`), the count (`status --json` names no `waitingElsewhere`) and the run landing in Stopped (this tree's CLI has no `stop`): the runtime fields arrive with child 005 |
+| BOT-130 | external cli-pi, llmgateway glm-5.3-flash | PASS, same 3 signals SKIP | `s4-130-external/stdout.txt`: the same signals held and the same three skipped on the same blockers |

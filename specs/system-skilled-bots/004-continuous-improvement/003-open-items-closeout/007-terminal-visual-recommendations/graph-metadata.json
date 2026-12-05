@@ -44,14 +44,18 @@
       "implementation-summary.md",
       "evidence/red-runs.md",
       "evidence/scenario-runs.md",
+      "evidence/red/crossterm-scheme-report-wedge.txt",
       ".skilled/bin/bots.cjs",
+      "evidence/red/compact-tile-prefix.txt",
+      "evidence/red/more-below-marker.txt",
+      "evidence/red/progress-and-elsewhere-fields.txt",
+      "evidence/red/theme-follow.txt",
       ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/fold.rs",
       "evidence/red/activity-fold.txt",
       "evidence/red/compact-column-and-defined-bots.txt",
       "evidence/red/walk-skips-rowless-bot.txt",
       "evidence/red/reasons-and-done-weight.txt",
-      "evidence/red/no-motion.txt",
-      "evidence/red/markdown-blocks.txt"
+      "evidence/red/no-motion.txt"
     ],
     "entities": [
       {
@@ -103,9 +107,39 @@
         "source": "derived"
       },
       {
+        "name": "crossterm-scheme-report-wedge.txt",
+        "kind": "file",
+        "path": "evidence/red/crossterm-scheme-report-wedge.txt",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "compact-tile-prefix.txt",
+        "kind": "file",
+        "path": "evidence/red/compact-tile-prefix.txt",
+        "source": "derived"
+      },
+      {
+        "name": "more-below-marker.txt",
+        "kind": "file",
+        "path": "evidence/red/more-below-marker.txt",
+        "source": "derived"
+      },
+      {
+        "name": "progress-and-elsewhere-fields.txt",
+        "kind": "file",
+        "path": "evidence/red/progress-and-elsewhere-fields.txt",
+        "source": "derived"
+      },
+      {
+        "name": "theme-follow.txt",
+        "kind": "file",
+        "path": "evidence/red/theme-follow.txt",
         "source": "derived"
       },
       {
@@ -145,12 +179,6 @@
         "source": "derived"
       },
       {
-        "name": "markdown-blocks.txt",
-        "kind": "file",
-        "path": "evidence/red/markdown-blocks.txt",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -173,35 +201,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The screen drew five bands with no edges between its parts, counted one question in three places and lost the bots column on every laptop width below 132 columns",
     "created_at": "2026-12-05T14:20:22Z",
-    "last_save_at": "2026-12-05T23:02:27.889Z",
+    "last_save_at": "2026-12-05T23:55:13.834Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c4924179e50a02751bd175149fa99bd898eb72b6a59ed6c36d81581738d57f54",
+    "source_fingerprint": "sha256:1b01df7610d036779cd34e22913c24dd35674475ca8ddfa3e6f2ff87afc19120",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d7a84baff286434ff8bd6c50f933ebc81f3e0809a92e66e7800b9cd7c6e2c3c6",
+      "spec.md": "dcf2a8ee0acd768ce815bcacda67d9e37978238dc2c29f860cdec2cb5a39f2cb",
       "plan.md": "f385f6191f7720b78f1078bb3bc29f919d08a3d24dcd89b81cb17d43e53acd6b",
-      "tasks.md": "bcfe33ac91e67dd68d6e83e9e861a0cf34754778e15b5efe70cd46607220f029",
-      "implementation-summary.md": "8ef0e7d891a78eb172208f7464a85d46e0888b367aaeedcababa499eb790ffab"
+      "tasks.md": "6bc9428d7c6c64741766a2144dd7d285110a315c821d0ecbdc2c128646c67198",
+      "implementation-summary.md": "ae77be1b27910eb12b0822ba4c879219bd96136a27c4e4d7eea71fed824884a4"
     },
     "last_active_at": null
   }

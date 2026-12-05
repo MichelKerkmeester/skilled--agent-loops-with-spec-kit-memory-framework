@@ -51,6 +51,8 @@ The screen now has three bands: the tab strip, the body and a status bar that na
 
 Step 1 drew direction B and the six polish changes, and retired the status row and the needs-you banner. Step 2 folded Scheduled, Done, Stopped and Recurring when the list is taller than its pane, opening a group while its heading or a row of it is selected. From 107 to 131 columns a compact bots column six cells wide shows each bot's tile and state glyph beside the list and its detail pane. The column lists every bot the checkout defines, and a bot that never ran stands last with `○` and `No run yet`. Step 3 drew a failed or stopped row's reason on a second line when the activity read carries one, made a fresh done run bold until its bot is shown, added `--no-motion` and `BOTS_NO_MOTION=1`, and drew a reply's quotes, task items, tables and rules as structure. Two defects the scenario runs found were fixed red first: a 30-row terminal docked the detail, and `Alt+J` stalled on a bot a list had no row for.
 
+Step 4 carried the operator's rulings. A compact tile names its bot by the shortest leading part no other listed bot shares: one letter where it is its own, the first letters of the first two words (`PA`, `PB`), or a first letter and digit (`A1`, `A2`) where two cells cannot tell bots apart. A reply taller than the transcript ends on `↓ <n> more lines · Ctrl+O read all`. Under the system theme a terminal that answered the start-up query is asked again every three seconds, and the key loop turns each answer into a background message while keys, pastes and mouse events pass whole. The model reads child 005's `progress` and `waitingElsewhere`: a working row draws `last <event> <age> ago · <size>`, the tab strip reads `<n> waiting elsewhere`, and the command menu offers `stop`.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -64,7 +66,8 @@ Step 1 drew direction B and the six polish changes, and retired the status row a
 | `runtime/bots-tui/src/text/markdown.rs` | Modified | Quotes, task items, tables and rules |
 | `runtime/bots-tui/tests/`, `design/`, `tests/golden/` | Created and modified | `tests/panes/fold.rs`, `tests/panes/column.rs`, pins, goldens, design frames and new gallery states |
 | `USER-GUIDE.md`, `ARCHITECTURE.md`, `feature-catalog/terminal-screen/terminal-screen.md`, crate READMEs | Modified | The changed behaviour |
-| `manual-testing-playbook/` | Created and modified | BOT-120 to BOT-126, the index, and BOT-066, BOT-076, BOT-121 and BOT-123 wording the runs corrected |
+| `runtime/bots-tui/src/{event,terminal}.rs`, `src/components/{header,scroll_marker}.rs`, `src/layout/chat.rs`, `src/state/{messages,palette}.rs`, `src/screens/mod.rs` | Modified | The live background probe, the waiting count, the more-below marker, the stop verb and the live ground |
+| `manual-testing-playbook/` | Created and modified | BOT-120 to BOT-130, the index, and BOT-066, BOT-076, BOT-121 and BOT-123 wording the runs corrected |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -72,7 +75,7 @@ Step 1 drew direction B and the six polish changes, and retired the status row a
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Three steps, each one commit with its real frames under `evidence/screens/<step>/`: step 1 at `75b3b13a07b`, `b16676a1ced` and `462051ae830`, step 2 at `775d76dc1a2`, step 3 at `6045d0e01d4`. Each behaviour was pinned by a failing test first (`evidence/red-runs.md`, 22 red outputs). The goldens and design frames were rewritten and read back. Each new or changed scenario ran on the release binary through an external DeepSeek pi worker, once on the stub and once on a `cli-pi` bot on llmgateway `glm-5.3-flash` (`evidence/scenario-runs.md`). The whole suite ran through `suite-lock.sh`.
+Three steps, each one commit with its real frames under `evidence/screens/<step>/`: step 1 at `75b3b13a07b`, `b16676a1ced` and `462051ae830`, step 2 at `775d76dc1a2`, step 3 at `6045d0e01d4`, step 4 at `b524a2edafb` with its screens at `551a56adb71`. Each behaviour was pinned by a failing test first (`evidence/red-runs.md`, 29 red outputs). The goldens and design frames were rewritten and read back. Each new or changed scenario ran on the release binary through an external DeepSeek pi worker, once on the stub and once on a `cli-pi` bot on llmgateway `glm-5.3-flash` (`evidence/scenario-runs.md`). The whole suite ran through `suite-lock.sh`.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -90,6 +93,9 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 | A fresh result takes a weight, not a colour | The sheet's tests hold that Mono keeps every weight |
 | A table wider than the reply keeps its rows as typed | Cutting a cell hides text the reader cannot scroll to |
 | On a list the walk passes a bot with no row | Without it `Alt+J` stalled on a never-run bot and never wrapped |
+| A tile holds two cells at most, a first letter and digit past that | The compact column has four inner cells and the state glyph keeps the last |
+| The theme follow re-asks OSC 11 instead of reading mode-2031 reports | crossterm 0.29 loses every key after a `CSI ?...n` report until a `u` or `c` arrives (`evidence/red/crossterm-scheme-report-wedge.txt`), while the OSC 11 answer already reaches the key loop as keys the swallow rule recognises |
+| Only a terminal that answered at start is asked again | A silent terminal would arm the swallow rule every probe for nothing |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -99,10 +105,10 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 
 | Check | Result |
 |-------|--------|
-| `cargo test --locked` through `suite-lock.sh` | PASS, 1122 passed, 0 failed, 1 ignored at `6045d0e01d4`. Baseline at `a727f995f8c`: 1123. The diff adds 27 tests and removes 28 with the retired frame, banner and status row |
+| `cargo test --locked` through `suite-lock.sh` | PASS, 1134 passed, 0 failed, 1 ignored with the step 4 code (`b524a2edafb`); 1122 at `6045d0e01d4`. Baseline at `a727f995f8c`: 1123. Step 1 to 3 added 27 tests and removed 28 with the retired frame, banner and status row; step 4 added 12 |
 | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` | PASS, both exit 0 with no warning |
-| `validate-playbook-package.cjs --package system-skilled-bots` | PASS, `scenarios=105`, `violations=0 warnings=0` |
-| Scenario runs | `evidence/scenario-runs.md`, one stub and one external row per scenario |
+| `validate-playbook-package.cjs --package system-skilled-bots` | PASS, `scenarios=109`, `violations=0 warnings=0` |
+| Scenario runs | `evidence/scenario-runs.md`: every scenario BOT-120 to BOT-130 has a latest stub and external row reading PASS, or SKIP with a named blocker; BOT-130's three runtime-field signals SKIP until child 005 lands |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -110,11 +116,11 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **No reason draws yet.** The runtime's activity and routines reads do not emit `reason` or `detail`, so a failed row keeps its one line until child 005 adds them.
-2. **`bots ui` does not forward `--no-motion`.** `BOTS_NO_MOTION=1` passes through; the flag needs the runtime CLI's allowlist.
-3. **One letter per bot in the compact column.** Bots that share a first letter draw the same tile; the glyph and the order still differ.
-4. **No theme follow.** 3.6's re-read of the background after a light or dark switch was not built; the DA1 end marker it pairs with was already in place.
-5. **A long reply shows from its start.** At 80x24 a reply taller than the pane needs a scroll to reach its last line, with no marker below; this is how a long reply drew before this child.
+1. **The runtime fields wait on child 005.** This tree's runtime emits no `reason`, `detail`, `progress` or `waitingElsewhere` and has no `bots stop`, so those draw nothing and `stop` returns the CLI's refusal until 005 merges. The screen reads each field under the runtime's own name.
+2. **`bots ui` does not forward `--no-motion`.** `BOTS_NO_MOTION=1` passes through; the flag needs the runtime CLI's allowlist, handed to child 005.
+3. **No mode-2031 reports.** The follow re-asks OSC 11 every three seconds, so a switch shows within about three seconds rather than at once, and a terminal that never answers OSC 11 is not followed.
+4. **BOT-129 wording not rerun.** Its runs passed; the per-run tmux socket and the clock-label exclusion they asked for were edited afterwards and not run again.
+5. **Step 4 commit subject.** `b524a2edafb`'s subject is 82 characters, two over the brief's 80; it was not amended because amending is barred.
 <!-- /ANCHOR:limitations -->
 
 ---
