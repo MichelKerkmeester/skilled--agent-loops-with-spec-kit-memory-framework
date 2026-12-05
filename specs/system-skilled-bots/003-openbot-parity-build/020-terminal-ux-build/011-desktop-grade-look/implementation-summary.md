@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-desktop-grade-look |
-| **Completed** | Not yet. Stages 1 to 3 handed off on 2026-12-03 and 2026-12-04, the build landed on 2026-12-05 and the packet stays In Progress until the Opus medium build review |
+| **Completed** | Not yet. Stages 1 to 3 handed off on 2026-12-03 and 2026-12-04, the build landed on 2026-12-05, its Opus medium review returned REVISE 0/1/5 and the fix round landed the same day. The packet stays In Progress until the coordinator re-checks the fixes and AC-012 records a pass |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -119,6 +119,8 @@ Crate paths in the rows below are relative to `.skilled/crates/bots-tui/`.
 `recommend-level.sh` set the level and `create.sh` scaffolded the child. `fanout-run.cjs --preview --only-lineage pi` showed the lineage command before the real run, and the run then went in the background with `PI_BLACKHOLE_PASSIVE=true`. Strict validation and the epic goal counts ran before the handoff commit.
 
 Every build row ran as one worker brief on `cli-pi` with `llmgateway` `deepseek-v4.1-flash-1017` at thinking `max`. The orchestrator verified each row before it landed and made small fixes by hand: the chip span split in `turn.rs`, two test expectations (`dl_16`'s band cells and `vr_09` in `tests/chat.rs`), the raised look passed to `welcome_rows` in `chat.rs` as two arguments, the welcome heading's ink on a fill in `welcome.rs`, the sweep's argument count for clippy and the shot sizes in `shots-after.tsv`.
+
+The build review's fix round ran nine `cli-pi` DeepSeek briefs, up to five at once on separate files, one finding each. The orchestrator saw each new test red under the old code or the review's mutation before committing it, and made small edits by hand: the tile-edge tolerance in the sweep tied to a cell that holds a band, the `Swallow` doc sentence, ADR-007, ADR-019, ADR-020, AC-005, AC-011 and this record.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -158,6 +160,7 @@ Every build row ran as one worker brief on `cli-pi` with `llmgateway` `deepseek-
 | Crate gate | `cargo fmt --check` exit 0, `cargo clippy --locked --all-targets -- -D warnings` exit 0 and the full suite through `suite-lock.sh` exit 0 with 1085 passed and 0 failed over 14 test binaries |
 | Row tests | `ct dl_NN_` counts: `dl_01` 1, `dl_02` 2, `dl_03` 2, `dl_04` to `dl_12` 1 each, `dl_15` 1, `dl_16` 1, `dl_17` 1, matching `spec.md` section 3. `dl_sweep_every_recorded_state_keeps_its_cells` passes |
 | Goldens | `git diff 8fdc8cea78c..HEAD` on `tests/golden/lists.txt`, `panels.txt` and `chat.txt` prints nothing |
+| Review fix round | `cargo fmt --check` exit 0, `cargo clippy --locked --all-targets -- -D warnings` exit 0 and the full suite through `suite-lock.sh` exit 0 with 1090 passed and 0 failed over 14 test binaries, five tests more than the build. Each finding's commit and red-first test is in `evidence/review.md` |
 | Dependencies | `git diff 7df6b83805f -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
 | Mockups | `/usr/bin/python3 design/mockups/build.py --check` prints `checked=18 stale=0` on the final tree |
 | DL-13 | `rg -c 'OSC 11\|surface pair'` prints 5 for `README.md` and 7 for `src/style/README.md` |
@@ -201,11 +204,17 @@ The measurement check ran three times per case through 019's harness. Medians ar
 | `ui-redraw` cpu per key | 0.65 ms | 0.60 to 0.65 ms |
 | `ui-inbox-large` first frame | 470 ms | 426 to 474 ms |
 
+**After the review fix** (`BOTS_NO_BG_QUERY=1`, release binary from `8a936980899`, stdout's kind read once and the bracket open sent in the frame's flush), `ui-redraw` only, record `scratch/perf/after-fix.md`:
+
+| Metric | Median | Min to max |
+|--------|--------|------------|
+| `ui-redraw` cpu per key | 0.45 ms | 0.25 to 0.55 ms |
+
 Verdict by PD-21, an after median at most the before median plus the larger max-minus-min spread of the two sets:
 
 - `after-skip` passes on ready, wake-ups, rss and first frame.
-- `after-skip` fails its cpu per key bar. The median is 0.65 ms against 0.55 ms with no spread, a rise of 0.10 ms per key, which the fills' extra bytes per changed cell were expected to cause. It is open for the build review.
-- `after-silent` ready is 305 ms over `after-skip`, where the bar allows 200 ms plus the larger spread. Here that spread is 57 ms, so the bar allows 257 ms. The silent window costs more than its 200 ms on this harness and is open for the build review. The plan names the lever: start the read workers before the query.
+- `after-skip` failed its cpu per key bar. The median was 0.65 ms against 0.55 ms with no spread. After the review fix the median is 0.45 ms, within the bar, so no waiver is needed. The fix run's spread is wide, 0.25 to 0.55 ms over three runs at a load of about 4.5.
+- `after-silent` ready is 305 ms over `after-skip`, where the bar allows 200 ms plus the larger spread. Here that spread is 57 ms, so the bar allows 257 ms. ADR-020 accepts it and leaves the plan's lever, starting the read workers before the query, for the operator.
 <!-- /ANCHOR:verification -->
 
 ---
@@ -213,10 +222,10 @@ Verdict by PD-21, an after median at most the before median plus the larger max-
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Nothing is rendered in a real window.** The contrast figures are computed, and macOS Terminal was not checked (ADR-007). The real-window check AC-011 was skipped on 2026-12-05 because running it would drive the operator's own terminal windows, and it stays for the operator.
+1. **Nothing is rendered in a real window.** The contrast figures are computed, and macOS Terminal was not checked (ADR-007). The real-window check AC-011 was skipped on 2026-12-05 because running it would drive the operator's own terminal windows. The operator confirmed the waiver under Q136, and the check stays a step the operator runs.
 2. **The frontier cannot grow past depth 1.** The six seed nodes fill the node cap of six at 12 iterations, so leaves record follow-up questions without new nodes. The synthesis reads them from the registry.
-3. **CPU per key fails its measurement bar.** The `after-skip` median is 0.65 ms against 0.55 ms before, with no spread. The fills' extra bytes per changed cell were expected to cause the 0.10 ms rise, and the bar is open for the build review.
-4. **The silent window costs 305 ms at start.** With no reply to the query, ready is 461 ms against 156 ms with `BOTS_NO_BG_QUERY=1`, and the bar allows 257 ms. The plan's lever is to start the read workers before the query, and the bar is open for the build review.
+3. **CPU per key met its bar only after the review fix.** The build measured 0.65 ms against 0.55 ms. After the fix the median is 0.45 ms over three runs, with a wide 0.25 to 0.55 ms spread.
+4. **The silent window costs 305 ms at start, and keys typed in it are dropped.** With no reply to the query, ready is 461 ms against 156 ms with `BOTS_NO_BG_QUERY=1`, and the bar allows 257 ms. ADR-020 accepts both. The plan's lever is to start the read workers before the query.
 5. **A cut or wrapped link carries only its drawn part.** The OSC 8 pass writes the cells that are drawn, so a link cut by the column edge or wrapped across rows links only its visible part (ADR-018). The link is not a list row and not the full-screen viewer.
 6. **The light shot sits on a dark page.** The capture harness renders the page in its own dark background, so `16-chat-rows-light.png` shows light surfaces on a dark page, not a light page.
 7. **The shots sit in an `emulated/` subfolder.** The harness writes PNGs there, so DL-14's `ls F/captures/after/*.png` finds none. `ls F/captures/after/emulated/*.png | wc -l` prints 16.
