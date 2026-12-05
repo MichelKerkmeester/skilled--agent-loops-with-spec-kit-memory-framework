@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/006-terminal-ux-recommendations"
     last_updated_at: "2026-12-05T14:20:22Z"
     last_updated_by: "closeout-006-crate"
-    recent_action: "Built the six items and ran twelve scenario runs"
-    next_safe_action: "Coordinator review, then merge the crate lane"
+    recent_action: "Fixed review r1 and r2 findings and closed the child"
+    next_safe_action: "Coordinator merges the crate lane at the close commit"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-006-terminal-ux-recommendations"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -117,7 +117,11 @@ Each item was confirmed against the code and pinned by a failing test first (`ev
 
 ### Review r1 fixes
 
-Review r1 returned REVISE with one P1 and four P2 findings, all fixed in commit `42a7fb3062c`, each behaviour red first (`evidence/r1/red-runs.md`). A chat send now records the run it named, so an Activity read that lands after the five-second window no longer names the same run again. A bot whose failed run stops being news because it was shown keeps its place in the column until the next status read, so `Alt+J` no longer skips bots. `Alt+N` keeps a half-typed answer by item and opens the prompt on it again. The guide and the crate key table carry the Option-as-Meta clause and the three Alt rows, and the walk is named oldest first. BOT-100, BOT-101 and BOT-070 reran PASS on both executors (`evidence/r1/scenario-runs.md`), and the suite printed 1121 passed, 0 failed, 1 ignored.
+Review r1 returned REVISE with one P1 and four P2 findings, all fixed in commit `42a7fb3062c`, each behaviour red first (`evidence/r1/red-runs.md`). A chat send now records the run it named, so an Activity read that lands after the five-second window no longer names the same run again. A bot whose failed run stops being news because it was shown keeps its place in the column while the walk goes on, so `Alt+J` no longer skips bots. `Alt+N` keeps a half-typed answer by item and opens the prompt on it again. The guide and the crate key table carry the Option-as-Meta clause and the three Alt rows, and the walk is named oldest first. BOT-100, BOT-101 and BOT-070 reran PASS on both executors (`evidence/r1/scenario-runs.md`), and the suite printed 1121 passed, 0 failed, 1 ignored.
+
+### Review r2 fixes
+
+Review r2 returned REVISE with three P2 findings, fixed in commit `5ffd6c9cdcf`, N1 and N3 red first (`evidence/r2/red-runs.md`). A chat send records when it started and keeps its note by the first run of its bot that began no earlier, so a scheduled run of the same bot that was at work when the send returned still draws its own finish line. A failed bot shown during a walk keeps its place until any other key or click ends the walk; a status read between two presses no longer reorders the column. For N2, BOT-100, BOT-101 and BOT-070 ran again on both executors from a release binary built from the clean tree at `5ffd6c9cdcf` (`evidence/r2/scenario-runs.md`), and the suite printed 1123 passed, 0 failed, 1 ignored.
 
 <!-- /ANCHOR:limitations -->
 

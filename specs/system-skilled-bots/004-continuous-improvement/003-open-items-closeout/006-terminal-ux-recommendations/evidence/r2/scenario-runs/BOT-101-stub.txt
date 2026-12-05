@@ -1,0 +1,105 @@
+## Verdict: PASS (VARIANT=stub)
+
+Scenario BOT-101 ran once to completion in a detached tmux session on socket `c006r2-101-stub`, at 140x40, and every expected signal held.
+
+### Provenance (quoted, saved to `$R/provenance.txt`)
+
+```
+5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26
+=== git status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui ===
+(end status; empty means clean)
+=== ls -l bots-ui ===
+-rwxr-xr-x@ 1 michelkerkmeester  staff  2591312 Dec  5 20:01 .../runtime/bots-tui/target/release/bots-ui
+```
+
+HEAD unchanged at the end (`5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26`), and `git status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui` stayed empty.
+
+### Turn 1: the column lists the waiting bot first
+
+Expected `Bots 2`, then the `pb-zed` line with its question under it, then `pb-alpha`. Saw all three in `turn-1.txt`:
+
+```
+3:  Bots 2                       │ pb-alpha · 0 messages
+5:   P  pb-zed           10s ago │
+6:      ● Ship the zed notes?    │
+8: ▌ P  pb-alpha                 │
+9: ▌    Run ended 11s ago        │
+```
+
+Header right side reads `2 bots`. `pb-zed` sits above `pb-alpha` while it waits. Confirmed.
+
+### Turn 2: Alt+J and Alt+K alternate the caption
+
+Baseline caption (`turn-2a-before.txt` row 3) `pb-alpha · 0 messages`, composer caption row 35 `──── pb-alpha ──`.
+
+| Press | Row 3 caption | Row 35 caption |
+|---|---|---|
+| `M-j` #1 | `pb-zed · 0 messages` | `──── pb-zed ──` |
+| `M-j` #2 | `pb-alpha · 0 messages` | `──── pb-alpha ──` |
+| `M-k` #1 | `pb-zed · 0 messages` | `──── pb-zed ──` |
+
+Every press moved the caption to the other bot and wrapped, so it alternated. The step to `pb-zed` also drew a decision strip, quoting `turn-2b-after-j1.txt` row 34: `● pb-zed asks: Ship the zed notes? · Alt+2 → inbox`. The column order never changed (row 5 `pb-zed`, row 8 `pb-alpha` in all four frames). Confirmed.
+
+### Turn 3: a click on the `pb-alpha` line switches the conversation
+
+Caption was `pb-zed`, so no extra `Alt+J` was needed. I checked the target cell first: row 8 read `  P  pb-alpha`, cells 6 to 12 `pb-alph`, so column 7 is the `b` of the name. Sent exactly the bytes the turn spells out, `send-keys -H 1b 5b 3c 30 3b 37 3b 38 4d 1b 5b 3c 30 3b 37 3b 38 6d`. After the click (`turn-3-after-click.txt`):
+
+```
+3:  Bots 2                       │ pb-alpha · 0 messages
+8: ▌ P  pb-alpha                 │
+9: ▌    Run ended 34s ago        │
+35:                              │ ──────── pb-alpha ──
+```
+
+Rows 8 and 9 both begin with `▌` (hex `e2 96 8c`), rows 5 and 6 begin with spaces, so the column marks the `pb-alpha` lines. Confirmed.
+
+### Expected block lines (from `final.txt`)
+
+```
+7:     Finished `release` profile [optimized] target(s) in 0.04s
+8: exit=0
+9: world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.FlBhdFbss3
+11: bots: pb-alpha run 20261205T190202Z-0d75928e completed
+12: exit=0
+13: [executor-audit] child stdout 58 bytes, not echoed
+14: bots: pb-zed run 20261205T190203Z-02dd8354 is waiting on a decision: item 20261205T190203Z-02dd8354. See bots inbox.
+15: exit=5
+```
+
+`exit=0` for the `pb-alpha` run and `exit=5` for the park, both present. (Line 8 is the build's own `exit=0`; the run's `exit=0` is line 12.) The world path on line 9 matches the one I read from the running process, `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.FlBhdFbss3`.
+
+### External variant model
+
+Not applicable: this run was `VARIANT=stub`, so no external model was dispatched. For the record, and taken from the world before cleanup, the stub world's receipts under `state/local%2Fbots-playbook/receipts/` named `"kind":"cli-codex","model":null` and ran `codex exec --model gpt-6-luna ...`, and the run records carried `"executorKind": "cli-codex", "model": null`. That `codex` is the shipped shim at `runtime/tests/fixtures/stub-executor/codex`, which the `[executor-audit] child stdout ... not echoed` lines and the canned `[NEEDS-DECISION] Ship the zed notes?` question confirm. Those receipts went away with the world.
+
+### Observations outside the pass criteria
+
+- The exit press is a two press confirm with a 2 s window: `EXIT_HINT_MS: EpochMs = 2_000` in `state/context.rs:34`, handled at `update/mod.rs:847-854`. My first three `Ctrl+D` presses were 3 s, 21 s and 5 s apart, so each armed and expired and the screen stayed up; two presses 0.4 s apart exited. My captures were taken 2 to 3 s after each lone press and showed no change at all beyond the clock (diff of `turn-3` vs `turn-4` differs only in the `Ns ago` values), so I never caught the hint frame. A human who presses twice slowly sees nothing happen and the footer already reads `Ctrl+D exit` before any press.
+- `Alt+J` and `Alt+K` drop the composer out of typing mode: `turn-1.txt` row 36 is `❯   Message pb-alpha` with footer `Enter send · Ctrl+J new line · Esc leave`, while `turn-2b-after-j1.txt` row 36 is `❯ Enter to type` with the shell footer. Switching bots therefore costs the operator re-entry into the composer.
+- Repository state changed under me by something that is not this run: final `git status --short` lists five modified packet docs (`acceptance-criteria.md`, `evidence/r1/scenario-runs.md`, `goal.md`, `implementation-summary.md`, `spec.md`) with mtimes 20:02:23 and 20:03:01, inside my run window. Every write I made is inside `$R`; I did not touch those files, and nothing under `.skilled/skills/system-skilled-bots/runtime` changed. My step 0 provenance read only the bots-tui path, so I hold no baseline for the five.
+
+### Files in `$R`
+
+```
+block.sh                      3240
+final.txt                      902
+provenance.txt                 411
+scrollback-01.txt             2978
+turn-0-initial.txt            2979
+turn-1.txt                    2979
+turn-2a-before.txt            2979
+turn-2b-after-j1.txt          3080
+turn-2c-after-j2.txt          3025
+turn-2d-after-k1.txt          3080
+turn-3-after-click.txt        3025
+turn-4-after-cd1.txt          3025
+turn-5-after-cd2.txt          3025
+turn-5b-after-cd3.txt         3025
+turn-6-after-double-cd.txt     902
+```
+
+### Cleanup
+
+`tmux -L c006r2-101-stub kill-server` returned 0 and the socket reports `no server running`. The world was removed only through the printed path, `bash .../clean-path.sh /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.FlBhdFbss3`, exit 0, and the path is gone. No repository file edited, no other CLI or agent dispatched, no commit made.
+
+The one thing that is the operator's to do: nothing from this run, unless the five modified packet docs above need an owner named.

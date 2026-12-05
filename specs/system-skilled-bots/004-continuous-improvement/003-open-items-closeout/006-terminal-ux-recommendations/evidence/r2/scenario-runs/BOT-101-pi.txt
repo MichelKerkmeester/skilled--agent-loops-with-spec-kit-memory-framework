@@ -1,0 +1,97 @@
+## Verdict: PASS
+
+Scenario BOT-101 run once with `VARIANT=external`, detached tmux socket `c006r2b-101-external`, 140x40. Every expected signal in section 3 held.
+
+### Provenance (quoted from `$R/provenance.txt`)
+
+```
+### git rev-parse HEAD
+5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26
+### git status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui
+(end of status block)
+### ls -l target/release/bots-ui
+-rwxr-xr-x@ 1 michelkerkmeester  staff  2591312 Dec  5 20:01 .skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+```
+
+The bots-tui subtree was clean at start. The binary was deleted and rebuilt by the block (`Finished \`release\` profile [optimized] target(s) in 0.14s`, then `exit=0`), so the run exercised a freshly linked binary at that commit.
+
+### Expected signals, one by one
+
+`exit=0` for the pb-alpha run and `exit=5` for the park. Saw both, in `final.txt`:
+
+```
+bots: pb-alpha run 20261205T191150Z-44658301 completed
+exit=0
+...
+bots: pb-zed run 20261205T191152Z-18823868 is waiting on a decision: item 20261205T191152Z-18823868. See bots inbox.
+exit=5
+```
+
+The column lists `pb-zed` above `pb-alpha`. Saw it on the first read (`turn-1.txt` lines 1 to 9):
+
+```
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              ...           2 bots
+ Bots 2
+  P  pb-zed           17s ago
+     Ship the zed notes?
+ P  pb-alpha
+   Run ended 21s ago
+```
+
+`pb-zed` stands first with its question under it, `pb-alpha` below, and the tab bar carries `Inbox (1)` for the parked item. The shown bot at open was `pb-alpha`, which the scenario does not constrain.
+
+`Alt+J` and `Alt+K` alternate the caption. Saw all three presses move it, quoted from line 3 of each capture:
+
+- start: `pb-alpha · 0 messages`, bar on the pb-alpha line
+- `Alt+J` (`turn-2a-after-altj.txt`): `pb-zed · 0 messages`, bar moves to pb-zed, and the hint row reads `● pb-zed asks: Ship the zed notes? · Alt+2 → inbox`
+- `Alt+J` (`turn-2b-after-altj2.txt`): `pb-alpha · 0 messages`, bar back on pb-alpha. This is the wrap, since pb-alpha is last in column order.
+- `Alt+K` (`turn-2c-after-altk.txt`): `pb-zed · 0 messages`, bar on pb-zed
+
+The click on `pb-alpha` makes it the shown bot. Sent the bytes the turn spells out with `pb-alpha` shown, and `turn-3-after-click.txt` reads:
+
+```
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           36s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha                 │
+▌    Run ended 40s ago        │
+```
+
+Caption switched to `pb-alpha` and the column marks the pb-alpha lines.
+
+### Model, external variant
+
+`glm-5.3-flash`, on executor `cli-pi`. The park and the chat both carry a dispatch receipt under the world's state folder, read before cleanup and copied as receipts into `$R/state-evidence`. From `dispatch-20261205T191150Z-44658301.completion.json`:
+
+```
+"command":"pi","args":["-p","--offline","--model","llmgateway/glm-5.3-flash","--tools","read,grep,find,ls",
+"--no-extensions","--no-skills","--no-prompt-templates","--thinking","max", ...]
+"executor":{"kind":"cli-pi","model":"glm-5.3-flash", ...},"exitStatus":0,"signal":null
+```
+
+Both dispatches show `exitStatus: 0`, `signal: null`. The records add `posture.model: "glm-5.3-flash"` with pb-alpha `exit.reason: converged` and pb-zed `exit.reason: awaiting-decision` (class `operator`, `needsYouItemId` set). The needs-you item holds question `Ship the zed notes?`, matching the column text.
+
+### Things I saw that the scenario does not assert
+
+- The pane's `TERM` was `tmux-256color`, tmux 3.8's default, not the `xterm-256color` I passed to the session's environment. The screen drew at 140x40 regardless.
+- `Warning: No models match pattern "opencode-go/hy4-flash-free"` printed once per dispatch, plus `[executor-audit] child stdout 127 bytes, not echoed`. Neither blocked a run; the receipt shows the `--model` override took effect.
+- My first `Ctrl+D` pair did not quit. `EXIT_HINT_MS = 2_000` in `src/state/context.rs` is the exit-hint window, and my two presses sat in separate tool calls more than two seconds apart, so each press re-armed the hint instead of confirming. Two presses about one second apart exited. That was my pacing, not the screen.
+
+### Files in `$R` (20 files)
+
+`.skilled/skills/.state/vibe-runs/c006/scen-101-external-r2b-run/`
+
+- `provenance.txt`, `block.sh`, `world.txt`, `session-env.txt`, `observations.txt`
+- `turn-1.txt`, `turn-2a-after-altj.txt`, `turn-2b-after-altj2.txt`, `turn-2c-after-altk.txt`, `turn-3-after-click.txt`, `turn-4-after-ctrld-1.txt`
+- `scrollback-early.txt`, `final.txt`
+- `state-evidence/` with `record-pb-alpha.json`, `record-pb-zed.json`, `needs-you-pb-zed.json`, and four dispatch `intent`/`completion` receipts
+
+`$R` is gitignored (`.gitignore:136:.skilled/skills/.state/*/*`).
+
+### State of the machine
+
+The tmux server for socket `c006r2b-101-external` is dead (`tmux list-sessions` returns "no server running", exit 1); a stale socket file remains at `/private/tmp/tmux-501/c006r2b-101-external`, which I left rather than deleting outside `$R`. The world was removed with `clean-path.sh` on the exact printed path, exit 0, and `ls` on it now returns "No such file or directory". No repository file was edited: the six dirty entries under `specs/.../006-terminal-ux-recommendations` are pre-existing, mtimes 20:02 and 20:03 against my 20:11 start, and the untracked `evidence/r2/scenario-runs/` holds sibling run files, none of them mine.
+
+Known residual risk: the model name comes from the state folder, which is now gone, so the receipts in `$R/state-evidence` are the surviving copy. Nothing else in the report depends on deleted state.
+
+Nothing is blocked on you.

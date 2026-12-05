@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/006-terminal-ux-recommendations"
     last_updated_at: "2026-12-05T19:00:00Z"
     last_updated_by: "closeout-006-crate"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    recent_action: "Closed after review r2; every completion criterion holds"
+    next_safe_action: "Coordinator merges the crate lane at the close commit"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "closeout-006"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---

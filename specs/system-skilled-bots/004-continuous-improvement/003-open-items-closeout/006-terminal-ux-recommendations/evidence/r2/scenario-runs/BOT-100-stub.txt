@@ -1,0 +1,65 @@
+All turns are done, the world is cleaned, and my session is killed. Here is the report.
+
+## Provenance (HEAD `5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26`)
+
+```
+=== git rev-parse HEAD ===
+5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26
+=== git status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui ===
+(no output)
+=== ls -l target/release/bots-ui ===
+-rwxr-xr-x@ 1 michelkerkmeester  staff  2591312 Dec  5 20:01 .skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+```
+
+VARIANT was `stub`. The binary was already current: the block's build printed ``    Finished `release` profile [optimized] target(s) in 0.04s`` followed by `exit=0`.
+
+## Verdict: PASS
+
+## Turn by turn
+
+**Turn 1, screen opens with two questions waiting: SEEN.**
+- `` bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat ... 2 bots`` (turn-1.txt line 1), so the tab bar carries `2 Inbox (2)`.
+- ``                              │ ❯   Message pb-ask-a`` (line 36), so the composer row carries `❯   Message pb-ask-a`.
+- Residual, stated so it is not read as more than it is: the first frame rendered a bot list on the left and a pane headed `pb-ask-a · 0 messages` with the hint `type + Enter send to pb-ask-a`, which is the chat surface for `pb-ask-a`. I saw no separate active-tab marker in the plain capture, so I judged this turn on the two strings the file names, and it went on to satisfy turn 2.
+
+**Turn 2, `Alt+N` from that state opens the oldest question: SEEN.**
+- Tab bar still `` 2 Inbox (2)``, and the prompt docked under the list reads ``  Permission needed  pb-ask-a · 16s ago`` (turn-2.txt line 28) with ``  Ship the notes for team A?`` (line 30). The right detail pane also reads `P   pb-ask-a  Wants your approval`.
+
+**Turn 3, `Alt+N` moves on and wraps: SEEN.**
+- First press (turn-3a.txt): ``  Permission needed  pb-ask-b · 18s ago`` and ``  Ship the notes for team B?``, list cursor on ``▌ P  pb-ask-b``.
+- Second press (turn-3b.txt): ``  Permission needed  pb-ask-a · 24s ago`` and ``  Ship the notes for team A?``, list cursor back on ``▌ P  pb-ask-a``. Wrapped.
+
+**Turn 3b, half-typed answer survives the walk: SEEN, all three parts.**
+- After `t` and typing `half` (turn-3b1.txt): ``  typing · single-key shortcuts paused`` and ``  > half``.
+- One `Alt+N` away (turn-3b2.txt): ``  Permission needed  pb-ask-b · 31s ago`` with ``  Ship the notes for team B?``.
+- `Alt+N` back (turn-3b3.txt): ``  Permission needed  pb-ask-a · 36s ago`` and ``  > half`` still in its typed line.
+- `Esc` then `Alt+N` (turn-3b5.txt): ``  Permission needed  pb-ask-a · 51s ago`` with no `typing ·` line and no `> half`, footer back to `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close`. The reopen also started at the oldest question, not the next one.
+
+**Turn 4, an answer moves on by itself: SEEN.**
+- After `y` with no further keys, the 1 second poll (turn-4.txt) reads ``  Permission needed  pb-ask-b · 53s ago``; the tab bar dropped to `` 2 Inbox (1)``, the header to ``1 needs you``, and `pb-ask-a` in the list became ``     Run ended 55s ago``. The prompt was already `pb-ask-b` at the 1 second poll and stayed there through 10 seconds.
+
+**Turn 5, the last answer leaves nothing waiting: SEEN.**
+- No prompt is open: the prompt dock is blank, the tab bar reads `` 2 Inbox`` with no count, and the header pane reads `` Nothing needs you`` / `` A bot that needs an answer appears here.``
+- Status row (turn-5-1s.txt line 38): `` nothing waits on you``, still there at the 2 second poll, replaced by `` Activity read 7s ago`` at the 3 second poll. So I measured about two to three seconds, matching the file's "about three seconds" within my one second polling grain.
+- Closing read (final.txt): ``bots: no open or expired needs-you items`` / ``A bot that needs an answer appears here.`` / ``exit=0``. No `open` row.
+- Both parks printed `exit=5`: ``bots: pb-ask-a run 20261205T190203Z-3c05b880 is waiting on a decision: item 20261205T190203Z-3c05b880. See bots inbox.`` then `exit=5`, and the same shape for `pb-ask-b` (`20261205T190205Z-f32e200f`) then `exit=5`.
+
+One incidental observation on exit: the first `Ctrl+D` armed the quit and printed `` Second Ctrl+D quits``; a second press about 1.5 seconds later disarmed it and left the screen up. Sending `C-d C-d` in one send-keys call exited. The file says "press `Ctrl+D` twice" and that is what worked, so this did not affect any signal, but a runner that paces the two presses will not get out.
+
+## Model named in the output or receipts
+
+Not applicable: this run was `VARIANT=stub`, no cli-pi and no llmgateway dispatch. For the record, the stub receipts under the world before cleanup name the stub shim:
+
+`"facts":{"command":"codex","args":["exec","--model","gpt-6-luna","-c","model_reasoning_effort=medium","-c","approval_policy=never","--sandbox","workspace-write","-"], ... "executor":{"kind":"cli-codex","model":null,...}}`
+
+Both dispatches, intent and completion, carry `"exitStatus":0`. `codex` here resolves to the fixture shim in `runtime/tests/fixtures/stub-executor`, so `gpt-6-luna` is the config's default argument string, not a model that ran.
+
+## Cleanup
+
+- `tmux -L c006r2-100-stub kill-server` returned 0; `list-sessions` reports `no server running on /private/tmp/tmux-501/c006r2-100-stub`.
+- World `` world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ZlFctGTuAk`` removed with `bash .../openbot-build/clean-path.sh <that path>`, exit 0; `ls -d` now reports `No such file or directory`.
+- I edited no repository file. `git status --short` does show five modified packet docs (`acceptance-criteria.md`, `goal.md`, `spec.md`, `implementation-summary.md`, `evidence/r1/scenario-runs.md`) with mtimes 20:02 to 20:03, inside my run window. Those are not mine: my only writes went into the run folder, and HEAD is unchanged. Recording it because a reader of the packet will see them.
+
+## Files in `.skilled/skills/.state/vibe-runs/c006/scen-100-stub-r2-run`
+
+block.sh, provenance.txt, final.txt, live-now.txt, receipts-before-cleanup.txt, world-state-before-cleanup.txt, turn-1.txt, turn-2.txt, turn-3a.txt, turn-3b.txt, turn-3b1.txt, turn-3b2.txt, turn-3b3.txt, turn-3b4.txt, turn-3b5.txt, turn-4.txt, turn-4-1s.txt through turn-4-10s.txt, turn-5.txt, turn-5-1s.txt through turn-5-8s.txt, turn-5-cd1.txt, turn-5-cd2.txt, turn-5-cd3.txt

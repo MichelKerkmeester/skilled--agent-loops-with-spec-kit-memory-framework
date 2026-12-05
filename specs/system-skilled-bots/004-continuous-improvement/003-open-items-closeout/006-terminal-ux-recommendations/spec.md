@@ -20,7 +20,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-05 |
 | **Branch** | `worktrees/656-openbot-closeout-crate`, the crate lane worktree cut from `system-skilled-bots` (operator Q145) |
 | **Parent Spec** | ../spec.md |

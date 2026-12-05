@@ -1,6 +1,6 @@
 # Review r1 scenario reruns (Q146)
 
-The three scenarios the r1 fixes touch ran again on 2026-12-05 at commit `42a7fb3062c`, each twice, driven by an external DeepSeek worker through `pi-worker.sh`, never by a Claude agent. Each worker ran the scenario's block in a detached tmux server started with `env -i` (HOME, PATH, TERM and `LLMGATEWAY_API_KEY` only) on its own socket. The prompts are the ones the first runs used with a new run folder (`.skilled/skills/.state/vibe-runs/c006/prompts/r1-scen-<id>-<variant>.md`, gitignored). Each report is copied under `scenario-runs/`.
+The three scenarios the r1 fixes touch ran again on 2026-12-05, each twice, against a release binary built at 19:36:39 from the working tree just before commit `42a7fb3062c`, while four style and layout files of the next child's work were still uncommitted under `bots-tui/src/` (`layout/frame.rs`, `style/look.rs`, `style/metrics.rs`, `style/sheet.rs`). Review r2 named that gap, and `../r2/scenario-runs.md` reruns the three from a clean build of `5ffd6c9cdcf`. Each run was driven by an external DeepSeek worker through `pi-worker.sh`, never by a Claude agent. Each worker ran the scenario's block in a detached tmux server started with `env -i` (HOME, PATH, TERM and `LLMGATEWAY_API_KEY` only) on its own socket. The prompts are the ones the first runs used with a new run folder (`.skilled/skills/.state/vibe-runs/c006/prompts/r1-scen-<id>-<variant>.md`, gitignored). Each report is copied under `scenario-runs/`.
 
 | Scenario | Executor | Result | Evidence |
 |---|---|---|---|
