@@ -28,6 +28,7 @@ fixtures/
 ├── event-intake/              # Webhook bodies and an event bot for the intake tests
 ├── stub-executor/             # claude, codex, opencode and vibe stand-ins
 ├── naming-stub/               # Stand-ins for sk-git's worktree numbering script
+├── chat-standin.ts           # Feeds a typed line through a network transport's inbound path
 ├── drain-race-driver.cjs
 ├── launchctl-intercept.cjs
 ├── osascript-stub.sh          # Stand-in for the desktop notice binary
@@ -115,6 +116,7 @@ fixtures/
 | `naming-stub/record-calls.sh` | Only logs that it was called, to prove a run never reached worktree creation. |
 | `osascript-stub.sh` | Logs each argument to `OSASCRIPT_STUB_LOG` and exits with `OSASCRIPT_STUB_EXIT`, so no notice is shown. |
 | `launchctl-intercept.cjs` | Loaded with `--require` into a bots CLI a test starts, so every `launchctl` call is answered and logged here. Used by `installer.vitest.ts` and `status.vitest.ts`. |
+| `chat-standin.ts` | Feeds one typed line to a Telegram, Slack, Signal or WhatsApp transport through its own inbound path with the platform replaced in process, so a playbook scenario can hold a test conversation and run the real `bots drain`. `setup <channel>` links the chat; `send <channel> <text> [thread]` prints `conversation=`, `requests=` and one `chat-hears=` line per queued reply. |
 | `drain-race-driver.cjs` | One drain process for `race.vitest.ts`. It loads the runtime, signals ready and waits on a start file so two drains begin together. |
 | `run-bot-child.ts` | Runs one bot through `runBot` in its own process so `isolation.vitest.ts` can hold two runs alive or kill one. |
 

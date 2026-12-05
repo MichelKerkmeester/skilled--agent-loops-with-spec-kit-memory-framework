@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { answerItem } from '../lib/answer.js';
-import { CHAT_SOURCE, conversationFile, readConversation } from '../lib/conversation.js';
+import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation } from '../lib/conversation.js';
 import { validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { buildRequest, validateRequest } from '../lib/request-record.js';
@@ -35,6 +35,14 @@ function enqueue(world: BotWorld, prompt: string, firedSlot: string | null = nul
   );
   if (!sent.ok) throw new Error(sent.reason);
   return sent.value.requestId;
+}
+
+/** Store the human message a chat request answers, as every chat producer does before it enqueues. */
+function storeAsked(world: BotWorld, conversationId: string, messageId: string, botId: string): void {
+  const file = conversationFile(world.stateRoot, IDENTITY, conversationId);
+  if (!file.ok) throw new Error(file.reason);
+  const appended = appendMessage(file.value, humanMessage({ id: messageId, conversationId, botId, text: 'hello', by: 'ada' }));
+  if (!appended.ok) throw new Error(appended.reason);
 }
 
 describe('queued run', () => {
@@ -146,6 +154,7 @@ describe('queued run', () => {
 
   it('a chat request that fails is quarantined, not retried, and leaves one bot message', async () => {
     const world = botWorld();
+    storeAsked(world, 'talk', 'msg-test-1', 'crash');
     const sent = enqueueFromCheckout(
       world.checkoutRoot,
       { workflowId: 'crash', source: CHAT_SOURCE, eventId: 'msg-test-1', prompt: 'hello', conversationId: 'talk' },
@@ -162,13 +171,14 @@ describe('queued run', () => {
     const file = conversationFile(world.stateRoot, IDENTITY, 'talk');
     if (!file.ok) throw new Error(file.reason);
     const read = readConversation(file.value);
-    expect(read.messages).toHaveLength(1);
-    expect(read.messages[0]?.role).toBe('bot');
-    expect(read.messages[0]?.text.startsWith('failed: ')).toBe(true);
+    expect(read.messages).toHaveLength(2);
+    expect(read.messages[1]?.role).toBe('bot');
+    expect(read.messages[1]?.text.startsWith('failed: ')).toBe(true);
   }, 120_000);
 
   it('a chat request that stops the pass is quarantined with a failed reply, not put back', async () => {
     const world = botWorld();
+    storeAsked(world, 'talk', 'msg-test-2', 'manual-ok');
     const sent = enqueueFromCheckout(
       world.checkoutRoot,
       { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: 'msg-test-2', prompt: 'hello', conversationId: 'talk' },
@@ -192,9 +202,9 @@ describe('queued run', () => {
     const file = conversationFile(world.stateRoot, IDENTITY, 'talk');
     if (!file.ok) throw new Error(file.reason);
     const read = readConversation(file.value);
-    expect(read.messages).toHaveLength(1);
-    expect(read.messages[0]?.role).toBe('bot');
-    expect(read.messages[0]?.text).toBe('failed: executor-unavailable');
+    expect(read.messages).toHaveLength(2);
+    expect(read.messages[1]?.role).toBe('bot');
+    expect(read.messages[1]?.text).toBe('failed: executor-unavailable');
   }, 120_000);
 
   it('an item and a request carrying conversationId validate', () => {
@@ -269,5 +279,71 @@ describe('queued run', () => {
     expect(run.status).toBe(EXIT_CODES.runFailure);
     expect(entries(queueOf(world).inbox)).toEqual([`${failing.value.requestId}.json`]);
     expect(entries(queueOf(world).claimed)).toContain(claimedName);
+  }, 120_000);
+});
+
+describe('a queued chat run is rendered at dispatch', () => {
+  /** A file `h1, h2, b1, h3` in one conversation, as a person who sent two quick messages and a third later leaves it. */
+  function seed(world: BotWorld, conversationId: string): void {
+    const file = conversationFile(world.stateRoot, IDENTITY, conversationId);
+    if (!file.ok) throw new Error(file.reason);
+    const lines = [
+      humanMessage({ id: 'msg-h1', conversationId, botId: 'manual-ok', text: 'H1-TEXT first question', by: 'ada', at: new Date('2026-12-05T10:00:00Z') }),
+      humanMessage({ id: 'msg-h2', conversationId, botId: 'manual-ok', text: 'H2-TEXT second question', by: 'ada', at: new Date('2026-12-05T10:00:05Z') }),
+      botMessage({ conversationId, botId: 'manual-ok', runId: 'run-b1', requestId: 'rq-b1', text: 'B1-TEXT answer to the first', at: new Date('2026-12-05T10:00:30Z') }),
+      humanMessage({ id: 'msg-h3', conversationId, botId: 'manual-ok', text: 'H3-TEXT a later question', by: 'ada', at: new Date('2026-12-05T10:01:00Z') }),
+    ];
+    for (const message of lines) {
+      const appended = appendMessage(file.value, message);
+      if (!appended.ok) throw new Error(appended.reason);
+    }
+  }
+
+  /** Queue the chat request of one stored message, with a send-time block that is stale by the time it runs. */
+  function queueChat(world: BotWorld, conversationId: string, messageId: string): string {
+    const sent = enqueueFromCheckout(
+      world.checkoutRoot,
+      { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: messageId, prompt: 'STALE-SEND-TIME-BLOCK', conversationId },
+      world.env,
+    );
+    if (!sent.ok) throw new Error(sent.reason);
+    return sent.value.requestId;
+  }
+
+  /** A runner that records the prompt it was handed and answers once. */
+  function recording(): { prompts: string[]; runBot: (input: RunBotInput) => Promise<RunOutcome> } {
+    const prompts: string[] = [];
+    return {
+      prompts,
+      runBot: async (input) => {
+        prompts.push(input.request?.kind === 'queued' ? input.request.prompt : '');
+        return { kind: 'completed', runId: `run-dispatch-${prompts.length}`, recordPath: null, answer: 'DISPATCH-REPLY' };
+      },
+    };
+  }
+
+  it('sees the reply that landed while it waited, its own message last, and no later human message', async () => {
+    const world = botWorld();
+    seed(world, 'standup');
+    queueChat(world, 'standup', 'msg-h2');
+    const runner = recording();
+    const drained = await drain(world, { runBot: runner.runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(runner.prompts[0]).toBe(['<conversation id="standup">', CONVERSATION_LABEL, '<human> H1-TEXT first question', '<bot> B1-TEXT answer to the first', '<human> H2-TEXT second question', '</conversation>'].join('\n'));
+  }, 120_000);
+
+  it('runs on its stored block and appends no reply when its message was cleared', async () => {
+    const world = botWorld();
+    queueChat(world, 'cleared', 'msg-gone');
+    const runner = recording();
+    const drained = await drain(world, { runBot: runner.runBot });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(runner.prompts[0]).toBe('STALE-SEND-TIME-BLOCK');
+    expect(drained.value.lines[0]?.reply).toBeNull();
+    const file = conversationFile(world.stateRoot, IDENTITY, 'cleared');
+    if (!file.ok) throw new Error(file.reason);
+    expect(readConversation(file.value).messages).toEqual([]);
   }, 120_000);
 });

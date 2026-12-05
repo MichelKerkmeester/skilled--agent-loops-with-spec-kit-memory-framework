@@ -1,0 +1,18 @@
+Gates, run from the final tree
+
+Baseline (committed code at 6e77014ed00): Test Files 81 passed, Tests 1674 passed; typecheck exit 0; playbook scenarios=96 operator=90 violations=0
+
+$ npm run typecheck
+tc-exit=0
+
+$ suite-lock.sh <runtime> npm test
+ Test Files  81 passed (81)
+      Tests  1714 passed (1714)
+   Duration  383.30s (transform 4.82s, setup 0ms, import 15.02s, tests 2242.76s, environment 3ms)
+exit=0
+warning lines: 1, the cli-opencode lineage WARN line, also present once in the baseline run
+
+$ validate-playbook-package.cjs --package system-skilled-bots
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=104 categories=17 operator=98 routing_gold_excluded=6 violations=0 warnings=0
+
+Delta: +40 tests (41 added, 1 removed with renderChannelBlock), +8 playbook scenarios

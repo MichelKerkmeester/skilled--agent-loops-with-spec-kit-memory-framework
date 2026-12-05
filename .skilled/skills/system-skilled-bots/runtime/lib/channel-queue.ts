@@ -63,6 +63,8 @@ export interface QueueEntry {
   runId: string | null;
   /** Set on a reply that answers a run's prompt, so the reply joins that run's thread. Null otherwise. */
   threadRunId: string | null;
+  /** The platform thread inside the chat this message goes to. Absent or null posts in the chat itself. */
+  chatThreadId?: string | null;
   /** Set on an edit entry: the platform message id the edit rewrites. Null on every other entry. */
   editMessageId: string | null;
   /** Set on an edit entry: the line the rewrite ends with. Null on every other entry. */
@@ -159,6 +161,34 @@ export function promptEditKey(channel: ChannelName, conversationId: string, item
   return `edit-${digest.slice(0, 32)}`;
 }
 
+/** The channels whose chats hold threads a reply can be posted into. */
+const THREADED_CHANNELS: readonly string[] = ['slack', 'telegram'];
+
+/** The character a delivery target puts between a chat id and the thread inside that chat. */
+export const THREAD_SEPARATOR = '#';
+
+/**
+ * The delivery target of one chat, or of one thread inside it:
+ * `<channel>:<chat>` or `<channel>:<chat>#<thread>`. A chat-started run's
+ * reply goes to the request's target, so a message sent in a thread is
+ * answered in that thread.
+ */
+export function chatTarget(channel: string, chatId: string, threadId: string | null): string {
+  return threadId !== null && threadId !== '' && THREADED_CHANNELS.includes(channel) ? `${channel}:${chatId}${THREAD_SEPARATOR}${threadId}` : `${channel}:${chatId}`;
+}
+
+/**
+ * Split the address part of a delivery target into the chat and its thread.
+ * Only a channel that has threads is split, so a chat id on another channel
+ * is read whole whatever characters it holds.
+ */
+export function splitChatThread(channel: string, address: string): { chatId: string; threadId: string | null } {
+  if (!THREADED_CHANNELS.includes(channel)) return { chatId: address, threadId: null };
+  const at = address.lastIndexOf(THREAD_SEPARATOR);
+  if (at <= 0 || at === address.length - 1) return { chatId: address, threadId: null };
+  return { chatId: address.slice(0, at), threadId: address.slice(at + 1) };
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 3. READ
 // ───────────────────────────────────────────────────────────────────
@@ -237,6 +267,7 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
   const itemId = file.itemId === undefined ? null : file.itemId;
   const runId = file.runId === undefined ? null : file.runId;
   const threadRunId = file.threadRunId === undefined ? null : file.threadRunId;
+  const chatThreadId = file.chatThreadId === undefined ? null : file.chatThreadId;
   const editMessageId = file.editMessageId === undefined ? null : file.editMessageId;
   const editSuffix = file.editSuffix === undefined ? null : file.editSuffix;
   const editForm = file.editForm === undefined ? null : file.editForm;
@@ -245,6 +276,7 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
   if (!isNullableString(itemId)
     || !isNullableString(runId)
     || !isNullableString(threadRunId)
+    || !isNullableString(chatThreadId)
     || !isNullableString(editMessageId)
     || !isNullableString(editSuffix)
     || !(editForm === null || editForm === 'buttons' || editForm === 'text')
@@ -265,6 +297,7 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
       itemId,
       runId,
       threadRunId,
+      ...(chatThreadId !== null ? { chatThreadId } : {}),
       editMessageId,
       editSuffix,
       editForm: editForm as PromptForm | null,
@@ -328,6 +361,8 @@ export interface EnqueueInput {
   itemId?: string | null;
   runId?: string | null;
   threadRunId?: string | null;
+  /** The platform thread inside the chat, for a message that answers a message sent in a thread. */
+  chatThreadId?: string | null;
   editMessageId?: string | null;
   editSuffix?: string | null;
   editForm?: PromptForm | null;
@@ -362,6 +397,8 @@ export function enqueueChannel(input: EnqueueInput): ChannelResult<{ created: bo
     itemId: input.itemId ?? null,
     runId: input.runId ?? null,
     threadRunId: input.threadRunId ?? null,
+    // The thread is written only when there is one, so an entry outside a thread keeps the shape it always had.
+    ...(input.chatThreadId !== undefined && input.chatThreadId !== null && input.chatThreadId !== '' ? { chatThreadId: input.chatThreadId } : {}),
     editMessageId: input.editMessageId ?? null,
     editSuffix: input.editSuffix ?? null,
     editForm: input.editForm ?? null,
@@ -486,7 +523,7 @@ function recordOutcome(stateRoot: string, identity: string, entry: QueueEntry): 
     const read = readRunRecord(stateRoot, identity, entry.runId);
     if (!read.ok) return false;
     const record = read.value.record;
-    const target = `${entry.channel}:${entry.conversationId}`;
+    const target = chatTarget(entry.channel, entry.conversationId, entry.chatThreadId ?? null);
     let touched = false;
     for (const row of record.delivery) {
       if (row.channel !== entry.channel || row.target !== target) continue;
@@ -773,6 +810,7 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
         editSuffix: edit ? entry.editSuffix : null,
         editForm: edit ? entry.editForm : null,
         threadId: edit ? null : threadOf(entry, listed),
+        chatThreadId: edit ? null : entry.chatThreadId ?? null,
       };
 
       let result: ChannelSendResult;

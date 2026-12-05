@@ -1,0 +1,12 @@
+$ rg -n "render" ARCHITECTURE.md | rg -i dispatch
+211:| `runner.ts` | Runs one bot once in a fixed order and writes its record | `action-kind`, `actor`, `approval`, `approval-ladder`, `apps`, `definition`, `delivery`, `dispatch`, `identity`, `isolati
+287:**Calls the trust gates added.** The Telegram, Slack, WhatsApp and Signal transports call `mayStartFromChat` first, before the address check and before their one `enqueueFromCheckout(` call, so a 
+543:**History path.** Each chat keeps its own conversation, keyed `<channel>-<chat>-<10 hex>`, with `-t<thread>` for a Slack thread or a Telegram topic, so no chat and no thread sees another's lines (
+636:A conversation is an append-only file that belongs to the identity, so several bots can share one thread (`runtime/lib/conversation.ts:101`). Each human message is one run, and the drain appends e
+$ rg -n -- "--search" USER-GUIDE.md
+792:- `--search <text>` prints every stored message of the bot that holds the text, across all its conversations, newest first, one `<conversationId>  <at>  <role>  <text>` line each. The match is lit
+797:bots chat digest --search "release date"
+$ rg -n "rendered from the file|Chat History From Every Channel|Search, Reset And Retention" feature-catalog/conversations/bot-conversations.md
+42:The run receives the conversation as a labelled `<conversation id="...">` block holding the newest 40 messages within 8,000 characters, one line per message.
+46:### Chat History From Every Channel
+50:### Search, Reset And Retention

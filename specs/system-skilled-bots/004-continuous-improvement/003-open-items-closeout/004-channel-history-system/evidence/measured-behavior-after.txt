@@ -1,0 +1,13 @@
+$ for f in channel-telegram channel-slack channel-signal channel-whatsapp channel-terminal; do printf ... appendMessage storeChannelMessage renderChannelBlock enqueue-conversationId; done
+channel-telegram appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-slack appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-signal appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-whatsapp appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-terminal appendMessage=1 storeChannelMessage=0 renderChannelBlock=0 enqueue-conversationId=3
+exit=0
+
+$ grep -n "appendMessage(" conversation.ts
+324:export function appendMessage(path: string, message: ConversationMessage): Result<ConversationMessage> {
+798:    const appended = appendMessage(path, message);
+$ grep -rn "renderChannelBlock(" . (lib)
+matches=1

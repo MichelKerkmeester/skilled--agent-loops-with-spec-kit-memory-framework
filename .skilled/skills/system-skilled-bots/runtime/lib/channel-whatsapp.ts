@@ -22,6 +22,10 @@
 // A send to a chat that has not written in 24 hours ends with the named window
 // refusal before any call, because the provider takes only a template outside
 // that window.
+//
+// A typed line that starts a run is stored in its chat's conversation before
+// it is queued, and the drain renders that conversation when the run starts,
+// so a follow-up is answered with the earlier lines in view.
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -29,9 +33,9 @@ import { createServer } from 'node:http';
 import { answerItem } from './answer.js';
 import { answerFromChat, removePromptEntry } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
-import { enqueueChannel, failDeliveredEntry, listQueueEntries, replyKey, writeSentRecord } from './channel-queue.js';
+import { chatTarget, enqueueChannel, failDeliveredEntry, listQueueEntries, replyKey, writeSentRecord } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, recordLastInbound, redactToken, REPLIES, RUN_RECEIPT_REPLY, whatsappWindow, writeSeenRecord } from './channel.js';
-import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
+import { botDefined, channelConversationId, CHAT_SOURCE, cleanMessageText, isResetCommand, removeConversation, RESET_REPLY, storeChannelMessage } from './conversation.js';
 import { WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -489,34 +493,59 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
           // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
           // The gate runs before the address check, so the reply is the same for any address.
           replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });
+        } else if (isResetCommand(text)) {
+          // A reset removes this chat's conversation file and nothing else: memory and run records stay.
+          const conversationId = channelConversationId(CHANNEL, event.chatId, null);
+          if (!conversationId.ok) throw new Error(`${conversationId.reason}: ${conversationId.detail ?? ''}`);
+          const removed = removeConversation(options.stateRoot, options.identity, conversationId.value);
+          if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
+          replyText = RESET_REPLY;
         } else if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
           // The reply names neither the address tried nor the bots this host runs.
           replyText = BOT_UNKNOWN_REPLY;
         } else {
-          // The address is stripped before the block is rendered, so the bot never sees it.
-          const block = renderChannelBlock(CHANNEL, rest);
-          if (!block.ok) throw new Error(`${block.reason}: ${block.detail ?? ''}`);
+          // The message is stored first, with its address kept, so the drain renders it as the last line of this chat's conversation.
+          const stored = storeChannelMessage({
+            checkoutRoot: options.checkoutRoot,
+            stateRoot: options.stateRoot,
+            identity: options.identity,
+            env: options.env ?? process.env,
+            channel: CHANNEL,
+            chatId: event.chatId,
+            threadId: null,
+            platformMessageId: event.messageId,
+            text,
+            by: actor,
+            now: now(),
+          });
+          if (!stored.ok) throw new Error(`${stored.reason}: ${stored.detail ?? ''}`);
 
-          const queued = enqueueFromCheckout(
-            options.checkoutRoot,
-            {
-              kind: 'run',
-              workflowId: token,
-              source: CHAT_SOURCE,
-              eventId: `${CHANNEL}:${event.messageId}`,
-              prompt: block.value,
-              origin: `channel ${CHANNEL} ${event.chatId}`,
-              delivery: `${CHANNEL}:${event.chatId}`,
-            },
-            options.resolveEnv ?? process.env,
-          );
-          if (!queued.ok) throw new Error(`${queued.reason}: ${queued.detail ?? ''}`);
+          if (stored.value.kind === 'refused') {
+            // A refused message leaves no line and starts no run, and the chat is told why.
+            replyText = stored.value.reply;
+          } else {
+            const queued = enqueueFromCheckout(
+              options.checkoutRoot,
+              {
+                kind: 'run',
+                workflowId: token,
+                source: CHAT_SOURCE,
+                eventId: stored.value.message.id,
+                prompt: stored.value.block,
+                origin: `channel ${CHANNEL} ${event.chatId}`,
+                delivery: chatTarget(CHANNEL, event.chatId, null),
+                conversationId: stored.value.conversationId,
+              },
+              options.resolveEnv ?? process.env,
+            );
+            if (!queued.ok) throw new Error(`${queued.reason}: ${queued.detail ?? ''}`);
 
-          // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
-          requestId = queued.value.requestId;
+            // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
+            requestId = queued.value.requestId;
 
-          // The chat hears at once that its message started a run, ahead of the run's own reply.
-          replyText = RUN_RECEIPT_REPLY;
+            // The chat hears at once that its message started a run, ahead of the run's own reply.
+            replyText = RUN_RECEIPT_REPLY;
+          }
         }
       }
     }

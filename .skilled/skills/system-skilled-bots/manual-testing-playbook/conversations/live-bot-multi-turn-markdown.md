@@ -1,7 +1,7 @@
 ---
 title: "BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block"
 description: "This scenario proves that a live GLM 5.3 Flash reply through llmgateway lands on the Chat tab drawn as markdown with the sheet's list glyph and a coloured bash block that Alt+H strips and restores, that the second send carries the first exchange to the model so the follow-up answer refers back to the list, that a drag over the block's lines copies them with a Copied N characters toast, and that every send stayed inside the scratch state root under the route llmgateway/glm-5.3-flash."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block
@@ -98,7 +98,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 2 -- the screen opens on the conversation the smoke send wrote
 
 - Action: run `pui`, and look at the Chat tab once the first reads have landed.
-- Expected: the screen opens on the Chat tab (state.rs:2936) with the bot already chosen, because the smoke send left the last-chat record (conversation.ts:397), and the composer in typing mode (state.rs:2950), so every key below lands with no key pressed first. The caption reads `pb-live · 2 messages` (pane_title.rs:69) and the smoke exchange stands under it, the operator's line on `❯` (sheet.rs:107) and the reply on `•` (sheet.rs:108), each turn with its facts line under the mark.
+- Expected: the screen opens on the Chat tab (state.rs:2936) with the bot already chosen, because the smoke send left the last-chat record (conversation.ts:454), and the composer in typing mode (state.rs:2950), so every key below lands with no key pressed first. The caption reads `pb-live · 2 messages` (pane_title.rs:69) and the smoke exchange stands under it, the operator's line on `❯` (sheet.rs:107) and the reply on `•` (sheet.rs:108), each turn with its facts line under the mark.
 
 ### Turn 3 -- the markdown prompt draws as markdown
 
@@ -111,7 +111,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 4 -- the follow-up answer refers back to the list
 
 - Action: type `Which of those three is the most common? Answer in one sentence.` and press `Enter`. Wait for the reply.
-- Expected: the reply is one short sentence that names one of the three uses of the first turn. The expectation is sourced, not guessed: every chat send reads the conversation file and renders the request prompt as a `<conversation>` block that holds the stored messages plus the new one (conversation.ts:615, conversation.ts:538), so the earlier turns are sent to the model on every send, and two exchanges sit far under the block's cap of the newest 40 messages or 8,000 characters (conversation.ts:35, conversation.ts:38, spec.md:164), so no part of the first exchange can be cut.
+- Expected: the reply is one short sentence that names one of the three uses of the first turn. The expectation is sourced, not guessed: the drain renders each chat run's prompt from the conversation file just before the run, as a `<conversation>` block that holds the stored messages with the run's own message last (request-drain.ts:269, conversation.ts:630), so the earlier turns are sent to the model on every send, and two exchanges sit far under the block's cap of the newest 40 messages or 8,000 characters (conversation.ts:36, conversation.ts:39, spec.md:164), so no part of the first exchange can be cut.
 - Expected: the caption reads `pb-live · 6 messages` once the reply lands.
 
 ### Turn 5 -- a drag over the block lines copies them
@@ -123,7 +123,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: press `Ctrl+D` twice, the second press while the exit hint stands, then run the reads of step 3 in the shell.
 - Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status row (state.rs:2024) and the screen stays open; the second closes it with the shell prompt back.
-- Expected: the transcript read prints `exit=0` and six messages in the order they were appended: the smoke pair, the markdown pair, the follow-up pair. Each `human` entry carries `runId: null` and each `bot` entry a run id (spec.md:154). The model wording varies between runs, so the texts differ; the count and the roles do not. A reply that landed empty prints `(no reply)` (conversation.ts:231), and that is a FAIL.
+- Expected: the transcript read prints `exit=0` and six messages in the order they were appended: the smoke pair, the markdown pair, the follow-up pair. Each `human` entry carries `runId: null` and each `bot` entry a run id (spec.md:154). The model wording varies between runs, so the texts differ; the count and the roles do not. A reply that landed empty prints `(no reply)` (conversation.ts:272), and that is a FAIL.
 - Expected: `grep -rho 'llmgateway/glm-5.3-flash' "$W/state" | sort -u` prints the route, and `ls "$W/state"` lists the world's state folders and nothing outside it, with the executor lineage state under `$W/skilled/.skilled/skills/.state/system-skilled-bots/`.
 
 ### Expected

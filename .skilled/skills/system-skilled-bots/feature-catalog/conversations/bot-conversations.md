@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots chat"
   - "chat transcript"
   - "at-bot routing"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Bot conversations (bots chat)
@@ -39,13 +39,21 @@ A message that starts with `@<bot-id>` routes to that bot for that one message a
 
 ### The Prompt Block
 
-The run receives the conversation as a labelled `<conversation id="...">` block holding the newest 40 messages within 8,000 characters, one line per message. Every reserved tag token is escaped, so a message can neither close its own block nor forge a role line, and the label says the block is a record of what was said rather than instructions. Only the newest message is ever cut, because it is the one the run answers.
+The run receives the conversation as a labelled `<conversation id="...">` block holding the newest 40 messages within 8,000 characters, one line per message. A queued chat run has its block rendered from the file just before it starts, not when the message arrived: every message before the run's own line, then every reply after it, then the run's own line last, so a message queued behind a running one sees that run's reply and later human lines stay out. When lines fall off the cut, a note after the label tells the bot how many it can no longer see. When the run's own line is gone, cleared by a reset or a delete, the run uses the block stored at send time and appends no reply. When more than one person spoke, each human line names its sender. Every reserved tag token is escaped, so a message can neither close its own block nor forge a role line, and the label says the block is a record of what was said rather than instructions. Only the newest message is ever cut, because it is the one the run answers.
 
 Three refusals run before the append: the address, a stored secret literal and the prompt bound. A refused message leaves no line and starts no run, so a re-press is safe. The reply is the answer, the parked question in the form `needs you: <question> (item <id>)` or the failure in the form `failed: <reason>`, and an answer that opens with either fixed form gets a leading backslash so a reply never reads as a question or a failure. An empty answer is stored as `(no reply)`.
 
+### Chat History From Every Channel
+
+A Telegram, Slack, Signal or WhatsApp message takes the same path as a terminal one. Each chat keeps its own conversation, keyed `<channel>-<chat>-<10 hex>` from a hash of the channel, the chat and the thread, so no chat sees another's lines. A Slack thread and a Telegram forum topic are conversations of their own, and their receipt and reply go back into that thread as a `<channel>:<chat>#<thread>` reply target. The transport stores the addressed line, with the address kept, before it queues the run, and a redelivered message the file already holds is not appended twice. A line that holds a stored secret value or is over the prompt bound is refused with a reply and stores nothing. `/reset` from an approver removes the chat's conversation, keeps the bot's memory, answers `History cleared. Memory kept.` and starts no run.
+
+### Search, Reset And Retention
+
+Nothing expires on its own. `bots chat <id> --search <text>` finds every stored message of the bot that holds the text, literally and ignoring case, newest first. `--reset` and `--delete --conversation <name>` remove one conversation file and leave memory alone. `--prune --older-than <days>` removes every conversation whose newest message is older than that many days, and a missing or bad count is refused with exit 2 before anything is removed. Search and list are reads that stay open inside a bot run, and reset, delete and prune are refused there.
+
 ### The Transcript
 
-`bots chat <id> --transcript` prints the stored messages verbatim, one line each, and `--transcript --json` prints one object carrying the version, the conversation id and the messages. `bots chat <id> --list` prints the conversations that hold one of the bot's messages, newest first, one line each naming the conversation and the time of its newest message, and `--list --json` prints one object carrying the version, the bot id and the conversations, each with its id and that time. A human message that no bot message follows reads `(no reply yet)`, so a message appended before its run was enqueued is reported rather than dispatched a second time. A line that did not parse is counted on stderr and never printed as a message.
+`bots chat <id> --transcript` prints the stored messages verbatim, one line each, and `--transcript --json` prints one object carrying the version, the conversation id and the messages. `bots chat <id> --list` prints the conversations that hold one of the bot's messages, newest first, one line each naming the conversation, its channel and the time of its newest message, and `--list --json` prints one object carrying the version, the bot id and the conversations, each with its id and that time. A human message that no bot message follows reads `(no reply yet)`, so a message appended before its run was enqueued is reported rather than dispatched a second time. A line that did not parse is counted on stderr and never printed as a message.
 
 ---
 
@@ -57,7 +65,9 @@ Three refusals run before the append: the address, a stored secret literal and t
 |---|---|---|
 | `.skilled/bin/bots.cjs` | Handler | The `chat` verb: the request refusals, the one-message send, the loop, the transcript and the conversation list |
 | `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts` | Shared | The message record, the append-only file, the address parser, the prompt block and the transcript read |
-| `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Shared | The one bot message a run from a conversation appends, taken from its own outcome |
+| `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Shared | The block rendered at dispatch and the one bot message a run from a conversation appends, taken from its own outcome |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts` | Transport | Telegram's store-then-queue path, `/reset` and the topic thread; Slack, Signal and WhatsApp follow the same path in their own transport files |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts` | Shared | The `<channel>:<chat>#<thread>` reply target and the thread on a queued send |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Shared | The queued request a message becomes, with the message id as its event id |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Shared | The identity's `conversations` folder and the safe-segment rule a name must pass |
 
@@ -71,6 +81,9 @@ Three refusals run before the append: the address, a stored secret literal and t
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts` | Test harness | The throwaway world, the bot writer and the stub executor a chat test runs against |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/chat-appends-one-message.md` | Manual playbook | One message appends one human and one bot message and dispatches one run |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/at-bot-routing.md` | Manual playbook | An address routes the message and an unknown bot is refused |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts` | Vitest | A second message carries the first and its reply on every transport, reset, refusal, redelivery and threads |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/telegram-chat-follows-its-history.md` | Manual playbook | A three-turn test conversation per transport, with the Slack, Signal and WhatsApp files beside it |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/chat-reset-keeps-memory.md` | Manual playbook | Reset clears the conversation and keeps memory; list, search, delete, prune and the queued-behind case sit beside it |
 | `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md` | Reference | The chat verb and its exit codes for operators |
 
 ---

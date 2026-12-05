@@ -29,7 +29,7 @@ import { homedir } from 'node:os';
 import { isAbsolute, join, relative } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
-import { enqueueChannel, noticeKey, promptForm } from './channel-queue.js';
+import { enqueueChannel, noticeKey, promptForm, splitChatThread } from './channel-queue.js';
 import { LOCAL_ONLY } from './definition.js';
 import { collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { readNeedsYouItem } from './needs-you.js';
@@ -384,7 +384,8 @@ export function deliverRecord(input: DeliverInput): Result<DeliverOutcome> {
         entry.evidence = 'withheld: secret-store-unreadable';
       } else {
         const colon = entry.target.indexOf(':');
-        const conversation = colon === -1 ? '' : entry.target.slice(colon + 1).trim();
+        // A target that names a thread inside the chat is answered in that thread, and the queue still keys the chat itself.
+        const { chatId: conversation, threadId } = splitChatThread(entry.channel, colon === -1 ? '' : entry.target.slice(colon + 1).trim());
         if (conversation === '') {
           entry.state = 'not-attempted';
           entry.evidence = 'channel-conversation-missing';
@@ -401,6 +402,7 @@ export function deliverRecord(input: DeliverInput): Result<DeliverOutcome> {
             text,
             itemId: entry.itemId ?? null,
             runId: input.runId,
+            chatThreadId: threadId,
           });
           if (!queued.ok) {
             entry.state = 'not-attempted';
