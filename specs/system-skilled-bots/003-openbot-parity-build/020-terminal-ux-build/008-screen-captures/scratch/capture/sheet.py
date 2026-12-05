@@ -109,13 +109,18 @@ def read_runs(folder):
             raise SheetError('%s line %d holds %d fields, expected %d'
                              % (path, number, len(fields), RUN_FIELDS))
         runs.append(fields)
-    runs.sort(key=lambda fields: fields[0])
+    # A shot number runs past 99, so a shorter number sorts first and 100 never lands before 11.
+    runs.sort(key=lambda fields: (len(fields[0]), fields[0]))
     return runs
 
 
 def escape_cell(text):
-    """Escapes a table cell, so a pipe inside a step never splits the row."""
-    return text.replace('|', '\\|')
+    """Escapes a table cell, so a pipe inside a step never splits the row.
+
+    A mouse report's escape byte and a zero-width space are named, because neither shows in a
+    rendered table.
+    """
+    return text.replace('|', '\\|').replace('\x1b', '<Esc>').replace('\u200b', '<U+200B>')
 
 
 def window_source(cell):

@@ -1,0 +1,9 @@
+ 1  2  3 Routines  4
+──────━━━━━━━━━━━━──────
+ ❯ ✓ digest    every 6h
+     tell · until the …
+     due 4d ago · 1 De…
+   ● 2 need you · Alt+2
+ Alt+1..4 tabs
+ ? help · Ctrl+D exit
+cursor 23 4 0

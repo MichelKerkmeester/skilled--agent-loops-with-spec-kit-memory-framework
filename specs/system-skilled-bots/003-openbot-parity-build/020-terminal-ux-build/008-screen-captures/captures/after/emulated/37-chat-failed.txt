@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ hello · 6 messages
+                              │
+  A  archive                  │ ❯ what changed on main since yesterday?
+     Run ended 9d ago         │   ada → hello · 9d ago
+                              │
+  D  digest            9d ago │ • Three merges: the lint fix, the changelog and the CI cache bump.
+     ● Which channel?         │   hello · 9d ago
+                              │
+▌ H  hello             9d ago │ ❯ @digest summarize the open review threads
+▌    ● Ship the release?      │   ada → digest · 9d ago
+                              │
+  N  nightly-report           │ • Two threads wait on you: the release notes and the cache key.
+     ✗ Run failed 9d ago      │   digest · 9d ago
+                              │
+                              │ ❯ is the release ready?
+                              │   ada → hello · 9d ago
+                              │
+                              │ ✗ failed: executor exited 1
+                              │   hello · 9d ago
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ● hello asks: Ship the release? · Alt+2 → inbox
+                              │ ───────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+                              │ ❯ Enter to type
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 102 33 0

@@ -50,14 +50,17 @@
       "implementation-summary.md",
       "scratch/capture/capture.sh",
       "scratch/capture/shots-before.tsv",
+      "scratch/capture/shots-after.tsv",
+      "scratch/capture/sheet.py",
       "scratch/capture/render.py",
       "scratch/capture/selftest/sample.ans",
       "scratch/capture/window.sh",
-      "scratch/capture/sheet.py",
       "evidence/review.md",
       ".skilled/bin/bots.cjs",
       "captures/before/index.md",
-      "captures/before/contact-sheet.html"
+      "captures/before/contact-sheet.html",
+      "captures/after/index.md",
+      "captures/after/contact-sheet.html"
     ],
     "entities": [
       {
@@ -115,6 +118,18 @@
         "source": "derived"
       },
       {
+        "name": "shots-after.tsv",
+        "kind": "file",
+        "path": "scratch/capture/shots-after.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.py",
+        "kind": "file",
+        "path": "scratch/capture/sheet.py",
+        "source": "derived"
+      },
+      {
         "name": "render.py",
         "kind": "file",
         "path": "scratch/capture/render.py",
@@ -130,12 +145,6 @@
         "name": "window.sh",
         "kind": "script",
         "path": "scratch/capture/window.sh",
-        "source": "derived"
-      },
-      {
-        "name": "sheet.py",
-        "kind": "file",
-        "path": "scratch/capture/sheet.py",
         "source": "derived"
       },
       {
@@ -197,17 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The operator asked on 2026-12-02: \"Also we need to make screenshots of every single screen and ui ux part of the custom terminal app we made, do this through computer use or emulation\"",
     "created_at": "2026-12-02T09:10:52Z",
-    "last_save_at": "2026-12-05T12:29:02.724Z",
+    "last_save_at": "2026-12-05T13:01:53.070Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c19a3cfbc2d1c51a5c5d689b6d1a9903b00fe01f7bbc5adf58c6a3085a30815e",
+    "source_fingerprint": "sha256:2217873af72641a7d47e631378d7286d5d584d0eec617fc8896f19cc30d324c4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "23f9f414440a6fa8fb770284329c336650bd3b512dd592b766b5e9180effeaa0",
       "plan.md": "25d70f7c9a10959c69ca95a2413223b5e7bd62704130d0bc4564e5723c089774",
-      "tasks.md": "544f05436171cd0ca17aec617e89b74723d5df45301d912c0b3a537d22af3b64",
-      "decision-record.md": "f6d492e0b7287008f2eae23509c2f50de2d781269014375cecc173b7e8aedaad",
-      "implementation-summary.md": "e290ec35074592dd58df72a1f344bc8619882b354f0d88b9fceb73f37d53ca92"
+      "tasks.md": "25daf6d8bf85746c2b4873d2dd7c934137bb31a662d7dcef98b35cf008ef6343",
+      "decision-record.md": "8ed75e9c80a2d1072104078403a34fed2099e732f22a2ce6db93eebd3ba178cb",
+      "implementation-summary.md": "46ea51d51edf0ff404ffe6afbd1f0a368cfdbb1c76f399308b88653fd1ed082d"
     },
     "last_active_at": null
   }

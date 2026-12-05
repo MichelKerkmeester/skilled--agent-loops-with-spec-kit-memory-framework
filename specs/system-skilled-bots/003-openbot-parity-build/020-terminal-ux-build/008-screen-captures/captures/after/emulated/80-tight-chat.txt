@@ -1,0 +1,9 @@
+ 1  2  3  4 Chat
+─────────━━━━━━━━───────
+   key.
+   digest · 9d ago
+ ❯   Message archive
+   ● 2 need you · Alt+2
+ Enter send · Esc leave
+ Ctrl+D exit
+cursor 3 4 1

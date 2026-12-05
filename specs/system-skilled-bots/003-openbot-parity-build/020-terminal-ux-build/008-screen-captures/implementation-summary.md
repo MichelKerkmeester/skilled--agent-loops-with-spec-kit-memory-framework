@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Records the before set of phase 20.8: the harness, the inventory and 87 emulated plus 7 real-window shots, with the after set still to come."
+description: "Records both sets of phase 20.8 with their harness and inventory: a before set of 87 emulated and 7 window shots, then an after set of 103 emulated shots published to the skill folder."
 trigger_phrases:
   - "screen captures implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
-    last_updated_at: "2026-12-02T12:50:00Z"
-    last_updated_by: "020-008-before-set"
-    recent_action: "Fixed the second before-set review and retook the seven window shots"
-    next_safe_action: "The after set once 020.007 has merged"
+    last_updated_at: "2026-12-05T14:00:00Z"
+    last_updated_by: "020-008-after-set"
+    recent_action: "Took the after set at 2a9388c5ad0 and published it to the skill folder"
+    next_safe_action: "The coordinator reviews the after set on Opus 5.5 medium and the operator settles ADR-002"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-008-summary"
       parent_session_id: null
-    completion_pct: 60
+    completion_pct: 85
     open_questions: []
     answered_questions: []
 ---
@@ -46,7 +46,9 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The before set is taken. `inventory.md` holds the `## Before set` table of 87 `B` rows, every one reachable, each with its scenario, steps, size and source line. The harness under `scratch/capture/` (`capture.sh`, `render.py`, `sheet.py`, `window.sh`, `shots-before.tsv` and two harness payloads) took 87 emulated shots and 7 real-window shots at 140x40 into `captures/before/`, with its `index.md` and `contact-sheet.html`. The after set waits for 020.007 merged.
+The before set is taken. `inventory.md` holds the `## Before set` table of 87 `B` rows, every one reachable, each with its scenario, steps, size and source line. The harness under `scratch/capture/` (`capture.sh`, `render.py`, `sheet.py`, `window.sh`, `shots-before.tsv` and two harness payloads) took 87 emulated shots and 7 real-window shots at 140x40 into `captures/before/`, with its `index.md` and `contact-sheet.html`.
+
+The after set is taken too. `inventory.md` holds the `## After set` table of 103 `A` rows at the `After base:` sha, which holds 020.007 and every later crate unit through the crate move, every row reachable. The harness took 103 emulated shots into `captures/after/`, drawn in SF Mono Medium 15 by the visual redesign's renderer, with no window shot (ADR-002, proposed). The same run's pictures replaced the 103 desktop captures under `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/desktop/`, and a phone run of the visual redesign's harness at the same head replaced the 16 captures under `mobile/`, with the folder's `index.md` and `contact-sheet.html` naming the new head.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$F` for `$N/008-screen-captures`, `$CR` for `.skilled/skills/system-skilled-bots/runtime/bots-tui`, `$H` for `$F/scratch/capture`, `$CB` for `$F/captures/before`, `$CA` for `$F/captures/after` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -60,8 +62,11 @@ The operator wants a picture of every screen and UI part of the `bots-ui` termin
 |------|--------|---------|
 | `scratch/capture/capture.sh` | Created | The driver: `--set before` or `--set after`, with `--only <nn>` for one shot, builds the temp world and the shim, reads the set's shot list, runs each shot in its own tmux session on the private socket, writes the `.ans` and `.txt`, calls `render.py` and `window.sh`, then prints its temp root at the end (D4, D6, D8, D10) |
 | `scratch/capture/shots-before.tsv` | Created | The before shot list, tab separated: `nn`, `state`, `cols`, `rows`, `scenario`, `env`, `window` and `keys`, written from the inventory's `yes` rows (D6, D7, D8) |
-| `scratch/capture/shots-after.tsv` | Created | The after shot list, the same columns, written from the after table's `yes` rows (D6, D7, D8) |
-| `scratch/capture/payloads/` | Created | The harness-owned payloads `status-stale.json` and `status-listener-down.json`, written from `status.json` with only the stale and listener fields changed, which the shim prints for a `file:<name>` value (D6) |
+| `scratch/capture/shots-after.tsv` | Created | The after shot list, the same columns, taken from the visual redesign's desktop list that keeps the published captures current, one row per `yes` row of the after table (D6, D7, D8) |
+| `scratch/capture/payloads/` | Created | The harness-owned payloads `status-stale.json` and `status-listener-down.json`, written from `status.json` with only the stale and listener fields changed, which the shim prints for a `file:<name>` value, and for the after set `chat-markdown.json` and `status-one-bot.json`, copied from the visual redesign's harness with the fixture paths of `status-one-bot.json` moved to `/home/ada/...` as in the before payloads, so the host-safety greps hold (D6) |
+| `scratch/capture/capture.sh` | Modified | For the after set: draws with the visual redesign's SF Mono renderer, takes the binary from `BC_BIN` when set, accepts a three-digit `--only` and fails a surface's part of the merged inbox refresh in the shim, as the visual redesign's harness does |
+| `scratch/capture/sheet.py` | Modified | Sorts a three-digit shot after a two-digit one and names a mouse report's escape byte and a zero-width space in a table cell |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` | Modified | The after set's 103 desktop pictures and the same head's 16 phone pictures replace the published captures, and `index.md` and `contact-sheet.html` name the new head (T014, ADR-001) |
 | `scratch/capture/render.py` | Created | The `.ans` to PNG renderer with `--self-test`, drawing bold, reverse, 16-colour, 256-colour and truecolor foreground and background and the box-drawing glyphs in Menlo (D5) |
 | `scratch/capture/selftest/sample.ans` | Created | One real `capture-pane -e` sample that `--self-test` renders beside its synthetic sample, so the self-test reads a frame the harness itself captured (D5) |
 | `scratch/capture/window.sh` | Created | One real-window shot: opens one Terminal.app window attached to the tmux session, shoots it with `screencapture -l`, then closes only the window whose id it recorded (D3, D9) |
@@ -80,9 +85,11 @@ T000 confirms the `Base:` line and the absence of `fn tx_` at that sha, and T007
 | Base sha | `git rev-parse HEAD` written as the `Base:` line | Written at plan time, the crate unchanged from `ba0d80ba49b` |
 | No 020 row at Base | `rg -c 'fn tx_' $CR/tests` prints nothing at that sha | Passed: `git grep -c 'fn tx_'` at the `Base:` sha prints nothing |
 | Screen Recording permission | The outcome of the first `window.sh` shot, recorded once and never retried in a loop (D9) | Granted: 7 window shots at 140x40, `window: ok` on every final run, no retry loop |
-| After base | The head that holds 020.007, written as `After base: <sha>` at T012, and `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0 | Not run |
+| After base | The head that holds 020.007, written as `After base: <sha>` at T012, and `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0 | Passed 2026-12-05: `After base:` is the integration head `2a9388c5ad0`, and `git merge-base --is-ancestor 2c389fca444 2a9388c5ad0` exits 0, where `2c389fca444` is the merge that closed 020.007 |
+| After-set window shots | The seven window shots of D9 | Skipped: the run passed `--no-window`, because an unattended run never drives the operator's Terminal windows. ADR-002 proposes the waiver |
 
 Base: 7c60db54594a9f49e948e52d4949bdf54e4cdddc
+After base: 2a9388c5ad0f7fac43cebe9bb1411d8e4cc9d806
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -90,7 +97,7 @@ Base: 7c60db54594a9f49e948e52d4949bdf54e4cdddc
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The before set was delivered by Vibe and cli-pi workers, one change per brief, with every shot checked by the orchestrator. The after set is still to come.
+The before set was delivered by Vibe and cli-pi workers, one change per brief, with every shot checked by the orchestrator. The after set was taken by one Opus 5.5 unit orchestrator with no worker brief, because it reused the visual redesign's shot list and its harness changes, and the inventory rows were written by a script from that list and a checked source map.
 
 ### Waves to Come
 
@@ -130,6 +137,13 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | 12 | The first Fable review of the before set (revise, 1 P1, 6 P2) was fixed in one pass: first-run and no-bots read every list empty, the three Loading rows wait for the loaded header, tight-routines expects `[3 Routines]`, the renderer draws box lines across the whole cell and a lighter blue for colour 4, and `window.sh` writes a launcher file titled with the shot's socket, finds the window by that title and clears `window.id` only once Terminal reports the window closed. The claim made then, that nothing was typed into a shell and no history line was written, was wrong (row 13) | `evidence/review.md` |
 | 13 | The window shots wrote the operator's shell history, so the earlier report of no history line was wrong. The `open -a Terminal <launcher>.command` form made Terminal type `<launcher> ; exit;` into a login shell, which saved the line when it exited: 15 lines in `~/.zsh_history`, which the operator removed (backup `~/.zsh_history.bak-bots-cap`). Terminal's per-session files under `~/.zsh_sessions/` hold 163 more `bots-cap` lines in 58 files, still there for the operator because the harness never edits a history file: the earlier typed `exec <tmux attach>` form wrote one line per shot into 43 `.historynew` files, and the launcher form copied 120 lines into 15 `.history` files. `zsh -ic setopt` shows no `incappendhistory`, `sharehistory` or `histignorespace`. A probe in a temp `HOME` on a private tmux socket, with Terminal's own zsh startup files, showed that `<launcher> ; exit;` and `exec <launcher>` each write their line and `unset HISTFILE; exec <launcher>` writes none. `window.sh` now starts the launcher with `do script "unset HISTFILE; exec <launcher>"`. The seven window shots were retaken on 2026-12-02 in that form: `grep -c 'bots-cap' ~/.zsh_history` read 0 before and 0 after, and the `bots-cap` line count over `~/.zsh_sessions/*` read 163 before and 163 after. Each window shot still leaves one empty per-session file in `~/.zsh_sessions/` that holds no command | Probe and the retake run |
 | 14 | The second Fable review of the before set (pass, 2 P2) was fixed in one pass: the history fix of row 13, and the `no-automation` outcome now reads `window: no Automation permission, and one Terminal window titled <socket> may be left open`, because a refused Automation event also blocks the close by title. The outcome check in `spec.md`, `plan.md` and `acceptance-criteria.md` no longer anchors the end of that line | `evidence/review.md` |
+| 15 | The after set was taken in a detached scratch worktree at `2a9388c5ad0` (`git worktree add --detach`, no branch, removed afterwards) with the harness copied in, from a release binary built there with its own `CARGO_TARGET_DIR` and named by `BC_BIN`. The pictures were copied back into this folder | AC-008 |
+| 16 | The after set is drawn by the visual redesign's SF Mono renderer and not by `render.py`, so it pairs with the published captures it replaces. `render.py` and its self-test stay as the before set's renderer | `capture.sh` |
+| 17 | The after shot list is the visual redesign's desktop list that kept the published captures current, not a list written fresh from the inventory, because criterion 6 needs the after set's names to equal the published names. The after table was then written from that list, with each source line checked to sit outside a test module | `inventory.md`, goal criterion 6 |
+| 18 | Shots 100 to 104 have three-digit numbers, so the row checks of AC-008, AC-009 and goal criterion 2 count `[0-9]{2,3}`, and `sheet.py` sorts by length first | AC-008, AC-009 |
+| 19 | The REQ-004 check that `git grep -c 'fn tx_'` prints nothing cannot hold at the after head, which carries the 020 rows by design. At `2a9388c5ad0` it counts 178 rows, recorded as proof that the head holds the build | AC-008 |
+| 20 | The first full run failed two shots: shot 01 drew Chat because its first `Alt+1` came before the screen took keys, and shot 103 listed the repository root because the run started there. Both passed on a rerun from the harness folder, and a second full run from that folder exited 0 | Run logs |
+| 21 | The after-set review runs on Opus 5.5 medium after this handoff, since the operator's Q127 ended Fable reviews. AC-010 and goal criterion 5 accept an `opus \| medium` row | Q127 |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -167,11 +181,11 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | REQ-004 `ls $CB/emulated/*.png \| rg -c .` equals the `yes` rows of the before table, each PNG has its `.ans` and a `.txt` ending in a `cursor` line, and no index row reads `failed` | Passed 2026-12-02: 87 PNGs for 87 `yes` rows, none failed |
 | REQ-005 `ls $CB/window/*.png \| rg -c .` prints `7` with each client size recorded, or AC-005 reads `Waived` after one recorded permission failure (D9) | Passed 2026-12-02: 7 window PNGs, every client size recorded, retaken with the `unset HISTFILE` launcher while `bots-cap` lines in `~/.zsh_history` read 0 before and 0 after |
 | REQ-006 `$CB/index.md` starts with the `Head:`, `bots-ui:` and `window:` lines and holds one row per shot, and `$CB/contact-sheet.html` shows every PNG by relative path with no script and no external URL | Passed 2026-12-02: one `Head:` and one `bots-ui:` line, 87 rows, 94 images for 94 files, no bad path |
-| REQ-007 `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -c '^\.skilled/'` prints nothing | Passed 2026-12-02: no `.skilled/` path in any of 6 commits |
-| REQ-008 `After base:` names the head, `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0, and the REQ-004 checks pass with `$CA`, `A` rows and `After base:` in place of `$CB`, `B` rows and `Base:` | Not run. No `After base:` line exists and `captures/after/` does not exist yet |
-| REQ-009 The REQ-005 and REQ-006 checks with `$CA` in place of `$CB` and AC-009 in place of AC-005 | Not run. `captures/after/window/`, its `index.md` and its `contact-sheet.html` do not exist yet |
-| REQ-010 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Partly: the first command prints `1`, the before-set pass of round 2, and the second prints nothing. The after-set re-review is still to come |
-| REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` at plan time |
+| REQ-007 `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -c '^\.skilled/'` prints nothing | Passed 2026-12-05: every `.skilled/` path of the trailer's commits sits under `assets/screenshots/terminal-screen/`, the closing change included, whose `.skilled/` paths are the 117 retaken pictures whose bytes changed (two of the 119 came out identical), `index.md` and `contact-sheet.html` |
+| REQ-008 `After base:` names the head, `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0, and the REQ-004 checks pass with `$CA`, `A` rows and `After base:` in place of `$CB`, `B` rows and `Base:` | Passed 2026-12-05: `After base:` is `2a9388c5ad0`, the ancestor check exits 0, 103 PNGs for 103 `yes` rows, each with its `.ans` and `cursor` line, none failed. The `fn tx_` count is 178, as deviation 19 explains |
+| REQ-009 The REQ-005 and REQ-006 checks with `$CA` in place of `$CB` and AC-009 in place of AC-005 | Partly: the sheet checks pass (one `Head:` and one `bots-ui:` line, 103 rows, 103 images for 103 files, no bad path). No window shot was taken, and ADR-002 proposes the waiver |
+| REQ-010 `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Partly: the first command prints `1`, the before-set pass of round 2, and the second prints nothing. The after-set review runs on Opus 5.5 medium after this handoff (Q127) |
+| REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Partly: strict validation passes, and three rows stay `Unmet` (AC-009, AC-010 and AC-011) |
 <!-- /ANCHOR:verification -->
 
 ---

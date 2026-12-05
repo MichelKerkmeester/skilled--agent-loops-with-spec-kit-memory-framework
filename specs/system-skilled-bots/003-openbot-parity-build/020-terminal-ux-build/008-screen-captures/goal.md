@@ -60,11 +60,11 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/acceptance-criteria.md` prints nothing.
-- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures && for s in before:B after:A; do n=$(ls captures/${s%:*}/emulated/*.png | rg -c .); y=$(rg -c "^\| ${s#*:}[0-9]{2} \|.*\| yes \|$" inventory.md); [ "$n" = "$y" ] || echo "mismatch $s"; done` prints nothing.
+- [x] `cd specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures && for s in before:B after:A; do n=$(ls captures/${s%:*}/emulated/*.png | rg -c .); y=$(rg -c "^\| ${s#*:}[0-9]{2,3} \|.*\| yes \|$" inventory.md); [ "$n" = "$y" ] || echo "mismatch $s"; done` prints nothing.
 - [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/*/window/*.png | rg -c .` prints `14`, or AC-005 and AC-009 read `Waived` against a decision row.
 - [x] `/usr/bin/python3 $PWD/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/scratch/capture/render.py --self-test` prints `self-test ok`.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints nothing.
-- [ ] `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' | while read c; do git show --name-only --format= $c; done | rg -v '^\.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/' | rg -c '^\.skilled/'` prints nothing, and `diff <(ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/after/emulated | rg '\.png$') <(ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/desktop | rg '\.png$' | rg -v '^window-')` prints nothing.
+- [ ] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints nothing.
+- [x] `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' | while read c; do git show --name-only --format= $c; done | rg -v '^\.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/' | rg -c '^\.skilled/'` prints nothing, and `diff <(ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/after/emulated | rg '\.png$') <(ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/desktop | rg '\.png$' | rg -v '^window-')` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -82,7 +82,7 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED`, and `goal.cjs packet` prints `packet_budget=unknown`, as a child slice does |
 | Before set | Done | 87 emulated and 7 window shots at the `Base:` crate tree, Fable 5.2 medium review round 2 passed, the window shots retaken with no new `bots-cap` line in `~/.zsh_history` (0 before, 0 after) |
-| After set | Pending | Waits for 020.007 merged |
+| After set | Done | 103 emulated shots at `After base:` `2a9388c5ad0`, published to the skill folder with the same head's 16 phone shots. No window shot, ADR-002 proposed. The Opus 5.5 medium review is the coordinator's after this handoff |
 
 ### Deviations and findings
 
@@ -91,4 +91,7 @@ and findings belong here.
 | Operator answers | Q070 to Q074 in `../../decision-record.md` fix the home, the timing, the method, the window fallback and the worktree |
 | Operator amendment of 2026-12-03 | App screenshots live in the skill folder. D2, REQ-007, AC-007, criterion 6, the plan and the tasks now copy the after set to `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` in the change that closes this child, replacing the set there. Criterion 6 is open again until that copy lands |
 | Second operator amendment of 2026-12-03 | The skill folder's captures split into `desktop/` and `mobile/` (Q090, ADR-001). The 94 current captures moved to `terminal-screen/desktop/`, and `mobile/` waits for 020.009's phone after set. The epic's Q107 ungrouped the emulated shots into the root of `desktop/`, and a real-window shot goes there too with a `window-` filename prefix. D2, T014, the plan and criterion 6 name `desktop/`. The directive is unchanged |
+| Q127 review model | The operator ended Fable reviews on 2026-12-04 (Q127), so criterion 5 accepts `(fable\|opus) \| medium` and the after-set review runs on Opus 5.5 medium |
+| Three-digit shots | The after set holds shots 100 to 104, so criterion 2 counts `[0-9]{2,3}` |
+| After-set window shots | Skipped, because an unattended run never drives the operator's Terminal windows. ADR-002 proposes the waiver for criterion 3 and AC-009 |
 <!-- /ANCHOR:log -->

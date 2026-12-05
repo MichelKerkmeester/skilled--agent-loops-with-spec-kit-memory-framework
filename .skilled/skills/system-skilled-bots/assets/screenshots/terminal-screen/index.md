@@ -6,15 +6,17 @@ trigger_phrases:
   - "bots ui screenshots"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Terminal screen captures
 
-Head: 2c389fca4446d87454c9051002ed20f7680565e1
+Head: 2a9388c5ad0f7fac43cebe9bb1411d8e4cc9d806
 bots-ui: bots-ui 0.1.0 contract 1
 font: SF Mono Medium 15, line height 1
 window: skipped
+
+This set is the screen-capture after set, the final full set once every crate unit of the terminal build has merged. It retakes all 103 desktop and 16 phone shots on the raised surfaces of the desktop-grade look. No shot was added or removed since the last refresh, because the later units changed how each screen is drawn but added no state of its own.
 
 Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
 
@@ -132,7 +134,7 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 103 | chat-file-list-narrowed | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert ; type s ; wait ❯ @s ; type t ; wait ❯ @st ; type a ; wait ❯ @sta ; type t ; wait ❯ @stat` | 140x40 | settled | desktop/103-chat-file-list-narrowed.png | - |
 | 104 | chat-rows-light | --theme light | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/104-chat-rows-light.png | - |
 
-Phone shots record their own head, 2c389fca4446d87454c9051002ed20f7680565e1. They sit at 46x36 in portrait and 92x12 in landscape.
+Phone shots record the same head. They sit at 46x36 in portrait and 92x12 in landscape.
 
 | Shot | State | Args | Env | Steps | Size | Settle | Mobile |
 |---|---|---|---|---|---|---|---|
