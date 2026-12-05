@@ -1007,8 +1007,13 @@ mod tests {
                 read,
             )
         });
+        // Ticks keep arriving, so only an overall deadline can end a broken wait.
+        let deadline = Instant::now() + Duration::from_secs(5);
         let message = loop {
-            match rx.recv_timeout(Duration::from_secs(5)) {
+            if Instant::now() >= deadline {
+                panic!("the key did not arrive within five seconds");
+            }
+            match rx.recv_timeout(deadline.saturating_duration_since(Instant::now())) {
                 Ok(Msg::Key(key)) => break key,
                 Ok(_) => {}
                 Err(_) => panic!("the key did not arrive within five seconds"),
