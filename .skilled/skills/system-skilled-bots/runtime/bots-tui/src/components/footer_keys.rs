@@ -62,7 +62,11 @@ fn label_rows(state: &State, line: FooterLine) -> Vec<&'static Row> {
         }
         found.push(row);
     }
-    found
+    // The selected row's own action leads the line, so the key that acts on the row is the first
+    // the eye meets.
+    let (lead, rest): (Vec<&'static Row>, Vec<&'static Row>) =
+        found.into_iter().partition(|row| crate::keys::leads(row));
+    lead.into_iter().chain(rest).collect()
 }
 
 /// The labels one footer line draws, in table order so the shell's keys lead the list keys.
@@ -238,13 +242,13 @@ mod tests {
         let activity = state_on(Tab::Activity);
         assert_eq!(
             key_line(&activity, FooterLine::Two, 80),
-            "/ commands \u{b7} ? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
+            "/ commands \u{b7} ? help \u{b7} Ctrl+D exit"
         );
 
         let inbox = state_on(Tab::Inbox);
         assert_eq!(
             key_line(&inbox, FooterLine::Two, 80),
-            "/ commands \u{b7} ? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
+            "/ commands \u{b7} ? help \u{b7} Ctrl+D exit"
         );
 
         let palette = State {
@@ -270,7 +274,8 @@ mod tests {
         assert_eq!(line(16), "Ctrl+D exit");
         assert_eq!(line(23), "? help \u{b7} Ctrl+D exit");
         assert_eq!(line(33), "/ commands \u{b7} ? help \u{b7} Ctrl+D exit");
-        assert_eq!(line(34), "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit");
+        // The second exit key is listed in help only, so a wider line draws no more.
+        assert_eq!(line(80), "/ commands \u{b7} ? help \u{b7} Ctrl+D exit");
     }
 
     /// Both key lines start one column in, and each one keeps every label that fits in W-1.

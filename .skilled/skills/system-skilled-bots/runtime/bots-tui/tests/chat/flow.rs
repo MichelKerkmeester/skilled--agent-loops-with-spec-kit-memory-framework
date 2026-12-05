@@ -224,10 +224,7 @@ fn keys_main_lines() {
         one,
         "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type"
     );
-    assert_eq!(
-        two,
-        "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit"
-    );
+    assert_eq!(two, "/ commands · ? help · b bot · Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
 }
 

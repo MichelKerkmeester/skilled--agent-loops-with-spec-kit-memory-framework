@@ -331,4 +331,13 @@ pub const OVERLAY_ROWS: &[Row] = &[
         description: "Press twice to leave the screen, the second press quits",
         line: FooterLine::Two,
     },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Alt('n')),
+        when: &[],
+        action: Action::NextNeedsYou,
+        label: "Alt+N next waiting",
+        description: "Open the next question waiting on you",
+        line: FooterLine::Help,
+    },
 ];

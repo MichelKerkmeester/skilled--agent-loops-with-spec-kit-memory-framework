@@ -1,7 +1,7 @@
 ---
 title: "BOT-070 -- The status row, the bell and the terminal title"
-description: "This scenario proves that the terminal title reads `bots` on launch and `! 1 waiting - bots` once one item waits on an answer, that a chat send that finishes draws `✓ pb-chat done` on the status row for about five seconds, that a double-click copy draws `Copied 4 characters with pbcopy` for about three, that a first `Ctrl+C` draws `Second Ctrl+C quits` for about two, that a parked ask raises `● 1 needs you · Alt+2 → inbox` at the row's right side with `2 Inbox (1)` in the tab bar and one `bots: 1 waiting` notification under `--bell`, and that exit puts the old title back."
-version: 1.0.2.0
+description: "This scenario proves that the terminal title reads `bots` on launch and `! 1 waiting - bots` once one item waits on an answer, that a chat send that finishes draws `✓ pb-chat done` on the status row for about five seconds, that a double-click copy draws `Copied 4 characters with pbcopy` for about three, that a first `Ctrl+C` draws `Second Ctrl+C quits` for about two, that a parked ask raises `● 1 needs you · Alt+2 → inbox` at the row's right side with `2 Inbox (1)` in the tab bar and one `bots: pb-ask asks: Ship the release notes now or wait for review?` notification under `--bell`, and that exit puts the old title back."
+version: 1.0.3.0
 ---
 
 # BOT-070 -- The status row, the bell and the terminal title
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-070`. It names the transient li
 
 ## 1. OVERVIEW
 
-The operator builds the release binary, makes a throwaway world with a chat bot and an asking bot, and opens the screen with `--bell` at 80 columns by 24 rows. The launch frame names `bots` in the terminal title. The operator sends `hello` to `pb-chat`, waits for the reply `stub done`, and watches the status row name the finished send as `✓ pb-chat done` for about five seconds before it falls back to the age of the last read. The operator then double-clicks a word of the reply, and the copy's toast leads the row for about three seconds. In a second shell the operator sends one message to `pb-ask`, whose stub executor parks the run as a question, and the send exits 5. Within one poll the status row's right side raises `● 1 needs you · Alt+2 → inbox`, the tab bar counts the item as `2 Inbox (1)`, the title becomes `! 1 waiting - bots`, and `--bell` posts one notification named `bots: 1 waiting` on a terminal that shows OSC 9, or rings the plain bell on one that does not. The operator presses `Ctrl+C` once and reads `Second Ctrl+C quits` for about two seconds, then leaves with `Ctrl+D` twice and finds the old title back. The block ends by reading the conversation and the inbox the two sends left.
+The operator builds the release binary, makes a throwaway world with a chat bot and an asking bot, and opens the screen with `--bell` at 80 columns by 24 rows. The launch frame names `bots` in the terminal title. The operator sends `hello` to `pb-chat`, waits for the reply `stub done`, and watches the status row name the finished send as `✓ pb-chat done` for about five seconds before it falls back to the age of the last read. The operator then double-clicks a word of the reply, and the copy's toast leads the row for about three seconds. In a second shell the operator sends one message to `pb-ask`, whose stub executor parks the run as a question, and the send exits 5. Within one poll the status row's right side raises `● 1 needs you · Alt+2 → inbox`, the tab bar counts the item as `2 Inbox (1)`, the title becomes `! 1 waiting - bots`, and `--bell` posts one notification named `bots: pb-ask asks: Ship the release notes now or wait for review?` on a terminal that shows OSC 9, or rings the plain bell on one that does not. The operator presses `Ctrl+C` once and reads `Second Ctrl+C quits` for about two seconds, then leaves with `Ctrl+D` twice and finds the old title back. The block ends by reading the conversation and the inbox the two sends left.
 
 ### Why This Matters
 
@@ -26,7 +26,7 @@ The status row is the one line every tab shares, so a signal that never draws th
 - Real user request: `Show me a run finishing, a copy landing and an item waiting for me, ring when something needs me, and leave my terminal title alone on the way out.`
 - Prompt: `Show me a run finishing, a copy landing and an item waiting for me, ring when something needs me, and leave my terminal title alone on the way out.`
 - Expected execution process: build the binary, open the screen once with `--bell`, send `hello`, double-click a word of the reply, send the ask from a second shell, press `Ctrl+C` once, leave with `Ctrl+D` twice, then read the conversation and the inbox.
-- Expected signals: the title reads `bots` on the launch frame; the status row reads `✓ pb-chat done` for about five seconds after the reply lands, then falls back to the read age; the toast reads `Copied 4 characters with pbcopy` for about three seconds; the ask prints `bots: answer it with: bots answer <item id> <text>` and exits 5; within one poll the notice `● 1 needs you · Alt+2 → inbox` stands at the status row's right side, the tab bar reads `2 Inbox (1)`, the title reads `! 1 waiting - bots` and one notification named `bots: 1 waiting` posts on iTerm2, WezTerm or Ghostty, or the plain bell rings elsewhere; `Ctrl+C` once reads `Second Ctrl+C quits` for about two seconds; the second `Ctrl+D`, pressed while the hint stands, closes the screen and the old title comes back; the transcript holds the two turns and the inbox holds one open item.
+- Expected signals: the title reads `bots` on the launch frame; the status row reads `✓ pb-chat done` for about five seconds after the reply lands, then falls back to the read age; the toast reads `Copied 4 characters with pbcopy` for about three seconds; the ask prints `bots: answer it with: bots answer <item id> <text>` and exits 5; within one poll the notice `● 1 needs you · Alt+2 → inbox` stands at the status row's right side, the tab bar reads `2 Inbox (1)`, the title reads `! 1 waiting - bots` and one notification named `bots: pb-ask asks: Ship the release notes now or wait for review?` posts on iTerm2, WezTerm or Ghostty, or the plain bell rings elsewhere; `Ctrl+C` once reads `Second Ctrl+C quits` for about two seconds; the second `Ctrl+D`, pressed while the hint stands, closes the screen and the old title comes back; the transcript holds the two turns and the inbox holds one open item.
 - Desired user-visible outcome: the operator sees what changed named on one row for exactly as long as it is news, hears it outside the terminal when it needs them, and gets the terminal's own title back on leaving.
 - Pass/fail: PASS if the title, the finished line, the toast, the notice, the tab count, the waiting title, the notification and the exit hint each draw the words named in their turn and hold them for the window named, the ask exits 5, and the old title is back after exit. FAIL if a line is missing or outlasts its window, the notice reads the plural form for one item, the bell rings again on a second read at the same count, the ask exits other than 5, or the screen's title is still on the terminal after it leaves.
 
@@ -44,7 +44,7 @@ The status row is the one line every tab shares, so a signal that never draws th
 
 > **The size matters.** Resize the terminal to 80 columns by 24 rows before the first turn. The bots sidebar draws from 132 columns and the status row keeps no needs-you notice beside it, so the notice turn misses on a width the sidebar draws.
 
-> **The bell depends on the terminal.** Under `--bell` a rise in the open count posts one OSC 9 notification on iTerm2, WezTerm and Ghostty and rings the plain bell on any other terminal. Both are the documented behaviour, so Turn 4 passes either way and names which one the operator's terminal took.
+> **The bell depends on the terminal.** Under `--bell` a new waiting item posts one OSC 9 notification on iTerm2, WezTerm and Ghostty and rings the plain bell on any other terminal. Both are the documented behaviour, so Turn 4 passes either way and names which one the operator's terminal took.
 
 ### Commands
 
@@ -113,7 +113,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the status row's right side reads `● 1 needs you · Alt+2 → inbox`, the singular verb drawn for one open item, with the key that reaches the inbox named after the separator. The row's left side keeps the age of the last read.
 - Expected: the tab bar's inbox tab reads `2 Inbox (1)`, the count of open items in brackets after the label.
 - Expected: the terminal title reads `! 1 waiting - bots`, the waiting count and the brand the title carries while anything waits.
-- Expected: `--bell` posts exactly one notification, named `bots: 1 waiting`, on iTerm2, WezTerm or Ghostty, and rings nothing more on later polls at the same count. On any other terminal the plain bell rings once instead, and a screen piped or never notified gets the bell alone. A second poll at one open item rings nothing, because the bell answers a rise, not a count.
+- Expected: `--bell` posts exactly one notification, named `bots: pb-ask asks: Ship the release notes now or wait for review?`, on iTerm2, WezTerm or Ghostty, and rings nothing more on later polls at the same count. On any other terminal the plain bell rings once instead, and a screen piped or never notified gets the bell alone. A second poll at one open item rings nothing, because the bell answers an item no earlier notice named, not a count.
 
 ### Turn 5 -- Ctrl+C once draws the exit hint
 
@@ -135,7 +135,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - `Copied 4 characters with pbcopy` on the status row for about three seconds after the release.
 - The ask exits 5 with `bots: answer it with: bots answer <item id> <text>` on stderr.
 - `● 1 needs you · Alt+2 → inbox` at the status row's right side, `2 Inbox (1)` in the tab bar and the title `! 1 waiting - bots`, all within one poll of the ask.
-- One `bots: 1 waiting` notification under `--bell` on iTerm2, WezTerm or Ghostty, or one plain bell on any other terminal, and nothing on a second read at the same count.
+- One `bots: pb-ask asks: Ship the release notes now or wait for review?` notification under `--bell` on iTerm2, WezTerm or Ghostty, or one plain bell on any other terminal, and nothing on a second read at the same count.
 - `Second Ctrl+C quits` alone on the row for about two seconds after the first press.
 - The second `Ctrl+D` closes the screen, the old title is back, and the transcript and inbox reads hold the two turns and the open item.
 
@@ -145,7 +145,7 @@ Copy the launch frame with its title reading `bots`. Copy the status row with `�
 
 ### Pass / Fail
 
-- **Pass**: every named line draws in its turn, holds its own window and then gives way, the ask exits 5, the bell answers the rise once and never again at the same count, and the old title is back after exit.
+- **Pass**: every named line draws in its turn, holds its own window and then gives way, the ask exits 5, the bell answers the new item once and never again for it, and the old title is back after exit.
 - **Fail**: a line is missing, draws the wrong words, or outlasts its window; the notice reads the plural form for one item; the bell rings again at the same count; the ask exits other than 5; or the screen's title survives its own exit.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
@@ -181,7 +181,7 @@ Copy the launch frame with its title reading `bots`. Copy the status row with `�
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/banner.rs` | The needs-you notice, its singular verb for one item and the widths it drops the key and itself at |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs` | The five-second and three-second windows and the open count |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | The two-second window and the exit hint's words |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | `title_text`, the title writes on launch and on a count change, and the rise rule the bell answers |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | `title_text`, the title writes on launch and on a count change, and `ring_on_new`, the new-item rule the bell answers |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/notify_osc.rs` | The `TERM_PROGRAM` allow-list, the tmux wrap and the plain-bell fallback |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` | The `Title` mode saved on entry and popped on exit |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The `(N)` the inbox tab carries while items wait |

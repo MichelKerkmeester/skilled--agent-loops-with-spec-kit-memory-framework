@@ -433,7 +433,12 @@ pub fn overlay_on_answered(
     }
     match outcome {
         Ok(_) => {
-            // A landed answer closes the overlay, so the row draws the outcome word instead.
+            // A landed answer closes the overlay, so the row draws the outcome word instead. A
+            // prompt the next-waiting key opened moves on to the next waiting item.
+            if state.overlay_view.advance {
+                state.overlay_view = OverlayView::default();
+                let _ = super::lists::open_waiting_after(state, Some(id));
+            }
             return;
         }
         Err(error) => {

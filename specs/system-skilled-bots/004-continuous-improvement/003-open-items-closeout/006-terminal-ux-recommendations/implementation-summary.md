@@ -1,106 +1,116 @@
 ---
 title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+description: "The terminal screen now takes the operator to what needs them: Alt+N walks the waiting questions and moves on after each answer, the bots column sorts by attention, unseen runs are marked, notices name the bot and question, the footer leads with the row action and links read as text then target."
 trigger_phrases:
   - "terminal ux recommendations implementation summary"
 importance_tier: "normal"
 contextType: "general"
 _memory:
   continuity:
-    packet_pointer: "scaffold/006-terminal-ux-recommendations"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/006-terminal-ux-recommendations"
     last_updated_at: "2026-12-05T14:20:22Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialize continuity block"
-    next_safe_action: "Replace template defaults on first save"
+    last_updated_by: "closeout-006-crate"
+    recent_action: "Built the six items and ran twelve scenario runs"
+    next_safe_action: "Coordinator review, then merge the crate lane"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-006-terminal-ux-recommendations"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 90
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 2 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 
 ---
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 006-terminal-ux-recommendations |
 | **Completed** | 2026-12-05 |
-| **Level** | 1 |
+| **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
 ---
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+You can now answer everything that waits on you without hunting for it. `Alt+N` opens the oldest waiting question from any tab, and once your answer lands the next one opens by itself, so a run of questions is one key and one answer each.
 
 ### Phase 6: terminal-ux-recommendations
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+The bots column puts the bot that needs you at the top, then failed and unseen runs, then working bots, then the rest. A click on a bot line or `Alt+J` and `Alt+K` switch to that bot. A run that ends while you look at another bot marks its bot `new` and counts on the Activity tab until you look at it. Under `--bell` a notice names the bot and the question, `bots: pb-ask asks: Ship the release notes now?`, rings once per item rather than on a count rise, and a failed run rings as `bots: <bot> run failed`, once. Kitty gets its own notice sequence. Footer line 1 starts with what `Enter` does on the selected row, and line 2 names one exit key. A link in a reply reads `the handbook (https://example.com/docs)`.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `runtime/bots-tui/src/state/attention.rs` | Created | Waiting items oldest first, the next item, the attention order, seen and unseen runs |
+| `runtime/bots-tui/src/update/attention_tests.rs` | Created | Reducer tests for every key, click and mark |
+| `runtime/bots-tui/src/keys/{mod,shell,chat,overlay,lists,tests}.rs` | Modified | The three new actions, the needs-you `Enter` row and the footer lead rule |
+| `runtime/bots-tui/src/update/{mod,lists,overlay}.rs` | Modified | The handlers, the column click and the move-on after an answer |
+| `runtime/bots-tui/src/components/{sidebar,tab_bar,footer_keys}.rs` | Modified | Attention order, `new`, the Activity count, the footer lead |
+| `runtime/bots-tui/src/{app,notify_osc,lib,model}.rs` | Modified | Notices by item and by failed run, `--bell-failed`, OSC 99, `runId` |
+| `runtime/bots-tui/src/text/markdown.rs` | Modified | Links |
+| `runtime/bots-tui/tests/`, `design/`, `tests/golden/` | Modified | Pins, goldens, design frames and three new gallery states |
+| `USER-GUIDE.md`, `ARCHITECTURE.md`, `skilled-bot-status/references/terminal-screen.md`, `feature-catalog/terminal-screen/terminal-screen.md`, crate READMEs | Modified | The changed behaviour |
+| `manual-testing-playbook/` | Created and modified | BOT-100 to BOT-105, the index, and the changed lines of BOT-070 and BOT-075 |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+Each item was confirmed against the code and pinned by a failing test first (`evidence/red-runs.md`), then built. The goldens and design frames were rewritten with `BOTS_GOLDEN_WRITE=1 BOTS_FRAMES_WRITE=1` and read back. Each new scenario then ran on the release binary through an external DeepSeek worker, once on the stub and once on a cli-pi bot. The first stub runs found three defects the unit tests had missed, each fixed with a new test and rerun, and a world gap in BOT-101's block. The whole suite ran last through `suite-lock.sh`.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Only a prompt `Alt+N` opened moves on after an answer | An `Enter` on one row should never chain into a prompt for another, where a second stray `y` would approve it |
+| Waiting items walk oldest first by asked time | The inbox read lists the newest first, and the drill from Activity already opens a bot's oldest item, so the two agree |
+| A failure notice rings as `run failed`, and run ids dedupe it | The runtime files a failure notice for a failed run, and the item and the status row arrive on two reads, so without the id check one failure rang twice |
+| Only the first status read counts runs as seen | A bot that first appears after a run is exactly the news the mark is for |
+| `Ctrl+C exit` stays bound but leaves the footer | Two exit labels cost the footer a slot, and `Ctrl+D` works everywhere |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| `cargo test --locked` through `suite-lock.sh` | PASS, 1116 passed, 0 failed, 1 ignored over 15 targets, `EXIT 0`. Baseline at the merged head: 1101 passed |
+| `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` | PASS, both exit 0 with no warning |
+| `validate-playbook-package.cjs --package system-skilled-bots` | PASS, `scenarios=98`, `violations=0 warnings=0` |
+| Scenario runs BOT-100 to BOT-105 | PASS, 12 of 12, `evidence/scenario-runs.md` |
+| BOT-070 and BOT-075 stub reruns | The lines this child changed drew as written; both FAIL on defects outside this child, listed in `evidence/scenario-runs.md` |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **`bots ui` does not pass `--bell-failed`.** Start the binary directly with the flag until the runtime verb learns it.
+2. **A bot with no run and no install has no column line.** The column reads status rows only, so a defined bot that never ran is absent and `Alt+J` cannot reach it. Its chat still works through `b`.
+3. **The finish line never draws on the Chat tab.** BOT-070 and BOT-075 both show it: the line comes from an Activity read, which the Chat tab does not make. Not changed here.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

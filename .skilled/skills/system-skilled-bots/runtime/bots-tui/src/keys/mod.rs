@@ -234,6 +234,8 @@ pub enum When {
     NotQueued,
     /// The chat draft's caret stands at a word start: the draft's start or after whitespace.
     WordStart,
+    /// The selected Activity row waits on an answer.
+    NeedsYouRow,
 }
 
 /// The footer line a label lands on.
@@ -304,6 +306,12 @@ pub enum Action {
     PageDown,
     /// Open the selected inbox item.
     OpenItem,
+    /// Open the next item that waits on an answer, on the Inbox tab, from any tab.
+    NextNeedsYou,
+    /// Show the next bot in the bots column's order.
+    NextBot,
+    /// Show the previous bot in the bots column's order.
+    PrevBot,
     /// Read the visible tab again now.
     Refresh,
     /// Clear the terminal and draw the whole frame again, changing no state.
@@ -467,6 +475,8 @@ pub struct Cond {
     pub queued: bool,
     /// The chat draft's caret stands at a word start.
     pub word_start: bool,
+    /// The selected Activity row waits on an answer.
+    pub needs_you_row: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -541,8 +551,17 @@ pub fn row_holds(row: &Row, cond: &Cond) -> bool {
     row.when.iter().all(|when| when_holds(*when, cond))
 }
 
-/// The order a footer line keeps a label in: the exit key first, the help key next, the other ways out, then the rest.
+/// Whether a row is the selected list row's own action, which a footer line draws first.
+pub fn leads(row: &Row) -> bool {
+    row.context == Context::List && row.key == KeyMatch::Exact(Key::Enter)
+}
+
+/// The order a footer line keeps a label in: the exit key first, the help key and the selected
+/// row's own action next, the other ways out, then the rest.
 pub fn label_priority(row: &Row) -> u8 {
+    if leads(row) {
+        return 2;
+    }
     match row.label {
         "Ctrl+D exit" => 1,
         "? help" => 2,
@@ -658,6 +677,7 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::Sending => cond.sending,
         When::NotQueued => !cond.queued,
         When::WordStart => cond.word_start,
+        When::NeedsYouRow => cond.needs_you_row,
     }
 }
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-075 -- Every size from the floor to a wide desktop draws its own frame"
 description: "This scenario proves that 23x8 and 24x7 draw the one line `Too small · Ctrl+D exit` with `Ctrl+D` the only bound key, that 24x8 draws five bands with a three-row body, that 60x24 draws the list alone while the footer keeps whole labels by priority, that 100x24 stands the detail column beside the list, that 132x30 adds the bots sidebar and its divider, that 140x40 keeps the sidebar and starts the Chat transcript at the top of its pane, that the top bar takes its four forms as the width shrinks, and that a typed draft survives every resize."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-075 -- Every size from the floor to a wide desktop draws its own frame
@@ -115,9 +115,9 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: at 60 columns by 24 rows press `Alt+1` for the Activity tab, read the pane and both footer lines, press `d`, read the footer, press `Esc`, then resize to 40 columns by 24 rows and read both footer lines again.
 - Expected: the pane's caption reads `1 row` for the one finished run, and the list draws under it with no detail column beside it and no detail docked under it, because 60 columns is under the 100 the column needs and the 19 body rows are under the 28 a dock needs.
-- Expected: line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` and line 2 reads `/ commands · ? help · Ctrl+C exit · Ctrl+D exit`, so no label is dropped at this width.
+- Expected: line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` and line 2 reads `/ commands · ? help · Ctrl+D exit`, so no label is dropped at this width and the footer names one exit key.
 - Expected: `d` draws the selected row's detail over the body and line 1 becomes `d/Esc close`, because `d detail` binds only where no detail column is drawn; `Esc` returns to the list with the same row selected.
-- Expected: at 40 columns line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select` and line 2 reads `? help · Ctrl+C exit · Ctrl+D exit`, so `PgUp/PgDn page` and `/ commands` are dropped whole and the exit and help labels are the last to go.
+- Expected: at 40 columns line 1 reads `Alt+1..4 tabs · [ ] cycle` and line 2 still reads `/ commands · ? help · Ctrl+D exit`, so `↑↓ jk select` and `PgUp/PgDn page` are dropped whole, because a line draws in one column less than the frame, and line 2 keeps all three labels.
 
 ### Turn 6 -- 100 columns by 24 rows stands the detail column beside the list
 

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 6: terminal-ux-recommendations"
-description: "[2-3 sentences: what this implements and the technical approach]"
+description: "Builds the screen halves of the terminal UX items in the bots-tui crate: a new attention module the sidebar, tab bar, keys and notices read, new key rows and handlers, and a markdown link branch, each proved red then green by a crate test and by a playbook scenario run twice."
 trigger_phrases:
   - "terminal ux recommendations plan"
 importance_tier: "normal"
@@ -9,59 +9,57 @@ contextType: "general"
 <!-- SPECKIT_TEMPLATE_SOURCE: plan-core | v2.4 -->
 # Implementation Plan: Phase 6: terminal-ux-recommendations
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 2 -->
 
 ---
 
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
-<!-- FILL: Fill the stack row and write three sentences: what changes, where, and how you will prove it. GOOD: Change one bash script. Add one `--keep <n>` option. Prove it with an archive count. WEAK: This plan describes the implementation. -->
 
 ### Technical Context
 
 | Aspect | Value |
 |--------|-------|
-| **Language/Stack** | [YOUR_VALUE_HERE: e.g., TypeScript, Python 3.11] |
-| **Framework** | [YOUR_VALUE_HERE: e.g., React, FastAPI] |
-| **Storage** | [YOUR_VALUE_HERE: e.g., PostgreSQL, None] |
-| **Testing** | [YOUR_VALUE_HERE: e.g., Jest, pytest] |
+| **Language/Stack** | Rust 2021, the `bots-tui` crate under `runtime/bots-tui` |
+| **Framework** | ratatui and crossterm, with the crate's own key table and reducer |
+| **Storage** | None. The seen runs live in memory for one screen session |
+| **Testing** | `cargo test --locked`, the golden and design-frame pins, and playbook scenarios BOT-100 to BOT-105 |
 
 ### Overview
-[2-3 sentences: what this implements and the technical approach]
+One new module, `src/state/attention.rs`, answers which items wait, which bot needs the operator most and which runs are unseen. The sidebar, the tab bar, the key handlers and the notice code read it instead of keeping their own copies. Each item was confirmed against the code, pinned by a failing test, built, and then run twice through a playbook scenario.
 <!-- /ANCHOR:summary -->
 
 ---
 
 <!-- ANCHOR:quality-gates -->
 ## 2. QUALITY GATES
-<!-- FILL: Turn each gate into a check a command can answer. Keep the boxes unticked until they pass. GOOD: `ls scripts/rotate-logs.sh` prints the path and `ls logs/archive | wc -l` prints 10 before the task starts. WEAK: The team agrees the plan is ready. -->
 
 ### Definition of Ready
-- [ ] Problem statement clear and scope documented
-- [ ] Success criteria measurable
-- [ ] Dependencies identified
+- [x] Each fable-review item in scope confirmed against the code, with its red test recorded in `evidence/red-runs.md`
+- [x] The baseline suite at the merged head recorded: 1101 passed, 0 failed, 1 ignored
+- [x] The runtime halves named and handed to child 005
 
 ### Definition of Done
-- [ ] All acceptance criteria met
-- [ ] [YOUR_VALUE_HERE: The test command and the output it must print]
-- [ ] Docs updated (spec/plan/tasks)
+- [ ] `cargo test --locked`, `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` pass
+- [ ] `validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0`
+- [ ] `evidence/scenario-runs.md` holds a PASS row per scenario and executor
 <!-- /ANCHOR:quality-gates -->
 
 ---
 
 <!-- ANCHOR:architecture -->
 ## 3. ARCHITECTURE
-<!-- FILL: Name the pattern in three words, then list the one component that changes. Name what fails today without each component you add, or drop it. GOOD: Single script branch. The component is `scripts/rotate-logs.sh`. WEAK: Standard architecture. -->
 
 ### Pattern
-[YOUR_VALUE_HERE: MVC | MVVM | Clean Architecture | Serverless | Monolith | Other]
+Elm-style reducer: a message updates the state, and the view reads it.
 
 ### Key Components
-- **[YOUR_VALUE_HERE: Component 1]**: [YOUR_VALUE_HERE: Purpose]
-- **[YOUR_VALUE_HERE: Component 2]**: [YOUR_VALUE_HERE: Purpose]
+- **`state/attention.rs`**: the one place that ranks bots, walks waiting items and tracks seen runs. Without it the sidebar, tab bar and handlers would each keep their own rule.
+- **`update/lists.rs` and `update/overlay.rs`**: the `Alt+N` walk, the bot step and the move-on after a landed answer.
+- **`app.rs` and `notify_osc.rs`**: notices by item id and by failed run, and the Kitty sequence.
 
 ### Data Flow
-[YOUR_VALUE_HERE: Brief description of how data moves through the system]
+A status or inbox read lands, `update` reduces it, then counts the shown bot's run as seen. The view draws the column from `bots_by_attention` and the Activity count from `unseen_count`. After each read the app compares the waiting ids and failed runs with the ones it already noticed and posts one notice for the new ones.
 <!-- /ANCHOR:architecture -->
 
 
@@ -69,37 +67,48 @@ contextType: "general"
 
 <!-- ANCHOR:phases -->
 ## 4. IMPLEMENTATION PHASES
-<!-- FILL: Point to `tasks.md` and name the three phases in one line. GOOD: Setup reads `scripts/rotate-logs.sh` and counts the archives. Implementation adds `--keep` to `scripts/rotate-logs.sh`. Verification runs `scripts/rotate-logs.sh --keep 3` and counts 3. WEAK: See tasks. -->
 
-Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state.
+Follow the ordered tasks in `tasks.md`. Setup confirms each item and records the red runs, Implementation builds one item per task, and Verification runs the suite, the validator and the twelve scenario runs.
 <!-- /ANCHOR:phases -->
 
 ---
 
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
-<!-- FILL: Name the one command you will run and the output it must print. GOOD: `ls logs/archive | wc -l` prints 3 after `--keep 3` and 10 after a plain run. WEAK: Test it manually. -->
 
-N/A — record any testing beyond the verification tasks in `tasks.md` here.
+`cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` runs through `suite-lock.sh` and must end with every target `ok`. The scenarios run through `pi-worker.sh` in a detached tmux under `env -i`, once with the stub executor and once with a `cli-pi` bot.
 <!-- /ANCHOR:testing -->
 
 ---
 
 <!-- ANCHOR:dependencies -->
 ## 6. DEPENDENCIES
-<!-- FILL: List each tool the change needs, or write `None`. GOOD: `bash` and `awk`. No new package. WEAK: Usual dependencies. -->
 
-N/A — record dependencies beyond the components named in the architecture here.
+No new crate. The status payload's `lastRun.runId` field, which the runtime already prints.
 <!-- /ANCHOR:dependencies -->
 
 ---
 
 <!-- ANCHOR:rollback -->
 ## 7. ROLLBACK PLAN
-<!-- FILL: Name the trigger and the one command that reverts the change. GOOD: Trigger: `--keep 3` removes an archive newer than the three kept. Revert the one commit. WEAK: Roll back if needed. -->
 
-N/A — record rollback steps beyond reverting the scoped change here.
+Trigger: an operator finds a key or the move-on after an answer gets in the way. Revert the one commit on the lane branch. No state outside the screen session changes.
 <!-- /ANCHOR:rollback -->
 
 ---
 
+<!-- ANCHOR:phase-deps -->
+## L2: PHASE DEPENDENCIES
+
+```
+Setup ──► Implementation ──► Verification
+```
+
+| Phase | Depends On | Blocks |
+|-------|------------|--------|
+| Setup | The fast-forward to `5b3abed93dd` | Implementation |
+| Implementation | The red runs in `evidence/red-runs.md` | Verification |
+| Verification | The release binary and the suite lock | The commit and handoff |
+<!-- /ANCHOR:phase-deps -->
+
+---

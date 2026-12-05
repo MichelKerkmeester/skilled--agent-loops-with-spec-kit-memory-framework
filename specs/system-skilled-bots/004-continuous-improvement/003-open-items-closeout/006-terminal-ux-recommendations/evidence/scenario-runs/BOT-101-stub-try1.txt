@@ -1,0 +1,101 @@
+## Verdict: FAIL
+
+Scenario BOT-101, `VARIANT=stub`, run once in a detached tmux session (`-L c006-101-stub`, clean `env -i`, 140x40). The park and the build behaved, but the bots column never lists `pb-alpha`, so two of the three turn expectations fail by the playbook's own fail rule: "a key or the click leaves the caption as it was."
+
+### Build and park
+
+From `$R/final.txt`:
+
+```
+12|    Finished `release` profile [optimized] target(s) in 0.17s
+13|exit=0
+14|world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.lStwcB3Pr9
+16|bots: pb-zed run 20261205T173220Z-9cb9b182 is waiting on a decision: item 20261205T173220Z-9cb9b182. See bots inbox.
+17|exit=5
+```
+
+`exit=5` for the park: **seen**. Build exited 0 with no recompile, so cargo judged the binary fresh against the sources as of 18:32.
+
+### Turn 1, the column lists the waiting bot first: NOT as expected
+
+Expected: `Bots 2`, then `pb-zed` with its question, then `pb-alpha`.
+
+`turn-1.txt`:
+
+```
+1: bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                                    1 bot
+3: Bots 1                       │ pb-alpha · 0 messages
+5:  P  pb-zed           17s ago │
+6:     ● Ship the zed notes?    │
+```
+
+The waiting bot is first, so attention ranking holds, but the header reads `Bots 1` and the bot count reads `1 bot`. `pb-alpha` is absent from the column entirely; rows 7 through 34 are blank. The chat surface knows better: line 16 of the same frame reads `pb-alpha · 2 bots ready`.
+
+### Turn 2, `Alt+J` and `Alt+K` step through the column: FAIL
+
+| Press | Caption (line 3) | Changed |
+|---|---|---|
+| before | `pb-alpha · 0 messages` | n/a |
+| `Alt+J` | `pb-zed · 0 messages` | yes |
+| `Alt+J` | `pb-zed · 0 messages` | **no** (`turn-2b`) |
+| `Alt+K` | `pb-zed · 0 messages` | **no** (`turn-2c`) |
+
+Expected alternation between the two bots, wrapping. The first press worked, the second and third did not, and the caption cannot get back to `pb-alpha`.
+
+### Turn 3, click on the `pb-alpha` line: FAIL
+
+Caption already read `pb-zed`, so no extra press was needed. I sent the documented bytes for column 7, row 8 (`1b 5b 3c 30 3b 37 3b 38 4d` then `...6d`). `turn-3a-click-7-8.txt` is byte identical to `turn-2c` at line 3: `pb-zed · 0 messages`. The click did nothing.
+
+To separate a dead mouse from a missing row I ran one control click on the `1 Activity` tab (`turn-3b`), which switched the screen:
+
+```
+ Bots 1                       │ 1 needs you                              P   pb-zed  ● 1 needs you
+```
+
+Then `Alt+4` returned to Chat unchanged (`turn-3c`). Mouse bytes are delivered and clicks are handled, so the turn 3 click landed on a row that names no bot. `--no-mouse` was not passed, and mouse capture is on by default (`src/lib.rs:109`, `src/terminal.rs:288`).
+
+### Root cause (single gap, three failed signals)
+
+- `lib/status.ts:586`: bot rows are built only from run records plus install checks, `snapshot.runs.filter(...).map(run => run.botId)` and `installed.checks`. A defined, enabled, never-run manual bot gets no row. The `never-run` state is reachable only for an installed bot.
+- `src/state/attention.rs`: `bots_by_attention` is `bot_rows(state)` filtered to `kind == "bot"`, and `step_bot` does `(at + 1) % bots.len()`. With a 1-element list, `pb-zed` maps to index 0 and stays, which is exactly what the captures show.
+- `src/components/sidebar.rs:283` draws `Bots {bots.len()}` and `src/state/status.rs:133` counts the same rows, hence `Bots 1` and `1 bot`.
+- `src/state/chat.rs:221` (`chat_bots`) uses `status.checkout.bots` instead, which is why "2 bots ready" and "send to pb-alpha" name both bots. The status payload I read from the same world confirms both facts: `checkout.bots = ["pb-alpha","pb-zed"]`, and of the two `rows` entries only one has `kind: "bot"` (`pb-zed`, plus a `kind: "needs-you"` row for the same bot).
+
+So either the world must give `pb-alpha` a run first, or the column and the walk must include the defined bots from `checkout.bots`. The scenario as written cannot pass without one of those. The test fixture `desk()` in `src/update/attention_tests.rs:63` gives every bot a status row, so no test covers this gap.
+
+### Caveat on provenance
+
+Sibling workers were editing this shared worktree during my run: `src/state/attention.rs` mtime 18:37:02, `src/app.rs` 18:41:31, and `target/release/bots-ui` was rebuilt at 18:41:50, all after my 18:32 build and after the screen was up. My captures describe the binary loaded at 18:32. I read the current `bots_by_attention` and `step_bot` at about 18:39 and they show the same logic, so the finding is not stale, but a rebuild and reread would confirm it on the newest tree. That is the one thing I did not do, since the instruction was to run the scenario once.
+
+### Model
+
+The external variant was not run. This was `VARIANT=stub`, so no real model was dispatched. The stub receipt under the world, read before cleanup, records `command: codex`, `args: ["exec","--model","gpt-6-luna",...]`, `executor.kind: "cli-codex"`, `executor.model: null`, and `exitStatus: 0`. That `codex` is the fixture stub on `PATH`, which emitted `[executor-audit] child stdout 58 bytes, not echoed` and the `STUB:decide` question. `gpt-6-luna` is the default flag for the cli-codex kind, not a live call.
+
+### Cleanup
+
+- `tmux -L c006-101-stub kill-server`: exit 0, "no server running" on the next lookup.
+- World removed only via `clean-path.sh` on the printed path: exit 0, directory gone.
+- I edited nothing in the repository. `git status` had 61 entries when I started reading and they are another process's; the newest tracked edits (18:41) and the 18:41:50 rebuild came from outside my session. My only writes were in `$R` and the throwaway world.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c006/scen-101-stub-run`, 64K)
+
+```
+block.sh
+final.txt
+screen-up.txt
+scrollback-start.txt
+scrollback-after-exit.txt
+turn-1.txt
+turn-2a-after-first-alt-j.txt
+turn-2b-after-second-alt-j.txt
+turn-2c-after-alt-k.txt
+turn-3a-click-7-8.txt
+turn-3b-control-click-activity-tab.txt
+turn-3c-back-on-chat.txt
+turn-4a-after-first-ctrl-d.txt
+turn-4b-after-second-ctrl-d.txt
+turn-4c-exit-offer.txt
+turn-4d-after-second-quick-ctrl-d.txt
+```
+
+Runner note on leaving: two `Ctrl+D` presses several seconds apart do not exit, because the offer is dropped after `EXIT_HINT_MS` (2 s, `src/update/mod.rs:330`). The screen shows `Second Ctrl+D quits` and a quick second press exits.

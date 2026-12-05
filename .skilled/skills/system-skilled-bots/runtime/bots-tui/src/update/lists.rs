@@ -15,9 +15,10 @@ use crate::model::{ItemState, RunState};
 use super::overlay::on_overlay_action;
 use super::plain_look;
 use super::reads::refresh;
+use crate::ids::{BotId, ItemId};
 use crate::state::{
-    activity_key, activity_keys, filtered_view, inbox_keys, routine_keys, selected_row,
-    DrillOrigin, Effect, State,
+    activity_key, activity_keys, filtered_view, inbox_keys, next_needs_you, routine_keys,
+    selected_row, DrillOrigin, Effect, OverlayView, State, Toast, TOAST_MS,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -303,6 +304,104 @@ pub fn clamp_scroll(state: &mut State) {
         None => 0,
         Some(_) => crate::screens::routines::routines_window_start(&shown, &look, area),
     };
+}
+
+/// Opens the next item that waits on an answer, on the Inbox tab and from any tab: the one after
+/// the open prompt's item, wrapping, or the oldest one when no prompt is open. The prompt it opens
+/// moves on to the next waiting item once its answer lands.
+pub fn open_next_waiting(state: &mut State) -> Vec<Effect> {
+    let after = state.overlay.as_ref().map(|open| open.item_id.clone());
+    open_waiting_after(state, after.as_ref())
+}
+
+/// Opens the waiting item after `after` as the next-waiting key does, or says on the status row
+/// that nothing waits.
+pub(super) fn open_waiting_after(state: &mut State, after: Option<&ItemId>) -> Vec<Effect> {
+    let Some(next) = next_needs_you(state, after) else {
+        state.toast = Some(Toast {
+            text: "nothing waits on you".to_string(),
+            failed: false,
+            until: state.now + TOAST_MS,
+        });
+        return Vec::new();
+    };
+    // The answer in flight for the prompt left behind still lands, so only the panel goes.
+    state.overlay = None;
+    state.overlay_view = OverlayView::default();
+    state.detail = false;
+    state.chat_detail = false;
+    // A row filter could hide the item, so it is cleared before the selection looks for it.
+    state.filters.inbox.clear();
+    state.active_tab = Tab::Inbox;
+    state.inbox_view.selected = Some(next);
+    reconcile_selection(state, Surface::Inbox);
+    clamp_scroll(state);
+    let effects = on_overlay_action(state, Action::OpenItem);
+    state.overlay_view.advance = state.overlay.is_some();
+    effects
+}
+
+/// Shows the next or the previous bot in the bots column's order, wrapping.
+pub fn show_bot_step(state: &mut State, forward: bool) -> Vec<Effect> {
+    match crate::state::step_bot(state, forward) {
+        Some(bot) => show_bot(state, &bot),
+        None => Vec::new(),
+    }
+}
+
+/// Shows one bot in the main pane: on the Chat tab its conversation, and on a list tab the first row
+/// that belongs to it. A list with no row of that bot keeps its selection.
+pub fn show_bot(state: &mut State, bot: &str) -> Vec<Effect> {
+    match state.active_tab {
+        Tab::Chat => {
+            if state.chat_view.bot.as_ref().map(|chosen| chosen.0.as_str()) == Some(bot)
+                && state.chat_view.conversation.is_none()
+            {
+                return Vec::new();
+            }
+            if state.chat_view.bot.as_ref().map(|chosen| chosen.0.as_str()) == Some(bot) {
+                state.chat_view.conversation = None;
+                super::chat::clear_transcript(state);
+            }
+            super::chat::choose_chat_bot(state, BotId(bot.to_string()))
+        }
+        Tab::Activity => {
+            let key = activity_keys(state).into_iter().find(|key| match key {
+                crate::state::ActivityKey::Run { bot_id, .. }
+                | crate::state::ActivityKey::Slot { bot_id, .. } => bot_id == bot,
+            });
+            if let Some(key) = key {
+                state.activity_view.selected = Some(key);
+                reconcile_selection(state, Surface::Activity);
+                clamp_scroll(state);
+            }
+            Vec::new()
+        }
+        Tab::Inbox => {
+            let shown = filtered_view(state);
+            let id = shown
+                .inbox
+                .rows
+                .iter()
+                .find(|item| item.bot_id == bot)
+                .map(|item| item.id.clone());
+            if let Some(id) = id {
+                state.inbox_view.selected = Some(id);
+                reconcile_selection(state, Surface::Inbox);
+                clamp_scroll(state);
+            }
+            Vec::new()
+        }
+        Tab::Routines => {
+            let key = routine_keys(state).into_iter().find(|key| key.0 == bot);
+            if let Some(key) = key {
+                state.routines_view.selected = Some(key);
+                reconcile_selection(state, Surface::Routines);
+                clamp_scroll(state);
+            }
+            Vec::new()
+        }
+    }
 }
 
 // ───────────────────────────────────────────────────────────────────

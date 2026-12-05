@@ -20,6 +20,7 @@ use ratatui::Terminal;
 use crate::cli::Program;
 use crate::data::{ChatWorker, ThreadGuard, Worker};
 use crate::event::EventSource;
+use crate::ids::ItemId;
 use crate::keys::Key;
 use crate::notify_osc::OscBackend;
 use crate::paste_burst::{CharDecision, FlushResult, PasteBurst};
@@ -41,8 +42,19 @@ pub struct App<'t, B: Backend> {
     chat: Option<ChatWorker>,
     opts: Options,
     bell: bool,
-    /// The desktop notification a rise in the open count posts, or `None` for the plain bell.
+    /// Whether a failed run posts a notice too, off unless the start asked for it.
+    bell_failed: bool,
+    /// The desktop notification a new item posts, or `None` for the plain bell.
     notifier: Option<OscBackend>,
+    /// The waiting items a notice has already named, absent until the first inbox read sets them,
+    /// so a read that swaps one item for another still rings for the new one.
+    noticed: Option<Vec<ItemId>>,
+    /// The failed runs a notice has already named, absent until the first status read sets them.
+    noticed_failed: Option<Vec<(String, String)>>,
+    /// The run ids a `run failed` notice has named. A failure notice's item id is its run's id, so
+    /// the notice for the item and the one for the failed run, which arrive on two different
+    /// reads, post once between them.
+    rung_failed: Vec<String>,
     /// The open count the title last named, so a count that did not change writes nothing.
     title: Option<usize>,
     out: Box<dyn std::io::Write + Send>,
@@ -61,6 +73,26 @@ pub struct App<'t, B: Backend> {
     bracket: Option<crate::terminal::Bracket>,
 }
 
+/// What a start asked the bell for: a notice for each new waiting item under `--bell`, and one
+/// for each failed run as well under `--bell-failed`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Bell {
+    /// A new waiting item posts a notice.
+    pub items: bool,
+    /// A failed run posts a notice too.
+    pub failed: bool,
+}
+
+impl From<bool> for Bell {
+    /// The plain `--bell` start: notices for waiting items, none for failed runs.
+    fn from(items: bool) -> Bell {
+        Bell {
+            items,
+            failed: false,
+        }
+    }
+}
+
 /// How soon a second press on the same cell counts as a double-click, and a third as a triple.
 pub const MULTI_CLICK: Duration = Duration::from_millis(500);
 
@@ -76,6 +108,9 @@ pub fn title_text(open: usize) -> String {
         format!("! {open} waiting - bots")
     }
 }
+
+/// The kind of the inbox item the runtime files when a run fails.
+const FAILURE_NOTICE: &str = "failure-notice";
 
 impl<'t, B: Backend> App<'t, B> {
     /// Builds the loop and starts its worker.
@@ -108,7 +143,11 @@ impl<'t, B: Backend> App<'t, B> {
             chat: Some(chat),
             opts,
             bell: false,
+            bell_failed: false,
             notifier: None,
+            noticed: None,
+            noticed_failed: None,
+            rung_failed: Vec::new(),
             title: None,
             out: Box::new(std::io::stdout()),
             working: Arc::new(AtomicBool::new(false)),
@@ -181,6 +220,11 @@ impl<'t, B: Backend> App<'t, B> {
         self.bell = on;
     }
 
+    /// Turns the notice a failed run posts on or off.
+    pub fn set_bell_failed(&mut self, on: bool) {
+        self.bell_failed = on;
+    }
+
     /// Sets the desktop notification a rise in the open count posts, or `None` for the plain bell.
     pub fn set_notifier(&mut self, notifier: Option<OscBackend>) {
         self.notifier = notifier;
@@ -241,13 +285,12 @@ impl<'t, B: Backend> App<'t, B> {
 
     /// Reduces one message, hands off its effects and reports a quit.
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
-        let before = self.state.open_count;
         let effects = crate::update::update(&mut self.state, msg);
         // The event source ticks faster only while the working mark moves, so the flag follows
         // every message that can start or end a send.
         self.working
             .store(crate::state::spinner_moving(&self.state), Ordering::Relaxed);
-        self.ring_on_rise(before);
+        self.ring_on_new();
         self.retitle();
         for effect in effects {
             match effect {
@@ -468,24 +511,104 @@ impl<'t, B: Backend> App<'t, B> {
         }
     }
 
-    /// Posts one desktop notification naming the open count when a read found more open items
-    /// than the read before, or rings the plain bell on a terminal that shows no notification.
+    /// Posts one notice for the questions a read found waiting that no notice has named yet,
+    /// naming the bot and the first words of the oldest question, and one `run failed` notice per
+    /// bot for a new failure notice, or for a new failed run when that kind is on. The first read
+    /// of each surface sets what counts as already named, so a start rings for nothing that was
+    /// there before it.
+    fn ring_on_new(&mut self) {
+        // The items come oldest first, so the notice names the oldest new question.
+        let waiting: Vec<(ItemId, String, String, bool)> = crate::state::waiting_items(&self.state)
+            .into_iter()
+            .map(|item| {
+                (
+                    item.id.clone(),
+                    item.bot_id.clone(),
+                    item.question.clone(),
+                    item.kind.as_deref() == Some(FAILURE_NOTICE),
+                )
+            })
+            .collect();
+        let mut failed_runs: Vec<(String, String)> = Vec::new();
+        if self.state.open_count.is_some() {
+            let ids: Vec<ItemId> = waiting.iter().map(|item| item.0.clone()).collect();
+            let fresh: Vec<&(ItemId, String, String, bool)> = match &self.noticed {
+                Some(noticed) => waiting
+                    .iter()
+                    .filter(|item| !noticed.contains(&item.0))
+                    .collect(),
+                None => Vec::new(),
+            };
+            // Items still waiting stay named, so an answer that lands and a later read that lists
+            // the item again post nothing.
+            let mut kept = ids;
+            if let Some(noticed) = &self.noticed {
+                let older: Vec<ItemId> = noticed
+                    .iter()
+                    .filter(|id| !kept.contains(id))
+                    .cloned()
+                    .collect();
+                kept.extend(older);
+            }
+            self.noticed = Some(kept);
+            // A failure notice is news of a failed run, so it rings as one and not as a question.
+            let questions: Vec<_> = fresh.iter().filter(|item| !item.3).collect();
+            for item in fresh.iter().filter(|item| item.3) {
+                failed_runs.push((item.1.clone(), item.0 .0.clone()));
+            }
+            if let Some((_, bot, question, _)) = questions.first().map(|item| **item) {
+                let more = match questions.len() {
+                    1 => String::new(),
+                    n => format!(" (+{} more)", n - 1),
+                };
+                let text = format!("bots: {bot} asks: {}{more}", first_words(question));
+                self.ring(&text);
+            }
+        }
+        if self.state.status.last_ok_at.is_some() {
+            let failed = crate::state::failed_runs(&self.state);
+            let fresh: Vec<(String, String)> = match &self.noticed_failed {
+                Some(noticed) => failed
+                    .iter()
+                    .filter(|run| !noticed.contains(run))
+                    .cloned()
+                    .collect(),
+                None => Vec::new(),
+            };
+            let mut kept = failed;
+            if let Some(noticed) = &self.noticed_failed {
+                let older: Vec<(String, String)> = noticed
+                    .iter()
+                    .filter(|run| !kept.contains(run))
+                    .cloned()
+                    .collect();
+                kept.extend(older);
+            }
+            self.noticed_failed = Some(kept);
+            if self.bell_failed {
+                failed_runs.extend(fresh);
+            }
+        }
+        for (bot, run) in failed_runs {
+            if self.rung_failed.contains(&run) {
+                continue;
+            }
+            self.rung_failed.push(run);
+            self.ring(&format!("bots: {bot} run failed"));
+        }
+    }
+
+    /// Posts one desktop notification, or rings the plain bell on a terminal that shows none.
     /// Inside tmux it does both.
     ///
     /// A write that fails is dropped, so a screen whose reader has gone never turns a bell into a
     /// failure.
-    fn ring_on_rise(&mut self, before: Option<usize>) {
+    fn ring(&mut self, text: &str) {
         if !self.bell {
             return;
         }
-        let (Some(before), Some(after)) = (before, self.state.open_count) else {
-            return;
-        };
-        if after <= before {
-            return;
-        }
         if let Some(notifier) = self.notifier.as_mut() {
-            let _ = notifier.notify(&mut self.out, &format!("bots: {after} waiting"));
+            let _ = notifier.notify(&mut self.out, text);
             // tmux drops the wrapped sequence by default and while the pane is hidden, so the
             // plain bell follows it there and the flag always alerts something.
             if !notifier.passes_through_tmux() {
@@ -600,6 +723,35 @@ impl<'t, B: Backend> Drop for App<'t, B> {
     }
 }
 
+/// The first words of a question, at most `NOTICE_WORDS` characters cut on a word, so a notice
+/// names what is asked without carrying the whole question.
+fn first_words(question: &str) -> String {
+    let words: Vec<&str> = question.split_whitespace().collect();
+    let mut text = String::new();
+    for word in words.iter() {
+        let next = if text.is_empty() {
+            word.chars().count()
+        } else {
+            text.chars().count() + 1 + word.chars().count()
+        };
+        if next > NOTICE_WORDS {
+            if text.is_empty() {
+                text = word.chars().take(NOTICE_WORDS).collect();
+            }
+            text.push_str("...");
+            return text;
+        }
+        if !text.is_empty() {
+            text.push(' ');
+        }
+        text.push_str(word);
+    }
+    text
+}
+
+/// The most characters of a question a notice carries.
+const NOTICE_WORDS: usize = 60;
+
 /// The notifier a start takes. The detection reads `TERM_PROGRAM` and `TMUX`, which only a
 /// `--bell` start uses, so a start without the flag never reads them.
 fn notifier_for(bell: bool, detect: impl FnOnce() -> Option<OscBackend>) -> Option<OscBackend> {
@@ -626,7 +778,7 @@ pub fn run<B: Backend>(
     events: Box<dyn EventSource>,
     program: Program,
     opts: Options,
-    bell: bool,
+    bell: impl Into<Bell>,
 ) -> i32 {
     run_to_exit(terminal, events, program, opts, bell, None).code
 }
@@ -637,7 +789,7 @@ pub fn run_to_exit<B: Backend>(
     events: Box<dyn EventSource>,
     program: Program,
     opts: Options,
-    bell: bool,
+    bell: impl Into<Bell>,
     bracket: Option<crate::terminal::Bracket>,
 ) -> Exit {
     run_with_detect(
@@ -658,13 +810,13 @@ fn run_with_detect<B: Backend>(
     events: Box<dyn EventSource>,
     program: Program,
     opts: Options,
-    bell: bool,
+    bell: impl Into<Bell>,
     detect: impl FnOnce() -> Option<OscBackend>,
     bracket: Option<crate::terminal::Bracket>,
 ) -> Exit {
     let mut app = App::new(terminal, program, opts);
     app.set_bracket(bracket);
-    let code = drive(&mut app, events, bell, detect);
+    let code = drive(&mut app, events, bell.into(), detect);
     let print = exit_print(code, &app.state);
     Exit { code, print }
 }
@@ -683,11 +835,12 @@ fn exit_print(code: i32, state: &crate::state::State) -> Option<String> {
 fn drive<B: Backend>(
     app: &mut App<'_, B>,
     mut events: Box<dyn EventSource>,
-    bell: bool,
+    bell: Bell,
     detect: impl FnOnce() -> Option<OscBackend>,
 ) -> i32 {
-    app.set_bell(bell);
-    app.set_notifier(notifier_for(bell, detect));
+    app.set_bell(bell.items);
+    app.set_bell_failed(bell.failed);
+    app.set_notifier(notifier_for(bell.items, detect));
     // The guard has entered title mode, so the screen names itself before the first read lands.
     app.write_title(0);
     let tx = app.sender();

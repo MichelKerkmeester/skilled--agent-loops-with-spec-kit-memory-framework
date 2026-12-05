@@ -26,6 +26,10 @@ pub mod shell;
 /// Fixtures the reducer tests share.
 mod test_support;
 
+#[cfg(test)]
+/// The keys and clicks that take the operator to what needs them.
+mod attention_tests;
+
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
@@ -46,7 +50,9 @@ use self::chat::{
     chat_first_choice, chat_on_paste, early_draft, file_list_key, history_search_key,
     on_chat_action, on_chat_sent, on_conversations_listed, transcript_search_key, viewer_key,
 };
-use self::lists::{clamp_scroll, on_drill_action, on_list_action};
+use self::lists::{
+    clamp_scroll, on_drill_action, on_list_action, open_next_waiting, show_bot, show_bot_step,
+};
 use self::overlay::{on_overlay_action, overlay_on_paste};
 use self::reads::{issue_chat_fetch, issue_fetch, on_fetched, refresh};
 use self::shell::{on_shell_action, scroll_help};
@@ -55,8 +61,27 @@ use self::shell::{on_shell_action, scroll_help};
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// Reduces one message and returns the effects it asks for.
+/// Reduces one message and returns the effects it asks for, then keeps the runs the operator has
+/// now seen: a status read counts the runs of bots it names for the first time as seen, and the bot
+/// the main pane shows never reads as unseen.
 pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
+    let status_read = matches!(
+        msg,
+        Msg::Fetched {
+            surface: Surface::Status,
+            ..
+        }
+    );
+    let effects = reduce(state, msg);
+    if status_read {
+        crate::state::baseline_seen(state);
+    }
+    crate::state::note_seen(state);
+    effects
+}
+
+/// Reduces one message and returns the effects it asks for.
+fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         // The copy key copies the selection, and with nothing selected it does nothing, so it never
         // falls through to the exit key it shares a letter with.
@@ -428,6 +453,12 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         && state.themes.is_none()
         && state.overlay.is_none()
         && !state.chat_detail;
+    // A bot's line in the bots column shows that bot, on the Chat tab and on every list.
+    if bare && row != 0 && !state.too_small() {
+        if let Some(bot) = sidebar_bot_at(state, column, row) {
+            return show_bot(state, &bot);
+        }
+    }
     if bare && row != 0 && !state.too_small() {
         if let Some(effects) = click_chat(state, column, row) {
             return effects;
@@ -454,6 +485,18 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
         None => Vec::new(),
     }
+}
+
+/// The bot whose line in the bots column sits under a cell, absent off the column or on its count,
+/// its blanks and its overflow line.
+fn sidebar_bot_at(state: &State, column: u16, row: u16) -> Option<String> {
+    let area = ratatui::layout::Rect::new(0, 0, state.size.cols, state.size.rows);
+    let body = crate::layout::frame::bands(area).body;
+    let rect = crate::layout::frame::split_body(body, state.sidebar()).sidebar?;
+    if !rect.contains(ratatui::layout::Position::new(column, row)) {
+        return None;
+    }
+    crate::components::sidebar::bot_at(state, usize::from(rect.height), usize::from(row - rect.y))
 }
 
 /// The region a selection is made in: the viewer's whole body while it is open, which runs under
@@ -872,6 +915,9 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
         }
+        Action::NextNeedsYou => open_next_waiting(state),
+        Action::NextBot => show_bot_step(state, true),
+        Action::PrevBot => show_bot_step(state, false),
         Action::OpenItem
         | Action::Deny
         | Action::ApproveOnce

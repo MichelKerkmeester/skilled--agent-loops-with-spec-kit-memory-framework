@@ -4,6 +4,8 @@
 
 //! The screen state and the questions the screen asks of it.
 
+/// What needs the operator next: waiting items, bots in attention order and runs not seen yet.
+mod attention;
 /// The chat's data and the questions the screen asks about it: picker rows, searches, held asks and notices.
 mod chat;
 
@@ -39,6 +41,10 @@ use crate::model::{ActivityGroup, InboxItem, Routine, StatusPayload, Transcript}
 use crate::style::look::ThemeName;
 use crate::style::metrics::{CHROME_ROWS, DETAIL_FROM, MIN_COLS, MIN_ROWS, SIDEBAR_FROM, WIDE};
 
+pub use attention::{
+    baseline_seen, bot_working, bots_by_attention, failed_runs, next_needs_you, note_seen,
+    run_failed, shown_bot, step_bot, unseen, unseen_count, waiting_items,
+};
 pub use chat::{
     chat_bots, chat_held, chat_held_step_words, chat_queued_line, chat_unanswered,
     file_list_filter, file_list_matches, file_list_passes, history_matches, notice_key_label,
@@ -265,6 +271,12 @@ pub struct State {
     pub foreign_items: Vec<ItemId>,
     /// The open inbox items the last good inbox read counted, absent before the first one.
     pub open_count: Option<usize>,
+    /// Each bot with the id of the last run the operator has seen for it, so a run that ended
+    /// since reads as unseen until the bot is shown.
+    pub seen_runs: Vec<(String, String)>,
+    /// Whether a status read has set the seen runs yet, so only the first read's runs count as
+    /// seen and a bot a later read adds brings its finished run in as news.
+    pub seen_baselined: bool,
     /// The in-app text selection, absent while nothing is selected.
     pub selection: Option<Selection>,
     /// The full-screen transcript viewer's first drawn line, absent while the viewer is closed.
@@ -340,6 +352,8 @@ impl Default for State {
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
+            seen_runs: Vec::new(),
+            seen_baselined: false,
             selection: None,
             viewer: None,
             history_search: None,

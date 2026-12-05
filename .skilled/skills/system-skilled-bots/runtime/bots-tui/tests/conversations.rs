@@ -7,8 +7,9 @@
 //!
 //! Each test pins the lines a reader would check by eye: the caption's message count, the turns
 //! that must survive whole, and the markers a renderer must strip. Where the markdown renderer
-//! has no handling for a block kind yet (links, block quotes, tables and rules), the test pins the
-//! raw text it draws today, so the day that handling lands this test is the one that changes.
+//! has no handling for a block kind yet (block quotes, tables and rules), the test pins the raw
+//! text it draws today, so the day that handling lands this test is the one that changes. A link
+//! draws its text and then its target, so the reader can read and open both.
 
 mod common;
 #[path = "chat/support.rs"]
@@ -110,9 +111,8 @@ fn markdown_every_block_strips_inline_marks_and_draws_lists_and_code() {
 }
 
 #[test]
-fn markdown_links_quotes_tables_and_rules_draw_as_raw_text_today() {
+fn markdown_quotes_tables_and_rules_draw_as_raw_text_today() {
     let rows = frame("markdown-every-block.json", TALL);
-    assert_drawn(&rows, "[team handbook](https://example.com/docs)");
     assert_drawn(
         &rows,
         "> Retro theme of the sprint: fewer handoffs, smaller diffs.",
@@ -125,6 +125,14 @@ fn markdown_links_quotes_tables_and_rules_draw_as_raw_text_today() {
         .filter(|row| row.trim_end().ends_with("│   ---"))
         .count();
     assert_eq!(rule, 1, "the rule should draw as one literal --- row today");
+}
+
+#[test]
+fn markdown_link_draws_its_text_then_its_target() {
+    let rows = frame("markdown-every-block.json", TALL);
+    assert_drawn(&rows, "team handbook (https://example.com/docs)");
+    assert_absent(&rows, "[team handbook]");
+    assert_absent(&rows, "](https://");
 }
 
 #[test]

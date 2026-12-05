@@ -1,0 +1,69 @@
+## Verdict: PASS (VARIANT=external)
+
+The scenario ran in a detached tmux session on socket `c006-100-external` with `env -i`, no `PI_*` variables and no executor in the process ancestry (the tmux server's parent is launchd, pid 1). Nothing was refused: both parks exited 5, never 3, so the recursion guard did not fire.
+
+### One methodological note first
+
+I ran the scenario twice. Run 1 agreed on every signal except that its Turn 5 status-row frame was missed: I captured that window across separate tool calls, and the wall-clock gap between calls exceeded the 3 second toast. A probe confirmed this binary does draw `nothing waits on you` on the status row. I then re-ran the whole scenario with every post-answer frame captured inside a single call, so intervals are real wall time. **The verdict rests on run 2** (`*-r2.txt`, `t4-*`, `t5-*`), which is the methodologically sound observation. Run 1's captures are kept as corroboration.
+
+### Turn by turn, run 2
+
+**Parks and build** (from `final-r2.txt`)
+- Build: `Finished `release` profile [optimized] target(s) in 0.93s`, `exit=0`
+- `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.FtoQ4o178i`
+- `bots: pb-ask-a run 20261205T174411Z-85f4b0db is waiting on a decision: item 20261205T174411Z-85f4b0db. See bots inbox.` then `exit=5` ✓
+- `bots: pb-ask-b run 20261205T174416Z-80855930 is waiting on a decision: item 20261205T174416Z-80855930. See bots inbox.` then `exit=5` ✓
+- Expected `exit=5` for both parks: **seen twice**.
+
+**Turn 1, screen opens on Chat** (`turn-1-r2.txt`)
+- `bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat` and `2 bots` ✓ for `2 Inbox (2)`
+- `❯   Message pb-ask-a` ✓, with the Chat footer `Enter send · Ctrl+J new line · Esc leave · ? every key`
+
+**Turn 2, `Alt+N` from Chat** (`turn-2-r2.txt`)
+- Inbox tab active: the pane reads `2 need you`, `Permission needed 2`, with both rows listed.
+- Prompt docked under the list: `Permission needed  pb-ask-a · 25s ago` and `Ship the notes for team A?` ✓
+
+**Turn 3, `Alt+N` moves on and wraps** (`turn-3-r2.txt`, `turn-3-wrap-r2.txt`)
+- First press: `Permission needed  pb-ask-b · 22s ago`, `Ship the notes for team B?` ✓
+- Second press: `Permission needed  pb-ask-a · 29s ago`, `Ship the notes for team A?` ✓ (wrapped)
+
+**Turn 4, answer moves on by itself** (`t4-1.txt` onwards, 20 frames at 0.5 s, no key pressed after `y`)
+- The very first frame (0.5 s) already shows `Permission needed  pb-ask-b · 30s ago`, `Ship the notes for team B?` ✓
+
+**Turn 5, nothing left waiting** (`t5-1.txt` through `t5-12.txt`, 12 frames at 0.3 s)
+- No prompt open in any frame.
+- Status row (row 38) reads `nothing waits on you` on frames 1 through 7, roughly 0.3 s to 2.8 s, and is blank by frame 8 (about 3.2 s) ✓ "about three seconds".
+- Frame 1 right pane: `1 closed` and `pb-ask-b  approved`.
+- Settled Inbox: `Nothing needs you`, `A bot that needs an answer appears here.`
+- Closing read: `bots: no open or expired needs-you items`, then `exit=0` ✓, no `open` row.
+
+### External variant: the model
+
+Dispatch receipt under the world's state folder, `state/local%2Fbots-playbook/receipts/20261205T174411Z-85f4b0db/dispatch-20261205T174411Z-85f4b0db.intent.json`:
+- `"command":"pi"`, args `--model llmgateway/glm-5.3-flash`, plus `--offline`, `--tools read,grep,find,ls`, `--no-extensions`, `--no-skills`, `--thinking max`
+- So the model was **llmgateway/glm-5.3-flash**, matching the scenario's variant definition.
+
+Two things in the output worth naming, neither affecting the verdict:
+- Every dispatch printed `Warning: No models match pattern "opencode-go/hy4-flash-free"`. That is pi's own config noise, not the dispatch model, which the receipt shows as `glm-5.3-flash`.
+- `[executor-audit] child stdout 44 bytes, not echoed` on each park. 44 bytes is exactly `[NEEDS-DECISION] Ship the notes for team A?` plus newline, so the model emitted the required line.
+
+### Out of scope observation
+
+The tab bar and sidebar read `2 bots` / `Bots 2` while the right column reads `pb-ask-a · 3 bots ready`. Three bots are defined and enabled. Not one of this scenario's expected signals, so it does not change the verdict, and I made no attempt to establish which count is intended.
+
+### Cleanup
+
+`tmux -L c006-100-external kill-server` (server gone), then `clean-path.sh` on both printed world paths, exit 0, both verified absent. No repository file was edited: all writes went to the run folder, which `git check-ignore` confirms is ignored by `.gitignore:136`, and the current scenario source still `diff`s identical to my `block.sh`.
+
+### Files in `$R` (61)
+
+`.skilled/skills/.state/vibe-runs/c006/scen-100-external-run`
+
+| Group | Files |
+|---|---|
+| Scripts | `block.sh`, `poll4.sh`, `poll5.sh` |
+| Run 1 | `turn-1.txt`, `turn-2.txt`, `turn-3.txt`, `turn-3-wrap.txt`, `turn-4-t1.txt`, `turn-4.txt`, `turn-5-t1.txt`, `turn-5-t2.txt`, `turn-5-t3.txt`, `turn-5-exit-hint.txt`, `final.txt` |
+| Run 2 | `turn-1-r2.txt`, `turn-2-r2.txt`, `turn-3-r2.txt`, `turn-3-wrap-r2.txt`, `t4-1.txt` to `t4-20.txt`, `turn-5-r2.txt`, `turn-5-settled-r2.txt`, `t5-1.txt` to `t5-12.txt`, `final-r2.txt` |
+| Probe | `probe-prompt.txt`, `probe-toast-a.txt`, `probe-toast-b.txt`, `probe-y1.txt` to `probe-y5.txt` |
+
+Nothing is outstanding on my side. If you want the `2 bots` versus `3 bots ready` inconsistency settled, that needs its own scenario or a read of the counting code, which is outside BOT-100.

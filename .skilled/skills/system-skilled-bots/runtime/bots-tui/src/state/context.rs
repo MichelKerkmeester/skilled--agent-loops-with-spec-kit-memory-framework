@@ -12,6 +12,7 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::ids::{EpochMs, Tab};
 use crate::keys::{Cond, Context, ExitKey};
+use crate::model::RunState;
 
 use super::{chat_held, ChatMode, Phase, State};
 
@@ -135,6 +136,7 @@ pub(super) fn cond_with(state: &State, palette_open: bool) -> Cond {
         empty_draft: state.chat_view.draft.is_empty(),
         held: state.active_tab == Tab::Chat && chat_held(state).is_some(),
         queued: state.chat_view.queued.is_some(),
+        needs_you_row: needs_you_row(state),
         word_start: chat
             && state.chat_view.mode == ChatMode::Typing
             && (state.chat_view.caret == 0
@@ -158,6 +160,24 @@ pub(super) fn cond_with(state: &State, palette_open: bool) -> Cond {
                 && overlay
                     .is_some_and(|open| matches!(open.phase, Phase::Idle | Phase::Refused(_)))),
     }
+}
+
+/// Whether the Activity tab is shown and its selected row waits on an answer.
+fn needs_you_row(state: &State) -> bool {
+    if state.active_tab != Tab::Activity {
+        return false;
+    }
+    let Some(selected) = state.activity_view.selected.as_ref() else {
+        return false;
+    };
+    state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter().map(move |row| (group, row)))
+        .any(|(group, row)| {
+            row.state == RunState::NeedsYou && &super::activity_key(group, row) == selected
+        })
 }
 
 /// Whether the detail page is what draws: it was opened and its row is still selected. A read

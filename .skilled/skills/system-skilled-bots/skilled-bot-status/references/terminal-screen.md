@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.45.0
+version: 1.0.46.0
 ---
 
 # Bots Terminal Screen
@@ -95,12 +95,15 @@ A bracketed paste is one message and never a key. In the overlay's typing mode i
 | `Ctrl+P` | main, inbox | Open the command menu | `Ctrl+P commands` | help |
 | `?` | main, inbox | Open the key help panel | `? help` | 2 |
 | `r` | main, inbox | Read the visible tab again at once | `r refresh` | help |
-| `Ctrl+C` | main, inbox | Ask to quit, the first press drawing the exit hint | `Ctrl+C exit` | 2 |
+| `Ctrl+C` | main, inbox | Ask to quit, the first press drawing the exit hint | `Ctrl+C exit` | help |
 | `Ctrl+L` | main, inbox | Repaint the whole screen, changing no state | `Ctrl+L redraw` | help |
 | `Ctrl+Z` | main, inbox | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | main, inbox | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
 | `Alt+T` | main | Open the theme list, which previews each theme as the cursor moves | `Alt+T theme` | help |
 | `Alt+H` | main, Chat tab | Turn the colouring of a reply's fenced code blocks off and back on | `Alt+H highlight` | help |
+| `Alt+N` | main, inbox, chat typing and picking, overlay | Open the next item that waits on an answer on the Inbox tab, after the open prompt's item and wrapping, or the oldest one with no prompt open. A prompt it opened moves on to the next waiting item once its answer lands | `Alt+N next waiting` | help |
+| `Alt+J` | main, inbox, chat typing and picking | Show the next bot in the bots column's order, wrapping: on Chat its conversation, on a list its first row | `Alt+J/K bots` | help |
+| `Alt+K` | main, inbox, chat typing and picking | Show the previous bot in the bots column's order, wrapping | `Alt+J/K bots` | help |
 
 ### The List Keys
 
@@ -282,14 +285,14 @@ The too-small screen draws no footer, so that label reaches the operator only th
 
 ### The Footer
 
-The footer is two lines of whole labels separated by ` · `. A label is drawn only when it fits the width, so a narrow terminal loses labels rather than cutting one in half. Labels are kept by priority rather than from the right: `Ctrl+D exit` first, then `? help`, then the other close and quit keys, then the rest. Each label joins the line only when the whole line still fits, so `Ctrl+D exit` survives a footer too narrow for the menu key and a label that does not fit is skipped rather than ending the line. The kept labels draw in the line's own order, so a narrow footer reads in the same order as a wide one. Both lines draw in the muted role, whole, so no label is brighter than the one beside it.
+The footer is two lines of whole labels separated by ` · `. A label is drawn only when it fits the width, so a narrow terminal loses labels rather than cutting one in half. Labels are kept by priority rather than from the right: `Ctrl+D exit` first, then `? help` and the selected row's own action, then the other close and quit keys, then the rest. The selected row's own action, `Enter answer` on a needs-you Activity row and `Enter open` on the Inbox tab, leads line 1, so the key that acts on the row is the first label. `Ctrl+C exit` is listed in help only, so line 2 names one exit key. Each label joins the line only when the whole line still fits, so `Ctrl+D exit` survives a footer too narrow for the menu key and a label that does not fit is skipped rather than ending the line. The kept labels draw in the line's own order, so a narrow footer reads in the same order as a wide one. Both lines draw in the muted role, whole, so no label is brighter than the one beside it.
 
 | Tab and mode | Line 1 | Line 2 |
 |--------------|--------|--------|
-| Activity | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
-| Inbox | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
-| Routines | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
-| Chat, main | `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` | `/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit` |
+| Activity | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page`, led by `Enter answer · ` while a needs-you row is selected | `/ commands · ? help · Ctrl+D exit` |
+| Inbox | `Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+D exit` |
+| Routines | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+D exit` |
+| Chat, main | `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` | `/ commands · ? help · b bot · Ctrl+D exit` |
 | Chat, typing | `Enter send · Ctrl+J new line · Esc leave · ? every key`, the last only while the draft is empty, when `?` opens help; with text typed `?` is a letter. While a send is out and no line is queued `Enter queue` takes the place of `Enter send`, and with a line queued neither is drawn | `Ctrl+D exit` |
 | Chat, typing, a send in flight | `Ctrl+J new line · Esc leave · ? every key` | `Ctrl+D exit` |
 | Chat, picking | `↑↓ select · Enter choose · Esc close` | `Ctrl+C close · Ctrl+D exit` |
@@ -301,7 +304,7 @@ The footer is two lines of whole labels separated by ` · `. A label is drawn on
 
 The readline keys, `Shift+Enter`, `Alt+Enter`, the backslash before `Enter` and `Ctrl+S` are listed in help only and never on a footer line, so the two footer lines above stay as they are.
 
-The Chat tab's line 1 is 67 columns and its line 2 is 55. Below 67 columns a label that does not fit is skipped and a later, shorter one can still join, so at 50 columns line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · Enter type` and at 45 it reads `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll`. The same width rule drops `Enter open` from the Inbox line 1 below 71 columns.
+The Chat tab's line 1 is 67 columns and its line 2 is 41. Below 67 columns a label that does not fit is skipped and a later, shorter one can still join, so at 50 columns line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · Enter type` and at 45 it reads `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll`. `Enter open` and `Enter answer` take the priority of `? help`, so a narrow Inbox or Activity line 1 keeps them and drops the tab keys first.
 
 ### The Menu Entries
 
@@ -520,7 +523,7 @@ The detail beside the list is the selected routine's bot page: the bot's initial
 
 From 132 columns, and only once a status read names a bot to draw, the body keeps a column of bots at its left edge: columns 0 to 28, a divider in column 30 and the pane from column 32. The divider breaks the rule above the body with a tee and runs down every row of the body, so the column and the pane read as two parts of one screen.
 
-The column opens on `Bots <n>` in the muted ink, a blank row and then every bot in payload order. A bot takes two lines and a blank: the mark, its initial on the tile or in brackets where the tier holds no band and its name, with the age of what the newest line says at the right end while that line speaks about now, then the same mark and the state marker with the words of the line. The mark is `▌` beside the bot the main pane draws, which is the bot of the selected row or the bot whose conversation the chat shows, and a blank for every other bot. A column with less room per bot draws one line per bot, and one too short even for that drops the tile and ends on a last line reading `<n> more`.
+The column opens on `Bots <n>` in the muted ink, a blank row and then every bot in attention order: the bots with an item waiting on an answer first, then a bot whose last run failed and is unseen, then the bots with a working row in a fresh Activity read, then the rest, each group by its newest change first, the newest waiting item or else the last run's dispatch time, and the payload order last. A bot is unseen while its last run, read by the run id the status payload carries, ended after the run the screen last counted as seen for it: the first status read counts every bot's last run as seen, and the bot the main pane draws sees its last run at once. An unseen bot ends its first line with `new` where no age stands, and the Activity tab counts the unseen bots as `Activity (<n>)`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do. A bot takes two lines and a blank: the mark, its initial on the tile or in brackets where the tier holds no band and its name, with the age of what the newest line says at the right end while that line speaks about now, then the same mark and the state marker with the words of the line. The mark is `▌` beside the bot the main pane draws, which is the bot of the selected row or the bot whose conversation the chat shows, and a blank for every other bot. A column with less room per bot draws one line per bot, and one too short even for that drops the tile and ends on a last line reading `<n> more`.
 
 The column takes no key. Every key that acts on a row acts on the pane beside it, and the sidebar only says which bot that is.
 

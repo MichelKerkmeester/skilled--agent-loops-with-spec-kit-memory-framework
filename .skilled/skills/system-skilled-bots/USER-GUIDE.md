@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.42.0
+version: 1.2.43.0
 ---
 
 # Skilled Bots User Guide
@@ -1096,7 +1096,13 @@ The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you ty
 - `1 Activity` groups the rows under one heading per group, with the state marker, the bot id, the state word and a time column.
 - `2 Inbox` lists the items waiting on your answer, one row each with the bot, the state, the age and the question.
 - `3 Routines` lists every bot with a routine block, four lines each: the bot, then `    starts  <start> · does <does>`, with ` · until "<until>"` appended when the routine carries one, then `    state   <switch> · streak <n> · next <next> · last <last>`, then a blank line.
-- `4 Chat` holds one conversation with one bot.
+- `4 Chat` holds one conversation with one bot. A link in a reply draws its text and then its target in brackets, `the handbook (https://example.com/docs)` for `[the handbook](https://example.com/docs)`, so the target is readable and a `Cmd`-click or `Ctrl`-click opens it.
+
+`2 Inbox` counts the items waiting on you, as `2 Inbox (2)`. `1 Activity` counts the bots whose run ended since you last looked at that bot, as `1 Activity (1)`. A bot counts as looked at while the main pane shows it: the chat is that bot's, or the selected row belongs to it. The runs that were already there when the screen opened count as seen.
+
+From 132 columns a column of bots stands at the left of the body. It lists the bots by what they ask of you: the bots with a question waiting first, then a bot whose run failed and you have not looked at, then the bots at work, then the rest, each group with the newest change first. A bot whose run ended since you last looked at it ends its first line with `new`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do: on Chat its conversation, and on a list its first row.
+
+`bots ui --bell` posts a desktop notification for each question that starts waiting while the screen is open, named by its bot and the first words of the question, such as `bots: pb-ask asks: Ship the release notes now?`, with `(+1 more)` when one read brings two. An item answered and another raised between two reads still rings for the new one, and an item rings once however many reads list it. iTerm2, WezTerm and Ghostty show an OSC 9 notification, Kitty its own OSC 99 one, tmux gets the wrapped form and the plain bell, and any other terminal the plain bell. A failure notice the runtime files for a failed run rings as `bots: <bot> run failed`, never as a question. Started with `--bell-failed`, the binary also posts `bots: <bot> run failed` once for each run that fails while it is open and left no failure notice, so one failure posts one notice. The `bots ui` verb does not pass `--bell-failed` yet, so start the binary directly for it: `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> --bell-failed`.
 
 The frame below is the Activity tab with rows, at 80 columns by 24 rows:
 
@@ -1124,7 +1130,7 @@ Recurring
 ! 2 pending approvals · Alt+2 → inbox
 1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+/ commands · ? help · Ctrl+D exit
 ```
 
 The header reads `bots · <n> bots · index <age>`, and `bots · 1 bot · index <age>` when the status read lists one bot. The same row carries a right-aligned flag: `status failed` when the status read failed, `stale <age>` when the index is stale or `listener down: <channel>, <channel>` when a listener is down, each channel listed once and sorted. When the title and the flag do not both fit the row, the frame draws the flag alone. The active tab is wrapped in `[ ]`, the banner counts the items waiting on an answer and the footer holds two lines of key labels. The body holds 17 rows at this size, and the pane's title and its blank line leave 15 for the list, so the two Recurring rows sit one page-step below the `Recurring` heading. `PgDn` reaches them.
@@ -1161,9 +1167,11 @@ Every key below is bound in one context, and a key outside its context does noth
 | `r` | Read the visible tab again at once |
 | `d` | Open the selected row's detail over the whole body on the Activity and Routines tabs, where the body draws no detail column beside the list, and `d` or `Esc` closes it with the same row still selected |
 | `Esc` | Return to the tab and row a drill left, after a first `Esc` closes an open prompt, menu, help panel or detail, and do nothing where no drill is pending |
-| `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
+| `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint. The footer names `Ctrl+D exit` only, and help lists both |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
+| `Alt+N` | Open the next question that waits on you on the Inbox tab, from any tab and while you type a message, as 6.4 describes |
+| `Alt+J` and `Alt+K` | Show the next or the previous bot in the bots column's order, wrapping: on Chat its conversation, on a list its first row |
 | `Alt+T` | Open the theme list on the Activity, Routines or Chat tab. `Up` and `Down` preview each theme, `Enter` keeps it and `Esc` puts back the theme the list opened on |
 | `Alt+H` | On the Chat tab, turn the colouring of a reply's fenced code blocks off and back on |
 | `d` | On the Chat tab, open the conversation's fields in a panel docked under the transcript at every width, and `d` or `Esc` closes it |
@@ -1182,6 +1190,8 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
+| `Alt+N` | Open the next question that waits on you |
+| `Alt+J` and `Alt+K` | Select the first item of the next or the previous bot in the bots column's order |
 
 **A list**, on the Activity, Inbox and Routines tabs:
 
@@ -1192,7 +1202,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `PgUp` and `PgDn` | Page up or down |
 | `Enter` | Open the selected item on the Inbox tab, the bot's open prompt from a needs-you Activity row and a routine's last run on Activity from Routines |
 
-`Enter` opens on the Activity, Inbox and Routines tabs. The Chat tab draws no list, so `Enter` there starts typing a message instead. A list offers select, page and open with no filter of its own. The row filter is the menu command `filter <text>`.
+`Enter` opens on the Activity, Inbox and Routines tabs. The Chat tab draws no list, so `Enter` there starts typing a message instead. The footer's first line leads with what `Enter` does on the selected row: `Enter answer` on a needs-you row of the Activity tab and `Enter open` on the Inbox tab. A list offers select, page and open with no filter of its own. The row filter is the menu command `filter <text>`.
 
 **The command menu**:
 
@@ -1324,6 +1334,8 @@ You get the item answered without leaving the screen, and the row keeps the outc
 4. Answer with one key. `y` approves once, `n` denies, `1` to `9` picks that option and `t` starts a typed answer that `Enter` sends. On a decision that carries a grant, `1` to `9` on the grant row opens its confirm line instead of sending.
 
 The overlay's last line is its `status` field, and it reads one of six things: `ready`, `typing · single-key shortcuts paused`, `sending…  keys locked`, `waiting for Enter · nothing is written yet` while the grant row's confirm line is open, the refusal's first stderr line or `This item is no longer open. Esc closes.` While a send is out every answer key is a no-op. A landed answer closes the overlay and puts the outcome word on the row: `denied` for a deny, `approved` for an approve and `answered` for a typed line or a picked option. The word stays until the next successful inbox read, which is the next 5-second poll.
+
+**Answer one after another.** `Alt+N` opens the next question that waits on you from any tab, the Chat composer included, which keeps its draft. It selects the Inbox tab and opens the oldest waiting item, in the inbox's oldest-first order. Pressed again in the open prompt it moves to the item after, and after the last it wraps to the first. A prompt `Alt+N` opened moves on by itself: once its answer lands, the next waiting item opens instead of the prompt closing, and when nothing waits the status row reads `nothing waits on you` for about three seconds. A prompt opened with `Enter` closes on a landed answer as before.
 
 A refusal keeps the overlay open with the first stderr line in the panel and in the status row, and the answer keys are live again with the typed line kept. Three refusals move the overlay to gone instead: `item-unknown`, `item-expired` and `item-answered-differently`. Any other refusal moves it to gone too when the item is no longer listed as open.
 

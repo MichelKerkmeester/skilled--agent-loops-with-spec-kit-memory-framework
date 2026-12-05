@@ -1,0 +1,47 @@
+Run complete. Verdict below.
+
+## Verdict: FAIL
+
+`asks=0 failed=1 count=0`, `exit=0` (contract requires `asks=1 failed=1 count=0`). Variant: `VARIANT=stub`. No blocker, so not SKIP.
+
+### Environment proof
+Detached tmux on socket `c006-103-stub`, own session, clean `env -i`. Inside it: `AI_SESSION_CHILD=[unset] TERM=tmux-256color TERM_PROGRAM=[tmux]`. The block's `script` line supplied `TERM_PROGRAM=iTerm.app` to the screen, and the OSC 9 path was taken (evidenced below). No exit 3, no child-write refusal.
+
+`block.sh` is byte-identical to the playbook's Commands block (lines 56 to 92, `diff` clean).
+
+### Turn 1: screen opens with nothing waiting
+- Expected: composer row `❯   Message pb-ask` or `❯   Message pb-fail`, no notification posted.
+- Saw: `turn-1.txt` line 26 reads ` ❯   Message pb-ask`. Header row showed `0 bots`, `pb-ask · 2 bots ready`, `No run yet`. At that moment `screen.bytes` was 4096 bytes with `osc9=0`, zero OSC 9 sequences.
+- **Signal seen.**
+
+### Turn 2: a question parks and a run fails
+- Expected: `exit=5` for the park, non-zero for the failing run; two notifications, one `bots: pb-ask asks: Ship the release notes now?` and one `bots: pb-fail run failed`.
+- Side shell (`side.txt` lines 9 and 12):
+  - `exit=5` after `bots: pb-ask run 20261205T173239Z-7393152b is waiting on a decision: item 20261205T173239Z-7393152b. See bots inbox.`
+  - `exit=1` after `bots: pb-fail run 20261205T173241Z-87afa059 failed: crash (class environment)`.
+  - **Both exits seen as expected.**
+- Notifications, as the exact bytes the screen wrote (2 OSC 9 total, extracted from `screen.bytes`):
+  1. `bots: pb-fail asks: Bot pb-fail failed with crash in run... (+1 more)`
+  2. `bots: pb-fail run failed`
+- The failed one matches the expected text exactly: **seen**. The asks one does **not**: it names `pb-fail`, carries the failure topic, not `pb-ask` and not `Ship the release notes now?`, and folds the second item into `(+1 more)`. The screen was in tmux, not iTerm2, so nothing popped up visibly; the bytes are the evidence, per the scenario's own note.
+
+### Turn 3: the bytes are counted
+- Expected: one line `asks=1 failed=1 count=0` and `exit=0`.
+- Saw, verbatim: `asks=0 failed=1 count=0` then `exit=0`.
+- `failed=1` and `count=0` match, and the old `waiting` wording is absent (the only `2 waiting` text is the OSC 2 title `\e]2;! 2 waiting - bots\e\\`, which is not an OSC 9 and correctly not counted). `asks` is 0, so **the expected signal is not seen** and the contract's fail rule fires.
+
+### Why asks is 0 (labelled inference, not observed)
+Both items were fresh in the same poll: the world held two `needs-you` items, `pb-ask` / `"Ship the release notes now?"` created `2026-12-05T17:32:40.341Z` and `pb-fail` / kind `failure-notice` created `17:32:43.090Z`, and the notice bytes appeared between my t+04s and t+05s samples. Reading `app.rs:536-543`, `ring_on_new` rings **once per poll batch** using `fresh.first()` plus `" (+{n-1} more)"`. So the batch always yields a single asks-kind notice, and here `fresh.first()` happened to be the pb-fail failure-notice item. This is a source read, not a second run, so it explains the result without proving what a straddled-poll run would print.
+
+### Model named
+Stub variant, so no llmgateway model. The dispatch receipts (`state/local%2Fbots-playbook/receipts/*/dispatch-*.intent.json`) name `"command":"codex"` with args `exec --model gpt-6-luna`, which is the stand-in for the `cli-codex` runtime kind the stub variant writes.
+
+### Cleanup and repo state
+- `tmux -L c006-103-stub kill-server` exit 0; socket reports `no server running`. Only my server killed.
+- World `.../T/tmp.INZ94OowYg` removed with `clean-path.sh` (exit 0, path now absent). Never `rm -rf`. Note: a second, separate temp world `tmp.5YmbwDuwY4` belongs to another concurrent worker and was left alone.
+- No repository file edited. `git status --short` still shows the 60 pre-existing entries, none added by me. All writes went to `$R`.
+
+### Files in `$R`
+`block.sh`, `final.txt`, `notices.txt`, `side.txt`, `turn-1.txt`, `turn-2.txt`, `turn-3.txt`, `world-path.txt`.
+
+The operator's item: decide whether `asks=0` here is the intended batch behaviour or the gap BOT-103 is meant to catch, given `ring_on_new` rings once per batch rather than once per item. Nothing else is outstanding on my side.

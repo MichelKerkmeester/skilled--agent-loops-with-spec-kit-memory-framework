@@ -39,8 +39,10 @@
 // to stdout; `passes_through_tmux` was added so the caller can ring the bell
 // after a wrapped sequence; the items are public to the crate's callers; the
 // tests use the standard `assert_eq!`, the OSC 777 snapshot test was dropped
-// with that form and the Ghostty test keeps only its OSC 9 case; and two tests
-// of this crate's own were added, the terminal check and the manifest licence.
+// with that form and the Ghostty test keeps only its OSC 9 case; two tests
+// of this crate's own were added, the terminal check and the manifest licence;
+// and Kitty, which sets no `TERM_PROGRAM`, is found by its `TERM` or window id
+// and gets Kitty's own OSC 99 form, written here from Kitty's protocol notes.
 
 //! Writes terminal desktop notifications, wrapping the OSC sequence for tmux when needed.
 
@@ -79,6 +81,8 @@ pub struct NotificationCapabilities {
     pub max_body_bytes: usize,
     /// Whether the sequence must pass through tmux to reach the terminal outside it.
     pub dcs_passthrough: bool,
+    /// Whether the terminal is Kitty, which takes the OSC 99 form instead of OSC 9.
+    pub kitty: bool,
 }
 
 /// Posts OSC 9 notifications on a terminal that shows them.
@@ -86,12 +90,14 @@ pub struct NotificationCapabilities {
 pub struct OscBackend {
     max_body_bytes: usize,
     dcs_passthrough: bool,
+    kitty: bool,
 }
 
 struct PostNotification<'a> {
     message: &'a str,
     max_body_bytes: usize,
     dcs_passthrough: bool,
+    kitty: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -102,11 +108,19 @@ impl NotificationCapabilities {
     /// The capabilities of the terminal this process writes to, or `None` when it shows no
     /// notification and the plain bell is the fallback.
     pub fn detect() -> Option<Self> {
+        let terminal = io::stdout().is_terminal();
         Self::from_env(
-            io::stdout().is_terminal(),
+            terminal,
             std::env::var_os("TERM_PROGRAM").as_deref(),
             std::env::var_os("TMUX").as_deref(),
         )
+        .or_else(|| {
+            Self::from_kitty_env(
+                terminal,
+                std::env::var_os("TERM").as_deref(),
+                std::env::var_os("KITTY_WINDOW_ID").as_deref(),
+            )
+        })
     }
 
     /// The capabilities for a stdout, a `TERM_PROGRAM` value and a `TMUX` value.
@@ -126,6 +140,7 @@ impl NotificationCapabilities {
             return Some(Self {
                 max_body_bytes: usize::MAX,
                 dcs_passthrough: true,
+                kitty: false,
             });
         }
         let program = term_program?.to_str()?;
@@ -135,7 +150,27 @@ impl NotificationCapabilities {
             .map(|(_, max_body_bytes)| Self {
                 max_body_bytes: *max_body_bytes,
                 dcs_passthrough: false,
+                kitty: false,
             })
+    }
+}
+
+impl NotificationCapabilities {
+    /// The capabilities of a Kitty terminal, found by its `TERM` of `xterm-kitty` or a set
+    /// `KITTY_WINDOW_ID`, since Kitty sets no `TERM_PROGRAM`. A stdout that is not a terminal
+    /// gets nothing.
+    pub fn from_kitty_env(
+        stdout_is_terminal: bool,
+        term: Option<&OsStr>,
+        kitty_window_id: Option<&OsStr>,
+    ) -> Option<Self> {
+        let named = term.and_then(OsStr::to_str) == Some("xterm-kitty");
+        let windowed = kitty_window_id.is_some_and(|value| !value.is_empty());
+        (stdout_is_terminal && (named || windowed)).then_some(Self {
+            max_body_bytes: usize::MAX,
+            dcs_passthrough: false,
+            kitty: true,
+        })
     }
 }
 
@@ -145,6 +180,7 @@ impl OscBackend {
         Self {
             max_body_bytes: capabilities.max_body_bytes,
             dcs_passthrough: capabilities.dcs_passthrough,
+            kitty: capabilities.kitty,
         }
     }
 
@@ -168,6 +204,7 @@ impl OscBackend {
                 message,
                 max_body_bytes: self.max_body_bytes,
                 dcs_passthrough: self.dcs_passthrough,
+                kitty: self.kitty,
             }
         )
     }
@@ -187,7 +224,12 @@ impl Command for PostNotification<'_> {
             body.truncate(body.floor_char_boundary(self.max_body_bytes - '…'.len_utf8()));
             body.push('…');
         }
-        let sequence = format!("\x1b]9;{body}\x07");
+        // Kitty reads its own form, a payload after an empty metadata field ended by ST.
+        let sequence = if self.kitty {
+            format!("\x1b]99;;{body}\x1b\\")
+        } else {
+            format!("\x1b]9;{body}\x07")
+        };
         if self.dcs_passthrough {
             f.write_str(&escaped_dcs(&sequence))
         } else {
@@ -235,6 +277,7 @@ mod tests {
             message: &message,
             max_body_bytes: usize::MAX,
             dcs_passthrough: false,
+            kitty: false,
         };
 
         command
@@ -254,6 +297,7 @@ mod tests {
             message: &message,
             max_body_bytes: 255,
             dcs_passthrough: false,
+            kitty: false,
         }
         .write_ansi(&mut ansi)
         .expect("format Ghostty notification");
@@ -267,6 +311,7 @@ mod tests {
             message: "done",
             max_body_bytes: usize::MAX,
             dcs_passthrough: true,
+            kitty: false,
         };
 
         command
@@ -283,6 +328,7 @@ mod tests {
             message: "before\x07\x1bafter",
             max_body_bytes: usize::MAX,
             dcs_passthrough: true,
+            kitty: false,
         };
 
         command
@@ -304,6 +350,7 @@ mod tests {
                 Some(NotificationCapabilities {
                     max_body_bytes: usize::MAX,
                     dcs_passthrough: false,
+                    kitty: false,
                 }),
                 "{program}"
             );
@@ -313,6 +360,7 @@ mod tests {
             Some(NotificationCapabilities {
                 max_body_bytes: 255,
                 dcs_passthrough: false,
+                kitty: false,
             })
         );
         for program in ["Apple_Terminal", "vscode", ""] {
@@ -328,6 +376,7 @@ mod tests {
             Some(NotificationCapabilities {
                 max_body_bytes: usize::MAX,
                 dcs_passthrough: true,
+                kitty: false,
             })
         );
         assert_eq!(

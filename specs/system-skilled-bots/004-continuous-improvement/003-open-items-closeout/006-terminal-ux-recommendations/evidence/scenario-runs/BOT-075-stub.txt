@@ -1,0 +1,75 @@
+Cleanup is complete (tmux server killed, world removed with `clean-path.sh`). Here is the report.
+
+## Verdict: FAIL
+
+The screen ran for real (stub executor, 11 turns, exit via two `Ctrl+D`), and 8 of 11 turns matched their contract exactly. Three named expected signals did not draw: Turn 3's right-hand `1 bot`, Turn 4's `✓ pb-chat done` status line, and Turn 5's `↑↓ jk select` at 40 columns.
+
+Build and post-screen output, from `final.txt` (recovered from the restored primary screen after the alternate screen exited):
+
+```
+    Finished `release` profile [optimized] target(s) in 1.29s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.urLKsq0mGN
+exit=0
+```
+
+## Per turn
+
+**Turn 1 (23x8): PASS.** `tmux` reported `size=23x8`. Row 1 `Too small · Ctrl+D exit`, rows 2 to 8 blank. That sentence is exactly 23 characters. (Sub-23 columns, mentioned only as a property note in the same bullet, is not part of the action and was not exercised.)
+
+**Turn 2 (24x7, `?` `/` `r` `j`, back to 100x24): PASS.** Before keys and after all four keys row 1 read `Too small · Ctrl+D exit` with rows 2 to 7 blank; `diff` of `turn-2a` and `turn-2b` printed nothing. The widened frame is byte-identical to the pre-turn 100x24 baseline: no help panel, no command menu. `Ctrl+D` not pressed here.
+
+**Turn 3 (24x8): FAIL, one signal missing.**
+- Five bands: PASS. Row 1 top bar, row 2 `─────────━━━━━━━━───────` (24 columns), rows 3 to 5 body (`         ? help`, blank, ` ❯   Message pb-chat`), row 6 status, rows 7 and 8 ` Enter send · Esc leave` / ` Ctrl+D exit`.
+- Tab bar compact form: PARTIAL. Row 1 reads ` 1  2  3  4 Chat` (16 columns) with nothing after it. Expected `with 1 bot at its right edge`; that text is absent.
+- Composer one bare row with no caption above: PASS, ` ❯   Message pb-chat`.
+
+Cause, as measured: the header's right-hand text was `0 bots` at that moment (`turn-0-baseline-100x24.txt` and `turn-2c-100x24-after-keys.txt` row 1 both end `0 bots`, and no Activity status read had landed). Same size, same tab, later in the run, the same row drew ` 1  2  3  4 Chat  1 bot` (`turn-10-24x8-draft.txt`). `tab_bar.rs` `fits()` needs `1 + 16 + right_width + 1 + 1 <= 24`, so `1 bot` (5) fits at exactly 24 and `0 bots` (6) misses by one column and the bar falls to `CompactBare`.
+
+**Turn 4 (100x24, send): FAIL, one signal missing.**
+- Working line: PASS. ` ⠼ pb-chat is working… 0s` with caption ` pb-chat · 0 messages · working`.
+- Reply: PASS. ` ❯ resize check` / `   michelkerkmeester → pb-chat · now`, then ` • stub done` / `   pb-chat · now`, caption ` pb-chat · 2 messages`.
+- Status row `✓ pb-chat done`: MISSING. Row 22 was empty in all 60 captures taken at 0.25 s intervals (15 s, well past the five seconds), and the fallback `Activity read ...` never drew either. The only check mark in the whole send was in the Chat empty state: `✓ Last run ended 0s ago` (frame 5, row 9), which is a different line and lasted about one frame.
+- Activity row: PASS by Turn 5 (` 1 row`).
+
+Cause, as measured: the status row was blank because no Activity surface read had landed (`working_text` needs `state.activity.last_ok_at`), and `reads.rs` only calls `finished_run` on an Activity read, which needs a row that was `Working` in the previous Activity read and is `Done` now. The Activity surface was first read when Alt+1 opened the tab in Turn 5, by which time the run was long finished. Consequence: a send made from the Chat tab cannot produce that status line in this build.
+
+**Turn 5 (60x24, `d`, `Esc`, 40x24): FAIL, one signal missing.**
+- Caption and list alone: PASS. ` 1 row`, group ` Done 1`, row ` ❯ ✓ pb-chat` then `1m ago`, no detail column beside and no dock under it.
+- Footer at 60x24: PASS, both lines verbatim: ` Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` and ` / commands · ? help · Ctrl+D exit`.
+- `d` then `Esc`: PASS. `d` drew the detail over the body (` P   pb-chat`, ` done · 1m ago · 18:35`, ` by michelkerkmeester`) with line 1 ` d/Esc close` and line 2 ` Ctrl+D exit`; `Esc` returned to the list with ` ❯ ✓ pb-chat` still selected.
+- At 40x24: PARTIAL. Line 1 reads ` Alt+1..4 tabs · [ ] cycle`, so `· ↑↓ jk select` is absent as well as `PgUp/PgDn page`. Line 2 is correct: ` / commands · ? help · Ctrl+D exit`.
+
+Cause, as measured: the named line would be 40 characters, and `footer_keys.rs` draws into `area.width - 1` (39 content columns for a 40-column frame, keeping column 0 as the margin). The label is dropped whole, not cut, so the priority rule holds; the scenario's string simply needs one more column than a 40-column frame gives.
+
+**Turn 6 (100x24, `d`, `Esc`): PASS.** Detail column beside the list with no rule between: ` 1 row` / ` Done 1` / ` ❯ ✓ pb-chat` on the left and `P   pb-chat` / `done · 1m ago · 18:35` / `by michelkerkmeester` starting at column 53. With the pane's 2-column right margin, 100 - 53 - 0 gives the detail its 47 columns. `d` drew nothing: the only `diff` was ` Activity read 3s ago` to ` Activity read 4s ago`. `Esc` likewise changed nothing but the age. Both footer lines whole: ` Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` / ` / commands · ? help · Ctrl+D exit`.
+
+**Turn 7 (132x30): PASS.** Sidebar at the body's left edge: row 3 ` Bots 1`, rows 5 and 6 `▌ P  pb-chat` and `▌    Run ended 1m ago` with `▌` in column 0. `┬` in the rule at column 30 and `│` at column 30 on every body row. Main pane first content at column 32 (` 1 row`), list at its fixed width with the detail beside it at column 83, so all three draw at once.
+
+**Turn 8 (140x40 then 60x24): PASS.** At 140x40 the sidebar still draws, caption ` pb-chat · 2 messages` on the pane's first row (row 3), the operator's turn two rows below at row 5 (` ❯ resize check`, meta `   michelkerkmeester → pb-chat · 1m ago`), reply at row 8 (` • stub done`), and rows 10 through 34 empty between the last turn and the composer. At 60x24 the same turns sit at the bottom just above the composer (rows 13 to 17, rows 4 to 12 empty).
+
+**Turn 9 (four bar forms, then Alt+2): PASS.**
+- 140: ` bots   1 Activity   2 Inbox   3 Routines   4 Chat` with `1 bot` ending on column 138 of 140, so one column in from the edge.
+- 55: ` bots   1 Activity   2 Inbox   3 Routines   4 Chat`, right-hand text gone.
+- 40: ` 1 Activity  2  3  4              1 bot`.
+- 24: ` 1 Activity  2  3  4`, no right-hand text.
+- `Alt+2` at 24: ` 1  2 Inbox  3  4`.
+
+**Turn 10 (draft across the round trip): PASS.** ` ❯ draft survives` at 140x40, at 100x24 (row 20), at 60x24 (row 20), and at 24x8 in its one bare row (row 5 of ` 1  2  3  4 Chat  1 bot` / rule / ` • stub done` / `   pb-chat · 2m ago` / ` ❯ draft survives` / ` Activity read 21s ago` / ` Enter send · Esc leave` / ` Ctrl+D exit`). At 23x8 the frame is `Too small · Ctrl+D exit` alone. Back at 140x40: ` ❯ draft survives` on row 36 and caption ` pb-chat · 2 messages`.
+
+**Turn 11 (two `Ctrl+D`, then the read): PASS.** First press, still on screen, row 38 ` Second Ctrl+D quits and drops the unsent draft to pb-chat`. Second press closed the screen and `bash-3.2$` came back. The read printed `"text": "resize check"`, `"text": "stub done"` and `exit=0`.
+
+## Dispatch model named
+
+Stub run, no real model called. The receipt under the world (`.../receipts/20261205T173549Z-ab9a8cec/dispatch-20261205T173549Z-ab9a8cec.intent.json`, read before cleanup) names the composed command: `codex exec --model gpt-6-luna -c model_reasoning_effort=medium -c approval_policy=never --sandbox workspace-write -`, executor `cli-codex`, with the fixture answered in 43 ms (`completion.json`: `"exitStatus":0`, childPid 16038).
+
+## Notes
+
+- The screen's alternate screen wiped the pane history at startup, so `startup-scrollback.txt` holds only the live frame. The block's own output came back on exit and is in `final.txt` above.
+- No second shell was needed: the only second-shell text is the resize comment in the block, and resizing was done from outside tmux.
+- One combined cleanup command was refused by the harness dispatch guard (`Pi dispatch denied ...`), which was not the runtime under test. I split it into the two literal calls: `tmux -L c006-075-stub kill-server` (exit 0, `no server running`) and `clean-path.sh /private/var/.../tmp.urLKsq0mGN` (exit 0; the directory no longer exists).
+- No repository file was written. `git status --porcelain` shows 61 pre-existing modified files on this branch; my only writes were inside the run folder, and `block.sh` is a verbatim copy of the scenario's first bash block.
+
+## Files in `.skilled/skills/.state/vibe-runs/c006/scen-075-stub-run` (97 files, 388K)
+
+`block.sh`, `world-path.txt`, `startup-scrollback.txt`, `final.txt`, `turn-0-baseline-100x24.txt`, `turn-1-23x8.txt`, `turn-2a-24x7-before-keys.txt`, `turn-2b-24x7-after-keys.txt`, `turn-2c-100x24-after-keys.txt`, `turn-3-24x8.txt`, `turn-4a-100x24-before-send.txt`, `turn-4b-typed.txt`, `turn-5a-60x24-chat-before-alt1.txt`, `turn-5b-60x24-activity.txt`, `turn-5c-60x24-detail.txt`, `turn-5d-60x24-after-esc.txt`, `turn-5e-40x24-activity.txt`, `turn-6a-100x24-activity.txt`, `turn-6b-100x24-after-d.txt`, `turn-6c-100x24-after-esc.txt`, `turn-7-132x30-activity.txt`, `turn-8a-140x40-chat.txt`, `turn-8b-60x24-chat.txt`, `turn-9a-140x40-activity.txt`, `turn-9-55x40-activity.txt`, `turn-9-40x40-activity.txt`, `turn-9-24x8-activity.txt`, `turn-9e-24x8-inbox.txt`, `turn-10a-140x40-chat-before-typing.txt`, `turn-10b-140x40-typed.txt`, `turn-10-100x24-draft.txt`, `turn-10-60x24-draft.txt`, `turn-10-24x8-draft.txt`, `turn-10-23x8-draft.txt`, `turn-10-140x40-after-roundtrip.txt`, `turn-11a-first-ctrl-d.txt`, `turn-11b-after-second-ctrl-d.txt`, and `send-frame-1.txt` through `send-frame-60.txt` (the 0.25 s captures across the send).

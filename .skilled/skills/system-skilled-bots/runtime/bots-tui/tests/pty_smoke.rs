@@ -1368,12 +1368,12 @@ fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_co
     let offset = written(&session.output);
     std::fs::write(dir.join(SHOWN_MARKER), b"").expect("the marker is written");
     press(&mut session.keys, b"r");
-    let notice = format!("\x1b]9;bots: {open} waiting\x07");
-    let tail = wait_bytes(
-        &session.output,
-        offset,
-        notice.as_bytes(),
-        Duration::from_secs(15),
+    // The notice names the item the held read kept back, by its bot and its question.
+    let tail = wait_bytes(&session.output, offset, b" asks: ", Duration::from_secs(15));
+    assert!(
+        find(&tail, b"\x1b]9;bots: ").is_some(),
+        "the notice names the item it rings for: {:?}",
+        String::from_utf8_lossy(&tail)
     );
     // A `TMUX` inherited from the shell that runs the suite would wrap the sequence for tmux.
     assert!(

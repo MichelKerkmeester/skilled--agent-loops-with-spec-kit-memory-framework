@@ -1,0 +1,34 @@
+**Verdict: FAIL.** Two of the expected signals never drew as the block and turns are written, and a third is unreachable as launched. Every signal that did draw drew the exact words the scenario names.
+
+Three defects explain the misses.
+
+1. The launch targets `pb-ask`, not `pb-chat`. Turn 1's composer read ` ❯   Message pb-ask`, and the empty state said `pb-ask · 2 bots ready` and `type + Enter   send to pb-ask`. Both bots are in the checkout, `chat_bots` sorts them and `start_bot` takes the first, so `pb-ask` wins over `pb-chat`. The `b` picker listed `❯ pb-ask` above `  pb-chat`. Turn 1 therefore fails on its named composer line, and Turn 2 would have sent `hello` to the asking bot.
+
+2. The finished line cannot draw while the operator stays on the Chat tab. At the reply landing the status row (the 22nd row, the one the notice frame later fills) was blank, and it stayed blank through 24 samples at half second intervals. `state.finished` is written only in the Activity branch of the read store (`update/reads.rs:334`), and the refresh issues the Activity read only when the Activity tab is active, so on Chat both `✓ pb-chat done` and the `Activity read <age>` fallback are absent. One visit to Activity filled the row with ` Activity read 4s ago`. This one is a product question, not only a playbook one, because the row is described in `status_line.rs` as one line every tab shares.
+
+3. The block enables only `pb-chat`, so Turn 4's ask never parks. The second shell printed `pb-ask › failed: definition-unapproved` and `exit=1`, and `approvals/` held `pb-chat.json` alone. After `pbots enable pb-ask`, the same send printed `pb-ask › needs you: Ship the release notes now or wait for review? (item 20261205T174039Z-8b23a1de)`, then `bots: answer it with: bots answer 20261205T174039Z-8b23a1de <text>`, then `exit=5`.
+
+Turn 3 is also unreachable as launched. `pui --bell` carries no `--mouse`, and `terminal.rs` enables mouse capture only under that flag, so a real terminal never reports a double click. I injected the SGR click bytes to test the toast anyway, and it drew ` Copied 4 characters with pbcopy`, so the words and the window are real, the gesture is not.
+
+**Turns 1 to 3.**
+
+1. Turn 1, title and tab: the title drew. tmux records the OSC title and read `title=[bots]`, and the styled capture showed `4 Chat` in the active weight. The composer line failed: ` ❯   Message pb-ask` where `❯   Message pb-chat` was named.
+2. Turn 2, reply and finish line: the reply drew as ` • stub done` under ` ❯ hello`. The finish line never drew. The row was blank at t+2.5s and at every sample to t+12s, so neither `✓ pb-chat done` nor `Activity read <age>` appeared.
+3. Turn 3, toast: ` Copied 4 characters with pbcopy` stood for samples 2 to 7 (about 2.5 to 3 seconds) and then the row returned to ` Activity read 1m ago`. The clipboard itself is not observable in tmux.
+
+**Turns 4 to 6**, run after I enabled `pb-ask` so the park could happen.
+
+1. Turn 4, ask exit: `exit=5` with the answer line above. Taken literally, before the enable, it was `exit=1` with `failed: definition-unapproved`.
+2. Turn 4, notice and counts: the row's right side read ` ● 1 needs you · Alt+2 → inbox` with ` Activity read 2m ago` kept on the left, about four seconds after the send, inside one poll. The tab bar read ` bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots`. The title read `title=[! 1 waiting - bots]`. The bell fired once, `bell 18:40:40`, and not again over the next 38 seconds and several polls at the same count. Only the plain bell could fire here, because `TERM_PROGRAM` was unset, so the notification text was never rendered. The source would send `bots: pb-ask asks: Ship the release notes now or wait for review?` (`app.rs:564`).
+3. Turn 5, exit hint: the first `Ctrl+C` did not draw it. With an empty draft but the composer in typing mode, the press only left typing, ` ❯   Message pb-ask` became ` ❯ Enter to type`. `keys/chat.rs` binds `Ctrl+C` under `When::Typing` to `Action::Close`, labelled `Ctrl+C leave`. Pressed from the main context, the row read ` Second Ctrl+C quits` alone for samples 1 to 7 (about 2 seconds), then ` Activity read 3m ago                             ● 1 needs you · Alt+2 → inbox` returned.
+4. Turn 6, exit and reads: the first `Ctrl+D` drew ` Second Ctrl+D quits`. The second closed the screen and `bash-3.2$` came back. The title came back as `title=[M633Zg24.local]`, the same default a plain shell holds in that server. The transcript read held `"text": "hello"` and `"text": "stub done"` with `exit=0`, and the inbox read held `open	20261205T174039Z-8b23a1de	pb-ask	post	kind	-	created` with `	Ship the release notes now or wait for review?` and `exit=0`.
+
+Two deviations from the turns, both named above so you can discount them: I switched the chat target to `pb-chat` with `Esc`, `b`, `Down`, `Enter` before Turn 2, and I ran `pbots enable pb-ask` before retrying Turn 4. I also made two diagnostics outside the turns, a visit to the Activity tab that proved the blank row, and the injected click.
+
+No external variant here, so there is no model to report. The run used the stub executor, and its only output was `[executor-audit] child stdout 128 bytes, not echoed`. No dispatch receipt holds a model name.
+
+Files in `$R`, 29 in total: `bells.txt`, `block.sh`, `boot-early.txt`, `diag-activity-tab.txt`, `diag-back-on-chat.txt`, `final.txt`, `side.txt`, `t1-after-esc.txt`, `t1-picker.txt`, `t1-picker-down.txt`, `t1-target-pb-chat.txt`, `turn-1.txt`, `turn-2-typed.txt`, `turn-2-timeline.txt`, `turn-3-pre.txt`, `turn-3-pre2.txt`, `turn-3-attempt1.txt`, `turn-3-attempt1b.txt`, `turn-3-timeline.txt`, `turn-3-window.txt`, `turn-4-after-failed-ask.txt`, `turn-4-watch.txt`, `turn-4-notice.txt`, `turn-5-before.txt`, `turn-5-after.txt`, `turn-5-window.txt`, `turn-5-second.txt`, `turn-6-first-cd.txt`, `turn-6-exited.txt`.
+
+Cleanup is done. My tmux server is killed, the world `tmp.o7zlFLZyV5` was removed with `clean-path.sh` and is gone, and no repository file was written by me.
+
+One path I recommend for the packet: fix the two unambiguous scenario defects in the block, that is enable both bots and set the chat target, and treat the finish line on Chat as a product gap rather than a test tweak, because the row is supposed to carry news from every tab. Whether Turn 3 gains `--mouse` is yours to call, since that changes what the scenario claims to test.
