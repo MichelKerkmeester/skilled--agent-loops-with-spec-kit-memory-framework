@@ -14,7 +14,6 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::activity_row::{activity_time, state_word};
-use crate::components::banner;
 use crate::components::clip_spans;
 use crate::components::group_heading;
 use crate::components::inbox_row::{is_open, item_word};
@@ -343,7 +342,7 @@ pub fn activity_detail(
         let words = format!(
             "{} {separator} {} {arrow} inbox",
             ask_word(item),
-            banner::inbox_key()
+            crate::keys::inbox_key()
         );
         ask.extend(prose(
             &words,
@@ -482,7 +481,7 @@ pub fn activity_dock(
             &format!(
                 "{} {separator} {} {arrow} inbox",
                 ask_word(item),
-                banner::inbox_key()
+                crate::keys::inbox_key()
             ),
             meta,
             width,
@@ -861,7 +860,7 @@ pub fn chat_detail(
             if let Some(item) = item_id(&reply.text) {
                 lines.push(chat_detail_line("item", &item, width, look));
             }
-            let answer = format!("Inbox, {}", banner::inbox_key());
+            let answer = format!("Inbox, {}", crate::keys::inbox_key());
             lines.push(chat_detail_line("answer in", &answer, width, look));
         } else if let Some(reason) = reply.text.strip_prefix("failed: ") {
             let first = reason.lines().next().unwrap_or_default();
@@ -1041,7 +1040,7 @@ mod tests {
             "Ship the release?".to_string(),
             format!(
                 "Wants your approval {separator} {} {arrow} inbox",
-                banner::inbox_key()
+                crate::keys::inbox_key()
             ),
             String::new(),
             format!("asked 7d ago {separator} 18 Nov 21:12"),
@@ -1331,7 +1330,7 @@ mod tests {
                 format!("{mark} Ship the release?"),
                 format!(
                     "Wants your approval {separator} {} {arrow} inbox",
-                    banner::inbox_key()
+                    crate::keys::inbox_key()
                 ),
                 format!("by ada {separator} 18 Nov 21:12"),
             ][..]

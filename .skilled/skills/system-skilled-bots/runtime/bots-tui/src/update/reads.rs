@@ -202,7 +202,7 @@ pub(super) fn on_read(
             if rows_changed(state, &snapshot) {
                 state.quiet = false;
             }
-            // The banner, the bell and the title count the same rows, so the count is taken once
+            // The tab strip, the bell and the title count the same rows, so the count is taken once
             // the read's rows are final.
             if surface == Surface::Inbox {
                 state.open_count = Some(open_count(state));

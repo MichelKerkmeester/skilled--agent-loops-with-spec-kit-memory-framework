@@ -373,8 +373,6 @@ pub struct Roles {
     pub hint: Role,
     /// A note beside the shell.
     pub note: Role,
-    /// The band a warning is drawn in.
-    pub banner: Role,
     /// The status line.
     pub status: Role,
     /// The status line when the last reading failed.

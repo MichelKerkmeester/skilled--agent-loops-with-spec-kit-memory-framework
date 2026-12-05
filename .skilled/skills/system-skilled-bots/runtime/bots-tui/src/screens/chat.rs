@@ -11,7 +11,6 @@
 use ratatui::layout::Rect;
 use ratatui::text::{Line, Span};
 
-use crate::components::banner;
 use crate::components::clip_spans;
 use crate::components::composer::{chat_composer_block, draft_start};
 use crate::components::empty_state::{note_line, CHAT_ERROR_NOTE};
@@ -112,7 +111,7 @@ fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Lin
                 look.role(|roles| roles.row),
             ),
             Span::styled(
-                format!(" {separator} {} {arrow} inbox", banner::inbox_key()),
+                format!(" {separator} {} {arrow} inbox", crate::keys::inbox_key()),
                 look.role(|roles| roles.hint),
             ),
         ],

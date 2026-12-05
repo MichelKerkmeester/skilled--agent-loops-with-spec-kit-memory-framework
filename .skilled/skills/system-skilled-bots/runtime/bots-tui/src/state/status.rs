@@ -2,7 +2,7 @@
 // MODULE: Status Line
 // ───────────────────────────────────────────────────────────────────
 
-//! The status line, outcome marks, toasts and the counts the header, footer and banner draw.
+//! The status line, outcome marks, toasts and the counts the tab strip, the pane titles and the status bar draw.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS

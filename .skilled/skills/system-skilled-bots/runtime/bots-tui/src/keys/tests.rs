@@ -909,3 +909,9 @@ fn chat_rows_keep_their_count() {
         );
     }
 }
+
+/// The inbox key's label is the one the key table binds to the inbox tab.
+#[test]
+fn the_inbox_key_reads_the_key_table() {
+    assert_eq!(super::inbox_key(), "Alt+2");
+}

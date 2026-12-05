@@ -644,7 +644,7 @@ mod tests {
         assert_eq!(words(&body.detail[1]), ask);
         let words_line = format!(
             "Wants your approval {separator} {} {arrow} inbox",
-            crate::components::banner::inbox_key()
+            crate::keys::inbox_key()
         );
         assert_eq!(words(&body.detail[2]), words_line);
         let actor = format!("by ada {separator} 21:12");

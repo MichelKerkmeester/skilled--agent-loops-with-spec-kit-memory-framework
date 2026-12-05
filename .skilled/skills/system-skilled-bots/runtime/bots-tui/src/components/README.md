@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `components/` holds every visible part of the bots-ui screen. Each file owns one part, and each part is a plain function that takes a `Look` and either returns the lines it built or draws them into a ratatui `Frame`. The folder reads the state it is handed. It opens no file, starts no process and never reads the clock.
 
-The parts fall into four kinds. A row part builds one line of a list from one payload row. A body part builds the title, list and detail lines of one pane state, wrapped in `pane_frame::Body`. A shell part draws one band of the frame, such as the top bar or the status row. A panel part docks to the bottom of the main pane under one bold rule, such as the command menu, the help panel or the answer panel. The bots sidebar is the one shell part that returns the lines its column is drawn from instead of drawing them.
+The parts fall into four kinds. A row part builds one line of a list from one payload row. A body part builds the title, list and detail lines of one pane state, wrapped in `pane_frame::Body`. A shell part draws one band of the frame, such as the tab strip or the status bar. A panel part docks to the bottom of the main pane under one bold rule, such as the command menu, the help panel or the answer panel. The bots pane is the one shell part that returns the lines its column is drawn from instead of drawing them.
 
 On a terminal whose look draws surfaces, the parts also give the frame its depth. A part that draws on a plane names it through `Look::on`, one of the chrome, raised, selection or ask surfaces, so the roles it asks for resolve against that plane's pair, a pair of six colours: the fill and the five inks chosen against it. The four surfaces draw only at 256 colours and truecolor, so a 16-colour, mono or `--ascii` frame keeps the page and every part draws as it did. No part names a fill value of its own.
 
@@ -63,15 +63,14 @@ The folder is flat. Every Rust file below holds one part, and `mod.rs` is the ro
 src/components/
 ├── mod.rs              # the library root and clip_spans, the styled cut the row parts share
 ├── activity_row.rs     # one activity row: the focus mark, the state marker and three columns
-├── banner.rs           # the needs-you notice the status row keeps for a frame with no Activity title, and the key that reaches the inbox
 ├── composer.rs         # the chat composer: draft rows, caret, two muted rules and the bare row a short body draws
 ├── detail_block.rs     # the detail text of the selected row, beside a wide list or in the dock a narrow one holds
 ├── empty_state.rs      # the empty pane lines, the filter miss note and the notes a pane reuses
 ├── error_body.rs       # the body a pane draws when its first read failed
 ├── first_run.rs        # the body the three list panes draw while no bot is installed
-├── footer_keys.rs      # the two key lines under the body, read from the key table
+├── footer_keys.rs      # the status bar: the keys at its left, read from the key table, and the bar end at its right
 ├── group_heading.rs    # the heading line over a group of activity rows
-├── header.rs           # the top bar: the brand, the four tabs and the warning or the bot count at its right edge, on the chrome fill with the active tab cut out onto the page
+├── header.rs           # the tab strip: the brand, the four tabs and the read age or a flag at its right edge, on the chrome fill with the active tab on its accent chip
 ├── highlight.rs        # the role each kind of code draws in, and a one-line block helper the gallery draws with
 ├── help_panel.rs       # the help panel: the bold rule it docks under and the sections of keys it pages
 ├── inbox_row.rs        # one inbox row: the focus mark, the needs-you gutter and four columns
@@ -81,7 +80,7 @@ src/components/
 ├── palette_confirm.rs  # the confirm rows a menu draws under its entries and the lone line a frame shows without one
 ├── palette_panel.rs    # the command menu: its rule, title line, filter line, rows and confirm text
 ├── pane_frame.rs       # one pane's rule and title, list, detail pane, composer, the fills, the OSC 8 cells and the paint call
-├── pane_title.rs       # the caption line of a pane: the filtered caption, the stale age and the chat caption
+├── pane_title.rs       # the title a pane carries on its rule: the counts, the filter, the stale age and the chat's bot and message count
 ├── panel.rs            # the bold rule every docked panel draws, the raised rows under it and the bordered box a frame may still use
 ├── picker_row.rs       # the chat picker's bot and conversation rows and the note under them
 ├── routine_row.rs      # one routine's four display lines, the first carrying the focus mark
@@ -89,7 +88,7 @@ src/components/
 ├── scroll_marker.rs    # the markers naming the messages a scrolled transcript hides
 ├── selection_mark.rs   # the selection role patched over the cells a selection covers
 ├── sidebar.rs          # the bots pane: its count, the tile, the name, the state mark and the newest line of each bot
-├── status_line.rs      # the status row: the exit hint, the failure, the unplaced flag, a run that just finished or the working text
+├── status_line.rs      # the status bar's right end: the exit hint, a toast, the failure, the unplaced flag or a run that just finished
 ├── status_mark.rs      # the marker glyph one run state draws and the style it draws in
 ├── tab_bar.rs          # the tab row: its four forms and the columns the active tab's cut-out and underline cover
 ├── theme_list.rs       # the theme list: its rule, its title and one row per theme, the cursor marked
@@ -124,10 +123,10 @@ src/components/
 | `highlight.rs` | `token_style`, `code_spans` | `token_style` is the one place a kind of code meets its role, and a rendered reply's block runs reach it through `md_spans`. `code_spans` tokenizes one standalone line by its tag. No screen calls it: the gallery and this file's tests draw with it. |
 | `theme_list.rs` | `theme_lines`, `draw_themes` | The theme list's rows and its draw, a window around the cursor on a short body. |
 | `status_mark.rs` | `marker`, `state_color` | The one place a `RunState` becomes a character and the one place it becomes a style, so a state reads the same in every list. |
-| `pane_title.rs` | `stale_title`, `filtered_title`, `chat_title` | The caption lines a pane draws, with the tab filter, the age of the last good read and the chat conversation's own state. |
+| `pane_title.rs` | `stale_title`, `filtered_title`, `chat_title` | The titles a pane carries on its rule, with the tab filter, the age of the last good read and the chat conversation's own state. |
 | `empty_state.rs` | `ACTIVITY_EMPTY_TITLE`, `ACTIVITY_EMPTY_SENTENCE`, `INBOX_EMPTY_TITLE`, `INBOX_EMPTY_SENTENCE`, `ROUTINES_EMPTY_TITLE`, `ROUTINES_EMPTY_SENTENCE`, `ERROR_NOTE`, `NO_ROW_SELECTED` | The fixed words a pane or the detail column draws when it holds nothing, so one state reads the same in every pane. |
 | `first_run.rs` | `first_run_body` | The page the three list panes draw while the repository holds no bot, naming the setup command and the one gap the reader can close. |
-| `footer_keys.rs` | `labels`, `key_line` | The labels a footer line draws, in table order and by priority, so a narrow row keeps the keys that matter and drops whole labels only. |
+| `footer_keys.rs` | `labels`, `bar_line`, `draw` | The labels the status bar draws, in table order and by priority, so a narrow bar keeps the keys that matter and drops whole labels only, and the bar end's words at its right. |
 
 ---
 

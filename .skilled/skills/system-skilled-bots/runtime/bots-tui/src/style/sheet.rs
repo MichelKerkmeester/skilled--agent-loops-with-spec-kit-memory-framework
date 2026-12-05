@@ -78,7 +78,6 @@ pub const SHEET: Sheet = Sheet {
         composer_rule_typing: role(Accent).bold(),
         hint: role(Dim).dim16(),
         note: role(Text),
-        banner: role(Text),
         status: role(Text),
         status_failed: role(Text),
         footer: role(Dim).dim16(),
@@ -311,7 +310,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 57] {
+    fn every_role() -> [(&'static str, Role); 56] {
         let Roles {
             app_title,
             flag_failed,
@@ -350,7 +349,6 @@ mod tests {
             composer_rule_typing,
             hint,
             note,
-            banner,
             status,
             status_failed,
             footer,
@@ -409,7 +407,6 @@ mod tests {
             ("composer_rule_typing", composer_rule_typing),
             ("hint", hint),
             ("note", note),
-            ("banner", banner),
             ("status", status),
             ("status_failed", status_failed),
             ("footer", footer),

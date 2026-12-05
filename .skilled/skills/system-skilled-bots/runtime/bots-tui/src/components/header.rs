@@ -2,7 +2,7 @@
 // MODULE: Top Bar
 // ───────────────────────────────────────────────────────────────────
 
-//! The top bar: the brand, the four tabs and the warning or the bot count at the right edge.
+//! The tab strip: the brand, the four tabs and the read age or a flag at its right edge.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS

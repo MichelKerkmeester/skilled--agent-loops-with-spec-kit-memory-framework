@@ -1,6 +1,6 @@
 ---
 title: "bots-tui src/keys: the key table of the bots-ui screen"
-description: "Every row the screen binds, the context it binds in and the conditions that gate it, the order a press resolves in, the labels the footer, the banner and the help panel read and the mouse labels the help panel lists."
+description: "Every row the screen binds, the context it binds in and the conditions that gate it, the order a press resolves in, the labels the status bar and the help panel read and the mouse labels the help panel lists."
 trigger_phrases:
   - "bots-tui key table"
   - "key rows, contexts and conditions"
@@ -18,7 +18,7 @@ version: 1.0.0.0
 
 The five row files split by owner, so a contributor edits the file named for the pane or the panel the key belongs to. `shell.rs` holds the tab, palette, help, redraw, theme, suspend and quit keys, `lists.rs` holds the data panes and the detail, `overlay.rs` holds the prompt, `chat.rs` holds the chat pane and `theme.rs` holds the theme list. `mod.rs` holds the types, the conditions, the resolution and the palette's view of the table.
 
-The folder holds no look and no size. It names no colour, glyph or width, so a label and a description are the only text it owns. The components that draw the footer and the banner and the panel the help key opens read those labels from this table, so one row is written once and shown in four places.
+The folder holds no look and no size. It names no colour, glyph or width, so a label and a description are the only text it owns. The status bar, the detail lines that name the inbox key through `inbox_key` and the panel the help key opens read those labels from this table, so one row is written once and shown wherever it is named.
 
 The crate modules this folder may name are `ids` and `keys` itself, as the import table in `tests/architecture.rs` has it. `ids` is there for the tab a `SelectTab` action carries. The same table allows this module no `ratatui` path at all.
 
@@ -44,7 +44,7 @@ keys/
 
 | File | Key items |
 |---|---|
-| `mod.rs` | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `ExitKey`, `Action`, `Cond`, `SelectKey`, `MOUSE_LABELS`, `OPEN_LINK_LABEL`, `MOUSE_HELP`, `rows`, `resolve`, `resolve_in`, `row_holds`, `label_priority`, `palette_entries`, `palette_entries_in`, `palette_filtered`, `palette_filtered_in`, `palette_action`, `palette_action_in`, `description_of`, `description_in` |
+| `mod.rs` | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `ExitKey`, `Action`, `Cond`, `SelectKey`, `MOUSE_LABELS`, `OPEN_LINK_LABEL`, `MOUSE_HELP`, `rows`, `inbox_key`, `resolve`, `resolve_in`, `row_holds`, `label_priority`, `palette_entries`, `palette_entries_in`, `palette_filtered`, `palette_filtered_in`, `palette_action`, `palette_action_in`, `description_of`, `description_in` |
 | `shell.rs` | `SHELL_ROWS`, `SHELL_SPLIT` |
 | `lists.rs` | `LIST_ROWS` |
 | `overlay.rs` | `OVERLAY_ROWS` |
@@ -75,6 +75,8 @@ keys/
 `FooterLine` is where a label lands: `One` and `Two` are the footer's two lines, and `Help` is listed in the help panel and drawn on no footer line. `ExitKey` is the two keys that leave the screen, `CtrlC` and `CtrlD`, and `ExitKey::name` is how the exit hint writes one.
 
 ### Resolution
+
+`inbox_key()` returns the label of the key bound to the Inbox tab in the main context, such as `Alt+2`, so a line that sends the reader to the inbox never types the key itself.
 
 `resolve(&stack, &key, &cond)` returns the `Action` of the first row that matches, or `None`. It walks the context stack from its first entry, and inside one context it walks the table in the order `rows()` yields. A context nearer the front of the stack therefore wins over one further back, and a row nearer the front of the table wins inside one context. `resolve_in` takes the rows a caller hands it, so a test proves the walk on its own table.
 
@@ -109,7 +111,7 @@ keys/
 | Drawing | No file names a ratatui path, a colour, a weight, a border or a width. `RATATUI_TABLE` in `tests/architecture.rs` allows this module none, so nothing here can draw. |
 | Imports | The crate modules this folder may name are `ids` and itself. `mod.rs`, `shell.rs` and `chat.rs` take `ids::Tab`, and the row files take their types from `super`. |
 | State | Every row is a `&'static Row` and every function reads a stack, a key and a `Cond`. Nothing here changes the state, starts a process or writes a file. |
-| One label, one entry | The footer, the banner, the help panel and the menu all find a row by its label, so a label is the table's public name. Two rows that share a label share one footer place, one menu entry and one description. |
+| One label, one entry | The status bar, the detail lines that point to the inbox, the help panel and the menu all find a row by its label, so a label is the table's public name. Two rows that share a label share one footer place, one menu entry and one description. |
 | Row order | The order inside a table is the precedence inside one context, so a row is written beside the rows of its own file and the order of the tables carries the rest. |
 | Test code | `tests.rs` is declared under `#[cfg(test)]`, so `tests/architecture.rs` reads it as test code and never as a source of rows. |
 

@@ -3,7 +3,7 @@
 // ───────────────────────────────────────────────────────────────────
 
 //! The bands and frames around a pane: `header`, `tab_bar`, `rule`, `sidebar`, `too_small`,
-//! `pane_frame`, `pane_title`, `banner`, `status_line` and `footer_keys`.
+//! `pane_frame`, `pane_title`, `status_line` and `footer_keys`.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -16,7 +16,7 @@ use ratatui::Frame;
 
 use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
 use bots_tui::components::pane_title::{chat_title, filtered_title, rule_title, stale_title};
-use bots_tui::components::{banner, footer_keys, header, rule, sidebar, status_line, too_small};
+use bots_tui::components::{footer_keys, header, rule, sidebar, status_line, too_small};
 use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::ExitKey;
 use bots_tui::layout::pane::PaneKind;
@@ -239,35 +239,17 @@ pub fn entries() -> Vec<Entry> {
             let title = filtered_title(&title, "hello", look);
             title_row(frame, area, &title, look);
         }),
-        entry("banner", "one item", 40, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Inbox);
-            pane_support::land(&mut state, Payload::Inbox(vec![item("a", ItemState::Open)]));
-            banner::draw(frame, area, &state, look)
+        // The bar end says nothing until something happens, so the plain bar names keys alone.
+        entry("status_line", "keys alone", 80, 1, |frame, area, look| {
+            bar(frame, area, &activity_state(), look)
         }),
-        entry("banner", "several", 40, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Inbox);
-            let items = vec![
-                item("a", ItemState::Open),
-                item("b", ItemState::Open),
-                item("c", ItemState::Expired),
-            ];
-            pane_support::land(&mut state, Payload::Inbox(items));
-            banner::draw(frame, area, &state, look)
-        }),
-        entry(
-            "status_line",
-            "working count",
-            80,
-            1,
-            |frame, area, look| status_line::draw_status(frame, area, &activity_state(), look),
-        ),
         entry("status_line", "failure", 80, 1, |frame, area, look| {
             let mut state = activity_state();
             state.last_error = Some(StatusLine {
                 source: Source::Read(Surface::Inbox),
                 text: "bots: inbox --json exited 1: index locked".to_string(),
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         // The re-run command is drawn only while the whole line fits the row.
         entry(
@@ -285,7 +267,7 @@ pub fn entries() -> Vec<Entry> {
                     rerun: Some("bots answer -- a approve --scope once".to_string()),
                     ..overlay()
                 });
-                status_line::draw_status(frame, area, &state, look)
+                bar(frame, area, &state, look)
             },
         ),
         // A send's removal notice is not a failure, so it draws in the plain status role.
@@ -295,7 +277,7 @@ pub fn entries() -> Vec<Entry> {
                 source: Source::ChatSend,
                 text: "Removed 2 hidden characters before sending.".to_string(),
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         entry("status_line", "exit hint", 80, 1, |frame, area, look| {
             let mut state = activity_state();
@@ -303,7 +285,7 @@ pub fn entries() -> Vec<Entry> {
                 key: ExitKey::CtrlC,
                 at: 0,
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         entry(
             "status_line",
@@ -318,7 +300,7 @@ pub fn entries() -> Vec<Entry> {
                 });
                 state.chat_view.bot = Some(BotId("hello".to_string()));
                 state.chat_view.draft = "is the release ready?".to_string();
-                status_line::draw_status(frame, area, &state, look)
+                bar(frame, area, &state, look)
             },
         ),
         // The row keeps its failure ink and draws no character, which is what a failure whose
@@ -329,7 +311,7 @@ pub fn entries() -> Vec<Entry> {
                 source: Source::Shell,
                 text: String::new(),
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         entry("footer_keys", "list", 80, 2, |frame, area, look| {
             footer_keys::draw(frame, area, &state_on(Tab::Routines), look, &[])
@@ -523,4 +505,16 @@ fn title_row(frame: &mut Frame, area: Rect, title: &str, look: &Look) {
         Paragraph::new(title.to_string()).style(look.role(|roles| roles.pane_title)),
         area,
     );
+}
+
+/// The status bar as the shell draws it: the keys at its left and the bar end at its right, with
+/// the bar end's inks chosen against the chrome fill.
+fn bar(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
+    let status = status_line::bar_parts(
+        state,
+        &look.on(bots_tui::style::look::Surface::Chrome),
+        usize::from(area.width),
+        None,
+    );
+    footer_keys::draw(frame, area, state, look, &status);
 }
