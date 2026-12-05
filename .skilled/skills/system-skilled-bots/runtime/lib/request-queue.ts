@@ -6,6 +6,8 @@
 // identity. Every state change of a request is one rename between sibling
 // folders, so a request is in exactly one folder at a time and two consumers
 // can never both claim it: only one rename out of the watched folder wins.
+// An owner sidecar names the drain's pid and its start token, so a later
+// process that reuses the pid never keeps an orphaned claim reading as live.
 // The watched folder holds nothing but complete requests, because a launchd
 // queue agent keeps running while anything sits in it: temp files are
 // written in `tmp/`, and a refused or exhausted request leaves for
@@ -26,6 +28,8 @@ import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { ownerAlive, processStartToken } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
+
 import { definitionPath, readDefinition } from './definition.js';
 import { identityGuard } from './identity.js';
 import { readRepoConfig } from './repo-config.js';
@@ -45,6 +49,22 @@ export const RETRY_BOUND = 3;
 
 /** The quarantine reason of a request that failed on every allowed attempt. */
 export const RETRY_BOUND_REASON = 'retry-bound';
+
+/** The wait before the first retry or deferral. */
+export const RETRY_DELAY_BASE_MS = 30_000;
+
+/** The longest wait between two tries. */
+export const RETRY_DELAY_MAX_MS = 15 * 60_000;
+
+/**
+ * How long after it was enqueued a request may still wait on a busy bot,
+ * longer than any run bound, so a bot held for ever cannot keep the drain
+ * job starting for ever.
+ */
+export const WAIT_AGE_BOUND_MS = 6 * 60 * 60_000;
+
+/** The quarantine reason of a request that waited past the age bound. */
+export const WAIT_BOUND_REASON = 'wait-bound';
 
 /** The quarantine reason of a file in the watched folder that is not a request. */
 export const MALFORMED_REQUEST_REASON = 'malformed-request';
@@ -97,15 +117,29 @@ export interface QuarantineGroup {
 /** The group a reason file that does not read is counted under, so a torn file still shows as a lost event. */
 export const UNREADABLE_REASON = 'reason-unreadable';
 
-/** The owner a claim records in its sidecar: the drain's pid and when it claimed the request. */
+/**
+ * The owner a claim records in its sidecar: the drain's pid and when it claimed
+ * the request, plus the start token that tells it apart from a later process
+ * that reuses the pid.
+ */
 interface ClaimOwner {
   pid: number;
   claimedAt: string;
+  /** The drain's start time as `ps -o lstart=` prints it, which tells it apart from a later process that reuses its pid. Absent on a sidecar written before tokens were recorded. */
+  startToken?: string;
 }
 
 // ───────────────────────────────────────────────────────────────────
 // 2. HELPERS
 // ───────────────────────────────────────────────────────────────────
+
+let ownToken: string | null | undefined;
+
+/** This process's start token, read once, because every claim it makes names the same one. */
+function ownStartToken(): string | null {
+  if (ownToken === undefined) ownToken = processStartToken(process.pid);
+  return ownToken;
+}
 
 function errorCode(error: unknown): string {
   const code = (error as NodeJS.ErrnoException | null)?.code;
@@ -361,26 +395,19 @@ function ownerFile(folders: QueueFolders, name: string): string {
   return join(folders.claimed, `${name}${OWNER_SUFFIX}`);
 }
 
-/** The pid a sidecar names, or null when the file is missing or names none. */
-function ownerPid(path: string): number | null {
+/** The pid and start token a sidecar names, or null when the file is missing or names no pid. */
+function readOwner(path: string): { pid: number; startToken: string | null } | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(readFileSync(path, 'utf8'));
   } catch {
     return null;
   }
-  const pid = (parsed as { pid?: unknown } | null)?.pid;
-  return typeof pid === 'number' && Number.isInteger(pid) && pid > 0 ? pid : null;
-}
-
-/** Whether a process is still running. A process this user may not signal still exists, so only a missing one reads as gone. */
-function pidAlive(pid: number): boolean {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error: unknown) {
-    return (error as NodeJS.ErrnoException | null)?.code === 'EPERM';
-  }
+  const owner = parsed as { pid?: unknown; startToken?: unknown } | null;
+  const pid = owner?.pid;
+  if (typeof pid !== 'number' || !Number.isInteger(pid) || pid <= 0) return null;
+  const startToken = owner?.startToken;
+  return { pid, startToken: typeof startToken === 'string' && startToken !== '' ? startToken : null };
 }
 
 /**
@@ -390,7 +417,8 @@ function pidAlive(pid: number): boolean {
  */
 function writeOwner(folders: QueueFolders, name: string): Result<string> {
   const path = ownerFile(folders, name);
-  const owner: ClaimOwner = { pid: process.pid, claimedAt: new Date().toISOString() };
+  const token = ownStartToken();
+  const owner: ClaimOwner = { pid: process.pid, claimedAt: new Date().toISOString(), ...(token !== null ? { startToken: token } : {}) };
   const text = `${JSON.stringify(owner, null, 2)}\n`;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
@@ -398,8 +426,8 @@ function writeOwner(folders: QueueFolders, name: string): Result<string> {
       return { ok: true, value: path };
     } catch (error: unknown) {
       if (errorCode(error) !== 'EEXIST') return { ok: false, reason: 'claim-owner-failed', detail: errorCode(error) };
-      const pid = ownerPid(path);
-      if (pid !== null && pidAlive(pid)) return { ok: false, reason: 'claim-lost' };
+      const holder = readOwner(path);
+      if (holder !== null && ownerAlive(holder.pid, holder.startToken)) return { ok: false, reason: 'claim-lost' };
       rmSync(path, { force: true });
     }
   }
@@ -428,12 +456,14 @@ export function claimRequest(folders: QueueFolders, name: string): Result<string
 
 /**
  * Why a claimed request has no live owner, or null when its drain is still
- * running. A claim from before owners were recorded has no sidecar, so only
- * the age of its claimed file can say the drain that took it is gone.
+ * running. A claim whose owner pid is gone, or now belongs to a process that
+ * started at another time than the sidecar records, has no live owner. A claim
+ * from before owners were recorded has no sidecar, so only the age of its
+ * claimed file can say the drain that took it is gone.
  */
 export function orphanedClaimDetail(folders: QueueFolders, name: string, now: Date = new Date()): string | null {
-  const pid = ownerPid(ownerFile(folders, name));
-  if (pid !== null) return pidAlive(pid) ? null : `pid ${pid}`;
+  const owner = readOwner(ownerFile(folders, name));
+  if (owner !== null) return ownerAlive(owner.pid, owner.startToken) ? null : `pid ${owner.pid}`;
   let claimedAt: number;
   try {
     claimedAt = statSync(join(folders.claimed, name)).mtimeMs;
@@ -478,14 +508,63 @@ export function releaseClaim(folders: QueueFolders, name: string): Result<string
 }
 
 /**
- * Return a failed request to the watched folder with one more attempt
- * counted. The new version replaces the claimed file through `tmp/`, then one
- * rename puts it back, so it is never in two folders at once.
+ * The wait before one retry or deferral, doubling with each one already
+ * counted and never longer than the cap.
  */
-export function retryRequest(folders: QueueFolders, name: string, request: QueuedRequest): Result<string> {
+export function retryDelayMs(count: number): number {
+  return Math.min(RETRY_DELAY_BASE_MS * 2 ** count, RETRY_DELAY_MAX_MS);
+}
+
+/**
+ * Whether one inbox entry names a not-before time that has not come, read
+ * before any claim so a request that waits stays where it is. Any read or
+ * parse failure, or any other shape, reads as false, so the claim path
+ * handles the entry as it does today.
+ */
+export function notDueYet(folders: QueueFolders, name: string, now: Date): boolean {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(join(folders.inbox, name), 'utf8'));
+  } catch {
+    return false;
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return false;
+  const notBefore = (parsed as { notBefore?: unknown }).notBefore;
+  return typeof notBefore === 'string' && Date.parse(notBefore) > now.getTime();
+}
+
+/** Whether a request has waited past the age bound, so only quarantine can end its wait. */
+export function waitedPastBound(request: Pick<QueuedRequest, 'enqueuedAt'>, now: Date): boolean {
+  return now.getTime() - Date.parse(request.enqueuedAt) > WAIT_AGE_BOUND_MS;
+}
+
+/**
+ * Return a failed request to the watched folder with one more attempt
+ * counted and a not-before time a growing delay away. The new version
+ * replaces the claimed file through `tmp/`, then one rename puts it back,
+ * so it is never in two folders at once.
+ */
+export function retryRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date()): Result<string> {
   const claimed = join(folders.claimed, name);
   try {
-    writeThroughTmp(folders, claimed, { ...request, attempts: request.attempts + 1 } satisfies QueuedRequest);
+    writeThroughTmp(folders, claimed, { ...request, attempts: request.attempts + 1, notBefore: new Date(now.getTime() + retryDelayMs(request.attempts)).toISOString() } satisfies QueuedRequest);
+  } catch (error: unknown) {
+    return { ok: false, reason: 'queue-move-failed', detail: errorCode(error) };
+  }
+  const moved = move(claimed, join(folders.inbox, name), 'request-vanished');
+  if (moved.ok) removeOwner(folders, name);
+  return moved;
+}
+
+/**
+ * Return a request whose bot was busy to the watched folder with a
+ * not-before time and no attempt counted. The request writes one deferral,
+ * so each later wait is longer.
+ */
+export function deferRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date()): Result<string> {
+  const claimed = join(folders.claimed, name);
+  try {
+    writeThroughTmp(folders, claimed, { ...request, deferrals: (request.deferrals ?? 0) + 1, notBefore: new Date(now.getTime() + retryDelayMs(request.deferrals ?? 0)).toISOString() } satisfies QueuedRequest);
   } catch (error: unknown) {
     return { ok: false, reason: 'queue-move-failed', detail: errorCode(error) };
   }

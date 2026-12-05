@@ -23,7 +23,7 @@
 import { accessSync, constants, existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { processAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
+import { ownerAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { buildActivity } from './activity.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCronStarts } from './cron-translator.js';
@@ -639,8 +639,24 @@ function runSummaryOf(row: RunRow): RunSummary | null {
 }
 
 /**
- * The live runs of one identity: a lease side file whose owner is still alive
- * and whose run has no record yet. A side file that does not parse, names no
+ * The start token a lease recorded for its owner, when the lease names the same
+ * pid as its side file. A lease that does not parse or carries no token gives
+ * none, so the pid rule alone decides.
+ */
+function leaseStartToken(leasePath: string, ownerPid: number): string | null {
+  try {
+    const lease = JSON.parse(readFileSync(leasePath, 'utf8')) as { owner_pid?: unknown; owner_start_token?: unknown };
+    if (lease.owner_pid !== ownerPid || typeof lease.owner_start_token !== 'string') return null;
+    return lease.owner_start_token;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The live runs of one identity: a lease side file whose owner is still alive,
+ * judged by the start token its lease recorded when it has one, and whose run
+ * has no record yet. A side file that does not parse, names no
  * whole-number owner, names no seed, has no lease file beside it or belongs to
  * a run already recorded is skipped with no message, so a half-written or
  * abandoned file never draws a row. A folder that cannot be listed gives none.
@@ -666,8 +682,9 @@ function liveRunsFor(input: ActivityInput, identity: string): LiveRun[] {
     const seed: Partial<LeaseSideFile['seed']> | undefined = side.seed;
     if (seed === undefined) continue;
     if (typeof seed.identity !== 'string' || typeof seed.botId !== 'string' || typeof seed.runId !== 'string' || typeof seed.dispatchedAt !== 'string') continue;
-    if (!existsSync(sidePath.slice(0, -'.run.json'.length))) continue;
-    if (!processAlive(side.ownerPid)) continue;
+    const leasePath = sidePath.slice(0, -'.run.json'.length);
+    if (!existsSync(leasePath)) continue;
+    if (!ownerAlive(side.ownerPid, leaseStartToken(leasePath, side.ownerPid))) continue;
     let recorded: boolean;
     try {
       recorded = existsSync(recordFile(input.stateRoot, seed.identity, seed.runId));

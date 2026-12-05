@@ -1,0 +1,23 @@
+Mutations used to show a red run where the code was already right but untested.
+Each was applied to a copy, run, and the file restored before the green run.
+
+p2-3-red-mutation.txt
+  system-deep-loop/runtime/lib/deep-loop/executor-audit.ts, killProcessGroup:
+  -    process.kill(process.platform === 'win32' ? pid : -pid, signal);
+  +    process.kill(pid, signal);
+  Test: system-skilled-bots/runtime/tests/dispatch-group.vitest.ts -t grandchild
+
+p2-4-red-mutation.txt
+  system-skilled-bots/runtime/lib/runner.ts, closeKilledRun:
+  -  if (side.ownerPid !== reclaimedPid || ownerAlive(side.ownerPid, reclaimedToken)) return null;
+  +  if (side.ownerPid !== reclaimedPid || ownerAlive(side.ownerPid)) return null;
+  system-skilled-bots/runtime/lib/runner.ts, the heartbeat timer body:
+  -        refreshRunLease(lease, nonce);
+  +        void 0;
+  Test: system-skilled-bots/runtime/tests/lease-heartbeat.vitest.ts
+
+The other red files ran against the unfixed code:
+  p1-1-red.txt: tests/lease-refresh-window.vitest.ts, refreshRunLease still calling refreshLoopLock
+  p1-2-p2-1-p2-2-red.txt: tests/unit/executor-audit-async-faults.vitest.ts before the executor-audit fix
+  p2-5-status-red.txt: tests/live-run-token.vitest.ts before the status.ts fix
+  p2-5-cli-red.txt: tests/unit/loop-lock-cli-start-token.vitest.ts before the loop-lock.cjs fix

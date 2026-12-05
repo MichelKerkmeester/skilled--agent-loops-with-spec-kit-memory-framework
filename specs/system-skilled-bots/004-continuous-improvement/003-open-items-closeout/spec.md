@@ -108,7 +108,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 |-------|--------|-------|--------|
 | 1 | 001-deferred-review-findings/ | The five deferred review findings, the `pub(crate)` narrowing (Q143) and the open checklist rows of 020.006 and 020.007 | Complete |
 | 2 | 002-coverage-gaps/ | Six component pictures, the 59 timed-out shots retaken, manual checks as playbook steps, six scenario fixtures wired in | Complete |
-| 3 | 003-runtime-faults/ | The property test over the queue and lease (4.2, Q142) first, then faults 1.1, 1.2 and 1.4, each red first | Pending |
+| 3 | 003-runtime-faults/ | The property test over the queue and lease (4.2, Q142) first, then faults 1.1, 1.2 and 1.4, each red first | Complete |
 | 4 | 004-channel-history-system/ | A conversation history for the four network chat transports, researched from the operator's named references (Q141), fault 1.3 | Pending |
 | 5 | 005-logic-recommendations/ | Items 1.5 to 1.13 of `fable-review.md`, including the until-continuation (Q142) | Pending |
 | 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Pending |

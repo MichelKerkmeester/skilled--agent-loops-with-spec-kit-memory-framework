@@ -9,14 +9,17 @@
 // secret-literal check that runs before any prompt can reach a process
 // table; and the reading of the child's output and failure rows afterwards.
 // The command line and the audited spawn are the deep-loop runtime's own,
-// so a bot run is confined and receipted exactly like a loop iteration.
+// so a bot run is confined and receipted exactly like a loop iteration. The
+// spawn is the asynchronous one, in its own process group, so a run that
+// hits its bound ends with every process its CLI started, and the runner's
+// lease heartbeat keeps landing while the child works.
 
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { buildExecutorDispatchEnv, runAuditedExecutorCommand } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js';
+import { buildExecutorDispatchEnv, runAuditedExecutorCommandAsync } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js';
 import {
   EXECUTOR_ADAPTER_CAPABILITIES,
   EXECUTOR_KINDS,
@@ -60,6 +63,9 @@ export const READ_ONLY_UNCONFINED = 'read-only-unconfined';
 
 /** Values shorter than this are too common to be a secret and would refuse ordinary text. */
 export const MIN_SECRET_LENGTH = 8;
+
+/** How long a run that hit its bound gets after SIGTERM to its process group before SIGKILL. */
+export const DISPATCH_KILL_GRACE_MS = 5_000;
 
 /** Token shapes refused even when the operator has not loaded the token. */
 const SECRET_PREFIXES: ReadonlyArray<{ name: string; pattern: RegExp }> = [
@@ -751,15 +757,16 @@ function readFailureRows(stateLogPath: string): Array<{ reason: string }> {
 
 /**
  * Run one headless invocation through the audited deep-loop runner and
- * class what happened. Exactly one child is spawned; a failed invocation is
- * never dispatched again inside the same run.
+ * class what happened. Exactly one child is spawned, and a failed invocation
+ * is never dispatched again inside the same run. The child runs in its own
+ * process group and the event loop stays free while it works.
  */
-export function dispatchHeadless(input: DispatchInput): DispatchOutcome {
+export async function dispatchHeadless(input: DispatchInput): Promise<DispatchOutcome> {
   const lineageDir = LINEAGE_FOLDER_KINDS.has(input.executor.kind as ExecutorKind)
     ? mkdtempSync(join(input.parentEnv.TMPDIR ?? tmpdir(), 'skilled-bot-lineage-'))
     : null;
   try {
-    return dispatchInLineage(input, lineageDir);
+    return await dispatchInLineage(input, lineageDir);
   } finally {
     if (lineageDir !== null) {
       keepVibeExport(lineageDir, input.receiptDir);
@@ -812,7 +819,7 @@ function keepVibeExport(lineageDir: string, receiptDir: string): void {
   }
 }
 
-function dispatchInLineage(input: DispatchInput, lineageDir: string | null): DispatchOutcome {
+async function dispatchInLineage(input: DispatchInput, lineageDir: string | null): Promise<DispatchOutcome> {
   const guardEnv = buildGuardEnv(input.parentEnv, input.runId);
   const started = Date.now();
   let built: BuiltCommand;
@@ -860,7 +867,7 @@ function dispatchInLineage(input: DispatchInput, lineageDir: string | null): Dis
 
   let stdout = '';
   let stderr = '';
-  const runnerExit = runAuditedExecutorCommand({
+  const runnerExit = await runAuditedExecutorCommandAsync({
     command: built.command,
     args: built.args,
     cwd: built.cwd ?? input.cwd,
@@ -885,6 +892,7 @@ function dispatchInLineage(input: DispatchInput, lineageDir: string | null): Dis
     onStderr: (text) => {
       stderr = text;
     },
+    timeoutGraceMs: DISPATCH_KILL_GRACE_MS,
   });
   const elapsedMs = Date.now() - started;
 

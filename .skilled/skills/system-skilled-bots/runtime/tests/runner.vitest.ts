@@ -66,8 +66,8 @@ vi.mock('../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js', asy
   const actual = await importOriginal<typeof import('../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js')>();
   return {
     ...actual,
-    runAuditedExecutorCommand: (input: Parameters<typeof actual.runAuditedExecutorCommand>[0]) => {
-      const exit = actual.runAuditedExecutorCommand(input);
+    runAuditedExecutorCommandAsync: async (input: Parameters<typeof actual.runAuditedExecutorCommandAsync>[0]) => {
+      const exit = await actual.runAuditedExecutorCommandAsync(input);
       return audited.forcedExit ?? exit;
     },
   };

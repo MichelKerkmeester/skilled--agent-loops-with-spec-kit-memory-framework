@@ -279,7 +279,7 @@ type RunAuditedExecutorCommandInput = {
   // after the filter, so the value the caller names is the one the child sees. Another kind
   // that needs a key widens its allowlist instead. The allowed keys are those in DISPATCH_ENV_KEYS
   // for the kind and those the caller lists in the field below. Any other key is refused before a receipt is written or
-  // a child is spawned. Only the synchronous runner reads this field and completionCheck.
+  // a child is spawned. Both runners read this field and completionCheck.
   dispatchEnv?: Record<string, string>;
   // Keys the caller names for this one dispatch, beside the kind's own list. Each must sit in
   // the bounded caller namespace the gate checks, so a key built from a bot-controlled name
@@ -295,7 +295,7 @@ type RunAuditedExecutorCommandInput = {
   // so a caller can record what the stream reports, such as its cost, without echoing it.
   onStdout?: (stdout: string) => void;
   // Receives the child's captured stderr once a spawned child settles, whatever its exit, in place of
-  // the copy written to this process's stderr, so a caller can redact it first. Only the synchronous runner reads it.
+  // the copy written to this process's stderr, so a caller can redact it first. Both runners read it.
   onStderr?: (stderr: string) => void;
   // Where the synchronous runner writes the child's stdout. The file is the only copy of
   // the stream, so a caller that keeps it names the path; without one the runner uses a
@@ -1767,8 +1767,11 @@ export function runAuditedExecutorCommand(requested: RunAuditedExecutorCommandIn
 /**
  * Run a non-native executor command asynchronously with signal escalation.
  *
- * Uses spawn + detached process group for graceful timeout handling with
- * SIGTERM escalation to SIGKILL after the grace period.
+ * The child writes its stdout to a file and both captured streams reach the caller's
+ * sinks, so a caller can move here from the blocking runner without losing what it
+ * captured. The caller's environment keys pass the same gate and the run is judged the
+ * same way. The dispatch keeps the event loop free while it runs, and it owns the
+ * child's process group so a timeout escalates SIGTERM to SIGKILL after the grace.
  *
  * @param requested - Command input with executor config and state log path.
  * @returns Promise resolving to 0 after the process completes, or
@@ -1784,6 +1787,10 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
   }
   input = applyHostSessionRelaxation(input, dispatchAllowed);
 
+  // A refused key must fail before the INTENT receipt, so no receipt records a dispatch
+  // whose environment the runner would not have allowed.
+  assertDispatchEnvAllowed(input);
+
   // Pre-dispatch INTENT receipt (engine-signed, no child id yet).
   const receiptCtx = beginReceipt(input);
 
@@ -1794,17 +1801,34 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
     ? Math.max(1, Math.trunc(input.timeoutGraceMs ?? 250))
     : 250;
 
-  await new Promise<void>((resolve) => {
+  // The child writes its stdout straight to a file, as the blocking runner does: an
+  // in-memory capture has a size cap a long stream-json run can pass. The cap below
+  // bounds stderr alone.
+  const tempStdoutDir = input.stdoutLogPath === undefined ? mkdtempSync(join(tmpdir(), 'executor-stdout-')) : null;
+  const stdoutLogPath = input.stdoutLogPath ?? join(tempStdoutDir as string, 'stdout.log');
+
+  await new Promise<void>((resolve, reject) => {
     let timedOut = false;
     let settled = false;
     let completionWritten = false;
     let graceTimer: NodeJS.Timeout | undefined;
-    const child = spawn(input.command, input.args, {
-      cwd: input.cwd,
-      detached: process.platform !== 'win32',
-      env: buildExecutorDispatchEnv(input.executor, input.guardContext?.env ?? process.env),
-      stdio: ['pipe', 'pipe', 'pipe'],
-    });
+    const stderrChunks: Buffer[] = [];
+    let stderrBytes = 0;
+
+    mkdirSync(dirname(stdoutLogPath), { recursive: true });
+    const stdoutFd = openSync(stdoutLogPath, 'w');
+    let child: ReturnType<typeof spawn>;
+    try {
+      child = spawn(input.command, input.args, {
+        cwd: input.cwd,
+        detached: process.platform !== 'win32',
+        env: { ...buildExecutorDispatchEnv(input.executor, input.guardContext?.env ?? process.env), ...input.dispatchEnv },
+        stdio: ['pipe', stdoutFd, 'pipe'],
+      });
+    } finally {
+      // The child holds its own copy of the descriptor, so the parent releases its one.
+      closeSync(stdoutFd);
+    }
     // Capture the real child pid before any handler runs; on spawn failure it may
     // be undefined, in which case the COMPLETION records a null pid (no child).
     const childPid = typeof child.pid === 'number' ? child.pid : null;
@@ -1822,49 +1846,45 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       });
     };
 
-    const timeoutTimer = setTimeout(() => {
-      timedOut = true;
-      killProcessGroup(child.pid, 'SIGTERM');
-      graceTimer = setTimeout(() => {
-        killProcessGroup(child.pid, 'SIGKILL');
-      }, graceMs);
-    }, timeoutMs);
-
-    if (typeof input.input === 'string') {
-      child.stdin.write(input.input);
-    }
-    child.stdin.end();
-
-    child.stdout.on('data', (chunk: Buffer) => {
-      process.stdout.write(chunk);
-    });
-    child.stderr.on('data', (chunk: Buffer) => {
-      process.stderr.write(chunk);
-    });
-
-    child.on('error', (error: Error) => {
-      if (settled) {
-        return;
+    // Both terminal handlers close the run the same way, so a spawn failure and a real
+    // exit report the same facts, the same countersign and the same verdict.
+    const settle = (status: number | null, signal: NodeJS.Signals | null, spawnError: Error | null): void => {
+      let stdout: string;
+      try {
+        const stdoutBytes = statSync(stdoutLogPath).size;
+        stdout = readStdoutTail(stdoutLogPath, stdoutBytes);
+        if (input.echoStdout === false) {
+          // Only the terminal copy is skipped, so a caller can log the stream's size without
+          // replaying every event. An empty stream still logs its size, so a silent child
+          // reads as 0 bytes, not as no line.
+          process.stderr.write(`[executor-audit] child stdout ${stdoutBytes} bytes, not echoed\n`);
+        } else if (stdoutBytes > 0) {
+          echoStdoutFile(stdoutLogPath);
+        }
+      } finally {
+        if (tempStdoutDir !== null) {
+          rmSync(tempStdoutDir, { recursive: true, force: true });
+        }
       }
-      settled = true;
-      clearTimeout(timeoutTimer);
-      if (graceTimer) clearTimeout(graceTimer);
-      // Spawn failed before a child existed; countersign with null facts.
-      writeCompletionOnce(null, null);
-      emitDispatchFailure(input.stateLogPath, input.executor, 'crash', input.iteration, error.message, null, input.sessionId);
-      resolve();
-    });
 
-    child.on('close', (status: number | null, signal: NodeJS.Signals | null) => {
-      if (settled) {
-        return;
-      }
-      settled = true;
-      clearTimeout(timeoutTimer);
-      if (graceTimer) clearTimeout(graceTimer);
+      // Stderr is handed over whole once the child settles, never written live, so a
+      // caller can redact it before any of it reaches the terminal.
+      const stderr = Buffer.concat(stderrChunks).toString('utf8');
+      if (input.onStderr !== undefined) input.onStderr(stderr);
+      else if (stderr.length > 0) process.stderr.write(stderr);
+      const unavailableMarker = classifyExecutorUnavailable(stdout, stderr);
 
-      // Bind INTENT to the observed child exit facts before failure classification.
+      // Post-dispatch COMPLETION countersign: bind the INTENT to the child facts the
+      // runner observed (pid / exit / signal). Written before failure classification
+      // so it always reflects the real outcome, even when the dispatch crashed.
       writeCompletionOnce(status, signal);
+
+      input.onStdout?.(stdout);
+
+      if (spawnError !== null) {
+        emitDispatchFailure(input.stateLogPath, input.executor, 'crash', input.iteration, spawnError.message, unavailableMarker, input.sessionId);
+        return;
+      }
 
       if (timedOut) {
         emitDispatchFailure(
@@ -1873,10 +1893,9 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
           'timeout',
           input.iteration,
           `executor timed out after ${timeoutMs}ms`,
-          null,
+          unavailableMarker,
           input.sessionId,
         );
-        resolve();
         return;
       }
 
@@ -1887,10 +1906,9 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
           'crash',
           input.iteration,
           `executor exited with status ${status}`,
-          null,
+          unavailableMarker,
           input.sessionId,
         );
-        resolve();
         return;
       }
 
@@ -1901,12 +1919,120 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
           'crash',
           input.iteration,
           `executor terminated by signal ${signal}`,
-          null,
+          unavailableMarker,
           input.sessionId,
         );
+        return;
       }
 
-      resolve();
+      // Some CLIs exit 0 after a failure they report only in their output, such as a
+      // plugin that did not load, so the caller's check reads what the child printed.
+      if (input.completionCheck && status === 0) {
+        const completionFailure = input.completionCheck(status, stdout, stderr);
+        if (completionFailure !== null) {
+          emitDispatchFailure(
+            input.stateLogPath,
+            input.executor,
+            'crash',
+            input.iteration,
+            completionFailure,
+            unavailableMarker,
+            input.sessionId,
+          );
+          return;
+        }
+      }
+
+      // Provenance must not lie: a clean exit can fail loud when the model the CLI
+      // actually ran differs from the one the caller requested. Disabled by default,
+      // because current CLIs (the live opencode build) omit the model on a successful
+      // stream, so extractActualModel returns null and the check would never fire
+      // usefully. It is opt-in via SPECKIT_PROVENANCE_CHECK=1, ready to activate once a
+      // build surfaces the model on stdout, and it fails safe: an unknown actual model
+      // is skipped, never a false loud failure.
+      if (process.env.SPECKIT_PROVENANCE_CHECK === '1') {
+        const requestedModel = input.executor.model;
+        const actualModel = extractActualModel(stdout, getExecutorKind(input.executor));
+        if (
+          actualModel !== null &&
+          typeof requestedModel === 'string' &&
+          requestedModel.trim() !== '' &&
+          normalizeModelId(actualModel) !== normalizeModelId(requestedModel)
+        ) {
+          emitDispatchFailure(
+            input.stateLogPath,
+            input.executor,
+            'model_mismatch',
+            input.iteration,
+            `requested model ${requestedModel} but executor ran ${actualModel}`,
+            unavailableMarker,
+            input.sessionId,
+          );
+          return;
+        }
+      }
+    };
+
+    const timeoutTimer = setTimeout(() => {
+      timedOut = true;
+      killProcessGroup(child.pid, 'SIGTERM');
+      graceTimer = setTimeout(() => {
+        killProcessGroup(child.pid, 'SIGKILL');
+      }, graceMs);
+    }, timeoutMs);
+
+    // A child that exits without reading its whole prompt closes the pipe under the write,
+    // and the EPIPE that follows would end this process. The child's exit status already
+    // says how the run ended, so the write error itself is dropped.
+    child.stdin?.on('error', () => {});
+    if (typeof input.input === 'string') {
+      child.stdin?.write(input.input);
+    }
+    child.stdin?.end();
+
+    // The cap bounds what this process holds for a chatty child, the same cap the
+    // blocking runner gives the stream it captures.
+    child.stderr?.on('data', (chunk: Buffer) => {
+      if (stderrBytes >= 10 * 1024 * 1024) {
+        return;
+      }
+      stderrChunks.push(chunk);
+      stderrBytes += chunk.length;
+    });
+
+    child.on('error', (error: Error) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      clearTimeout(timeoutTimer);
+      if (graceTimer) clearTimeout(graceTimer);
+      try {
+        // Spawn failed before a child existed, so the countersign records null facts.
+        settle(null, null, error);
+        resolve();
+      } catch (settleError: unknown) {
+        // An error while the run is wrapped up reaches the caller, which closes its record.
+        reject(settleError);
+      }
+    });
+
+    child.on('close', (status: number | null, signal: NodeJS.Signals | null) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      clearTimeout(timeoutTimer);
+      // A timed-out leader can die on SIGTERM while a child of its own ignores it, so the
+      // grace timer is left to send the group its SIGKILL. It keeps this process alive until
+      // it fires, so a caller with nothing left to do still ends that child before it exits.
+      try {
+        settle(status, signal, null);
+        resolve();
+      } catch (settleError: unknown) {
+        // An error while the run is wrapped up reaches the caller, which closes its record.
+        reject(settleError);
+      }
     });
   });
 

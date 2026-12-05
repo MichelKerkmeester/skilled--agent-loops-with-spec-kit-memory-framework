@@ -1,0 +1,89 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-deep-loop/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+ ❯ |parallel| tests/unit/executor-audit-async-faults.vitest.ts (3 tests | 2 failed) 4826ms
+     × kills a SIGTERM-ignoring grandchild even when the caller has nothing left to do inside the grace 4726ms
+     × rejects with the error thrown while the run is wrapped up 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |parallel| tests/unit/executor-audit-async-faults.vitest.ts > async audited runner faults > kills a SIGTERM-ignoring grandchild even when the caller has nothing left to do inside the grace
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/executor-audit-async-faults.vitest.ts:121:22
+    119|     const survived = alive(grandchild);
+    120|     if (survived) process.kill(grandchild, 'SIGKILL');
+    121|     expect(survived).toBe(false);
+       |                      ^
+    122|   });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |parallel| tests/unit/executor-audit-async-faults.vitest.ts > async audited runner faults > rejects with the error thrown while the run is wrapped up
+AssertionError: promise resolved "+0" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+0
+
+ ❯ tests/unit/executor-audit-async-faults.vitest.ts:140:6
+    138|         },
+    139|       }),
+    140|     ).rejects.toThrow('stdout sink failed');
+       |      ^
+    141|   });
+    142| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: write EPIPE
+ ❯ WriteWrap.onWriteComplete [as oncomplete] node:internal/stream_base_commons:51:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -32, code: 'EPIPE', syscall: 'write' }
+This error originated in "tests/unit/executor-audit-async-faults.vitest.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "records a crash, not an EPIPE crash of the caller, when the child exits without reading a large prompt". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: stdout sink failed
+ ❯ Object.onStdout tests/unit/executor-audit-async-faults.vitest.ts:137:17
+ ❯ settle lib/deep-loop/executor-audit.ts:1882:13
+ ❯ ChildProcess.<anonymous> lib/deep-loop/executor-audit.ts:2024:9
+ ❯ ChildProcess.emit node:events:514:20
+ ❯ maybeClose node:internal/child_process:1156:16
+ ❯ ChildProcess._handle.onexit node:internal/child_process:334:5
+
+This error originated in "tests/unit/executor-audit-async-faults.vitest.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "rejects with the error thrown while the run is wrapped up". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+     Errors  2 errors
+   Start at  17:29:40
+   Duration  5.00s (transform 52ms, setup 18ms, import 53ms, tests 4.83s, environment 0ms)
+

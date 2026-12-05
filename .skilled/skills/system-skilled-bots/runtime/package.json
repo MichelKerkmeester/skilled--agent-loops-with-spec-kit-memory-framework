@@ -17,6 +17,7 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "fast-check": "4.11.0",
     "vitest": "4.1.12"
   },
   "overrides": {
