@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps"
     last_updated_at: "2026-12-05T21:00:00Z"
     last_updated_by: "closeout-002-r1"
-    recent_action: "Amended the goal for the review r1 fix round"
-    next_safe_action: "Coordinator review of the r1 fix round"
+    recent_action: "Closed the child after review r2 PASS"
+    next_safe_action: "None, the child is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "closeout-002"
       parent_session_id: null
-    completion_pct: 95
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -79,9 +79,10 @@ and findings belong here.
 | Q144 reference pack | Done | `8ee500f55ff` |
 | Six component pictures | Done | `be8948ef239` |
 | Fixture conversation shots 105 to 111 | Done | `eaaa9b8c279` |
-| Cut 2 retake | Done | `b72e9eb09bb`, 86 of 87 settle on each binary |
+| Cut 2 retake | Done | `1fe76738e86`, the 86-row list settles 86 of 86 on each binary, none at the timeout |
 | Q148 polish mockups | Done | `b18b7c058e4` |
 | BOT-094 and BOT-095 with their Q146 runs | Done | `evidence/scenario-runs.md`, four rows, rerun after the r1 changes |
+| Review r2 PASS 0/0/2, both P2s fixed | Done | the wrap check in `tests/conversations.rs` now fails on truncation, shown red in `evidence/mutations.txt`; this progress row and the acceptance completion field corrected |
 | Review r1 fix round | Done | shot 29 dropped as unreachable, equality script and frames committed, BOT-095 shot 15 check, BOT-094 replies per executor, ids renumbered, fixture crate tests |
 
 ### Deviations and findings

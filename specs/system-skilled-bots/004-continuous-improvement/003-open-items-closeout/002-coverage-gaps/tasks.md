@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 2: coverage-gaps"
-description: "One setup task, six implementation tasks, five closing tasks and seven review fix tasks that fill the coverage gaps the OpenBot parity build left, each with the command that decides it."
+description: "One setup task, six implementation tasks, five closing tasks and eight review fix tasks that fill the coverage gaps the OpenBot parity build left, each with the command that decides it."
 trigger_phrases:
   - "coverage gaps tasks"
 importance_tier: "normal"
@@ -66,6 +66,7 @@ The coordinator's review r1 returned REVISE with one P1 and five P2 findings. Ea
 - [x] T016 (REQ-005) Rerun both changed scenarios twice through external `pi-worker.sh` DeepSeek workers, under their new ids. Verify: `rg -c '^\| BOT-09[45] \|' $C/evidence/scenario-runs.md` prints `4`. Done 2026-12-05: the count printed `4`, all four PASS on the headless part, with the receipts `w-run094.outcome` and `w-run095.outcome` reading `exit_code=0 outcome=finished executor=cli-pi` and no refusal in any log.
 - [x] T017 (REQ-007) Wire the six fixture conversations into a crate test target, tests only. Verify: `cargo test -q --locked --manifest-path $P/runtime/bots-tui/Cargo.toml --test conversations` prints `8 passed`, and `git diff --name-only <merge> -- $P/runtime/bots-tui/src` prints nothing. Done 2026-12-05: `tests/conversations.rs` reads all six fixtures and printed `8 passed`. No file under `src/` changed.
 - [x] T018 Renumber this child's two scenarios to BOT-094 and BOT-095 everywhere they are cited, because child 001 holds BOT-089 and BOT-090. Verify: `rg -n 'real-window-(look|captures)' $P/manual-testing-playbook/manual-testing-playbook.md` names only BOT-094 and BOT-095, and the package validator prints `violations=0`. Done 2026-12-05 in the merge commit `d24dad3b5a0` and the fix round commit: the index, both scenario files, this child's docs and the evidence carry the new ids, and the validator printed `scenarios=92 ... violations=0 warnings=0`.
+- [x] T019 Close the two review r2 P2 findings. Verify: `cargo test -q --locked --manifest-path $P/runtime/bots-tui/Cargo.toml --test conversations` prints `8 passed`, and `$C/evidence/mutations.txt` shows the wrap check red under a truncating wrap. Done 2026-12-05: the width loop became a wrap check on a human line and a bot reply, two temporary mutations of the wrap code turned it red, the restored source printed `8 passed`, and the goal progress row and the acceptance `completion_pct` were corrected.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -77,7 +78,7 @@ The coordinator's review r1 returned REVISE with one P1 and five P2 findings. Ea
 - [x] T008 Run the playbook package validator with both new scenarios indexed. Verify: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0 warnings=0` and `rg -c '^### BOT-09[45] \|' $P/manual-testing-playbook/manual-testing-playbook.md` prints `2`. Done 2026-12-05: the validator printed `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=90 categories=17 operator=84 routing_gold_excluded=6 violations=0 warnings=0` with exit 0, against the start-state baseline of 88 scenarios, and the heading count printed `2`.
 - [x] T009 Count the pictures and the shot rows the packet promises. Verify: `ls $P/assets/screenshots/components/desktop/*.png | wc -l` prints `35`, `rg -c '^\| 3[0-5] \|' $P/assets/screenshots/components/index.md` prints `6` and `rg -c '^\| 1(0[5-9]|1[01]) \|' $P/assets/screenshots/terminal-screen/index.md` prints `7`. Done 2026-12-05: the three commands printed `35`, `6` and `7`, the seven shot files `105-*` to `111-*` sit under `terminal-screen/desktop/`, and the contact sheet carries seven tiles for them.
 - [x] T010 Run the spec validator on this child. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`. Observed 2026-12-05: the first run printed `Errors: 2`, both generated metadata, and after `repair-derived.cjs --folder $C --apply` it printed `Summary: Errors: 0  Warnings: 0` and `RESULT: PASSED`.
-- [ ] T011 HANDOFF (coordinator) State: PENDING. The final Opus 5.5 medium review reads the six implementation tasks against the six REQ rows of `spec.md`, the runs in `$C/evidence/scenario-runs.md` and the counts T007 to T010 printed. Its row stays Pending until the review runs. Verify: the review row records its verdict and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`.
+- [x] T011 HANDOFF (coordinator) The Opus 5.5 medium review read the tasks, the REQ rows, the runs and the gate counts. Verify: the review row records its verdict and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`. Done 2026-12-05: r1 REVISE (0/1/5) closed by T012 to T018, r2 `VERDICT: PASS  P0=0 P1=0 P2=2` closed by T019, AC-007 Met, and the strict validator printed `RESULT: PASSED` at close.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -85,9 +86,9 @@ The coordinator's review r1 returned REVISE with one P1 and five P2 findings. Ea
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed: the headless parts of BOT-094 and BOT-095 ran PASS by stub and by cli-pi; the window turns stay the operator's, SKIP with their blocker
 - [x] The two new scenarios are indexed, the package validator prints `violations=0 warnings=0`, and the counts print `35` component pictures with `6` rows 30 to 35 and `7` shot rows 105 to 111. Observed: validator `scenarios=90 ... violations=0 warnings=0`, 35 pictures, rows 30 to 35, 7 shot rows.
 <!-- /ANCHOR:completion -->
 

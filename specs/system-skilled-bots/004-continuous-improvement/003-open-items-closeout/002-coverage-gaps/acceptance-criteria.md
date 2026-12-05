@@ -12,7 +12,7 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps"
     last_updated_at: "2026-12-05T14:55:44Z"
-    last_updated_by: "closeout-002-r1"
+    last_updated_by: "closeout-002-close"
     recent_action: "Authored the acceptance criteria for this packet"
     next_safe_action: "Meet, waive or supersede the open criteria"
     blockers: []
@@ -21,7 +21,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-002-coverage-gaps"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -43,7 +43,7 @@ _memory:
 
 **Packet:** `002-coverage-gaps`
 **Level:** 2
-**Status:** In Progress
+**Status:** Complete
 **Date:** 2026-12-05
 <!-- /ANCHOR:metadata -->
 
@@ -62,7 +62,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-004 | REQ-004 | Given six fixture conversations that no shot drew, When the capture harness renders them, Then shots 105 to 111 exist with index rows and contact sheet tiles | `rg -c '^\| 1(0[5-9]\|1[01]) \|' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` printed `7`, and all seven rows read settled, row 105 at `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md:138`. The contact sheet holds 126 unique image sources for the 126 PNGs under that tree. Commit `eaaa9b8c279`. The crate tests for the same fixtures are AC-008. | Met | - |
 | AC-005 | REQ-005 | Given each new scenario must run twice under a clean detached tmux, When an external pi worker runs the headless part with the stub executor and with cli-pi on llmgateway glm-5.3-flash, Then four run rows carry a verdict with its evidence and no run is refused | `rg -c '^\| BOT-09[45] \|' evidence/scenario-runs.md` printed `4`, and all four read PASS on the headless part: BOT-094 stub, BOT-094 cli-pi, BOT-095 stub and BOT-095 cli-pi, rerun after the r1 changes. Every window turn reads SKIP with the blocker `operator window only`. The receipts `w-run094.outcome` and `w-run095.outcome` read `exit_code=0 outcome=finished executor=cli-pi`, and `grep -cE 'exit=3\|child-write-refused\|No API key'` printed `0` for all four logs. | Met | - |
 | AC-006 | REQ-006 | Given shots 105 and 111 draw a table rule, a block quote and a link as raw text, When the finding is recorded for child 006 or 007, Then it names the markdown source and its absent table, quote and link handling with no crate edit here | The finding sits in this packet's findings log at `goal.md:91`, and `tests/conversations.rs` pins the raw text as today's behaviour, in the row `Links, block quotes, tables and rules draw as raw markdown text`, naming `src/text/markdown.rs` and child 006 or 007. `git status --porcelain -- .skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs` printed nothing. Shots 105 and 111 show `\| Percentile \|`, `---`, `> Retro theme ...` and `[team handbook](https://example.com/docs)` as literal text. | Met | - |
-| AC-007 | - | Given the closed lane, When the coordinator runs its Opus 5.5 medium review, Then no P0 or P1 stays open | The review file the coordinator writes when the review runs. Not yet produced, so no verdict is claimed here. | Pending | - |
+| AC-007 | - | Given the closed lane, When the coordinator runs its Opus 5.5 medium review, Then no P0 or P1 stays open | Review r1 (`.skilled/skills/.state/openbot-build/review-closeout-002-r1.md` in the primary checkout) returned REVISE with P0=0 P1=1 P2=5, all fixed in `1fe76738e86`. Review r2 (`review-closeout-002-r2.md`) returned `VERDICT: PASS  P0=0 P1=0 P2=2`. Both r2 P2s are fixed in the closing commit: the vacuous row-width loop in `tests/conversations.rs` became a wrap check that two temporary truncation mutations turned red (`evidence/mutations.txt`), and the stale goal progress row and this file's `completion_pct` were corrected. | Met | - |
 | AC-008 | REQ-007 | Given six fixture conversations that no crate test read, When a test target lands each on the chat tab and draws it, Then the target passes and pins today's drawing with no crate source change | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test conversations` printed `8 passed; 0 failed`, and the full crate suite under `suite-lock.sh` printed 1101 passed, 0 failed, exit 0. `markdown_links_quotes_tables_and_rules_draw_as_raw_text_today` pins the raw link, quote, table and rule text as today's behaviour. `git diff --name-only d24dad3b5a0 -- .skilled/skills/system-skilled-bots/runtime/bots-tui/src` printed nothing. | Met | - |
 
 ### Status values
@@ -89,7 +89,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-AC-007 is Pending, so the coordinator's review decides closure.
+Every row is Met. The coordinator's review r1 returned REVISE and review r2 returned PASS with two P2 findings, both fixed in the closing commit.
 <!-- /ANCHOR:closure -->

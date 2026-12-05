@@ -10,7 +10,7 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps"
     last_updated_at: "2026-12-05T21:00:00Z"
     last_updated_by: "closeout-002-r1"
-    recent_action: "Closed the review r1 fix round"
+    recent_action: "Closed the child after review r2 PASS"
     next_safe_action: "Run the Opus 5.5 medium review, then close its row"
     blockers: []
     key_files:
@@ -23,7 +23,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "leaf-002-coverage-gaps-implementation-summary"
       parent_session_id: null
-    completion_pct: 95
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -41,10 +41,10 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 002-coverage-gaps |
-| **Status** | In Progress |
-| **Completed** | Pending, the Opus 5.5 medium review has not run |
+| **Status** | Complete |
+| **Completed** | 2026-12-05, after review r2 PASS |
 | **Level** | 2 |
-| **Review** | Pending, an Opus 5.5 medium review by the coordinator |
+| **Review** | Opus 5.5 medium by the coordinator: r1 REVISE (0/1/5, fixed), r2 PASS (0/0/2, fixed at close) |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -104,7 +104,7 @@ Work ran in one lane worktree, in this order.
 
 Against the baseline, the gallery test held at 5 passed and validator violations held at 0. The playbook moved from 88 scenarios to 90 with this child's two, and to 92 after the merge brought child 001's two. The full crate suite under `suite-lock.sh` printed 1101 passed and 0 failed after the fix round; the `conversations` target adds 8 of those, and no other target's source changed, so the other 1093 are the merged crate's own. No crate `src/` and no runtime `lib/` file changed, so `npm test` was not rerun.
 
-The Opus 5.5 medium review by the coordinator is Pending, so this summary stays In Progress until that review reports.
+Review r1 returned REVISE and the fix round closed it. Review r2 returned PASS with two P2 findings: the row-width loop in `tests/conversations.rs` could not fail, so it became a wrap check that a temporary truncation mutation of the wrap code turns red (`evidence/mutations.txt`), and the goal progress row and the acceptance `completion_pct` were stale. Both were fixed in the closing commit, and the child is Complete.
 <!-- /ANCHOR:how-delivered -->
 
 ---

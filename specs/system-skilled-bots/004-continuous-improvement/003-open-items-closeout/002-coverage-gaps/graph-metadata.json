@@ -56,9 +56,9 @@
       "evidence/scenario-runs.md",
       "evidence/cut2/README.md",
       "evidence/cut2/equality.sh",
+      "evidence/mutations.txt",
       "scratch/capture/shots-cut2.tsv",
-      "evidence/cut2/new-list-end-run.tsv",
-      "evidence/cut2/residual-diffs.txt"
+      "evidence/cut2/new-list-end-run.tsv"
     ],
     "entities": [
       {
@@ -152,6 +152,12 @@
         "source": "derived"
       },
       {
+        "name": "mutations.txt",
+        "kind": "file",
+        "path": "evidence/mutations.txt",
+        "source": "derived"
+      },
+      {
         "name": "shots-cut2.tsv",
         "kind": "file",
         "path": "scratch/capture/shots-cut2.tsv",
@@ -164,19 +170,7 @@
         "source": "derived"
       },
       {
-        "name": "residual-diffs.txt",
-        "kind": "file",
-        "path": "evidence/cut2/residual-diffs.txt",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -204,11 +198,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The OpenBot parity build left coverage gaps behind it",
     "created_at": "2026-12-05T14:20:17Z",
-    "last_save_at": "2026-12-05T16:33:37.427Z",
+    "last_save_at": "2026-12-05T16:52:36.013Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5081a19a9230798158d8c0c24a349acd85cfea336179f8412ff26d53e6038de6",
+    "source_fingerprint": "sha256:da82055d82854c4139246497588417e7b888fea121735abebc0056674cc55ec2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "89ee8133cf120c00030fb5fcee18984c62088293f1eb5f623e82e1e135f3e71c",
+      "spec.md": "a4332ee08cc4bb9d387367a63b5c3460d39dbdadf7d9ae115e1d3698946f4ac8",
       "plan.md": "a129889beb7452e4273916e867188af369226af67bdee25c86762e50be4d5c55",
-      "tasks.md": "174e004a339a0bebed8ca5d28884cd5f368029e9ada77b51b13b0eacb8c35cc8",
-      "implementation-summary.md": "fcdde7a1d9ef476e3055fec886e894b864aa68577ed8618a2a435ab3a1d4fe64"
+      "tasks.md": "b508387b5a2b68a82efb66d39c3f8b4fc2cb7b369b32a53db66891c03cb36319",
+      "implementation-summary.md": "19a4d119f6ac7b7ea6cb938eb75c048502bbfd2697d6cc98636f275c5730f291"
     },
     "last_active_at": null
   }

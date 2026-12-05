@@ -178,11 +178,31 @@ fn long_wrapped_wraps_every_long_paragraph_inside_the_pane() {
     let rows = frame("long-wrapped.json", TALL);
     assert_drawn(&rows, "Release week for 2.14.0 starts today");
     assert_drawn(&rows, "Locked. Final checklist lands at 08:00");
-    for row in &rows {
-        let width = row.chars().count();
+    // Both paragraphs run past the pane edge, so the words after the break must land on the
+    // row under the paragraph's first row. A renderer that cut the row instead would lose them.
+    for (first, carried) in [
+        (
+            "❯ Morning. Release week for 2.14.0 starts today",
+            "queue, docs, and everything still blocking sign-off.",
+        ),
+        (
+            "• Here is the Monday picture. Release candidate 2.14.0-rc3",
+            "full regression suite now, with the smoke tier already green.",
+        ),
+    ] {
+        let at = match rows.iter().position(|row| row.contains(first)) {
+            Some(at) => at,
+            None => panic!("the frame never drew {first:?}"),
+        };
         assert!(
-            width <= usize::from(TALL.0),
-            "a row ran past the frame: {row}"
+            !rows[at].contains(carried),
+            "{carried:?} should not fit on the first row: {}",
+            rows[at]
+        );
+        assert!(
+            rows.get(at + 1).is_some_and(|next| next.contains(carried)),
+            "{carried:?} should wrap onto the row under {first:?}, got {:?}",
+            rows.get(at + 1)
         );
     }
 }
