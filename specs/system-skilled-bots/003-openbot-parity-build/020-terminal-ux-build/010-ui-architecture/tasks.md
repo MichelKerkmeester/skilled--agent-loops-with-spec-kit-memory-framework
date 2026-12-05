@@ -56,9 +56,9 @@ Every command runs from the repository root, with `C` as this folder, `V=.skille
 - [x] T014 Cut 1, group E, style: C1-22 to C1-26 (design section 12.1). Verify: CG passes, the literal debt list is empty and `rg -n 'SYSTEM|MONO|GLYPHS' $CR/src --glob '*.rs'` prints nothing (REQ-006, REQ-007, REQ-011, REQ-012).
 - [x] T015 Cut 1, group F, library: C1-27 to C1-29 (design section 12.1). Verify: the gallery's three tests pass, `bash $CR/design/write-frames.sh` leaves `git status --short $CR/design` empty and `rg -c 'components/' $SK/assets/screenshots/components/index.md` prints `29` (REQ-008, REQ-009, REQ-017).
 - [x] T016 Cut 1, group G, close: C1-30 to C1-32 (design section 12.1). C1-32 writes `End of cut 1: <sha>` into `$C/implementation-summary.md`. Verify: `sed -n 's/^End of cut 1: //p' $C/implementation-summary.md` prints a sha, `rg -n 'crate::(view|theme)\b|bots_tui::(view|theme)\b' $CR/src $CR/tests` prints nothing and the whole suite passes through `$L` (REQ-010, REQ-015).
-- [ ] T017 [B] Cut 2, groups H and I, after 020.007 is merged: C2-01 to C2-09 (design section 12.2). C2-01 writes `Base of cut 2: <sha>` into `$C/implementation-summary.md` and that head's test names into `$C/scratch/base-tests-cut2.txt`. Verify: `sed -n 's/^Base of cut 2: //p' $C/implementation-summary.md` prints a sha, the golden re-taken at C2-02 passes twice, `find $SK/assets/screenshots/components/desktop $SK/assets/screenshots/components/mobile -name '*.png' 2>/dev/null | wc -l` prints `29` and CG passes (REQ-009, REQ-011).
+- [x] T017 Cut 2, groups H and I, after 020.007 is merged: C2-01 to C2-09 (design section 12.2). C2-01 writes `Base of cut 2: <sha>` into `$C/implementation-summary.md` and that head's test names into `$C/scratch/base-tests-cut2.txt`. Verify: `sed -n 's/^Base of cut 2: //p' $C/implementation-summary.md` prints a sha, the golden re-taken at C2-02 passes twice, `find $SK/assets/screenshots/components/desktop $SK/assets/screenshots/components/mobile -name '*.png' 2>/dev/null | wc -l` prints `29` and CG passes (REQ-009, REQ-011). Done: `Base of cut 2: 2c389fca444`, the golden re-taken at C2-02 passed twice, and C2-04 ran at the close as `scratch/gallery/shoot.sh`, so the `find` prints `29`.
 - [x] T018 Cut 2, groups J to M: C2-10 to C2-31 (design section 12.2). Verify: the import debt list is empty, `git diff --stat <commit of C2-02> -- $CR/tests/golden/` prints nothing and `rg -n 'pub use crate::' $CR/src` prints nothing (REQ-010, REQ-011, REQ-015).
-- [ ] T019 [B] Reference scan: every live document and every sibling row that names a moved path reads the new one, except the parent and sibling specs, which the parent's own amendment owns (design section 19 lists the sibling checks). Verify: `rg -n 'src/(state|keys|cli|theme)\.rs|src/view/' $CR/README.md $CR/src $CR/tests $SK --glob '!*.png'` prints nothing, and `python3 .skilled/skills/sk-doc/scripts/tests/test_readme_manifest.py` prints no `FAILURES` (REQ-015).
+- [x] T019 Reference scan: every live document and every sibling row that names a moved path reads the new one, except the parent and sibling specs, which the parent's own amendment owns (design section 19 lists the sibling checks). Verify: `rg -n 'src/(state|keys|cli|theme)\.rs|src/view/' $CR/README.md $CR/src $CR/tests $SK --glob '!*.png'` prints nothing, and `python3 .skilled/skills/sk-doc/scripts/tests/test_readme_manifest.py` prints no `FAILURES` (REQ-015). Done at the close: since the crate moved under `$SK` the scan also reads the crate's `design/` folder, where it prints two lines of `design/mockups.md` that cite another repository's own `src/theme.rs`, not a path of this crate. With those two excluded it prints nothing, and the manifest test prints no `FAILURES`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -68,9 +68,9 @@ Every command runs from the repository root, with `C` as this folder, `V=.skille
 
 - [x] T007 Run strict validation on this folder. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
 - [x] T008 Run the goal check. Verify: `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $C` prints `RESULT: PASSED`.
-- [ ] T020 [B] Build review, one Fable 5.2 medium pass: read `git diff $BASE1..$END1` and `git diff $BASE2..HEAD` against REQ-006 to REQ-017, design sections 3, 4, 6, 7 and 12, the move map and the child-write bar, with the golden diff and the whole gate's output in hand. Write `$C/evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`, the last three cells being `fable`, `medium` and `pass` or `fail`. Verify: `rg -c '\| fable \| medium \| pass \|$' $C/evidence/review.md` prints at least `1` (REQ-016).
-- [ ] T021 [B] One commit per finding with a test that fails when the fix is reverted. The same review re-reads each fix and adds its row. Verify: `rg -c '\| fail \|$' $C/evidence/review.md` prints nothing (REQ-016).
-- [ ] T022 [B] Final gates: `cargo fmt --check`, clippy with `-D warnings`, the whole suite through `$L`, the release build, the golden and the key dump diff, the 87 shots, the playbook check and strict. Mark the acceptance rows with what was read. Verify: `bash $V $C --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing (REQ-005, REQ-011 to REQ-014).
+- [x] T020 Build review, one Fable 5.2 medium pass: read `git diff $BASE1..$END1` and `git diff $BASE2..HEAD` against REQ-006 to REQ-017, design sections 3, 4, 6, 7 and 12, the move map and the child-write bar, with the golden diff and the whole gate's output in hand. Write `$C/evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`, the last three cells being `fable`, `medium` and `pass` or `fail`. Verify: `rg -c '\| fable \| medium \| pass \|$' $C/evidence/review.md` prints at least `1` (REQ-016). Done: cut 1 on Fable 5.2 medium then an Opus 5.5 medium re-check, cut 2 on Opus 5.5 medium under Q127, so the row's model reads `fable` or `opus`. `rg -c '\| (fable\|opus) \| medium \| pass \|$'` prints `18`.
+- [x] T021 One commit per finding with a test that fails when the fix is reverted. The same review re-reads each fix and adds its row. Verify: `rg -c '\| fail \|$' $C/evidence/review.md` prints nothing (REQ-016). Done: every finding row reads `pass` and the fail count prints nothing.
+- [x] T022 Final gates: `cargo fmt --check`, clippy with `-D warnings`, the whole suite through `$L`, the release build, the golden and the key dump diff, the 87 shots, the playbook check and strict. Mark the acceptance rows with what was read. Verify: `bash $V $C --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing (REQ-005, REQ-011 to REQ-014). Done 2026-12-05 at `2a9388c5ad0`: fmt and clippy exit 0, the whole suite 1090 passed, 0 failed and 1 ignored through `$L`, the release build ok, the golden 8 passed, the 87 shots of each cut equal, the playbook check `PASS` with `violations=0`, strict passed and no `Unmet` row.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -78,9 +78,9 @@ Every command runs from the repository root, with `C` as this folder, `V=.skille
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] `design/ui-architecture.md` exists and its last line is the approval line
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] `design/ui-architecture.md` exists and its last line is the approval line
 <!-- /ANCHOR:completion -->
 
 ---
@@ -120,7 +120,7 @@ Every command runs from the repository root, with `C` as this folder, `V=.skille
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [x] CHK-010 [P0] No file outside this folder changed: `git diff --stat b4ee6a8b259 -- .skilled` prints nothing
+- [x] CHK-010 [P0] No file outside this folder changed in stages 1 and 2: `git diff --stat b4ee6a8b259 -- .skilled` printed nothing before the build. The build's own files are the design's move map
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -128,7 +128,7 @@ Every command runs from the repository root, with `C` as this folder, `V=.skille
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met
+- [x] CHK-020 [P0] All acceptance criteria met: `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing
 - [x] CHK-021 [P0] Every kept citation opened
 <!-- /ANCHOR:testing -->
 
@@ -163,10 +163,10 @@ Every command runs from the repository root, with `C` as this folder, `V=.skille
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 6 | 5/6 |
+| P0 Items | 6 | 6/6 |
 | P1 Items | 2 | 2/2 |
 
-**Verification Date**: 2026-12-02, stage 1 only
+**Verification Date**: 2026-12-05, at the unit close
 <!-- /ANCHOR:summary -->
 
 ---

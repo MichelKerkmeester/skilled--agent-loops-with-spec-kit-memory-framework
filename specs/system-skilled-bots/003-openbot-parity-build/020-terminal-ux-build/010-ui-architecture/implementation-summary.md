@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "State of the ui-architecture child: the research is done, the design is written and waits for approval, and nothing is built."
+description: "State of the ui-architecture child: the research, the design and both cuts of the build are done, reviewed and closed."
 trigger_phrases:
   - "ui architecture implementation summary"
 importance_tier: "normal"
@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
-    last_updated_at: "2026-12-02T23:23:00Z"
-    last_updated_by: "generate-context"
-    recent_action: "Second version of the design after review r1"
-    next_safe_action: "Design review, then the operator approval"
+    last_updated_at: "2026-12-05T12:00:00Z"
+    last_updated_by: "unit-close"
+    recent_action: "Closed the unit: component pictures, the 87 shots of each cut, the review rows and the gates"
+    next_safe_action: "None, the unit is closed"
     packet_purpose: "Purpose: One documented place styles the app by named role, every visual part is one named component shown in a gallery, and the folders, file names and module imports follow one stated direction, with no drawn byte and no key changed."
     blockers: []
     key_files:
@@ -21,7 +21,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-010-ui-architecture"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -39,8 +39,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 010-ui-architecture |
-| **Status** | In Progress |
-| **Completed** | Not yet |
+| **Status** | Complete (2026-12-05) |
+| **Completed** | 2026-12-05 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -49,7 +49,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Cut 1 is built and cut 2 waits for 020.007. Stage 1 answered how to style the terminal app from one place, hold its visual parts in a component library and lay out its files and modules. The answers with their ranks are in `research/research.md`. Stage 2 wrote the design, `design/ui-architecture.md`, its second version after review r1 and its third after review r2: one readable Rust style sheet, 29 named components with a gallery, a frame writer, a layout with one import direction and two cuts of 32 and 31 migration steps. It waits for the operator.
+Both cuts are built and the unit closed on 2026-12-05. Stage 1 answered how to style the terminal app from one place, hold its visual parts in a component library and lay out its files and modules. The answers with their ranks are in `research/research.md`. Stage 2 wrote the design, `design/ui-architecture.md`, its second version after review r1 and its third after review r2: one readable Rust style sheet, 29 named components with a gallery, a frame writer, a layout with one import direction and two cuts of 32 and 31 migration steps. The operator approved it on 2026-12-03 (Q083 to Q085).
 
 ### Files Changed
 
@@ -208,6 +208,22 @@ Deviations, each an AUTO-DECISION under the overnight order:
 6. cli-devin refused C2-24 with a weekly quota message, so every step ran on cli-pi. The first C2-08 launch was stopped by the orchestrator before it wrote anything, because its brief had lost its task body.
 7. The orchestrator wrote by hand: C2-07's `git mv` and its eight debt path renames, two debt lines after C2-19, one `footer_keys.rs` path between C2-20 and C2-29, one false comment sentence in `tests/architecture.rs`, and this record.
 
+### Unit close
+
+The unit closed on 2026-12-05 at the integration head `2a9388c5ad0`, which holds cut 2's end, 020.011's build with the three cut 2 fix rows and 020.012's move of the crate to `.skilled/skills/system-skilled-bots/runtime/bots-tui/`. No crate code changed at the close. A command that compares a cut's base with its end reads the crate at `.skilled/crates/bots-tui/` at those shas, and a command on the head reads the new path.
+
+C2-04, the component pictures. `scratch/gallery/shoot.sh` runs the gallery's `gallery_shows_every_component`, reads the 29 names of the component reference and renders each gallery file with `scratch/capture/render.py`, this child's copy of 020.008's renderer (Menlo 14). No gallery entry is drawn on the 46x36 or 92x12 phone grid, so all 29 pictures sit in `components/desktop/` and `components/mobile/` is not made. The reference's picture column links each one. The design named a second renderer copy under `scratch/gallery/`, and the script reads the existing copy instead, which is the same file. The crate now holds 35 component files: the six the siblings added after cut 1 (`highlight`, `markdown`, `selection_mark`, `sidebar`, `theme_list` and `welcome`) are drawn by the gallery but have no row in the reference and no picture, because AC-009 counts the 29 of this design.
+
+The 87 shots, AC-013. Each base and end binary was built with `cargo build --release --locked` in a detached worktree of its sha, with its own target folder under the session scratch folder, and the worktrees were removed after. 020.008's harness in `scratch/capture` ran `--no-window` once per binary through `BOTS_UI_BIN`, and each set was copied out before the next run, so the committed `out/` sets were put back unchanged. Each set counts 87. With ages masked, 84 are equal in each cut and shots 46, 47 and 63 differ: 46 and 47 by the wall-clock expiry time and 63 by the run's temp root. With those two also masked, all 87 are equal in cut 1 (`cd4893e3e24` against `87f448f4a6b`) and all 87 in cut 2 (`2c389fca444` against `eb97668426e`). Cut 2's end binary is `eb97668426e` and not the integration head, because 020.011 restyled the screen after it. In cut 2, 59 of the 87 shots never showed the text 020.008's shot list waits for, because the list predates 020.009's redesigned text. Each was taken at its timeout, the same 59 in both sets. Shots 03 and 13 never showed `stale` in any set, as at cut 1.
+
+The gates at the close, at `2a9388c5ad0` with the crate unchanged: `cargo fmt --check` exit 0, clippy `--all-targets -D warnings` exit 0 with no output, the whole suite through `suite-lock.sh` 1090 passed, 0 failed and 1 ignored with exit 0, the release build ok, `--test golden --test architecture --test gallery` exit 0 and the playbook validator `PASS ... scenarios=88 ... violations=0`. A `use crate::cli::Program;` added to `components/rule.rs` failed `imports_follow_the_table` with `new breach components/rule.rs -> cli`, and the file was restored. All 1022 names of `scratch/base-tests-cut2.txt` are in the head's `--list`. In cut 1 the `--list` at `87f448f4a6b` names 496 tests and every base name except the five C1-26 replaced.
+
+Since the move put the crate under the skill folder, the T019 scan also reads the crate's `design/` folder. There it prints two lines of `design/mockups.md` that cite another repository's own `src/theme.rs` as a source, which is not a path of this crate, and with those two left out it prints nothing. `test_readme_manifest.py` prints no `FAILURES` (`manifest=reproducible`).
+
+The reviews are recorded in `evidence/review.md` under Q127: cut 1's Fable medium Z2 and its Opus medium re-check, the N1 to N4 round and cut 2's Opus medium Z2 with its three fix rows, which 020.011 built as `d7f09b375ef`, `55a48111a55` and `cefabe56671`. Both fix tests pass in the whole suite at the close.
+
+The orchestrator of the close wrote every change by hand and briefed no worker, because the close is records and pictures with no crate code: `scratch/gallery/shoot.sh`, the 29 pictures and the reference's picture column, the review rows and the doc updates.
+
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -261,11 +277,12 @@ The downloaded web pages of the pi lineage (4.4 MB of third-party HTML under its
 ## Known Limitations
 
 1. **The run stopped at its cap.** The new-information ratios of the last iterations were 0.9 and 0.8, so convergence is not claimed.
-2. **The style form needs the operator.** The design recommends the Rust sheet and keeps the JSON file as the alternative.
-3. **The build order needs the operator.** AD-2 puts cut 1 before 020.009's build and AD-4 puts cut 2 after 020.007, and the coordinator names both at 06:00.
-4. **The frame writer is measured on a prototype, not built.** It wrote the compared rows of one glyph change and left the rows the design names. The build writes it at C1-28.
+2. **The style form was the operator's.** The operator picked the Rust sheet at approval (Q083), and the JSON file stays unbuilt.
+3. **The build order was the operator's.** Cut 1 ran before 020.009's build and cut 2 after 020.007 (Q084 and Q085).
+4. **The pictures are not a proof.** A font differs by machine, so the golden is the proof and the 29 pictures only show the parts.
 5. **The import check reads text, not Rust.** Two import forms pass it: `use super::{super::...}`, which climbs to the crate root inside a group, and `use ratatui as rt`, which lets a module name any ratatui path through the alias. Good-faith code writes neither, so the check flags the forms code does use (`super::super`, `crate::{` and `crate as`) and leaves these two to review. The module comment at the top of `tests/architecture.rs` names all four forms.
 6. **The look check misses two colour forms.** A colour named by its full path, as in `"red".parse::<ratatui::style::Color>()`, and a colour reached through `use ratatui::style::*` both pass it. Good-faith code writes neither, and review catches them.
+7. **133 items are `pub(crate)` where the design planned 18.** The cut 2 review's P2-1 was ruled no narrowing, and design section 11 records the count.
 <!-- /ANCHOR:limitations -->
 
 ---
