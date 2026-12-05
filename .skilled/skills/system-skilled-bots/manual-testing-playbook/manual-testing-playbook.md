@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.16.0
+version: 1.3.17.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 93 scenarios in seventeen categories. The package validator counts 6 routing-gold scenarios and 87 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 85 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 94 scenarios in seventeen categories. The package validator counts 6 routing-gold scenarios and 88 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 86 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -34,7 +34,7 @@ The playbook holds 93 scenarios in seventeen categories. The package validator c
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
 - Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
-- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-089 and BOT-090 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
+- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-089 and BOT-090 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor with exit 3. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
 - Every runtime scenario uses the throwaway identity `local/bots-playbook`, a `pb-` bot id and a state root inside its own temp folder, so it never touches a real bot's state.
@@ -74,7 +74,7 @@ The playbook holds 93 scenarios in seventeen categories. The package validator c
 ## 6. SUB-AGENT ORCHESTRATION AND WAVE PLANNING
 
 - Wave 1: the 8 routing scenarios. They are read-only and parallel-safe.
-- Wave 2: BOT-009 to BOT-020, BOT-022 to BOT-025 and BOT-091 to BOT-093. Each builds its own temp world, so they can run side by side, but each one runs its block in a single shell from start to finish. The external variants of BOT-091 to BOT-093 run one at a time, like wave 5b, because each calls a real model.
+- Wave 2: BOT-009 to BOT-020, BOT-022 to BOT-025, BOT-091 to BOT-093 and BOT-096. Each builds its own temp world, so they can run side by side, but each one runs its block in a single shell from start to finish. The external variants of BOT-091 to BOT-093 and BOT-096 run one at a time, like wave 5b, because each calls a real model.
 - Wave 3: BOT-026 to BOT-035, BOT-037, BOT-039 to BOT-042 and BOT-046 to BOT-057. Each builds its own temp world, so they can run side by side, and each one runs its block in a single shell from start to finish.
 - Wave 4: BOT-043 to BOT-045, which need `cargo` and the phase 003 crate. Run them after the crate lands.
 - Wave 4b: BOT-059 to BOT-086 and the stub runs of BOT-089 and BOT-090, one operator per terminal, each in its own temp world. They need an interactive terminal, so a runner without a tty records them `SKIP` with that blocker.
@@ -502,9 +502,9 @@ Expected signals: the run exits 5 and names an item id. Text status prints a `ne
 
 ---
 
-## 14. CONVERSATIONS (`BOT-026..BOT-034`, `BOT-077..BOT-089`)
+## 14. CONVERSATIONS (`BOT-026..BOT-034`, `BOT-077..BOT-089`, `BOT-096`)
 
-22 scenarios on `bots chat`. Nine drive the CLI: one message and its transcript, the at-bot address, the parked answer and its scope, the grants on the item, the two proposals and the two channel paths. The rest are conversations an operator holds in the terminal screen: the first send, the working state, a long markdown reply, a refused and a failed send, several turns, switching bots, copying a reply, scrolling a long thread, the seeded fixture transcripts and two live bot conversations on a real model.
+23 scenarios on `bots chat`. Ten drive the CLI: one message and its transcript, the at-bot address, the parked answer and its scope, the grants on the item, the two proposals, the two channel paths and a fixture conversation sent to a busy bot. The rest are conversations an operator holds in the terminal screen: the first send, the working state, a long markdown reply, a refused and a failed send, several turns, switching bots, copying a reply, scrolling a long thread, the seeded fixture transcripts and two live bot conversations on a real model.
 
 ### BOT-026 | A chat message appends one human and one bot message
 
@@ -791,6 +791,19 @@ Expected signals: after the switch the caption reads `pb-chat · 2 messages` ove
 
 #### Test Execution
 > **Feature File:** [BOT-089](conversations/chat-failed-line-stays-with-its-conversation.md)
+
+### BOT-096 | A chat message to a busy bot waits and is answered once the bot is free
+
+#### Description
+Verify a fixture conversation's first line, sent while its bot is inside another run, waits with no reply and no quarantine and gets one answer after the run, and that its second line is answered at once.
+
+#### Scenario Contract
+Prompt: `I wrote to my bot while it was still busy with a job. Make sure my message gets one answer when it is free, and nothing is thrown away.`
+
+Expected signals: the first send prints its working line, no reply and `exit=1`; the request waits with `"attempts": 0` and `"deferrals": 1`; the drain after the run prints `<request id> ran`; the roles read `human`, then `human,bot`, then `human,bot,human,bot`; the quarantine folder is empty.
+
+#### Test Execution
+> **Feature File:** [BOT-096](conversations/chat-to-busy-bot-waits.md)
 
 
 ---
@@ -1453,9 +1466,12 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts` | The link code and the roster | BOT-033, BOT-034 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-approval.vitest.ts` | The approval index and the reply grammar | BOT-033 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-queue.vitest.ts` | The durable send queue and the unknown state | BOT-058 |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/busy-wait.vitest.ts` | Busy bot waits | BOT-091 |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/busy-wait.vitest.ts` | Busy bot waits | BOT-091, BOT-096 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/dispatch-group.vitest.ts` | Process group and heartbeat lease | BOT-092 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/pid-reuse.vitest.ts` | Reused pid claims | BOT-093 |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/lease-refresh-window.vitest.ts` | A lease never looks free while its holder refreshes it | BOT-091 |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/lease-heartbeat.vitest.ts` | Heartbeat during a dispatch and a reused owner pid | BOT-092, BOT-093 |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/live-run-token.vitest.ts` | Working runs judged by the lease start token | BOT-093 |
 
 ---
 
@@ -1526,3 +1542,4 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-091 | A request for a busy bot waits for the bot instead of going to quarantine | Request Queue | [BOT-091](request-queue/busy-bot-request-waits.md) | [queue-drain](../feature-catalog/requests/queue-drain.md) |
 | BOT-092 | A run past its timeout ends every process its executor started | Manual Run | [BOT-092](manual-run/timeout-ends-process-group.md) | [bot-runner](../feature-catalog/runs/bot-runner.md) |
 | BOT-093 | A claim or a lease whose pid now belongs to a later process is recovered | Request Queue | [BOT-093](request-queue/reused-pid-claim-and-lease.md) | [queue-drain](../feature-catalog/requests/queue-drain.md) |
+| BOT-096 | A chat message to a busy bot waits and is answered once the bot is free | Conversations | [BOT-096](conversations/chat-to-busy-bot-waits.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |

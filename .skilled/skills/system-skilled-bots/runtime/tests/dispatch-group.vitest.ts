@@ -54,11 +54,16 @@ describe('bots dispatch process group', () => {
     const world = botWorld();
     approveBots(world);
     const pidFile = join(world.home, 'grandchild.pid');
-    const script = `sleep 30 >/dev/null 2>&1 & echo $! > '${pidFile}'; sleep 30`;
+    // The grandchild outlives the whole test unless the group kill ends it, and the foreground
+    // sleep holds stderr open, so a kill of the executor alone also keeps the run from returning.
+    const script = `sleep 120 >/dev/null 2>&1 & echo $! > '${pidFile}'; sleep 30`;
+    const started = Date.now();
     const outcome = await runBot(world.input('stuck', { buildCommand: () => ({ command: '/bin/sh', args: ['-c', script] }) }));
+    const elapsedMs = Date.now() - started;
     expect(outcome).toMatchObject({ kind: 'failed', reason: 'timeout' });
     const grandchild = Number(readFileSync(pidFile, 'utf8').trim());
     strays.push(grandchild);
+    expect(elapsedMs).toBeLessThan(10_000);
     expect(await goneWithin(grandchild, 8_000)).toBe(true);
   }, 60_000);
 

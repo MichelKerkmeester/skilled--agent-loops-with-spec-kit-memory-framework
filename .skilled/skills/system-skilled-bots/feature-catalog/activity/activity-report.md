@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots activity"
   - "what every bot is doing"
   - "activity groups"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Activity report (bots activity)
@@ -34,7 +34,7 @@ Each group is fed by one source.
 | Group | Source |
 |---|---|
 | `needs_you` | An open needs-you item whose expiry has not passed |
-| `working` | A lease side file whose owner process is alive and whose run has no record yet |
+| `working` | A lease side file whose owner process is alive and whose run has no record yet. A lease that records its owner's start token counts only while the process under that pid started at that time |
 | `scheduled` | A queued request not yet claimed, and the next fire of each installed, unheld cron schedule |
 | `done` | A run record with no refusal and no exit class |
 | `stopped` | A run record whose refusal carries no exit class |
@@ -83,6 +83,7 @@ The read refreshes the status index on the way, so a run that ended after the la
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/activity.vitest.ts` | Vitest | The group order, the empty read, the one data set, the refresh on read and every row source |
+| `.skilled/skills/system-skilled-bots/runtime/tests/live-run-token.vitest.ts` | Vitest | A lease whose pid is alive under another start time draws no working row, and a tokenless lease keeps the pid rule |
 | `.skilled/skills/system-skilled-bots/runtime/tests/actor.vitest.ts` | Vitest | The three sources, the pinned name on an unscheduled run and the refused names |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Vitest | The verb through the CLI, the two refusals and the payload keys |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/activity/activity-groups-seven-ids.md` | Manual playbook | The seven ids in one fixed order and the seven row fields |

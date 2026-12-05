@@ -59,7 +59,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npx vitest run tests/queue-property.vitest.ts tests/busy-wait.vitest.ts tests/pid-reuse.vitest.ts tests/dispatch-group.vitest.ts` exits 0.
 - [ ] `cd .skilled/skills/system-deep-loop/runtime && npx vitest run tests/unit/loop-lock-start-token.vitest.ts tests/unit/executor-audit-async-parity.vitest.ts tests/unit/executor-audit-process-group.vitest.ts` exits 0.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0, and `cd .skilled/skills/system-deep-loop/runtime && npm test` reports no failed test.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0`, and `rg -c '^\| BOT-(089|090|091) \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/scenario-runs.md` prints `6`.
+- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0`, and `rg -c '^\| BOT-(091|092|093) \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/scenario-runs.md` prints `8`.
 - [ ] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults/evidence/review.md` prints at least `1`.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->

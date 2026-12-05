@@ -7,7 +7,7 @@ trigger_phrases:
   - "run a bot manually"
   - "/bots:run"
   - "bot run exit codes"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Bot runner (bots run)
@@ -38,11 +38,11 @@ The precheck is a shell command that runs in the checkout in a process group of 
 
 ### Lease, Timeout And Kill
 
-The lease is the deep-loop loop lock, keyed by bot, repository and spec target and never by a checkout path, and it is released on every exit path the process survives. It lives for 10 minutes past its last heartbeat and reads stale after 20 minutes with no heartbeat, or at once when its owner is gone. A timer that belongs to the run refreshes it every 15 seconds, and the dispatch leaves the event loop free, so the heartbeat lands while the child works and the lease stays short. Two runs in flight in one process each hold their own timer, so neither one refreshes the other's lease.
+The lease is the deep-loop loop lock, keyed by bot, repository and spec target and never by a checkout path, and it is released on every exit path the process survives. It lives for 10 minutes past its last heartbeat and reads stale after 20 minutes with no heartbeat, or at once when its owner is gone. A timer that belongs to the run refreshes it every 15 seconds, and the dispatch leaves the event loop free, so the heartbeat lands while the child works and the lease stays short. Two runs in flight in one process each hold their own timer, so neither one refreshes the other's lease. The refresh renames a fresh record over the lease rather than moving the lease aside, so a drain or a scheduled fire never finds the lease missing while the run lives.
 
 The lease records the start token of its owner, the time that process started, read with `ps -o lstart=` under `LC_ALL=C` and `TZ=UTC` so one process always gives the same token. A lease whose pid now belongs to a later process is as stale as one whose pid is gone, because the live process under that pid started at another time than the recorded token. A record with no token keeps the pid-only rule, and a token that cannot be read counts as alive rather than gone.
 
-A run is bounded by the shorter of its budget duration and its `timeoutSeconds`. At the bound the whole process group of the dispatch gets SIGTERM, then SIGKILL after a 5 second grace, even when the group leader has already exited, so a run that hits its bound ends every process its executor started. A stuck invocation is classed as a timeout and a budget stop keeps its own class, even when the child printed a decision marker first. A run killed outright leaves a lease that the pid, start token, nonce and heartbeat rule reclaims, and only then, with the owner proved gone by the same rule, is the killed run's record closed as unknown.
+A run is bounded by the shorter of its budget duration and its `timeoutSeconds`. At the bound the whole process group of the dispatch gets SIGTERM, then SIGKILL after a 5 second grace, even when the group leader has already exited, so a run that hits its bound ends every process its executor started. The grace timer keeps the process open until it fires, so `bots run` sends that SIGKILL even when it has nothing else left to do. A stuck invocation is classed as a timeout and a budget stop keeps its own class, even when the child printed a decision marker first. A run killed outright leaves a lease that the pid, start token, nonce and heartbeat rule reclaims, and only then, with the owner proved gone by the same rule, is the killed run's record closed as unknown.
 
 ### Recursion Guard And Resilience
 
@@ -73,6 +73,8 @@ Dispatch goes through the deep-loop audited runner, whose recursion guard refuse
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner-kill.vitest.ts` | Vitest | A run killed mid-dispatch is reclaimed and closed as unknown |
 | `.skilled/skills/system-skilled-bots/runtime/tests/dispatch-group.vitest.ts` | Vitest | A timed-out run ends the grandchild it started, the event loop turns while a child works and the lease stays short and names its owner start token |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner-hardening.vitest.ts` | Vitest | A throwing run ends in one record and releases its lease |
+| `.skilled/skills/system-skilled-bots/runtime/tests/lease-refresh-window.vitest.ts` | Vitest | A second acquirer never takes the lease while its holder refreshes it |
+| `.skilled/skills/system-skilled-bots/runtime/tests/lease-heartbeat.vitest.ts` | Vitest | The heartbeat moves forward during a dispatch, and a reclaimed lease whose pid is alive under another start time closes the killed run |
 | `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md` | Reference | Run verbs and exit codes for operators |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-named-bot.md` | Manual playbook | Routes a run request to the run mode |
 

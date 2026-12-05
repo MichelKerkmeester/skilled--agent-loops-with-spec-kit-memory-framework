@@ -7,7 +7,7 @@ trigger_phrases:
   - "audit executor"
   - "recursion guard"
   - "dispatch-failure emission"
-version: 1.4.3.0
+version: 1.4.4.0
 ---
 
 # Executor audit
@@ -34,9 +34,11 @@ The synchronous runner sends the child's stdout to a file, never to a memory buf
 
 The asynchronous runner, `runAuditedExecutorCommandAsync`, gives a caller what the synchronous runner gives. The child writes stdout to the file named by `stdoutLogPath`, or to a temporary file the run removes, and the `onStdout` and `onStderr` sinks receive both streams. The caller's `dispatchEnv` keys pass the same gate, so a key outside it throws before any receipt, and the run is judged the same way: the echo switch, the `completionCheck`, the unavailable-marker scan and the opt-in model check. Stderr is held whole and handed over when the child settles, inside the same 10 MB cap, so a caller can redact it before any of it reaches the terminal.
 
-The runner also owns the child's process group. On POSIX the child starts detached in a group of its own, so at the bound the runner sends SIGTERM to the group and then SIGKILL after `timeoutGraceMs`, 250 ms unless the caller names another grace. The group signal stands even when the leader is already gone, because a child of the leader can ignore SIGTERM and outlive it. Windows has no group, so the signal goes to the child alone.
+The runner also owns the child's process group. On POSIX the child starts detached in a group of its own, so at the bound the runner sends SIGTERM to the group and then SIGKILL after `timeoutGraceMs`, 250 ms unless the caller names another grace. The group signal stands even when the leader is already gone, because a child of the leader can ignore SIGTERM and outlive it. The grace timer keeps the caller's process alive until it fires, so a caller that returns and has nothing left to do still sends that SIGKILL before it exits. Windows has no group, so the signal goes to the child alone.
 
 The event loop stays free while the child works, which is the reason for the asynchronous form: a lease heartbeat lands during a long run. The headless bot dispatch awaits this runner with a 5 second kill grace, `DISPATCH_KILL_GRACE_MS`, so a run that hits its bound ends every process its executor started. The deep-loop iteration dispatch still calls the synchronous runner.
+
+Two failures stay with the caller rather than ending its process. A child that exits without reading its whole prompt closes the stdin pipe under the write, and the EPIPE that follows is dropped, because the child's exit status already records the outcome. An error thrown while the run is wrapped up, such as a sink that throws or a stdout file that cannot be read, rejects the returned promise, so the caller can close its record.
 
 The implementation is source-backed and covered by runtime-owned tests under `.skilled/skills/system-deep-loop/runtime/tests/`. Treat this as shipped behavior, not a roadmap claim.
 

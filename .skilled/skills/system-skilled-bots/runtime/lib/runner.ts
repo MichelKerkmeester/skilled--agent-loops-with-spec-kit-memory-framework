@@ -43,7 +43,7 @@ import {
   acquireLoopLock,
   ownerAlive,
   processStartToken,
-  refreshLoopLock,
+  refreshLoopLockInPlace,
   releaseLoopLock,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { classifyAction, clipAction, declaredKinds, grantKinds, mentionedKinds, wordKind } from './action-kind.js';
@@ -223,6 +223,8 @@ export interface RunBotInput {
   minuteMs?: number;
   /** How long the precheck may run; only tests shorten it. */
   precheckTimeoutMs?: number;
+  /** How often the run refreshes its lease; only tests shorten it. */
+  leaseHeartbeatMs?: number;
   /** Replaces sk-git's worktree numbering script; only tests point it at a stub. */
   namingScript?: string;
   /** Replaces the real delivery channel senders; tests always pass stubs. */
@@ -318,6 +320,17 @@ function ownStartToken(): string | null {
  */
 export function leaseKey(identity: string, botId: string, specFolder: string | null): string {
   return [WORKFLOW, identity.toLowerCase(), botId, specFolder ?? '-'].join('|');
+}
+
+/**
+ * Refresh a run's lease heartbeat for this process. The refresh rewrites the
+ * lease in place, so a drain or a scheduled fire for the same bot never finds
+ * the lease missing while this run lives and starts a second run beside it.
+ *
+ * @returns True when the lease was refreshed, false when this process no longer holds it.
+ */
+export function refreshRunLease(lease: string, nonce: string | null, now: Date = new Date()): boolean {
+  return refreshLoopLockInPlace(lease, process.pid, now, { ...(nonce !== null ? { acquireNonce: nonce } : {}), phase: 'running' });
 }
 
 /** The lease file of one key, under the user-level state root. */
@@ -1288,11 +1301,11 @@ async function runSeeded(
     // can now be in flight in one process and the shared heartbeat serves only the latest.
     heartbeat = setInterval(() => {
       try {
-        refreshLoopLock(lease, process.pid, new Date(), { ...(nonce !== null ? { acquireNonce: nonce } : {}), phase: 'running' });
+        refreshRunLease(lease, nonce);
       } catch {
         // A refresh that fails leaves the lease to its TTL, and the run goes on.
       }
-    }, LEASE_HEARTBEAT_INTERVAL_MS);
+    }, input.leaseHeartbeatMs ?? LEASE_HEARTBEAT_INTERVAL_MS);
     heartbeat.unref();
 
     if (readSwitch(context.stateRoot, context.identity, input.botId, 'paused') !== null) {

@@ -86,6 +86,9 @@ tests/
 | `request-record.vitest.ts` | The idempotency key comes from the event, never the body, and a resume keys on its item. |
 | `request-queue.vitest.ts` | Every queue move is one rename between sibling folders. Quarantined requests grouped by reason. |
 | `pid-reuse.vitest.ts` | A claim whose owner pid now belongs to a later process reads as orphaned. An owner sidecar with no `startToken` keeps the pid rule, and a claim records the `startToken` of the process that took it. |
+| `lease-refresh-window.vitest.ts` | A holder refreshing its lease in a tight loop in its own process is never displaced by a second acquirer, because the refresh renames a fresh record over the lease. |
+| `lease-heartbeat.vitest.ts` | The lease heartbeat moves forward while the executor works, and a reclaimed lease whose pid is alive under another start time closes the killed run's record. |
+| `live-run-token.vitest.ts` | The activity read lists no working run for a lease whose pid is alive under another start time, and a lease with no token keeps the pid rule. |
 | `dedupe.vitest.ts` | One source event sent twice with a changed payload runs once. |
 | `quarantine.vitest.ts` | Every refused request leaves the watched folder with its reason and is never replayed. |
 | `retry.vitest.ts` | A failing request runs at most the retry bound, then quarantines. Each retry waits before it runs again. A run that already ran or an author error quarantines at once, and a missing executor stops the pass without spending an attempt. |

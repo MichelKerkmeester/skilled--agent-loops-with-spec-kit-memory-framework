@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults"
     last_updated_at: "2026-12-05T18:00:00Z"
     last_updated_by: "runtime-lane"
-    recent_action: "Fixed the three runtime faults and ran the scenarios"
-    next_safe_action: "Coordinator review at Opus medium"
+    recent_action: "Fixed the eight review round 1 findings and ran BOT-092 and BOT-096"
+    next_safe_action: "Coordinator review of round 1 at Opus medium"
     blockers: []
     key_files: []
     session_dedup:
@@ -90,6 +90,24 @@ Each fault was confirmed in code, then a test showed it on the old code. The red
 The fixes were briefed to DeepSeek V4.1 Flash workers through `pi-worker.sh` on disjoint files (w1 to w6), and the docs (d1 to d7) and scenarios (s1 to s4) the same way. Each worker finished. The orchestrator verified every diff, ran the targeted tests after each, then both full suites under the suite lock. Each scenario was then run by a DeepSeek worker in a detached tmux session with a clean environment, once with the stub and once with `cli-pi` on GLM 5.3 Flash (`evidence/scenario-runs.md`). Nothing was pushed or merged.
 
 The orchestrator did these by hand rather than through a worker, each small and verified: the spec, plan and test files; the `STUB:grandchild` directive; the grace timer fix; the `now` to `clock` rename and the request id union guard; removing the unused `isDue`; one runner comment; the test mock moves; the citation re-anchoring; and the three live-variant fixes in BOT-091, BOT-092 and BOT-093 that the first live runs called for.
+### Review round 1
+
+The review returned REVISE with three P1 and five P2 findings. Each was confirmed in the code, shown by a test that failed first, then fixed. The red and green outputs are in `evidence/r1/`, and `evidence/r1/mutations.txt` names the two mutations used where the code was right but untested.
+
+| Finding | Fix | Red, then green |
+|---------|-----|-----------------|
+| The heartbeat refresh moved the lease aside, so a second acquirer could take it and run the bot twice | `refreshLoopLockInPlace` in the loop lock renames a fresh record over the lease while the record is younger than its TTL, and falls back to the claim path otherwise; the run heartbeat calls it through `refreshRunLease` | `{ wins: 6, refreshFailures: 5378 }`, then `1 passed` |
+| The grace timer was unref'd, so a caller that exited inside the grace left a SIGTERM-ignoring child alive | The grace timer stays referenced and holds the caller open until it sends the group SIGKILL | `expected true to be false` (grandchild alive), then passed |
+| No scripted chat conversation to a busy bot | BOT-096, a two-line fixture conversation sent to a busy bot, run four times by DeepSeek workers | four PASS rows in `evidence/scenario-runs.md` |
+| A prompt the child never read crashed the caller with EPIPE | An `error` listener on the child's stdin | `Error: write EPIPE` unhandled, then passed |
+| An error while the run was wrapped up became an uncaught exception | The promise rejects with it, so the runner closes the record | `promise resolved "+0" instead of rejecting`, then passed |
+| The bots grandchild test passed without the group kill | The grandchild sleeps 120 seconds and the run must return inside 10 | with a pid-only kill `expected 30621 to be less than 10000`, restored passed |
+| The token check in `closeKilledRun` and the heartbeat were untested | `lease-heartbeat.vitest.ts`, with a `leaseHeartbeatMs` input only tests shorten | both cases failed under their mutations, restored `2 passed` |
+| `bots activity` and the loop-lock CLI judged liveness by pid alone | Both read the lease's `owner_start_token` and use `ownerAlive`; a lease with no token keeps the pid rule | `1 failed | 1 passed` each, then passed |
+
+The shared contract callers were listed before the edit. `runAuditedExecutorCommandAsync` has one production caller, the bots dispatch at `runtime/lib/dispatch.ts:870`, plus tests; the blocking `runAuditedExecutorCommand` and its caller `system-deep-loop/runtime/scripts/dispatch-iteration.cjs:394` are untouched. `refreshLoopLock` keeps its body and its callers (`startHeartbeat` in `loop-lock.ts` and `scripts/loop-lock.cjs`), and the new `refreshLoopLockInPlace` has the bots runner as its one caller. The rename-over design was chosen over changing `refreshLoopLock` itself, because the deep-loop test `does not clobber a lock reclaimed after a stale refresh read` pins the claim path's no-clobber guarantee for its existing callers.
+
+The deferred-chat notice the review named belongs in `bots.cjs`, which this round did not edit, so it stays with child 005.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -114,13 +132,13 @@ The orchestrator did these by hand rather than through a worker, each small and 
 
 | Check | Result |
 |-------|--------|
-| Bots runtime suite, suite lock | PASS: 78 files, 1667 tests, exit 0 (baseline 74 files, 1654 tests) |
+| Bots runtime suite, suite lock | PASS: 78 files, 1667 tests, exit 0 (baseline 74 files, 1654 tests). After review round 1: 81 files, 1672 tests, exit 0 (round 1 start: 78 files, 1667 tests) |
 | Bots runtime typecheck | PASS: no error |
-| Deep-loop suite, suite lock | PASS: 228 files, 4090 passed, 11 skipped, 0 failed (baseline 4078 passed, 2 failed) |
+| Deep-loop suite, suite lock | PASS: 228 files, 4090 passed, 11 skipped, 0 failed (baseline 4078 passed, 2 failed). After review round 1: 231 files, 4098 passed, 11 skipped, 0 failed, exit 0 (round 1 start: 228 files, 4090 passed, 11 skipped) |
 | Deep-loop `npm run typecheck` | PASS: no error |
 | Property test mutation check | PASS: releasing orphaned claims made it fail with `dispatched after it was final` |
-| Playbook validator | PASS: `scenarios=91 ... violations=0` |
-| Scenario runs | PASS: six of six, stub and `cli-pi` GLM 5.3 Flash (`evidence/scenario-runs.md`). The first live runs found three scenario defects, fixed and rerun |
+| Playbook validator | PASS: `scenarios=91 ... violations=0`. After the merge and BOT-096: `scenarios=94 categories=17 operator=88 ... violations=0` |
+| Scenario runs | PASS: six of six, stub and `cli-pi` GLM 5.3 Flash (`evidence/scenario-runs.md`). The first live runs found three scenario defects, fixed and rerun. Round 1: BOT-092 and BOT-096, stub and `cli-pi`, four of four PASS |
 | Goal checker | PASS: `RESULT: PASSED (5/5 checks)`, durable slice 3,095 characters |
 <!-- /ANCHOR:verification -->
 
@@ -129,9 +147,10 @@ The orchestrator did these by hand rather than through a worker, each small and 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **A deferred chat prints no notice.** `bots chat` reads only `lost-claim` and `ran` from a drain line, so a chat request that defers falls through to the run failure text. `bots.cjs` belongs to child 005, which owns the chat surface.
-2. **The deep-loop test typecheck carries older errors.** `npm run typecheck:tests` there reports 216 errors, all outside the two new test files. The 23 in executor-audit and loop-lock tests are TS2739 fixtures missing `ExecutorConfig` fields, a type defined in `executor-config.ts`, which this phase did not change, and no file carrying an error is one this phase edited. This is inferred as pre-existing; a run of the same command on the merge base would confirm it.
-3. **Scenario ids may collide.** Another lane may also add BOT-091 and up. The coordinator renumbers at merge.
+1. **A deferred chat prints no notice.** `bots chat` reads only `lost-claim` and `ran` from a drain line, so a chat request that defers prints its working line, no reply and exits 1, as BOT-096 records. The notice that says the message waits for a busy bot belongs in `bots.cjs`, which child 005 owns.
+2. **The deep-loop test typecheck carries older errors.** `npm run typecheck:tests` there reports 216 errors, all outside the two new test files. The 23 in executor-audit and loop-lock tests are TS2739 fixtures missing `ExecutorConfig` fields, a type defined in `executor-config.ts`, which this phase did not change, and no file carrying an error is one this phase edited. The review counted 216 on the merge base and 216 at its head, and this round's run also prints 216 with none in its new test files.
+3. **Scenario ids.** This lane's scenarios are BOT-091, BOT-092, BOT-093 and BOT-096 after the merge with child 001. The coverage lane adds BOT-094, BOT-095, BOT-098 and BOT-099 to the same index, and the coordinator reconciles the two when both land.
+4. **The lease refresh in place relies on the TTL margin.** A rename cannot check what it replaces, so the in-place refresh is safe only because a reclaimer replaces a record it judged stale, which takes twice the TTL, while the refresh renames only a record younger than one TTL. A wall clock that jumps forward by more than a TTL between the read and the rename would break that margin.
 <!-- /ANCHOR:limitations -->
 
 ---

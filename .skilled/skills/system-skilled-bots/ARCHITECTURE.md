@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.76.0
+version: 1.0.77.0
 ---
 
 # Architecture: system-skilled-bots
@@ -300,7 +300,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 - `needs-you.ts` reads the live grant for a question's bot and kind through `state-root.ts` and hands it to `decideApproval` in `approval-ladder.ts`, so a live grant answers before an item asks (`runtime/lib/needs-you.ts:588-589`, `runtime/lib/approval-ladder.ts:77`) `[built: grants-and-skills]`. `answer.ts` writes the grant through `state-root.ts` (`runtime/lib/answer.ts:463-470`) `[built: grants-and-skills]`.
 - `answer.ts` calls `skill-proposal.ts` to install a confirmed draft into its skill folder, which checks the draft with `skills.ts` and where `skills.ts` loads it (`runtime/lib/answer.ts:243`, `runtime/lib/skill-proposal.ts:24`, `runtime/lib/skill-proposal.ts:692`) `[built: grants-and-skills]`.
 - `event-intake.ts` verifies a signature with the row `event-adapters.ts` supplies, builds the event key through `request-record.ts` and queues through `request-queue.ts` `[built: event-intake]`.
-- `routine.ts` lists every cron start a definition schedules, `cron-translator.ts` merges them into one calendar, `installer.ts` writes that calendar into the bot's one job and `slot-accounting.ts` reads a fire against the merged slots (`runtime/lib/routine.ts:190`, `runtime/lib/cron-translator.ts:386`, `runtime/lib/installer.ts:812`, `runtime/lib/runner.ts:1153`). `definition.ts` reads a `cursor` flag (`runtime/lib/definition.ts:420`) `[built: trigger-extensions]`.
+- `routine.ts` lists every cron start a definition schedules, `cron-translator.ts` merges them into one calendar, `installer.ts` writes that calendar into the bot's one job and `slot-accounting.ts` reads a fire against the merged slots (`runtime/lib/routine.ts:190`, `runtime/lib/cron-translator.ts:386`, `runtime/lib/installer.ts:812`, `runtime/lib/runner.ts:1166`). `definition.ts` reads a `cursor` flag (`runtime/lib/definition.ts:420`) `[built: trigger-extensions]`.
 - `event-poll-clickup.ts` runs a ClickUp poll pass inside the intake job on each slot of the poll starts `event-intake.ts` lists, and hands what it found to the poll leg in `event-intake.ts`, which enqueues through `request-queue.ts` under the key the webhook leg also claims (`runtime/lib/event-poll-clickup.ts:464`, `runtime/lib/event-intake.ts:695`, `.skilled/bin/bots.cjs:2419`) `[built: trigger-extensions]`.
 - `channel-whatsapp.ts` ends a WhatsApp send outside the 24-hour window before any network call, reading the chat's last inbound through `channel.ts`. `channel.ts` marks Slack and Telegram as able to edit a sent prompt, `channel-approval.ts` queues the rewrite of an answered prompt and the CLI's drain hooks queue it for an answer given on the host. `channel-queue.ts` posts a Slack run's later messages under its first one `[built: channel-messages]`.
 
@@ -346,7 +346,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | Record | Owner | Evidence |
 |---|---|---|
 | `requests/` and its six folders | `request-queue.ts` | `runtime/lib/state-root.ts:57`, `runtime/lib/request-queue.ts:189` |
-| `leases/<key>` | `runner.ts`, through the deep-loop loop lock | `runtime/lib/runner.ts:326` |
+| `leases/<key>` | `runner.ts`, through the deep-loop loop lock | `runtime/lib/runner.ts:339` |
 | `switches/` | `switches.ts` | `runtime/lib/switches.ts:59` |
 | `needs-you/<id>.json` | `needs-you.ts` writes the item and owns the item lock, `<id>.lock` beside it. `answer.ts` writes the answer under that lock, and a standing grant's answer takes the same lock | `runtime/lib/needs-you.ts:333`, `runtime/lib/answer.ts:371`, `runtime/lib/needs-you.ts:616`, `runtime/lib/needs-you.ts:752` |
 | `records/<run id>.json` | `run-record.ts`, called by `runner.ts` | `runtime/lib/run-record.ts:503` |
@@ -469,18 +469,18 @@ Five paths carry almost everything the system does. Each one starts outside a bo
 |---|---|---|
 | Approval | An unattended run uses only a definition and a config whose hashes an operator approved | `runtime/lib/approval.ts:129` |
 | Hold | An open decision item of the bot refuses the run | `runtime/lib/needs-you.ts:492` |
-| Lease | The deep-loop loop lock, keyed by bot, repository and target, never by a checkout path. It records the owner's start token, so a lease whose pid now belongs to a later process reads stale at once, and a reclaimed lease closes the dead run's record only once that token proves the owner gone. It runs on a 10 minute TTL, so it reads stale after 20 minutes with no heartbeat, refreshed every 15 seconds by a timer the run owns | `runtime/lib/runner.ts:319`, `runtime/lib/runner.ts:1255`, `runtime/lib/runner.ts:1257`, `runtime/lib/runner.ts:487`, `runtime/lib/runner.ts:159`, `runtime/lib/runner.ts:1289` |
+| Lease | The deep-loop loop lock, keyed by bot, repository and target, never by a checkout path. It records the owner's start token, so a lease whose pid now belongs to a later process reads stale at once, and a reclaimed lease closes the dead run's record only once that token proves the owner gone. It runs on a 10 minute TTL, so it reads stale after 20 minutes with no heartbeat, refreshed every 15 seconds by a timer the run owns. The refresh writes the new record to a temp file and renames it over the lease, so the lease path never reads empty while the run lives and a drain or a fire for the same bot cannot take it in between. A lease already past its TTL is refreshed through the deep-loop claim path instead, which never overwrites another owner's lease. `bots activity` lists a run as working only while the lease's start token still matches its owner | `runtime/lib/runner.ts:321`, `runtime/lib/runner.ts:1268`, `runtime/lib/runner.ts:1270`, `runtime/lib/runner.ts:500`, `runtime/lib/runner.ts:159`, `runtime/lib/runner.ts:1302`, `runtime/lib/runner.ts:332` |
 | Posture | An isolation and sandbox pair the executor kind cannot honor is refused | `runtime/lib/posture.ts:83` |
 | Secrets | A named secret is resolved from the vault, and a secret literal in the body refuses the run | `runtime/lib/secrets.ts:946`, `runtime/lib/dispatch.ts:333` |
 | Worktree | A worktree bot gets its own tree just before dispatch | `runtime/lib/isolation.ts:496` |
 | Dispatch | One headless child through the audited executor command, with the run markers in its environment | `runtime/lib/dispatch.ts:764`, `runtime/lib/dispatch.ts:583` |
-| Parking | A child that prints the decision marker parks the run as a needs-you item | `runtime/lib/dispatch.ts:50`, `runtime/lib/runner.ts:1668` |
+| Parking | A child that prints the decision marker parks the run as a needs-you item | `runtime/lib/dispatch.ts:50`, `runtime/lib/runner.ts:1681` |
 | Result | One result event through the append gateway, retried by re-sending and never by a second dispatch | `runtime/lib/result-ledger.ts:256` |
 | Delivery | Starts only after the terminal record is written. A failed send never changes the outcome | `runtime/lib/delivery.ts:328` |
 
 **Key modules:**
 
-- `runtime/lib/runner.ts` owns the order and the record (`runtime/lib/runner.ts:1017`).
+- `runtime/lib/runner.ts` owns the order and the record (`runtime/lib/runner.ts:1030`).
 - `runtime/lib/dispatch.ts` owns the prompt, the child environment and the one child process (`runtime/lib/dispatch.ts:480`).
 - `runtime/lib/request-drain.ts` owns the route from a claimed request to a run (`runtime/lib/request-drain.ts:354`).
 
@@ -583,10 +583,10 @@ The drain runs the chain hook described in section 3 `[built: declared-chain]`. 
 
 ### Runs and the runner
 
-A run is one call of `runBot` and ends in exactly one record, even when something throws (`runtime/lib/runner.ts:1017`, `runtime/lib/run-record.ts:503`). Four kinds of request reach it: manual, queued, resume and scheduled (`runtime/lib/runner.ts:172`).
+A run is one call of `runBot` and ends in exactly one record, even when something throws (`runtime/lib/runner.ts:1030`, `runtime/lib/run-record.ts:503`). Four kinds of request reach it: manual, queued, resume and scheduled (`runtime/lib/runner.ts:172`).
 
 - **The prompt.** `buildBotPrompt` assembles fixed blocks in a fixed order: the exemption line, the spec folder line, the working place, the checkout, memory, skills, the decision marker rule, the bot's body and the request text. The whole prompt stays under 32,000 characters (`runtime/lib/dispatch.ts:480`, `runtime/lib/dispatch.ts:377`).
-- **The child.** `dispatchHeadless` starts one executor through the asynchronous deep-loop audited command and awaits it with a 5 second kill grace, so the event loop stays free while the child works. A run that hits its bound ends every process the executor started. The executor kind must be one `bots/config.json` allows (`runtime/lib/dispatch.ts:764`, `runtime/lib/dispatch.ts:870`, `runtime/lib/dispatch.ts:68`, `runtime/lib/repo-config.ts:49`).
+- **The child.** `dispatchHeadless` starts one executor through the asynchronous deep-loop audited command and awaits it with a 5 second kill grace, so the event loop stays free while the child works. A run that hits its bound ends every process the executor started: the grace timer keeps the process open until it sends the group SIGKILL, so a `bots run` that returns inside the grace still ends a child that ignored SIGTERM. A prompt the child never reads costs no EPIPE crash, and an error while the dispatch is wrapped up rejects to the runner, which closes the record. The executor kind must be one `bots/config.json` allows (`runtime/lib/dispatch.ts:764`, `runtime/lib/dispatch.ts:870`, `runtime/lib/dispatch.ts:68`, `runtime/lib/repo-config.ts:49`).
 - **Isolation.** A bot that declares `isolation: worktree` works in its own numbered tree, created through the sk-git naming script and removed or kept before the terminal record (`runtime/lib/isolation.ts:496`, `runtime/lib/isolation.ts:710`).
 - **Connectors.** `apps.ts` filters the connector config a run may reach and writes a config for that run alone (`runtime/lib/apps.ts:152`, `runtime/lib/apps.ts:173`).
 - **Routine state.** A bot with a routine block keeps a failure streak and its last run. Once it fails `fatigueThreshold` runs in a row, from `bots/config.json` and 10 when it is unset, the bot is switched off and one question is raised that names the reason it failed most often (`runtime/lib/routine-state.ts:39`, `runtime/lib/routine-state.ts:489`, `runtime/lib/repo-config.ts:105`).
@@ -595,7 +595,7 @@ A run is one call of `runBot` and ends in exactly one record, even when somethin
 
 `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:550`) `[built: trust-gates]`.
 
-`bots runs` lists the records through `run-history.ts` (`runtime/lib/run-history.ts:82`), and the record carries `workflow` and `request.eventKey`, the idempotency key of the queued request that started it (`runtime/lib/runner.ts:393`) `[built: record-provenance]`. A polling bot receives its stored cursor in `SKILLED_BOT_CURSOR` and returns the next one on a `[CURSOR] <value>` line, which only a completed run stores (`runtime/lib/runner.ts:1351`, `runtime/lib/runner.ts:1733`) `[built: trigger-extensions]`.
+`bots runs` lists the records through `run-history.ts` (`runtime/lib/run-history.ts:82`), and the record carries `workflow` and `request.eventKey`, the idempotency key of the queued request that started it (`runtime/lib/runner.ts:406`) `[built: record-provenance]`. A polling bot receives its stored cursor in `SKILLED_BOT_CURSOR` and returns the next one on a `[CURSOR] <value>` line, which only a completed run stores (`runtime/lib/runner.ts:1364`, `runtime/lib/runner.ts:1746`) `[built: trigger-extensions]`.
 
 A failed run tells its delivery targets only when no earlier failure of the same streak was handed to a channel, and each later failure records the no-send entry with evidence `failure-streak`. A refusal never counts toward the streak and a classed refusal is never quiet `[built: routine-clock]`. A local-only bot gets one `failure-notice` inbox item on the first failure in a row instead, and `bots answer <item> dismiss` closes it and queues no run.
 
@@ -619,7 +619,7 @@ A standing answer. `bots answer --scope always --expires <hours>` writes a grant
 - **Skills.** A definition names skills by folder name. `loadSkills` reads each `SKILL.md` from the Skilled tree, limits one body to 16 KiB and all of them to 20 KiB, and refuses a body whose digest differs from the one pinned at install (`runtime/lib/skills.ts:132`, `runtime/lib/skills.ts:29`, `runtime/lib/skills.ts:246`).
 - **Skill proposals.** `bots skill propose <run-id>` writes a draft and a proposal file into the state root and raises one review item (`runtime/lib/skill-proposal.ts:387`). Confirming it records the answer and installs the draft as `.skilled/skills/<name>/SKILL.md` under the Skilled tree (`runtime/lib/skill-proposal.ts:692`) `[built: grants-and-skills]`.
 - **The vault.** `secrets.ts` is the only module that reads or writes a stored value. A secret lives in the host keychain or in a 0600 file, and an index beside them holds names and never values (`runtime/lib/secrets.ts:811`, `runtime/lib/secrets.ts:62`). A run receives a secret as an environment variable with the prefix `SKILLED_BOT_SECRET_` (`runtime/lib/secrets.ts:56`).
-- **Leak checks.** Known secret values are searched in the bot's body before dispatch and in an answer before it is stored (`runtime/lib/runner.ts:1380`, `runtime/lib/answer.ts:451`).
+- **Leak checks.** Known secret values are searched in the bot's body before dispatch and in an answer before it is stored (`runtime/lib/runner.ts:1393`, `runtime/lib/answer.ts:451`).
 
 A confirmed skill draft lands in its skill folder without a manual move. A draft over the size limit is refused by name and writes nothing `[built: grants-and-skills]`.
 

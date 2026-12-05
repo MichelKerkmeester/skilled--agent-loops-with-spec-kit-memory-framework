@@ -19,6 +19,17 @@ Each run was driven by a DeepSeek V4.1 Flash worker through `pi-worker.sh`. The 
 | BOT-092 | `cli-pi` llmgateway/glm-5.3-flash | PASS | `/tmp/b3scen.QN93XA/out.log`: `failed: timeout (class environment)`, `exit=1 seconds=9` at a bound of 8, `group 77379` listing `pi`, `left in group: 0` |
 | BOT-093 | `cli-pi` llmgateway/glm-5.3-flash | PASS | `/tmp/b3scen.SRf8W9/out.log`: `quarantined`, forged-token run `completed` `exit=0` answering `lease check done.`, no-token control `refused before dispatch (lease-held): held by pid 30286` `exit=4` |
 
+## Review round 1 runs
+
+After the round 1 fixes, BOT-092 ran again because its dispatch now keeps the process open through the kill grace, and BOT-096 is the new scripted chat conversation to a busy bot. Each was run the same way, by a DeepSeek V4.1 Flash worker through `pi-worker.sh` (workers `r1-bot092-stub`, `r1-bot092-ext`, `r1-bot096-stub`, `r1-bot096-ext`), in a detached `tmux -L b3scen` session under `env -i`. The orchestrator read each `out.log` and confirmed the lines below.
+
+| Scenario | Executor | Verdict | Evidence |
+|----------|----------|---------|----------|
+| BOT-092 | stub (`cli-codex` test executor) | PASS | `/tmp/b3scen.H2WDmS/out.log`: line 41 `exit=1 seconds=11` after `failed: timeout (class environment)` at a bound of 5 plus the 5 second grace, line 47 `grandchild gone` |
+| BOT-092 | `cli-pi` llmgateway/glm-5.3-flash | PASS | `/tmp/b3scen.KgrHO0/out.log`: line 94 `exit=1 seconds=13` at a bound of 8 plus the grace, the group listing a `pi` process, line 107 `left in group: 0` |
+| BOT-096 | stub (`cli-codex` test executor) | PASS | `/tmp/b3scen.UHosfX/out.log`: line 51 `exit=1` after the working line with no reply, the request `"attempts": 0`, `"deferrals": 1`, line 81 `roles: human`, line 98 `<request id> ran`, line 108 `roles: human,bot`, line 118 `pb-chatwait › stub done`, line 128 `roles: human,bot,human,bot`, quarantine empty |
+| BOT-096 | `cli-pi` llmgateway/glm-5.3-flash | PASS | `/tmp/b3scen.0E6txu/out.log`: line 65 `exit=1` with `holder still running`, `"attempts": 0`, `"deferrals": 1`, line 99 `roles: human`, line 115 `<request id> ran`, line 126 `roles: human,bot`, line 138 a live one sentence reply, line 149 `roles: human,bot,human,bot`, quarantine empty |
+
 ## Earlier external attempts
 
 The first external runs exposed defects in the scenarios' live variants, not in the runtime. Each was fixed in the scenario and run again.

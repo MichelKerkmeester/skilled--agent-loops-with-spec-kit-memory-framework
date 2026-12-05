@@ -1,0 +1,51 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+ ❯ |process| tests/lease-heartbeat.vitest.ts (2 tests | 2 failed) 5438ms
+     × moves the lease heartbeat forward while the executor works 3920ms
+     × closes the killed run when its recorded pid is alive under another start time 1518ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/lease-heartbeat.vitest.ts > run lease heartbeat > moves the lease heartbeat forward while the executor works
+AssertionError: expected 1 to be greater than or equal to 3
+ ❯ tests/lease-heartbeat.vitest.ts:68:23
+     66|     }
+     67|     await running;
+     68|     expect(seen.size).toBeGreaterThanOrEqual(3);
+       |                       ^
+     69|   }, 60_000);
+     70| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |process| tests/lease-heartbeat.vitest.ts > a reclaimed lease whose pid now belongs to a later process > closes the killed run when its recorded pid is alive under another start time
+AssertionError: expected false to match object { reason: 'unknown', …(1) }
+
+- Expected:
+{
+  "class": "environment",
+  "reason": "unknown",
+}
+
++ Received:
+false
+
+ ❯ tests/lease-heartbeat.vitest.ts:107:51
+    105|     expect(next.kind).toBe('completed');
+    106|     const killed = readRunRecord(world.stateRoot, IDENTITY, firstRunId…
+    107|     expect(killed.ok && killed.value.record.exit).toMatchObject({ reas…
+       |                                                   ^
+    108|   }, 60_000);
+    109| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:25:29
+   Duration  5.94s (transform 332ms, setup 0ms, import 442ms, tests 5.44s, environment 0ms)
+

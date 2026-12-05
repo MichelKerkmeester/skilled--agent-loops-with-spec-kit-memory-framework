@@ -1807,7 +1807,7 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
   const tempStdoutDir = input.stdoutLogPath === undefined ? mkdtempSync(join(tmpdir(), 'executor-stdout-')) : null;
   const stdoutLogPath = input.stdoutLogPath ?? join(tempStdoutDir as string, 'stdout.log');
 
-  await new Promise<void>((resolve) => {
+  await new Promise<void>((resolve, reject) => {
     let timedOut = false;
     let settled = false;
     let completionWritten = false;
@@ -1981,6 +1981,10 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       }, graceMs);
     }, timeoutMs);
 
+    // A child that exits without reading its whole prompt closes the pipe under the write,
+    // and the EPIPE that follows would end this process. The child's exit status already
+    // says how the run ended, so the write error itself is dropped.
+    child.stdin?.on('error', () => {});
     if (typeof input.input === 'string') {
       child.stdin?.write(input.input);
     }
@@ -2006,8 +2010,10 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       try {
         // Spawn failed before a child existed, so the countersign records null facts.
         settle(null, null, error);
-      } finally {
         resolve();
+      } catch (settleError: unknown) {
+        // An error while the run is wrapped up reaches the caller, which closes its record.
+        reject(settleError);
       }
     });
 
@@ -2018,12 +2024,14 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       settled = true;
       clearTimeout(timeoutTimer);
       // A timed-out leader can die on SIGTERM while a child of its own ignores it, so the
-      // grace timer is left to send the group its SIGKILL. It is unref'd and holds no caller.
-      graceTimer?.unref();
+      // grace timer is left to send the group its SIGKILL. It keeps this process alive until
+      // it fires, so a caller with nothing left to do still ends that child before it exits.
       try {
         settle(status, signal, null);
-      } finally {
         resolve();
+      } catch (settleError: unknown) {
+        // An error while the run is wrapped up reaches the caller, which closes its record.
+        reject(settleError);
       }
     });
   });

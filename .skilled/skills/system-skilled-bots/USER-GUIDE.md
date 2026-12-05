@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.43.0
+version: 1.2.44.0
 ---
 
 # Skilled Bots User Guide
@@ -513,7 +513,7 @@ A `timeoutSeconds` over 3600 is refused:
 FAIL: budget.timeoutSeconds-out-of-bounds: bots/digest/BOT.md: budget.timeoutSeconds-out-of-bounds (Too big: expected number to be <=3600)
 ```
 
-A run that reaches its bound ends the executor and every process the executor started. The executor runs in a process group of its own, so the group gets SIGTERM at the bound and SIGKILL five seconds later, and a CLI that started a child of its own leaves nothing running. The run then records a failure, `maxDurationReached` when the budget was the bound and `timeout` when `timeoutSeconds` was.
+A run that reaches its bound ends the executor and every process the executor started. The executor runs in a process group of its own, so the group gets SIGTERM at the bound and SIGKILL five seconds later, and a CLI that started a child of its own leaves nothing running. `bots run` waits out those five seconds before it exits when the run timed out, so the SIGKILL still lands on a child that ignored SIGTERM. The run then records a failure, `maxDurationReached` when the budget was the bound and `timeout` when `timeoutSeconds` was.
 
 A bot that fails in a row is stopped by `fatigueThreshold` in `bots/config.json`, which section 5.7 covers.
 
@@ -690,7 +690,7 @@ bots drain
 
 `bots drain` claims every queued request once, runs it and routes the outcome. The line names the request and what happened to it: `<request-id> ran`, `<request-id> retry`, `<request-id> deferred`, `<request-id> quarantined: <reason>` or `<request-id> lost-claim`. The parked run continues from the answer.
 
-A request for a bot that is already busy waits rather than fails. The bot is busy while another run of it holds the lease, and while an answered question of it waits for its resume. The drain puts the request back in the watched folder with one more deferral and a `notBefore` 30 seconds out, doubling with each deferral up to 15 minutes. The line reads `<request-id> deferred`, and the request spends no attempt, so a long run cannot use up the request's three attempts. A later drain that finds the time has not come prints no line for it and leaves it there, so `bots drain` prints the count left in the watched folder and exits 1. A chat message waits the same way. A request still waiting 6 hours after it was enqueued is quarantined `wait-bound`, with `<cause> after <n> deferrals` as its detail. A failed run counts an attempt, and the request waits before its next try too: 30 seconds after the first failure and 60 after the second, and the third quarantines the request `retry-bound`.
+A request for a bot that is already busy waits rather than fails. The bot is busy while another run of it holds the lease, and while an answered question of it waits for its resume. The drain puts the request back in the watched folder with one more deferral and a `notBefore` 30 seconds out, doubling with each deferral up to 15 minutes. The line reads `<request-id> deferred`, and the request spends no attempt, so a long run cannot use up the request's three attempts. A later drain that finds the time has not come prints no line for it and leaves it there, so `bots drain` prints the count left in the watched folder and exits 1. A chat message waits the same way: `bots chat` prints its working line and no reply, and exits 1, and the drain that runs the message after the busy run appends its one reply to the conversation. Read it with `bots chat <id> --transcript`. A request still waiting 6 hours after it was enqueued is quarantined `wait-bound`, with `<cause> after <n> deferrals` as its detail. A failed run counts an attempt, and the request waits before its next try too: 30 seconds after the first failure and 60 after the second, and the third quarantines the request `retry-bound`.
 
 `--scope always` writes a standing grant beside the answer, so the bot can act on that kind of action without asking again. It needs `--expires <hours>`, a whole number from 1 to 24. The item above reads `other`, and a grant on `other` is refused. On an item whose kind reads `send`, ask for one:
 
@@ -2613,7 +2613,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <id> refused before dispatch (needs-you-unreadable)` | an item file does not read and may be this bot's, and the detail names the ids | repair or remove that item file |
 | `bots: <id> refused before dispatch (needs-you-unlistable)` | the needs-you folder could not be listed, so an open item of this bot may be in it | check the folder's permissions |
 | `bots: <id> refused before dispatch (resume-item-invalid)` | the item a resume names does not read, or its parked prompt does not name the parked tree | `bots inbox`, then answer the item again |
-| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid. A lease whose pid is gone, or whose pid now belongs to a process that started at another time, reads as stale and is reclaimed instead | wait for that run, or check the pid |
+| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid. A lease whose pid is gone, or whose pid now belongs to a process that started at another time, reads as stale and is reclaimed instead. The running bot refreshes its lease in place, so the lease never looks free while that run lives | wait for that run, or check the pid |
 | `bots: <id> refused before dispatch (paused)` | `bots pause <id>` was run | `bots resume <id>` |
 | `bots: <id> refused before dispatch (precheck-failed)` | the precheck exited non-zero, was killed or ran past 60 seconds, and the detail reads `exit <n>`, `killed by <signal>` or `timed out after 60000 ms; its process group was ended` | run the `precheck` command by hand in the checkout |
 | `bots: <id> refused before dispatch (precheck-silent)` | the precheck printed `[SILENT]`, so the run was skipped on purpose | nothing, the skip is the outcome you asked for |

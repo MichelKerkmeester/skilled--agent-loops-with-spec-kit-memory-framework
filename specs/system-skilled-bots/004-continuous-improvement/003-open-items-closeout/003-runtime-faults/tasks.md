@@ -67,8 +67,21 @@ contextType: "implementation"
 - [x] T018 [P] Docs, workers d1 to d7 (`ARCHITECTURE.md`, `USER-GUIDE.md`, `feature-catalog/requests/queue-drain.md`, `feature-catalog/runs/bot-runner.md`, `runtime/tests/README.md`, deep-loop `references/state-format.md` and `feature-catalog/executor/executor-audit.md`). Verify: each ARCHITECTURE citation into a changed file prints its target line.
 - [x] T019 Re-anchor the citations the code changes shifted (`ARCHITECTURE.md`, two playbook files). Verify: 41 moved by exact line text, two by hand.
 - [x] T020 [P] Playbook scenarios BOT-091 to BOT-093 and their root entries, workers s1 to s4. Verify: the validator prints `scenarios=91` and `violations=0`.
-- [x] T021 Run each scenario with the stub and with `cli-pi` GLM 5.3 Flash through DeepSeek workers in clean detached tmux sessions (`evidence/scenario-runs.md`). Verify: `rg -c '^\| BOT-(089|090|091) \|' evidence/scenario-runs.md` prints `6`, each PASS. The first live attempts exposed three scenario defects, fixed and rerun.
+- [x] T021 Run each scenario with the stub and with `cli-pi` GLM 5.3 Flash through DeepSeek workers in clean detached tmux sessions (`evidence/scenario-runs.md`). Verify: `rg -c '^\| BOT-(091|092|093) \|' evidence/scenario-runs.md` prints `6`, each PASS. The first live attempts exposed three scenario defects, fixed and rerun.
 - [x] T022 Strict validation of this folder. Verify: `RESULT: PASSED` with `Errors: 0  Warnings: 0`.
+
+### Review round 1 fixes
+
+Each red and green output is under `evidence/r1/`. A finding whose code was already right but untested was shown red by a mutation of that code, restored before the green run.
+
+- [x] T023 Merge `system-skilled-bots` and renumber this lane's scenarios to BOT-091, BOT-092 and BOT-093 (`manual-testing-playbook/`). Verify: the validator prints `scenarios=93` and `violations=0` after the merge.
+- [x] T024 A lease never looks free while its holder refreshes it: `refreshLoopLockInPlace` in the loop lock, used by the run's heartbeat through `refreshRunLease` (`L/lib/deep-loop/loop-lock.ts`, `B/lib/runner.ts`). Verify: `B/tests/lease-refresh-window.vitest.ts` red `{ wins: 6, refreshFailures: 5378 }`, then `1 passed`.
+- [x] T025 The grace SIGKILL lands when the caller exits inside the grace, an unread prompt costs no EPIPE crash and a wrap-up error rejects (`L/lib/deep-loop/executor-audit.ts`). Verify: `L/tests/unit/executor-audit-async-faults.vitest.ts` red `2 failed`, `2 errors` (EPIPE and the sink error unhandled), then `3 passed`.
+- [x] T026 The bots grandchild test fails without the group kill (`B/tests/dispatch-group.vitest.ts`). Verify: with `killProcessGroup` signalling the pid alone it fails `expected 30621 to be less than 10000`, restored it passes.
+- [x] T027 Tests for the start token in `closeKilledRun` and the heartbeat (`B/tests/lease-heartbeat.vitest.ts`, `leaseHeartbeatMs` in `B/lib/runner.ts`). Verify: with the token dropped and the refresh emptied both fail, restored `2 passed`.
+- [x] T028 The activity read and the loop-lock CLI judge liveness by the lease start token (`B/lib/status.ts`, `L/scripts/loop-lock.cjs`). Verify: `B/tests/live-run-token.vitest.ts` and `L/tests/unit/loop-lock-cli-start-token.vitest.ts` each red `1 failed | 1 passed`, then green.
+- [x] T029 Scripted chat conversation to a busy bot, BOT-096 (`manual-testing-playbook/conversations/chat-to-busy-bot-waits.md`). Verify: the validator prints `scenarios=94` and `violations=0`, and the runs are in `evidence/scenario-runs.md`.
+- [x] T030 Docs for each change (`ARCHITECTURE.md`, `USER-GUIDE.md`, the runner and activity catalog pages, `runtime/tests/README.md`, deep-loop `state-format.md` and `executor-audit.md`). Verify: every re-anchored `runner.ts` citation prints its target line.
 <!-- /ANCHOR:phase-3 -->
 
 ---

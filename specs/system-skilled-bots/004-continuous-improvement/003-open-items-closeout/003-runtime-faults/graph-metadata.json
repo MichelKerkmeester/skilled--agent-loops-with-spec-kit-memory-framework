@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A webhook, enqueue or chat request for a bot that is inside a run counts `lease-held` as a failed attempt, so with three attempts and a drain that launchd restarts every 60 seconds it is quarantined `retry-bound` after about three minutes, and a chat request is quarantined on its first `lease-held`",
     "created_at": "2026-12-05T14:20:18Z",
-    "last_save_at": "2026-12-05T16:17:30.150Z",
+    "last_save_at": "2026-12-05T16:44:59.332Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7d3541ff5a79e8952ccc47eb2ff1dd2fd109970703f3778989317ec8752427da",
+    "source_fingerprint": "sha256:3c98939b73cd25096cc1331df18f82a7f1f5d7a07a176052dd8ec977b493eab1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "de3f625efbcc22906af123dac9c91b43617c5e7b450bf0c02bd5297f9dfeac1b",
       "plan.md": "5aa6b830375b4f02b5eddd2f82d59886dc8fdc95c8d42bfee5d65fa1f8157c3d",
-      "tasks.md": "b8b8b7252741a0048c0afd9cca311dded1e8eb423824dbfb8b73450572fecb74",
-      "implementation-summary.md": "115bd8b4efbee4b383aeb0699c55b5c476cd06797c7741d02b73f89b16373e72"
+      "tasks.md": "3d680935ec73f35a0333e95ea74d235ebaa6e871a1912cc2192ca1ae46d69c17",
+      "implementation-summary.md": "31e048dfa3a6a02bbc14a3d340ec336efa7ec3fbd89dbcf78371a6d84fb1b5e1"
     },
     "last_active_at": null
   }

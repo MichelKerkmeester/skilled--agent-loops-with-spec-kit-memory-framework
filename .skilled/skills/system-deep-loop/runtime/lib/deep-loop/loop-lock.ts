@@ -835,6 +835,53 @@ export function refreshLoopLock(
 }
 
 /**
+ * Refresh the owner's heartbeat without ever leaving the lock path empty.
+ *
+ * `refreshLoopLock` moves the lock aside while it rewrites it, and for that
+ * moment a file-only acquirer finds no lock and takes it. This form writes the
+ * new record to a temp file and renames it over the lock, so the path always
+ * holds a complete record. A rename cannot check what it replaces, so it is
+ * used only while the record it read is fresh: a reclaimer replaces only a
+ * record it judged stale, and a record whose heartbeat is younger than its
+ * TTL cannot read stale, which needs twice the TTL, in the moment between
+ * this read and this rename. A record already past its TTL takes the claim
+ * path of `refreshLoopLock`, which never overwrites another owner's lock.
+ *
+ * @param lockPath - File path for the lock file.
+ * @param ownerPid - PID of the owning process (must match current owner).
+ * @param now - Reference timestamp (defaults to now).
+ * @param options - The same identity and metadata options as `refreshLoopLock`.
+ * @returns True if the heartbeat was refreshed.
+ */
+export function refreshLoopLockInPlace(
+  lockPath: string,
+  ownerPid: number,
+  now: Date = new Date(),
+  options: RefreshLoopLockOptions = {},
+): boolean {
+  const holder = readLoopLock(lockPath);
+  if (!holder || !lockIdentityMatches(holder, ownerPid, options.acquireNonce)) {
+    return false;
+  }
+
+  const heartbeatMs = Date.parse(holder.lastHeartbeatIso);
+  const ttlMs = Number.isFinite(holder.ttlMs) ? holder.ttlMs : 0;
+  const wallNowMs = Date.now();
+  if (!Number.isFinite(heartbeatMs) || wallNowMs - heartbeatMs >= ttlMs) {
+    return refreshLoopLock(lockPath, ownerPid, now, options);
+  }
+
+  const heartbeatIso = now.toISOString();
+  writeLoopLockAtomic(lockPath, {
+    ...holder,
+    lastHeartbeatIso: heartbeatIso,
+    phase: options.phase ?? holder.phase,
+    lastActivityIso: options.lastActivityIso ?? heartbeatIso,
+  });
+  return true;
+}
+
+/**
  * Start refreshing the current owner's lock on a fixed cadence.
  *
  * @param ownerToken - Lock path and owning process identity.
