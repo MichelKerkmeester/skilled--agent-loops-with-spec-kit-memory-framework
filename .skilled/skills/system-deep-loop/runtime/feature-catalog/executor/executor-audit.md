@@ -7,7 +7,7 @@ trigger_phrases:
   - "audit executor"
   - "recursion guard"
   - "dispatch-failure emission"
-version: 1.4.4.0
+version: 1.4.5.0
 ---
 
 # Executor audit
@@ -36,6 +36,8 @@ The asynchronous runner, `runAuditedExecutorCommandAsync`, gives a caller what t
 
 The runner also owns the child's process group. On POSIX the child starts detached in a group of its own, so at the bound the runner sends SIGTERM to the group and then SIGKILL after `timeoutGraceMs`, 250 ms unless the caller names another grace. The group signal stands even when the leader is already gone, because a child of the leader can ignore SIGTERM and outlive it. The grace timer keeps the caller's process alive until it fires, so a caller that returns and has nothing left to do still sends that SIGKILL before it exits. Windows has no group, so the signal goes to the child alone.
 
+A caller may also pass `abortSignal`, an `AbortSignal`. When it fires, the runner ends the child's group the same way, SIGTERM then SIGKILL after the grace, without marking the run as timed out, so the caller records why it stopped the child. The bot runner uses it for `bots stop` and for a run that writes no output for its stall bound. The listener is removed when the child settles.
+
 The event loop stays free while the child works, which is the reason for the asynchronous form: a lease heartbeat lands during a long run. The headless bot dispatch awaits this runner with a 5 second kill grace, `DISPATCH_KILL_GRACE_MS`, so a run that hits its bound ends every process its executor started. The deep-loop iteration dispatch still calls the synchronous runner.
 
 Two failures stay with the caller rather than ending its process. A child that exits without reading its whole prompt closes the stdin pipe under the write, and the EPIPE that follows is dropped, because the child's exit status already records the outcome. An error thrown while the run is wrapped up, such as a sink that throws or a stdout file that cannot be read, rejects the returned promise, so the caller can close its record.
@@ -58,6 +60,7 @@ The implementation is source-backed and covered by runtime-owned tests under `.s
 |---|---|---|
 | `tests/unit/executor-audit.vitest.ts` | Automated test | Primary regression coverage for Executor audit. |
 | `tests/unit/executor-audit-async-parity.vitest.ts` | Unit | Async runner parity with the synchronous runner. |
+| `tests/unit/executor-audit-abort.vitest.ts` | Unit | An aborted dispatch ends the child's process group without a timeout mark. |
 | `tests/unit/executor-audit-process-group.vitest.ts` | Unit | Async process-group audit coverage. |
 | `tests/unit/dispatch-failure.vitest.ts` | Unit | Dispatch-failure event coverage. |
 

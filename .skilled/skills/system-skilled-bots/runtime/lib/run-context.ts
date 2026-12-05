@@ -85,6 +85,7 @@ export const REFUSAL_CAUSES = Object.freeze({
   'parked-worktree-missing': { reason: 'parked-worktree-missing', class: 'operator' },
   'resume-posture-changed': { reason: 'resume-posture-changed', class: 'author' },
   'schedule-stale': { reason: 'schedule-stale', class: 'operator' },
+  'continuation-superseded': { reason: 'continuation-superseded', class: null },
 } as const satisfies Record<string, { reason: string; class: FailureClass | null }>);
 
 /** The name of one cause a run can be refused for. */

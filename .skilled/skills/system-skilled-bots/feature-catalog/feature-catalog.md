@@ -10,7 +10,7 @@ trigger_phrases:
   - "recipe gallery"
   - "first-run setup"
 last_updated: "2026-12-02"
-version: 1.0.24.0
+version: 1.0.25.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -254,6 +254,22 @@ One record per run under the user-level state root joins the request, the dispat
 #### Source Files
 
 See [`runs/run-record-and-result-ledger.md`](runs/run-record-and-result-ledger.md) for the record shape and the ledger, with full implementation and test file listings.
+
+---
+
+### Run control and recovery
+
+#### Description
+
+Ends, explains, continues and recovers runs: provider waits, postchecks, no-update answers, orphan triage, harness session resume, `bots stop`, drain lanes, the stall watchdog, until continuations and the reads that show why.
+
+#### Current Reality
+
+A provider outage is recorded as `provider-unavailable` and its request waits at least ten minutes with no attempt counted. `postcheck` fails a clean run whose check fails, and a `[NO-UPDATE]` answer completes without delivery. An orphaned claim is retried only when nothing shows it dispatched. Pi and Claude Code resumes reopen their session. `bots stop` and `stall_minutes` end a run's process group and record why, and live rows show progress. `drainLanes` runs bots that cannot collide side by side, and `continue` in a routine runs to its count. Activity rows carry `reason` and `detail`, `bots runs show` prints one run, and `bots status --json` counts items waiting in other repositories.
+
+#### Source Files
+
+See [`runs/run-control-and-recovery.md`](runs/run-control-and-recovery.md) for each piece, with full implementation and test file listings.
 
 ---
 

@@ -97,6 +97,10 @@ export interface BotDefinition {
   posture: Posture;
   /** Command whose non-zero exit or `[SILENT]` output skips the run. */
   precheck: string | null;
+  /** Command run in the working folder after a completed run, whose non-zero exit turns the run into a failure. */
+  postcheck: string | null;
+  /** Minutes a run's child may write nothing to its output before the run is ended as stalled. Null means no watchdog. */
+  stallMinutes: number | null;
   /** Spec folder bound before dispatch. */
   specFolder: string | null;
   body: string;
@@ -143,6 +147,8 @@ const FRONTMATTER_KEYS = new Set([
   'apps',
   'skills',
   'precheck',
+  'postcheck',
+  'stall_minutes',
   'spec_folder',
   // The document edition sk-doc stamps on every authored asset, the template
   // included. It describes the file, not the bot, so it is checked and dropped.
@@ -385,7 +391,7 @@ export function parseDefinition(text: string): Result<BotDefinition> {
   }
 
   const strings: Record<string, string | null> = {};
-  for (const key of ['sandbox', 'secrets', 'precheck', 'spec_folder']) {
+  for (const key of ['sandbox', 'secrets', 'precheck', 'postcheck', 'spec_folder']) {
     const value = optionalString(raw, key);
     if (!value.ok) return value;
     strings[key] = value.value;
@@ -402,6 +408,11 @@ export function parseDefinition(text: string): Result<BotDefinition> {
 
   const apps = parseApps(raw.apps);
   if (!apps.ok) return apps;
+
+  const stall = raw.stall_minutes;
+  if (stall !== undefined && stall !== null && (typeof stall !== 'number' || !Number.isInteger(stall) || stall <= 0)) {
+    return { ok: false, reason: 'stall_minutes-invalid', detail: 'expected a positive integer' };
+  }
 
   // The list is shape only here: whether a name resolves is the runner's and the checker's to say.
   const skills = parseSkillList(raw.skills);
@@ -427,6 +438,8 @@ export function parseDefinition(text: string): Result<BotDefinition> {
         apps: apps.value,
       },
       precheck: strings.precheck ?? null,
+      postcheck: strings.postcheck ?? null,
+      stallMinutes: typeof stall === 'number' ? stall : null,
       specFolder: strings.spec_folder ?? null,
       body,
     },

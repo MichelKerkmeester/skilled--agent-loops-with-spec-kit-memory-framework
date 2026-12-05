@@ -6,7 +6,8 @@
 // suite drives the real queue and drain through random sequences of enqueue,
 // claim, crash, retry and drain, with a fake runner, and checks four laws
 // after every step: a request sits in exactly one folder, it is never
-// dispatched again once a run of it completed or a drain died holding it, its
+// dispatched again once a run of it completed or a drain died holding it after a
+// run of it started, its
 // attempts never pass the bound, and it always ends in done or quarantine.
 // The seed and the run count are fixed, so a failure repeats exactly.
 
@@ -20,7 +21,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CHAT_SOURCE } from '../lib/conversation.js';
 import { claimRequest, enqueueFromCheckout, listInbox, RETRY_BOUND } from '../lib/request-queue.js';
 import { identityStatePaths } from '../lib/state-root.js';
-import { drain, entries, queueOf } from './queue-support.js';
+import { drain, entries, plantDispatchEvidence, queueOf } from './queue-support.js';
 import { botWorld, IDENTITY } from './runner-support.js';
 import { cleanupTemp } from './support.js';
 
@@ -34,7 +35,7 @@ type Act = 'completed' | 'failed' | 'busy' | 'held' | 'throw';
 type Step =
   | { op: 'enqueue'; event: number; chat: boolean }
   | { op: 'drain'; acts: Act[] }
-  | { op: 'crash'; pick: number }
+  | { op: 'crash'; pick: number; dispatched: boolean }
   | { op: 'tick'; ms: number };
 
 const ACTS: Act[] = ['completed', 'failed', 'busy', 'held', 'throw'];
@@ -42,7 +43,7 @@ const ACTS: Act[] = ['completed', 'failed', 'busy', 'held', 'throw'];
 const stepArb: fc.Arbitrary<Step> = fc.oneof(
   fc.record({ op: fc.constant('enqueue' as const), event: fc.integer({ min: 0, max: 4 }), chat: fc.boolean() }),
   fc.record({ op: fc.constant('drain' as const), acts: fc.array(fc.constantFrom(...ACTS), { minLength: 1, maxLength: 4 }) }),
-  fc.record({ op: fc.constant('crash' as const), pick: fc.nat({ max: 8 }) }),
+  fc.record({ op: fc.constant('crash' as const), pick: fc.nat({ max: 8 }), dispatched: fc.boolean() }),
   fc.record({ op: fc.constant('tick' as const), ms: fc.integer({ min: 0, max: 3 * 60 * 60_000 }) }),
 );
 
@@ -69,7 +70,7 @@ function attemptsOf(folder: string, id: string): number {
 interface Model {
   known: Set<string>;
   dispatches: Map<string, number>;
-  /** Requests a run of which completed, or that a drain died holding: none may be dispatched again. */
+  /** Requests a run of which completed, or that a drain died holding after a run of it started: none may be dispatched again. */
   final: Set<string>;
   /** Law breaks seen inside a fake run, kept here because the drain catches what a runner throws. */
   broken: string[];
@@ -112,6 +113,7 @@ function checkLaws(model: Model): void {
 async function runSequence(steps: Step[]): Promise<void> {
   runCount += 1;
   rmSync(identityStatePaths(world.stateRoot, IDENTITY).requests.root, { recursive: true, force: true });
+  rmSync(identityStatePaths(world.stateRoot, IDENTITY).leases, { recursive: true, force: true });
   const model: Model = { known: new Set(), dispatches: new Map(), final: new Set(), broken: [] };
   let clock = Date.parse('2026-12-05T12:00:00.000Z');
   const folders = queueOf(world);
@@ -124,7 +126,7 @@ async function runSequence(steps: Step[]): Promise<void> {
       const requestId = input.request !== undefined && 'requestId' in input.request ? input.request.requestId : 'none';
       if (act === 'busy') return { kind: 'refused', cause: 'lease-held', detail: 'held by pid 1', runId: `run-${call}`, recordPath: null, itemId: null };
       if (act === 'held') return { kind: 'refused', cause: 'awaiting-resume-hold', detail: null, runId: `run-${call}`, recordPath: null, itemId: null };
-      // Law 2: nothing completed or orphaned is ever dispatched again.
+      // Law 2: nothing completed, or orphaned after a run of it started, is ever dispatched again.
       if (model.final.has(requestId)) model.broken.push(`${requestId} dispatched after it was final`);
       model.dispatches.set(requestId, (model.dispatches.get(requestId) ?? 0) + 1);
       if (act === 'throw') throw new Error('runner threw');
@@ -147,14 +149,19 @@ async function runSequence(steps: Step[]): Promise<void> {
       const report = await drain(world, { runBot: fakeRun(step.acts), clock: () => new Date(clock) });
       if (!report.ok) throw new Error(`drain refused: ${report.reason}`);
     } else if (step.op === 'crash') {
-      // A drain claims one entry and dies, perhaps after it dispatched it.
+      // A drain claims one entry and dies, before or after a run of it started. A started run has
+      // written its lease side file, which names the request; an orphan with none goes back.
       const inbox = listInbox(folders);
       if (inbox.length > 0) {
         const name = inbox[step.pick % inbox.length] as string;
         const claimed = claimRequest(folders, name);
         if (claimed.ok) {
-          writeFileSync(join(folders.claimed, `${name}.owner.json`), `${JSON.stringify({ pid: deadPid(), claimedAt: new Date(clock).toISOString() })}\n`);
-          model.final.add(name.replace(/\.json$/, ''));
+          const owner = deadPid();
+          writeFileSync(join(folders.claimed, `${name}.owner.json`), `${JSON.stringify({ pid: owner, claimedAt: new Date(clock).toISOString() })}\n`);
+          if (step.dispatched) {
+            plantDispatchEvidence(world, name.replace(/\.json$/, ''), owner, `crash-${runCount}-${name}`);
+            model.final.add(name.replace(/\.json$/, ''));
+          }
         }
       }
     } else {

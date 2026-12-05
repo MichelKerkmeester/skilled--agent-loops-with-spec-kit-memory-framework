@@ -50,6 +50,26 @@ export interface ActivityRow {
   actor: string | null;
   runId: string | null;
   schedule: string | null;
+  /**
+   * Why the row is where it is, in the runtime's own words: the refusal cause or exit reason of a
+   * failed or stopped run, `no-update` for a quiet completed run, the cause a queued request waits on.
+   * Null when the state says it all.
+   */
+  reason: string | null;
+  /** What the reason alone does not say, such as the provider marker, the exit class or a wait's end. Null for none. */
+  detail: string | null;
+  /** What a live run is doing, read from its output log. Null on every other row. */
+  progress: RunProgress | null;
+}
+
+/** How far a live run has got, read from the tail of its stdout log without printing any of its text. */
+export interface RunProgress {
+  /** Bytes the child has written to its stdout log so far. */
+  outputBytes: number;
+  /** When the log last grew, ISO 8601, or null before the child wrote anything. */
+  lastOutputAt: string | null;
+  /** The type word of the last JSON event the child printed, such as `assistant` or `tool_use`, or null for plain text. */
+  lastEvent: string | null;
 }
 
 /** One group and the rows it holds, in the order the group list gives. */
@@ -81,6 +101,8 @@ export interface LiveRun {
   runId: string;
   dispatchedAt: string;
   actor: string | null;
+  /** What the run is doing, when its output log could be read. */
+  progress?: RunProgress | null;
 }
 
 /** A run request queued and not yet claimed. */
@@ -88,6 +110,10 @@ export interface QueuedRequest {
   identity: string;
   botId: string;
   enqueuedAt: string;
+  /** Why the request waits: a busy bot or a provider outage. Absent when it never waited. */
+  waitCause?: string | null;
+  /** The earliest time a drain may run it. Absent means now. */
+  notBefore?: string | null;
 }
 
 /** The next fire of one installed, unheld cron schedule. */
@@ -126,6 +152,24 @@ function parseSummary(row: SnapshotRunRow): SummaryWithActor | null {
   } catch {
     return null;
   }
+}
+
+/** The reason and detail a run row carries: why a run stopped or failed, or that a completed one found nothing to tell. */
+function runWhy(summary: SummaryWithActor, state: ActivityGroupId): { reason: string | null; detail: string | null } {
+  const detail = typeof summary.exitDetail === 'string' && summary.exitDetail !== '' ? summary.exitDetail : null;
+  if (state === 'done') return { reason: summary.noUpdate === true ? 'no-update' : null, detail: null };
+  const reason = summary.refusalCause ?? summary.exitReason;
+  if (state === 'failed') return { reason, detail: detail ?? (summary.exitClass !== null ? `class ${summary.exitClass}` : null) };
+  return { reason, detail };
+}
+
+/** One line for what a live run is doing, built from its progress and never from its output text. */
+export function progressLine(progress: RunProgress | null | undefined, now: Date): string | null {
+  if (progress === null || progress === undefined) return null;
+  if (progress.lastOutputAt === null) return 'no output yet';
+  const idle = Math.max(0, Math.round((now.getTime() - Date.parse(progress.lastOutputAt)) / 1000));
+  const event = progress.lastEvent === null ? 'output' : `event ${progress.lastEvent}`;
+  return `last ${event} ${idle}s ago, ${progress.outputBytes} bytes`;
 }
 
 /** The actor a summary names, or null when it names none. */
@@ -198,7 +242,7 @@ export function buildActivity(sources: ActivitySources): ActivityPayload {
     actorByRun.set(runKey(run.identityKey, run.runId), actor);
     const state = runGroup(summary);
     if (state === null) continue;
-    rows.push({ botId: run.botId, identity: run.identity, state, at: summary.dispatchedAt, actor, runId: summary.runId, schedule: null });
+    rows.push({ botId: run.botId, identity: run.identity, state, at: summary.dispatchedAt, actor, runId: summary.runId, schedule: null, ...runWhy(summary, state), progress: null });
   }
 
   for (const item of sources.snapshot.items) {
@@ -213,21 +257,37 @@ export function buildActivity(sources: ActivitySources): ActivityPayload {
       actor: actorByRun.get(runKey(item.identityKey, item.runId)) ?? null,
       runId: item.runId,
       schedule: null,
+      reason: null,
+      detail: null,
+      progress: null,
     });
   }
 
   for (const live of sources.live) {
-    rows.push({ botId: live.botId, identity: live.identity, state: 'working', at: live.dispatchedAt, actor: live.actor, runId: live.runId, schedule: null });
+    const progress = live.progress ?? null;
+    rows.push({ botId: live.botId, identity: live.identity, state: 'working', at: live.dispatchedAt, actor: live.actor, runId: live.runId, schedule: null, reason: null, detail: progressLine(progress, sources.now), progress });
   }
 
   for (const queued of sources.queued) {
-    rows.push({ botId: queued.botId, identity: queued.identity, state: 'scheduled', at: queued.enqueuedAt, actor: null, runId: null, schedule: null });
+    const waits = typeof queued.notBefore === 'string' && Date.parse(queued.notBefore) > sources.now.getTime();
+    rows.push({
+      botId: queued.botId,
+      identity: queued.identity,
+      state: 'scheduled',
+      at: queued.enqueuedAt,
+      actor: null,
+      runId: null,
+      schedule: null,
+      reason: queued.waitCause ?? null,
+      detail: waits ? `waits until ${queued.notBefore as string}` : null,
+      progress: null,
+    });
   }
 
   for (const fire of sources.fires) {
     const schedule = describe === undefined ? null : (describe({ kind: 'cron', expression: fire.expression }) ?? null);
-    rows.push({ botId: fire.botId, identity: fire.identity, state: 'scheduled', at: fire.at, actor: fire.actor, runId: null, schedule });
-    rows.push({ botId: fire.botId, identity: fire.identity, state: 'recurring', at: fire.at, actor: fire.actor, runId: null, schedule });
+    rows.push({ botId: fire.botId, identity: fire.identity, state: 'scheduled', at: fire.at, actor: fire.actor, runId: null, schedule, reason: null, detail: null, progress: null });
+    rows.push({ botId: fire.botId, identity: fire.identity, state: 'recurring', at: fire.at, actor: fire.actor, runId: null, schedule, reason: null, detail: null, progress: null });
   }
 
   const groups: ActivityGroup[] = [];
@@ -246,8 +306,8 @@ export function buildActivity(sources: ActivitySources): ActivityPayload {
 
 /**
  * The payload as terminal lines: one heading per group, then one tab-separated
- * line per row. A null actor or run id prints `-`, and the schedule field is
- * printed only when it is set. An empty payload gives no lines, so the caller
+ * line per row. A null actor or run id prints `-`, and the schedule, reason
+ * and detail fields are printed only when they are set. An empty payload gives no lines, so the caller
  * prints its own empty message.
  */
 export function formatActivity(payload: ActivityPayload): string[] {
@@ -257,7 +317,31 @@ export function formatActivity(payload: ActivityPayload): string[] {
     for (const row of group.rows) {
       const parts = [row.botId, row.identity, row.at, `actor ${row.actor ?? '-'}`, `run ${row.runId ?? '-'}`];
       if (row.schedule !== null) parts.push(`schedule ${row.schedule}`);
+      if (row.reason !== null) parts.push(`reason ${row.reason}`);
+      if (row.detail !== null) parts.push(`detail ${row.detail}`);
       lines.push(`\t${parts.join('\t')}`);
+    }
+  }
+  return lines;
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. EXPLAIN
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * One bot's rows as sentences a person reads: the bot, the group, the time,
+ * the run, then why the row is there and what more is known. A row with no
+ * reason says only where it is.
+ */
+export function formatExplain(payload: ActivityPayload, botId: string): string[] {
+  const lines: string[] = [];
+  for (const group of payload.groups) {
+    for (const row of group.rows) {
+      if (row.botId !== botId) continue;
+      const head = `${row.botId} ${row.state} ${row.at} run ${row.runId ?? '-'}`;
+      const why = row.reason === null ? (row.detail === null ? 'no reason recorded' : row.detail) : row.detail === null ? row.reason : `${row.reason} (${row.detail})`;
+      lines.push(`${head}: ${why}`);
     }
   }
   return lines;

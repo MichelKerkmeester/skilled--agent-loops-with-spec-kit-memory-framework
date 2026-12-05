@@ -162,26 +162,32 @@ const USAGE = [
   '                 needs-you items, from the status index; --rebuild rebuilds the',
   '                 index from run records, --unregister hides an identity\'s rows',
   '                 and deletes nothing, --all shows hidden identities too',
-  '  activity [--json]',
+  '  activity [--json] [--explain <bot>]',
   '                 what every bot is doing, grouped: needs you, working, scheduled,',
-  '                 done, stopped, failed and recurring, and --json prints one document',
+  '                 done, stopped, failed and recurring, and --json prints one document;',
+  '                 --explain prints one bot\'s rows with why each is where it is',
+  '  stop <bot>     end the bot\'s run in flight: its child\'s process group is ended and',
+  '                 the record says stopped-by-operator; exits 4 when nothing runs',
   '  routines [--json]',
   '                 every bot with a routine block: its start, what it does, its',
   '                 outcome, the switch it reads as and its failure streak',
   '  runs [--json]',
   '                 every run record newest first: when it was dispatched, the',
   '                 repository, bot, run, exit, duration and cost, read-only',
+  '  runs show <run-id> [--json]',
+  '                 what one run did: its exit, delivery, kept worktree and answer, read-only',
   '  workflow check [--json]',
   '                 check the workflow files under bots/ with the definition checker,',
   '                 read-only, and print only their lines; --json prints one document',
   '  workflow approve <workflow-id> [--json]',
   '                 approve one workflow file by its sha256 under the state root, so the',
   '                 drain follows its chain until the file changes; refused inside a bot run',
-  '  ui [--ascii] [--bell] [--no-mouse] [--theme <system|dark|light|mono>]',
+  '  ui [--ascii] [--bell] [--bell-failed] [--no-mouse] [--theme <system|dark|light|mono>]',
   '                 open the terminal screen; the binary is built from .skilled/skills/system-skilled-bots/runtime/bots-tui',
   '                 with cargo build --release --locked, NO_COLOR draws it without colour',
   '                 and --ascii draws plain ASCII glyphs',
   '                 --bell rings the terminal bell when more items wait',
+  '                 --bell-failed also rings it once for each failed run',
   '                 the mouse is captured, so the wheel scrolls and a click acts as its key;',
   '                 --no-mouse leaves the mouse to the terminal (--mouse is still accepted)',
   '                 --theme opens in that theme, system by default; NO_COLOR still wins',
@@ -196,7 +202,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'mouse', 'no-mouse', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 // The themes the terminal screen's --theme takes, mirroring ThemeName::parse in the crate.
 const UI_THEMES = ['system', 'dark', 'light', 'mono'];
@@ -268,16 +274,17 @@ const VERB_SPECS = {
   skill: { ids: 2, options: ['name'] },
   schedule: { ids: 2, options: ['full-access', 'port', 'team'] },
   status: { ids: 0, options: STATUS_OPTIONS },
-  activity: { ids: 0, options: ['json'] },
+  activity: { ids: 0, options: ['json', 'explain'] },
+  stop: { ids: 1, options: [] },
   routines: { ids: 0, options: ['json'] },
-  runs: { ids: 0, options: ['json'] },
+  runs: { ids: 2, options: ['json'] },
   workflow: { ids: 1, options: ['json'] },
-  ui: { ids: 0, options: ['ascii', 'bell', 'mouse', 'no-mouse', 'theme'] },
+  ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'theme'] },
   setup: { ids: 0, options: ['check', 'remove', 'json'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
-const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'search', 'older-than', 'tunnel', 'hostname', 'with', 'theme', ...FLAG_OPTIONS]);
+const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume', 'stop']);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'search', 'older-than', 'tunnel', 'hostname', 'with', 'theme', 'explain', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -298,13 +305,16 @@ const GRANT_ACTIONS = ['list', 'revoke'];
 // Every verb whose every form writes, which a bot child may not run. A verb with a read form gets
 // its own check beside the remember and secret ones, and a new verb joins this list unless it is a
 // pure read.
-const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disable', 'pause', 'resume', 'enqueue', 'drain', 'schedule', 'intake']);
+const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disable', 'pause', 'resume', 'stop', 'enqueue', 'drain', 'schedule', 'intake']);
 // Free text a person types: a prompt such as "- fix the lint warnings" may start with a dash, and
 // a chat message is free text too. A value that is itself one of this CLI's flags still means the
 // value was left out.
 const FREE_TEXT_OPTIONS = new Set(['prompt', 'origin', 'key', 'message', 'search']);
 // A terminal wraps a pasted block in these two sequences once bracketed paste is on, so the chat
 // loop can tell a paste from a person pressing Enter on each line.
+// How long bots stop waits for a run to close before it says the run is still ending. A run reads
+// its stop request once a second and gives its child's group a few seconds' grace before SIGKILL.
+const STOP_WAIT_MS = 20_000;
 const PASTE_START = '\x1b[200~';
 const PASTE_END = '\x1b[201~';
 
@@ -712,6 +722,13 @@ function parseArgs(argv) {
     if (ids[0] !== 'check') return { error: 'workflow needs check or approve' };
     if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
     return { verb, id: undefined, args: ['check'], options };
+  }
+  if (verb === 'runs') {
+    if (ids.length === 0) return { verb, id: undefined, args: [], options };
+    if (ids[0] !== 'show') return { error: `unexpected argument: ${ids[0]}` };
+    if (!ids[1]) return { error: 'runs show needs a run id' };
+    if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
+    return { verb, id: ids[1], args: ['show'], options };
   }
   if (verb === 'remember') {
     if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
@@ -1292,6 +1309,13 @@ function chatCommand(text) {
 // The append is the commit point, so every refusal runs before it and a refused message leaves no line and
 // starts no run. From the append on, a failure still leaves the human message in the file, which the
 // transcript reports as unanswered rather than dispatching it a second time.
+// The words a person reads when their chat message waits rather than runs, by the cause it waits on.
+function deferredNotice(botId, cause) {
+  if (cause === 'provider-unavailable') return `${botId}'s model provider is not answering; your message waits and runs when it is back`;
+  if (cause === 'awaiting-resume-hold') return `${botId} is finishing an answered question first; your message waits and runs after it`;
+  return `${botId} is busy with another run; your message waits and runs when it is free`;
+}
+
 async function sendMessage(chat, rawText, inLoop) {
   const known = chat.rt.dispatch.collectAllKnownSecrets(process.env, chat.checkoutRoot, chat.stateRoot, chat.identity);
   if (!known.ok) {
@@ -1379,6 +1403,11 @@ async function sendMessage(chat, rawText, inLoop) {
   if (line.outcome === 'lost-claim') {
     process.stderr.write(`bots: ${requestId} lost-claim\n`);
     return chat.rt.runner.EXIT_CODES.runFailure;
+  }
+  // A deferred message was not run now and was not lost: it waits in the queue and the drain runs it later.
+  if (line.outcome === 'deferred') {
+    process.stderr.write(`bots: ${deferredNotice(botId, line.reason)}\n`);
+    return chat.rt.runner.EXIT_CODES.refused;
   }
   if (line.reply !== null) printMessageLine(process.stdout, `${line.reply.botId} › `, line.reply.text);
   if (line.outcome === 'ran' && line.run !== null) {
@@ -3007,7 +3036,9 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: p
   if (options.json === true) {
     // The checkout's identity and its defined bots travel with the payload, so the terminal
     // screen shows and chats with this repository's bots alone.
-    const scoped = { ...report.value, checkout: status.checkoutScope(checkoutRoot, resolveEnv, stateRoot) };
+    const scope = status.checkoutScope(checkoutRoot, resolveEnv, stateRoot);
+    // Open items in other repositories travel as counts only, so no question of theirs draws here.
+    const scoped = { ...report.value, checkout: { ...scope, waitingElsewhere: status.waitingElsewhere(report.value.rows, scope.identity) } };
     io.stdout.write(`${JSON.stringify(scoped, null, 2)}\n`);
   } else {
     for (const line of status.formatStatus(report.value)) io.stdout.write(`${line}\n`);
@@ -3047,6 +3078,15 @@ async function activityVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout:
   if (!report.ok) {
     writeRefusal(io.stderr, rt, report, options.json === true);
     return rt.runner.EXIT_CODES.runFailure;
+  }
+  if (typeof options.explain === 'string') {
+    const explained = activityModule.formatExplain(report.value, options.explain);
+    if (explained.length === 0) {
+      io.stdout.write(`bots: no activity for ${options.explain}\n`);
+      return 0;
+    }
+    for (const line of explained) io.stdout.write(`${line}\n`);
+    return 0;
   }
   if (options.json === true) {
     io.stdout.write(`${JSON.stringify(report.value, null, 2)}\n`);
@@ -3100,6 +3140,92 @@ async function runsVerb(rt, parsed, checkoutRoot, resolveEnv) {
     return 0;
   }
   for (const entry of history.entries) process.stdout.write(`${runHistory.formatRunLine(entry)}\n`);
+  return 0;
+}
+
+// One run's detail is a read too. Its answer is read back from the run folder and checked again
+// against every stored value, so it loads the runner for that check and the rest stays light.
+async function runShowVerb(rt, parsed, checkoutRoot, resolveEnv) {
+  const { options } = parsed;
+  let runHistory;
+  let repoConfig;
+  let stateRootModule;
+  let contract;
+  let runner;
+  try {
+    [runHistory, repoConfig, stateRootModule, contract, runner] = await Promise.all([
+      runtimeModule('run-history'),
+      runtimeModule('repo-config'),
+      runtimeModule('state-root'),
+      runtimeModule('contract'),
+      runtimeModule('runner'),
+    ]);
+  } catch (error) {
+    process.stderr.write(`bots: the run history modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
+    return rt.runner.EXIT_CODES.runFailure;
+  }
+  const config = repoConfig.readRepoConfig(checkoutRoot);
+  if (!config.ok) {
+    writeRefusal(process.stderr, rt, config, options.json === true);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
+  const record = runHistory.findRunRecord(stateRoot, parsed.id);
+  if (record === null) {
+    writeRefusal(process.stderr, rt, { ok: false, reason: 'run-unknown', detail: parsed.id }, options.json === true);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const answer = runner.readRunAnswer(stateRoot, record, process.env);
+  const detail = runHistory.runDetail(record, answer, keptTreeDiffStat(record));
+  if (options.json === true) {
+    process.stdout.write(`${JSON.stringify({ version: contract.PAYLOAD_CONTRACT, run: detail }, null, 2)}\n`);
+    return 0;
+  }
+  for (const line of runHistory.formatRunDetail(detail)) process.stdout.write(`${line}\n`);
+  return 0;
+}
+
+// What changed in a tree a run kept, against the commit it was branched from, or null.
+function keptTreeDiffStat(record) {
+  const tree = record.evidence.worktree;
+  const path = record.evidence.worktreePath;
+  if (!tree || tree.disposition !== 'kept' || typeof path !== 'string' || !require('node:fs').existsSync(path)) return null;
+  const range = typeof tree.baseCommit === 'string' && tree.baseCommit !== '' ? [tree.baseCommit] : [];
+  const diff = spawnSync('git', ['-C', path, 'diff', '--shortstat', ...range], { encoding: 'utf8', timeout: 10000 });
+  const text = typeof diff.stdout === 'string' ? diff.stdout.trim() : '';
+  return diff.status === 0 ? (text === '' ? 'no changes' : text) : null;
+}
+
+// Ending a run is a write on the bot's lease folder, so it runs no form inside a bot run. The verb
+// asks the run to end and waits a while for its side file to go, which says the run has closed.
+async function stopVerb(rt, parsed, checkoutRoot, resolveEnv) {
+  const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree: skilledTreeFor(rt, parsed, checkoutRoot), env: resolveEnv });
+  if (!context.ok) {
+    writeRefusal(process.stderr, rt, context, false);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const { stateRoot, identity } = context.value;
+  const control = await runtimeModule('run-control');
+  const actor = rt.actor.resolveActor({ env: process.env, scheduled: false });
+  const by = actor.ok && actor.value !== null ? actor.value : 'unknown';
+  const asked = control.requestStop({ stateRoot, identity, botId: parsed.id, by });
+  if (!asked.ok) {
+    process.stderr.write(`bots: ${asked.reason}: ${parsed.id} has no run in flight\n`);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const pending = new Set(asked.value.runIds);
+  const until = Date.now() + STOP_WAIT_MS;
+  while (pending.size > 0 && Date.now() < until) {
+    const live = new Set(control.liveRunFiles(stateRoot, identity, parsed.id).map((run) => run.runId));
+    for (const runId of [...pending]) {
+      if (!live.has(runId)) {
+        pending.delete(runId);
+        process.stdout.write(`bots: ${parsed.id} run ${runId} stopped\n`);
+      }
+    }
+    if (pending.size > 0) await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  for (const runId of pending) process.stdout.write(`bots: ${parsed.id} run ${runId} asked to stop; it is still ending\n`);
   return 0;
 }
 
@@ -3365,6 +3491,7 @@ async function uiVerb(parsed) {
   if (typeof noColor === 'string' && noColor !== '') args.push('--mono');
   if (parsed.options.ascii === true) args.push('--ascii');
   if (parsed.options.bell === true) args.push('--bell');
+  if (parsed.options['bell-failed'] === true) args.push('--bell-failed');
   // The screen captures the mouse by default, so only the way out travels; `--mouse` is the
   // default already and is accepted for the scripts that still pass it.
   if (parsed.options['no-mouse'] === true) args.push('--no-mouse');
@@ -3523,7 +3650,8 @@ async function main(argv) {
   if (parsed.verb === 'status') return statusVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'activity') return activityVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'routines') return routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
-  if (parsed.verb === 'runs') return runsVerb(rt, parsed, checkoutRoot, resolveEnv);
+  if (parsed.verb === 'runs') return parsed.args[0] === 'show' ? runShowVerb(rt, parsed, checkoutRoot, resolveEnv) : runsVerb(rt, parsed, checkoutRoot, resolveEnv);
+  if (parsed.verb === 'stop') return stopVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'chat') return chatVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
 
   if (parsed.verb === 'run') {

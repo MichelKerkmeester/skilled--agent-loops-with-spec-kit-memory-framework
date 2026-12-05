@@ -982,6 +982,10 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       expect(parked.value.answer, question).toBeNull();
       expect(parked.value.resumeRequestId, question).toBeNull();
       expect(parked.value.grants, question).toMatchObject({ kind: granted, rung: 'kind', scope: null });
+      // Each case builds a whole world of repositories and state. Releasing it here keeps the
+      // after-each hook to the last world alone, so the hook's own time budget never has to cover
+      // the removal of every case at once on a loaded machine.
+      cleanupTemp();
     }
   }, 900_000);
 

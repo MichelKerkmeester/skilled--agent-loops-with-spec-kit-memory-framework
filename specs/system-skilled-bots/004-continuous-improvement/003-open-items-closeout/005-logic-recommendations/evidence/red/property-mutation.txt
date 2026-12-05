@@ -1,0 +1,45 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/queue-property.vitest.ts (1 test | 1 failed) 1135ms
+     × holds every law over random sequences of enqueue, claim, crash, retry and drain 809ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/queue-property.vitest.ts > request queue laws > holds every law over random sequences of enqueue, claim, crash, retry and drain
+Error: Property failed after 2 tests
+{ seed: 20261205, path: "1", endOnFailure: true }
+Counterexample: [[{__proto__:null,"op":"tick","ms":1758584},{__proto__:null,"op":"enqueue","event":1,"chat":true},{"op":"crash","pick":0,"dispatched":true},{"op":"drain","acts":["failed"]},{__proto__:null,"op":"tick","ms":9575115},{"op":"drain","acts":["completed","busy","completed","completed"]},{"op":"tick","ms":1281252},{"op":"enqueue","event":4,"chat":true},{__proto__:null,"op":"enqueue","event":3,"chat":false},{__proto__:null,"op":"drain","acts":["busy","throw","busy","held"]},{"op":"enqueue","event":0,"chat":false},{__proto__:null,"op":"enqueue","event":2,"chat":true}]]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ asyncThrowIfFailed node_modules/fast-check/lib/fast-check.js:2509:8
+
+Caused by: AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "rq-a9ea735a42057b18226a92a8c053cc95 dispatched after it was final",
++ ]
+
+ ❯ checkLaws tests/queue-property.vitest.ts:110:24
+ ❯ runSequence tests/queue-property.vitest.ts:170:5
+ ❯ tests/queue-property.vitest.ts:191:9
+ ❯ AsyncProperty.run node_modules/fast-check/lib/fast-check.js:1241:19
+ ❯ asyncPropertyExecution node_modules/fast-check/lib/fast-check.js:2604:14
+ ❯ asyncRunIt node_modules/fast-check/lib/fast-check.js:2597:15
+ ❯ tests/queue-property.vitest.ts:189:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:15:57
+   Duration  1.60s (transform 296ms, setup 0ms, import 407ms, tests 1.14s, environment 0ms)
+
+EXIT 1

@@ -1,0 +1,142 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/orphan-triage.vitest.ts (5 tests | 5 failed) 2439ms
+     × returns an orphan no run ever started to the inbox with one more attempt 480ms
+     × quarantines an orphan whose run left a lease side file naming it 477ms
+     × quarantines an orphan a recorded run names 473ms
+     × quarantines an undispatched orphan that has no attempt left 440ms
+     × runs a returned orphan once it is due 568ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/orphan-triage.vitest.ts > orphaned claim triage by dispatch evidence > returns an orphan no run ever started to the inbox with one more attempt
+AssertionError: expected [ { …(6) } ] to match object [ { …(3) } ]
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "outcome": "retry",
++     "outcome": "quarantined",
+      "reason": "claim-orphaned",
+      "requestId": "rq-50c222c318bc8cc4b719ccfe9568f6ee",
+    },
+  ]
+
+ ❯ tests/orphan-triage.vitest.ts:64:32
+     62|     const report = await drain(world, { runBot: nothing, clock: () => …
+     63|     if (!report.ok) throw new Error(report.reason);
+     64|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'r…
+       |                                ^
+     65|     expect(readQuarantineReasons(queueOf(world))).toEqual([]);
+     66|     const back = JSON.parse(readFileSync(join(queueOf(world).inbox, `$…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |process| tests/orphan-triage.vitest.ts > orphaned claim triage by dispatch evidence > quarantines an orphan whose run left a lease side file naming it
+AssertionError: expected [ { …(5) } ] to match object [ { …(3) } ]
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": StringContaining "lease side file",
++     "detail": "pid 15195",
+      "reason": "claim-orphaned",
+      "requestId": "rq-31a2588e136a6517b8860673ad778b58",
+    },
+  ]
+
+ ❯ tests/orphan-triage.vitest.ts:79:51
+     77|     const report = await drain(world, { runBot: nothing, clock: () => …
+     78|     if (!report.ok) throw new Error(report.reason);
+     79|     expect(readQuarantineReasons(queueOf(world))).toMatchObject([{ req…
+       |                                                   ^
+     80|   });
+     81|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |process| tests/orphan-triage.vitest.ts > orphaned claim triage by dispatch evidence > quarantines an orphan a recorded run names
+AssertionError: expected [ { …(5) } ] to match object [ { …(3) } ]
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": StringContaining "run record",
++     "detail": "pid 15318",
+      "reason": "claim-orphaned",
+      "requestId": "rq-b6cd5e53dfd348236bfc8151eee99ebb",
+    },
+  ]
+
+ ❯ tests/orphan-triage.vitest.ts:90:51
+     88|     const report = await drain(world, { runBot: nothing, clock: () => …
+     89|     if (!report.ok) throw new Error(report.reason);
+     90|     expect(readQuarantineReasons(queueOf(world))).toMatchObject([{ req…
+       |                                                   ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |process| tests/orphan-triage.vitest.ts > orphaned claim triage by dispatch evidence > quarantines an undispatched orphan that has no attempt left
+AssertionError: expected [ { …(5) } ] to match object [ { …(3) } ]
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": StringContaining "never dispatched",
++     "detail": "pid 15426",
+      "reason": "claim-orphaned",
+      "requestId": "rq-a2d37e94a9cade0785871526536d2958",
+    },
+  ]
+
+ ❯ tests/orphan-triage.vitest.ts:98:51
+     96|     const report = await drain(world, { runBot: nothing, clock: () => …
+     97|     if (!report.ok) throw new Error(report.reason);
+     98|     expect(readQuarantineReasons(queueOf(world))).toMatchObject([{ req…
+       |                                                   ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |process| tests/orphan-triage.vitest.ts > orphaned claim triage by dispatch evidence > runs a returned orphan once it is due
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/orphan-triage.vitest.ts:115:18
+    113|     });
+    114|     if (!report.ok) throw new Error(report.reason);
+    115|     expect(runs).toBe(1);
+       |                  ^
+    116|     expect(entries(queueOf(world).done)).toEqual([`${requestId}.json`]…
+    117|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  21:13:50
+   Duration  2.91s (transform 303ms, setup 0ms, import 410ms, tests 2.44s, environment 0ms)
+
+EXIT 1

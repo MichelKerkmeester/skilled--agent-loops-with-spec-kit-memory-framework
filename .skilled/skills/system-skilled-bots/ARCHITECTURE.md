@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.83.0
+version: 1.0.84.0
 ---
 
 # Architecture: system-skilled-bots
@@ -73,7 +73,7 @@ One part lives outside the skill folder: the CLI at `.skilled/bin/bots.cjs`. The
 
 ### The CLI and its verbs
 
-The CLI has 24 verbs (`.skilled/bin/bots.cjs:246`). `main` runs four bars, parses the arguments, hands the verbs that leave early to their own function, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:3364`). `bots ui`, `bots setup`, `bots workflow check`, `bots channel` and `bots intake` leave `main` before the refusals (`.skilled/bin/bots.cjs:3404`, `.skilled/bin/bots.cjs:3406`, `.skilled/bin/bots.cjs:3408`). The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:3402`, `.skilled/bin/bots.cjs:3407`). The setup, intake, workflow and grants bars are the four checks that run before the arguments are parsed (`.skilled/bin/bots.cjs:3366`, `.skilled/bin/bots.cjs:3372`, `.skilled/bin/bots.cjs:3378`, `.skilled/bin/bots.cjs:3384`). `setupBarRefusal` scans the words ahead of the parser and refuses every form of `bots setup` and `bots channel setup` inside a bot run, the check form and a malformed form included. `main` calls it first, and `runChannelVerb` and `runSetupVerb` call it again before their own parse (`.skilled/bin/bots.cjs:1969`, `.skilled/bin/bots.cjs:3366`, `.skilled/bin/bots.cjs:2262`, `.skilled/bin/bots.cjs:2325`).
+The CLI has 25 verbs (`.skilled/bin/bots.cjs`, `VERB_SPECS`). `main` runs four bars, parses the arguments, hands the verbs that leave early to their own function, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:3364`). `bots ui`, `bots setup`, `bots workflow check`, `bots channel` and `bots intake` leave `main` before the refusals (`.skilled/bin/bots.cjs:3404`, `.skilled/bin/bots.cjs:3406`, `.skilled/bin/bots.cjs:3408`). The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:3402`, `.skilled/bin/bots.cjs:3407`). The setup, intake, workflow and grants bars are the four checks that run before the arguments are parsed (`.skilled/bin/bots.cjs:3366`, `.skilled/bin/bots.cjs:3372`, `.skilled/bin/bots.cjs:3378`, `.skilled/bin/bots.cjs:3384`). `setupBarRefusal` scans the words ahead of the parser and refuses every form of `bots setup` and `bots channel setup` inside a bot run, the check form and a malformed form included. `main` calls it first, and `runChannelVerb` and `runSetupVerb` call it again before their own parse (`.skilled/bin/bots.cjs:1969`, `.skilled/bin/bots.cjs:3366`, `.skilled/bin/bots.cjs:2262`, `.skilled/bin/bots.cjs:2325`).
 
 | Verb | What it does | Inside a bot run | Handler |
 |---|---|---|---|
@@ -91,9 +91,10 @@ The CLI has 24 verbs (`.skilled/bin/bots.cjs:246`). `main` runs four bars, parse
 | `bots status` | Shows installed bots, last runs, deliveries and open items | `--rebuild` and `--unregister` are refused. The reads stay open | `.skilled/bin/bots.cjs:2931` |
 | `bots inbox` | Lists needs-you items | Open, a read | `.skilled/bin/bots.cjs:2838` |
 | `bots inbox --json --with` | Answers the screen's refresh: the inbox and the named reads from one process | Open, a read | `.skilled/bin/bots.cjs:2897` |
-| `bots activity` | Groups what every bot is doing | Open, a read | `.skilled/bin/bots.cjs:2988` |
+| `bots activity` | Groups what every bot is doing. `--explain <bot>` prints that bot's rows with their `reason` and `detail` | Open, a read | `.skilled/bin/bots.cjs:2988` |
 | `bots routines` | Lists every bot with a routine block | Open, a read | `.skilled/bin/bots.cjs:3076` |
-| `bots runs` | Lists every run record newest first with its bot, exit, duration and cost | Open, a read | `.skilled/bin/bots.cjs:3032` |
+| `bots runs` | Lists every run record newest first with its bot, exit, duration and cost. `bots runs show <run-id> [--json]` prints one run's exit, delivery, kept worktree with its diff stat and its answer, read back from the redacted log and checked again for stored secrets | Open, a read | `.skilled/bin/bots.cjs:3032`, `runShowVerb` |
+| `bots stop` | Asks the bot's live run to end: writes `<lease>.stop.json`, which the run's control timer reads, and waits up to 20 seconds for the run to close. Exits 4 with `no-live-run` when nothing runs | Refused | `stopVerb` |
 | `bots ui` | Starts the terminal app | Open. The screen's own writes return through the CLI and are refused there | `.skilled/bin/bots.cjs:3287` |
 
 Three facts hold for every verb:
@@ -210,6 +211,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 |---|---|---|---|---|
 | `runner.ts` | Runs one bot once in a fixed order and writes its record | `action-kind`, `actor`, `approval`, `approval-ladder`, `apps`, `definition`, `delivery`, `dispatch`, `identity`, `isolation`, `label`, `memory`, `needs-you`, `plist-render`, `posture`, `repo-config`, `request-queue`, `result-ledger`, `routine`, `routine-state`, `run-context`, `run-record`, `secret-matcher`, `secrets`, `skills`, `slot-accounting`, `state-root`, `switches`. Outside the library: `system-deep-loop` | `request-drain` | `runtime/lib/runner.ts:49-199` |
 | `run-context.ts` | Names the exit codes, the refusal causes and the bot context, so a verb that only reads loads them without the runner | `identity`, `repo-config`, `state-root`. Types only: `repo-config`, `run-record`. Outside the library: `system-deep-loop` | `runner` | `runtime/lib/run-context.ts:19-21` |
+| `run-control.ts` | Writes and reads a live run's stop request, lists the live runs from their lease side files and reads a run's progress from its stdout log | `run-record`, `state-root`. Types only: `activity`, `repo-config`. Outside the library: `system-deep-loop` | `bots.cjs`, `runner`, `status` | `runtime/lib/run-control.ts` |
 | `dispatch.ts` | Builds the child prompt and environment and starts the one headless child | `request-record`, `secret-matcher`, `secrets`. Types only: `repo-config`, `run-record`. Outside the library: `system-deep-loop` | `answer`, `conversation`, `delivery`, `posture`, `runner`, `skill-proposal` | `runtime/lib/dispatch.ts:29-37` |
 | `posture.ts` | Refuses an isolation and sandbox pair the executor kind cannot honor | `definition`, `dispatch`. Types only: `repo-config`, `run-record`. Outside the library: `system-deep-loop` | `installer`, `runner` | `runtime/lib/posture.ts:21-27` |
 | `apps.ts` | Filters the connector config a run may reach | no sibling. Types only: `repo-config` | `runner` | `runtime/lib/apps.ts:19` |
@@ -583,8 +585,10 @@ The queue is a set of sibling folders, and every state change is one rename (`ru
 
 - **Idempotency.** The key comes from the source and the event id, or from an explicit key. The seen marker is created exclusively, so a duplicate is refused before it reaches the inbox (`runtime/lib/request-record.ts:130`).
 - **Commit trigger.** `enqueueCommit` queues one request for each bot with a git-hook trigger, and only when `bots/config.json` sets `gitHookTrigger` (`runtime/lib/request-queue.ts:274`, `runtime/lib/definition.ts:32`).
-- **Orphans.** A claimed request with no live drain is quarantined `claim-orphaned` at the start of the next pass, never run again. The same route takes a claim whose owner pid is gone and one whose pid now belongs to a later process than the sidecar's start token (`runtime/lib/request-drain.ts:139`, `runtime/lib/request-queue.ts:533`).
+- **Orphans.** A claimed request with no live drain, whose owner pid is gone or now belongs to a later process than the sidecar's start token, is judged at the start of the next pass by `dispatchEvidence`: a lease side file that names the request, or a record of the request from a run started after the claim. With neither and attempts left, it goes back to the inbox as a retry with one attempt counted, because nothing ran. With evidence, or with no attempt left, it is quarantined `claim-orphaned` with the evidence in its detail, because running it again could repeat work that already happened (`runtime/lib/request-drain.ts`, `runtime/lib/request-queue.ts`).
 - **Held bots.** A request for a bot with an open question is quarantined with the reason `held-needs-you`. It is not replayed when the question is answered. The answer's own resume request continues the work (`runtime/lib/request-drain.ts:130`).
+- **Provider waits.** A run recorded `provider-unavailable` defers its request with `waitCause` and a not-before time at least ten minutes on, with no attempt counted (`PROVIDER_WAIT_MIN_MS`).
+- **Lanes.** `drainLanes` in `bots/config.json`, 1 to 8, lets one pass run that many bots at once through `runInLanes`. A bot in its own worktree or under a read-only sandbox gets a lane of its own, every other bot shares one serial lane, and one bot's requests always run in turn. Without the key a pass is serial.
 - **Back-off.** The scheduled drain backs off after a setup fault, so a broken setup does not spin (`runtime/lib/installer.ts:1946`). A start with an empty inbox clears the back-off and returns without loading the drain (`runtime/lib/installer.ts:1959`).
 
 The drain runs the chain hook described in section 3 `[built: declared-chain]`. A chain run is capped at eight steps and a step runs at most once. The drain process queues the next step. The bot child never does, because `bots enqueue` and `bots drain` stay refused inside a bot run.
@@ -604,6 +608,14 @@ A run is one call of `runBot` and ends in exactly one record, even when somethin
 `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:550`) `[built: trust-gates]`.
 
 `bots runs` lists the records through `run-history.ts` (`runtime/lib/run-history.ts:82`), and the record carries `workflow` and `request.eventKey`, the idempotency key of the queued request that started it (`runtime/lib/runner.ts:411`) `[built: record-provenance]`. A polling bot receives its stored cursor in `SKILLED_BOT_CURSOR` and returns the next one on a `[CURSOR] <value>` line, which only a completed run stores (`runtime/lib/runner.ts:1378`, `runtime/lib/runner.ts:1767`) `[built: trigger-extensions]`.
+
+**Run control** (`runtime/lib/run-control.ts`). A control timer polls once a second while the child works. It reads the stop request beside the lease and, when the bot declares `stall_minutes`, the growth of the run's stdout log. Either one aborts the dispatch through the audited runner's `abortSignal`, which ends the child's process group, SIGTERM then SIGKILL after the grace, and the record names `stopped-by-operator`, class `operator`, or `stalled`, class `environment`, with a detail. A live activity row carries `progress`, the log's size, last growth and last JSON event type word, never its text.
+
+**Exits that wait rather than fail.** A marked usage-limit or outage failure records `provider-unavailable`, class `environment`, with the marker as `exit.detail`. It, a stop and a stall never count toward the failure streak (`STREAK_EXEMPT_REASONS`).
+
+**After a clean run.** A bot's `postcheck` runs in the run's working folder and a non-zero exit records `postcheck-failed`, class `author`. An answer line that starts `[NO-UPDATE]` sets `noUpdate` on the record and delivery skips the declared targets. A routine with `continue: <n>` whose until check is not met queues one continuation keyed by its series, up to the count, and a continuation that finds a newer run is refused `continuation-superseded`.
+
+**Harness sessions.** A `cli-pi` or `cli-claude-code` run starts with a session id derived from its run id and records `harnessSession`. The resume of an answered run reopens it, `--session-id` for pi and `--resume` for Claude Code, when the kind and folder match and the harness still holds it.
 
 A failed run tells its delivery targets only when no earlier failure of the same streak was handed to a channel, and each later failure records the no-send entry with evidence `failure-streak`. A refusal never counts toward the streak and a classed refusal is never quiet `[built: routine-clock]`. A local-only bot gets one `failure-notice` inbox item on the first failure in a row instead, and `bots answer <item> dismiss` closes it and queues no run.
 

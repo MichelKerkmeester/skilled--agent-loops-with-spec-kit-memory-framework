@@ -1,106 +1,148 @@
 ---
 title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+description: "An operator can now stop a run, see why each row is where it is and read one run's answer, and the queue waits out provider outages, retries only orphans that never started and runs bots that cannot collide side by side."
 trigger_phrases:
   - "logic recommendations implementation summary"
-importance_tier: "normal"
-contextType: "general"
+  - "run control implementation summary"
+importance_tier: "important"
+contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/005-logic-recommendations"
-    last_updated_at: "2026-12-05T14:20:21Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialize continuity block"
-    next_safe_action: "Replace template defaults on first save"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/005-logic-recommendations"
+    last_updated_at: "2026-12-05T22:45:00Z"
+    last_updated_by: "build-step"
+    recent_action: "Built items 1.5 to 1.13 bar the recovery preamble, the inherited pieces and the flake fix"
+    next_safe_action: "Coordinator review of the lane commit"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "scaffold-005-logic-recommendations"
+      session_id: "build-005-logic-recommendations"
       parent_session_id: null
-    completion_pct: 0
-    open_questions: []
+    completion_pct: 90
+    open_questions:
+      - "Build the 1.6 recovery preamble in a later child, or waive it?"
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 3 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 
 ---
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 005-logic-recommendations |
-| **Completed** | 2026-12-05 |
-| **Level** | 1 |
+| **Completed** | Built 2026-12-05; the review row is pending |
+| **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
 ---
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
-
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
 
 ### Phase 5: logic-recommendations
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+Eight of Fable's nine run logic items and the safe half of the ninth, plus every inherited runtime piece. Each started with a test that failed on the base. The 1.6 recovery preamble is the one piece not built.
+
+| Item | State | Evidence |
+|------|-------|----------|
+| 1.5 provider outage waits | Built | `provider-wait.vitest.ts`, BOT-140 |
+| 1.11 postcheck | Built | `postcheck.vitest.ts`, BOT-141 |
+| 1.7 no-update outcome | Built | `no-update.vitest.ts`, BOT-142 |
+| 1.6 orphan triage, safe half | Built | `orphan-triage.vitest.ts`, BOT-143 |
+| 1.6 recovery preamble | Not built | Open question; its premise holds, the lane left it for the operator |
+| 1.8 harness session resume | Built | `session-resume.vitest.ts`, BOT-144 |
+| 1.9 `bots stop` | Built | `run-control.vitest.ts`, `cli-logic.vitest.ts`, BOT-145 |
+| 1.10 drain lanes | Built | `drain-lanes.vitest.ts`, BOT-146 |
+| 1.13 stall watchdog and progress | Built | `run-control.vitest.ts`, BOT-147 |
+| 1.12 until continuation | Built | `until-continue.vitest.ts`, BOT-148 |
+| 2.2 activity reason, detail, `--explain` | Built | `activity.vitest.ts`, `cli-logic.vitest.ts`, BOT-149 |
+| 2.3 `bots runs show` | Built | `cli-logic.vitest.ts`, BOT-150 |
+| 2.8 `waitingElsewhere` | Built | `cli-logic.vitest.ts`, BOT-151 |
+| `bots ui --bell-failed` | Built | `cli-ui.vitest.ts`, BOT-152 |
+| Deferred-chat notice | Built | `cli-logic.vitest.ts`, BOT-153 |
+| Send-order drain | Already built by child 004 | `listInboxInSendOrder`, BOT-117 turn 4 |
+| IO-31 flake | Fixed | Red and green under a 300 ms hook budget |
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Modified | Optional `abortSignal` on the async runner |
+| `runtime/lib/run-control.ts` | Created | Stop requests, live run files, run progress |
+| `runtime/lib/runner.ts`, `dispatch.ts`, `run-record.ts`, `run-context.ts` | Modified | Control timer, postcheck, no-update, sessions, continuation, provider class, `readRunAnswer` |
+| `runtime/lib/request-drain.ts`, `request-queue.ts`, `request-record.ts` | Modified | Provider defer, orphan triage, lanes, `waitCause` |
+| `runtime/lib/definition.ts`, `routine.ts`, `routine-state.ts`, `repo-config.ts`, `delivery.ts` | Modified | `postcheck`, `stall_minutes`, `continue`, `drainLanes`, streak exemptions, no-update delivery |
+| `runtime/lib/activity.ts`, `status.ts`, `status-index.ts`, `run-history.ts` | Modified | Row reasons, progress, explain, one-run detail, `waitingElsewhere` |
+| `.skilled/bin/bots.cjs` | Modified | `stop`, `activity --explain`, `runs show`, `ui --bell-failed`, the chat notice |
+| `runtime/tests/` | Created, Modified | Ten new test files, payload-shape updates, the stub's `say` and `stderr` directives, the IO-31 fix |
+| `manual-testing-playbook/run-control/` and the root page | Created, Modified | BOT-140 to BOT-153 |
+| ARCHITECTURE, USER-GUIDE, creation reference, both catalogs | Modified | Each behaviour described |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+Red first per item, in the brief's order, each red output kept in `evidence/red/`. The shared contract's callers were listed before its edit: production `runtime/lib/dispatch.ts:870`; tests `runtime/tests/apps.vitest.ts:47,56`, `runtime/tests/runner.vitest.ts:69-70` and the deep-loop unit files `executor-audit-async-faults`, `executor-audit-process-group` and `executor-audit-async-parity`. Every scenario ran twice through a pi-worker DeepSeek worker in a detached tmux session under `env -i`.
+
+**IO-31 root cause.** The case builds 48 bot worlds in one `it`, each with two git repositories and a home, state and temp folder, and frees none of them until `afterEach(cleanupTemp)`. That hook then removes about 9,600 entries with a synchronous `rmSync`, 614 ms on an idle machine, and on a loaded one it passes vitest's 10 s default hook budget. The fix frees each world at the end of its loop turn, so the hook removes only the last. Red: the case under a 300 ms hook budget prints `Hook timed out in 300ms`; green: it passes under the same budget.
+
+**Fields handed to child 007** (contract major stays 1):
+- Activity row: `reason: string|null`, `detail: string|null`, `progress: {outputBytes, lastOutputAt, lastEvent}|null` on every row; queued rows give `waitCause` and `waits until <iso>`.
+- Status payload: `checkout.waitingElsewhere: Array<{identity, waiting}>`.
+- Run summary in the status index: `exitDetail?`, `noUpdate?`.
+- Run record: `exit.detail`, `noUpdate`, `harnessSession {kind, id, resumed}`.
+- CLI: `bots stop <bot>` (for the command menu), `bots activity --explain <bot>`, `bots runs show <run-id> [--json]` with `{version, run}`, and `--bell-failed` passed to `bots-ui`.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Contract major stays 1 | Every field is additive and the crate's serde reads have no `deny_unknown_fields` |
+| Dispatch evidence is the lease side file and the run record | The side file is written before any child starts, so it precedes the executor's intent receipt, which is not read |
+| Session id derived from the run id | The resume can compute it without a new stored key, and pi creates a session for an unknown id |
+| Lanes only for worktree or read-only bots | Two bots writing the shared checkout must never run at once |
+| Stop and stall abort through the audited runner | One process-group kill path for timeouts, stops and stalls |
+| IO-31 red by a tight hook budget instead of a CPU hog | The hook's time grows with the entries it removes; a 300 ms budget reproduces the failure deterministically; a CPU hog was not tried |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Bots runtime `npm test` through `suite-lock.sh` | 90 files, 1783 passed, exit 0 (baseline 81 files, 1731) |
+| Bots runtime `npm run typecheck` | exit 0 |
+| Deep-loop `npm test` through `suite-lock.sh` | 232 files, 4099 passed, 11 skipped, exit 0 (child 003 reported 231, 4098, 11) |
+| Deep-loop `npm run typecheck` | exit 0 |
+| Playbook validator | scenarios=124 violations=0 warnings=0 (baseline 110) |
+| Scenario runs | 28 rows: 27 PASS, 1 SKIP (BOT-152 external) |
+| `validate.sh <child> --strict` | See the handoff |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **The 1.6 recovery preamble is not built.** An orphan with dispatch evidence still goes to quarantine.
+2. **BOT-152's external run is a SKIP** until the screen lane ships a `bots-ui` that takes `--bell-failed`.
+3. **A provider outage cannot be forced on a live model,** so BOT-140's external run is a control that a healthy call is not misread.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

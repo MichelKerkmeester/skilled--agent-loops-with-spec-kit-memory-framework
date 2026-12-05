@@ -25,6 +25,7 @@ import { join } from 'node:path';
 
 import { ownerAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { buildActivity } from './activity.js';
+import { leaseStartToken, readRunProgress } from './run-control.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCronStarts } from './cron-translator.js';
 import { listBots, readLastChat } from './conversation.js';
@@ -191,6 +192,12 @@ export interface CheckoutScope {
   bots: string[];
   /** The defined bot this checkout's identity last chatted with, or null. */
   lastBot: string | null;
+  /**
+   * How many open items wait in each other identity this state root serves, so the screen can say
+   * that something waits elsewhere. A count only: no question text of another repository travels.
+   * Present when the CLI built the scope from a status read.
+   */
+  waitingElsewhere?: Array<{ identity: string; waiting: number }>;
 }
 
 /** What a status read takes: the state root, the caller's environment and the seams. */
@@ -538,6 +545,22 @@ export function checkoutScope(checkoutRoot: string, env: NodeJS.ProcessEnv = pro
 }
 
 /**
+ * Count the open items of every identity but the given one, from the rows of a
+ * status read, sorted by identity. An expired item is not counted, and neither
+ * is any text of the item.
+ */
+export function waitingElsewhere(rows: readonly StatusRow[], identity: string | null): Array<{ identity: string; waiting: number }> {
+  const own = identity === null ? null : identityKey(identity);
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    if (row.kind !== 'needs-you' || row.state !== 'needs-you') continue;
+    if (own !== null && identityKey(row.identity) === own) continue;
+    counts.set(row.identity, (counts.get(row.identity) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)).map(([name, waiting]) => ({ identity: name, waiting }));
+}
+
+/**
  * Build the status report. The index is built once when it does not exist
  * yet. An existing index is never rebuilt by a read. Instead a stale
  * identity's run rows and item rows are both brought up to date from its
@@ -639,21 +662,6 @@ function runSummaryOf(row: RunRow): RunSummary | null {
 }
 
 /**
- * The start token a lease recorded for its owner, when the lease names the same
- * pid as its side file. A lease that does not parse or carries no token gives
- * none, so the pid rule alone decides.
- */
-function leaseStartToken(leasePath: string, ownerPid: number): string | null {
-  try {
-    const lease = JSON.parse(readFileSync(leasePath, 'utf8')) as { owner_pid?: unknown; owner_start_token?: unknown };
-    if (lease.owner_pid !== ownerPid || typeof lease.owner_start_token !== 'string') return null;
-    return lease.owner_start_token;
-  } catch {
-    return null;
-  }
-}
-
-/**
  * The live runs of one identity: a lease side file whose owner is still alive,
  * judged by the start token its lease recorded when it has one, and whose run
  * has no record yet. A side file that does not parse, names no
@@ -699,6 +707,7 @@ function liveRunsFor(input: ActivityInput, identity: string): LiveRun[] {
       runId: seed.runId,
       dispatchedAt: seed.dispatchedAt,
       actor: typeof seed.actor === 'string' ? seed.actor : null,
+      progress: readRunProgress(typeof seed.evidence?.runFolder === 'string' ? seed.evidence.runFolder : null),
     });
   }
   return live;
@@ -728,7 +737,13 @@ function queuedRequestsFor(input: ActivityInput, identity: string): ActivityQueu
     }
     const request = validateRequest(parsed);
     if (!request.ok) continue;
-    queued.push({ identity: request.value.target.identity, botId: request.value.workflowId, enqueuedAt: request.value.enqueuedAt });
+    queued.push({
+      identity: request.value.target.identity,
+      botId: request.value.workflowId,
+      enqueuedAt: request.value.enqueuedAt,
+      ...(request.value.waitCause !== undefined && request.value.waitCause !== null ? { waitCause: request.value.waitCause } : {}),
+      ...(request.value.notBefore !== undefined && request.value.notBefore !== null ? { notBefore: request.value.notBefore } : {}),
+    });
   }
   return queued;
 }

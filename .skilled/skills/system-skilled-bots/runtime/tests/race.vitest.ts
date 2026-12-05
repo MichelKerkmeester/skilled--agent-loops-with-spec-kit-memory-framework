@@ -14,7 +14,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { enqueueFromCheckout, readQuarantineReasons } from '../lib/request-queue.js';
 import { approveBots, botWorld, stubRunCount, waitFor } from './runner-support.js';
-import { drain, entries, queueOf, records } from './queue-support.js';
+import { drain, entries, plantDispatchEvidence, queueOf, records } from './queue-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
 import type { DrainLine, DrainReport } from '../lib/request-drain.js';
@@ -125,7 +125,10 @@ describe('orphaned claims', () => {
   it('quarantines a claimed resume request whose owner is gone instead of dispatching it again', async () => {
     const world = botWorld();
     const requestId = enqueueResume(world, 'item-orphaned');
-    claimWithOwner(world, requestId, deadPid());
+    const owner = deadPid();
+    claimWithOwner(world, requestId, owner);
+    // The dead drain's run had written its side file, so it may have dispatched the request.
+    plantDispatchEvidence(world, requestId, owner);
 
     const report = await drain(world);
     if (!report.ok) throw new Error(report.reason);

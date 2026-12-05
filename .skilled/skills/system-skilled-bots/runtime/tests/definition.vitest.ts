@@ -58,6 +58,8 @@ describe('worked shapes', () => {
       delivery: { mode: 'targets', targets: [], onFailure: null },
       posture: { isolation: null, sandbox: null, secrets: null, apps: null },
       precheck: null,
+      postcheck: null,
+      stallMinutes: null,
       specFolder: null,
       body: 'Tidy the notes folder when asked.',
     });

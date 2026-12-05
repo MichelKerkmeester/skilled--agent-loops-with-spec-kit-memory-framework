@@ -104,6 +104,13 @@ if (decide !== null) {
   for (const option of options) process.stdout.write(`[OPTION] ${option}\n`);
 }
 
+// STUB:say=<line> prints one line of its own before the closing line, so a scenario can give the
+// answer a marker such as [NO-UPDATE]. STUB:stderr=<text> writes text to stderr, the way a CLI
+// reports a refused provider call, such as a usage limit.
+const say = directive('say');
+if (say !== null) process.stdout.write(`${say}\n`);
+const stderrText = directive('stderr');
+if (stderrText !== null) process.stderr.write(`${stderrText}\n`);
 process.stdout.write('stub done\n');
 const exitCode = directive('exit');
 process.exit(exitCode === null ? 0 : Number(exitCode));

@@ -1,34 +1,46 @@
 ---
 title: "Feature Specification: Phase 5: logic-recommendations"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+description: "A run that went wrong could only be ended by killing its process, a provider outage counted as a crash, an orphaned claim was always quarantined and a row said failed without saying why. This child builds Fable's run logic items 1.5 to 1.13 and the inherited runtime halves: provider waits, postcheck, no-update, orphan triage, harness session resume, bots stop, drain lanes, the stall watchdog, until continuation and the explain, runs show and elsewhere reads."
 trigger_phrases:
   - "logic recommendations"
   - "phase 5 logic recommendations"
-importance_tier: "normal"
-contextType: "general"
+  - "bots stop run control"
+  - "provider unavailable wait"
+  - "drain lanes stall watchdog"
+importance_tier: "important"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
 # Feature Specification: Phase 5: logic-recommendations
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 3 -->
 ---
 
 <!-- ANCHOR:metadata -->
+## EXECUTIVE SUMMARY
+
+The bot runtime could not end a run on request, treated a provider's usage limit as a crash, quarantined every orphaned claim, ran one request at a time and told an operator that a bot failed without saying why. This child builds Fable's items 1.5 to 1.13 and the runtime halves inherited from children 003, 004 and 006, each red first, with a playbook scenario run on the stub and on pi GLM 5.3 Flash. The base commit has none of the new names (Measured Behavior), and the lane's tests, scenarios and gates prove each one now.
+
+**Key Decisions**: the activity contract major stays 1 because every field is additive and the crate's serde reads ignore unknown fields; orphan triage reads the lease side file and the run record as dispatch evidence; a harness session id is derived from the run id; the 1.6 recovery preamble is not built in this lane (open question).
+
+**Critical Dependencies**: child 003's asynchronous dispatch and notBefore, and child 004's send-order drain, both merged before this lane started at `b9800a3dc31`.
+
+---
+
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
-| **Level** | 1 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Level** | 3 |
+| **Priority** | P1 |
+| **Status** | In Progress |
 | **Created** | 2026-12-05 |
-| **Branch** | `scaffold/005-logic-recommendations` |
+| **Branch** | `worktrees/655-openbot-closeout-runtime`, cut from `system-skilled-bots` at `b9800a3dc31` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 5 of 10 |
 | **Predecessor** | 004-channel-history-system |
 | **Successor** | 006-terminal-ux-recommendations |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | `validate.sh <child> --strict` prints `RESULT: PASSED`, every acceptance row but the review row is Met, and `evidence/scenario-runs.md` holds a stub and an external row per new scenario |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -36,35 +48,44 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 5** of the Open items closeout children specification.
+This is **Phase 5** of the open items close-out: Fable's run logic items from `002-reference-repo-review/research/fable-review.md` 1.5 to 1.13, plus the runtime halves of 2.2, 2.3 and 2.8, the `--bell-failed` passthrough, the deferred-chat notice and the IO-31 flake.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: the bots runtime library, `.skilled/bin/bots.cjs`, the deep-loop asynchronous audited runner's abort input, their tests, playbook scenarios BOT-140 to BOT-153 and the docs. The `bots-tui` crate is out of scope: the screen halves are child 007's, which reads the payload and CLI fields this child names.
 
 **Dependencies**:
-- [To be defined during planning]
+- Child 003's asynchronous dispatch and `notBefore`, which 1.5, 1.9, 1.10 and 1.13 build on.
+- Child 004's send-order drain, `listInboxInSendOrder`, already on the base.
 
 **Deliverables**:
-- [To be defined during planning]
+- Nine run logic items and the inherited runtime halves, each with a red test kept in `evidence/red/`.
+- Fourteen playbook scenarios, two with a scripted test conversation, each run twice by a pi-worker DeepSeek worker.
+- ARCHITECTURE, USER-GUIDE, the creation reference, the feature catalog and the deep-loop executor-audit catalog entry.
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+A run could be ended only by finding and killing its process, which left no record of why it ended, and a run whose model call hung held its bot for the whole budget. A usage limit counted as a crash, so three drains quarantined the request and the failure streak could pause a healthy bot, and every orphaned claim was quarantined even when it had never started (`request-drain.ts:445` on the base). One slow run held every other bot's request, and an activity row said `failed` with no reason.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+An operator can end, explain and inspect a run with one command each, and the queue waits out a provider outage, retries what never started and runs bots that cannot collide side by side.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
+
+Run read-only on 2026-12-05 in the lane worktree against the base commit `b9800a3dc31`. No new name exists in the runtime library or the CLI, and the orphan route quarantines without looking for evidence.
+
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+$ git grep -c -E "PROVIDER_UNAVAILABLE|stallMinutes|drainLanes|noUpdate|harnessSession|requestStop" b9800a3dc31 -- .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs; echo "exit=$?"
+exit=1
+$ git show b9800a3dc31:.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts | grep -n "claim-orphaned\|may already have dispatched"
+137: * re-run, because the dead drain may already have dispatched it.
+139:export const ORPHANED_CLAIM_REASON = 'claim-orphaned';
+445:  // A claim whose drain died is quarantined rather than re-run, because that drain may already have dispatched it.
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,76 +93,167 @@ This is **Phase 5** of the Open items closeout children specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- 1.5 provider outage class that waits; 1.11 postcheck; 1.7 no-update outcome; 1.6 orphan triage by dispatch evidence (the safe half); 1.8 harness session resume; 1.9 `bots stop`; 1.10 drain lanes with a cap; 1.13 stall watchdog and live progress; 1.12 until continuation with a count cap (operator ruling Q142).
+- Inherited: activity `reason`, `detail` and `bots activity --explain`; `bots runs show`; the `waitingElsewhere` count; `bots ui --bell-failed`; the deferred-chat notice; the IO-31 flake.
+- Scenarios BOT-140 to BOT-153 and the docs that describe each behaviour.
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- The 1.6 recovery preamble, a bounded opt-in re-run of an orphan with evidence. Not built in this lane; section 12 asks the operator.
+- The screen halves of 1.9, 1.13, 2.2, 2.3 and 2.8, which child 007 draws from the fields listed in `implementation-summary.md`.
+- The send-order drain, already built by child 004 as `listInboxInSendOrder` and run by BOT-117 turn 4.
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Modify | `abortSignal` on the asynchronous audited runner |
+| `.skilled/skills/system-skilled-bots/runtime/lib/run-control.ts` | Create | Stop requests, live run files, run progress |
+| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Modify | Postcheck, no-update, session choice, control timer, continuation, `readRunAnswer` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Modify | Provider classification, no-update marker, session flags, abort pass-through |
+| `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Modify | Provider defer, orphan triage, drain lanes |
+| `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts`, `request-record.ts` | Modify | `waitCause`, the provider minimum, `claimOwnerTime` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts`, `run-context.ts`, `routine.ts`, `routine-state.ts`, `definition.ts`, `repo-config.ts`, `delivery.ts` | Modify | New exits, fields and keys |
+| `.skilled/skills/system-skilled-bots/runtime/lib/activity.ts`, `status.ts`, `status-index.ts`, `run-history.ts` | Modify | Row reasons, progress, explain, one-run detail, `waitingElsewhere` |
+| `.skilled/bin/bots.cjs` | Modify | `stop`, `activity --explain`, `runs show`, `ui --bell-failed`, the chat notice |
+| `.skilled/skills/system-skilled-bots/runtime/tests/` | Create, Modify | Red then green tests per item, the IO-31 fix, the stub's `say` and `stderr` directives |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/run-control/` | Create | BOT-140 to BOT-153 |
+| ARCHITECTURE, USER-GUIDE, the creation reference, both feature catalogs | Modify | Each behaviour described |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
+
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] | [YOUR_VALUE_HERE: How to verify it's done] |
+| REQ-001 | A provider refusal waits instead of failing | Record `provider-unavailable`, request deferred at least ten minutes with no attempt, no streak count |
+| REQ-002 | An orphan never dispatched is retried and one with evidence is quarantined | Orphan cases with and without a lease side file or record |
+| REQ-003 | `bots stop` ends a live run's process group and records why | A stopped run records `stopped-by-operator`; a stop with nothing live exits 4 |
+| REQ-004 | The shared executor-audit contract keeps every caller working | The deep-loop full suite and typecheck exit 0 |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] | [YOUR_VALUE_HERE: How to verify it's done] |
+| REQ-005 | `postcheck` fails a clean run whose check fails | Record `postcheck-failed`, class `author` |
+| REQ-006 | A `[NO-UPDATE]` answer completes and delivers nothing | Record `noUpdate: true`, no declared target sent |
+| REQ-007 | A resume reopens the harness session its question was asked in | Pi and Claude Code argv carry the run's session id |
+| REQ-008 | `drainLanes` runs bots that cannot collide side by side, capped | Lane tests for overlap, the shared lane, the cap and the default |
+| REQ-009 | `stall_minutes` ends a silent run and live rows show progress | Record `stalled`; working rows carry `progress` |
+| REQ-010 | `continue` runs an unmet routine to its count | Continuations keyed by the series, none past the count |
+| REQ-011 | The inherited reads and notices exist | `--explain`, `runs show`, `waitingElsewhere`, `--bell-failed`, the chat notice |
+| REQ-012 | The IO-31 flake's cause is fixed | Red under a tight hook budget, green after |
+| REQ-013 | Every behaviour has a scenario run twice by an external worker | `evidence/scenario-runs.md` rows; validator `violations=0` |
+| REQ-014 | The docs describe what the code does | ARCHITECTURE, USER-GUIDE, the catalogs and the creation reference |
 <!-- /ANCHOR:requirements -->
 
 ---
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: The Measured Behavior grep prints a count for each new name in the lane's tree.
+- **SC-002**: `npm test` and `npm run typecheck` in the bots runtime exit 0 through `suite-lock.sh`, and so do the deep-loop suite and typecheck.
+- **SC-003**: Each scenario BOT-140 to BOT-153 has a stub row and an external row in `evidence/scenario-runs.md`.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Dependency | `executor-audit.ts` is shared with the deep-loop dispatch | A changed contract breaks a caller | One production caller, `dispatch.ts:870`; the input is optional; the deep-loop suite reruns |
+| Risk | Lanes run two bots that write the same checkout | High | Only worktree or read-only bots get their own lane; a test keeps two shared writers serial |
+| Risk | Orphan triage reruns work that happened | High | Any lease side file or record of the request after the claim counts as evidence; an unreadable side file counts too |
+| Risk | The crate rejects the new payload fields | Med | The crate's serde reads have no `deny_unknown_fields`; the fields are additive |
 <!-- /ANCHOR:risks -->
 
 ---
 
-<!-- ANCHOR:questions -->
-## 7. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
+<!-- ANCHOR:nfr -->
+## 7. NON-FUNCTIONAL REQUIREMENTS
+<!-- /ANCHOR:nfr -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
-<!-- /ANCHOR:questions -->
+### Performance
+- **NFR-P01**: The control timer polls once a second and reads one file size, so a run's cost does not grow with its output.
+- **NFR-P02**: The live progress read reads at most the last 8 KB of a stdout log.
+
+### Security
+- **NFR-S01**: Progress never carries output text, only its size, time and the last JSON event type word.
+- **NFR-S02**: `runs show` prints an answer read from the redacted log and checked again against every stored secret.
+
+### Reliability
+- **NFR-R01**: A stop, a stall and a provider wait never count toward a failure streak.
+- **NFR-R02**: A stopped request and a postcheck failure are never retried.
+
+<!-- ANCHOR:edge-cases -->
+## 8. EDGE CASES
+
+- Empty input: `bots stop` with no live run exits 4 `no-live-run`; `--explain` for a bot with no rows prints `bots: no activity for <bot>`.
+- Maximum input: `drainLanes` above 8 and `continue` above 10 are refused at parse.
+- Failure path: a stop that lands before dispatch skips the child; a resume whose Claude session file is gone starts a fresh session.
+<!-- /ANCHOR:edge-cases -->
+
+<!-- ANCHOR:complexity -->
+## 9. COMPLEXITY ASSESSMENT
+
+| Dimension | Score | Notes |
+|-----------|-------|-------|
+| Scope | 22/25 | About 40 files, nine items and six inherited pieces |
+| Risk | 18/25 | Changes the drain's routing, the runner's exit path and a shared contract |
+| Research | 10/20 | Fable's items with file:line references, each checked |
+| Multi-Agent | 8/15 | Scenario runs by fourteen worker pairs |
+| Coordination | 10/15 | Child 007 draws the screen halves from this child's fields |
+| **Total** | **68/100** | **Level 3** |
+<!-- /ANCHOR:complexity -->
+
+<!-- ANCHOR:questions -->
+## 10. RISK MATRIX
+
+| Risk ID | Description | Impact | Likelihood | Mitigation |
+|---------|-------------|--------|------------|------------|
+| R-001 | An orphan that ran is run again | H | L | Evidence check before any retry |
+| R-002 | Two shared-checkout bots run at once | H | L | One shared lane |
+| R-003 | A stopped child outlives the stop | M | L | Group SIGTERM then SIGKILL, tested with a SIGTERM-ignoring child |
+| R-004 | A healthy run is ended as stalled | M | L | Bound measured from the last growth; the external BOT-147 control converges |
+
+## 11. USER STORIES
+
+### US-001: An operator who ends a stuck run (Priority: P0)
+
+**As an** operator, **I want** to stop a run and know why any run ended, **so that** a stuck bot costs minutes and not an hour.
+
+**Acceptance criteria:** see `acceptance-criteria.md` (rows referencing this story).
 
 ---
 
+### US-002: A queue that waits instead of failing (Priority: P1)
 
+**As an** operator, **I want** the queue to wait out a provider outage and retry what never started, **so that** no event is lost to a healthy bot's bad hour.
+
+**Acceptance criteria:** see `acceptance-criteria.md` (rows referencing this story).
+
+## RELATED DOCUMENTS
+
+- **Implementation Plan**: See `plan.md`
+- **Task Breakdown**: See `tasks.md`
+- **Verification Checklist**: See `tasks.md`
+- **Acceptance**: See `acceptance-criteria.md`
+
+---
+
+## 12. OPEN QUESTIONS
+
+- The 1.6 recovery preamble: build it in a later child as an opt-in per-bot key with at most two recoveries a day, reopening the harness session through the seed, or waive it? The lane recommends a later child, because a re-run of an orphan that did dispatch can repeat a side effect and needs its own review.
+<!-- /ANCHOR:questions -->
+
+---

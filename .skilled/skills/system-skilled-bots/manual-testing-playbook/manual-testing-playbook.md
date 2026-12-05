@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.22.0
+version: 1.3.23.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1637,7 +1637,193 @@ Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-i
 > **Feature File:** [BOT-058](channels/queue-unknown-not-retried.md)
 
 ---
-## 24. AUTOMATED TEST CROSS-REFERENCE
+## 24. RUN CONTROL (`BOT-140..BOT-153`)
+
+Fourteen scenarios on controlling and recovering runs: a provider outage that waits, a postcheck that decides the run, a no-update answer that sends nothing, an orphaned claim judged by its dispatch evidence, a resumed run that reopens its harness session, `bots stop`, drain lanes, the stall watchdog and live progress, a routine that continues to its count, `bots activity --explain`, `bots runs show`, the count of items waiting in other repositories, the screen's failed-run bell and the notice a chat sender gets when the bot is busy. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and BOT-140 and BOT-153 carry a scripted test conversation.
+
+### BOT-140 | A run refused by its model provider waits for the provider instead of failing
+
+#### Description
+Verify a provider refusal makes the request wait at least ten minutes with no attempt counted, that the record names the cause, and that a chat sender is told the message waits.
+
+#### Scenario Contract
+Prompt: `My bot hit its usage limit overnight. Do not throw the work away, wait for the provider and tell me.`
+
+Expected signals: stub: `<request id> deferred`, the request with `"waitCause": "provider-unavailable"`, `"attempts": 0` and a not-before time ten minutes on, a record `provider-unavailable | environment | usage limit`, and the chat notice; external: `<request id> ran` and a `converged` record.
+
+#### Test Execution
+> **Feature File:** [BOT-140](run-control/provider-outage-waits.md)
+
+### BOT-141 | A bot's postcheck turns a clean run into a failed one when the check fails
+
+#### Description
+Verify a failing postcheck fails a clean run with `postcheck-failed` and class `author`, and a passing one leaves it completed.
+
+#### Scenario Contract
+Prompt: `Only call my bot's run done when its check passes.`
+
+Expected signals: `failed: postcheck-failed (class author)` with exit 1 for the first, `completed` with exit 0 for the second, and the records to match.
+
+#### Test Execution
+> **Feature File:** [BOT-141](run-control/postcheck-decides-the-run.md)
+
+### BOT-142 | A run that answers with the no-update marker is recorded as no update and delivers nothing
+
+#### Description
+Verify a `[NO-UPDATE]` answer completes the run, records `noUpdate` and shows in the run detail and the explain line.
+
+#### Scenario Contract
+Prompt: `If my bot has nothing new, it should say nothing.`
+
+Expected signals: `completed` with exit 0, a record with `noUpdate=true`, `runs show` with `no update`, and an explain line ending `no-update`.
+
+#### Test Execution
+> **Feature File:** [BOT-142](run-control/no-update-run-sends-nothing.md)
+
+### BOT-143 | A claim whose drain died is retried when it never dispatched and set aside when it may have
+
+#### Description
+Verify an orphan with no dispatch evidence is retried and one with a lease side file naming it is quarantined.
+
+#### Scenario Contract
+Prompt: `My drain crashed mid-pass. Rerun what never started, and set aside what may already have run.`
+
+Expected signals: `<first id> retry` and `<second id> quarantined: claim-orphaned`, the first back in the inbox with `"attempts": 1`, the second in quarantine with a reason file naming the lease side file.
+
+#### Test Execution
+> **Feature File:** [BOT-143](run-control/orphaned-claim-triage.md)
+
+### BOT-144 | An answered run reopens the harness session its question was asked in
+
+#### Description
+Verify the resume of an answered run reopens the session its question was asked in.
+
+#### Scenario Contract
+Prompt: `When I answer my bot's question it should continue where it stopped, not start over.`
+
+Expected signals: exit 5 and a question, then a resume record with `"resumed":true` and the same session id, and with the stub `--resume <id>` in the second call.
+
+#### Test Execution
+> **Feature File:** [BOT-144](run-control/answered-run-reopens-its-session.md)
+
+### BOT-145 | bots stop ends a live run and records it as stopped by the operator
+
+#### Description
+Verify `bots stop` ends a live run, the record names the stop, and a stop with nothing running exits 4.
+
+#### Scenario Contract
+Prompt: `My bot is stuck on a long run. Stop it now.`
+
+Expected signals: `bots: pb-long run <run id> stopped` with exit 0, the run line `failed: stopped-by-operator (class operator)`, and a second stop with exit 4.
+
+#### Test Execution
+> **Feature File:** [BOT-145](run-control/stop-ends-a-live-run.md)
+
+### BOT-146 | With drainLanes set, a quick bot runs beside a slow one instead of waiting for it
+
+#### Description
+Verify two bots that cannot collide start within seconds of each other with lanes set, and one after the other without.
+
+#### Scenario Contract
+Prompt: `My quick bot should not wait for the slow one.`
+
+Expected signals: with lanes, the two dispatch times are under 5 seconds apart; without, the second starts after the first ends.
+
+#### Test Execution
+> **Feature File:** [BOT-146](run-control/drain-lanes-run-bots-side-by-side.md)
+
+### BOT-147 | A run that writes nothing for its stall bound is ended as stalled, and a live run shows its progress
+
+#### Description
+Verify a silent run is ended as `stalled` after its bound and that a working row shows its progress.
+
+#### Scenario Contract
+Prompt: `Tell me when my bot is stuck, and stop it when it has been silent too long.`
+
+Expected signals: a working row with `progress` and `no output yet`, then a run ended as `stalled` about 60 seconds in.
+
+#### Test Execution
+> **Feature File:** [BOT-147](run-control/stall-watchdog-and-progress.md)
+
+### BOT-148 | A routine whose until check is not met continues at once, up to its count
+
+#### Description
+Verify an unmet check queues continuations up to the count and then stops.
+
+#### Scenario Contract
+Prompt: `Keep going until the notes are tidy, but no more than twice.`
+
+Expected signals: a `continue` request after each of the first two runs and none after the third, the first drain exiting 1 with the next continuation waiting, three `converged` records.
+
+#### Test Execution
+> **Feature File:** [BOT-148](run-control/until-continues-to-its-count.md)
+
+### BOT-149 | bots activity --explain prints why each of a bot's rows is where it is
+
+#### Description
+Verify every activity row carries `reason`, `detail` and `progress`, and `--explain` prints the reason as a sentence.
+
+#### Scenario Contract
+Prompt: `Why did my bot fail? Just tell me.`
+
+Expected signals: JSON rows with the three keys, an explain line naming the failure and its class, and the no-activity line for the idle bot.
+
+#### Test Execution
+> **Feature File:** [BOT-149](run-control/activity-explains-each-row.md)
+
+### BOT-150 | bots runs show prints what one run did, its answer included
+
+#### Description
+Verify `runs show` prints a run's exit and answer in text and JSON, and refuses an unknown id.
+
+#### Scenario Contract
+Prompt: `What did my bot answer in its last run?`
+
+Expected signals: `run <run id>`, `exit converged`, an `answer:` block, the same in JSON, and `run-unknown` with exit 4.
+
+#### Test Execution
+> **Feature File:** [BOT-150](run-control/runs-show-one-run.md)
+
+### BOT-151 | bots status --json counts the questions waiting in other repositories without naming them
+
+#### Description
+Verify the status payload counts the other identity's open item and carries none of its text.
+
+#### Scenario Contract
+Prompt: `Does any of my other repositories have a bot waiting on me?`
+
+Expected signals: `waitingElsewhere: [{"identity":"local/bots-other","waiting":1}]` and no question text.
+
+#### Test Execution
+> **Feature File:** [BOT-151](run-control/status-counts-items-elsewhere.md)
+
+### BOT-152 | bots ui --bell-failed passes the switch to the screen binary
+
+#### Description
+Verify `--bell-failed` reaches the binary when typed and not otherwise.
+
+#### Scenario Contract
+Prompt: `Ring the bell when one of my bots fails.`
+
+Expected signals: `argv:` with `--bell-failed` for the first open, and without it for the second.
+
+#### Test Execution
+> **Feature File:** [BOT-152](run-control/ui-bell-failed-passthrough.md)
+
+### BOT-153 | A chat message to a busy bot says it waits instead of ending with no reply
+
+#### Description
+Verify a chat line to a busy bot prints the waiting notice and is answered by a later drain.
+
+#### Scenario Contract
+Prompt: `I messaged my bot while it was busy. Tell me it will get to it.`
+
+Expected signals: the busy notice with exit 4, then `ran` from the later drain and the roles `human,bot`.
+
+#### Test Execution
+> **Feature File:** [BOT-153](run-control/chat-to-busy-bot-waits.md)
+
+## 25. AUTOMATED TEST CROSS-REFERENCE
 
 The runtime's vitest suite covers the same behavior with stubbed hosts. These scenarios add the real terminal, the real launchd domain and the real desktop.
 
@@ -1695,7 +1881,7 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 
 ---
 
-## 25. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 26. FEATURE CATALOG CROSS-REFERENCE INDEX
 
 The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](../feature-catalog/feature-catalog.md). Each scenario maps to the catalog entry it exercises most directly, and every row names that entry. Five catalog entries have no dedicated scenario: repository config and identity, state layout, cron translation, missed-slot accounting and the run record and result ledger. The runtime vitest suite covers them in `identity.vitest.ts`, `repo-config.vitest.ts`, `state-root.vitest.ts`, `cron-translator.vitest.ts`, `slot-accounting.vitest.ts`, `run-record.vitest.ts` and `result-ledger.vitest.ts`.
 
@@ -1779,3 +1965,17 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-115 | Chat list names each conversation's channel and search finds stored text literally | Conversations | [BOT-115](conversations/chat-list-and-search.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
 | BOT-116 | Chat delete removes one conversation and prune removes only the old ones | Conversations | [BOT-116](conversations/chat-delete-and-prune.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
 | BOT-117 | A chat message queued behind a running one sees that run's reply | Conversations | [BOT-117](conversations/queued-message-sees-reply-ahead.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-140 | A run refused by its model provider waits for the provider instead of failing | Run Control | [BOT-140](run-control/provider-outage-waits.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-141 | A bot's postcheck turns a clean run into a failed one when the check fails | Run Control | [BOT-141](run-control/postcheck-decides-the-run.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-142 | A run that answers with the no-update marker is recorded as no update and delivers nothing | Run Control | [BOT-142](run-control/no-update-run-sends-nothing.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-143 | A claim whose drain died is retried when it never dispatched and set aside when it may have | Run Control | [BOT-143](run-control/orphaned-claim-triage.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-144 | An answered run reopens the harness session its question was asked in | Run Control | [BOT-144](run-control/answered-run-reopens-its-session.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-145 | bots stop ends a live run and records it as stopped by the operator | Run Control | [BOT-145](run-control/stop-ends-a-live-run.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-146 | With drainLanes set, a quick bot runs beside a slow one instead of waiting for it | Run Control | [BOT-146](run-control/drain-lanes-run-bots-side-by-side.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-147 | A run that writes nothing for its stall bound is ended as stalled, and a live run shows its progress | Run Control | [BOT-147](run-control/stall-watchdog-and-progress.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-148 | A routine whose until check is not met continues at once, up to its count | Run Control | [BOT-148](run-control/until-continues-to-its-count.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-149 | bots activity --explain prints why each of a bot's rows is where it is | Run Control | [BOT-149](run-control/activity-explains-each-row.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-150 | bots runs show prints what one run did, its answer included | Run Control | [BOT-150](run-control/runs-show-one-run.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-151 | bots status --json counts the questions waiting in other repositories without naming them | Run Control | [BOT-151](run-control/status-counts-items-elsewhere.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-152 | bots ui --bell-failed passes the switch to the screen binary | Run Control | [BOT-152](run-control/ui-bell-failed-passthrough.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-153 | A chat message to a busy bot says it waits instead of ending with no reply | Run Control | [BOT-153](run-control/chat-to-busy-bot-waits.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |

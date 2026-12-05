@@ -13,33 +13,54 @@
     "trigger_phrases": [
       "logic recommendations",
       "phase 5 logic recommendations",
+      "bots stop run control",
+      "provider unavailable wait",
+      "drain lanes stall watchdog",
       "logic recommendations plan",
+      "run control plan",
       "logic recommendations tasks",
-      "logic recommendations goal",
-      "logic recommendations implementation summary"
+      "run control tasks",
+      "logic recommendations acceptance",
+      "run control acceptance",
+      "logic recommendations goal"
     ],
     "key_topics": [
       "logic",
       "recommendations",
       "phase",
-      "plan",
-      "tasks",
-      "goal",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken",
-      "missing",
-      "inefficient"
+      "bots",
+      "stop",
+      "run",
+      "control",
+      "provider",
+      "unavailable",
+      "wait",
+      "drain",
+      "lanes"
     ],
-    "importance_tier": "normal",
-    "status": "draft",
+    "importance_tier": "important",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      "evidence/scenario-runs.md",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/run-control.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+      "evidence/red/provider-wait-red.txt",
+      "evidence/red/property-mutation.txt",
+      "evidence/gates.txt",
+      "evidence/red/cli-red.txt"
     ],
     "entities": [
       {
@@ -61,6 +82,12 @@
         "source": "derived"
       },
       {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
@@ -73,139 +100,134 @@
         "source": "derived"
       },
       {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "run-control.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-control.ts",
+        "source": "derived"
+      },
+      {
+        "name": "runner.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-drain.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-queue.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        "source": "derived"
+      },
+      {
+        "name": "run-record.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+        "source": "derived"
+      },
+      {
+        "name": "activity.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+        "source": "derived"
+      },
+      {
+        "name": "provider-wait-red.txt",
+        "kind": "file",
+        "path": "evidence/red/provider-wait-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "property-mutation.txt",
+        "kind": "file",
+        "path": "evidence/red/property-mutation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "gates.txt",
+        "kind": "file",
+        "path": "evidence/gates.txt",
+        "source": "derived"
+      },
+      {
+        "name": "cli-red.txt",
+        "kind": "file",
+        "path": "evidence/red/cli-red.txt",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "Measured Behavior",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Parent Spec",
+        "name": "Key Decisions",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Handoff Criteria",
+        "name": "Critical Dependencies",
         "kind": "proper_noun",
         "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Clean Architecture",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
         "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "A run could be ended only by finding and killing its process, which left no record of why it ended, and a run whose model call hung held its bot for the whole budget",
     "created_at": "2026-12-05T14:20:20Z",
-    "last_save_at": "2026-12-05T14:20:26.843Z",
+    "last_save_at": "2026-12-05T21:02:21.526Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7d19c334b3fb8ec971336b92e258df6009188996e5b5802364bc353a14f46bec",
+    "source_fingerprint": "sha256:7d68c0b0e4dbd45c7e45781f0bd694c3c7b0e295471ea08fd3568a3de1cdf04d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a6c700f954b8e4ff6c1d36cf7fa8d5ebe1916ff78e84a3ab1fc3cd53b4cdd8a4",
-      "plan.md": "14e696339dd5114e69509b3e6b10d69e4334177b939105a31bb4725876289cda",
-      "tasks.md": "24a574896df939a586ca82b5cb5214f664f93f9f8b8485fbeab012194a77c261",
-      "implementation-summary.md": "0fd307fd3b9e2275529c4e6d8ee8bcae4e523ea6065eebed7568a660153b2e7a"
+      "spec.md": "e055b7b106af03c0bd4f937b7597071561e9d1d666b8aac4427c3812ef18496a",
+      "plan.md": "0f999ae18b156ffae87734f985c02868e31411f32bb99dbf974b7e756261380c",
+      "tasks.md": "9262a6327b152720cc8163608aec5e8673d0caecd09c45ece63ccff80b579792",
+      "implementation-summary.md": "a9d7bb9e738e38b492f3684900728aa4b7bb4b92b5d4344c1b69c20d00493bcb"
     },
     "last_active_at": null
   }

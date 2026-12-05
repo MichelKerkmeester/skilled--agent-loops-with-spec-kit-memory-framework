@@ -43,6 +43,27 @@ export const AWAITING_DECISION = 'awaiting-decision';
 export const RESULT_EVENT_UNRECORDED = 'result-event-unrecorded';
 
 /**
+ * The exit of a run whose executor reported a provider outage, a rate limit, an
+ * empty quota or a lost login. The audited runner names the marker it matched,
+ * and the run keeps it as its detail. Such a run is the provider's, not the
+ * bot's, so it waits in the queue and stays out of the failure streak.
+ */
+export const PROVIDER_UNAVAILABLE = 'provider-unavailable';
+
+/** The exit of a run that claimed success and whose bot's own postcheck exited non-zero. */
+export const POSTCHECK_FAILED = 'postcheck-failed';
+
+/** The exit of a run an operator ended with `bots stop`. */
+export const STOPPED_BY_OPERATOR = 'stopped-by-operator';
+
+/**
+ * Failed exits that say nothing about the bot itself: the provider was down or
+ * an operator ended the run. The failure streak passes over them, so neither
+ * can switch a routine off.
+ */
+export const STREAK_EXEMPT_REASONS: ReadonlySet<string> = new Set([PROVIDER_UNAVAILABLE, STOPPED_BY_OPERATOR]);
+
+/**
  * Readers that speak the loop stop-reason vocabulary see a parked run as
  * blocked, taken from the deep-loop taxonomy rather than spelled here.
  */
@@ -169,6 +190,8 @@ export interface RunExit {
   needsYouItemId: string | null;
   /** Present when the run was refused before dispatch, so a refusal never reads as a failure. */
   refusal?: RefusalDetail | null;
+  /** What the reason alone does not say, such as the provider marker a wait matched. Absent or null when nothing more is known. */
+  detail?: string | null;
 }
 
 /** Why a run was refused before dispatch, apart from the stop reason the exit carries. */
@@ -244,6 +267,14 @@ export interface PostRunCause {
   detail: string | null;
 }
 
+/** The harness session a run's child ran in. */
+export interface HarnessSession {
+  kind: string;
+  id: string;
+  /** True when the run reopened the session a parked run left rather than starting its own. */
+  resumed: boolean;
+}
+
 /** The declared workflow and the step of it that produced a run. */
 export interface RunWorkflow {
   workflowId: string;
@@ -271,6 +302,10 @@ export interface RunRecord {
   postRunCauses?: PostRunCause[];
   /** The workflow step that produced the run. Null for a run no workflow started, and absent on a record written before the field. */
   workflow?: RunWorkflow | null;
+  /** True for a completed run whose answer said it found nothing worth telling. Absent on any other run. */
+  noUpdate?: boolean;
+  /** The harness session the child ran in, for a kind that names one, and whether the run reopened a parked run's session. Absent otherwise. */
+  harnessSession?: HarnessSession;
 }
 
 /** A record read back, with whether its run folder still exists. */
@@ -363,6 +398,18 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
     if (typeof exit.needsYouItemId !== 'string' || exit.needsYouItemId === '') {
       return { ok: false, reason: 'record-field-invalid', detail: 'exit.needsYouItemId' };
     }
+  }
+  if (record.harnessSession !== undefined) {
+    const session = record.harnessSession as unknown;
+    if (!isPlainObject(session) || typeof session.kind !== 'string' || typeof session.id !== 'string' || session.id === '' || typeof session.resumed !== 'boolean') {
+      return { ok: false, reason: 'record-field-invalid', detail: 'harnessSession' };
+    }
+  }
+  if (record.noUpdate !== undefined && typeof record.noUpdate !== 'boolean') {
+    return { ok: false, reason: 'record-field-invalid', detail: 'noUpdate' };
+  }
+  if (exit.detail !== undefined && !isNullableString(exit.detail)) {
+    return { ok: false, reason: 'record-field-invalid', detail: 'exit.detail' };
   }
   if (exit.refusal !== undefined && exit.refusal !== null) {
     const refusal = exit.refusal as unknown;

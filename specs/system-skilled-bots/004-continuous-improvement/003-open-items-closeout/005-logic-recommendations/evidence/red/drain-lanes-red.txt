@@ -1,0 +1,83 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/drain-lanes.vitest.ts (6 tests | 5 failed) 2872ms
+     × reads drainLanes from the config and refuses a value outside 1 to 8 2ms
+     × runs a quick bot beside a slow one when lanes are configured 464ms
+     × keeps two bots that write the shared checkout in one serial lane 463ms
+     × runs one bot's requests one after another inside its lane 457ms
+     × never runs more bots at once than the cap 465ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/drain-lanes.vitest.ts > drain lanes with a cap > reads drainLanes from the config and refuses a value outside 1 to 8
+Error: unknown-key
+ ❯ tests/drain-lanes.vitest.ts:65:27
+     63|   it('reads drainLanes from the config and refuses a value outside 1 t…
+     64|     const parsed = parseRepoConfig({ identity: 'acme/tool', drainLanes…
+     65|     if (!parsed.ok) throw new Error(parsed.reason);
+       |                           ^
+     66|     expect(parsed.value.drainLanes).toBe(3);
+     67|     expect(parseRepoConfig({ identity: 'acme/tool', drainLanes: 0 }).o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |process| tests/drain-lanes.vitest.ts > drain lanes with a cap > runs a quick bot beside a slow one when lanes are configured
+Error: unknown-key
+ ❯ send tests/drain-lanes.vitest.ts:33:23
+     31| function send(world: BotWorld, botId: string, eventId: string): string…
+     32|   const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: b…
+     33|   if (!sent.ok) throw new Error(sent.reason);
+       |                       ^
+     34|   return sent.value.requestId;
+     35| }
+ ❯ tests/drain-lanes.vitest.ts:73:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |process| tests/drain-lanes.vitest.ts > drain lanes with a cap > keeps two bots that write the shared checkout in one serial lane
+Error: unknown-key
+ ❯ send tests/drain-lanes.vitest.ts:33:23
+     31| function send(world: BotWorld, botId: string, eventId: string): string…
+     32|   const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: b…
+     33|   if (!sent.ok) throw new Error(sent.reason);
+       |                       ^
+     34|   return sent.value.requestId;
+     35| }
+ ❯ tests/drain-lanes.vitest.ts:88:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |process| tests/drain-lanes.vitest.ts > drain lanes with a cap > runs one bot's requests one after another inside its lane
+Error: unknown-key
+ ❯ send tests/drain-lanes.vitest.ts:33:23
+     31| function send(world: BotWorld, botId: string, eventId: string): string…
+     32|   const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: b…
+     33|   if (!sent.ok) throw new Error(sent.reason);
+       |                       ^
+     34|   return sent.value.requestId;
+     35| }
+ ❯ tests/drain-lanes.vitest.ts:99:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |process| tests/drain-lanes.vitest.ts > drain lanes with a cap > never runs more bots at once than the cap
+Error: unknown-key
+ ❯ send tests/drain-lanes.vitest.ts:33:23
+     31| function send(world: BotWorld, botId: string, eventId: string): string…
+     32|   const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: b…
+     33|   if (!sent.ok) throw new Error(sent.reason);
+       |                       ^
+     34|   return sent.value.requestId;
+     35| }
+ ❯ tests/drain-lanes.vitest.ts:110:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  21:22:29
+   Duration  3.30s (transform 280ms, setup 0ms, import 374ms, tests 2.87s, environment 0ms)
+
+EXIT 1

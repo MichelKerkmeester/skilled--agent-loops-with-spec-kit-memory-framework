@@ -301,6 +301,11 @@ type RunAuditedExecutorCommandInput = {
   // the stream, so a caller that keeps it names the path; without one the runner uses a
   // temporary file it removes once the stream has been read.
   stdoutLogPath?: string;
+  // Ends a running child early, read only by the asynchronous runner. When it fires, the
+  // child's group gets SIGTERM and, after the grace, SIGKILL, the same way a timeout ends it,
+  // and the run is recorded by how the child exited. The caller knows why it aborted, so it
+  // names the reason itself.
+  abortSignal?: AbortSignal;
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -1981,6 +1986,23 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       }, graceMs);
     }, timeoutMs);
 
+    // An abort ends the group the way a timeout does, without marking the run timed out.
+    let aborted = false;
+    const onAbort = (): void => {
+      if (aborted || settled) return;
+      aborted = true;
+      killProcessGroup(child.pid, 'SIGTERM');
+      if (graceTimer === undefined) {
+        graceTimer = setTimeout(() => {
+          killProcessGroup(child.pid, 'SIGKILL');
+        }, graceMs);
+      }
+    };
+    if (input.abortSignal !== undefined) {
+      if (input.abortSignal.aborted) onAbort();
+      else input.abortSignal.addEventListener('abort', onAbort, { once: true });
+    }
+
     // A child that exits without reading its whole prompt closes the pipe under the write,
     // and the EPIPE that follows would end this process. The child's exit status already
     // says how the run ended, so the write error itself is dropped.
@@ -2023,6 +2045,7 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       }
       settled = true;
       clearTimeout(timeoutTimer);
+      input.abortSignal?.removeEventListener('abort', onAbort);
       // A timed-out leader can die on SIGTERM while a child of its own ignores it, so the
       // grace timer is left to send the group its SIGKILL. It keeps this process alive until
       // it fires, so a caller with nothing left to do still ends that child before it exits.
