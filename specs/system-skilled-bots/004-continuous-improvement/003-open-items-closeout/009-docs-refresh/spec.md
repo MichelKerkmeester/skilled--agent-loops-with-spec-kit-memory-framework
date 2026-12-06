@@ -116,11 +116,11 @@ AssertionError: expected '1. Open BotFather at `https://t.me/Bo…' to be '1. Op
 | `.skilled/skills/system-skilled-bots/assets/screenshots/` | Modify | Re-captured pictures, indexes and contact sheets; `banner.png` deleted |
 | `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` | Modify | The `NO_COLOR` row names the binary's own read |
 | `.skilled/bin/bots.cjs` | Modify | One comment, same line count |
-| `.skilled/commands/README.txt` | Modify | The `:auto` and `:confirm` answer names the create checkpoint |
-| `.skilled/commands/bots/assets/bots-run-auto.yaml` | Modify | The `verb` input names the default run verb |
-| `.skilled/commands/bots/assets/bots-run-confirm.yaml` | Modify | The `verb` input names the default run verb |
-| `.skilled/commands/bots/assets/bots-run-presentation.txt` | Modify | The `verb` row names the default run verb |
+| `.skilled/commands/README.txt` | Modify | The create confirm sentence says each checkpoint its workflow defines |
+| `.skilled/commands/bots/assets/bots-run-auto.yaml`, `bots-run-confirm.yaml` and `bots-run-presentation.txt` | None on net | An alignment round dropped the default run verb note and the review round restored it |
 | `.skilled/commands/doctor/bots.md` | Modify | The setup leg passes `--repo "{root}"` |
+| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json` and its archive mirror under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-skilled-bots/` | Generated | The hub manifest re-minted for the shorter description |
+| `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` | Modify | The packet copy of the chat mockups, kept byte-identical to the crate copy |
 <!-- /ANCHOR:scope -->
 
 ---

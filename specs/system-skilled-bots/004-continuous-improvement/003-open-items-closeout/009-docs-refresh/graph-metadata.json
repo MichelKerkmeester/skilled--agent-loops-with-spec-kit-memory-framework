@@ -58,9 +58,9 @@
       "evidence/scenario-runs.md",
       ".skilled/commands/README.txt",
       ".skilled/commands/bots/assets/bots-run-auto.yaml",
-      ".skilled/commands/bots/assets/bots-run-confirm.yaml",
-      ".skilled/commands/bots/assets/bots-run-presentation.txt",
-      ".skilled/commands/doctor/bots.md"
+      ".skilled/commands/doctor/bots.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+      "evidence/pointers-verified.txt"
     ],
     "entities": [
       {
@@ -166,21 +166,21 @@
         "source": "derived"
       },
       {
-        "name": "bots-run-confirm.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/bots/assets/bots-run-confirm.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "bots-run-presentation.txt",
-        "kind": "file",
-        "path": ".skilled/commands/bots/assets/bots-run-presentation.txt",
-        "source": "derived"
-      },
-      {
         "name": "bots.md",
         "kind": "doc",
         "path": ".skilled/commands/doctor/bots.md",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "pointers-verified.txt",
+        "kind": "file",
+        "path": "evidence/pointers-verified.txt",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The close-out's children changed the CLI, the runtime and the screen faster than the docs followed",
     "created_at": "2026-12-05T14:20:24Z",
-    "last_save_at": "2026-12-06T13:41:10.420Z",
+    "last_save_at": "2026-12-06T13:58:12.507Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,10 +222,10 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b124b3b45b6526fa20b7fd73286b136e78129f961639816c8e4d09beac218abd",
+    "source_fingerprint": "sha256:46bec880384e9f1938b22fbe2215654a37df6427eb6773a59800a79652aa0b16",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "30825a9749a29e5689abfaf83b02edf783b72001154b4ae2ed5a844734b1120e",
+      "spec.md": "cbfdb9264cef1b6599b9b6fc35abe42a72d88cab6b868f5537edb8f9bb419c7e",
       "plan.md": "a2b88f60434c9df391ae070e049b7eef1e41ee91aa9c6020891cff83305a8668",
       "tasks.md": "1fa31c0ad59def76c2778e66a68145b2628fd33095c59ee954ee44bf637b1e1c",
       "decision-record.md": "f035c0b042fb60ddbe8e2023ce08f54f96ebf18a4a65558e85f1692898961132",
