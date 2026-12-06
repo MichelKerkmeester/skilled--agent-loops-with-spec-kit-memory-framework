@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.37.1
+version: 1.3.38.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1010,7 +1010,7 @@ Verify an until check sets completed only when it exits zero.
 #### Scenario Contract
 Prompt: `My bot should stop once its summary exists. Run it until that happens, then show me it refuses to run again.`
 
-Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed` and the three malformed bots exit 4 with `definition-malformed` naming their own reason.
+Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed` and the prose-only bot exits 0 and stays enabled and the two malformed bots exit 4 with `definition-malformed` naming their own reason.
 
 #### Test Execution
 > **Feature File:** [BOT-037](routines/until-outcome-completes.md)
@@ -1100,7 +1100,7 @@ Verify the ui verb refuses a missing crate and a missing binary, and the crate i
 #### Scenario Contract
 Prompt: `Show me what happens when the screen is not built, and prove the crate carries the right licence.`
 
-Expected signals: the first run exits 4 with `ui-unavailable`, the second exits 4 with `ui-not-built` and the build command, the stub run exits with the stub's own code, the licence line reads `license = "MIT"` and the source search finds no copied header.
+Expected signals: the first run exits 4 with `ui-unavailable`, the second exits 4 with `ui-not-built` and the build command, the stub run exits with the stub's own code, the licence line reads `license = "MIT AND Apache-2.0"` and the source search finds no copied header.
 
 #### Test Execution
 > **Feature File:** [BOT-043](terminal-screen/screen-refuses-without-binary.md)

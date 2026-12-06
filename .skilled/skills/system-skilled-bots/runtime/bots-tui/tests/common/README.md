@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 `tests/common` holds the helpers every integration test in the crate reaches for. `fixture.rs` builds a throwaway folder and the `Program` that runs the fake bots CLI inside it. `frames.rs` reads one frame out of a design document and pads it to the width the frame declares.
 
-A target uses the folder by declaring `mod common` at its own root. `answer_flow.rs`, `chat.rs`, `cli_client.rs`, `end_to_end.rs` and `panes.rs` each do that, then call `common::fixture::fixture` or `common::frames::load_frame`. The module roots that own a subfolder reach the same helpers through `super::common`, as `answer_flow/support.rs` and `chat/support.rs` do.
+A target uses the folder by declaring `mod common` at its own root. `answer_flow.rs`, `chat.rs`, `cli_client.rs`, `conversations.rs`, `end_to_end.rs`, `gallery.rs`, `golden.rs` and `panes.rs` each do that, then call `common::fixture::fixture` or `common::frames::load_frame`. The module roots that own a subfolder reach the same helpers through `super::common`, as `answer_flow/support.rs` and `chat/support.rs` do.
 
 ---
 

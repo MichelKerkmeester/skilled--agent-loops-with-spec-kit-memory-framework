@@ -1,7 +1,7 @@
 ---
 title: "BOT-182 -- bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed"
 description: "This scenario proves that bots ui --download, at a real terminal, names what it will download, check and install, reads a typed yes, installs the binary only when the release speaks the CLI's contract, its SHA-256 matches the release manifest and gh attestation verify ties it to the release workflow, refuses a tampered binary, a failed attestation and a missing gh with nothing installed, and refuses without a terminal."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-182 -- bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed
@@ -26,7 +26,7 @@ A host without cargo could not run the screen. The download is a supply chain st
 - Real user request: `Get me the terminal screen without installing Rust.`
 - Prompt: `Get me the terminal screen without installing Rust.`
 - Expected execution process: build a release folder and a throwaway Skilled tree, run the download under `expect`, check the installed binary, tamper with the release and run it again, run it with no terminal, run one bot, then remove the world.
-- Expected signals: the three offer lines, `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <hex>, installed at <path>`, `installed: bots-ui 0.1.0 contract 1`, `bots: ui-checksum-mismatch: ... nothing installed`, `tampered target: absent`, `bots: ui-download-needs-terminal` with `exit=4`, and a completed bot run.
+- Expected signals: the four offer lines, `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <hex>, installed at <path>`, `installed: bots-ui 0.1.0 contract 1`, `bots: ui-checksum-mismatch: ... nothing installed`, `tampered target: absent`, `bots: ui-download-needs-terminal` with `exit=4`, and a completed bot run.
 - Desired user-visible outcome: one yes gives a working screen binary, and a changed byte never lands.
 - Pass/fail: PASS if the verified binary installs and runs, the tampered one is refused with nothing written and the no-terminal run is refused. FAIL otherwise.
 

@@ -52,7 +52,7 @@ Run from the repository root.
 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The four tests of `tests/gallery.rs`:
+The five tests of `tests/gallery.rs`:
 
 - `every_component_has_every_state` fails when a component file under `src/components` has no row in `STATES`, when a row names a file no folder holds, when a component draws a number of states other than the count its row names, when an entry names a component with no row, or when one component draws the same state twice.
 - `every_state_draws` fails when a state leaves its whole area blank, and when a draw lands in a cell outside the area the entry names.

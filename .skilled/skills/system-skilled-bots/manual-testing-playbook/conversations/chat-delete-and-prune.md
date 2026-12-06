@@ -1,7 +1,7 @@
 ---
 title: "BOT-116 -- Chat delete removes one conversation and prune removes only the old ones"
 description: "This scenario validates the conversations for `BOT-116`. It holds two shell conversations and seeds one 400 days old, proves `--prune` refuses a missing or bad day count with exit 2 before anything is removed and a bot run may not prune, then removes only the old conversation with `--older-than 30` and one named conversation with `--delete`, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-116 -- Chat delete removes one conversation and prune removes only the old ones
@@ -119,7 +119,7 @@ rm -rf "$W" && unset -f pbots standin roles
 ### Turn 4 -- the delete
 
 - Expected: `removed standup` and `exit=0`, then `bots: no conversation standup, nothing removed` and `exit=0`.
-- Expected: the list holds one row, `pb-chat  cli  <time>`.
+- Expected: the list holds one row, `pb-chat  cli  <time>  first talk`.
 
 
 ### Expected

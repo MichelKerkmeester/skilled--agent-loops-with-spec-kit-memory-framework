@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.97.2
+version: 1.0.98.0
 ---
 
 # Architecture: system-skilled-bots
@@ -419,7 +419,7 @@ The skill is a parent hub: one advisor identity over four modes. `mode-registry.
 **Hub changes added later.**
 
 - Each mode's folder and mode id share one `skilled-bot-` name: `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/`. The commands stay `/bots:create`, `/bots:run`, `/bots:schedule` and `/bots:status`, and the CLI, the runtime and the crate did not change `[built: create-mode-rename]`.
-- `/bots:create` takes an optional `--recipe` that copies a ready definition, and the create aliases include workflow, loop, recipe and trigger words `[built: recipe-gallery]`.
+- `/bots:create` takes an optional `--recipe` that copies a ready definition, and the create aliases include recipe and trigger words, while workflow and loop phrases reach create only through the command bridge in `command-metadata.json` `[built: recipe-gallery]`.
 - Setup adds no mode and no slash command. An AI session has no tty, so it can run only the check form and name the command for the operator to type (`.skilled/bin/bots.cjs:2556`) `[built: first-run-setup]`.
 
 ---

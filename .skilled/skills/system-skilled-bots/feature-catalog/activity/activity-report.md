@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots activity"
   - "what every bot is doing"
   - "activity groups"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Activity report (bots activity)
@@ -86,7 +86,7 @@ The read refreshes the status index on the way, so a run that ended after the la
 | `.skilled/skills/system-skilled-bots/runtime/tests/live-run-token.vitest.ts` | Vitest | A lease whose pid is alive under another start time draws no working row, and a tokenless lease keeps the pid rule |
 | `.skilled/skills/system-skilled-bots/runtime/tests/actor.vitest.ts` | Vitest | The three sources, the pinned name on an unscheduled run and the refused names |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Vitest | The verb through the CLI, the two refusals and the payload keys |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/activity/activity-groups-seven-ids.md` | Manual playbook | The seven ids in one fixed order and the seven row fields |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/activity/activity-groups-seven-ids.md` | Manual playbook | The seven ids in one fixed order and the ten row fields |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/activity/actor-on-answer-and-record.md` | Manual playbook | The actor on the record and on the activity row |
 
 ---

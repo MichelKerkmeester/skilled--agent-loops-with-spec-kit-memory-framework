@@ -1,7 +1,7 @@
 ---
 title: "BOT-013 -- A run past its timeout fails with an environment class"
 description: "This scenario validates the manual runner for `BOT-013`. It focuses on a run that outlives `timeoutSeconds` being stopped at the bound and recorded as a timeout."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-013 -- A run past its timeout fails with an environment class
@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `BOT-013` and confirm th
 - Real user request: `My bot hangs. Show me the runner stops it at the timeout and says so.`
 - Prompt: `My bot hangs. Show me the runner stops it at the timeout and says so.`
 - Expected execution process: build the world with a slow bot, time one run, read the record, then remove the world.
-- Expected signals: stderr `bots: pb-slow run <run id> failed: timeout (class environment)` with `exit=1`, after roughly 5 seconds and well under 30.
+- Expected signals: stderr `bots: pb-slow run <run id> failed: timeout (class environment)` with `exit=1`, after about 10 seconds, its 5-second bound plus the 5-second kill grace, and well under 30.
 - Desired user-visible outcome: the operator sees the hang ended at the bound, with the reason named.
 - Pass/fail: PASS if exit 1, the timeout line, a wall time under 30 seconds and a record with reason `timeout` and class `environment`. FAIL if the run waits the full 30 seconds, completes or names another reason.
 
