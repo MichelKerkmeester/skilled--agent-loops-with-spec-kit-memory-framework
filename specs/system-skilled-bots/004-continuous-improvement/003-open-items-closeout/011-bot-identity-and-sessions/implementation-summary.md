@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
-    last_updated_at: "2026-12-06T09:30:00Z"
+    last_updated_at: "2026-12-06T10:00:00Z"
     last_updated_by: "crate-half"
-    recent_action: "Crate half built and run on stub and pi"
-    next_safe_action: "Coordinator's review of both halves closes AC-016"
+    recent_action: "Closed the crate review r2 findings and AC-016"
+    next_safe_action: "Coordinator merges both halves and resolves P2-6"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-011-bot-identity-and-sessions"
       parent_session_id: null
-    completion_pct: 95
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-bot-identity-and-sessions |
-| **Completed** | In progress: the runtime half and the crate half on 2026-12-06, the review pending |
+| **Completed** | 2026-12-06: the runtime half, the crate half and both review rounds; the P2-6 guide line is the coordinator's at merge |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -90,7 +90,7 @@ The crate half, under `.skilled/skills/system-skilled-bots/runtime/bots-tui/`:
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `src/state/identity.rs` | Created | `bot_alias`, `bot_name`, `bot_name_with_id`, `conversation_title`, `shown_title`, `RenamePrompt` |
+| `src/state/identity.rs` | Created | `trusted_aliases`, `rebuild_aliases` (the map on `State::aliases`), `bot_alias`, `bot_name`, `bot_name_with_id`, `conversation_title`, `shown_title`, `RenamePrompt` |
 | `src/model.rs` | Modified | `alias` on status rows and list payloads, `aliases` on the checkout, `title` and `titleSource` on list entries |
 | `src/text/mod.rs` | Modified | `title_line` and `TITLE_MAX_CHARS` |
 | `src/state/{mod,messages,status,chat}.rs` | Modified | The rename effect and reply, `Source::Rename`, the at-sign bot rows, the quiet once-per-message list read |
@@ -169,6 +169,17 @@ The crate half's review r1 returned REVISE with one P0, one P1 and seven P2. Eac
 - **P2-7:** the ruling id is gone from the test comment, and `title_line` counts kept characters in one pass.
 
 BOT-171 gained a confirm-line turn and BOT-175 a paste turn and a `--mouse` click turn. Both were rerun on the stub and on pi; all four final runs PASS. The first pi run of BOT-171 failed on timing only, so its bot now writes a longer answer.
+
+### Crate Review r2
+
+The crate half's review r2 passed with no P0, no P1 and six P2. Four were fixed in `116f91906a2`, one was measured and then fixed in `6cf70587c1d` by coordinator ruling, and one is the coordinator's at merge.
+
+- **P2-1:** the identity tests' last section is named `RENAME SAFETY AND ALIAS TRUST` and its ten cases drop the review-round label (`id_r1_*` became `id_*`). Only the captured raw output `evidence/red/crate-r1-red.txt` names the old cases, and it stays as captured.
+- **P2-2:** the shared-alias case expects the at-sign list to open, so its `@ace` check always runs. It passes, so the list does open.
+- **P2-3:** `chat_search_line` returns the prompt's own `rename_line` at unbounded width while the rename prompt is open. It only counts the row, so the old 48-cell text is never built.
+- **P2-5:** the screen keeps the quiet ten-second pace unless a read fails, a read brings new rows, or a key, paste or write lands, and the fixture minute has none of those (8 calls logged). The budget is now 11 at the quiet pace, and a pace set back to five seconds fails at 13 (`evidence/r2-crate-quiet-pace-mutation.txt`). The quit and the folder removal run before the count is judged.
+- **P2-4:** measured first with a throwaway release bench, not committed: at 200 aliased bots a 120x40 chat frame took 12.0 ms, against 0.85 ms with no aliases, so about 11 ms was alias work. By coordinator ruling the trusted aliases are now built once per read into `State::aliases`, after the status rows are final, and `bot_alias` is one lookup. The same frame now takes 0.84 ms. A new case failed first (`evidence/red/crate-r2-alias-map-red.txt`) and the existing alias tests are unchanged.
+- **P2-6:** the USER-GUIDE sentence on a `-` title and the version line are the coordinator's at merge.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -212,6 +223,11 @@ BOT-171 gained a confirm-line turn and BOT-175 a paste turn and a `--mouse` clic
 | Crate review r1 fmt and clippy `-D warnings` | Both exit 0 |
 | Crate review r1 playbook validator | `scenarios=155 categories=19 operator=149 violations=0` |
 | Crate review r1 scenario reruns | BOT-171 stub r5 and pi r6, BOT-175 stub and pi r5, all PASS (`evidence/scenario-runs.md`) |
+| Crate review r2 red before green | `evidence/red/crate-r2-alias-map-red.txt` 1 failed, exit 101; `evidence/r2-crate-alias-map-green.txt` 40 passed, exit 0 |
+| Crate review r2 `cargo test --locked` under `suite-lock.sh` | 16 targets, 1210 passed, 0 failed, 1 ignored, exit 0 (baseline 1209 passed, 1 ignored; +1), `evidence/r2-crate-gates.txt` |
+| Crate review r2 fmt, clippy `-D warnings`, playbook validator | fmt 0, clippy 0, `scenarios=155 categories=19 operator=149 violations=0` (baseline 155/0) |
+| Crate review r2 quiet-pace mutation | Quiet pace set to five seconds: 13 calls against the budget of 11, exit 101 (`evidence/r2-crate-quiet-pace-mutation.txt`) |
+| Crate review r2 alias cost | Release, 200 aliased bots, 120x40 chat frame: 12.0 ms before, 0.84 ms after; 200 `bot_alias` calls 11.2 ms before, 11 µs after |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -223,6 +239,7 @@ BOT-171 gained a confirm-line turn and BOT-175 a paste turn and a `--mouse` clic
 2. **The alias checker findings are not in the checker's hard-invariant list.** Decided by the coordinator after review r1: they stay out, with no one-defect fixtures, because they already fail the check by name.
 3. **A rename from the screen to a title starting with `-` is refused.** The CLI's option parser reads it as an option and prints `option --rename needs a value`, which the screen shows on the notice row. The runtime lane's fix, which adds `rename` to the CLI's free-text options in `.skilled/bin/bots.cjs`, closes this; the screen needs no change, since it already passes the title as one argument. The USER-GUIDE line that names the refusal is left for the coordinator's merge of that fix.
 4. **An `AGENTS.md` added after the approval holds every unattended run** until `bots enable`, an install or a hand run approves it. That is the intent, and the refusal names the file.
+5. **The alias cost was measured with a throwaway bench, not a committed one.** Command: `cargo test --locked --release --test zz_alias_bench -- --nocapture` over a test that lands 200 aliased bot rows and times 20 chat frames at 120x40. Before the alias map: 200 `bot_alias` calls 11.2 ms and a frame 12.0 ms, against 0.85 ms with no aliases. After it: 11 µs and 0.84 ms. Numbers are in `evidence/r2-crate-gates.txt`. No test pins the frame time, so a later change that recomputes aliases per name would only show in a new measurement.
 <!-- /ANCHOR:limitations -->
 
 ---

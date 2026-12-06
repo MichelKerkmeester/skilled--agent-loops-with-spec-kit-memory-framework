@@ -1,0 +1,17 @@
+# 2026-12-06T09:43:02Z. At 116f91906a2 plus the new test. command: cargo test --locked --test chat id_the_trusted_aliases_are_built_when_a_read_lands
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.58s
+     Running tests/chat.rs (target/debug/deps/chat-f2bba2e1178df160)
+running 1 test
+test identity::id_the_trusted_aliases_are_built_when_a_read_lands ... FAILED
+failures:
+---- identity::id_the_trusted_aliases_are_built_when_a_read_lands stdout ----
+thread 'identity::id_the_trusted_aliases_are_built_when_a_read_lands' (303060948) panicked at tests/chat/identity.rs:980:5:
+assertion `left == right` failed: a drawn name worked the aliases out again
+  left: "other"
+ right: "helper"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    identity::id_the_trusted_aliases_are_built_when_a_read_lands
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 203 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test chat`
+exit=101

@@ -39,7 +39,7 @@
       "agents"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -60,7 +60,7 @@
       "evidence/r2/red-titles.txt",
       "evidence/r2/green-titles.txt",
       "evidence/red/crate-r1-red.txt",
-      "evidence/red/crate-identity-red.txt"
+      "evidence/r2-crate-quiet-pace-mutation.txt"
     ],
     "entities": [
       {
@@ -178,9 +178,9 @@
         "source": "derived"
       },
       {
-        "name": "crate-identity-red.txt",
+        "name": "r2-crate-quiet-pace-mutation.txt",
         "kind": "file",
-        "path": "evidence/red/crate-identity-red.txt",
+        "path": "evidence/r2-crate-quiet-pace-mutation.txt",
         "source": "derived"
       },
       {
@@ -202,7 +202,7 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
+        "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
     "created_at": "2026-12-05T23:08:40Z",
-    "last_save_at": "2026-12-06T09:26:45.217Z",
+    "last_save_at": "2026-12-06T09:47:55.347Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e123ef0e857a90876bc78f625c4d6f66ceeb11075d2fdda63119d15425f2049c",
+    "source_fingerprint": "sha256:eee72652d3a80cfc7fc141dc79054a35a187d447fbec9da0d8db292f4db8eecd",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2214aa2910cfbbe1e647a9986f80e95ddcd1dc4d7cec198d57bf6c02a3f25b89",
+      "spec.md": "651d09cddca201f3c6f7b18882c5b5c9864a2091e549df3530a7c7f0cb156d28",
       "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
-      "tasks.md": "b4d832b412035af4fb9d2eb2d4777d98681ec9421f4c155697bf34895277795b",
-      "decision-record.md": "e8572d7dab4d81fe2f214a6667232315f8fcbdd3b4620bcd3227118453be27ee",
-      "implementation-summary.md": "2b414627e682a693a7ff479830de933cefa5375916965c07709b896e3c335bdf"
+      "tasks.md": "c4e6261ecb197e0a892080c65d28ed147d0837aea28b13d83c149facdf0f2136",
+      "decision-record.md": "821a6ba381f79c6f9c29004aa768fc1c698b99b0e993732da3f21b472e55f9be",
+      "implementation-summary.md": "c79b6aab3ffbd640e17eefb73a730b8fe1e98973f3197ecb75a4224492f11b08"
     },
     "last_active_at": null
   }

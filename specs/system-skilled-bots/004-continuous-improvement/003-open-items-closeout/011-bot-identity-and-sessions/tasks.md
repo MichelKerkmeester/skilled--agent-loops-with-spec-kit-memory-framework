@@ -87,6 +87,11 @@ contextType: "general"
 - [x] T038 Crate review r1 fixes: the rename prompt stays on the conversation shown, aliases trusted only when unique, paste, narrow prompt, picker id, list read never quiet, write confirmations name alias and id, linear title cleaner. Verify: `evidence/red/crate-r1-red.txt` 10 failed, then the locked run 1209 passed.
 - [x] T039 Crate review r1 docs: ADR-005, crate and module READMEs, USER-GUIDE, catalog, BOT-171 and BOT-175. Verify: validator `scenarios=155 violations=0`.
 - [x] T040 Crate review r1 reruns of BOT-171 and BOT-175 on stub and pi through `pi-worker.sh`. Verify: `evidence/scenario-runs.md` r5 and r6 rows PASS.
+- [x] T041 Crate review r2 P2-1 and P2-2: the identity test section is named for what it covers, the ten cases drop the round label, and the shared-alias case expects the at-sign list to open (`RT/bots-tui/tests/chat/identity.rs`). Verify: `cargo test --locked --test chat identity::` 39 passed in `116f91906a2`.
+- [x] T042 Crate review r2 P2-3: `chat_search_line` no longer builds the old 48-cell rename text (`RT/bots-tui/src/layout/chat.rs`). Verify: the full locked run passes.
+- [x] T043 Crate review r2 P2-5: the quiet-minute PTY test budgets at the quiet pace (11) and cleans up before it judges (`RT/bots-tui/tests/pty_smoke.rs`). Verify: it passes with 8 calls; `evidence/r2-crate-quiet-pace-mutation.txt` fails it at 13 with the quiet pace set to five seconds.
+- [x] T044 Crate review r2 P2-4, by coordinator ruling: the trusted alias map is built once per read into `State::aliases` and `bot_alias` is one lookup (`RT/bots-tui/src/state/identity.rs`, `src/state/mod.rs`, `src/update/reads.rs`). Verify: red `evidence/red/crate-r2-alias-map-red.txt`, green `evidence/r2-crate-alias-map-green.txt` 40 passed; release frame at 200 aliased bots 12.0 ms before, 0.84 ms after.
+- [x] T045 Crate review r2 gate. Verify: `evidence/r2-crate-gates.txt`: 16 targets, 1210 passed, 0 failed, 1 ignored, exit 0; fmt and clippy 0; validator 155/0; strict `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -94,9 +99,9 @@ contextType: "general"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed: every scenario row in `evidence/scenario-runs.md` is PASS or a SKIP naming its blocker
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed: every scenario row in `evidence/scenario-runs.md` is PASS or a SKIP naming its blocker
 <!-- /ANCHOR:completion -->
 
 ---

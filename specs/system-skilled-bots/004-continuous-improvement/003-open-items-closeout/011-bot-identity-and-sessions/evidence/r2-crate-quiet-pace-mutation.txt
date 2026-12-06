@@ -1,0 +1,28 @@
+# 2026-12-06T09:39:01Z. Mutation: src/update/reads.rs quiet pace set from 10_000 to 5_000 ms, then reverted.
+# command: cargo test --locked --test pty_smoke a_quiet_minute
+running 1 test
+test a_quiet_minute_starts_few_cli_calls has been running for over 60 seconds
+test a_quiet_minute_starts_few_cli_calls ... FAILED
+failures:
+---- a_quiet_minute_starts_few_cli_calls stdout ----
+thread 'a_quiet_minute_starts_few_cli_calls' (302965455) panicked at tests/pty_smoke.rs:3616:5:
+a quiet minute started 13 bots calls, over the budget of 11:
+chat --list --json --repo <tmp>/repo -- archive
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+inbox --json --with activity,status --repo <tmp>/repo
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    a_quiet_minute_starts_few_cli_calls
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 36 filtered out; finished in 61.17s
+error: test failed, to rerun pass `--test pty_smoke`
+exit=101

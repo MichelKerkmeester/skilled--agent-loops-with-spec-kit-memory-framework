@@ -11,17 +11,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
-    last_updated_at: "2026-12-06T09:00:00Z"
-    last_updated_by: "create-goal"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_at: "2026-12-06T10:00:00Z"
+    last_updated_by: "crate-half"
+    recent_action: "Closed on the crate review r2 PASS"
+    next_safe_action: "Coordinator merges both halves"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "create-goal-011-bot-identity-and-sessions"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -58,11 +58,11 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 <!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
 
-- [ ] `node .skilled/bin/bots.cjs chat <bot> --rename <title>` exits 0, and `node .skilled/bin/bots.cjs chat --list` then prints `<title>` for that conversation, while a new conversation lists a title taken from its first message.
-- [ ] Two bots in one checkout whose `BOT.md` files carry the same `alias` make `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>` exit 1 with a `FAIL:` line naming the duplicate alias.
-- [ ] `(cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck)` exits 0 with cases for the derived title, the rename, `@<alias>` addressing and `AGENTS.md` text placed ahead of the `BOT.md` body, each of which failed before its fix.
-- [ ] `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` exits 0 with cases for the Chat tab title, its rename key and the alias shown in place of the id.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions --strict` prints `RESULT: PASSED`.
+- [x] `node .skilled/bin/bots.cjs chat <bot> --rename <title>` exits 0, and `node .skilled/bin/bots.cjs chat --list` then prints `<title>` for that conversation, while a new conversation lists a title taken from its first message.
+- [x] Two bots in one checkout whose `BOT.md` files carry the same `alias` make `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>` exit 1 with a `FAIL:` line naming the duplicate alias.
+- [x] `(cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck)` exits 0 with cases for the derived title, the rename, `@<alias>` addressing and `AGENTS.md` text placed ahead of the `BOT.md` body, each of which failed before its fix.
+- [x] `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` exits 0 with cases for the Chat tab title, its rename key and the alias shown in place of the id.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -83,9 +83,9 @@ and findings belong here.
 | Runtime half: titles, rename, alias, `AGENTS.md` | Done | `evidence/red/` red, then green; `runtime/tests/bot-identity.vitest.ts` 15 passed |
 | Runtime scenarios BOT-160 to BOT-167 | Done | `evidence/scenario-runs.md`: 16 final rows PASS on stub and pi |
 | Runtime gate | Done | `evidence/gates.txt`: 1830 passed in 96 files, typecheck 0, validator 134/0, strict PASSED |
-| Crate half: aliases, titles, the `t` rename, at-sign bot names | Done | `evidence/red/crate-*.txt` red, then green; `evidence/crate-gates.txt` 1198 passed in 16 targets, fmt and clippy 0 |
+| Crate half: aliases, titles, the `t` rename, at-sign bot names | Done | `evidence/red/crate-*.txt` red, then green; `evidence/crate-gates.txt` 1198 passed in 16 targets; after review r1 1209; after review r2 `evidence/r2-crate-gates.txt` 1210 passed, 0 failed, 1 ignored in 16 targets (baseline 1209), fmt 0, clippy `-D warnings` 0, validator 155/0, strict PASSED |
 | Crate scenarios BOT-170 to BOT-179 | Done | `evidence/scenario-runs.md` crate-half rows on stub and pi |
-| Coordinator's review (AC-016) | Pending | - |
+| Coordinator's review (AC-016) | Done | Crate review r2 PASS, 0 P0, 0 P1, 6 P2; P2-1, 2, 3 and 5 fixed in `116f91906a2`, P2-4 fixed in `6cf70587c1d`, P2-6 at merge |
 
 ### Deviations and findings
 

@@ -1,0 +1,48 @@
+# 2026-12-06T09:46:53Z. Crate review r2 gate at 6cf70587c1d, crate dir .skilled/skills/system-skilled-bots/runtime/bots-tui
+# command: suite-lock.sh <crate> cargo test --locked
+     Running unittests src/lib.rs (target/debug/deps/bots_tui-3fe2326a1898cc03)
+test result: ok. 582 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.36s
+     Running unittests src/main.rs (target/debug/deps/bots_ui-3bc995afc3ec4447)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/answer_flow.rs (target/debug/deps/answer_flow-13150469812dbb89)
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+     Running tests/architecture.rs (target/debug/deps/architecture-fe6a1295c53e8179)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+     Running tests/chat.rs (target/debug/deps/chat-f2bba2e1178df160)
+test result: ok. 204 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.34s
+     Running tests/cli_client.rs (target/debug/deps/cli_client-29b740e764ba1354)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.04s
+     Running tests/conversations.rs (target/debug/deps/conversations-39b2300989fc42ce)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/end_to_end.rs (target/debug/deps/end_to_end-f56f1e3aad618450)
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+     Running tests/gallery.rs (target/debug/deps/gallery-583f5a061573de8e)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s
+     Running tests/golden.rs (target/debug/deps/golden-4a5dd453e910d723)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s
+     Running tests/interposer.rs (target/debug/deps/interposer-fe8b378b2d510c99)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.99s
+     Running tests/notices.rs (target/debug/deps/notices-f06d6f16804f9c05)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/panes.rs (target/debug/deps/panes-f0429eac747875a7)
+test result: ok. 142 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.27s
+     Running tests/pty_smoke.rs (target/debug/deps/pty_smoke-9c3da498f2b497f1)
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 64.83s
+     Running tests/render_keys.rs (target/debug/deps/render_keys-f8fa24a0e15f01ce)
+test result: ok. 126 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.54s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+# total: 16 targets, 1210 passed, 0 failed, 1 ignored (baseline 1209 passed, 1 ignored; +1 alias-map test)
+# cargo fmt --check: exit 0
+# cargo clippy --all-targets -- -D warnings: exit 0
+# playbook validator: scenarios=155 categories=19 operator=149 routing_gold_excluded=6 violations=0 warnings=0, exit 0 (baseline 155/0)
+# P2-4 bench (throwaway, not committed), cargo test --locked --release --test zz_alias_bench -- --nocapture, 200 aliased bots, 120x40 chat frame, mean of 20:
+#   # before the alias map (at 116f91906a2), release, 200 bots, aliased:
+#   MEASURE 200 bots: bot_alias x200 = 11.196404ms; chat frame = 12.046739ms; at-list matches = 41ns; chat frame with at-list open = 12.058664ms
+#   # before, release, 200 bots, no aliases (NOALIAS=1):
+#   MEASURE 200 bots: bot_alias x200 = 45.26µs; chat frame = 846.858µs; at-list matches = 56ns; chat frame with at-list open = 810.554µs
+#   # after the alias map, release, 200 bots, aliased:
+#   MEASURE 200 bots: bot_alias x200 = 11.066µs; chat frame = 836.662µs; at-list matches = 52ns; chat frame with at-list open = 790.347µs
+#   # after, release, no aliases (NOALIAS=1):
+#   MEASURE 200 bots: bot_alias x200 = 356ns; chat frame = 826.756µs; at-list matches = 54ns; chat frame with at-list open = 805.66µs
+# validate.sh --strict (after the docs edits and repair-derived): Errors 0, Warnings 0, RESULT: PASSED
