@@ -1,7 +1,7 @@
 ---
 title: "BOT-174 -- A hostile, long or wide conversation title draws safely inside the pane"
 description: "This scenario proves that a conversation title holding a terminal escape and a direction override draws as plain text with neither taking effect, and that a long title of wide characters is cut inside the pane title without breaking its rule."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-174 -- A hostile, long or wide conversation title draws safely inside the pane
@@ -26,7 +26,7 @@ A title is text the screen did not write: a hand edit, a bug or a crafted file c
 - Real user request: `Make sure a strange session title cannot break my screen.`
 - Prompt: `Make sure a strange session title cannot break my screen.`
 - Expected execution process: build the world, write the two titles, open the screen at three sizes, read the pane title each time, exit, remove the world.
-- Expected signals: a pane title holding `Ship evil plan` with the screen not cleared and no reversed text, and a wide title ending `…` with the rule's `╮` at the last column at 80, 120 and 140 columns.
+- Expected signals: a pane title holding `Ship evil plan` with the screen not cleared and no reversed text, and a wide title ending `…` with the rule's `╮` in the frame's last column at 80, 120 and 140 columns.
 - Desired user-visible outcome: any title draws as harmless text that fits.
 - Pass/fail: PASS if neither escape nor override takes effect and the wide title fits at every width. FAIL if the screen clears, text reverses, the rule breaks or the screen exits.
 
@@ -105,7 +105,7 @@ cd / && rm -rf "$W" && unset -f bot
 ### Turn 1 -- the wide title fits at every width
 
 - Action: open the screen at 140 columns by 30 rows on the Chat tab with `pb-chat`'s own conversation and copy the pane's top rule. Resize to 120 by 30, then 80 by 24, and copy it each time.
-- Expected: at each width the rule's title starts `helper · 漢漢`, is cut with `…`, ends with the count `2 messages` or is cut before it, and the rule's last character `╮` stands in the pane's last column. The screen does not exit.
+- Expected: at each width the rule's title starts `helper · 漢漢`, is cut with `…`, ends with the count `2 messages` or is cut before it, and the rule's last character `╮` stands in the frame's last column, one column in from the window's right edge, the same column at every width. The screen does not exit.
 
 ### Turn 2 -- the hostile title draws as text
 
@@ -114,7 +114,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Expected
 
-- The wide title is cut with `…` and the rule ends in its last column at three widths.
+- The wide title is cut with `…` and the rule ends in the frame's last column at three widths.
 - The hostile title reads `Ship evil plan` with no effect on the screen.
 
 ### Evidence

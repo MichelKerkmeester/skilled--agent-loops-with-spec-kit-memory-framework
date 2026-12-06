@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
     "created_at": "2026-12-05T23:08:40Z",
-    "last_save_at": "2026-12-06T08:20:31.762Z",
+    "last_save_at": "2026-12-06T08:28:24.195Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,13 +222,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:582b3d6f3cf3a6c6e7eb59585b63da0daddea4283063d8b90598bd05d462b054",
+    "source_fingerprint": "sha256:7851baca6618e9068469951d756a2097e5b4d5b64df03cbcaad1af6098258c85",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2214aa2910cfbbe1e647a9986f80e95ddcd1dc4d7cec198d57bf6c02a3f25b89",
       "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
       "tasks.md": "e56d90b9b59cbd5057aab9b2b117637d817174a0e78f27282fd90f7794236330",
-      "decision-record.md": "5262a471d87cc8bfb0f64d63c836e422df19b9932ec2e19128b6eb6ff4a0e6cd",
+      "decision-record.md": "5b39d582a1990fc242c4e2836e7f13163deed020446b3e92125f8586b75d233b",
       "implementation-summary.md": "e64fbfe9e42c52797fa1d75950da8aa03b1dfab606b64123a11da50165405556"
     },
     "last_active_at": null
