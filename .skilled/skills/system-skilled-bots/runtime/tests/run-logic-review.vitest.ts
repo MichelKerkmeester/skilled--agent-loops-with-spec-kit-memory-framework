@@ -71,7 +71,8 @@ describe('the stall watchdog', () => {
     const world = botWorld();
     stallBot(world);
     const outcome = await runBot(world.input('stall-bot', { buildCommand: quietWorker, controlPollMs: 50, minuteMs: 200 }));
-    expect(outcome).toMatchObject({ kind: 'completed' });
+    // The outcome is the message, so a failure names its reason and detail instead of the kind alone.
+    expect(outcome, JSON.stringify(outcome)).toMatchObject({ kind: 'completed' });
   }, 60_000);
 
   it('refuses a stall bound for a kind that writes nothing until it ends', () => {
