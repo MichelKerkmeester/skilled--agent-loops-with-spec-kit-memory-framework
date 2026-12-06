@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.97.1
+version: 1.0.97.2
 ---
 
 # Architecture: system-skilled-bots
@@ -834,7 +834,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 - `bots setup` uses the same pre-parse check (`.skilled/bin/bots.cjs:2460`) `[built: first-run-setup]`.
 - `bots workflow approve` is refused by its own bar before its arguments are parsed `[built: declared-chain]`. `bots intake` is in the refused set, refused before its arguments are parsed `[built: event-intake]`.
 - `bots grants` is refused in every form before its arguments are parsed, and the standing answer is a form of `bots answer`, which is already refused `[built: grants-and-skills]`.
-- The screen's new run, pause, resume, enable and disable commands go through the CLI, so the twelve-verb check already covers them `[built: screen-commands]`.
+- The screen's new run, stop, pause, resume, enable and disable commands go through the CLI, so the twelve-verb check already covers them `[built: screen-commands]`.
 - A workflow chain does not weaken the rule. The drain process queues the next step, and the drain is not a bot's child `[built: declared-chain]`.
 - `bots runs` and `bots workflow check` are reads and stay open `[built: record-provenance]` `[built: declared-workflows]`.
 
