@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 11: bot-identity-and-sessions"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Three setup tasks, eight implementation tasks and thirty-six verification tasks that add bot aliases and chat session titles across the runtime and the crate, from the AGENTS.md read to the review rounds."
 trigger_phrases:
   - "bot identity and sessions tasks"
 importance_tier: "normal"

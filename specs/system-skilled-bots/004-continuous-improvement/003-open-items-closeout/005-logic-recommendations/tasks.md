@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 5: logic-recommendations"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Three setup tasks, twelve implementation tasks and eleven verification tasks that build the run-control recommendations, from provider outage waits and postchecks to drain lanes and routine continuation."
 trigger_phrases:
   - "logic recommendations tasks"
   - "run control tasks"

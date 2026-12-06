@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 9: docs-refresh"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Three setup tasks, ten implementation tasks and three verification tasks that refresh the docs, from the re-pointed bots.cjs pointers and the 33 alignment findings to the component pictures and indexes."
 trigger_phrases:
   - "docs refresh tasks"
 importance_tier: "important"

@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 4: channel-history-system"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Three setup tasks, fourteen implementation tasks and twenty-two verification tasks that give each chat channel its own conversation with reset, delete, prune and search, from the ADRs to the isolation tests."
 trigger_phrases:
   - "channel history system tasks"
 importance_tier: "important"

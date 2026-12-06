@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 6: terminal-ux-recommendations"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Three setup tasks, eight implementation tasks and eight verification tasks that add the terminal UX recommendations, from the attention sort and unseen marks to the notice rings and the footer action."
 trigger_phrases:
   - "terminal ux recommendations tasks"
 importance_tier: "normal"
