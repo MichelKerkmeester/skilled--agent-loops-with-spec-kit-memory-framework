@@ -24,14 +24,14 @@ pub struct BotId(pub String);
 /// The four tabs in Alt+1..4 order.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum Tab {
-    /// The activity tab, the one the screen opens on.
+    /// The activity tab.
     #[default]
     Activity,
     /// The inbox tab.
     Inbox,
     /// The routines tab.
     Routines,
-    /// The chat tab, which reads the chosen bot's conversation.
+    /// The chat tab, the one the screen opens on, which reads the chosen bot's conversation.
     Chat,
 }
 
