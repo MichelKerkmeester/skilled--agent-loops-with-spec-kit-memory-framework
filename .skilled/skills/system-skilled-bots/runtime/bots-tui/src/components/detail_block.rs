@@ -325,7 +325,7 @@ pub fn activity_detail(
     let separator = look.glyph(|glyphs| glyphs.separator);
     let arrow = look.glyph(|glyphs| glyphs.arrow_to);
     let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![header_line(
-        &row.bot_id,
+        &bot_name_with_id(state, &row.bot_id),
         activity_now(state, row, look),
         width,
         look,
@@ -860,7 +860,8 @@ pub fn chat_detail(
         .rev()
         .find(|message| message.role == Role::Bot)
     {
-        let mut value = format!("{} {separator} {}", reply.bot_id, clock(&reply.at));
+        let name = crate::state::bot_name(state, &reply.bot_id);
+        let mut value = format!("{name} {separator} {}", clock(&reply.at));
         if reply.text.starts_with("needs you: ") {
             value.push_str(&format!(" {separator} needs you"));
         } else if reply.text.starts_with("failed: ") {

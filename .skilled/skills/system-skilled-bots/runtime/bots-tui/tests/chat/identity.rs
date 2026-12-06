@@ -737,3 +737,51 @@ fn id_a_reply_from_an_addressed_bot_names_its_alias() {
     assert!(drawn.contains("  dee \u{b7}"), "{drawn}");
     assert!(drawn.contains("\u{2192} dee"), "{drawn}");
 }
+
+/// The Routines rows name a bot by its alias, the detail column's head keeps the id beside it, and
+/// the Chat tab's ask row names the asking bot by its alias.
+#[test]
+fn id_routines_the_detail_head_and_the_ask_row_name_the_alias() {
+    let mut state = support::base(120, 30);
+    land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(aliased_status(&[("hello", "helper"), ("digest", "dee")])),
+    );
+    let routines: bots_tui::model::RoutinesPayload = serde_json::from_str(
+        &std::fs::read_to_string(support::payload_path("routines.json")).expect("reads"),
+    )
+    .expect("parses");
+    land(
+        &mut state,
+        Surface::Routines,
+        Payload::Routines(routines.routines),
+    );
+    state.active_tab = Tab::Routines;
+    let drawn = draw_frame(&state, 90, 30).join("\n");
+    assert!(drawn.contains("\u{2713} dee"), "{drawn}");
+    assert!(!drawn.contains("\u{2713} digest"), "{drawn}");
+
+    let activity: ActivityPayload = serde_json::from_str(
+        &std::fs::read_to_string(support::payload_path("activity.json")).expect("reads"),
+    )
+    .expect("parses");
+    land(
+        &mut state,
+        Surface::Activity,
+        Payload::Activity(activity.groups),
+    );
+    state.active_tab = Tab::Activity;
+    let drawn = draw_frame(&state, 120, 30).join("\n");
+    assert!(drawn.contains("helper (hello)"), "{drawn}");
+
+    // The ask row stands above the composer only beside the bots column, in a tall body.
+    state.active_tab = Tab::Chat;
+    state.size = Size {
+        cols: 140,
+        rows: 40,
+    };
+    land_chat(&mut state, "chat-transcript.json");
+    let drawn = draw_frame(&state, 140, 40).join("\n");
+    assert!(drawn.contains("helper asks: Ship the release?"), "{drawn}");
+}

@@ -441,7 +441,10 @@ fn facts(state: &State, item: &InboxItem) -> String {
         Some(at) => age_label(state.now, at),
         None => "?".to_string(),
     };
-    let mut parts = vec![printable(&item.bot_id), age];
+    let mut parts = vec![
+        printable(&crate::state::bot_name_with_id(state, &item.bot_id)),
+        age,
+    ];
     if item.state != ItemState::Open {
         parts.push(printable(item.state.as_str()));
     }

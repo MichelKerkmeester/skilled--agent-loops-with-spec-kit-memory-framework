@@ -108,7 +108,11 @@ fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Lin
         vec![
             Span::styled(format!("{mark} "), look.role(|roles| roles.mark_needs_you)),
             Span::styled(
-                format!("{} asks: {}", printable(&bot.0), printable(&item.question)),
+                format!(
+                    "{} asks: {}",
+                    printable(&crate::state::bot_name(state, &bot.0)),
+                    printable(&item.question)
+                ),
                 look.role(|roles| roles.row),
             ),
             Span::styled(
