@@ -87,7 +87,8 @@ pub struct ChatView {
     pub history_index: Option<usize>,
     /// The bot whose conversation last set the history.
     pub history_bot: Option<BotId>,
-    /// How many display lines the transcript window sits above its bottom, 0 at the bottom.
+    /// How many display lines the transcript window sits above the line its view at rest ends on,
+    /// which counts a turn too tall for the window in, so 0 is the view at rest.
     pub scroll_from_bottom: usize,
     /// The send in flight, absent when none is out.
     pub sending: Option<ChatSending>,

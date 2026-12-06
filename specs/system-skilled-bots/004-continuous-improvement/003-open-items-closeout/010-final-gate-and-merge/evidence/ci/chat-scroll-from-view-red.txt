@@ -1,0 +1,52 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat tx_26_page_up_and_down
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test tx_26_page_up_and_down_leave_no_line_undrawn ... FAILED
+
+failures:
+
+---- tx_26_page_up_and_down_leave_no_line_undrawn stdout ----
+
+thread 'tx_26_page_up_and_down_leave_no_line_undrawn' (319141152) panicked at tests/chat.rs:2022:9:
+the page at scroll 22 skips over the line 29 the window drew before it: [29..48, 8..26, 0..18]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tx_26_page_up_and_down_leave_no_line_undrawn
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test chat`
+
+exit: 101
+
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat tx_26_the_first_up
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test tx_26_the_first_up_on_a_tall_reply_stays_on_the_lines_in_view ... FAILED
+
+failures:
+
+---- tx_26_the_first_up_on_a_tall_reply_stays_on_the_lines_in_view stdout ----
+
+thread 'tx_26_the_first_up_on_a_tall_reply_stays_on_the_lines_in_view' (319141180) panicked at tests/chat.rs:2120:5:
+assertion `left == right` failed: one Up from rest opens the scrolled window over the at-rest one
+  left: 1
+ right: 31
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tx_26_the_first_up_on_a_tall_reply_stays_on_the_lines_in_view
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test chat`
+
+exit: 101
+

@@ -161,8 +161,8 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Main screen | `Alt+T` | Open the theme list. `Up` and `Down` preview the theme under the cursor on the whole screen, `Enter` keeps it and `Esc` puts back the theme the list opened on. Without Option as Meta the `--theme` flag is the fallback |
 | Chat tab | `Alt+H` | Turn the colouring of a reply's fenced code blocks off and back on |
 | Main screen and inbox | `Esc` | Return to the tab and row a drill left, after `Enter` on a Routines row or a needs-you Activity row, while footer line 1 reads `Esc back`. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next one returns. A tab key or the menu's bot command drops the way back, and with no drill pending `Esc` does nothing |
-| Chat tab | `Up` and `Down` | Scroll the transcript one line |
-| Chat tab | `PgUp` and `PgDn` | Scroll the transcript one window |
+| Chat tab | `Up` and `Down` | Scroll the transcript one line. Up from the window at rest opens the window at the line that window ends on, and Down takes it back to rest rather than to the lines a turn too tall for the window left under it |
+| Chat tab | `PgUp` and `PgDn` | Scroll the transcript one window keeping one line in view, so the first line the window drew is the last line it draws. The page up from rest ends on the line the window at rest opened on |
 | Chat tab | `Home` and `End` | Jump to the first message or to the newest, which follows new messages again |
 | Chat tab, also typing | `Ctrl+F` | Search the transcript; `Enter` jumps to the newest match, `n` and `N` step older and newer, `Esc` closes it with the scroll put back |
 | Chat, typing | `Ctrl+R` | Search the history newest first; `Ctrl+R` again steps older, `Enter` keeps the match in the draft, `Esc` puts the draft back |
