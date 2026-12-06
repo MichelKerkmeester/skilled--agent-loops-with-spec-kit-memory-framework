@@ -1804,12 +1804,14 @@ fn turns_at_four_heights() -> Transcript {
 }
 
 /// The rows one scrolled window draws between its two markers: the lines above the scroll position,
-/// with the blank that sets the jump marker off its last line left out.
+/// with the blank that sets the jump marker off its last line left out. A window at the very top of
+/// the conversation has nothing above it, so its first row is a blank in place of the marker and
+/// the lines start under it.
 fn rows_between_the_markers(window: &[ChatLine]) -> Vec<ChatLine> {
     let head = window
         .iter()
-        .position(|line| matches!(line, ChatLine::Earlier(_)))
-        .expect("a scrolled window opens on the earlier marker");
+        .position(|line| matches!(line, ChatLine::Earlier(_) | ChatLine::EarlierLines))
+        .unwrap_or(0);
     let tail = window
         .iter()
         .rposition(|line| matches!(line, ChatLine::Newer(_)))
@@ -1825,15 +1827,18 @@ fn rows_between_the_markers(window: &[ChatLine]) -> Vec<ChatLine> {
     rows
 }
 
-/// The count the earlier marker of one window names.
+/// The count the earlier marker of one window names. A window that names no count has only lines of
+/// the first message above it, and one whose first row is blank has nothing above it at all, so
+/// both stand above zero whole messages.
 fn earlier_count(window: &[ChatLine]) -> usize {
     window
         .iter()
         .find_map(|line| match line {
             ChatLine::Earlier(n) => Some(*n),
+            ChatLine::EarlierLines => Some(0),
             _ => None,
         })
-        .expect("the window draws the earlier marker")
+        .unwrap_or(0)
 }
 
 /// One notch of the wheel moves the scrolled transcript by exactly one line at every turn height:
@@ -1915,6 +1920,110 @@ fn tx_26_every_wheel_notch_moves_the_transcript_one_line() {
         window.contains(&first),
         "the first message's first line is not in the top window: {window:?}"
     );
+}
+
+/// A scrolled window never says that zero messages are above it. At the top of the conversation
+/// nothing is above the window at all, so its first row stands blank and no page up is offered,
+/// and a cut that leaves only lines of the first message above it names those lines and no count.
+#[test]
+fn tx_26_a_scrolled_window_never_counts_zero_earlier_messages() {
+    let mut transcript = numbered_transcript(12);
+    transcript.messages.insert(
+        0,
+        message(
+            Role::Human,
+            "the first question runs over\nseveral lines of its own\nso a cut lands inside it\nbefore any message leaves",
+            "ada",
+        ),
+    );
+    let mut state = chat_at_rest(100, 30, transcript);
+    let rows = bots_tui::layout::chat::chat_window_rows(&state);
+    let width = bots_tui::layout::chat::chat_width(&state);
+    let most = bots_tui::layout::chat::chat_max_scroll(&state);
+    assert!(rows > 6, "the window holds {rows} transcript rows");
+    assert!(most > 8, "the conversation notches only {most} times");
+
+    // Every notch draws its frame, and no notch counts zero messages above the window.
+    for scroll in 1..=most {
+        state.chat_view.scroll_from_bottom = scroll;
+        let drawn = draw_frame(&state, 100, 30);
+        assert!(
+            !drawn.iter().any(|row| row.contains("0 earlier")),
+            "scroll {scroll} counts zero earlier messages:\n{}",
+            drawn.join("\n")
+        );
+    }
+
+    // The last notch reaches the first line of the conversation, so nothing is above the window and
+    // its first row stands blank in place of a marker that would page up to nowhere.
+    let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+    let all = bots_tui::layout::chat::chat_lines(&state, width);
+    assert_eq!(
+        window[0],
+        ChatLine::Blank,
+        "the last notch opens on a marker: {window:?}"
+    );
+    assert!(
+        window.contains(&all[0]),
+        "the first message's first line is not in the top window: {window:?}"
+    );
+    let look = Look::new(&SHEET, Tier::C256, false, false);
+    let top = words(&body_lines(&state, &look)[0]);
+    assert!(
+        top.trim().is_empty(),
+        "the top window's first row draws {top:?}"
+    );
+
+    // A cut inside the first message leaves only that message's own lines above the window, so the
+    // marker names them and the page up without a count.
+    let cut = (1..=most)
+        .find(|scroll| {
+            state.chat_view.scroll_from_bottom = *scroll;
+            let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+            window[2] == all[1] && !window.contains(&all[0])
+        })
+        .expect("no notch cuts inside the first message");
+    state.chat_view.scroll_from_bottom = cut;
+    let top = words(&body_lines(&state, &look)[0]);
+    assert!(top.contains("Earlier lines"), "scroll {cut} draws {top:?}");
+    assert!(top.contains("PgUp"), "scroll {cut} draws {top:?}");
+}
+
+/// A window at rest whose only turn is taller than the window draws that turn from its start, so
+/// nothing is above it and its first row is a blank rather than a count of zero.
+#[test]
+fn tx_26_a_window_at_rest_with_one_tall_turn_never_counts_zero_earlier() {
+    let lines: Vec<String> = (1..=24)
+        .map(|at| format!("line {at} of one long answer"))
+        .collect();
+    let transcript = Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages: vec![message(Role::Human, &lines.join("\n"), "ada")],
+    };
+    let state = chat_at_rest(100, 30, transcript);
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "the window is at rest"
+    );
+    let rows = bots_tui::layout::chat::chat_window_rows(&state);
+    let width = bots_tui::layout::chat::chat_width(&state);
+    let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+    let all = bots_tui::layout::chat::chat_lines(&state, width);
+    assert_eq!(window[0], ChatLine::Blank, "the window opens on {window:?}");
+    assert!(
+        window.contains(&all[0]),
+        "the turn is not drawn from its start: {window:?}"
+    );
+    let drawn = draw_frame(&state, 100, 30);
+    assert!(
+        !drawn.iter().any(|row| row.contains("0 earlier")),
+        "the window counts zero earlier messages:\n{}",
+        drawn.join("\n")
+    );
+    let look = Look::new(&SHEET, Tier::C256, false, false);
+    let top = words(&body_lines(&state, &look)[0]);
+    assert!(top.trim().is_empty(), "the first row draws {top:?}");
 }
 
 // ───────────────────────────────────────────────────────────────────

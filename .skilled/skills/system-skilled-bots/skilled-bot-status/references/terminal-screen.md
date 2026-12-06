@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.55.1
+version: 1.0.55.2
 ---
 
 # Bots Terminal Screen
@@ -157,7 +157,7 @@ The detail's bar reads `d/Esc close` and then `Ctrl+D exit`, and help lists `d d
 | any printable character | overlay, typing | Append it to the typed line | `type answer` | 1 |
 | `Enter` | overlay, typing | Send the typed line with `--scope once`, unless it is blank after trimming | `Enter send` | 1 |
 | `Backspace` | overlay, typing | Delete the last character of the typed line | `Bksp delete` | 1 |
-| `Esc` | overlay | Close the overlay and write nothing | `Esc close` | 1 |
+| `Esc` | overlay, no confirm line | Close the overlay and write nothing | `Esc close` | 1 |
 | `Left` | overlay, typing | Move the caret one character left | `←→ Home End move` | 2 |
 | `Right` | overlay, typing | Move the caret one character right | `←→ Home End move` | 2 |
 | `Home` | overlay, typing | Move the caret to the start of its line | `←→ Home End move` | 2 |

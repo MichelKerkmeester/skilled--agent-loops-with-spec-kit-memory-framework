@@ -75,6 +75,7 @@ fn chat_line(
                 .map(|message| message.text.as_str());
             scroll_marker::earlier_line_naming(*n, above, width, look)
         }
+        ChatLine::EarlierLines => scroll_marker::earlier_lines_line(width, look),
         ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, look),
         ChatLine::Below(n) => scroll_marker::below_line(*n, width, look),
         ChatLine::Text(text) => turn::text_line(state, look, text, width),
@@ -215,7 +216,9 @@ pub fn marker_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) 
     let mut keys: Vec<Option<bool>> = vec![None; body.lines.len()];
     for (at, line) in window.iter().enumerate() {
         let end = match line {
-            ChatLine::Earlier(_) => true,
+            // The marker that stands under part of the first message still has lines above it to
+            // page up to, while the blank row at the top of the conversation carries no key at all.
+            ChatLine::Earlier(_) | ChatLine::EarlierLines => true,
             ChatLine::Newer(_) => false,
             _ => continue,
         };
@@ -553,6 +556,7 @@ pub fn transcript_rows(
                 ChatLine::Text(text) => Some((from, text.join)),
                 ChatLine::Meta(_)
                 | ChatLine::Earlier(_)
+                | ChatLine::EarlierLines
                 | ChatLine::Newer(_)
                 | ChatLine::Below(_) => None,
                 _ => return None,
