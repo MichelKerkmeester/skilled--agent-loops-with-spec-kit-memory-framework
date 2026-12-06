@@ -112,7 +112,7 @@ AssertionError: expected '1. Open BotFather at `https://t.me/Bo…' to be '1. Op
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts` | Modify | `manualLines` strips inline code marks |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts` | Modify | The red-first test for the bare sheet line |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/channels/setup-sheet-prints-plain.md` | Create | Scenario BOT-184 |
-| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `USER-GUIDE.md`, `SKILL.md` and the skill's READMEs, references, catalog and playbook | Modify | Alignment fixes, pointers, counts |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `INSTALL-GUIDE.md`, `USER-GUIDE.md`, `SKILL.md`, the crate's `runtime/bots-tui/design/` mockups and the skill's READMEs, references, catalog and playbook | Modify | Alignment fixes, pointers, counts |
 | `.skilled/skills/system-skilled-bots/assets/screenshots/` | Modify | Re-captured pictures, indexes and contact sheets; `banner.png` deleted |
 | `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` | Modify | The `NO_COLOR` row names the binary's own read |
 | `.skilled/bin/bots.cjs` | Modify | One comment, same line count |
