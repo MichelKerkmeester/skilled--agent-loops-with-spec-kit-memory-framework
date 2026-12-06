@@ -13,6 +13,7 @@
     "trigger_phrases": [
       "final gate and merge",
       "phase 10 final gate and merge",
+      "full playbook scenario run",
       "final gate and merge plan",
       "final gate and merge tasks",
       "final gate and merge goal",
@@ -23,17 +24,17 @@
       "gate",
       "merge",
       "phase",
+      "full",
+      "playbook",
+      "scenario",
+      "run",
       "plan",
       "tasks",
       "goal",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken",
-      "missing"
+      "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -79,7 +80,7 @@
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -121,7 +122,7 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Pattern Driver",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -133,13 +134,13 @@
         "source": "derived"
       },
       {
-        "name": "Data Flow",
+        "name": "Data Flow Validator",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
       },
       {
-        "name": "and",
+        "name": "its",
         "kind": "key_phrase",
         "path": "plan.md",
         "source": "derived"
@@ -163,7 +164,7 @@
         "source": "derived"
       },
       {
-        "name": "the",
+        "name": "a",
         "kind": "key_phrase",
         "path": "tasks.md",
         "source": "derived"
@@ -187,9 +188,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "Each child ran only the scenarios it added or changed, so no single record shows that every one of the playbook's 159 scenarios holds on the merged head",
     "created_at": "2026-12-05T14:20:25Z",
-    "last_save_at": "2026-12-05T14:20:27.552Z",
+    "last_save_at": "2026-12-06T11:08:16.587Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +200,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6c8b3468d76c4eeb4ae461a4d29a212cebf96783aee0e935f915c12048e07136",
+    "source_fingerprint": "sha256:5f3c26ecfffbfb8e54e06874d88f5d9d6cfa1d0cfb8e3e2bdb30a5b152640f03",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9b80bca7e10ec9fb0747e2d5b867cd53dd7a699beacc41a030715d4e05f7e9ae",
-      "plan.md": "544398695fc45a4ce89e77486ff552c7d500aec720ed6fd2013011e8275aa4dd",
-      "tasks.md": "c0da96385eeab2efd754fe1eead98a961d14c3cc50a98ab90f11195bffff1f41",
-      "implementation-summary.md": "a715486487dcbaee2200b769ebaff85117affdacfdb5a8222a52dd30ab76def2"
+      "spec.md": "60cb5dc3b4463f4041c25d65219cdb21126964a31778e2a5185c0d11f288e223",
+      "plan.md": "c8e7782cc512d56206e5ca186577da6f57d74fdf511751eec753336813eba889",
+      "tasks.md": "8873026d2673a920ac54481abfefa6599edc2eb18c217a757cb0cfe19d4edfdc",
+      "implementation-summary.md": "963b2ba6ac92db0268c20180ed2f3bef6ec30cce4d5eaee41dea6159827813c8"
     },
     "last_active_at": null
   }

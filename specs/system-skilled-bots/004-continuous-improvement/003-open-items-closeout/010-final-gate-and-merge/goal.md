@@ -8,7 +8,7 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "scaffold/010-final-gate-and-merge"
-    last_updated_at: "2026-12-05T14:20:25Z"
+    last_updated_at: "2026-12-06T11:06:31Z"
     last_updated_by: "scaffold"
     recent_action: "Authored the durable directive"
     next_safe_action: "Execute against the completion criteria"
@@ -34,7 +34,7 @@ _memory:
 ## 1. DURABLE DIRECTIVE
 <!-- FILL: Write one sentence: what the packet is for, not how. GOOD: Keep only the newest n archives on request. WEAK: Improve the script. -->
 
-**Objective:** [One sentence. What this packet is for. Not how, not progress.]
+**Objective:** Prove on the integration head that every scenario of the bots playbook holds when an external agent runs it on the stub and on a real external executor, then pass the whole gate and merge into main.
 
 ### Decisions
 
@@ -42,7 +42,10 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | [The decision, stated so a reader can tell whether work honors it] |
+| D1 | The run list is the validator's own scenario walk, and its count equals the validator's `scenarios=` count. |
+| D2 | A scenario that dispatches a bot and ships no external variant runs on an adapted copy of its block (`cli-pi` on `glm-5.3-flash`, read-only), and Expected lines only the stub can produce are N/A there. |
+| D3 | A scenario text defect is fixed in the scenario file and both variants rerun; a product defect is reported to the coordinator and its row stays FAIL. |
+| D4 | The gate, the push, the merge and the worktree removal are the coordinator's steps, not the run lane's. |
 
 <!-- /ANCHOR:directive -->
 
@@ -53,9 +56,10 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 <!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
 
-- [ ] [A check whose answer is an exit code, a count, or a named artifact]
-- [ ] [Another]
-- [ ] [Another]
+- [ ] `rg -c '^\| BOT-[0-9]{3} \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints the same number as the validator's `scenarios=` (159).
+- [ ] `rg -c '\| FAIL \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints nothing once the owning lanes have fixed what the run found.
+- [ ] `rg -c 'LLMGATEWAY_API_KEY=[^<]' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence` prints nothing.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -72,11 +76,14 @@ and findings belong here.
 
 | Item | State | Evidence |
 |------|-------|----------|
-| [Item] | [Pending/In Progress/Done] | [Command output, file:line, or artifact] |
+| Goal authored by `/create:goal` child | Done | `check-goal.cjs` on this child |
+| Scenario list from the validator walk | Done | 159 ids, equal to `scenarios=159` |
+| Full playbook run | In Progress | `evidence/scenario-runs.md` |
+| Whole gate, push, merge | Pending | Coordinator steps |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| [What diverged from the directive] | [Why, and what was done instead] |
+| Adapted external runs | Scenarios without an external variant run an adapted copy of their block, see D2 |
 <!-- /ANCHOR:log -->
