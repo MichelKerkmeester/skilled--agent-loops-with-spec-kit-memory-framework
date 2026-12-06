@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.55.3
+version: 1.0.55.4
 ---
 
 # Bots Terminal Screen
@@ -388,7 +388,6 @@ The inbox does not use the state markers. An item's `state` is `open`, `answered
 | Rule | `─` | `-` | The rounded rule around every pane, the two rules around a framed composer and the rule over a docked panel |
 | Divider | `│` | a vertical bar | The two sides of a pane's rounded rule |
 | Corners | `╭` `╮` `╰` `╯` | `+` | The four corners of every pane's rounded rule |
-| Bot mark | `▌` | a vertical bar | The first cell of the sidebar's lines for the bot the main pane shows |
 | Reply mark | `•` | `+` | The line that opens a bot's reply |
 | Nested mark | `⎿` | `\` | A command hung under the check it closes on the first-run page |
 | Separator | `·` | `-` | Between two parts of one line |
@@ -492,7 +491,7 @@ Where the detail column draws beside the list, from 100 columns, its whole recta
 
 ### The Selection Band
 
-A selected row draws on the selection pair edge to edge, from its first cell to the list's last, every line of the row and the gaps between its spans included, and the focus mark and the bold weight stay. The band draws in the lists, in the command menu, in the bot picker and on the sidebar's shown bot. A chip on the band keeps its own pair. The band follows the focus mark, so a list whose mark is hidden while a panel holds the keys draws no band, and the sidebar's shown bot keeps its band because its `▌` stays.
+A selected row draws on the selection pair edge to edge, from its first cell to the list's last, every line of the row and the gaps between its spans included, and the focus mark and the bold weight stay. The band draws in the lists, in the command menu, in the bot picker and on the sidebar's shown bot. A chip on the band keeps its own pair. The band follows the focus mark, so a list whose mark is hidden while a panel holds the keys draws no band, while the sidebar's shown bot keeps its band because no focus mark decides it and the column takes no key.
 
 ### The Activity Pane
 
@@ -528,7 +527,7 @@ The detail beside the list is the selected routine's bot page: the bot's initial
 
 From 132 columns, and only once a status read names a bot to draw, the body keeps a column of bots at its left edge: the column's own pane in columns 1 to 30, titled `Bots <n>`, one blank column after it and the pane from column 32. The column's rule runs down every row of the body, so the column and the pane read as two parts of one screen. From 107 columns to 131, once a status read names a bot to draw, the column draws in a compact form instead: a pane six columns wide in columns 1 to 6 whose rule carries no title, one line per bot with its tile and its state glyph and no name, then `+<n>` for the bots that do not fit, one blank column after it and the pane from column 8.
 
-The column's rule carries `Bots <n>` as its title, and under it comes every bot in attention order: the bots with an item waiting on an answer first, then a bot whose last run failed and is unseen, then the bots with a working row in a fresh Activity read, then the rest, each group by its newest change first, the newest waiting item or else the last run's dispatch time, and the payload order last. A bot is unseen while its last run, read by the run id the status payload carries, ended after the run the screen last counted as seen for it: the first status read counts every bot's last run as seen, and the bot the main pane draws sees its last run at once. An unseen bot ends its first line with `new` where no age stands, and the Activity tab counts the unseen bots as `Activity (<n>)`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do. A bot takes two lines and a blank: the mark, its initial on the tile or in brackets where the tier holds no band and its name, with the age of what the newest line says at the right end while that line speaks about now, then the same mark and the state marker with the words of the line. The mark is `▌` beside the bot the main pane draws, which is the bot of the selected row or the bot whose conversation the chat shows, and a blank for every other bot. A column with less room per bot draws one line per bot, and one too short even for that drops the tile and ends on a last line reading `<n> more`.
+The column's rule carries `Bots <n>` as its title, and under it comes every bot in attention order: the bots with an item waiting on an answer first, then a bot whose last run failed and is unseen, then the bots with a working row in a fresh Activity read, then the rest, each group by its newest change first, the newest waiting item or else the last run's dispatch time, and the payload order last. A bot is unseen while its last run, read by the run id the status payload carries, ended after the run the screen last counted as seen for it: the first status read counts every bot's last run as seen, and the bot the main pane draws sees its last run at once. An unseen bot ends its first line with `new` where no age stands, and the Activity tab counts the unseen bots as `Activity (<n>)`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do. A bot takes two lines and a blank: its initial on the tile, then its name, with the age of what the newest line says at the right end while that line speaks about now, then under it the state marker and the words of the line, opening in the name's column. The bot the main pane draws is the one that tile marks: its tile is the one filled tile and its lines stand on the selection band, and where the tier holds no fill a one-character label stands in brackets and a two-character label leans on the row's weight alone. That bot is the bot of the selected row or the bot whose conversation the chat shows, and every other tile is a quiet label. A column with less room per bot draws one line per bot, and one too short even for that drops the tile and ends on a last line reading `<n> more`.
 
 The column takes no key. Every key that acts on a row acts on the pane beside it, and the sidebar only says which bot that is.
 
