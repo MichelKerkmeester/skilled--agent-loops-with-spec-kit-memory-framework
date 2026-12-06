@@ -9,7 +9,7 @@ trigger_phrases:
   - "stall watchdog"
   - "runs show"
   - "activity explain"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Run control and recovery
@@ -46,7 +46,7 @@ A bot whose `BOT.md` says `recovery: true` gets an orphan with evidence run agai
 
 ### A Dead Run's Live Child
 
-A run writes its executor child's pid, start token, process group and deadline into its lease side file once the child spawns. While a dead run's child group still works, the drain leaves its request claimed (`claim-child-running`) and a new run of the bot is refused `lease-held`. Past the deadline the group is ended the way a timeout ends it, and the request is judged as any orphan.
+A run writes its executor child's pid, process group and deadline into its lease side file once the child spawns, then adds the child's start token, so a run that dies while `ps` reads the token has still named its child. While a dead run's child group still works, the drain leaves its request claimed (`claim-child-running`) and a new run of the bot is refused `lease-held`. Past the deadline the group is ended the way a timeout ends it, and the request is judged as any orphan; a group that outlives SIGKILL stays `working` and keeps holding the claim and the bot. `bots activity` lists such a leftover child in the Working group with reason `leftover-child` and a detail naming its pid, its deadline and `bots stop <bot>`, and `bots stop <bot>` ends its group at once, printing `bots: <bot> leftover child pid <pid> of run <run id> ended`, or `did not end` with exit 1 for a group that took no signal.
 
 ### Harness Session Resume
 
@@ -76,7 +76,7 @@ Every activity row carries `reason` and `detail`, and `bots activity --explain <
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/lib/run-control.ts` | Shared | Stop requests, live run files and run progress |
+| `.skilled/skills/system-skilled-bots/runtime/lib/run-control.ts` | Shared | Stop requests, live run files, run progress, `settleRunChild` and the leftover child readers |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Shared | Postcheck, no-update, session choice, the control timer, continuation and `readRunAnswer` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Shared | Provider classification, the no-update marker and session flags |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Shared | Provider defer, orphan triage and drain lanes |
@@ -84,7 +84,7 @@ Every activity row carries `reason` and `detail`, and `bots activity --explain <
 | `.skilled/skills/system-skilled-bots/runtime/lib/activity.ts` | Shared | Row reasons, progress and the explain lines |
 | `.skilled/skills/system-skilled-bots/runtime/lib/run-history.ts` | Shared | The one-run detail |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Shared | `waitingElsewhere` and live progress |
-| `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Shared | `abortSignal` on the asynchronous audited runner |
+| `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Shared | `abortSignal` and the guarded `onSpawn` on the asynchronous audited runner |
 | `.skilled/bin/bots.cjs` | Handler | `stop`, `activity --explain`, `runs show`, `ui --bell-failed` and the chat notice |
 
 ### Validation And Tests
@@ -100,5 +100,8 @@ Every activity row carries `reason` and `detail`, and `bots activity --explain <
 | `.skilled/skills/system-skilled-bots/runtime/tests/drain-lanes.vitest.ts` | Vitest | Lanes, the cap and the serial default |
 | `.skilled/skills/system-skilled-bots/runtime/tests/until-continue.vitest.ts` | Vitest | Continuations to the count and the superseded refusal |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-logic.vitest.ts` | Vitest | The CLI verbs and the chat notice |
-| `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-audit-abort.vitest.ts` | Vitest | An aborted dispatch ends its process group |
+| `.skilled/skills/system-skilled-bots/runtime/tests/leftover-child.vitest.ts` | Vitest | A leftover child in the activity read, ended by `bots stop`, never reported ended while it survives |
+| `.skilled/skills/system-skilled-bots/runtime/tests/side-file-before-token.vitest.ts` | Vitest | The child is named before its start token is read |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-audit-abort.vitest.ts` | Vitest | An aborted dispatch ends its process group; a throwing spawn callback leaves the run waiting for its child |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/run-control/stop-ends-a-live-run.md` | Manual playbook | BOT-145, one of the run control scenarios BOT-140 to BOT-153 |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/run-control/leftover-child-shown-and-stopped.md` | Manual playbook | BOT-155, a dead run's child shown in `bots activity` and ended by `bots stop` |

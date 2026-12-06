@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.53.0
+version: 1.2.54.0
 ---
 
 # Skilled Bots User Guide
@@ -1004,7 +1004,9 @@ bots: digest run <run-id> stopped
 
 A run that ended on its own before it read the stop, such as one that had already finished, prints `bots: digest run <run-id> ended <reason> before the stop` with the reason its record names.
 
-With no run in flight it prints `bots: no-live-run: digest has no run in flight` and exits 4. A stopped run counts toward no failure streak, and a stopped queued request is not retried.
+A run that died, such as one whose drain was killed, can leave its executor child working, and that child holds the bot until it ends or reaches the deadline its run would have ended it at. `bots activity` lists it as working with reason `leftover-child` and the child's pid, and `bots stop digest` ends it at once the same way, printing `bots: digest leftover child pid <pid> of run <run-id> ended`. A child that takes no signal from your user prints `did not end` and the stop exits 1.
+
+With no run in flight and no leftover child it prints `bots: no-live-run: digest has no run in flight` and exits 4. A stopped run counts toward no failure streak, and a stopped queued request is not retried.
 
 ### 5.4 Remove a schedule
 
@@ -1075,7 +1077,7 @@ One pass runs one request at a time by default, so a long run holds every other 
 
 A drain that died after it claimed a request leaves the request claimed. The next pass looks for a sign the request was dispatched: a lease side file that names it, or a run record of it. With none, the request goes back to the queue and counts one attempt. With one, it goes to quarantine as `claim-orphaned` with that sign in its detail, because running it again could repeat what the run already did. A bot that says `recovery: true` in its `BOT.md` gets such a request run again instead, at most twice per request in 24 hours, and the drain line says `claim-recovered`. A recovery spends none of the request's attempts, so the day's cap is what bounds it: the third orphan within the day is quarantined with `recovered twice in the last day` in its detail. The run's prompt names the run it recovers and tells it to check what that run already did, such as files, commits or messages, before it acts. When the sign names no run, such as a side file that does not read, the prompt says the run id is unknown and no session is reopened. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it.
 
-A run's executor child works in a process group of its own, so it can outlive a drain that dies. Each run writes the child's pid, start token, group and deadline into its lease side file. While that group still works, the next pass leaves the request in `claimed/`, prints `<request id> deferred`, and neither retries, recovers nor quarantines it, and no new run of the bot takes its lease. Once the deadline the dead run would have enforced has passed, the pass ends the group the way a timeout does, SIGTERM and then SIGKILL after 5 seconds, and judges the request as above.
+A run's executor child works in a process group of its own, so it can outlive a drain that dies. Each run writes the child's pid, start token, group and deadline into its lease side file. While that group still works, the next pass leaves the request in `claimed/`, prints `<request id> deferred`, and neither retries, recovers nor quarantines it, and no new run of the bot takes its lease. Once the deadline the dead run would have enforced has passed, the pass ends the group the way a timeout does, SIGTERM and then SIGKILL after 5 seconds, and judges the request as above. A group still there after SIGKILL keeps the request deferred. `bots activity` shows such a child and `bots stop <bot>` ends it sooner (section 5.3).
 
 ### 5.6 Missed slots and full access
 

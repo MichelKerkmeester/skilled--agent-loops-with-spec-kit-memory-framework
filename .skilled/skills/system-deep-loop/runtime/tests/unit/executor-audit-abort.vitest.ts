@@ -148,4 +148,32 @@ describe('executor-audit abort signal', () => {
       rmSync(tempDir, { recursive: true, force: true });
     }
   }, 30_000);
+
+  posixIt('still waits for and records the child when the spawn callback throws', async () => {
+    const tempDir = mkdtempSync(join(tmpdir(), 'executor-spawn-throw-'));
+    const stateLogPath = join(tempDir, 'state.jsonl');
+    const pidPath = join(tempDir, 'pid.txt');
+    try {
+      writeFileSync(stateLogPath, '{"type":"event","event":"start"}\n', 'utf8');
+      const exitCode = await runAuditedExecutorCommandAsync({
+        command: process.execPath,
+        args: ['-e', `require('node:fs').writeFileSync(${JSON.stringify(pidPath)}, String(process.pid)); setTimeout(() => {}, 300)`],
+        cwd: tempDir,
+        timeoutSeconds: 30,
+        stateLogPath,
+        executor: cliClaudeExecutor(),
+        iteration: 1,
+        guardContext: { env: {}, ancestryCmdlines: [], statePaths: [] },
+        onSpawn: () => {
+          throw new Error('the caller could not record the child');
+        },
+      });
+      expect(exitCode).toBe(0);
+      const pid = Number(readFileSync(pidPath, 'utf8'));
+      // The run waited for the child, so no detached child is left working once it resolves.
+      expect(processIsAlive(pid)).toBe(false);
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  }, 30_000);
 });

@@ -1845,7 +1845,15 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
     // Capture the real child pid before any handler runs; on spawn failure it may
     // be undefined, in which case the COMPLETION records a null pid (no child).
     const childPid = typeof child.pid === 'number' ? child.pid : null;
-    if (childPid !== null) input.onSpawn?.(childPid);
+    if (childPid !== null && input.onSpawn !== undefined) {
+      // A throw here would reject the run with the child already detached and no exit or timeout
+      // handler attached, so nobody would wait for or end it. The caller's note is best effort.
+      try {
+        input.onSpawn(childPid);
+      } catch (error: unknown) {
+        process.stderr.write(`[executor-audit] spawn callback failed: ${error instanceof Error ? error.message : String(error)}\n`);
+      }
+    }
 
     const writeCompletionOnce = (status: number | null, signal: NodeJS.Signals | null): void => {
       if (completionWritten || !receiptCtx) {

@@ -3210,6 +3210,8 @@ function keptTreeDiffStat(record) {
 
 // Ending a run is a write on the bot's lease folder, so it runs no form inside a bot run. The verb
 // asks the run to end and waits a while for its side file to go, which says the run has closed.
+// A run that died can leave its executor child working, holding the bot with nobody to end it, so
+// the verb ends that child's group first, the way a timeout would have.
 async function stopVerb(rt, parsed, checkoutRoot, resolveEnv) {
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree: skilledTreeFor(rt, parsed, checkoutRoot), env: resolveEnv });
   if (!context.ok) {
@@ -3220,8 +3222,18 @@ async function stopVerb(rt, parsed, checkoutRoot, resolveEnv) {
   const control = await runtimeModule('run-control');
   const actor = rt.actor.resolveActor({ env: process.env, scheduled: false });
   const by = actor.ok && actor.value !== null ? actor.value : 'unknown';
+  const leftovers = await control.stopLeftoverChildren({ stateRoot, identity, botId: parsed.id });
+  for (const leftover of leftovers) {
+    process.stdout.write(
+      leftover.state === 'ended'
+        ? `bots: ${parsed.id} leftover child pid ${leftover.child.pid} of run ${leftover.runId} ended\n`
+        : `bots: ${parsed.id} leftover child pid ${leftover.child.pid} of run ${leftover.runId} did not end; it takes no signal from this user\n`,
+    );
+  }
+  const survived = leftovers.some((leftover) => leftover.state !== 'ended');
   const asked = control.requestStop({ stateRoot, identity, botId: parsed.id, by });
   if (!asked.ok) {
+    if (leftovers.length > 0) return survived ? rt.runner.EXIT_CODES.runFailure : 0;
     process.stderr.write(`bots: ${asked.reason}: ${parsed.id} has no run in flight\n`);
     return rt.runner.EXIT_CODES.refused;
   }
@@ -3239,7 +3251,7 @@ async function stopVerb(rt, parsed, checkoutRoot, resolveEnv) {
     if (pending.size > 0) await new Promise((resolve) => setTimeout(resolve, 200));
   }
   for (const runId of pending) process.stdout.write(`bots: ${parsed.id} run ${runId} asked to stop; it is still ending\n`);
-  return 0;
+  return survived ? rt.runner.EXIT_CODES.runFailure : 0;
 }
 
 // The routine read loads the definition, routine and routine-state modules

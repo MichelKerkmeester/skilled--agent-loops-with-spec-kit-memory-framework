@@ -11,17 +11,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/005-logic-recommendations"
-    last_updated_at: "2026-12-05T22:30:00Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_at: "2026-12-06T05:00:00Z"
+    last_updated_by: "build-step"
+    recent_action: "Closed review r3's three P2; every acceptance row Met"
+    next_safe_action: "Coordinator merges the lane"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "build-005-logic-recommendations"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -56,11 +56,11 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `npm test` and `npm run typecheck` in `.skilled/skills/system-skilled-bots/runtime`, run through `suite-lock.sh`, both exit 0.
-- [ ] The deep-loop runtime's full `npm test` through `suite-lock.sh` and its `npm run typecheck` both exit 0, because `executor-audit.ts` gained `abortSignal`.
-- [ ] `evidence/scenario-runs.md` in this phase holds a stub row and an external row for each of BOT-140 to BOT-153.
-- [ ] The playbook validator run with `--package .skilled/skills/system-skilled-bots/manual-testing-playbook` prints `violations=0`.
-- [ ] `validate.sh` on this phase with `--strict` prints `RESULT: PASSED`, and every row of its `acceptance-criteria.md` reads Met except the review row.
+- [x] `npm test` and `npm run typecheck` in `.skilled/skills/system-skilled-bots/runtime`, run through `suite-lock.sh`, both exit 0.
+- [x] The deep-loop runtime's full `npm test` through `suite-lock.sh` and its `npm run typecheck` both exit 0, because `executor-audit.ts` gained `abortSignal`.
+- [x] `evidence/scenario-runs.md` in this phase holds a stub row and an external row for each of BOT-140 to BOT-153.
+- [x] The playbook validator run with `--package .skilled/skills/system-skilled-bots/manual-testing-playbook` prints `violations=0`.
+- [x] `validate.sh` on this phase with `--strict` prints `RESULT: PASSED`, and every row of its `acceptance-criteria.md` reads Met except the review row.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -78,6 +78,7 @@ and findings belong here.
 |------|-------|----------|
 | Items 1.5 to 1.13 and the inherited halves | Done | Red runs in `evidence/red/`, the new test files green |
 | Scenario runs | Done | `evidence/scenario-runs.md` |
+| Review r3 fixes (spawn callback guard, child before token, SIGKILL survivor, leftover child in activity and stop) | Done | `evidence/r3/`, BOT-155 new, BOT-145 rerun, 4 PASS |
 | Review r2 fixes (live child, recovery cap, unknown run) | Done | `evidence/r2/`, BOT-143 and BOT-154 rerun |
 | Review r1 fixes and the Q156 recovery | Done | `evidence/r1/`, BOT-154, 14 rerun rows PASS |
 

@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.25.0
+version: 1.3.26.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1637,9 +1637,9 @@ Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-i
 > **Feature File:** [BOT-058](channels/queue-unknown-not-retried.md)
 
 ---
-## 24. RUN CONTROL (`BOT-140..BOT-154`)
+## 24. RUN CONTROL (`BOT-140..BOT-155`)
 
-Fifteen scenarios on controlling and recovering runs: a provider outage that waits, a postcheck that decides the run, a no-update answer that sends nothing, an orphaned claim judged by its dispatch evidence, a resumed run that reopens its harness session, `bots stop`, drain lanes, the stall watchdog and live progress, a routine that continues to its count, `bots activity --explain`, `bots runs show`, the count of items waiting in other repositories, the screen's failed-run bell the notice a chat sender gets when the bot is busy, and the opt-in recovery of an interrupted request. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and BOT-140 and BOT-153 carry a scripted test conversation.
+Sixteen scenarios on controlling and recovering runs: a provider outage that waits, a postcheck that decides the run, a no-update answer that sends nothing, an orphaned claim judged by its dispatch evidence, a resumed run that reopens its harness session, `bots stop`, drain lanes, the stall watchdog and live progress, a routine that continues to its count, `bots activity --explain`, `bots runs show`, the count of items waiting in other repositories, the screen's failed-run bell the notice a chat sender gets when the bot is busy, the opt-in recovery of an interrupted request, and a dead run's child that still works shown in `bots activity` and ended by `bots stop`. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and BOT-140 and BOT-153 carry a scripted test conversation.
 
 ### BOT-140 | A run refused by its model provider waits for the provider instead of failing
 
@@ -1836,6 +1836,19 @@ Expected signals: `<a> retry` and `<b> quarantined: claim-orphaned`, the request
 #### Test Execution
 > **Feature File:** [BOT-154](run-control/opt-in-orphan-recovery.md)
 
+### BOT-155 | A dead run's child that still works shows in bots activity and bots stop ends it
+
+#### Description
+Verify a run killed while its executor child works leaves that child visible as a working `leftover-child` row, holding the bot, and that `bots stop` ends its process group and says so.
+
+#### Scenario Contract
+Prompt: `My bot's runner crashed but something still holds the bot. Show me what and stop it.`
+
+Expected signals: a `working` row with `reason leftover-child`, a second run refused `lease-held`, `bots: pb-held leftover child pid <pid> of run <run id> ended` with exit 0, and a second stop with exit 4.
+
+#### Test Execution
+> **Feature File:** [BOT-155](run-control/leftover-child-shown-and-stopped.md)
+
 ## 25. AUTOMATED TEST CROSS-REFERENCE
 
 The runtime's vitest suite covers the same behavior with stubbed hosts. These scenarios add the real terminal, the real launchd domain and the real desktop.
@@ -1993,3 +2006,4 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-152 | bots ui --bell-failed and --no-motion pass their switches to the screen binary | Run Control | [BOT-152](run-control/ui-bell-failed-passthrough.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-153 | A chat message to a busy bot says it waits instead of ending with no reply | Run Control | [BOT-153](run-control/chat-to-busy-bot-waits.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-154 | A bot that opts in runs an interrupted request again as a recovery that checks what already happened | Run Control | [BOT-154](run-control/opt-in-orphan-recovery.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-155 | A dead run's child that still works shows in bots activity and bots stop ends it | Run Control | [BOT-155](run-control/leftover-child-shown-and-stopped.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |

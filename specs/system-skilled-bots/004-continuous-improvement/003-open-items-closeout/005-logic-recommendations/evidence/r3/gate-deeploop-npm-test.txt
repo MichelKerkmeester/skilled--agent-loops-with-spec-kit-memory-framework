@@ -1,0 +1,95 @@
+
+> @deep-loop/runtime@1.5.0 test
+> vitest run --no-coverage
+
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-deep-loop/runtime
+
+{"type":"schema_mismatch","severity":"warn","lineage":"glm","message":"Registry uses non-canonical key \"findings\" instead of \"keyFindings\"; coerced 1 entries.","aliasKey":"findings","canonicalKey":"keyFindings","coercedCount":1}
+{"type":"schema_mismatch","severity":"warn","lineage":"glm","message":"Registry uses non-canonical key \"findings\" instead of \"keyFindings\"; coerced 2 entries.","aliasKey":"findings","canonicalKey":"keyFindings","coercedCount":2}
+{"type":"schema_mismatch","severity":"warn","lineage":"glm","message":"Registry uses non-canonical key \"findings\" instead of \"keyFindings\"; coerced 1 entries.","aliasKey":"findings","canonicalKey":"keyFindings","coercedCount":1}
+{"type":"schema_mismatch","severity":"warn","lineage":"a","findingId":"F1","unknownSeverity":"P3","message":"Finding \"F1\" from lineage \"a\" carries severity \"P3\", which is outside the review severity scale (P0|P1|P2). It is unranked, sorts below every P2, and cannot raise the merged verdict; collapse it to P2 where the finding is rated."}
+{"type":"schema_mismatch","severity":"warn","lineage":"glm","message":"Registry uses non-canonical key \"findings\" instead of \"openFindings\"; coerced 1 entries.","aliasKey":"findings","canonicalKey":"openFindings","coercedCount":1}
+{"type":"lineage_reducer_provenance_unverified","severity":"warn","lineage":"lina","message":"lineage lina merged with unverified provenance: no deep-research-dashboard.md confirms the reducer wrote its registry"}
+{"type":"lineage_reducer_provenance_unverified","severity":"warn","lineage":"linb","message":"lineage linb merged with unverified provenance: no deep-research-dashboard.md confirms the reducer wrote its registry"}
+no session id scopes the dispatch_failure row, so the next refresh of the ledger-backed state log drops it
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+GREEN: {"claimsCount":2,"sourcesCount":1}
+RED: {"claimsCount":0,"sourcesCount":1}
+RESTORE: {"claimsCount":2,"sourcesCount":1}
+WARN: lineage (cli-opencode) runs with --auto and every tool but read, grep, glob, list denied in its inline permission config: a tool gate inside OpenCode, not an OS sandbox.
+WARN: lineage (cli-opencode) runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and every tool but read, grep, glob, list denied in its inline permission config: a tool gate inside OpenCode, not an OS sandbox.
+WARN: lineage (cli-opencode) runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+WARN: lineage (cli-opencode) runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 14 bytes, not echoed
+[executor-audit] child stdout 21 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+WARN: lineage (cli-opencode) runs with --auto and every tool but read, grep, glob, list denied in its inline permission config: a tool gate inside OpenCode, not an OS sandbox.
+WARN: lineage (cli-opencode) runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+[executor-audit] child stdout 0 bytes, not echoed
+tick
+tick
+tick
+[executor-audit] spawn callback failed: the caller could not record the child
+{"ok":true,"receipt":{"ledger_id":"deep-review-ledger","sequence":1,"event_id":"event-122fa787-b190-4d6a-88d1-3c3b9d9d3948","event_type":"deep-review.ledger.recovery-baseline","event_version":1,"stream_id":"deep-review-ledger","stream_sequence":1,"committed_at":"2026-12-06T04:49:51.428Z","canonicalEventHash":"8a209aa1b325053e870838aa8b029acacbcea66e5853b9453cf3a80ab43dab47","recordHash":"5f2045ff0587eeb80b29c10bb5d644f7eaecd105ca3c5e1da2760bddc242ee41","authorizationRef":{"audit_ledger_id":"deep-review-audit-ledger","audit_sequence":1,"audit_record_hash":"c3896e2e96fde33d4e4b40de64ae0b99505dd275e7c25c15e63baa31250d87aa","decision_id":"decision-10890965-9f32-472d-a00c-e522e9954e6a","decision_digest":"0d3781890e7ae698548c85b94332d42372cd3addff3f3c9cbdc4cbbc7de6d42d","request_digest":"86884464f1dfb9a6d0daf692cacbad9462976e91996772088e35de7180743c1f","policy_digest":"883e5d03486b26c23ecdb48a893d8b0db0d8e2e7125e0847705bfd4a2b1a4500","authority_epoch":1,"fence_token":1},"ledgerId":"deep-review-ledger","eventId":"event-122fa787-b190-4d6a-88d1-3c3b9d9d3948","eventType":"deep-review.ledger.recovery-baseline","eventVersion":1,"streamId":"deep-review-ledger","streamSequence":1,"committedAt":"2026-12-06T04:49:51.428Z"},"projectionRefreshed":true,"projectionError":null}
+GREEN: {"artifactCount":2,"paths":["research/deltas/iter-001.jsonl","research/deltas/iter-002.jsonl"],"iter1RowCount":1}
+RED: {"artifactCount":1,"paths":["research/deltas/iter-001.jsonl"],"iter1RowCount":2}
+RESTORE: {"artifactCount":2,"paths":["research/deltas/iter-001.jsonl","research/deltas/iter-002.jsonl"],"iter1RowCount":1}
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+{"ok":false,"phase":"runtime","reason":"Unrecognized event format: expected object with stem or event_type","code":"RUNTIME_ERROR"}
+nested cli-claude-code dispatch refused [recursion-guard-stack]: cli-claude-code already appears in SPECKIT_CLI_DISPATCH_STACK — run the iteration in-process instead of dispatching cli-claude-code again
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+resource_exhausted[frontier-admit] warning: skipped frontier-nodes.jsonl line 3: Unterminated string in JSON at position 45 (line 1 column 46)
+[frontier-admit] warning: skipped frontier-nodes.jsonl line 3: Unterminated string in JSON at position 45 (line 1 column 46)
+[executor-audit] child stdout 12583239 bytes, not echoed
+GREEN: {"findingsCount":1,"evidenceCount":1}
+RED: {"findingsCount":0,"evidenceCount":1}
+RESTORE: {"findingsCount":1,"evidenceCount":1}
+[executor-audit] child stdout 25166423 bytes, not echoed
+nested cli-codex dispatch refused [recursion-guard-env]: CODEX_SESSION_ID is set for cli-codex — run the iteration in-process instead of dispatching cli-codex again
+nested cli-codex dispatch refused [recursion-guard-stack]: cli-codex already appears in SPECKIT_CLI_DISPATCH_STACK — run the iteration in-process instead of dispatching cli-codex again
+nested cli-codex dispatch refused [recursion-guard-lineage]: SPECKIT_FANOUT_LINEAGE_ID is set, so this process is already a fan-out CLI lineage — run the iteration in-process instead of dispatching cli-codex again
+nested cli-codex dispatch refused [recursion-guard-ancestry]: cli-codex executor binary appears in process ancestry — run the iteration in-process instead of dispatching cli-codex again
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+plugin repo-guards did not activate
+{"type":"step_start","part":{"type":"step-start","modelID":"deepseek-v4-pro"}}
+{"type":"step_start","part":{"type":"step-start","modelID":"deepseek-v4-pro"}}
+{"type":"step_start","part":{"type":"step-start","modelID":"  DeepSeek-V4-Pro  "}}
+{"type":"step_start","part":{"type":"step-start","modelID":"some-other-model"}}
+{"type":"step_start","part":{"type":"step-start","modelID":"gpt-9-substituted"}}
+{"type":"step_start","part":{"type":"step-start","modelID":"deepseek-v4-pro"}}
+WARN: lineage opencode runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage merge runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+WARN: lineage merge runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage merge runs with --auto and every tool but read, grep, glob, list denied in its inline permission config: a tool gate inside OpenCode, not an OS sandbox.
+WARN: lineage merge runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+WARN: lineage merge runs with --auto and every tool but read, grep, glob, list denied in its inline permission config: a tool gate inside OpenCode, not an OS sandbox.
+WARN: lineage merge runs with --auto and external_directory denied: file tools outside the working directory are refused, but Bash is not confined and can still write anywhere, so the lineageDir write boundary is prompt-only for Bash.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+WARN: lineage (cli-opencode) runs with --auto and no path restriction. The lineageDir write boundary is prompt-only, not sandbox-enforced.
+
+ Test Files  232 passed (232)
+      Tests  4102 passed | 11 skipped (4113)
+   Start at  05:49:06
+   Duration  285.90s (transform 9.60s, setup 1.90s, import 22.26s, tests 1023.08s, environment 11ms)
+
+exit=0

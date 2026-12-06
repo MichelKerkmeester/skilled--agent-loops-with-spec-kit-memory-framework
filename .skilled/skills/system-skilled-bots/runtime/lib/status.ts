@@ -25,7 +25,7 @@ import { join } from 'node:path';
 
 import { ownerAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { buildActivity } from './activity.js';
-import { leaseStartToken, readRunProgress } from './run-control.js';
+import { leaseStartToken, leftoverChildOf, readRunProgress } from './run-control.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCronStarts } from './cron-translator.js';
 import { listBots, readLastChat } from './conversation.js';
@@ -691,17 +691,23 @@ function liveRunsFor(input: ActivityInput, identity: string): LiveRun[] {
     if (seed === undefined) continue;
     if (typeof seed.identity !== 'string' || typeof seed.botId !== 'string' || typeof seed.runId !== 'string' || typeof seed.dispatchedAt !== 'string') continue;
     const leasePath = sidePath.slice(0, -'.run.json'.length);
-    if (!existsSync(leasePath)) continue;
-    if (!ownerAlive(side.ownerPid, leaseStartToken(leasePath, side.ownerPid))) continue;
-    let recorded: boolean;
-    try {
-      recorded = existsSync(recordFile(input.stateRoot, seed.identity, seed.runId));
-    } catch {
-      // A run id that cannot name a record file names no live run either.
-      continue;
+    // A run that died can leave its executor child working, and that child holds the bot, so it is
+    // shown as working too, whether or not the dead run's lease or record is still there.
+    const leftover = leftoverChildOf(side, leasePath);
+    if (leftover === null) {
+      if (!existsSync(leasePath)) continue;
+      if (!ownerAlive(side.ownerPid, leaseStartToken(leasePath, side.ownerPid))) continue;
+      let recorded: boolean;
+      try {
+        recorded = existsSync(recordFile(input.stateRoot, seed.identity, seed.runId));
+      } catch {
+        // A run id that cannot name a record file names no live run either.
+        continue;
+      }
+      if (recorded) continue;
     }
-    if (recorded) continue;
     live.push({
+      ...(leftover !== null ? { leftoverChild: { pid: leftover.pid, deadline: leftover.deadline } } : {}),
       identity: seed.identity,
       botId: seed.botId,
       runId: seed.runId,

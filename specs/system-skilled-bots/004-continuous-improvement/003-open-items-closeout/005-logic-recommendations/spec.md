@@ -21,7 +21,7 @@ contextType: "implementation"
 
 The bot runtime could not end a run on request, treated a provider's usage limit as a crash, quarantined every orphaned claim, ran one request at a time and told an operator that a bot failed without saying why. This child builds Fable's items 1.5 to 1.13 and the runtime halves inherited from children 003, 004 and 006, each red first, with a playbook scenario run on the stub and on pi GLM 5.3 Flash. The base commit has none of the new names (Measured Behavior), and the lane's tests, scenarios and gates prove each one now.
 
-**Key Decisions**: the activity contract major stays 1 because every field is additive and the crate's serde reads ignore unknown fields; orphan triage reads the lease side file and the run record as dispatch evidence; a harness session id is derived from the run id; the 1.6 recovery preamble is not built in this lane (open question).
+**Key Decisions**: the activity contract major stays 1 because every field is additive and the crate's serde reads ignore unknown fields; orphan triage reads the lease side file and the run record as dispatch evidence; a harness session id is derived from the run id; the 1.6 recovery preamble is built opt-in by operator ruling Q156.
 
 **Critical Dependencies**: child 003's asynchronous dispatch and notBefore, and child 004's send-order drain, both merged before this lane started at `b9800a3dc31`.
 
@@ -33,7 +33,7 @@ The bot runtime could not end a run on request, treated a provider's usage limit
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-05 |
 | **Branch** | `worktrees/655-openbot-closeout-runtime`, cut from `system-skilled-bots` at `b9800a3dc31` |
 | **Parent Spec** | ../spec.md |
@@ -50,7 +50,7 @@ The bot runtime could not end a run on request, treated a provider's usage limit
 
 This is **Phase 5** of the open items close-out: Fable's run logic items from `002-reference-repo-review/research/fable-review.md` 1.5 to 1.13, plus the runtime halves of 2.2, 2.3 and 2.8, the `--bell-failed` passthrough, the deferred-chat notice and the IO-31 flake.
 
-**Scope Boundary**: the bots runtime library, `.skilled/bin/bots.cjs`, the deep-loop asynchronous audited runner's abort input, their tests, playbook scenarios BOT-140 to BOT-153 and the docs. The `bots-tui` crate is out of scope: the screen halves are child 007's, which reads the payload and CLI fields this child names.
+**Scope Boundary**: the bots runtime library, `.skilled/bin/bots.cjs`, the deep-loop asynchronous audited runner's abort input, their tests, playbook scenarios BOT-140 to BOT-155 and the docs. The `bots-tui` crate is out of scope: the screen halves are child 007's, which reads the payload and CLI fields this child names.
 
 **Dependencies**:
 - Child 003's asynchronous dispatch and `notBefore`, which 1.5, 1.9, 1.10 and 1.13 build on.
@@ -154,6 +154,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-014 | The docs describe what the code does | ARCHITECTURE, USER-GUIDE, the catalogs and the creation reference |
 | REQ-015 | Every review r1 finding is fixed, the behaviour ones red first | `evidence/r1/red.txt` red, `evidence/r1/green.txt` green |
 | REQ-016 | `recovery: true` re-runs an orphan that had started, at most twice a day, as a run told it recovers | `T/orphan-recovery.vitest.ts`, BOT-154 |
+| REQ-017 | Review r3's three P2 findings are fixed red first: a throwing spawn callback, a group that outlives SIGKILL, and a dead run's working child that status and stop could not see | `evidence/r3/` red and green, BOT-155 |
 <!-- /ANCHOR:requirements -->
 
 ---
@@ -163,7 +164,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - **SC-001**: The Measured Behavior grep prints a count for each new name in the lane's tree.
 - **SC-002**: `npm test` and `npm run typecheck` in the bots runtime exit 0 through `suite-lock.sh`, and so do the deep-loop suite and typecheck.
-- **SC-003**: Each scenario BOT-140 to BOT-154 has a stub row and an external row in `evidence/scenario-runs.md`.
+- **SC-003**: Each scenario BOT-140 to BOT-155 has a stub row and an external row in `evidence/scenario-runs.md`.
 <!-- /ANCHOR:success-criteria -->
 
 ---

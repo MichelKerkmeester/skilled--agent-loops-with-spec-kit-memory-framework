@@ -1779,18 +1779,22 @@ async function runSeeded(
           lastGrowth = Date.now();
         },
         // The child outlives this process if it dies, so the side file names it for the drain that comes next.
+        // The child is named before its start token is read, because that read runs `ps` and can
+        // take seconds: a run that dies inside it has still left the child where a drain looks. A
+        // child with no token is judged by its group alone, which only a live group passes.
         onSpawn: (pid) => {
-          const child: RunChild = {
-            pid,
-            pgid: pid,
-            startToken: processStartToken(pid),
-            deadline: new Date(Date.now() + boundSeconds * 1000 + DISPATCH_KILL_GRACE_MS).toISOString(),
+          const deadline = new Date(Date.now() + boundSeconds * 1000 + DISPATCH_KILL_GRACE_MS).toISOString();
+          const record = (startToken: string | null): void => {
+            const child: RunChild = { pid, pgid: pid, startToken, deadline };
+            try {
+              writeStateAtomic(sidePath, { ownerPid: process.pid, acquireNonce: nonce, seed, child } satisfies LeaseSideFile);
+            } catch {
+              // A side file that cannot be rewritten keeps its last form, and the run goes on.
+            }
           };
-          try {
-            writeStateAtomic(sidePath, { ownerPid: process.pid, acquireNonce: nonce, seed, child } satisfies LeaseSideFile);
-          } catch {
-            // A side file that cannot be rewritten keeps its first form, and the run goes on.
-          }
+          record(null);
+          const startToken = processStartToken(pid);
+          if (startToken !== null) record(startToken);
         },
       });
     } finally {

@@ -278,8 +278,8 @@ async function waitForGroupExit(child: RunChild, ms: number): Promise<boolean> {
  * Settles the child a lease side file records. A child whose run is alive belongs to that run
  * (`owned`). A child whose run is dead keeps working until the deadline that run would have
  * enforced (`working`); past it the group is ended the way a timeout ends it, SIGTERM then
- * SIGKILL after the grace (`ended`). With no recorded child, or one whose group is gone, the
- * answer is `none` or `gone`.
+ * SIGKILL after the grace (`ended`), or stays `working` when it outlives SIGKILL. With no recorded
+ * child, or one whose group is gone, the answer is `none` or `gone`.
  */
 export async function settleRunChild(sidePath: string, now: Date = new Date(), graceMs = ORPHAN_CHILD_GRACE_MS): Promise<{ state: ChildState; child: RunChild | null }> {
   let side: { ownerPid?: unknown; child?: unknown };
@@ -295,12 +295,81 @@ export async function settleRunChild(sidePath: string, now: Date = new Date(), g
   const ownerPid = side.ownerPid;
   if (typeof ownerPid === 'number' && ownerAlive(ownerPid, leaseStartToken(leasePath, ownerPid))) return { state: 'owned', child };
   if (now.getTime() < Date.parse(child.deadline)) return { state: 'working', child };
+  return endChildGroup(child, graceMs);
+}
+
+/**
+ * Ends a recorded child's group the way a timeout does, SIGTERM then SIGKILL after the grace, and
+ * says `ended` only once the group has no member left. A group that outlives SIGKILL, one that took
+ * no signal from this user or a process in uninterruptible sleep, still works, so it is `working`
+ * and whatever it holds stays held.
+ */
+async function endChildGroup(child: RunChild, graceMs: number): Promise<{ state: ChildState; child: RunChild }> {
   signalGroup(child.pgid, 'SIGTERM');
-  if (!(await waitForGroupExit(child, graceMs))) {
-    signalGroup(child.pgid, 'SIGKILL');
-    await waitForGroupExit(child, 2_000);
+  if (await waitForGroupExit(child, graceMs)) return { state: 'ended', child };
+  signalGroup(child.pgid, 'SIGKILL');
+  return { state: (await waitForGroupExit(child, 2_000)) ? 'ended' : 'working', child };
+}
+
+/** A dead run's executor child that still works, read from the run's lease side file. */
+export interface LeftoverChild {
+  botId: string;
+  runId: string;
+  sidePath: string;
+  child: RunChild;
+}
+
+/**
+ * The child a parsed lease side file records when the run that wrote it is dead and the child's
+ * group still works, or null. Such a child holds its bot until it ends or its deadline passes, so
+ * the reads that list runs in flight show it and `bots stop` can end it.
+ */
+export function leftoverChildOf(side: { ownerPid?: unknown; child?: unknown }, leasePath: string): RunChild | null {
+  const child = readRunChild(side.child);
+  if (child === null) return null;
+  const ownerPid = side.ownerPid;
+  if (typeof ownerPid === 'number' && ownerAlive(ownerPid, leaseStartToken(leasePath, ownerPid))) return null;
+  return childGroupAlive(child) ? child : null;
+}
+
+/** The leftover children of one identity, of one bot when it is named. */
+export function leftoverChildren(stateRoot: string, identity: string, botId?: string): LeftoverChild[] {
+  const folder = identityStatePaths(stateRoot, identity).leases;
+  let names: string[];
+  try {
+    names = readdirSync(folder).filter((name) => name.endsWith('.lock.run.json')).sort();
+  } catch {
+    return [];
   }
-  return { state: 'ended', child };
+  const found: LeftoverChild[] = [];
+  for (const name of names) {
+    const sidePath = join(folder, name);
+    let side: { ownerPid?: unknown; child?: unknown; seed?: { botId?: unknown; runId?: unknown } };
+    try {
+      side = JSON.parse(readFileSync(sidePath, 'utf8')) as typeof side;
+    } catch {
+      continue;
+    }
+    const seed = side.seed;
+    if (seed === undefined || typeof seed.botId !== 'string' || typeof seed.runId !== 'string') continue;
+    if (botId !== undefined && seed.botId !== botId) continue;
+    const child = leftoverChildOf(side, sidePath.slice(0, -'.run.json'.length));
+    if (child !== null) found.push({ botId: seed.botId, runId: seed.runId, sidePath, child });
+  }
+  return found;
+}
+
+/**
+ * Ends every leftover child of one bot now, its deadline treated as passed, the way a timeout
+ * ends a child. Each answer is `ended`, or `working` for a group that outlived SIGKILL.
+ */
+export async function stopLeftoverChildren(input: { stateRoot: string; identity: string; botId: string; graceMs?: number }): Promise<Array<LeftoverChild & { state: ChildState }>> {
+  const ended: Array<LeftoverChild & { state: ChildState }> = [];
+  for (const leftover of leftoverChildren(input.stateRoot, input.identity, input.botId)) {
+    const settled = await endChildGroup(leftover.child, input.graceMs ?? ORPHAN_CHILD_GRACE_MS);
+    ended.push({ ...leftover, state: settled.state });
+  }
+  return ended;
 }
 
 /** The lease side files of an identity whose seed names the request. */

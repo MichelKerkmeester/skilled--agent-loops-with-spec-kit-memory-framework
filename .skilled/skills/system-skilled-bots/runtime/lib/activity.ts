@@ -103,6 +103,8 @@ export interface LiveRun {
   actor: string | null;
   /** What the run is doing, when its output log could be read. */
   progress?: RunProgress | null;
+  /** Set when the run died and its executor child still works and holds the bot. */
+  leftoverChild?: { pid: number; deadline: string } | null;
 }
 
 /** A run request queued and not yet claimed. */
@@ -170,6 +172,14 @@ export function progressLine(progress: RunProgress | null | undefined, now: Date
   const idle = Math.max(0, Math.round((now.getTime() - Date.parse(progress.lastOutputAt)) / 1000));
   const event = progress.lastEvent === null ? 'output' : `event ${progress.lastEvent}`;
   return `last ${event} ${idle}s ago, ${progress.outputBytes} bytes`;
+}
+
+/** The reason a working row carries when the run died and its executor child still holds the bot. */
+export const LEFTOVER_CHILD = 'leftover-child';
+
+/** What a leftover child's row says: whose child it is, when it is ended anyway, and how to end it now. */
+export function leftoverLine(botId: string, leftover: { pid: number; deadline: string }): string {
+  return `child pid ${leftover.pid} of a run that died holds the bot until ${leftover.deadline}; bots stop ${botId} ends it now`;
 }
 
 /** The actor a summary names, or null when it names none. */
@@ -265,7 +275,10 @@ export function buildActivity(sources: ActivitySources): ActivityPayload {
 
   for (const live of sources.live) {
     const progress = live.progress ?? null;
-    rows.push({ botId: live.botId, identity: live.identity, state: 'working', at: live.dispatchedAt, actor: live.actor, runId: live.runId, schedule: null, reason: null, detail: progressLine(progress, sources.now), progress });
+    const leftover = live.leftoverChild ?? null;
+    const reason = leftover === null ? null : LEFTOVER_CHILD;
+    const detail = leftover === null ? progressLine(progress, sources.now) : leftoverLine(live.botId, leftover);
+    rows.push({ botId: live.botId, identity: live.identity, state: 'working', at: live.dispatchedAt, actor: live.actor, runId: live.runId, schedule: null, reason, detail, progress });
   }
 
   for (const queued of sources.queued) {
