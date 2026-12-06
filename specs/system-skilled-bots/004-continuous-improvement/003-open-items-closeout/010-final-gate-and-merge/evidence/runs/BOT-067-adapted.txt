@@ -1,7 +1,7 @@
 LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-067-adapted new-session -d -x 80 -y 24 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-067-adapted/block.sh
 BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-067-adapted/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-067-adapted/cleanup.sh
-=== CAPTURE: turn1-dark-screen-open (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+=== CAPTURE: boot: after tstart 45s (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 8s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
  │                                                                            │
  │                                                                            │
@@ -26,89 +26,33 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────╯
  Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn1-dark (distinct foreground and background inks the frame draws) ===
-  49 38;2;132;191;235
-  22 38;2;168;168;168
-   1 38;2;228;228;228
-   1 38;2;30;30;30
-   1 48;2;132;191;235
-  12 48;2;48;48;48
-   3 48;2;58;58;58
-=== END COLOUR PROBE ===
-=== CAPTURE: turn1-sent-theme-dark (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- ╭─ pb-chat · theme dark · 2 messages ────────────────────────────────────────╮
+=== CAPTURE: turn 1: dark theme, typed composer (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 7s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
  │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ ❯ theme dark                                                               │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme dark in the pi TUI (or set "theme": "dark" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ Warning: No project session found with id 'dfecf1fd-72b0-46f0-8440-aa7c46… │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯   Message pb-chat                                                        │
+ │ ❯ theme dark                                                               │
  │ ────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit             ✓ pb-chat done
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn1-dark-with-turn (turn row and facts row, same inks as the empty frame) ===
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m                                                                            ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m M-bM-^]M-/ theme dark                                                               ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m ^[[38;2;168;168;168m  michelkerkmeester M-bM-^FM-^R pb-chat M-BM-7 now^[[39m                                        ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m                                                                            ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m M-bM-^@M-" Run ^[[38;2;0;135;175m/theme dark^[[39m in the pi TUI (or set ^[[38;2;0;135;175m"theme": "dark"^[[39m in your pi         ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m   settings) M-bM-^@M-^T as a non-interactive, tool-less run I can't switch it for    ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m   you directly.                                                            ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
- ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m ^[[38;2;168;168;168m  pb-chat M-BM-7 now^[[39m                                                            ^[[38;2;132;191;235mM-bM-^TM-^B^[[39m
-=== END COLOUR PROBE ===
-=== CAPTURE: turn1-ctrl-d-hint (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
- ╭─ pb-chat · theme dark · 2 messages ────────────────────────────────────────╮
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ ❯ theme dark                                                               │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme dark in the pi TUI (or set "theme": "dark" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ Warning: No project session found with id 'dfecf1fd-72b0-46f0-8440-aa7c46… │
- │ ─────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯   Message pb-chat                                                        │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
- Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit        Second Ctrl+D quits
-=== END CAPTURE ===
-=== COLOUR PROBE: after-turn1-exit (expect the light launch) ===
-   2 38;2;0;135;175
-   1 38;2;255;255;255
-   1 38;2;28;28;28
-  49 38;2;29;111;184
-  12 38;2;88;88;88
-   5 38;2;99;99;99
-   3 48;2;208;208;208
-  12 48;2;218;218;218
-   1 48;2;29;111;184
-=== END COLOUR PROBE ===
-=== CAPTURE: turn2-light-screen-open (window 0) ===
+=== CAPTURE: turn 1: dark, poll 1 (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
  ╭─ pb-chat · theme dark · 2 messages ────────────────────────────────────────╮
  │                                                                            │
@@ -123,9 +67,35 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  │ ❯ theme dark                                                               │
  │   michelkerkmeester → pb-chat · now                                        │
  │                                                                            │
- │ • Run /theme dark in the pi TUI (or set "theme": "dark" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id '7c5fe112-c178-4c89-8e9a-e5a6bf… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit             ✓ pb-chat done
+=== END CAPTURE ===
+=== CAPTURE: turn 1: left dark screen, block on turn 2 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-chat · theme dark · 2 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
  │   pb-chat · now                                                            │
  │                                                                            │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
@@ -134,143 +104,284 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────╯
  Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn2-sent-theme-light (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
- ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
- │ ❯ theme dark                                                               │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme dark in the pi TUI (or set "theme": "dark" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ ❯ theme light                                                              │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ Warning: No project session found with id 'acc07ff4-fbae-47e2-9366-3acedc… │
- │ ─────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯   Message pb-chat                                                        │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
- Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
-=== END CAPTURE ===
-=== COLOUR PROBE: turn2-light-with-turn ===
-   4 38;2;0;135;175
-   1 38;2;255;255;255
-   1 38;2;28;28;28
-  49 38;2;29;111;184
-  12 38;2;88;88;88
-   7 38;2;99;99;99
-   3 48;2;208;208;208
-  12 48;2;218;218;218
-   1 48;2;29;111;184
-=== END COLOUR PROBE ===
-=== CAPTURE: turn2-ctrl-d-hint (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 9s ago
- ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
- │ ❯ theme dark                                                               │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme dark in the pi TUI (or set "theme": "dark" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ ❯ theme light                                                              │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ Warning: No project session found with id 'acc07ff4-fbae-47e2-9366-3acedc… │
- │ ─────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯   Message pb-chat                                                        │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
- Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit        Second Ctrl+D quits
-=== END CAPTURE ===
-=== COLOUR PROBE: after-turn2-exit (expect the mono launch) ===
-=== END COLOUR PROBE ===
-=== CAPTURE: turn3-mono-screen-open (window 0) ===
+=== CAPTURE: turn 2: light, poll 1 (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
  ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
  │                                                                            │
+ │                                                                            │
  │ ❯ theme dark                                                               │
  │   michelkerkmeester → pb-chat · now                                        │
  │                                                                            │
- │ • Run /theme dark in the pi TUI (or set "theme": "dark" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
  │   pb-chat · now                                                            │
  │                                                                            │
  │ ❯ theme light                                                              │
  │   michelkerkmeester → pb-chat · now                                        │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
  │   pb-chat · now                                                            │
  │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯   Message pb-chat                                                        │
  │ ────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────────────────────────────────────────────────────╯
  Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn3-sent-theme-mono (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
- ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
- │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
- │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ ❯ theme mono                                                               │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ Warning: No project session found with id '70662456-1b26-4bce-bbea-a0ff90… │
- │ ─────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯   Message pb-chat                                                        │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
- Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
-=== END CAPTURE ===
-=== COLOUR PROBE: turn3-mono-with-turn (any colour token means fail) ===
-=== END COLOUR PROBE ===
-=== CAPTURE: turn4-neon-refusal-shell (window 0) ===
+=== CAPTURE: turn 2: light, poll 2 (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- ╭─ pb-chat · 6 messages ─────────────────────────────────────────────────────╮
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
  │                                                                            │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · now                                        │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
  │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 2: light, poll 3 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 2: light, poll 4 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 2: light, poll 5 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 2: light, poll 6 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 2: light, poll 7 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 2: light, poll 8 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 6s ago
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id 'e33e411d-1583-487a-9055-0015c8… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 3: mono screen opened (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-chat · theme dark · 4 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ theme dark                                                               │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't execute theme changes in this read-only run — switch to the      │
+ │   dark theme with the /theme dark command in the Pi TUI.                   │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 3: mono, poll 1 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+ ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 1m ago                                                         │
  │                                                                            │
  │ ❯ theme mono                                                               │
  │   michelkerkmeester → pb-chat · now                                        │
  │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't change themes in this read-only run — use the /theme mono        │
+ │   command in the Pi TUI.                                                   │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ Warning: No project session found with id '0d745120-6c94-4e1e-985c-0a9a2f… │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 4: neon refusal and exit code (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ theme mono                                                               │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't change themes in this read-only run — use the /theme mono        │
+ │   command in the Pi TUI.                                                   │
  │   pb-chat · now                                                            │
  │                                                                            │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
@@ -279,37 +390,50 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────╯
  Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn5-system-screen-open ===
-   1 38;2;0;0;0
-   4 38;2;0;135;175
-  49 38;2;0;135;215
-   7 38;2;128;128;128
-  12 38;2;168;168;168
-   1 38;2;228;228;228
-   1 48;2;0;135;215
-  12 48;2;48;48;48
-   3 48;2;58;58;58
-=== END COLOUR PROBE ===
-=== SCROLLBACK READ: the shell lines above the screen (build, world, neon refusal, exits) ===
-=== END SCROLLBACK READ ===
-=== CAPTURE: turn5-esc-composer-left (window 0) ===
+=== CAPTURE: turn 5: system screen, composer holds the keys (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 1m ago                                                         │
  │                                                                            │
  │ ❯ theme mono                                                               │
  │   michelkerkmeester → pb-chat · now                                        │
  │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't change themes in this read-only run — use the /theme mono        │
+ │   command in the Pi TUI.                                                   │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 5: after Esc, composer reads Enter to type (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 6s ago
+ ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
+ │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
+ │                                                                            │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ theme mono                                                               │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • I can't change themes in this read-only run — use the /theme mono        │
+ │   command in the Pi TUI.                                                   │
  │   pb-chat · now                                                            │
  │                                                                            │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
@@ -318,19 +442,19 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn5-alt-t-theme-list-open (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+=== CAPTURE: turn 5: Alt+T theme list open, cursor on System (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 1m ago                                                         │
  │                                                                            │
- │ ❯ theme mono                                                               │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -344,19 +468,19 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn6-down1-cursor-dark (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+=== CAPTURE: turn 6: Down 1 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 1m ago                                                         │
  │                                                                            │
- │ ❯ theme mono                                                               │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -370,31 +494,19 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn6-down1 (whole frame) ===
-   2 38;2;0;135;175
-   5 38;2;132;191;235
-  45 38;2;168;168;168
-   5 38;2;208;208;208
-   1 38;2;228;228;228
-   1 38;2;30;30;30
-   1 48;2;132;191;235
-   7 48;2;38;38;38
-  11 48;2;48;48;48
-   3 48;2;58;58;58
-=== END COLOUR PROBE ===
-=== CAPTURE: turn6-down2-cursor-light (window 0) ===
+=== CAPTURE: turn 6: Down 2 (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
  │   pb-chat · 1m ago                                                         │
  │                                                                            │
- │ ❯ theme mono                                                               │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -408,31 +520,19 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn6-down2 (whole frame) ===
-   2 38;2;0;135;175
-   1 38;2;255;255;255
-   6 38;2;28;28;28
-   5 38;2;29;111;184
-  11 38;2;88;88;88
-  34 38;2;99;99;99
-   3 48;2;208;208;208
-  11 48;2;218;218;218
-   7 48;2;228;228;228
-   1 48;2;29;111;184
-=== END COLOUR PROBE ===
-=== CAPTURE: turn6-down3-cursor-mono (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+=== CAPTURE: turn 6: Down 3 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
  │   pb-chat · 1m ago                                                         │
  │                                                                            │
- │ ❯ theme mono                                                               │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -446,21 +546,19 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn6-down3 (any colour token means the preview did not go mono) ===
-=== END COLOUR PROBE ===
-=== CAPTURE: turn6-up1-cursor-light-again (window 0) ===
+=== CAPTURE: turn 6: Up once, cursor back on Light (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 2m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
  │   pb-chat · 1m ago                                                         │
  │                                                                            │
- │ ❯ theme mono                                                               │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -474,36 +572,24 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn6-up1 (expect the light frame back) ===
-   2 38;2;0;135;175
-   1 38;2;255;255;255
-   6 38;2;28;28;28
-   5 38;2;29;111;184
-  11 38;2;88;88;88
-  34 38;2;99;99;99
-   3 48;2;208;208;208
-  11 48;2;218;218;218
-   7 48;2;228;228;228
-   1 48;2;29;111;184
-=== END COLOUR PROBE ===
-=== CAPTURE: turn7-esc-restored-system (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+=== CAPTURE: turn 7: Esc restores System, list gone (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 2m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 2m ago                                                         │
  │                                                                            │
  │ ❯ theme mono                                                               │
  │   michelkerkmeester → pb-chat · now                                        │
  │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't change themes in this read-only run — use the /theme mono        │
+ │   command in the Pi TUI.                                                   │
  │   pb-chat · now                                                            │
  │                                                                            │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
@@ -512,30 +598,19 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn7-esc (expect the system inks back, light not kept) ===
-   1 38;2;0;0;0
-   4 38;2;0;135;175
-  50 38;2;0;135;215
-   7 38;2;128;128;128
-  14 38;2;168;168;168
-   1 38;2;228;228;228
-   1 48;2;0;135;215
-  14 48;2;48;48;48
-   3 48;2;58;58;58
-=== END COLOUR PROBE ===
-=== CAPTURE: turn8-alt-t-cursor-system-again (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+=== CAPTURE: turn 8: Alt+T again, cursor opens on System (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 8s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 2m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 2m ago                                                         │
  │                                                                            │
- │ ❯ theme mono                                                               │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -549,19 +624,19 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn8-down2-cursor-light (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+=== CAPTURE: turn 8: Down twice, cursor on Light and light frame (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 2m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 2m ago                                                         │
  │                                                                            │
- │ ❯ theme mono                                                               │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -575,37 +650,25 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn8-down2 (expect the light frame) ===
-   2 38;2;0;135;175
-   1 38;2;255;255;255
-   6 38;2;28;28;28
-   5 38;2;29;111;184
-  11 38;2;88;88;88
-  34 38;2;99;99;99
-   3 48;2;208;208;208
-  11 48;2;218;218;218
-   7 48;2;228;228;228
-   1 48;2;29;111;184
-=== END COLOUR PROBE ===
-=== CAPTURE: turn8-enter-keeps-light (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+=== CAPTURE: turn 8: Enter keeps Light, list closed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 2m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 2m ago                                                         │
  │                                                                            │
  │ ❯ theme mono                                                               │
- │   michelkerkmeester → pb-chat · now                                        │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
+ │ • I can't change themes in this read-only run — use the /theme mono        │
+ │   command in the Pi TUI.                                                   │
+ │   pb-chat · 1m ago                                                         │
  │                                                                            │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
@@ -613,61 +676,24 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn8-enter (expect the light inks kept) ===
-   4 38;2;0;135;175
-   1 38;2;255;255;255
-   1 38;2;28;28;28
-  50 38;2;29;111;184
-  14 38;2;88;88;88
-   7 38;2;99;99;99
-   3 48;2;208;208;208
-  14 48;2;218;218;218
-   1 48;2;29;111;184
-=== END COLOUR PROBE ===
-=== CAPTURE: turn9-ctrl-d-hint-in-main-context (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+=== CAPTURE: turn 9: NO_COLOR screen opened (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 2m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
- │                                                                            │
- │ ❯ theme mono                                                               │
- │   michelkerkmeester → pb-chat · now                                        │
- │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · now                                                            │
- │                                                                            │
- │ ─────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯ Enter to type                                                            │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs  ↑↓ scroll  ? help  b bot  Ctrl+D exit       Second Ctrl+D quits
-=== END CAPTURE ===
-=== CAPTURE: turn9-nocolor-screen-open (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
- ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
- │                                                                            │
- │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
- │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 2m ago                                                         │
  │                                                                            │
  │ ❯ theme mono                                                               │
  │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
+ │ • I can't change themes in this read-only run — use the /theme mono        │
+ │   command in the Pi TUI.                                                   │
  │   pb-chat · 1m ago                                                         │
  │                                                                            │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
@@ -676,24 +702,22 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────╯
  Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 === END CAPTURE ===
-=== COLOUR PROBE: turn9-nocolor-frame (any colour token means fail) ===
-=== END COLOUR PROBE ===
-=== CAPTURE: turn9-alt-t-mono-alone (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+=== CAPTURE: turn 9: NO_COLOR theme list offers Mono alone (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 9s ago
  ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
  │                                                                            │
+ │   ↑ 2 earlier messages · PgUp · theme dark                                 │
  │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
+ │ ❯ theme light                                                              │
+ │   michelkerkmeester → pb-chat · 2m ago                                     │
  │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
+ │ • I can't apply theme changes in this read-only run — use the /theme       │
+ │   light command in the Pi TUI instead.                                     │
+ │   pb-chat · 2m ago                                                         │
  │                                                                            │
  │ ❯ theme mono                                                               │
  │   michelkerkmeester → pb-chat · 1m ago                                     │
  │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
  │ ─────────────────────────────────────────────────────────────── pb-chat ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -704,50 +728,24 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn9-ctrl-d-hint-in-list (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
- ╭─ pb-chat · theme dark · 6 messages ────────────────────────────────────────╮
- │                                                                            │
- │                                                                            │
- │   ↑ 3 earlier messages · PgUp · theme light                                │
- │                                                                            │
- │ • Run /theme light in the pi TUI (or set "theme": "light" in your pi       │
- │   settings)  -  as a non-interactive, tool-less run I can't switch it for    │
- │   you directly.                                                            │
- │   pb-chat · 1m ago                                                         │
- │                                                                            │
- │ ❯ theme mono                                                               │
- │   michelkerkmeester → pb-chat · 1m ago                                     │
- │                                                                            │
- │ • Run /theme mono in the pi TUI (or set "theme": "mono" in your pi         │
- │ ─────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯ Enter to type                                                            │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
-  ────────────────────────────────────────────────────────────────────────────
-  Theme
-  ❯ Mono
-
- ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit        Second Ctrl+D quits
-=== END CAPTURE ===
-=== CAPTURE: closing-reads-transcript-and-status (window 0) ===
+=== CAPTURE: turn 9: after Ctrl+D twice, closing reads (window 0) ===
+      "botId": "pb-chat",
       "role": "human",
       "text": "theme mono",
-      "at": "2026-12-06T12:19:39.842Z",
+      "at": "2026-12-06T19:56:47.593Z",
       "runId": null,
       "by": "michelkerkmeester"
     },
     {
       "schemaVersion": 1,
-      "id": "msg-20261206T121939Z-c7835dd3",
+      "id": "msg-20261206T195647Z-a4161f11",
       "conversationId": "pb-chat",
       "botId": "pb-chat",
       "role": "bot",
-      "text": "Run `/theme mono` in the pi TUI (or set `\"theme\": \"mono\"` in
-your pi settings)  -  as a non-interactive, tool-less run I can't switch it for yo
-u directly.",
-      "at": "2026-12-06T12:19:41.558Z",
-      "runId": "20261206T121939Z-c7835dd3",
+      "text": "I can't change themes in this read-only run — use the `/theme mon
+o` command in the Pi TUI.",
+      "at": "2026-12-06T19:56:51.576Z",
+      "runId": "20261206T195647Z-a4161f11",
       "by": "bot"
     }
   ]
@@ -762,55 +760,50 @@ The default interactive shell is now zsh.
 To update your account to use zsh, please run `chsh -s /bin/zsh`.
 For more details, please visit https://support.apple.com/kb/HT208050.
 bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-cra
-te' && echo ENV: && env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/
-' && echo --- && source '/Users/michelkerkmeester/worktrees/public/656-openbot-c
-loseout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-067-adapted/
-block.sh'
+te' && echo ENV: && env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>
+/' && echo --- && source '/Users/michelkerkmeester/worktrees/public/656-openbot-
+closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-067-adapted
+/block.sh'
 ENV:
 COLORTERM=truecolor
 EXECUTOR=stub
 HOME=/Users/michelkerkmeester
 LLMGATEWAY_API_KEY=<redacted>
-OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
-PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Reso
-urces/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/P
-ython/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.anti
-gravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/U
-sers/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin
-:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/loca
-l/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.a
-pple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.s
-ecurity.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryp
-texd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/A
-pple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications
-/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin
-:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/
-bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users
-/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26
-.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shi
-ms:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.l
-ocal/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmee
-ster/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/
-bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode
-/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:
-/Users/michelkerkmeester/.lmstudio/bin
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
+lled/skills/.state/vibe-runs/010-runs/workers/BOT-067-adapted
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/us
+r/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.s
+ystem/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/
+bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/us
+r/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/b
+in:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.ant
+igravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.
+bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/b
+in:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.f
+nm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/m
+ichelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/s
+bin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
 PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
 SHELL=/bin/zsh
 SHLVL=1
 TERM=tmux-256color
 TERM_PROGRAM=tmux
 TERM_PROGRAM_VERSION=3.8
-TMUX=/private/tmp/tmux-501/bp-BOT-067-adapted,23941,0
+TMUX=/private/tmp/tmux-501/bp-BOT-067-adapted,49355,0
 TMUX_PANE=%0
 VARIANT=stub
 _=/usr/bin/env
 ---
     Finished `release` profile [optimized] target(s) in 0.04s
 exit=0
-pi: /Users/michelkerkmeester/.pi/agent/bin/pi
+pi: /Users/michelkerkmeester/.local/bin/pi
 1
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.8G1p321WrN
-pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.8G1p321WrN
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.TqE7Xn91G9
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.TqE7Xn91G9
 /pibin/pi
 exit=0
 bots-ui: unknown theme: neon (system, dark, light or mono)
@@ -824,74 +817,71 @@ exit=2
   "messages": [
     {
       "schemaVersion": 1,
-      "id": "msg-20261206T121850Z-a38a8f5d",
+      "id": "msg-20261206T195504Z-fc29d6aa",
       "conversationId": "pb-chat",
       "botId": "pb-chat",
       "role": "human",
       "text": "theme dark",
-      "at": "2026-12-06T12:18:50.270Z",
+      "at": "2026-12-06T19:55:04.692Z",
       "runId": null,
       "by": "michelkerkmeester"
     },
     {
       "schemaVersion": 1,
-      "id": "msg-20261206T121850Z-4b273d3b",
+      "id": "msg-20261206T195504Z-ee925629",
       "conversationId": "pb-chat",
       "botId": "pb-chat",
       "role": "bot",
-      "text": "Run `/theme dark` in the pi TUI (or set `\"theme\": \"dark\"` in
-your pi settings)  -  as a non-interactive, tool-less run I can't switch it for yo
-u directly.",
-      "at": "2026-12-06T12:18:53.719Z",
-      "runId": "20261206T121850Z-4b273d3b",
+      "text": "I can't execute theme changes in this read-only run — switch to t
+he dark theme with the `/theme dark` command in the Pi TUI.",
+      "at": "2026-12-06T19:55:07.923Z",
+      "runId": "20261206T195504Z-ee925629",
       "by": "bot"
     },
     {
       "schemaVersion": 1,
-      "id": "msg-20261206T121909Z-a0292a5f",
+      "id": "msg-20261206T195539Z-3e1a2ade",
       "conversationId": "pb-chat",
       "botId": "pb-chat",
       "role": "human",
       "text": "theme light",
-      "at": "2026-12-06T12:19:09.650Z",
+      "at": "2026-12-06T19:55:39.164Z",
       "runId": null,
       "by": "michelkerkmeester"
     },
     {
       "schemaVersion": 1,
-      "id": "msg-20261206T121909Z-f4edf841",
+      "id": "msg-20261206T195539Z-98931fd0",
       "conversationId": "pb-chat",
       "botId": "pb-chat",
       "role": "bot",
-      "text": "Run `/theme light` in the pi TUI (or set `\"theme\": \"light\"` i
-n your pi settings)  -  as a non-interactive, tool-less run I can't switch it for
-you directly.",
-      "at": "2026-12-06T12:19:11.095Z",
-      "runId": "20261206T121909Z-f4edf841",
+      "text": "I can't apply theme changes in this read-only run — use the `/the
+me light` command in the Pi TUI instead.",
+      "at": "2026-12-06T19:55:43.178Z",
+      "runId": "20261206T195539Z-98931fd0",
       "by": "bot"
     },
     {
       "schemaVersion": 1,
-      "id": "msg-20261206T121939Z-f574cdc3",
+      "id": "msg-20261206T195647Z-c259d4f2",
       "conversationId": "pb-chat",
       "botId": "pb-chat",
       "role": "human",
       "text": "theme mono",
-      "at": "2026-12-06T12:19:39.842Z",
+      "at": "2026-12-06T19:56:47.593Z",
       "runId": null,
       "by": "michelkerkmeester"
     },
     {
       "schemaVersion": 1,
-      "id": "msg-20261206T121939Z-c7835dd3",
+      "id": "msg-20261206T195647Z-a4161f11",
       "conversationId": "pb-chat",
       "botId": "pb-chat",
       "role": "bot",
-      "text": "Run `/theme mono` in the pi TUI (or set `\"theme\": \"mono\"` in
-your pi settings)  -  as a non-interactive, tool-less run I can't switch it for yo
-u directly.",
-      "at": "2026-12-06T12:19:41.558Z",
-      "runId": "20261206T121939Z-c7835dd3",
+      "text": "I can't change themes in this read-only run — use the `/theme mon
+o` command in the Pi TUI.",
+      "at": "2026-12-06T19:56:51.576Z",
+      "runId": "20261206T195647Z-a4161f11",
       "by": "bot"
     }
   ]
@@ -904,3 +894,18 @@ bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout
 CLEANUP-DONE
 bash-3.2$
 SCENARIO-DONE
+
+=== APPENDIX: ink readings taken live during this run ===
+A plain pane capture carries no colour, so at every frame named below the runner also read the live screen with `tmux capture-pane -p -e` and counted the SGR sequences it carried. Rows are the ranked inventory, highest count first; frames marked (all) list every SGR code present, frames marked (top) list only the highest counts. The pane env carries COLORTERM=truecolor, so the sheets draw their 24-bit values, and the frames read in full carry no 38;5 code at all, so the 244/241/248 256-table codes never appear.
+- Turn 1 `--theme dark`, after the reply (all): 39m 60, 38;2;132;191;235 49, 38;2;168;168;168 17, 48;2;48;48;48 12, 1m 9, 0m 9, 48;2;58;58;58 3, 48;2;132;191;235 1, 38;2;30;30;30 1, 38;2;228;228;228 1, 38;2;0;135;175 1, 49m 1. Quiet ink #a8a8a8 present, #808080 and #636363 absent.
+- Turn 2 `--theme light`, before the send (all): 39m 60, 38;2;29;111;184 49, 48;2;218;218;218 12, 38;2;88;88;88 12, 1m 9, 0m 9, 38;2;99;99;99 5, 48;2;208;208;208 3, 48;2;29;111;184 1, 38;2;28;28;28 1, 38;2;255;255;255 1, 38;2;0;135;175 1, 49m 1. Quiet ink #636363 present, #808080 and #a8a8a8 absent, no DarkGray SGR anywhere.
+- Turn 3 `--theme mono`, before the send and after the reply (all, both reads identical): 0m, 2m, 1m, 0;2m, 1;7m, 0;1;7m only. No 38;5 or 38;2 or 48; code at all, so no ink and no fill.
+- Turn 5 `pui` (system), composer holding the keys (all): 39m 65, 38;2;0;135;215 49, 48;2;48;48;48 12, 38;2;168;168;168 12, 1m 9, 0m 9, 38;2;128;128;128 8, 48;2;58;58;58 3, 38;2;0;135;175 3, 49m 1. Quiet ink #808080 present (8), #636363 absent.
+- Turn 6 Down 1 `Dark` (top): 38;2;168;168;168 46, 48;2;48;48;48 11, 48;2;38;38;38 7, 38;2;208;208;208 5. Whole frame moved to the dark sheet.
+- Turn 6 Down 2 `Light` (top): 38;2;99;99;99 35, 48;2;218;218;218 11, 38;2;88;88;88 11. Whole frame moved to the light sheet.
+- Turn 6 Down 3 `Mono` (all): 0m 50, 2m 43, 1m 7, 0;2m 4, 1;7m 1, 0;1;7m 1. Whole frame lost every colour.
+- Turn 6 Up once `Light` (top): 38;2;99;99;99 35, 48;2;218;218;218 11, 38;2;88;88;88 11, the Down 2 light frame again.
+- Turn 7 after `Esc` (top): 38;2;0;135;215 50, 48;2;48;48;48 14, 38;2;168;168;168 14, 38;2;128;128;128 8, 48;2;58;58;58 3. System quiet ink #808080 back, light accent #1d6fb8 gone.
+- Turn 8 Down twice `Light` (top): 38;2;99;99;99 35, 48;2;218;218;218 11, 38;2;88;88;88 11.
+- Turn 8 after `Enter` (top): 38;2;29;111;184 50, 48;2;218;218;218 14, 38;2;88;88;88 14, 38;2;99;99;99 8, 48;2;208;208;208 3. Light quiet ink and light fills kept, #808080 absent.
+- Turn 9 `NO_COLOR=1`, list open (top): 0m 57, 2m 50, 1m 7, 0;2m 4, 1;7m 1, 0;1;7m 1. No colour in the frame while the list holds `❯ Mono`.

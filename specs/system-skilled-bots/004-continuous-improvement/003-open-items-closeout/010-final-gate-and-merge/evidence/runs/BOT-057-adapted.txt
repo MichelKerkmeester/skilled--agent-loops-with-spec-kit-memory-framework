@@ -5,39 +5,39 @@ EXECUTOR=stub
 HOME=/Users/michelkerkmeester
 LLMGATEWAY_API_KEY=<redacted>
 OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
-PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
 PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
 SHELL=/bin/zsh
 SHLVL=1
 TERM=tmux-256color
 TERM_PROGRAM=tmux
 TERM_PROGRAM_VERSION=3.8
-TMUX=/private/tmp/tmux-501/bp-BOT-057-adapted,58691,0
+TMUX=/private/tmp/tmux-501/bp-BOT-057-adapted,1859,0
 TMUX_PANE=%0
 VARIANT=stub
 _=/usr/bin/env
 ---
-pi: /Users/michelkerkmeester/.pi/agent/bin/pi
+pi: /Users/michelkerkmeester/.local/bin/pi
 1
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.uhE4uZEd9c
-pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.uhE4uZEd9c/pibin/pi
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.a8QZJhWdsJ
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.a8QZJhWdsJ/pibin/pi
 pb-exact 16384
 pb-over 16385
 pb-sum-a 10240
 pb-sum-b 10241
 pb-sum-c 10240
-[executor-audit] child stdout 1727 bytes, not echoed
-Warning: No project session found with id 'a4dc8718-9a88-49fa-ba56-14a741b7c1a8'; creating a new session with that id.
+[executor-audit] child stdout 1147 bytes, not echoed
+Warning: No project session found with id 'a931e864-88ad-4620-a1f0-2c18ae7d454f'; creating a new session with that id.
 Warning: No models match pattern "opencode-go/hy4-flash-free"
-bots: pb-exact run 20261206T115550Z-03404f64 completed
+bots: pb-exact run 20261206T195211Z-3795c0e7 completed
 exit=0
 bots: pb-over refused before dispatch (skill-too-large): pb-over is 16385 bytes, over 16384
 exit=4
 1
-[executor-audit] child stdout 1935 bytes, not echoed
-Warning: No project session found with id '39f8bebb-1494-4ac0-a3aa-5a86fd2fa4ce'; creating a new session with that id.
+[executor-audit] child stdout 2239 bytes, not echoed
+Warning: No project session found with id 'a5a370ae-f7f7-4cf9-a546-206db249f14a'; creating a new session with that id.
 Warning: No models match pattern "opencode-go/hy4-flash-free"
-bots: pb-sum-exact run 20261206T115631Z-71542d8c completed
+bots: pb-sum-exact run 20261206T195235Z-3112aadc completed
 exit=0
 bots: pb-sum refused before dispatch (skills-over-budget): pb-sum-b takes the list to 20481 bytes, over 20480
 exit=4

@@ -5,22 +5,22 @@ EXECUTOR=stub
 HOME=/Users/michelkerkmeester
 LLMGATEWAY_API_KEY=<redacted>
 OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
-PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
 PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
 SHELL=/bin/zsh
 SHLVL=1
 TERM=tmux-256color
 TERM_PROGRAM=tmux
 TERM_PROGRAM_VERSION=3.8
-TMUX=/private/tmp/tmux-501/bp-BOT-035-adapted,1925,0
+TMUX=/private/tmp/tmux-501/bp-BOT-035-adapted,72244,0
 TMUX_PANE=%0
 VARIANT=stub
 _=/usr/bin/env
 ---
-pi: /Users/michelkerkmeester/.pi/agent/bin/pi
+pi: /Users/michelkerkmeester/.local/bin/pi
 1
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.HrohLZZTfD
-pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.HrohLZZTfD/pibin/pi
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.y8ShAzhUPc
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.y8ShAzhUPc/pibin/pi
 bots: no routines
 A routine is the four-part block in a BOT.md: what it does, when it starts, whether it acts or tells, and when it is done.
 exit=0
@@ -89,6 +89,6 @@ bots: read failed: pb-tell BOT.md: routine-tell-with-targets
   ]
 }
 exit=0
-/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.HrohLZZTfD/state/local%2Fbots-playbook/routines/pb-both.json
-/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.HrohLZZTfD/state/local%2Fbots-playbook/routines/pb-tell.json
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.y8ShAzhUPc/state/local%2Fbots-playbook/routines/pb-both.json
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.y8ShAzhUPc/state/local%2Fbots-playbook/routines/pb-tell.json
 SCENARIO-DONE exit=0

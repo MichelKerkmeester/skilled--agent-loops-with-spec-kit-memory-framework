@@ -1,7 +1,7 @@
 LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-065-adapted new-session -d -x 100 -y 30 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-065-adapted/block.sh
 BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-065-adapted/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-065-adapted/cleanup.sh
-=== CAPTURE: start: screen opened at 100x30 (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+=== CAPTURE: boot-01 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -32,8 +32,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn1: after Esc (composer row) (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+=== CAPTURE: turn1-esc-leaves-typing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -64,8 +64,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn1: after ? (help panel on Chat tab) (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+=== CAPTURE: turn1-question-help-panel-chat-tab (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
  │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat                        │
  │↑↓ scroll               Scroll the text one row up or down                                      │
@@ -96,40 +96,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn2: after one PgDn (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
- ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
- │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat                        │
- │↑↓ scroll               Scroll the text one row up or down                                      │
- │Enter type              Start typing a message to the bot                                       │
- │/ commands              Open the command menu for the tab you are on                            │
- │? help                  Open this list of keys for the tab you are on                           │
- │b bot                   Choose which bot the chat talks to                                      │
- │t title                 Rename the conversation on screen                                       │
- │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
- │[ ] cycle               Go to the previous or the next tab                                      │
- │Ctrl+P commands         Open the command menu for the tab you are on                            │
- │r refresh               Read the tab's data again now                                           │
- │PgUp/PgDn page          Move up or down one page                                                │
- │Ctrl+F search           Search the transcript, then n and N to step                             │
- │Ctrl+O transcript       Read the whole transcript full screen                                   │
- │Home End jump           Jump to the first or the newest message                                 │
- │Ctrl+C exit             Press twice to leave the screen                                         │
- │Ctrl+L redraw           Clear the terminal and draw the whole screen again                      │
- │Alt+T theme             Pick a theme from a list that previews each one                         │
- │Alt+H highlight         Turn code colouring in replies off or back on                           │
- │d detail                Open the conversation's fields in a panel under the transcript          │
- │Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back                      │
- │Alt+N next waiting      Open the next question waiting on you                                   │
- │Alt+J/K bots            Show the next or the previous bot in the column                         │
- │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯ Enter to type                                                                                │
- │ ────────────────────────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
- ↑↓ scroll   Esc/? close   Ctrl+D exit
-=== END CAPTURE ===
-=== CAPTURE: turn2: after one PgDn (NPage) (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+=== CAPTURE: turn2-pgdn-page1 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
  │Typing a message                                                                                │
  │Enter send              Send the draft to the bot                                               │
@@ -160,8 +128,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn2: after second PgDn (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+=== CAPTURE: turn2-pgdn-page2 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
  │Alt+D delete next word  Delete the word after the caret                                         │
  │Ctrl+C leave            Stop typing and keep the draft                                          │
@@ -192,7 +160,7 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn2: after third PgDn (window 0) ===
+=== CAPTURE: turn2-pgdn-page3 (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
  │Alt+J/K bots            Show the next or the previous bot in the column                         │
@@ -224,8 +192,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn2: after extra PgDn at last page (must be unchanged) (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+=== CAPTURE: turn2-pgdn-page4 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
  │Alt+J/K bots            Show the next or the previous bot in the column                         │
  │                                                                                                │
@@ -256,8 +224,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn3: ? closes the panel (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+=== CAPTURE: turn3-question-closes-panel (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -288,8 +256,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn3: ? reopens at the first row (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+=== CAPTURE: turn3-question-reopens-at-top (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
  │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat                        │
  │↑↓ scroll               Scroll the text one row up or down                                      │
@@ -320,8 +288,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn3: Esc closes the panel (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+=== CAPTURE: turn3-esc-closes-panel (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -352,40 +320,40 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn3: ? then Ctrl+C closes the panel, no exit hint (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
- ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                     pb-chat · 1 bot ready                                      │
- │                                           No run yet                                           │
- │                                                                                                │
- │                             type + Enter   send to pb-chat                                     │
- │                             Alt+1 2 3      Activity Inbox Routines                             │
- │                             ?              every key                                           │
- │                             Esc /          command menu                                        │
- │                             click          any tab, row, button                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
- │ ❯ Enter to type                                                                                │
- │ ────────────────────────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
-=== END CAPTURE ===
-=== CAPTURE: turn4: after Alt+1 (Activity tab) (window 0) ===
+=== CAPTURE: turn3-ctrl-c-closes-panel-no-hint (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                     pb-chat · 1 bot ready                                      │
+ │                                           No run yet                                           │
+ │                                                                                                │
+ │                             type + Enter   send to pb-chat                                     │
+ │                             Alt+1 2 3      Activity Inbox Routines                             │
+ │                             ?              every key                                           │
+ │                             Esc /          command menu                                        │
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4-alt1-activity-tab (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
  │ No items yet                                                                                   │
  │ When a bot takes on something for you, it shows up here                                        │
@@ -416,8 +384,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn4: ? opens the Activity tab's key list (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+=== CAPTURE: turn4-question-activity-keys (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
   ────────────────────────────────────────────────────────────────────────────────────────────────
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ↑↓ select               Select the row above or below in the list
@@ -448,8 +416,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
                           start with --no-mouse to get the terminal's copy-on-select back
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn4: PgDn page 2 on Activity keys (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+=== CAPTURE: turn4-pgdn-full-panel-page2 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
   ────────────────────────────────────────────────────────────────────────────────────────────────
   Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
   Alt+N next waiting      Open the next question waiting on you
@@ -480,72 +448,40 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
   y run                   Run the command the confirm line names
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn4: PgDn page 3 on Activity keys (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
-  ────────────────────────────────────────────────────────────────────────────────────────────────
-  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
-  Alt+N next waiting      Open the next question waiting on you
-  Alt+J/K bots            Show the next or the previous bot in the column
-  PgUp/PgDn page          Move up or down one page
-  Enter open              Open the selected row
-
-  Mouse
-  wheel scroll            Scroll the open panel, the list or the transcript one step
-  click select            Select the tab or the row under the pointer
-  drag select + copy      Select text in the transcript or a panel; it is copied when you let go
-  double-click word       Select the word, file path or link under the pointer and copy it
-  triple-click line       Select the whole line and copy it
-  Ctrl+Shift+C copy       Copy the current selection again
-  Cmd-click open link     Open the http or https link under the pointer in the browser
-  Shift-drag native selectUse the terminal's own selection while the screen holds the mouse;
-                          start with --no-mouse to get the terminal's copy-on-select back
-
-  Command menu
-  ↑↓ select               Select the row above or below in the list
-  type to filter          Type to narrow the menu to matching commands
-  Bksp delete             Delete the character before the caret
-  Enter select            Run the highlighted command
-  Esc close               Close the open panel or prompt
-  Enter confirm           Run the command the confirm line names
-  Esc back                Return to the tab and row the last Enter drilled from
-  Ctrl+C close            Close the open panel or prompt
-  y run                   Run the command the confirm line names
- ↑↓ scroll   Esc/? close   Ctrl+D exit
-=== END CAPTURE ===
-=== CAPTURE: turn5: Esc closes the Activity panel (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
- ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
- │ No items yet                                                                                   │
- │ When a bot takes on something for you, it shows up here                                        │
- │ with what it is doing and what it needs from you.                                              │
- │                                                                                                │
- │ Bots 1                                                                                         │
- │                                                                                                │
- │  P  pb-chat ○                                                                                  │
- │     No run yet                                                                                 │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- │                                                                                                │
- ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
-=== END CAPTURE ===
-=== CAPTURE: turn5: Alt+4 back on the Chat tab (window 0) ===
+=== CAPTURE: turn4-pgdn-full-panel-page3 (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+  Alt+N next waiting      Open the next question waiting on you
+  Alt+J/K bots            Show the next or the previous bot in the column
+  PgUp/PgDn page          Move up or down one page
+  Enter open              Open the selected row
+
+  Mouse
+  wheel scroll            Scroll the open panel, the list or the transcript one step
+  click select            Select the tab or the row under the pointer
+  drag select + copy      Select text in the transcript or a panel; it is copied when you let go
+  double-click word       Select the word, file path or link under the pointer and copy it
+  triple-click line       Select the whole line and copy it
+  Ctrl+Shift+C copy       Copy the current selection again
+  Cmd-click open link     Open the http or https link under the pointer in the browser
+  Shift-drag native selectUse the terminal's own selection while the screen holds the mouse;
+                          start with --no-mouse to get the terminal's copy-on-select back
+
+  Command menu
+  ↑↓ select               Select the row above or below in the list
+  type to filter          Type to narrow the menu to matching commands
+  Bksp delete             Delete the character before the caret
+  Enter select            Run the highlighted command
+  Esc close               Close the open panel or prompt
+  Enter confirm           Run the command the confirm line names
+  Esc back                Return to the tab and row the last Enter drilled from
+  Ctrl+C close            Close the open panel or prompt
+  y run                   Run the command the confirm line names
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5-back-on-chat-tab (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -576,8 +512,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn5: / opens the Commands menu (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+=== CAPTURE: turn5-slash-command-menu (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
    ❯ Enter to type
   ────────────────────────────────────────────────────────────────────────────────────────────────
   Commands                                                                                 1 of 21
@@ -608,71 +544,7 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn5: Down moves the mark and the count (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 6s ago
-   ❯ Enter to type
-  ────────────────────────────────────────────────────────────────────────────────────────────────
-  Commands                                                                                 2 of 21
-
-  /
-
-    run                bots run -- pb-chat
-  ❯ stop               bots stop -- pb-chat
-    pause              bots pause -- pb-chat
-    resume             bots resume -- pb-chat
-    enable             bots enable -- pb-chat
-    disable            bots disable -- pb-chat
-    print              write this conversation to the shell on exit
-    bot                go to pb-chat on the Chat tab
-    ? help             Open this list of keys for the tab you are on
-    r refresh          Read the tab's data again now
-    Ctrl+F search      Search the transcript, then n and N to step
-    Ctrl+O transcript  Read the whole transcript full screen
-    Enter type         Start typing a message to the bot
-    b bot              Choose which bot the chat talks to
-    t title            Rename the conversation on screen
-    Ctrl+L redraw      Clear the terminal and draw the whole screen again
-    Alt+T theme        Pick a theme from a list that previews each one
-    Alt+H highlight    Turn code colouring in replies off or back on
-    d detail           Open the conversation's fields in a panel under the transcript
-    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
-    Alt+N next waiting Open the next question waiting on you
-
- ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
-=== END CAPTURE ===
-=== CAPTURE: turn5: Up puts the mark and the count back (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
-   ❯ Enter to type
-  ────────────────────────────────────────────────────────────────────────────────────────────────
-  Commands                                                                                 1 of 21
-
-  /
-
-  ❯ run                bots run -- pb-chat
-    stop               bots stop -- pb-chat
-    pause              bots pause -- pb-chat
-    resume             bots resume -- pb-chat
-    enable             bots enable -- pb-chat
-    disable            bots disable -- pb-chat
-    print              write this conversation to the shell on exit
-    bot                go to pb-chat on the Chat tab
-    ? help             Open this list of keys for the tab you are on
-    r refresh          Read the tab's data again now
-    Ctrl+F search      Search the transcript, then n and N to step
-    Ctrl+O transcript  Read the whole transcript full screen
-    Enter type         Start typing a message to the bot
-    b bot              Choose which bot the chat talks to
-    t title            Rename the conversation on screen
-    Ctrl+L redraw      Clear the terminal and draw the whole screen again
-    Alt+T theme        Pick a theme from a list that previews each one
-    Alt+H highlight    Turn code colouring in replies off or back on
-    d detail           Open the conversation's fields in a panel under the transcript
-    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
-    Alt+N next waiting Open the next question waiting on you
-
- ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
-=== END CAPTURE ===
-=== CAPTURE: turn5: Down, full frame (mark and count) (window 0) ===
+=== CAPTURE: turn5-down-2-of-21 (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
    ❯ Enter to type
   ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -704,8 +576,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn5: Up, full frame (mark and count) (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+=== CAPTURE: turn5-up-back-to-1-of-21 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
    ❯ Enter to type
   ────────────────────────────────────────────────────────────────────────────────────────────────
   Commands                                                                                 1 of 21
@@ -736,8 +608,72 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn6: typed pau (filter line and one-row list) (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+=== CAPTURE: turn6-filter-p (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                                 1 of 12
+
+  /p
+
+  ❯ run               bots run -- pb-chat
+    stop              bots stop -- pb-chat
+    pause             bots pause -- pb-chat
+    resume            bots resume -- pb-chat
+    enable            bots enable -- pb-chat
+    disable           bots disable -- pb-chat
+    print             write this conversation to the shell on exit
+    bot               go to pb-chat on the Chat tab
+    ? help            Open this list of keys for the tab you are on
+    Ctrl+O transcript Read the whole transcript full screen
+    Enter type        Start typing a message to the bot
+    Ctrl+Z suspend    Suspend the screen to the shell, fg brings it back
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6-filter-pa (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                     pb-chat · 1 bot ready                                      │
+ │                                           No run yet                                           │
+ │                                                                                                │
+ │                             type + Enter   send to pb-chat                                     │
+ │                             Alt+1 2 3      Activity Inbox Routines                             │
+ │                             ?              every key                                           │
+ │                             Esc /          command menu                                        │
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                                  1 of 1
+
+  /pa
+
+  ❯ pause    bots pause -- pb-chat
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6-filter-pau-1-of-1 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -768,8 +704,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn6: Enter draws the confirm line (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+=== CAPTURE: turn6-enter-confirm-line (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -800,8 +736,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  Enter confirm   Esc back   Ctrl+C close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn6: Esc cancels the confirm line, menu stays (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+=== CAPTURE: turn6-esc-cancels-confirm (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -832,8 +768,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn6: second Esc closes the menu (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+=== CAPTURE: turn6-esc-closes-menu (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -864,8 +800,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn7: Ctrl+P opens the same menu (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+=== CAPTURE: turn7-ctrl-p-command-menu (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
    ❯ Enter to type
   ────────────────────────────────────────────────────────────────────────────────────────────────
   Commands                                                                                 1 of 21
@@ -896,8 +832,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
 
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn7: Esc closes the menu (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+=== CAPTURE: turn7-esc-closes-menu (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -928,7 +864,7 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn8: first Ctrl+C draws the exit hint (window 0) ===
+=== CAPTURE: turn8-first-ctrl-c-second-hint (window 0) ===
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
@@ -960,8 +896,8 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit   Second Ctrl+C quits
 === END CAPTURE ===
-=== CAPTURE: turn8: q clears the exit hint (window 0) ===
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+=== CAPTURE: turn8-q-clears-hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
  ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
  │                                                                                                │
  │                                                                                                │
@@ -992,58 +928,26 @@ BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
  Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 === END CAPTURE ===
-=== CAPTURE: turn8: Ctrl+C twice leaves the screen (window 0) ===
-/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmee
-ster/.lmstudio/bin
+=== CAPTURE: turn8-ctrl-c-pair-exit-and-reads (window 0) ===
+/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
 PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
 SHELL=/bin/zsh
 SHLVL=1
 TERM=tmux-256color
 TERM_PROGRAM=tmux
 TERM_PROGRAM_VERSION=3.8
-TMUX=/private/tmp/tmux-501/bp-BOT-065-adapted,1619,0
+TMUX=/private/tmp/tmux-501/bp-BOT-065-adapted,49289,0
 TMUX_PANE=%0
 VARIANT=stub
 _=/usr/bin/env
 ---
-    Finished `release` profile [optimized] target(s) in 0.14s
+    Finished `release` profile [optimized] target(s) in 0.07s
 exit=0
-pi: /Users/michelkerkmeester/.pi/agent/bin/pi
+pi: /Users/michelkerkmeester/.local/bin/pi
 1
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1T9mafsdfJ
-pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1T9mafsdfJ/pibin/pi
-exit=0
-screen exit=0
-       0
-exit=0
-{
-  "version": 1,
-  "conversationId": "pb-chat",
-  "messages": []
-}
-exit=0
-bash-3.2$
-=== END CAPTURE ===
-=== CAPTURE: after the block: shell output (window 0) ===
-/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmee
-ster/.lmstudio/bin
-PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
-SHELL=/bin/zsh
-SHLVL=1
-TERM=tmux-256color
-TERM_PROGRAM=tmux
-TERM_PROGRAM_VERSION=3.8
-TMUX=/private/tmp/tmux-501/bp-BOT-065-adapted,1619,0
-TMUX_PANE=%0
-VARIANT=stub
-_=/usr/bin/env
----
-    Finished `release` profile [optimized] target(s) in 0.14s
-exit=0
-pi: /Users/michelkerkmeester/.pi/agent/bin/pi
-1
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1T9mafsdfJ
-pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1T9mafsdfJ/pibin/pi
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7o4ded5REm
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7o4ded5REm/pibin/pi
 exit=0
 screen exit=0
        0
@@ -1062,50 +966,45 @@ The default interactive shell is now zsh.
 To update your account to use zsh, please run `chsh -s /bin/zsh`.
 For more details, please visit https://support.apple.com/kb/HT208050.
 bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate' && echo ENV: &&
-env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/' && echo --- && source '/Users/michelke
-rkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work
-/bp-BOT-065-adapted/block.sh'
+env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/' && echo --- && source '/Users/michelk
+erkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/wor
+k/bp-BOT-065-adapted/block.sh'
 ENV:
 COLORTERM=truecolor
 EXECUTOR=stub
 HOME=/Users/michelkerkmeester
 LLMGATEWAY_API_KEY=<redacted>
 OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
-PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/mic
-helkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.
-local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravit
-y/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin
-:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Crypte
-xes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/boot
-strap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com
-.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/A
-pple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/R
-esources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/a
-ntigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeest
-er/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26
-.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerk
-meester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkm
-eester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/n
-ix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode
-/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmee
-ster/.lmstudio/bin
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:
+/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/c
+om.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex
+.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerk
+meester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelke
+rkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/b
+in:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/mic
+helkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users
+/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
 PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
 SHELL=/bin/zsh
 SHLVL=1
 TERM=tmux-256color
 TERM_PROGRAM=tmux
 TERM_PROGRAM_VERSION=3.8
-TMUX=/private/tmp/tmux-501/bp-BOT-065-adapted,1619,0
+TMUX=/private/tmp/tmux-501/bp-BOT-065-adapted,49289,0
 TMUX_PANE=%0
 VARIANT=stub
 _=/usr/bin/env
 ---
-    Finished `release` profile [optimized] target(s) in 0.14s
+    Finished `release` profile [optimized] target(s) in 0.07s
 exit=0
-pi: /Users/michelkerkmeester/.pi/agent/bin/pi
+pi: /Users/michelkerkmeester/.local/bin/pi
 1
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1T9mafsdfJ
-pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1T9mafsdfJ/pibin/pi
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7o4ded5REm
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7o4ded5REm/pibin/pi
 exit=0
 screen exit=0
        0

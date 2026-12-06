@@ -1,0 +1,62 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-021-stub/block.sh (tmux -L bp-BOT-021-stub, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-021-stub,70513,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.fO0dW5c9uL
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-playbook.pb-weekday.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable pb-weekday
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+label: com.skilled.bots.local_2fbots-playbook.pb-weekday.0
+/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist: OK
+  "ProgramArguments" => [
+    0 => "/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin/node"
+    1 => "/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/bin/bots.cjs"
+    2 => "run"
+    3 => "pb-weekday"
+    4 => "--schedule-index"
+    5 => "0"
+    6 => "--repo"
+    7 => "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.fO0dW5c9uL/checkout"
+    8 => "--skilled-tree"
+    9 => "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.fO0dW5c9uL/skilled"
+  ]
+  "RunAtLoad" => false
+		"com.skilled.bots.local_2fbots-playbook.pb-weekday.0" => disabled
+index built 2026-12-06T21:55:48.471Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.fO0dW5c9uL/state/index/status.sqlite)
+never-run	local/bots-playbook	pb-weekday	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.fO0dW5c9uL/checkout	no run
+exit=0
+  delete	0	com.skilled.bots.local_2fbots-playbook.pb-weekday.0
+bots: removed com.skilled.bots.local_2fbots-playbook.pb-weekday.0
+bots: com.skilled.bots.local_2fbots-playbook.pb-weekday.0 stays in the scheduler's disabled list (harmless with no job file)
+bots: run folders and run records were left in place
+exit=0
+ls: /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist: No such file or directory
+print exit=113
+0
+SCENARIO-DONE exit=0

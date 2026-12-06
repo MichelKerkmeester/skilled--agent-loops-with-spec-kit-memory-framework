@@ -1,0 +1,47 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=external EXECUTOR=pi bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-167-external/block.sh (tmux -L bp-BOT-167-external, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=pi
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-167-external,70627,0
+TMUX_PANE=%0
+VARIANT=external
+_=/usr/bin/env
+---
+variant: external
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.eCI6dDScPE
+/Users/michelkerkmeester/.local/bin/pi
+pi: exit=0
+1
+models: exit=0
+enable: exit=0
+· pb-chat · working…
+[executor-audit] child stdout 15 bytes, not echoed
+Warning: No project session found with id '647ae784-eb02-4234-be6d-48ff241cb151'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+pb-chat › Hi there! 👋
+chat: exit=0
+· pb-chat · working…
+pb-chat › failed: definition-drifted
+chat: exit=1
+enable: exit=0
+· pb-chat · working…
+[executor-audit] child stdout 15 bytes, not echoed
+Warning: No project session found with id '8e49060e-6ebb-44a6-b662-1d31dc7db856'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+pb-chat › Hi again! 👋
+chat: exit=0
+bots: pb-chat refused before dispatch (agents-md-too-large): bots/pb-chat/AGENTS.md holds 9001 bytes, over 8192
+run: exit=4
+FAIL: agents-md-too-large: bots/pb-chat/AGENTS.md holds 9001 bytes, over 8192
+check: exit=1
+SCENARIO-DONE exit=0
