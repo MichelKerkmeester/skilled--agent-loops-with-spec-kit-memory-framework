@@ -98,6 +98,15 @@ fn slave_stdio(slave: RawFd) -> Stdio {
 /// Runs the child that leaves the way `how` names on a fresh pseudo-terminal, waits for it, and
 /// returns every byte it wrote and the slave's path.
 fn run_child(how: &str) -> (String, String) {
+    run_child_typing(how, |_, _| {})
+}
+
+/// Runs the child as `run_child` does and, once it runs, hands `typing` the master to type on and
+/// the bytes the child wrote so far.
+fn run_child_typing(
+    how: &str,
+    typing: impl FnOnce(RawFd, &Arc<Mutex<Vec<u8>>>),
+) -> (String, String) {
     let (master, slave, path) = open_pty();
     let mut command = Command::new(std::env::current_exe().expect("the test binary is known"));
     command.args([
@@ -135,6 +144,7 @@ fn run_child(how: &str) -> (String, String) {
             sink.lock().unwrap().extend_from_slice(&chunk[..read]);
         }
     });
+    typing(master, &output);
     let started = Instant::now();
     loop {
         if child.try_wait().expect("the child is waited for").is_some() {
@@ -168,6 +178,10 @@ fn interposer_child() {
     let Ok(how) = std::env::var(CHILD) else {
         return;
     };
+    if how == "events" {
+        events_child();
+        return;
+    }
     let installed = bots_tui::input::install().expect("the interposer installs");
     let guard = Guard::install_following(Arc::new(CrosstermModes), false, true)
         .expect("the guard installs");
@@ -249,4 +263,87 @@ fn bytes_written_to_stdin_do_not_hold_the_restore() {
         out.contains(&format!("{BACK} fd0={path} cooked=true")),
         "the restore did not finish after bytes were written to descriptor 0:\n{out}"
     );
+}
+
+/// The child body for the event cases: the interposer in, raw mode on both ends, the copy thread
+/// running, and crossterm's own reader printing every event it reports until input stays quiet.
+fn events_child() {
+    let installed = bots_tui::input::install().expect("the interposer installs");
+    crossterm::terminal::enable_raw_mode().expect("raw mode on the pseudo-terminal");
+    bots_tui::input::set_real_raw(true).expect("raw mode on the real terminal");
+    bots_tui::input::start().expect("the copy thread starts");
+    let _ = crossterm::event::poll(Duration::from_millis(20));
+    println!("{READY}\r");
+    let mut quiet = Instant::now();
+    while quiet.elapsed() < Duration::from_millis(1500) {
+        if crossterm::event::poll(Duration::from_millis(100)).unwrap_or(false) {
+            if let Ok(event) = crossterm::event::read() {
+                println!("event: {event:?}\r");
+                quiet = Instant::now();
+            }
+        }
+    }
+    let _ = crossterm::terminal::disable_raw_mode();
+    let _ = bots_tui::input::set_real_raw(false);
+    drop(installed);
+    println!("{BACK}\r");
+}
+
+/// Writes bytes to the master.
+fn type_bytes(master: RawFd, bytes: &[u8]) {
+    // SAFETY: `bytes` lives for the call and the count is its own length.
+    let wrote = unsafe { libc::write(master, bytes.as_ptr().cast(), bytes.len()) };
+    assert_eq!(wrote, bytes.len() as isize);
+}
+
+/// The events the child printed, one per line, in order.
+fn events_of(out: &str) -> Vec<String> {
+    out.lines()
+        .filter_map(|line| line.trim().strip_prefix("event: "))
+        .map(str::to_string)
+        .collect()
+}
+
+/// An Esc press followed within a few milliseconds by another sequence, a mouse report, an arrow
+/// key and the start of a paste, reaches crossterm's own reader as Esc and that sequence whole,
+/// never as Esc and the sequence's bytes typed as keys.
+#[test]
+fn an_esc_then_a_sequence_reaches_crossterm_as_two_events() {
+    let (out, _) = run_child_typing("events", |master, output| {
+        let started = Instant::now();
+        while !String::from_utf8_lossy(&output.lock().unwrap()).contains(READY) {
+            assert!(
+                started.elapsed() < Duration::from_secs(10),
+                "the child never ran"
+            );
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        for sequence in [&b"\x1b[<35;10;5M"[..], b"\x1b[A", b"\x1b[200~hi\x1b[201~"] {
+            type_bytes(master, b"\x1b");
+            std::thread::sleep(Duration::from_millis(5));
+            type_bytes(master, sequence);
+            std::thread::sleep(Duration::from_millis(200));
+        }
+    });
+    let events = events_of(&out);
+    let esc = "Key(KeyEvent { code: Esc, modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })";
+    assert_eq!(
+        events.len(),
+        6,
+        "crossterm did not report six events:\n{}",
+        events.join("\n")
+    );
+    assert_eq!(events[0], esc, "{events:#?}");
+    assert!(
+        events[1].starts_with("Mouse(MouseEvent { kind: Moved, column: 9, row: 4"),
+        "{events:#?}"
+    );
+    assert_eq!(events[2], esc, "{events:#?}");
+    assert!(
+        events[3].starts_with("Key(KeyEvent { code: Up"),
+        "{events:#?}"
+    );
+    assert_eq!(events[4], esc, "{events:#?}");
+    assert_eq!(events[5], "Paste(\"hi\")", "{events:#?}");
+    assert!(out.contains(BACK), "the child did not restore:\n{out}");
 }

@@ -1,0 +1,19 @@
+# Review r2 F4 red and F5 guards at e3ac1552ef9 plus the new cases (copy() given its slave and the restore's flush named, no behaviour change)
+# cargo test --locked --lib input::
+test input::filter::tests::the_hold_covers_only_a_report_prefix ... ok
+test input::filter::tests::reports_between_keys_lose_no_key ... ok
+test input::filter::tests::a_report_is_taken_out_and_named ... ok
+test input::filter::tests::a_report_split_across_reads_is_one_report ... ok
+test input::filter::tests::every_other_sequence_passes_unchanged ... ok
+test input::filter::tests::a_paste_passes_whole ... ok
+test input::tests::a_paste_bigger_than_the_input_queue_passes_whole ... ok
+test input::tests::emptying_the_queues_leaves_a_close_nothing_to_wait_for ... ok
+test input::tests::a_pause_keeps_a_held_report_prefix ... FAILED
+test input::tests::the_copy_thread_drains_what_the_slave_writes ... ok
+test input::tests::reports_before_the_sink_reach_it_in_order ... ok
+test input::tests::the_copy_thread_filters_holds_pauses_and_ends ... ok
+test input::tests::the_pair_is_close_on_exec ... ok
+test input::tests::without_an_interposer_nothing_changes ... ok
+thread 'input::tests::a_pause_keeps_a_held_report_prefix' (297525992) panicked at src/input/mod.rs:912:9:
+the pause passed a held report prefix to crossterm
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 564 filtered out; finished in 0.64s

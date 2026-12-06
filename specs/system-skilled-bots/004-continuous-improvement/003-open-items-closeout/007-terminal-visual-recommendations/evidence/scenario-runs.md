@@ -83,3 +83,12 @@ BOT-129 was rewritten for Q164 (the stdin and resize signals, turn 2's report to
 | BOT-130 | external cli-pi, llmgateway glm-5.3-flash | PASS | `q164c-130-external/stdout.txt`, on the corrected text: the same signals, progress `"outputBytes":830`; the literal ten-second Turn 1 read caught a finished run (glm-5.3-flash converged in 3.36 s), so a refreshed live run was read |
 
 Two notes. Both BOT-129 runs measured 119 cells where the scenario then said 120, because the frame keeps one blank page column; the number was corrected to 119 after both runs, with no rerun. All passing runs above used the build before the last teardown change (the copy thread drains the master and the restore flushes the slave before closing it); that change touches only the way out and is covered by `tests/interposer.rs` and the 36 pty cases, and no scenario was rerun on it.
+
+## Review r2 (release binary from the r2 working tree on top of `e3ac1552ef9`, built 07:33)
+
+This build carries the teardown change and the r2 fixes, so it closes the note above. Only BOT-129 was rerun; no scenario text changed.
+
+| Scenario | Executor/model | Result | Evidence |
+|----------|----------------|--------|----------|
+| BOT-129 | stub (cli-codex stand-in) | PASS | `r2-129-stub/stdout.txt`: stdin `/dev/ttys008` vs ctty `/dev/ttys003`; fills `48;2;48;48;48` to `48;2;218;218;218` and back; composer `abcdefghi` then `abcdefghijkl`; no `997` or `[?`; `2031h=1` at byte 455, `2031l=1` at 22362; widest row 119 at 120 columns; turn 2 one differing row (the age label), no `2031h`, two `Ctrl+D` quit; turn 3 no change and `ESC]11;?` once |
+| BOT-129 | external cli-pi, llmgateway glm-5.3-flash | PASS | `r2-129-external/stdout.txt`: stdin `/dev/ttys027` vs ctty `/dev/ttys045` (turn 2 `/dev/ttys003` vs `/dev/ttys000`); the same fills and composer rows; `2031h` at byte 455, `2031l` at 15377; widest row 119; turn 2 no colour change and no `2031h`; turn 3 `ESC]11;?` once; no `child-write-refused` and no exit 3 |

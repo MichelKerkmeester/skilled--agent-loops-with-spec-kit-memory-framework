@@ -273,17 +273,30 @@ fn leave_all(modes: &dyn Modes) {
 }
 
 /// Restores from the panic hook. `try_lock` rather than `lock` keeps a panic that interrupts a
-/// restore from deadlocking on the lock that restore already holds.
-fn restore_active() {
+/// restore from deadlocking on the lock that restore already holds. It reports whether the screen
+/// held the terminal: `false` while the lock is held, because a stop or an editor has it then.
+fn restore_active() -> bool {
     let active = match ACTIVE.try_lock() {
         Ok(active) => active,
         Err(std::sync::TryLockError::Poisoned(poisoned)) => poisoned.into_inner(),
-        Err(std::sync::TryLockError::WouldBlock) => return,
+        Err(std::sync::TryLockError::WouldBlock) => return false,
     };
     if let Some((modes, restored)) = active.as_ref() {
         if !restored.swap(true, Ordering::SeqCst) {
             leave_all(modes.as_ref());
         }
+    }
+    true
+}
+
+/// The panic hook's restore: the modes go off, then the real terminal goes back on descriptor 0
+/// before the previous hook prints on it. While a stop or an editor has the terminal, both are
+/// left alone: crossterm's reader is registered on the pseudo-terminal, and swapping descriptor 0
+/// under it would leave the screen with no keys once the terminal comes back. The interposer then
+/// comes out when the screen's own handle drops.
+fn panic_restore() {
+    if restore_active() {
+        crate::input::uninstall();
     }
 }
 
@@ -369,10 +382,7 @@ impl Guard {
         HOOK.call_once(|| {
             let previous = std::panic::take_hook();
             std::panic::set_hook(Box::new(move |info| {
-                restore_active();
-                // The modes are off, so the real terminal goes back on descriptor 0 before the
-                // previous hook prints on it.
-                crate::input::uninstall();
+                panic_restore();
                 // The previous hook runs after the restore, so the backtrace prints on a usable
                 // terminal.
                 previous(info);
@@ -1324,5 +1334,31 @@ mod tests {
         assert_eq!(answer.page, Some((30, 30, 30)));
         assert_eq!(answer.end, QueryEnd::Answered);
         assert!(elapsed < Duration::from_secs(1), "{elapsed:?}");
+    }
+
+    /// A panic while the terminal is lent to an editor or a shell leaves descriptor 0 and the
+    /// interposer alone, so crossterm's reader still works when the screen takes the terminal back.
+    #[test]
+    fn a_panic_while_the_terminal_is_lent_leaves_the_interposer_in() {
+        let _serial = serial();
+        clear_active();
+        assert!(crate::input::install_stand_in(), "the stand-in installs");
+        let lent = std::thread::spawn(|| {
+            let modes: Arc<dyn Modes> = Arc::new(RecordingModes::new(None));
+            *ACTIVE.lock().unwrap_or_else(|error| error.into_inner()) =
+                Some((modes, Arc::new(AtomicBool::new(false))));
+            run_outside(|| {
+                let other = std::thread::spawn(panic_restore);
+                other.join().expect("the restore ran");
+                crate::input::installed()
+            })
+        });
+        let still_in = lent.join().expect("the lent run ended");
+        clear_active();
+        crate::input::uninstall();
+        assert!(
+            still_in,
+            "a panic while the terminal was lent took the interposer out"
+        );
     }
 }

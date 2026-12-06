@@ -80,6 +80,7 @@ and findings belong here.
 | Scenario runs | In Progress | `evidence/scenario-runs.md` |
 | Q163: mode-2031 follow through the crate's own parser, r1 F5 and F6 | Done, reader replaced by Q164 | `evidence/red/scheme-report-*.txt`, `scheme-reports-guard.txt`, `waiting-count-overflow.txt` |
 | Q164: pseudo-terminal interposer in front of crossterm, r1 F1 | Done | `evidence/red/interposer-*.txt`, `osc11-upper-case-late-answer.txt` |
+| Review r2: Esc written alone, late pause, panic while lent, pause prefix, tests | Done | `evidence/red/r2-*.txt`; suite 1169 passed |
 
 ### Deviations and findings
 

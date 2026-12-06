@@ -56,6 +56,13 @@ pub struct Filter {
     in_paste: bool,
     /// How many bytes of the next paste marker the bytes passed on end with.
     marker: usize,
+    /// Whether the held bytes are an escape that ended an earlier read on its own, which may be
+    /// the Esc key.
+    carried: bool,
+    /// Where in `out` a lone escape released by a timeout, a pause or a byte that does not
+    /// continue it ends. The bytes after it must reach crossterm in a later read, or its parser
+    /// takes the escape and the next sequence as one and types the rest.
+    cuts: Vec<usize>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -68,6 +75,20 @@ impl Filter {
     pub fn feed(&mut self, bytes: &[u8], out: &mut Vec<u8>, reports: &mut Vec<bool>) {
         for &byte in bytes {
             self.feed_byte(byte, out, reports);
+        }
+        self.carried = self.held == [0x1b];
+    }
+
+    /// The places in `out` since the last call where a released lone escape ends, in order.
+    pub fn take_cuts(&mut self) -> Vec<usize> {
+        std::mem::take(&mut self.cuts)
+    }
+
+    /// Passes a held lone escape on, for a pause, and keeps a longer report prefix held: it is no
+    /// key, and passed on alone it would leave crossterm's parser waiting for a final byte.
+    pub fn release_lone_escape(&mut self, out: &mut Vec<u8>) {
+        if self.held.len() == 1 {
+            self.flush(out);
         }
     }
 
@@ -85,9 +106,14 @@ impl Filter {
     /// Passes the held bytes on unchanged, because a lone escape's hold ran out or the reader is
     /// pausing.
     pub fn flush(&mut self, out: &mut Vec<u8>) {
+        let lone = self.carried && self.held.len() == 1;
+        self.carried = false;
         let held = std::mem::take(&mut self.held);
         for byte in held {
             self.pass(byte, out);
+        }
+        if lone {
+            self.cuts.push(out.len());
         }
     }
 
@@ -101,6 +127,7 @@ impl Filter {
         if let Some(dark) = report(&self.held) {
             reports.push(dark);
             self.held.clear();
+            self.carried = false;
             return;
         }
         if is_report_prefix(&self.held) {
@@ -265,5 +292,45 @@ mod tests {
         assert_eq!(filter.hold(), None);
         assert_eq!(out, b"\x1b[?9x\x1b");
         assert!(reports.is_empty());
+    }
+
+    /// A lone escape that ended its read and is let go, by a byte that does not continue it or by
+    /// its hold running out, ends at a cut, so the next sequence reaches crossterm apart from it.
+    /// An escape a read continues as a sequence, or one inside a read, has no cut.
+    #[test]
+    fn a_released_lone_escape_ends_at_a_cut() {
+        let mut filter = Filter::default();
+        let (mut out, mut reports) = (Vec::new(), Vec::new());
+        filter.feed(b"\x1b", &mut out, &mut reports);
+        filter.feed(b"\x1b[<35;10;5M", &mut out, &mut reports);
+        assert_eq!(out, b"\x1b\x1b[<35;10;5M");
+        assert_eq!(filter.take_cuts(), vec![1]);
+        out.clear();
+        filter.feed(b"\x1b", &mut out, &mut reports);
+        filter.flush(&mut out);
+        assert_eq!(filter.take_cuts(), vec![1]);
+        out.clear();
+        filter.feed(b"\x1b", &mut out, &mut reports);
+        filter.feed(b"[A", &mut out, &mut reports);
+        filter.feed(b"x\x1bq", &mut out, &mut reports);
+        assert_eq!(out, b"\x1b[Ax\x1bq");
+        assert!(filter.take_cuts().is_empty());
+    }
+
+    /// A pause lets a lone escape go and keeps a longer report prefix held, so the report still
+    /// completes after it.
+    #[test]
+    fn a_pause_lets_only_a_lone_escape_go() {
+        let mut filter = Filter::default();
+        let (mut out, mut reports) = (Vec::new(), Vec::new());
+        filter.feed(b"\x1b", &mut out, &mut reports);
+        filter.release_lone_escape(&mut out);
+        assert_eq!(out, b"\x1b");
+        out.clear();
+        filter.feed(b"\x1b[?99", &mut out, &mut reports);
+        filter.release_lone_escape(&mut out);
+        assert!(out.is_empty() && filter.holding());
+        filter.feed(b"7;2n", &mut out, &mut reports);
+        assert_eq!((out, reports), (Vec::new(), vec![false]));
     }
 }

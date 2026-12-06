@@ -50,12 +50,12 @@
       "evidence/red/interposer-pty.txt",
       "evidence/red/osc11-upper-case-late-answer.txt",
       "evidence/red/theme-follow.txt",
-      "evidence/q164-final-suite.txt",
-      "evidence/q164-baseline-suite.txt",
-      ".skilled/bin/bots.cjs",
-      "evidence/red/compact-tile-prefix.txt",
-      "evidence/red/more-below-marker.txt",
-      "evidence/red/progress-and-elsewhere-fields.txt"
+      "evidence/red/r2-esc-then-sequence.txt",
+      "evidence/red/r2-late-pause-answer.txt",
+      "evidence/red/r2-panic-while-lent.txt",
+      "evidence/red/r2-pause-prefix-and-copy-cases.txt",
+      "evidence/red/r2-teardown-each-alone.txt",
+      "evidence/r2-final-suite.txt"
     ],
     "entities": [
       {
@@ -143,39 +143,39 @@
         "source": "derived"
       },
       {
-        "name": "q164-final-suite.txt",
+        "name": "r2-esc-then-sequence.txt",
         "kind": "file",
-        "path": "evidence/q164-final-suite.txt",
+        "path": "evidence/red/r2-esc-then-sequence.txt",
         "source": "derived"
       },
       {
-        "name": "q164-baseline-suite.txt",
+        "name": "r2-late-pause-answer.txt",
         "kind": "file",
-        "path": "evidence/q164-baseline-suite.txt",
+        "path": "evidence/red/r2-late-pause-answer.txt",
         "source": "derived"
       },
       {
-        "name": "bots.cjs",
+        "name": "r2-panic-while-lent.txt",
         "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
+        "path": "evidence/red/r2-panic-while-lent.txt",
         "source": "derived"
       },
       {
-        "name": "compact-tile-prefix.txt",
+        "name": "r2-pause-prefix-and-copy-cases.txt",
         "kind": "file",
-        "path": "evidence/red/compact-tile-prefix.txt",
+        "path": "evidence/red/r2-pause-prefix-and-copy-cases.txt",
         "source": "derived"
       },
       {
-        "name": "more-below-marker.txt",
+        "name": "r2-teardown-each-alone.txt",
         "kind": "file",
-        "path": "evidence/red/more-below-marker.txt",
+        "path": "evidence/red/r2-teardown-each-alone.txt",
         "source": "derived"
       },
       {
-        "name": "progress-and-elsewhere-fields.txt",
+        "name": "r2-final-suite.txt",
         "kind": "file",
-        "path": "evidence/red/progress-and-elsewhere-fields.txt",
+        "path": "evidence/r2-final-suite.txt",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The screen drew five bands with no edges between its parts, counted one question in three places and lost the bots column on every laptop width below 132 columns",
     "created_at": "2026-12-05T14:20:22Z",
-    "last_save_at": "2026-12-06T06:10:06.721Z",
+    "last_save_at": "2026-12-06T06:44:37.454Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:dee9e8f9c73d1db5193d36840c9554c6ca602ba55cb7ae00b2e9d503b829901e",
+    "source_fingerprint": "sha256:a8f5c0e99f753c3edfea4a5a56d1dd4726829736d0d16c6eec81d0a273832045",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "efc1a12298a1c1d6d5a2192f0dc9695173dffc13712add4ffaf5c3d30cedcb58",
       "plan.md": "f385f6191f7720b78f1078bb3bc29f919d08a3d24dcd89b81cb17d43e53acd6b",
-      "tasks.md": "fd8a9481c0789f14c1cea4828b5f1a2868943a060e3b441e38a2ac1e029ebbdf",
-      "implementation-summary.md": "d61917cf6cedccfed18475528f3905cc4099d24783254a9fefe4517a2713b260"
+      "tasks.md": "45d1f5f02388d8ea9e72c02756eef0dbf8fb52660ffd2374b85abdc55928c1af",
+      "implementation-summary.md": "b3981f5a562d441acbc3ba15680d83e6d75f63e2de3ae8629f97856f2834bb35"
     },
     "last_active_at": null
   }

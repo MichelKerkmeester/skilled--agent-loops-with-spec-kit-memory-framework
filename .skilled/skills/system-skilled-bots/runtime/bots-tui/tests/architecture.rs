@@ -1047,7 +1047,7 @@ let glyph = "…";
 /// copy of crossterm's byte parser, so a crossterm upgrade needs no hand re-sync, and the key loop
 /// reads through `crossterm::event` itself.
 #[test]
-fn keys_go_through_crosstermss_own_reader() {
+fn keys_go_through_crossterms_own_reader() {
     let sources = checked_sources();
     let copies: Vec<&str> = sources
         .iter()
