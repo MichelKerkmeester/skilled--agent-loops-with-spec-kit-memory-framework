@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.29.0
+version: 1.3.30.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 145 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 139 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 137 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 155 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 149 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 147 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -34,7 +34,7 @@ The playbook holds 145 scenarios in nineteen categories. The package validator c
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
 - Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
-- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-130 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
+- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-130 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-170 to BOT-179 need `cargo`, the crate and an interactive terminal or tmux, and run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor with exit 3. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
 - Every runtime scenario uses the throwaway identity `local/bots-playbook`, a `pb-` bot id and a state root inside its own temp folder, so it never touches a real bot's state.
@@ -1992,9 +1992,9 @@ Expected signals: a `working` row with `reason leftover-child`, a second run ref
 #### Test Execution
 > **Feature File:** [BOT-155](run-control/leftover-child-shown-and-stopped.md)
 
-## 25. BOT IDENTITY (`BOT-160..BOT-167`)
+## 25. BOT IDENTITY (`BOT-160..BOT-179`)
 
-Eight scenarios on who a bot is and what its sessions are called: a conversation named by its first message and renamed by the operator, the title that goes with a reset or a delete, the cut and the secret scan on a title, an alias that addresses a bot and is shown in its replies, the checker's alias uniqueness and the alias in the status payload, an alias addressed from a Telegram chat, the per-bot `AGENTS.md` before the body in every chat, and the approval and size bound that guard it. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and every chat-facing one carries a scripted test conversation.
+Eighteen scenarios on who a bot is and what its sessions are called: a conversation named by its first message and renamed by the operator, the title that goes with a reset or a delete, the cut and the secret scan on a title, an alias that addresses a bot and is shown in its replies, the checker's alias uniqueness and the alias in the status payload, an alias addressed from a Telegram chat, the per-bot `AGENTS.md` before the body in every chat, and the approval and size bound that guard it. BOT-170 to BOT-179 carry the same names onto the terminal screen: the bots column and its tiles, the list rows and detail heads, the Chat pane title, the picker, a hostile title, the `t` rename and its refusals, the at-sign bot names, and two scripted conversations. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and every chat-facing one carries a scripted test conversation.
 
 ### BOT-160 | A conversation is named by its first message and renamed by the operator
 
@@ -2100,6 +2100,136 @@ Expected signals: `pb-chat › failed: definition-drifted` with exit 1, a reply 
 #### Test Execution
 > **Feature File:** [BOT-167](bot-identity/agents-md-approval-and-bounds.md)
 
+### BOT-170 | The bots column and its compact tiles name a bot by its alias
+
+#### Description
+Verify the full bots column names each bot by its alias and the compact tiles are the shortest unique part of the alias, with a bot that has none keeping its id.
+
+#### Scenario Contract
+Prompt: `Show my bots by the nicknames I gave them in the bots column.`
+
+Expected signals: full column lines `helper`, `hal` and `pb-plain`, and compact tiles `HE`, `HA` and `P`.
+
+#### Test Execution
+> **Feature File:** [BOT-170](bot-identity/screen-alias-bots-column.md)
+
+### BOT-171 | The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id
+
+#### Description
+Verify the Activity row, the Inbox item, the finished-run line and the Chat ask row draw the alias, and the detail heads read the alias with the id.
+
+#### Scenario Contract
+Prompt: `Use the nicknames on the Activity and Inbox tabs too.`
+
+Expected signals: ` helper done`, Activity rows `helper` and `asker`, the head `helper (pb-chat)`, and in the stub variant `asker (pb-ask)` and `asker asks: Ship the release now?`.
+
+#### Test Execution
+> **Feature File:** [BOT-171](bot-identity/screen-alias-rows-and-notices.md)
+
+### BOT-172 | The Chat pane names its bot by alias and its conversation by title
+
+#### Description
+Verify the Chat pane title reads the alias and the conversation title, the turns and composer name the alias, and the fields keep the id.
+
+#### Scenario Contract
+Prompt: `Show which bot and which session I am in at the top of the chat.`
+
+Expected signals: `helper · Plan the release notes for Friday · 2 messages`, a reply line starting `helper ·` and `default bot  helper (pb-chat)`.
+
+#### Test Execution
+> **Feature File:** [BOT-172](bot-identity/screen-chat-alias-and-title.md)
+
+### BOT-173 | The bot picker lists a bot with its id and a conversation by its title
+
+#### Description
+Verify the picker reads `<alias> (<id>)` and `<title> (<name>)`, and the chosen conversation's title reaches the pane title.
+
+#### Scenario Contract
+Prompt: `Let me pick a session by its name.`
+
+Expected signals: `helper (pb-chat)`, `hal (pb-hal)`, `pb-plain`, `Standup notes (standup)` and `helper · Standup notes · 2 messages`.
+
+#### Test Execution
+> **Feature File:** [BOT-173](bot-identity/screen-picker-conversation-titles.md)
+
+### BOT-174 | A hostile, long or wide conversation title draws safely inside the pane
+
+#### Description
+Verify a title holding an escape and a direction override draws as plain text with no effect, and a wide title is cut inside its rule at three widths.
+
+#### Scenario Contract
+Prompt: `Make sure a strange session title cannot break my screen.`
+
+Expected signals: `Ship evil plan` with the screen not cleared, and a wide title ending `…` with the rule whole at 80, 120 and 140 columns.
+
+#### Test Execution
+> **Feature File:** [BOT-174](bot-identity/screen-untrusted-title.md)
+
+### BOT-175 | The t key renames the conversation on screen and Esc cancels
+
+#### Description
+Verify `t` opens a title prompt, `Enter` renames through the CLI and the pane follows, `Esc` runs nothing, and the key is on the status bar and in help.
+
+#### Scenario Contract
+Prompt: `Let me rename this chat from the screen.`
+
+Expected signals: `t title`, `title: _ · Enter rename · Esc cancel`, `Renamed to Release notes` and `helper · Release notes · 2 messages`.
+
+#### Test Execution
+> **Feature File:** [BOT-175](bot-identity/screen-rename-key.md)
+
+### BOT-176 | A refused rename shows the CLI's reason on the notice row and keeps the title
+
+#### Description
+Verify an empty, a too-long, a secret-holding and a missing-conversation rename each show the CLI's line on the notice row and change no title.
+
+#### Scenario Contract
+Prompt: `Tell me when a rename is refused and why.`
+
+Expected signals: `bots: chat --rename needs a title`, `bots: title-too-long: 81 of 80 characters`, `bots: title-secret` and `bots: conversation-missing: pb-plain`.
+
+#### Test Execution
+> **Feature File:** [BOT-176](bot-identity/screen-rename-refusals.md)
+
+### BOT-177 | The at-sign list offers bot aliases and ids before the files
+
+#### Description
+Verify `@` and a letter list matching aliases then ids as `@<name>` rows ahead of the files, `Enter` inserts one, and a bare `@` lists files only.
+
+#### Scenario Contract
+Prompt: `Help me address another bot by its nickname while I type.`
+
+Expected signals: `@hal` and `@helper` ahead of `hello.txt`, `@helper` in the draft, three `@pb-` rows, and no `@` row for a bare `@`.
+
+#### Test Execution
+> **Feature File:** [BOT-177](bot-identity/screen-at-alias-completion.md)
+
+### BOT-178 | A scripted conversation addresses bots by alias and id from the screen
+
+#### Description
+Verify through a scripted three-line conversation that `@<alias>` and `@<id>` reach the addressed bot under its alias and an unknown address is refused.
+
+#### Scenario Contract
+Prompt: `Let me talk to another bot by its nickname from the chat screen.`
+
+Expected signals: two facts lines ending `→ hal`, two replies starting `hal ·`, and `bots: bot-unknown: nobody` with the line back in the draft.
+
+#### Test Execution
+> **Feature File:** [BOT-178](bot-identity/screen-alias-test-conversation.md)
+
+### BOT-179 | A scripted conversation names itself, is renamed from the screen and keeps the name
+
+#### Description
+Verify through a scripted conversation that the first message titles the pane, `t` renames it, and a later message keeps the rename.
+
+#### Scenario Contract
+Prompt: `Name my new chat for me, and let me rename it from the screen.`
+
+Expected signals: `helper · Plan the release notes for Friday · 2 messages`, `helper · Release notes · 2 messages`, `helper · Release notes · 4 messages` and `"titleSource": "operator"`.
+
+#### Test Execution
+> **Feature File:** [BOT-179](bot-identity/screen-title-test-conversation.md)
+
 ## 26. AUTOMATED TEST CROSS-REFERENCE
 
 The runtime's vitest suite covers the same behavior with stubbed hosts. These scenarios add the real terminal, the real launchd domain and the real desktop.
@@ -2123,6 +2253,7 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/conversation.vitest.ts` | Chat transcripts and the at-bot address | BOT-026, BOT-027 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts` | The chat verb and its transcript | BOT-026 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/bot-identity.vitest.ts` | Session titles, the rename, the alias and the per-bot AGENTS.md | BOT-160 to BOT-164, BOT-166, BOT-167 |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat/identity.rs` | The terminal screen's alias and title draws, the rename prompt and its refusals, and the at-sign bot names | BOT-170 to BOT-179 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts` | The approval rung and the answer scope | BOT-028, BOT-029 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/action-kind.vitest.ts` | The action kind on the item and the inbox line | BOT-030 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts` | Routine blocks, cron slots, until and the floor | BOT-035, BOT-036, BOT-037, BOT-038 |
@@ -2278,3 +2409,13 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-165 | A Telegram chat addresses a bot by its alias | Bot Identity | [BOT-165](bot-identity/telegram-alias-address.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
 | BOT-166 | A bot's AGENTS.md comes before its body in every chat | Bot Identity | [BOT-166](bot-identity/agents-md-before-every-chat.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
 | BOT-167 | An edited AGENTS.md waits for approval and an oversized one is refused | Bot Identity | [BOT-167](bot-identity/agents-md-approval-and-bounds.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-170 | The bots column and its compact tiles name a bot by its alias | Bot Identity | [BOT-170](bot-identity/screen-alias-bots-column.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-171 | The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id | Bot Identity | [BOT-171](bot-identity/screen-alias-rows-and-notices.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-172 | The Chat pane names its bot by alias and its conversation by title | Bot Identity | [BOT-172](bot-identity/screen-chat-alias-and-title.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-173 | The bot picker lists a bot with its id and a conversation by its title | Bot Identity | [BOT-173](bot-identity/screen-picker-conversation-titles.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-174 | A hostile, long or wide conversation title draws safely inside the pane | Bot Identity | [BOT-174](bot-identity/screen-untrusted-title.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-175 | The t key renames the conversation on screen and Esc cancels | Bot Identity | [BOT-175](bot-identity/screen-rename-key.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-176 | A refused rename shows the CLI's reason on the notice row and keeps the title | Bot Identity | [BOT-176](bot-identity/screen-rename-refusals.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-177 | The at-sign list offers bot aliases and ids before the files | Bot Identity | [BOT-177](bot-identity/screen-at-alias-completion.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-178 | A scripted conversation addresses bots by alias and id from the screen | Bot Identity | [BOT-178](bot-identity/screen-alias-test-conversation.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-179 | A scripted conversation names itself, is renamed from the screen and keeps the name | Bot Identity | [BOT-179](bot-identity/screen-title-test-conversation.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
