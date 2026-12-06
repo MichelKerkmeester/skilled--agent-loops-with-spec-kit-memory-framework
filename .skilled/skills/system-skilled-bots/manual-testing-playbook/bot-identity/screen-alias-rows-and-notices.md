@@ -1,7 +1,7 @@
 ---
 title: "BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id"
 description: "This scenario proves that the Activity row, the Inbox item, the status bar's finished-run line and the Chat ask row draw a bot's alias, and that the Activity and Inbox detail heads read the alias with the id beside it."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id
@@ -81,6 +81,8 @@ bot pb-chat helper "Answer the newest chat message." "You are a test chat bot. A
 bot pb-hal hal "Answer the newest chat message." "You are a test chat bot. Answer the newest chat message in one short sentence. Do not run tools or edit files."
 bot pb-plain - "Answer the newest chat message." "You are a test chat bot. Answer the newest chat message in one short sentence. Do not run tools or edit files."
 bot pb-ask asker "STUB:decide=Ship the release now?" "You are a test bot. Reply with the one word: asked"
+# The finished-run line needs a read that sees the run working, and the screen reads every 5 seconds, so pb-chat runs long enough to be seen.
+bot pb-chat helper "Answer the newest chat message.\nSTUB:sleep=12" "You are a test bot. Write a numbered list of 40 short facts about terminals, one line each. Do not run tools or edit files."
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "playbook bots"
 # Two launchers a second shell can call too: "$W/pbots" runs the bots CLI and "$W/pui" opens the screen, both in this world.
@@ -99,7 +101,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 1 -- a finished run names its alias
 
-- Action: open the screen at 140 columns by 30 rows and press `Alt+1`. In a second shell run `"$W/pbots" run pb-chat` and wait for it to exit, then read the status bar within ten seconds.
+- Action: open the screen at 140 columns by 30 rows and press `Alt+1`. In a second shell run `"$W/pbots" run pb-chat`. While it runs the Activity tab lists `helper` under Working. Wait for it to exit, then poll the status bar every half second for ten seconds.
 - Expected: the status bar's right end reads ` helper done` after the run's mark; it never reads `pb-chat done`.
 
 ### Turn 2 -- the Activity row and its detail head
@@ -137,7 +139,7 @@ Copy the status bar line, the Activity list with its detail column, and in the s
 
 1. No ask row draws at turn 4: the window is under 40 rows or under 132 columns. Resize to 140 by 40.
 2. The Inbox stays empty in the stub variant: the run did not park. Read the record with `"$W/pbots" status --json`.
-3. No finished-run line shows: the run ended before the screen's first read. Run it again with the screen open.
+3. No finished-run line shows: no read saw the run working, because it ended inside one 5-second poll. Check that `helper` stood under Working while it ran; on the external variant a fast model can end inside one poll, so run it again once.
 
 ---
 
