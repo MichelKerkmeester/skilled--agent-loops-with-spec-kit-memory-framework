@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 10: final-gate-and-merge"
-description: "[2-3 sentences: what this implements and the technical approach]"
+description: "Runs every bots playbook scenario through DeepSeek workers on the Mistral Vibe CLI, on the stub and on pi llmgateway GLM 5.3 Flash, records one verdict row per scenario, then the coordinator runs the whole gate and merges."
 trigger_phrases:
   - "final gate and merge plan"
 importance_tier: "normal"
@@ -15,53 +15,51 @@ contextType: "general"
 
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
-<!-- FILL: Fill the stack row and write three sentences: what changes, where, and how you will prove it. GOOD: Change one bash script. Add one `--keep <n>` option. Prove it with an archive count. WEAK: This plan describes the implementation. -->
 
 ### Technical Context
 
 | Aspect | Value |
 |--------|-------|
-| **Language/Stack** | [YOUR_VALUE_HERE: e.g., TypeScript, Python 3.11] |
-| **Framework** | [YOUR_VALUE_HERE: e.g., React, FastAPI] |
-| **Storage** | [YOUR_VALUE_HERE: e.g., PostgreSQL, None] |
-| **Testing** | [YOUR_VALUE_HERE: e.g., Jest, pytest] |
+| **Language/Stack** | Bash and Node driver scripts over the bots runtime (TypeScript) and the `bots-ui` crate (Rust) |
+| **Framework** | The manual testing playbook of `system-skilled-bots` |
+| **Storage** | Run logs and worker reports as files |
+| **Testing** | The playbook scenarios themselves, judged against their Expected lines |
 
 ### Overview
-[2-3 sentences: what this implements and the technical approach]
+A background driver walks a run list built from the playbook validator's own file walk, writes one prompt per run and starts DeepSeek workers on the Mistral Vibe CLI through `vibe-worker.sh`, five at once. The lane started on `pi-worker.sh`, three at once. Each worker runs its scenario through a helper that starts the scenario's block in a detached tmux server under `env -i`, so no AI process is in the run's ancestry, then judges the log against the Expected lines and reports a verdict. The lane reads each report against its log and writes one row per scenario.
 <!-- /ANCHOR:summary -->
 
 ---
 
 <!-- ANCHOR:quality-gates -->
 ## 2. QUALITY GATES
-<!-- FILL: Turn each gate into a check a command can answer. Keep the boxes unticked until they pass. GOOD: `ls scripts/rotate-logs.sh` prints the path and `ls logs/archive | wc -l` prints 10 before the task starts. WEAK: The team agrees the plan is ready. -->
 
 ### Definition of Ready
-- [ ] Problem statement clear and scope documented
-- [ ] Success criteria measurable
-- [ ] Dependencies identified
+- [x] The validator prints `scenarios=160` and the run list built from its walk holds the same 160 ids.
+- [x] `pi auth check --provider llmgateway` prints `ready` and a clean `env -i` shell finds `pi`.
+- [x] The proof batch of six runs across four shapes returns a verdict for each.
 
 ### Definition of Done
-- [ ] All acceptance criteria met
-- [ ] [YOUR_VALUE_HERE: The test command and the output it must print]
-- [ ] Docs updated (spec/plan/tasks)
+- [ ] `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160.
+- [ ] `rg -c 'LLMGATEWAY_API_KEY=[^<]' evidence` prints nothing.
+- [ ] Every FAIL is reported to the coordinator with its class, log and reproduction.
 <!-- /ANCHOR:quality-gates -->
 
 ---
 
 <!-- ANCHOR:architecture -->
 ## 3. ARCHITECTURE
-<!-- FILL: Name the pattern in three words, then list the one component that changes. Name what fails today without each component you add, or drop it. GOOD: Single script branch. The component is `scripts/rotate-logs.sh`. WEAK: Standard architecture. -->
 
 ### Pattern
-[YOUR_VALUE_HERE: MVC | MVVM | Clean Architecture | Serverless | Monolith | Other]
+Driver, worker, helper.
 
 ### Key Components
-- **[YOUR_VALUE_HERE: Component 1]**: [YOUR_VALUE_HERE: Purpose]
-- **[YOUR_VALUE_HERE: Component 2]**: [YOUR_VALUE_HERE: Purpose]
+- **`driver.sh`** (lane state folder): reads the run list, starts at most five workers, retries a run once when its worker died without a verdict, removes a world or tmux server a dead worker left, and appends one result row per run.
+- **`run-scenario.sh` and `blocks.cjs`** (lane state folder): pick the block a variant runs, run it under `env -i` in a private tmux server, and for screen scenarios give the worker `tstart`, `tkeys`, `tcap` and `tend`.
+- **`vibe-worker.sh`** (lane state folder, `pi-worker.sh` at the start): one DeepSeek Flash worker per run, the only agent that runs and judges a scenario.
 
 ### Data Flow
-[YOUR_VALUE_HERE: Brief description of how data moves through the system]
+Validator walk to `scenarios.tsv`, to `plan.tsv` with one line per run, to one prompt per run, to a worker that writes the run log under `evidence/runs/` and its verdict report, to `results.tsv`, to the row in `evidence/scenario-runs.md`.
 <!-- /ANCHOR:architecture -->
 
 
@@ -69,37 +67,38 @@ contextType: "general"
 
 <!-- ANCHOR:phases -->
 ## 4. IMPLEMENTATION PHASES
-<!-- FILL: Point to `tasks.md` and name the three phases in one line. GOOD: Setup reads `scripts/rotate-logs.sh` and counts the archives. Implementation adds `--keep` to `scripts/rotate-logs.sh`. Verification runs `scripts/rotate-logs.sh --keep 3` and counts 3. WEAK: See tasks. -->
 
-Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state.
+Follow the ordered tasks in `tasks.md`. Setup builds and proves the run list and the driver, Implementation runs the whole list in batches and corrects any scenario text defect, Verification writes the record and checks it against the validator's count.
 <!-- /ANCHOR:phases -->
 
 ---
 
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
-<!-- FILL: Name the one command you will run and the output it must print. GOOD: `ls logs/archive | wc -l` prints 3 after `--keep 3` and 10 after a plain run. WEAK: Test it manually. -->
 
-N/A — record any testing beyond the verification tasks in `tasks.md` here.
+Each scenario is its own test. Variants per scenario:
+
+- Routing scenarios BOT-001 to BOT-008 run once: the advisor and the scenario's router command.
+- A scenario that dispatches no bot executor runs once on the stub path.
+- A scenario with a `VARIANT`, `EXECUTOR` or External block runs its stub and its external variant.
+- BOT-087 and BOT-088 are live conversations only, so they run once on `pi`.
+- Every other scenario that dispatches a bot runs on the stub, then on an adapted copy of its block where each `cli-codex` bot declares `cli-pi` on `glm-5.3-flash` with `sandbox: read-only` and the operator's pi login is linked into the world home. Expected lines that only the stub can produce are judged N/A in that run.
 <!-- /ANCHOR:testing -->
 
 ---
 
 <!-- ANCHOR:dependencies -->
 ## 6. DEPENDENCIES
-<!-- FILL: List each tool the change needs, or write `None`. GOOD: `bash` and `awk`. No new package. WEAK: Usual dependencies. -->
 
-N/A — record dependencies beyond the components named in the architecture here.
+`tmux`, `node`, `git`, `cargo`, the `pi` CLI logged in to llmgateway, the `vibe` CLI with its Mistral key in the keychain, and `vibe-worker.sh` from the lane state folder. No new package.
 <!-- /ANCHOR:dependencies -->
 
 ---
 
 <!-- ANCHOR:rollback -->
 ## 7. ROLLBACK PLAN
-<!-- FILL: Name the trigger and the one command that reverts the change. GOOD: Trigger: `--keep 3` removes an archive newer than the three kept. Revert the one commit. WEAK: Roll back if needed. -->
 
-N/A — record rollback steps beyond reverting the scoped change here.
+Trigger: a scenario correction turns out wrong. Revert that commit; the evidence commits only add files under this child.
 <!-- /ANCHOR:rollback -->
 
 ---
-

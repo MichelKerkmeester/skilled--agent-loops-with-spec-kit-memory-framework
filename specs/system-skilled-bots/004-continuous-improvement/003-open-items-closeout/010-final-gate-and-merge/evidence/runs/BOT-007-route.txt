@@ -1,0 +1,28 @@
+PROMPT: help with my headless bots
+--- stage one: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.5
+[
+  {
+    "skill": "system-skilled-bots",
+    "kind": "skill",
+    "confidence": 0.8538,
+    "uncertainty": 0.16,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.589995,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-skilled-bots",
+      "liveScore": 0.589995,
+      "shadowScore": 0.546773,
+      "delta": -0.043222,
+      "dominantShadowLane": "explicit_author"
+    }
+  }
+]
+exit=0
+--- scenario command: node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "help with my headless bots"
+{"hubId":"system-skilled-bots","action":"defer","selectionKind":null,"targets":[],"effectivePolicyHash":"2b53492ee1ccad4a38ba05b3f721f5b879dba9d1550f70ed238d39e6bdd885d9","generation":1}
+exit=0
+SCENARIO-DONE

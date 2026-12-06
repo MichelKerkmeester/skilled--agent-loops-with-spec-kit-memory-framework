@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.12.1
+version: 1.1.13.0
 ---
 
 # Skilled Bots Install Guide
@@ -45,7 +45,7 @@ By the end you have a `bots` command that runs a bot, one bot that has run and a
 |---|---|---|---|
 | The runtime | Required | The `bots` CLI, which runs a bot by hand, queues and drains runs and reads status, activity and routines. `bots setup` installs the two dependency roots, creates the state root, writes `bots/config.json`, writes a first bot from a recipe and installs the drain job, each host change after a typed yes | Two `npm ci` installs, one in `.skilled/skills/system-deep-loop/runtime` and one in `.skilled/skills/system-skilled-bots/runtime`, in that order, plus one executor CLI on your `PATH`. `bots setup` runs both after one typed yes |
 | The terminal screen | Optional | `bots ui`, a live screen over the same reads that can also answer a needs-you item, a question a run parked for you | Rust 1.92 or newer and one `cargo build --release` of `.skilled/skills/system-skilled-bots/runtime/bots-tui` |
-| Schedules | Optional | A launchd job that fires a cron bot without you, held disabled until you run `bots enable`. The installer writes five more kinds of job: `drain`, `listen:<channel>`, `intake:<provider>`, `daemon:signal` and `tunnel:whatsapp`. `bots schedule install <id>` installs each of them. `daemon:signal` and `tunnel:whatsapp` need `signal-cli` and `cloudflared` on `PATH`, and a first `tunnel:whatsapp` install is refused `tunnel-kind-invalid` until `bots channel setup whatsapp` has recorded a tunnel | macOS, because the installer writes to `~/Library/LaunchAgents` and calls `/bin/launchctl` |
+| Schedules | Optional | A launchd job that fires a cron bot without you, held disabled until you run `bots enable`. The installer writes five more kinds of job: `drain`, `listen:<channel>`, `intake:<provider>`, `daemon:signal` and `tunnel:whatsapp`. `bots schedule install <id>` installs each of them. `daemon:signal` and `tunnel:whatsapp` need `signal-cli` and `cloudflared` on `PATH`, and a first `tunnel:whatsapp` install is refused `tunnel-kind-invalid` until `bots channel setup whatsapp` has recorded a tunnel | macOS or Linux: the installer writes a launchd agent on macOS and systemd user units on Linux |
 | Messaging clients | Optional | `bots channel`, which links a chat on Telegram, Slack, Signal or WhatsApp so a needs-you item is answered from the chat where it was asked. `bots channel setup <channel>` takes a channel from nothing to a linked chat | A bot account or app on the provider plus the vault secrets the channel reads. Signal also needs a local `signal-cli` daemon, and WhatsApp needs an HTTPS tunnel, which the `tunnel:whatsapp` job runs: the named `skilled-bots` tunnel by default, or a quick tunnel on request |
 
 ---
@@ -504,6 +504,7 @@ The success line is the first one, which means the run finished without asking y
 | `needsYou` | The needs-you expiry in days, as `{"expiryDays": <n>}` | `{"expiryDays": 7}` |
 | `retention` | Bounds how much state is kept: `indexRowsPerIdentity`, `runFoldersPerBot`, `skippedSlotsPerSummary`, `closedNeedsYouPerIdentity` and `seenMarkerDays` | `1000`, `200`, `100`, `200` and `null`, which keeps every marker |
 | `fatigueThreshold` | How many failed runs in a row switch a routine bot off | `10` |
+| `drainLanes` | How many bots one drain pass runs side by side, a whole number from 1 to 8 | absent, one serial lane |
 | `worktreeSharedPaths` | Checkout-relative paths a bot worktree links from the main checkout, replacing the launcher's default list | absent, so the launcher's own list applies |
 | `skilledTree` | The primary Skilled checkout a verb uses when no `--skilled-tree` flag is passed. A relative value resolves against the checkout | absent, so the tree the CLI lives in |
 

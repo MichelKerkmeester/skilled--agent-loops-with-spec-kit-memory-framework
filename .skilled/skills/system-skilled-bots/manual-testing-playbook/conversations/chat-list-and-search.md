@@ -1,7 +1,7 @@
 ---
 title: "BOT-115 -- Chat list names each conversation's channel and search finds stored text literally"
 description: "This scenario validates the conversations for `BOT-115`. It holds one Telegram exchange through the local stand-in and one shell exchange, then proves `bots chat --list` names each conversation with its channel and `bots chat --search` finds stored messages literally, ignoring case, newest first, within a second, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-115 -- Chat list names each conversation's channel and search finds stored text literally
@@ -103,7 +103,7 @@ rm -rf "$W" && unset -f pbots standin roles
 
 ### Turn 2 -- the list names the channel
 
-- Expected: two lines, newest first: `pb-chat  cli  <time>` and `telegram-81234567-<10 hex>  telegram  <time>`, then `exit=0`.
+- Expected: two lines, newest first: `pb-chat  cli  <time>  Note that the DEPLOY checklist lives in the wiki.` and `telegram-81234567-<10 hex>  telegram  <time>  The deploy window is Thursday at noon.`, then `exit=0`.
 
 ### Turn 3 -- the search
 

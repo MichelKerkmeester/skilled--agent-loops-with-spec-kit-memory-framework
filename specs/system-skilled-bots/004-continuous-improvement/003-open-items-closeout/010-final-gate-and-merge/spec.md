@@ -1,9 +1,10 @@
 ---
 title: "Feature Specification: Phase 10: final-gate-and-merge"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+description: "The close-out ends with one whole gate over the integration head, a real run of every bots playbook scenario on the stub and on an external executor, and the merge into main. Without the full scenario run, completion criterion 4 of the parent goal cannot be checked."
 trigger_phrases:
   - "final gate and merge"
   - "phase 10 final gate and merge"
+  - "full playbook scenario run"
 importance_tier: "normal"
 contextType: "general"
 ---
@@ -15,20 +16,19 @@ contextType: "general"
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
 | **Level** | 1 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Priority** | P0 |
+| **Status** | In Progress |
 | **Created** | 2026-12-05 |
-| **Branch** | `scaffold/010-final-gate-and-merge` |
+| **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 10 of 10 |
+| **Phase** | 10 of 11 |
 | **Predecessor** | 009-docs-refresh |
 | **Successor** | None |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | `evidence/scenario-runs.md` holds one row per scenario the playbook validator counts, every FAIL is reported to the coordinator with its class and reproduction, and the coordinator's gate, push and merge steps follow |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -38,33 +38,38 @@ contextType: "general"
 
 This is **Phase 10** of the Open items closeout children specification.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: this child holds the final gate, the full playbook run and the merge. The scenario-run lane writes only inside this child folder and, for a scenario whose text is wrong, that scenario file. The gate, the push, the merge and the worktree removal are the coordinator's steps.
 
 **Dependencies**:
-- [To be defined during planning]
+- Children 001 to 009 and 011 landed on the integration head `744bb64dcea`.
+- The `pi` CLI logged in to llmgateway, `tmux`, `cargo` and the runtime's installed dependencies.
 
 **Deliverables**:
-- [To be defined during planning]
+- `evidence/scenario-runs.md` with one row per scenario id and the raw run logs under `evidence/runs/`.
+- The whole gate output, then the merge of `system-skilled-bots` into `main` (coordinator).
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+Each child ran only the scenarios it added or changed, so no single record shows that every one of the playbook's 160 scenarios holds on the merged head. Completion criterion 4 of the parent goal needs that record before the merge, with every run driven by an external agent on the stub and on a real external executor (D8, Q146).
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+Run every scenario the validator counts, record one verdict row per scenario with its logs, and hand every product FAIL to the coordinator before the merge.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+$ node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots
+contract=operator-scenario routing_gold_contract=routing-gold strict=on
+manifest=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/playbook-corpus-manifest.json
+warn_packages=
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=160 categories=19 operator=154 routing_gold_excluded=6 violations=0 warnings=0
+exit=0
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,76 +77,74 @@ This is **Phase 10** of the Open items closeout children specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- Build the scenario list from the validator's own file walk and check its count against `scenarios=160`.
+- Run each scenario through a `pi-worker.sh` DeepSeek worker in a detached tmux session under `env -i`: once on the stub executor and once on `pi` llmgateway `glm-5.3-flash` where the scenario dispatches a bot, once where it has no executor.
+- Record one row per scenario in `evidence/scenario-runs.md`, keep the raw logs in `evidence/runs/` with the key redacted.
+- Correct a scenario file whose Expected line is wrong about designed behaviour, then rerun both variants.
+- Run the whole gate, then push and merge with sk-git (coordinator).
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- Fixing a product defect a run finds - it goes back to the owning child's lane before the merge.
+- Worktree archive and removal - the coordinator does it after the operator confirms each untracked set.
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `evidence/scenario-runs.md` | Create | One row per scenario id with both variants' results and log paths |
+| `evidence/runs/` | Create | Raw run logs, one per scenario and variant |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/**` | Modify | Only a scenario whose Expected text is wrong about designed behaviour |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] | [YOUR_VALUE_HERE: How to verify it's done] |
+| REQ-001 | Every scenario the validator counts has one row in the run record | `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160, equal to the validator's `scenarios=160` |
+| REQ-002 | Every run is driven by an external agent outside any AI ancestry | Each log in `evidence/runs/` opens with the `env -i` launch line and its environment listing, and each row names the worker report |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] | [YOUR_VALUE_HERE: How to verify it's done] |
+| REQ-003 | No API key is committed | `rg -c 'LLMGATEWAY_API_KEY=[^<]' evidence` prints nothing |
+| REQ-004 | A corrected scenario keeps the package valid | The validator prints `violations=0` after each correction |
 <!-- /ANCHOR:requirements -->
 
 ---
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: `evidence/scenario-runs.md` holds 160 rows, one per scenario id in id order, and no `| FAIL |` row once the owning lanes have fixed what the run found.
+- **SC-002**: The whole gate passes on the merge head and `origin/system-skilled-bots` is an ancestor of `origin/main`.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Dependency | llmgateway for the worker model and the external executor | A 429 kills a worker before it reports | At most three workers at once, and the driver retries a run once when the worker died without a verdict |
+| Risk | A worker's PASS is a claim, not proof | A wrong PASS hides a defect | Every row's decisive lines are read in the log, and a log that disagrees with its worker is judged from the log |
 <!-- /ANCHOR:risks -->
 
 ---
 
 <!-- ANCHOR:questions -->
 ## 7. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+- None for the run lane. Product FAILs go to the coordinator in the lane's handoff.
 <!-- /ANCHOR:questions -->
 
 ---
-
-

@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-tui layout geometry"
   - "frame bands and pane geometry"
   - "answer panel rows and palette confirm fit"
-version: 1.0.0.0
+version: 1.0.0.1
 ---
 
 # bots-tui src/layout: where things go on the screen
@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `layout/` owns where things go on the screen. A function here takes a rectangle, a state or both and returns a rectangle, a line list, a count or a line range. Nothing in the folder draws a cell, so a component asks where its view is and then draws into it.
 
-`frame.rs` splits the terminal into the three bands the shell uses and splits the body beside the bots pane. `pane.rs` splits a body into the title rows and the list window, gives a list body its detail pane or the four-line dock under it and hands out the blank rows between groups. `overlay.rs` docks the answer panel to the bottom of the main pane, turns its content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` docks the command menu and the help panel under one rule, gives each of them its entry window and its rows and decides whether the confirm line can be read whole.
+`frame.rs` splits the terminal into the three bands the shell uses and splits the body beside the bots pane. `pane.rs` splits a body into the title rows and the list window, gives a list body its detail pane or the four-line dock under it and hands out the blank rows between groups. `chat.rs` measures the chat pane: the display lines of the transcript with the turn marks, the facts lines and the working line among them, the rows the transcript's window, the draft and the composer take, the viewer's sizes and the scroll steps the chat keys move by. `overlay.rs` docks the answer panel to the bottom of the main pane, turns its content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` docks the command menu and the help panel under one rule, gives each of them its entry window and its rows and decides whether the confirm line can be read whole.
 
 The folder holds no style. It names no colour, no weight, no border and no glyph. The sizes it measures with come from `style::metrics`, so the frame, the key logic and the layout read one set of numbers.
 
@@ -26,11 +26,12 @@ The folder holds no style. It names no colour, no weight, no border and no glyph
 
 ```text
 layout/
-├── mod.rs      # declares the four modules
+├── mod.rs      # declares the five modules
 ├── frame.rs    # the three bands, the body split and the body rectangle
 ├── pane.rs     # a pane's geometry by kind and the blank rows between groups
 ├── overlay.rs  # the answer panel's dock, lines, rows, mark and view
 ├── palette.rs  # the menu and the help panel, their windows and the confirm line
+├── chat.rs     # the transcript's lines, rows, windows and scroll steps, and the viewer's sizes
 └── README.md
 ```
 
@@ -40,13 +41,14 @@ layout/
 
 | File | Key items |
 |---|---|
-| `mod.rs` | `frame`, `overlay`, `palette`, `pane` |
+| `mod.rs` | `chat`, `frame`, `overlay`, `palette`, `pane` |
 | `frame.rs` | `TOO_SMALL`, `Bands`, `BodySplit`, `bands`, `split_body`, `body_rect` |
 | `pane.rs` | `PaneKind`, `Geometry`, `geometry`, `rhythm` |
 | `overlay.rs` | `Ink`, `Run`, `ContentLine`, `Content`, `ListLayout`, `rule_rows`, `dock`, `split`, `content`, `ask_shown`, `status_text`, `grant_confirm_text`, `answer_value`, `view_size`, `layout` |
 | `palette.rs` | `Menu`, `HelpRow`, `Help`, `menu`, `help`, `pane`, `help_rows`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `palette_confirm_shown` |
+| `chat.rs` | `TextLine`, `ChatLine`, `ChatScroll`, `viewer_lines`, `viewer_width`, `viewer_rows`, `viewer_max`, `chat_width`, `chat_composer_framed`, `chat_transcript_rows`, `chat_window_rows`, `chat_draft_width`, `chat_draft_rows`, `chat_draft_drawn_rows`, `chat_text_lines`, `chat_turn_lines`, `chat_lines`, `transcript_matches`, `chat_window`, `chat_max_scroll`, `chat_scroll` |
 
-`mod.rs` declares the four modules and holds no code of its own.
+`mod.rs` declares the five modules and holds no code of its own.
 
 ### Frame bands
 
@@ -80,7 +82,7 @@ Every pane's text stands two columns inside its rule, the side and one blank. `S
 
 In every case `visible` is the number of list lines the pane shows, inside the pane's two rules and above any dock, and `width` is the column count list lines are cut to. `Geometry::docked_rows` is the rows a dock takes, which the list window gives up so the selected row never scrolls under the rule.
 
-`rhythm(heights, rows)` hands out the blank rows between blocks: one after each block from the top while the rows last, none after the last and none at all when the content does not fit with a row left under the list.
+`rhythm(heights, rows)` hands out the blank rows between blocks: one entry per block, a blank row after every block but the last, which takes none. The entry count follows the blocks, and neither the heights nor the rows change an entry, so a group heading reads as the start of a section at any pane height.
 
 ### Answer panel rows
 
@@ -111,25 +113,24 @@ The private `build` writes the lines in this order:
 1. The head row: `Permission needed` for an item that offers no reply and `Question` for one that does, with the bot, the age of the timestamp that matters and the state word where the state is not open beside it on the same row while both fit. An expired item dates itself by `expires_at`, and every other item by `at`.
 2. The question, made printable and wrapped, with the same facts beside it once the head row has gone.
 3. A blank row, then one line naming the replies a gone item offered, or the numbered reply rows.
-4. A blank row and the grant facts, when the item carries a grant, naming the kind and the rung.
+4. A blank row, then the grant's confirm sentence while `grant_confirm_text` returns one, then the grant facts naming the kind and the rung, when the item carries a grant.
 5. A blank row and the `Re-run: ...` line, when the item carries a rerun.
-6. A blank row and the confirm sentence, when `grant_confirm_text` returns one.
-7. A blank row and the status line, when `status_text` returns one.
-8. A blank row and the typed line, while the phase is typing or the buffer is not empty.
+6. A blank row and the status line, when `status_text` returns one.
+7. A blank row and the typed line, while the phase is typing or the buffer is not empty.
 
 A list row wraps its label at the width left after the number column and the indent. Its first line is `  <n>. <text>` and a continuation line is indented to the same column. The row's range is recorded around its lines, so `rows` names exactly where each row starts and ends.
 
-`state.rs` imports `ListLayout` and calls `layout` to page the list, to tell whether a picked row is in full view and to bring the confirm line into view. `components/overlay_panel.rs` reads `lines`, `mark` and `room` to draw the mark and the rows the view shows.
+`update/overlay.rs` imports `ListLayout` and calls `layout` to page the list, to tell whether a picked row is in full view and to bring the confirm line into view. `components/overlay_panel.rs` reads `lines`, `mark` and `room` to draw the mark and the rows the view shows.
 
 ### The command menu and the help panel
 
-`menu(state, main)` returns a `Menu` at one main pane: the panel's own rectangle, the first entry and the one past the last entry it draws and whether the confirm line stands under them. The menu is as tall as its own content, so it takes its head of four rows, the entries the pane can hold and the confirm line under one blank row. It is never taller than the pane it docks to. The confirm line takes its rows before the entries do, because a line the operator cannot read whole must not send, and a line the pane cannot hold is left out rather than cut.
+`menu(state, main)` returns a `Menu` at one main pane: the panel's own rectangle, the first entry and the one past the last entry it draws and whether the confirm line stands under them. The menu is as tall as its own content, so it takes its head of four rows, the entries the pane can hold and the confirm line under one blank row, plus one row for the note while the filter matches nothing. It is never taller than the pane it docks to. The confirm line takes its rows before the entries do, because a line the operator cannot read whole must not send, and a line the pane cannot hold is left out rather than cut.
 
 `help(state, main)` returns a `Help`: the panel's own rectangle, every row of the key list and the rows it shows at once. The panel is as tall as its key list, so a list the pane holds whole takes no row the pane above needs.
 
-`pane(state, main)` returns the rows of the main pane the pane above keeps while a panel is open. The answer panel is already taken off the rectangle the caller passes. The menu and the help panel dock to the bottom of what is left, and the help panel draws over the menu, so the one that starts higher decides where the pane's own rows end.
+`pane(state, main)` returns the rows of the main pane the pane above keeps while a panel is open. The answer panel is already taken off the rectangle the caller passes. The command menu, the help panel and the theme list dock to the bottom of what is left, and the help panel draws over the menu, so the one that starts higher decides where the pane's own rows end.
 
-`help_rows(state, width)` lays the key list out with one section name before the keys it heads and one blank row between two sections. A row holds as many labelled cells of `HELP_CELL` columns as the width holds, never fewer than one and never more than three.
+`help_rows(state, width)` lays the key list out with one section name before the keys it heads and one blank row between two sections. A row holds one key in a cell of `HELP_CELL` (24) columns with its description beside it, or the description on the rows under it where fewer than `HELP_DESCRIPTION_MIN` (16) columns are left beside the cell, so no word is cut.
 
 `window_start(selected, scroll, visible)` returns the first entry the panel draws and moves it only as far as keeps the selection in view. A selection above the window becomes the start and a selection below it lands on the last visible row. A window that holds no row starts at 0. `palette_window(selected, scroll, visible, len)` returns that start and the entry after the last one drawn, clamped to `len`.
 
@@ -145,10 +146,10 @@ A list row wraps its label at the width left after the number column and the ind
 |---|---|
 | Drawing | No file draws a cell, names a widget or takes a `Frame`. A component asks for a rectangle or a line list and draws into it. |
 | Style | The only style name is `style::metrics`, for the sizes the frame, the key logic and the layout share. No file names a colour, a weight, a border or a glyph. |
-| Imports | The crate modules this folder may name are `model`, `state`, `text` and `style`, and the import table in `tests/architecture.rs` narrows `style` to `style::metrics`. From `ratatui` it takes only `layout::Rect`, and `overlay.rs` measures text with `unicode_width::UnicodeWidthStr`. |
+| Imports | The crate modules this folder may name are `ids`, `model`, `state`, `text` and `style`, and the import table in `tests/architecture.rs` narrows `style` to `style::metrics`. From `ratatui` it takes only `layout::Rect`, and `overlay.rs` and `chat.rs` measure text with `unicode_width::UnicodeWidthStr`. |
 | State | Every function reads a `&State` or a rectangle and returns a value. Nothing here changes the state. |
-| Shared measurement | `state.rs` imports `layout::overlay::ListLayout` and calls `layout::overlay::layout` and `layout::palette::palette_confirm_shown`. In the other direction `overlay.rs` calls `state::wrap`, `state::list_rows`, `state::row_label` and `state::grant_expiry`, and `palette.rs` calls `state::palette_listed`. The reducer and the frame therefore page and draw from one measurement. |
-| Ownership | The row labels, the wrapped lines and the entry list belong to the reducer in `state.rs`. The colours, the glyphs and the cells belong to `style/` and to the component that draws. |
+| Shared measurement | `update/overlay.rs` imports `layout::overlay::ListLayout` and calls `layout::overlay::layout`, and `update/shell.rs` calls `layout::palette::palette_confirm_shown`. In the other direction `overlay.rs` calls `state::list_rows`, `state::row_label`, `state::grant_expiry` and `state::bot_name_with_id`, and `palette.rs` calls `state::palette_listed`, `state::bot_name_with_id`, `state::theme_choices`, `state::help_groups` and `state::help_key_rows`. The reducer and the frame therefore page and draw from one measurement. |
+| Ownership | The row labels and the entry list belong to `state/` and the wrapped lines to `text/`. The colours, the glyphs and the cells belong to `style/` and to the component that draws. |
 
 `overlay.rs` reads the inbox payload through `model::parse_utc`, `InboxItem` and `ItemState`, and it calls `text::age::age_label` for the facts beside the question and `text::age::short_date` for the grant sentence. `text::head_within`, `text::printable` and `text::tail_within` measure the typed line.
 

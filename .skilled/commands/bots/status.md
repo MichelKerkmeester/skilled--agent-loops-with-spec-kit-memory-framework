@@ -1,6 +1,6 @@
 ---
 description: Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.
-argument-hint: "[status|activity|inbox|routines] [--json] [--all] [--repo <path>] [:auto|:confirm]"
+argument-hint: "[status|inbox] [--json] [--all] | [activity|routines] [--json] [--repo <path>] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 

@@ -157,7 +157,7 @@ Run from the repository root. The first command is the gallery.
 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-Expected result: the run prints each component name, each state name and the drawn rows as ANSI, writes the same frames under the crate's target tmpdir as `<component>.ans` and `<component>.txt`, and ends with `test result: ok. 4 passed`.
+Expected result: the run prints each component name, each state name and the drawn rows as ANSI, writes the same frames under the crate's target tmpdir as `<component>.ans` and `<component>.txt`, and ends with `test result: ok. 5 passed`.
 
 The gallery holds four checks:
 
@@ -173,7 +173,7 @@ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/
 cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib
 ```
 
-Expected result: `test result: ok. 4 passed` for the architecture target and a `test result: ok` line for the unit tests each part carries in its own `mod tests`.
+Expected result: `test result: ok. 6 passed` for the architecture target and a `test result: ok` line for the unit tests each part carries in its own `mod tests`.
 
 ---
 

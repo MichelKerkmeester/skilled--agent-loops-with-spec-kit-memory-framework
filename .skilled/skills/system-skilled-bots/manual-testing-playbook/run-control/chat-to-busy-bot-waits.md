@@ -1,7 +1,7 @@
 ---
 title: "BOT-153 -- A chat message to a busy bot says it waits instead of ending with no reply"
-description: "This scenario validates run control and recovery for `BOT-153`. It focuses on `bots chat` telling its sender that the message waits because the bot is in another run, and the message running once the bot is free."
-version: 1.0.0.0
+description: "This scenario validates run control and recovery for `BOT-153`. It focuses on `bots chat` saving a message for a bot that is in another run, telling its sender that the message waits, and exiting 6, then the message running once the bot is free."
+version: 1.0.0.1
 ---
 
 # BOT-153 -- A chat message to a busy bot says it waits instead of ending with no reply
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-A chat line sent while the bot works on another run is queued, and its drain finds the bot's lease held, so the request is deferred. `bots chat` used to end with no reply and exit 1, which read as a failure. It now prints `bots: <bot> is busy with another run; your message waits and runs when it is free` and exits 4. The message stays in the queue, and a later drain runs it and the reply lands in the conversation. A message deferred because the provider is down names that instead, which BOT-140 covers.
+A chat line sent while the bot works on another run is saved and queued, and its drain finds the bot's lease held, so the request is deferred. `bots chat` used to end with no reply, which read as a failure. It now appends the human message, queues it, prints `bots: <bot> is busy with another run; your message waits and runs when it is free` and exits 6, the code of a message saved and waiting for a free bot. Exit 4 stays the code of a refusal that saved nothing. The message stays in the queue and already sits in the transcript as a `human` turn, and a later drain runs it and the reply lands beside it. A message deferred because the provider is down names that instead, which BOT-140 covers.
 
 ### Why This Matters
 
@@ -28,9 +28,9 @@ Operators run the exact prompt and command sequence for `BOT-153` and confirm th
 - Real user request: `I messaged my bot while it was busy. Tell me it will get to it.`
 - Prompt: `I messaged my bot while it was busy. Tell me it will get to it.`
 - Expected execution process: build one bot, start a long run in the background, send the test conversation's line, end the run, wait, drain, then read the transcript roles.
-- Expected signals: the busy notice with exit 4, then `ran` from the later drain and the roles `human,bot`.
+- Expected signals: the busy notice with exit 6, then `ran` from the later drain and the roles `human,bot`.
 - Desired user-visible outcome: the sender is told the message waits, and later sees the reply.
-- Pass/fail: PASS if the notice prints with exit 4 and the later drain answers the message. FAIL if the chat ends silently or the message is lost.
+- Pass/fail: PASS if the notice prints with exit 6 and the later drain answers the message. FAIL if the chat ends silently or the message is lost.
 
 ---
 
@@ -46,7 +46,7 @@ Operators run the exact prompt and command sequence for `BOT-153` and confirm th
 
 ### Test Conversation
 
-The conversation is one line, `Are you free yet?`, written to `$W/conversation.txt` and sent with `bots chat` while the bot works. The checks are the notice and exit 4 on that send, then a later drain that answers it and the transcript roles `human,bot`.
+The conversation is one line, `Are you free yet?`, written to `$W/conversation.txt` and sent with `bots chat` while the bot works. The send appends that line before it drains, so one `human` turn is in the transcript while the reply waits, and the later drain adds only the bot's reply. The checks are the notice and exit 6 on that send, then a later drain that answers it and the transcript roles `human,bot`.
 
 ### Commands
 
@@ -106,7 +106,7 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 
 ### Expected
 
-- The chat prints `bots: pb-chat is busy with another run; your message waits and runs when it is free` and `chat: exit=4`.
+- The chat prints `bots: pb-chat is busy with another run; your message waits and runs when it is free` and `chat: exit=6`.
 - `first run still working` prints.
 - The later drain prints `<request id> ran` and `exit=0`.
 - The roles line reads `roles: human,bot`.
@@ -117,15 +117,16 @@ The chat notice and exit, the holder line, the drain line with exit and the role
 
 ### Pass / Fail
 
-- **Pass**: the notice prints with exit 4 while the bot is busy and the later drain answers the message.
+- **Pass**: the notice prints with exit 6 while the bot is busy and the later drain answers the message.
 - **Fail**: the chat ends with no notice, the message is quarantined, or no reply lands.
 - **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. Without `first run still working` the bot was not busy, and the run is a SKIP for timing, never a FAIL.
 
 ### Failure Triage
 
-1. No notice and exit 1: read the `deferred` branch in `sendMessage` in `.skilled/bin/bots.cjs`.
-2. The later drain prints nothing: the not-before time had not come. Raise the `sleep 35`.
-3. External, `No API key found for the selected model` in a run: pi had no llmgateway credential. Run `pi auth check --provider llmgateway` and log in again; the run is a SKIP.
+1. No notice and `chat: exit=1`: the send failed rather than deferring the line. Read the `deferred` branch in `sendMessage` in `.skilled/bin/bots.cjs` and the send's own output.
+2. `chat: exit=4` and no notice: the send was refused before the append, so nothing was saved and nothing waits. Read the refusal line stderr printed above it.
+3. The later drain prints nothing: the not-before time had not come. Raise the `sleep 35`.
+4. External, `No API key found for the selected model` in a run: pi had no llmgateway credential. Run `pi auth check --provider llmgateway` and log in again; the run is a SKIP.
 
 ---
 
@@ -143,6 +144,7 @@ The chat notice and exit, the holder line, the drain line with exit and the role
 | File | Role |
 |---|---|
 | `.skilled/bin/bots.cjs` | `sendMessage` and `deferredNotice` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts` | `EXIT_CODES`, where `waiting` is 6 and `refused` is 4 |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Defers a request whose bot holds its lease |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-logic.vitest.ts` | CLI coverage |
 

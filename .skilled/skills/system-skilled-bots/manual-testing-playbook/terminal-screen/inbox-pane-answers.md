@@ -1,7 +1,7 @@
 ---
 title: "BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing"
 description: "This scenario proves that the inbox pane lists every open and expired item, that `y` writes `bots answer --scope once` and `n` writes `bots answer --scope deny` with no other key denying, and that a closed input while an item is selected writes no answer and leaves the item open."
-version: 1.0.4.0
+version: 1.0.5.1
 ---
 
 # BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing
@@ -38,9 +38,9 @@ A screen that answers on the wrong key approves work the operator meant to refus
 
 - Prompt: `Show me that y approves and n refuses, that nothing else refuses, and that closing the screen answers nothing.`
 
-> **No tty.** The loop takes its events from a source the caller supplies, so every case here runs from a pipe with no terminal. That is the property the test exists to prove, not a workaround.
+> **No tty.** The loop takes its events from a source the caller supplies, so every case here runs with no terminal on its input, which the block pins with `</dev/null`. That is the property the test exists to prove, not a workaround.
 
-> **No live state.** The fake CLI at `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots` prints the payloads under `tests/fixtures/payloads/` and records its argv in a temp folder per test, so no test reads a live state root.
+> **No live state.** The fake CLI at `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots` prints the payloads under `tests/fixtures/payloads/` and records its argv in a temp folder per test, under whatever temp root the test run is handed. The block hands it `$W/tmp`, which it creates, so the log lands in the same place on every machine and no test reads a live state root.
 
 ### Commands
 
@@ -62,11 +62,13 @@ git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playboo
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "asking bot"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 pbots enable pb-ask >/dev/null 2>&1
-# 2. Turn 1: run the answer-flow test.
-cargo test --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml" --test answer_flow; echo "exit=$?"
-# 3. Turn 2: read the argv the fake CLI recorded, in the temp folder the fixture writes it to.
-find "${TMPDIR:-/tmp}" -maxdepth 2 -name 'argv.log' -path '*bots-tui-it-*' | sort | tail -5
-rg -n '^answer' "${TMPDIR:-/tmp}"/bots-tui-it-*/argv.log | head -20
+# 2. Turn 1: run the answer-flow test with a temp root this block owns, and no terminal on its input.
+mkdir -p "$W/tmp"
+TMPDIR="$W/tmp" cargo test --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml" --test answer_flow </dev/null; echo "exit=$?"
+# 3. Turn 2: read the argv the fake CLI recorded, in the temp root the test run was handed.
+find "$W/tmp" -maxdepth 2 -name 'argv.log' -path '*bots-tui-it-*' | sort | tail -5
+rg -n '^answer .*--scope once' "$W/tmp"/bots-tui-it-*/argv.log | head -3
+rg -n '^answer .*--scope deny' "$W/tmp"/bots-tui-it-*/argv.log | head -3
 # 4. Turn 3: read the two scopes the test asserts, and confirm no third scope is asserted.
 rg -n 'answer_line\(fx, "(once|deny)"' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/answer_flow/writes.rs" | head -20
 rg -n 'answer_line\(fx, "(always|conversation)"' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/answer_flow"; echo "exit=$?"
@@ -85,7 +87,7 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 2 -- the argv log holds the answer calls
 
-- Expected: at least one `argv.log` path printed, and the `rg` lines naming `answer` with `--scope once` and `--scope deny`.
+- Expected: at least one path printed, ending `bots-tui-it-<number>-<name>/argv.log` under the block's `$W/tmp`, then at least one `rg` line carrying `answer` with `--scope once` and at least one carrying `answer` with `--scope deny`.
 
 ### Turn 3 -- the two scopes are asserted in the test
 
@@ -102,7 +104,7 @@ rm -rf "$W" && unset -f pbots
 ### Expected
 
 - `test result: ok` and `exit=0` on the answer-flow test.
-- At least one `--scope once` line and one `--scope deny` line in the argv log.
+- At least one `--scope once` line and at least one `--scope deny` line across the argv logs under the block's `$W/tmp`.
 - No third scope asserted in the test.
 - One open row with a null answer after the closed-input case.
 

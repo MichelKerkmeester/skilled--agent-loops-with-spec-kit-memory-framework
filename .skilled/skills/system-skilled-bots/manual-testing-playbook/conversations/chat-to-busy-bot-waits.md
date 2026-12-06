@@ -1,7 +1,7 @@
 ---
 title: "BOT-096 -- A chat message to a busy bot waits and is answered once the bot is free"
-description: "This scenario validates the conversations for `BOT-096`. It sends a two-line fixture conversation to a bot that is inside another run: the first line waits with no reply and no quarantine, is answered once by the drain after the run ends, and the second line is answered at once."
-version: 1.0.0.0
+description: "This scenario validates the conversations for `BOT-096`. It sends a two-line fixture conversation to a bot that is inside another run: the first line is saved and waits with no reply, no quarantine and exit 6, is answered once by the drain after the run ends, and the second line is answered at once."
+version: 1.0.1.1
 ---
 
 # BOT-096 -- A chat message to a busy bot waits and is answered once the bot is free
@@ -12,13 +12,13 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-A run of `pb-chatwait` is under way when the operator sends it a chat message. The send queues a chat request and drains it at once. The drain finds the bot's lease held, so the request is deferred: it goes back to the watched folder with `"attempts": 0`, `"deferrals": 1` and a not-before time about 30 seconds later, and no bot message is appended. The send prints its working line, no reply, and exits 1. Once the first run ends and the wait passes, a drain runs the waiting request and appends exactly one bot message under the waiting human message. A second line sent while the bot is free is answered at once. The conversation then holds four messages, human, bot, human, bot, and nothing is quarantined.
+A run of `pb-chatwait` is under way when the operator sends it a chat message. The send appends the human message, queues a chat request and drains it at once. The drain finds the bot's lease held, so the request is deferred: it goes back to the watched folder with `"attempts": 0`, `"deferrals": 1` and a not-before time about 30 seconds later, and no bot message is appended. The send prints its working line, then the notice that the bot is busy, no reply, and exits 6, the `waiting` code. Once the first run ends and the wait passes, a drain runs the waiting request and appends exactly one bot message under the waiting human message. A second line sent while the bot is free is answered at once. The conversation then holds four messages, human, bot, human, bot, and nothing is quarantined.
 
 The two lines are a fixture conversation: the block writes them to `$W/conversation.txt` and sends each line as it stands in that file, so the stub run and the live run send the same text.
 
 ### Why This Matters
 
-A chat request is never dispatched twice, because a second dispatch would answer a conversation the person has already moved on in. Before the busy wait, that rule quarantined a chat message on its first `lease-held` refusal, so a person who wrote to a working bot lost the message with a failure reply. Now the message waits for the bot and gets one answer. The send itself says nothing about the wait yet: it prints its working line and exits 1, and the answer arrives with the next drain.
+A chat request is never dispatched twice, because a second dispatch would answer a conversation the person has already moved on in. Before the busy wait, that rule quarantined a chat message on its first `lease-held` refusal, so a person who wrote to a working bot lost the message with a failure reply. Now the message waits for the bot and gets one answer. The send says so instead of ending with no reply: it prints its working line, then `bots: pb-chatwait is busy with another run; your message waits and runs when it is free`, and exits 6, the `waiting` code. A refusal that saved nothing still exits 4, so a waiting message and a refusal never read alike. The answer arrives with the next drain.
 
 ---
 
@@ -30,9 +30,9 @@ Operators run the exact prompt and command sequence for `BOT-096` and confirm th
 - Real user request: `I wrote to my bot while it was still busy with a job. Make sure my message gets one answer when it is free, and nothing is thrown away.`
 - Prompt: `I wrote to my bot while it was still busy with a job. Make sure my message gets one answer when it is free, and nothing is thrown away.`
 - Expected execution process: build the world and the fixture conversation, approve the bot, start one run in the background so it holds the lease, send the first line, read the queued request and the transcript, let the first run end and the wait pass, drain, read the transcript, send the second line, read the transcript and the queue folders, then remove the world.
-- Expected signals: the first send prints `· pb-chatwait · working…`, no `pb-chatwait ›` line and `exit=1`. The watched folder holds one request with `"attempts": 0`, `"deferrals": 1` and a `"notBefore"`. The transcript then holds one message, `human`. The drain after the run prints `<request id> ran` with `exit=0`, and the transcript holds `human,bot`. The second send prints `pb-chatwait › <reply>` and `exit=0`, and the transcript holds `human,bot,human,bot`. The quarantine folder lists nothing.
+- Expected signals: the first send prints `· pb-chatwait · working…` and `bots: pb-chatwait is busy with another run; your message waits and runs when it is free`, no `pb-chatwait ›` line and `exit=6`. The watched folder holds one request with `"attempts": 0`, `"deferrals": 1` and a `"notBefore"`. The transcript then holds one message, `human`. The drain after the run prints `<request id> ran` with `exit=0`, and the transcript holds `human,bot`. The second send prints `pb-chatwait › <reply>` and `exit=0`, and the transcript holds `human,bot,human,bot`. The quarantine folder lists nothing.
 - Desired user-visible outcome: the operator sees the first message wait without a failure reply, get one answer after the busy run, and the next message answered straight away.
-- Pass/fail: PASS if the first send prints no reply and no failure text, the request waits with `"attempts": 0` and `"deferrals": 1`, the drain names `ran`, the final roles read `human,bot,human,bot` and the quarantine folder is empty. FAIL if any line names `quarantined`, a bot message appears while the first run still holds the lease, a human message gets two bot messages or `attempts` is above 0.
+- Pass/fail: PASS if the first send prints the busy notice, no reply and `exit=6`, the request waits with `"attempts": 0` and `"deferrals": 1`, the drain names `ran`, the final roles read `human,bot,human,bot` and the quarantine folder is empty. FAIL if any line names `quarantined`, the first send ends without the busy notice or with a reply, a bot message appears while the first run still holds the lease, a human message gets two bot messages or `attempts` is above 0.
 
 ---
 
@@ -46,7 +46,7 @@ Operators run the exact prompt and command sequence for `BOT-096` and confirm th
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that reads the `STUB:` lines in the bot body and never calls a model. `STUB:sleep-unless-flag=60` keeps a run inside the body until the file `$W/acct/fast-flag` exists, so the first run holds the lease until the block creates that file, and every later run answers at once.
 
-> **The first send exits 1.** The chat send drains its own request once. A deferred request is still in the watched folder when that pass ends, so the send has no reply to print and exits 1. That exit is the message waiting, not a refusal.
+> **The first send exits 6.** The chat send appends the human message, queues the request and drains it once. A deferred request is still in the watched folder when that pass ends, so the send has no reply to print. It prints `bots: <bot> is busy with another run; your message waits and runs when it is free` and exits 6, the `waiting` code. That exit is the message saved and waiting, not a lost message, and a refusal that saved nothing still exits 4.
 
 ### Commands
 
@@ -161,7 +161,7 @@ Both variants report the same queue and conversation signals, so the turns below
 ### Turn 1 -- the first line waits
 
 - Expected: the enable step prints `bots: pb-chatwait no longer disabled` with `exit=0`, after a warning that no schedule is installed. The lease listing names one `.lock` file.
-- Expected: the send prints `· pb-chatwait · working…` on stderr, no line starting `pb-chatwait ›`, no `failed` text and `exit=1`.
+- Expected: the send prints `· pb-chatwait · working…` and then `bots: pb-chatwait is busy with another run; your message waits and runs when it is free` on stderr, no line starting `pb-chatwait ›`, no `failed` text and `exit=6`.
 - Expected: the watched folder holds one request whose `"source"` is the chat source, with `"attempts": 0`, `"deferrals": 1`, a `"notBefore"` about 30 seconds after the send and a `"conversationId"` of `pb-chatwait`.
 - Expected: `roles: human`. The waiting message has no bot message under it.
 - External executor: `holder still running` prints, which proves the bot was busy when the line was sent. Without it the external run is a SKIP for timing, never a FAIL.
@@ -184,29 +184,30 @@ Both variants report the same queue and conversation signals, so the turns below
 
 ### Expected
 
-- The first send: working line, no reply, `exit=1`.
+- The first send: working line, the busy notice, no reply, `exit=6`.
 - The request waits with `"attempts": 0` and `"deferrals": 1`.
 - `roles: human`, then `roles: human,bot` after the drain, then `roles: human,bot,human,bot` after the second send.
 - The drain names `ran` and exits 0, the second send prints one reply and exits 0, and nothing is quarantined.
 
 ### Evidence
 
-The enable line, the first send with its exit, the request file, each `roles:` line, the run log line, the drain line with its exit, the second send with its exit, the readable transcript and the three folder listings.
+The enable line, the first send with its notice and exit, the request file, each `roles:` line, the run log line, the drain line with its exit, the second send with its exit, the readable transcript and the three folder listings.
 
 ### Pass / Fail
 
-- **Pass**: the first send prints no reply and no failure, the request waits with `"attempts": 0` and `"deferrals": 1`, the drain names `ran`, the final roles read `human,bot,human,bot` and the quarantine folder is empty.
-- **Fail**: any `quarantined` line, a bot message under the first line before the busy run ends, two bot messages under one human message or an `attempts` value above 0.
+- **Pass**: the first send prints the busy notice, no reply and `exit=6`, the request waits with `"attempts": 0` and `"deferrals": 1`, the drain names `ran`, the final roles read `human,bot,human,bot` and the quarantine folder is empty.
+- **Fail**: any `quarantined` line, no busy notice on the first send, a bot message under the first line before the busy run ends, two bot messages under one human message or an `attempts` value above 0.
 - **Skip**: only when node or git is unavailable, when the external executor's `pi` is missing or unauthenticated, when the external holder had already finished before the first send or when the recursion guard refused a command with exit 3, naming that blocker.
 
 ### Failure Triage
 
 1. `quarantined: chat-retry` or a failure bot message on the first send: a busy bot still ends a chat request. Read `routeOutcome` and the chat rule in `runtime/lib/request-drain.ts`.
 2. The first send printed a reply: the background run did not hold the lease. Check the lease listing and `$W/run.log`.
-3. The drain printed nothing and exited 1: the not-before time had not come. Compare `"notBefore"` with the clock and raise the `sleep 35`.
-4. Two bot messages under the first line: the request was dispatched twice. Read `appendReply` in `runtime/lib/request-drain.ts`.
-5. Exit 3: the recursion guard fired. Check the shell ancestry and the temp path.
-6. External executor, `No API key found for the selected model`: run `pi auth check --provider llmgateway` and log in again.
+3. The first send printed no busy notice: the deferred branch of `sendMessage` in `.skilled/bin/bots.cjs` did not run, so the drain reported another outcome. Read the drain's outcome line. An exit of 1 there is a failure after the line was appended, and an exit of 4 is a refusal that saved nothing, so neither of them is the wait.
+4. The drain printed nothing and exited 1: the not-before time had not come. Compare `"notBefore"` with the clock and raise the `sleep 35`.
+5. Two bot messages under the first line: the request was dispatched twice. Read `appendReply` in `runtime/lib/request-drain.ts`.
+6. Exit 3: the recursion guard fired. Check the shell ancestry and the temp path.
+7. External executor, `No API key found for the selected model`: run `pi auth check --provider llmgateway` and log in again.
 
 ---
 

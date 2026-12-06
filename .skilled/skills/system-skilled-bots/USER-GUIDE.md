@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.67.2
+version: 1.2.68.0
 ---
 
 # Skilled Bots User Guide
@@ -360,7 +360,7 @@ The other refusals this key gives:
 - Several cron starts beside another start kind: `FAIL: definition.routine-starts-multiple-cron: bots/digest/BOT.md: routine-starts-multiple-cron (routine.starts holds 3 entries; several cron starts take no other start beside them)`
 - An empty `starts` list: `FAIL: definition.routine-starts-empty: bots/digest/BOT.md: routine-starts-empty (routine.starts holds no entry)`
 - Two starts that are neither all cron starts nor one cron beside one event: `FAIL: definition.routine-starts-multiple: bots/digest/BOT.md: routine-starts-multiple (routine.starts holds 2 entries; a routine takes one start, cron starts only or one cron start beside one event start)`
-- One cron start that is not first, in a list of three or more: `FAIL: definition.routine-starts-cron-not-first: bots/digest/BOT.md: routine-starts-cron-not-first (routine.starts holds 3 entries; a routine takes one start, cron starts only or one cron start beside one event start)`
+- One cron start that is not first, in a list that is not one cron start beside one event start: `FAIL: definition.routine-starts-cron-not-first: bots/digest/BOT.md: routine-starts-cron-not-first (routine.starts holds 3 entries; a routine takes one start, cron starts only or one cron start beside one event start)`
 - A shell character in `until`: `FAIL: definition.routine-until-shell-metacharacters: bots/digest/BOT.md: routine-until-shell-metacharacters (routine.until is prose and never reaches a shell)`
 - `until_check` with no `until`: `FAIL: definition.routine-until-check-without-outcome: bots/digest/BOT.md: routine-until-check-without-outcome (routine.until_check needs the until it measures)`
 - `does: tell` beside a `delivery` key: `FAIL: definition.routine-tell-with-targets: bots/digest/BOT.md: routine-tell-with-targets (does: tell sends nothing, so a delivery key has nothing to name)`

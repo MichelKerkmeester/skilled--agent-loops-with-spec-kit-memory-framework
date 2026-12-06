@@ -1,7 +1,7 @@
 ---
 title: "BOT-164 -- The checker refuses a shared alias and an alias that is an id, and status carries the alias"
 description: "This scenario proves that the definition checker fails `duplicate-alias` and `alias-id-clash`, passes a unique alias, and that `bots status --json` carries the alias on the bot row and in `checkout.aliases` after a run."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-164 -- The checker refuses a shared alias and an alias that is an id, and status carries the alias
@@ -40,7 +40,7 @@ Two bots on one nickname, or a nickname equal to another bot's id, would send me
 
 > **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
-> **Two executors.** Run the block once as it stands (`VARIANT=stub`), where `pbots` puts the shipped test executor first on PATH so `runtime: {kind: cli-codex}` answers `stub done` without a model, and once with `VARIANT=external`, where `mkbot` gives each bot `runtime: {kind: cli-pi, model: glm-5.3-flash}` and `sandbox: read-only`, the cli-pi builder composes `llmgateway/glm-5.3-flash`, and each run is one short model call. The external run keeps `HOME`, because `pi` reads its llmgateway login from there. Its two checks after the world is built must print a path and `1`, or the external run is a SKIP naming the missing login. Judge a live run by its output text, never by an exit code alone, and never grade the wording of a model's reply beyond what Expected names.
+> **Two executors.** Run the block once as it stands (`VARIANT=stub`), where `pbots` puts the shipped test executor first on PATH so `runtime: {kind: cli-codex}` answers `stub done` without a model, and once with `VARIANT=external`, where `mkbot` gives each bot `runtime: {kind: cli-pi, model: glm-5.3-flash}` and `sandbox: read-only`, the cli-pi builder composes `llmgateway/glm-5.3-flash`, and each run is one short model call. The external run keeps `HOME`, because `pi` reads its llmgateway login from there. Its two checks after the world is built must print a path and `1`, or the external run is a SKIP naming the missing login. Judge a live run by its output text, never by an exit code alone, and never grade the wording of a model's reply beyond what Expected names. Each external body gives the model one word to reply with and tells it not to ask a question, because every run prompt carries the bot's own `[NEEDS-DECISION]` instructions, so a body that asks for nothing leaves a model free to ask instead of answer and the run parks at exit 5 rather than completing.
 
 ### Commands
 
@@ -77,13 +77,13 @@ else
   pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 fi
 records() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d).sort()){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.exit.reason,String(r.exit.class)].join(" | "))}' "$W"/state/*/records; }
-mkbot pb-one $'alias: ada\n' 'Answer in one line.' 'Answer in one short line. Do not run tools or edit files.'
-mkbot pb-two $'alias: ada\n' 'Answer in one line.' 'Answer in one short line. Do not run tools or edit files.'
+mkbot pb-one $'alias: ada\n' 'Answer in one line.' 'Reply with the single word ready and nothing else. Do not ask a question, run tools or edit files.'
+mkbot pb-two $'alias: ada\n' 'Answer in one line.' 'Reply with the single word ready and nothing else. Do not ask a question, run tools or edit files.'
 commit
 "$NODE" "$CHECKER" "$W/checkout" | grep -E '^(FAIL|PASS): (duplicate-alias|alias-id-clash|alias)'; echo "check: exit=${PIPESTATUS[0]}"
-mkbot pb-one $'alias: pb-two\n' 'Answer in one line.' 'Answer in one short line. Do not run tools or edit files.'
+mkbot pb-one $'alias: pb-two\n' 'Answer in one line.' 'Reply with the single word ready and nothing else. Do not ask a question, run tools or edit files.'
 "$NODE" "$CHECKER" "$W/checkout" | grep -E '^(FAIL|PASS): (duplicate-alias|alias-id-clash|alias)'; echo "check: exit=${PIPESTATUS[0]}"
-mkbot pb-one '' 'Answer in one line.' 'Answer in one short line. Do not run tools or edit files.'
+mkbot pb-one '' 'Answer in one line.' 'Reply with the single word ready and nothing else. Do not ask a question, run tools or edit files.'
 "$NODE" "$CHECKER" "$W/checkout" | grep -E '^(FAIL|PASS): (duplicate-alias|alias-id-clash|alias)'; echo "check: exit=${PIPESTATUS[0]}"
 commit "unique alias"
 pbots run pb-two; echo "run: exit=$?"
@@ -115,6 +115,7 @@ The three checker lines with their exits, the run line with its exit and the sta
 1. `FAIL: definition.unknown-key ... (alias)`: the definition parser does not know the key.
 2. No `duplicate-alias` line: the checker must compare aliases across every parsed definition after the loop.
 3. `row=null`: the status row reads the alias from `bots/<id>/BOT.md` under its present path.
+4. `run: exit=5` with a line reading `is waiting on a decision`: the model asked a question instead of answering one, so the run parked as designed and `bots answer` would resume it. The body must carry a task the model can answer in one line.
 
 ---
 

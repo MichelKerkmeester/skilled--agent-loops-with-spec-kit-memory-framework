@@ -36,7 +36,7 @@ execution:
     - "Check that .skilled/bin/bots.cjs exists. If it is missing, report its path and stop with STATUS=FAIL."
     - "Load .skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md and follow its workflow."
     - "Run node .skilled/bin/bots.cjs status --repo \"{repo}\" or node .skilled/bin/bots.cjs inbox --repo \"{repo}\", each with the flags the request gave."
-    - "For the activity view run node .skilled/bin/bots.cjs activity --repo \"{repo}\" and for the routines view run node .skilled/bin/bots.cjs routines --repo \"{repo}\". These two verbs take only --json, so --all is refused for them."
+    - "For the activity view run node .skilled/bin/bots.cjs activity --repo \"{repo}\" and for the routines view run node .skilled/bin/bots.cjs routines --repo \"{repo}\". These two verbs take no --all, and the routines verb takes only --json; the activity verb also takes --explain <bot>."
     - "Quote the rows as printed. Name /bots:run for an open needs-you item and /bots:schedule for a row that needs a reinstall."
     - "If the status index looks stale, name bots status --rebuild as the operator's next step. Do not run it."
     - "Name bots ui as the operator's screen when the reader wants the live view. Do not run it, because the screen needs a terminal."

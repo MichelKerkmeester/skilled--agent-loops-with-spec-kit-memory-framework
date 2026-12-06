@@ -1,7 +1,7 @@
 ---
 title: "BOT-140 -- A run refused by its model provider waits for the provider instead of failing"
 description: "This scenario validates run control and recovery for `BOT-140`. It focuses on a usage-limit or outage refusal being recorded as `provider-unavailable`, the request waiting at least ten minutes with no attempt counted, and a chat sender being told the message waits."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-140 -- A run refused by its model provider waits for the provider instead of failing
@@ -46,7 +46,7 @@ Operators run the exact prompt and command sequence for `BOT-140` and confirm th
 
 ### Test Conversation
 
-The conversation is one line, `Are you up?`, written to `$W/conversation.txt` and sent with `bots chat`. The check is the notice on stderr and exit 4 with the stub, and a one-word reply with the external executor.
+The conversation is one line, `Are you up?`, written to `$W/conversation.txt` and sent with `bots chat`. The check is the notice on stderr and exit 6 with the stub, and a one-word reply with the external executor.
 
 ### Commands
 
@@ -107,7 +107,7 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 - Stub: the request file holds `"attempts": 0`, `"deferrals": 1`, `"waitCause": "provider-unavailable"` and a `"notBefore"` at least ten minutes after the printed time. The quarantine folder lists nothing.
 - Stub: `records` prints a row `pb-outage | <time> | provider-unavailable | environment | usage limit | noUpdate=false | session=null`.
 - Stub: the explain lines name `provider-unavailable (usage limit)` for the failed run and `provider-unavailable` with `waits until <time>` for the queued request.
-- Stub: the chat prints `bots: pb-outage's model provider is not answering; your message waits and runs when it is back` and `chat: exit=4`.
+- Stub: the chat prints `bots: pb-outage's model provider is not answering; your message waits and runs when it is back` and `chat: exit=6`, the code of a message that waits.
 - External: the drain prints `<request id> ran` with `exit=0`, `records` shows a `converged` row, and the chat line prints a one-word reply with `chat: exit=0`.
 
 ### Evidence

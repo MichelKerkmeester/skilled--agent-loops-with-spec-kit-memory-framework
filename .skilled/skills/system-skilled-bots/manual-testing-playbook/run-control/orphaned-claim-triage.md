@@ -1,7 +1,7 @@
 ---
 title: "BOT-143 -- A claim whose drain died is retried when it never dispatched and set aside when it may have"
 description: "This scenario validates run control and recovery for `BOT-143`. It focuses on an orphaned claim with no dispatch evidence going back to the inbox, and one whose run left a lease side file going to quarantine."
-version: 1.0.0.0
+version: 1.0.0.1
 ---
 
 # BOT-143 -- A claim whose drain died is retried when it never dispatched and set aside when it may have
@@ -28,9 +28,9 @@ Operators run the exact prompt and command sequence for `BOT-143` and confirm th
 - Real user request: `My drain crashed mid-pass. Rerun what never started, and set aside what may already have run.`
 - Prompt: `My drain crashed mid-pass. Rerun what never started, and set aside what may already have run.`
 - Expected execution process: build the world, queue two events, move both into `claimed/` with a dead owner, plant a lease side file naming the second, drain, then read the folders and the quarantine reason file.
-- Expected signals: `<first id> retry` and `<second id> quarantined: claim-orphaned`, the first back in the inbox with `"attempts": 1`, the second in quarantine with a reason file naming the lease side file.
+- Expected signals: `<first id> retry` and `<second id> quarantined: claim-orphaned`, the first back in the inbox with `"attempts": 1`, the second in quarantine with a reason file naming the lease side file, and one stderr line naming only the second as already claimed and not redispatched.
 - Desired user-visible outcome: the operator sees the never-started request come back and the possibly-run one set aside with its reason.
-- Pass/fail: PASS if the first is retried and the second quarantined with the side file named. FAIL if either goes the other way.
+- Pass/fail: PASS if the first is retried and the second quarantined with the side file named. FAIL if either goes the other way, or if the stderr names the first request as not redispatched.
 
 ---
 
@@ -102,6 +102,7 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 
 - Both enqueues print a request id.
 - The drain prints `<first id> retry` and `<second id> quarantined: claim-orphaned`, then the remain notice, and `exit=1`.
+- The drain's stderr holds `bots: <second id>.json was already claimed when this pass began; it is not redispatched` exactly once and holds no such line for `<first id>.json`, because a claim the pass put back for a retry is one it dispatches again.
 - The inbox holds `<first id>.json`, the claimed folder is empty, and the quarantine folder holds `<second id>.json`.
 - The first request holds `"attempts": 1` and a `"notBefore"`.
 - The quarantine reason file `<second id>.json.reason.json` names `claim-orphaned` and a detail naming `pid <dead pid>` and `lease side file pb-orphan.lock.run.json`.

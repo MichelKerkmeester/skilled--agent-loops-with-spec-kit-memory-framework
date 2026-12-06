@@ -1,7 +1,7 @@
 ---
 title: "BOT-042 -- The actor rides on the run record and the answer names its approver"
 description: "This scenario proves that every run record carries `actor`, that `--as` naming another person is refused `bots: --as needs a tty` with exit 2 outside a tty, that `--as` naming the OS user is accepted, that a run that was requested and then answered carries both names, and that `bots activity` prints the actor."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-042 -- The actor rides on the run record and the answer names its approver
@@ -40,7 +40,7 @@ A record with no actor cannot answer who asked for a run, and a script that can 
 
 > **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
-> **No tty.** Every command here runs from a script or a pipe, so the tty refusal is exercised rather than avoided. That is the point of the scenario: the refusal has to be provable without a terminal.
+> **No tty.** The two `answer` commands read their standard input from `/dev/null`, so the tty refusal is exercised even when the block is pasted into a terminal. That is the point of the scenario: the refusal has to be provable without a terminal.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:park-edit=` writes that file and asks on the first run, and on a run whose prompt carries the answer it checks the file is still there and finishes.
 
@@ -73,9 +73,9 @@ actors
 pbots run pb-ask; echo "exit=$?"
 ITEM="$(ls -tr "$W"/state/*/needs-you | tail -1 | sed 's/\.json$//')" && echo "item: $ITEM"
 # 5. Turn 3: try to answer as another person with no tty.
-pbots answer "$ITEM" "keep it" --as someone-else; echo "exit=$?"
+pbots answer "$ITEM" "keep it" --as someone-else </dev/null; echo "exit=$?"
 # 6. Turn 4: answer as the OS user with no tty.
-pbots answer "$ITEM" "keep it" --as "$(id -un)"; echo "exit=$?"
+pbots answer "$ITEM" "keep it" --as "$(id -un)" </dev/null; echo "exit=$?"
 # 7. Turn 5: read the record the answer produced.
 pbots drain; echo "exit=$?"
 actors

@@ -1,0 +1,97 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-036-stub/block.sh (tmux -L bp-BOT-036-stub, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-036-stub,71605,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9HBnfosRph
+slot: 22:58  cron: 58 22 * * *
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-slot",
+      "what": "Summarize the commits merged since the last run.",
+      "starts": [
+        {
+          "kind": "cron",
+          "expression": "58 22 * * *",
+          "summary": "daily 22:58"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "nextFireAt": null,
+      "lastRun": null,
+      "lastFire": null,
+      "missed": null,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-slot.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-playbook.pb-slot.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-slot.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable pb-slot
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+label: com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  enable	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  bootstrap	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  print	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+bots: pb-slot no longer disabled
+exit=0
+waiting 94s for the slot
+20261206T215805Z-c9961bfc | pb-slot | converged | null | 2026-12-06T21:58:05.388Z
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-fast/BOT.md parses as pb-fast
+PASS: executor-bounds: bots/pb-fast/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-fast/BOT.md: shared
+PASS: posture: bots/pb-fast/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-fast/BOT.md: "* * * * *" translates to StartInterval 60
+FAIL: routine-floor-15-minutes: bots/pb-fast/BOT.md: "* * * * *" is under the 900-second floor
+PASS: label: bots/pb-fast/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-fast.0
+PASS: definition: bots/pb-slot/BOT.md parses as pb-slot
+PASS: executor-bounds: bots/pb-slot/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-slot/BOT.md: shared
+PASS: posture: bots/pb-slot/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-slot/BOT.md: "58 22 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/pb-slot/BOT.md: "58 22 * * *" fires at most every 15 minutes
+PASS: label: bots/pb-slot/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-slot.0
+exit=1
+bots: routine-floor-15-minutes: bots/pb-fast/BOT.md: "* * * * *" is under the 900-second floor
+exit=4
+  bootout	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  delete	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+bots: removed com.skilled.bots.local_2fbots-playbook.pb-slot.0
+bots: run folders and run records were left in place
+exit=0
+ls: /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-slot.0.plist: No such file or directory
+print exit=113
+0
+SCENARIO-DONE exit=0

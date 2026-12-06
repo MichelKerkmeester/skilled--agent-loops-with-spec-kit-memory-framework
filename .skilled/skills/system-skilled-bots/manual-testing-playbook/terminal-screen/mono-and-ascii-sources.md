@@ -1,7 +1,7 @@
 ---
 title: "BOT-068 -- Mono and ASCII sources"
 description: "This scenario proves that `NO_COLOR` with a value, `TERM=dumb`, the `--mono` flag and a piped stdout each draw the whole frame with no colour while keeping every glyph, weight and label and offering `Mono` alone in the theme list, that a forced mono wins over the theme `--theme dark` names, that `NO_COLOR` set to an empty value is not mono by itself, that a piped screen also captures no mouse, and that `--ascii` draws the ASCII table's fallbacks in place of every symbol."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-068 -- Mono and ASCII sources
@@ -141,8 +141,8 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: from the shell, launch `pui --ascii`, wait for the composer, and read the chat pane's rule. Press `Esc`, read the status bar and the composer's prompt, press `Alt+T`, read the list's cursor, press `Esc`, then press `Ctrl+D` twice.
 - Expected: the chat pane's rule draws `+` at all four corners, `-` along its edges and `|` down its sides, in place of `╭`, `╮`, `╰`, `╯`, `─` and `│`, and nothing draws an `=` underline.
-- Expected: the status bar reads `Alt+1..4 tabs  ^v scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit`: the keys keep the spaces between them, because the bar separates them with a space and not a glyph, and the last pass maps the `↑` and `↓` of the `↑↓ scroll` label to `^` and `v`.
-- Expected: the composer at rest reads `> Enter to type` and the list's cursor row reads `> Mono`, because the `❯` mark draws `>`.
+- Expected: the status bar reads `Alt+1..4 tabs  ^v scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit`: the keys keep the spaces between them, because the bar separates them with a space and not a glyph, and the last pass maps the `↑` and `↓` of the `↑↓ scroll` label to `^` and `v`. `t title` is not drawn at 80 columns, because the bar keeps only the labels that fit and drops its lowest priority keys first, and the `?` key's own list still names the key.
+- Expected: the composer at rest reads `> Enter to type` and the list's cursor row reads `> System`, because the `❯` mark draws `>` and `--ascii` is not a mono source: all four themes stay listed, the rows read `> System`, `  Dark`, `  Light` and `  Mono`, and the cursor stands on the theme the screen draws.
 - Expected: the last pass over every cell replaces any symbol the per-site choices left with its fallback from the table, and a symbol with no fallback draws `?`. The table: `·` `-`, `…` `.`, `→` `>`, `←` `<`, `↑` `^`, `↓` `v`, `❯` `>`, `›` `>`, `─` `-`, `│` `|`, `●` `!`, `◑` `*`, `◌` `o`, `⊘` `-`, `⎿` `\`, any other box-drawing run `+`, and anything else `?`.
 - Expected: no cell of the frame holds a byte at or above 0x80, because the pass runs after everything else has drawn.
 
@@ -158,7 +158,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-Keep the two check lines from the piped run with their `exit=0`, and the piped bytes file. Copy the theme list from each launch: four with `❯ Mono`, one with all four themes listed. Copy the pane's rule, the status bar and the `> Mono` cursor from the `--ascii` launch. Keep the empty `git status` with its `exit=0`.
+Keep the two check lines from the piped run with their `exit=0`, and the piped bytes file. Copy the theme list from each launch: four with `❯ Mono`, one with all four themes listed. Copy the pane's rule, the status bar and the `> System` cursor from the `--ascii` launch. Keep the empty `git status` with its `exit=0`.
 
 ### Pass / Fail
 

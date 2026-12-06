@@ -1,7 +1,7 @@
 ---
 title: "BOT-061 -- The composer edits, stashes and holds a draft without sending it"
 description: "This scenario proves that the Chat composer grows a row per line feed and stops at five, that `Ctrl+J`, a backslash then `Enter`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y`, `Ctrl+A`, `Ctrl+E`, `Ctrl+S`, `Ctrl+U`, `Esc` and `Enter` edit, set aside, clear and keep the draft, and that no line is sent."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-061 -- The composer edits, stashes and holds a draft without sending it
@@ -113,9 +113,10 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 6 -- Ctrl+A and Ctrl+E move the caret to the line ends
 
-- Action: press `Ctrl+A`, type `A`, press `Ctrl+E`, type `E`, then press `Backspace` twice.
+- Action: press `Ctrl+A`, type `A`, press `Ctrl+E`, type `E`, then press `Backspace` twice, then press `Ctrl+A` and `Ctrl+K`, then type `third line`.
 - Expected: the third row reads `  Athird lineE`, so `Ctrl+A` put the caret before `third` and `Ctrl+E` put it after `line`.
-- Expected: after the two `Backspace` presses the row reads `  third line` again.
+- Expected: the two `Backspace` presses take the character before the caret, so the row reads `  Athird lin`: `E` goes first and then the `e` of `line`, and the `A` at the line start survives, because `Backspace` never reaches past the caret.
+- Expected: `Ctrl+A` then `Ctrl+K` blanks the third row, and typing `third line` draws `  third line` again with the caret at the end of it.
 
 ### Turn 7 -- Ctrl+S sets the draft aside and the top rule reads stash
 

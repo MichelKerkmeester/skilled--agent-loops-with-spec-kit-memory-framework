@@ -1,0 +1,47 @@
+PROMPT: what do the bots need from me in the bot inbox
+--- stage one: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.5
+[
+  {
+    "skill": "system-skilled-bots",
+    "kind": "skill",
+    "confidence": 0.95,
+    "uncertainty": 0.16,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.812427,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-skilled-bots",
+      "liveScore": 0.812427,
+      "shadowScore": 0.743689,
+      "delta": -0.068738,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "command-bots-status",
+    "kind": "command",
+    "confidence": 0.9161,
+    "uncertainty": 0.12,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.7,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "command-bots-status",
+      "liveScore": 0.7,
+      "shadowScore": 0.65,
+      "delta": -0.05,
+      "dominantShadowLane": "explicit_author"
+    }
+  }
+]
+exit=0
+--- scenario command: node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "what do the bots need from me in the bot inbox"
+{"hubId":"system-skilled-bots","action":"route","selectionKind":"single","targets":[{"backendKind":"bots-cli","packetId":"skilled-bot-status","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"skilled-bot-status"}],"effectivePolicyHash":"2b53492ee1ccad4a38ba05b3f721f5b879dba9d1550f70ed238d39e6bdd885d9","generation":1}
+exit=0
+SCENARIO-DONE

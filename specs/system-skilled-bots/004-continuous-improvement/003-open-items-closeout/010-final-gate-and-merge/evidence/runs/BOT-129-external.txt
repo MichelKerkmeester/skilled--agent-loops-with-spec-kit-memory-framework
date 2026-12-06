@@ -1,0 +1,1159 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=external EXECUTOR=pi tmux -L bp-BOT-129-external new-session -d -x 100 -y 30 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-129-external/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-129-external/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-129-external/cleanup.sh
+=== CAPTURE: startup after 45s (window 0) ===
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:
+/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/c
+om.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex
+.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerk
+meester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelke
+rkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/b
+in:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/mic
+helkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users
+/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-129-external,92647,0
+TMUX_PANE=%0
+VARIANT=external
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.04s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1k8gJjZYtX
+exit=0
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 screen first frame (window 0) ===
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-129-external,92647,0
+TMUX_PANE=%0
+VARIANT=external
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.04s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1k8gJjZYtX
+exit=0
+bash-3.2$ echo "T=$T"; $T capture-pane -p -t follow | tail -14
+T=tmux -L bots-follow-92648
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 after Enter and abc, before.txt read (window 0) ===
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-129-external,92647,0
+TMUX_PANE=%0
+VARIANT=external
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.04s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1k8gJjZYtX
+exit=0
+bash-3.2$ echo "T=$T"; $T capture-pane -p -t follow | tail -14
+T=tmux -L bots-follow-92648
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+bash-3.2$ fds 1; $T send-keys -t follow Enter; sleep 2; $T send-keys -t follow abc; sleep 1; $T capt
+ure-pane -e -p -t follow > "$W/before.txt"; $T capture-pane -p -t follow | tail -5; echo "stdin1: $(
+cat "$W/stdin-1.txt")"; echo "ctty1: $(cat "$W/ctty-1.txt")"
+
+=== END CAPTURE ===
+=== CAPTURE: turn1 before.txt read result (window 0) ===
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1k8gJjZYtX
+exit=0
+bash-3.2$ echo "T=$T"; $T capture-pane -p -t follow | tail -14
+T=tmux -L bots-follow-92648
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+bash-3.2$ fds 1; $T send-keys -t follow Enter; sleep 2; $T send-keys -t follow abc; sleep 1; $T capt
+ure-pane -e -p -t follow > "$W/before.txt"; $T capture-pane -p -t follow | tail -5; echo "stdin1: $(
+cat "$W/stdin-1.txt")"; echo "ctty1: $(cat "$W/ctty-1.txt")"
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ abc                                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+stdin1: /dev/ttys016
+ctty1: /dev/ttys014
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 light report plus def, paste ghi, light.txt read (window 0) ===
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+bash-3.2$ fds 1; $T send-keys -t follow Enter; sleep 2; $T send-keys -t follow abc; sleep 1; $T capt
+ure-pane -e -p -t follow > "$W/before.txt"; $T capture-pane -p -t follow | tail -5; echo "stdin1: $(
+cat "$W/stdin-1.txt")"; echo "ctty1: $(cat "$W/ctty-1.txt")"
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ abc                                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+stdin1: /dev/ttys016
+ctty1: /dev/ttys014
+bash-3.2$ light 64 65 66; $T set-buffer ghi; $T paste-buffer -p -t follow; sleep 1; $T capture-pane
+-e -p -t follow > "$W/light.txt"; $T capture-pane -p -t follow | tail -4
+ │ ❯ abcdefghi                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 colour comparison before vs light, report byte scan (window 0) ===
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+bash-3.2$ fds 1; $T send-keys -t follow Enter; sleep 2; $T send-keys -t follow abc; sleep 1; $T capt
+ure-pane -e -p -t follow > "$W/before.txt"; $T capture-pane -p -t follow | tail -5; echo "stdin1: $(
+cat "$W/stdin-1.txt")"; echo "ctty1: $(cat "$W/ctty-1.txt")"
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ abc                                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+stdin1: /dev/ttys016
+ctty1: /dev/ttys014
+bash-3.2$ light 64 65 66; $T set-buffer ghi; $T paste-buffer -p -t follow; sleep 1; $T capture-pane
+-e -p -t follow > "$W/light.txt"; $T capture-pane -p -t follow | tail -4
+ │ ❯ abcdefghi                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$ SGR="$(printf "\033")\[[0-9;]*m"; echo "before_sgr: $(grep -o "$SGR" "$W/before.txt" | sor
+t -u | tr "\n" " ")"; echo "light_sgr: $(grep -o "$SGR" "$W/light.txt" | sort -u | tr "\n" " ")"; ec
+ho "diff_lines_before_light: $(diff "$W/before.txt" "$W/light.txt" | wc -l)"; echo "report_bytes_on_
+screen: $(grep -o -F -e 997 -e "[?" "$W/before.txt" "$W/light.txt" | wc -l)"
+before_sgr:
+light_sgr:
+diff_lines_before_light:       12
+report_bytes_on_screen:        0
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 raw escape probe on light.txt (window 0) ===
+ure-pane -e -p -t follow > "$W/before.txt"; $T capture-pane -p -t follow | tail -5; echo "stdin1: $(
+cat "$W/stdin-1.txt")"; echo "ctty1: $(cat "$W/ctty-1.txt")"
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ abc                                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+stdin1: /dev/ttys016
+ctty1: /dev/ttys014
+bash-3.2$ light 64 65 66; $T set-buffer ghi; $T paste-buffer -p -t follow; sleep 1; $T capture-pane
+-e -p -t follow > "$W/light.txt"; $T capture-pane -p -t follow | tail -4
+ │ ❯ abcdefghi                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$ SGR="$(printf "\033")\[[0-9;]*m"; echo "before_sgr: $(grep -o "$SGR" "$W/before.txt" | sor
+t -u | tr "\n" " ")"; echo "light_sgr: $(grep -o "$SGR" "$W/light.txt" | sort -u | tr "\n" " ")"; ec
+ho "diff_lines_before_light: $(diff "$W/before.txt" "$W/light.txt" | wc -l)"; echo "report_bytes_on_
+screen: $(grep -o -F -e 997 -e "[?" "$W/before.txt" "$W/light.txt" | wc -l)"
+before_sgr:
+light_sgr:
+diff_lines_before_light:       12
+report_bytes_on_screen:        0
+bash-3.2$ echo -n "$SGR" | cat -v; echo; echo "size: $(wc -c < "$W/light.txt")"; sed -n "11p" "$W/li
+ght.txt" | cat -v | cut -c1-90; grep -c "$(printf "\033")" "$W/light.txt"
+^[\[[0-9;]*m
+size:     5896
+ ^[[38;2;0;135;215mM-bM-^TM-^B^[[39m                                           ^[[38;2;128
+30
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 before vs light colour sequences (window 0) ===
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$ SGR="$(printf "\033")\[[0-9;]*m"; echo "before_sgr: $(grep -o "$SGR" "$W/before.txt" | sor
+t -u | tr "\n" " ")"; echo "light_sgr: $(grep -o "$SGR" "$W/light.txt" | sort -u | tr "\n" " ")"; ec
+ho "diff_lines_before_light: $(diff "$W/before.txt" "$W/light.txt" | wc -l)"; echo "report_bytes_on_
+screen: $(grep -o -F -e 997 -e "[?" "$W/before.txt" "$W/light.txt" | wc -l)"
+before_sgr:
+light_sgr:
+diff_lines_before_light:       12
+report_bytes_on_screen:        0
+bash-3.2$ echo -n "$SGR" | cat -v; echo; echo "size: $(wc -c < "$W/light.txt")"; sed -n "11p" "$W/li
+ght.txt" | cat -v | cut -c1-90; grep -c "$(printf "\033")" "$W/light.txt"
+^[\[[0-9;]*m
+size:     5896
+ ^[[38;2;0;135;215mM-bM-^TM-^B^[[39m                                           ^[[38;2;128
+30
+bash-3.2$ S() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); for(i=2;i<=n;i++){ if (substr(a[i],1
+,1)==\"[\") print substr(a[i],1,index(a[i],\"m\")) } }" "$1" | sort | uniq -c | sort -rn | head -4;
+}; echo "before top sgr:"; S "$W/before.txt"; echo "light top sgr:"; S "$W/light.txt"
+before top sgr:
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;48;48;48m
+  11 [38;2;168;168;168m
+light top sgr:
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;218;218;218m
+  11 [38;2;88;88;88m
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 dark report split over two writes plus jkl, dark.txt read (window 0) ===
+before_sgr:
+light_sgr:
+diff_lines_before_light:       12
+report_bytes_on_screen:        0
+bash-3.2$ echo -n "$SGR" | cat -v; echo; echo "size: $(wc -c < "$W/light.txt")"; sed -n "11p" "$W/li
+ght.txt" | cat -v | cut -c1-90; grep -c "$(printf "\033")" "$W/light.txt"
+^[\[[0-9;]*m
+size:     5896
+ ^[[38;2;0;135;215mM-bM-^TM-^B^[[39m                                           ^[[38;2;128
+30
+bash-3.2$ S() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); for(i=2;i<=n;i++){ if (substr(a[i],1
+,1)==\"[\") print substr(a[i],1,index(a[i],\"m\")) } }" "$1" | sort | uniq -c | sort -rn | head -4;
+}; echo "before top sgr:"; S "$W/before.txt"; echo "light top sgr:"; S "$W/light.txt"
+before top sgr:
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;48;48;48m
+  11 [38;2;168;168;168m
+light top sgr:
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;218;218;218m
+  11 [38;2;88;88;88m
+bash-3.2$ dark_head; sleep 0.1; dark_tail 6a 6b 6c; sleep 1; $T capture-pane -e -p -t follow > "$W/d
+ark.txt"; $T capture-pane -p -t follow | tail -4
+ │ ❯ abcdefghijkl                                                                                 │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 dark equals before colours, no report bytes, composers (window 0) ===
+light top sgr:
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;218;218;218m
+  11 [38;2;88;88;88m
+bash-3.2$ dark_head; sleep 0.1; dark_tail 6a 6b 6c; sleep 1; $T capture-pane -e -p -t follow > "$W/d
+ark.txt"; $T capture-pane -p -t follow | tail -4
+ │ ❯ abcdefghijkl                                                                                 │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$ U() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); for(i=2;i<=n;i++){ if (substr(a[i],1
+,1)==\"[\") print substr(a[i],1,index(a[i],\"m\")) } }" "$1" | sort -u; }; echo "dark top sgr:"; S "
+$W/dark.txt"; echo "colour_set_diff before_vs_light: $(diff <(U "$W/before.txt") <(U "$W/light.txt")
+ | wc -l)"; echo "colour_set_diff before_vs_dark: $(diff <(U "$W/before.txt") <(U "$W/dark.txt") | w
+c -l)"; echo "report_bytes_in_dark: $(grep -o -F -e 997 -e "[?" "$W/dark.txt" | wc -l)"; echo "compo
+ser_light: $(grep -o "abcdefghi" "$W/light.txt" | head -1)"; echo "composer_dark: $(grep -o "abcdefg
+hijkl" "$W/dark.txt" | head -1)"
+dark top sgr:
+bash: child setpgid (3803 to 3803): Operation not permitted
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;48;48;48m
+  11 [38;2;168;168;168m
+colour_set_diff before_vs_light:       12
+colour_set_diff before_vs_dark:        0
+report_bytes_in_dark:        0
+composer_light: abcdefghi
+composer_dark: abcdefghijkl
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 resize to 120 columns, wide.txt widest row (window 0) ===
+c -l)"; echo "report_bytes_in_dark: $(grep -o -F -e 997 -e "[?" "$W/dark.txt" | wc -l)"; echo "compo
+ser_light: $(grep -o "abcdefghi" "$W/light.txt" | head -1)"; echo "composer_dark: $(grep -o "abcdefg
+hijkl" "$W/dark.txt" | head -1)"
+dark top sgr:
+bash: child setpgid (3803 to 3803): Operation not permitted
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;48;48;48m
+  11 [38;2;168;168;168m
+colour_set_diff before_vs_light:       12
+colour_set_diff before_vs_dark:        0
+report_bytes_in_dark:        0
+composer_light: abcdefghi
+composer_dark: abcdefghijkl
+bash-3.2$ $T resize-window -t follow -x 120 -y 30; sleep 1; $T capture-pane -e -p -t follow > "$W/wi
+de.txt"; $T capture-pane -p -t follow | tail -4; WID() { awk -v e="$(printf "\033")" "{out=a[1]; n=s
+plit(\$0,a,e); out=a[1]; for(i=2;i<=n;i++){ m=index(a[i],\"m\"); out=out substr(a[i], m+1) } print l
+ength(out) }" "$1" | sort -n | tail -1; }; echo "wide_widest_row: $(WID "$W/wide.txt")"; echo "wide_
+rows: $(wc -l < "$W/wide.txt")"; echo "before_widest_row: $(WID "$W/before.txt")"
+ │    │ │ ❯ abcdefghijkl
+                  │
+ │    │ │ ──────────────────────────────────────────────────────────────────────────────────────────
+───────────────── │
+ ╰────╯ ╰───────────────────────────────────────────────────────────────────────────────────────────
+──────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+wide_widest_row: 353
+wide_rows:       30
+before_widest_row: 295
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 pane size and frame head after resize (window 0) ===
+plit(\$0,a,e); out=a[1]; for(i=2;i<=n;i++){ m=index(a[i],\"m\"); out=out substr(a[i], m+1) } print l
+ength(out) }" "$1" | sort -n | tail -1; }; echo "wide_widest_row: $(WID "$W/wide.txt")"; echo "wide_
+rows: $(wc -l < "$W/wide.txt")"; echo "before_widest_row: $(WID "$W/before.txt")"
+ │    │ │ ❯ abcdefghijkl
+                  │
+ │    │ │ ──────────────────────────────────────────────────────────────────────────────────────────
+───────────────── │
+ ╰────╯ ╰───────────────────────────────────────────────────────────────────────────────────────────
+──────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+wide_widest_row: 353
+wide_rows:       30
+before_widest_row: 295
+bash-3.2$ echo "pane: $($T display -p -t follow "#{pane_width}x#{pane_height}")"; echo "before_cells
+: $(WID "$W/before.txt")  dark_cells: $(WID "$W/dark.txt")"; $T capture-pane -p -t follow | head -6
+pane: 120x30
+before_cells: 295  dark_cells: 295
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+        read 6s ago
+ ╭────╮ ╭─ pb-chat · 0 messages ────────────────────────────────────────────────────────────────────
+──────────────────╮
+ │ P ○│ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 widest row in cells, resize to 120 held (window 0) ===
+wide_widest_row: 353
+wide_rows:       30
+before_widest_row: 295
+bash-3.2$ echo "pane: $($T display -p -t follow "#{pane_width}x#{pane_height}")"; echo "before_cells
+: $(WID "$W/before.txt")  dark_cells: $(WID "$W/dark.txt")"; $T capture-pane -p -t follow | head -6
+pane: 120x30
+before_cells: 295  dark_cells: 295
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+        read 6s ago
+ ╭────╮ ╭─ pb-chat · 0 messages ────────────────────────────────────────────────────────────────────
+──────────────────╮
+ │ P ○│ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+bash-3.2$ STR() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); out=a[1]; for(i=2;i<=n;i++){ m=ind
+ex(a[i],\"m\"); out=out substr(a[i], m+1) } print out }" "$1"; }; echo "before_widest_cells: $(STR "
+$W/before.txt" | wc -L)"; echo "light_widest_cells: $(STR "$W/light.txt" | wc -L)"; echo "wide_wides
+t_cells: $(STR "$W/wide.txt" | wc -L)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | wc -L)"; echo
+ "composer_after_resize: $(STR "$W/wide.txt" | grep -o "abcdefghijkl" | head -1)"
+before_widest_cells:      295
+light_widest_cells:      295
+wide_widest_cells:      353
+dark_widest_cells:      295
+composer_after_resize: abcdefghijkl
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 widest row in characters per read (window 0) ===
+        read 6s ago
+ ╭────╮ ╭─ pb-chat · 0 messages ────────────────────────────────────────────────────────────────────
+──────────────────╮
+ │ P ○│ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+bash-3.2$ STR() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); out=a[1]; for(i=2;i<=n;i++){ m=ind
+ex(a[i],\"m\"); out=out substr(a[i], m+1) } print out }" "$1"; }; echo "before_widest_cells: $(STR "
+$W/before.txt" | wc -L)"; echo "light_widest_cells: $(STR "$W/light.txt" | wc -L)"; echo "wide_wides
+t_cells: $(STR "$W/wide.txt" | wc -L)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | wc -L)"; echo
+ "composer_after_resize: $(STR "$W/wide.txt" | grep -o "abcdefghijkl" | head -1)"
+before_widest_cells:      295
+light_widest_cells:      295
+wide_widest_cells:      353
+dark_widest_cells:      295
+composer_after_resize: abcdefghijkl
+bash-3.2$ CL() { python3 -c "import sys;print(max(len(l.rstrip(chr(10))) for l in sys.stdin))"; }; e
+cho "before_widest_cells: $(STR "$W/before.txt" | CL)"; echo "light_widest_cells: $(STR "$W/light.tx
+t" | CL)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | CL)"; echo "wide_widest_cells: $(STR "$W/w
+ide.txt" | CL)"
+before_widest_cells: 99
+light_widest_cells: 99
+dark_widest_cells: 99
+wide_widest_cells: 119
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 Ctrl+D twice, screen quit (window 0) ===
+bash-3.2$ STR() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); out=a[1]; for(i=2;i<=n;i++){ m=ind
+ex(a[i],\"m\"); out=out substr(a[i], m+1) } print out }" "$1"; }; echo "before_widest_cells: $(STR "
+$W/before.txt" | wc -L)"; echo "light_widest_cells: $(STR "$W/light.txt" | wc -L)"; echo "wide_wides
+t_cells: $(STR "$W/wide.txt" | wc -L)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | wc -L)"; echo
+ "composer_after_resize: $(STR "$W/wide.txt" | grep -o "abcdefghijkl" | head -1)"
+before_widest_cells:      295
+light_widest_cells:      295
+wide_widest_cells:      353
+dark_widest_cells:      295
+composer_after_resize: abcdefghijkl
+bash-3.2$ CL() { python3 -c "import sys;print(max(len(l.rstrip(chr(10))) for l in sys.stdin))"; }; e
+cho "before_widest_cells: $(STR "$W/before.txt" | CL)"; echo "light_widest_cells: $(STR "$W/light.tx
+t" | CL)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | CL)"; echo "wide_widest_cells: $(STR "$W/w
+ide.txt" | CL)"
+before_widest_cells: 99
+light_widest_cells: 99
+dark_widest_cells: 99
+wide_widest_cells: 119
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "ui_procs
+_left: $(pgrep -x bots-ui | wc -l)"; $T capture-pane -p -t follow | tail -8
+ui_procs_left:        3
+
+
+
+
+
+
+
+
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 bots-ui processes on the machine (window 0) ===
+light_widest_cells:      295
+wide_widest_cells:      353
+dark_widest_cells:      295
+composer_after_resize: abcdefghijkl
+bash-3.2$ CL() { python3 -c "import sys;print(max(len(l.rstrip(chr(10))) for l in sys.stdin))"; }; e
+cho "before_widest_cells: $(STR "$W/before.txt" | CL)"; echo "light_widest_cells: $(STR "$W/light.tx
+t" | CL)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | CL)"; echo "wide_widest_cells: $(STR "$W/w
+ide.txt" | CL)"
+before_widest_cells: 99
+light_widest_cells: 99
+dark_widest_cells: 99
+wide_widest_cells: 119
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "ui_procs
+_left: $(pgrep -x bots-ui | wc -l)"; $T capture-pane -p -t follow | tail -8
+ui_procs_left:        3
+
+
+
+
+
+
+
+
+bash-3.2$ for p in $(pgrep -x bots-ui); do echo "pid $p: $(ps -o command= -p $p | cut -c1-64)"; done
+; echo "mine: $(ps -Ao command= | grep -c -F "$W/checkout")"
+pid 42695: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 90625: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 91472: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+mine: 1
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 log counts 2031h and 2031l in out-1.bin (window 0) ===
+_left: $(pgrep -x bots-ui | wc -l)"; $T capture-pane -p -t follow | tail -8
+ui_procs_left:        3
+
+
+
+
+
+
+
+
+bash-3.2$ for p in $(pgrep -x bots-ui); do echo "pid $p: $(ps -o command= -p $p | cut -c1-64)"; done
+; echo "mine: $(ps -Ao command= | grep -c -F "$W/checkout")"
+pid 42695: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 90625: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 91472: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+mine: 1
+bash-3.2$ $T kill-server; sleep 1; H1=$(printf "\033[?2031h"); L1=$(printf "\033[?2031l"); echo "out
+1_bytes: $(wc -c < "$W/out-1.bin")"; echo "2031h_lines: $(grep -a -c -F "$H1" "$W/out-1.bin")"; echo
+ "2031l_lines: $(grep -a -c -F "$L1" "$W/out-1.bin")"; echo "2031h_occurrences: $(grep -a -o -F "$H1
+" "$W/out-1.bin" | wc -l)"; echo "2031l_occurrences: $(grep -a -o -F "$L1" "$W/out-1.bin" | wc -l)";
+ echo "last_h_line: $(grep -a -n -F "$H1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"; echo "last_l_lin
+e: $(grep -a -n -F "$L1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"
+out1_bytes:    32357
+2031h_lines: 1
+2031l_lines: 1
+2031h_occurrences:        1
+2031l_occurrences:        1
+last_h_line: 3
+last_l_line: 3
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn1 byte order of 2031h and 2031l (window 0) ===
+
+
+
+
+
+bash-3.2$ for p in $(pgrep -x bots-ui); do echo "pid $p: $(ps -o command= -p $p | cut -c1-64)"; done
+; echo "mine: $(ps -Ao command= | grep -c -F "$W/checkout")"
+pid 42695: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 90625: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 91472: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+mine: 1
+bash-3.2$ $T kill-server; sleep 1; H1=$(printf "\033[?2031h"); L1=$(printf "\033[?2031l"); echo "out
+1_bytes: $(wc -c < "$W/out-1.bin")"; echo "2031h_lines: $(grep -a -c -F "$H1" "$W/out-1.bin")"; echo
+ "2031l_lines: $(grep -a -c -F "$L1" "$W/out-1.bin")"; echo "2031h_occurrences: $(grep -a -o -F "$H1
+" "$W/out-1.bin" | wc -l)"; echo "2031l_occurrences: $(grep -a -o -F "$L1" "$W/out-1.bin" | wc -l)";
+ echo "last_h_line: $(grep -a -n -F "$H1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"; echo "last_l_lin
+e: $(grep -a -n -F "$L1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"
+out1_bytes:    32357
+2031h_lines: 1
+2031l_lines: 1
+2031h_occurrences:        1
+2031l_occurrences:        1
+last_h_line: 3
+last_l_line: 3
+bash-3.2$ python3 -c "import sys;d=open(sys.argv[1],chr(114)+chr(98)).read();h=b\"\x1b[?2031h\";l=b\
+"\x1b[?2031l\";print(\"h_at\",d.find(h),\"l_at\",d.find(l));print(\"h_count\",d.count(h),\"l_count\"
+,d.count(l))" "$W/out-1.bin"
+h_at 455 l_at 32046
+h_count 1 l_count 1
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn2 --theme dark screen up, fds 2 (window 0) ===
+bash-3.2$ $T kill-server; sleep 1; H1=$(printf "\033[?2031h"); L1=$(printf "\033[?2031l"); echo "out
+1_bytes: $(wc -c < "$W/out-1.bin")"; echo "2031h_lines: $(grep -a -c -F "$H1" "$W/out-1.bin")"; echo
+ "2031l_lines: $(grep -a -c -F "$L1" "$W/out-1.bin")"; echo "2031h_occurrences: $(grep -a -o -F "$H1
+" "$W/out-1.bin" | wc -l)"; echo "2031l_occurrences: $(grep -a -o -F "$L1" "$W/out-1.bin" | wc -l)";
+ echo "last_h_line: $(grep -a -n -F "$H1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"; echo "last_l_lin
+e: $(grep -a -n -F "$L1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"
+out1_bytes:    32357
+2031h_lines: 1
+2031l_lines: 1
+2031h_occurrences:        1
+2031l_occurrences:        1
+last_h_line: 3
+last_l_line: 3
+bash-3.2$ python3 -c "import sys;d=open(sys.argv[1],chr(114)+chr(98)).read();h=b\"\x1b[?2031h\";l=b\
+"\x1b[?2031l\";print(\"h_at\",d.find(h),\"l_at\",d.find(l));print(\"h_count\",d.count(h),\"l_count\"
+,d.count(l))" "$W/out-1.bin"
+h_at 455 l_at 32046
+h_count 1 l_count 1
+bash-3.2$ T="tmux -L bots-follow-2-$$"; start 2; $T send-keys -t follow "$W/pui --theme dark" Enter;
+ sleep 3; fds 2; $T capture-pane -p -t follow | tail -6; echo "stdin2: $(cat "$W/stdin-2.txt")"; ech
+o "ctty2: $(cat "$W/ctty-2.txt")"
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+stdin2: /dev/ttys009
+ctty2: /dev/ttys007
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn2 two reads around the light report under --theme dark (window 0) ===
+last_h_line: 3
+last_l_line: 3
+bash-3.2$ python3 -c "import sys;d=open(sys.argv[1],chr(114)+chr(98)).read();h=b\"\x1b[?2031h\";l=b\
+"\x1b[?2031l\";print(\"h_at\",d.find(h),\"l_at\",d.find(l));print(\"h_count\",d.count(h),\"l_count\"
+,d.count(l))" "$W/out-1.bin"
+h_at 455 l_at 32046
+h_count 1 l_count 1
+bash-3.2$ T="tmux -L bots-follow-2-$$"; start 2; $T send-keys -t follow "$W/pui --theme dark" Enter;
+ sleep 3; fds 2; $T capture-pane -p -t follow | tail -6; echo "stdin2: $(cat "$W/stdin-2.txt")"; ech
+o "ctty2: $(cat "$W/ctty-2.txt")"
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+stdin2: /dev/ttys009
+ctty2: /dev/ttys007
+bash-3.2$ $T capture-pane -e -p -t follow > "$W/t2a.txt"; light; sleep 1; $T capture-pane -e -p -t f
+ollow > "$W/t2b.txt"; echo "diff_lines: $(diff "$W/t2a.txt" "$W/t2b.txt" | wc -l)"; echo "colour_set
+_diff: $(diff <(U "$W/t2a.txt") <(U "$W/t2b.txt") | wc -l)"; echo "--- diff text:"; diff "$W/t2a.txt
+" "$W/t2b.txt" | cat -v | cut -c1-100
+diff_lines:        4
+colour_set_diff:        0
+--- diff text:
+1c1
+< ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+---
+> ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn2 text diff with the read age label masked (window 0) ===
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+stdin2: /dev/ttys009
+ctty2: /dev/ttys007
+bash-3.2$ $T capture-pane -e -p -t follow > "$W/t2a.txt"; light; sleep 1; $T capture-pane -e -p -t f
+ollow > "$W/t2b.txt"; echo "diff_lines: $(diff "$W/t2a.txt" "$W/t2b.txt" | wc -l)"; echo "colour_set
+_diff: $(diff <(U "$W/t2a.txt") <(U "$W/t2b.txt") | wc -l)"; echo "--- diff text:"; diff "$W/t2a.txt
+" "$W/t2b.txt" | cat -v | cut -c1-100
+diff_lines:        4
+colour_set_diff:        0
+--- diff text:
+1c1
+< ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+---
+> ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+bash-3.2$ D() { STR "$1" | sed "s/read [0-9][0-9]*[a-z]* ago/read AGE ago/"; }; echo "text_diff_afte
+r_age_mask: $(diff <(D "$W/t2a.txt") <(D "$W/t2b.txt") | wc -l)"; echo "--- raw text diff:"; diff <(
+STR "$W/t2a.txt") <(STR "$W/t2b.txt") | grep -v "^---" | cut -c1-120
+text_diff_after_age_mask:        0
+--- raw text diff:
+1c1
+<  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ag
+o
+>  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ag
+o
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn2 Ctrl+D twice quit, no 2031h in out-2.bin (window 0) ===
+bash-3.2$ $T capture-pane -e -p -t follow > "$W/t2a.txt"; light; sleep 1; $T capture-pane -e -p -t f
+ollow > "$W/t2b.txt"; echo "diff_lines: $(diff "$W/t2a.txt" "$W/t2b.txt" | wc -l)"; echo "colour_set
+_diff: $(diff <(U "$W/t2a.txt") <(U "$W/t2b.txt") | wc -l)"; echo "--- diff text:"; diff "$W/t2a.txt
+" "$W/t2b.txt" | cat -v | cut -c1-100
+diff_lines:        4
+colour_set_diff:        0
+--- diff text:
+1c1
+< ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+---
+> ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+bash-3.2$ D() { STR "$1" | sed "s/read [0-9][0-9]*[a-z]* ago/read AGE ago/"; }; echo "text_diff_afte
+r_age_mask: $(diff <(D "$W/t2a.txt") <(D "$W/t2b.txt") | wc -l)"; echo "--- raw text diff:"; diff <(
+STR "$W/t2a.txt") <(STR "$W/t2b.txt") | grep -v "^---" | cut -c1-120
+text_diff_after_age_mask:        0
+--- raw text diff:
+1c1
+<  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ag
+o
+>  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ag
+o
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; echo "pane_lines_nonblank: $(
+$T capture-pane -p -t follow | grep -c .)"; $T kill-server; sleep 1; H2=$(printf "\033[?2031h"); L2=
+$(printf "\033[?2031l"); echo "out2_bytes: $(wc -c < "$W/out-2.bin")"; echo "2031h_in_out2: $(grep -
+a -o -F "$H2" "$W/out-2.bin" | wc -l)"; echo "2031l_in_out2: $(grep -a -o -F "$L2" "$W/out-2.bin" |
+wc -l)"
+alive_in_world: 0
+pane_lines_nonblank: 4
+
+=== END CAPTURE ===
+=== CAPTURE: turn2 out-2.bin counts after kill-server (window 0) ===
+" "$W/t2b.txt" | cat -v | cut -c1-100
+diff_lines:        4
+colour_set_diff:        0
+--- diff text:
+1c1
+< ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+---
+> ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+bash-3.2$ D() { STR "$1" | sed "s/read [0-9][0-9]*[a-z]* ago/read AGE ago/"; }; echo "text_diff_afte
+r_age_mask: $(diff <(D "$W/t2a.txt") <(D "$W/t2b.txt") | wc -l)"; echo "--- raw text diff:"; diff <(
+STR "$W/t2a.txt") <(STR "$W/t2b.txt") | grep -v "^---" | cut -c1-120
+text_diff_after_age_mask:        0
+--- raw text diff:
+1c1
+<  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ag
+o
+>  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ag
+o
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; echo "pane_lines_nonblank: $(
+$T capture-pane -p -t follow | grep -c .)"; $T kill-server; sleep 1; H2=$(printf "\033[?2031h"); L2=
+$(printf "\033[?2031l"); echo "out2_bytes: $(wc -c < "$W/out-2.bin")"; echo "2031h_in_out2: $(grep -
+a -o -F "$H2" "$W/out-2.bin" | wc -l)"; echo "2031l_in_out2: $(grep -a -o -F "$L2" "$W/out-2.bin" |
+wc -l)"
+alive_in_world: 0
+pane_lines_nonblank: 4
+out2_bytes:     8944
+2031h_in_out2:        0
+2031l_in_out2:        0
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn3 two reads five seconds apart with no report sent (window 0) ===
+text_diff_after_age_mask:        0
+--- raw text diff:
+1c1
+<  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ag
+o
+>  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ag
+o
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; echo "pane_lines_nonblank: $(
+$T capture-pane -p -t follow | grep -c .)"; $T kill-server; sleep 1; H2=$(printf "\033[?2031h"); L2=
+$(printf "\033[?2031l"); echo "out2_bytes: $(wc -c < "$W/out-2.bin")"; echo "2031h_in_out2: $(grep -
+a -o -F "$H2" "$W/out-2.bin" | wc -l)"; echo "2031l_in_out2: $(grep -a -o -F "$L2" "$W/out-2.bin" |
+wc -l)"
+alive_in_world: 0
+pane_lines_nonblank: 4
+out2_bytes:     8944
+2031h_in_out2:        0
+2031l_in_out2:        0
+bash-3.2$ T="tmux -L bots-follow-3-$$"; start 3; $T send-keys -t follow "$W/pui" Enter; sleep 3; $T
+capture-pane -e -p -t follow > "$W/t3a.txt"; $T capture-pane -p -t follow | tail -5; sleep 5; $T cap
+ture-pane -e -p -t follow > "$W/t3b.txt"; echo "text_diff_after_age_mask: $(diff <(D "$W/t3a.txt") <
+(D "$W/t3b.txt") | wc -l)"; echo "colour_set_diff: $(diff <(U "$W/t3a.txt") <(U "$W/t3b.txt") | wc -
+l)"; echo "--- raw text diff:"; diff <(STR "$W/t3a.txt") <(STR "$W/t3b.txt") | grep -v "^---" | cut
+-c1-120
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+
+=== END CAPTURE ===
+=== CAPTURE: turn3 reads compared (window 0) ===
+<  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ag
+o
+>  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ag
+o
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; echo "pane_lines_nonblank: $(
+$T capture-pane -p -t follow | grep -c .)"; $T kill-server; sleep 1; H2=$(printf "\033[?2031h"); L2=
+$(printf "\033[?2031l"); echo "out2_bytes: $(wc -c < "$W/out-2.bin")"; echo "2031h_in_out2: $(grep -
+a -o -F "$H2" "$W/out-2.bin" | wc -l)"; echo "2031l_in_out2: $(grep -a -o -F "$L2" "$W/out-2.bin" |
+wc -l)"
+alive_in_world: 0
+pane_lines_nonblank: 4
+out2_bytes:     8944
+2031h_in_out2:        0
+2031l_in_out2:        0
+bash-3.2$ T="tmux -L bots-follow-3-$$"; start 3; $T send-keys -t follow "$W/pui" Enter; sleep 3; $T
+capture-pane -e -p -t follow > "$W/t3a.txt"; $T capture-pane -p -t follow | tail -5; sleep 5; $T cap
+ture-pane -e -p -t follow > "$W/t3b.txt"; echo "text_diff_after_age_mask: $(diff <(D "$W/t3a.txt") <
+(D "$W/t3b.txt") | wc -l)"; echo "colour_set_diff: $(diff <(U "$W/t3a.txt") <(U "$W/t3b.txt") | wc -
+l)"; echo "--- raw text diff:"; diff <(STR "$W/t3a.txt") <(STR "$W/t3b.txt") | grep -v "^---" | cut
+-c1-120
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+text_diff_after_age_mask:        0
+colour_set_diff:        0
+--- raw text diff:
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn3 quit and background query count in out-3.bin (window 0) ===
+a -o -F "$H2" "$W/out-2.bin" | wc -l)"; echo "2031l_in_out2: $(grep -a -o -F "$L2" "$W/out-2.bin" |
+wc -l)"
+alive_in_world: 0
+pane_lines_nonblank: 4
+out2_bytes:     8944
+2031h_in_out2:        0
+2031l_in_out2:        0
+bash-3.2$ T="tmux -L bots-follow-3-$$"; start 3; $T send-keys -t follow "$W/pui" Enter; sleep 3; $T
+capture-pane -e -p -t follow > "$W/t3a.txt"; $T capture-pane -p -t follow | tail -5; sleep 5; $T cap
+ture-pane -e -p -t follow > "$W/t3b.txt"; echo "text_diff_after_age_mask: $(diff <(D "$W/t3a.txt") <
+(D "$W/t3b.txt") | wc -l)"; echo "colour_set_diff: $(diff <(U "$W/t3a.txt") <(U "$W/t3b.txt") | wc -
+l)"; echo "--- raw text diff:"; diff <(STR "$W/t3a.txt") <(STR "$W/t3b.txt") | grep -v "^---" | cut
+-c1-120
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+text_diff_after_age_mask:        0
+colour_set_diff:        0
+--- raw text diff:
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; $T kill-server; sleep 1; Q=$(
+printf "\033]11;?"); echo "out3_bytes: $(wc -c < "$W/out-3.bin")"; echo "bg_query_count: $(grep -a -
+o -F "$Q" "$W/out-3.bin" | wc -l)"; echo "bg_query_offsets: $(grep -a -b -o -F "$Q" "$W/out-3.bin" |
+ tr "\n" " ")"
+alive_in_world: 0
+out3_bytes:     7837
+bg_query_count:        1
+bg_query_offsets: 463:
+=== END CAPTURE ===
+=== CAPTURE: evidence summary all turns (window 0) ===
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+text_diff_after_age_mask:        0
+colour_set_diff:        0
+--- raw text diff:
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; $T kill-server; sleep 1; Q=$(
+printf "\033]11;?"); echo "out3_bytes: $(wc -c < "$W/out-3.bin")"; echo "bg_query_count: $(grep -a -
+o -F "$Q" "$W/out-3.bin" | wc -l)"; echo "bg_query_offsets: $(grep -a -b -o -F "$Q" "$W/out-3.bin" |
+ tr "\n" " ")"
+alive_in_world: 0
+out3_bytes:     7837
+bg_query_count:        1
+bg_query_offsets: 463:echo "SUMMARY variant=$VARIANT"; echo "t1_stdin=$(cat "$W/stdin-1.txt") t1_ctt
+ctty-1.txt")"; echo "t2_stdin=$(cat "$W/stdin-2.txt") t2_ctty=$(cat "$W/ctty-2.txt")"; echo "compose
+r_light=$(STR "$W/light.txt" | grep -o abcdefghi | head -1) composer_dark=$(STR "$W/dark.txt" | grep
+ -o abcdefghijkl | head -1)"; echo "widest_before=$(STR "$W/before.txt" | CL) widest_wide=$(STR "$W/
+wide.txt" | CL)"; echo "out1_h=$(grep -a -o -F "$H1" "$W/out-1.bin" | wc -l) out1_l=$(grep -a -o -F
+"$L1" "$W/out-1.bin" | wc -l) out2_h=$(grep -a -o -F "$H2" "$W/out-2.bin" | wc -l) out3_bg=$(grep -a
+ -o -F "$Q" "$W/out-3.bin" | wc -l)"
+SUMMARY variant=external
+t1_stdin=/dev/ttys016 t1_ctty=/dev/ttys014
+t2_stdin=/dev/ttys009 t2_ctty=/dev/ttys007
+composer_light=abcdefghi composer_dark=abcdefghijkl
+widest_before=99 widest_wide=119
+out1_h=       1 out1_l=       1 out2_h=       0 out3_bg=       1
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate' && echo ENV: &&
+env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/' && echo --- && source '/Users/michelk
+erkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/wor
+k/bp-BOT-129-external/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=pi
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:
+/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/c
+om.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex
+.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerk
+meester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelke
+rkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/b
+in:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/mic
+helkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users
+/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-129-external,92647,0
+TMUX_PANE=%0
+VARIANT=external
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.04s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1k8gJjZYtX
+exit=0
+bash-3.2$ echo "T=$T"; $T capture-pane -p -t follow | tail -14
+T=tmux -L bots-follow-92648
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+bash-3.2$ fds 1; $T send-keys -t follow Enter; sleep 2; $T send-keys -t follow abc; sleep 1; $T capt
+ure-pane -e -p -t follow > "$W/before.txt"; $T capture-pane -p -t follow | tail -5; echo "stdin1: $(
+cat "$W/stdin-1.txt")"; echo "ctty1: $(cat "$W/ctty-1.txt")"
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ abc                                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+stdin1: /dev/ttys016
+ctty1: /dev/ttys014
+bash-3.2$ light 64 65 66; $T set-buffer ghi; $T paste-buffer -p -t follow; sleep 1; $T capture-pane
+-e -p -t follow > "$W/light.txt"; $T capture-pane -p -t follow | tail -4
+ │ ❯ abcdefghi                                                                                    │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$ SGR="$(printf "\033")\[[0-9;]*m"; echo "before_sgr: $(grep -o "$SGR" "$W/before.txt" | sor
+t -u | tr "\n" " ")"; echo "light_sgr: $(grep -o "$SGR" "$W/light.txt" | sort -u | tr "\n" " ")"; ec
+ho "diff_lines_before_light: $(diff "$W/before.txt" "$W/light.txt" | wc -l)"; echo "report_bytes_on_
+screen: $(grep -o -F -e 997 -e "[?" "$W/before.txt" "$W/light.txt" | wc -l)"
+before_sgr:
+light_sgr:
+diff_lines_before_light:       12
+report_bytes_on_screen:        0
+bash-3.2$ echo -n "$SGR" | cat -v; echo; echo "size: $(wc -c < "$W/light.txt")"; sed -n "11p" "$W/li
+ght.txt" | cat -v | cut -c1-90; grep -c "$(printf "\033")" "$W/light.txt"
+^[\[[0-9;]*m
+size:     5896
+ ^[[38;2;0;135;215mM-bM-^TM-^B^[[39m                                           ^[[38;2;128
+30
+bash-3.2$ S() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); for(i=2;i<=n;i++){ if (substr(a[i],1
+,1)==\"[\") print substr(a[i],1,index(a[i],\"m\")) } }" "$1" | sort | uniq -c | sort -rn | head -4;
+}; echo "before top sgr:"; S "$W/before.txt"; echo "light top sgr:"; S "$W/light.txt"
+before top sgr:
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;48;48;48m
+  11 [38;2;168;168;168m
+light top sgr:
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;218;218;218m
+  11 [38;2;88;88;88m
+bash-3.2$ dark_head; sleep 0.1; dark_tail 6a 6b 6c; sleep 1; $T capture-pane -e -p -t follow > "$W/d
+ark.txt"; $T capture-pane -p -t follow | tail -4
+ │ ❯ abcdefghijkl                                                                                 │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+bash-3.2$ U() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); for(i=2;i<=n;i++){ if (substr(a[i],1
+,1)==\"[\") print substr(a[i],1,index(a[i],\"m\")) } }" "$1" | sort -u; }; echo "dark top sgr:"; S "
+$W/dark.txt"; echo "colour_set_diff before_vs_light: $(diff <(U "$W/before.txt") <(U "$W/light.txt")
+ | wc -l)"; echo "colour_set_diff before_vs_dark: $(diff <(U "$W/before.txt") <(U "$W/dark.txt") | w
+c -l)"; echo "report_bytes_in_dark: $(grep -o -F -e 997 -e "[?" "$W/dark.txt" | wc -l)"; echo "compo
+ser_light: $(grep -o "abcdefghi" "$W/light.txt" | head -1)"; echo "composer_dark: $(grep -o "abcdefg
+hijkl" "$W/dark.txt" | head -1)"
+dark top sgr:
+bash: child setpgid (3803 to 3803): Operation not permitted
+  74 [39m
+  60 [38;2;0;135;215m
+  11 [48;2;48;48;48m
+  11 [38;2;168;168;168m
+colour_set_diff before_vs_light:       12
+colour_set_diff before_vs_dark:        0
+report_bytes_in_dark:        0
+composer_light: abcdefghi
+composer_dark: abcdefghijkl
+bash-3.2$ $T resize-window -t follow -x 120 -y 30; sleep 1; $T capture-pane -e -p -t follow > "$W/wi
+de.txt"; $T capture-pane -p -t follow | tail -4; WID() { awk -v e="$(printf "\033")" "{out=a[1]; n=s
+plit(\$0,a,e); out=a[1]; for(i=2;i<=n;i++){ m=index(a[i],\"m\"); out=out substr(a[i], m+1) } print l
+ength(out) }" "$1" | sort -n | tail -1; }; echo "wide_widest_row: $(WID "$W/wide.txt")"; echo "wide_
+rows: $(wc -l < "$W/wide.txt")"; echo "before_widest_row: $(WID "$W/before.txt")"
+ │    │ │ ❯ abcdefghijkl
+                  │
+ │    │ │ ──────────────────────────────────────────────────────────────────────────────────────────
+───────────────── │
+ ╰────╯ ╰───────────────────────────────────────────────────────────────────────────────────────────
+──────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+wide_widest_row: 353
+wide_rows:       30
+before_widest_row: 295
+bash-3.2$ echo "pane: $($T display -p -t follow "#{pane_width}x#{pane_height}")"; echo "before_cells
+: $(WID "$W/before.txt")  dark_cells: $(WID "$W/dark.txt")"; $T capture-pane -p -t follow | head -6
+pane: 120x30
+before_cells: 295  dark_cells: 295
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+        read 6s ago
+ ╭────╮ ╭─ pb-chat · 0 messages ────────────────────────────────────────────────────────────────────
+──────────────────╮
+ │ P ○│ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+ │    │ │
+                  │
+bash-3.2$ STR() { awk -v e="$(printf "\033")" "{n=split(\$0,a,e); out=a[1]; for(i=2;i<=n;i++){ m=ind
+ex(a[i],\"m\"); out=out substr(a[i], m+1) } print out }" "$1"; }; echo "before_widest_cells: $(STR "
+$W/before.txt" | wc -L)"; echo "light_widest_cells: $(STR "$W/light.txt" | wc -L)"; echo "wide_wides
+t_cells: $(STR "$W/wide.txt" | wc -L)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | wc -L)"; echo
+ "composer_after_resize: $(STR "$W/wide.txt" | grep -o "abcdefghijkl" | head -1)"
+before_widest_cells:      295
+light_widest_cells:      295
+wide_widest_cells:      353
+dark_widest_cells:      295
+composer_after_resize: abcdefghijkl
+bash-3.2$ CL() { python3 -c "import sys;print(max(len(l.rstrip(chr(10))) for l in sys.stdin))"; }; e
+cho "before_widest_cells: $(STR "$W/before.txt" | CL)"; echo "light_widest_cells: $(STR "$W/light.tx
+t" | CL)"; echo "dark_widest_cells: $(STR "$W/dark.txt" | CL)"; echo "wide_widest_cells: $(STR "$W/w
+ide.txt" | CL)"
+before_widest_cells: 99
+light_widest_cells: 99
+dark_widest_cells: 99
+wide_widest_cells: 119
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "ui_procs
+_left: $(pgrep -x bots-ui | wc -l)"; $T capture-pane -p -t follow | tail -8
+ui_procs_left:        3
+
+
+
+
+
+
+
+
+bash-3.2$ for p in $(pgrep -x bots-ui); do echo "pid $p: $(ps -o command= -p $p | cut -c1-64)"; done
+; echo "mine: $(ps -Ao command= | grep -c -F "$W/checkout")"
+pid 42695: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 90625: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+pid 91472: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-c
+mine: 1
+bash-3.2$ $T kill-server; sleep 1; H1=$(printf "\033[?2031h"); L1=$(printf "\033[?2031l"); echo "out
+1_bytes: $(wc -c < "$W/out-1.bin")"; echo "2031h_lines: $(grep -a -c -F "$H1" "$W/out-1.bin")"; echo
+ "2031l_lines: $(grep -a -c -F "$L1" "$W/out-1.bin")"; echo "2031h_occurrences: $(grep -a -o -F "$H1
+" "$W/out-1.bin" | wc -l)"; echo "2031l_occurrences: $(grep -a -o -F "$L1" "$W/out-1.bin" | wc -l)";
+ echo "last_h_line: $(grep -a -n -F "$H1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"; echo "last_l_lin
+e: $(grep -a -n -F "$L1" "$W/out-1.bin" | tail -1 | cut -d: -f1)"
+out1_bytes:    32357
+2031h_lines: 1
+2031l_lines: 1
+2031h_occurrences:        1
+2031l_occurrences:        1
+last_h_line: 3
+last_l_line: 3
+bash-3.2$ python3 -c "import sys;d=open(sys.argv[1],chr(114)+chr(98)).read();h=b\"\x1b[?2031h\";l=b\
+"\x1b[?2031l\";print(\"h_at\",d.find(h),\"l_at\",d.find(l));print(\"h_count\",d.count(h),\"l_count\"
+,d.count(l))" "$W/out-1.bin"
+h_at 455 l_at 32046
+h_count 1 l_count 1
+bash-3.2$ T="tmux -L bots-follow-2-$$"; start 2; $T send-keys -t follow "$W/pui --theme dark" Enter;
+ sleep 3; fds 2; $T capture-pane -p -t follow | tail -6; echo "stdin2: $(cat "$W/stdin-2.txt")"; ech
+o "ctty2: $(cat "$W/ctty-2.txt")"
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+stdin2: /dev/ttys009
+ctty2: /dev/ttys007
+bash-3.2$ $T capture-pane -e -p -t follow > "$W/t2a.txt"; light; sleep 1; $T capture-pane -e -p -t f
+ollow > "$W/t2b.txt"; echo "diff_lines: $(diff "$W/t2a.txt" "$W/t2b.txt" | wc -l)"; echo "colour_set
+_diff: $(diff <(U "$W/t2a.txt") <(U "$W/t2b.txt") | wc -l)"; echo "--- diff text:"; diff "$W/t2a.txt
+" "$W/t2b.txt" | cat -v | cut -c1-100
+diff_lines:        4
+colour_set_diff:        0
+--- diff text:
+1c1
+< ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+---
+> ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;1
+bash-3.2$ D() { STR "$1" | sed "s/read [0-9][0-9]*[a-z]* ago/read AGE ago/"; }; echo "text_diff_afte
+r_age_mask: $(diff <(D "$W/t2a.txt") <(D "$W/t2b.txt") | wc -l)"; echo "--- raw text diff:"; diff <(
+STR "$W/t2a.txt") <(STR "$W/t2b.txt") | grep -v "^---" | cut -c1-120
+text_diff_after_age_mask:        0
+--- raw text diff:
+1c1
+<  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ag
+o
+>  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ag
+o
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; echo "pane_lines_nonblank: $(
+$T capture-pane -p -t follow | grep -c .)"; $T kill-server; sleep 1; H2=$(printf "\033[?2031h"); L2=
+$(printf "\033[?2031l"); echo "out2_bytes: $(wc -c < "$W/out-2.bin")"; echo "2031h_in_out2: $(grep -
+a -o -F "$H2" "$W/out-2.bin" | wc -l)"; echo "2031l_in_out2: $(grep -a -o -F "$L2" "$W/out-2.bin" |
+wc -l)"
+alive_in_world: 0
+pane_lines_nonblank: 4
+out2_bytes:     8944
+2031h_in_out2:        0
+2031l_in_out2:        0
+bash-3.2$ T="tmux -L bots-follow-3-$$"; start 3; $T send-keys -t follow "$W/pui" Enter; sleep 3; $T
+capture-pane -e -p -t follow > "$W/t3a.txt"; $T capture-pane -p -t follow | tail -5; sleep 5; $T cap
+ture-pane -e -p -t follow > "$W/t3b.txt"; echo "text_diff_after_age_mask: $(diff <(D "$W/t3a.txt") <
+(D "$W/t3b.txt") | wc -l)"; echo "colour_set_diff: $(diff <(U "$W/t3a.txt") <(U "$W/t3b.txt") | wc -
+l)"; echo "--- raw text diff:"; diff <(STR "$W/t3a.txt") <(STR "$W/t3b.txt") | grep -v "^---" | cut
+-c1-120
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+text_diff_after_age_mask:        0
+colour_set_diff:        0
+--- raw text diff:
+bash-3.2$ $T send-keys -t follow C-d; sleep 0.3; $T send-keys -t follow C-d; sleep 2; echo "alive_in
+_world: $(ps -Ao command= | grep -F "$W/checkout" | grep -c bots-ui)"; $T kill-server; sleep 1; Q=$(
+printf "\033]11;?"); echo "out3_bytes: $(wc -c < "$W/out-3.bin")"; echo "bg_query_count: $(grep -a -
+o -F "$Q" "$W/out-3.bin" | wc -l)"; echo "bg_query_offsets: $(grep -a -b -o -F "$Q" "$W/out-3.bin" |
+ tr "\n" " ")"
+alive_in_world: 0
+out3_bytes:     7837
+bg_query_count:        1
+bg_query_offsets: 463:echo "SUMMARY variant=$VARIANT"; echo "t1_stdin=$(cat "$W/stdin-1.txt") t1_ctt
+ctty-1.txt")"; echo "t2_stdin=$(cat "$W/stdin-2.txt") t2_ctty=$(cat "$W/ctty-2.txt")"; echo "compose
+r_light=$(STR "$W/light.txt" | grep -o abcdefghi | head -1) composer_dark=$(STR "$W/dark.txt" | grep
+ -o abcdefghijkl | head -1)"; echo "widest_before=$(STR "$W/before.txt" | CL) widest_wide=$(STR "$W/
+wide.txt" | CL)"; echo "out1_h=$(grep -a -o -F "$H1" "$W/out-1.bin" | wc -l) out1_l=$(grep -a -o -F
+"$L1" "$W/out-1.bin" | wc -l) out2_h=$(grep -a -o -F "$H2" "$W/out-2.bin" | wc -l) out3_bg=$(grep -a
+ -o -F "$Q" "$W/out-3.bin" | wc -l)"
+SUMMARY variant=external
+t1_stdin=/dev/ttys016 t1_ctty=/dev/ttys014
+t2_stdin=/dev/ttys009 t2_ctty=/dev/ttys007
+composer_light=abcdefghi composer_dark=abcdefghijkl
+widest_before=99 widest_wide=119
+out1_h=       1 out1_l=       1 out2_h=       0 out3_bg=       1
+bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skil
+ls/.state/vibe-runs/010-runs/work/bp-BOT-129-external/cleanup.sh'; echo CLEANUP-DONE
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE
