@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.55.2
+version: 1.0.55.3
 ---
 
 # Bots Terminal Screen
@@ -544,7 +544,13 @@ An exchange is an operator turn and the replies that answer it, up to the next o
 
 A facts line gives who wrote the turn, where it went and how long ago, and it never names a clock time or a date: `  <by> → <bot> · <age>` for the operator, with ` · no reply yet` while nothing answers it and no send is out, `  <bot> · <age>` for a reply and `  <raw role> · <bot> · <age>` for a role the build does not know. A human facts line too wide for the pane drops its age before its names.
 
-A window that cuts turns from its top draws `  ↑ <n> earlier messages · PgUp` first, followed by ` · ` and the newest operator line among the cut turns, muted and clipped to the row, so a scrolled reader sees which question the turns below answer, and a scrolled window draws `  ↓ <n> newer messages · Jump to bottom · End` last, shortened to `  ↓ <n> newer · Jump to bottom` and then to `  ↓ Jump to bottom` when the width does not hold the full form, or `  ↓ Jump to bottom · End` when only the newest message's own lines are below. A stale transcript draws `  Messages from the last successful read stay on screen.`
+A window with whole messages above it draws `  ↑ <n> earlier messages · PgUp` first, followed by ` · ` and the newest operator line among those messages, muted and clipped to the row, so a scrolled reader sees which question the turns below answer, with `1 earlier message` in the singular. A message counts as above once its facts line stands above the first line the window draws.
+
+A cut that lands inside the first message leaves no whole message above the window, and the row then reads `  ↑ Earlier lines · PgUp` with no count and no operator line after it. That row shortens to `  ↑ Earlier lines` and then to `  ↑ Earlier` when the width does not hold the longer form.
+
+A scrolled window that stands at the top of the conversation has nothing above it, so its first row is blank and its second row is blank too, and the first message starts on the third. A click on that blank row does nothing. The text `0 earlier` is never drawn.
+
+A scrolled window taller than three rows fills every row it has and is cut by line, so its first conversation row can be the middle of a message, and one wheel notch or one `Up` moves the text one line. A window at rest is still cut at the start of a turn. A scrolled window draws `  ↓ <n> newer messages · Jump to bottom · End` last, shortened to `  ↓ <n> newer · Jump to bottom` and then to `  ↓ Jump to bottom` when the width does not hold the full form, or `  ↓ Jump to bottom · End` when only the newest message's own lines are below. A stale transcript draws `  Messages from the last successful read stay on screen.`
 
 While a send is out the transcript ends with a blank row and the working line, which reads `<marker> <bot> · working… <t>`, where the bot is the one the newest human message names and `<t>` is the elapsed time. The marker steps through the spinner frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` every 250 ms, or `| / - \` under `--ascii`, so the line moves while the bot works.
 
