@@ -2152,6 +2152,115 @@ fn tx_26_the_first_up_on_a_tall_reply_stays_on_the_lines_in_view() {
     );
 }
 
+/// One human message and one bot reply of a heading and forty numbered lines at 80x24, the reply
+/// taller than the transcript window so the window at rest leaves lines of it under the marker.
+fn tall_reply_state() -> State {
+    let mut reply = String::from("# Handoff notes\n");
+    for at in 1..=40 {
+        reply.push_str(&format!("- line {at:02} of the runbook\n"));
+    }
+    chat_at_rest(
+        80,
+        24,
+        Transcript {
+            version: 1,
+            conversation_id: support::HELLO.to_string(),
+            messages: vec![
+                message(Role::Human, "write the handoff notes", "ada"),
+                message(Role::Bot, &reply, "bot"),
+            ],
+        },
+    )
+}
+
+/// The tall reply with the transcript search open on `query` and `Enter` pressed, so the search
+/// stands on the newest match of it.
+fn searched_tall_reply(query: &str) -> State {
+    let mut state = tall_reply_state();
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    type_text(&mut state, query);
+    update(&mut state, Msg::Key(Key::Enter));
+    state
+}
+
+/// The index in `chat_lines` of the display line the open transcript search stands on.
+fn searched_line(state: &State) -> usize {
+    let search = state
+        .transcript_search
+        .as_ref()
+        .expect("the search is open");
+    bots_tui::layout::chat::transcript_matches(state)[search.at]
+}
+
+/// The line a search jump stands on is one of the lines the window draws, wherever in the
+/// transcript it lies, including among the lines a reply taller than the window leaves under it.
+/// `Down` and `Up` take the scroll off the searched line as they take it off any other line.
+#[test]
+fn tx_26_a_search_hit_under_a_tall_reply_is_drawn() {
+    let state = searched_tall_reply("line 38");
+    let width = bots_tui::layout::chat::chat_width(&state);
+    let rows = bots_tui::layout::chat::chat_window_rows(&state);
+    let all = bots_tui::layout::chat::chat_lines(&state, width);
+    let hit = searched_line(&state);
+    assert!(
+        matches!(&all[hit], ChatLine::Text(text) if text.line.contains("line 38")),
+        "the search does not stand on the line 38: {:?}",
+        all[hit]
+    );
+    let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+    let drawn: Vec<&str> = window
+        .iter()
+        .filter_map(|line| match line {
+            ChatLine::Text(text) => Some(text.line.as_str()),
+            _ => None,
+        })
+        .collect();
+    assert!(
+        window.contains(&all[hit]),
+        "the jump leaves the line {hit} out of the window, at scroll {} of {} base lines:\n{}",
+        state.chat_view.scroll_from_bottom,
+        bots_tui::layout::chat::chat_scroll(&state).base,
+        drawn.join("\n")
+    );
+
+    // A hit higher up the reply stands further from the transcript's end, and is drawn too.
+    let state = searched_tall_reply("line 2");
+    let width = bots_tui::layout::chat::chat_width(&state);
+    let rows = bots_tui::layout::chat::chat_window_rows(&state);
+    let all = bots_tui::layout::chat::chat_lines(&state, width);
+    let hit = searched_line(&state);
+    let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+    let drawn: Vec<&str> = window
+        .iter()
+        .filter_map(|line| match line {
+            ChatLine::Text(text) => Some(text.line.as_str()),
+            _ => None,
+        })
+        .collect();
+    assert!(
+        window.contains(&all[hit]),
+        "the jump leaves the line {hit} out of the window, at scroll {} of {} base lines:\n{}",
+        state.chat_view.scroll_from_bottom,
+        bots_tui::layout::chat::chat_scroll(&state).base,
+        drawn.join("\n")
+    );
+
+    let mut state = searched_tall_reply("line 38");
+    update(&mut state, Msg::Key(Key::Down));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "one Down from a searched line goes back to rest"
+    );
+
+    let mut state = searched_tall_reply("line 38");
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom,
+        bots_tui::layout::chat::chat_scroll(&state).line,
+        "one Up from a searched line opens the scrolled window over the at-rest one"
+    );
+}
+
 /// A scrolled window never says that zero messages are above it. At the top of the conversation
 /// nothing is above the window at all, so its first row stands blank and no page up is offered,
 /// and a cut that leaves only lines of the first message above it names those lines and no count.
