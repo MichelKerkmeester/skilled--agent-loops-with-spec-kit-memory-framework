@@ -1,5 +1,5 @@
 {
-  "manifestHash": "ccec6362c433da2068bd850ccc81be7b950d515536e0085f55594f6cbfdb0723",
+  "manifestHash": "754f6e69b1f746ae6db22c32aae6dceac9dba2b363193b42130d1d04fad06f82",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1077,6 +1077,9 @@
     ],
     "004 agent template conformance and drift check operator decisions": [
       "004-agent-template-conformance-and-drift-check operator decisions"
+    ],
+    "004 alignment findings remediation operator decisions": [
+      "004-alignment-findings-remediation operator decisions"
     ],
     "004 alignment fixes operator decisions": [
       "004-alignment-fixes operator decisions"
@@ -14161,6 +14164,15 @@
     "aside sessionstorage": [
       "aside sessionStorage"
     ],
+    "aside settings": [
+      "aside settings"
+    ],
+    "aside settings computer use": [
+      "aside settings computer-use"
+    ],
+    "aside settings get": [
+      "aside settings get"
+    ],
     "aside setup": [
       "aside setup"
     ],
@@ -14205,6 +14217,9 @@
     ],
     "aside unbound profile": [
       "aside unbound profile"
+    ],
+    "aside update": [
+      "aside update"
     ],
     "aside utcp config": [
       "aside utcp config"
@@ -88896,6 +88911,9 @@
     ],
     "phase 4 agents md pointers": [
       "phase 4 agents md pointers"
+    ],
+    "phase 4 alignment findings remediation": [
+      "phase 4 alignment findings remediation"
     ],
     "phase 4 alignment fixes": [
       "phase 4 alignment fixes"
