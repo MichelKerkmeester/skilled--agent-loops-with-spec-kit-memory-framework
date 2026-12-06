@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 `src/` holds every module of the `bots-ui` binary. `lib.rs` parses argv and opens the terminal, `app.rs` runs the loop that draws a frame and reduces the next message, `state/` owns the screen state and `update/` the reducer that turns a message into an effect. The folder reads the bots CLI's JSON verbs and writes one answer, so it opens no state file of its own.
 
-The modules split along one axis: what a module is allowed to touch. `cli/` is the only module that starts a child process, `terminal.rs` is the only one that changes a terminal mode, `keys/` is the only one that defines a key row and only `components/` and `screens/` draw a cell. Every other module passes data between those edges.
+The modules split along one axis: what a module is allowed to touch. `cli/` is the only module that runs the bots CLI, `terminal.rs` is the only one that changes a terminal mode, `keys/` is the only one that defines a key row and only `components/` and `screens/` draw a cell. Every other module passes data between those edges.
 
 Five folders hold the screen's own layers. `text/` holds the pure string functions, `style/` decides every colour, glyph and size, `layout/` measures the rectangles and rows, `components/` builds one visual part per file and `screens/` puts the parts where they stand. Four more hold the pieces under them: `state/` the screen state, `update/` the reducer, `keys/` the key table and `cli/` the child process calls.
 

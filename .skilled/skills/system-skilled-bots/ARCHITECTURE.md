@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.98.0
+version: 1.0.99.0
 ---
 
 # Architecture: system-skilled-bots
@@ -153,7 +153,7 @@ Three facts hold for every verb:
         ├── tests/                    # Vitest suites, one per module and per CLI leg
         ├── package.json              # Its own dependency root: tsx, yaml, better-sqlite3
         └── bots-tui/                 # The terminal app crate, binary bots-ui
-            ├── src/cli/              # The only module that starts a child process
+            ├── src/cli/              # The only module that runs the bots CLI
             ├── src/screens/          # Drawing: the bands and the pane bodies
             └── src/components/       # Drawing: one file per visual part, tab strip to panels
 ```
@@ -451,7 +451,7 @@ Five paths carry almost everything the system does. Each one starts outside a bo
 
 **Drain path (`bots drain`):** `drainQueue` lists the inbox once, in the order the requests were queued (`enqueuedAt`, then the name), so a chat's lines run in the order they were sent (a same-millisecond tie goes by the place of each message in the conversation file, and a conversation with an earlier request running, not yet due, or deferred, retried or claimed by another drain in this pass holds its later requests in the inbox), peeks at each entry before claiming it and skips one whose `notBefore` has not come without printing a line (`runtime/lib/request-queue.ts:591`, `runtime/lib/request-drain.ts:473`). It claims each remaining request by rename, hands it to `runBot` and routes the outcome (`runtime/lib/request-drain.ts:473`, `runtime/lib/request-queue.ts:516`). A pass that leaves a request waiting reports the count it left and exits 1, as it does for any request left in the inbox (`.skilled/bin/bots.cjs:962`). A run that completed or parked on a question is done. A failure returns to the inbox until the bound of three, then goes to quarantine, and each retry carries a `notBefore` 30 seconds after the first failure and 60 after the second (`runtime/lib/request-queue.ts:48`, `runtime/lib/request-queue.ts:614`). A refusal is quarantined with its cause and never retried, except `lease-held` and `awaiting-resume-hold`, which send the request back with one more `deferrals` and a `notBefore` 30 seconds out. That wait doubles with each deferral and stops at 15 minutes, and the request spends no attempt while the bot is busy (`runtime/lib/request-drain.ts:150`, `runtime/lib/request-queue.ts:631`, `runtime/lib/request-queue.ts:581`). The line for that request reads `<request id> deferred` (`runtime/lib/request-drain.ts:221`). A request still busy 6 hours after it was enqueued is quarantined `wait-bound`, with its cause and its deferral count as the detail (`runtime/lib/request-queue.ts:64`, `runtime/lib/request-drain.ts:542`). A chat request defers the same way and is never retried, because a second dispatch would answer twice (`runtime/lib/request-drain.ts:535`). A setup fault stops the pass and puts the claimed request back, so a broken setup never burns the queue (`runtime/lib/request-drain.ts:545`, `runtime/lib/request-drain.ts:553`). A pass whose inbox and claimed folders are both empty returns 0 before the drain module and the runner load, and it still creates the state folders (`.skilled/bin/bots.cjs:945`).
 
-**Six sources feed the queue today.** The `bots enqueue` verb, the commit hook through `bots enqueue --git-commit` and a chat message through a transport or `bots chat` (`runtime/lib/request-record.ts:47`, `runtime/lib/conversation.ts:36`). An answer adds the fourth source: one `resume` request (`runtime/lib/request-record.ts:44`). The event intake adds the fifth: one request per bot a signed clickup event matches, through the same seen marker `[built: event-intake]`. The drain adds the sixth: each ready step of an approved workflow, with the source `chain` (`runtime/lib/chain.ts:37`) `[built: declared-chain]`.
+**Seven sources feed the queue today.** The `bots enqueue` verb, the commit hook through `bots enqueue --git-commit` and a chat message through a transport or `bots chat` (`runtime/lib/request-record.ts:47`, `runtime/lib/conversation.ts:36`). An answer adds the fourth source: one `resume` request (`runtime/lib/request-record.ts:44`). The event intake adds the fifth: one request per bot a signed clickup event matches, through the same seen marker `[built: event-intake]`. The drain adds the sixth: each ready step of an approved workflow, with the source `chain` (`runtime/lib/chain.ts:37`) `[built: declared-chain]`. The runner adds the seventh: the next run of a routine that continues until its count, with the source `continue` (`runtime/lib/runner.ts:226`).
 
 **Chain and event starts.** After a completed run, the drain asks the chain planner which steps of an approved workflow are ready and queues each with the source `chain` `[built: declared-chain]`. A routine may declare an event start, which renders no launchd job `[built: declared-workflows]`. The queue feeds it today for a clickup event, the only source `EVENT_SOURCES` names `[built: event-intake]`.
 
@@ -701,7 +701,7 @@ A chat may start a run only when `mayStartFromChat` allows the actor, and an unl
 
 The terminal app is the binary `bots-ui`, built from the crate `.skilled/skills/system-skilled-bots/runtime/bots-tui/`. `bots ui` finds the binary, compares contract numbers and starts it with the repository and the Skilled tree as arguments. It refuses with a named cause when the binary is missing or speaks another contract (`.skilled/bin/bots.cjs:3593`, `.skilled/bin/bots.cjs:3633`, `.skilled/bin/bots.cjs:3644`).
 
-The boundary is the CLI and nothing else. The crate reads no state file and imports no runtime code. `src/cli/` is the only module that starts a child process, and every child is `node .skilled/bin/bots.cjs` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42`).
+The boundary is the CLI and nothing else. The crate reads no state file and imports no runtime code. `src/cli/` is the only module that runs the bots CLI, and every bots call is `node .skilled/bin/bots.cjs`; the crate also starts `git ls-files` for the file picker (`data.rs`), the editor (`external_editor.rs`) and the clipboard and opener tools through `run_helper` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42`).
 
 | Direction | Call | Evidence |
 |---|---|---|

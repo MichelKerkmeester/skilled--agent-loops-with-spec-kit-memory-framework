@@ -1,7 +1,7 @@
 ---
 title: "BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing"
 description: "This scenario proves that the inbox pane lists every open and expired item, that `y` writes `bots answer --scope once` and `n` writes `bots answer --scope deny` with no other key denying, and that a closed input while an item is selected writes no answer and leaves the item open."
-version: 1.0.5.1
+version: 1.0.6.0
 ---
 
 # BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing
@@ -105,7 +105,7 @@ rm -rf "$W" && unset -f pbots
 
 - `test result: ok` and `exit=0` on the answer-flow test.
 - At least one `--scope once` line and at least one `--scope deny` line across the argv logs under the block's `$W/tmp`.
-- No third scope asserted in the test.
+- No third `answer_line` scope is asserted by the two letter keys; the suite separately asserts the grant row's `answer --scope always --expires 1` line.
 - One open row with a null answer after the closed-input case.
 
 ### Evidence

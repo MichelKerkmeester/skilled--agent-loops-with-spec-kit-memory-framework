@@ -96,7 +96,7 @@ STATUS=FAIL ERROR="[named cause]"
 | Condition | Suggested Command | Reason |
 |-----------|-------------------|--------|
 | The run parked a question (exit 5) | `/bots:status` | Read the open needs-you item in the inbox |
-| The chat message waits for a busy bot (exit 6) | `/bots:status` | Read the conversation again once the bot is free |
+| The chat message waits for a busy bot (exit 6) | `bots chat <bot-id> --transcript` | Read the conversation again once the bot is free |
 | The run completed | `/bots:status` | Read the run record and its delivery |
 
 End interactive presentations with a single next-step prompt.

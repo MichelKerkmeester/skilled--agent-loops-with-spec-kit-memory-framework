@@ -13,7 +13,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 | Field | Required | Resolution |
 |-------|----------|------------|
 | `view` | No | Optional. status (the default), activity, inbox or routines. |
-| `flags` | No | Optional. --json and --all for status, --json and --all for inbox, and only --json for activity and routines. Rebuild and unregister flags are not accepted by this route. |
+| `flags` | No | Optional. --json and --all for status, --json and --all for inbox, --json or --explain <bot> for activity, and only --json for routines. Rebuild and unregister flags are not accepted by this route. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
 
 ### Consolidated Prompt Template

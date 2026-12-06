@@ -1,6 +1,6 @@
 ---
 title: "bots-tui src/cli: the bots CLI client of the bots-ui screen"
-description: "The one folder that starts a child process: the program and the argv of every bots verb, the start, wait and kill of a read, the parse of a payload and the read and write calls."
+description: "The one folder that runs the bots CLI: the program and the argv of every bots verb, the start, wait and kill of a read, the parse of a payload and the read and write calls."
 trigger_phrases:
   - "bots-tui cli client"
   - "bots CLI child process reads and writes"
@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`cli/` owns every child process the screen starts. A function here builds an argv, starts the bots CLI, waits for it under a deadline the program carries and turns what comes back into a payload, a warning or an error. No other module in the crate builds a `Command`, so the deadline, the quit flag and the failure line behave the same for a read, a write and a chat send.
+`cli/` owns every child process the screen starts. A function here builds an argv, starts the bots CLI, waits for it under a deadline the program carries and turns what comes back into a payload, a warning or an error. No other module builds a bots-CLI `Command`, so the deadline, the quit flag and the failure line behave the same for a read, a write and a chat send.
 
 `argv.rs` holds the program and the argv of every verb. `child.rs` starts, waits for and kills a child, `parse.rs` turns stdout and stderr into payloads, lines and refusal names, `read.rs` holds the reads and the merged refresh and `write.rs` holds the answers, the operator verbs, the conversation rename and the chat send. `mod.rs` declares the five modules and re-exports what the rest of the crate names.
 
@@ -98,7 +98,7 @@ Each argv builder starts from `leading`, adds the verb and its flags, passes `--
 
 | Boundary | Rule |
 |---|---|
-| Child processes | This is the only folder in the crate that builds a `Command` or spawns a child. `data.rs` asks it for a call and starts none itself, and `clipboard.rs` and `app.rs` reach a tool outside the CLI through `run_helper`. |
+| Child processes | This is the only folder that builds a bots-CLI `Command`. `data.rs` starts `git ls-files` for the file picker and `external_editor.rs` starts the editor, while `clipboard.rs` and `app.rs` reach a tool outside the CLI through `run_helper`. |
 | Threads | `read_output` starts one reader thread per pipe inside a scope, so both drains finish before the read returns. `write_call` starts its stderr reader as a plain thread, so a write can return while its child still runs. `write.rs` holds the only two detached writes, and neither waits. |
 | Deadlines | One read deadline and one write deadline live on `Program`, and every call takes its bound from there. A write given no deadline never times out and stops only at the quit flag. |
 | Killed versus left running | A read past its deadline or at quit is killed with its process group. A write is left running and reports that it may have landed, because the item may already be written. |
