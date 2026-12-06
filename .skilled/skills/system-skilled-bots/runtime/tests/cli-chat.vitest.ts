@@ -525,6 +525,40 @@ describe('chat history verbs', () => {
     expect(searched.status).toBe(0);
   }, 120_000);
 
+  it('renames to a title that starts with a dash, and keeps every rename refusal', () => {
+    const world = botWorld();
+    ensureIdentityState(world.stateRoot, IDENTITY);
+    const stored = setSecret({ stateRoot: world.stateRoot, identity: IDENTITY, name: 'demo', value: 'skilled-test-value-7f3a', store: 'file', setBy: 'ada' });
+    expect(stored.ok).toBe(true);
+    approveBots(world);
+    store(world, 'manual-ok', 'msg-r1', 'first topic', '2026-12-05T10:00:00.000Z');
+
+    const dashed = chat(world, ['chat', 'manual-ok', '--rename', '-draft notes']);
+    expect(dashed.stderr).toBe('');
+    expect(dashed.status).toBe(0);
+    expect(dashed.stdout).toBe('renamed manual-ok: -draft notes\n');
+    expect(chat(world, ['chat', 'manual-ok', '--list']).stdout).toMatch(/ {2}-draft notes\n$/);
+
+    // A rename with its value left out, or followed by another flag, is still a usage error.
+    for (const args of [['--rename'], ['--rename', '--list'], ['--rename', '--'], ['--rename', '  ']]) {
+      const refused = chat(world, ['chat', 'manual-ok', ...args]);
+      expect(refused.status).toBe(2);
+    }
+    expect(chat(world, ['chat', 'manual-ok', '--rename']).stderr).toContain('option --rename needs a value');
+
+    const long = chat(world, ['chat', 'manual-ok', '--rename', `-${'x'.repeat(80)}`]);
+    expect(long.status).toBe(4);
+    expect(long.stderr).toContain('title-too-long');
+    const secret = chat(world, ['chat', 'manual-ok', '--rename', '-skilled-test-value-7f3a']);
+    expect(secret.status).toBe(4);
+    expect(secret.stderr).toContain('title-secret');
+    expect(secret.stderr).not.toContain('skilled-test-value-7f3a');
+    const missing = chat(world, ['chat', 'manual-ok', '--rename', '-x', '--conversation', 'never-was']);
+    expect(missing.status).toBe(4);
+    expect(missing.stderr).toContain('conversation-missing');
+    expect(chat(world, ['chat', 'manual-ok', '--list']).stdout).toMatch(/ {2}-draft notes\n$/);
+  }, 120_000);
+
   it('prunes only old conversations, and refuses a missing or bad day count with exit 2 before any remove', () => {
     const world = botWorld();
     approveBots(world);

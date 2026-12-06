@@ -76,6 +76,8 @@ contextType: "general"
 - [x] T028 Review r2 N3: the chat loop comment sits above `chatLoop`, and `chatOpeningLine` has its own (`.skilled/bin/bots.cjs`). Verify: `rg -n -B5 '^async function chatLoop' .skilled/bin/bots.cjs` shows the loop comment.
 - [x] T029 Review r2 hardening: an operator title is checked again at display and hidden once it holds a stored value (`RT/lib/conversation.ts`). Verify: the same red and green files.
 - [x] T030 Review r2 gate. Verify: `evidence/r2/gates.txt`: 96 files, 1842 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
+- [x] T031 A title that starts with `-` can be set: `rename` joins `FREE_TEXT_OPTIONS`, and a `--rename` with no value or followed by another flag still exits 2 (`.skilled/bin/bots.cjs`, `RT/tests/cli-chat.vitest.ts`). Verify: red `evidence/r3/red-rename-dash.txt` (1 failed, `option --rename needs a value`), green `evidence/r3/green-rename-dash.txt` (43 passed).
+- [x] T032 Docs and BOT-160 name the dash-leading title, and BOT-160 reruns on the stub and on pi (`USER-GUIDE.md`, `feature-catalog/conversations/bot-identity-and-titles.md`, `PB/bot-identity/chat-title-and-rename.md`). Verify: `evidence/scenario-runs.md` dash-leading rows PASS; `evidence/r3/gates.txt`.
 - [ ] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0.
 <!-- /ANCHOR:phase-3 -->
 

@@ -315,9 +315,9 @@ const GRANT_ACTIONS = ['list', 'revoke'];
 // pure read.
 const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disable', 'pause', 'resume', 'stop', 'enqueue', 'drain', 'schedule', 'intake']);
 // Free text a person types: a prompt such as "- fix the lint warnings" may start with a dash, and
-// a chat message is free text too. A value that is itself one of this CLI's flags still means the
-// value was left out.
-const FREE_TEXT_OPTIONS = new Set(['prompt', 'origin', 'key', 'message', 'search']);
+// a chat message and a conversation title such as "-draft notes" are free text too. A value that is
+// itself one of this CLI's flags still means the value was left out.
+const FREE_TEXT_OPTIONS = new Set(['prompt', 'origin', 'key', 'message', 'search', 'rename']);
 // How long bots stop waits for a run to close before it says the run is still ending. A run reads
 // its stop request once a second and gives its child's group a few seconds' grace before SIGKILL.
 const STOP_WAIT_MS = 20_000;
