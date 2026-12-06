@@ -47,6 +47,7 @@ describe('worked shapes', () => {
     if (!result.ok) throw new Error(result.reason);
     expect(result.value).toEqual({
       id: 'tidy-notes',
+      alias: null,
       trigger: { kind: 'manual' },
       routine: null,
       runtime: { kind: 'native' },

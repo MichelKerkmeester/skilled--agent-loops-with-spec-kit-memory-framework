@@ -9,13 +9,12 @@ contextType: "general"
 <!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.4 -->
 # Tasks: Phase 11: bot-identity-and-sessions
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 3 -->
 
 ---
 
 <!-- ANCHOR:notation -->
 ## Task Notation
-<!-- FILL: Keep the prefix table and add the two shell variables this task list uses. GOOD: `R` is `scripts/rotate-logs.sh`. `A` is `logs/archive/`. WEAK: Variables are defined below. -->
 
 | Prefix | Meaning |
 |--------|---------|
@@ -25,64 +24,143 @@ contextType: "general"
 | `[B]` | Blocked |
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
+
+`RT` is `.skilled/skills/system-skilled-bots/runtime`. `PB` is `.skilled/skills/system-skilled-bots/manual-testing-playbook`.
 <!-- /ANCHOR:notation -->
 
 ---
 
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
-<!-- FILL: Replace the sample tasks with the real setup steps. Each task names a file and a verify command. GOOD: T001 Confirm `logs/archive/` holds 10 archives. Verify: `ls logs/archive | wc -l` prints 10. WEAK: T001 Set up the project. -->
 
-- [ ] T001 Create project structure (`<folder>`). Verify: `ls <folder>` lists it.
-- [ ] T002 Install dependencies (`<manifest>`). Verify: `<install command>` exits 0.
-- [ ] T003 [P] Configure development tools (`<config>`). Verify: `<tool> --version` exits 0.
+- [x] T001 Run `recommend-level.sh` and upgrade the child to its level (this folder). Verify: it printed Level 3 (score 78), and `upgrade-level.sh` added `acceptance-criteria.md` and the Level 3 sections.
+- [x] T002 Write ADR-001 to ADR-004 checked against the code (`decision-record.md`). Verify: `rg -n '^## ADR-00' decision-record.md` prints four lines.
+- [x] T003 Write the red tests (`RT/tests/bot-identity.vitest.ts`, `RT/tests/channel-transports.vitest.ts`). Verify: `evidence/red/bot-identity-red.txt` shows 15 failed and `evidence/red/channel-alias-red.txt` 4 failed.
 <!-- /ANCHOR:phase-1 -->
 
 ---
 
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
-<!-- FILL: Write one implementation task per file change. Add a `Verify:` line with the command and its expected output. GOOD: T002 Add the `--keep <n>` branch. Verify: `--keep 3` leaves 3 archives. WEAK: T002 Implement the feature. -->
 
-- [ ] T004 [YOUR_VALUE_HERE: Implement core feature 1]
-- [ ] T005 [YOUR_VALUE_HERE: Implement core feature 2]
-- [ ] T006 [YOUR_VALUE_HERE: Implement core feature 3]
-- [ ] T007 [YOUR_VALUE_HERE: Add error handling]
+- [x] T004 Session titles: derive, store, rename, list, search and remove (`RT/lib/conversation.ts`). Verify: the title tests in `bot-identity.vitest.ts` pass.
+- [x] T005 `bots chat <bot> --rename <title>`, the title column, the search label and the list JSON fields (`.skilled/bin/bots.cjs`). Verify: `cli-chat.vitest.ts` and the rename tests pass.
+- [x] T006 The `alias` key and its refusal (`RT/lib/definition.ts`). Verify: the alias parse tests pass.
+- [x] T007 Alias resolution and display in the CLI, the loop, the terminal and the four network transports, resolved after the roster gate (`RT/lib/conversation.ts`, `RT/lib/channel-*.ts`, `.skilled/bin/bots.cjs`). Verify: the alias tests in `bot-identity.vitest.ts`, `channel-transports.vitest.ts` and `channel-conformance.vitest.ts` pass.
+- [x] T008 The checker's `duplicate-alias`, `alias-id-clash` and `agents-md` findings (`scripts/bot-check.cjs`). Verify: the checker tests pass.
+- [x] T009 `alias` on status bot rows and `checkout.aliases` (`RT/lib/status.ts`). Verify: `status.vitest.ts` and the status test in `bot-identity.vitest.ts` pass.
+- [x] T010 `AGENTS.md` read, cap, scan, placement and approval (`RT/lib/definition.ts`, `RT/lib/runner.ts`, `RT/lib/dispatch.ts`, `RT/lib/approval.ts`, `RT/lib/run-context.ts`). Verify: the `AGENTS.md` tests pass.
+- [x] T011 Bring the older shape tests to the new fields (`RT/tests/status.vitest.ts`, `conversation.vitest.ts`, `cli-chat.vitest.ts`, `definition.vitest.ts`, `channel-conformance.vitest.ts`). Verify: the touched suites print every test passed.
 <!-- /ANCHOR:phase-2 -->
 
 ---
 
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
-<!-- FILL: Write one verification task per requirement. Each one runs a command. GOOD: T003 Run both invocations. Verify: `ls logs/archive | wc -l` prints 3 and 10. WEAK: T003 Test everything. -->
 
-- [ ] T008 Test happy path manually (`<file>`). Verify: `<command>` prints <expected output>.
-- [ ] T009 Test edge cases (`<test>`). Verify: `<test command>` exits 0.
-- [ ] T010 Update documentation (`<doc>`). Verify: `rg -n '<term>' <doc>` prints one line.
+- [x] T012 Docs: USER-GUIDE, ARCHITECTURE, the feature catalog, the bot-definition reference, the creation README, the template and the lib README. Verify: `rg -n 'alias' .skilled/skills/system-skilled-bots/USER-GUIDE.md` prints the key list and the alias paragraph.
+- [x] T013 Author BOT-160 to BOT-167 and the root playbook entries (`PB/bot-identity/`). Verify: the validator prints `scenarios=134 categories=19 ... violations=0`.
+- [x] T014 Run each scenario on the stub and on pi through `pi-worker.sh` workers. Verify: `evidence/scenario-runs.md` holds a row per run.
+- [x] T015 Gate: full `npm test` under `suite-lock.sh`, typecheck, validator, strict validation. Verify: `evidence/gates.txt`: 96 files, 1830 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
+- [ ] T016 Commit the runtime half in the worktree. Verify: `git log -1` names this child in its `Spec:` trailer.
+- [ ] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0.
 <!-- /ANCHOR:phase-3 -->
 
 ---
 
 <!-- ANCHOR:completion -->
 ## Completion Criteria
-<!-- FILL: Keep the three completion lines and add the one artifact that proves the phase is done. GOOD: `--keep 3` leaves 3 archives and the suite passes. WEAK: Work is complete. -->
 
 - [ ] All tasks marked `[x]`
 - [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
+- [ ] Manual verification passed: every scenario row in `evidence/scenario-runs.md` is PASS or a SKIP naming its blocker
 <!-- /ANCHOR:completion -->
 
 ---
 
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
-<!-- FILL: Name the spec and plan files. Add the decision record when the packet has one. GOOD: Specification: `spec.md`. Plan: `plan.md`. WEAK: See the other docs. -->
 
 - **Specification**: See `spec.md`
 - **Plan**: See `plan.md`
+- **Decision Record**: See `decision-record.md`
 <!-- /ANCHOR:cross-refs -->
 
 ---
 
+## Verification Checklist
 
+<!-- ANCHOR:protocol -->
+## Verification Protocol
 
+| Priority | Handling | Completion Impact |
+|----------|----------|-------------------|
+| **[P0]** | HARD BLOCKER | Cannot claim done until complete |
+| **[P1]** | Required | Must complete OR get user approval |
+| **[P2]** | Optional | Can defer with documented reason |
+
+A blocked task is marked `[B]` with its blocker, and the half it belongs to cannot hand off while it is open.
+<!-- /ANCHOR:protocol -->
+
+<!-- ANCHOR:pre-impl -->
+## Pre-Implementation
+
+- [x] CHK-001 [P0] Requirements documented in spec.md: REQ-001 to REQ-007.
+- [x] CHK-002 [P0] Technical approach defined in plan.md and `decision-record.md`.
+- [x] CHK-003 [P1] Dependencies available: start commit `04a241ef5e1` holds child 005.
+<!-- /ANCHOR:pre-impl -->
+
+<!-- ANCHOR:code-quality -->
+## Code Quality
+
+- [x] CHK-010 [P0] `npm run typecheck` exits 0.
+- [x] CHK-011 [P0] The touched suites print no failure.
+- [x] CHK-012 [P1] Every new refusal has a named reason: `title-empty`, `title-too-long`, `title-secret`, `conversation-missing`, `alias-invalid`, `alias-ambiguous`, `agents-md-too-large`, `agents-md-unreadable`.
+- [x] CHK-013 [P1] Each feature lives in the module that owns its data; no new module.
+<!-- /ANCHOR:code-quality -->
+
+<!-- ANCHOR:testing -->
+## Testing Checklist
+
+- [x] CHK-020 [P0] The runtime-half rows of `acceptance-criteria.md` are Met with evidence.
+- [x] CHK-021 [P0] BOT-160 to BOT-167 run on the stub and on pi.
+- [x] CHK-022 [P1] Edge cases tested: blank and oversized `AGENTS.md`, a long first message, an empty and a too-long rename, a missing conversation.
+- [x] CHK-023 [P1] Error scenarios validated: secret in a title, alias clash, ambiguous alias, approval drift.
+<!-- /ANCHOR:testing -->
+
+<!-- ANCHOR:security -->
+## Security
+
+- [x] CHK-030 [P0] No hardcoded secrets; a title and an `AGENTS.md` are scanned against every stored value and the token prefixes.
+- [x] CHK-031 [P0] Input validation: the alias grammar, the title length caps and the `AGENTS.md` regular-file and size checks.
+- [x] CHK-032 [P1] An `AGENTS.md` changed after the approval refuses unattended runs `definition-drifted` (BOT-167).
+<!-- /ANCHOR:security -->
+
+<!-- ANCHOR:docs -->
+## Documentation
+
+- [x] CHK-040 [P1] Spec, plan, tasks and the decision record name the same fields and verbs.
+- [x] CHK-041 [P1] Code comments carry the reason, with no ephemeral ids.
+- [x] CHK-042 [P2] The lib README names titles, aliases and `readAgentsFile`.
+<!-- /ANCHOR:docs -->
+
+<!-- ANCHOR:file-org -->
+## File Organization
+
+- [x] CHK-050 [P1] Worker state lives under the gitignored `.skilled/skills/.state/vibe-runs/011-scen/`.
+- [x] CHK-051 [P1] The upgrade backup folder was moved into `.state` and removed with `clean-path.sh`.
+<!-- /ANCHOR:file-org -->
+
+<!-- ANCHOR:summary -->
+## Verification Summary
+
+| Category | Total | Verified |
+|----------|-------|----------|
+| P0 Items | 9 | 9/9 |
+| P1 Items | 11 | 11/11 |
+| P2 Items | 1 | 1/1 |
+
+**Verification Date**: 2026-12-06
+<!-- /ANCHOR:summary -->
+
+---

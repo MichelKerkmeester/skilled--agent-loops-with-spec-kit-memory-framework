@@ -15,11 +15,14 @@
       "phase 11 bot identity and sessions",
       "bot identity and sessions plan",
       "bot identity and sessions tasks",
+      "bot identity acceptance criteria",
+      "session title acceptance",
+      "bot alias acceptance",
+      "bot agents md acceptance",
       "packet goal",
       "durable directive",
       "completion criteria",
-      "goal binding",
-      "bot identity and sessions implementation summary"
+      "goal binding"
     ],
     "key_topics": [
       "bot",
@@ -28,26 +31,36 @@
       "phase",
       "plan",
       "tasks",
-      "packet",
-      "goal",
-      "durable",
-      "directive",
-      "completion",
-      "criteria"
+      "acceptance",
+      "criteria",
+      "session",
+      "title",
+      "alias",
+      "agents"
     ],
-    "importance_tier": "normal",
-    "status": "draft",
+    "importance_tier": "important",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
-      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
       ".skilled/bin/bots.cjs",
-      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs",
-      ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
+      "runtime/lib/README.md",
+      "evidence/red/bot-identity-red.txt",
+      "evidence/red/channel-alias-red.txt",
+      "evidence/scenario-runs.md",
+      "evidence/gates.txt",
+      ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/run-context.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/approval.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/status.ts"
     ],
     "entities": [
       {
@@ -69,9 +82,21 @@
         "source": "derived"
       },
       {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -81,9 +106,39 @@
         "source": "derived"
       },
       {
-        "name": "definition.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-identity-red.txt",
+        "kind": "file",
+        "path": "evidence/red/bot-identity-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "channel-alias-red.txt",
+        "kind": "file",
+        "path": "evidence/red/channel-alias-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "gates.txt",
+        "kind": "file",
+        "path": "evidence/gates.txt",
         "source": "derived"
       },
       {
@@ -93,21 +148,39 @@
         "source": "derived"
       },
       {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
+        "name": "definition.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
         "source": "derived"
       },
       {
-        "name": "chat.rs",
-        "kind": "file",
-        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs",
+        "name": "dispatch.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
         "source": "derived"
       },
       {
-        "name": "bot-check.cjs",
-        "kind": "file",
-        "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+        "name": "runner.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+        "source": "derived"
+      },
+      {
+        "name": "run-context.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-context.ts",
+        "source": "derived"
+      },
+      {
+        "name": "approval.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/approval.ts",
+        "source": "derived"
+      },
+      {
+        "name": "status.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
         "source": "derived"
       },
       {
@@ -117,103 +190,46 @@
         "source": "derived"
       },
       {
-        "name": "Parent Spec",
+        "name": "Key Decisions",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Handoff Criteria",
+        "name": "Critical Dependencies",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Phase Context This",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Problem Statement",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Clean Architecture",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
         "source": "derived"
       }
     ],
     "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
     "created_at": "2026-12-05T23:08:40Z",
-    "last_save_at": "2026-12-05T23:14:42.585Z",
+    "last_save_at": "2026-12-06T05:53:14.970Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f00935ab0bb6f1be6ab86fbb87f55f72c541de80049c56b7fdbadebeb05d4e3e",
+    "source_fingerprint": "sha256:46bc2814a5d8eabd2e8936cac41f587c29e663ceb84445959de292ee13278447",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0be3467608af7de95ccc40bda84ac50314ca11bfd4c183dae669e2aca50547ab",
-      "plan.md": "b35992dba215318150eadcf21b6c325062c8150c3a991feed87205f4840c2759",
-      "tasks.md": "dcdd44d0b6f1431005ccea1ce7a1358de733123878a5474fa7990b21df53ed10",
-      "implementation-summary.md": "848acf04faba020d201aadddb504a0267e1f5d6859e0aa0f265e43150553eb9a"
+      "spec.md": "2214aa2910cfbbe1e647a9986f80e95ddcd1dc4d7cec198d57bf6c02a3f25b89",
+      "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
+      "tasks.md": "ab911443d296abbe529801bd01ed2501a0886c5b1466d0b9cb25eab0791d4622",
+      "decision-record.md": "b871583a8a92981bc7f5796f6c47f91e757b2672e743cb2094f8c04a5bdabe80",
+      "implementation-summary.md": "51b21556c9121dd1bd5365e767b0cd54ab55f53a059f7fda503f39a6e03cb9a9"
     },
     "last_active_at": null
   }

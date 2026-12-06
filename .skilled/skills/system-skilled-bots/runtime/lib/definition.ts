@@ -8,7 +8,7 @@
 // back as a refusal with a named reason, never a throw, so a checker can
 // report every bad file instead of stopping at the first.
 
-import { readFileSync } from 'node:fs';
+import { lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { parse as parseYaml } from 'yaml';
@@ -81,6 +81,8 @@ export interface Posture {
 /** A parsed BOT.md, with every machine field resolved and the body kept as text. */
 export interface BotDefinition {
   id: string;
+  /** The name the bot is shown and addressed by beside its id, null when the key is absent. Uniqueness is the checker's. */
+  alias: string | null;
   trigger: Trigger;
   /** The authored routine block, whose first start is `trigger`. Null for a bot that declares `trigger` itself. */
   routine: Routine | null;
@@ -127,6 +129,12 @@ export const DEFAULT_RUNTIME: Readonly<RuntimeBlock> = Object.freeze({ kind: 'na
 /** Bot ids are label-safe: lowercase letters, digits and hyphens, no dots. */
 export const BOT_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
+/** An alias takes the id grammar, so `@<alias>` parses under the same address rule as `@<id>`. */
+export const ALIAS_PATTERN = BOT_ID_PATTERN;
+
+/** The longest alias a definition may declare, so it fits a sidebar cell. */
+export const ALIAS_MAX = 32;
+
 /** The longest secret name a definition may declare, the bound the vault's index keys keep. */
 export const SECRET_NAME_MAX = 64;
 
@@ -138,6 +146,7 @@ const EVENT_EQUALS_MAX_LENGTH = 256;
 
 const FRONTMATTER_KEYS = new Set([
   'id',
+  'alias',
   'trigger',
   'routine',
   'runtime',
@@ -346,6 +355,14 @@ export function parseDefinition(text: string): Result<BotDefinition> {
   if (raw.id === undefined || raw.id === null || raw.id === '') return { ok: false, reason: 'missing-id' };
   if (typeof raw.id !== 'string' || !BOT_ID_PATTERN.test(raw.id)) return { ok: false, reason: 'id-invalid' };
 
+  let alias: string | null = null;
+  if (raw.alias !== undefined && raw.alias !== null) {
+    if (typeof raw.alias !== 'string' || raw.alias.length > ALIAS_MAX || !ALIAS_PATTERN.test(raw.alias)) {
+      return { ok: false, reason: 'alias-invalid', detail: `expected lowercase letters, digits and hyphens, starting with a letter or digit, at most ${ALIAS_MAX} characters` };
+    }
+    alias = raw.alias;
+  }
+
   // One source decides when a bot runs: a routine renders its own trigger, so the two keys never meet.
   let routine: Routine | null = null;
   if (raw.routine !== undefined) {
@@ -436,6 +453,7 @@ export function parseDefinition(text: string): Result<BotDefinition> {
     ok: true,
     value: {
       id: raw.id,
+      alias,
       trigger: trigger.value,
       routine,
       runtime: runtime.value,
@@ -483,7 +501,50 @@ export function readDefinition(path: string): Result<BotDefinition> {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. ISOLATION
+// 4. AGENTS.MD
+// ───────────────────────────────────────────────────────────────────
+
+/** The most bytes a bot's AGENTS.md may hold, so the personality never crowds out a chat's history. */
+export const AGENTS_MD_MAX_BYTES = 8_192;
+
+/** The file name of a bot's personality and standing rules, beside its BOT.md. */
+export const AGENTS_FILE = 'AGENTS.md';
+
+/** A bot's AGENTS.md as read for a prompt: its path relative to the checkout and its trimmed text. */
+export interface AgentsFile {
+  path: string;
+  text: string;
+}
+
+/**
+ * Read a bot's optional AGENTS.md. Only a regular file counts, so the text
+ * never comes from a link to somewhere outside the bot's folder. A missing
+ * file and a file of only white space both read as none, so a bot without one
+ * gets the prompt it always did. Nothing here writes the file.
+ *
+ * @returns The file, null when there is none, or `agents-md-too-large` or `agents-md-unreadable`.
+ */
+export function readAgentsFile(checkoutRoot: string, botId: string): Result<AgentsFile | null> {
+  const relative = `bots/${botId}/${AGENTS_FILE}`;
+  const path = join(checkoutRoot, 'bots', botId, AGENTS_FILE);
+  let bytes: Buffer;
+  try {
+    if (!lstatSync(path).isFile()) return { ok: false, reason: 'agents-md-unreadable', detail: `${relative} is not a regular file` };
+    bytes = readFileSync(path);
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') return { ok: true, value: null };
+    return { ok: false, reason: 'agents-md-unreadable', detail: `${relative}: ${code ?? 'unknown error'}` };
+  }
+  if (bytes.length > AGENTS_MD_MAX_BYTES) {
+    return { ok: false, reason: 'agents-md-too-large', detail: `${relative} holds ${bytes.length} bytes, over ${AGENTS_MD_MAX_BYTES}` };
+  }
+  const text = bytes.toString('utf8').trim();
+  return { ok: true, value: text === '' ? null : { path: relative, text } };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. ISOLATION
 // ───────────────────────────────────────────────────────────────────
 
 /**
@@ -503,7 +564,7 @@ export function resolveIsolation(
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 5. EXECUTOR BOUNDS
+// 6. EXECUTOR BOUNDS
 // ───────────────────────────────────────────────────────────────────
 
 /**

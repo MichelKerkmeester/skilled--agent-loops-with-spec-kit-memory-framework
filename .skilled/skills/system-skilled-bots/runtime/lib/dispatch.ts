@@ -548,14 +548,22 @@ export function recoveryLine(interruptedRunId: string | null): string {
   return `This run recovers ${which} and which may have done part of the work. Before you change anything, check what that run already did, such as files written, commits, messages sent or tickets opened, and do not repeat an action that already happened. Then finish what is left.`;
 }
 
+/** The line that opens a bot's AGENTS.md in its prompt, naming the file it came from. */
+export function agentsHeader(path: string): string {
+  return `--- Bot personality and standing rules: ${path} ---`;
+}
+
 /**
  * The prompt one bot run is dispatched with. The exemption and the decision
  * rule sit in the prompt as well as the environment, because a child that
  * stops to ask and exits 0 would otherwise read as a clean run.
  *
  * The blocks land in one order: the exemption, the spec folder, the working
- * place, the checkout, the memory, the skills, the decision marker, the body
- * and the request prompt. The request prompt of every request whose source is
+ * place, the checkout, the memory, the skills, the decision marker, the
+ * recovery line, the bot's AGENTS.md, the body and the request prompt. The
+ * AGENTS.md text is authored and committed like the body, so it sits beside
+ * the body under a fixed header line rather than in a data block, and the
+ * protocol lines above it still outrank it. The request prompt of every request whose source is
  * not answer sits inside a request block that carries the untrusted label, so
  * a request an event or a chat wrote reads as data. An absent block adds
  * nothing, so a bot with no memory file and no queued request gets the prompt
@@ -589,6 +597,8 @@ export function buildBotPrompt(input: {
   conversation?: boolean;
   /** Set for a recovery run: the interrupted run, or null when it is unknown, so the prompt tells it to check what already happened. */
   recovery?: { runId: string | null } | null;
+  /** The bot's AGENTS.md, its checkout-relative path and text. Absent or null adds nothing. */
+  agents?: { path: string; text: string } | null;
 }): Result<string> {
   const blocks: Array<{ name: string; lines: string[] }> = [
     {
@@ -629,6 +639,10 @@ export function buildBotPrompt(input: {
         input.recovery !== undefined && input.recovery !== null
           ? ['', recoveryLine(input.recovery.runId)]
           : [],
+    },
+    {
+      name: 'agents',
+      lines: input.agents !== undefined && input.agents !== null ? ['', agentsHeader(input.agents.path), input.agents.text] : [],
     },
     { name: 'body', lines: ['', input.body] },
     {

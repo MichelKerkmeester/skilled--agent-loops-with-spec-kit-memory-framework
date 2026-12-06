@@ -9,8 +9,8 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
   - "first-run setup"
-last_updated: "2026-12-02"
-version: 1.0.25.0
+last_updated: "2026-12-06"
+version: 1.0.26.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -472,6 +472,22 @@ Sends each chat message to one bot as one run, keeps the exchange in one append-
 #### Source Files
 
 See [`conversations/bot-conversations.md`](conversations/bot-conversations.md) for the message record, the at-bot address, the prompt block and the transcript, with full implementation and test file listings.
+
+---
+
+### Bot identity and session titles
+
+#### Description
+
+Names each chat conversation by its first message with an operator rename, gives a bot an optional unique alias it is shown and addressed by, and reads an optional per-bot `AGENTS.md` before the body of every run and chat.
+
+#### Current Reality
+
+A conversation's title is the operator's from `bots chat <id> --rename <title>`, kept in `<id>.title.json` beside the conversation file, or else its first human message, address dropped and cut at a word to 60 characters, never one that holds a secret. `--list`, `--list --json` and `--search` show it, and a reset, a delete or a prune drops it. `alias` is an optional `BOT.md` key, unique in the checkout and equal to no id, that `@<alias>` addresses in the CLI and every chat and that replies, notices and the status payload show. An optional `bots/<id>/AGENTS.md`, at most 8,192 bytes and covered by the definition approval, comes after the memory and before the body in every run and chat. Each bot already has its own memory file beside the shared one.
+
+#### Source Files
+
+See [`conversations/bot-identity-and-titles.md`](conversations/bot-identity-and-titles.md) for titles, aliases and the per-bot `AGENTS.md`, with full implementation and test file listings.
 
 ---
 

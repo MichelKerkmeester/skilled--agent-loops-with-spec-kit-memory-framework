@@ -28,7 +28,8 @@ import { buildActivity } from './activity.js';
 import { leaseStartToken, leftoverChildOf, readRunProgress } from './run-control.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCronStarts } from './cron-translator.js';
-import { listBots, readLastChat } from './conversation.js';
+import { botAliases, listBots, readLastChat } from './conversation.js';
+import { readDefinition } from './definition.js';
 import { identityGuard, identityKey } from './identity.js';
 import { checkInstalls, checkInstallsFor, defaultSeams, isBotId, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
 import { printLabel, UNKNOWN } from './launchctl-print.js';
@@ -110,6 +111,8 @@ export interface BotStatusRow {
   kind: 'bot';
   identity: string;
   botId: string;
+  /** The bot's alias, read from `bots/<id>/BOT.md` under the row's present path, null when it has none or the file does not parse. */
+  alias: string | null;
   state: BotRowState;
   flags: BotRowState[];
   path: string | null;
@@ -192,6 +195,8 @@ export interface CheckoutScope {
   bots: string[];
   /** The defined bot this checkout's identity last chatted with, or null. */
   lastBot: string | null;
+  /** Each defined bot's alias by bot id, for the bots that carry one. */
+  aliases: Record<string, string>;
   /**
    * How many open items wait in each other identity this state root serves, so the screen can say
    * that something waits elsewhere. A count only: no question text of another repository travels.
@@ -381,10 +386,13 @@ function botRow(
   if (lastRow !== undefined && runFolderGone(lastRow.runFolder)) flags.push('run-folder-gone');
   const state = BOT_ROW_STATES.find((candidate) => flags.includes(candidate)) ?? 'ok';
 
+  // The alias is display only, so a row whose checkout is gone or whose BOT.md does not parse shows the id.
+  const definition = path !== null && pathState === 'present' && isSafeSegment(botId) ? readDefinition(join(path, 'bots', botId, 'BOT.md')) : null;
   return {
     kind: 'bot',
     identity: context.identity,
     botId,
+    alias: definition !== null && definition.ok ? definition.value.alias : null,
     state,
     flags: flags.length === 0 ? ['ok'] : BOT_ROW_STATES.filter((candidate) => flags.includes(candidate)),
     path,
@@ -541,7 +549,7 @@ export function checkoutScope(checkoutRoot: string, env: NodeJS.ProcessEnv = pro
   const identity = resolved.ok ? resolved.value.identity : null;
   const bots = listBots(checkoutRoot);
   const recorded = identity !== null && stateRoot !== undefined ? readLastChat(stateRoot, identity) : null;
-  return { identity, bots, lastBot: recorded !== null && bots.includes(recorded) ? recorded : null };
+  return { identity, bots, lastBot: recorded !== null && bots.includes(recorded) ? recorded : null, aliases: Object.fromEntries(botAliases(checkoutRoot)) };
 }
 
 /**

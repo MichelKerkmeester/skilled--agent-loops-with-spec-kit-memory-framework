@@ -78,6 +78,8 @@ export const REFUSAL_CAUSES = Object.freeze({
   'skills-over-budget': { reason: 'skills-over-budget', class: 'author' },
   'skill-changed': { reason: 'skill-changed', class: 'operator' },
   'prompt-over-budget': { reason: 'prompt-over-budget', class: 'author' },
+  'agents-md-too-large': { reason: 'agents-md-too-large', class: 'author' },
+  'agents-md-unreadable': { reason: 'agents-md-unreadable', class: 'author' },
   'read-only-unconfined': { reason: 'read-only-unconfined', class: 'environment' },
   'result-ledger-unbound': { reason: 'result-ledger-unbound', class: 'environment' },
   'worktree-refused': { reason: 'worktree-refused', class: 'operator' },

@@ -1,6 +1,10 @@
 ---
 # Bot id: lowercase letters, digits and hyphens. Replace the placeholder; the parser rejects it as written.
 id: <your-bot-id>
+# Optional nickname, same characters as the id, at most 32. The screen, chat replies and notices show it in place
+# of the id, and @<alias> addresses the bot as @<id> does. It must be unique in the checkout and equal no bot id,
+# or the checker fails it. Records, memory and approvals stay keyed by the id. Default: none.
+# alias: ada
 # Required. kind is cron (with expression), queue (with name), git-hook (needs gitHookTrigger in bots/config.json), manual or event (see the event start under routine).
 trigger: {kind: manual}
 # Optional, in place of trigger: say what the bot is for, when it starts (one start, several cron starts
@@ -29,6 +33,9 @@ budget: {maxIterations: 10, maxDurationMinutes: 120, timeoutSeconds: 900}
 enabled: true
 # Default: true. false keeps the shared memory file and this bot's own out of its prompt.
 memory: true
+# Who the bot is and how it behaves (tone, rules, boundaries) goes in an optional bots/<id>/AGENTS.md beside this
+# file, not in a key: every run and chat reads it after the memory and just before the body, up to 8192 bytes.
+# Run bots enable <id> after adding or editing it, because unattended runs and chats use only an approved copy.
 # Default: false. cursor: true hands a cron bot SKILLED_BOT_CURSOR, the value of the last [CURSOR] <value> line
 # its last completed run printed, so a polling bot resumes where it stopped. Only a cron trigger takes it.
 cursor: false

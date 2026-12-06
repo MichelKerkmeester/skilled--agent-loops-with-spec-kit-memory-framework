@@ -1,0 +1,31 @@
+LAUNCH: tmux new-session -d -s bp-agents-md-approval-and-b-stub env -i HOME=$HOME PATH=$PATH TERM=xterm-256color LLMGATEWAY_API_KEY=<redacted> bash --noprofile --norc -c \"cd /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime && VARIANT=stub bash /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions/evidence/runs/BOT-167-stub.sh\"
+ENV:
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+SHLVL=1
+TERM=xterm-256color
+_=/usr/bin/env
+---
+variant: stub
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.oZrG5Cr7ES
+enable: exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+chat: exit=0
+· pb-chat · working…
+pb-chat › failed: definition-drifted
+chat: exit=1
+enable: exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+chat: exit=0
+bots: pb-chat refused before dispatch (agents-md-too-large): bots/pb-chat/AGENTS.md holds 9001 bytes, over 8192
+run: exit=4
+FAIL: agents-md-too-large: bots/pb-chat/AGENTS.md holds 9001 bytes, over 8192
+check: exit=1
+SCENARIO-DONE exit=0

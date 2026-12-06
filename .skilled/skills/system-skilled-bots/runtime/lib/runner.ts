@@ -52,7 +52,7 @@ import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
 import { resolveApps, restoreTreeUtcpConfig, UTCP_CONFIG_NAME, writeRunUtcpConfig } from './apps.js';
 import { CHAT_SOURCE } from './conversation.js';
-import { definitionPath, parseDefinition } from './definition.js';
+import { definitionPath, parseDefinition, readAgentsFile } from './definition.js';
 import { deliverRecord, resolveDeliveryEntries } from './delivery.js';
 import {
   buildBotPrompt,
@@ -119,7 +119,7 @@ import {
 import { readSwitch, setSwitch } from './switches.js';
 
 import type { ExecutorKind } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
-import type { BotDefinition, Delivery } from './definition.js';
+import type { AgentsFile, BotDefinition, Delivery } from './definition.js';
 import type { DeliverySenders } from './delivery.js';
 import type { CommandBuilder, DispatchOutcome, KnownSecrets, SessionPhase, WorkingPlace } from './dispatch.js';
 import type { RunChild } from './run-control.js';
@@ -1531,11 +1531,19 @@ async function runSeeded(
         if (block !== null) memory.push({ path, block });
       }
     }
+    // The bot's AGENTS.md reaches only a freshly composed prompt, as memory does: a resumed run re-sends its parked prompt.
+    let agents: AgentsFile | null = null;
+    if (resumeItem === null) {
+      const read = readAgentsFile(context.checkoutRoot, input.botId);
+      if (!read.ok) return refusalRecord(context.stateRoot, seed, read.reason as RefusalCause, read.detail ?? null, null, nonce);
+      agents = read.value;
+    }
     // Every stored value guards every body, a bot that declares no secret included, because its body could still carry one.
     const allKnown = collectAllKnownSecrets(env, context.checkoutRoot, context.stateRoot, context.identity);
     if (!allKnown.ok) return refusalRecord(context.stateRoot, seed, 'secret-store-unreadable', allKnown.detail ?? null, null, nonce);
     const known = allKnown.value;
     const texts: Array<[string, string]> = [['body', definition.body]];
+    if (agents !== null) texts.push(['AGENTS.md', agents.text]);
     for (const { path, block } of memory) texts.push([`memory ${path}`, block]);
     if (resumeItem !== null) {
       texts.push(['question', resumeItem.question], ['answer', resumeItem.answer?.text ?? '']);
@@ -1670,6 +1678,7 @@ async function runSeeded(
         requestPrompt,
         recovery: request.kind === 'queued' && request.recoveryOf !== undefined ? { runId: request.recoveryOf } : null,
         conversation: conversationRequest,
+        agents,
       });
       if (!built.ok) {
         settleUnusedTree(seed, tree, false, context.checkoutRoot, env);

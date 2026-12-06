@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.54.0
+version: 1.2.55.0
 ---
 
 # Skilled Bots User Guide
@@ -178,7 +178,7 @@ A bot that parks a question adds a second row, `needs-you`, with the item id, th
 
 ## 3. WRITE A BOT
 
-A `BOT.md` carries one frontmatter key per decision. The key set is closed at 17 names: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `cursor`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. A name outside the list is refused with the bare name as the detail:
+A `BOT.md` carries one frontmatter key per decision. The key set is closed at 21 names: `id`, `alias`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `cursor`, `recovery`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `postcheck`, `stall_minutes`, `spec_folder` and `version`. A name outside the list is refused with the bare name as the detail:
 
 ```text
 FAIL: definition.unknown-key: bots/digest/BOT.md: unknown-key (maxTokens)
@@ -190,6 +190,10 @@ This section takes the decisions one at a time and names the refusal you meet wh
 - `cursor` is covered in 3.8.
 - `spec_folder` holds a non-empty string, refused `FAIL: definition.spec_folder-invalid: bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)`. The child reads `Bound spec folder: <path>. Treat it as the answer to the spec folder question.`, or `Bound spec folder: none. Write no spec documents.` when the key is absent.
 - `version` holds `X.Y.Z.W`, refused `FAIL: definition.version-invalid: bots/digest/BOT.md: version-invalid (expected X.Y.Z.W)`. It describes the file and not the bot, so it is checked and dropped.
+
+`alias` gives the bot a nickname. It takes the id's characters, lowercase letters, digits and hyphens, at most 32, and anything else is refused `alias-invalid`. The CLI reply, the working and waiting notices, the chat loop and the terminal chat show it in place of the id, and `@<alias>` addresses the bot wherever `@<id>` does. It must be unique in the checkout and equal no bot id, or the checker prints `FAIL: duplicate-alias: bots/<id>/BOT.md reuses alias <alias> from bots/<other>/BOT.md` or `FAIL: alias-id-clash: bots/<id>/BOT.md: alias <alias> is the id of another bot`. An id always wins, and a message to an alias two bots share is refused `alias-ambiguous`. Run records, memory and approvals stay keyed by the id.
+
+Who the bot is and how it behaves, its tone, rules and boundaries, goes in an optional `bots/<id>/AGENTS.md` beside the `BOT.md`, while the body stays the task. Every run and chat reads it after the memory blocks and just before the body, under `--- Bot personality and standing rules: bots/<id>/AGENTS.md ---`. A blank or missing file adds nothing. Over 8,192 bytes the run is refused `agents-md-too-large`, a link or a folder at the path `agents-md-unreadable`, and a stored secret in it `body-secret` with `AGENTS.md holds a literal of <kind> <name>`. The approval covers it like the `BOT.md`, so after you add or change it run `bots enable <id>` or run the bot by hand once; until then every unattended run and chat refuses `definition-drifted` naming `bots/<id>/AGENTS.md`. The checker prints `PASS: agents-md: bots/<id>/AGENTS.md <n> bytes within 8192`.
 
 ### 3.1 Choose when it starts
 
@@ -798,15 +802,17 @@ Each line starts with the instant, then the speaker. A human line reads `<user> 
 The rest of the verb:
 
 - `--message -` reads the text from stdin, so a long message or a piped file needs no quoting.
-- A message that starts with `@<bot-id>` goes to that bot instead of the one you named. The address stays in the stored text, so the bot reads who was addressed.
+- A message that starts with `@<bot-id>` or `@<alias>` goes to that bot instead of the one you named. The address stays in the stored text, so the bot reads who was addressed. The positional bot may be an alias too, and its conversation is still named after the id. A bot with an alias is shown by it: `ada › <reply>` and `· ada · working…`.
 - `--conversation <name>` keeps the messages in a conversation of that name instead of one named after the bot. A name that is not a safe segment is refused `bots: --conversation takes a safe name` and exits 2.
-- `--list` names the conversations that hold one of the bot's messages, newest first, one `<conversationId>  <channel>  <at>` line each, where the channel is `telegram`, `slack`, `signal`, `whatsapp`, `terminal` or `cli`, and `--list --json` prints `{version, botId, conversations: [{conversationId, lastMessageAt}]}`. It is a read, so it stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. The verb's usage lines are `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`, `chat <id> --search <text> [--json]`, `chat <id> (--reset | --delete) [--conversation <name>]` and `chat <id> --prune --older-than <days>`.
-- `--search <text>` prints every stored message that holds the text in any of the bot's conversations, that is every conversation holding one of its messages, newest first. A shared chat's lines from other people and other bots match too, one `<conversationId>  <at>  <role>  <text>` line each. The match is literal and ignores case, so `.*` finds only the two characters. `--search <text> --json` prints `{version: 1, botId, query, hits: [{conversationId, message}]}`. It is a read, so it stays open inside a bot run, and it takes no `--conversation`.
-- `--reset` removes one conversation, the bot's own or the one `--conversation` names, and prints `removed <id>`. The bot's memory is a different file and stays as it was. The block each finished or quarantined request of that conversation kept is cleared too. Run records, a request still waiting or running, and the chat platform's own copy of the messages stay. `--delete --conversation <name>` does the same for a named conversation. A conversation that is not there prints `bots: no conversation <id>, nothing removed` and still exits 0.
+- `--list` names the conversations that hold one of the bot's messages, newest first, one `<conversationId>  <channel>  <at>  <title>` line each, where the channel is `telegram`, `slack`, `signal`, `whatsapp`, `terminal` or `cli`, and `--list --json` prints `{version, botId, alias, conversations: [{conversationId, lastMessageAt, title, titleSource}]}`. The title is the one you gave with `--rename`, `titleSource` `operator`, or else the first message of the conversation, `titleSource` `auto`: its leading address dropped, its lines joined and cut at a word to 60 characters with `…`. A first message that holds a stored secret value or a token gives no title, and the line then ends after the time. It is a read, so it stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. The verb's usage lines are `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`, `chat <id> --rename <title> [--conversation <name>]`, `chat <id> --search <text> [--json]`, `chat <id> (--reset | --delete) [--conversation <name>]` and `chat <id> --prune --older-than <days>`.
+- `--search <text>` prints every stored message that holds the text in any of the bot's conversations, that is every conversation holding one of its messages, newest first. A shared chat's lines from other people and other bots match too, one `<conversationId> [<title>]  <at>  <role>  <text>` line each, the bracket left out for a conversation with no title. The match is literal and ignores case, so `.*` finds only the two characters. `--search <text> --json` prints `{version: 1, botId, query, hits: [{conversationId, title, message}]}`. It is a read, so it stays open inside a bot run, and it takes no `--conversation`.
+- `--rename <title>` gives the bot's own conversation, or the one `--conversation` names, the title its list and search show, and prints `renamed <id>: <title>`. The title is joined to one line and may hold 80 characters. An empty title exits 2, and a title over 80 characters, one that holds a stored secret value or a token, or a conversation that does not exist is refused `title-too-long`, `title-secret` or `conversation-missing` with exit 4. The title lives in `<id>.title.json` beside the conversation file, which is never changed. A rename is a write, so it is refused inside a bot run like a reset. A Telegram, Slack, Signal or WhatsApp conversation is named by its first message the same way and renamed from here with `--conversation <id from --list>`.
+- `--reset` removes one conversation, the bot's own or the one `--conversation` names, and prints `removed <id>`. A title you gave goes with it, so the next first message names the conversation again. The bot's memory is a different file and stays as it was. The block each finished or quarantined request of that conversation kept is cleared too. Run records, a request still waiting or running, and the chat platform's own copy of the messages stay. `--delete --conversation <name>` does the same for a named conversation. A conversation that is not there prints `bots: no conversation <id>, nothing removed` and still exits 0.
 - `--prune --older-than <days>` removes every conversation of the bot whose newest message is older than that many days, one `removed <id>` line each. The count is a whole number from 1; a missing or bad count is refused with exit 2 before anything is removed. Nothing expires on its own, so this is the one way to age history out. Run it by hand or from your own cron entry, never from a bot: reset, delete and prune are each refused inside a bot run with `bots: child-write-refused: chat runs no write inside a bot run` and exit 2.
 
 ```bash
 bots chat digest --search "release date"
+bots chat digest --rename "Release notes"
 bots chat digest --reset
 bots chat digest --prune --older-than 90
 ```
@@ -1852,7 +1858,7 @@ One limit shapes every recipe below, so read it first. A bot cannot start, queue
 
 The thirteen `Yes` rows are the parts you build with. The two `No` rows are the shapes people ask for first. A standing grant covers one kind of action for a while, and a workflow file chains bots from the drain.
 
-A `BOT.md` holds seventeen frontmatter keys and none of them names a second bot: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `cursor`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. A key outside that set is refused `unknown-key`. A workflow is not a `BOT.md` key at all: it is a separate file at `bots/<workflow-id>.workflow.yaml`.
+A `BOT.md` holds twenty-one frontmatter keys and none of them names a second bot: `id`, `alias`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `cursor`, `recovery`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `postcheck`, `stall_minutes`, `spec_folder` and `version`. A key outside that set is refused `unknown-key`. A workflow is not a `BOT.md` key at all: it is a separate file at `bots/<workflow-id>.workflow.yaml`.
 
 The refusal is the same for every verb that would change another bot's state. `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain` and `schedule` print `bots: child-write-refused` and exit 2 when they are called from inside a run. `setup`, `intake`, `grants`, `workflow approve`, `channel`, `remember`, `chat`, `status --unregister`, `status --rebuild` and `secret` add their own detail after the same name, such as `bots: child-write-refused: remember runs no write inside a bot run`. `intake` is refused by its own check first, so it always prints the detail form. The read forms stay open, so a bot can still read `bots status`, `bots status --json`, `bots status --all`, `bots inbox`, `bots remember --list`, `bots chat --transcript`, `bots chat --list`, `bots secret list`, `bots channel list` and `bots workflow check`. `bots grants list` is refused, list form included.
 
@@ -2536,7 +2542,7 @@ A run can carry three kinds of extra material: facts you confirmed, skill bodies
 
 ### 9.1 Memory
 
-`bots remember <fact>` appends one line to the shared memory file, which every bot under your state root reads, whichever repository it belongs to. `--bot <id>` writes that bot's own file instead, and only that bot reads it. The shared file is `<state-root>/memory/shared.md`.
+`bots remember <fact>` appends one line to the shared memory file, which every bot under your state root reads, whichever repository it belongs to. `--bot <id>` writes that bot's own file instead, and only that bot reads it. The shared file is `<state-root>/memory/shared.md`. So every bot already has two memory files, the shared one and its own, and both reach every run and chat while `memory` is `true`, the default: the shared file's block first, then the bot's own, both before the bot's `AGENTS.md` and its body. Memory is keyed by the bot id, never the alias. Memory is what runs and `bots remember` add; `AGENTS.md` is what you author about who the bot is.
 
 ```bash
 bots remember "The weekly report goes out on Friday."

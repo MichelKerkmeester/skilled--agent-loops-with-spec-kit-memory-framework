@@ -80,10 +80,16 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored by `/create:goal` phase-add | Done | `check-goal.cjs` on this child, recorded in the commit that added this file |
+| Runtime half: titles, rename, alias, `AGENTS.md` | Done | `evidence/red/` red, then green; `runtime/tests/bot-identity.vitest.ts` 15 passed |
+| Runtime scenarios BOT-160 to BOT-167 | Done | `evidence/scenario-runs.md`: 16 final rows PASS on stub and pi |
+| Runtime gate | Done | `evidence/gates.txt`: 1830 passed in 96 files, typecheck 0, validator 134/0, strict PASSED |
+| Crate half | Pending | Worktree 656 after child 007 |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
 | `spec.md` filled from Q159 to Q162 before the goal | The scaffold carried no requirements, so the goal had no source; the builder deepens it |
+| Criterion 1 says `bots chat --list` with no bot | The CLI needs the bot: `bots chat <bot> --list`; the scenarios and docs use that form |
+| The brief said the key set goes from 17 to 18 | The code already held 20 keys, so it is now 21 and every doc list matches the code (ADR-002) |
 <!-- /ANCHOR:log -->

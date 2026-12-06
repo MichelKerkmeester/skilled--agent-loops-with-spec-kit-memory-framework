@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots chat"
   - "chat transcript"
   - "at-bot routing"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Bot conversations (bots chat)
@@ -53,7 +53,7 @@ Nothing expires on its own. `bots chat <id> --search <text>` finds every stored 
 
 ### The Transcript
 
-`bots chat <id> --transcript` prints the stored messages verbatim, one line each, and `--transcript --json` prints one object carrying the version, the conversation id and the messages. `bots chat <id> --list` prints the conversations that hold one of the bot's messages, newest first, one line each naming the conversation, its channel and the time of its newest message, and `--list --json` prints one object carrying the version, the bot id and the conversations, each with its id and that time. A human message that no bot message follows reads `(no reply yet)`, so a message appended before its run was enqueued is reported rather than dispatched a second time. A line that did not parse is counted on stderr and never printed as a message.
+`bots chat <id> --transcript` prints the stored messages verbatim, one line each, and `--transcript --json` prints one object carrying the version, the conversation id and the messages. `bots chat <id> --list` prints the conversations that hold one of the bot's messages, newest first, one line each naming the conversation, its channel, the time of its newest message and its title, and `--list --json` prints one object carrying the version, the bot id, the bot's alias and the conversations, each with its id, that time, its title and where the title came from. Titles, `--rename` and aliases are described in [bot-identity-and-titles.md](bot-identity-and-titles.md). A human message that no bot message follows reads `(no reply yet)`, so a message appended before its run was enqueued is reported rather than dispatched a second time. A line that did not parse is counted on stderr and never printed as a message.
 
 ---
 

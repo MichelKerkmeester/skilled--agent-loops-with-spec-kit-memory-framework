@@ -2,12 +2,13 @@
 // MODULE: Definition Approval
 // ───────────────────────────────────────────────────────────────────
 //
-// A run with write access to the checkout can edit its own BOT.md or the
-// repository's bots/config.json, and the next unattended fire would obey the
-// edit: a precheck it rewrote runs as plain shell, an isolation it dropped
-// goes unenforced. So an unattended run (a scheduled fire, a queued request,
-// a resume) runs only the exact bytes an operator approved. Approval is a
-// hash of both files, kept under the user-level state root where no run can
+// A run with write access to the checkout can edit its own BOT.md, its
+// AGENTS.md or the repository's bots/config.json, and the next unattended
+// fire would obey the edit: a precheck it rewrote runs as plain shell, an
+// isolation it dropped goes unenforced, a personality it rewrote reaches
+// every prompt. So an unattended run (a scheduled fire, a queued request, a
+// resume) runs only the exact bytes an operator approved. Approval is a hash
+// of the three files, kept under the user-level state root where no run can
 // write, and it is written only at the points an operator acts: installing a
 // schedule, enabling a bot, and running a bot by hand. A manual run is never
 // refused for drift, because the operator typing it is the approval.
@@ -32,6 +33,8 @@ export interface DefinitionApproval {
   botId: string;
   definitionDigest: string;
   configDigest: string;
+  /** The digest of the bot's AGENTS.md, or `absent`. An approval written before the field existed reads as `absent`. */
+  agentsDigest?: string;
   approvedAt: string;
   approvedBy: ApprovalSource;
 }
@@ -69,6 +72,15 @@ function fileDigest(path: string): string {
   }
 }
 
+/**
+ * The digest of a bot's `AGENTS.md`. A run with write access could edit it
+ * as it could edit BOT.md, and every later prompt would carry the edit, so it
+ * is approved with the definition.
+ */
+export function agentsDigest(checkoutRoot: string, botId: string): string {
+  return fileDigest(join(checkoutRoot, 'bots', botId, 'AGENTS.md'));
+}
+
 /** The digest of a checkout's `bots/config.json`. */
 export function configDigest(checkoutRoot: string): string {
   return fileDigest(join(checkoutRoot, CONFIG_RELATIVE));
@@ -99,6 +111,7 @@ export function approveDefinition(input: ApprovalInput & { definitionDigest: str
     botId: input.botId,
     definitionDigest: input.definitionDigest,
     configDigest: configDigest(input.checkoutRoot),
+    agentsDigest: agentsDigest(input.checkoutRoot, input.botId),
     approvedAt: (input.now ?? new Date()).toISOString(),
     approvedBy: input.by,
   };
@@ -137,6 +150,7 @@ export function checkApproval(input: ApprovalInput & { definitionDigest: string 
   const changed = [
     ...(approval.definitionDigest !== input.definitionDigest ? [`bots/${input.botId}/BOT.md`] : []),
     ...(approval.configDigest !== configDigest(input.checkoutRoot) ? [CONFIG_RELATIVE] : []),
+    ...((approval.agentsDigest ?? ABSENT_DIGEST) !== agentsDigest(input.checkoutRoot, input.botId) ? [`bots/${input.botId}/AGENTS.md`] : []),
   ];
   if (changed.length === 0) return null;
   return {

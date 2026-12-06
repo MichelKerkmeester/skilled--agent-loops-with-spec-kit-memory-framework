@@ -4349,3 +4349,19 @@ describe('channel history: which conversation a reply lands in', () => {
     expect(queuedTexts(world)).toContain(RESET_REPLY);
   }, 120_000);
 });
+
+describe('channel chats: an alias addresses the bot as its id does', () => {
+  for (const channel of NETWORK_CHANNELS) {
+    it(`${channel}: @<alias> stores and queues the message under the bot id`, async () => {
+      const world = botWorld();
+      const chat = await chatDriver(world, channel);
+      writeBot(world, 'digest', bot('digest', null).replace('isolation: shared\n', 'isolation: shared\nalias: dee\n'));
+      await chat.send('@dee ALIAS-MSG-1 hello');
+      expect(chatRequests(world).map((request) => request.workflowId)).toEqual(['digest']);
+      const stored = storedMessages(world, chat.conversationId());
+      expect(stored).toHaveLength(1);
+      expect(stored[0]).toMatchObject({ botId: 'digest', text: '@dee ALIAS-MSG-1 hello' });
+      await chat.close();
+    }, 120_000);
+  }
+});
