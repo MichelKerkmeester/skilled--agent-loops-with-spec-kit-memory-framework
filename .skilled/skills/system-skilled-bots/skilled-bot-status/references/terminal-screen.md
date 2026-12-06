@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.54.0
+version: 1.0.55.0
 ---
 
 # Bots Terminal Screen
@@ -126,7 +126,7 @@ The selection is the pane's row key and never a row index, so the 5-second poll 
 
 `Enter` drills on Activity and Routines. On Activity it opens the oldest open inbox item of the bot a `needs_you` row names, and a row in any other state does nothing. On Routines it shows the routine's last run on Activity, and a routine with no last run does nothing.
 
-After a drill, `Esc` in the main screen or the inbox returns to the tab and row the drill left. Until then the status bar shows `Esc back` and the tab bar shows a muted crumb after the tabs, for example `from Routines`, where the bar still fits it. On a narrow bar the crumb gives way, so the tab labels and the header's right-hand text stay. The one exception is the read age: a full row with a drill pending drops the read age to keep the crumb, while a stale or failed flag keeps its place. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next `Esc` returns. A tab key (`Alt+1..4`, `[` or `]`) or the menu's `bot` command drops the way back. With no drill pending `Esc` does nothing there.
+After a drill, `Esc` in the main screen or the inbox returns to the tab and row the drill left. Until then the status bar shows `Esc back` and the tab bar shows a muted crumb after the tabs, for example `from Routines`, where the bar still fits it. On a narrow bar the crumb gives way, so the tab labels and the header's right-hand text stay. The one exception is the read age: a full row with a drill pending drops the read age to keep the crumb, while a warning flag or the `<n> waiting elsewhere` count keeps its place. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next `Esc` returns. A tab key (`Alt+1..4`, `[` or `]`) or the menu's `bot` command drops the way back. With no drill pending `Esc` does nothing there.
 
 ### The Detail Keys
 
@@ -233,7 +233,7 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `Down` | chat, picking | Move the picker down one row, through the bots and the conversations under the chosen bot | `↑↓ select` | 1 |
 | `Enter` | chat, picking | Choose the bot on a bot row, or read the conversation the row names | `Enter choose` | 1 |
 | `Esc` | chat, picking | Return to main and keep the bot chosen before | `Esc close` | 1 |
-| `Ctrl+C` | chat, picking | Return to main and keep the bot chosen before | `Ctrl+C close` | 2 |
+| `Ctrl+C` | chat, picking | Return to main and keep the bot chosen before | `Ctrl+C close` | 2, not drawn: `Esc close` holds its action |
 | `Ctrl+L` | chat | Repaint the whole screen, changing no state | `Ctrl+L redraw` | help |
 | `Ctrl+Z` | chat | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | chat | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
@@ -270,7 +270,7 @@ While the filter is open every printable key is text, so `[`, `]` and `?` filter
 | `PgDn` | help | Scroll the panel down one page | `PgUp/PgDn page` | help |
 | `?` | help | Close the panel | `Esc/? close` | 1 |
 | `Esc` | help | Close the panel | `Esc/? close` | 1 |
-| `Ctrl+C` | help | Close the panel | `Ctrl+C close` | 2 |
+| `Ctrl+C` | help | Close the panel | `Ctrl+C close` | 2, not drawn: `Esc/? close` holds its action |
 | `Ctrl+L` | help | Repaint the whole screen, changing no state | `Ctrl+L redraw` | help |
 | `Ctrl+Z` | help | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | help | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
@@ -750,7 +750,7 @@ A read that exits 0 and writes stderr still returns its payload, with the first 
 
 The input thread sends a `Tick` every 250 ms while a chat send is out, and each second otherwise, and the reducer's own cadence issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. A key, a paste, a landed answer, a verb or a chat send, a failed read and a read whose rows changed all bring the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. The tick is once a second rather than once every 5 seconds so the read age at the tab strip's right edge moves in whole seconds.
 
-The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, Activity, the Routines surface on that tab and then the status payload, in one call. Activity is read on every tab because the finished-run line on the status bar and the read age at the tab strip's right edge both come from it. The chat surface is read only when a bot is chosen.
+The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, Activity, the Routines surface on that tab and then the status payload, in one call. Activity is read on every tab because the finished-run line on the status bar comes from it. The chat surface is read only when a bot is chosen.
 
 When the inbox and at least one other surface are due, the refresh issues one `inbox --json --with <tab>,status` call, so one child answers them all and a refresh costs one process rather than one per surface. The chat tab keeps its own `chat --transcript` child beside it, and a surface that is the only one due keeps its plain read.
 

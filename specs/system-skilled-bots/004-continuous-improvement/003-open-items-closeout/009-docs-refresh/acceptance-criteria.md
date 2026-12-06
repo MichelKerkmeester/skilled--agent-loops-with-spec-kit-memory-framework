@@ -64,7 +64,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-008 | REQ-006 | Given the playbook, When the validator runs, Then it prints `scenarios=160`, `operator=154` and `violations=0` | `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=160 categories=19 operator=154 routing_gold_excluded=6 violations=0 warnings=0` | Met | - |
 | AC-009 | REQ-007 | Given the hub description of 128 characters, When strict packaging and `parent-skill-check.cjs` run, Then both pass with no description warning | `package_skill.py --check --strict` prints `Result: PASS` with no description warning, `parent-skill-check.cjs .skilled/skills/system-skilled-bots` prints `OK ... 0 warnings`, and the hub manifest re-minted for the new description reads `fresh` in `compiled-route-guard.cjs` | Met | - |
 | AC-010 | REQ-001 | Given the close gate, When `npm test`, `npm run typecheck`, `cargo test`, `cargo fmt --check` and `cargo clippy -D warnings` run, Then each exits 0 | `npm test` through `suite-lock.sh`: `Tests  1885 passed (1885)`, baseline 1884 plus the new case. `npm run typecheck` exit 0. `cargo test --locked`: 16 `test result: ok`, 0 failed. `cargo fmt --check` exit 0. `cargo clippy --all-targets -- -D warnings` exit 0 | Met | - |
-| AC-011 | REQ-001 | Given the child, When the coordinator reviews it, Then the review accepts it | Coordinator review | Pending | - |
+| AC-011 | REQ-001 | Given the child, When the coordinator reviews it, Then the review accepts it | Four Opus 5.5 medium reviews. Round 1 found 0 P0, 2 P1 and 7 P2 on `99c35c4ee0c`, round 2 found 2 P1 and 3 P2 on `483d2458554`, round 3 found 1 P1 and 7 P2 on `b6f67765426`, each fixed. Round 4 on `615d6c43795` printed `VERDICT PASS P0=0 P1=0 P2=3`, and its three P2 replacements are applied | Met | - |
 
 ### Status values
 
@@ -91,5 +91,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** No
 
-AC-001 is unmet until the confirming alignment run reads the docs after the provider cap resets, and AC-011 waits on the coordinator's review.
+AC-001 is unmet until the confirming alignment run reads the docs after the provider cap resets.
 <!-- /ANCHOR:closure -->
