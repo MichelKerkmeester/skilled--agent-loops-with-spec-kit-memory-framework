@@ -116,7 +116,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 | 8 | 008-other-recommendations/ | Items 4.1 to 4.4 and 4.6 to 4.9, including the release binaries and systemd timers (Q142) | In Progress |
 | 9 | 009-docs-refresh/ | Item 4.5, the Activity frame, the chat flow, the "Do not adopt" record, the final screenshot refresh | Pending |
 | 10 | 010-final-gate-and-merge/ | Full gate, the merge into `main`, worktree removal | Pending |
-| 11 | 011-bot-identity-and-sessions/ | Session titles with rename (Q160), a unique `alias` per bot shown everywhere and addressable as `@alias` (Q161), an optional per-bot `AGENTS.md` before every run and chat (Q162). Built after 005 and 007, before 009 (Q159) | Pending |
+| 11 | 011-bot-identity-and-sessions/ | Session titles with rename (Q160), a unique `alias` per bot shown everywhere and addressable as `@alias` (Q161), an optional per-bot `AGENTS.md` before every run and chat (Q162). Built after 005 and 007, before 009 (Q159) | Complete |
 
 ### Phase Transition Rules
 

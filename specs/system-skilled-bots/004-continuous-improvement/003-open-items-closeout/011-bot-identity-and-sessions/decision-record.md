@@ -24,7 +24,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "design-011-bot-identity-and-sessions"
       parent_session_id: null
-    completion_pct: 50
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -450,3 +450,113 @@ Q159 says memory needs no new work unless the design shows a gap. Each bot has i
 **How to roll back**: nothing to roll back.
 <!-- /ANCHOR:adr-004-impl -->
 <!-- /ANCHOR:adr-004 -->
+
+---
+
+<!-- ANCHOR:adr-005 -->
+## ADR-005: The screen draws a bot's alias in place of its id and keeps the id where a bot is picked or examined
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-06 |
+| **Deciders** | Crate lane of child 011, against Q157, Q160 and Q161 |
+
+---
+
+<!-- ANCHOR:adr-005-context -->
+### Context
+
+Q161 asks the screen to show a bot's alias and to take `@<alias>` where it takes `@<id>`, and Q160 asks the Chat tab to show each conversation's title and rename it with a key. Before this change the crate drew `row.bot_id` at every site that names a bot: the full bots column and its one-letter tile (`runtime/bots-tui/src/components/sidebar.rs:292-295`), the compact tiles from `tile_labels` over the ids (`sidebar.rs:473`), the Activity row (`components/activity_row.rs:186`), the Inbox bot line (`components/inbox_row.rs:142`), a turn's facts line (`components/turn.rs:78-96`), the pane title (`components/pane_title.rs:106-110`), the composer and its rule (`components/composer.rs:36-38`, `composer.rs:232`), the working line, the finished-run line (`components/status_line.rs:54`) and the desktop notices (`src/app.rs:565`, `app.rs:598`). The picker drew a named conversation by its id (`components/picker_row.rs:70-90`), and the conversation list was read only when the picker opened (`update/chat.rs:425`). Q157's compact tile is the shortest leading part of a name no other listed bot shares. The runtime half added `alias` on each status bot row, the `checkout.aliases` map and `title` with `titleSource` on each list entry (`implementation-summary.md`, Payload Contract For The Crate Half), and the alias grammar `^[a-z0-9][a-z0-9-]*$` with at most 32 characters (ADR-002).
+
+### Constraints
+
+- The id is what every CLI verb takes, so an operator must be able to read it on screen.
+- A payload's text is untrusted: an alias or a title may hold anything a bug or a hand edit put there.
+- No existing frame may change for a bot with no alias or a conversation with no title.
+<!-- /ANCHOR:adr-005-context -->
+
+---
+
+<!-- ANCHOR:adr-005-decision -->
+### Decision
+
+**We chose**: one lookup, `state::bot_name`, that every site naming a bot draws through, giving the alias when the status read carries one the runtime could have written and the id otherwise, plus `state::bot_name_with_id`, `<alias> (<id>)`, at the sites where a bot is picked or examined.
+
+**How it works**:
+- **Alias source**: the bot's status row `alias`, else `checkout.aliases`. An alias outside the runtime's grammar, an escape, a capital, a space or over 32 characters, is not drawn as a name, and the bot reads by its id.
+- **Alias trusted only when unique**: only the checker refuses a clash, and it may not have run, so the screen applies the CLI's rule itself. An alias equal to any listed bot's id, its own included, or carried by two listed bots, is not drawn and not offered in the at-sign list, and each bot reads by its id. A drawn name therefore always leads to the bot it is drawn for (review r1, P1-1).
+- **Alias in place of the id**: the full bots column and its tile letter, the compact tiles, the Activity rows, the Inbox bot line, the Routines rows, a turn's facts line (`ada → helper`, `helper · now`), the working line, the welcome block of an empty conversation, the Chat ask row (`helper asks: ...`), the composer's hint and rule, the pane title, the Chat fields' `last reply`, the finished-run line, the queued-line note and the desktop notices.
+- **Id kept in reach**: the picker's bot row, the Activity, Inbox and Routines detail heads, the three detail-dock heads, the answer panel's head and the Chat fields' `bot` and `default bot` lines read `<alias> (<id>)`. The Chat fields' `conversation` line keeps the conversation id, and every write confirmation names both: the grant row and the grant question read `from <alias> (<id>)`, and the command menu's confirm line reads `Send bots <verb> to <alias> (<id>)?`. A bot with no alias keeps `Send bots <verb> -- <id>?`, the command as sent. This was first written as the id alone; the coordinator ruled at review r1 (P2-6) that every write confirmation names both, which meets Q161 and still names the bound id.
+- **Q157 over what is drawn**: `tile_labels` runs over the shown names, so two aliases that share a first letter take two letters (`ada` and `abe` read `AD` and `AB`), and an alias that shares nothing reads one letter.
+- **Titles**: the pane title reads `<bot> · <title> · <n> messages`, the picker's named conversation row reads `<title> (<name>)`, and the Chat fields add `title`. `text::title_line` cleans a title again before it draws: control characters become one space, format characters (bidi marks and isolates, zero-width space, word joiner, byte-order mark, soft hyphen, tag characters) leave, the zero-width joiner and non-joiner stay for emoji, white space runs become one space, at most 320 characters are kept, and the existing `clip` cuts by display cells with the ellipsis.
+- **The list read**: the list is read when a transcript read of the chosen bot lands while that bot's list was never read, or while the list lacks a conversation that now has messages, and after a rename lands, besides the picker's opening read. A conversation with no message asks for nothing on later polls. A list read the screen asks for on its own is quiet: its failure draws no line, because a title is a nicety and a failure line would replace the notice the operator is reading, and it is asked once per bot, conversation and message count, so a list that keeps failing is not read on every poll.
+- **Rename**: `t` on the Chat tab at rest opens a prompt in the row above the composer, `Enter` runs `bots chat --rename <title> [--conversation <name>] --repo <checkout> -- <bot>` on the read worker as a write with the 30-second bound, `Esc` cancels, and the CLI's refusal line shows on the notice row as `Source::Rename`. The prompt sends what was typed, so the CLI's own rules stay the only copy. A paste fills it as one line. On a narrow pane it keeps the end of the typed text and its caret in view and drops its key words first. It closes whenever the conversation on screen changes by any path, a bots-column click cannot reach a bot row while it is open, and an `Enter` that meets a prompt for another conversation renames nothing, so a rename always names the conversation shown when `Enter` is pressed (review r1, P0-1).
+- **`@<alias>`**: the composer already sends the draft as typed and the CLI resolves the alias, so nothing refuses or re-colours it. The at-sign list offers each listed bot's alias and then its id as `@<name>` rows, ahead of the files, once a letter follows the `@`; a bare `@` still lists files alone. The rule is kept as built, by coordinator ruling at review r1 (P2-5): the bot rows lead only when the typed prefix matches a bot name, an alias or an id, and typed text no bot name starts with lists the files first and alone, as before. In a checkout without aliases a prefix that matches an id does put `@<id>` first, by design, because addressing a bot is the more likely intent once the typed text names one.
+<!-- /ANCHOR:adr-005-decision -->
+
+---
+
+<!-- ANCHOR:adr-005-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Alias in place, `<alias> (<id>)` where a bot is picked or examined** | Every list reads by the chosen name; the id is one key away; no list gets wider | The id is not on the list rows themselves | 9/10 |
+| `<alias> (<id>)` everywhere | The id is always on screen | A 30-column bots column and an 80-column row lose most of a name to the id | 4/10 |
+| Alias only, the id nowhere | Shortest | An operator cannot read the id the CLI takes | 2/10 |
+| Tiles from the ids under an alias name | Tiles never change when an alias is set | A tile reads letters the operator does not see in the name beside it, against Q157's point | 3/10 |
+
+**Why this one**: it shows the name the operator chose wherever a bot is read, and the id wherever the operator is about to act on one.
+<!-- /ANCHOR:adr-005-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-005-consequences -->
+### Consequences
+
+**What improves**:
+- The screen names a bot and a conversation the way the operator named them, and a conversation is renamed without leaving the screen.
+
+**What it costs**:
+- Each site that names a bot reads the status rows once per draw. Mitigation: a checkout holds a handful of bots, and the lookup is a linear scan of rows the frame already walks.
+- The status bar's second key line gains `t title`, and the help panel lists one more row, so the published screenshots move; Q165 leaves their re-capture to child 009.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A title starting with `-` is refused by the CLI's option parser (`option --rename needs a value`) | L | The screen shows the refusal on the notice row; the runtime lane's fix adds `rename` to the CLI's free-text options and closes it |
+| Two bots carry one alias, or an alias is another bot's id, in a checkout that skipped the checker | L | The screen draws neither alias and reads each bot by its id, as the CLI resolves an id first and refuses `alias-ambiguous` |
+<!-- /ANCHOR:adr-005-consequences -->
+
+---
+
+<!-- ANCHOR:adr-005-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Every site drew `bot_id` before this change (Context) |
+| 2 | **Beyond Local Maxima?** | PASS | Four options weighed above |
+| 3 | **Sufficient?** | PASS | One lookup, one cleaner, one prompt, one list trigger |
+| 4 | **Fits Goal?** | PASS | Goal D1 and D2 |
+| 5 | **Open Horizons?** | PASS | A later site that names a bot calls the same lookup |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-005-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-005-impl -->
+### Implementation
+
+**What changes**:
+- `runtime/bots-tui/src/state/identity.rs` (new), `src/text/mod.rs` (`title_line`), `src/model.rs` (the additive fields), the components that name a bot, `src/keys/chat.rs` (the `t` row), `src/update/chat.rs` (prompt, reply, list trigger), `src/data.rs` and `src/cli/` (the rename write).
+- `tests/chat/identity.rs` (26 cases), `tests/fixtures/payloads/chat-list.json` (the new fields), and the frame and key goldens for the new key label.
+
+**How to roll back**: revert the commit. The payload fields are additive, so an older screen ignores them.
+<!-- /ANCHOR:adr-005-impl -->
+<!-- /ANCHOR:adr-005 -->

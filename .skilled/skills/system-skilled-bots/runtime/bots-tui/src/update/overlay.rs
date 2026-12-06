@@ -1341,7 +1341,13 @@ mod on_overlay_action {
             ]
         );
         assert_eq!(
-            row_label(overlay, ListRow::Grant, GRANT_NOW, utc),
+            row_label(
+                overlay,
+                ListRow::Grant,
+                &overlay.item.bot_id,
+                GRANT_NOW,
+                utc
+            ),
             "Approve and stop asking for send from hello until 22:14"
         );
 
@@ -1409,11 +1415,23 @@ mod on_overlay_action {
         let mut state = grant_state(80, 24);
         let overlay = state.overlay.as_ref().expect("the overlay is open");
         assert_eq!(
-            row_label(overlay, ListRow::Grant, GRANT_NOW, utc),
+            row_label(
+                overlay,
+                ListRow::Grant,
+                &overlay.item.bot_id,
+                GRANT_NOW,
+                utc
+            ),
             "Approve and stop asking for send from hello until 22:14"
         );
         assert_eq!(
-            row_label(overlay, ListRow::Grant, GRANT_NOW, plus_hour),
+            row_label(
+                overlay,
+                ListRow::Grant,
+                &overlay.item.bot_id,
+                GRANT_NOW,
+                plus_hour
+            ),
             "Approve and stop asking for send from hello until 23:14"
         );
 

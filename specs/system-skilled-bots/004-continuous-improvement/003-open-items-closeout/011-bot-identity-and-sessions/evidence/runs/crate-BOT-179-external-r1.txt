@@ -1,0 +1,23 @@
+**PASS** for BOT-179 with `VARIANT=external`. All three pane titles held in order, the rename survived the third message, and the list JSON carried `"titleSource": "operator"`. A real external model answered both messages.
+
+1. Boot. The block ran unchanged from `$R/block.sh` and printed `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NP44ukK4NR`, then `enable pb-chat: exit=0`, `enable pb-hal: exit=0` and `enable pb-plain: exit=0`, after `Finished \`release\` profile [optimized] target(s) in 0.08s` and `exit=0`. The screen opened at 140x30 already resolved to pb-chat, with `pb-chat · 3 bots ready` in the body, so no picker step was needed.
+
+2. Turn 1. I typed `Plan the release notes for Friday` and pressed Enter. Three seconds after Enter the rule read `helper · 2 messages`, then about four seconds later it read `helper · Plan the release notes for Friday · 2 messages`. The reply bubble read `• Draft Friday's release notes by listing the new features, bug fixes, and known issues, then circulate them for review by Thursday.` Expected signal: seen.
+
+3. Turn 2. `Esc` then `t` opened the box `title: _ · Enter rename · Esc cancel`. After typing, it read `title: Release notes_ · Enter rename · Esc cancel`, and Enter produced `Renamed to Release notes` at the right end of the status bar with the rule at `helper · Release notes · 2 messages`. Both expected signals: seen.
+
+4. Turn 3. Enter, `What goes in first?`, Enter. The rule first read `helper · Release notes · 3 messages · working`, then `helper · Release notes · 4 messages`, and it still read exactly that ten seconds later. The reply bubble read `• New features typically go in first, followed by bug fixes and then known issues.` Expected signal: seen, and the operator title was not replaced.
+
+5. Turn 4. `Esc` and Ctrl+D to exit, the shell returned (`bash-3.2$` on line 13 of final.txt), and `"$W/pbots" chat pb-chat --list --json` printed `"conversationId": "pb-chat"` with `"title": "Release notes"` and `"titleSource": "operator"`. Expected signal: seen.
+
+External variant: a real reply landed twice and no bot run was dispatched, since chat messages do not create runs. Both answers were natural sentences rather than the stub's `stub done`. The pane also showed `Warning: No project session found with id 'aa4fbebb-0e08-40f5-8242-5fe464baa116'; creating a new sessi…` from the cli-pi invocation, which is not a graded signal.
+
+Testing notes, so the parent can weigh the evidence:
+- Two of my own tool calls were rejected before they ran by the Pi harness's own dispatch guard, the polling call issued right after turn 1's Enter and the variable-based cleanup call. I re-sent Enter separately and re-ran cleanup with literal paths. Neither touched the app under test, and the capture after the re-send showed the message still unsent in the input line, which confirms the rejected call had no effect.
+- Sending Ctrl+D twice as two separate `send-keys` calls only re-armed the hint (`Second Ctrl+D quits` on each), and sending both keys in one call quit the screen. Not a graded signal.
+
+Cleanup and state: my tmux server is killed, the world at the printed path was removed with `clean-path.sh` which exited 0 and the path no longer exists, and the scenario's own cleanup block was not run. The repository is untouched, `git status --porcelain` printed 0 lines, and I wrote only inside the run folder.
+
+Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/179-external-run`): `block.sh`, `boot.txt`, `final.txt`, `world.txt`, `turn-1-pre.txt`, `turn-1.txt`, `turn-2.txt`, `turn-3.txt`, `turn-4.txt`, `turn-4b.txt`, `turn-4-tail.txt`.
+
+Yours: record PASS for BOT-179 external in the packet's evidence rows, since I am barred from writing outside `$R`.

@@ -108,6 +108,15 @@ pub const CHAT_ROWS: &[Row] = &[
         line: FooterLine::Two,
     },
     Row {
+        context: Context::Main,
+        key: KeyMatch::Exact(Key::Char('t')),
+        when: &[When::ChatTab],
+        action: Action::RenameConversation,
+        label: "t title",
+        description: "Rename the conversation on screen",
+        line: FooterLine::Two,
+    },
+    Row {
         context: Context::Chat,
         key: KeyMatch::Exact(Key::Enter),
         when: &[When::Typing, When::AfterBackslash],
@@ -231,8 +240,7 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[When::Typing, When::WordStart],
         action: Action::OpenFileList,
         label: "@ file",
-        description:
-            "At a word start, open a list of the folder's files and insert the chosen path",
+        description: "At a word start, list bot names and files, Enter inserts the chosen one",
         line: FooterLine::Help,
     },
     Row {

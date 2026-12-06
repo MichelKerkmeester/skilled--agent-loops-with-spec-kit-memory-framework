@@ -176,6 +176,32 @@ pub fn send_verb(
     )
 }
 
+/// Renames one conversation of a bot, its own when no conversation is named.
+///
+/// The rename is a write with the write bound, and the CLI's refusal comes back as its first
+/// stderr line, so the screen draws the CLI's own words: `title-too-long`, `title-secret`,
+/// `conversation-missing` or the usage line an empty title gives.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start, exits non-zero or passes the write bound.
+pub fn rename(
+    program: &Program,
+    bot: &BotId,
+    conversation: Option<&str>,
+    title: &str,
+    cancel: &AtomicBool,
+) -> Result<AnswerOk, AnswerError> {
+    let argv = program.chat_rename_argv(bot, conversation, title);
+    write_call(
+        program,
+        &argv,
+        "chat --rename",
+        Some(program.answer_timeout),
+        cancel,
+    )
+}
+
 /// Runs one operator verb on one bot with no deadline, so a run that outlasts the write bound still reports.
 ///
 /// A bot run lasts as long as its own bound, so the call waits with no

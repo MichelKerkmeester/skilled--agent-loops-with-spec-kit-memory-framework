@@ -24,9 +24,9 @@ use super::reads::issue_chat_fetch;
 use super::{apply, readline_edit};
 use crate::state::{
     chat_bots, chat_held, file_list_matches, file_list_passes, history_matches, history_preview,
-    is_notice, picker_highlighted_row, picker_rows, ChatError, ChatMode, ChatOk, ChatQueued,
-    ChatSending, ChatView, Effect, FileList, Payload, PickerRow, Read, ReadError, Source, State,
-    StatusLine,
+    is_notice, picker_highlighted_row, picker_rows, AnswerError, AnswerOk, ChatError, ChatMode,
+    ChatOk, ChatQueued, ChatSending, ChatView, Effect, FileList, Payload, PickerRow, Read,
+    ReadError, RenamePrompt, Source, State, StatusLine,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -38,6 +38,7 @@ use crate::state::{
 /// the Chat tab yet takes the keys on every tab, so one left open would swallow the new tab's keys.
 pub(super) fn close_chat_lines(state: &mut State) {
     state.transcript_search = None;
+    state.rename = None;
     state.file_list = None;
     if let Some(search) = state.history_search.take() {
         state.chat_view.draft = search.draft;
@@ -1056,7 +1057,10 @@ pub(super) fn restore_queued_text(state: &mut State) -> Option<String> {
         );
         return None;
     }
-    Some(format!("queued line to {} not sent", queued.bot.0))
+    Some(format!(
+        "queued line to {} not sent",
+        crate::state::bot_name(state, &queued.bot.0)
+    ))
 }
 
 /// Adds `note` to the send's status line, or makes it the line when the send drew none.
@@ -1076,6 +1080,9 @@ pub fn list_conversations(state: &mut State) -> Vec<Effect> {
     let Some(bot) = state.chat_view.bot.clone() else {
         return Vec::new();
     };
+    // A read the operator asked for is never quiet, also when a quiet title read is already out
+    // and this one waits on it.
+    state.chat_view.listing_quiet = false;
     if state.chat_view.listing {
         return Vec::new();
     }
@@ -1090,6 +1097,7 @@ pub fn on_conversations_listed(
     outcome: Result<Read, ReadError>,
 ) -> Vec<Effect> {
     state.chat_view.listing = false;
+    let quiet = std::mem::take(&mut state.chat_view.listing_quiet);
     match outcome {
         Ok(Read {
             payload: Payload::Conversations(list),
@@ -1102,6 +1110,8 @@ pub fn on_conversations_listed(
             }
         }
         Ok(_) => {}
+        // A title is a nicety, so a read the screen asked for on its own keeps a failure to itself.
+        Err(_) if quiet => {}
         Err(error) => {
             state.last_error = Some(StatusLine {
                 source: Source::Read(Surface::Chat),
@@ -1110,6 +1120,150 @@ pub fn on_conversations_listed(
         }
     }
     Vec::new()
+}
+
+/// Reads the chosen bot's conversation list once a transcript read of it has landed, when that
+/// list was never read or does not yet hold a conversation that now has messages.
+///
+/// The list carries each conversation's title, so the pane's title names the conversation after
+/// the screen opens, after a pick and after the first send of a new conversation, while a
+/// conversation with no message yet asks for nothing on every poll.
+pub fn list_owed_conversations(state: &mut State) -> Vec<Effect> {
+    let Some(bot) = state.chat_view.bot.as_ref() else {
+        return Vec::new();
+    };
+    if state.chat.error.is_some() {
+        return Vec::new();
+    }
+    let shown = state.chat_view.conversation.as_deref().unwrap_or(&bot.0);
+    let read = state.chat_view.conversations_for.as_ref() == Some(bot);
+    let listed = state
+        .chat_view
+        .conversations
+        .iter()
+        .any(|summary| summary.conversation_id == shown);
+    if read && (listed || state.chat.rows.messages.is_empty()) {
+        return Vec::new();
+    }
+    let asked = (
+        bot.clone(),
+        shown.to_string(),
+        state.chat.rows.messages.len(),
+    );
+    if state.chat_view.owed_list.as_ref() == Some(&asked) {
+        return Vec::new();
+    }
+    let effects = list_conversations(state);
+    if !effects.is_empty() {
+        state.chat_view.owed_list = Some(asked);
+        state.chat_view.listing_quiet = true;
+    }
+    effects
+}
+
+/// Opens the rename prompt for the conversation on screen, empty, while the Chat tab is at rest on
+/// a chosen bot. With no bot chosen there is no conversation to rename, so the key does nothing.
+pub fn open_rename(state: &mut State) -> Vec<Effect> {
+    if state.active_tab != Tab::Chat || state.chat_view.mode != ChatMode::Main {
+        return Vec::new();
+    }
+    let Some(bot) = state.chat_view.bot.clone() else {
+        return Vec::new();
+    };
+    state.rename = Some(RenamePrompt {
+        bot,
+        conversation: state.chat_view.conversation.clone(),
+        text: String::new(),
+    });
+    Vec::new()
+}
+
+/// A key while the rename prompt is open. A printable key adds to the title and `Backspace` takes
+/// its last character, `Enter` asks the CLI for the rename and closes the prompt, and `Esc` or
+/// `Ctrl+C` closes it with nothing asked. The exit, redraw and suspend keys pass through; every
+/// other key does nothing, so a typed title never lands in the draft.
+///
+/// The prompt sends what was typed, empty or long, and the CLI's own refusal answers it, so the
+/// screen keeps no second copy of the CLI's rules.
+pub(super) fn rename_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    let prompt = state.rename.as_mut()?;
+    match key {
+        Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z') => return None,
+        Key::Char(c) if !c.is_control() => prompt.text.push(c),
+        Key::Backspace => {
+            prompt.text.pop();
+        }
+        Key::Esc | Key::Ctrl('c') => state.rename = None,
+        Key::Enter => {
+            let prompt = state.rename.take()?;
+            // A prompt opened for another conversation than the one on screen renames nothing.
+            let shown = state.chat_view.bot.as_ref() == Some(&prompt.bot)
+                && state.chat_view.conversation == prompt.conversation;
+            if !shown {
+                return Some(Vec::new());
+            }
+            return Some(vec![Effect::RenameConversation {
+                bot: prompt.bot,
+                conversation: prompt.conversation,
+                title: prompt.text,
+            }]);
+        }
+        _ => {}
+    }
+    Some(Vec::new())
+}
+
+/// A paste as rename text: one line, each line break, tab or carriage return a single space and
+/// every other control character dropped.
+pub(super) fn rename_paste(text: &str) -> String {
+    let mut line = String::new();
+    for c in text.chars() {
+        if matches!(c, '\n' | '\r' | '\t') {
+            if !line.ends_with(' ') {
+                line.push(' ');
+            }
+        } else if !c.is_control() {
+            line.push(c);
+        }
+    }
+    line
+}
+
+/// The rename's reply: a landed rename says so on the status row and reads the list again, so the
+/// pane's title names the new title; a refused one draws the CLI's line on the notice row.
+pub fn on_renamed(
+    state: &mut State,
+    bot: BotId,
+    _conversation: Option<String>,
+    title: String,
+    outcome: Result<AnswerOk, AnswerError>,
+) -> Vec<Effect> {
+    match outcome {
+        Ok(_) => {
+            if matches!(&state.last_error, Some(line) if line.source == Source::Rename) {
+                state.last_error = None;
+            }
+            let shown = crate::text::title_line(&title).unwrap_or_default();
+            state.toast = Some(crate::state::Toast {
+                text: format!("Renamed to {shown}"),
+                failed: false,
+                until: state.now.saturating_add(crate::state::TOAST_MS),
+            });
+            if state.chat_view.bot.as_ref() == Some(&bot) {
+                // The list read in flight may predate the rename, so a fresh one is asked for.
+                state.chat_view.listing = false;
+                return list_conversations(state);
+            }
+            Vec::new()
+        }
+        Err(error) => {
+            state.last_error = Some(StatusLine {
+                source: Source::Rename,
+                text: error.line,
+            });
+            Vec::new()
+        }
+    }
 }
 
 /// Keeps every chip of the draft whole after one typed action, and keeps the paste store to the
@@ -1700,6 +1854,7 @@ mod conversation_tests {
         ConversationSummary {
             conversation_id: name.to_string(),
             last_message_at: at.to_string(),
+            ..ConversationSummary::default()
         }
     }
 

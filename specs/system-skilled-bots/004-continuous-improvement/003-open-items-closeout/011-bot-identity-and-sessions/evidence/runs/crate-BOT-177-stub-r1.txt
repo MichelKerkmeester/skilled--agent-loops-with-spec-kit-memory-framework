@@ -1,0 +1,77 @@
+Run complete. Report below.
+
+## Verdict
+
+**FAIL**, on one graded line only: turn 1's row order is reversed. No fail-list condition occurred (no alias row missing, no id row ahead of an alias row, `Enter` never sent, a bare `@` listed no bot). Variant: **stub**.
+
+World: `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.yexi292uGP` (line 9 of `final.txt`). Build and setup were clean: `Finished \`release\` profile [optimized] target(s) in 0.10s`, `exit=0`, `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`. No refusal, no exit 3, no missing tool.
+
+## Turn by turn
+
+**Turn 1 (type `@h`), expected "the first two rows read `@hal` and `@helper`, and the file `hello.txt` follows them": NOT as worded.**
+
+```
+   ❯ @helper
+     @hal
+     bots/pb-chat/BOT.md
+     bots/pb-hal/BOT.md
+     hello.txt
+```
+Both alias rows are present and both lead the files, and `hello.txt` follows them (last row, with two `BOT.md` rows in between), but the first two rows read `@helper` then `@hal`, not `@hal` then `@helper`. Reproduced twice, stable across a 2s recheck (`turn-1-@h.txt`, `turn-1-clean.txt`).
+
+Cause, read from source (not edited): `bot_addresses` in `runtime/bots-tui/src/state/chat.rs` sorts with `found.sort_by_key(|address| !is_alias(name))`, a stable sort whose comment reads "The aliases lead, so the name a person gave a bot is the first the arrows reach." Ties keep `chat_bots` order, which is bot ids sorted (`pb-chat`, `pb-hal`, `pb-plain`), so `helper` precedes `hal`. The crate test `id_the_at_list_offers_aliases_and_inserts_the_address` asserts only `matches.first() == Some("@helper")` and that the files are present, so it does not pin two-alias order. The state README says only "rows ahead of the files". So the playbook's alphabetical assumption (`hal` before `helper`) is not what the code promises, and the operator has to decide which of the two is the truth: amend the turn 1 wording, or change the sort.
+
+**Turn 2 (`e`, then `Enter`), expected "bot rows narrow to `@helper`", "draft reads `@helper` with the list closed and nothing sent": SAW all three.**
+
+List:
+```
+   ❯ @helper
+     hello.txt
+   ↑↓ move · Enter insert · Esc close
+```
+After `Enter`:
+```
+ ╭─ helper · Hello · 2 messages ───────────────────────────────────────────────╮
+ ...
+ │ ❯ @helper                                                                   │
+ ...
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+```
+Header still reads `2 messages`, no new message row, no new run (`Run ended 1m ago`), footer back to the normal profile, so the list was closed and nothing was sent.
+
+**Turn 3 (`Ctrl+U`, `@pb`), expected "rows `@pb-chat`, `@pb-hal` and `@pb-plain`": SAW, exactly that order, ahead of the files.**
+```
+   ❯ @pb-chat
+     @pb-hal
+     @pb-plain
+     bots/pb-chat/BOT.md
+     bots/pb-hal/BOT.md
+```
+
+**Turn 4 (`Esc`, `Ctrl+U`, `@`), expected "the list holds `hello.txt` and the bot files, and no row starts with `@`": SAW.**
+```
+   ❯ bots/config.json
+     bots/pb-chat/BOT.md
+     bots/pb-hal/BOT.md
+     bots/pb-plain/BOT.md
+     hello.txt
+```
+Five file rows, no row starts with `@`, so no bot is offered for a bare `@`.
+
+## Stub variant evidence
+
+The block's pre-screen CLI chat landed a real stub reply: `· helper · working…`, `[executor-audit] child stdout 10 bytes, not echoed`, `helper › stub done`, `chat: exit=0` (`final.txt` lines 13 to 16). Nothing was sent from the composer during the four turns, so no second run started. The external variant was not run, so no external reply or run landed and the external clause does not apply.
+
+## Tester input notes (screen was not at fault)
+
+- `tmux send-keys -t run Esc` sent the literal characters `Esc` into the composer (tmux 3.8), leaving `❯ @pbEsc` and the list open with `no files`. I cleared it with `Escape` then `Ctrl+U` and reran turn 4 from an empty draft; the turn 4 quote is from that clean run (`turn-4.txt`).
+- Sending `@h` in one `-l` write opened no list at all; per character it did. That matches the crate's `paste_burst.rs` burst detection, which is by design. All graded typing was done per character.
+- `Ctrl+D` arms a hint before it quits (`Second Ctrl+D quits and drops the unsent draft to pb-chat`), so exiting took three presses.
+
+## Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/177-stub-run`)
+
+`block.sh`, `diag-bare-at.txt`, `exit-1.txt`, `exit-2.txt`, `exit-3.txt`, `final.txt`, `scrollback-before-exit.txt`, `turn-0-initial.txt`, `turn-1.txt`, `turn-1-@h.txt`, `turn-1-clean.txt`, `turn-1-recheck.txt`, `turn-2-list.txt`, `turn-2-draft.txt`, `turn-3.txt`, `turn-4-after-esc.txt`, `turn-4-after-escape.txt`, `turn-4.txt`.
+
+## Cleanup
+
+Session exited on its own, `tmux -L c011-177-stub` server is gone, no process references the world. World removed with `clean-path.sh` on the printed path, exit 0, path now absent. `git status --porcelain` in the repo is empty, and I edited no repository file. Nothing is yours to do except the turn 1 decision: amend the playbook's `@h` order to `@helper` then `@hal`, or change `bot_addresses` to sort aliases by name.

@@ -1,0 +1,83 @@
+## Verdict: PASS (VARIANT=stub, run 4)
+
+All four turns' signals seen on the first pass, nothing repeated. No repo file was written; only `$R` and the throwaway world under `/private/var/folders/...`.
+
+Block output recovered in `final.txt` after exit, which fixes the world path as evidence:
+```
+    Finished `release` profile [optimized] target(s) in 0.14s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NLKYSmrnXp
+enable pb-ask: exit=0
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+```
+(`world:` confirmed independently from the running process args before that: `bots-ui --repo /private/var/.../tmp.NLKYSmrnXp/checkout`.)
+
+### Turn 1: finished run names its alias: SEEN
+Screen opened at 140x30 (`140x30`), `Alt+1` to Activity, then `"$W/pbots" run pb-chat` in the second window: `bots: pb-chat run 20261206T084602Z-3656b600 completed` / `exit=0`.
+
+While running (`poll-7.txt`, about 7 s after launch):
+```
+ ╭─ Activity · 1 working ───────────────────────────╮ ╭─ helper (pb-chat) · working ───────────────────────╮
+ │ Working 1                                        │ │ working · now                                      │
+ │ ❯ ◑ helper                                   now │ │ by michelkerkmeester                               │
+```
+After exit, polled the status bar every half second for 11 s (`status/s-*.txt`); the line appeared at poll 9 and held to poll 17:
+```
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit                                                                ✓ helper done
+```
+It reads `✓ helper done`, the run's mark then the alias. `grep -rn "pb-chat done"` over all 22 status captures plus every turn capture: `none`.
+
+### Turn 2: Activity row and detail head: SEEN
+Second-shell `"$W/pbots" run pb-ask` parked as the stub is meant to: `bots: pb-ask run 20261206T084633Z-130c5470 is waiting on a decision: item 20261206T084633Z-130c5470. See bots inbox.` / `exit=5`.
+
+After the 5 s screen read (`turn-2-down.txt`):
+```
+ ╭─ Activity · 1 needs you ─────────────────────────╮ ╭─ helper (pb-chat) ─────────────────────────────────╮
+ │ Needs you 1                                      │ │ done · 1m ago · 09:46                              │
+ │   ● asker                                29s ago │ │ by michelkerkmeester                               │
+ │     Ship the release now?                        │ │                                                    │
+ │ Done 1                                           │ │                                                    │
+ │ ❯ ✓ helper                                1m ago │ │                                                    │
+```
+Rows are `● asker` and `✓ helper`; `grep -rnE "❯? *(✓|●|◑) +(pb-chat|pb-ask)\b"` over every capture: `none`. `Up` selected the asker row and the head read `asker (pb-ask) · 1 needs you`; `Down` returned to the helper row with the head `helper (pb-chat)`.
+
+### Turn 3: Inbox item (stub variant): SEEN
+`Alt+2` (`turn-3.txt`):
+```
+ ╭─ Inbox · 1 needs you ────────────────────────────╮ ╭─ asker (pb-ask) · Wants your approval ─────────────╮
+ │ Permission needed 1                              │ │ Ship the release now?                              │
+ │ ❯ ● Ship the release now?                32s ago │ │                                                    │
+ │     asker                                        │ │ asked 32s ago · 09:46                              │
+```
+Item `Ship the release now?` with `asker` indented under it, head `asker (pb-ask) · Wants your approval`. I did not press `Enter` on it.
+
+### Turn 4: Chat ask row (stub variant): SEEN
+`resize-window -t run:0 -x 140 -y 40` confirmed by `140x40`. `Alt+4` (`turn-4-chat.txt` line 33) already drew:
+```
+ │                            │ │ ● asker asks: Ship the release now? · Alt+2 → inbox                                                     │
+```
+`Esc` plus one second put the bar at rest: `... b bot   t title   Ctrl+D exit`. `b` opened the chooser (`turn-4-b.txt`), a bonus confirmation of the alias form:
+```
+ ╭─ choose a bot ──────────────────────────────────────────────────────────────────────────────────────────╮
+ │ ❯ asker (pb-ask)                                                                                        │
+ │   helper (pb-chat)                                                                                      │
+ │   hal (pb-hal)                                                                                          │
+ │   pb-plain                                                                                              │
+```
+`Enter` left the ask row in place above the message line (`turn-4-enter.txt` line 35, same text as above) with `❯ Enter to type` in the message line.
+
+### External variant
+Not run. `VARIANT=stub` throughout, so no external reply or run landed and there is nothing to report for `cli-pi` / llmgateway.
+
+### Exit and cleanup
+First `Ctrl+D` showed `Ctrl+D exit   Second Ctrl+D quits`; second `Ctrl+D` blanked the pane with the shell still alive. `final.txt` holds the 40-line scrollback including the block output. `tmux -L c011r4-171-stub kill-server` returned 0, then `clean-path.sh /private/var/.../tmp.NLKYSmrnXp` returned 0 and the path is gone (`No such file or directory`).
+
+Note, outside the scenario: `ps` shows two orphaned `bots-ui` processes (ppid 1) pointed at a different world, `/private/var/.../tmp.72CTpM4613/checkout`, left by an earlier run. Not mine, not touched.
+
+### Files in `$R`
+`after-cd1.txt`, `after-cd2.txt`, `block.sh`, `final.txt`, `history-before.txt`, `poll-1.txt` through `poll-7.txt`, `side-run1.txt`, `side-run2.txt`, `start.txt`, `t2-poll.txt`, `turn-1-alt1.txt`, `turn-1-working.txt`, `turn-2-down.txt`, `turn-2-rows.txt`, `turn-2-up.txt`, `turn-3.txt`, `turn-4-b.txt`, `turn-4-chat.txt`, `turn-4-enter.txt`, `turn-4-esc.txt`, `turn-4-resized.txt`, `world.txt`, plus `status/s-1.txt` through `status/s-22.txt` (29 entries in total).
+
+### Honest status
+PASS for BOT-171 stub. Nothing is blocked on me, and this run folder is the raw material if you want it copied into the packet's `evidence/runs/` as `crate-BOT-171-stub-r4.txt`: that copy is yours to make, since a write there is outside my scope.

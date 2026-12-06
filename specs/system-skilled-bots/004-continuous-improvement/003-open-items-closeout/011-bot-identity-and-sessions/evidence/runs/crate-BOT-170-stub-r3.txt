@@ -1,0 +1,52 @@
+Run complete. Verdict below.
+
+## Verdict: **PASS** (VARIANT=stub, one run, BOT-170)
+
+Preconditions from the block, quoted from `final.txt`:
+- `    Finished \`release\` profile [optimized] target(s) in 0.59s` / `exit=0`
+- `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.55ZofKARdb`
+- `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`
+- Screen up at `140x30` (verified with `#{window_width}x#{window_height}`), top bar ` bots   1 Activity   2 Inbox   3 Routines   4 Chat ... read 0s ago`, so the status read landed.
+- One stray line, not a blocker: `bash: child setpgid (86438 to 86438): Operation not permitted` from bash 3.2 job control under `env -i`; the three `enable` results around it all read `exit=0`.
+
+### Turn 0 (welcome block, 140x30) - all signals seen
+- `helper · 3 bots ready` → line 10 of `turn-0.txt`:
+  `│     No run yet             │ │                                          helper · 3 bots ready                                          │`
+- `type + Enter   send to helper` → line 13:
+  `│                            │ │                                 type + Enter   send to helper                                           │`
+- No `pb-chat` anywhere on the screen (`grep` over `turn-0.txt`: none).
+
+### Turn 1 (`Alt+1`, full column, 140x30) - all signals seen
+Saved to `turn-1.txt`; body of the left column read:
+- `│  H  helper ○               │ │ No items yet                                                                            │`
+- `│  H  hal ○                  │ │                                                                                         │`
+- `│  P  pb-plain ○             │ │                                                                                         │`
+- `grep` for `pb-chat` and `pb-hal` over the whole pane: neither appears. Names are `helper`, `hal`, `pb-plain` exactly.
+
+### Turn 2 (resize to 120x30, compact tiles) - all signals seen
+Resize confirmed `120x30` before the capture; `turn-2.txt` leftmost six characters of the body:
+- ` │HE ○│`
+- ` │HA ○│`
+- ` │ P ○│`
+- Glyphs sit inside the column in all three, and `grep` for `PC`, `PH`, `PP`, `pb-chat`, `pb-hal` over the whole pane returned nothing.
+
+Observation only, not a graded signal: at 120 columns the Activity body also listed the same three rows by alias, `Bots 3`, then ` H  helper ○`, ` H  hal ○`, ` P  pb-plain ○`.
+
+### External variant
+Not run in this pass (`VARIANT=stub` as instructed). No CLI dispatch and no bot run happened: every row read `No run yet`, no Inbox item was answered, and no message was sent.
+
+### One mechanic worth knowing for the recipe
+Two `C-d` presses spaced more than about two seconds apart do **not** leave the screen: the first press only arms the hint, and `EXIT_HINT_MS` is `2_000`, so the hint expired between my presses and the screen stayed up (both captures still showed `alt_on=1`, `pane_current_command=bots-ui`). Sending the two presses 200 ms apart exited cleanly (`alt_on=0`, `pane_current_command=bash`). The "press Ctrl+D twice" wording should say they must be quick.
+
+### Cleanup
+- `tmux -L c011r3-170-stub kill-server` returned 0 and `list-sessions` then reported `no server running on /private/tmp/tmux-501/c011r3-170-stub`.
+- World removed only via `clean-path.sh` on the printed path, exit 0, directory gone. The scenario's own cleanup block was not run.
+- `git status --porcelain` in the repository: empty. No repository file touched. Other `bots-ui` processes from other worlds were left alone.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/170-stub-r3-run`)
+- `block.sh`
+- `turn-0.txt`
+- `turn-1.txt`
+- `turn-2.txt`
+- `final.txt`
+- `world.txt`

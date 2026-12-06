@@ -126,11 +126,13 @@ pub fn list_rows(overlay: &Overlay) -> Vec<ListRow> {
     rows
 }
 
-/// The text one row draws. The grant row names the end of the grant it would give, from the tick
-/// time, in the zone the state reads, so the operator meets the hour their own clock will show.
+/// The text one row draws. The grant row names the bot by `bot`, its alias with its id when it has
+/// one, and the end of the grant it would give, from the tick time, in the zone the state reads, so
+/// the operator meets the hour their own clock will show.
 pub fn row_label(
     overlay: &Overlay,
     row: ListRow,
+    bot: &str,
     now: EpochMs,
     offset: fn(EpochMs) -> i64,
 ) -> String {
@@ -145,7 +147,7 @@ pub fn row_label(
             format!(
                 "Approve and stop asking for {} from {} until {}",
                 crate::text::printable(kind),
-                crate::text::printable(&overlay.item.bot_id),
+                crate::text::printable(bot),
                 crate::text::age::short_date(now, grant_expiry(now), offset)
             )
         }

@@ -183,7 +183,7 @@ pub fn activity_row_line(
     } else {
         " "
     };
-    let bot = printable(&row.bot_id);
+    let bot = printable(&crate::state::bot_name(state, &row.bot_id));
     let time = activity_time(state, row);
     // The four cells before the name are the focus mark, its space, the marker and its space, and
     // one space is kept at least, so the age never runs into the name it belongs to.

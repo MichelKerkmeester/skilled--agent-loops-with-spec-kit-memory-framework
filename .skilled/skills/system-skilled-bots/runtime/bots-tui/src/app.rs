@@ -343,7 +343,8 @@ impl<'t, B: Backend> App<'t, B> {
                 | Effect::FetchConversation { .. }
                 | Effect::Answer { .. }
                 | Effect::Verb { .. }
-                | Effect::ListConversations { .. } => {
+                | Effect::ListConversations { .. }
+                | Effect::RenameConversation { .. } => {
                     if let Some(worker) = &self.worker {
                         worker.submit(&effect);
                     }
@@ -558,6 +559,7 @@ impl<'t, B: Backend> App<'t, B> {
                 failed_runs.push((item.1.clone(), item.0 .0.clone()));
             }
             if let Some((_, bot, question, _)) = questions.first().map(|item| **item) {
+                let bot = crate::state::bot_name(&self.state, bot);
                 let more = match questions.len() {
                     1 => String::new(),
                     n => format!(" (+{} more)", n - 1),
@@ -595,6 +597,7 @@ impl<'t, B: Backend> App<'t, B> {
                 continue;
             }
             self.rung_failed.push(run);
+            let bot = crate::state::bot_name(&self.state, &bot);
             self.ring(&format!("bots: {bot} run failed"));
         }
     }

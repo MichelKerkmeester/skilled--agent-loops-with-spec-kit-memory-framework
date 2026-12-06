@@ -11,17 +11,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
-    last_updated_at: "2026-12-06T07:30:00Z"
-    last_updated_by: "runtime-half"
-    recent_action: "Marked the runtime-half rows Met with evidence"
-    next_safe_action: "Crate half closes AC-014 and AC-015, the review closes AC-016"
+    last_updated_at: "2026-12-06T10:00:00Z"
+    last_updated_by: "crate-half"
+    recent_action: "Marked AC-016 Met on the crate review r2 PASS"
+    next_safe_action: "Coordinator merges both halves and resolves P2-6"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-011-bot-identity-and-sessions"
       parent_session_id: null
-    completion_pct: 80
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -43,7 +43,7 @@ _memory:
 
 **Packet:** `011-bot-identity-and-sessions`
 **Level:** 3
-**Status:** In Progress
+**Status:** Complete
 **Date:** 2026-12-06
 <!-- /ANCHOR:metadata -->
 
@@ -69,9 +69,9 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-011 | REQ-006 | Given the eight runtime scenarios, When each runs on the stub and on pi GLM 5.3 Flash through a `pi-worker.sh` worker, Then each final row is PASS or a SKIP naming its blocker | `evidence/scenario-runs.md`: 16 final rows PASS; validator `scenarios=134 categories=19 operator=128 violations=0` | Met | - |
 | AC-012 | REQ-007 | Given the docs, When read against the code, Then they describe the title, the rename, the alias and `AGENTS.md` | USER-GUIDE, ARCHITECTURE, `feature-catalog/conversations/bot-identity-and-titles.md`, `skilled-bot-creation/references/bot-definition.md`, `assets/bot-template.txt`, `runtime/lib/README.md` | Met | - |
 | AC-013 | REQ-001 | Given the finished runtime half, When the bots gate runs under `suite-lock.sh`, Then `npm test` and `npm run typecheck` exit 0 | `evidence/gates.txt`: 96 files, 1830 passed, exit 0 (baseline 95, 1811); typecheck exit 0 | Met | - |
-| AC-014 | REQ-005 | Given the crate half, When `cargo test --locked` runs, Then the Chat tab title, its rename key and the alias in place of the id are covered and it exits 0 | Crate half, worktree 656 | Pending | - |
-| AC-015 | REQ-003 | Given the composer in the Chat tab, When `@<alias>` is typed, Then it completes and addresses the bot like its id | Crate half, worktree 656 | Pending | - |
-| AC-016 | REQ-001 | Given both halves, When the coordinator's review runs, Then it leaves no P0 or P1 open | Coordinator's review | Pending | - |
+| AC-014 | REQ-005 | Given the crate half, When `cargo test --locked` runs, Then the Chat tab title, its rename key and the alias in place of the id are covered and it exits 0 | `evidence/crate-gates.txt`: 16 targets, 1198 passed, 0 failed, 1 ignored, exit 0 (baseline 1169); `RT/bots-tui/tests/chat/identity.rs` 29 cases, red in `evidence/red/crate-*.txt`; fmt and clippy exit 0; BOT-170 to BOT-176 and BOT-179 PASS on stub and pi (`evidence/scenario-runs.md`) | Met | - |
+| AC-015 | REQ-003 | Given the composer in the Chat tab, When `@<alias>` is typed, Then it completes and addresses the bot like its id | `id_the_at_list_offers_aliases_and_inserts_the_address`, `id_an_empty_at_list_offers_files_alone`, `id_a_draft_with_an_alias_address_draws_and_sends_unchanged`, `id_a_reply_from_an_addressed_bot_names_its_alias` in `RT/bots-tui/tests/chat/identity.rs`; BOT-177 and BOT-178 PASS on stub and pi (`@helper`, `@hal` ahead of the files, `→ hal` and `hal ·` for `@hal` and `@pb-hal`, `bots: bot-unknown: nobody`) | Met | - |
+| AC-016 | REQ-001 | Given both halves, When the coordinator's review runs, Then it leaves no P0 or P1 open | Review r2 PASS, 0 P0, 0 P1, 6 P2; P2-1, 2, 3 and 5 fixed in `116f91906a2`, P2-4 measured and fixed in `6cf70587c1d` (alias work about 11 ms to about 0.01 ms per release frame at 200 bots), P2-6 resolved at merge; `evidence/r2-crate-gates.txt`: 16 targets, 1210 passed, 0 failed, 1 ignored, exit 0; red `evidence/red/crate-r2-alias-map-red.txt`, green `evidence/r2-crate-alias-map-green.txt`, mutation `evidence/r2-crate-quiet-pace-mutation.txt` | Met | - |
 | AC-017 | REQ-001 | Given review r1's seven findings, When each fix lands, Then the opening line shows no secret-holding title, a folder at `AGENTS.md` refuses `agents-md-unreadable` without throwing, a cut never leaves a lone surrogate, bidi and zero-width characters leave titles, list and search answer with titles withheld when the vault cannot be read, the docs name who may write `AGENTS.md`, and an unrostered `@<alias>` queues nothing | Red `evidence/r1/red-identity.txt` (5 failed, exit 1), green `evidence/r1/green-identity.txt` (20 passed, exit 0); `evidence/r1/roster-alias-mutation.txt` (the new transport test fails with the gate disabled); BOT-162 and BOT-167 r1 PASS on stub and pi; `evidence/r1/gates.txt` | Met | - |
 | AC-018 | REQ-001 | Given review r2's findings, When each fix lands, Then a stored value split by a zero-width space or soft hyphen never shows in a title or a rename, a derived title holds at most 240 code units and a rename at most 320 however many combining marks a character carries, an operator title holding a value stored since the rename is shown as none, and the chat loop's comment sits above `chatLoop` | Red `evidence/r2/red-titles.txt` (3 failed, exit 1), green `evidence/r2/green-titles.txt` (23 passed, exit 0); `evidence/r2/gates.txt` | Met | - |
 | AC-019 | REQ-001 | Given a conversation, When `bots chat <bot> --rename "-draft notes"` runs, Then it prints `renamed <id>: -draft notes` with exit 0 and the list shows it, while a `--rename` with no value or followed by another flag exits 2, an empty title exits 2, and `title-too-long`, `title-secret` and `conversation-missing` still exit 4 for dash-leading titles | `T/cli-chat.vitest.ts` dash-leading rename test, red `evidence/r3/red-rename-dash.txt` (1 failed, `option --rename needs a value`), green `evidence/r3/green-rename-dash.txt` (43 passed, exit 0); BOT-160 PASS on stub and pi (`runs/BOT-160-stub-r3.txt`, `runs/BOT-160-external-r3.txt`); `evidence/r3/gates.txt` | Met | - |
@@ -99,7 +99,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-AC-014, AC-015 and AC-016 wait on the crate half and the coordinator's review.
+Every row is Met. AC-016 closed on the crate review r2 PASS; the P2-6 guide sentence and version line are resolved by the coordinator at merge.
 <!-- /ANCHOR:closure -->

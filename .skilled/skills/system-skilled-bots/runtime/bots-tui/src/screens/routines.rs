@@ -183,7 +183,15 @@ fn routines_body(
         let from = at.max(start);
         let to = block_end.min(end);
         if from < to && index > 0 {
-            let routine = &routines[index - 1];
+            // The row names its bot as the screen does, its alias when it has one, so the copy it
+            // draws from carries that name and the selection is matched against the real id.
+            let real = &routines[index - 1];
+            let mut shown = real.clone();
+            shown.bot_id = BotId(crate::state::bot_name(state, &real.bot_id.0));
+            let routine = &shown;
+            let selected = selected
+                .filter(|bot| **bot == real.bot_id)
+                .map(|_| &shown.bot_id);
             let held = state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
             let row_look = if held { look.held() } else { *look };
             for line_no in from..to {

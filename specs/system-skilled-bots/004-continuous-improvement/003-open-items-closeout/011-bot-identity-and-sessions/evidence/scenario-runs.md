@@ -49,3 +49,51 @@ BOT-160 gained two steps: a rename to `-draft notes` with its list line, and a `
 | BOT-160 | pi llmgateway/glm-5.3-flash | PASS | `pi: exit=0` and `1`, both replies from the model opening `pb-chat › `, the same rename, JSON, search and `conversation-missing` lines as before, then `renamed pb-chat: -draft notes` with `dash: exit=0`, its list line, and `novalue: exit=2`. Log: `runs/BOT-160-external-r3.txt`. |
 
 Final rows after this rerun: 16 PASS (8 scenarios on 2 executors, BOT-160 by its dash-leading rerun), 0 FAIL, 0 SKIP.
+
+## Crate Half: BOT-170 to BOT-179
+
+Each run was driven by a `pi-worker.sh` DeepSeek V4.1 Flash worker (`llmgateway/deepseek-v4.1-flash-1017`, max thinking). The worker copied the scenario's first bash block, opened the screen in a detached tmux session on its own socket under `env -i` (HOME, PATH, TERM and LLMGATEWAY_API_KEY only), drove each turn with `send-keys`, judged the captures against the scenario's Expected lines, killed its server and removed the world with `clean-path.sh`. The external executor is `pi` on llmgateway GLM 5.3 Flash. Each worker's report is kept in `evidence/runs/crate-BOT-<id>-<variant>-<wave>.txt`, with every em dash in a report replaced by ` - ` under the repository's no-em-dash rule and no other byte changed.
+
+Four waves ran. Wave r1 ran all 20 at eight at once; seven died on the provider's HTTP 429 rate limit before reporting, and their tmux servers and five worlds were removed by hand with `clean-path.sh`. Waves r2 to r4 ran three at once. The scenario text was corrected between waves where a worker showed the text, not the screen, was wrong, and once where a worker found a missed alias site in the screen (the welcome block), which was fixed in the crate with a red test first.
+
+### Final rows
+
+| Scenario | Executor | Result | Evidence |
+|---|---|---|---|
+| BOT-170 | stub (r3) | PASS | Welcome block `helper · 3 bots ready` and `send to helper`, the full column `helper`, `hal`, `pb-plain`, compact tiles `HE`, `HA`, `P`. Log: `runs/crate-BOT-170-stub-r3.txt`. |
+| BOT-170 | pi (r3) | PASS | The same welcome block, column and tiles. Log: `runs/crate-BOT-170-external-r3.txt`. |
+| BOT-171 | stub (r5, review r1) | PASS | ` helper done`, Activity rows `helper` and `asker`, head `helper (pb-chat)`, Inbox head `asker (pb-ask)`, the ask row at 140 by 40, and the new confirm line `confirm  Send bots pause to helper (pb-chat)? Nothing is sent before Enter or y.` with nothing sent. Log: `runs/crate-BOT-171-stub-r5.txt`. |
+| BOT-171 | pi (r6, review r1) | PASS | ` helper done` on the first try after the longer real run, the Activity rows and head `helper (pb-chat)`, and the same confirm line with nothing sent. Log: `runs/crate-BOT-171-external-r6.txt`. |
+| BOT-172 | stub (r2) | PASS | Pane title `helper · Plan the release notes for Friday · 2 messages`, reply line `helper · now`, fields `default bot   helper (pb-chat)`. Log: `runs/crate-BOT-172-stub-r2.txt`. |
+| BOT-172 | pi (r2) | PASS | The same title, turns and fields with a real reply. Log: `runs/crate-BOT-172-external-r2.txt`. |
+| BOT-173 | stub (r2) | PASS | Picker rows `helper (pb-chat)` and `Standup notes (standup)`, pane title `helper · Standup notes · 2 messages`. Log: `runs/crate-BOT-173-stub-r2.txt`. |
+| BOT-173 | pi (r2) | PASS | The same rows and title. Log: `runs/crate-BOT-173-external-r2.txt`. |
+| BOT-174 | stub (r3) | PASS | The wide title cut with `…` and the rule's corner in the frame's last column at 140, 120 and 80 columns; the hostile title drew `Ship evil plan` with the screen not cleared. Log: `runs/crate-BOT-174-stub-r3.txt`. |
+| BOT-174 | pi (r3) | PASS | The same. Log: `runs/crate-BOT-174-external-r3.txt`. |
+| BOT-175 | stub (r5, review r1) | PASS | `t title` on the bar and in help, `Renamed to Release notes`, pane title `helper · Release notes · 2 messages`, `Esc` renamed nothing, a paste read `title: Paste notes_ · Enter rename · Esc cancel`, and with `--mouse` a click on `hal` left the rule on `helper` and the prompt on `title: Kept_ · Enter rename · Esc cancel`; the CLI list ended `  Release notes`. Log: `runs/crate-BOT-175-stub-r5.txt`. |
+| BOT-175 | pi (r5, review r1) | PASS | The same six turns. Log: `runs/crate-BOT-175-external-r5.txt`. |
+| BOT-176 | stub (r2) | PASS | `bots: chat --rename needs a title`, `bots: title-too-long: 81 of 80 characters`, `bots: title-secret: title holds a literal of key vault:pb-token`, `bots: conversation-missing: pb-plain`, each on the notice row, and the list title unchanged. Log: `runs/crate-BOT-176-stub-r2.txt`. |
+| BOT-176 | pi (r2) | PASS | The same four lines. Log: `runs/crate-BOT-176-external-r2.txt`. |
+| BOT-177 | stub (r2) | PASS | `@h` listed `@helper`, `@hal`, then the files; `@he` narrowed to `@helper` and `Enter` inserted it unsent; `@pb` listed the three ids; a bare `@` listed no bot. Log: `runs/crate-BOT-177-stub-r2.txt`. |
+| BOT-177 | pi (r2) | PASS | The same lists. Log: `runs/crate-BOT-177-external-r2.txt`. |
+| BOT-178 | stub (r2) | PASS | `→ hal` and `hal ·` for both `@hal` and `@pb-hal`, `bots: bot-unknown: nobody · Enter send again` with the draft back, a `pb-hal` count of 4. Log: `runs/crate-BOT-178-stub-r2.txt`. |
+| BOT-178 | pi (r2) | PASS | The same with real replies, count 4. Log: `runs/crate-BOT-178-external-r2.txt`. |
+| BOT-179 | stub (r1) | PASS | `helper · Plan the release notes for Friday · 2 messages`, `Renamed to Release notes`, `helper · Release notes · 2 messages`, then `4 messages`, `"titleSource": "operator"`. The worker pressed one extra `Enter` into the prompt and got `bots: chat --rename needs a title` before typing the title, and said so. Log: `runs/crate-BOT-179-stub-r1.txt`. |
+| BOT-179 | pi (r1) | PASS | The same titles in order and `"titleSource": "operator"`. Log: `runs/crate-BOT-179-external-r1.txt`. |
+
+### Superseded runs
+
+| Run | Result | Why it was superseded | Log |
+|---|---|---|---|
+| BOT-170 to BOT-173 r1 (7 runs) | No report | The worker died on the provider's HTTP 429 rate limit | none |
+| BOT-176 stub r1 | FAIL, text defect | The turns pressed `t` and `b` while the composer held the keys; one `Esc` first made all four refusals show. Every screen-facing turn now presses `Esc` first | `runs/crate-BOT-176-stub-r1.txt` |
+| BOT-177 stub and pi r1 | FAIL and PASS, text defect | The scenario expected `@hal` before `@helper`; the rows list aliases in bot-id order. The pi worker passed it while naming the mismatch | `runs/crate-BOT-177-*-r1.txt` |
+| BOT-178 stub and pi r1 | FAIL, text defect | Turn 4's command put the id after `--`, a CLI usage error; the screen turns all held | `runs/crate-BOT-178-*-r1.txt` |
+| BOT-170 stub r2 | PASS with a finding | Found the welcome block naming `pb-chat`; the crate now draws the alias there (red `red/crate-welcome-red.txt`) and BOT-170 checks it | `runs/crate-BOT-170-stub-r2.txt` |
+| BOT-174 stub and pi r2 | PASS with a text defect | The text placed the rule's corner in the pane's last column; it stands one column in, in the frame's last column | `runs/crate-BOT-174-*-r2.txt` |
+| BOT-171 stub r2 | FAIL, text defect | The ask row draws only in a body of 28 rows, and the turn read it at 30 rows high; turn 4 now resizes to 140 by 40 | `runs/crate-BOT-171-stub-r2.txt` |
+| BOT-171 pi r2 | PASS, off script | The worker ran `pb-chat` five more times and answered an Inbox item to see the finished-run line | `runs/crate-BOT-171-external-r2.txt` |
+| BOT-171 stub and pi r3 | FAIL, text defect | The finished-run line needs a read that sees the run working, and the stub run ended inside one 5-second poll; `pb-chat` now runs twelve seconds on the stub and longer on pi | `runs/crate-BOT-171-*-r3.txt` |
+| BOT-171 stub and pi r4 | PASS | Superseded by review r1's new confirm-line turn | `runs/crate-BOT-171-*-r4.txt` |
+| BOT-175 stub and pi r2 | PASS | Superseded by review r1's new paste and click turns | `runs/crate-BOT-175-*-r2.txt` |
+| BOT-171 pi r5 | FAIL, timing | Every naming line and the confirm line held, but each real run lasted about four seconds against a ten-second quiet poll, so the finished-run line never drew; the pi bot now writes a longer answer and the triage allows two more tries | `runs/crate-BOT-171-external-r5.txt` |

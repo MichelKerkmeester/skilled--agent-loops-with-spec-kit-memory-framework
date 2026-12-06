@@ -8,6 +8,8 @@
 mod common;
 #[path = "chat/flow.rs"]
 mod flow;
+#[path = "chat/identity.rs"]
+mod identity;
 #[path = "chat/snapshot.rs"]
 mod snapshot;
 #[path = "chat/support.rs"]
@@ -792,6 +794,7 @@ fn conversation(name: &str, at: &str) -> ConversationSummary {
     ConversationSummary {
         conversation_id: name.to_string(),
         last_message_at: at.to_string(),
+        ..ConversationSummary::default()
     }
 }
 

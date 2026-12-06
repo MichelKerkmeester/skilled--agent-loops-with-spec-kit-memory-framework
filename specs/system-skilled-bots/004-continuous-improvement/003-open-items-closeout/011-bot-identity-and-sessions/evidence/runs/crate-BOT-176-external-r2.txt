@@ -1,0 +1,53 @@
+Run complete. Verdict below.
+
+## VERDICT: PASS (VARIANT=external)
+
+Screen opened at 140x30 on `pb-chat`, the four refusals showed on the notice row in turn order, no title changed.
+
+### Per-turn expected signals
+
+| Turn | Expected | Seen | Quote (exact, from the capture) |
+|---|---|---|---|
+| 1 | `bots: chat --rename needs a title` | YES | `bots: chat --rename needs a title` (`turn-1.txt` line 25) |
+| 2 | `bots: title-too-long: 81 of 80 characters` | YES | `bots: title-too-long: 81 of 80 characters` (`turn-2.txt` line 25) |
+| 3 | row starts `bots: title-secret` | YES | `bots: title-secret: title holds a literal of key vault:pb-token` (`turn-3.txt` line 25) |
+| 3 | pane rule still `helper · Plan the release notes for Friday · 2 messages` | YES | `╭─ helper · Plan the release notes for Friday · 2 messages ────...` (`turn-3.txt` line 2) |
+| 4 | `bots: conversation-missing: pb-plain` | YES | `bots: conversation-missing: pb-plain` (`turn-4.txt` line 25) |
+| 5 | `pb-chat` line ends `  Plan the release notes for Friday` | YES | `pb-chat  cli  2026-12-06T08:30:44Z  Plan the release notes for Friday` (`turn-5-list.txt`) |
+
+Block-level expectations:
+- Four refusals in turn order: confirmed, the grep over turns 1 to 4 returns exactly those four strings in that order.
+- No `Renamed` toast: `grep -rn 'Renamed'` over every capture returns nothing.
+- Title unchanged: the pane rule reads `helper · Plan the release notes for Friday · 2 messages` identically in `turn-1.txt`, `turn-2.txt` and `turn-3.txt`, and the list title is unchanged at turn 5.
+
+One precision on placement: the refusal lands on the notice row, which sits directly above the pane rule `─── helper ──`, and that rule is the row directly above `❯ Enter to type`. So in the captures the refusal is two rows above the message line, not one. The scenario's own Expected line ("on the notice row") is what holds.
+
+### External variant: a real run and reply landed
+
+- `· helper · working…`
+- `[executor-audit] child stdout 129 bytes, not echoed`
+- `helper › I'd start Friday's release notes with a short summary of this week's changes` (reply continues past this point; wording not graded)
+- `chat: exit=0`
+- In the screen itself the helper row read `Run ended 3s ago` and the transcript held the reply body under `helper · now`.
+
+Observed warnings from the CLI, both non-fatal: `Warning: No project session found with id '3bdd48a2-...'; creating a new session with that id.` and `Warning: No models match pattern "opencode-go/hy4-flash-free"`.
+
+Also confirmed from the block: build `exit=0` (0.18s, as expected for the pre-built binary), `world: /private/var/folders/.../tmp.mX8LNfQ7MD`, `enable pb-chat/pb-hal/pb-plain: exit=0`, `bots: secret pb-token stored (file)`, `secret: exit=0`. No `child-write-refused`, no `dispatch denied` and no `exit=3` anywhere in the run.
+
+### Two run notes, neither affecting the verdict
+
+1. `tmux send-keys -t run C-d` delivered nothing to the screen: three presses produced no hint and no exit, while `?` and `Esc` plainly did arrive. Sending the raw byte `\004` worked, arming the footer hint `Second Ctrl+D quits`, and a second raw press within the window quit. The window is 2 seconds (`EXIT_HINT_MS: EpochMs = 2_000`, `src/state/context.rs`), so both presses had to go in one command, 0.4s apart. Worth folding into the playbook's Turn 5 wording.
+2. My first shell call in this session put `tmux` behind a variable and my own harness refused it (`Pi dispatch denied: the command does not prove one direct executor`). I switched to literal `tmux` calls. Nothing was sent by the refused call, and the screen was untouched by it.
+
+### Cleanup
+
+`tmux -L c011r2-176-external kill-server` returned 0 and the socket is gone; the world was removed with `clean-path.sh` on the printed path only (`removed`); `git status --porcelain` is empty, so no repository file changed and nothing was committed.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/176-external-r2-run/`)
+
+- `block.sh` (the Commands block, copied unchanged, 36 lines)
+- `block-output.txt` (block output after exit)
+- `turn-1.txt`, `turn-2.txt`, `turn-3.txt`, `turn-4.txt`
+- `turn-4-picker.txt` (`b` picker open), `turn-4-selected.txt` (`pb-plain · 0 messages`)
+- `turn-5-list.txt` (the `--list` output)
+- `final.txt`

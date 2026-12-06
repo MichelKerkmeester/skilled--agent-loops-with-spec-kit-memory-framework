@@ -208,7 +208,7 @@ const SHELL_120X40: [(usize, &str); 4] = [
     ),
     (
         39,
-        " Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit",
+        " Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit",
     ),
 ];
 

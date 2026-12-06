@@ -1,0 +1,50 @@
+## Verdict: PASS (VARIANT=stub, screen 140x30, tmux socket `c011r2-175-stub`)
+
+World: `/private/var/folders/3c/.../T/tmp.iYOEocjPcG`, identity `local/bots-playbook`, config read and confirmed. Boot log: `Finished \`release\` profile [optimized] target(s) in 0.14s`, `exit=0`, three `enable ... exit=0`, and `chat: exit=0` with `helper › stub done`.
+
+### Turn 1, the key is listed
+
+| Expected | Seen | Quote |
+|---|---|---|
+| status bar lists `t title` between `b bot` and `Ctrl+D exit` | yes, at rest | ` Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit` (turn-2a) |
+| help lists `t title` with `Rename the conversation on screen` | yes, at rest | `t title                 Rename the conversation on screen` (turn-2b, line 9) |
+
+Modality note, reported rather than hidden. Turn 1's literal action starts at the open screen, and the Chat tab opens in typing mode, so the bar captured there is the composer bar and it names no `t title`: ` Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit` (turn-1a). The `?` pressed there opened the typing-mode key list, which also omits `t title` (turn-1b). §3 states the screen opens in typing mode and that the at-rest bar is the one naming `b bot` and `t title`, so I captured the at-rest bar and help before pressing `t`. Both name the key exactly as the contract says.
+
+### Turn 2, the prompt opens and renames
+
+| Expected | Seen | Quote |
+|---|---|---|
+| `title: _ · Enter rename · Esc cancel` | yes | `   title: _ · Enter rename · Esc cancel` (turn-2d, line 25) |
+| `title: Release notes_ · Enter rename · Esc cancel` | yes | `   title: Release notes_ · Enter rename · Esc cancel` (turn-2e, line 25) |
+| after `Enter` the row is gone | yes | `grep -c 'title:'` returned `0` (turn-2f) |
+| status bar reads `Renamed to Release notes` | yes | ` Alt+1..4 tabs ... Ctrl+D exit                      Renamed to Release notes` (turn-2f) |
+| within a few seconds the pane rule reads `helper · Release notes · 2 messages` | yes, at 1s | `╭─ helper · Release notes · 2 messages ────...` (turn-2f, line 2) |
+
+Before the rename the same rule read `helper · Plan the release notes for Friday · 2 messages`, so only the title changed and the message count stayed at 2.
+
+### Turn 3, Esc cancels
+
+| Expected | Seen | Quote |
+|---|---|---|
+| second prompt opens, takes `Nope` | yes | `   title: _ · Enter rename · Esc cancel`, then `   title: Nope_ · Enter rename · Esc cancel` (turn-3a, turn-3b) |
+| prompt row gone after `Esc` | yes | `grep -c 'title:'` returned `0` (turn-3c) |
+| rule still reads `helper · Release notes · 2 messages` | yes | same rule line, unchanged (turn-3c) |
+| no rename ran | yes | no `Renamed to Nope` toast; bar is the plain rest bar (turn-3c) |
+| list line for `pb-chat` ends `  Release notes` | yes | `pb-chat  cli  2026-12-06T08:28:55Z  Release notes`, `exit=0` (turn-3g, line 18) |
+
+`od -c` confirms the exact tail is `Z` + two spaces + `Release notes` + newline, and `Nope` appears nowhere in the list.
+
+### External variant
+Not run. This session ran `VARIANT=stub` only, so no `cli-pi` reply or external run is claimed. What did land is the stub dispatch: `[executor-audit] child stdout 10 bytes, not echoed` and `helper › stub done`, with `chat: exit=0` and 2 messages in the transcript.
+
+### Two tester notes, neither affecting the verdict
+1. `Ctrl+D` twice needs the second press inside the confirm window (about a second). A 2s gap let the toast expire and the screen stayed up, with the bar back at ` Alt+1..4 tabs ...` and no `Second Ctrl+D quits`. Sending the pair 0.3s apart quit cleanly, and the recovered shell log is the proof the screen exited.
+2. The harness refused one compound cleanup command (`Pi dispatch denied: the command does not prove one direct executor`), which was my wrapper, not the bots runtime. Running `kill-server` and then `clean-path.sh` with the literal path succeeded, `clean exit=0`.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/175-stub-r2-run`)
+`block.sh`, `boot-1.txt`, `boot-scroll.txt`, `final.txt`, `turn-1a-at-open.txt`, `turn-1b-help.txt`, `turn-1c-after-esc.txt`, `turn-2a-rest-bar.txt`, `turn-2b-rest-help.txt`, `turn-2c-help-closed.txt`, `turn-2d-title-prompt.txt`, `turn-2e-title-typed.txt`, `turn-2f-after-enter.txt`, `turn-3a-prompt2.txt`, `turn-3b-typed-nope.txt`, `turn-3c-after-cancel.txt`, `turn-3d-after-ctrld-1.txt`, `turn-3e-after-ctrld-2.txt`, `turn-3f-after-ctrld-pair.txt`, `turn-3g-cli-list.txt`, `world-path.txt`.
+
+Cleanup: `tmux -L c011r2-175-stub kill-server` returned 0 and the socket reports `no server running`; the world path was removed by `clean-path.sh` and now reports `No such file or directory`. The repository is untouched, `git status --porcelain` printed 0 lines. I did not run the scenario's own cleanup block.
+
+Operator's next step: nothing from me. If you want the external variant covered, that is a separate run, since this one was pinned to `stub`.

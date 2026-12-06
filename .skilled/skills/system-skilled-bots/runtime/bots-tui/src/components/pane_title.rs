@@ -101,13 +101,18 @@ pub fn chat_title(
     let Some(bot) = bot else {
         return String::new();
     };
+    // The bot reads by its alias, and the conversation's title follows it when the last list read
+    // gave one, so two conversations of one bot read apart.
+    let mut name = printable(&crate::state::bot_name(state, &bot.0));
+    if let Some(title) = crate::state::shown_title(state) {
+        name.push_str(&format!(" {separator} {title}"));
+    }
     // A conversation without a read has no count to draw, so its caption names the bot alone.
     if matches!(pane, PaneState::Loading | PaneState::Error) {
-        return printable(&bot.0);
+        return name;
     }
     let mut title = format!(
-        "{} {separator} {}",
-        printable(&bot.0),
+        "{name} {separator} {}",
         count(state.chat.rows.messages.len(), "message", "messages")
     );
     // The working word stands in for the elapsed label the side column used to count, because a

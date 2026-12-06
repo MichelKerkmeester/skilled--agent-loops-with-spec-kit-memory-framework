@@ -99,7 +99,11 @@ pub fn menu(state: &State, main: Rect) -> Menu {
     let room = under_rule(main);
     let width = usize::from(main.width.saturating_sub(PANEL_MARGIN));
     let wanted = match palette.confirm.as_ref() {
-        Some(confirm) => CONFIRM_GAP.saturating_add(confirm_rows(confirm, width)),
+        Some(confirm) => CONFIRM_GAP.saturating_add(confirm_rows(
+            confirm,
+            &crate::state::bot_name_with_id(state, &confirm.1 .0),
+            width,
+        )),
         None => 0,
     };
     let confirm = match MENU_HEAD_ROWS.saturating_add(note).saturating_add(wanted) <= room {
@@ -120,9 +124,9 @@ pub fn menu(state: &State, main: Rect) -> Menu {
 }
 
 /// The rows the confirm line takes at one panel width, its blank row above it aside.
-fn confirm_rows(confirm: &(Verb, BotId), width: usize) -> usize {
+fn confirm_rows(confirm: &(Verb, BotId), name: &str, width: usize) -> usize {
     let (verb, bot) = confirm;
-    crate::text::wrap(&confirm_text(*verb, bot, true), width.max(1)).len()
+    crate::text::wrap(&confirm_text(*verb, bot, name, true), width.max(1)).len()
 }
 
 /// The help panel at one main pane.
@@ -319,13 +323,23 @@ pub fn window_start(selected: usize, scroll: usize, visible: usize) -> usize {
     }
 }
 
-/// The confirm line's text, with the menu's label when the menu draws it.
-pub fn confirm_text(verb: Verb, bot: &BotId, labelled: bool) -> String {
-    let line = format!(
-        "Send bots {} -- {}? Nothing is sent before Enter or y.",
-        verb.word(),
-        crate::text::printable(&bot.0)
-    );
+/// The confirm line's text, with the menu's label when the menu draws it. `name` is the bot as the
+/// screen names it: a bot with an alias reads `to <alias> (<id>)`, so the write names both, and a
+/// bot without one reads as the command it sends, `-- <id>`.
+pub fn confirm_text(verb: Verb, bot: &BotId, name: &str, labelled: bool) -> String {
+    let line = if name == bot.0 {
+        format!(
+            "Send bots {} -- {}? Nothing is sent before Enter or y.",
+            verb.word(),
+            crate::text::printable(&bot.0)
+        )
+    } else {
+        format!(
+            "Send bots {} to {}? Nothing is sent before Enter or y.",
+            verb.word(),
+            crate::text::printable(name)
+        )
+    };
     if labelled {
         format!("confirm  {line}")
     } else {

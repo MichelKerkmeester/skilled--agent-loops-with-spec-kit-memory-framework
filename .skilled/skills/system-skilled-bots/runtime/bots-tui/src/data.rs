@@ -69,6 +69,15 @@ pub enum Job {
         /// The bot the list belongs to.
         bot: BotId,
     },
+    /// One rename of a conversation, a write like the answer.
+    Rename {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation, absent for the bot's own.
+        conversation: Option<String>,
+        /// The title as typed.
+        title: String,
+    },
 }
 
 /// The thread that runs every call, so the loop never blocks on one.
@@ -167,6 +176,15 @@ impl Worker {
             },
             Effect::ChatSendTo { .. } => return,
             Effect::ListConversations { bot } => Job::Conversations { bot: bot.clone() },
+            Effect::RenameConversation {
+                bot,
+                conversation,
+                title,
+            } => Job::Rename {
+                bot: bot.clone(),
+                conversation: conversation.clone(),
+                title: title.clone(),
+            },
             // The loop clears the terminal itself, so no worker ever runs this effect.
             Effect::Redraw => return,
             // The loop stops the process itself, so no worker ever runs this effect.
@@ -237,11 +255,17 @@ fn drain_waiting(jobs: &Receiver<Job>, queue: &mut VecDeque<Job>) {
     }
 }
 
-/// The index of the first write in the queue, an answer or a verb, or the front when none waits.
+/// The index of the first write in the queue, an answer, a verb or a rename, or the front when
+/// none waits.
 fn first_write(queue: &VecDeque<Job>) -> usize {
     queue
         .iter()
-        .position(|job| matches!(job, Job::Answer { .. } | Job::Verb { .. }))
+        .position(|job| {
+            matches!(
+                job,
+                Job::Answer { .. } | Job::Verb { .. } | Job::Rename { .. }
+            )
+        })
         .unwrap_or(0)
 }
 
@@ -349,6 +373,25 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &Arc<AtomicBool>,
             let outcome = cli::chat_list(program, &bot, shutting_down.as_ref());
             let _ = tx.send(Msg::ConversationsListed { bot, outcome });
         }
+        Job::Rename {
+            bot,
+            conversation,
+            title,
+        } => {
+            let outcome = cli::rename(
+                program,
+                &bot,
+                conversation.as_deref(),
+                &title,
+                shutting_down.as_ref(),
+            );
+            let _ = tx.send(Msg::Renamed {
+                bot,
+                conversation,
+                title,
+                outcome,
+            });
+        }
     }
 }
 
@@ -367,10 +410,13 @@ fn abandon(program: &Program, queue: VecDeque<Job>) {
             Job::Verb { verb, bot } => {
                 let _ = cli::send_verb_detached(program, verb, &bot);
             }
+            // A rename left queued at quit is dropped: a title is the operator's to retype, and a
+            // detached rename could land after a later one.
             Job::Fetch { .. }
             | Job::FetchRefresh { .. }
             | Job::FetchConversation { .. }
-            | Job::Conversations { .. } => {}
+            | Job::Conversations { .. }
+            | Job::Rename { .. } => {}
         }
     }
 }

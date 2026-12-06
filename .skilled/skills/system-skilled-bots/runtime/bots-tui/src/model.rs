@@ -8,6 +8,8 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Deserializer};
 
 use crate::ids::{BotId, EpochMs, ItemId};
@@ -58,6 +60,8 @@ pub struct CheckoutScope {
     /// question text. Empty in an older payload.
     #[serde(rename = "waitingElsewhere")]
     pub waiting_elsewhere: Vec<WaitingElsewhere>,
+    /// The alias of each defined bot that carries one, by bot id. Empty in an older payload.
+    pub aliases: BTreeMap<String, String>,
 }
 
 /// The count of open items one other identity holds.
@@ -88,6 +92,8 @@ pub struct StatusRow {
     pub item_id: Option<String>,
     /// The bot's last run, absent until the bot has dispatched one.
     pub last_run: Option<StatusLastRun>,
+    /// The alias the bot's `BOT.md` gives it, absent when it has none or in an older payload.
+    pub alias: Option<String>,
 }
 
 /// The last run a bot recorded, as the sidebar line reads it.
@@ -349,11 +355,13 @@ pub struct ConversationList {
     pub version: u32,
     /// The bot the conversations belong to.
     pub bot_id: String,
+    /// The bot's alias, absent when it has none or in an older payload.
+    pub alias: Option<String>,
     /// The conversations, newest first.
     pub conversations: Vec<ConversationSummary>,
 }
 
-/// One conversation of a bot: its name and the time of its newest message.
+/// One conversation of a bot: its name, the time of its newest message and its title.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct ConversationSummary {
@@ -361,6 +369,10 @@ pub struct ConversationSummary {
     pub conversation_id: String,
     /// When the conversation's newest message was appended, ISO 8601 UTC.
     pub last_message_at: String,
+    /// The conversation's title as the runtime sent it, untrusted text, absent when it has none.
+    pub title: Option<String>,
+    /// Where the title came from, `operator` or `auto`, absent when there is no title.
+    pub title_source: Option<String>,
 }
 
 /// One message of a conversation.

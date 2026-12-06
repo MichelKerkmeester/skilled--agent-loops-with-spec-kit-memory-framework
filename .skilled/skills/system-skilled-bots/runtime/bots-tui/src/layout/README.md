@@ -133,7 +133,7 @@ A list row wraps its label at the width left after the number column and the ind
 
 `window_start(selected, scroll, visible)` returns the first entry the panel draws and moves it only as far as keeps the selection in view. A selection above the window becomes the start and a selection below it lands on the last visible row. A window that holds no row starts at 0. `palette_window(selected, scroll, visible, len)` returns that start and the entry after the last one drawn, clamped to `len`.
 
-`confirm_text(verb, bot, labelled)` builds the send sentence `Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and prefixes `confirm  ` when the panel draws it. The bot id is made printable. `confirm_view(body)` is the body and the two rows under it.
+`confirm_text(verb, bot, name, labelled)` builds the send sentence `Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` for a bot with no alias, and `Send bots <verb> to <alias> (<id>)? Nothing is sent before Enter or y.` when `name`, the screen's name for the bot, carries one, and prefixes `confirm  ` when the panel draws it. The names are made printable. `chat.rs`'s `rename_line(text, width)` draws the rename prompt's row at one width, keeping the end of the typed text and the caret in view and dropping the keys before the text would shrink under eight cells. `confirm_view(body)` is the body and the two rows under it.
 
 `palette_confirm_shown(state)` reports whether the frame shows the confirm line whole, and the key handler asks it before a send, so a confirm line the operator cannot read whole never sends. `components/palette_panel.rs` reads `Menu.confirm` to decide whether to draw the line under its entries, and `components/palette_confirm.rs` builds the line itself.
 

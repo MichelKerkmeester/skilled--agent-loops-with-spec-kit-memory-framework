@@ -103,6 +103,12 @@ pub struct ChatView {
     pub conversations_for: Option<BotId>,
     /// A conversation list read is out.
     pub listing: bool,
+    /// The list read out is one the screen asked for on its own to learn a title, so a failure of
+    /// it draws no line over the notice the operator is reading.
+    pub listing_quiet: bool,
+    /// The bot, conversation and message count the last list read for a title was asked at, so a
+    /// list that keeps failing is asked for once per new message and not on every poll.
+    pub owed_list: Option<(BotId, String, usize)>,
     /// The operator turned code highlighting off, so a fenced block draws in one colour.
     pub highlight_off: bool,
 }
@@ -335,8 +341,41 @@ pub fn file_list_filter(state: &State) -> String {
         .collect()
 }
 
-/// The listed files that hold the text typed after the `@`, case aside, in list order; empty
-/// while the listing has not landed.
+/// The bot addresses the at-sign list offers for the text typed after the `@`: each listed bot's
+/// alias, then its id, as `@<name>`, for every name that starts with that text, case aside. Empty
+/// until a letter is typed, so a bare `@` still opens a list of files alone.
+fn bot_addresses(state: &State, needle: &str) -> Vec<String> {
+    if needle.is_empty() {
+        return Vec::new();
+    }
+    let mut found: Vec<String> = Vec::new();
+    for bot in chat_bots(state) {
+        let names = super::bot_alias(state, &bot.0)
+            .into_iter()
+            .chain(std::iter::once(bot.0.clone()));
+        for name in names {
+            let address = format!("@{name}");
+            if name.to_lowercase().starts_with(needle) && !found.contains(&address) {
+                found.push(address);
+            }
+        }
+    }
+    // The aliases lead, so the name a person gave a bot is the first the arrows reach.
+    found.sort_by_key(|address| {
+        let name = &address[1..];
+        !chat_bots(state)
+            .iter()
+            .any(|bot| super::bot_alias(state, &bot.0).as_deref() == Some(name))
+    });
+    found
+}
+
+/// The rows the at-sign list offers for the text typed after the `@`, case aside: the bot
+/// addresses that start with it, each with its `@`, then the listed files that hold it, in list
+/// order. Empty while the listing has not landed.
+///
+/// The composer sends the draft as typed and the CLI resolves an address, an alias as well as an
+/// id, so an address row only puts the name in the draft.
 pub fn file_list_matches(state: &State) -> Vec<String> {
     let Some(files) = state
         .file_list
@@ -346,13 +385,16 @@ pub fn file_list_matches(state: &State) -> Vec<String> {
         return Vec::new();
     };
     let needle = file_list_filter(state).to_lowercase();
-    files
-        .iter()
-        .filter(|path| path.to_lowercase().contains(&needle))
-        // The listing holds every path, so the cap falls on what the list shows.
-        .take(FILE_LIST_MAX)
-        .cloned()
-        .collect()
+    let mut rows = bot_addresses(state, &needle);
+    rows.extend(
+        files
+            .iter()
+            .filter(|path| path.to_lowercase().contains(&needle))
+            // The listing holds every path, so the cap falls on what the list shows.
+            .take(FILE_LIST_MAX)
+            .cloned(),
+    );
+    rows
 }
 
 /// Whether `key` passes through an open file list to the table: only the exit, redraw and

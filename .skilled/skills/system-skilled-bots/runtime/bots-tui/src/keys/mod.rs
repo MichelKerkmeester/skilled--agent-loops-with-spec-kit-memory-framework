@@ -428,6 +428,8 @@ pub enum Action {
     OpenFileList,
     /// Open the chat pane's bot picker.
     ChatPick,
+    /// Open the prompt that renames the conversation on screen.
+    RenameConversation,
     /// Choose the selected bot and read its conversation.
     ChatChoose,
     /// Put the previous sent line in the chat draft.

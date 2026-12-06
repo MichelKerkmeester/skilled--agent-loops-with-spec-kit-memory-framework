@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with the status bar naming `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -101,7 +101,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 3 -- Alt+2, Alt+3 and Alt+4 walk the rest
 
 - Action: press `Alt+2`, then `Alt+3`, then `Alt+4`.
-- Expected: `Alt+2` draws the Inbox tab, and once the inbox read lands the tab bar counts the item: `2 Inbox (1)`. The pane's title on its top rule reads `Inbox · 1 needs you`, the group heading reads `Waiting for you 1`, and the selected item reads `❯ ● Ship the release notes now or wait for review?` with `pb-ask` under it. `Alt+3` draws the Routines tab, whose empty pane reads `No routine yet`. `Alt+4` returns to Chat with the composer still at rest on `❯ Enter to type`, and the status bar names `Alt+1..4 tabs`, `↑↓ scroll`, `Enter type`, `/ commands`, `? help`, `b bot` and `Ctrl+D exit`.
+- Expected: `Alt+2` draws the Inbox tab, and once the inbox read lands the tab bar counts the item: `2 Inbox (1)`. The pane's title on its top rule reads `Inbox · 1 needs you`, the group heading reads `Waiting for you 1`, and the selected item reads `❯ ● Ship the release notes now or wait for review?` with `pb-ask` under it. `Alt+3` draws the Routines tab, whose empty pane reads `No routine yet`. `Alt+4` returns to Chat with the composer still at rest on `❯ Enter to type`, and the status bar names `Alt+1..4 tabs`, `↑↓ scroll`, `Enter type`, `/ commands`, `? help`, `b bot`, `t title` and `Ctrl+D exit`.
 
 ### Turn 4 -- [ and ] cycle and wrap
 

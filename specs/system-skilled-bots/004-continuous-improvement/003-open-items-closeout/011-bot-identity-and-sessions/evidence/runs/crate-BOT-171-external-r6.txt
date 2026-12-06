@@ -1,0 +1,106 @@
+Done. All turns ran, the screen exited, my tmux server is gone, and the world path was removed with the clean-path script. The repository is untouched (`git status --porcelain` returned 0 lines).
+
+# Verdict: PASS (VARIANT=external)
+
+## Boot (block.sh, unmodified, 37 lines)
+
+```
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.XSjBBkVUNM
+enable pb-ask: exit=0
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+```
+Cargo: `Finished \`release\` profile [optimized] target(s) in 4.33s` then `exit=0`. Screen came up at 140x30 with the tab bar ` bots   1 Activity   2 Inbox   3 Routines   4 Chat`. No exit 3, no `child-write-refused`.
+
+## Turn 1, a finished run names its alias: SIGNAL SEEN
+
+`Alt+1` with the run in flight (`turn-1b-activity-working.txt`):
+```
+ ╭─ Bots 4 ───────────────────╮ ╭─ Activity · 1 working ───────────────────────────╮ ╭─ helper (pb-chat) · working ───────────────────────╮
+ │  H  helper ◑           now │ │ Working 1                                        │ │ working · now                                      │
+ │     ◑ Working              │ │ ❯ ◑ helper                                   now │ │ by michelkerkmeester                               │
+ │                            │ │     no output yet                                │ │                                                    │
+```
+pb-chat exited after 50s (side window: `bots: pb-chat run 20261206T091631Z-7590699b completed`, `exit=0`). Status bar, right end, seen on 9 consecutive half-second captures (`turn1-poll-11.txt` to `-19.txt`, saved as `turn-1-status-helper-done.txt`):
+```
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit                                                                ✓ helper done
+```
+`pb-chat done` never appeared: 0 matches across all 20 captures. The same capture shows the row and head after the run: `Done 1`, `❯ ✓ helper                                1m ago`, head `╭─ helper (pb-chat) ─...`.
+
+## Turn 2, Activity row and detail head: SIGNAL SEEN
+
+pb-ask exited in 3s (`bots: pb-ask run 20261206T091815Z-aaf64740 completed`, `exit=0`). After `Up` then `Down` to select `helper` (`turn-2.txt`):
+```
+ bots   1 Activity (1)   2 Inbox   3 Routines   4 Chat                                                                          read 3s ago
+ ╭─ Bots 4 ───────────────────╮ ╭─ Activity · 2 rows ──────────────────────────────╮ ╭─ helper (pb-chat) ─────────────────────────────────╮
+ │  A  asker              new │ │ Done 2                                           │ │ done · 2m ago · 10:16                              │
+ │     Run ended 17s ago      │ │   ✓ asker                                17s ago │ │ by michelkerkmeester                               │
+ │                            │ │ ❯ ✓ helper                                2m ago │ │                                                    │
+ │  H  helper                 │ │                                                  │ │                                                    │
+```
+Rows are `asker` and `helper` only; the Activity list holds no `pb-chat` or `pb-ask`. `Up` (`turn-2a-asker-selected.txt`) showed the other head as `╭─ asker (pb-ask) ─...`, so both heads carry alias plus id. The left bots column does read `pb-plain`, which is that bot's id because it carries no alias, as the world defines.
+
+## Turn 3, Inbox item: NOT APPLICABLE (stub-only), recorded
+
+`Alt+2` (`turn-3-inbox.txt`) shows `Nothing needs you` / `A bot that needs an answer appears here.` In the external variant `pb-ask` answers instead of parking, which the scenario states: "In the external variant `pb-ask` answers like the others, so the Inbox turn is graded in the stub variant only". No `asker (pb-ask)` head was expected here.
+
+## Turn 4, Chat ask row: NOT APPLICABLE (stub-only), recorded
+
+Resized with `resize-window -x 140 -y 40`; `Alt+4`, `Esc`, one second, then `b`: status bar read `b bot   t title`, and the picker drew (`turn-4b-bot-picker.txt`):
+```
+ ╭─ Bots 4 ───────────────────╮ ╭─ choose a bot ──────────────────────────────────────────────────────────────────────────────────────────╮
+ │  A  asker                  │ │ ❯ asker (pb-ask)                                                                                        │
+ │     Run ended 34s ago      │ │   helper (pb-chat)                                                                                      │
+ │                            │ │   hal (pb-hal)                                                                                          │
+ │                            │ │   pb-plain                                                                                              │
+```
+Enter chose `asker (pb-ask)`; no ask row draws above the message line (`turn-4.txt`), because no question parked. So `asker asks: Ship the release now?` is absent by variant, not by fault.
+
+## Turn 5, write confirmation names both: SIGNAL SEEN
+
+`Alt+1`, `helper` selected (`❯ ✓ helper`), `/`, typed `pause`, filter narrowed to `❯ pause    bots pause -- pb-chat`, one `Enter` (`turn-5.txt`):
+```
+  /pause
+
+  ❯ pause    bots pause -- pb-chat
+
+  confirm  Send bots pause to helper (pb-chat)? Nothing is sent before Enter or y.
+```
+Status bar at that moment: ` Enter confirm   Esc back   Ctrl+C close   Ctrl+D exit`. After `Esc` twice (`turn-5d-after-esc.txt`) the panel closed, no pause was sent, and the row stayed put:
+```
+ │  A  asker                  │ │ Done 2                                           │ │ done · 2m ago · 10:16                              │
+ │     Run ended 55s ago      │ │   ✓ asker                                55s ago │ │ by michelkerkmeester                               │
+ │                            │ │ ❯ ✓ helper                                2m ago │ │                                                    │
+ │  H  helper                 │ │                                                  │ │                                                    │
+ │     Run ended 2m ago       │ │                                                  │ │                                                    │
+```
+
+## Did a real reply land (external)?
+
+Yes, both runs converged and both wrote real model text, not an auth error. From the run folders inside the world, copied to `reply-evidence.txt`:
+- pb-ask `stdout.log`, 6 bytes exactly: `asked\n`.
+- pb-chat `stdout.log`, 19,307 bytes, starting `# 150 Facts About Terminals` / `1. A computer terminal is a device or program through which a person enters data into or receives output from a computer.` and ending `... the VT100's language remains the language of the command line.`
+- Both records: `"exit": {"reason":"converged","class":null,"needsYouItemId":null,"refusal":null}`.
+
+## Observations, outside the graded signals
+
+- Both external runs printed `Warning: No project session found with id '<uuid>'; creating a new session with that id.` and `Warning: No models match pattern "opencode-go/hy4-flash-free"`. The second literal sits in `~/.pi/agent/settings.json:20`, a pi fallback list, and both runs still answered; I did not investigate further because the script does not call for it. UNKNOWN whether that warning affects model selection.
+- `Ctrl+D` did not exit on two separate presses spaced 2s apart; a quick double press exited. The doc says "press Ctrl+D twice", and after the quick pair the window went from `bots-ui` back to `bash` and `final.txt` shows the shell at `bash-3.2$`. No signal depends on this.
+- `final.txt` captured with `-S -400` holds the boot log and the post-exit prompt.
+
+## Files in `$R` (84)
+
+`/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c011/171-external-r6-run`
+
+- Block and world: `block.sh`, `world.txt`
+- Boot and finale: `boot.txt`, `poll-0.txt`, `final.txt`
+- Turn 1: `turn-1a-activity-tab.txt`, `turn-1b-working.txt`, `turn-1b-activity-working.txt`, `turn-1-status-helper-done.txt`, `turn1-poll-1.txt` through `turn1-poll-20.txt`
+- Turn 2: `turn2-scr-1.txt` through `turn2-scr-14.txt`, `turn-2a-asker-selected.txt`, `turn-2.txt`
+- Turn 3: `turn-3-inbox.txt`
+- Turn 4: `turn-4a-chat-after-esc.txt`, `turn-4b-bot-picker.txt`, `turn-4.txt`
+- Turn 5: `turn-5a-activity.txt`, `turn-5b-menu.txt`, `turn-5c-filtered.txt`, `turn-5.txt`, `turn-5d-after-esc.txt`
+- Second shell: `side-1a.txt`, `side-poll-1.txt` through `side-poll-12.txt`, `side.txt`, `side2-mon.txt`, `sidemon.txt`
+- Working captures: `scr-1.txt` through `scr-12.txt`
+- Diagnostics: `run-records.txt`, `reply-evidence.txt`

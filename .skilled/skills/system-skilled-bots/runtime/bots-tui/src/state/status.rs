@@ -80,6 +80,8 @@ pub enum Source {
     Verb,
     /// The chat pane's send.
     ChatSend,
+    /// The Chat tab's rename of a conversation.
+    Rename,
     /// The loop's own message.
     Shell,
 }

@@ -38,7 +38,7 @@ pub use parse::{
 };
 pub use read::{chat_list, chat_transcript, chat_transcript_in, read, read_refresh};
 pub use write::{
-    answer, answer_detached, chat_send, chat_send_in, send_verb, send_verb_detached,
+    answer, answer_detached, chat_send, chat_send_in, rename, send_verb, send_verb_detached,
     send_verb_unbounded,
 };
 

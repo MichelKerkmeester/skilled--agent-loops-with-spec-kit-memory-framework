@@ -1,0 +1,54 @@
+## Verdict: PASS (BOT-174, VARIANT=external)
+
+### Setup and launch (from `final.txt`)
+- `Finished \`release\` profile [optimized] target(s) in 0.08s`, `exit=0`
+- `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.GxhpGnKgRT`
+- `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`
+- `renamed pb-chat: 漢漢...` (80 wide chars), `rename wide: exit=0`, `title file: exit=0`
+- Screen up at 140x30, tab bar ` bots   1 Activity   2 Inbox   3 Routines   4 Chat`
+
+### Turn 1, wide title fits at every width: all signals seen
+140x30:
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · 漢漢漢漢…漢漢漢… ──╮
+```
+120x30:
+```
+ ╭────╮ ╭─ helper · 漢漢漢漢…漢漢漢漢… ──╮
+```
+80x24:
+```
+ ╭─ helper · 漢漢漢…漢漢漢… ─╮
+```
+- Starts `helper · 漢漢` at all three widths: yes, quoted above.
+- Cut with `…`: yes in all three, ellipsis before the closing dashes.
+- Count `2 messages` absent because the title is cut before it (allowed by the expected line).
+- `╮` in the frame's last column, one in from the window's right edge: measured display widths 139, 119, 79 at window widths 140, 120, 80.
+- Screen did not exit: it served the resizes and every later turn.
+
+### Turn 2, hostile title draws as text: all signals seen
+Picker row:
+```
+ ❯ helper (pb-chat)
+   ❯ Ship evil plan [2J[Hgone (standup)
+```
+Pane title after Enter:
+```
+ ╭─ helper · Ship evil plan [2J[Hgone · 2 messages ────────╮
+```
+- `Ship evil plan` in that order in both places, with `[2J[H` left as the removed escape's bracket text and `gone` after it.
+- Not cleared: tab bar, Bots box, the `Draft the standup` turn and its reply all stayed drawn.
+- No reversed word: `Ship evil plan` reads left to right.
+- Rules whole: every framed line of `turn-2h-standup-opened.txt` measured 139 columns, top `╮` and bottom `╯` in the same column.
+
+### External variant: real replies landed
+`helper › Hello! How can I help you today?` with `chat: exit=0`, and `helper › Standup: no work items, ...` with `chat: exit=0`, each preceded by `[executor-audit] child stdout N bytes, not echoed`. Activity showed `Run ended 2s ago` then `Run ended 50s ago`. The pi child printed `Warning: No models match pattern "opencode-go/hy4-flash-free"` and still answered, so the warning's model name is not the graded one.
+
+### Two honest notes
+- `b` lists a bot's named conversations under its bot row, so the standup row was reached with `Down` inside the `b` picker and `Enter`, exactly the "select the standup conversation row" the turn names.
+- I pressed `t` once while looking for a conversation list; it is the rename-title input (`title: _ · Enter rename · Esc cancel`), cancelled with `Esc`, and the title file stayed intact as the picker row and pane title prove. No Inbox item was answered, no unnamed bot was run.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/174-external-r3-run`)
+`block.sh`, `startup-so-far.txt`, `turn-1a-140.txt`, `turn-1b-120.txt`, `turn-1c-80.txt`, `turn-2a-140-back.txt`, `turn-2b-esc.txt`, `turn-2c-botpicker.txt`, `turn-2d-convpicker.txt`, `turn-2e-titlepicker.txt`, `turn-2f-after-esc-title.txt`, `turn-2g-picker-standup-highlighted.txt`, `turn-2h-standup-opened.txt`, `final.txt`, `verdict.md`, `width.mjs`
+
+Screen exited on two Ctrl+D presses. tmux server `c011r3-174-external` killed, world removed with `clean-path.sh` (world gone), repo `git status` empty. Nothing is left for you here; the verdict and evidence are in `verdict.md` if you want them rolled up with the other runs.

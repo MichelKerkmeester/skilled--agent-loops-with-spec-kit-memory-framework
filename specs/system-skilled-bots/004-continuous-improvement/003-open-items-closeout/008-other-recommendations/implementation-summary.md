@@ -125,7 +125,14 @@ Each item was confirmed against the code, then its test was written and run red 
 
 ### Crate-side hand-off
 
-These need files under `runtime/bots-tui/`, which this lane does not edit. The coordinator schedules them after the crate half of child 011.
+These need files under `runtime/bots-tui/`, which this lane does not edit. The coordinator schedules them after the crate half of child 011. All four are done, in the crate lane and at the merge of child 011's crate half:
+
+- Item 1: `ba9cb957bc6` added `a_quiet_minute_starts_few_cli_calls` to `tests/pty_smoke.rs`. It went red at 62 calls with the poll set to 250 ms (`evidence/crate-quiet-minute-red.txt`), and after review the budget is 11 calls at the quiet pace against 8 logged.
+- Item 2: the sample already held the three fields since `46ac211ceba`.
+- Item 3: `fixtureLag` is now empty. The payload contract test failed first on the stale entry (`evidence/red/fixture-lag-red.txt`) and passes with it emptied.
+- Item 4: `6a90958e162` added the CI column, and `inbox.grant.json` keeps its "no reader yet" note.
+
+The items as they were handed off:
 
 1. **4.7 quiet-minute PTY test.** Add a test in `runtime/bots-tui/tests/` that starts the screen in a PTY with the fake CLI, leaves it idle for one minute and asserts the count of child CLI starts stays within the refresh budget, so a busy-loop refresh fails a test.
 2. **4.1 `chat-list.json` sample.** Add `alias` at the top level and `title` and `titleSource` on each item of `conversations` in `runtime/bots-tui/tests/fixtures/payloads/chat-list.json`, matching `bots chat --list --json`.

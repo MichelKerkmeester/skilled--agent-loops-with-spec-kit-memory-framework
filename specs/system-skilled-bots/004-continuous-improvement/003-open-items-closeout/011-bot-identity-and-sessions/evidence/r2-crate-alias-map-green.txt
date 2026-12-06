@@ -1,0 +1,23 @@
+# 2026-12-06T09:43:39Z. With the alias map on State. command: cargo test --locked --test chat identity::
+test identity::id_an_alias_two_bots_share_reads_as_each_id ... ok
+test identity::id_an_alias_equal_to_another_bots_id_reads_as_the_id ... ok
+test identity::id_a_bot_reads_by_its_alias_and_one_without_by_its_id ... ok
+test identity::id_the_checkout_alias_map_names_a_bot_its_row_does_not ... ok
+test identity::id_the_at_list_offers_aliases_and_inserts_the_address ... ok
+test identity::id_the_finished_run_notice_names_the_bot_by_its_alias ... ok
+test identity::id_the_full_bots_column_names_the_bot_by_its_alias ... ok
+test identity::id_the_list_payload_reads_titles_and_the_alias ... ok
+test identity::id_a_draft_with_an_alias_address_draws_and_sends_unchanged ... ok
+test identity::id_a_reply_from_an_addressed_bot_names_its_alias ... ok
+test identity::id_the_status_payload_reads_the_alias_keys ... ok
+test identity::id_the_chat_title_and_a_reply_name_the_bot_by_its_alias ... ok
+test identity::id_the_picker_bot_row_keeps_the_id_beside_the_alias ... ok
+test identity::id_the_trusted_aliases_are_built_when_a_read_lands ... ok
+test identity::id_an_alias_outside_the_grammar_reads_as_the_id ... ok
+test identity::id_the_grant_row_names_the_alias_and_the_id ... ok
+test identity::id_the_confirm_line_names_the_alias_and_the_id ... ok
+test identity::id_activity_and_inbox_rows_name_the_bot_by_its_alias ... ok
+test identity::id_the_welcome_block_names_the_alias ... ok
+test identity::id_routines_the_detail_head_and_the_ask_row_name_the_alias ... ok
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.03s
+exit=0

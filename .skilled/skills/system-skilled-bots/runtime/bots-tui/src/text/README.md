@@ -42,6 +42,7 @@ text/
 | `mod.rs` | `printable` | Replaces every control character and every bidirectional override with a question mark, so a payload cannot move the cursor or reorder a cell. |
 | `mod.rs` | `strip_hidden` | Removes the characters a draft must not carry into a send and returns the cleaned text with the number it removed. The line feed and the zero-width joiner stay. |
 | `mod.rs` | `clip` | Cuts text to a display width and appends the ellipsis the caller passes. The walk stops at the first character that does not fit, so a double-width character is never split across two cells and a combining mark is dropped with the base it modifies. |
+| `mod.rs` | `title_line`, `TITLE_MAX_CHARS` | Makes a conversation title safe to draw: every control character becomes one space, the format characters (bidi marks and isolates, zero-width space, word joiner, byte-order mark, soft hyphen, tag characters) leave, the zero-width joiner and non-joiner stay, runs of white space become one space, the ends are trimmed and at most 320 characters are kept. A title with nothing printable left is none. |
 | `mod.rs` | `pad` | Pads text with spaces to a display width and always adds at least one space. |
 | `mod.rs` | `count` | A count with its noun, singular at one and plural otherwise. |
 | `mod.rs` | `tail` | The tail of a text that fits a display width, so the newest typed character stays on screen. |

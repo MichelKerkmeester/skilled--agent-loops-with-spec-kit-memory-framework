@@ -7170,7 +7170,7 @@ style 23:77-79 fg=Reset bg=Indexed(236) mod=NONE
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
 style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
@@ -7377,9 +7377,12 @@ style 39:61-63 fg=Reset bg=Indexed(236) mod=NONE
 style 39:64-64 fg=Indexed(32) bg=Indexed(236) mod=BOLD
 style 39:65-68 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 39:69-71 fg=Reset bg=Indexed(236) mod=NONE
-style 39:72-77 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 39:78-82 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 39:83-119 fg=Reset bg=Indexed(236) mod=NONE
+style 39:72-72 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 39:73-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 39:79-81 fg=Reset bg=Indexed(236) mod=NONE
+style 39:82-87 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 39:88-92 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 39:93-119 fg=Reset bg=Indexed(236) mod=NONE
 
 === tiers: chat 140x40 c256
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago
@@ -7421,7 +7424,7 @@ style 39:83-119 fg=Reset bg=Indexed(236) mod=NONE
  │                            │ │ ❯ Enter to type                                                                                         │
  │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
 style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
@@ -7649,9 +7652,12 @@ style 39:61-63 fg=Reset bg=Indexed(236) mod=NONE
 style 39:64-64 fg=Indexed(32) bg=Indexed(236) mod=BOLD
 style 39:65-68 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 39:69-71 fg=Reset bg=Indexed(236) mod=NONE
-style 39:72-77 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 39:78-82 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 39:83-139 fg=Reset bg=Indexed(236) mod=NONE
+style 39:72-72 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 39:73-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 39:79-81 fg=Reset bg=Indexed(236) mod=NONE
+style 39:82-87 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 39:88-92 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 39:93-139 fg=Reset bg=Indexed(236) mod=NONE
 
 === tiers: chat 46x36 c256
  1  2 (2)  3  4 Chat              read 0s ago
@@ -7803,7 +7809,7 @@ style 35:42-45 fg=Reset bg=Indexed(236) mod=NONE
  │                                                                                        │
  │ ❯ Enter to type                                                                        │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
 style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
@@ -7856,25 +7862,28 @@ style 10:1-90 fg=Indexed(32) bg=Reset mod=NONE
 style 11:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 11:1-8 fg=Indexed(32) bg=Indexed(236) mod=BOLD
 style 11:9-13 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 11:14-16 fg=Reset bg=Indexed(236) mod=NONE
-style 11:17-18 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 11:19-25 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 11:26-28 fg=Reset bg=Indexed(236) mod=NONE
-style 11:29-33 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 11:34-38 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 11:39-41 fg=Reset bg=Indexed(236) mod=NONE
-style 11:42-42 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 11:43-51 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 11:52-54 fg=Reset bg=Indexed(236) mod=NONE
-style 11:55-55 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 11:56-60 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 11:61-63 fg=Reset bg=Indexed(236) mod=NONE
-style 11:64-64 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 11:65-68 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 11:69-71 fg=Reset bg=Indexed(236) mod=NONE
-style 11:72-77 fg=Indexed(32) bg=Indexed(236) mod=BOLD
-style 11:78-82 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 11:83-91 fg=Reset bg=Indexed(236) mod=NONE
+style 11:14-15 fg=Reset bg=Indexed(236) mod=NONE
+style 11:16-17 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 11:18-24 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 11:25-26 fg=Reset bg=Indexed(236) mod=NONE
+style 11:27-31 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 11:32-36 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 11:37-38 fg=Reset bg=Indexed(236) mod=NONE
+style 11:39-39 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 11:40-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 11:49-50 fg=Reset bg=Indexed(236) mod=NONE
+style 11:51-51 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 11:52-56 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 11:57-58 fg=Reset bg=Indexed(236) mod=NONE
+style 11:59-59 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 11:60-63 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 11:64-65 fg=Reset bg=Indexed(236) mod=NONE
+style 11:66-66 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 11:67-72 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 11:73-74 fg=Reset bg=Indexed(236) mod=NONE
+style 11:75-80 fg=Indexed(32) bg=Indexed(236) mod=BOLD
+style 11:81-85 fg=Indexed(248) bg=Indexed(236) mod=NONE
+style 11:86-91 fg=Reset bg=Indexed(236) mod=NONE
 
 === tiers: chat 24x8 c256
  1  2 (2)  3  4 Chat
@@ -8082,7 +8091,7 @@ style 23:77-79 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
 style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
@@ -8289,9 +8298,12 @@ style 39:61-63 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 39:64-64 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
 style 39:65-68 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 39:69-71 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 39:72-77 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 39:78-82 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 39:83-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 39:72-72 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 39:73-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 39:79-81 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 39:82-87 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 39:88-92 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 39:93-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 
 === tiers: chat 140x40 rgb
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago
@@ -8333,7 +8345,7 @@ style 39:83-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
  │                            │ │ ❯ Enter to type                                                                                         │
  │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
 style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
@@ -8561,9 +8573,12 @@ style 39:61-63 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 39:64-64 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
 style 39:65-68 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 39:69-71 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 39:72-77 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 39:78-82 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 39:83-139 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 39:72-72 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 39:73-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 39:79-81 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 39:82-87 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 39:88-92 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 39:93-139 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 
 === tiers: chat 46x36 rgb
  1  2 (2)  3  4 Chat              read 0s ago
@@ -8715,7 +8730,7 @@ style 35:42-45 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
  │                                                                                        │
  │ ❯ Enter to type                                                                        │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
 style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
@@ -8768,25 +8783,28 @@ style 10:1-90 fg=Rgb(0, 135, 215) bg=Reset mod=NONE
 style 11:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 11:1-8 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
 style 11:9-13 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 11:14-16 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 11:17-18 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 11:19-25 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 11:26-28 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 11:29-33 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 11:34-38 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 11:39-41 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 11:42-42 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 11:43-51 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 11:52-54 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 11:55-55 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 11:56-60 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 11:61-63 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 11:64-64 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 11:65-68 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 11:69-71 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 11:72-77 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
-style 11:78-82 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 11:83-91 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:14-15 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:16-17 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 11:18-24 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 11:25-26 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:27-31 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 11:32-36 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 11:37-38 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:39-39 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 11:40-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 11:49-50 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:51-51 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 11:52-56 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 11:57-58 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:59-59 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 11:60-63 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 11:64-65 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:66-66 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 11:67-72 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 11:73-74 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 11:75-80 fg=Rgb(0, 135, 215) bg=Rgb(48, 48, 48) mod=BOLD
+style 11:81-85 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
+style 11:86-91 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 
 === tiers: chat 24x8 rgb
  1  2 (2)  3  4 Chat

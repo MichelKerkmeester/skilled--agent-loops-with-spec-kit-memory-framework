@@ -1,0 +1,74 @@
+## Verdict: PASS (one clause qualified, measured below)
+
+Scenario `BOT-174`, `VARIANT=external`, run once in a detached tmux server with a clean env. Screen opened at 140x30 on Chat, world built, cleared and removed.
+
+### Run facts
+
+- `cargo build --release --locked` → `Finished \`release\` profile [optimized] target(s) in 8.18s`, `exit=0`
+- `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Y3ovJX59rp`
+- `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`
+- `rename wide: exit=0` (the 80 `漢` echoed back), `title file: exit=0`
+- No exit 3, no `child-write-refused`, `cargo`, `tmux`, `node` all present: nothing SKIPping fired.
+
+### Turn 1, wide title at three widths
+
+Pane sized each time by `resize-window` (`now=140x30`, `now=120x30`, `now=80x24`).
+
+Signal: title starts `helper · 漢漢`. Seen at all three:
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · 漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢… ──╮
+ ╭────╮ ╭─ helper · 漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢… ──╮
+ ╭─ helper · 漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢… ─╮
+```
+Signal: cut with `…`. Seen, the `漢… ──╮` tail on every width (45 `漢` at 140, 47 at 120, 31 at 80).
+Signal: ends with `2 messages` or is cut before it. Cut before it at all three widths, so the "or" arm holds. The count itself is visible once the title is short (turn 2: `· 2 messages`).
+Signal: screen does not exit. Seen, screen alive across all three captures and both later turns.
+Signal: `╮` is the rule's last character and stands in the pane's last column. Half true as measured:
+- `╮` is the last character of the rule, and the rule is one unbroken run of `─` to it, on all three widths.
+- It does not sit in the pane's last column. The frame's right edge is at column 139 of 140, 119 of 120 and 79 of 80, leaving exactly one blank column at the right edge. The same inset shows on the tab bar row, on both frames' rules and on the content rows (`│` last at 139). A probe in a second window proved the capture is not at fault: a line of 139 spaces then `|` captured back at length 140, so a glyph in the last column would have been seen.
+- This is not "the rule breaks or overruns", and it is uniform at every width and on every frame line, so under the scenario's Pass/Fail rule I do not grade it a fail. Recorded as the honest difference from the wording.
+
+Observation outside the graded signals: at 120x30 the Bots panel collapses to a 6-column rail (`╭────╮` / `│HE  │` / `│HA ○│` / `│ P ○│`), so the chat pane is actually wider than at 140 and shows two more `漢`. Whole, not torn.
+
+### Turn 2, the hostile title at 140x30
+
+Steps: `Escape` (rest, footer then names `b bot` and `t title`), `b`, picker row read, `Down` onto the conversation row, `Enter`.
+
+Signal: picker row holds `Ship evil plan` in order. Seen:
+```
+ │     Run ended 1m ago       │ │   ❯ Ship evil plan [2J[Hgone (standup)
+```
+Signal: pane title holds `Ship evil plan` in order. Seen:
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · Ship evil plan [2J[Hgone · 2 messages ────────────────────────────────────────────────────────╮
+```
+Signal: bracket text left of the removed escape may follow. Seen exactly that: `[2J[H` remains, the escape bytes are gone, and no clearing or cursor move happened.
+Signal: screen above and below not cleared. Seen, the same capture still holds the tab bar, both frames, `❯ Draft the standup`, the reply `• Standup: Yesterday I wrapped up the planned tasks, today I'm continuing with the next items on the` / `backlog, and no blockers to report.`, the composer box and the footer.
+Signal: no word draws reversed. Seen, `capture-pane -e` holds 0 occurrences of `ESC[7m` (the only SGR codes are colour, bold and background); `evil` reads left to right rather than reversed.
+Signal: frame's rules whole. Seen, top rule ends `╮` and bottom rule `╰────...────╯`, both at column 139, unbroken, no overrun.
+
+Exit: two `Ctrl+D` inside the 2 s hint window. The hint appeared and was captured:
+```
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit                           Second Ctrl+D quits
+```
+Screen then exited and the block's tail printed `└ rename wide: exit=0`, `title file: exit=0`, `bash-3.2$`.
+
+### External variant: real replies landed
+
+Two real model replies, both chats `exit=0`:
+```
+helper › Standup: Yesterday I wrapped up the planned tasks, today I'm continuing with the next items on the backlog, and no blockers to repo
+rt.
+chat: exit=0
+helper › Hello! How can I help you today?
+chat: exit=0
+```
+Each dispatch printed `· helper · working…` then `[executor-audit] child stdout 135 bytes, not echoed` (and 33 bytes for the second), with pi session warnings `No models match pattern "opencode-go/hy4-flash-free"` that did not block the answers. BOT-174's turns dispatch nothing from inside the screen itself, so the external proof is these two replies plus the `2 messages` conversation state the screen then drew.
+
+### Files in the run folder
+
+`after-ctrl-d.txt`, `block.sh` (40 lines, extracted verbatim from the scenario's lines 58 to 97), `exit-hint.txt`, `final.txt`, `turn-1.txt`, `turn-1a-140x30.txt` (same capture as `turn-1.txt`), `turn-1-120x30.txt`, `turn-1-80x24.txt`, `turn-2a-esc.txt`, `turn-2b-picker.txt`, `turn-2c-picker2.txt`, `turn-2d-down.txt`, `turn-2.txt`, `turn-2-with-escapes.txt`.
+
+Repo untouched: `git status --porcelain` empty. Server killed with `kill-server` (exit 0); world removed with `clean-path.sh /private/var/.../tmp.Y3ovJX59rp` (exit 0) and confirmed gone. No other CLI dispatched, nothing committed, no file outside the run folder written.
+
+Your call: decide whether "the rule's last character `╮` stands in the pane's last column" should be reworded to the frame's right edge at pane column width minus one, since this run shows that inset at 140, 120 and 80 alike.

@@ -19,7 +19,7 @@ use unicode_width::UnicodeWidthStr;
 use crate::components::status_mark::{marker, state_color};
 use crate::ids::Tab;
 use crate::model::RunState;
-use crate::state::{chat_bots, State};
+use crate::state::{bot_name, chat_bots, State};
 use crate::style::look::Look;
 use crate::text::age::age;
 use crate::text::{clip, printable};
@@ -163,7 +163,7 @@ fn key_lines(state: &State, form: &Form) -> Vec<(String, String, KeyTarget)> {
     if let Form::Ready(bot) | Form::Loading(bot) = form {
         lines.push((
             "type + Enter".to_string(),
-            format!("send to {}", printable(bot)),
+            format!("send to {}", printable(&bot_name(state, bot))),
             KeyTarget::One(Target::Focus),
         ));
     }
@@ -225,7 +225,10 @@ fn heading(state: &State, look: &Look, form: &Form) -> Vec<Vec<(String, Kind)>> 
             vec![("Press b to choose one.".to_string(), Kind::Quiet)],
         ],
         Form::Loading(bot) => vec![
-            vec![(printable(bot), Kind::Strong), (count, Kind::Quiet)],
+            vec![
+                (printable(&bot_name(state, bot)), Kind::Strong),
+                (count, Kind::Quiet),
+            ],
             vec![("Loading the conversation.".to_string(), Kind::Quiet)],
         ],
         Form::Refused(lines) => {
@@ -236,7 +239,10 @@ fn heading(state: &State, look: &Look, form: &Form) -> Vec<Vec<(String, Kind)>> 
             out
         }
         Form::Ready(bot) => vec![
-            vec![(printable(bot), Kind::Strong), (count, Kind::Quiet)],
+            vec![
+                (printable(&bot_name(state, bot)), Kind::Strong),
+                (count, Kind::Quiet),
+            ],
             last_run(state, bot),
         ],
     }

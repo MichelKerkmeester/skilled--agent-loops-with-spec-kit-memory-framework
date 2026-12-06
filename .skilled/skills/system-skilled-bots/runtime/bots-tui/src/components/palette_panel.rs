@@ -101,6 +101,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
             lines.push(Line::default());
             lines.extend(palette_confirm::lines(
                 confirm,
+                &crate::state::bot_name_with_id(state, &confirm.1 .0),
                 usize::from(rect.width),
                 raised.role(|roles| roles.row),
             ));

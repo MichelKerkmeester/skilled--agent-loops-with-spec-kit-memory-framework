@@ -1,0 +1,54 @@
+## Verdict: PASS  -  BOT-175, `VARIANT=stub`
+
+Ran once, in a detached tmux server on socket `c011r5-175-stub` with `env -i` (no ancestry or environment naming an executor; no child-write refusal, no exit 3). Screen came up 5 s after sourcing the block; the release build compiled in 5.18 s, `exit=0`.
+
+### Block output (recovered from the pane after the screen exited)
+```
+   Finished `release` profile [optimized] target(s) in 5.18s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CuAq5WMiGu
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+· helper · working…
+[executor-audit] child stdout 10 bytes, not echoed
+helper › stub done
+chat: exit=0
+```
+
+### Turn 1  -  the key is listed: **met** (with one deviation, below)
+- Status bar at rest: ` Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit` → `t title` sits between `b bot` and `Ctrl+D exit`.
+- Help panel: `t title                 Rename the conversation on screen`.
+- Deviation, stated: the screen opens in typing mode, so the status bar first read ` Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit` and `?` opened the typing-mode key list, which has no `t title` row. Turn 1 names only `?` and `Esc`, so after the turn's `Esc` closed help I pressed `Esc` once more to leave typing and re-opened `?`. Both signals above are from that at-rest state, which is what the scenario contracts for.
+
+### Turn 2  -  the prompt opens and renames: **met**
+- `title: _ · Enter rename · Esc cancel`
+- `title: Release notes_ · Enter rename · Esc cancel` (composer untouched: `❯ Enter to type`)
+- After `Enter`: prompt row count 0; status bar ` ... t title   Ctrl+D exit                      Renamed to Release notes`; pane rule `╭─ helper · Release notes · 2 messages ───…`, reached 0.5 s after the key. One earlier capture still showed the pre-rename title `helper · Plan the release notes for Friday · 2 messages`, so the follow is asynchronous, as the turn allows.
+
+### Turn 3  -  Esc cancels: **met**
+- `title: Nope_ · Enter rename · Esc cancel`, then `Esc`: 0 `title:` rows, rule still `helper · Release notes · 2 messages`. Nothing renamed.
+
+### Turn 4  -  a paste fills the prompt as one line: **met**
+- Two-line buffer `Paste` / `notes` pasted with `paste-buffer -p -t run:0` → `title: Paste notes_ · Enter rename · Esc cancel` (one space between the lines), composer still `❯ Enter to type`, so nothing entered the message line.
+- After `Esc`: 0 `title:` rows, rule unchanged.
+
+### Turn 5  -  a click on another bot leaves the prompt on the conversation shown: **met**
+- Before the click: `title: Kept_ · Enter rename · Esc cancel`. `hal` starts at cell column 8, row 6, sent as `send-keys -H 1b 5b 3c 30 3b 38 3b 36 4d 1b 5b 3c 30 3b 38 3b 36 6d`.
+- After the click: rule still `helper · Release notes · 2 messages`, prompt still `title: Kept_ · Enter rename · Esc cancel`, bots column unchanged (`hal` / `No run yet`). The chat did not move.
+- After `Esc`: 0 `title:` rows, rule unchanged.
+
+### Turn 6  -  the CLI agrees: **met**
+- `pb-chat  cli  2026-12-06T09:11:17Z  Release notes` (`exit=0`)  -  ends `  Release notes`.
+- `pb-hal --list` printed nothing (`exit=0`)  -  no conversation titled `Kept`.
+
+### External variant
+Not run. This was the stub run only, so no real `cli-pi` reply or run landed; the graded stub reply was `helper › stub done`.
+
+### Cleanup
+`tmux -L c011r5-175-stub kill-server` succeeded ("no server running" on the follow-up list); the world `tmp.CuAq5WMiGu` removed via `clean-path.sh` (`clean exit=0`, path then absent). The scenario's own cleanup block was not run.
+
+### Files in `.skilled/skills/.state/vibe-runs/c011/175-stub-r5-run`
+`block.sh`, `screen-up.txt`, `start-scrollback.txt`, `turn-1.txt`, `turn-1-help.txt`, `turn-2.txt`, `turn-2-prompt.txt`, `turn-2-typed.txt`, `turn-2-after-enter.txt`, `turn-2-settled.txt`, `turn-3.txt`, `turn-3-prompt.txt`, `turn-3-after-esc.txt`, `turn-4.txt`, `turn-4-pasted.txt`, `turn-4-after-esc.txt`, `turn-5.txt`, `turn-5-before-click.txt`, `turn-5-after-click.txt`, `turn-5-after-esc.txt`, `turn-6.txt`, `turn-6-after-exit.txt`, `turn-6-shell.txt`, `turn-6-lists.txt`, `final.txt` (25 files).
+
+No repository file was edited. `git status` shows one pre-existing modification, `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs` (mtime 10:10, one minute before this run started, 50 insertions)  -  not mine, untouched by me; flag it to whoever owns that test file.

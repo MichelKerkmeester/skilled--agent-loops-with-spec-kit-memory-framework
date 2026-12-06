@@ -1,0 +1,62 @@
+## Verdict: PASS
+
+Run folder: `.skilled/skills/.state/vibe-runs/c011/170-external-r3-run`
+Screen: detached tmux socket `c011r3-170-external`, window `run:0`, opened at 140x30, resized to 120x30.
+Variant: `VARIANT=external`. `cargo build --release --locked` finished at once (`Finished \`release\` profile [optimized] target(s) in 0.12s` / `exit=0` in `final.txt`).
+
+### Turn 0 - the welcome block names the alias (9a: already up on Chat)
+- `helper · 3 bots ready` - SEEN, centered in the welcome block:
+  `│                                          helper · 3 bots ready                                          │`
+- `type + Enter   send to helper` - SEEN:
+  `type + Enter   send to helper`
+- Neither names `pb-chat` - CONFIRMED, `grep -c 'pb-chat|pb-hal' turn-0.txt` returned 0.
+
+### Turn 1 - the full column names the aliases (Alt+1, Activity)
+Sent `M-1`; the tab switched to Activity (`1 Activity` underlined in the tab bar) and the column read:
+```
+│  H  helper ○               │
+│  H  hal ○                  │
+│  P  pb-plain ○             │
+```
+- `helper`, `hal`, `pb-plain` - all three SEEN in those three lines.
+- No `pb-chat` or `pb-hal` - CONFIRMED, count 0 in `turn-1.txt` (and in all captures).
+- The leading `H`, `H`, `P` here is the full form's one-letter tile, per `first_line` in `sidebar.rs`; Turn 1 grades only the names.
+
+### Turn 2 - the compact tiles come from the aliases (resized 120x30, wait 1s)
+`tmux resize-window -x 120 -y 30`; pane reported `120x30`. The compact column read:
+```
+ ╭────╮
+ │HE ○│
+ │HA ○│
+ │ P ○│
+```
+- Tiles `HE`, `HA`, `P` - all SEEN, each followed by its idle glyph `○` inside the 4-cell column, none clipped by the `│`.
+- No `PC`, `PH`, `PP` - CONFIRMED, those patterns match nothing in `turn-2.txt`.
+- Repeated capture one second later was byte-identical apart from the header age (`read 0s ago` to `read 4s ago`).
+
+### External variant
+- The world really was external: `pb-chat/BOT.md` carries `alias: helper` and `runtime: {kind: cli-pi, model: glm-5.3-flash}`, `pb-hal` `alias: hal` with the same runtime, `pb-plain` no alias line.
+- No run and no reply landed, as the scenario expects: the state root held only `routines/`, `approvals/` and `index/status.sqlite`, no runs directory, every row read `No run yet`, and the welcome block read `No run yet`. No bot is run by any turn, so the model was never invoked and no reply was owed.
+- `pi` was present on the clean PATH at `/Users/michelkerkmeester/.local/bin/pi`; reachability was not exercised because no dispatch happened.
+
+### Exit and cleanup
+- Screen exited after Ctrl+D twice (first pair only armed it, footer showed `Second Ctrl+D quits`; a quick second pair closed it). Shell returned to a prompt, as `final.txt` shows: `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`, `bash-3.2$`.
+- The block printed `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.J9k6iLpn8Z`, matching the `--repo` argument of the live `bots-ui` pid (87025), which is how I identified my own world among the older runs on this host.
+- `tmux -L c011r3-170-external kill-server` run; then `clean-path.sh` on that world (exit 0, path gone). The scenario's own cleanup block was not run, and `git status --porcelain` in the repo is empty.
+
+### Files in $R
+```
+after-first-ctrl-d.txt
+block.sh
+final.txt
+scroll-early.txt
+scroll-full-early.txt
+turn-0.txt
+turn-1-first.txt
+turn-1.txt
+turn-2-first.txt
+turn-2.txt
+```
+(`scroll-early.txt` and `scroll-full-early.txt` are duplicates of the 30-line pane, since the alternate screen had already displaced the block output; `final.txt` recovered the block's tail on exit.)
+
+Nothing is blocked on me.

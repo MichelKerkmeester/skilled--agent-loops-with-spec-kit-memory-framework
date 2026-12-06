@@ -39,7 +39,7 @@
       "agents"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -202,7 +202,7 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
+        "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
     "created_at": "2026-12-05T23:08:40Z",
-    "last_save_at": "2026-12-06T09:04:14.770Z",
+    "last_save_at": "2026-12-06T09:54:54.351Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:79dcb46b9fa5c3d719d82113b07d4a746fb5516f8c130bf50f1cb7d6c33a88a9",
+    "source_fingerprint": "sha256:94a916a0fc7d93066a5d28d73035502d3761377e47fe1d8fd30c96f8e670c5dc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2214aa2910cfbbe1e647a9986f80e95ddcd1dc4d7cec198d57bf6c02a3f25b89",
+      "spec.md": "651d09cddca201f3c6f7b18882c5b5c9864a2091e549df3530a7c7f0cb156d28",
       "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
-      "tasks.md": "fa3093dc076abc014c58e83d2b1b2684426995a6d024cf000243ec51310ba248",
-      "decision-record.md": "50573c639ba8c11bef925e35a363d85870ddf35219a0bbe34783eacf39a43d1a",
-      "implementation-summary.md": "fa8b750848298f6c133ee0aa0867b200ab28ee77ed1d25f597fa278d462ab7ef"
+      "tasks.md": "f531a619a73fc7b808dab7cd12e522196d7d97f0403cf2a01f5b359b61c9567a",
+      "decision-record.md": "821a6ba381f79c6f9c29004aa768fc1c698b99b0e993732da3f21b472e55f9be",
+      "implementation-summary.md": "839f564f8dab2b2af416b0f9377de5c2e2a9673deac831f3e6c80fce25cd5700"
     },
     "last_active_at": null
   }

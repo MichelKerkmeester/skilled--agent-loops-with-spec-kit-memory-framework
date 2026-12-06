@@ -1,0 +1,8 @@
+# A re-search after the first green found five more drawn names: the Routines row, the Activity detail
+# head, the Chat ask row, the last-reply field and the answer panel head. Red shown by putting the first
+# three back to the raw id (routines.rs, detail_block.rs header_line, chat.rs chat_ask), then restored.
+# 2026-12-06T07:53:14Z. command: cargo test --locked --test chat id_routines
+test identity::id_routines_the_detail_head_and_the_ask_row_name_the_alias ... FAILED
+thread 'identity::id_routines_the_detail_head_and_the_ask_row_name_the_alias' (299839059) panicked at tests/chat/identity.rs:758:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.00s
+exit=101

@@ -30,7 +30,7 @@ A bot's chat sessions carried no names, a bot was known only by its id, and it h
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-05 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |

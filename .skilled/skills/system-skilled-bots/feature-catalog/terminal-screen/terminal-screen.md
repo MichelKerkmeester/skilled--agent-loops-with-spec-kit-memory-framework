@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.24.0
+version: 1.0.26.0
 ---
 
 # Terminal screen
@@ -38,6 +38,10 @@ Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `A
 Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. Every pane stands in a thin rounded rule with its title on the top edge, and the counts live there: `Activity · 2 need you · 1 working · 1 failed`, `Inbox · 2 need you · 1 expired`, a chat's `<bot> · <n> messages`, and the detail pane's `<bot> · <what it does now>`. The tab strip's right end reads the age of the screen's read as `read <age> ago`, or one flag in its place, in priority order: `status failed` when the read failed, the stale label `stale <age>` when the index is behind, then `listener down: <channels>` naming each channel whose listener is down in sorted order. With no flag, open items in other identities the state root serves take the read age's place as one count, `<n> waiting elsewhere`. The listener flag draws in the error colour and draws nothing while every listener is up. The items waiting on an answer are counted on the Inbox tab as `2 Inbox (2)` and on the Activity title, never on the status bar.
 
 The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, Activity, the Routines surface on that tab and then the status payload, and the chat surface only when a bot is chosen. Activity is read on every tab because the status bar every tab shares reports a finished run, so a run's finish line draws on the Chat tab too. The input thread sends a tick each second and the reducer issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new, so the strip's read age moves in whole seconds.
+
+### Names and titles
+
+A bot reads by its alias wherever the screen names it, taken from `alias` on its status row or else `checkout.aliases`, and only when the alias is one the runtime could have written, 1 to 32 lowercase letters, digits and dashes. An alias that is a listed bot's id, or that two listed bots carry, is never drawn and never offered, so the bot reads by its id, as the CLI resolves an id first. The id stays beside it, `<alias> (<id>)`, in the picker's bot row, the detail heads and docks, the answer panel's head, its grant row and grant question, the command menu's confirm line, which reads `Send bots <verb> to <alias> (<id>)?`, and the Chat fields. A compact tile is the shortest unique leading part of the shown name. A conversation's title from `chat --list --json` draws in the Chat pane's title, the picker's conversation row and the Chat fields, cleaned again before it draws and cut by display cells. `t` on the Chat tab opens a rename prompt above the composer that runs `<program> chat --rename <title> [--conversation <name>] --repo <repo> -- <bot>` on the read worker with the 30-second write bound, and a refusal's first stderr line shows on the notice row. The at-sign list offers each bot's alias and id as `@<name>` rows ahead of the files once a letter follows the `@`; typed text no bot name starts with lists the files alone. The rename prompt takes a paste as one line, keeps the end of the typed text in view on a narrow pane, and closes when the conversation on screen changes, so a rename always names the conversation shown when `Enter` is pressed.
 
 ### The answer path
 
@@ -84,6 +88,7 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/` | Shared | The context stack, the pane states and the chat, help and palette facts the frame reads |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/` | Shared | The reducer and the answer path, with the wheel and click arms |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | Shared | The key table, its ten contexts and the label each row draws |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/identity.rs` | Shared | A bot's alias and shown name, a conversation's title and the rename prompt |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/` | Shared | The style sheet, the System, Dark, Light and Mono themes and the glyph table |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/` | Shared | Runs the bots verbs as child processes, the three chat calls included |

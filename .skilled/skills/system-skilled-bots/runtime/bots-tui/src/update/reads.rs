@@ -199,6 +199,9 @@ pub(super) fn on_read(
             if surface == Surface::Status {
                 add_defined_bots(state);
             }
+            // Any read can drop another identity's status rows, so the trusted aliases are worked
+            // out again once the rows are final.
+            crate::state::rebuild_aliases(state);
             // A read that finds rows the surface did not hold is news, so the next poll waits five
             // seconds. The comparison runs after the own-rows filter, so another checkout's rows do
             // not count as news.

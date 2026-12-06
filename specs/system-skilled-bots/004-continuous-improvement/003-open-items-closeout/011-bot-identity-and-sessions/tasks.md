@@ -62,7 +62,7 @@ contextType: "general"
 - [x] T013 Author BOT-160 to BOT-167 and the root playbook entries (`PB/bot-identity/`). Verify: the validator prints `scenarios=134 categories=19 ... violations=0`.
 - [x] T014 Run each scenario on the stub and on pi through `pi-worker.sh` workers. Verify: `evidence/scenario-runs.md` holds a row per run.
 - [x] T015 Gate: full `npm test` under `suite-lock.sh`, typecheck, validator, strict validation. Verify: `evidence/gates.txt`: 96 files, 1830 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
-- [ ] T016 Commit the runtime half in the worktree. Verify: `git log -1` names this child in its `Spec:` trailer.
+- [x] T016 Commit the runtime half in the worktree. Verify: `git log -1` names this child in its `Spec:` trailer. Evidence: `git log --oneline --grep 'Spec: system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions' 741e5c3f4a9` lists `df00d6c4a42`, `ce6d4b4efe8`, `4670429fab7` and `759840e7abe`.
 - [x] T018 Review r1 P1-1: the chat loop's opening line checks its title against every stored value (`.skilled/bin/bots.cjs` `chatOpeningLine`, `RT/lib/conversation.ts` `titleSecrets`). Verify: red `evidence/r1/red-identity.txt`, green `evidence/r1/green-identity.txt`.
 - [x] T019 Review r1 P2-1: a folder, link or unreadable `AGENTS.md` is approved as `unreadable`, never thrown (`RT/lib/approval.ts`). Verify: the same red and green files.
 - [x] T020 Review r1 P2-2 and P2-3: titles cut on grapheme boundaries and drop bidi, direction-mark, zero-width-space and byte-order-mark characters (`RT/lib/conversation.ts`). Verify: the same red and green files.
@@ -76,9 +76,24 @@ contextType: "general"
 - [x] T028 Review r2 N3: the chat loop comment sits above `chatLoop`, and `chatOpeningLine` has its own (`.skilled/bin/bots.cjs`). Verify: `rg -n -B5 '^async function chatLoop' .skilled/bin/bots.cjs` shows the loop comment.
 - [x] T029 Review r2 hardening: an operator title is checked again at display and hidden once it holds a stored value (`RT/lib/conversation.ts`). Verify: the same red and green files.
 - [x] T030 Review r2 gate. Verify: `evidence/r2/gates.txt`: 96 files, 1842 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
-- [x] T031 A title that starts with `-` can be set: `rename` joins `FREE_TEXT_OPTIONS`, and a `--rename` with no value or followed by another flag still exits 2 (`.skilled/bin/bots.cjs`, `RT/tests/cli-chat.vitest.ts`). Verify: red `evidence/r3/red-rename-dash.txt` (1 failed, `option --rename needs a value`), green `evidence/r3/green-rename-dash.txt` (43 passed).
-- [x] T032 Docs and BOT-160 name the dash-leading title, and BOT-160 reruns on the stub and on pi (`USER-GUIDE.md`, `feature-catalog/conversations/bot-identity-and-titles.md`, `PB/bot-identity/chat-title-and-rename.md`). Verify: `evidence/scenario-runs.md` dash-leading rows PASS; `evidence/r3/gates.txt`.
-- [ ] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0.
+- [x] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0. Evidence: `evidence/crate-gates.txt`, 16 targets, 1198 passed, 0 failed, 1 ignored, exit 0.
+- [x] T031 Crate red first: the alias, title, rename and at-sign cases in `RT/bots-tui/tests/chat/identity.rs`. Verify: `evidence/red/crate-identity-red.txt` 21 failed, then green.
+- [x] T032 Crate alias sites found after the first green: the Routines row, the detail heads, the ask row, the last reply, the answer head, the welcome block (`RT/bots-tui/src/`). Verify: `evidence/red/crate-more-sites-red.txt`, `crate-detail-heads-red.txt`, `crate-welcome-red.txt`, each red then green.
+- [x] T033 Crate list read on transcript landing, quiet and once per message (`RT/bots-tui/src/update/chat.rs`). Verify: `evidence/red/crate-list-on-landing-red.txt`, `crate-quiet-list-red.txt`; `ui_32_an_orphaned_screen_keeps_running_after_ctrl_z` 6 of 6 after, 1 of 6 before.
+- [x] T034 Crate docs: the crate README and module READMEs, USER-GUIDE section 6, the status reference, the feature catalog, the playbook pages that quote the Chat status bar, and ADR-005. Verify: `rg -n 't title' .skilled/skills/system-skilled-bots/USER-GUIDE.md` prints the key row.
+- [x] T035 Author BOT-170 to BOT-179 and the root playbook entries (`PB/bot-identity/screen-*.md`). Verify: validator `scenarios=155 categories=19 operator=149 violations=0`.
+- [x] T036 Run BOT-170 to BOT-179 on the stub and on pi through `pi-worker.sh` workers. Verify: `evidence/scenario-runs.md` crate-half rows.
+- [x] T037 Crate gate: full `cargo test --locked` under `suite-lock.sh`, `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`. Verify: `evidence/crate-gates.txt`.
+- [x] T038 Crate review r1 fixes: the rename prompt stays on the conversation shown, aliases trusted only when unique, paste, narrow prompt, picker id, list read never quiet, write confirmations name alias and id, linear title cleaner. Verify: `evidence/red/crate-r1-red.txt` 10 failed, then the locked run 1209 passed.
+- [x] T039 Crate review r1 docs: ADR-005, crate and module READMEs, USER-GUIDE, catalog, BOT-171 and BOT-175. Verify: validator `scenarios=155 violations=0`.
+- [x] T040 Crate review r1 reruns of BOT-171 and BOT-175 on stub and pi through `pi-worker.sh`. Verify: `evidence/scenario-runs.md` r5 and r6 rows PASS.
+- [x] T041 Crate review r2 P2-1 and P2-2: the identity test section is named for what it covers, the ten cases drop the round label, and the shared-alias case expects the at-sign list to open (`RT/bots-tui/tests/chat/identity.rs`). Verify: `cargo test --locked --test chat identity::` 39 passed in `116f91906a2`.
+- [x] T042 Crate review r2 P2-3: `chat_search_line` no longer builds the old 48-cell rename text (`RT/bots-tui/src/layout/chat.rs`). Verify: the full locked run passes.
+- [x] T043 Crate review r2 P2-5: the quiet-minute PTY test budgets at the quiet pace (11) and cleans up before it judges (`RT/bots-tui/tests/pty_smoke.rs`). Verify: it passes with 8 calls; `evidence/r2-crate-quiet-pace-mutation.txt` fails it at 13 with the quiet pace set to five seconds.
+- [x] T044 Crate review r2 P2-4, by coordinator ruling: the trusted alias map is built once per read into `State::aliases` and `bot_alias` is one lookup (`RT/bots-tui/src/state/identity.rs`, `src/state/mod.rs`, `src/update/reads.rs`). Verify: red `evidence/red/crate-r2-alias-map-red.txt`, green `evidence/r2-crate-alias-map-green.txt` 40 passed; release frame at 200 aliased bots 12.0 ms before, 0.84 ms after.
+- [x] T045 Crate review r2 gate. Verify: `evidence/r2-crate-gates.txt`: 16 targets, 1210 passed, 0 failed, 1 ignored, exit 0; fmt and clippy 0; validator 155/0; strict `RESULT: PASSED`.
+- [x] T046 A title that starts with `-` can be set: `rename` joins `FREE_TEXT_OPTIONS`, and a `--rename` with no value or followed by another flag still exits 2 (`.skilled/bin/bots.cjs`, `RT/tests/cli-chat.vitest.ts`). Verify: red `evidence/r3/red-rename-dash.txt` (1 failed, `option --rename needs a value`), green `evidence/r3/green-rename-dash.txt` (43 passed).
+- [x] T047 Docs and BOT-160 name the dash-leading title, and BOT-160 reruns on the stub and on pi (`USER-GUIDE.md`, `feature-catalog/conversations/bot-identity-and-titles.md`, `PB/bot-identity/chat-title-and-rename.md`). Verify: `evidence/scenario-runs.md` dash-leading rows PASS; `evidence/r3/gates.txt`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -86,9 +101,9 @@ contextType: "general"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed: every scenario row in `evidence/scenario-runs.md` is PASS or a SKIP naming its blocker
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed: every scenario row in `evidence/scenario-runs.md` is PASS or a SKIP naming its blocker
 <!-- /ANCHOR:completion -->
 
 ---

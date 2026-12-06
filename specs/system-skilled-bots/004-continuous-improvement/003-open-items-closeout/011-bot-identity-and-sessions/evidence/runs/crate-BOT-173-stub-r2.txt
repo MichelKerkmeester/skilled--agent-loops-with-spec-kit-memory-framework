@@ -1,0 +1,75 @@
+Verdict: **PASS**. Variant used: `VARIANT=stub`, run in a detached tmux server on socket `c011r2-173-stub` with a clean `env -i` environment and 140x30.
+
+## Preconditions
+
+- `block.sh` copied verbatim: `diff` against lines 56-91 of the scenario reported no differences.
+- Build inside the block: `Finished `release` profile [optimized] target(s) in 0.18s` and `exit=0`.
+- World: `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.yJSwTfetY2`
+- World setup and the two CLI calls (from the block's restored scrollback in `final.txt`):
+  - `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`
+  - `· helper · working…`, `[executor-audit] child stdout 10 bytes, not echoed`, `helper › stub done`, `chat: exit=0`
+  - `renamed standup: Standup notes`, `rename: exit=0`
+- No exit 3, no child-write refusal, no missing tool.
+
+## Turn 1, the bot rows keep the id
+
+Seen. After `Alt+4`, `Esc` (status bar then read `... ? help   b bot   t title   Ctrl+D exit`, quoting `turn-1b-after-esc.txt`), then `b`, `turn-1.txt` shows:
+
+```
+ ╭─ choose a bot ─────────────...
+ │ ❯ helper (pb-chat)
+ │     Standup notes (standup)
+ │   hal (pb-hal)
+ │   pb-plain
+```
+
+All three bot rows hold the expected text: `helper (pb-chat)` (selected), `hal (pb-hal)`, `pb-plain`. Note: the screen had already landed on the Chat tab and listed 3 bots before `Alt+4` was delivered (my first `Alt+4` attempt was refused by a harness guard, not by the bot runtime), so the press was a no-op that left the screen where the turn needs it.
+
+## Turn 2, the conversation row reads its title
+
+Seen. `Down` moved onto the conversation row (`❯ Standup notes (standup)`), `Up` returned to the bot row (`❯ helper (pb-chat)`), and the row lists under it in `turn-2.txt`:
+
+```
+ │ ❯ helper (pb-chat)
+ │     Standup notes (standup)
+```
+
+## Turn 3, the chosen conversation's title
+
+Seen. `Down` selected the conversation (`❯ Standup notes (standup)`), `Enter` closed the picker, and the pane's top rule in `turn-3.txt` reads:
+
+```
+ ╭─ helper · Standup notes · 2 messages ─────────────────────...
+ │ ❯ Draft the standup
+ │   michelkerkmeester → helper · now
+ │ • stub done
+ │   helper · now
+```
+
+Both messages are present (`Draft the standup` and the reply `stub done`), matching the `2 messages` count.
+
+## External variant
+
+Not applicable: this run was the stub variant only, so no `cli-pi` run and no external reply were exercised. A real reply did land for the stub executor: `helper › stub done` in the CLI and `• stub done` in the pane, so the send, the run and the reply path completed; only the external executor was out of scope.
+
+## Exit and cleanup
+
+- The screen needs the second `Ctrl+D` inside the 2 second hint window. `exit-hint.txt` shows the footer gain `Second Ctrl+D quits`; the earlier attempts spaced about 2 s apart only drew the hint. Two presses 0.3 s apart exited to the shell prompt, which restored the block's output (quoted above).
+- `final.txt` is `capture-pane -p -t run -S -400` after exit.
+- `tmux -L c011r2-173-stub kill-server`: exit 0, `no server running`.
+- World removed only through `clean-path.sh` on the printed path: exit 0, path gone. The scenario's own `rm -rf` cleanup block was not run.
+- No repository file edited. `git status --porcelain` shows only the parent session's pre-existing staged changes; the run folder is untouched by git. No em dash in any file I wrote.
+
+## Files in the run folder
+
+`/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c011/173-stub-r2-run/`
+
+- `block.sh`
+- `final.txt`
+- `turn-1.txt`, `turn-1a-after-alt4.txt`, `turn-1b-after-esc.txt`
+- `turn-2.txt`, `turn-2a-down-to-hal.txt`
+- `turn-3.txt`, `turn-3a-select-conversation.txt`
+- `exit-hint.txt`, `after-first-ctrld.txt`, `after-second-ctrld.txt`, `after-quit.txt`, `after-double-ctrld.txt`
+- `block-output.txt`
+
+Nothing is left for you to do on my side; the only operator action would be an external variant run, which this task excluded.

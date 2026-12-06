@@ -37,6 +37,7 @@ pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'stat
         .iter()
         .rfind(|message| message.role == Role::Human)
         .map_or_else(|| bot.0.clone(), |message| message.bot_id.clone());
+    let name = crate::state::bot_name(state, &name);
     let elapsed = state
         .chat_view
         .sending_to_chosen()

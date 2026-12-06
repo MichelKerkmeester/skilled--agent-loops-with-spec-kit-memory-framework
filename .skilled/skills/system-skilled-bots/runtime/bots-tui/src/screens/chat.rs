@@ -21,12 +21,12 @@ use crate::components::scroll_marker;
 use crate::components::turn;
 use crate::components::welcome::{form_for_no_bot, welcome_rows, Form, Target};
 use crate::components::working_line;
-use crate::ids::BotId;
+use crate::ids::{BotId, Tab};
 use crate::layout::chat::{
     chat_ask_item, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows, chat_draft_width,
     chat_file_list_rows, chat_held_step, chat_notice, chat_search_line, chat_transcript_rows,
-    chat_window, chat_window_rows, file_list_window, viewer_lines, viewer_max, viewer_rows,
-    viewer_width, ChatLine,
+    chat_window, chat_window_rows, file_list_window, rename_line, viewer_lines, viewer_max,
+    viewer_rows, viewer_width, ChatLine,
 };
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
@@ -108,7 +108,11 @@ fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Lin
         vec![
             Span::styled(format!("{mark} "), look.role(|roles| roles.mark_needs_you)),
             Span::styled(
-                format!("{} asks: {}", printable(&bot.0), printable(&item.question)),
+                format!(
+                    "{} asks: {}",
+                    printable(&crate::state::bot_name(state, &bot.0)),
+                    printable(&item.question)
+                ),
                 look.role(|roles| roles.row),
             ),
             Span::styled(
@@ -646,7 +650,16 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             if let Some(step) = chat_held_step(state) {
                 lines.push(note_line(look, &format!("  {step}"), g.width));
             }
-            if let Some(search) = chat_search_line(state) {
+            if let Some(prompt) = state
+                .rename
+                .as_ref()
+                .filter(|_| state.active_tab == Tab::Chat)
+            {
+                lines.push(Line::styled(
+                    clip(&rename_line(&prompt.text, g.width), g.width, ellipsis),
+                    look.role(|roles| roles.hint),
+                ));
+            } else if let Some(search) = chat_search_line(state) {
                 lines.push(Line::styled(
                     clip(&format!("  {search}"), g.width, ellipsis),
                     look.role(|roles| roles.hint),

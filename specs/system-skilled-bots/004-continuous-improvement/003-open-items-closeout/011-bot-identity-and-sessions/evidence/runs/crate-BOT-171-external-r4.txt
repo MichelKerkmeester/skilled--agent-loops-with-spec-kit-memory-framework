@@ -1,0 +1,44 @@
+**VERDICT: PASS** for the external variant's graded signals (turns 1 and 2). Turns 3 and 4 are stub-only by the scenario's own note, so they are recorded but not graded here.
+
+**Run facts.** Block copied verbatim from lines 58-94 into `block.sh` (37 lines). Detached session `tmux -L c011r4-171-external` with the clean env. Block output, from `final.txt`:
+
+```
+    Finished `release` profile [optimized] target(s) in 0.04s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.wsajd3X2dU
+enable pb-ask: exit=0
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+```
+
+**Turn 1, a finished run names its alias.** I ran `"$W/pbots" run pb-chat`. The first run (20261206T084632Z-f2fd0849, 4.4 s) ended inside one screen read, so no finished line could draw, which is triage 3 exactly. I repeated the turn once, as allowed. On the repeat (20261206T084713Z-5f3638bd, 12 s):
+- Working was seen: `t1r-07.txt`: ` │  H  helper ◑           now │ │ Working 1 ...` and `│  ◑ helper ... now │`.
+- Signal seen, `t1r-28.txt` line 30, status bar right end: ` Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit                                                                ✓ helper done`
+- Present in `t1r-26` through `t1r-34` (about 4.5 s, the 5 s `FINISHED_MS` window).
+- `pb-chat done` appears in no capture (`grep -l "pb-chat done"` → none).
+
+**Turn 2, the Activity row and its detail head.** Ran `"$W/pbots" run pb-ask` (20261206T084748Z-04b16d5d), pressed `Up` to select the `helper` row. `turn-2b-helper-selected.txt`:
+```
+ ╭─ Bots 4 ───────────────────╮ ╭─ Activity · 3 rows ──────────────────────────────╮ ╭─ helper (pb-chat) ─────────────────────────────────╮
+ │  A  asker              new │ │ Done 3                                           │ │ done · 1m ago · 09:47                              │
+ │     Run ended 25s ago      │ │   ✓ asker                                25s ago │ │ by michelkerkmeester                               │
+ │                            │ │ ❯ ✓ helper                                1m ago │ │                                                    │
+```
+Rows read `asker` and `helper`, the head reads `helper (pb-chat)`, and no row line reads `pb-chat` or `pb-ask` alone (`grep -E "[❯✓◑] (pb-chat|pb-ask)( |$)"` → none). Not captured: a detail head for the asker row. My `Down` press did not visibly move the selection before the list re-sorted, and the world was gone before I could retry; the alias/id pair for asker was seen as `❯ asker (pb-ask)` in the bot picker instead.
+
+**Turn 3, the Inbox item (stub only).** `Alt+2` shows an empty Inbox, which the scenario predicts for external: `turn-3-inbox.txt` reads ` Nothing needs you` / ` A bot that needs an answer appears here.`. The `asker (pb-ask)` item and the `asker asks: Ship the release now?` row are therefore not applicable in this variant, and `turn-4c-after-choose.txt` shows no ask row above ` ❯ Enter to type` after the resize to 140x40, `Alt+4`, `Esc`, `b` and choosing `asker (pb-ask)`.
+
+**Did a real reply land?** Yes, three runs, each `cli-pi` on `glm-5.3-flash`, each `converged`, each `exit=0` from the CLI:
+- pb-chat run 1, 3131 bytes of stdout, a real 40-item numbered list ending `40. ncurses apps redraw the cell grid each frame, powering htop, vim, and similar TUIs.`
+- pb-chat run 2, 2525 bytes, the same 40-item list from `1. A terminal emulator renders text output from a shell in a window.`
+- pb-ask, stdout is exactly `asked`
+
+Each spawn printed pi's own `Warning: No models match pattern "opencode-go/hy4-flash-free"` and `Warning: No project session found with id '<uuid>'; creating a new session with that id.` Neither stopped the reply; the records still name `model: glm-5.3-flash`, `exit.reason: converged`. No exit 3 and no child-write refusal, so no SKIP blocker arose.
+
+**Cleanup.** Screen exited (first `C-d` armed `Second Ctrl+D quits`, second quit; `bots-ui` gone), `final.txt` saved, `kill-server` done (`no server running`), and the printed world removed with `clean-path.sh`, exit 0, now `gone`. Nothing in the repository was edited; `git status --porcelain` shows only the parent packet's pre-existing changes. I answered no Inbox item, ran no bot a turn did not name, and dispatched no other CLI.
+
+**Files in `$R` (107):**
+`block.sh`, `boot-1.txt`, `boot-scroll.txt`, `final.txt`, `summary.txt`, `side-1a-run-start.txt`, `side-1b-run2.txt`, `side-2.txt`, `t1r-01.txt` … `t1r-46.txt`, `t2r-01.txt` … `t2r-40.txt`, `turn-1-finished-line.txt`, `turn-1-working.txt`, `turn-1a-activity-open.txt`, `turn-1b-after-run.txt`, `turn-1c-activity-done.txt`, `turn-2a-activity-after-ask.txt`, `turn-2b-helper-selected.txt`, `turn-2c-asker-selected.txt`, `turn-3-inbox.txt`, `turn-4a-chat-esc.txt`, `turn-4b-bot-picker.txt`, `turn-4c-after-choose.txt`, `turn-5-exit-check.txt`.
+
+Operator's next step: the Inbox item and ask row still need the stub variant (`VARIANT=stub`) before BOT-171 can be closed as a whole, since this run only grades its Activity rows and finished-run line.

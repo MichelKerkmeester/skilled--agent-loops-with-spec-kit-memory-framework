@@ -427,7 +427,7 @@ fn inbox_body(
                 }
                 line
             }
-            Entry::Bot(item) => inbox_bot_line(look, item, g.width),
+            Entry::Bot(item) => inbox_bot_line(state, look, item, g.width),
             Entry::Note(text) => Line::styled(
                 clip(
                     &format!("{}{text}", " ".repeat(NOTE_INDENT)),

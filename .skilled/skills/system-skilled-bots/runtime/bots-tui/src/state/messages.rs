@@ -142,6 +142,17 @@ pub enum Msg {
         /// The exit the send ended with, or the reason nothing was appended.
         outcome: Result<ChatOk, ChatError>,
     },
+    /// The rename's reply.
+    Renamed {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation, absent for the bot's own.
+        conversation: Option<String>,
+        /// The title the rename carried.
+        title: String,
+        /// The reply or the composed failure.
+        outcome: Result<AnswerOk, AnswerError>,
+    },
     /// The conversation list read's reply.
     ConversationsListed {
         /// The bot the list belongs to.
@@ -301,6 +312,15 @@ pub enum Effect {
         conversation: String,
         /// The trimmed draft.
         text: String,
+    },
+    /// One rename of a conversation, run on the read worker as a write.
+    RenameConversation {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation, absent for the bot's own.
+        conversation: Option<String>,
+        /// The title as typed.
+        title: String,
     },
     /// One read of the chosen bot's conversation list, run on the read worker.
     ListConversations {

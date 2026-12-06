@@ -8,6 +8,8 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use unicode_width::UnicodeWidthStr;
+
 use crate::ids::{Surface, Tab};
 use crate::model::{InboxItem, ItemState, Role};
 use crate::state::{
@@ -152,13 +154,43 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
         }
         Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
         Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
+        // A refused rename names the CLI's reason, and the key that fixes it is the rename key.
+        Source::Rename => Some((line, None)),
         _ => None,
     }
+}
+
+/// The rename prompt's row at one width, its two-space indent included: `title: ` and the end of
+/// what was typed with its caret, then the two keys that end it while they fit. The typed text
+/// gives way from its start, so the newest characters and the caret stay in view, and the keys
+/// leave before the typed text would shrink under a few cells.
+pub fn rename_line(text: &str, width: usize) -> String {
+    const HEAD: &str = "  title: ";
+    const KEYS: &str = " \u{b7} Enter rename \u{b7} Esc cancel";
+    const FLOOR: usize = 8;
+    let typed = crate::text::printable(text);
+    let fixed = HEAD.len() + 1;
+    let keys_width = UnicodeWidthStr::width(KEYS);
+    let (room, keys) = match width.checked_sub(fixed + keys_width) {
+        Some(room) if room >= FLOOR => (room, KEYS),
+        _ => (width.saturating_sub(fixed), ""),
+    };
+    let tail = crate::text::tail_within(&typed, room);
+    format!("{HEAD}{tail}_{keys}")
 }
 
 /// The search line drawn above the composer while a search is open: the transcript search's text,
 /// its place among the matches and its keys, or the history search's text and keys.
 pub fn chat_search_line(state: &State) -> Option<String> {
+    // The rename prompt stands where a search line would, on the Chat tab only, so it takes the
+    // row here. The pane draws that row through `rename_line` at its own width, and this unclipped
+    // form only counts the row.
+    if let Some(prompt) = &state.rename {
+        if state.active_tab != Tab::Chat {
+            return None;
+        }
+        return Some(rename_line(&prompt.text, usize::MAX));
+    }
     if let Some(search) = &state.transcript_search {
         let found = transcript_matches(state).len();
         let query = crate::text::printable(&search.query);

@@ -6455,6 +6455,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
  │/ commands              Open the command menu for the tab you are on        │
  │? help                  Open this list of keys for the tab you are on       │
  │b bot                   Choose which bot the chat talks to                  │
+ │t title                 Rename the conversation on screen                   │
  │Ctrl+D exit             Press twice to leave the screen, the second press   │
  │                        quits                                               │
  │[ ] cycle               Go to the previous or the next tab                  │
@@ -6465,7 +6466,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
  │Ctrl+O transcript       Read the whole transcript full screen               │
  │Home End jump           Jump to the first or the newest message             │
  │Ctrl+C exit             Press twice to leave the screen                     │
- │Ctrl+L redraw           Clear the terminal and draw the whole screen again  │
  │ ───────────────────────────────────────────────────────────────── hello ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -6545,6 +6545,7 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
  │/ commands              Open the command menu for the tab you are on        │
  │? help                  Open this list of keys for the tab you are on       │
  │b bot                   Choose which bot the chat talks to                  │
+ │t title                 Rename the conversation on screen                   │
  │Ctrl+D exit             Press twice to leave the screen, the second press   │
  │                        quits                                               │
  │[ ] cycle               Go to the previous or the next tab                  │
@@ -6555,7 +6556,6 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
  │Ctrl+O transcript       Read the whole transcript full screen               │
  │Home End jump           Jump to the first or the newest message             │
  │Ctrl+C exit             Press twice to leave the screen                     │
- │Ctrl+L redraw           Clear the terminal and draw the whole screen again  │
  │ ───────────────────────────────────────────────────────────────── hello ── │
  │ ❯ Enter to type                                                            │
  │ ────────────────────────────────────────────────────────────────────────── │
@@ -6635,6 +6635,7 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
  |/ commands              Open the command menu for the tab you are on        |
  |? help                  Open this list of keys for the tab you are on       |
  |b bot                   Choose which bot the chat talks to                  |
+ |t title                 Rename the conversation on screen                   |
  |Ctrl+D exit             Press twice to leave the screen, the second press   |
  |                        quits                                               |
  |[ ] cycle               Go to the previous or the next tab                  |
@@ -6645,7 +6646,6 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
  |Ctrl+O transcript       Read the whole transcript full screen               |
  |Home End jump           Jump to the first or the newest message             |
  |Ctrl+C exit             Press twice to leave the screen                     |
- |Ctrl+L redraw           Clear the terminal and draw the whole screen again  |
  | ----------------------------------------------------------------- hello -- |
  | > Enter to type                                                            |
  | -------------------------------------------------------------------------- |
@@ -7077,7 +7077,7 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
 === chat: the menu docks above the input on a short body 92x12 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                              read 0s ago
  ╭────────────────────────────────────────────────────────────────────────────────────────╮
- │Commands                                                                         1 of 19│
+ │Commands                                                                         1 of 20│
  │                                                                                        │
  │/                                                                                       │
  │                                                                                        │
@@ -7140,7 +7140,7 @@ style 11:77-81 fg=Reset bg=Reset mod=DIM
 === chat: the menu docks above the input on a short body 80x10 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
  ╭────────────────────────────────────────────────────────────────────────────╮
- │Commands                                                             1 of 19│
+ │Commands                                                             1 of 20│
  │                                                                            │
  │/                                                                           │
  │                                                                            │
@@ -7201,7 +7201,7 @@ style 9:72-76 fg=Reset bg=Reset mod=DIM
  │/ commands              Open the command menu for the tab you are on                    │
  │? help                  Open this list of keys for the tab you are on                   │
  │b bot                   Choose which bot the chat talks to                              │
- │Ctrl+D exit             Press twice to leave the screen, the second press quits         │
+ │t title                 Rename the conversation on screen                               │
  │ ❯ Enter to type                                                                        │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  ↑↓ scroll   Esc/? close   Ctrl+D exit
