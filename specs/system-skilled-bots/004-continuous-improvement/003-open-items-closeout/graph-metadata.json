@@ -219,7 +219,7 @@
     ],
     "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
     "created_at": "2026-12-05T14:20:09Z",
-    "last_save_at": "2026-12-06T11:34:31.977Z",
+    "last_save_at": "2026-12-06T13:34:43.928Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -227,11 +227,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:1154c22b6a45ec2e4c1dcda0314e0953fee8de63734232c603e8063cb9898943",
+    "source_fingerprint": "sha256:5662af9092a017220cfeb7bae5406ad1839eee1fe0b10384f061e819986ff06d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f1e3fbd71ff83416f95b9835af1720b64d313ed8d8d06fff0c9aecd4e4266a55",
-      "decision-record.md": "e91f5e7f08d26a86228ff596703879803002d6c52982dd1311bf1832c5832871"
+      "decision-record.md": "40b81a210ccbb54d2438f531f2f007e33bc9281c79cd2a0268b6c99318445328"
     },
     "last_active_at": null
   }
