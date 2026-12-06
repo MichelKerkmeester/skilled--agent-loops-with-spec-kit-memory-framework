@@ -51,16 +51,16 @@ Four waves ran. Wave r1 ran all 20 at eight at once; seven died on the provider'
 |---|---|---|---|
 | BOT-170 | stub (r3) | PASS | Welcome block `helper · 3 bots ready` and `send to helper`, the full column `helper`, `hal`, `pb-plain`, compact tiles `HE`, `HA`, `P`. Log: `runs/crate-BOT-170-stub-r3.txt`. |
 | BOT-170 | pi (r3) | PASS | The same welcome block, column and tiles. Log: `runs/crate-BOT-170-external-r3.txt`. |
-| BOT-171 | stub (r4) | PASS | ` helper done` on the status bar, Activity rows `helper` and `asker`, head `helper (pb-chat)`, Inbox head `asker (pb-ask)`, ask row `asker asks: Ship the release now?` at 140 by 40. Log: `runs/crate-BOT-171-stub-r4.txt`. |
-| BOT-171 | pi (r4) | PASS | ` helper done` after the real run, Activity rows and head `helper (pb-chat)`; turns 3 and 4 are stub-only by the scenario's note. Log: `runs/crate-BOT-171-external-r4.txt`. |
+| BOT-171 | stub (r5, review r1) | PASS | ` helper done`, Activity rows `helper` and `asker`, head `helper (pb-chat)`, Inbox head `asker (pb-ask)`, the ask row at 140 by 40, and the new confirm line `confirm  Send bots pause to helper (pb-chat)? Nothing is sent before Enter or y.` with nothing sent. Log: `runs/crate-BOT-171-stub-r5.txt`. |
+| BOT-171 | pi (r6, review r1) | PASS | ` helper done` on the first try after the longer real run, the Activity rows and head `helper (pb-chat)`, and the same confirm line with nothing sent. Log: `runs/crate-BOT-171-external-r6.txt`. |
 | BOT-172 | stub (r2) | PASS | Pane title `helper · Plan the release notes for Friday · 2 messages`, reply line `helper · now`, fields `default bot   helper (pb-chat)`. Log: `runs/crate-BOT-172-stub-r2.txt`. |
 | BOT-172 | pi (r2) | PASS | The same title, turns and fields with a real reply. Log: `runs/crate-BOT-172-external-r2.txt`. |
 | BOT-173 | stub (r2) | PASS | Picker rows `helper (pb-chat)` and `Standup notes (standup)`, pane title `helper · Standup notes · 2 messages`. Log: `runs/crate-BOT-173-stub-r2.txt`. |
 | BOT-173 | pi (r2) | PASS | The same rows and title. Log: `runs/crate-BOT-173-external-r2.txt`. |
 | BOT-174 | stub (r3) | PASS | The wide title cut with `…` and the rule's corner in the frame's last column at 140, 120 and 80 columns; the hostile title drew `Ship evil plan` with the screen not cleared. Log: `runs/crate-BOT-174-stub-r3.txt`. |
 | BOT-174 | pi (r3) | PASS | The same. Log: `runs/crate-BOT-174-external-r3.txt`. |
-| BOT-175 | stub (r2) | PASS | `t title` on the bar and in help, the prompt row, `Renamed to Release notes`, pane title `helper · Release notes · 2 messages`, `Esc` renamed nothing, the CLI list ending `  Release notes`. Log: `runs/crate-BOT-175-stub-r2.txt`. |
-| BOT-175 | pi (r2) | PASS | The same. Log: `runs/crate-BOT-175-external-r2.txt`. |
+| BOT-175 | stub (r5, review r1) | PASS | `t title` on the bar and in help, `Renamed to Release notes`, pane title `helper · Release notes · 2 messages`, `Esc` renamed nothing, a paste read `title: Paste notes_ · Enter rename · Esc cancel`, and with `--mouse` a click on `hal` left the rule on `helper` and the prompt on `title: Kept_ · Enter rename · Esc cancel`; the CLI list ended `  Release notes`. Log: `runs/crate-BOT-175-stub-r5.txt`. |
+| BOT-175 | pi (r5, review r1) | PASS | The same six turns. Log: `runs/crate-BOT-175-external-r5.txt`. |
 | BOT-176 | stub (r2) | PASS | `bots: chat --rename needs a title`, `bots: title-too-long: 81 of 80 characters`, `bots: title-secret: title holds a literal of key vault:pb-token`, `bots: conversation-missing: pb-plain`, each on the notice row, and the list title unchanged. Log: `runs/crate-BOT-176-stub-r2.txt`. |
 | BOT-176 | pi (r2) | PASS | The same four lines. Log: `runs/crate-BOT-176-external-r2.txt`. |
 | BOT-177 | stub (r2) | PASS | `@h` listed `@helper`, `@hal`, then the files; `@he` narrowed to `@helper` and `Enter` inserted it unsent; `@pb` listed the three ids; a bare `@` listed no bot. Log: `runs/crate-BOT-177-stub-r2.txt`. |
@@ -83,3 +83,6 @@ Four waves ran. Wave r1 ran all 20 at eight at once; seven died on the provider'
 | BOT-171 stub r2 | FAIL, text defect | The ask row draws only in a body of 28 rows, and the turn read it at 30 rows high; turn 4 now resizes to 140 by 40 | `runs/crate-BOT-171-stub-r2.txt` |
 | BOT-171 pi r2 | PASS, off script | The worker ran `pb-chat` five more times and answered an Inbox item to see the finished-run line | `runs/crate-BOT-171-external-r2.txt` |
 | BOT-171 stub and pi r3 | FAIL, text defect | The finished-run line needs a read that sees the run working, and the stub run ended inside one 5-second poll; `pb-chat` now runs twelve seconds on the stub and longer on pi | `runs/crate-BOT-171-*-r3.txt` |
+| BOT-171 stub and pi r4 | PASS | Superseded by review r1's new confirm-line turn | `runs/crate-BOT-171-*-r4.txt` |
+| BOT-175 stub and pi r2 | PASS | Superseded by review r1's new paste and click turns | `runs/crate-BOT-175-*-r2.txt` |
+| BOT-171 pi r5 | FAIL, timing | Every naming line and the confirm line held, but each real run lasted about four seconds against a ten-second quiet poll, so the finished-run line never drew; the pi bot now writes a longer answer and the triage allows two more tries | `runs/crate-BOT-171-external-r5.txt` |

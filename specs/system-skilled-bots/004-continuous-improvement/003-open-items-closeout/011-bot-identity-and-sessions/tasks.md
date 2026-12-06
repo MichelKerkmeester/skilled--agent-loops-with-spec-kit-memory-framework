@@ -84,6 +84,9 @@ contextType: "general"
 - [x] T035 Author BOT-170 to BOT-179 and the root playbook entries (`PB/bot-identity/screen-*.md`). Verify: validator `scenarios=155 categories=19 operator=149 violations=0`.
 - [x] T036 Run BOT-170 to BOT-179 on the stub and on pi through `pi-worker.sh` workers. Verify: `evidence/scenario-runs.md` crate-half rows.
 - [x] T037 Crate gate: full `cargo test --locked` under `suite-lock.sh`, `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`. Verify: `evidence/crate-gates.txt`.
+- [x] T038 Crate review r1 fixes: the rename prompt stays on the conversation shown, aliases trusted only when unique, paste, narrow prompt, picker id, list read never quiet, write confirmations name alias and id, linear title cleaner. Verify: `evidence/red/crate-r1-red.txt` 10 failed, then the locked run 1209 passed.
+- [x] T039 Crate review r1 docs: ADR-005, crate and module READMEs, USER-GUIDE, catalog, BOT-171 and BOT-175. Verify: validator `scenarios=155 violations=0`.
+- [x] T040 Crate review r1 reruns of BOT-171 and BOT-175 on stub and pi through `pi-worker.sh`. Verify: `evidence/scenario-runs.md` r5 and r6 rows PASS.
 <!-- /ANCHOR:phase-3 -->
 
 ---

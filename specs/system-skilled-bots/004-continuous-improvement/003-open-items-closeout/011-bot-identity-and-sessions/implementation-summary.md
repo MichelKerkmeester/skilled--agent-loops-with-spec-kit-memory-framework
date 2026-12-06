@@ -153,6 +153,22 @@ Review r2 passed with three P2 findings and one optional hardening, all done, ea
 - **Hardening:** an operator title is checked again each time it is shown and hidden once it holds a value stored since the rename.
 
 No behaviour BOT-162 checks changed, so no scenario was rerun.
+
+### Crate Review r1
+
+The crate half's review r1 returned REVISE with one P0, one P1 and seven P2. Each behaviour fix got a test that failed first (`evidence/red/crate-r1-red.txt`, 10 failed) and passes after.
+
+- **P0-1:** with `--mouse`, a bots-column click while the rename prompt was open moved the chat to another bot, and `Enter` then renamed the first bot's conversation. The prompt now closes whenever the bot or conversation on screen changes by any path, a click cannot reach a bot row while it is open, and an `Enter` whose prompt no longer matches the conversation shown renames nothing.
+- **P1-1:** an alias equal to any listed bot's id, or carried by two listed bots, is no longer drawn or offered; each bot reads by its id, as the CLI resolves an id first.
+- **P2-1:** a paste fills the rename prompt as one line, line breaks and tabs becoming one space and other control characters dropped.
+- **P2-2:** the prompt row keeps the end of the typed text and its caret in view at any width, and drops its key words first.
+- **P2-3:** the picker cuts a long title before ` (<id>)`, so the name `--conversation` takes stays whole.
+- **P2-4:** a list read the operator asks for clears the quiet flag even when a quiet title read is already out.
+- **P2-5:** kept as built, by coordinator ruling: bot rows lead the at-sign list only when the typed prefix matches a bot name, otherwise the files come first as before. Recorded in ADR-005; no code change.
+- **P2-6:** by coordinator ruling, every write confirmation names both: the grant row and grant question read `from <alias> (<id>)`, and the confirm line reads `Send bots <verb> to <alias> (<id>)?`, keeping `Send bots <verb> -- <id>?` for a bot with no alias. ADR-005 says so.
+- **P2-7:** the ruling id is gone from the test comment, and `title_line` counts kept characters in one pass.
+
+BOT-171 gained a confirm-line turn and BOT-175 a paste turn and a `--mouse` click turn. Both were rerun on the stub and on pi; all four final runs PASS. The first pi run of BOT-171 failed on timing only, so its bot now writes a longer answer.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -191,6 +207,11 @@ No behaviour BOT-162 checks changed, so no scenario was rerun.
 | Crate playbook validator | `scenarios=155 categories=19 operator=149 violations=0` (baseline 145/0) |
 | Crate scenario runs | BOT-170 to BOT-179 on stub and pi, `evidence/scenario-runs.md` crate-half rows |
 | Bots `npm test` | Not run for the crate half: no runtime file or fixture it reads changed |
+| Crate review r1 red before green | `evidence/red/crate-r1-red.txt` 10 failed, exit 101; all pass after |
+| Crate review r1 `cargo test --locked` under `suite-lock.sh` | 16 targets, 1209 passed, 0 failed, 1 ignored, exit 0 (baseline 1198 passed, 1 ignored; +10 review tests, +1 quiet-minute test from the 008 commit) |
+| Crate review r1 fmt and clippy `-D warnings` | Both exit 0 |
+| Crate review r1 playbook validator | `scenarios=155 categories=19 operator=149 violations=0` |
+| Crate review r1 scenario reruns | BOT-171 stub r5 and pi r6, BOT-175 stub and pi r5, all PASS (`evidence/scenario-runs.md`) |
 <!-- /ANCHOR:verification -->
 
 ---

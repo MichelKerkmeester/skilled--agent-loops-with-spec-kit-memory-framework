@@ -59,8 +59,8 @@
       "evidence/r1/roster-alias-mutation.txt",
       "evidence/r2/red-titles.txt",
       "evidence/r2/green-titles.txt",
-      "evidence/red/crate-identity-red.txt",
-      "evidence/crate-gates.txt"
+      "evidence/red/crate-r1-red.txt",
+      "evidence/red/crate-identity-red.txt"
     ],
     "entities": [
       {
@@ -172,15 +172,15 @@
         "source": "derived"
       },
       {
-        "name": "crate-identity-red.txt",
+        "name": "crate-r1-red.txt",
         "kind": "file",
-        "path": "evidence/red/crate-identity-red.txt",
+        "path": "evidence/red/crate-r1-red.txt",
         "source": "derived"
       },
       {
-        "name": "crate-gates.txt",
+        "name": "crate-identity-red.txt",
         "kind": "file",
-        "path": "evidence/crate-gates.txt",
+        "path": "evidence/red/crate-identity-red.txt",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
     "created_at": "2026-12-05T23:08:40Z",
-    "last_save_at": "2026-12-06T09:08:06.371Z",
+    "last_save_at": "2026-12-06T09:26:45.217Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0e09ee6a444da42adb97a041a66dea6ba5ce0fbe412bc182c063e1a7caa68cd8",
+    "source_fingerprint": "sha256:e123ef0e857a90876bc78f625c4d6f66ceeb11075d2fdda63119d15425f2049c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2214aa2910cfbbe1e647a9986f80e95ddcd1dc4d7cec198d57bf6c02a3f25b89",
       "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
-      "tasks.md": "5c765c2da399867606aeea02d5f70d5b6979c6e5f81d8c1647f29b714174f334",
+      "tasks.md": "b4d832b412035af4fb9d2eb2d4777d98681ec9421f4c155697bf34895277795b",
       "decision-record.md": "e8572d7dab4d81fe2f214a6667232315f8fcbdd3b4620bcd3227118453be27ee",
-      "implementation-summary.md": "4d483f72904e7e6e46faa63d14027647e9a57ca54fe2d2d0a9f9c594c921df6c"
+      "implementation-summary.md": "2b414627e682a693a7ff479830de933cefa5375916965c07709b896e3c335bdf"
     },
     "last_active_at": null
   }

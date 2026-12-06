@@ -1,0 +1,47 @@
+## Verdict: PASS (VARIANT=external)
+
+The screen ran 140x30 in a clean tmux server, all six turns were executed as written, and the screen exited to the shell at `Ctrl+D` twice. No exit 3, no child-write refusal, no missing tool. The release build finished at once: `Finished \`release\` profile [optimized] target(s) in 0.05s`, `exit=0`.
+
+External variant: a real model reply and run landed. Boot output shows `· helper · working…`, then `helper › I'll draft Friday's release notes covering key changes, fixes, and known issues` and `chat: exit=0`; the Chat tab showed `Run ended 2s ago`. A warning `No models match pattern "opencode-go/hy4-flash-free"` printed before the reply; the reply arrived anyway and wording is not graded.
+
+### Turn by turn
+
+**Turn 1.** The key is listed, but not in the state the turn as written captures. At open the Chat tab is in typing mode and the bar reads `Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit`, and the `?` panel at that moment lists only message keys (I scrolled it through to its wrap, no `t title`). At rest, after `Esc` and one second, the bar reads `Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit`, and the `?` panel reads `b bot                   Choose which bot the chat talks to`, `t title                 Rename the conversation on screen`, `Ctrl+D exit             Press twice to leave the screen, the second press quits`. So both signals hold at rest. I repeated Turn 1 once from the at-rest state and say so: the scenario's note that the Chat tab opens typing does not match its own Turn 1 order, which reads the bar and opens `?` without the leading `Esc`.
+
+**Turn 2.** Prompt row `title: _ · Enter rename · Esc cancel`; after typing, `title: Release notes_ · Enter rename · Esc cancel`; after `Enter` the row is gone, the bar reads `t title   Ctrl+D exit                      Renamed to Release notes`, and the rule reads `helper · Release notes · 2 messages`. Held two seconds later, toast gone, rule unchanged. The rule already read `helper · Plan the release notes for Friday · 2 messages` before the rename (title loaded from the CLI message), and the rename replaced it.
+
+**Turn 3.** `t` then `Nope` showed `title: Nope_ · Enter rename · Esc cancel`. After `Esc` the row was gone, the rule still read `helper · Release notes · 2 messages`, and no `Renamed` toast appeared.
+
+**Turn 4.** The paste produced `title: Paste notes_ · Enter rename · Esc cancel` with the message line still `❯ Enter to type`, so both lines joined by one space and nothing hit the message. After `Esc` the row was gone.
+
+**Turn 5.** `hal` starts at 1-based column 8, row 6; I sent `1b 5b 3c 30 3b 38 3b 36 4d` then `... 36 6d`. After the click the rule still read `helper · Release notes · 2 messages` and the prompt still read `title: Kept_ · Enter rename · Esc cancel`. After `Esc` nothing was renamed and the rule was unchanged.
+
+**Turn 6.** After `Ctrl+D` twice the screen exited to `bash-3.2$`. `"$W/pbots" chat pb-chat --list` printed `pb-chat  cli  2026-12-06T09:08:43Z  Release notes`. `"$W/pbots" chat pb-hal --list` printed no rows, so no conversation titled `Kept` (the chat list is the positive control that the command does print rows when they exist).
+
+Only reading, typing and the named keys were sent. No resize turn existed, so none was run; no side shell was needed. I edited no repository file: my writes went only to `$R` and the world directory outside the repo.
+
+### Cleanup and two observations
+
+Server killed with `tmux -L c011r5-175-external kill-server` (exit 0), and only the printed world `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QIjt5NRax4` was removed with `clean-path.sh`, verified gone. The scenario's own cleanup block was not run.
+
+Observed: git status in the worktree shows `M .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs`, and its mtime and size moved at 10:10:42 (143838 bytes) and again at 10:10:55 (143832 bytes) while my run was finishing, then stayed stable. I did not touch it; this is inferred to be another concurrent session in the same worktree. Worth knowing before anything is committed here.
+
+### Files in `$R`
+
+`R=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c011/175-external-r5-run`
+
+```
+block.sh  boot.txt  final.txt
+turn-1-repeat-open.txt  turn-1-repeat-open-2s.txt  turn-1-repeat-open-5s.txt
+turn-1a-statusbar.txt  turn-1b-help.txt  turn-1b-help-scrolled.txt
+turn-1b-help-scrolled2.txt  turn-1b-help-scrolled3.txt  turn-1c-after-esc.txt
+turn-1d-at-rest-bar.txt  turn-1e-help-at-rest.txt  turn-1f-help-closed.txt
+turn-2a-at-rest.txt  turn-2b-prompt-open.txt  turn-2c-typed.txt
+turn-2d-after-enter.txt  turn-2e-held.txt
+turn-3a-prompt-open.txt  turn-3b-typed-nope.txt  turn-3c-after-esc.txt
+turn-4a-prompt-open.txt  turn-4b-pasted.txt  turn-4c-after-esc.txt
+turn-5a-prompt-kept.txt  turn-5b-after-click.txt  turn-5c-after-esc.txt
+turn-6a-shell.txt  turn-6b-list-chat.txt  turn-6c-list-hal.txt  turn-6c-list-hal-scroll.txt
+```
+
+Your move: nothing is blocked on you for the test result itself. If this scenario is kept, amend Turn 1 to press `Esc`, wait one second, then read the bar and press `?`, because the Chat tab opens in typing mode and the first `?` shows only the typing keys. The `pty_smoke.rs` churn is the other thing to check before a commit.
