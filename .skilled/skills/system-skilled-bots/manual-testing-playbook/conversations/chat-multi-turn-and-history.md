@@ -1,7 +1,7 @@
 ---
 title: "BOT-082 -- Several chat turns, the history walk and the clear that keeps its line"
-description: "This scenario proves that three sends stack six messages under a climbing title and push the oldest line under the earlier marker, that Up in the empty composer recalls `three` then `two` and Down returns to `three`, that an edited recall sends as the new turn `three again`, that Ctrl+U clears a typed draft and the history keeps it as its newest line for Up to bring back, that a Ctrl+J draft of two lines sends as one turn with its line feeds kept, and that the read after exit counts ten messages with the two-line text stored whole."
-version: 1.0.5.0
+description: "This scenario proves that three sends stack six messages under a climbing title and push the oldest line under the earlier marker, that Up in the empty composer recalls `three` then `two` and Down returns to `three`, that an edited recall sends as the new turn `three again`, that Ctrl+U clears a typed draft and the history keeps it as its newest line for Up to bring back, that the first page up from the window at rest ends on the line that window opened on and the second reaches the top of the conversation, that a Ctrl+J draft of two lines sends as one turn with its line feeds kept, and that the read after exit counts ten messages with the two-line text stored whole."
+version: 1.0.5.1
 ---
 
 # BOT-082 -- Several chat turns, the history walk and the clear that keeps its line
@@ -25,10 +25,10 @@ A conversation is more than one send, and a screen that only appends turns the s
 - Objective: Prove several sends stack turns under a climbing title and push the oldest line under the earlier marker, the Up and Down arrows walk the sent lines through the composer without sending, an edited recall sends as a new turn, Ctrl+U clears a draft and the history keeps it as its newest line, a Ctrl+J draft sends as one turn with its line feeds kept, and the read after exit counts ten messages in order.
 - Real user request: `Send my bot a few messages one after another, then use the arrow keys to pull an older one back, correct it, clear a draft without losing it, send a two-line message, and show me the conversation that was saved.`
 - Prompt: `Send my bot a few messages one after another, then use the arrow keys to pull an older one back, correct it, clear a draft without losing it, send a two-line message, and show me the conversation that was saved.`
-- Expected execution process: build the binary, make the world with one chat bot, open the screen on the Chat tab with the composer in typing mode, send `one`, `two` and `three` and watch the pane's title climb to six messages, walk the history with `Up`, `Up`, `Down`, edit the recalled line to `three again` and send it, clear a typed draft with `Ctrl+U` and bring it back with `Up`, build a two-line draft with `Ctrl+J` and send it, leave with `Ctrl+D` twice, then read the transcript as JSON and count its messages.
-- Expected signals: the pane's title climbs `pb-chat · one · 2 messages`, `pb-chat · one · 4 messages`, `pb-chat · one · 6 messages`, and the third reply pushes the oldest line under the earlier marker `  ↑ 1 earlier message · PgUp · one`; the composer recalls `❯ three`, then `❯ two`, then `❯ three` again across `Up`, `Up`, `Down` with nothing sent; the edited send lands `❯ three again` with its sender line `  <account> → pb-chat · now` under the pane's title `pb-chat · one · 8 messages`; `Ctrl+U` falls back to the empty typing row `❯   Message pb-chat` and `Up` brings `❯ spare line` back; the two-line draft draws `❯ first line` over `  second line` and lands as one turn under the pane's title `pb-chat · one · 10 messages` with the marker `  ↑ 6 earlier messages · PgUp · three`; `Second Ctrl+D quits`, then `exit=0` and `messages=10` with five `human` and five `bot` entries, the ninth carrying `"first line\nsecond line"`.
+- Expected execution process: build the binary, make the world with one chat bot, open the screen on the Chat tab with the composer in typing mode, send `one`, `two` and `three` and watch the pane's title climb to six messages, walk the history with `Up`, `Up`, `Down`, edit the recalled line to `three again` and send it, clear a typed draft with `Ctrl+U` and bring it back with `Up`, build a two-line draft with `Ctrl+J` and send it, page the transcript up twice from rest, leave with `Ctrl+D` twice, then read the transcript as JSON and count its messages.
+- Expected signals: the pane's title climbs `pb-chat · one · 2 messages`, `pb-chat · one · 4 messages`, `pb-chat · one · 6 messages`, and the third reply pushes the oldest line under the earlier marker `  ↑ 1 earlier message · PgUp · one`; the composer recalls `❯ three`, then `❯ two`, then `❯ three` again across `Up`, `Up`, `Down` with nothing sent; the edited send lands `❯ three again` with its sender line `  <account> → pb-chat · now` under the pane's title `pb-chat · one · 8 messages`; `Ctrl+U` falls back to the empty typing row `❯   Message pb-chat` and `Up` brings `❯ spare line` back; the two-line draft draws `❯ first line` over `  second line` and lands as one turn under the pane's title `pb-chat · one · 10 messages` with the marker `  ↑ 6 earlier messages · PgUp · three`. The first `PgUp` after it puts `  ↑ 2 earlier messages · PgUp · one` on the window's first row and `  ↓ 3 newer messages · Jump to bottom · End` on its last, and the second reaches the top of the conversation on `❯ one` under `  ↓ 6 newer messages · Jump to bottom · End`. `Second Ctrl+D quits`, then `exit=0` and `messages=10` with five `human` and five `bot` entries, the ninth carrying `"first line\nsecond line"`.
 - Desired user-visible outcome: the operator reuses and corrects what they sent from the keyboard alone, parks a draft they changed their mind about where one key returns it, and finds the whole conversation, line feeds included, in the file once the screen is gone.
-- Pass/fail: PASS if the three sends stack six messages with the oldest line under the earlier marker, the walk recalls `three`, `two` and `three` in that order and sends nothing, the edited recall lands as the turn `three again`, the cleared draft returns from the history, the two-line draft lands as one turn with both lines drawn, and the read after exit holds ten messages with the two-line text stored whole. FAIL if a turn is missing, the pane's title counts another number, the walk sends a line or recalls the wrong one, the clear loses its line, the two-line draft leaves as two turns or loses its line feed, or the read holds another count, order or text.
+- Pass/fail: PASS if the three sends stack six messages with the oldest line under the earlier marker, the walk recalls `three`, `two` and `three` in that order and sends nothing, the edited recall lands as the turn `three again`, the cleared draft returns from the history, the two-line draft lands as one turn with both lines drawn, each page up ends on the line the window drew before it, and the read after exit holds ten messages with the two-line text stored whole. FAIL if a turn is missing, the pane's title counts another number, the walk sends a line or recalls the wrong one, the clear loses its line, the two-line draft leaves as two turns or loses its line feed, a page up skips a line the window drew before it, or the read holds another count, order or text.
 
 ---
 
@@ -42,7 +42,7 @@ A conversation is more than one send, and a screen that only appends turns the s
 
 > **Executor stand-in.** `pui` and `pbots` put the shipped test executor first on `PATH`, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub answers every send with the one line `stub done`, so no turn here waits on a model.
 
-> **The size matters.** Open the screen at 80 columns by 24 rows. The transcript window this scenario reads holds 16 rows at that size, and the marker rows it draws depend on it, so a taller terminal hides the walk of the oldest messages and a shorter one draws the composer as one bare row with no rules.
+> **The size matters.** Open the screen at 80 columns by 24 rows. The transcript window this scenario reads holds 16 rows at that size, and a page of it is 11 lines, because a scrolled window gives four rows to its markers and a page keeps one line in view. The marker rows it draws depend on it too, so a taller terminal hides the walk of the oldest messages and a shorter one draws the composer as one bare row with no rules.
 
 > **A send is fast.** The stub answers in well under a second, so the working line `⠋ pb-chat is working… 0s`, where the mark is one of `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` stepping every 250 ms, and the working word the pane's title adds stand for a frame at most. The landed rows, the title and the read are the pass; the working line is read from the frame that catches it.
 
@@ -195,7 +195,47 @@ The welcome block stands between the title and the composer row, so the block ab
 
 - Expected: the marker counts the six messages the window gave up and names the newest operator line among them, `three`, after `PgUp`, and the window at rest draws no message without its mark. The window is two rows short of full here, so two empty rows stand above the marker, between the pane's top rule and the first row of the window.
 
-- Expected: `Esc` leaves typing and keeps the empty draft, so the composer's prompt row reads `❯ Enter to type` and the pane's title stays `pb-chat · one · 10 messages`. `PgUp` pages the transcript only at rest, so the top of the conversation stands two presses away: the first press leaves the marker counting the one message still above the window, `  ↑ 1 earlier message · PgUp · one`, and draws the reply to `one` above `❯ two`, and the second brings the conversation's first line, `❯ one`, into the window with no earlier marker above it.
+- Expected: `Esc` leaves typing and keeps the empty draft, so the composer's prompt row reads `❯ Enter to type` and the pane's title stays `pb-chat · one · 10 messages`. `PgUp` pages the transcript only at rest, and a page is one window less one line, so it is 11 lines at this size and the top of the conversation stands two presses away. The first press moves the window up one page, so it ends on `❯ three again`, the line the at-rest window opened on, and no line of the conversation falls between the two frames. The scrolled window is cut by line rather than at the start of a turn, so the turn for `two` shows its facts line under the marker, with its mark and its text above it:
+
+```text
+  ↑ 2 earlier messages · PgUp · one
+
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+
+❯ three
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+
+❯ three again
+
+  ↓ 3 newer messages · Jump to bottom · End
+```
+
+- Expected: that window's first row counts the two messages wholly above it, `one` with its reply, and names `one` after `PgUp` because it is the newest operator line among them. Its last row counts the three messages below it, and the window fills all 16 rows it has. The second press asks for another page past the 18-line scroll the 30-line transcript allows, so it stops at the top of the conversation, where the first two rows are blank, one in place of the earlier marker and one under it, because nothing is above the window:
+
+```text
+❯ one
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+
+❯ two
+  <account> → pb-chat · now
+
+• stub done
+  pb-chat · now
+
+
+  ↓ 6 newer messages · Jump to bottom · End
+```
+
+- Expected: the top of the conversation draws no earlier marker, so `❯ one` stands under the two blank rows with nothing above it, and a third press draws the same frame, so the page stops once the conversation's first line reaches the top of the window.
 
 ### Turn 6 -- the screen is left and the conversation is counted
 
@@ -226,16 +266,17 @@ bot "stub done"
 - The edited recall sent as `❯ three again` with the sender line `  <account> → pb-chat · now`, under the pane's title `pb-chat · one · 8 messages`.
 - `Ctrl+U` falling back to `❯   Message pb-chat` with the draft kept as the history's newest line, and `Up` bringing `❯ spare line` back.
 - The two-row composer `❯ first line` over `  second line`, sent as one turn under the pane's title `pb-chat · one · 10 messages` with the marker `  ↑ 6 earlier messages · PgUp · three`.
+- The page up from that window, on the marker `  ↑ 2 earlier messages · PgUp · one` and ending on `❯ three again` over `  ↓ 3 newer messages · Jump to bottom · End`, and the second press at the top of the conversation, on `❯ one` under `  ↓ 6 newer messages · Jump to bottom · End` with a third press drawing the same frame.
 - `Second Ctrl+D quits` on the first press, the shell prompt after the second, and `exit=0` with `messages=10`, five `human` and five `bot` entries, the ninth text carrying the line feed.
 
 ### Evidence
 
-Copy the first landed frame with the pane's title and the composer row. Copy the frame after the third reply with the pane's title `pb-chat · one · 6 messages` and the earlier marker. Copy the composer row at each step of the walk and after the edit, and the frame after the edited send with the pane's title `pb-chat · one · 8 messages`. Copy the composer before and after `Ctrl+U` and after the `Up` that brings the line back, the two-row composer, and the frame after the two-line send with the pane's title `pb-chat · one · 10 messages` and the marker, then the frames the first and the second `PgUp` press draw after it. Copy the status bar with the exit hint, the whole transcript object with `exit=0`, and the count line with the ten role and text lines.
+Copy the first landed frame with the pane's title and the composer row. Copy the frame after the third reply with the pane's title `pb-chat · one · 6 messages` and the earlier marker. Copy the composer row at each step of the walk and after the edit, and the frame after the edited send with the pane's title `pb-chat · one · 8 messages`. Copy the composer before and after `Ctrl+U` and after the `Up` that brings the line back, the two-row composer, and the frame after the two-line send with the pane's title `pb-chat · one · 10 messages` and the marker, then the frame the first `PgUp` press draws, whose last conversation line is `❯ three again` and whose last row is `  ↓ 3 newer messages · Jump to bottom · End`, and the frame the second press draws, on the conversation's first line `❯ one` under two blank rows with `  ↓ 6 newer messages · Jump to bottom · End` as its last row, plus the frame a third press draws over it. Copy the status bar with the exit hint, the whole transcript object with `exit=0`, and the count line with the ten role and text lines.
 
 ### Pass / Fail
 
-- **Pass**: the three sends stack six messages with the oldest line under the earlier marker, the walk recalls `three`, `two` and `three` in that order and sends nothing, the edited recall lands as the turn `three again`, the cleared draft returns from the history, the two-line draft lands as one turn with both lines drawn, and the read holds ten messages with the two-line text stored whole.
-- **Fail**: a turn is missing, the pane's title counts another number, the walk sends a line or recalls the wrong one, the clear loses its line, the two-line draft leaves as two turns or loses its line feed, a facts line names another bot, or the read holds another count, order or text.
+- **Pass**: the three sends stack six messages with the oldest line under the earlier marker, the walk recalls `three`, `two` and `three` in that order and sends nothing, the edited recall lands as the turn `three again`, the cleared draft returns from the history, the two-line draft lands as one turn with both lines drawn, each page up ends on the line the window drew before it, and the read holds ten messages with the two-line text stored whole.
+- **Fail**: a turn is missing, the pane's title counts another number, the walk sends a line or recalls the wrong one, the clear loses its line, the two-line draft leaves as two turns or loses its line feed, a page up skips a line the window drew before it, a facts line names another bot, or the read holds another count, order or text.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage

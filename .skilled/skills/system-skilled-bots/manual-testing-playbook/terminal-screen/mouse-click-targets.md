@@ -1,7 +1,7 @@
 ---
 title: "BOT-072 -- Every mouse click target answers where the pointer names it"
 description: "This scenario proves that a left click runs the target the pointer names: a status bar key hint runs its key, a menu entry runs as Enter does and a verb opens its confirm line, a theme row walks the cursor and keeps the theme, a picker row picks its bot, each welcome key line runs its key's action, a composer cell focuses at rest and places the caret while typing, a send that waits draws its notice with no failed mark and no key, so a click on that row sends nothing, a refused send draws its notice with the failed mark and its key, so a click on that key sends the kept line again, the transcript markers jump to the ends they name, a tab's label selects the tab, an Inbox row selects its item, an answer panel row answers as Enter would and closes the item, and a group heading, a blank row and a row click with a panel open name nothing."
-version: 1.0.3.5
+version: 1.0.3.6
 ---
 
 # BOT-072 -- Every mouse click target answers where the pointer names it
@@ -78,19 +78,22 @@ pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled
 # The answered row stands only until the next inbox read, so one helper sends the click and reads the pane.
 cat > "$W/clickcap" <<'CLICKCAP'
 #!/bin/bash
-# clickcap <session> <column> <row>: left-click one cell of window 0, print the pane the click drew, then
-# print the first pane that draws `answered`, so no wait stands between the click and the read.
+# clickcap <socket> <target> <column> <row>: left-click one cell of the pane the target names, print the pane
+# the click drew, then print the first pane that draws `answered`, so no wait stands between the click and the
+# read. An empty socket names tmux's default server, so a screen started without -L passes "" there.
 set -u
-session="$1"
-column="$2"
-row="$3"
+socket="${1-}"
+target="$2"
+column="$3"
+row="$4"
+tm() { if [ -n "$socket" ]; then tmux -L "$socket" "$@"; else tmux "$@"; fi; }
 press="$(printf '\033[<0;%s;%sM' "$column" "$row")"
 release="$(printf '\033[<0;%s;%sm' "$column" "$row")"
-tmux -L "$session" send-keys -t "$session:0" -l "$press" "$release"
+tm send-keys -t "$target" -l "$press" "$release"
 sleep 0.2
-tmux -L "$session" capture-pane -p -t "$session:0"
+tm capture-pane -p -t "$target"
 for _ in $(seq 1 20); do
-  pane="$(tmux -L "$session" capture-pane -p -t "$session:0")"
+  pane="$(tm capture-pane -p -t "$target")"
   case "$pane" in
     *answered*) printf '%s\n' "$pane"; exit 0 ;;
   esac
@@ -194,7 +197,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: press `Enter`.
 - Expected: the answer panel opens over the body: the title `Question` with the item's facts beside it, the parked question `Ship the release notes now or wait for review?` under it, and the reply rows `  1. ship now`, `  2. wait for review`, `  3. Deny` and `  4. Type an answer…`.
-- Action: click the `wait for review` row and read the pane in one command line, because the answered row stands only until the next inbox read. The block writes `"$W/clickcap"`, which sends the click at one cell of window 0, prints the pane the click drew, then prints the first pane that draws `answered`, so the click and the read come in one line with no wait a person or an agent could stretch. Run it in a second shell with the tmux session the screen runs in and any cell on the `  2. wait for review` row, counted from 1 on the last capture: `bash "$W/clickcap" <session> <column> <row>`. A person at a plain terminal clicks the row and reads the pane at once.
+- Action: click the `wait for review` row and read the pane in one command line, because the answered row stands only until the next inbox read. The block writes `"$W/clickcap"`, which sends the click at one cell of the pane its target names, prints the pane the click drew, then prints the first pane that draws `answered`, so the click and the read come in one line with no wait a person or an agent could stretch. Run it in a second shell with the socket of the tmux server the screen runs in, the target that server's `-t` takes for the screen, and any cell on the `  2. wait for review` row, counted from 1 on the last capture: `bash "$W/clickcap" <socket> <target> <column> <row>`. A screen on tmux's default socket passes `""` for `<socket>`, because an empty socket sends no `-L` and the helper reaches that default server. A person at a plain terminal clicks the row and reads the pane at once.
 - Expected: the click puts the cursor on the row and picks it, as `Enter` would, so while the answer is out the panel's status line reads `sending…  keys locked`. The pane read the moment the answer lands, and before the next inbox read clears the row, draws the answered row: the pane's rule reads `Inbox · 1 closed`, the heading `Closed 1` stands over it, the row reads `❯   Ship the release notes now or wait for review?` with the word `answered` at its end and no `●` at its start, `    pb-ask` stands under it, and the tab strip marks `2 Inbox` with no count beside it.
 - Action: wait six seconds, so the next inbox read has landed, then read the pane again.
 - Expected: the row is gone and the pane draws `Nothing needs you` with `A bot that needs an answer appears here.` under it, while the tab strip keeps `2 Inbox` with no count beside it. The block's step 3 read is what names the answer: the item reads `answered` with the answer `wait for review` and the scope `once`. The answer queued one resume request, and nothing in this world drains it, so the transcript keeps the two messages the park wrote.
