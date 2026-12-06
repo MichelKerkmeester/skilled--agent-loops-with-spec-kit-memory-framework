@@ -91,6 +91,10 @@ export interface RunSummary {
   branch?: string | null;
   /** The run's measured elapsed minutes. Null when none was measured, and absent on a summary written before the field. */
   durationMinutes?: number | null;
+  /** What the exit reason alone does not say: the exit's own detail or the refusal's. Absent when there is none. */
+  exitDetail?: string;
+  /** True for a completed run that found nothing worth telling. Absent on any other run. */
+  noUpdate?: boolean;
 }
 
 /** One run row as the index stores it. */
@@ -312,7 +316,15 @@ export function summarizeRecord(record: RunRecord, skippedSlotsPerSummary: numbe
     worktreePath: record.evidence.worktreePath ?? null,
     branch: record.evidence.branch ?? null,
     durationMinutes: record.budget.measured.elapsedMinutes,
+    ...(exitDetailOf(record) !== null ? { exitDetail: exitDetailOf(record) as string } : {}),
+    ...(record.noUpdate === true ? { noUpdate: true } : {}),
   };
+}
+
+/** The exit's own detail, else the refusal's, else null. */
+function exitDetailOf(record: RunRecord): string | null {
+  const detail = record.exit.detail ?? record.exit.refusal?.detail ?? null;
+  return typeof detail === 'string' && detail !== '' ? detail : null;
 }
 
 /**

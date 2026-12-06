@@ -18,8 +18,11 @@ import type { Result } from './repo-config.js';
 // 1. TYPES & CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/** The five keys a routine block may carry. */
-export const ROUTINE_KEYS = ['what', 'starts', 'does', 'until', 'until_check'] as const;
+/** The keys a routine block may carry. */
+export const ROUTINE_KEYS = ['what', 'starts', 'does', 'until', 'until_check', 'continue'] as const;
+
+/** The most continuations one unmet until may queue in a row. */
+export const CONTINUE_MAX = 10;
 
 /** The two values the `does` field accepts. */
 export const DOES_VALUES = ['act', 'tell'] as const;
@@ -36,6 +39,8 @@ export interface Routine {
   until: string | null;
   /** The command run after a completed run. Exit 0 means the outcome is reached. */
   untilCheck: string | null;
+  /** How many runs may follow one another at once while the until check stays unmet. Absent means none: the next slot runs it. */
+  continues?: number;
 }
 
 /** The trigger parser definition.ts owns, passed in so this module imports no value from it. */
@@ -147,6 +152,18 @@ export function parseRoutine(raw: unknown, parseTrigger: TriggerParser): Result<
     untilCheck = rawUntilCheck.trim();
   }
 
+  let continues: number | null = null;
+  const rawContinue = raw.continue;
+  if (rawContinue !== undefined && rawContinue !== null) {
+    if (typeof rawContinue !== 'number' || !Number.isInteger(rawContinue) || rawContinue < 1 || rawContinue > CONTINUE_MAX) {
+      return { ok: false, reason: 'routine-field-invalid', detail: `continue: expected an integer from 1 to ${CONTINUE_MAX}` };
+    }
+    if (untilCheck === null) {
+      return { ok: false, reason: 'routine-continue-without-check', detail: 'routine.continue needs the until_check it waits on' };
+    }
+    continues = rawContinue;
+  }
+
   return {
     ok: true,
     value: {
@@ -155,6 +172,7 @@ export function parseRoutine(raw: unknown, parseTrigger: TriggerParser): Result<
       does: does as Does,
       until,
       untilCheck,
+      ...(continues !== null ? { continues } : {}),
     },
   };
 }

@@ -54,10 +54,13 @@ describe('worked shapes', () => {
       enabled: true,
       memory: true,
       cursor: false,
+      recovery: false,
       skills: [],
       delivery: { mode: 'targets', targets: [], onFailure: null },
       posture: { isolation: null, sandbox: null, secrets: null, apps: null },
       precheck: null,
+      postcheck: null,
+      stallMinutes: null,
       specFolder: null,
       body: 'Tidy the notes folder when asked.',
     });

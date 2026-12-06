@@ -10,11 +10,12 @@
 // rewrites a line that was already appended, because the file is the record
 // of what was said and a rewrite would be a second version of it.
 
-import { appendFileSync, closeSync, existsSync, fstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { appendFileSync, closeSync, constants as fsConstants, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, unlinkSync, writeSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { BOT_ID_PATTERN, readDefinition } from './definition.js';
-import { buildBotPrompt, findSecretLiteral } from './dispatch.js';
+import { buildBotPrompt, collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { escapeReservedTags } from './memory.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE, writeStateFile } from './state-root.js';
 
@@ -101,6 +102,49 @@ const MESSAGE_ROLES = ['human', 'bot'] as const;
 export function conversationFile(stateRoot: string, identity: string, conversationId: string): Result<string> {
   if (!isSafeSegment(conversationId)) return { ok: false, reason: 'conversation-id-invalid', detail: conversationId };
   return { ok: true, value: join(identityStatePaths(stateRoot, identity).conversations, `${conversationId}.jsonl`) };
+}
+
+/** The messaging channels whose chats keep a conversation of their own. */
+export const NETWORK_CHAT_CHANNELS = ['telegram', 'slack', 'signal', 'whatsapp'] as const;
+
+/** The longest readable part a channel conversation id carries before its hash. */
+const READABLE_CHAT_MAX = 48;
+
+/**
+ * The conversation id of one network chat, or of one thread inside it. The
+ * readable part names the chat so a listing shows which one it is, and the
+ * hash of the raw channel, chat and thread keeps two chats apart even when
+ * their ids differ only in characters a file name cannot hold. The id is a
+ * pure function of the event, so no side table can drift from the file.
+ *
+ * @returns `<channel>-<readable chat>-<10 hex>`, or `channel-invalid` for a name that is not a safe segment.
+ */
+export function channelConversationId(channel: string, chatId: string, threadId: string | null = null): Result<string> {
+  if (!isSafeSegment(channel)) return { ok: false, reason: 'channel-invalid', detail: channel };
+  const thread = threadId !== null && threadId !== '' ? threadId : null;
+  const raw = thread === null ? chatId : `${chatId}-t${thread}`;
+  // A dot is written as an underscore too, so the readable part can never hold the `..` a safe segment refuses.
+  const readable = raw.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, READABLE_CHAT_MAX);
+  const hash = createHash('sha256').update(`${channel}\0${chatId}\0${thread ?? ''}`).digest('hex').slice(0, 10);
+  const id = `${channel}-${readable === '' ? '_' : readable}-${hash}`;
+  if (!isSafeSegment(id)) return { ok: false, reason: 'conversation-id-invalid', detail: id };
+  return { ok: true, value: id };
+}
+
+/**
+ * The channel a conversation belongs to. A network chat needs both an id of
+ * the shape `channelConversationId` builds and a stored message whose id that
+ * channel wrote (`<channel>:<platform id>`), because a person may name a
+ * command-line conversation anything, including a name of that shape. A
+ * terminal's own id names the terminal, and anything else is `cli`.
+ */
+export function conversationChannel(conversationId: string, messages: readonly ConversationMessage[]): string {
+  for (const channel of NETWORK_CHAT_CHANNELS) {
+    if (!new RegExp(`^${channel}-.+-[0-9a-f]{10}$`).test(conversationId)) continue;
+    if (messages.some((message) => message.id.startsWith(`${channel}:`))) return channel;
+  }
+  if (conversationId.startsWith('terminal-')) return 'terminal';
+  return 'cli';
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -278,15 +322,39 @@ function endsWithoutLineFeed(path: string): boolean {
  * written once and never rewritten, and the leading line feed after a torn
  * fragment keeps that fragment from swallowing the next message.
  *
- * @returns The message that was written, or `conversation-append-failed` with the errno code.
+ * With `create: false` the file is opened for append without the create flag,
+ * so a conversation a reset removed is never brought back by a late reply: a
+ * missing file is `conversation-cleared`, and a write that races an unlink
+ * lands on the removed file, never in a new one.
+ *
+ * @returns The message that was written, `conversation-cleared`, or `conversation-append-failed` with the errno code.
  */
-export function appendMessage(path: string, message: ConversationMessage): Result<ConversationMessage> {
+export function appendMessage(path: string, message: ConversationMessage, options: { create?: boolean } = {}): Result<ConversationMessage> {
   const valid = validateMessage(message);
   if (!valid.ok) return valid;
+  const line = (lead: string): string => `${lead}${JSON.stringify(valid.value)}\n`;
+  if (options.create === false) {
+    let fd: number;
+    try {
+      fd = openSync(path, fsConstants.O_WRONLY | fsConstants.O_APPEND);
+    } catch (error: unknown) {
+      const code = (error as NodeJS.ErrnoException | null)?.code;
+      if (code === 'ENOENT') return { ok: false, reason: 'conversation-cleared', detail: path };
+      return { ok: false, reason: 'conversation-append-failed', detail: code ?? 'unknown' };
+    }
+    try {
+      writeSync(fd, line(endsWithoutLineFeed(path) ? '\n' : ''));
+    } catch (error: unknown) {
+      const code = (error as NodeJS.ErrnoException | null)?.code;
+      return { ok: false, reason: 'conversation-append-failed', detail: code ?? 'unknown' };
+    } finally {
+      closeSync(fd);
+    }
+    return { ok: true, value: valid.value };
+  }
   try {
     mkdirSync(dirname(path), { recursive: true, mode: STATE_DIR_MODE });
-    const lead = endsWithoutLineFeed(path) ? '\n' : '';
-    appendFileSync(path, `${lead}${JSON.stringify(valid.value)}\n`, { encoding: 'utf8', mode: 0o600 });
+    appendFileSync(path, line(endsWithoutLineFeed(path) ? '\n' : ''), { encoding: 'utf8', mode: 0o600 });
   } catch (error: unknown) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
     return { ok: false, reason: 'conversation-append-failed', detail: code ?? 'unknown' };
@@ -359,6 +427,22 @@ export function readConversation(path: string): ConversationRead {
   }
 
   return { messages, skippedLines, torn };
+}
+
+/**
+ * Read one conversation for a run about to be dispatched. Only a regular
+ * file is a conversation: a link or a folder planted at the path reads as
+ * nothing, so a run's block never comes from a file outside the folder.
+ *
+ * @returns The messages, or null when the path is missing, is not a regular file or cannot be read.
+ */
+export function readConversationAtDispatch(path: string): ConversationMessage[] | null {
+  try {
+    if (!lstatSync(path).isFile()) return null;
+    return readConversation(path).messages;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -540,19 +624,50 @@ export function renderConversationBlock(conversationId: string, messages: readon
   return [`<conversation id="${conversationId}">`, CONVERSATION_LABEL, ...lines, '</conversation>'].join('\n');
 }
 
+/** The line a block carries when its bound left older messages out, so the bot says it cannot see them rather than guess. */
+export function cutNote(count: number): string {
+  return `[${count} earlier message${count === 1 ? '' : 's'} not shown. If asked about one, say you can no longer see it.]`;
+}
+
 /**
- * Render the block an inbound channel message becomes. A message that arrives
- * on a messaging channel renders through the same tag, label, escape and cap
- * as a chat run, with a `channel="<name>"` attribute in place of the
- * conversation id and one human line, so a channel names no tag of its own and
- * a reader of the block meets the same untrusted label before the text.
- *
- * @returns The block, or `channel-invalid` for a name that could escape the attribute.
+ * Render one message line of a shared chat. When more than one person spoke,
+ * each human line names its speaker after the role tag, so the bot knows who
+ * asked. The name is the linked actor the file stored, escaped like the text,
+ * so a speaker can never forge a tag through a name.
  */
-export function renderChannelBlock(channel: string, text: string): Result<string> {
-  if (!isSafeSegment(channel)) return { ok: false, reason: 'channel-invalid', detail: channel };
-  const line = `${ROLE_TAG.human}${escapeReservedTags(cleanMessageText(text)).replace(/\n/g, ' ')}`;
-  return { ok: true, value: [`<conversation channel="${channel}">`, CONVERSATION_LABEL, ...boundLines([line]), '</conversation>'].join('\n') };
+function renderSpokenLine(message: ConversationMessage, named: boolean): string {
+  if (!named || message.role !== 'human') return renderMessageLine(message);
+  const by = escapeReservedTags(cleanMessageText(message.by)).replace(/\n/g, ' ');
+  return `${ROLE_TAG.human}${by}: ${escapeReservedTags(message.text).replace(/\n/g, ' ')}`;
+}
+
+/**
+ * Render the block a queued chat run receives, at the moment it is dispatched.
+ *
+ * The run answers its own message, so that message is always the last line.
+ * Every message stored before it is kept, and so is every bot reply stored
+ * after it, because a reply that landed while this request waited is context
+ * the person already saw. A human message stored after it is left out: the
+ * run must not answer a question it was not asked. In a file `h1, h2, b1` the
+ * run of `h2` therefore sees `h1, b1, h2`. When the bound leaves older lines
+ * out, a note after the label says how many.
+ *
+ * @returns The block, or null when the file no longer holds the message, so the caller falls back to the stored block.
+ */
+export function renderDispatchBlock(conversationId: string, messages: readonly ConversationMessage[], targetId: string): string | null {
+  const index = messages.findIndex((message) => message.id === targetId && message.role === 'human');
+  if (index === -1) return null;
+  const target = messages[index] as ConversationMessage;
+  const before = messages.slice(0, index);
+  const laterReplies = messages.slice(index + 1).filter((message) => message.role === 'bot');
+  const shown = [...before, ...laterReplies, target];
+  const speakers = new Set(messages.filter((message) => message.role === 'human').map((message) => message.by));
+  const named = speakers.size > 1;
+  const lines = shown.map((message) => renderSpokenLine(message, named));
+  const kept = boundLines(lines);
+  const dropped = lines.length - kept.length;
+  const note = dropped > 0 ? [cutNote(dropped)] : [];
+  return [`<conversation id="${conversationId}">`, CONVERSATION_LABEL, ...note, ...kept, '</conversation>'].join('\n');
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -592,6 +707,8 @@ export function prepareHumanMessage(input: {
   by: string;
   known: KnownSecrets;
   stamp: string;
+  /** The message id, when the caller's event names one already; absent means one is minted from the stamp. */
+  messageId?: string;
   now?: Date;
 }): Result<PreparedMessage> {
   const path = conversationFile(input.stateRoot, input.identity, input.conversationId);
@@ -603,7 +720,7 @@ export function prepareHumanMessage(input: {
   if (!secret.ok) return secret;
   const botId = address.value.botId;
   const message = humanMessage({
-    id: newMessageId(input.stamp),
+    id: input.messageId ?? newMessageId(input.stamp),
     conversationId: input.conversationId,
     botId,
     text,
@@ -629,7 +746,100 @@ export function prepareHumanMessage(input: {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 10. LIST
+// 10. NETWORK CHATS
+// ───────────────────────────────────────────────────────────────────
+
+/** The reply a chat hears once `/reset` cleared its conversation. */
+export const RESET_REPLY = 'History cleared. Memory kept.';
+
+/** The reply a chat hears when its message holds a stored secret value. It names no key, so a chat learns nothing about the vault. */
+export const SECRET_REFUSED_REPLY = 'This message holds a stored secret value, so it was not stored or sent to the bot. Send it again without the secret.';
+
+/** The reply a chat hears when its message alone passes the prompt budget. */
+export const TOO_LONG_REPLY = 'This message is too long for the bot to take. Send a shorter one.';
+
+/**
+ * Whether a chat line is the reset command, and whether it is meant for this
+ * host. `/reset` is, with surrounding space allowed so a client that takes a
+ * leading slash as its own command can still send it. Telegram's
+ * `/reset@<botname>` form is only when the name is this host's own account,
+ * matched without case; a group can hold several bot accounts, and a reset
+ * sent to another one must clear nothing here. With no own name known, a
+ * named reset is never this host's.
+ *
+ * @returns `reset` to clear this chat, `other` for a reset meant for another bot, or null for any other line.
+ */
+export function resetCommand(text: string, ownName: string | null): 'reset' | 'other' | null {
+  const match = /^\/reset(?:@([A-Za-z0-9_]+))?$/i.exec(cleanMessageText(text).trim());
+  if (match === null) return null;
+  const named = match[1];
+  if (named === undefined) return 'reset';
+  return ownName !== null && named.toLowerCase() === ownName.replace(/^@/, '').toLowerCase() ? 'reset' : 'other';
+}
+
+/** What storing one network chat message came to: stored and ready to queue, or refused with the reply the chat hears. */
+export type ChannelMessageStore =
+  | { kind: 'stored'; conversationId: string; message: ConversationMessage; block: string; botId: string }
+  | { kind: 'refused'; reason: string; reply: string };
+
+/**
+ * Store one addressed network chat message on the chat path the terminal
+ * uses: the same address, secret and prompt-bound checks, then one append.
+ * The message id is `<channel>:<platform message id>`, the event id the
+ * request is keyed by, so the request names the message it answers. A
+ * message the file already holds is not appended again, so a redelivery
+ * after a stop between the append and the seen record leaves one line.
+ *
+ * @returns The stored message and its send-time block, a refusal the chat is told, or a storage fault the caller must not acknowledge.
+ */
+export function storeChannelMessage(input: {
+  checkoutRoot: string;
+  stateRoot: string;
+  identity: string;
+  env: NodeJS.ProcessEnv;
+  channel: string;
+  chatId: string;
+  threadId: string | null;
+  platformMessageId: string;
+  text: string;
+  by: string;
+  now?: Date;
+}): Result<ChannelMessageStore> {
+  const conversationId = channelConversationId(input.channel, input.chatId, input.threadId);
+  if (!conversationId.ok) return conversationId;
+  const known = collectAllKnownSecrets(input.env, input.checkoutRoot, input.stateRoot, input.identity);
+  if (!known.ok) return known;
+  const messageId = `${input.channel}:${input.platformMessageId}`;
+  const prepared = prepareHumanMessage({
+    checkoutRoot: input.checkoutRoot,
+    stateRoot: input.stateRoot,
+    identity: input.identity,
+    conversationId: conversationId.value,
+    defaultBot: '',
+    text: input.text,
+    by: input.by,
+    known: known.value,
+    stamp: messageId,
+    messageId,
+    ...(input.now !== undefined ? { now: input.now } : {}),
+  });
+  if (!prepared.ok) {
+    if (prepared.reason === 'body-secret') return { ok: true, value: { kind: 'refused', reason: prepared.reason, reply: SECRET_REFUSED_REPLY } };
+    if (prepared.reason === 'prompt-over-budget') return { ok: true, value: { kind: 'refused', reason: prepared.reason, reply: TOO_LONG_REPLY } };
+    if (prepared.reason === 'conversation-id-invalid') return prepared;
+    return { ok: true, value: { kind: 'refused', reason: prepared.reason, reply: `This message was not taken: ${prepared.reason}.` } };
+  }
+  const { path, message, block, botId } = prepared.value;
+  const already = readConversation(path).messages.some((stored) => stored.id === message.id);
+  if (!already) {
+    const appended = appendMessage(path, message);
+    if (!appended.ok) return appended;
+  }
+  return { ok: true, value: { kind: 'stored', conversationId: conversationId.value, message, block, botId } };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 11. LIST
 // ───────────────────────────────────────────────────────────────────
 
 /** One conversation in a bot's list, its name and the time of its newest message. */
@@ -675,4 +885,123 @@ export function listConversations(stateRoot: string, identity: string, botId: st
     return 0;
   });
   return summaries;
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 12. REMOVE, SEARCH & PRUNE
+// ───────────────────────────────────────────────────────────────────
+
+/** The prompt a finished request of a cleared conversation keeps in place of the block it was queued with. */
+export const CLEARED_REQUEST_PROMPT = '(cleared with its conversation)';
+
+/**
+ * Replace the send-time block every finished or quarantined request of one
+ * conversation kept, because that block repeats up to 40 earlier lines of the
+ * chat. Only `done` and `quarantine` are rewritten: a request still waiting or
+ * running can be moved by a drain at any moment, and a rewrite there could
+ * put back a file the drain just took. Each rewrite is one atomic replace.
+ *
+ * @returns How many request files were rewritten.
+ */
+function clearKeptBlocks(stateRoot: string, identity: string, conversationId: string): number {
+  const requests = identityStatePaths(stateRoot, identity).requests;
+  let cleared = 0;
+  for (const folder of [requests.done, requests.quarantine]) {
+    let names: string[];
+    try {
+      names = readdirSync(folder).filter((name) => /^rq-[0-9a-f]+\.json$/.test(name));
+    } catch {
+      continue;
+    }
+    for (const name of names) {
+      const path = join(folder, name);
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(readFileSync(path, 'utf8'));
+      } catch {
+        continue;
+      }
+      if (!isPlainObject(parsed) || parsed.conversationId !== conversationId || parsed.prompt === CLEARED_REQUEST_PROMPT) continue;
+      writeStateFile(path, { ...parsed, prompt: CLEARED_REQUEST_PROMPT });
+      cleared += 1;
+    }
+  }
+  return cleared;
+}
+
+/**
+ * Remove one conversation's file and clear the blocks its finished requests
+ * kept, so a person who clears a chat gets its text gone from the bots state
+ * rather than hidden. Run records and the platform's own copy stay. Memory is
+ * a file of its own and is never touched here. Only the one file the id names
+ * is removed, and a link at that path is removed as a link, never followed.
+ *
+ * @returns True when a file was removed, false when there was none, or `conversation-id-invalid`.
+ */
+export function removeConversation(stateRoot: string, identity: string, conversationId: string): Result<boolean> {
+  const path = conversationFile(stateRoot, identity, conversationId);
+  if (!path.ok) return path;
+  let removed: boolean;
+  try {
+    if (lstatSync(path.value).isDirectory()) return { ok: false, reason: 'conversation-not-a-file', detail: conversationId };
+    unlinkSync(path.value);
+    removed = true;
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code !== 'ENOENT') return { ok: false, reason: 'conversation-remove-failed', detail: code ?? 'unknown' };
+    removed = false;
+  }
+  try {
+    clearKeptBlocks(stateRoot, identity, conversationId);
+  } catch (error: unknown) {
+    return { ok: false, reason: 'conversation-remove-failed', detail: (error as NodeJS.ErrnoException | null)?.code ?? 'kept-blocks' };
+  }
+  return { ok: true, value: removed };
+}
+
+/** One stored message a search matched, with the conversation it sits in. */
+export interface SearchHit {
+  conversationId: string;
+  message: ConversationMessage;
+}
+
+/**
+ * Every stored message of a bot's conversations whose text holds the needle,
+ * newest first. The match is literal and ignores case, so a needle such as
+ * `.*` finds only that text. It reads the stored text, never a rendered
+ * block, and it creates nothing.
+ */
+export function searchConversations(stateRoot: string, identity: string, botId: string, needle: string): SearchHit[] {
+  const wanted = needle.toLowerCase();
+  if (wanted === '') return [];
+  const folder = identityStatePaths(stateRoot, identity).conversations;
+  const hits: SearchHit[] = [];
+  for (const summary of listConversations(stateRoot, identity, botId)) {
+    const messages = readConversation(join(folder, `${summary.conversationId}.jsonl`)).messages;
+    for (const message of messages) {
+      if (message.text.toLowerCase().includes(wanted)) hits.push({ conversationId: summary.conversationId, message });
+    }
+  }
+  hits.sort((left, right) => Date.parse(right.message.at) - Date.parse(left.message.at));
+  return hits;
+}
+
+/**
+ * Remove every conversation of a bot whose newest message is older than the
+ * given number of days. Nothing expires on its own: this runs only when an
+ * operator or a routine asks, and it reuses the one-file remove.
+ *
+ * @returns The ids removed, or `older-than-invalid` for a day count that is not a positive whole number.
+ */
+export function pruneConversations(stateRoot: string, identity: string, botId: string, olderThanDays: number, now: Date = new Date()): Result<string[]> {
+  if (!Number.isSafeInteger(olderThanDays) || olderThanDays <= 0) return { ok: false, reason: 'older-than-invalid', detail: String(olderThanDays) };
+  const cutoff = now.getTime() - olderThanDays * 86_400_000;
+  const removed: string[] = [];
+  for (const summary of listConversations(stateRoot, identity, botId)) {
+    if (Date.parse(summary.lastMessageAt) >= cutoff) continue;
+    const gone = removeConversation(stateRoot, identity, summary.conversationId);
+    if (!gone.ok) return gone;
+    if (gone.value) removed.push(summary.conversationId);
+  }
+  return { ok: true, value: removed };
 }

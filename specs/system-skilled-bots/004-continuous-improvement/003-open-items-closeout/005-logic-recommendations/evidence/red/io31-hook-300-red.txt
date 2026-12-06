@@ -1,0 +1,76 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 66 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 93 bytes, not echoed
+[executor-audit] child stdout 84 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 78 bytes, not echoed
+[executor-audit] child stdout 80 bytes, not echoed
+[executor-audit] child stdout 63 bytes, not echoed
+[executor-audit] child stdout 58 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 59 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 69 bytes, not echoed
+[executor-audit] child stdout 75 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 64 bytes, not echoed
+[executor-audit] child stdout 64 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 69 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 53 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 63 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 65 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 78 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 77 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 73 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 66 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+ ❯ tests/runner.vitest.ts (77 tests | 1 failed | 76 skipped) 40141ms
+     × leaves a question open that names a second kind beside the granted one 40141ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/runner.vitest.ts > IO-31 a live standing grant answers a parked question > leaves a question open that names a second kind beside the granted one
+Error: Hook timed out in 300ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/runner.vitest.ts:76:1
+     74| });
+     75|
+     76| afterEach(() => {
+       | ^
+     77|   audited.forcedExit = null;
+     78|   cleanupTemp();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 76 skipped (77)
+   Start at  21:32:45
+   Duration  40.68s (transform 362ms, setup 0ms, import 475ms, tests 40.14s, environment 0ms)
+
+EXIT 1

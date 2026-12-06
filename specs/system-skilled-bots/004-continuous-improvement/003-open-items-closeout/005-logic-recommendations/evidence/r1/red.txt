@@ -1,0 +1,296 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+working 0
+working 1
+working 2
+working 3
+ ❯ |process| tests/orphan-recovery.vitest.ts (5 tests | 4 failed) 2956ms
+     × reads recovery as an opt-in boolean, off by default 4ms
+     × sends the orphan of an opted-in bot back to the queue naming the interrupted run 734ms
+     × quarantines the orphan once it was recovered twice within a day 822ms
+     × tells the recovery run what it is and reopens the interrupted run's pi session 663ms
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 41 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+ ❯ |process| tests/run-logic-review.vitest.ts (10 tests | 9 failed) 11993ms
+     × keeps a stalled run out of the failure streak 1589ms
+     × does not end a run whose child works quietly and reports on stderr 1479ms
+     × refuses a stall bound for a kind that writes nothing until it ends 1ms
+     × counts toward the streak and tells the failure targets on a manual run 1372ms
+     × says stopped only for a run the stop ended 796ms
+     × runs a continuation whose bot last recorded an older run than the one it continues 1048ms
+     × carries the series through a parked continuation and its resume 1977ms
+     × refuses a run of another repository unless --all is passed 1680ms
+     × is refused inside a bot run 1133ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/orphan-recovery.vitest.ts > opt-in recovery of an orphan that had started > reads recovery as an opt-in boolean, off by default
+Error: unknown-key
+ ❯ tests/orphan-recovery.vitest.ts:77:23
+     75|   it('reads recovery as an opt-in boolean, off by default', () => {
+     76|     const on = parseDefinition(bot('r', ['recovery: true']));
+     77|     if (!on.ok) throw new Error(on.reason);
+       |                       ^
+     78|     expect(on.value.recovery).toBe(true);
+     79|     const off = parseDefinition(bot('r', []));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |process| tests/orphan-recovery.vitest.ts > opt-in recovery of an orphan that had started > sends the orphan of an opted-in bot back to the queue naming the interrupted run
+AssertionError: expected [ { …(6) } ] to match object [ { …(3) } ]
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "outcome": "retry",
+-     "reason": undefined,
++     "outcome": "quarantined",
++     "reason": "claim-orphaned",
+      "requestId": "rq-226687fc0a4bdb463fc2796b1e219614",
+    },
+  ]
+
+ ❯ tests/orphan-recovery.vitest.ts:92:32
+     90|     const report = await drain(world, { runBot: nothing, clock: () => …
+     91|     if (!report.ok) throw new Error(report.reason);
+     92|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'r…
+       |                                ^
+     93|     expect(inboxRequest(world, requestId).recovery).toMatchObject({ ru…
+     94|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |process| tests/orphan-recovery.vitest.ts > opt-in recovery of an orphan that had started > quarantines the orphan once it was recovered twice within a day
+AssertionError: expected [ { …(5) } ] to match object [ { …(3) } ]
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": StringContaining "recovered twice",
++     "detail": "pid 80810; lease side file reporter.lock.run.json",
+      "reason": "claim-orphaned",
+      "requestId": "rq-000d9c7649ef5001cc9efd50fd765191",
+    },
+  ]
+
+ ❯ tests/orphan-recovery.vitest.ts:104:51
+    102|     const report = await drain(world, { runBot: nothing, clock: () => …
+    103|     if (!report.ok) throw new Error(report.reason);
+    104|     expect(readQuarantineReasons(queueOf(world))).toMatchObject([{ req…
+       |                                                   ^
+    105|   });
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |process| tests/orphan-recovery.vitest.ts > opt-in recovery of an orphan that had started > tells the recovery run what it is and reopens the interrupted run's pi session
+AssertionError: expected 'refused' to be 'completed' // Object.is equality
+
+Expected: "completed"
+Received: "refused"
+
+ ❯ tests/orphan-recovery.vitest.ts:133:26
+    131|       request: { kind: 'queued', requestId: 'rq-recover', source: 'web…
+    132|     }));
+    133|     expect(outcome.kind).toBe('completed');
+       |                          ^
+    134|     expect(existsSync(promptFile)).toBe(true);
+    135|     expect(readFileSync(promptFile, 'utf8')).toContain(`This run recov…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > the stall watchdog > keeps a stalled run out of the failure streak
+AssertionError: expected { kind: 'failed', …(5) } to match object { kind: 'failed', reason: undefined }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "kind": "failed",
+-   "reason": undefined,
++   "reason": "stalled",
+  }
+
+ ❯ tests/run-logic-review.vitest.ts:65:21
+     63|     // One budget minute lasts 200 ms here, so the bound is 400 ms of …
+     64|     const outcome = await runBot(world.input('stall-bot', { buildComma…
+     65|     expect(outcome).toMatchObject({ kind: 'failed', reason: STALLED });
+       |                     ^
+     66|     expect(failureStreak(world.stateRoot, IDENTITY, 'stall-bot')).toBe…
+     67|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > the stall watchdog > does not end a run whose child works quietly and reports on stderr
+AssertionError: expected { kind: 'failed', …(5) } to match object { kind: 'completed' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "kind": "completed",
++   "kind": "failed",
+  }
+
+ ❯ tests/run-logic-review.vitest.ts:73:21
+     71|     stallBot(world);
+     72|     const outcome = await runBot(world.input('stall-bot', { buildComma…
+     73|     expect(outcome).toMatchObject({ kind: 'completed' });
+       |                     ^
+     74|   }, 60_000);
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > the stall watchdog > refuses a stall bound for a kind that writes nothing until it ends
+AssertionError: expected { ok: true, value: { id: 'x', …(15) } } to match object { ok: false, …(1) }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "stall_minutes-unsupported",
++   "ok": true,
+  }
+
+ ❯ tests/run-logic-review.vitest.ts:78:45
+     76|   it('refuses a stall bound for a kind that writes nothing until it en…
+     77|     const body = (kind: string) => ['---', 'id: x', 'trigger: {kind: m…
+     78|     expect(parseDefinition(body('cli-pi'))).toMatchObject({ ok: false,…
+       |                                             ^
+     79|     expect(parseDefinition(body('cli-claude-code')).ok).toBe(true);
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > a provider wait with no queue behind it > counts toward the streak and tells the failure targets on a manual run
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/run-logic-review.vitest.ts:87:67
+     85|     const world = botWorld();
+     86|     for (let run = 0; run < 2; run += 1) await runBot(world.input('man…
+     87|     expect(failureStreak(world.stateRoot, IDENTITY, 'manual-ok')).toBe…
+       |                                                                   ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > bots stop names how the run ended > says stopped only for a run the stop ended
+TypeError: stopOutcomeLine is not a function
+ ❯ tests/run-logic-review.vitest.ts:105:12
+    103|     const done = await runBot(world.input('manual-ok', { buildCommand:…
+    104|     if (done.runId === null) throw new Error('no run id');
+    105|     expect(stopOutcomeLine(world.stateRoot, IDENTITY, 'manual-ok', don…
+       |            ^
+    106|   });
+    107| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > until continuation series > runs a continuation whose bot last recorded an older run than the one it continues
+AssertionError: expected 'refused' to be 'completed' // Object.is equality
+
+Expected: "completed"
+Received: "refused"
+
+ ❯ tests/run-logic-review.vitest.ts:125:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > until continuation series > carries the series through a parked continuation and its resume
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "continue:20261205T222230Z-f16bed8a:2:20261205T222231Z-63c1b3a7",
++   "continue:20261205T222231Z-63c1b3a7:1:20261205T222231Z-63c1b3a7",
+  ]
+
+ ❯ tests/run-logic-review.vitest.ts:148:18
+    146|     expect(resumed.kind).toBe('completed');
+    147|     const keys = inbox(world).filter((request) => request.id !== one.i…
+    148|     expect(keys).toEqual([`${CONTINUE_SOURCE}:${root.runId}:2:${resume…
+       |                  ^
+    149|   });
+    150| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > bots runs show > refuses a run of another repository unless --all is passed
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/run-logic-review.vitest.ts:164:27
+    162|     renameSync(join(identityStatePaths(world.stateRoot, IDENTITY).reco…
+    163|     const scoped = runCli(world, ['runs', 'show', done.runId]);
+    164|     expect(scoped.status).toBe(4);
+       |                           ^
+    165|     expect(scoped.stderr).toContain('run-unknown');
+    166|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |process| tests/run-logic-review.vitest.ts > bots runs show > is refused inside a bot run
+AssertionError: expected 4 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ tests/run-logic-review.vitest.ts:171:24
+    169|     const world = botWorld();
+    170|     const run = runCli({ ...world, env: { ...world.env, SKILLED_BOT_RU…
+    171|     expect(run.status).toBe(2);
+       |                        ^
+    172|     expect(run.stderr).toContain('child-read-refused');
+    173|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed | 2 passed (15)
+   Start at  23:22:22
+   Duration  12.39s (transform 489ms, setup 0ms, import 683ms, tests 14.95s, environment 0ms)
+
+EXIT 1

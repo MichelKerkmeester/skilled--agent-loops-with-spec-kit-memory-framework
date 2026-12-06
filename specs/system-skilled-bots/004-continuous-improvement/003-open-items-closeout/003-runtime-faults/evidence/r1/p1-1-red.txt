@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/lease-refresh-window.vitest.ts (1 test | 1 failed) 4896ms
+     × never lets a second run take the lease while the holder refreshes it 4896ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/lease-refresh-window.vitest.ts > run lease refresh > never lets a second run take the lease while the holder refreshes it
+AssertionError: expected { wins: 6, refreshFailures: 5378 } to deeply equal { wins: +0, refreshFailures: +0 }
+
+- Expected
++ Received
+
+  {
+-   "refreshFailures": 0,
+-   "wins": 0,
++   "refreshFailures": 5378,
++   "wins": 6,
+  }
+
+ ❯ tests/lease-refresh-window.vitest.ts:108:59
+    106|
+    107|       const summary = JSON.parse(stdout.trim().split('\n').pop() ?? '{…
+    108|       expect({ wins, refreshFailures: summary.failures }).toEqual({ wi…
+       |                                                           ^
+    109|       expect(attempts).toBeGreaterThan(100);
+    110|       expect(summary.refreshes ?? 0).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  17:24:45
+   Duration  5.00s (transform 18ms, setup 0ms, import 27ms, tests 4.90s, environment 0ms)
+

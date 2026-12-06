@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/live-run-token.vitest.ts (2 tests | 1 failed) 28ms
+     × lists no working run when the lease pid is alive but started at another time 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/live-run-token.vitest.ts > live runs and the lease start token > lists no working run when the lease pid is alive but started at another time
+AssertionError: expected [ 'run-reused-bot' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "run-reused-bot",
++ ]
+
+ ❯ tests/live-run-token.vitest.ts:61:36
+     59|     const stateRoot = tempDir('bots-state-');
+     60|     writeLease(stateRoot, 'reused-bot', EARLIER_PROCESS);
+     61|     expect(workingRuns(stateRoot)).toEqual([]);
+       |                                    ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  17:26:06
+   Duration  564ms (transform 349ms, setup 0ms, import 474ms, tests 28ms, environment 0ms)
+

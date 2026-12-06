@@ -1,0 +1,13 @@
+$ for f in channel-telegram channel-slack channel-signal channel-whatsapp channel-terminal; do printf "%s appendMessage=%s storeChannelMessage=%s renderChannelBlock=%s enqueue-conversationId=%s
+channel-telegram appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-slack appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-signal appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-whatsapp appendMessage=0 storeChannelMessage=1 renderChannelBlock=0 enqueue-conversationId=2
+channel-terminal appendMessage=1 storeChannelMessage=0 renderChannelBlock=0 enqueue-conversationId=3
+
+$ grep -n "appendMessage(" conversation.ts
+332:export function appendMessage(path: string, message: ConversationMessage, options: { create?: boolean } = {}): Result<ConversationMessage> {
+835:    const appended = appendMessage(path, message);
+
+$ grep -rn "renderChannelBlock" .skilled/skills/system-skilled-bots .skilled/bin | grep -v node_modules | wc -l
+0

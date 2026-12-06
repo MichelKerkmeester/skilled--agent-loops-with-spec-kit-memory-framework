@@ -13,7 +13,8 @@
     "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations",
     "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations",
     "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh",
-    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge"
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
   ],
   "manual": {
     "depends_on": [],
@@ -66,9 +67,9 @@
       "008-other-recommendations/goal.md",
       "009-docs-refresh/goal.md",
       "010-final-gate-and-merge/goal.md",
+      "011-bot-identity-and-sessions/goal.md",
       "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
-      "007-terminal-visual-recommendations/scratch/q148/mockups/P7-all-main-132x30.png",
-      ".pi/settings.json"
+      "007-terminal-visual-recommendations/scratch/q148/mockups/P7-all-main-132x30.png"
     ],
     "entities": [
       {
@@ -114,12 +115,6 @@
         "source": "derived"
       },
       {
-        "name": "settings.json",
-        "kind": "config",
-        "path": ".pi/settings.json",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -162,12 +157,6 @@
         "source": "derived"
       },
       {
-        "name": "its",
-        "kind": "key_phrase",
-        "path": "goal.md",
-        "source": "derived"
-      },
-      {
         "name": "a",
         "kind": "key_phrase",
         "path": "goal.md",
@@ -192,6 +181,12 @@
         "source": "derived"
       },
       {
+        "name": "Decisions",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
         "name": "Decision Record",
         "kind": "proper_noun",
         "path": "decision-record.md",
@@ -210,6 +205,12 @@
         "source": "derived"
       },
       {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "Verbatim Operator Answers Each",
         "kind": "proper_noun",
         "path": "decision-record.md",
@@ -218,7 +219,7 @@
     ],
     "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
     "created_at": "2026-12-05T14:20:09Z",
-    "last_save_at": "2026-12-05T17:01:25.186Z",
+    "last_save_at": "2026-12-06T05:18:24.998Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -226,11 +227,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:f46019f791df16a44df80516f1ba7bb8d5c87a54b42942fa130a3aef4e197eb2",
+    "source_fingerprint": "sha256:7cffed78ba397785beb4a8d29b8db6bb963b7f1cfe24823b2500d9e3bac10283",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "aad79695919b5945d12f56197b47313a8882ace0a699ddc4b3fd03bf85d3a69c",
-      "decision-record.md": "e6ab61f230e238c3fe328b985e4410d9b472efece9f387aa19627013516baf66"
+      "spec.md": "8ede29d9a9b986ed79a0cd0163f1c6c3142d1ff14f929187f04406a0a5cd6b3c",
+      "decision-record.md": "1a0cfa1090086e41d1d76730e9a54a7db295ee0bcae523c55f5aa4e7f9158c14"
     },
     "last_active_at": null
   }

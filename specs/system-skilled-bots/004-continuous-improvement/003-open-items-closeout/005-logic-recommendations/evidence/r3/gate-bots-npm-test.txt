@@ -1,0 +1,382 @@
+
+> @skilled-bots/runtime@0.1.0 test
+> vitest run --no-coverage
+
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 370 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 53 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 34 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+nested cli-codex dispatch refused [recursion-guard-stack]: cli-codex already appears in SPECKIT_CLI_DISPATCH_STACK — run the iteration in-process instead of dispatching cli-codex again
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 518 bytes, not echoed
+WARN: lineage (cli-opencode) runs with --auto and every tool but read, grep, glob, list denied in its inline permission config: a tool gate inside OpenCode, not an OS sandbox.
+[executor-audit] child stdout 913 bytes, not echoed
+[executor-audit] child stdout 73 bytes, not echoed
+[executor-audit] child stdout 16 bytes, not echoed
+[executor-audit] child stdout 63 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 158 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 42 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 54 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 40 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 42 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 53 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 88 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 78 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 58 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 66 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 93 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 84 bytes, not echoed
+[executor-audit] child stdout 88 bytes, not echoed
+[executor-audit] child stdout 88 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 78 bytes, not echoed
+[executor-audit] child stdout 80 bytes, not echoed
+[executor-audit] child stdout 63 bytes, not echoed
+[executor-audit] child stdout 58 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 59 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 35 bytes, not echoed
+[executor-audit] child stdout 33 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 136 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 30 bytes, not echoed
+[executor-audit] child stdout 24 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 24 bytes, not echoed
+[executor-audit] child stdout 24 bytes, not echoed
+[executor-audit] child stdout 69 bytes, not echoed
+[executor-audit] child stdout 50 bytes, not echoed
+[executor-audit] child stdout 75 bytes, not echoed
+[executor-audit] child stdout 59 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 176 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 15 bytes, not echoed
+[executor-audit] child stdout 64 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 9 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 64 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 26 bytes, not echoed
+[executor-audit] child stdout 69 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 26 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 53 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 63 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 30 bytes, not echoed
+[executor-audit] child stdout 65 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 158 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 152 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 148 bytes, not echoed
+[executor-audit] child stdout 78 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 77 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 73 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 66 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 71 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 85 bytes, not echoed
+[executor-audit] child stdout 71 bytes, not echoed
+[executor-audit] child stdout 69 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+working 0
+working 1
+working 2
+working 3
+working 4
+working 5
+working 6
+working 7
+working 8
+working 9
+working 10
+working 11
+working 12
+working 13
+working 14
+working 15
+working 16
+working 17
+working 18
+working 19
+working 20
+working 21
+working 22
+working 23
+working 24
+working 25
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 58 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: something broke
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 16 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+[executor-audit] child stdout 41 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+Error: something broke
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+nested cli-codex dispatch refused [recursion-guard-ancestry]: cli-codex executor binary appears in process ancestry — run the iteration in-process instead of dispatching cli-codex again
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 30 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 47 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 40 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 41 bytes, not echoed
+[executor-audit] child stdout 61 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 15 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 47 bytes, not echoed
+[executor-audit] child stdout 35 bytes, not echoed
+[executor-audit] child stdout 41 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 29 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 35 bytes, not echoed
+[executor-audit] child stdout 41 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 41 bytes, not echoed
+[executor-audit] child stdout 47 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 417 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 30 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 21 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 107 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 25 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 32 bytes, not echoed
+[executor-audit] child stdout 14 bytes, not echoed
+[executor-audit] child stdout 25 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 21 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+[executor-audit] child stdout 9 bytes, not echoed
+[executor-audit] child stdout 9 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 58 bytes, not echoed
+[executor-audit] child stdout 15 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+
+ Test Files  95 passed (95)
+      Tests  1811 passed (1811)
+   Start at  05:42:32
+   Duration  393.62s (transform 4.71s, setup 0ms, import 14.76s, tests 2336.49s, environment 4ms)
+
+exit=0

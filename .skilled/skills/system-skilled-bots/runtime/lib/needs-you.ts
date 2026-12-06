@@ -130,6 +130,10 @@ export interface NeedsYouItem {
   grants?: NeedsYouGrant | null;
   /** The conversation the parked run came from, so its resumed answer is appended there. Absent or null on a run from no conversation. */
   conversationId?: string | null;
+  /** The chat the parked run answers, `<channel>:<chat>[#<thread>]`, so the resumed run tells that chat alone. Absent or null on a run no chat started. */
+  replyTarget?: string | null;
+  /** The chat message the parked run answers, checked before the resumed reply is appended. Absent or null on a run from no chat message. */
+  askedMessageId?: string | null;
 }
 
 /** The state an item derives from its fields: open, answered or expired. */
@@ -155,6 +159,8 @@ const ITEM_KEYS = [
   'proposalBotId',
   'grants',
   'conversationId',
+  'replyTarget',
+  'askedMessageId',
 ] as const;
 
 const GRANT_KEYS = ['kind', 'action', 'rung', 'scope', 'grantedBy', 'grantedAt'] as const;
@@ -284,6 +290,11 @@ export function validateNeedsYouItem(raw: unknown): Result<NeedsYouItem> {
   }
   if (raw.conversationId !== undefined && raw.conversationId !== null && !(typeof raw.conversationId === 'string' && isSafeSegment(raw.conversationId))) {
     return { ok: false, reason: 'item-field-invalid', detail: 'conversationId' };
+  }
+  for (const key of ['replyTarget', 'askedMessageId'] as const) {
+    if (raw[key] !== undefined && raw[key] !== null && !(typeof raw[key] === 'string' && raw[key] !== '')) {
+      return { ok: false, reason: 'item-field-invalid', detail: key };
+    }
   }
   if (raw.grants !== undefined && !validGrant(raw.grants, raw.answer)) {
     return { ok: false, reason: 'item-field-invalid', detail: 'grants' };
@@ -641,7 +652,7 @@ function answerByGrantLocked(input: {
   const answered: NeedsYouItem = { ...item, answer: { text: 'approve', answeredAt, by: grant.grantedBy, scope: 'once', grantId: grant.grantId }, grants: item.grants === undefined || item.grants === null ? null : { ...item.grants, scope: 'once', grantedBy: grant.grantedBy, grantedAt: answeredAt } };
   const written = writeNeedsYouItem(input.stateRoot, answered);
   if (!written.ok) return written;
-  const request = buildRequest({ kind: 'resume', workflowId: item.botId, source: ANSWER_SOURCE, eventId: item.id, origin: `standing grant ${grant.grantId} for needs-you item ${item.id}`, conversationId: item.conversationId ?? null, target: { identity: item.identity, path: input.checkoutRoot }, now });
+  const request = buildRequest({ kind: 'resume', workflowId: item.botId, source: ANSWER_SOURCE, eventId: item.id, origin: `standing grant ${grant.grantId} for needs-you item ${item.id}`, conversationId: item.conversationId ?? null, delivery: item.replyTarget ?? null, target: { identity: item.identity, path: input.checkoutRoot }, now });
   // An answered item with no resume would hold the bot with no question left to answer, so a refusal here puts the open item back.
   if (!request.ok) return reopened(input.stateRoot, item, request);
   const sent = input.enqueue(input.stateRoot, request.value);

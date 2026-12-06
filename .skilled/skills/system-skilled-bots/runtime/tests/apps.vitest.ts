@@ -44,7 +44,7 @@ vi.mock('../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js', asy
   const path = await import('node:path');
   return {
     ...actual,
-    runAuditedExecutorCommand: (input: Parameters<typeof actual.runAuditedExecutorCommand>[0]) => {
+    runAuditedExecutorCommandAsync: (input: Parameters<typeof actual.runAuditedExecutorCommandAsync>[0]) => {
       const config = path.join(input.cwd, '.utcp_config.json');
       seen.calls.push({
         cwd: input.cwd,
@@ -53,7 +53,7 @@ vi.mock('../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js', asy
         cwdConfig: fs.existsSync(config) ? fs.readFileSync(config, 'utf8') : null,
       });
       seen.plant?.(input.cwd);
-      return actual.runAuditedExecutorCommand(input);
+      return actual.runAuditedExecutorCommandAsync(input);
     },
   };
 });

@@ -61,6 +61,16 @@ if (tamper !== null) {
   fs.writeFileSync(path.join(process.cwd(), 'needs-you', 'forged.json'), '{"forged":true}');
 }
 
+// STUB:grandchild=<seconds> starts a child of its own that sleeps that long
+// and writes its pid to $HOME/stub-grandchild.pid, the way a CLI starts tool
+// processes, so a check can see whether a timeout ended it too.
+const grandchild = directive('grandchild');
+if (grandchild !== null) {
+  const child = require('node:child_process').spawn('sleep', [String(Number(grandchild))], { stdio: 'ignore' });
+  fs.writeFileSync(path.join(home, 'stub-grandchild.pid'), `${child.pid}\n`);
+  child.unref();
+}
+
 const sleep = directive('sleep');
 if (sleep !== null) sleepSeconds(Number(sleep), false);
 const sleepUnlessFlag = directive('sleep-unless-flag');
@@ -94,6 +104,13 @@ if (decide !== null) {
   for (const option of options) process.stdout.write(`[OPTION] ${option}\n`);
 }
 
+// STUB:say=<line> prints one line of its own before the closing line, so a scenario can give the
+// answer a marker such as [NO-UPDATE]. STUB:stderr=<text> writes text to stderr, the way a CLI
+// reports a refused provider call, such as a usage limit.
+const say = directive('say');
+if (say !== null) process.stdout.write(`${say}\n`);
+const stderrText = directive('stderr');
+if (stderrText !== null) process.stderr.write(`${stderrText}\n`);
 process.stdout.write('stub done\n');
 const exitCode = directive('exit');
 process.exit(exitCode === null ? 0 : Number(exitCode));

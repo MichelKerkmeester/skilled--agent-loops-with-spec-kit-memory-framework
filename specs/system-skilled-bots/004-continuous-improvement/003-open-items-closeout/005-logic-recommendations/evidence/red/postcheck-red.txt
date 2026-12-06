@@ -1,0 +1,125 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/postcheck.vitest.ts (5 tests | 5 failed) 1529ms
+     × parses the postcheck key and refuses an empty one 4ms
+     × fails a run that claimed success when its postcheck exits non-zero, and counts it in the streak 360ms
+     × keeps a run completed when its postcheck exits 0, run in the working folder 356ms
+     × runs no postcheck after a failed run 359ms
+     × quarantines the request of a run that failed its postcheck at once 450ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/postcheck.vitest.ts > a postcheck beside the precheck > parses the postcheck key and refuses an empty one
+Error: unknown-key
+ ❯ tests/postcheck.vitest.ts:36:27
+     34|   it('parses the postcheck key and refuses an empty one', () => {
+     35|     const parsed = parseDefinition(postcheckBot('pc', 'test -f done.tx…
+     36|     if (!parsed.ok) throw new Error(parsed.reason);
+       |                           ^
+     37|     expect(parsed.value.postcheck).toBe('test -f done.txt');
+     38|     expect(parseDefinition(postcheckBot('pc', ' ')).ok).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |process| tests/postcheck.vitest.ts > a postcheck beside the precheck > fails a run that claimed success when its postcheck exits non-zero, and counts it in the streak
+AssertionError: expected { kind: 'refused', …(5) } to match object { kind: 'failed', …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "class": "author",
+-   "kind": "failed",
+-   "reason": undefined,
++   "kind": "refused",
+  }
+
+ ❯ tests/postcheck.vitest.ts:45:21
+     43|     writeBot(world, 'pc-bad', postcheckBot('pc-bad', 'echo nope >&2; e…
+     44|     const outcome = await runBot(world.input('pc-bad', { buildCommand:…
+     45|     expect(outcome).toMatchObject({ kind: 'failed', reason: POSTCHECK_…
+       |                     ^
+     46|     if (outcome.runId === null) throw new Error('no run id');
+     47|     const read = readRunRecord(world.stateRoot, IDENTITY, outcome.runI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |process| tests/postcheck.vitest.ts > a postcheck beside the precheck > keeps a run completed when its postcheck exits 0, run in the working folder
+AssertionError: expected { kind: 'refused', …(5) } to match object { kind: 'completed', …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "answer": "All done.",
+-   "kind": "completed",
++   "kind": "refused",
+  }
+
+ ❯ tests/postcheck.vitest.ts:58:21
+     56|     writeBot(world, 'pc-good', postcheckBot('pc-good', 'test -d bots')…
+     57|     const outcome = await runBot(world.input('pc-good', { buildCommand…
+     58|     expect(outcome).toMatchObject({ kind: 'completed', answer: 'All do…
+       |                     ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |process| tests/postcheck.vitest.ts > a postcheck beside the precheck > runs no postcheck after a failed run
+AssertionError: expected { kind: 'refused', …(5) } to match object { kind: 'failed', reason: 'crash' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "kind": "failed",
+-   "reason": "crash",
++   "kind": "refused",
+  }
+
+ ❯ tests/postcheck.vitest.ts:66:21
+     64|     const crashing: CommandBuilder = () => ({ command: process.execPat…
+     65|     const outcome = await runBot(world.input('pc-skip', { buildCommand…
+     66|     expect(outcome).toMatchObject({ kind: 'failed', reason: 'crash' });
+       |                     ^
+     67|   });
+     68|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |process| tests/postcheck.vitest.ts > a postcheck beside the precheck > quarantines the request of a run that failed its postcheck at once
+AssertionError: expected [] to match object [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "reason": undefined,
+-     "requestId": "rq-22762273da1e91d968719da4288256b7",
+-   },
+- ]
++ []
+
+ ❯ tests/postcheck.vitest.ts:76:51
+     74|     const report = await drain(world, { runBot: failed });
+     75|     if (!report.ok) throw new Error(report.reason);
+     76|     expect(readQuarantineReasons(queueOf(world))).toMatchObject([{ req…
+       |                                                   ^
+     77|   });
+     78| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  21:08:23
+   Duration  1.95s (transform 273ms, setup 0ms, import 364ms, tests 1.53s, environment 0ms)
+
+EXIT 1

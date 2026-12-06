@@ -1,0 +1,89 @@
+---
+title: "Goal: Phase 11: bot-identity-and-sessions"
+description: "The durable directive this packet executes against and the criteria that decide when it is done."
+trigger_phrases:
+  - "packet goal"
+  - "durable directive"
+  - "completion criteria"
+  - "goal binding"
+importance_tier: "important"
+contextType: "planning"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
+    last_updated_at: "2026-12-06T09:00:00Z"
+    last_updated_by: "create-goal"
+    recent_action: "Authored the durable directive"
+    next_safe_action: "Execute against the completion criteria"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "create-goal-011-bot-identity-and-sessions"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+# Goal: Phase 11: bot-identity-and-sessions
+
+<!-- SPECKIT_TEMPLATE_SOURCE: goal | v2.2 -->
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+<!-- GOAL_AUTHORING: .skilled/skills/sk-doc/sk-create-goal/SKILL.md -->
+
+---
+
+<!-- ANCHOR:directive -->
+## 1. DURABLE DIRECTIVE
+<!-- FILL: Write one sentence: what the packet is for, not how. GOOD: Keep only the newest n archives on request. WEAK: Improve the script. -->
+
+**Objective:** Every bot chat session carries a title the operator can rename, every bot can carry a unique alias it is shown and addressed by, and a bot's optional `AGENTS.md` comes before every run and chat it takes part in.
+
+### Decisions
+
+Frozen choices. Changing one is an amendment.
+
+| ID | Decision |
+|----|----------|
+| D1 | A session title comes from the conversation's first message and changes with `bots chat <bot> --rename <title>` or a Chat tab key; it shows in the Chat tab, `bots chat --list` and search results (Q160). |
+| D2 | `alias` is an optional `BOT.md` key, unique within the checkout, shown on the screen, in chat replies and in notices, and `@<alias>` addresses the bot as its id does (Q161). |
+| D3 | The personality file is one optional `bots/<id>/AGENTS.md` beside `BOT.md`, put before every run's prompt and every chat; the `BOT.md` body stays the task (Q162). |
+| D4 | Per-bot memory gets no new work, because each bot already has its own memory file (Q159). |
+
+<!-- /ANCHOR:directive -->
+
+---
+
+<!-- ANCHOR:completion -->
+## 3. COMPLETION CRITERIA
+<!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
+
+- [ ] `node .skilled/bin/bots.cjs chat <bot> --rename <title>` exits 0, and `node .skilled/bin/bots.cjs chat --list` then prints `<title>` for that conversation, while a new conversation lists a title taken from its first message.
+- [ ] Two bots in one checkout whose `BOT.md` files carry the same `alias` make `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>` exit 1 with a `FAIL:` line naming the duplicate alias.
+- [ ] `(cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck)` exits 0 with cases for the derived title, the rename, `@<alias>` addressing and `AGENTS.md` text placed ahead of the `BOT.md` body, each of which failed before its fix.
+- [ ] `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` exits 0 with cases for the Chat tab title, its rename key and the alias shown in place of the id.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions --strict` prints `RESULT: PASSED`.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:log -->
+## 4. LOG
+<!-- FILL: Record each step with its command output. Keep this table current. GOOD: T001 Done. `ls logs/archive | wc -l` printed 3. WEAK: Progress is good. -->
+
+Everything below is VOLATILE. It is not part of the directive, it is not copied
+into the objective, and it is expected to grow. Progress, evidence, deviations
+and findings belong here.
+
+### Progress
+
+| Item | State | Evidence |
+|------|-------|----------|
+| Goal authored by `/create:goal` phase-add | Done | `check-goal.cjs` on this child, recorded in the commit that added this file |
+
+### Deviations and findings
+
+| Item | Note |
+|------|------|
+| `spec.md` filled from Q159 to Q162 before the goal | The scaffold carried no requirements, so the goal had no source; the builder deepens it |
+<!-- /ANCHOR:log -->

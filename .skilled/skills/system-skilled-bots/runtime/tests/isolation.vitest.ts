@@ -531,6 +531,22 @@ describe('worktree runs through the runner', () => {
     child.kill('SIGKILL');
     await exited;
     expect(worktreePaths(world.checkoutRoot)).toContain(tree);
+    // The killed run's executor child still works in its own group and would keep the bot busy, so it is ended first.
+    if (stub?.pid !== undefined) {
+      try {
+        process.kill(-stub.pid, 'SIGKILL');
+      } catch {
+        // Already gone.
+      }
+      await waitFor(() => {
+        try {
+          process.kill(-(stub.pid as number), 0);
+          return false;
+        } catch {
+          return true;
+        }
+      });
+    }
 
     writeFileSync(join(world.home, 'fast-flag'), '');
     const next = await runBot(world.input('worktree-slow', { senders: {} }));

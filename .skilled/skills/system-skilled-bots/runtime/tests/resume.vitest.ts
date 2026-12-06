@@ -114,8 +114,10 @@ describe('resume requests', () => {
     const sent = enqueueResume(world, 'crash', item.id);
     if (!sent.ok) throw new Error(sent.reason);
 
+    // Each retry waits a growing delay, so every pass runs an hour after the last.
+    const start = Date.now();
     for (let pass = 0; pass < RETRY_BOUND; pass += 1) {
-      const report = await drain(world);
+      const report = await drain(world, { clock: () => new Date(start + pass * 60 * 60_000) });
       if (!report.ok) throw new Error(report.reason);
     }
     expect(stubRunCount(world)).toBe(RETRY_BOUND);
@@ -154,14 +156,16 @@ describe('resume requests', () => {
 
     const held = await drain(world);
     if (!held.ok) throw new Error(held.reason);
-    expect(held.value.lines).toMatchObject([{ requestId: queued.value.requestId, outcome: 'retry' }]);
+    expect(held.value.lines).toMatchObject([{ requestId: queued.value.requestId, outcome: 'deferred', reason: 'awaiting-resume-hold' }]);
     expect(stubRunCount(world)).toBe(0);
 
     const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: open.id, text: 'merge', env: world.env, surface: 'terminal' });
     if (!answered.ok) throw new Error(answered.reason);
     // Inbox order follows request ids, so the queued request may meet the hold once more before the resume runs.
+    // A deferred request waits for its not-before time, so each pass runs an hour after the last.
+    const start = Date.now();
     for (let pass = 0; pass < 2 && entries(queueOf(world).inbox).length > 0; pass += 1) {
-      const report = await drain(world);
+      const report = await drain(world, { clock: () => new Date(start + (pass + 1) * 60 * 60_000) });
       if (!report.ok) throw new Error(report.reason);
     }
     expect(entries(queueOf(world).inbox)).toEqual([]);

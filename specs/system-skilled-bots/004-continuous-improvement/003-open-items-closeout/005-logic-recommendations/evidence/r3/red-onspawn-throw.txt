@@ -1,0 +1,29 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-deep-loop/runtime
+
+ ❯ |parallel| tests/unit/executor-audit-abort.vitest.ts (4 tests | 1 failed | 3 skipped) 5ms
+     × still waits for and records the child when the spawn callback throws 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |parallel| tests/unit/executor-audit-abort.vitest.ts > executor-audit abort signal > still waits for and records the child when the spawn callback throws
+Error: the caller could not record the child
+ ❯ Object.onSpawn tests/unit/executor-audit-abort.vitest.ts:168:17
+    166|         guardContext: { env: {}, ancestryCmdlines: [], statePaths: [] …
+    167|         onSpawn: () => {
+    168|           throw new Error('the caller could not record the child');
+       |                 ^
+    169|         },
+    170|       });
+ ❯ lib/deep-loop/executor-audit.ts:1848:34
+ ❯ runAuditedExecutorCommandAsync lib/deep-loop/executor-audit.ts:1823:9
+ ❯ tests/unit/executor-audit-abort.vitest.ts:158:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:36:09
+   Duration  165ms (transform 36ms, setup 11ms, import 39ms, tests 5ms, environment 0ms)
+

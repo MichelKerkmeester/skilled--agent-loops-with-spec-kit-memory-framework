@@ -29,11 +29,11 @@ import { homedir } from 'node:os';
 import { isAbsolute, join, relative } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
-import { enqueueChannel, noticeKey, promptForm } from './channel-queue.js';
+import { enqueueChannel, noticeKey, promptForm, splitChatThread } from './channel-queue.js';
 import { LOCAL_ONLY } from './definition.js';
-import { collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
+import { collectAllKnownSecrets, findSecretLiteral, NO_UPDATE_EVIDENCE } from './dispatch.js';
 import { readNeedsYouItem } from './needs-you.js';
-import { AWAITING_DECISION, postRunCausesOf, readRunRecord, writeRunRecord } from './run-record.js';
+import { AWAITING_DECISION, postRunCausesOf, PROVIDER_UNAVAILABLE, readRunRecord, writeRunRecord } from './run-record.js';
 import { deliveryClaimFolder, recordFile, STATE_DIR_MODE, writeGenerationStamp } from './state-root.js';
 
 import type { Delivery } from './definition.js';
@@ -159,18 +159,31 @@ export function parseTarget(target: string): { channel: string; known: boolean }
  * every send.
  *
  * The reply target is the request's, never the definition's, so a
- * chat-started run answers the chat that asked. The asking chat comes first,
- * so it holds its channel's notice when a declared target shares that channel.
+ * chat-started run answers the chat that asked: its reply and a parked
+ * question are built from that chat's own conversation, so the bot's
+ * declared targets, which may be another chat or a team channel, never get
+ * them. A failed chat run still alerts the failure targets, because a failure
+ * notice carries no chat text. A completed run that printed the no-update
+ * marker tells no declared target.
  *
  * @returns One `queued` entry per target, or the single no-send entry.
  */
-export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit, replyTarget: string | null = null, failureStreak: number | null = null): DeliveryEntry[] {
+export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit, replyTarget: string | null = null, failureStreak: number | null = null, noUpdate = false, queued = false): DeliveryEntry[] {
   if (exit.refusal !== undefined && exit.refusal !== null && exit.class === null) return [{ ...NO_SEND_ENTRY }];
+  // A queued request that met a provider outage waits in the queue and its retry answers, so its run tells
+  // nobody. A scheduled or manual run has no retry behind it, so it tells its targets like any failure.
+  if (exit.reason === PROVIDER_UNAVAILABLE && queued) return [{ ...NO_SEND_ENTRY, evidence: PROVIDER_UNAVAILABLE }];
   const parked = exit.reason === AWAITING_DECISION && exit.needsYouItemId !== null;
   const failed = exit.class !== null && !parked;
   // A refusal is not part of the streak, so a classed one always tells its targets.
   const quiet = failed && (exit.refusal === undefined || exit.refusal === null) && failureStreak !== null && failureStreak > 1;
-  const declared = delivery === null || delivery.mode === 'local-only' || quiet ? [] : (failed && delivery.onFailure !== null ? delivery.onFailure : delivery.targets);
+  // A run that found nothing worth telling keeps quiet to its declared targets; a chat that asked still gets its reply.
+  if (noUpdate && !failed && !parked && replyTarget === null) return [{ ...NO_SEND_ENTRY, evidence: NO_UPDATE_EVIDENCE }];
+  const declared = delivery === null || delivery.mode === 'local-only' || quiet || (noUpdate && !failed && !parked)
+    ? []
+    : failed && delivery.onFailure !== null
+      ? delivery.onFailure
+      : replyTarget !== null ? [] : delivery.targets;
   const asked = replyTarget === null ? [] : [replyTarget];
   const targets = [...new Set([...asked, ...declared].map((target) => target.trim()).filter((target) => target !== ''))];
   if (targets.length === 0) return quiet ? [{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }] : [{ ...NO_SEND_ENTRY }];
@@ -384,7 +397,8 @@ export function deliverRecord(input: DeliverInput): Result<DeliverOutcome> {
         entry.evidence = 'withheld: secret-store-unreadable';
       } else {
         const colon = entry.target.indexOf(':');
-        const conversation = colon === -1 ? '' : entry.target.slice(colon + 1).trim();
+        // A target that names a thread inside the chat is answered in that thread, and the queue still keys the chat itself.
+        const { chatId: conversation, threadId } = splitChatThread(entry.channel, colon === -1 ? '' : entry.target.slice(colon + 1).trim());
         if (conversation === '') {
           entry.state = 'not-attempted';
           entry.evidence = 'channel-conversation-missing';
@@ -401,6 +415,7 @@ export function deliverRecord(input: DeliverInput): Result<DeliverOutcome> {
             text,
             itemId: entry.itemId ?? null,
             runId: input.runId,
+            chatThreadId: threadId,
           });
           if (!queued.ok) {
             entry.state = 'not-attempted';

@@ -1,0 +1,23 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 21 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 47 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 21 bytes, not echoed
+[executor-audit] child stdout 47 bytes, not echoed
+[executor-audit] child stdout 47 bytes, not echoed
+
+ Test Files  10 passed (10)
+      Tests  42 passed (42)
+   Start at  05:39:07
+   Duration  22.47s (transform 1.61s, setup 0ms, import 2.85s, tests 84.61s, environment 0ms)
+

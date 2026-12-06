@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+ ❯ |process| tests/lease-heartbeat.vitest.ts (3 tests | 1 failed) 17342ms
+     × says on stderr that the run lost its lease, once 6239ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/lease-heartbeat.vitest.ts > a run whose lease refresh fails > says on stderr that the run lost its lease, once
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/lease-heartbeat.vitest.ts:97:18
+     95|     }
+     96|     const lost = written.filter((line) => line.includes('lost its leas…
+     97|     expect(lost).toHaveLength(1);
+       |                  ^
+     98|     expect(lost[0]).toMatch(/^bots: slow run \S+ lost its lease/);
+     99|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  17:56:39
+   Duration  18.86s (transform 1.26s, setup 0ms, import 1.42s, tests 17.34s, environment 0ms)
+

@@ -33,7 +33,7 @@ A bot reached from a chat app forgets every message, because the four network tr
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-05 |
 | **Branch** | `system-skilled-bots` for the design; the build runs in a lane worktree cut from it (Q145) |
 | **Parent Spec** | ../spec.md |

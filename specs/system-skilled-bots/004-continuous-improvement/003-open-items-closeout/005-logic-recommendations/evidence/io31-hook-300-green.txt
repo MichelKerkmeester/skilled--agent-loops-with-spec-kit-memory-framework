@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 66 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 93 bytes, not echoed
+[executor-audit] child stdout 84 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 78 bytes, not echoed
+[executor-audit] child stdout 80 bytes, not echoed
+[executor-audit] child stdout 63 bytes, not echoed
+[executor-audit] child stdout 58 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 59 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 82 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 69 bytes, not echoed
+[executor-audit] child stdout 75 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 64 bytes, not echoed
+[executor-audit] child stdout 64 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 69 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 68 bytes, not echoed
+[executor-audit] child stdout 53 bytes, not echoed
+[executor-audit] child stdout 60 bytes, not echoed
+[executor-audit] child stdout 63 bytes, not echoed
+[executor-audit] child stdout 57 bytes, not echoed
+[executor-audit] child stdout 65 bytes, not echoed
+[executor-audit] child stdout 62 bytes, not echoed
+[executor-audit] child stdout 74 bytes, not echoed
+[executor-audit] child stdout 78 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 56 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 77 bytes, not echoed
+[executor-audit] child stdout 72 bytes, not echoed
+[executor-audit] child stdout 70 bytes, not echoed
+[executor-audit] child stdout 73 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+[executor-audit] child stdout 66 bytes, not echoed
+[executor-audit] child stdout 76 bytes, not echoed
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 76 skipped (77)
+   Start at  21:33:37
+   Duration  43.31s (transform 381ms, setup 0ms, import 516ms, tests 42.73s, environment 0ms)
+
+EXIT 0

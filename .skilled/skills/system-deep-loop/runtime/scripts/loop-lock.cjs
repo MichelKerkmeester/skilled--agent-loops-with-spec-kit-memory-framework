@@ -139,6 +139,10 @@ function readDiskLock(lockPath) {
   if (typeof raw.owner_kind === 'string') {
     holder.ownerKind = raw.owner_kind;
   }
+  // The start token tells the owner from a later process that reuses its pid.
+  if (typeof raw.owner_start_token === 'string') {
+    holder.ownerStartToken = raw.owner_start_token;
+  }
   return holder;
 }
 
@@ -198,7 +202,7 @@ async function main() {
       return;
     }
     const stale = lib.isStaleLoopLock(holder);
-    const alive = lib.processAlive(holder.ownerPid);
+    const alive = lib.ownerAlive(holder.ownerPid, holder.ownerStartToken);
     jsonOut({ command: 'status', exists: true, held: !stale, stale, alive, owner_kind: holder.ownerKind ?? 'process', holder });
     return;
   }

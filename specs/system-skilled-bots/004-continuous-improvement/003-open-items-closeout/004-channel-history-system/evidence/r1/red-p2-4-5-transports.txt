@@ -1,0 +1,50 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/channel-transports.vitest.ts (76 tests | 2 failed | 74 skipped) 923ms
+     × a Slack reply under a message the bot posted in the chat stays in the chat conversation, and is answered there 477ms
+     × telegram: /reset naming another bot clears nothing, and one naming this bot clears the chat 446ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel history: which conversation a reply lands in > a Slack reply under a message the bot posted in the chat stays in the chat conversation, and is answered there
+AssertionError: expected 'slack-D07ADA0001-t1764104760_000200-8…' to be 'slack-D07ADA0001-a40bf858e1' // Object.is equality
+
+Expected: "slack-D07ADA0001-a40bf858e1"
+Received: "slack-D07ADA0001-t1764104760_000200-8fa4db1f28"
+
+ ❯ tests/channel-transports.vitest.ts:4324:36
+    4322|     await chat.send(SECOND_TEXT, '1764104760.000200');
+    4323|     const second = chatRequests(world).find((request) => request.promp…
+    4324|     expect(second?.conversationId).toBe(chat.conversationId());
+       |                                    ^
+    4325|     expect(second?.delivery).toBe('slack:D07ADA0001#1764104760.000200'…
+    4326|     expect((await drain(world, { runBot: runner.runBot })).ok).toBe(tr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel history: which conversation a reply lands in > telegram: /reset naming another bot clears nothing, and one naming this bot clears the chat
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/channel-transports.vitest.ts:4349:57
+    4347|     expect((await drain(world, { runBot: scriptedRunner([FIRST_ANSWER]…
+    4348|     await send(301, '/reset@other_bot');
+    4349|     expect(storedMessages(world, conversationId.value)).toHaveLength(2…
+       |                                                         ^
+    4350|     expect(queuedTexts(world)).not.toContain(RESET_REPLY);
+    4351|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 74 skipped (76)
+   Start at  19:31:31
+   Duration  1.41s (transform 334ms, setup 0ms, import 439ms, tests 923ms, environment 0ms)
+

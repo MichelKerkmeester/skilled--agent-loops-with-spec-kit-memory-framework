@@ -1,0 +1,27 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+ ❯ |process| tests/dispatch-group.vitest.ts (3 tests | 1 failed | 2 skipped) 31251ms
+     × ends the grandchild a timed-out run started, not only the executor itself 31251ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/dispatch-group.vitest.ts > bots dispatch process group > ends the grandchild a timed-out run started, not only the executor itself
+AssertionError: expected 30621 to be less than 10000
+ ❯ tests/dispatch-group.vitest.ts:66:23
+     64|     const grandchild = Number(readFileSync(pidFile, 'utf8').trim());
+     65|     strays.push(grandchild);
+     66|     expect(elapsedMs).toBeLessThan(10_000);
+       |                       ^
+     67|     expect(await goneWithin(grandchild, 8_000)).toBe(true);
+     68|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  17:29:56
+   Duration  31.91s (transform 417ms, setup 0ms, import 578ms, tests 31.25s, environment 0ms)
+

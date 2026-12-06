@@ -108,14 +108,15 @@ Every open item of the parity work ends built and tested, or recorded as decline
 |-------|--------|-------|--------|
 | 1 | 001-deferred-review-findings/ | The five deferred review findings, the `pub(crate)` narrowing (Q143) and the open checklist rows of 020.006 and 020.007 | Complete |
 | 2 | 002-coverage-gaps/ | Six component pictures, the 59 timed-out shots retaken, manual checks as playbook steps, six scenario fixtures wired in | Complete |
-| 3 | 003-runtime-faults/ | The property test over the queue and lease (4.2, Q142) first, then faults 1.1, 1.2 and 1.4, each red first | Pending |
-| 4 | 004-channel-history-system/ | A conversation history for the four network chat transports, researched from the operator's named references (Q141), fault 1.3 | Pending |
-| 5 | 005-logic-recommendations/ | Items 1.5 to 1.13 of `fable-review.md`, including the until-continuation (Q142) | Pending |
-| 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Pending |
+| 3 | 003-runtime-faults/ | The property test over the queue and lease (4.2, Q142) first, then faults 1.1, 1.2 and 1.4, each red first | Complete |
+| 4 | 004-channel-history-system/ | A conversation history for the four network chat transports, researched from the operator's named references (Q141), fault 1.3 | Complete |
+| 5 | 005-logic-recommendations/ | Items 1.5 to 1.13 of `fable-review.md`, including the until-continuation (Q142) | Complete |
+| 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Complete |
 | 7 | 007-terminal-visual-recommendations/ | Items 3.1 to 3.6; 3.4 from 107 columns and 3.5 as mocked (Q147); the six Q148 polish changes (Q149) and a design-led redesign at the ceiling of a terminal UI, approved on mockups first (Q150) | Pending |
 | 8 | 008-other-recommendations/ | Items 4.1 to 4.4 and 4.6 to 4.9, including the release binaries and systemd timers (Q142) | Pending |
 | 9 | 009-docs-refresh/ | Item 4.5, the Activity frame, the chat flow, the "Do not adopt" record, the final screenshot refresh | Pending |
 | 10 | 010-final-gate-and-merge/ | Full gate, the merge into `main`, worktree removal | Pending |
+| 11 | 011-bot-identity-and-sessions/ | Session titles with rename (Q160), a unique `alias` per bot shown everywhere and addressable as `@alias` (Q161), an optional per-bot `AGENTS.md` before every run and chat (Q162). Built after 005 and 007, before 009 (Q159) | Pending |
 
 ### Phase Transition Rules
 
@@ -134,9 +135,11 @@ Every open item of the parity work ends built and tested, or recorded as decline
 | 002-coverage-gaps | 009-docs-refresh | Every picture and playbook step 002 names exists | `validate-playbook-package.cjs` prints `violations=0` |
 | 003-runtime-faults | 004-channel-history-system | The property test and the three fault fixes are merged | `npm test` through `suite-lock.sh` exits 0 with the property test in its count |
 | 004-channel-history-system | 005-logic-recommendations | The history system is merged | `npm test` exits 0 and 004 is strict PASSED |
-| 005-logic-recommendations | 008-other-recommendations | The logic items are merged, so the runtime lane is free | `npm test` and `npm run typecheck` exit 0 |
+| 005-logic-recommendations | 011-bot-identity-and-sessions | The logic items are merged, so the runtime lane is free for 011's runtime half | `npm test` and `npm run typecheck` exit 0 |
+| 011-bot-identity-and-sessions | 008-other-recommendations | 011's runtime half is merged, so the runtime lane is free | `npm test` and `npm run typecheck` exit 0 |
 | 006-terminal-ux-recommendations | 007-terminal-visual-recommendations | The UX items are merged | `cargo test --locked` exits 0 |
-| 007-terminal-visual-recommendations | 009-docs-refresh | The visual items are merged | `cargo test --locked` exits 0 |
+| 007-terminal-visual-recommendations | 011-bot-identity-and-sessions | The visual items are merged, so the crate lane is free for 011's crate half | `cargo test --locked` exits 0 |
+| 011-bot-identity-and-sessions | 009-docs-refresh | Session titles, aliases and AGENTS.md are merged | `npm test` and `cargo test --locked` exit 0 and 011 is strict PASSED |
 | 008-other-recommendations | 009-docs-refresh | The other items are merged | `npm test` and `cargo test --locked` exit 0 |
 | 009-docs-refresh | 010-final-gate-and-merge | Every doc matches the code it describes | 009's doc alignment report lists no open finding |
 <!-- /ANCHOR:phase-map -->
@@ -163,6 +166,6 @@ Every open item of the parity work ends built and tested, or recorded as decline
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
 
-- The phase parent tracks the ten child phase folders that close the open items of the skilled-bots OpenBot parity work.
+- The phase parent tracks the eleven child phase folders that close the open items of the skilled-bots OpenBot parity work.
 - Each child carries its own requirements, and each behaviour change lands with a test that fails before the fix.
 <!-- /ANCHOR:requirements -->

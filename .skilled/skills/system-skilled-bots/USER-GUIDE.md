@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.50.0
+version: 1.2.55.0
 ---
 
 # Skilled Bots User Guide
@@ -203,7 +203,7 @@ A bot starts from a `trigger` key or from a `routine` block, never both. The fiv
 | `manual` | you run `bots run <id>` | nothing |
 | `event` | the intake enqueues a request for a matching provider event | `source` and `events`, plus an optional `field` |
 
-A `routine` block replaces the trigger. It says `what` the bot is for, holds its `starts` entries and says whether it `does` `act` or `tell`. It may also name the `until` outcome in prose with an `until_check` command whose exit 0 switches the bot off once the outcome holds. `what`, `starts` and `does` are required, and `until` is optional.
+A `routine` block replaces the trigger. It says `what` the bot is for, holds its `starts` entries and says whether it `does` `act` or `tell`. It may also name the `until` outcome in prose with an `until_check` command whose exit 0 switches the bot off once the outcome holds. `what`, `starts` and `does` are required, and `until` is optional. `continue: <n>`, from 1 to 10, keeps going without waiting for the next start: after a completed run whose `until_check` is not met, the run queues one continuation, and the series stops at `n` continuations or when the check passes. `continue` needs an `until_check`, and a continuation that finds a newer run of the bot is refused `continuation-superseded`.
 
 `starts` holds one start, several cron starts or one cron start beside one event start. Several cron starts merge into one job, and the floor is read over their merged slots.
 
@@ -479,6 +479,14 @@ bots: digest refused before dispatch (precheck-silent): printed [SILENT]
 
 A precheck that runs past 60 seconds prints `bots: digest refused before dispatch (precheck-failed): timed out after 60000 ms; its process group was ended`.
 
+`postcheck` is the same kind of command, run after a run that completed cleanly, in the folder the run worked in. A non-zero exit turns the run into a failure with reason `postcheck-failed` and class `author`, and the queue does not retry it:
+
+```text
+bots: digest run <run-id> failed: postcheck-failed (class author)
+```
+
+A run with nothing to report answers with a line that starts `[NO-UPDATE]`, for example `[NO-UPDATE] Nothing new in the notes.` The run completes, its record carries `"noUpdate": true`, and its declared targets are not told. A chat that asked still gets the reply.
+
 ### 3.7 Set its limits
 
 `budget` holds three limits, and each one has a default:
@@ -512,6 +520,12 @@ A `timeoutSeconds` over 3600 is refused:
 ```text
 FAIL: budget.timeoutSeconds-out-of-bounds: bots/digest/BOT.md: budget.timeoutSeconds-out-of-bounds (Too big: expected number to be <=3600)
 ```
+
+A run that reaches its bound ends the executor and every process the executor started. The executor runs in a process group of its own, so the group gets SIGTERM at the bound and SIGKILL five seconds later, and a CLI that started a child of its own leaves nothing running. `bots run` waits out those five seconds before it exits when the run timed out, so the SIGKILL still lands on a child that ignored SIGTERM. The run then records a failure, `maxDurationReached` when the budget was the bound and `timeout` when `timeoutSeconds` was.
+
+`stall_minutes: <n>` ends a run whose child has written nothing to stdout or stderr for that many minutes, the same way as a timeout, and records `stalled`, class `environment`, with `no output for <n> s` as detail. Use it for an executor that can hang without exiting. The child's stderr counts as output, so a run that reports progress there is not ended. `cli-pi`, `cli-cursor`, `cli-devin` and `cli-mistral-vibe` write nothing until they end, so the key is refused `stall_minutes-unsupported` for them.
+
+A run that the model provider refused, because of a usage limit, a rate limit or an outage, records `provider-unavailable`, class `environment`, with the provider's words as detail. A queued request that met it waits at least ten minutes and counts no attempt, and a chat sender reads `bots: <bot>'s model provider is not answering; your message waits and runs when it is back`. That queued run tells nobody and stays out of the failure streak, because the queue runs it again. A scheduled fire or a `bots run` has no retry behind it, so its provider refusal counts toward the streak and tells the failure targets like any failure. A stop and a stall never count toward the streak.
 
 A bot that fails in a row is stopped by `fatigueThreshold` in `bots/config.json`, which section 5.7 covers.
 
@@ -610,7 +624,7 @@ A run ends with one of six exit codes:
 
 Exit 4 is also what a refused `bots answer` or `bots grants` returns, and those are not runs.
 
-Exit 5 is the one to watch. A run that ends there holds the bot. While the item is open, a scheduled fire is refused `bots: <id> refused before dispatch (awaiting-decision-hold)` and a queued request is quarantined `<request-id> quarantined: held-needs-you` and never replayed. Once you answer, a queued request waits until the queued resume has run, and its line reads `<request-id> retry`.
+Exit 5 is the one to watch. A run that ends there holds the bot. While the item is open, a scheduled fire is refused `bots: <id> refused before dispatch (awaiting-decision-hold)` and a queued request is quarantined `<request-id> quarantined: held-needs-you` and never replayed. Once you answer, a queued request waits until the queued resume has run, and its line reads `<request-id> deferred`.
 
 ### 4.2 Answer a bot that is waiting on you
 
@@ -686,7 +700,9 @@ bots drain
 <request-id> ran
 ```
 
-`bots drain` claims every queued request once, runs it and routes the outcome. The line names the request and what happened to it: `<request-id> ran`, `<request-id> retry`, `<request-id> quarantined: <reason>` or `<request-id> lost-claim`. The parked run continues from the answer.
+`bots drain` claims every queued request once, runs it and routes the outcome. The line names the request and what happened to it: `<request-id> ran`, `<request-id> retry`, `<request-id> deferred`, `<request-id> quarantined: <reason>` or `<request-id> lost-claim`. The parked run continues from the answer.
+
+A request for a bot that is already busy waits rather than fails. The bot is busy while another run of it holds the lease, and while an answered question of it waits for its resume. The drain puts the request back in the watched folder with one more deferral and a `notBefore` 30 seconds out, doubling with each deferral up to 15 minutes. The line reads `<request-id> deferred`, and the request spends no attempt, so a long run cannot use up the request's three attempts. A later drain that finds the time has not come prints no line for it and leaves it there, so `bots drain` prints the count left in the watched folder and exits 1. A chat message waits the same way: `bots chat` prints its working line and no reply, and exits 1, and the drain that runs the message after the busy run appends its one reply to the conversation. Read it with `bots chat <id> --transcript`. A request still waiting 6 hours after it was enqueued is quarantined `wait-bound`, with `<cause> after <n> deferrals` as its detail. A failed run counts an attempt, and the request waits before its next try too: 30 seconds after the first failure and 60 after the second, and the third quarantines the request `retry-bound`.
 
 `--scope always` writes a standing grant beside the answer, so the bot can act on that kind of action without asking again. It needs `--expires <hours>`, a whole number from 1 to 24. The item above reads `other`, and a grant on `other` is refused. On an item whose kind reads `send`, ask for one:
 
@@ -784,7 +800,16 @@ The rest of the verb:
 - `--message -` reads the text from stdin, so a long message or a piped file needs no quoting.
 - A message that starts with `@<bot-id>` goes to that bot instead of the one you named. The address stays in the stored text, so the bot reads who was addressed.
 - `--conversation <name>` keeps the messages in a conversation of that name instead of one named after the bot. A name that is not a safe segment is refused `bots: --conversation takes a safe name` and exits 2.
-- `--list` names the conversations that hold one of the bot's messages, newest first, one `<conversationId>  <at>` line each, and `--list --json` prints `{version, botId, conversations: [{conversationId, lastMessageAt}]}`. It is a read, so it stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. The verb's usage line is `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`.
+- `--list` names the conversations that hold one of the bot's messages, newest first, one `<conversationId>  <channel>  <at>` line each, where the channel is `telegram`, `slack`, `signal`, `whatsapp`, `terminal` or `cli`, and `--list --json` prints `{version, botId, conversations: [{conversationId, lastMessageAt}]}`. It is a read, so it stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. The verb's usage lines are `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`, `chat <id> --search <text> [--json]`, `chat <id> (--reset | --delete) [--conversation <name>]` and `chat <id> --prune --older-than <days>`.
+- `--search <text>` prints every stored message that holds the text in any of the bot's conversations, that is every conversation holding one of its messages, newest first. A shared chat's lines from other people and other bots match too, one `<conversationId>  <at>  <role>  <text>` line each. The match is literal and ignores case, so `.*` finds only the two characters. `--search <text> --json` prints `{version: 1, botId, query, hits: [{conversationId, message}]}`. It is a read, so it stays open inside a bot run, and it takes no `--conversation`.
+- `--reset` removes one conversation, the bot's own or the one `--conversation` names, and prints `removed <id>`. The bot's memory is a different file and stays as it was. The block each finished or quarantined request of that conversation kept is cleared too. Run records, a request still waiting or running, and the chat platform's own copy of the messages stay. `--delete --conversation <name>` does the same for a named conversation. A conversation that is not there prints `bots: no conversation <id>, nothing removed` and still exits 0.
+- `--prune --older-than <days>` removes every conversation of the bot whose newest message is older than that many days, one `removed <id>` line each. The count is a whole number from 1; a missing or bad count is refused with exit 2 before anything is removed. Nothing expires on its own, so this is the one way to age history out. Run it by hand or from your own cron entry, never from a bot: reset, delete and prune are each refused inside a bot run with `bots: child-write-refused: chat runs no write inside a bot run` and exit 2.
+
+```bash
+bots chat digest --search "release date"
+bots chat digest --reset
+bots chat digest --prune --older-than 90
+```
 - With none of `--message`, `--transcript` and `--list`, `bots chat <id>` opens a loop. Each line you type is one message and one run. `/exit` or `/quit` leaves with exit 0, and so do `Ctrl+D` and `Ctrl+C` at an empty prompt. `/help` lists the commands. A line that starts with `/` is a command, so send such a message with `--message`.
 
 ### 4.5 Let one kind of action through for a while
@@ -826,6 +851,23 @@ The seven fields are the dispatch instant, the repository, the bot, the run, the
 `bots runs --json` prints `{version: 1, runs: [...], skipped: [...]}`. Each run carries `identity`, `botId`, `runId`, `dispatchedAt`, `exitReason`, `exitClass`, `durationMinutes` and `costUsd`.
 
 A record that did not read is named on stderr rather than dropped: `bots: <file> did not read and was left out`. A history with no run prints `bots: no runs recorded` then `A run appears here once a bot has run.` `bots runs` is a read, so it stays open inside a bot run.
+
+`bots runs show <run-id>` prints what one run did, one fact per line, then its answer. It finds runs of this checkout's repository only; `--all` looks in every repository under the state root. A bot run is refused it, `child-read-refused`, because it prints answers:
+
+```text
+run <run-id>
+bot digest (acme/tool)
+dispatched <time> from manual
+exit converged
+duration 0.2m cost -
+run folder <path>
+answer:
+<the answer>
+```
+
+A failed run's exit line adds its class and detail, a delivery entry adds a `delivery` line, and a worktree the run kept adds its path, branch and `git diff --shortstat`. The answer is read from the run's redacted output and checked again for stored secrets. `--json` prints `{version, run}`. An id no record names exits 4 with `run-unknown`.
+
+`bots activity --explain <bot>` prints that bot's activity rows with why each is where it is, for example `digest failed <time> run <run-id>: crash (class environment)`, and `bots: no activity for <bot>` when it has none.
 
 ---
 
@@ -942,11 +984,29 @@ bots: digest no longer paused
 
 `bots pause` holds a bot's runs after the lease, so a paused run still shows who asked. `bots resume` lifts the pause.
 
+A run holds its bot's lease from before its precheck until it ends, and a timer of its own refreshes that lease every 15 seconds while it runs. The lease records the pid of the run and the instant that process started, so it reads stale in two cases: at once when the pid is gone or now belongs to a later process, and after 20 minutes with no refresh. A stale lease is reclaimed, so the next run of the bot takes it over.
+
 `bots disable` stops every run of a bot until you enable it, and stops its installed schedule too. `bots enable` lifts the disable, clears the `completed` switch a routine's until check sets and lets the schedule fire again.
 
 The difference is where the switch is read. Disable is read before the lease, so a disabled bot never starts. Pause is read after the lease, so the run is recorded and then held.
 
-`bots resume` lifts a pause. It is not the resume of a parked run: that resume is the request `bots answer` queues, and `bots drain` runs it.
+`bots resume` lifts a pause. It is not the resume of a parked run: that resume is the request `bots answer` queues, and `bots drain` runs it. For a `cli-pi` or `cli-claude-code` bot that resume reopens the harness session the question was asked in, so the model continues where it stopped.
+
+`bots stop <bot>` ends the run in flight now. The run's child and every process it started get SIGTERM, then SIGKILL after the grace, and the record says `stopped-by-operator` with who asked:
+
+```bash
+bots stop digest
+```
+
+```text
+bots: digest run <run-id> stopped
+```
+
+A run that ended on its own before it read the stop, such as one that had already finished, prints `bots: digest run <run-id> ended <reason> before the stop` with the reason its record names.
+
+A run that died, such as one whose drain was killed, can leave its executor child working, and that child holds the bot until it ends or reaches the deadline its run would have ended it at. `bots activity` lists it as working with reason `leftover-child` and the child's pid, and `bots stop digest` ends it at once the same way, printing `bots: digest leftover child pid <pid> of run <run-id> ended`. A child that takes no signal from your user prints `did not end` and the stop exits 1.
+
+With no run in flight and no leftover child it prints `bots: no-live-run: digest has no run in flight` and exits 4. A stopped run counts toward no failure streak, and a stopped queued request is not retried.
 
 ### 5.4 Remove a schedule
 
@@ -1012,6 +1072,12 @@ Four other job ids install a job of their own. Each is held disabled on a first 
 | `tunnel:whatsapp` | `cloudflared tunnel --url http://127.0.0.1:8787`, or `cloudflared tunnel run <name>` for a named tunnel |
 
 The channel is `telegram`, `slack`, `signal` or `whatsapp`, and the provider is `clickup`, `github` or `linear`. `bots channel setup signal` installs the daemon job and `bots channel setup whatsapp` installs the tunnel job, because each needs its host tool and the channel's own settings first.
+
+One pass runs one request at a time by default, so a long run holds every other bot's request. `"drainLanes": <n>` in `bots/config.json`, from 1 to 8, lets a pass run up to that many bots at once. A bot that works in its own worktree or under a read-only sandbox gets a lane of its own, and every bot that writes the shared checkout shares one lane, so two such bots never edit the checkout at once. A bot worktree still links the shared paths into the checkout, `node_modules` and `dist` by default or the `worktreeSharedPaths` list, so two worktree bots in different lanes can write those at once. Leave `drainLanes` unset when your bots build or install into them. One bot's requests always run one after another.
+
+A drain that died after it claimed a request leaves the request claimed. The next pass looks for a sign the request was dispatched: a lease side file that names it, or a run record of it. With none, the request goes back to the queue and counts one attempt. With one, it goes to quarantine as `claim-orphaned` with that sign in its detail, because running it again could repeat what the run already did. A bot that says `recovery: true` in its `BOT.md` gets such a request run again instead, at most twice per request in 24 hours, and the drain line says `claim-recovered`. A recovery spends none of the request's attempts, so the day's cap is what bounds it: the third orphan within the day is quarantined with `recovered twice in the last day` in its detail. The run's prompt names the run it recovers and tells it to check what that run already did, such as files, commits or messages, before it acts. When the sign names no run, such as a side file that does not read, the prompt says the run id is unknown and no session is reopened. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it.
+
+A run's executor child works in a process group of its own, so it can outlive a drain that dies. Each run writes the child's pid, start token, group and deadline into its lease side file. While that group still works, the next pass leaves the request in `claimed/`, prints `<request id> deferred`, and neither retries, recovers nor quarantines it, and no new run of the bot takes its lease. Once the deadline the dead run would have enforced has passed, the pass ends the group the way a timeout does, SIGTERM and then SIGKILL after 5 seconds, and judges the request as above. A group still there after SIGKILL keeps the request deferred. `bots activity` shows such a child and `bots stop <bot>` ends it sooner (section 5.3).
 
 ### 5.6 Missed slots and full access
 
@@ -1102,7 +1168,7 @@ The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you ty
 
 From 132 columns a column of bots stands at the left of the body, and from 107 to 131 columns a compact form of it, one line per bot with the bot's tile and the glyph of what it asks, so the details beside a list stay on screen. A compact tile names its bot by the shortest leading part no other listed bot shares: its first letter where no other bot starts with it, else the first letters of its first two words, `PA` and `PB` for `pb-alpha` and `pb-beta`, or its first two letters for a one-word name. A tile holds two letters at most, so two bots those two letters cannot tell apart take their first letter and the lowest digit no other tile holds, `A1` and `A2` for `archive` and `aria`, and past nine such bots the first letter alone. Below 107 columns no column draws. The column lists every bot this repository defines, by what they ask of you: the bots with a question waiting first, then a bot whose run failed and you have not looked at, then the bots at work, then the rest, each group with the newest change first, and last a bot that has never run, with the idle mark `○` after its name and `No run yet` under it. A bot whose run ended since you last looked at it ends its first line with `new`. A click on a bot's line shows that bot, as `Alt+J` and `Alt+K` do: on Chat its conversation, and on a list its first row. On a list the keys pass over a bot the list holds no row for, such as one that never ran. While you step or click through the column, a failed bot you have just looked at keeps its place, so the walk never skips the bots after it; any other key or click ends the walk and the bot moves down.
 
-`bots ui --bell` posts a desktop notification for each question that starts waiting while the screen is open, named by its bot and the first words of the question, such as `bots: pb-ask asks: Ship the release notes now?`, with `(+1 more)` when one read brings two. An item answered and another raised between two reads still rings for the new one, and an item rings once however many reads list it. iTerm2, WezTerm and Ghostty show an OSC 9 notification, Kitty its own OSC 99 one, tmux gets the wrapped form and the plain bell, and any other terminal the plain bell. A failure notice the runtime files for a failed run rings as `bots: <bot> run failed`, never as a question. Started with `--bell-failed`, the binary also posts `bots: <bot> run failed` once for each run that fails while it is open and left no failure notice, so one failure posts one notice. The `bots ui` verb does not pass `--bell-failed` yet, so start the binary directly for it: `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> --bell-failed`.
+`bots ui --bell` posts a desktop notification for each question that starts waiting while the screen is open, named by its bot and the first words of the question, such as `bots: pb-ask asks: Ship the release notes now?`, with `(+1 more)` when one read brings two. An item answered and another raised between two reads still rings for the new one, and an item rings once however many reads list it. iTerm2, WezTerm and Ghostty show an OSC 9 notification, Kitty its own OSC 99 one, tmux gets the wrapped form and the plain bell, and any other terminal the plain bell. A failure notice the runtime files for a failed run rings as `bots: <bot> run failed`, never as a question. Started with `--bell-failed`, the binary also posts `bots: <bot> run failed` once for each run that fails while it is open and left no failure notice, so one failure posts one notice. `bots ui --bell-failed` passes the switch to the binary.
 
 The frame has three bands. The tab strip on the first row holds the brand, the four tabs with the one you are on standing on a solid accent chip, and at its right end the age of the screen's read, as `read 4s ago`. The panes fill the rows between, each inside a thin rounded rule with its title on the top edge: the Activity title counts what needs you, what works and what failed, the Inbox title counts what waits and what expired, a chat names its bot and its message count, and the pane beside a list names the selected bot and what it does now. The status bar on the last row names the keys that act now, the key in the accent and its label quiet, and its right end holds a failure, a toast, a finished run or the exit hint while one stands.
 
@@ -1388,6 +1454,8 @@ bots ui --theme light
 
 `dark` lifts the quiet text for a dark background, `light` darkens it and gives your own turn a light band, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. Under `system` the screen turns on the terminal's colour-scheme reports, mode 2031, and redraws for a switch between light and dark the moment the terminal reports it, while every key typed around the switch lands as typed. A terminal that never sends such a report keeps the start-up choice, and a theme named with `--theme`, or `dark`, `light` or `mono` picked with `Alt+T`, is never changed by what the terminal reports. The reports are turned off again on exit, around `Ctrl+G`'s editor and across `Ctrl+Z`. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
 
+`bots ui --no-motion` passes `--no-motion` to the binary, which then draws no animation, the same as `BOTS_NO_MOTION=1`, which `bots ui` also passes through.
+
 The screen takes the mouse by default. `--no-mouse` leaves it to the terminal:
 
 ```bash
@@ -1596,7 +1664,7 @@ The bot stays, because only BotFather can delete it. The state root stays too, a
 
 **How an approval looks** A prompt arrives with one button per choice, and a press answers it. A yes and no prompt keeps the two words as its labels, and any other prompt numbers its choices.
 
-**What the chat shows** A message that starts a run is answered at once with `Received, run started.`, ahead of the run's own reply. Telegram rewrites an answered prompt in place, so the chat shows who answered and how. It posts each message of a run on its own, so a run is not threaded.
+**What the chat shows** A message that starts a run is answered at once with `Received, run started.`, ahead of the run's own reply. Telegram rewrites an answered prompt in place, so the chat shows who answered and how. It posts each message of a run on its own, so a run is not threaded. A message sent in a forum topic is its own conversation, and its reply goes back into that topic.
 
 ```bash
 printf '%s\n' "$TELEGRAM_BOT_TOKEN" | bots secret set telegram
@@ -1618,7 +1686,7 @@ Documented, not run here.
 
 **How an approval looks** A prompt arrives with one button per choice, and a press answers it. Slack caps a button label at 75 code points, so a prompt whose drawn label is longer arrives as text and takes a typed reply.
 
-**What the chat shows** A message that starts a run is answered at once with `Received, run started.`. Slack rewrites an answered prompt in place, so the chat shows who answered and how. It threads a run, so a run's later messages post under the run's first message. The receipt and a resumed run's outcome post as new top-level messages, because the receipt is queued before any run exists and a resumed run is a new run.
+**What the chat shows** A message that starts a run is answered at once with `Received, run started.`. Slack rewrites an answered prompt in place, so the chat shows who answered and how. It threads a run, so a run's later messages post under the run's first message. The receipt and a resumed run's outcome post as new top-level messages, because the receipt is queued before any run exists and a resumed run is a new run. A message sent inside a thread is its own conversation, and its receipt and reply go back into that thread.
 
 ```bash
 printf '%s\n' "$SLACK_APP_TOKEN" | bots secret set slack
@@ -1684,6 +1752,8 @@ Documented, not run here.
 An approval in a group chat is refused with `Approvals are not taken in a group chat. Answer in a direct chat with the bot.` A recorded answer reads `Answer <choice> recorded for item <id> by <actor>. The run resumes.` A message `@<bot-id> <text>` from a linked direct chat queues one run, and a message that names no bot gets the reply that starts `This message names no bot this host runs`. A second `listen` on one channel is refused `channel-listening`, because two pollers on one channel draw a conflict and two sockets double every event.
 
 A run queued from Telegram, Slack, Signal or WhatsApp waits for `bots drain` or for the drain job, so a listener that is up still leaves the run in the queue. A listener sends only its own channel's queued messages: one pass after each inbound turn and one every 60 seconds. Each chat message is one run, and the chat hears `Received, run started.` at once, ahead of the run's own reply. Telegram and Slack rewrite an answered prompt in place, so the chat shows who answered and how. Signal and WhatsApp leave their prompts as sent. Every drain also rewrites a prompt answered on the host, so an item answered elsewhere does not stay as it was. A different answer sent later from a chat gets the reply `Item <id> was already answered at <instant> from another surface. Your answer was not recorded.`
+
+**Chat history.** Each chat keeps its own conversation, so a follow-up is answered with the earlier lines in view. The bot sees the last 40 messages of that chat, up to 8,000 characters, and when older lines fall off it is told how many it can no longer see. The block is built when the run starts, not when the message arrived, so a second message sent while the first is still running is answered with the first reply in view, and a line never overtakes an earlier line of its chat: lines sent while the bot is busy, or in one burst, are answered in the order they were sent. A Slack thread and a Telegram topic are conversations of their own, and their replies go back into that thread or topic. When more than one person writes in a chat, each line carries its sender's name. A Slack reply typed under a message the bot posted in the chat, such as its receipt or its answer, continues the chat's own conversation and is answered in that thread. A run started from a Telegram, Slack, Signal or WhatsApp chat sends its reply and any question it parks on to that chat alone, also after the question is answered and the run resumes, never to the targets the bot declares for its own runs. A failed chat run also alerts the bot's failure targets, because a failure notice carries no chat text. A run started from the terminal or from `bots chat --message` has no chat to send to: its reply is printed and stored, and a notice goes to the bot's declared targets as for any run. Send `/reset` from the chat to clear its history: an approver gets `History cleared. Memory kept.`, the bot's memory stays as it was, and no run starts. In a Telegram group, `/reset@<bot username>` clears only when the name is this host's bot account; a reset naming another bot clears nothing and gets no answer. A reset that lands while a run is working also keeps that run's late reply out of the cleared conversation. On Slack, type it as a plain message, because a leading `/` opens Slack's own command menu; send ` /reset` with a space in front. A line that holds a stored secret value is not stored or sent, and the chat hears why. `bots chat <id> --list` names each chat's conversation with its channel, and section 4.4 covers search, reset, delete and prune from the shell.
 
 A prompt a chat is holding shows in `bots channel list` as one `held <channel> <conversation> <count>` line per chat, sorted by channel then conversation.
 
@@ -2627,7 +2697,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <id> refused before dispatch (needs-you-unreadable)` | an item file does not read and may be this bot's, and the detail names the ids | repair or remove that item file |
 | `bots: <id> refused before dispatch (needs-you-unlistable)` | the needs-you folder could not be listed, so an open item of this bot may be in it | check the folder's permissions |
 | `bots: <id> refused before dispatch (resume-item-invalid)` | the item a resume names does not read, or its parked prompt does not name the parked tree | `bots inbox`, then answer the item again |
-| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid | wait for that run, or check the pid |
+| `bots: <id> refused before dispatch (lease-held)` | another run of the bot holds the lease, and the detail names the pid. A lease whose pid is gone, or whose pid now belongs to a process that started at another time, reads as stale and is reclaimed instead. The running bot refreshes its lease in place, so the lease never looks free while that run lives. A run whose refresh fails prints `bots: <bot> run <run id> lost its lease; another run of the bot may start beside it` once and finishes its work | wait for that run, or check the pid |
 | `bots: <id> refused before dispatch (paused)` | `bots pause <id>` was run | `bots resume <id>` |
 | `bots: <id> refused before dispatch (precheck-failed)` | the precheck exited non-zero, was killed or ran past 60 seconds, and the detail reads `exit <n>`, `killed by <signal>` or `timed out after 60000 ms; its process group was ended` | run the `precheck` command by hand in the checkout |
 | `bots: <id> refused before dispatch (precheck-silent)` | the precheck printed `[SILENT]`, so the run was skipped on purpose | nothing, the skip is the outcome you asked for |
@@ -2675,7 +2745,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <reason>: <detail>` at exit 2 | `bots workflow check` could not run the checker itself, and the reason is `checker-error` when no FAIL line explains it | run `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
 | `bots: setup-needs-tty: nothing changed` at exit 4 | `bots setup`, `bots setup --remove` or `bots channel setup` ran with no terminal, so nobody could answer the yes a write needs, and nothing was written | run it at a terminal |
 | `bots: setup-record-malformed: <path>` at exit 4 | `bots setup --check` could not parse the setup record, so it cannot tell what setup already did. A run or a removal reports the same reason inside `bots: setup-step-failed: <step>: <detail>` at exit 1 | remove that file, then run `bots setup` again |
-| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `result-event-unrecorded`, `decision-marker-empty` or the cause a run was refused for | read the reason, then fix the request or the bot |
+| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `wait-bound`, `result-event-unrecorded`, `decision-marker-empty` or the cause a run was refused for, apart from `lease-held` and `awaiting-resume-hold`, which make the request wait instead. A `wait-bound` request waited 6 hours for a bot that stayed busy | read the reason, then fix the request or the bot |
 | `bots: read failed: <what>` | a read behind a listing failed, so the list is not the whole truth. The shapes are `bots: read failed: <id> BOT.md: <reason>`, `bots: read failed: routine state <id>`, `bots: read failed: the needs-you folder (<code>); open items may be hidden` and `bots: read failed: item <id>` | check the file or folder the line names |
 | `bots: EAGAIN: resource temporarily unavailable, read` | the secret prompt read a terminal that had nothing to give at that instant, and the read failed instead of waiting, so nothing was stored | pipe the value instead: `printf '%s\n' "$VALUE" \| bots secret set <name>` |
 

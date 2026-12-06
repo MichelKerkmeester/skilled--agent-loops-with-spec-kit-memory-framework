@@ -15,7 +15,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { newRunId } from '../lib/runner.js';
-import { drain, entries, queueOf } from './queue-support.js';
+import { drain, entries, plantDispatchEvidence, queueOf } from './queue-support.js';
 import { botWorld } from './runner-support.js';
 import { cleanupTemp } from './support.js';
 
@@ -53,7 +53,10 @@ describe('orphaned claim race', () => {
     if (!orphan.ok) throw new Error(orphan.reason);
     const orphanName = `${orphan.value.requestId}.json`;
     real.renameSync(join(folders.inbox, orphanName), join(folders.claimed, orphanName));
-    writeFileSync(join(folders.claimed, `${orphanName}.owner.json`), `${JSON.stringify({ pid: deadPid(), claimedAt: new Date().toISOString() })}\n`);
+    const owner = deadPid();
+    writeFileSync(join(folders.claimed, `${orphanName}.owner.json`), `${JSON.stringify({ pid: owner, claimedAt: new Date().toISOString() })}\n`);
+    // The dead drain's run had written its side file, so the orphan may have been dispatched.
+    plantDispatchEvidence(world, orphan.value.requestId, owner);
 
     const waiting = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId: 'evt-waiting' }, world.env);
     if (!waiting.ok) throw new Error(waiting.reason);

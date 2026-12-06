@@ -21,15 +21,20 @@
 // A typed line that starts a run is answered with the receipt line and
 // Telegram's typing action, so the chat sees at once that it arrived.
 //
+// A typed line that starts a run is stored in its chat's conversation before
+// it is queued, and the drain renders that conversation when the run starts,
+// so the bot answers with the chat's own history in view. A forum topic is a
+// conversation of its own, and its replies are posted into the topic.
+//
 // An answered prompt is rewritten in place with editMessageText, so the chat
 // shows who answered and how and the keyboard is gone.
 
 import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
-import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
+import { chatTarget, enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
-import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
+import { botDefined, channelConversationId, CHAT_SOURCE, cleanMessageText, removeConversation, resetCommand, RESET_REPLY, storeChannelMessage } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
 
@@ -148,6 +153,8 @@ interface InboundEvent {
   messageId: string;
   /** The provider chat id, as a string. */
   chatId: string;
+  /** The forum topic the message was sent in, as a string, or null outside a topic. */
+  threadId: string | null;
   isGroup: boolean;
   /** The provider-asserted sender id, as a string. */
   senderId: string;
@@ -181,6 +188,8 @@ interface TelegramMessage {
   from?: { id?: unknown };
   text?: unknown;
   date?: unknown;
+  message_thread_id?: unknown;
+  is_topic_message?: unknown;
 }
 
 /** The fields of the message a press answers, the part of a callback query this transport reads. */
@@ -391,6 +400,9 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
     return { ok: false, kind: 'failed', detail: redactToken(`${method} failed: HTTP ${result.status} at ${url}`, token) };
   };
 
+  // The bot account's own username, learned from the probe, so a `/reset@<name>` meant for another bot in a group is told apart.
+  let ownName: string | null = null;
+
   const probe = async (): Promise<ProbeResult> => {
     const secret = resolveSecret(options.stateRoot, options.identity, options.secretName, secretOptions);
     if (!secret.ok) {
@@ -409,6 +421,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
 
     const result = asRecord(me.body.result);
     const username = typeof result?.username === 'string' ? result.username : '';
+    ownName = username === '' ? null : username;
     return { ok: true, name: `@${username}` };
   };
 
@@ -434,6 +447,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       channel: CHANNEL,
       conversationId: event.chatId,
       text,
+      chatThreadId: event.threadId,
       now: now(),
     });
     if (!queued.ok) log(`bots: ${CHANNEL} reply not queued: ${queued.reason}`);
@@ -566,6 +580,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       const addressed = lead.startsWith('@');
       const token = addressed ? lead.slice(1).split(/\s/)[0] : '';
       const rest = addressed ? lead.slice(1 + token.length).replace(/^\s+/, '') : '';
+      const reset = resetCommand(text, ownName);
 
       // An empty message reaches no bot, so it leaves the request and the reply both null.
       if (text.trim() !== '') {
@@ -574,34 +589,61 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
           // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
           // The gate runs before the address check, so the reply is the same for any address.
           replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });
+        } else if (reset === 'other') {
+          // A reset sent to another bot account in a shared chat clears nothing here and is not answered.
+        } else if (reset === 'reset') {
+          // A reset removes this chat's conversation file and nothing else: memory and run records stay.
+          const conversationId = channelConversationId(CHANNEL, event.chatId, event.threadId);
+          if (!conversationId.ok) throw new Error(`${conversationId.reason}: ${conversationId.detail ?? ''}`);
+          const removed = removeConversation(options.stateRoot, options.identity, conversationId.value);
+          if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
+          replyText = RESET_REPLY;
         } else if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
           // The reply names neither the address tried nor the bots this host runs.
           replyText = BOT_UNKNOWN_REPLY;
         } else {
-          // The address is stripped before the block is rendered, so the bot never sees it.
-          const block = renderChannelBlock(CHANNEL, rest);
-          if (!block.ok) throw new Error(`${block.reason}: ${block.detail ?? ''}`);
+          // The message is stored first, with its address kept, so the drain renders it as the last line of this chat's conversation.
+          const stored = storeChannelMessage({
+            checkoutRoot: options.checkoutRoot,
+            stateRoot: options.stateRoot,
+            identity: options.identity,
+            env: options.env ?? process.env,
+            channel: CHANNEL,
+            chatId: event.chatId,
+            threadId: event.threadId,
+            platformMessageId: event.messageId,
+            text,
+            by: actor,
+            now: now(),
+          });
+          if (!stored.ok) throw new Error(`${stored.reason}: ${stored.detail ?? ''}`);
 
-          const queued = enqueueFromCheckout(
-            options.checkoutRoot,
-            {
-              kind: 'run',
-              workflowId: token,
-              source: CHAT_SOURCE,
-              eventId: `${CHANNEL}:${event.messageId}`,
-              prompt: block.value,
-              origin: `channel ${CHANNEL} ${event.chatId}`,
-              delivery: `${CHANNEL}:${event.chatId}`,
-            },
-            options.resolveEnv ?? process.env,
-          );
-          if (!queued.ok) throw new Error(`${queued.reason}: ${queued.detail ?? ''}`);
+          if (stored.value.kind === 'refused') {
+            // A refused message leaves no line and starts no run, and the chat is told why.
+            replyText = stored.value.reply;
+          } else {
+            const queued = enqueueFromCheckout(
+              options.checkoutRoot,
+              {
+                kind: 'run',
+                workflowId: token,
+                source: CHAT_SOURCE,
+                eventId: stored.value.message.id,
+                prompt: stored.value.block,
+                origin: `channel ${CHANNEL} ${event.chatId}`,
+                delivery: chatTarget(CHANNEL, event.chatId, event.threadId),
+                conversationId: stored.value.conversationId,
+              },
+              options.resolveEnv ?? process.env,
+            );
+            if (!queued.ok) throw new Error(`${queued.reason}: ${queued.detail ?? ''}`);
 
-          // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
-          requestId = queued.value.requestId;
+            // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
+            requestId = queued.value.requestId;
 
-          // The chat hears at once that its message started a run, ahead of the run's own reply.
-          replyText = RUN_RECEIPT_REPLY;
+            // The chat hears at once that its message started a run, ahead of the run's own reply.
+            replyText = RUN_RECEIPT_REPLY;
+          }
         }
       }
     }
@@ -635,6 +677,8 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       const event: InboundEvent = {
         messageId,
         chatId: String(chat?.id ?? ''),
+        // Only a forum topic message is a thread: a plain reply in a group carries no topic of its own.
+        threadId: message.is_topic_message === true && typeof message.message_thread_id === 'number' ? String(message.message_thread_id) : null,
         isGroup: chat?.type !== 'private',
         senderId: String(message.from?.id ?? chat?.id ?? ''),
         text: message.text,
@@ -644,7 +688,11 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       };
       const taken = takeEvent(event, sink);
       // A chat whose message started a run is shown the typing action once, for the few seconds Telegram keeps it. It is a courtesy, so a failed call is ignored.
-      if (taken.runStarted) void call('sendChatAction', token, { chat_id: event.chatId, action: 'typing' }).catch(() => {});
+      if (taken.runStarted) {
+        const typing: Record<string, unknown> = { chat_id: event.chatId, action: 'typing' };
+        if (event.threadId !== null) typing.message_thread_id = Number(event.threadId);
+        void call('sendChatAction', token, typing).catch(() => {});
+      }
       return { emitted: taken.emitted };
     }
 
@@ -660,6 +708,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       const event: InboundEvent = {
         messageId,
         chatId: String(cq.message.chat.id),
+        threadId: null,
         isGroup: cq.message.chat.type !== 'private',
         senderId: String(cq.from.id),
         text: '',
@@ -857,6 +906,8 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
     const platformMessageIds: string[] = [];
     for (let index = 0; index < chunks.length; index += 1) {
       const payload: Record<string, unknown> = { chat_id: intent.conversationId, text: chunks[index] };
+      // A reply to a message sent in a forum topic is posted into that topic.
+      if (typeof intent.chatThreadId === 'string' && intent.chatThreadId !== '') payload.message_thread_id = Number(intent.chatThreadId);
       // The buttons ride the last chunk, so a press always answers the message that ends the prompt.
       if (index === chunks.length - 1 && itemId !== null && labels !== null) {
         payload.reply_markup = {

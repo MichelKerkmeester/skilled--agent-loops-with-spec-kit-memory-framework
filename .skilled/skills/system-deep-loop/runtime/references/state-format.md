@@ -9,7 +9,7 @@ trigger_phrases:
   - "graphEvents"
 importance_tier: important
 contextType: implementation
-version: 1.4.1.0
+version: 1.4.4.0
 ---
 
 # Deep Loop Runtime State Format
@@ -107,6 +107,7 @@ export interface LoopLockData {
   lastHeartbeatIso: string;
   packetId: string;
   runtimeKind: ExecutorKind | 'main';
+  ownerStartToken?: string;
 }
 ```
 
@@ -120,13 +121,21 @@ Serialized lock file fields:
 | `last_heartbeat_iso` | `lastHeartbeatIso` | Last heartbeat timestamp. |
 | `packet_id` | `packetId` | Spec-folder packet identifier the lock is scoped to. |
 | `runtime_kind` | `runtimeKind` | Executor kind that owns the lock (or `main` for orchestrator-held locks). |
+| `owner_start_token` | `ownerStartToken` | Owner process start time, which tells the owner apart from a later process that reused its pid. |
 
 Acquire behavior:
 
 - Missing lock creates exclusive lock.
 - Live holder returns held result.
+- Holder whose pid is alive but whose recorded start token differs from the live process is stale. A lock with no recorded token keeps the pid rule, and a token that cannot be read counts as alive.
 - Stale holder is removed and replaced.
 - Race after write verifies current lock still belongs to owner.
+
+Refresh behavior:
+
+- `refreshLoopLock` moves the lock to a claim file, rewrites it and links it back, so it never overwrites another owner's lock, and for that moment the lock path is empty.
+- `refreshLoopLockInPlace` writes the new record to a temp file and renames it over the lock, so the path always holds a complete record and a file-only acquirer never finds it free. It does this only while the record it read is younger than one and a half TTLs, because a reclaimer replaces a live owner's record only past twice the TTL, which leaves half a TTL between the read and the earliest reclaim. An older record is refreshed through `refreshLoopLock`.
+- The `loop-lock.cjs` status verb carries `owner_start_token` into the same staleness check, and reports `alive` from the pid and that token.
 
 ---
 
