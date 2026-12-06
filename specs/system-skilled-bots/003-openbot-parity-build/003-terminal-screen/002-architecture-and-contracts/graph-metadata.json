@@ -48,19 +48,12 @@
       "goal.md",
       "implementation-summary.md",
       "design/architecture.md",
-      ".skilled/crates/bots-tui/Cargo.toml",
-      ".skilled/crates/bots-tui/src/lib.rs",
-      ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/model.rs",
-      ".skilled/crates/bots-tui/src/keys.rs",
-      ".skilled/crates/bots-tui/src/cli.rs",
-      ".skilled/crates/bots-tui/src/data.rs",
-      ".skilled/crates/bots-tui/src/event.rs",
-      ".skilled/crates/bots-tui/src/terminal.rs",
-      ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/contract.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts"
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
+      ".github/workflows/bots-runtime.yml",
+      "design/contracts.md",
+      "design/payloads/activity.json"
     ],
     "entities": [
       {
@@ -106,66 +99,6 @@
         "source": "derived"
       },
       {
-        "name": "Cargo.toml",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/Cargo.toml",
-        "source": "derived"
-      },
-      {
-        "name": "lib.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/lib.rs",
-        "source": "derived"
-      },
-      {
-        "name": "state.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
-        "name": "model.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/model.rs",
-        "source": "derived"
-      },
-      {
-        "name": "keys.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/keys.rs",
-        "source": "derived"
-      },
-      {
-        "name": "cli.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/cli.rs",
-        "source": "derived"
-      },
-      {
-        "name": "data.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/data.rs",
-        "source": "derived"
-      },
-      {
-        "name": "event.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/event.rs",
-        "source": "derived"
-      },
-      {
-        "name": "terminal.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/terminal.rs",
-        "source": "derived"
-      },
-      {
-        "name": "app.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/app.rs",
-        "source": "derived"
-      },
-      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
@@ -181,6 +114,24 @@
         "name": "cli-ui.vitest.ts",
         "kind": "test",
         "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "contracts.md",
+        "kind": "doc",
+        "path": "design/contracts.md",
+        "source": "derived"
+      },
+      {
+        "name": "activity.json",
+        "kind": "config",
+        "path": "design/payloads/activity.json",
         "source": "derived"
       },
       {
@@ -206,11 +157,53 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Pure",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Every later child of this phase draws into a crate that does not exist, and the one verb that would start it does not exist either",
     "created_at": "2026-11-25T20:22:32Z",
-    "last_save_at": "2026-12-03T16:04:27.843Z",
+    "last_save_at": "2026-12-06T10:16:26.330Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +214,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d63bee47fa5131619fe48f6b5a84ddf64170d5c979c6f7d97aed4061bab80b5d",
+    "source_fingerprint": "sha256:73480524e035fd905bd5d9d992a48d6e642f815fdefc2032b3bb0ce953b2af72",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "424fe46ab5a83340b6152c6239ff7506ac5eb362637fad9f26bc38df4da92d20",
       "plan.md": "8126cddf275d0932c6e3dc742c8c06e7e7c5be0904268eb2489737691b5712e7",
       "tasks.md": "726a38a4bec10578315f371a48a5ce8be8d38c839ce227bc6e7bdce85bfe840b",
-      "implementation-summary.md": "854035caa30d15d9006340b95a345d2981c5e48e9f721940b73fd37fbc89722d"
+      "implementation-summary.md": "cb3ecd845a039f08f2c85800410c10ea39897e5bd9be40e8a9d12fca728f7e72"
     },
     "last_active_at": null
   }

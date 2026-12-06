@@ -47,13 +47,7 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/keys.rs",
-      ".skilled/crates/bots-tui/src/cli.rs",
-      ".skilled/crates/bots-tui/tests/answer_flow.rs",
-      ".skilled/crates/bots-tui/tests/end_to_end.rs",
       "design/state-machines.md",
-      ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts"
     ],
@@ -95,45 +89,9 @@
         "source": "derived"
       },
       {
-        "name": "state.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
-        "name": "keys.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/keys.rs",
-        "source": "derived"
-      },
-      {
-        "name": "cli.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/cli.rs",
-        "source": "derived"
-      },
-      {
-        "name": "answer_flow.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
-        "source": "derived"
-      },
-      {
-        "name": "end_to_end.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
-        "source": "derived"
-      },
-      {
         "name": "state-machines.md",
         "kind": "doc",
         "path": "design/state-machines.md",
-        "source": "derived"
-      },
-      {
-        "name": "app.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/app.rs",
         "source": "derived"
       },
       {
@@ -201,11 +159,47 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Current Role",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Waves The",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The screen can draw an inbox item but cannot answer one",
     "created_at": "2026-11-25T20:22:34Z",
-    "last_save_at": "2026-12-03T16:04:34.155Z",
+    "last_save_at": "2026-12-06T10:16:35.147Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:10eaef0732676d9c35a96c7438c265c672c68a622f67c6bbbbcb8fa4d697f4e0",
+    "source_fingerprint": "sha256:5716e73a8320b6aa7523b12731641c8b2d7b8d9f0ebb17c97553cc1c645903f1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ad3a70e07132ee66c7d7b4d616fd5b5f34d60f89593f6f5706a4b36f72d124e4",
       "plan.md": "af28b290a04c932402baa7a26c3837dd0f02cc3138bcdd1a7d802aad0155e64e",
       "tasks.md": "2ef0089a03cc093fd5afc088ed3547abfeda1cdd81bfa24ee145e5f9d4f91a77",
-      "implementation-summary.md": "1a1a2b97317dc581f9cbeae52fa051c31b3fd22df8df553df9517adc0229636d"
+      "implementation-summary.md": "6aa60e3f964ae787ec6619688711c652f5300e9885d49fd21eb59948c2647144"
     },
     "last_active_at": null
   }

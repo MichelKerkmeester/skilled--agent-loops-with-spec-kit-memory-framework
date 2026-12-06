@@ -1,0 +1,75 @@
+Job: Spec packets touched by this PR validate clean (changed-packet-validation.yml), green
+Worktree head: eb98d1ef11e plus the uncommitted doc fix of this lane
+Command, once per packet in the job's list of 94 (taken from CI log 146019285424):
+  bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <packet> --strict --no-recursive
+Packets: 94  RESULT: PASSED: 94  not passed: 0
+
+== 003-terminal-screen/002-architecture-and-contracts
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 18/18 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 003-terminal-screen/003-shell-and-navigation
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 13/13 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 003-terminal-screen/004-panes
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 21/21 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 003-terminal-screen/005-answer-flow
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 22/22 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 003-terminal-screen/006-hardening-and-proof
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 16/16 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 010-conversations/001-chat-ux-and-pane-map
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 10/10 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 011-messaging-channels/001-channel-ux-and-message-map
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 9/9 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 011-messaging-channels/003-link-roster-and-answer-gate
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 10/10 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 011-messaging-channels/004-approval-index-and-send-queue
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 7/7 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+== 011-messaging-channels/006-daemon-and-webhook-transports
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  + AC_CLOSURE: AC_CLOSURE: 4/4 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 0  Warnings: 0
+  RESULT: PASSED
+  exit=0
+
+Recursive strict, before the first edit and after the fix:
+  specs/system-skilled-bots/003-openbot-parity-build: before passed=21 failed=0; after passed=21 failed=0, exit 0
+  specs/system-skilled-bots/004-continuous-improvement: before passed=4 failed=0; after passed=4 failed=0, exit 0
+
+AC row evidence recheck: the seven vitest files the 21 rows cite, run directly in .skilled/skills/system-skilled-bots/runtime:
+   Test Files  7 passed (7)
+        Tests  220 passed (220)
+  exit=0; all 41 test names cited by those rows are among the passes
