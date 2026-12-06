@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.27.0
+version: 1.3.28.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1882,7 +1882,7 @@ Expected signals: `removed pb-chat`, no `pb-chat` file left, a list line ending 
 ### BOT-162 | A long first message is cut to a short title and a secret never becomes one
 
 #### Description
-Verify a long first message lists as a title of at most 60 characters ending in an ellipsis, a first message holding a stored value lists no title, and a rename holding it is refused `title-secret`.
+Verify a long first message lists as a title of at most 60 characters ending in an ellipsis, a first message holding a stored value shows no title in the list or the chat loop's opening line, a rename holding it is refused `title-secret`, and a list with an unreadable vault answers with titles withheld.
 
 #### Scenario Contract
 Prompt: `Keep my session names short and never show a secret in one.`

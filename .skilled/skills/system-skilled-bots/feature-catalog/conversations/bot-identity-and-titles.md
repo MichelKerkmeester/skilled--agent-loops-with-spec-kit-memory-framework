@@ -6,7 +6,7 @@ trigger_phrases:
   - "rename a chat"
   - "bot alias"
   - "bot agents md"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Bot identity and session titles
@@ -23,7 +23,7 @@ An operator with several sessions needs to tell them apart, a bot needs a name p
 
 ### Session Titles
 
-A conversation's title is the operator's when `bots chat <id> --rename <title> [--conversation <name>]` wrote `<id>.title.json` beside the conversation file, and otherwise it is derived on every read from the first human message: the leading `@<address>` dropped, white space collapsed to one line and the text cut at a word to 60 characters with `…`. No model makes it, and a first message that holds a stored secret value or a token prefix gives no title. A rename is cleaned the same way and holds up to 80 characters; an empty one exits 2, and one too long, holding a secret, or naming a conversation with no file is refused `title-too-long`, `title-secret` or `conversation-missing` with exit 4. The conversation file is never changed for a title. `--list` prints the title as its last column, `--list --json` carries `title` and `titleSource` (`operator`, `auto` or null), and `--search` prints `[<title>]` after the conversation id with `title` on each JSON hit. A reset, a delete or a prune removes the title file with the conversation, so a reset chat is named again by its next first message. Telegram, Slack, Signal and WhatsApp conversations get their titles the same way.
+A conversation's title is the operator's when `bots chat <id> --rename <title> [--conversation <name>]` wrote `<id>.title.json` beside the conversation file, and otherwise it is derived on every read from the first human message: the leading `@<address>` dropped, control, bidi and zero-width characters removed, white space collapsed to one line and the text cut at a word to 60 user-perceived characters with `…`, so a cut never splits an emoji. No model makes it, and a first message that holds a stored secret value or a token prefix gives no title, in the list, the search and the chat loop's opening line alike. When the vault cannot be read, the list and the search still answer with every title withheld and say so on stderr. A rename is cleaned the same way and holds up to 80 characters; an empty one exits 2, and one too long, holding a secret, or naming a conversation with no file is refused `title-too-long`, `title-secret` or `conversation-missing` with exit 4. The conversation file is never changed for a title. `--list` prints the title as its last column, `--list --json` carries `title` and `titleSource` (`operator`, `auto` or null), and `--search` prints `[<title>]` after the conversation id with `title` on each JSON hit. A reset, a delete or a prune removes the title file with the conversation, so a reset chat is named again by its next first message. Telegram, Slack, Signal and WhatsApp conversations get their titles the same way.
 
 ### Alias
 

@@ -93,6 +93,7 @@ Every change is additive: the crate's serde structs ignore unknown fields, so no
 | `bots chat <bot> --transcript --json` | unchanged: `{"version", "conversationId", "messages"}`, pinned by the contract golden |
 | Text list line | `<conversationId>  <channel>  <lastMessageAt>  <title>`; the title column is absent when the title is null |
 | Text search line | `<conversationId> [<title>]  <at>  <role>  <excerpt>`; ` [<title>]` is absent when the title is null |
+| Withheld titles | When the vault cannot be read, `--list` and `--search` exit 0 with every `title` and `titleSource` null and print `bots: titles withheld: the secret vault could not be read (<reason>)` on stderr |
 
 The rename verb is `bots chat --rename <title> [--conversation <id>] --repo <checkout> -- <bot>`. It prints `renamed <id>: <title>` and exits 0. An empty title exits 2 with usage; `title-too-long` (over 80 characters), `title-secret` and `conversation-missing` print `bots: <reason>: <detail>` and exit 4. A rename is refused inside a bot run. Without `--conversation` it renames the bot's own CLI conversation, named after the bot id. `<bot>` may be an alias.
 <!-- /ANCHOR:what-built -->
@@ -103,6 +104,20 @@ The rename verb is `bots chat --rename <title> [--conversation <id>] --repo <che
 ## How It Was Delivered
 
 The four ADRs came first and were checked against the code. Each behaviour then got a test that failed (`evidence/red/bot-identity-red.txt`, 15 failed; `evidence/red/channel-alias-red.txt`, 4 failed) before its change made it pass. The first full suite run caught one more case: a conformance test pins that each network transport reads the address only after the roster gate, and the alias lookup had moved ahead of it, so it now runs after the gate through `addressedBot`. BOT-160 to BOT-167 were then run by `pi-worker.sh` DeepSeek workers, eight at a time, on the stub and on pi GLM 5.3 Flash. Three first runs were judged against scenario text that was wrong, and each was fixed and run again (`evidence/scenario-runs.md`). The gate ran under `suite-lock.sh` (`evidence/gates.txt`).
+
+### Review r1
+
+Review r1 returned REVISE with one P1 and six P2. Each behaviour fix got a test that failed first (`evidence/r1/red-identity.txt`, 5 failed) and passes after (`evidence/r1/green-identity.txt`, 20 passed).
+
+- **P1-1:** the chat loop's opening line derived its title with an empty secret map, so a first message holding a value stored later showed in the banner. The line is now built by `chatOpeningLine`, which checks the title through `titleSecrets`, the same values the list uses.
+- **P2-1:** a folder, link or unreadable `AGENTS.md` made the approval throw `EISDIR`. `agentsDigest` now records such a path as `unreadable`, so drift still fires and the run refuses `agents-md-unreadable`.
+- **P2-2:** title cuts and the rename length now count user-perceived characters (`Intl.Segmenter`), so a cut never splits a surrogate pair or an emoji sequence.
+- **P2-3:** titles drop format characters (`\p{Cf}`: bidi overrides and isolates, direction marks, zero-width space, byte-order mark) but keep the zero-width joiner and non-joiner. The stored message is unchanged.
+- **P2-4:** `--list` and `--search` no longer refuse when the vault cannot be read. They answer with every title withheld and print `bots: titles withheld: the secret vault could not be read (<reason>)` on stderr.
+- **P2-5:** `bot-definition.md` now says the runtime never writes `AGENTS.md` but a run with write access could, which is why the approval covers it. The ARCHITECTURE pointers on the title and alias lines point at the declarations, and the `conversation.ts` declaration pointers my alias functions shifted were moved with them.
+- **P2-6:** a behavioural test on all four network transports: an actor the roster does not name sends `@<alias>`, nothing is queued and the chat hears the roster reply. Disabling the Telegram gate makes it fail (`evidence/r1/roster-alias-mutation.txt`).
+
+BOT-162 now also checks the chat loop's opening line, through `script` so the loop has a terminal, and a list with a broken vault. BOT-162 and BOT-167 were rerun on the stub and on pi; all four runs PASS.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -128,10 +143,10 @@ The four ADRs came first and were checked against the code. Each behaviour then 
 | Check | Result |
 |-------|--------|
 | Red before green | `evidence/red/bot-identity-red.txt` 15 failed, `evidence/red/channel-alias-red.txt` 4 failed; both green after |
-| Bots `npm test` under `suite-lock.sh` | 96 files, 1830 passed, exit 0 (baseline 95 files, 1811 passed; +1 file, +19 tests) |
+| Bots `npm test` under `suite-lock.sh` | 96 files, 1830 passed, exit 0 (baseline 95 files, 1811 passed; +1 file, +19 tests); after review r1: 96 files, 1839 passed, exit 0 (+9 tests) |
 | `npm run typecheck` | Exit 0 |
 | Playbook validator | `scenarios=134 categories=19 operator=128 violations=0` (baseline 126/0) |
-| Scenario runs | 16 final rows PASS on stub and pi, 0 FAIL, 0 SKIP (`evidence/scenario-runs.md`) |
+| Scenario runs | 16 final rows PASS on stub and pi, 0 FAIL, 0 SKIP (`evidence/scenario-runs.md`), BOT-162 and BOT-167 by their review r1 runs |
 | `cargo test --locked` | Not run: no crate file or fixture changed in this half |
 | `validate.sh --strict` | Errors 0, Warnings 0, `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->
@@ -142,7 +157,7 @@ The four ADRs came first and were checked against the code. Each behaviour then 
 ## Known Limitations
 
 1. **A channel chat cannot rename its own conversation from the chat.** Rename it from the CLI with `bots chat <bot> --rename <title> --conversation <channel conversation id>`, which `--list` prints.
-2. **The alias checker findings are not in the checker's hard-invariant list.** That list needs one one-defect fixture per invariant; the findings fail the check either way.
+2. **The alias checker findings are not in the checker's hard-invariant list.** Decided by the coordinator after review r1: they stay out, with no one-defect fixtures, because they already fail the check by name.
 3. **An `AGENTS.md` added after the approval holds every unattended run** until `bots enable`, an install or a hand run approves it. That is the intent, and the refusal names the file.
 <!-- /ANCHOR:limitations -->
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-162 -- A long first message is cut to a short title and a secret never becomes one"
-description: "This scenario proves that a long first message lists as a title of at most 60 characters ending in an ellipsis, that a conversation whose first message holds a value later stored in the vault lists no title, and that a rename holding that value is refused `title-secret`."
-version: 1.0.0.0
+description: "This scenario proves that a long first message lists as a title of at most 60 characters ending in an ellipsis, that a conversation whose first message holds a value later stored in the vault lists no title, and that a rename holding that value is refused `title-secret`. It also proves the chat loop's opening line shows no such title, and that a list with an unreadable vault answers with every title withheld."
+version: 1.1.0.0
 ---
 
 # BOT-162 -- A long first message is cut to a short title and a secret never becomes one
@@ -22,11 +22,11 @@ A title shows in every listing and on the screen, so it must stay one short line
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove the cut and the ellipsis, the missing title for a message that holds a stored value, and the `title-secret` refusal.
+- Objective: Prove the cut and the ellipsis, the missing title for a message that holds a stored value in the list and in the chat loop's opening line, the `title-secret` refusal, and a list that still answers with titles withheld when the vault cannot be read.
 - Real user request: `Keep my session names short and never show a secret in one.`
 - Prompt: `Keep my session names short and never show a secret in one.`
 - Expected execution process: build one bot, send the long line, send the token line to a second conversation, store the value, list, try the rename, then remove the world.
-- Expected signals: a list line whose title ends with `…` and holds at most 60 characters, a list line for `pb-secret` that ends after its time, `title-secret` with `rename: exit=4` and no copy of the value in the refusal.
+- Expected signals: a list line whose title ends with `…` and holds at most 60 characters, a list line for `pb-secret` that ends after its time, `title-secret` with `rename: exit=4` and no copy of the value in the refusal, an opening line naming the long title for `pb-chat` and none for `pb-secret`, and `bots: titles withheld` with `withheld list: exit=0`.
 - Desired user-visible outcome: the operator reads short titles and never meets a secret in one.
 - Pass/fail: PASS if the long title is cut with an ellipsis, the second conversation has no title once the value is stored, and the rename is refused naming the key. FAIL if a title passes 60 characters, the value shows in any line, or the rename is stored.
 
@@ -93,6 +93,18 @@ pbots chat pb-chat --list > "$W/list.txt"; echo "list: exit=$?"; cat "$W/list.tx
 "$NODE" -e 'for(const l of require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n")){const p=l.split("  ");console.log(p[0]+" title="+(p[3]===undefined?"none":JSON.stringify(p[3]))+" length="+(p[3]||"").length)}' "$W/list.txt"
 pbots chat pb-chat --rename "login zq-planted-7781abc" --conversation pb-secret; echo "rename: exit=$?"
 grep -rc 'zq-planted-7781abc' "$W"/state/*/conversations/*.title.json 2>/dev/null; echo "title files holding it: done"
+# The chat loop at a terminal opens with one line naming the conversation and its title. `script` gives it a terminal,
+# and the piped end of input closes the loop at once.
+ptty() {
+  if [ "$VARIANT" = external ]; then set -- env PATH="$(dirname "$NODE"):$(dirname "$(command -v pi)"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@"
+  else set -- env HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@"; fi
+  printf '/exit\n' | script -q /dev/null "$@" --repo "$W/checkout" --skilled-tree "$W/skilled" | tr -d '\r' | grep -a '^bots: chat '
+}
+ptty chat pb-chat; echo "opening: done"
+ptty chat pb-chat --conversation pb-secret; echo "opening secret: done"
+# A vault that cannot be read withholds every title and the list still answers.
+printf 'not json\n' > "$(ls -d "$W"/state/*/secrets)/index.json"
+pbots chat pb-chat --list; echo "withheld list: exit=$?"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots records mkbot commit
 ```
@@ -104,6 +116,9 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 - The node line for `pb-secret` reads `pb-secret title=none length=0`, and no line of the list holds `zq-planted-7781abc`.
 - The rename prints a line naming `title-secret` and `key vault:pb-token`, never the value, and `rename: exit=4`.
 - The grep prints no file holding the value before `title files holding it: done`.
+- The first opening line reads `bots: chat pb-chat · conversation pb-chat "Please draft the release checklist for the Friday launch…" · 2 messages · /help lists the commands`, then `opening: done`.
+- The second opening line reads `bots: chat pb-chat · conversation pb-secret · 2 messages · /help lists the commands`, with no title and no `zq-planted-7781abc`, then `opening secret: done`.
+- With the vault index broken, the list prints `bots: titles withheld: the secret vault could not be read (...)` on stderr, two lines that each end after the time, and `withheld list: exit=0`.
 
 ### Evidence
 
@@ -111,7 +126,7 @@ The list, the two node lines, the refusal line with its exit and the grep line.
 
 ### Pass / Fail
 
-- **Pass**: the long title is cut to 60 characters or fewer with an ellipsis, the secret conversation lists no title, and the rename is refused naming the key.
+- **Pass**: the long title is cut to 60 characters or fewer with an ellipsis, the secret conversation shows no title in the list or the opening line, the rename is refused naming the key, and the list with a broken vault answers with exit 0 and no titles.
 - **Fail**: a title passes 60 characters, any line shows `zq-planted-7781abc`, or a title file is written for `pb-secret`.
 - **Skip**: only when `node` or `git` is missing, or for `VARIANT=external` when `pi` is not on `PATH` or lists no `llmgateway` row for `glm-5.3-flash`, or when the recursion guard refuses the run, naming the blocker.
 

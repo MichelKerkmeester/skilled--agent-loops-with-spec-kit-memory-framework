@@ -40,5 +40,17 @@ pbots chat pb-chat --list > "$W/list.txt"; echo "list: exit=$?"; cat "$W/list.tx
 "$NODE" -e 'for(const l of require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n")){const p=l.split("  ");console.log(p[0]+" title="+(p[3]===undefined?"none":JSON.stringify(p[3]))+" length="+(p[3]||"").length)}' "$W/list.txt"
 pbots chat pb-chat --rename "login zq-planted-7781abc" --conversation pb-secret; echo "rename: exit=$?"
 grep -rc 'zq-planted-7781abc' "$W"/state/*/conversations/*.title.json 2>/dev/null; echo "title files holding it: done"
+# The chat loop at a terminal opens with one line naming the conversation and its title. `script` gives it a terminal,
+# and the piped end of input closes the loop at once.
+ptty() {
+  if [ "$VARIANT" = external ]; then set -- env PATH="$(dirname "$NODE"):$(dirname "$(command -v pi)"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@"
+  else set -- env HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@"; fi
+  printf '/exit\n' | script -q /dev/null "$@" --repo "$W/checkout" --skilled-tree "$W/skilled" | tr -d '\r' | grep -a '^bots: chat '
+}
+ptty chat pb-chat; echo "opening: done"
+ptty chat pb-chat --conversation pb-secret; echo "opening secret: done"
+# A vault that cannot be read withholds every title and the list still answers.
+printf 'not json\n' > "$(ls -d "$W"/state/*/secrets)/index.json"
+pbots chat pb-chat --list; echo "withheld list: exit=$?"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots records mkbot commit

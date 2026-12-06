@@ -63,6 +63,14 @@ contextType: "general"
 - [x] T014 Run each scenario on the stub and on pi through `pi-worker.sh` workers. Verify: `evidence/scenario-runs.md` holds a row per run.
 - [x] T015 Gate: full `npm test` under `suite-lock.sh`, typecheck, validator, strict validation. Verify: `evidence/gates.txt`: 96 files, 1830 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
 - [ ] T016 Commit the runtime half in the worktree. Verify: `git log -1` names this child in its `Spec:` trailer.
+- [x] T018 Review r1 P1-1: the chat loop's opening line checks its title against every stored value (`.skilled/bin/bots.cjs` `chatOpeningLine`, `RT/lib/conversation.ts` `titleSecrets`). Verify: red `evidence/r1/red-identity.txt`, green `evidence/r1/green-identity.txt`.
+- [x] T019 Review r1 P2-1: a folder, link or unreadable `AGENTS.md` is approved as `unreadable`, never thrown (`RT/lib/approval.ts`). Verify: the same red and green files.
+- [x] T020 Review r1 P2-2 and P2-3: titles cut on grapheme boundaries and drop bidi, direction-mark, zero-width-space and byte-order-mark characters (`RT/lib/conversation.ts`). Verify: the same red and green files.
+- [x] T021 Review r1 P2-4: `--list` and `--search` answer with every title withheld when the vault cannot be read (`.skilled/bin/bots.cjs`). Verify: the same red and green files.
+- [x] T022 Review r1 P2-5: `bot-definition.md` on who may write `AGENTS.md`, ARCHITECTURE pointers. Verify: `rg -n 'The runtime never writes it' .skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` prints one line.
+- [x] T023 Review r1 P2-6: an actor the roster does not name sends `@<alias>` on each network transport and nothing is queued (`RT/tests/channel-transports.vitest.ts`). Verify: 4 passed, and the mutation check in `evidence/r1/roster-alias-mutation.txt` fails it.
+- [x] T024 BOT-162 covers the opening line and the withheld list; BOT-162 and BOT-167 rerun on stub and pi. Verify: `evidence/scenario-runs.md` r1 rows.
+- [x] T025 Review r1 gate. Verify: `evidence/r1/gates.txt`: 96 files, 1839 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
 - [ ] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0.
 <!-- /ANCHOR:phase-3 -->
 

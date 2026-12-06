@@ -8,6 +8,7 @@
 // body of every run and chat.
 
 import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -30,7 +31,10 @@ import {
   TITLE_MAX_CHARS,
 } from '../lib/conversation.js';
 import { AGENTS_MD_MAX_BYTES, parseDefinition, readAgentsFile } from '../lib/definition.js';
+import * as conversationModule from '../lib/conversation.js';
+import * as dispatchModule from '../lib/dispatch.js';
 import { buildBotPrompt } from '../lib/dispatch.js';
+import { identityStatePaths } from '../lib/state-root.js';
 import { checkoutScope } from '../lib/status.js';
 import { records } from './queue-support.js';
 import { approveBots, botWorld, commitAll, IDENTITY, stubReceipt, writeBot } from './runner-support.js';
@@ -42,6 +46,13 @@ afterEach(cleanupTemp);
 
 const CHECKER = resolve(import.meta.dirname, '..', '..', 'scripts', 'bot-check.cjs');
 const CLEAN = resolve(import.meta.dirname, '..', '..', 'scripts', 'fixtures', 'clean');
+const BOTS_CLI = resolve(import.meta.dirname, '..', '..', '..', '..', 'bin', 'bots.cjs');
+const { chatOpeningLine } = createRequire(import.meta.url)(BOTS_CLI) as {
+  chatOpeningLine: (chat: Record<string, unknown>, shown: string, messages: unknown[], env: NodeJS.ProcessEnv) => string;
+};
+
+/** A UTF-16 surrogate with no partner, which a strict UTF-8 reader rejects. */
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
 
 /** The CLI as its own process. */
 function cli(world: BotWorld, args: string[]) {
@@ -327,5 +338,72 @@ describe('AGENTS.md', () => {
     const leaked = spawnSync(process.execPath, [CHECKER, repo], { env: isolatedEnv(), encoding: 'utf8' });
     expect(leaked.status).toBe(1);
     expect(leaked.stdout).toMatch(/^FAIL: agents-md-secret: bots\/nightly-digest\/AGENTS\.md/m);
+  }, 180_000);
+});
+
+describe('title and identity edge cases', () => {
+  it('the chat opening line checks the title against every stored value, as the list does', () => {
+    const world = botWorld({ PLANTED: 'planted-secret-6633' });
+    seed(world, 'manual-ok', 'manual-ok', ['log in with planted-secret-6633 please']);
+    const chat = { rt: { conversation: conversationModule, dispatch: dispatchModule }, checkoutRoot: world.checkoutRoot, stateRoot: world.stateRoot, identity: IDENTITY, conversationId: 'manual-ok' };
+    const messages = conversationModule.readConversation(fileOf(world, 'manual-ok')).messages;
+    const line = chatOpeningLine(chat, 'manual-ok', messages, world.env);
+    expect(line).not.toContain('planted-secret-6633');
+    expect(line).toBe('bots: chat manual-ok · conversation manual-ok · 1 messages · /help lists the commands\n');
+  });
+
+  it('a folder at AGENTS.md is refused as unreadable and never makes the approval throw', () => {
+    const world = botWorld();
+    approveBots(world);
+    const digest = () => digestOf(readFileSync(join(world.checkoutRoot, 'bots', 'manual-ok', 'BOT.md')));
+    const base = { stateRoot: world.stateRoot, identity: IDENTITY, checkoutRoot: world.checkoutRoot, botId: 'manual-ok' };
+    mkdirSync(join(world.checkoutRoot, 'bots', 'manual-ok', 'AGENTS.md'));
+    let drift: ReturnType<typeof checkApproval> = null;
+    expect(() => { drift = checkApproval({ ...base, definitionDigest: digest() }); }).not.toThrow();
+    expect(drift).toMatchObject({ cause: 'definition-drifted' });
+    expect(() => approveDefinition({ ...base, definitionDigest: digest(), by: 'enable' })).not.toThrow();
+    expect(readAgentsFile(world.checkoutRoot, 'manual-ok')).toMatchObject({ ok: false, reason: 'agents-md-unreadable' });
+  });
+
+  it('a long title is cut on a character boundary, never inside a surrogate pair', () => {
+    const at = new Date('2026-12-01T10:00:00Z');
+    const title = autoTitle([humanMessage({ id: 'a', conversationId: 'c', botId: 'b', text: `${'x'.repeat(58)}😀😀 tail`, by: 'ada', at })], NO_SECRETS) ?? '';
+    expect(title).not.toMatch(LONE_SURROGATE);
+    expect(title.endsWith('…')).toBe(true);
+    expect([...title].length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+  });
+
+  it('a title drops bidi overrides and zero-width characters but keeps an emoji sequence', () => {
+    const at = new Date('2026-12-01T10:00:00Z');
+    const text = 'abc\u202Edcba \u200Bx \u2066y\u2069 \u200Ez\u200F \uFEFFend 👩\u200D💻';
+    expect(autoTitle([humanMessage({ id: 'a', conversationId: 'c', botId: 'b', text, by: 'ada', at })], NO_SECRETS)).toBe('abcdcba x y z end 👩\u200D💻');
+    const world = botWorld();
+    seed(world, 'manual-ok', 'manual-ok', ['hello']);
+    expect(renameConversation({ stateRoot: world.stateRoot, identity: IDENTITY, conversationId: 'manual-ok', title: 'Notes \u202Eevil', by: 'ada', known: NO_SECRETS })).toEqual({ ok: true, value: 'Notes evil' });
+  });
+
+  it('list and search with an unreadable vault still answer, every title withheld', () => {
+    const world = botWorld();
+    seed(world, 'manual-ok', 'manual-ok', ['plan the release notes']);
+    const renamed = renameConversation({ stateRoot: world.stateRoot, identity: IDENTITY, conversationId: 'manual-ok', title: 'Release', by: 'ada', known: NO_SECRETS });
+    expect(renamed.ok).toBe(true);
+    const secrets = identityStatePaths(world.stateRoot, IDENTITY).secrets;
+    mkdirSync(secrets, { recursive: true });
+    writeFileSync(join(secrets, 'index.json'), 'not json');
+
+    const listed = cli(world, ['chat', 'manual-ok', '--list', '--json']);
+    expect(listed.status).toBe(0);
+    expect(listed.stderr).toMatch(/^bots: titles withheld: the secret vault could not be read/m);
+    const document = JSON.parse(listed.stdout) as { conversations: Array<Record<string, unknown>> };
+    expect(document.conversations).toEqual([expect.objectContaining({ conversationId: 'manual-ok', title: null, titleSource: null })]);
+
+    const text = cli(world, ['chat', 'manual-ok', '--list']);
+    expect(text.status).toBe(0);
+    expect(text.stdout).toMatch(/^manual-ok {2}cli {2}\S+Z\n$/);
+
+    const searched = cli(world, ['chat', 'manual-ok', '--search', 'release']);
+    expect(searched.status).toBe(0);
+    expect(searched.stdout).toMatch(/^manual-ok {2}\S+Z {2}human {2}plan the release notes\n$/);
+    expect(searched.stderr).toMatch(/^bots: titles withheld/m);
   }, 180_000);
 });

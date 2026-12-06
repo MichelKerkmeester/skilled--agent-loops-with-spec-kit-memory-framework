@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.19.0
+version: 1.0.20.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -64,7 +64,7 @@ A workflow file sits beside the bot folders as `bots/<workflow-id>.workflow.yaml
 
 `alias` is an optional nickname with the id's characters, lowercase letters, digits and hyphens, at most 32 of them, and any other value is refused `alias-invalid`. The screen, chat replies and notices show it in place of the id, and `@<alias>` addresses the bot wherever `@<id>` does: `bots chat`, its positional bot, the chat loop and the Telegram, Slack, Signal, WhatsApp and terminal chats. An id always wins over an alias, so an alias never takes a bot's address. The checker fails `duplicate-alias` when two bots carry one alias and `alias-id-clash` when an alias equals any bot id in the checkout, the bot's own included, or a reserved one. A message that names an alias two bots share is refused `alias-ambiguous`. Run records, memory, approvals and the queue stay keyed by the id.
 
-`bots/<id>/AGENTS.md` beside the `BOT.md` holds who the bot is and how it behaves, while the body stays the task. It is not a key. Every run and every chat reads it fresh, after the shared memory and the bot's own memory, after the skills and the decision line, and just before the body, under the line `--- Bot personality and standing rules: bots/<id>/AGENTS.md ---`. Only a regular file counts: a missing or blank file adds nothing, a link or a folder is refused `agents-md-unreadable`, and a file over 8,192 bytes is refused `agents-md-too-large`. Its text passes the same secret check as the body, refused `body-secret` naming the key. The approval covers it with `BOT.md`, so after you add or edit it run `bots enable <id>`, install the schedule again or run the bot by hand once, or every unattended run and chat refuses `definition-drifted` naming the file. No run writes it, and a resumed run keeps the prompt it parked with. Each bot also has its own memory file beside the shared one, both read on by default; `AGENTS.md` is for what you author, memory for what runs and `bots remember` add.
+`bots/<id>/AGENTS.md` beside the `BOT.md` holds who the bot is and how it behaves, while the body stays the task. It is not a key. Every run and every chat reads it fresh, after the shared memory and the bot's own memory, after the skills and the decision line, and just before the body, under the line `--- Bot personality and standing rules: bots/<id>/AGENTS.md ---`. Only a regular file counts: a missing or blank file adds nothing, a link or a folder is refused `agents-md-unreadable`, and a file over 8,192 bytes is refused `agents-md-too-large`. Its text passes the same secret check as the body, refused `body-secret` naming the key. The approval covers it with `BOT.md`, so after you add or edit it run `bots enable <id>`, install the schedule again or run the bot by hand once, or every unattended run and chat refuses `definition-drifted` naming the file. The runtime never writes it, but a run with write access could edit it, which is why the approval covers it: a run that edits it is held until you approve the change. A resumed run keeps the prompt it parked with. Each bot also has its own memory file beside the shared one, both read on by default; `AGENTS.md` is for what you author, memory for what runs and `bots remember` add.
 
 The template is the field reference. This file does not restate a field rule, because the runtime owns every one of them.
 

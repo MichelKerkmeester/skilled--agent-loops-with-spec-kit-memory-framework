@@ -1145,17 +1145,21 @@ function transcriptVerb(chat, json) {
   return 0;
 }
 
+// The values a listed title is checked against. A vault that cannot be read withholds every title
+// rather than refusing the read, so the list still answers and never shows a title it could not check.
+function titleSecretsFor(rt, checkoutRoot, contextValue) {
+  const secrets = rt.conversation.titleSecrets(process.env, checkoutRoot, contextValue.stateRoot, contextValue.identity);
+  if (secrets.withheld !== null) process.stderr.write(`bots: titles withheld: the secret vault could not be read (${secrets.withheld})\n`);
+  return secrets;
+}
+
 // The list is a read: it names the conversations that hold one of the bot's messages and creates
 // nothing, so a missing folder prints an empty list rather than making one. The time is printed to
 // the second, the way the transcript prints it.
 function listVerb(rt, contextValue, checkoutRoot, botId, json) {
   // A title comes from what was typed, so it is scanned against every stored value and never shows one.
-  const known = rt.dispatch.collectAllKnownSecrets(process.env, checkoutRoot, contextValue.stateRoot, contextValue.identity);
-  if (!known.ok) {
-    writeRefusal(process.stderr, rt, known, json);
-    return rt.runner.EXIT_CODES.refused;
-  }
-  const conversations = rt.conversation.listConversations(contextValue.stateRoot, contextValue.identity, botId, known.value);
+  const secrets = titleSecretsFor(rt, checkoutRoot, contextValue);
+  const conversations = rt.conversation.listConversations(contextValue.stateRoot, contextValue.identity, botId, secrets.known);
   if (json) {
     const alias = rt.conversation.botAliases(checkoutRoot).get(botId) ?? null;
     process.stdout.write(`${JSON.stringify({ version: 1, botId, alias, conversations }, null, 2)}\n`);
@@ -1178,12 +1182,8 @@ function listVerb(rt, contextValue, checkoutRoot, botId, json) {
 // messages: literal, ignoring case, newest first. A long message prints its first 160 characters on
 // one line, so a hit is one line however the message was typed.
 function searchVerb(rt, contextValue, checkoutRoot, botId, text, json) {
-  const known = rt.dispatch.collectAllKnownSecrets(process.env, checkoutRoot, contextValue.stateRoot, contextValue.identity);
-  if (!known.ok) {
-    writeRefusal(process.stderr, rt, known, json);
-    return rt.runner.EXIT_CODES.refused;
-  }
-  const hits = rt.conversation.searchConversations(contextValue.stateRoot, contextValue.identity, botId, text, known.value);
+  const secrets = titleSecretsFor(rt, checkoutRoot, contextValue);
+  const hits = rt.conversation.searchConversations(contextValue.stateRoot, contextValue.identity, botId, text, secrets.known);
   if (json) {
     process.stdout.write(`${JSON.stringify({ version: 1, botId, query: text, hits }, null, 2)}\n`);
     return 0;
@@ -1247,6 +1247,16 @@ function pruneVerb(rt, contextValue, botId, days) {
 // commands and the bot addresses, and every line is classified before it is dispatched, so a command
 // never reaches a run. Its exit is 0 however its runs ended, because each run's outcome is already a
 // message in the file.
+// The line a chat at a terminal opens with: the bot, the conversation, its title and how many
+// messages it holds. The title is checked against every stored value, as the list checks it, and
+// left out when the vault cannot be read.
+function chatOpeningLine(chat, shown, messages, env) {
+  const secrets = chat.rt.conversation.titleSecrets(env, chat.checkoutRoot, chat.stateRoot, chat.identity);
+  const title = chat.rt.conversation.conversationTitle(chat.stateRoot, chat.identity, chat.conversationId, messages, secrets.known).title;
+  const named = title !== null ? ` "${title}"` : '';
+  return `bots: chat ${shown} · conversation ${chat.conversationId}${named} · ${messages.length} messages · /help lists the commands\n`;
+}
+
 async function chatLoop(chat) {
   const readline = require('node:readline');
   const tty = process.stdin.isTTY === true;
@@ -1267,9 +1277,7 @@ async function chatLoop(chat) {
   // holds the messages and nothing else.
   if (tty) {
     const messages = chat.rt.conversation.readConversation(chat.path).messages;
-    const title = chat.rt.conversation.conversationTitle(chat.stateRoot, chat.identity, chat.conversationId, messages, new Map()).title;
-    const named = title !== null ? ` "${title}"` : '';
-    process.stderr.write(`bots: chat ${shown} · conversation ${chat.conversationId}${named} · ${messages.length} messages · /help lists the commands\n`);
+    process.stderr.write(chatOpeningLine(chat, shown, messages, process.env));
   }
   const rl = readline.createInterface({ input: process.stdin, output: tty ? process.stdout : undefined, terminal: tty, historySize: 1000, completer, prompt: `[${shown}] > ` });
   // Bracketed paste is on only at a terminal, so a pasted block arrives as one draft instead of one
@@ -3878,4 +3886,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };
+module.exports = { parseArgs, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };

@@ -914,7 +914,7 @@ export interface ConversationSummary {
  * bot's list is the files that hold one of its messages rather than a folder
  * of its own. A list is a read that creates nothing.
  */
-export function listConversations(stateRoot: string, identity: string, botId: string, known: KnownSecrets = new Map()): ConversationSummary[] {
+export function listConversations(stateRoot: string, identity: string, botId: string, known: KnownSecrets | null = new Map()): ConversationSummary[] {
   const folder = identityStatePaths(stateRoot, identity).conversations;
   let names: string[];
   try {
@@ -1044,7 +1044,7 @@ export interface SearchHit {
  * `.*` finds only that text. It reads the stored text, never a rendered
  * block, and it creates nothing.
  */
-export function searchConversations(stateRoot: string, identity: string, botId: string, needle: string, known: KnownSecrets = new Map()): SearchHit[] {
+export function searchConversations(stateRoot: string, identity: string, botId: string, needle: string, known: KnownSecrets | null = new Map()): SearchHit[] {
   const wanted = needle.toLowerCase();
   if (wanted === '') return [];
   const folder = identityStatePaths(stateRoot, identity).conversations;
@@ -1100,9 +1100,22 @@ export interface StoredTitle {
   by: string;
 }
 
-/** One line of text with every control character dropped and every run of white space one space. */
+/**
+ * Format characters a title drops: bidi overrides and isolates, direction
+ * marks, zero-width spaces and the byte-order mark, which could reorder or
+ * hide text in a one-line label shown beside ids. The zero-width joiner and
+ * non-joiner stay, because emoji sequences and some scripts need them.
+ */
+const TITLE_FORMAT_CHARS = /(?![\u200C\u200D])\p{Cf}/gu;
+
+/** One line of text with every control and format character dropped and every run of white space one space. */
 function flatTitle(text: string): string {
-  return cleanMessageText(text).replace(/\s+/g, ' ').trim();
+  return cleanMessageText(text).replace(TITLE_FORMAT_CHARS, '').replace(/\s+/g, ' ').trim();
+}
+
+/** The user-perceived characters of a text, so a cut never splits a surrogate pair or an emoji sequence. */
+function graphemes(text: string): string[] {
+  return Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (part) => part.segment);
 }
 
 /**
@@ -1120,11 +1133,12 @@ export function autoTitle(messages: readonly ConversationMessage[], known: Known
   if (findSecretLiteral(first.text, known) !== null) return null;
   const flat = flatTitle(first.text).replace(/^@[^\s]+\s*/, '');
   if (flat === '') return null;
-  if (flat.length <= TITLE_MAX_CHARS) return flat;
-  const room = flat.slice(0, TITLE_MAX_CHARS);
+  const parts = graphemes(flat);
+  if (parts.length <= TITLE_MAX_CHARS) return flat;
+  const room = parts.slice(0, TITLE_MAX_CHARS);
   const space = room.lastIndexOf(' ');
-  const cut = space >= TITLE_MIN_CUT ? room.slice(0, space) : flat.slice(0, TITLE_MAX_CHARS - 1);
-  return `${cut.trimEnd()}…`;
+  const cut = space >= TITLE_MIN_CUT ? room.slice(0, space) : parts.slice(0, TITLE_MAX_CHARS - 1);
+  return `${cut.join('').trimEnd()}…`;
 }
 
 /**
@@ -1147,20 +1161,36 @@ export function readTitle(stateRoot: string, identity: string, conversationId: s
     if (!lstatSync(path.value).isFile()) return null;
     const raw: unknown = JSON.parse(readFileSync(path.value, 'utf8'));
     if (!isPlainObject(raw) || raw.version !== 1 || typeof raw.title !== 'string' || flatTitle(raw.title) === '') return null;
-    return { version: 1, title: flatTitle(raw.title).slice(0, RENAME_MAX_CHARS), renamedAt: String(raw.renamedAt ?? ''), by: String(raw.by ?? '') };
+    return { version: 1, title: graphemes(flatTitle(raw.title)).slice(0, RENAME_MAX_CHARS).join(''), renamedAt: String(raw.renamedAt ?? ''), by: String(raw.by ?? '') };
   } catch {
     return null;
   }
 }
 
-/** The title a person reads for one conversation: the operator's when one is set, else the automatic one. */
+/**
+ * The values a shown title is checked against: every known value and every
+ * vault value. When the vault cannot be read, `known` is null and `withheld`
+ * names why, because a title that could not be checked is never shown.
+ */
+export function titleSecrets(env: NodeJS.ProcessEnv, checkoutRoot: string | null, stateRoot: string, identity: string): { known: KnownSecrets | null; withheld: string | null } {
+  const known = collectAllKnownSecrets(env, checkoutRoot, stateRoot, identity);
+  if (known.ok) return { known: known.value, withheld: null };
+  return { known: null, withheld: known.detail === undefined ? known.reason : `${known.reason}: ${known.detail}` };
+}
+
+/**
+ * The title a person reads for one conversation: the operator's when one is
+ * set, else the automatic one. A null `known` means the secrets could not be
+ * read, so no title is shown.
+ */
 export function conversationTitle(
   stateRoot: string,
   identity: string,
   conversationId: string,
   messages: readonly ConversationMessage[],
-  known: KnownSecrets,
+  known: KnownSecrets | null,
 ): { title: string | null; source: TitleSource | null } {
+  if (known === null) return { title: null, source: null };
   const stored = readTitle(stateRoot, identity, conversationId);
   if (stored !== null) return { title: stored.title, source: 'operator' };
   const derived = autoTitle(messages, known);
@@ -1188,7 +1218,8 @@ export function renameConversation(input: {
   if (!path.ok) return path;
   const title = flatTitle(input.title);
   if (title === '') return { ok: false, reason: 'title-empty' };
-  if (title.length > RENAME_MAX_CHARS) return { ok: false, reason: 'title-too-long', detail: `${title.length} of ${RENAME_MAX_CHARS} characters` };
+  const length = graphemes(title).length;
+  if (length > RENAME_MAX_CHARS) return { ok: false, reason: 'title-too-long', detail: `${length} of ${RENAME_MAX_CHARS} characters` };
   const match = findSecretLiteral(title, input.known);
   if (match !== null) return { ok: false, reason: 'title-secret', detail: `title holds a literal of ${match.kind} ${match.name}` };
   try {

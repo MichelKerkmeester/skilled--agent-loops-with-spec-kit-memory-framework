@@ -179,7 +179,7 @@ A `BOT.md` frontmatter key outside a closed set is refused `unknown-key` (`runti
 
 **How it works**:
 - **Grammar**: `^[a-z0-9][a-z0-9-]*$`, 1 to 32 characters, so `@<alias>` parses under the existing address rule and fits a sidebar cell. Anything else is refused `alias-invalid` at parse. Absent or null reads as no alias.
-- **Uniqueness**: the checker fails `duplicate-alias` when two bots carry one alias, naming the alias and both files, and `alias-id-clash` when an alias equals any bot id in the checkout, the bot's own included, or a reserved id (`runtime/lib/label.ts:60`). Both are hard invariants, exit 1.
+- **Uniqueness**: the checker fails `duplicate-alias` when two bots carry one alias, naming the alias and both files, and `alias-id-clash` when an alias equals any bot id in the checkout, the bot's own included, or a reserved id (`runtime/lib/label.ts:60`). Both fail the check by name with exit 1. They are not entered in the checker's `HARD_INVARIANTS` list, which needs one one-defect fixture each; decided by the coordinator after review r1.
 - **Resolution** (`resolveBotAddress`): an id wins first, so an alias can never take an id's address; then every parsed `BOT.md` is searched for the alias. Two matches are refused `alias-ambiguous` naming the alias, so a checkout that skipped the checker still never guesses. The stored message keeps its text verbatim, `@<alias>` included, and its `botId` is the resolved id; run records, queue entries, memory and approvals stay keyed by id.
 - **Where `@<alias>` works**: `bots chat` messages, the positional bot of `bots chat <alias>`, the chat loop's completer, the terminal channel and the Telegram, Slack, Signal and WhatsApp chats. The composer is the crate half's.
 - **Shown**: the reply head `<alias> › <text>`, the working notice `· <alias> · working…`, the deferred notices, the chat loop prompt and opening line, and the terminal channel's reply head use the alias when one is set and the id otherwise. The transcript keeps the stored ids, because it prints what is stored.
@@ -374,7 +374,7 @@ A `BOT.md` frontmatter key outside a closed set is refused `unknown-key` (`runti
 |-------|-------|
 | **Status** | Accepted |
 | **Date** | 2026-12-06 |
-| **Deciders** | Runtime lane of child 011, against Q159 |
+| **Deciders** | Runtime lane of child 011, against Q159; confirmed by the coordinator after review r1 (no gap, as the operator ruled in Q159) |
 
 ---
 
@@ -389,7 +389,7 @@ Q159 says memory needs no new work unless the design shows a gap. Each bot has i
 <!-- ANCHOR:adr-004-decision -->
 ### Decision
 
-**We chose**: no memory change. The docs state that each bot has its own memory file and the shared one, and where `AGENTS.md` sits against them in the prompt (ADR-003). Memory stays keyed by id, so an alias changes nothing in it.
+**We chose**: no memory change. Decided: the coordinator confirmed after review r1 that there is no gap, as the operator already ruled in Q159. The docs state that each bot has its own memory file and the shared one, and where `AGENTS.md` sits against them in the prompt (ADR-003). Memory stays keyed by id, so an alias changes nothing in it.
 <!-- /ANCHOR:adr-004-decision -->
 
 ---

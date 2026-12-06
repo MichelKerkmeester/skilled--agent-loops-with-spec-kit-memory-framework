@@ -54,13 +54,13 @@
       "evidence/red/channel-alias-red.txt",
       "evidence/scenario-runs.md",
       "evidence/gates.txt",
+      "evidence/r1/red-identity.txt",
+      "evidence/r1/green-identity.txt",
+      "evidence/r1/roster-alias-mutation.txt",
       ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/run-context.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/approval.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/status.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"
     ],
     "entities": [
       {
@@ -142,6 +142,24 @@
         "source": "derived"
       },
       {
+        "name": "red-identity.txt",
+        "kind": "file",
+        "path": "evidence/r1/red-identity.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green-identity.txt",
+        "kind": "file",
+        "path": "evidence/r1/green-identity.txt",
+        "source": "derived"
+      },
+      {
+        "name": "roster-alias-mutation.txt",
+        "kind": "file",
+        "path": "evidence/r1/roster-alias-mutation.txt",
+        "source": "derived"
+      },
+      {
         "name": "conversation.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
@@ -163,24 +181,6 @@
         "name": "runner.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-        "source": "derived"
-      },
-      {
-        "name": "run-context.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-context.ts",
-        "source": "derived"
-      },
-      {
-        "name": "approval.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/approval.ts",
-        "source": "derived"
-      },
-      {
-        "name": "status.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
     "created_at": "2026-12-05T23:08:40Z",
-    "last_save_at": "2026-12-06T05:53:14.970Z",
+    "last_save_at": "2026-12-06T06:16:37.415Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:46bc2814a5d8eabd2e8936cac41f587c29e663ceb84445959de292ee13278447",
+    "source_fingerprint": "sha256:68f48f34322b6d7e3d42f6e005421b83f15ec5f4b21261ccf51a7eeff4c7d279",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2214aa2910cfbbe1e647a9986f80e95ddcd1dc4d7cec198d57bf6c02a3f25b89",
       "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
-      "tasks.md": "ab911443d296abbe529801bd01ed2501a0886c5b1466d0b9cb25eab0791d4622",
-      "decision-record.md": "b871583a8a92981bc7f5796f6c47f91e757b2672e743cb2094f8c04a5bdabe80",
-      "implementation-summary.md": "51b21556c9121dd1bd5365e767b0cd54ab55f53a059f7fda503f39a6e03cb9a9"
+      "tasks.md": "4352b0ec2bff3ff04a414f220d7d545141d033d392788ee3f42480087f61a291",
+      "decision-record.md": "50573c639ba8c11bef925e35a363d85870ddf35219a0bbe34783eacf39a43d1a",
+      "implementation-summary.md": "40960a1a6ce0776cefe9a71667bf954fd27bbf2a7a076401bd378363e29184c3"
     },
     "last_active_at": null
   }

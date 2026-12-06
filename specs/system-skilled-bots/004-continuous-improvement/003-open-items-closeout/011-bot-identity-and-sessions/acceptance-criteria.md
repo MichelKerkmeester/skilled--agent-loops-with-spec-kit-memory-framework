@@ -72,6 +72,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-014 | REQ-005 | Given the crate half, When `cargo test --locked` runs, Then the Chat tab title, its rename key and the alias in place of the id are covered and it exits 0 | Crate half, worktree 656 | Pending | - |
 | AC-015 | REQ-003 | Given the composer in the Chat tab, When `@<alias>` is typed, Then it completes and addresses the bot like its id | Crate half, worktree 656 | Pending | - |
 | AC-016 | REQ-001 | Given both halves, When the coordinator's review runs, Then it leaves no P0 or P1 open | Coordinator's review | Pending | - |
+| AC-017 | REQ-001 | Given review r1's seven findings, When each fix lands, Then the opening line shows no secret-holding title, a folder at `AGENTS.md` refuses `agents-md-unreadable` without throwing, a cut never leaves a lone surrogate, bidi and zero-width characters leave titles, list and search answer with titles withheld when the vault cannot be read, the docs name who may write `AGENTS.md`, and an unrostered `@<alias>` queues nothing | Red `evidence/r1/red-identity.txt` (5 failed, exit 1), green `evidence/r1/green-identity.txt` (20 passed, exit 0); `evidence/r1/roster-alias-mutation.txt` (the new transport test fails with the gate disabled); BOT-162 and BOT-167 r1 PASS on stub and pi; `evidence/r1/gates.txt` | Met | - |
 
 ### Status values
 

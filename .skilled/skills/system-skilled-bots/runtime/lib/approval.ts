@@ -14,7 +14,7 @@
 // refused for drift, because the operator typing it is the approval.
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
@@ -48,6 +48,9 @@ export interface ApprovalRefusal {
 /** The digest of a file that is not there, so a config added later reads as a change. */
 export const ABSENT_DIGEST = 'absent';
 
+/** The digest an AGENTS.md path that is not a readable regular file is approved as. */
+const UNREADABLE_AGENTS_DIGEST = 'unreadable';
+
 const CONFIG_RELATIVE = join('bots', 'config.json');
 
 // ───────────────────────────────────────────────────────────────────
@@ -78,7 +81,17 @@ function fileDigest(path: string): string {
  * is approved with the definition.
  */
 export function agentsDigest(checkoutRoot: string, botId: string): string {
-  return fileDigest(join(checkoutRoot, 'bots', botId, 'AGENTS.md'));
+  const path = join(checkoutRoot, 'bots', botId, 'AGENTS.md');
+  // The run refuses anything but a readable regular file as agents-md-unreadable, so the approval
+  // records such a path as a fixed marker instead of throwing: drift still fires when it appears,
+  // and the run then names the refusal.
+  try {
+    if (!lstatSync(path).isFile()) return UNREADABLE_AGENTS_DIGEST;
+    return digestOf(readFileSync(path));
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return ABSENT_DIGEST;
+    return UNREADABLE_AGENTS_DIGEST;
+  }
 }
 
 /** The digest of a checkout's `bots/config.json`. */

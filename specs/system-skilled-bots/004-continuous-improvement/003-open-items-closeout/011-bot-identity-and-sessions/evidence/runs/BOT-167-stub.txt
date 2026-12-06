@@ -10,7 +10,7 @@ TERM=xterm-256color
 _=/usr/bin/env
 ---
 variant: stub
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.oZrG5Cr7ES
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.fQTaRaDvMA
 enable: exit=0
 · pb-chat · working…
 [executor-audit] child stdout 10 bytes, not echoed

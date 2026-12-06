@@ -10,7 +10,7 @@ TERM=xterm-256color
 _=/usr/bin/env
 ---
 variant: stub
-world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.PuYlSBwPjS
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.mueTmpyvwc
 enable: exit=0
 · pb-chat · working…
 [executor-audit] child stdout 10 bytes, not echoed
@@ -23,11 +23,19 @@ chat: exit=0
 bots: secret pb-token stored (file)
 secret: exit=0
 list: exit=0
-pb-secret  cli  2026-12-06T05:40:58Z
-pb-chat  cli  2026-12-06T05:40:57Z  Please draft the release checklist for the Friday launch…
+pb-secret  cli  2026-12-06T06:08:35Z
+pb-chat  cli  2026-12-06T06:08:35Z  Please draft the release checklist for the Friday launch…
 pb-secret title=none length=0
 pb-chat title="Please draft the release checklist for the Friday launch…" length=57
 bots: title-secret: title holds a literal of key vault:pb-token
 rename: exit=4
 title files holding it: done
+bots: chat pb-chat · conversation pb-chat "Please draft the release checklist for the Friday launch…" · 2 messages · /help lists the commands
+opening: done
+bots: chat pb-chat · conversation pb-secret · 2 messages · /help lists the commands
+opening secret: done
+bots: titles withheld: the secret vault could not be read (secret-store-unreadable: index-invalid: not JSON: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.mueTmpyvwc/state/local%2Fbots-playbook/secrets/index.json)
+pb-secret  cli  2026-12-06T06:08:35Z
+pb-chat  cli  2026-12-06T06:08:35Z
+withheld list: exit=0
 SCENARIO-DONE exit=0
