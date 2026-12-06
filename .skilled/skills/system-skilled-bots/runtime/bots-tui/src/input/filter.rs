@@ -84,11 +84,18 @@ impl Filter {
         std::mem::take(&mut self.cuts)
     }
 
-    /// Passes a held lone escape on, for a pause, and keeps a longer report prefix held: it is no
-    /// key, and passed on alone it would leave crossterm's parser waiting for a final byte.
-    pub fn release_lone_escape(&mut self, out: &mut Vec<u8>) {
-        if self.held.len() == 1 {
-            self.flush(out);
+    /// Readies the filter for a pause: a held lone escape is passed on as the Esc key, and a
+    /// report prefix of three bytes or more is dropped. Such a prefix is never a key, its tail goes
+    /// to the program that holds the terminal next, and passed on with the first key after the
+    /// resume it would leave crossterm's parser waiting for a final byte, losing every key between.
+    pub fn ready_for_pause(&mut self, out: &mut Vec<u8>) {
+        match self.held.len() {
+            1 => self.flush(out),
+            n if n >= 3 => {
+                self.held.clear();
+                self.carried = false;
+            }
+            _ => {}
         }
     }
 
@@ -317,20 +324,20 @@ mod tests {
         assert!(filter.take_cuts().is_empty());
     }
 
-    /// A pause lets a lone escape go and keeps a longer report prefix held, so the report still
-    /// completes after it.
+    /// A pause lets a lone escape go and drops a report prefix of three bytes or more, so the
+    /// first key after it passes alone.
     #[test]
     fn a_pause_lets_only_a_lone_escape_go() {
         let mut filter = Filter::default();
         let (mut out, mut reports) = (Vec::new(), Vec::new());
         filter.feed(b"\x1b", &mut out, &mut reports);
-        filter.release_lone_escape(&mut out);
+        filter.ready_for_pause(&mut out);
         assert_eq!(out, b"\x1b");
         out.clear();
         filter.feed(b"\x1b[?99", &mut out, &mut reports);
-        filter.release_lone_escape(&mut out);
-        assert!(out.is_empty() && filter.holding());
-        filter.feed(b"7;2n", &mut out, &mut reports);
-        assert_eq!((out, reports), (Vec::new(), vec![false]));
+        filter.ready_for_pause(&mut out);
+        assert!(out.is_empty() && !filter.holding());
+        filter.feed(b"zab", &mut out, &mut reports);
+        assert_eq!((out, reports), (b"zab".to_vec(), Vec::new()));
     }
 }

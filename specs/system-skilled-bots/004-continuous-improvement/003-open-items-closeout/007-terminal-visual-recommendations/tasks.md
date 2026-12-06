@@ -66,7 +66,8 @@ contextType: "general"
 - [x] T031 Replace the Q163 reader with the Q164 interposer (`C/src/input/{mod,filter}.rs`, `C/src/{event,terminal,lib,external_editor}.rs`), and remove `C/src/input/parse.rs` and its notice row. Verify: `interposer_puts_a_pseudo_terminal_on_stdin` and `keys_go_through_crossterms_own_reader` (then spelled with a doubled s) failed first against the Q163 build (`evidence/red/interposer-pty.txt`, `interposer-architecture.txt`), the restore cases failed with the real terminal's restore taken out (`interposer-restore.txt`), and all pass with the filter, copy-thread, split, paste, editor, resize and Ctrl+Z cases. The BOT-129 stub run then found a report split for 100 ms and a report to a screen that does not follow both wedged crossterm; `interposer_holds_a_report_split_for_a_tenth_of_a_second` and `a_report_to_a_screen_that_does_not_follow_loses_no_key` failed first (`evidence/red/interposer-slow-split-and-unasked.txt`) and pass. The copy thread drains the master and the restore flushes the slave before closing it; `bytes_written_to_stdin_do_not_hold_the_restore` passes.
 - [x] T032 Accept upper-case hex in a late start-up OSC 11 answer (`C/src/event.rs`, r1 F1). Verify: `dl_02_a_late_reply_in_upper_case_hex_is_not_typed` failed first (`evidence/red/osc11-upper-case-late-answer.txt`) and passes.
 - [x] T033 Rerun BOT-129 and BOT-130 on both executors after Q164 (`evidence/scenario-runs.md`). Verify: a stub and an external row for each under the Q164 heading, PASS or SKIP with a named blocker, BOT-130's runtime-field signals run.
-- [x] T034 Fix review r2 F1 to F5 (`C/src/input/{mod,filter}.rs`, `C/src/terminal.rs`, `C/tests/{interposer,architecture}.rs`). Verify: `an_esc_then_a_sequence_reaches_crossterm_as_two_events`, `a_late_pause_answer_is_still_followed_by_a_resume`, `a_panic_while_the_terminal_is_lent_leaves_the_interposer_in` and `a_pause_keeps_a_held_report_prefix` failed first (`evidence/red/r2-*.txt`) and pass; the drain and flush cases each fail with only their own guard removed (`evidence/red/r2-teardown-each-alone.txt`); the large-paste case passes.
+- [x] T034 Fix review r2 F1 to F5 (`C/src/input/{mod,filter}.rs`, `C/src/terminal.rs`, `C/tests/{interposer,architecture}.rs`). Verify: `an_esc_then_a_sequence_reaches_crossterm_as_two_events`, `a_late_pause_answer_is_still_followed_by_a_resume`, `a_panic_while_the_terminal_is_lent_leaves_the_interposer_in` and `a_pause_keeps_a_held_report_prefix` (rewritten under T036 as `a_pause_drops_a_held_report_prefix`) failed first (`evidence/red/r2-*.txt`) and pass; the drain and flush cases each fail with only their own guard removed (`evidence/red/r2-teardown-each-alone.txt`); the large-paste case passes.
+- [x] T036 Fix review r3 N1: a pause drops a held report prefix of three bytes or more (`C/src/input/{filter,mod}.rs`). Verify: `a_pause_drops_a_held_report_prefix` and `a_pause_lets_only_a_lone_escape_go` failed first (`evidence/red/r3-pause-drops-prefix.txt`) and pass; the suite printed 1169 passed, 0 failed, 1 ignored (`evidence/close-final-suite.txt`).
 - [x] T035 Rerun BOT-129 on both executors on the r2 build (`evidence/scenario-runs.md`). Verify: a stub and an external row under the review r2 heading, PASS or SKIP with a named blocker.
 - [x] T026 Author BOT-127 to BOT-130, capture `evidence/screens/step-4/`. Verify: the validator prints `scenarios=109` and `violations=0`; commits `b524a2edafb` and `551a56adb71`.
 <!-- /ANCHOR:phase-2 -->
@@ -89,9 +90,9 @@ contextType: "general"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
+- [x] All tasks marked `[x]`
 - [x] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed: a stub and an external run for each of BOT-120 to BOT-126
+- [x] Manual verification passed: a stub and an external run for each of BOT-120 to BOT-130, recorded in `evidence/scenario-runs.md`
 - [x] The package validator prints `scenarios=105` and `violations=0`, and the crate suite prints 1122 passed.
 <!-- /ANCHOR:completion -->
 
@@ -142,8 +143,8 @@ contextType: "general"
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met. Evidence: pending the step 3 scenario runs.
-- [ ] CHK-021 [P0] Manual testing complete. Evidence: pending the step 3 scenario runs in `evidence/scenario-runs.md`.
+- [x] CHK-020 [P0] All acceptance criteria met. Evidence: every row of `acceptance-criteria.md` reads Met, AC-009 on reviews r1, r2 and r3.
+- [x] CHK-021 [P0] Manual testing complete. Evidence: `evidence/scenario-runs.md` holds a latest stub and external row for each of BOT-120 to BOT-130, PASS or SKIP with a named blocker; BOT-129 last passed on the review r2 build.
 - [x] CHK-022 [P1] Edge cases tested. Evidence: 106 and 107 columns, a list that fits, a blank reason, a too-wide table and a bot with no list row each have a test.
 - [x] CHK-023 [P1] Error scenarios validated. Evidence: a payload with no `checkout`, `reason` or `detail` parses and draws as before, which every existing fixture exercises.
 <!-- /ANCHOR:testing -->

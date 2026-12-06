@@ -8,17 +8,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations"
-    last_updated_at: "2026-12-06T07:30:00Z"
+    last_updated_at: "2026-12-06T09:30:00Z"
     last_updated_by: "closeout-007-crate"
-    recent_action: "Built the Q164 input interposer"
-    next_safe_action: "Coordinator runs the r2 review of the Q164 change"
+    recent_action: "Fixed review r3 N1 and closed the child"
+    next_safe_action: "None: the child is Complete; the coordinator merges it"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "closeout-007"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -77,10 +77,11 @@ and findings belong here.
 | Step 1: direction B and the polish pass | Done | `75b3b13a07b`, `b16676a1ced`, `462051ae830`; `evidence/screens/step-1/` |
 | Step 2: fold, compact column, every defined bot | Done | `775d76dc1a2`; `evidence/screens/step-2/` |
 | Step 3: reasons, fresh weight, no motion, markdown blocks | Done | `6045d0e01d4`; `evidence/screens/step-3/`; suite 1122 passed |
-| Scenario runs | In Progress | `evidence/scenario-runs.md` |
+| Scenario runs | Done | `evidence/scenario-runs.md`; BOT-129 last passed on the review r2 build |
 | Q163: mode-2031 follow through the crate's own parser, r1 F5 and F6 | Done, reader replaced by Q164 | `evidence/red/scheme-report-*.txt`, `scheme-reports-guard.txt`, `waiting-count-overflow.txt` |
 | Q164: pseudo-terminal interposer in front of crossterm, r1 F1 | Done | `evidence/red/interposer-*.txt`, `osc11-upper-case-late-answer.txt` |
-| Review r2: Esc written alone, late pause, panic while lent, pause prefix, tests | Done | `evidence/red/r2-*.txt`; suite 1169 passed |
+| Review r2: Esc written alone, late pause, panic while lent, pause prefix, tests | Done | `a13cac19da9`; `evidence/red/r2-*.txt`; suite 1169 passed |
+| Review r3 N1 and close: a pause drops a held report prefix | Done | `evidence/red/r3-pause-drops-prefix.txt`; suite 1169 passed; child Complete |
 
 ### Deviations and findings
 

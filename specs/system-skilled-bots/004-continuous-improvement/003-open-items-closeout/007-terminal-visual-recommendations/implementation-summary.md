@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations"
-    last_updated_at: "2026-12-06T07:30:00Z"
+    last_updated_at: "2026-12-06T09:30:00Z"
     last_updated_by: "closeout-007-crate"
-    recent_action: "Fixed review r2: Esc written alone, late pause, panic while lent, pause prefix, tests"
-    next_safe_action: "Coordinator reviews the r2 fixes"
+    recent_action: "Fixed review r3 N1 and closed the child"
+    next_safe_action: "None: the child is Complete; the coordinator merges it"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-007-terminal-visual-recommendations"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -65,7 +65,7 @@ The operator's ruling Q164 puts the mode-2031 filter physically in front of cros
 - **A released Esc goes alone.** A lone escape that ended its read and is let go, by its hold running out, by a pause or by a byte that does not continue it, ends at a cut. The copy thread writes the bytes up to the cut, then waits until the slave has nothing left to read, at most 10 ms (`ESC_SETTLE`), before it writes the rest. crossterm's reader then reads the escape on its own and reports Esc, and the next sequence arrives in a later read. Without the cut, Esc and a mouse report 5 ms later went in one write, and crossterm took `ESC ESC` as Esc and typed the report's tail (review r2 F1). An escape a read continues as a sequence, such as a carried `ESC` then `[A`, keeps no cut, so a sequence a line splits stays whole.
 - **Resize.** The process keeps the real terminal as its controlling terminal, so `SIGWINCH` still reaches it and crossterm's own signal source sends `Resize`, with the size its `window_size` reads from `/dev/tty`, the real terminal. The key loop copies the real size onto the pseudo-terminal (`TIOCSWINSZ`) at install and on each resize, so the two never disagree.
 - **The editor and child processes.** `Ctrl+G` pauses the copy thread before the guard leaves its modes and resumes it after they are back, with a handshake so no byte is read off the real terminal while the editor owns it. The editor gets a duplicate of the saved real descriptor as its stdin, and keeps stdout and stderr, which never moved. Every other child the screen starts already takes a null or piped stdin, and the master, the saved descriptor and the control pipe are close-on-exec, so no child holds a pseudo-terminal end. Ctrl+Z pauses and resumes the copy thread the same way around the stop.
-- **A pause.** A pause lets only a held lone escape go. A longer report prefix stays held across it, because it is no key and passed on alone it would leave crossterm waiting for a final byte. The resume byte follows every pause byte written, even when the thread's answer came after the 1 s limit; a resume to a running thread changes nothing.
+- **A pause.** A pause lets only a held lone escape go. A report prefix of three bytes or more is dropped: it is no key, its tail goes to the program that holds the terminal next, and passed on with the first key after the resume it would leave crossterm waiting for a final byte and losing every key in between (review r3 N1). A two-byte `ESC [` stays held, as crossterm's own parser would hold it. The resume byte follows every pause byte written, even when the thread's answer came after the 1 s limit; a resume to a running thread changes nothing.
 - **A hung-up terminal.** The copy thread stops reading on end of file or an error, records it and keeps the master open, so crossterm's reader never spins on a closed slave. The hang-up watch asks the saved real descriptor and that record instead of descriptor 0.
 - **Closing the slave never waits.** Closing a pseudo-terminal slave on macOS waits until its output queue drains to the master. The copy thread reads and drops whatever the slave writes, and the restore flushes both of the slave's queues before it replaces descriptor 0, so the close cannot hang. Two screens of the first Q164 build, orphaned when their workers' tmux servers were killed, are stuck in the kernel at exactly that close.
 - **Restore on every way out.** `leave_all` turns mode 2031 off and the real terminal's raw mode off on a quit, an error return, a drop, the panic hook, the suspend and the editor. The interposer's own restore stops the copy thread, moves the real terminal back onto descriptor 0 and closes the pseudo-terminal. It runs when `run` returns and from the panic hook after `leave_all`, and it runs at most once. While a stop or the editor holds the terminal, the panic hook leaves both alone: crossterm's reader is registered on the slave, and a swap under it would leave the screen with no keys once the terminal came back. Raw mode waits a bounded time for the interposer's state, so a panic cannot deadlock on it.
@@ -151,9 +151,17 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 | F1 (P1) Esc and the next sequence in one write, typed by crossterm | `src/input/filter.rs` hold and break, `src/input/mod.rs` single write | Fixed: the filter records a cut after a released lone escape and the copy thread writes up to it, then holds the rest until the slave is read, at most 10 ms. `an_esc_then_a_sequence_reaches_crossterm_as_two_events` (pty, real install and copy thread, unmodified crossterm) failed first with 22 events, the mouse report, arrow and paste typed as keys (`evidence/red/r2-esc-then-sequence.txt`), and passes with six; `a_released_lone_escape_ends_at_a_cut` pins the filter side |
 | F2 a late pause answer leaves the thread paused | `src/input/mod.rs` `pause` and `Paused::drop` | Fixed: the resume follows every pause byte written. `a_late_pause_answer_is_still_followed_by_a_resume` failed first (`evidence/red/r2-late-pause-answer.txt`) and passes |
 | F3 a panic while the editor has the terminal swaps descriptor 0 | `src/terminal.rs` panic hook, `src/input/mod.rs` `uninstall` and `set_real_raw` | Fixed: `restore_active` reports whether the screen held the terminal and the hook uninstalls only then; `set_real_raw` waits a bounded time. `a_panic_while_the_terminal_is_lent_leaves_the_interposer_in` failed first (`evidence/red/r2-panic-while-lent.txt`) and passes |
-| F4 a pause passes a held report prefix to crossterm | `src/input/mod.rs` pause branch | Fixed: a pause lets only a lone escape go. `a_pause_keeps_a_held_report_prefix` failed first (`evidence/red/r2-pause-prefix-and-copy-cases.txt`) and passes, with `a_pause_lets_only_a_lone_escape_go` on the filter |
+| F4 a pause passes a held report prefix to crossterm | `src/input/mod.rs` pause branch | Fixed in two rounds: r2 kept the prefix held across the pause (red, `evidence/red/r2-pause-prefix-and-copy-cases.txt`), and review r3 N1 showed the first key after the resume then released it; the prefix is now dropped at the pause |
 | F5 teardown proven only together, no large paste, a typo | `tests/interposer.rs`, `tests/architecture.rs` | Fixed: `the_copy_thread_drains_what_the_slave_writes` and `emptying_the_queues_leaves_a_close_nothing_to_wait_for` each fail with only their own guard removed (`evidence/red/r2-teardown-each-alone.txt`); `a_paste_bigger_than_the_input_queue_passes_whole` pushes a paste over 64 KB with escapes through the copy thread byte for byte; the test is now `keys_go_through_crossterms_own_reader` |
 | F6 `ce6d4b4efe8` carries child 011's message | history | Nothing to do: the coordinator keeps both commits |
+
+### Review r3 findings
+
+Review r3 passed with 0 P0, 0 P1 and 1 P2.
+
+| Finding | Where it pointed | Outcome |
+|---------|------------------|---------|
+| N1 (P2) a prefix held across a pause wedges crossterm when the first key after the resume breaks it | `src/input/filter.rs` pause release and break | Fixed: the filter's `ready_for_pause` drops a held prefix of three bytes or more and still passes a lone escape. `a_pause_drops_a_held_report_prefix` (prefix, pause, resume, then `zab` must reach the slave as `zab`) and `a_pause_lets_only_a_lone_escape_go` failed first, the slave reading `ESC [ ? 9 9 z a b` (`evidence/red/r3-pause-drops-prefix.txt`), and pass |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -163,7 +171,7 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 
 | Check | Result |
 |-------|--------|
-| `cargo test --locked` through `suite-lock.sh` | PASS, 1169 passed, 0 failed, 1 ignored with the review r2 fixes (`evidence/r2-final-suite.txt`), against 1160 at `e3ac1552ef9`: the library 574 to 582 and `interposer` 4 to 5. Before that, 1160 passed, 0 failed, 1 ignored with the Q164 code (`evidence/q164-final-suite.txt`), against 1173 measured at `0fbc151861a` before it (`evidence/q164-baseline-suite.txt`): the library 600 to 574 (30 lifted parser tests, 7 reader tests and the scheme pump test removed; 6 filter, 4 interposer and 2 late-answer tests added), architecture 5 to 6, the new `interposer` target 4 and pty_smoke 28 to 36. Before that, 1173 passed with the Q163 code (`f7e222f807d`), against 1134 measured at `9ac5da06957` before it: the library 562 to 600 (30 lifted parser tests, 7 reader tests, the guard and header tests and one scheme pump test, less two probe tests), panes 141 to 142, pty_smoke 27 to 28 and end_to_end 23 to 22. Earlier: 1134 at `b524a2edafb`, 1122 at `6045d0e01d4`, baseline 1123 at `a727f995f8c` |
+| `cargo test --locked` through `suite-lock.sh` | PASS, 1169 passed, 0 failed, 1 ignored at the close with the review r3 fix (`evidence/close-final-suite.txt`), the same count as before it because the two pause cases were rewritten, not added. Before that, 1169 passed, 0 failed, 1 ignored with the review r2 fixes (`evidence/r2-final-suite.txt`), against 1160 at `e3ac1552ef9`: the library 574 to 582 and `interposer` 4 to 5. Before that, 1160 passed, 0 failed, 1 ignored with the Q164 code (`evidence/q164-final-suite.txt`), against 1173 measured at `0fbc151861a` before it (`evidence/q164-baseline-suite.txt`): the library 600 to 574 (30 lifted parser tests, 7 reader tests and the scheme pump test removed; 6 filter, 4 interposer and 2 late-answer tests added), architecture 5 to 6, the new `interposer` target 4 and pty_smoke 28 to 36. Before that, 1173 passed with the Q163 code (`f7e222f807d`), against 1134 measured at `9ac5da06957` before it: the library 562 to 600 (30 lifted parser tests, 7 reader tests, the guard and header tests and one scheme pump test, less two probe tests), panes 141 to 142, pty_smoke 27 to 28 and end_to_end 23 to 22. Earlier: 1134 at `b524a2edafb`, 1122 at `6045d0e01d4`, baseline 1123 at `a727f995f8c` |
 | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` | PASS, both exit 0 with no warning |
 | `validate-playbook-package.cjs --package system-skilled-bots` | PASS, `scenarios=137`, `violations=0 warnings=0` |
 | Scenario runs | `evidence/scenario-runs.md`: every scenario BOT-120 to BOT-130 has a latest stub and external row reading PASS, or SKIP with a named blocker; after Q164, BOT-129 and BOT-130 passed on both executors with every signal run, after the first Q164 runs found two crate defects (fixed red first) and two scenario wording defects (corrected); on the review r2 build, BOT-129 passed again on both executors (review r2 table) |
@@ -180,6 +188,7 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 4. **A lone Esc waits up to 15 ms, and what follows a released one up to 10 ms more.** A report a slow link cuts right after its escape for longer than 15 ms is passed on and typed. A longer cut prefix waits for its rest, as crossterm would. If crossterm has not read a released Esc within 10 ms, because the screen is busy, the next bytes go anyway and can still merge with it.
 5. **Step 4 commit subject.** `b524a2edafb`'s subject is 82 characters, two over the brief's 80; it was not amended because amending is barred.
 6. **Unknown `CSI ? ... n` sequences still reach crossterm.** The filter takes only the two mode-2031 reports, so any other such sequence is held by crossterm's reader as it always has been.
+7. **The published screenshot set is child 009's.** Operator ruling Q165: the set under `assets/screenshots` is re-captured in child 009, not here. This child's frames live only under `evidence/screens/`.
 <!-- /ANCHOR:limitations -->
 
 ---

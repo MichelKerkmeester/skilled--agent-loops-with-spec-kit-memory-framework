@@ -42,7 +42,7 @@ The work lands in the order Q155 set: step 1 redraws the frame as direction B an
 ### Definition of Done
 - [x] `cargo test --locked`, `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` pass
 - [x] `validate-playbook-package.cjs --package system-skilled-bots` prints `violations=0`
-- [ ] `evidence/scenario-runs.md` holds a stub row and an external row per new or changed scenario, every FAIL traced and rerun
+- [x] `evidence/scenario-runs.md` holds a stub row and an external row per new or changed scenario, every FAIL traced and rerun
 <!-- /ANCHOR:quality-gates -->
 
 ---

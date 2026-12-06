@@ -1,0 +1,11 @@
+# Review r3 N1 red at a13cac19da9: a held report prefix, a pause, a resume, then zab
+# cargo test --locked --lib -- a_pause_drops_a_held_report_prefix a_pause_lets_only_a_lone_escape_go
+test input::filter::tests::a_pause_lets_only_a_lone_escape_go ... FAILED
+test input::tests::a_pause_drops_a_held_report_prefix ... FAILED
+thread 'input::filter::tests::a_pause_lets_only_a_lone_escape_go' (298761181) panicked at src/input/filter.rs:332:9:
+thread 'input::tests::a_pause_drops_a_held_report_prefix' (298761182) panicked at src/input/mod.rs:1041:9:
+assertion `left == right` failed: a prefix held across the pause reached crossterm with the next keys
+  left: [27, 91, 63, 57, 57, 122, 97, 98]
+ right: [122, 97, 98]
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.28s
+error: test failed, to rerun pass `--lib`

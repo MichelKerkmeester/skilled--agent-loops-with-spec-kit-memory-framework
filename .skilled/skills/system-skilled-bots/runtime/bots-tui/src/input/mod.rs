@@ -658,8 +658,9 @@ fn copy(real: RawFd, master: RawFd, slave: RawFd, control: RawFd, said: &Sender<
             match (got, byte) {
                 (1, PAUSE) => {
                     // A held lone escape was typed before the pause, so it goes to the screen. A
-                    // longer report prefix stays held: it is no key, and crossterm would wait on it.
-                    filter.release_lone_escape(&mut out);
+                    // report prefix is dropped: its tail goes to the program that has the terminal
+                    // next, and crossterm would wait on it.
+                    filter.ready_for_pause(&mut out);
                     cuts.extend(filter.take_cuts());
                     held_since = None;
                     paused = true;
@@ -1017,18 +1018,14 @@ mod tests {
         }
     }
 
-    /// A report prefix held when a pause comes stays held across it, so crossterm never reads a
-    /// `CSI ?` it would hold, and the report completes after the resume.
+    /// A report prefix held when a pause comes is dropped: its tail goes to the program that holds
+    /// the terminal, and passed on with the next key it would leave crossterm waiting for a final
+    /// byte and losing every key in between.
     #[test]
-    fn a_pause_keeps_a_held_report_prefix() {
+    fn a_pause_drops_a_held_report_prefix() {
         let _serial = crate::terminal::TEST_LOCK
             .lock()
             .unwrap_or_else(|error| error.into_inner());
-        set_following(true);
-        let (tx, rx) = std::sync::mpsc::channel();
-        set_report_sink(Box::new(move |dark| {
-            let _ = tx.send(dark);
-        }));
         let rig = Rig::start();
         rig.type_bytes(b"\x1b[?99");
         std::thread::sleep(Duration::from_millis(50));
@@ -1038,10 +1035,15 @@ mod tests {
             rig.read_slave(1, Duration::from_millis(200)).is_empty(),
             "the pause passed a held report prefix to crossterm"
         );
+        // The report's tail went to the program that held the terminal, so the first keys after
+        // the resume must reach crossterm alone.
         rig.control(RESUME);
-        rig.type_bytes(b"7;1nq");
-        assert_eq!(rig.read_slave(1, Duration::from_secs(2)), b"q");
-        assert_eq!(rx.recv_timeout(Duration::from_secs(2)), Ok(true));
+        rig.type_bytes(b"zab");
+        assert_eq!(
+            rig.read_slave(3, Duration::from_secs(2)),
+            b"zab",
+            "a prefix held across the pause reached crossterm with the next keys"
+        );
     }
 
     /// A paste far larger than the pseudo-terminal's input queue, escapes inside it, reaches the
