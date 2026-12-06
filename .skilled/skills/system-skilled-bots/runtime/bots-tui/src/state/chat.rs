@@ -87,8 +87,14 @@ pub struct ChatView {
     pub history_index: Option<usize>,
     /// The bot whose conversation last set the history.
     pub history_bot: Option<BotId>,
-    /// How many display lines the transcript window sits above the line its view at rest ends on,
-    /// which counts a turn too tall for the window in, so 0 is the view at rest.
+    /// The display lines the window leaves under its own last line, counted from the transcript's
+    /// last line rather than from where the view at rest ends, so 0 is that view at rest.
+    ///
+    /// A last turn too tall for the window leaves lines of itself under the marker of the view at
+    /// rest. A scroll from 1 up to their count draws those lines instead of handing them to the
+    /// whole-transcript viewer. Only a search jump comes to rest there, because the reader asked
+    /// for that line by name, and `Up` and `Down` step off it to the scrolled window over them and
+    /// back to rest.
     pub scroll_from_bottom: usize,
     /// The send in flight, absent when none is out.
     pub sending: Option<ChatSending>,
