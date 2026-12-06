@@ -634,6 +634,30 @@ mod tests {
         assert_eq!(error.line, "bots: chat: the message is empty");
     }
 
+    /// A send that exits 6 saved its line and queued it behind a bot busy with another run, so it
+    /// lands with the CLI's own sentence as its notice rather than a composed exit line.
+    #[test]
+    fn tx_06_a_waiting_send_lands_with_the_cli_sentence() {
+        const SCRIPT: &str = r#"if IFS= read -r line; then :; fi; printf 'bots: hello is busy with another run; your message waits and runs when it is free\n' >&2; exit 6"#;
+        let program = Program {
+            program: PathBuf::from("bash"),
+            leading: strings(&["-c", SCRIPT, "bots"]),
+            repo: PathBuf::from("/r"),
+            read_timeout: Duration::from_secs(10),
+            answer_timeout: Duration::from_secs(30),
+        };
+        let bot = BotId("hello".to_string());
+        let outcome = chat_send(&program, &bot, "ship it").expect("exit 6 saved the line");
+        assert_eq!(outcome.code, 6);
+        assert_eq!(
+            outcome.warning,
+            Some(
+                "bots: hello is busy with another run; your message waits and runs when it is free"
+                    .to_string()
+            )
+        );
+    }
+
     #[test]
     fn progress_line_never_becomes_the_warning() {
         let only_progress = without_progress("· hello · working…\n");

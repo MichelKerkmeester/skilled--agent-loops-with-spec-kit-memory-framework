@@ -22,19 +22,19 @@ The frames are ours. openhuman's client is the design reference and is GPL-3.0-o
 
 | Row | 80x24 | 120x40 | Content |
 |-----|-------|--------|---------|
-| 1 | 1 | 1 | Header: bot count, index age, and the stale flag or `status failed` from the last `status --json` read |
-| 2 | 2 | 2 | Tab bar, the active tab in `[ ]` |
-| 3 | 3 | 3 | Rule |
-| 4 | 4-20 | 4-36 | Body: the pane, or the overlay panel |
-| 5 | 21 | 37 | Banner: the open item count, or blank |
-| 6 | 22 | 38 | Status row: the first stderr line of the last failed call, or blank |
-| 7 | 23-24 | 39-40 | Footer, two lines, generated from the key table |
+| 1 | 1 | 1 | Tab strip: the brand, the four tabs with the open count on Inbox and the runs ended since last seen on Activity, then a flag, the count waiting elsewhere or the read age at its right |
+| 2 | 2-23 | 2-39 | Body band, 22 rows at 80x24 and 38 at 120x40: the pane inside it, or the overlay panel over it |
+| 3 | 2 | 2 | Pane top rule, the title drawn into it |
+| 4 | 3-22 | 3-38 | Pane text, 20 rows at 80x24 and 36 at 120x40 |
+| 5 | 23 | 39 | Pane bottom rule |
+| 6 | 24 | 40 | Status bar left: the bound keys of the current context, the selected row's action first |
+| 7 | 24 | 40 | Status bar right: one status line, the exit hint, a toast, the newest failure, a flag the strip could not hold or a finished run, and blank when none stands |
 
-The body is 17 rows at 80x24 and 33 rows at 120x40, and the list draws `body - 2` of them, so 15 list lines at 80x24 and 31 at 120x40. The two rows the body spends are the pane title and the blank under it. A list body splits once the main region is `DETAIL_FROM`, 98 columns, wide: the list and the detail of the selected row each take half the region, one column apart, and beside the bots column the list keeps its fixed width and the detail takes the rest. A narrower list docks four lines of the same detail inside its own pane when the body has rows to spare. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs:120-127] The split is the one openhuman draws for its transcript and composer, narrowed to a list and a detail pane. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:20-40]
+The body is 22 rows at 80x24 and 38 rows at 120x40, and the pane's own rule takes two of them, so a list draws 20 lines at 80x24 and 36 at 120x40, which is what `body_rows()` gives. A list body splits once the main region is `DETAIL_FROM`, 98 columns, wide: the list and the detail of the selected row each take half the region, one column apart, and beside the bots column the list keeps its fixed width and the detail takes the rest. A narrower list docks four lines of the same detail inside its own pane when the body has rows to spare. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs:120-127] The split is the one openhuman draws for its transcript and composer, narrowed to a list and a detail pane. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:20-40]
 
-Two footer lines rather than one, because the packet requires every bound key to be drawn in the frame that binds it, and one 80-column line cannot hold the tab keys, the list keys and the quit keys together. The footer is generated from the key table, so a key with no label cannot be bound. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:95-105]
+One status bar row holds the keys at its left and one status line at its right, because the packet requires every bound key to be drawn in the frame that binds it and the bar is the one row the frame gives it. The keys are generated from the key table in context order, so a key with no label cannot be bound and the selected row's action leads the line. A key that does not fit is dropped whole by priority rather than wrapped, and the bar narrows its three-column gap to two before it drops one. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs:129-194]
 
-Line 1 carries the tab, list and open keys, and line 2 the command and exit keys. The inbox is the one context that adds `Enter open` to line 1, because opening an item is the one action its list binds beyond moving the selection. The answer keys appear only in the overlay footers, where they are bound.
+At 80 columns a list tab draws `Enter answer` on a row that needs you, or `Enter open` on the inbox, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, and the Chat tab draws `↑↓ scroll` and `Enter type` in their place. Once a status line stands at the right end the keys give it the room, so with the same failure line the row keeps `Enter answer` and `Ctrl+D exit` at 80 columns and three more keys at 120x40. The answer keys appear only in the overlay contexts, where they are bound. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs:247-261]
 
 Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 lines, and its longest line is at most its width, so a reader can check the height and the ceiling without counting spaces.
 
@@ -44,32 +44,32 @@ Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 
 
 | # | State | Components in the frame | What the frame settles |
 |---|-------|-------------------------|------------------------|
-| 1 | Shell, Activity tab, rows | Header, tab bar, activity, banner, footer | The seven groups in order, one glyph per group, the detail column at 120. The list is 17 lines against a 15-line page at 80x24, so that frame shows the first 15 and the two Recurring rows sit one page-step below. The 120x40 frame shows all 17 |
-| 2 | Shell, Inbox tab, open and expired items | Header, tab bar, inbox, banner, footer | An open item and an expired item side by side, the expired row with no glyph, `Enter open` in the footer |
-| 3 | Shell, Routines tab, rows | Header, tab bar, routines, banner, footer | The four-part sentence on two lines, the state line under it |
+| 1 | Shell, Activity tab, rows | Tab strip, activity, status bar | The seven groups in order, one glyph per group, the detail column at 120. The list is 17 lines against a 20-line page at 80x24, so that frame folds the four quiet groups to their headings and the 120x40 frame opens all seven |
+| 2 | Shell, Inbox tab, open and expired items | Tab strip, inbox, status bar | An open item and an expired item side by side, the expired row with no glyph, `Enter open` in the status bar |
+| 3 | Shell, Routines tab, rows | Tab strip, routines, status bar | The four-part sentence on two lines, the state line under it |
 | 4 | Activity, loading | Activity | The first read, before any row exists |
 | 5 | Activity, empty | Activity, detail column | The empty message, and the detail column with no selection |
-| 6 | Activity, stale with the rows kept | Header, activity, status row | The pane title's `stale 2m`, the kept rows, the stderr line |
-| 7 | Activity, error with no rows | Header, activity, status row | The stderr line in the body, no rows |
+| 6 | Activity, stale with the rows kept | Tab strip, activity, status bar | The pane title's `stale 2m`, the kept rows, the stderr line |
+| 7 | Activity, error with no rows | Tab strip, activity, status bar | The stderr line in the body, no rows |
 | 8 | Inbox, loading | Inbox | The first read of the inbox, before any item exists |
-| 9 | Inbox, empty, banner hidden | Inbox, banner | A blank banner row, so the body does not move when an item arrives |
-| 10 | Inbox, stale with the rows kept | Header, inbox, status row | The kept items, the pane title's `stale 2m`, the stderr line |
-| 11 | Inbox, error with no rows | Header, inbox, status row | The stderr line in the body, no items |
+| 9 | Inbox, empty, banner hidden | Tab strip, inbox, status bar | The empty message in the pane, the Inbox tab with no count, and the status bar holding only the keys |
+| 10 | Inbox, stale with the rows kept | Tab strip, inbox, status bar | The kept items, the pane title's `stale 2m`, the stderr line |
+| 11 | Inbox, error with no rows | Tab strip, inbox, status bar | The stderr line in the body, no items |
 | 12 | Routines, loading | Routines | The first read of the routines, before any routine exists |
 | 13 | Routines, empty | Routines | The empty message that says what a routine is |
-| 14 | Routines, stale with the rows kept | Header, routines, status row | The kept routines, the pane title's `stale 2m`, the stderr line |
-| 15 | Routines, error with no rows | Header, routines, status row | The stderr line in the body, no routines |
-| 16 | Header, status failed, rows kept | Header, activity, status row | `status failed` in the header, the rows kept, the stderr line |
-| 17 | Decision overlay, idle | Decision overlay, footer | The no-options shape: `t`, `n`, `y`, `Esc`, and no grant line |
-| 18 | Decision overlay, typing | Decision overlay, footer | The typed answer, the shortcuts paused, `Enter` and `Bksp` |
-| 19 | Decision overlay, sending | Decision overlay, footer | The in-flight lock: every answer key dimmed, `sending…` in the panel |
-| 20 | Decision overlay, refused | Decision overlay, status row | The refusal line, the keys unlocked |
-| 21 | Decision overlay, gone | Decision overlay, footer | The item closed under the overlay, every key but `Esc` and `Ctrl+C` disabled |
-| 22 | Decision overlay, grant present | Decision overlay, footer | The grant kind and rung drawn because the item carries them |
-| 23 | Choice overlay, numbered options | Choice overlay, footer | `1` to `9` pick, `n` denies, no `y` |
+| 14 | Routines, stale with the rows kept | Tab strip, routines, status bar | The kept routines, the pane title's `stale 2m`, the stderr line |
+| 15 | Routines, error with no rows | Tab strip, routines, status bar | The stderr line in the body, no routines |
+| 16 | Header, status failed, rows kept | Tab strip, activity, status bar | `status failed` at the right of the tab strip, the rows kept, the stderr line |
+| 17 | Decision overlay, idle | Decision overlay, status bar | The no-options shape: `t`, `n`, `y`, `Esc`, and no grant line |
+| 18 | Decision overlay, typing | Decision overlay, status bar | The typed answer, the shortcuts paused, `Enter` and `Bksp` |
+| 19 | Decision overlay, sending | Decision overlay, status bar | The in-flight lock: every answer key dimmed, `sending…` in the panel |
+| 20 | Decision overlay, refused | Decision overlay, status bar | The refusal line, the keys unlocked |
+| 21 | Decision overlay, gone | Decision overlay, status bar | The item closed under the overlay, every key but `Esc` and `Ctrl+C` disabled |
+| 22 | Decision overlay, grant present | Decision overlay, status bar | The grant kind and rung drawn because the item carries them |
+| 23 | Choice overlay, numbered options | Choice overlay, status bar | `1` to `9` pick, `n` denies, no `y` |
 | 24 | Palette and help, filtered | Palette | The filter line, the commands it matches, the menu keys |
 | 25 | Too-small screen, below 24 columns or 8 rows | Too-small screen | The one message drawn below 24 columns or 8 rows |
-| 26 | Inbox, answered row | Header, tab bar, inbox, banner, footer | The answered row's outcome word in place of its state word and no `!` mark, kept until the next successful inbox read. The row is not counted as open, so the pane title and the banner count one open item |
+| 26 | Inbox, answered row | Tab strip, inbox, status bar | The answered row's outcome word in place of its state word and no `!` mark, kept until the next successful inbox read. The row is not counted as open, so the pane title and the Inbox tab count one open item |
 
 ---
 
@@ -2005,7 +2005,7 @@ Too small · Ctrl+D exit
 | The 5-second refresh | No frame changes when a read returns the same rows. The header's index age is the only cell that moves. |
 | A 2,000-row list | The frame shows 15 list lines at 80x24 and 31 at 120x40. The list scrolls, and the selection stays visible. The frame is the window, not the list. |
 | The too-small screen at 20 columns | The message is drawn truncated to the frame width, so at 20 columns it reads `Too small · Ctrl+D e`. It fits whole from 23 columns up. |
-| The overlay over a scrolled list | The panel clears its own area, so the rows behind it are not drawn. The header, the tabs and the footer stay visible, which is how the operator keeps their place. |
+| The overlay over a scrolled list | The panel clears its own area, so the rows behind it are not drawn. The tab strip and the status bar stay visible, which is how the operator keeps their place. |
 | A grant the item does not carry | The overlay and the detail column draw a grant's kind and rung only when the item carries them. Frame 17's item carries none, so no grant line is drawn. Frame 22's item carries one, so the line is. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-001] |
 | The detail column's grant lines | Frame 2's item carries no grant, so the detail column draws none. When an item carries one, the detail column draws the same grant line frame 22 draws in the overlay. |
 

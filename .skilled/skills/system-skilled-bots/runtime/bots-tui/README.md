@@ -35,8 +35,8 @@ The crate folder holds the binary's own files, and nothing the bots runtime or t
 | Belongs here | Does not belong here |
 |---|---|
 | The crate manifest and lock file, `Cargo.toml` and `Cargo.lock`, and this README. | The `target/` build output, which git ignores. |
-| The binary's Rust source under `src/`. | The bots runtime TypeScript, which lives under `../../skills/system-skilled-bots/runtime/`. |
-| Integration tests and their fixtures under `tests/`. | The bots CLI, which lives at `../../bin/bots.cjs`. |
+| The binary's Rust source under `src/`. | The bots runtime TypeScript, which lives under `../lib/`. |
+| Integration tests and their fixtures under `tests/`. | The bots CLI, which lives at `../../../../bin/bots.cjs`. |
 | `design/` holds the frame fixtures the tests read, `mockups.md` and `chat-mockups.md`, the `write-frames.sh` script and a `README.md`. | A design change made only here. The `design/` files are copies, and the bots CI workflow diffs them against their source, so the source changes first and the copy in the same change. |
 | Nothing else. | Run-time state. The binary reads the bots CLI's JSON output and opens no state file of its own. |
 
@@ -136,7 +136,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--bell` | When a read lists a waiting item no earlier notice named, posts one desktop notification naming its bot and the first words of its question, `bots: <bot> asks: <question>`, with `(+<n> more)` when one read brings several. An item rings once however many reads list it, and an item answered and another raised between two reads still rings for the new one. iTerm2, WezTerm and Ghostty get OSC 9 and Kitty, found by `TERM=xterm-kitty` or `KITTY_WINDOW_ID`, gets OSC 99. Inside tmux the OSC 9 form is wrapped for tmux and followed by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and any other terminal gets the plain bell. A stdout that is not a terminal only ever gets the bell. Off by default. |
 | `--bell-failed` | Turns `--bell` on and also posts `bots: <bot> run failed` once for each run that fails while the screen is open, sharing one notice with the failure notice the same run files. The runs that had failed before the first status read post nothing. Off by default. |
 | `--no-mouse` | Leaves the mouse to the terminal. The screen captures it by default, so the wheel scrolls and a click acts, except under `TERM=dumb`, a piped stdout or an input that is not a terminal. `--mouse` is still accepted and changes nothing. While it holds the mouse the screen selects text itself: a drag, a double-click (word, path or link) or a triple-click (line) selects, the release copies through `pbcopy`, `wl-copy`, `xclip` or `xsel`, the tmux buffer inside tmux (loaded with `-w`, so tmux 3.2 and later pass it to the terminal's clipboard) and OSC 52 over SSH outside tmux, a transcript copy joining wrapped lines back as the message reads, `Ctrl+Shift+C` copies again and `Cmd`-click (`Ctrl`-click off macOS) opens an `http` or `https` link. The terminal's own selection still works past the capture: `Fn`-drag in macOS Terminal, `Option`-drag in iTerm2, `Shift`-drag elsewhere. `--no-mouse` gives the terminal back its copy-on-select. |
-| `--no-motion` | Holds the working mark still: the spinner draws the working glyph `◑` (`o` under ASCII) and the loop stays on its one-second tick while a chat send is out, so a slow link or a screen reader gets no redraw per step. `BOTS_NO_MOTION=1` does the same, and `bots ui` passes the variable through; `bots ui` forwards the flag. |
+| `--no-motion` | Holds the working mark still: the spinner draws the working glyph `◑` (`*` under ASCII) and the loop stays on its one-second tick while a chat send is out, so a slow link or a screen reader gets no redraw per step. `BOTS_NO_MOTION=1` does the same, and `bots ui` passes the variable through; `bots ui` forwards the flag. |
 | `--theme <system\|dark\|light\|mono>` | Opens the screen in one of four themes, `system` by default. `dark` lifts the quiet text for a dark background, `light` darkens it and gives the operator's band a light pair, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` still draw without colour whatever the theme. Any other value is refused. `--theme dark` and `--theme light` also override the start-up background query. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
@@ -206,7 +206,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Command menu | `Up` and `Down` | Select the entry above or below |
 | Command menu | Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
 | Command menu | `Backspace` | Delete the last filter character |
-| Command menu | `Enter` | Run a read command at once, and draw a confirm line for `run`, `pause`, `resume`, `enable` and `disable` |
+| Command menu | `Enter` | Run a read command at once, and draw a confirm line for `run`, `stop`, `pause`, `resume`, `enable` and `disable` |
 | Command menu, Chat tab | `Enter` on `print` | Write the shown conversation to the shell as plain text once the screen exits cleanly, after the terminal is restored; `print` is a menu command, not a key |
 | Command menu | `Enter` or `y`, on the confirm line | Send the confirmed verb, only while its line is shown whole |
 | Command menu | `Esc`, on the confirm line | Go back to the list, sending nothing |
@@ -256,7 +256,7 @@ A bot reads by its alias wherever the screen names it: the bots column, its comp
 
 A conversation reads by its title. The pane's title reads `<bot> · <title> · <n> messages`, the picker lists a named conversation as `<title> (<name>)`, and the Chat fields add a `title` line. The picker cuts a long title before its ` (<name>)`, so the name `--conversation` takes stays whole. The title comes from the list read's `title`, which the screen cleans again before it draws: control characters become one space, format characters such as bidi marks and zero-width spaces leave, the joiners emoji are built with stay, at most 320 characters are kept and the cut at the pane's width counts display cells, so a wide character is never split. A conversation with no title, or a list from a runtime that sends none, draws as before.
 
-The send runs on a chat worker thread of its own, in its own process group with stdout closed, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the transcript again. A send that exits 2 or 4 appended nothing, so the line goes back into the draft and its first stderr line shows in the status row. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
+The send runs on a chat worker thread of its own, in its own process group with stdout closed, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the transcript again. A send that exits 6 saved the line and queued it behind a bot busy with another run, so the line stays out of the draft, the pane reads the transcript again, and the notice row draws the CLI's own sentence with no failed mark and no key beside it. The exit code is what marks that row, not the sentence, so a reworded line still draws as a wait, and the next send that lands clean takes the line off the row. A send that exits 1, 2 or 4 puts its line back in the draft behind `Enter send again`, and its first stderr line shows in the notice row. Exit 1 appended the line and its failed reply before it failed, while exit 2 and a refusal at 4 appended nothing. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
 The command menu's six verbs call `bots <verb> --repo <checkout> -- <bot>`. The five flag verbs, `stop`, `pause`, `resume`, `enable` and `disable`, run on the read worker under a 30-second bound. `run` takes a thread of its own and waits with no deadline, because a bot run lasts as long as its own bound.
 
@@ -363,7 +363,7 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 
 - [`design/mockups.md`](design/mockups.md) holds one frame per screen state at 80x24 and 120x40, and the too-small screen at 30x7.
 - [`design/chat-mockups.md`](design/chat-mockups.md) holds the Chat tab's thirteen states at 80x24 and 120x40, copied from the approved chat design.
-- [`../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md`](../../skilled-bot-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
+- [`../../skilled-bot-status/references/terminal-screen.md`](../../skilled-bot-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
 
 ---
 

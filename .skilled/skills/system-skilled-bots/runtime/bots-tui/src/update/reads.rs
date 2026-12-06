@@ -45,7 +45,7 @@ pub fn refresh(state: &mut State) -> Vec<Effect> {
         if let Some(effect) = issue_fetch(&mut state.inbox, Surface::Inbox, None) {
             effects.push(effect);
         }
-        // The status row every tab shares reports the Activity read, so every tab reads it, in
+        // The tab strip every tab shares reports the Activity read, so every tab reads it, in
         // the same call as the inbox.
         if let Some(effect) = issue_fetch(&mut state.activity, Surface::Activity, None) {
             effects.push(effect);

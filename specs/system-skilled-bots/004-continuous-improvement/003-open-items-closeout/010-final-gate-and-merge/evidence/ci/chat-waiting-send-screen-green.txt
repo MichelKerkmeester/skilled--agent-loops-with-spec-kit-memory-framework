@@ -1,0 +1,108 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml tx_06_a_send_that_waits
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.19s
+     Running unittests src/lib.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/bots_tui-3fe2326a1898cc03)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/bots_ui-3bc995afc3ec4447)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/answer_flow.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/answer_flow-13150469812dbb89)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.00s
+
+     Running tests/architecture.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/architecture-fe6a1295c53e8179)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test tx_06_a_send_that_waits_for_a_busy_bot_is_not_put_back ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.00s
+
+     Running tests/cli_client.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/cli_client-29b740e764ba1354)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/conversations.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/conversations-39b2300989fc42ce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+     Running tests/end_to_end.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/end_to_end-f56f1e3aad618450)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s
+
+     Running tests/gallery.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/gallery-583f5a061573de8e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/golden.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/golden-4a5dd453e910d723)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/interposer.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/interposer-fe8b378b2d510c99)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/notices.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/notices-f06d6f16804f9c05)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/panes.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/panes-f0429eac747875a7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+
+     Running tests/pty_smoke.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/pty_smoke-9c3da498f2b497f1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 37 filtered out; finished in 0.00s
+
+     Running tests/render_keys.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/render_keys-f8fa24a0e15f01ce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.00s
+
+
+# exit status: 0
+
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib tx_06_a_waiting_send
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/bots_tui-3fe2326a1898cc03)
+
+running 1 test
+test cli::tests::tx_06_a_waiting_send_lands_with_the_cli_sentence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 582 filtered out; finished in 0.00s
+
+
+# exit status: 0

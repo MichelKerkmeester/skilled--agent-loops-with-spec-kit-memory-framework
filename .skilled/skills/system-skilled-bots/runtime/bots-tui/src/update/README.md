@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `update/` owns every change to the screen state. `update(state, msg)` is the one entry the loop calls, `on_key` turns a press into the action the key table binds, `apply` routes an action to the file that owns it and `refresh` issues the reads a poll owes. The functions that ask the loop to act return `Effect` values, so no file starts a child process, reads a file or draws a cell.
 
-The files split by area, so a contributor edits the file named for the flow being changed. `mod.rs` holds the entry points, the mouse and selection routes, `apply` and the readline edit. `answers.rs` holds the answer and verb replies, `chat.rs` the chat pane, `lists.rs` the list moves and drills, `overlay.rs` the answer panel and `reads.rs` the reads and the identity filter. `shell.rs` holds the tabs, palette and help. `test_support.rs` holds the fixtures the tests share.
+The files split by area, so a contributor edits the file named for the flow being changed. `mod.rs` holds the entry points, the mouse and selection routes, `apply` and the readline edit. `answers.rs` holds the answer and verb replies, `chat.rs` the chat pane, `lists.rs` the list moves and drills, `overlay.rs` the answer panel and `reads.rs` the reads and the identity filter. `shell.rs` holds the tabs, palette and help. `test_support.rs` holds the fixtures the tests share, and `attention_tests.rs` holds the tests that take the operator to what needs them.
 
 The folder names the drawing modules only to ask where a cell was drawn. The footer, the tab bar, the chat pickers and the three list screens answer a pointer hit, and no drawing module calls back into this folder, so the direction stays one way. The crate modules this folder may name are `ids`, `model`, `keys`, `state`, `layout`, `text`, `style`, `clipboard`, `selection`, `components` and `screens`, as the import table in `tests/architecture.rs` has it. The same table allows only `ratatui::layout` from `ratatui`. `select_region` builds the body `Rect`, `press_cell` tests a cell against it and `plain_look` builds the style look the row hit tests and the scroll clamp measure with.
 
@@ -26,14 +26,15 @@ The folder names the drawing modules only to ask where a cell was drawn. The foo
 
 ```text
 update/
-├── mod.rs          # the entry points, the mouse routes, apply and the readline edit
-├── answers.rs      # the answer and verb replies
-├── chat.rs         # the chat actions, sends, searches, file list and editor reply
-├── lists.rs        # the list moves, drill and back, selection and scroll
-├── overlay.rs      # the answer panel's keys, paging and reply
-├── reads.rs        # refresh, fetch replies, generations and identity
-├── shell.rs        # the tabs, the palette, the help panel and quit
-├── test_support.rs # fixtures the reducer tests share, under cfg(test)
+├── mod.rs             # the entry points, the mouse routes, apply and the readline edit
+├── answers.rs         # the answer and verb replies
+├── chat.rs            # the chat actions, sends, searches, file list and editor reply
+├── lists.rs           # the list moves, drill and back, selection and scroll
+├── overlay.rs         # the answer panel's keys, paging and reply
+├── reads.rs           # refresh, fetch replies, generations and identity
+├── shell.rs           # the tabs, the palette, the help panel and quit
+├── test_support.rs    # fixtures the reducer tests share, under cfg(test)
+├── attention_tests.rs # the keys and clicks that take the operator to what needs them, under cfg(test)
 └── README.md
 ```
 
@@ -51,8 +52,9 @@ update/
 | `reads.rs` | `refresh`, `merge_refresh`, `on_fetched`, `RowsSnapshot`, `rows_snapshot`, `rows_changed`, `seed_history`, `generation_of`, `set_in_flight`, `store_read`, `mark_read_failed`, `issue_fetch`, `issue_chat_fetch`, `keep_answered_rows`, `trim_slash`, `own_identity`, `scoped`, `learn_identity`, `keep_own_rows` |
 | `shell.rs` | `arm_first_row`, `scroll_help`, `on_shell_action` |
 | `test_support.rs` | `item`, `inbox_read`, `unchanged`, `overlay`, `activity_row`, `status_payload`, `inbox_payload`, `activity_payload`, `deliver`, `phase_of`, `answers` |
+| `attention_tests.rs` | `alt_n_opens_the_next_waiting_item_from_anywhere`, `a_landed_answer_moves_on_only_after_the_next_key`, `the_bots_column_sorts_by_attention`, `a_click_or_alt_j_k_selects_a_bot`, `alt_j_on_a_list_passes_a_bot_with_no_row`, `an_unseen_run_counts_on_the_activity_tab_until_its_bot_is_shown`, `the_footer_leads_with_the_selected_rows_action`, `the_finish_line_draws_on_the_chat_tab`, `a_finished_send_holds_its_window_once`, `a_finished_send_is_named_once_when_the_read_lands_late`, `a_send_leaves_another_run_of_its_bot_to_finish_on_its_own`, `alt_j_keeps_its_order_across_a_status_read`, `alt_j_walks_past_an_unseen_bot_without_skipping`, `alt_n_keeps_a_half_typed_answer` |
 
-`mod.rs` declares the six shipped modules and imports the helpers its entry points call. `test_support.rs` sits behind `#[cfg(test)]`, so the import table reads it as test code and never as a shipped module.
+`mod.rs` declares the six shipped modules and imports the helpers its entry points call. `test_support.rs` and `attention_tests.rs` sit behind `#[cfg(test)]`, so the import table reads them as test code and never as shipped modules.
 
 ### The entry points
 
@@ -82,7 +84,7 @@ Generations keep a slow reply from landing on a newer state. `issue_fetch` incre
 
 A send cleans the draft before it leaves. `draft_for_send` strips the hidden characters, expands each chip to its whole paste and returns the trimmed text with the count it removed, and a removal draws the notice `removed_notice` writes. `take_sent_draft` empties the draft and keeps the line as the newest history entry once. `start_chat_send` records the send in flight and returns `ChatSendTo` for a named conversation or `ChatSend` for the bot's own. A line queued behind a send waits for that send to return, and only one line waits at a time.
 
-`on_chat_sent` ends the send and reads the transcript again when a message was appended to the bot on screen. A code of 0 or 5 needs no note and a warning becomes the status line. Any other code puts the queued line and the sent text back in front of the draft. A held line and a sent line each return only to their own bot and conversation, because the send's reply names the conversation it was written in. `restore_failed_text` prepends the text and closes the file list, because its `@` no longer stands where it opened. `restore_queued_text` puts a held line back only on its own bot and conversation, and otherwise leaves a note naming the bot it was not sent to. The notice for removed hidden characters outlives its own send's reply, so its count stays readable.
+`on_chat_sent` ends the send and reads the transcript again when a message was appended to the bot on screen. A code of 0, 5 or 6 needs no note, because the line is saved, and a warning becomes the status line: a code 6 names it `Source::ChatWaiting`, since that line waits rather than fails, and any other code names it `Source::ChatSend`. A send that lands with no warning clears either of those lines, so a waiting notice goes when the next send lands clean, while a removal notice stays for its own send's count. Any other code puts the queued line and the sent text back in front of the draft. A held line and a sent line each return only to their own bot and conversation, because the send's reply names the conversation it was written in. `restore_failed_text` prepends the text and closes the file list, because its `@` no longer stands where it opened. `restore_queued_text` puts a held line back only on its own bot and conversation, and otherwise leaves a note naming the bot it was not sent to. The notice for removed hidden characters outlives its own send's reply, so its count stays readable.
 
 The searches and the viewer take their keys before the table. `history_search_key` edits a reverse history query and previews the match, `transcript_search_key` edits a transcript query then steps through its matches and `viewer_key` scrolls the full-screen transcript. `file_list_key` narrows the file list, closes it on a space and replaces the `@` and its text with the highlighted path only while that `@` still stands before the caret. `on_editor_done` puts the edited file back as the draft, drops the one line feed an editor adds and clears the paste chips it expanded. `chat_on_paste` inserts a paste at the caret, reads a carriage return pair as one line feed and turns a paste over ten lines into one chip naming its line count.
 
@@ -125,7 +127,7 @@ While the prompt is answerable and its confirm line is closed, `y` approves once
 | State ownership | `state/` holds the fields and the read-only questions. This folder changes them and owns every transition between them. |
 | Time | The folder reads `state.now` and never the machine's clock. `on_tick` is the one place a new time enters. |
 | Look | `plain_look` builds the look the row hit tests and the scroll clamp measure with, and it names the style sheet rather than a colour or a glyph. |
-| Test code | `test_support.rs` is declared under `#[cfg(test)]`, so the import table and the shipped build never read its fixtures. |
+| Test code | `test_support.rs` and `attention_tests.rs` are declared under `#[cfg(test)]`, so the import table and the shipped build never read their fixtures or their tests. |
 
 ---
 
@@ -140,7 +142,7 @@ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/
 cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat
 ```
 
-The first command runs the `mod tests` blocks in `mod.rs`, `answers.rs`, `chat.rs`, `lists.rs`, `overlay.rs`, `reads.rs` and `shell.rs` with the rest of the crate's unit tests. The second runs the import table this folder must keep. The third drives the answer panel through the fake CLI. The fourth drives the chat flows and the frames they draw. Expected result: each target prints a `test result: ok` line and cargo exits 0.
+The first command runs the `mod tests` blocks in `mod.rs`, `answers.rs`, `chat.rs`, `lists.rs`, `overlay.rs`, `reads.rs` and `shell.rs`, and the tests in `attention_tests.rs`, with the rest of the crate's unit tests. The second runs the import table this folder must keep. The third drives the answer panel through the fake CLI. The fourth drives the chat flows and the frames they draw. Expected result: each target prints a `test result: ok` line and cargo exits 0.
 
 ---
 
