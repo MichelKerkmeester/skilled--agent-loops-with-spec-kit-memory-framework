@@ -55,8 +55,8 @@ execution:
     - "When the verb is channel, run node .skilled/bin/bots.cjs channel {channel_args} --repo \"{repo}\"."
     - "When the verb is remember, run node .skilled/bin/bots.cjs remember '{fact}' --repo \"{repo}\"."
     - "When the verb is skill propose, run node .skilled/bin/bots.cjs skill propose {run_id} --repo \"{repo}\"."
-    - "Read the exit code against .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision."
-    - "Exit 0 ends with STATUS=OK. Exit 5 ends with STATUS=OK and names the parked needs-you item, because the run waits on the operator. Exit 1, 2, 3 or 4 ends with STATUS=FAIL quoting the CLI output."
+    - "Read the exit code against .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision, 6 a chat message saved and waiting for a free bot."
+    - "Exit 0 ends with STATUS=OK. Exit 5 ends with STATUS=OK and names the parked needs-you item, because the run waits on the operator. Exit 6 ends with STATUS=OK and says the message waits for the bot, because the line was saved and queued. Exit 1, 2, 3 or 4 ends with STATUS=FAIL quoting the CLI output."
 
 output: |
   STATUS=OK when the workflow ends as its steps say. Render the success template from the presentation contract.
