@@ -45,6 +45,9 @@ pub struct TextLine {
 pub enum ChatLine {
     /// The marker for the messages above the window, holding how many there are.
     Earlier(usize),
+    /// The marker for the window that stands under part of the first message alone, holding no
+    /// count because no whole message is above it.
+    EarlierLines,
     /// The marker for the messages below the window, holding how many there are.
     Newer(usize),
     /// The marker under a turn too tall for the window, holding how many of its lines are below.
@@ -490,7 +493,20 @@ fn scroll_limit(rows: usize, len: usize) -> usize {
     }
 }
 
-/// The lines a scrolled window draws: the count of the messages above it, the blank under it, the
+/// The row above a window: the count of the messages wholly above it, a line naming the earlier
+/// lines where only part of the first message is above, or a blank where nothing is above.
+///
+/// A blank row is the honest first row at the top of the conversation, where a count of zero would
+/// claim there are earlier messages to page up to.
+fn earlier_row(earlier: usize, lines_above: bool) -> ChatLine {
+    match (earlier, lines_above) {
+        (0, false) => ChatLine::Blank,
+        (0, true) => ChatLine::EarlierLines,
+        (count, _) => ChatLine::Earlier(count),
+    }
+}
+
+/// The lines a scrolled window draws: the marker for the lines above it, the blank under it, the
 /// last lines above the scroll position and the jump marker, with the blank above the marker where
 /// the window has the row.
 ///
@@ -513,7 +529,7 @@ fn scrolled_window(lines: &[ChatLine], rows: usize, scroll: usize) -> Vec<ChatLi
         .iter()
         .filter(|line| matches!(line, ChatLine::Text(TextLine { first: true, .. })))
         .count();
-    let mut window = vec![ChatLine::Earlier(earlier), ChatLine::Blank];
+    let mut window = vec![earlier_row(earlier, start > 0), ChatLine::Blank];
     window.extend(lines[start..end].iter().cloned());
     if blank {
         window.push(ChatLine::Blank);
@@ -533,9 +549,10 @@ fn scrolled_window(lines: &[ChatLine], rows: usize, scroll: usize) -> Vec<ChatLi
 /// the lines above its end do not fit, whole turns are dropped from the top and the marker and a
 /// blank take their place, so no turn is drawn without its mark. Such a window that does not fit
 /// its lines ends on a line of a turn, a working line or a stale note, so it never ends on a blank;
-/// a window whose cut would drop only status lines draws its last lines instead. The scroll stops
-/// where the first line reaches the top of the window, and a transcript that fits its window whole
-/// does not scroll at all.
+/// a window whose cut would drop only status lines draws its last lines instead. A window whose
+/// only turn is taller than the window itself opens on two blank rows, because nothing stands
+/// above that turn's own start. The scroll stops where the first line reaches the top of the
+/// window, and a transcript that fits its window whole does not scroll at all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
@@ -578,7 +595,7 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     } else if end <= room {
         (lines[..end].to_vec(), end)
     } else if let Some(at) = before.iter().copied().find(|at| 2 + (end - at) <= room) {
-        let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
+        let mut window = vec![earlier_row(dropped(at), at > 0), ChatLine::Blank];
         window.extend(lines[at..end].iter().cloned());
         (window, end)
     } else if before
@@ -594,7 +611,9 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     {
         (lines[end - room..end].to_vec(), end)
     } else if let Some(at) = before.last().copied() {
-        let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
+        // A first turn taller than the window fills it from its own start, so nothing stands above
+        // that window and its first row is a blank rather than a count of nothing.
+        let mut window = vec![earlier_row(dropped(at), at > 0), ChatLine::Blank];
         // A turn too tall for the window shows from its start, so its last row says how much of
         // it is below and the key that reads it whole, unless the newer marker already stands
         // there.

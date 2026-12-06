@@ -85,7 +85,7 @@ src/components/
 ├── picker_row.rs       # the chat picker's bot and conversation rows and the note under them
 ├── routine_row.rs      # one routine's four display lines, the first carrying the focus mark
 ├── rule.rs             # the thin rounded rule around a pane with its title on the top edge
-├── scroll_marker.rs    # the markers naming the messages a scrolled transcript hides
+├── scroll_marker.rs    # the markers naming the messages or the earlier lines a scrolled transcript hides
 ├── selection_mark.rs   # the selection role patched over the cells a selection covers
 ├── sidebar.rs          # the bots pane: its count, the tile, the name, the state mark and the newest line of each bot
 ├── status_line.rs      # the status bar's right end: the exit hint, a toast, the failure, the unplaced flag or a run that just finished
