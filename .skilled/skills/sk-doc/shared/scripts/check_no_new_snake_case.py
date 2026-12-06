@@ -93,11 +93,15 @@ LOCKFILE_NAMES = frozenset(
 )
 # Names a runtime writes on its own. The deep-loop runtime emits this marker when a
 # lineage's synthesis closes, so renaming the tracked copies would not stop new ones.
-RUNTIME_GENERATED_NAMES = frozenset({"synthesis_complete.json"})
+RUNTIME_GENERATED_NAMES = frozenset({"synthesis_complete.json", "synthesis_incomplete.json"})
 # The deep-research runtime archives a finished lineage under this folder name
 # (its config's archiveRoot), so the same reasoning holds for the directory.
 RUNTIME_GENERATED_DIR_NAMES = frozenset({"research_archive"})
 GENERATED_SUFFIXES = (".tsbuildinfo",)
+# Inside a Rust crate, rustc names a module file and a module folder for its snake_case
+# module, so under these crate roots a folder name is the compiler's, not the author's.
+CARGO_MANIFEST_NAME = "Cargo.toml"
+CARGO_MODULE_ROOTS = frozenset({"src", "tests", "benches", "examples"})
 CODEX_GENERATED_ROOTS = (
     PurePosixPath(".codex/agents"),
     PurePosixPath(".codex/prompts"),
@@ -265,6 +269,23 @@ def _is_python_package_dir(repo_root: Path, path: PurePosixPath) -> bool:
     )
 
 
+def _is_cargo_owned(repo_root: Path, path: PurePosixPath, is_dir: bool) -> bool:
+    """Return whether rustc fixes this name inside the nearest enclosing crate.
+
+    A `.rs` file and a module folder under `src/`, `tests/`, `benches/` or
+    `examples/` are the compiler's. Every other name inside a crate, a design
+    note, a fixture or a picture, is authored and keeps the check.
+    """
+    parts = path.parts
+    for index in range(len(parts) - 1, 0, -1):
+        if not repo_root.joinpath(*parts[:index], CARGO_MANIFEST_NAME).is_file():
+            continue
+        if not is_dir:
+            return path.suffix == ".rs"
+        return parts[index] in CARGO_MODULE_ROOTS and path.name.isidentifier()
+    return False
+
+
 def _is_name_exempt(repo_root: Path, path: PurePosixPath, is_dir: bool) -> bool:
     """Return whether the path's own basename has an exact-name exemption."""
     name = path.name
@@ -279,6 +300,8 @@ def _is_name_exempt(repo_root: Path, path: PurePosixPath, is_dir: bool) -> bool:
     if not is_dir and name.endswith(".py"):
         return True
     if is_dir and _is_python_package_dir(repo_root, path):
+        return True
+    if _is_cargo_owned(repo_root, path, is_dir):
         return True
     return False
 

@@ -1,0 +1,14 @@
+$ python3 -m pytest -q -p no:cacheprovider .skilled/skills/sk-doc/scripts/tests/test_no_new_snake_case_guard.py  (new tests added, guard unchanged)
+E       AssertionError: 1 != 0 : FAIL: 1 newly introduced since ffdc1871e062e124f9bc8da56a2ce986d52a052d in-scope snake_case filesystem name(s) found:
+E         - lineage/review/closeout-events/synthesis_incomplete.json
+E       AssertionError: 1 != 0 : FAIL: 5 newly introduced since 982064c51f4b4cd84642b727629647e2cf444d3e in-scope snake_case filesystem name(s) found:
+E         - runtime/screen-crate/src/paste_burst.rs
+E         - runtime/screen-crate/src/update/attention_tests.rs
+E         - runtime/screen-crate/tests/answer_flow
+E         - runtime/screen-crate/tests/answer_flow.rs
+E         - runtime/screen-crate/tests/answer_flow/mod_cases.rs
+FAILED .skilled/skills/sk-doc/scripts/tests/test_no_new_snake_case_guard.py::NoNewSnakeCaseGuardTests::test_authored_snake_names_inside_a_crate_are_still_rejected
+FAILED .skilled/skills/sk-doc/scripts/tests/test_no_new_snake_case_guard.py::NoNewSnakeCaseGuardTests::test_runtime_generated_incomplete_synthesis_marker_is_exempt
+FAILED .skilled/skills/sk-doc/scripts/tests/test_no_new_snake_case_guard.py::NoNewSnakeCaseGuardTests::test_rust_files_and_module_folders_inside_a_crate_are_exempt
+3 failed, 12 passed in 8.65s
+exit=1

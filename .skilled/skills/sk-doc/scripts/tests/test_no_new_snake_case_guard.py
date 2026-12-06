@@ -209,6 +209,64 @@ class NoNewSnakeCaseGuardTests(unittest.TestCase):
         self.assertIn("synthesis_pending.json", rejected.stdout)
         self.assertNotIn("synthesis_complete.json", rejected.stdout)
 
+    def test_runtime_generated_incomplete_synthesis_marker_is_exempt(self) -> None:
+        self.repo.write("docs/clean-name.md")
+        base = self.repo.commit("base")
+
+        self.repo.write("lineage/review/closeout-events/synthesis_incomplete.json", "{}\n")
+        changed = self.repo.guard("--changed-since", base)
+        self.assertEqual(changed.returncode, 0, changed.stdout + changed.stderr)
+        whole_tree = self.repo.guard("--all")
+        self.assertEqual(whole_tree.returncode, 0, whole_tree.stdout + whole_tree.stderr)
+
+    def test_rust_files_and_module_folders_inside_a_crate_are_exempt(self) -> None:
+        self.repo.write("docs/clean-name.md")
+        base = self.repo.commit("base")
+
+        self.repo.write_many(
+            [
+                "runtime/screen-crate/Cargo.toml",
+                "runtime/screen-crate/src/paste_burst.rs",
+                "runtime/screen-crate/src/update/attention_tests.rs",
+                "runtime/screen-crate/tests/answer_flow.rs",
+                "runtime/screen-crate/tests/answer_flow/mod_cases.rs",
+            ]
+        )
+        changed = self.repo.guard("--changed-since", base)
+        self.assertEqual(changed.returncode, 0, changed.stdout + changed.stderr)
+        whole_tree = self.repo.guard("--all")
+        self.assertEqual(whole_tree.returncode, 0, whole_tree.stdout + whole_tree.stderr)
+
+    def test_authored_snake_names_inside_a_crate_are_still_rejected(self) -> None:
+        self.repo.write("docs/clean-name.md")
+        base = self.repo.commit("base")
+
+        self.repo.write_many(
+            [
+                "runtime/screen-crate/Cargo.toml",
+                "runtime/screen-crate/src/paste_burst.rs",
+                "runtime/screen-crate/design/chat_notes.md",
+                "runtime/screen-crate/tests/fixtures/inbox_payload.json",
+                "runtime/screen-crate/assets/tab_strip.png",
+            ]
+        )
+        for args in (("--changed-since", base), ("--all",)):
+            result = self.repo.guard(*args)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("chat_notes.md", result.stdout)
+            self.assertIn("inbox_payload.json", result.stdout)
+            self.assertIn("tab_strip.png", result.stdout)
+            self.assertNotIn("paste_burst.rs", result.stdout)
+
+    def test_rust_names_outside_a_crate_are_still_rejected(self) -> None:
+        self.repo.write("docs/clean-name.md")
+        base = self.repo.commit("base")
+
+        self.repo.write("loose/src/paste_burst.rs")
+        result = self.repo.guard("--changed-since", base)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("loose/src/paste_burst.rs", result.stdout)
+
     def test_runtime_generated_research_archive_dir_is_exempt_by_exact_name(self) -> None:
         self.repo.write("docs/clean-name.md")
         base = self.repo.commit("base")

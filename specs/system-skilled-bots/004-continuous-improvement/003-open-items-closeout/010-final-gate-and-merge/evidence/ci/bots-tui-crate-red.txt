@@ -1,0 +1,6 @@
+$ gh run view --job 146019285360 --log-failed  (Linux CI run of: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml)
+test input::tests::emptying_the_queues_leaves_a_close_nothing_to_wait_for ... FAILED
+thread 'input::tests::emptying_the_queues_leaves_a_close_nothing_to_wait_for' (5463) panicked at src/input/mod.rs:1141:9:
+the slave's output queue still holds bytes
+test result: FAILED. 581 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.82s
+job status: failed (Linux not reproducible locally: no Docker, no install)
