@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.32.0
+version: 1.3.33.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -2051,12 +2051,12 @@ Eight scenarios on who a bot is and what its sessions are called: a conversation
 ### BOT-160 | A conversation is named by its first message and renamed by the operator
 
 #### Description
-Verify a new conversation lists its first message as its title, that `bots chat <id> --rename <title>` replaces it in the list, its JSON and a search, and that renaming a conversation that does not exist is refused.
+Verify a new conversation lists its first message as its title, that `bots chat <id> --rename <title>` replaces it in the list, its JSON and a search, that a title starting with a dash is taken as the title, and that renaming a conversation that does not exist is refused.
 
 #### Scenario Contract
 Prompt: `Name my chat sessions so I can tell them apart, and let me rename one.`
 
-Expected signals: a list line ending `  Plan the release notes for Friday`, `renamed pb-chat: Release notes`, a list line ending `  Release notes`, `json: title=Release notes source=operator`, a search line starting `pb-chat [Release notes]` and `missing: exit=4`.
+Expected signals: a list line ending `  Plan the release notes for Friday`, `renamed pb-chat: Release notes`, a list line ending `  Release notes`, `json: title=Release notes source=operator`, a search line starting `pb-chat [Release notes]`, `missing: exit=4`, `renamed pb-chat: -draft notes` with `dash: exit=0` and `novalue: exit=2`.
 
 #### Test Execution
 > **Feature File:** [BOT-160](bot-identity/chat-title-and-rename.md)

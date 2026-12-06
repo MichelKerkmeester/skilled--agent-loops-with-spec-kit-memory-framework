@@ -130,6 +130,10 @@ Review r2 passed with three P2 findings and one optional hardening, all done, ea
 - **Hardening:** an operator title is checked again each time it is shown and hidden once it holds a value stored since the rename.
 
 No behaviour BOT-162 checks changed, so no scenario was rerun.
+
+### Dash-leading titles
+
+The crate half found that a title starting with `-` could not be set: the screen passes the title as one argument, and the CLI parser refused it with `option --rename needs a value`, because `rename` was not a free-text option. It now is, the way `--message` and `--search` are, so `--rename "-draft notes"` sets the title as typed, while a `--rename` with no value or followed by another of the CLI's flags still exits 2. Red first (`evidence/r3/red-rename-dash.txt`, 1 failed), green after (`evidence/r3/green-rename-dash.txt`, 43 passed). The USER-GUIDE and the feature catalog say a title may start with `-`, and BOT-160 gained the dash-leading rename and the no-value refusal; it was rerun on the stub and on pi, both PASS.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -155,10 +159,10 @@ No behaviour BOT-162 checks changed, so no scenario was rerun.
 | Check | Result |
 |-------|--------|
 | Red before green | `evidence/red/bot-identity-red.txt` 15 failed, `evidence/red/channel-alias-red.txt` 4 failed; both green after |
-| Bots `npm test` under `suite-lock.sh` | 96 files, 1830 passed, exit 0 (baseline 95 files, 1811 passed; +1 file, +19 tests); after review r1: 96 files, 1839 passed, exit 0 (+9 tests); after review r2: 96 files, 1842 passed, exit 0 (+3 tests) |
+| Bots `npm test` under `suite-lock.sh` | 96 files, 1830 passed, exit 0 (baseline 95 files, 1811 passed; +1 file, +19 tests); after review r1: 96 files, 1839 passed, exit 0 (+9 tests); after review r2: 96 files, 1842 passed, exit 0 (+3 tests); after the dash-leading rename fix, on the merged tree: 101 files, 1884 passed, exit 0 (baseline 101 files, 1883 passed; +1 test) |
 | `npm run typecheck` | Exit 0 |
-| Playbook validator | `scenarios=134 categories=19 operator=128 violations=0` (baseline 126/0) |
-| Scenario runs | 16 final rows PASS on stub and pi, 0 FAIL, 0 SKIP (`evidence/scenario-runs.md`), BOT-162 and BOT-167 by their review r1 runs |
+| Playbook validator | `scenarios=134 categories=19 operator=128 violations=0` (baseline 126/0); after the dash-leading rename fix, on the merged tree: `scenarios=149 ... violations=0` (baseline 149/0) |
+| Scenario runs | 16 final rows PASS on stub and pi, 0 FAIL, 0 SKIP (`evidence/scenario-runs.md`), BOT-162 and BOT-167 by their review r1 runs, BOT-160 by its dash-leading rerun |
 | `cargo test --locked` | Not run: no crate file or fixture changed in this half |
 | `validate.sh --strict` | Errors 0, Warnings 0, `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->

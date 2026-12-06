@@ -1,7 +1,7 @@
 ---
 title: "BOT-160 -- A conversation is named by its first message and renamed by the operator"
-description: "This scenario proves that a new chat conversation lists a title taken from its first message, that `bots chat <id> --rename <title>` replaces it in `--list`, `--list --json` and `--search`, and that a rename of a conversation that does not exist is refused."
-version: 1.0.1.0
+description: "This scenario proves that a new chat conversation lists a title taken from its first message, that `bots chat <id> --rename <title>` replaces it in `--list`, `--list --json` and `--search`, that a title starting with a dash is taken as the title, and that a rename of a conversation that does not exist is refused."
+version: 1.1.0.0
 ---
 
 # BOT-160 -- A conversation is named by its first message and renamed by the operator
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-160`. It names the verb, the fi
 
 ## 1. OVERVIEW
 
-The operator holds a two-line test conversation with one bot, then reads `bots chat pb-chat --list`, whose last column is the conversation's title, the first message as typed. The operator renames the conversation and reads the list, its JSON form and a search again, and finally tries to rename a conversation that was never started.
+The operator holds a two-line test conversation with one bot, then reads `bots chat pb-chat --list`, whose last column is the conversation's title, the first message as typed. The operator renames the conversation and reads the list, its JSON form and a search again, tries to rename a conversation that was never started, then gives the conversation a title that starts with a dash and tries a rename with its value left out.
 
 ### Why This Matters
 
@@ -22,11 +22,11 @@ Without a title every session reads as its id and a time, so an operator with se
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove the list shows the first message as the title, a rename replaces it everywhere the list and search show it, and a rename of a missing conversation is refused with nothing written.
+- Objective: Prove the list shows the first message as the title, a rename replaces it everywhere the list and search show it, a title that starts with `-` is taken as the title, a rename with no value is a usage error, and a rename of a missing conversation is refused with nothing written.
 - Real user request: `Name my chat sessions so I can tell them apart, and let me rename one.`
 - Prompt: `Name my chat sessions so I can tell them apart, and let me rename one.`
-- Expected execution process: build one bot, send the two conversation lines, list, rename, list as text and JSON, search, try a missing conversation, list the conversations folder, then remove the world.
-- Expected signals: two sends with `chat: exit=0`, a list line ending `  Plan the release notes for Friday`, `renamed pb-chat: Release notes` with `rename: exit=0`, a list line ending `  Release notes`, `json: title=Release notes source=operator`, a search line starting `pb-chat [Release notes]`, `missing: exit=4` with `conversation-missing`, and the folder holding `pb-chat.jsonl` and `pb-chat.title.json`.
+- Expected execution process: build one bot, send the two conversation lines, list, rename, list as text and JSON, search, try a missing conversation, rename to `-draft notes` and list, try `--rename` with no value, list the conversations folder, then remove the world.
+- Expected signals: two sends with `chat: exit=0`, a list line ending `  Plan the release notes for Friday`, `renamed pb-chat: Release notes` with `rename: exit=0`, a list line ending `  Release notes`, `json: title=Release notes source=operator`, a search line starting `pb-chat [Release notes]`, `missing: exit=4` with `conversation-missing`, `renamed pb-chat: -draft notes` with `dash: exit=0` and a list line ending `  -draft notes`, `option --rename needs a value` with `novalue: exit=2`, and the folder holding `pb-chat.jsonl` and `pb-chat.title.json`.
 - Desired user-visible outcome: the operator reads each session by what it was about, and by the name they chose once they rename it.
 - Pass/fail: PASS if the automatic title, the rename and the refusal all show as named. FAIL if the list shows no title, the rename leaves the old title, the JSON names another source or the missing conversation is renamed.
 
@@ -92,6 +92,11 @@ pbots chat pb-chat --list; echo "list: exit=$?"
 pbots chat pb-chat --list --json | "$NODE" -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(s).conversations[0];console.log("json: title="+c.title+" source="+c.titleSource)})'
 pbots chat pb-chat --search "friday"; echo "search: exit=$?"
 pbots chat pb-chat --rename "Other" --conversation never-was; echo "missing: exit=$?"
+# A title may start with a dash: the value after --rename is taken as typed.
+pbots chat pb-chat --rename "-draft notes"; echo "dash: exit=$?"
+pbots chat pb-chat --list; echo "list: exit=$?"
+# With the value left out, the next token is a flag (pbots appends --repo), so it is a usage error.
+pbots chat pb-chat --rename 2>&1 | head -1; echo "novalue: exit=${PIPESTATUS[0]}"
 ls "$W"/state/*/conversations
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots records mkbot commit
@@ -106,16 +111,18 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 - `json: title=Release notes source=operator`.
 - The search prints a line starting `pb-chat [Release notes]  ` and ending `human  Plan the release notes for Friday`, then `search: exit=0`. Every search line carries the same `[Release notes]` label; with a real model a reply that also says Friday adds a second `bot` line, which is expected.
 - The missing rename prints a line naming `conversation-missing` on stderr and `missing: exit=4`.
+- `renamed pb-chat: -draft notes` and `dash: exit=0`, then a list line ending `  -draft notes` and `list: exit=0`.
+- `bots: option --rename needs a value` and `novalue: exit=2`.
 - The folder listing holds `pb-chat.jsonl` and `pb-chat.title.json`, and nothing named `never-was`.
 
 ### Evidence
 
-Both replies with their exits, both list lines, the rename line, the JSON line, the search line, the refusal line with its exit and the folder listing.
+Both replies with their exits, both list lines, the rename line, the JSON line, the search line, the refusal line with its exit, the dash rename and its list line, the no-value line with its exit and the folder listing.
 
 ### Pass / Fail
 
-- **Pass**: the first message lists as the title, the rename shows in the list, the JSON and the search, and the missing conversation is refused with exit 4.
-- **Fail**: a list line has no title, the renamed title does not show, the JSON source is not `operator`, a `never-was` file appears or the conversation file is rewritten.
+- **Pass**: the first message lists as the title, the rename shows in the list, the JSON and the search, the missing conversation is refused with exit 4, the dash-leading title is set and listed, and the rename with no value exits 2.
+- **Fail**: a list line has no title, the renamed title does not show, the JSON source is not `operator`, a `never-was` file appears, the conversation file is rewritten, the dash-leading title is refused or the rename with no value exits 0.
 - **Skip**: only when `node` or `git` is missing, or for `VARIANT=external` when `pi` is not on `PATH` or lists no `llmgateway` row for `glm-5.3-flash`, or when the recursion guard refuses the run, naming the blocker.
 
 ### Failure Triage
@@ -124,6 +131,7 @@ Both replies with their exits, both list lines, the rename line, the JSON line, 
 2. The title is the reply rather than the question: `autoTitle` must take the first human message only.
 3. `bots: unknown option: --rename`: the chat verb's option table lacks `rename`.
 4. A `never-was.title.json` appears: `renameConversation` must refuse before it writes.
+5. `option --rename needs a value` for `-draft notes`: `rename` must be in `FREE_TEXT_OPTIONS` in `.skilled/bin/bots.cjs`.
 
 ---
 
@@ -143,6 +151,7 @@ Both replies with their exits, both list lines, the rename line, the JSON line, 
 | `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts` | `autoTitle`, `renameConversation`, `titleFile` and the title on list and search |
 | `.skilled/bin/bots.cjs` | The `--rename` form, the title column and the search label |
 | `.skilled/skills/system-skilled-bots/runtime/tests/bot-identity.vitest.ts` | The title, rename and refusal tests |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts` | The dash-leading rename and the refusals around it |
 
 The design this scenario proves is [SOURCE: specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions/decision-record.md:40].
 

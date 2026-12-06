@@ -38,3 +38,14 @@ BOT-162 gained the chat loop's opening line, run through `script` so the loop ha
 | BOT-167 | pi llmgateway/glm-5.3-flash | PASS | The same five results with the model answering. Log: `runs/BOT-167-external.txt`. |
 
 Final rows after r1: 16 PASS (8 scenarios on 2 executors, BOT-162 and BOT-167 by their r1 runs), 0 FAIL, 0 SKIP.
+
+## Dash-leading rename reruns
+
+BOT-160 gained two steps: a rename to `-draft notes` with its list line, and a `--rename` with its value left out. Same helper, `env -i`, one `pi-worker.sh` DeepSeek V4.1 Flash worker per run.
+
+| Scenario | Executor | Result | Evidence |
+|---|---|---|---|
+| BOT-160 | stub executor (cli-codex stand-in) | PASS | Every earlier line held, then `renamed pb-chat: -draft notes` with `dash: exit=0`, the list line `pb-chat  cli  2026-12-06T08:56:53Z  -draft notes`, `bots: option --rename needs a value` with `novalue: exit=2`, and the folder held `pb-chat.jsonl` and `pb-chat.title.json`. Log: `runs/BOT-160-stub-r3.txt`. |
+| BOT-160 | pi llmgateway/glm-5.3-flash | PASS | `pi: exit=0` and `1`, both replies from the model opening `pb-chat › `, the same rename, JSON, search and `conversation-missing` lines as before, then `renamed pb-chat: -draft notes` with `dash: exit=0`, its list line, and `novalue: exit=2`. Log: `runs/BOT-160-external-r3.txt`. |
+
+Final rows after this rerun: 16 PASS (8 scenarios on 2 executors, BOT-160 by its dash-leading rerun), 0 FAIL, 0 SKIP.
