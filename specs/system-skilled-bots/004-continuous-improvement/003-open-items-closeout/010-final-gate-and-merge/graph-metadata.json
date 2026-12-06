@@ -40,7 +40,10 @@
       "plan.md",
       "tasks.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "evidence/scenario-runs.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "tests/upgrade-legacy-core-a.vitest.ts"
     ],
     "entities": [
       {
@@ -71,6 +74,24 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "upgrade-legacy-core-a.vitest.ts",
+        "kind": "test",
+        "path": "tests/upgrade-legacy-core-a.vitest.ts",
         "source": "derived"
       },
       {
@@ -116,6 +137,12 @@
         "source": "derived"
       },
       {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
         "name": "Technical Context",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -140,19 +167,13 @@
         "source": "derived"
       },
       {
-        "name": "its",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
+        "name": "Task Notation",
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
       },
       {
-        "name": "Task Notation",
+        "name": "Task Format",
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
@@ -168,29 +189,11 @@
         "kind": "key_phrase",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "Each child ran only the scenarios it added or changed, so no single record shows that every one of the playbook's 159 scenarios holds on the merged head",
+    "causal_summary": "Each child ran only the scenarios it added or changed, so no single record shows that every one of the playbook's 160 scenarios holds on the merged head",
     "created_at": "2026-12-05T14:20:25Z",
-    "last_save_at": "2026-12-06T11:08:16.587Z",
+    "last_save_at": "2026-12-06T23:34:22.850Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -200,13 +203,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5f3c26ecfffbfb8e54e06874d88f5d9d6cfa1d0cfb8e3e2bdb30a5b152640f03",
+    "source_fingerprint": "sha256:84206bed7bc01476d6ffb9c2708c8e1cf83860f5382f2f349b64c58c220098c7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "60cb5dc3b4463f4041c25d65219cdb21126964a31778e2a5185c0d11f288e223",
-      "plan.md": "c8e7782cc512d56206e5ca186577da6f57d74fdf511751eec753336813eba889",
-      "tasks.md": "8873026d2673a920ac54481abfefa6599edc2eb18c217a757cb0cfe19d4edfdc",
-      "implementation-summary.md": "963b2ba6ac92db0268c20180ed2f3bef6ec30cce4d5eaee41dea6159827813c8"
+      "spec.md": "7cdcd3c6faafbfe14a8c841f3a21af99c7e773ed3b7a2a15a7594d98614658f9",
+      "plan.md": "7bc543155d08629a3d7b900d8bb53466d1921f18f0ea633a6744fa4b8ca3ac2f",
+      "tasks.md": "a83effc4c50d21604f5fd62c795b4808fc147468ac421cbf4d56edf694ff13f9",
+      "implementation-summary.md": "50cfa044ff3b94d555215b37732c7782e8b2661e9ab7e8f35d115d720a3e7de8"
     },
     "last_active_at": null
   }

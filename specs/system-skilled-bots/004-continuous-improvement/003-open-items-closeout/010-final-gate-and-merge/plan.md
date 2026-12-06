@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 10: final-gate-and-merge"
-description: "Runs every bots playbook scenario through pi-worker DeepSeek workers, on the stub and on pi llmgateway GLM 5.3 Flash, records one verdict row per scenario, then the coordinator runs the whole gate and merges."
+description: "Runs every bots playbook scenario through DeepSeek workers on the Mistral Vibe CLI, on the stub and on pi llmgateway GLM 5.3 Flash, records one verdict row per scenario, then the coordinator runs the whole gate and merges."
 trigger_phrases:
   - "final gate and merge plan"
 importance_tier: "normal"
@@ -26,7 +26,7 @@ contextType: "general"
 | **Testing** | The playbook scenarios themselves, judged against their Expected lines |
 
 ### Overview
-A background driver walks a run list built from the playbook validator's own file walk, writes one prompt per run and starts `pi-worker.sh` DeepSeek workers, three at once. Each worker runs its scenario through a helper that starts the scenario's block in a detached tmux server under `env -i`, so no AI process is in the run's ancestry, then judges the log against the Expected lines and reports a verdict. The lane reads each report against its log and writes one row per scenario.
+A background driver walks a run list built from the playbook validator's own file walk, writes one prompt per run and starts DeepSeek workers on the Mistral Vibe CLI through `vibe-worker.sh`, five at once. The lane started on `pi-worker.sh`, three at once. Each worker runs its scenario through a helper that starts the scenario's block in a detached tmux server under `env -i`, so no AI process is in the run's ancestry, then judges the log against the Expected lines and reports a verdict. The lane reads each report against its log and writes one row per scenario.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -35,12 +35,12 @@ A background driver walks a run list built from the playbook validator's own fil
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [x] The validator prints `scenarios=159` and the run list built from its walk holds the same 159 ids.
+- [x] The validator prints `scenarios=160` and the run list built from its walk holds the same 160 ids.
 - [x] `pi auth check --provider llmgateway` prints `ready` and a clean `env -i` shell finds `pi`.
 - [x] The proof batch of six runs across four shapes returns a verdict for each.
 
 ### Definition of Done
-- [ ] `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 159.
+- [ ] `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160.
 - [ ] `rg -c 'LLMGATEWAY_API_KEY=[^<]' evidence` prints nothing.
 - [ ] Every FAIL is reported to the coordinator with its class, log and reproduction.
 <!-- /ANCHOR:quality-gates -->
@@ -54,9 +54,9 @@ A background driver walks a run list built from the playbook validator's own fil
 Driver, worker, helper.
 
 ### Key Components
-- **`driver.sh`** (lane state folder): reads the run list, starts at most three workers, retries a run once when its worker died without a verdict, removes a world or tmux server a dead worker left, and appends one result row per run.
+- **`driver.sh`** (lane state folder): reads the run list, starts at most five workers, retries a run once when its worker died without a verdict, removes a world or tmux server a dead worker left, and appends one result row per run.
 - **`run-scenario.sh` and `blocks.cjs`** (lane state folder): pick the block a variant runs, run it under `env -i` in a private tmux server, and for screen scenarios give the worker `tstart`, `tkeys`, `tcap` and `tend`.
-- **`pi-worker.sh`**: one DeepSeek V4.1 Flash worker per run, the only agent that runs and judges a scenario.
+- **`vibe-worker.sh`** (lane state folder, `pi-worker.sh` at the start): one DeepSeek Flash worker per run, the only agent that runs and judges a scenario.
 
 ### Data Flow
 Validator walk to `scenarios.tsv`, to `plan.tsv` with one line per run, to one prompt per run, to a worker that writes the run log under `evidence/runs/` and its verdict report, to `results.tsv`, to the row in `evidence/scenario-runs.md`.
@@ -90,7 +90,7 @@ Each scenario is its own test. Variants per scenario:
 <!-- ANCHOR:dependencies -->
 ## 6. DEPENDENCIES
 
-`tmux`, `node`, `git`, `cargo`, the `pi` CLI logged in to llmgateway, and `pi-worker.sh` from the build's state folder. No new package.
+`tmux`, `node`, `git`, `cargo`, the `pi` CLI logged in to llmgateway, the `vibe` CLI with its Mistral key in the keychain, and `vibe-worker.sh` from the lane state folder. No new package.
 <!-- /ANCHOR:dependencies -->
 
 ---

@@ -1,0 +1,1630 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-073-stub-fin new-session -d -x 100 -y 30 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-073-stub-fin/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-073-stub-fin/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-073-stub-fin/cleanup.sh
+=== CAPTURE: startup: build and screen open (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                     pb-chat · 1 bot ready                                      │
+ │                                           No run yet                                           │
+ │                                                                                                │
+ │                             type + Enter   send to pb-chat                                     │
+ │                             Alt+1 2 3      Activity Inbox Routines                             │
+ │                             ?              every key                                           │
+ │                             Esc /          command menu                                        │
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T1: after typing hello and Enter (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · now                                                            │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · now                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit                ✓ pb-chat done
+=== END CAPTURE ===
+=== CAPTURE: T2: drag held from s to e of stub done (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · now                                                            │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · now                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== ATTR CAPTURE: T2 drag held, reverse spans (capture-pane -e) ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� ^[[7mstub done^[[0m                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T2: after release, status bar (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · now                                                            │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · now                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T2: pbpaste in the second shell (window 1) ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ printf 'pbpaste: '; pbpaste; echo; printf 'after-toast pbpaste: '; pbpaste; echo
+pbpaste: stub done
+after-toast pbpaste: stub done
+bash-3.2$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== END CAPTURE ===
+=== ATTR CAPTURE: T2b drag past the body edge to row 1 col 90, reverse spans per row (capture-pane -e) ===
+row 1: ^[[48;2;48;48;48m ^[[1m^[[38;2;228;228;228mbots^[[0m^[[48;2;48;48;48m  ^[[48;2;58;58;58m ^[[38;2;168;168;168m1^[[39m ^[[38;2;168;168;168mActivity^[[39m ^[[48;2;48;48;48m ^[[48;2;58;58;58m ^[[38;2;168;168;168m2^[[39m ^[[38;2;168;168;168mInbox^[[39m ^[[48;2;48;48;48m ^[[48;2;58;58;58m ^[[38;2;168;168;168m3^[[39m ^[[38;2;168;168;168mRoutines^[[39m ^[[48;2;48;48;48m ^[[1m^[[38;2;0;0;0m^[[48;2;0;135;215m 4 Chat ^[[0m^[[48;2;48;48;48m                                     ^[[38;2;168;168;168mread 5s ago^[[39m
+row 2: ^[[49m ^[[38;2;0;135;215m�M-^UM--�M-^TM-^@ ^[[1mpb-chat · hello · 2 messages^[[0m^[[38;2;0;135;215m �M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^U�^[[39m
+row 3:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^]� hello                                                                               ^[[7m        ^[[0m ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 4:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[7m^[[38;2;128;128;128m  michelkerkmeester �M-^FM-^R pb-chat · 1m ago^[[39m                                                        ^[[0m ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 5:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[7m                                                                                              ^[[0m ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 6:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[7m�M-^@� s^[[0mtub done                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 7:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[38;2;128;128;128m  pb-chat · 1m ago^[[39m                                                                             ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 25:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m                                                                                                ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 26:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[38;2;128;128;128m�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@�M-^TM-^@ pb-chat �M-^TM-^@�M-^TM-^@^[[39m ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 27:  ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[1m^[[38;2;0;135;215m�M-^]�^[[0m^[[38;2;128;128;128m   Message pb-chat^[[39m                                                                            ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+row 30: ^[[48;2;48;48;48m ^[[1m^[[38;2;0;135;215mEnter^[[0m^[[38;2;168;168;168m^[[48;2;48;48;48m send^[[39m   ^[[1m^[[38;2;0;135;215mCtrl+J^[[0m^[[38;2;168;168;168m^[[48;2;48;48;48m new line^[[39m   ^[[1m^[[38;2;0;135;215mEsc^[[0m^[[38;2;168;168;168m^[[48;2;48;48;48m leave^[[39m   ^[[1m^[[38;2;0;135;215m?^[[0m^[[38;2;168;168;168m^[[48;2;48;48;48m every key^[[39m   ^[[1m^[[38;2;0;135;215mCtrl+D^[[0m^[[38;2;168;168;168m^[[48;2;48;48;48m exit^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T2: drag back to e and release, toast again (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 1m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 1m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== ATTR CAPTURE: T3 double click held on done, row 6 (capture-pane -e) ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub ^[[7mdone^[[0m                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T3: after double click release, status bar (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 8s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 1m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 1m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 4 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T3: pbpaste prints the word (window 1) ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ printf 'pbpaste: '; pbpaste; echo; printf 'after-toast pbpaste: '; pbpaste; echo
+pbpaste: stub done
+after-toast pbpaste: stub done
+bash-3.2$ printf 'T3 pbpaste: '; pbpaste; echo
+T3 pbpaste: done
+bash-3.2$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== END CAPTURE ===
+=== ATTR CAPTURE: T4 triple click held on the reply row, rows 6 and 7 (capture-pane -e) ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[7m�M-^@� stub done^[[0m                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[38;2;128;128;128m  pb-chat · 1m ago^[[39m                                                                             ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T4: after triple click release, status bar (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 1m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 1m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T4: pbpaste prints the message text without the mark (window 1) ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ printf 'pbpaste: '; pbpaste; echo; printf 'after-toast pbpaste: '; pbpaste; echo
+pbpaste: stub done
+after-toast pbpaste: stub done
+bash-3.2$ printf 'T3 pbpaste: '; pbpaste; echo
+T3 pbpaste: done
+bash-3.2$ printf 'T4 pbpaste: '; pbpaste; echo
+T4 pbpaste: stub done
+bash-3.2$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: T5: drag release leaves Copied 9 characters with pbcopy (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T5: after Ctrl+Shift+C with the selection held (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T5: toast gone, selection still held (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5: Ctrl+Shift+C re-copies the held selection (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== ATTR CAPTURE: T5 after Up, row 6 reverse spans (capture-pane -e) ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub done                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T5: after Up, draft holds hello and the mark is gone (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ hello                                                                                        │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5: second Ctrl+Shift+C with nothing selected draws no toast (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ hello                                                                                        │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5: Ctrl+U empties the draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5: Ctrl+C once leaves typing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5: Ctrl+C again draws the exit hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit   Second Ctrl+C quits
+=== END CAPTURE ===
+=== CAPTURE: T5: Esc puts the hint away without quitting (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5: Enter returns to the composer (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T6: drag release copies again (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T6: Up recalls hello and drops the mark (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ hello                                                                                        │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit             Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T6: Enter on the empty draft drops the mark and sends nothing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 3m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 3m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== ATTR CAPTURE: T6 after Enter on the empty draft, row 6 reverse spans ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub done                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T6: a typed x drops the mark and lands in the draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 3m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 3m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ x                                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit             Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== ATTR CAPTURE: T6 after the typed x, row 6 reverse spans ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub done                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T6: Backspace removes x and sends nothing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 3m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 3m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T7: wheel step drops the mark, transcript does not move (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 3m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 3m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== ATTR CAPTURE: T7 after the wheel step, row 6 reverse spans ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub done                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T7: a click on a blank row drops the mark and selects nothing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 3m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 3m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== ATTR CAPTURE: T7 after the blank-row click, row 6 reverse spans ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub done                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T7: Alt+2 leaves Chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ Nothing needs you                                                                              │
+ │ A bot that needs an answer appears here.                                                       │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter open  Alt+1..4 tabs  ↑↓ select  ? help  Ctrl+D exit          Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T7: Alt+1 back on Chat, the mark is gone (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ Activity · 1 row ───────────────────────────╮ ╭─ pb-chat ─────────────────────────────────────╮
+ │ Done 1                                       │ │ done · 3m ago · 23:34                         │
+ │ ❯ ✓ pb-chat                           3m ago │ │ by michelkerkmeester                          │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit      Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== ATTR CAPTURE: T7 after the tab change, row 6 reverse spans ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m                                              ^[[38;2;0;135;215m�M-^TM-^B^[[39m ^[[38;2;128;128;128m�M-^TM-^B^[[39m                                               ^[[38;2;128;128;128m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T7: Alt+4 draws Chat again, the mark is gone (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 4m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 4m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== ATTR CAPTURE: T7 after the tab change, Chat drawn again, row 6 reverse spans ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub done                                                                                    ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T7: resize to 96x26 clears the mark (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 4m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 4m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   Copied 9 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: T7: resize the app's window to 96x26 clears the mark (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                  read 1s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                    │
+ │   michelkerkmeester → pb-chat · 4m ago                                                     │
+ │                                                                                            │
+ │ • stub done                                                                                │
+ │   pb-chat · 4m ago                                                                         │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │                                                                                            │
+ │ ─────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                        │
+ │ ────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== ATTR CAPTURE: T7 after the resize, row 6 reverse spans ===
+ ^[[38;2;0;135;215m�M-^TM-^B^[[39m �M-^@� stub done                                                                                ^[[38;2;0;135;215m�M-^TM-^B^[[39m
+=== END ATTR CAPTURE ===
+=== CAPTURE: T7: back to 100x30 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 4m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 4m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T7: no toast before Ctrl+Shift+C (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 6s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 4m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 4m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T7: Ctrl+Shift+C after the clears draws no toast (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 4m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 4m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: exit: first Ctrl+D draws the exit hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 5m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 5m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit           Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: T8: plain launch exits, step 3 opens the private tmux screen (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ _q pb-chat ~ hello ~ 2 messages qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq_
+ x _ hello                                                                                        x
+ x   michelkerkmeester _ pb-chat ~ 5m ago                                                         x
+ x                                                                                                x
+ x _ stub done                                                                                    x
+ x   pb-chat ~ 5m ago                                                                             x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq pb-chat qq x
+ x _   Message pb-chat                                                                            x
+ x qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq x
+ _qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq_
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+[bots-copy0:zsh*                                                              "bots" 23:39 06-Dec-26
+=== END CAPTURE ===
+=== CAPTURE: T8: drag held in the tmux screen (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 9s ago
+ _q pb-chat ~ hello ~ 2 messages qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq_
+ x _ hello                                                                                        x
+ x   michelkerkmeester _ pb-chat ~ 6m ago                                                         x
+ x                                                                                                x
+ x _ stub done                                                                                    x
+ x   pb-chat ~ 6m ago                                                                             x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq pb-chat qq x
+ x _   Message pb-chat                                                                            x
+ x qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq x
+ _qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq_
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+[bots-copy0:zsh*                                                              "bots" 23:40 06-Dec-26
+=== END CAPTURE ===
+=== CAPTURE: T8: after release, status bar names pbcopy and tmux (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                     read 10s ago
+ _q pb-chat ~ hello ~ 2 messages qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq_
+ x _ hello                                                                                        x
+ x   michelkerkmeester _ pb-chat ~ 6m ago                                                         x
+ x                                                                                                x
+ x _ stub done                                                                                    x
+ x   pb-chat ~ 6m ago                                                                             x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x                                                                                                x
+ x qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq pb-chat qq x
+ x _   Message pb-chat                                                                            x
+ x qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq x
+ _qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq_
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit       Copied 9 characters with pbcopy and tmux
+[bots-copy0:zsh*                                                              "bots" 23:40 06-Dec-26
+=== END CAPTURE ===
+=== CAPTURE: T8: screen left, session prints tmux buffer (window 0) ===
+
+tmux buffer: stub donesh-3.2$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[bots-copy0:zsh*                                                    "M633Zg24.local" 23:40 06-Dec-26
+=== END CAPTURE ===
+=== CAPTURE: T9: step 4 SSH launch opens the screen (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 6m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 6m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T9: over SSH the release reads Copied 9 characters sent with OSC 52 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 6m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 6m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit          Copied 9 characters, sent with OSC 52
+=== END CAPTURE ===
+=== CAPTURE: T10: SSH launch exit and the bare PATH launch opens (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 6m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 6m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T10: bare PATH leaves the failed mark with its reason (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 6m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 6m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  ? every key  Ctrl+D exit   ✗ Copy failed: pbcopy not found
+=== END CAPTURE ===
+=== CAPTURE: T10: the failed row ages out after its three seconds (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────────────╮
+ │ ❯ hello                                                                                        │
+ │   michelkerkmeester → pb-chat · 7m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 7m ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T11: step 6 reads the conversation (window 0) ===
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T223400Z-6358b9ad",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "hello",
+      "at": "2026-12-06T22:34:00.959Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T223400Z-1a9b09ae",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-06T22:34:01.650Z",
+      "runId": "20261206T223400Z-1a9b09ae",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate' && echo ENV: &&
+env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/' && echo --- && source '/Users/michelk
+erkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/wor
+k/bp-BOT-073-stub-fin/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:
+/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/c
+om.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex
+.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerk
+meester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelke
+rkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/b
+in:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/mic
+helkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users
+/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-073-stub-fin,42480,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.27s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.bdwuAos4Q7
+exit=0
+[exited]
+exit=0
+exit=0
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T223400Z-6358b9ad",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "hello",
+      "at": "2026-12-06T22:34:00.959Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T223400Z-1a9b09ae",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-06T22:34:01.650Z",
+      "runId": "20261206T223400Z-1a9b09ae",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skil
+ls/.state/vibe-runs/010-runs/work/bp-BOT-073-stub-fin/cleanup.sh'; echo CLEANUP-DONE
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE

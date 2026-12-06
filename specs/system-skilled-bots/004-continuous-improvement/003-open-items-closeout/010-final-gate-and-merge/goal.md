@@ -56,9 +56,9 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 <!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
 
-- [ ] `rg -c '^\| BOT-[0-9]{3} \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints the same number as the validator's `scenarios=` (159).
-- [ ] `rg -c '\| FAIL \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints nothing once the owning lanes have fixed what the run found.
-- [ ] `rg -c 'LLMGATEWAY_API_KEY=[^<]' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence` prints nothing.
+- [x] `rg -c '^\| BOT-[0-9]{3} \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints the same number as the validator's `scenarios=` (160).
+- [x] `rg -c '\| FAIL \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints nothing once the owning lanes have fixed what the run found.
+- [x] `rg -c 'LLMGATEWAY_API_KEY=[^<]' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
@@ -77,8 +77,9 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored by `/create:goal` child | Done | `check-goal.cjs` on this child |
-| Scenario list from the validator walk | Done | 159 ids, equal to `scenarios=159` |
-| Full playbook run | In Progress | `evidence/scenario-runs.md` |
+| Scenario list from the validator walk | Done | 160 ids, equal to `scenarios=160` |
+| Full playbook run | Done | `evidence/scenario-runs.md`: 160 rows, all PASS, no FAIL row |
+| Product faults found by the run and its reviews | Fixed | eight, see implementation-summary.md |
 | Whole gate, push, merge | Pending | Coordinator steps |
 
 ### Deviations and findings

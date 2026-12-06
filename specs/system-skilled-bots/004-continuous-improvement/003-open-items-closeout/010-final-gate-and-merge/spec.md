@@ -25,7 +25,7 @@ contextType: "general"
 | **Created** | 2026-12-05 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 10 of 10 |
+| **Phase** | 10 of 11 |
 | **Predecessor** | 009-docs-refresh |
 | **Successor** | None |
 | **Handoff Criteria** | `evidence/scenario-runs.md` holds one row per scenario the playbook validator counts, every FAIL is reported to the coordinator with its class and reproduction, and the coordinator's gate, push and merge steps follow |
@@ -55,7 +55,7 @@ This is **Phase 10** of the Open items closeout children specification.
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-Each child ran only the scenarios it added or changed, so no single record shows that every one of the playbook's 159 scenarios holds on the merged head. Completion criterion 4 of the parent goal needs that record before the merge, with every run driven by an external agent on the stub and on a real external executor (D8, Q146).
+Each child ran only the scenarios it added or changed, so no single record shows that every one of the playbook's 160 scenarios holds on the merged head. Completion criterion 4 of the parent goal needs that record before the merge, with every run driven by an external agent on the stub and on a real external executor (D8, Q146).
 
 ### Purpose
 Run every scenario the validator counts, record one verdict row per scenario with its logs, and hand every product FAIL to the coordinator before the merge.
@@ -68,7 +68,7 @@ $ node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate
 contract=operator-scenario routing_gold_contract=routing-gold strict=on
 manifest=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/playbook-corpus-manifest.json
 warn_packages=
-PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=159 categories=19 operator=153 routing_gold_excluded=6 violations=0 warnings=0
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=160 categories=19 operator=154 routing_gold_excluded=6 violations=0 warnings=0
 exit=0
 ```
 <!-- /ANCHOR:measured-behavior -->
@@ -79,7 +79,7 @@ exit=0
 ## 3. SCOPE
 
 ### In Scope
-- Build the scenario list from the validator's own file walk and check its count against `scenarios=159`.
+- Build the scenario list from the validator's own file walk and check its count against `scenarios=160`.
 - Run each scenario through a `pi-worker.sh` DeepSeek worker in a detached tmux session under `env -i`: once on the stub executor and once on `pi` llmgateway `glm-5.3-flash` where the scenario dispatches a bot, once where it has no executor.
 - Record one row per scenario in `evidence/scenario-runs.md`, keep the raw logs in `evidence/runs/` with the key redacted.
 - Correct a scenario file whose Expected line is wrong about designed behaviour, then rerun both variants.
@@ -108,7 +108,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | Every scenario the validator counts has one row in the run record | `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 159, equal to the validator's `scenarios=159` |
+| REQ-001 | Every scenario the validator counts has one row in the run record | `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160, equal to the validator's `scenarios=160` |
 | REQ-002 | Every run is driven by an external agent outside any AI ancestry | Each log in `evidence/runs/` opens with the `env -i` launch line and its environment listing, and each row names the worker report |
 
 ### P1 - Required (complete OR user-approved deferral)
@@ -124,7 +124,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: `evidence/scenario-runs.md` holds 159 rows, one per scenario id in id order, and no `| FAIL |` row once the owning lanes have fixed what the run found.
+- **SC-001**: `evidence/scenario-runs.md` holds 160 rows, one per scenario id in id order, and no `| FAIL |` row once the owning lanes have fixed what the run found.
 - **SC-002**: The whole gate passes on the merge head and `origin/system-skilled-bots` is an ancestor of `origin/main`.
 <!-- /ANCHOR:success-criteria -->
 
