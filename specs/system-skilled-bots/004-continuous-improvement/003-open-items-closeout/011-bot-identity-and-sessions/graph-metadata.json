@@ -57,10 +57,10 @@
       "evidence/r1/red-identity.txt",
       "evidence/r1/green-identity.txt",
       "evidence/r1/roster-alias-mutation.txt",
+      "evidence/r2/red-titles.txt",
+      "evidence/r2/green-titles.txt",
       ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts"
     ],
     "entities": [
       {
@@ -160,6 +160,18 @@
         "source": "derived"
       },
       {
+        "name": "red-titles.txt",
+        "kind": "file",
+        "path": "evidence/r2/red-titles.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green-titles.txt",
+        "kind": "file",
+        "path": "evidence/r2/green-titles.txt",
+        "source": "derived"
+      },
+      {
         "name": "conversation.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
@@ -169,18 +181,6 @@
         "name": "definition.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
-        "source": "derived"
-      },
-      {
-        "name": "runner.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
     "created_at": "2026-12-05T23:08:40Z",
-    "last_save_at": "2026-12-06T06:16:37.415Z",
+    "last_save_at": "2026-12-06T06:31:10.235Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:68f48f34322b6d7e3d42f6e005421b83f15ec5f4b21261ccf51a7eeff4c7d279",
+    "source_fingerprint": "sha256:5b08f00a9618bfb48b2cae2f4b0491f6635ce86917ddfd62098cbd243e667fe3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2214aa2910cfbbe1e647a9986f80e95ddcd1dc4d7cec198d57bf6c02a3f25b89",
       "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
-      "tasks.md": "4352b0ec2bff3ff04a414f220d7d545141d033d392788ee3f42480087f61a291",
+      "tasks.md": "e56d90b9b59cbd5057aab9b2b117637d817174a0e78f27282fd90f7794236330",
       "decision-record.md": "50573c639ba8c11bef925e35a363d85870ddf35219a0bbe34783eacf39a43d1a",
-      "implementation-summary.md": "40960a1a6ce0776cefe9a71667bf954fd27bbf2a7a076401bd378363e29184c3"
+      "implementation-summary.md": "e64fbfe9e42c52797fa1d75950da8aa03b1dfab606b64123a11da50165405556"
     },
     "last_active_at": null
   }

@@ -19,6 +19,7 @@ import {
   appendMessage,
   autoTitle,
   conversationFile,
+  conversationTitle,
   humanMessage,
   listConversations,
   parseAddress,
@@ -406,4 +407,43 @@ describe('title and identity edge cases', () => {
     expect(searched.stdout).toMatch(/^manual-ok {2}\S+Z {2}human {2}plan the release notes\n$/);
     expect(searched.stderr).toMatch(/^bots: titles withheld/m);
   }, 180_000);
+});
+
+describe('title secrecy and length bounds', () => {
+  const at = new Date('2026-12-01T10:00:00Z');
+  const first = (text: string) => [humanMessage({ id: 'a', conversationId: 'c', botId: 'b', text, by: 'ada', at })];
+
+  it('a stored value split by a zero-width space or soft hyphen never becomes a title or a rename', () => {
+    const known = new Map([['TOKEN', 'sekret-value-9911']]);
+    expect(autoTitle(first('log in with sekret-\u200Bvalue-9911'), known)).toBeNull();
+    expect(autoTitle(first('log in with sekret-\u00ADvalue-9911'), known)).toBeNull();
+    const world = botWorld();
+    seed(world, 'manual-ok', 'manual-ok', ['hello']);
+    expect(renameConversation({ stateRoot: world.stateRoot, identity: IDENTITY, conversationId: 'manual-ok', title: 'login sekret-\u00ADvalue-9911', by: 'ada', known })).toMatchObject({ ok: false, reason: 'title-secret' });
+  });
+
+  it('a title stays bounded in code units however many combining marks one character carries', () => {
+    const zalgo = `a${'\u0301'.repeat(3000)} hi`;
+    const title = autoTitle(first(zalgo), NO_SECRETS) ?? '';
+    expect(title.length).toBeLessThanOrEqual(4 * TITLE_MAX_CHARS);
+    expect(title.startsWith('a\u0301')).toBe(true);
+    expect(title).not.toMatch(LONE_SURROGATE);
+
+    const world = botWorld();
+    seed(world, 'manual-ok', 'manual-ok', ['hello']);
+    expect(renameConversation({ stateRoot: world.stateRoot, identity: IDENTITY, conversationId: 'manual-ok', title: zalgo, by: 'ada', known: NO_SECRETS })).toMatchObject({ ok: false, reason: 'title-too-long' });
+    const file = titleFile(world.stateRoot, IDENTITY, 'manual-ok');
+    if (!file.ok) throw new Error(file.reason);
+    writeFileSync(file.value, JSON.stringify({ version: 1, title: zalgo, renamedAt: at.toISOString(), by: 'ada' }));
+    expect((readTitle(world.stateRoot, IDENTITY, 'manual-ok')?.title ?? '').length).toBeLessThanOrEqual(4 * 80);
+  });
+
+  it('an operator title is checked again at display and hidden once it holds a stored value', () => {
+    const world = botWorld();
+    seed(world, 'manual-ok', 'manual-ok', ['plan the release']);
+    expect(renameConversation({ stateRoot: world.stateRoot, identity: IDENTITY, conversationId: 'manual-ok', title: 'login planted-x-7788', by: 'ada', known: NO_SECRETS }).ok).toBe(true);
+    const messages = conversationModule.readConversation(fileOf(world, 'manual-ok')).messages;
+    expect(conversationTitle(world.stateRoot, IDENTITY, 'manual-ok', messages, NO_SECRETS)).toEqual({ title: 'login planted-x-7788', source: 'operator' });
+    expect(conversationTitle(world.stateRoot, IDENTITY, 'manual-ok', messages, new Map([['P', 'planted-x-7788']]))).toEqual({ title: null, source: null });
+  });
 });

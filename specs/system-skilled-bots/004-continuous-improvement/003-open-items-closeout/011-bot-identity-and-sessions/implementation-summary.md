@@ -92,6 +92,7 @@ Every change is additive: the crate's serde structs ignore unknown fields, so no
 | `bots status --json` checkout scope | gains `"aliases": {"<botId>": "<alias>"}`, only bots that carry one |
 | `bots chat <bot> --transcript --json` | unchanged: `{"version", "conversationId", "messages"}`, pinned by the contract golden |
 | Text list line | `<conversationId>  <channel>  <lastMessageAt>  <title>`; the title column is absent when the title is null |
+| Rename too long | `title-too-long` with detail `<n> of 80 characters` or `<n> of 320 code units` |
 | Text search line | `<conversationId> [<title>]  <at>  <role>  <excerpt>`; ` [<title>]` is absent when the title is null |
 | Withheld titles | When the vault cannot be read, `--list` and `--search` exit 0 with every `title` and `titleSource` null and print `bots: titles withheld: the secret vault could not be read (<reason>)` on stderr |
 
@@ -118,6 +119,17 @@ Review r1 returned REVISE with one P1 and six P2. Each behaviour fix got a test 
 - **P2-6:** a behavioural test on all four network transports: an actor the roster does not name sends `@<alias>`, nothing is queued and the chat hears the roster reply. Disabling the Telegram gate makes it fail (`evidence/r1/roster-alias-mutation.txt`).
 
 BOT-162 now also checks the chat loop's opening line, through `script` so the loop has a terminal, and a list with a broken vault. BOT-162 and BOT-167 were rerun on the stub and on pi; all four runs PASS.
+
+### Review r2
+
+Review r2 passed with three P2 findings and one optional hardening, all done, each behaviour red first (`evidence/r2/red-titles.txt`, 3 failed) and green after (`evidence/r2/green-titles.txt`, 23 passed).
+
+- **N1:** a title and a rename are scanned both as typed and with format characters dropped, so a stored value split by a zero-width space or a soft hyphen can no longer reassemble in a title.
+- **N2:** a derived title holds at most 240 UTF-16 code units and a rename at most 320 (`TITLE_MAX_UNITS`, `RENAME_MAX_UNITS`), beside the character counts. A character too long to fit keeps the code points that fit, so a cut still never splits a surrogate pair. A stored title reads back within 320.
+- **N3:** the chat loop's comment is back above `chatLoop`, and `chatOpeningLine` has its own.
+- **Hardening:** an operator title is checked again each time it is shown and hidden once it holds a value stored since the rename.
+
+No behaviour BOT-162 checks changed, so no scenario was rerun.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -143,7 +155,7 @@ BOT-162 now also checks the chat loop's opening line, through `script` so the lo
 | Check | Result |
 |-------|--------|
 | Red before green | `evidence/red/bot-identity-red.txt` 15 failed, `evidence/red/channel-alias-red.txt` 4 failed; both green after |
-| Bots `npm test` under `suite-lock.sh` | 96 files, 1830 passed, exit 0 (baseline 95 files, 1811 passed; +1 file, +19 tests); after review r1: 96 files, 1839 passed, exit 0 (+9 tests) |
+| Bots `npm test` under `suite-lock.sh` | 96 files, 1830 passed, exit 0 (baseline 95 files, 1811 passed; +1 file, +19 tests); after review r1: 96 files, 1839 passed, exit 0 (+9 tests); after review r2: 96 files, 1842 passed, exit 0 (+3 tests) |
 | `npm run typecheck` | Exit 0 |
 | Playbook validator | `scenarios=134 categories=19 operator=128 violations=0` (baseline 126/0) |
 | Scenario runs | 16 final rows PASS on stub and pi, 0 FAIL, 0 SKIP (`evidence/scenario-runs.md`), BOT-162 and BOT-167 by their review r1 runs |

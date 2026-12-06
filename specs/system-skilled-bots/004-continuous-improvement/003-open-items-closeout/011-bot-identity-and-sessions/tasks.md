@@ -71,6 +71,11 @@ contextType: "general"
 - [x] T023 Review r1 P2-6: an actor the roster does not name sends `@<alias>` on each network transport and nothing is queued (`RT/tests/channel-transports.vitest.ts`). Verify: 4 passed, and the mutation check in `evidence/r1/roster-alias-mutation.txt` fails it.
 - [x] T024 BOT-162 covers the opening line and the withheld list; BOT-162 and BOT-167 rerun on stub and pi. Verify: `evidence/scenario-runs.md` r1 rows.
 - [x] T025 Review r1 gate. Verify: `evidence/r1/gates.txt`: 96 files, 1839 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
+- [x] T026 Review r2 N1: titles and renames scan the text as typed and with format characters dropped (`RT/lib/conversation.ts`). Verify: red `evidence/r2/red-titles.txt`, green `evidence/r2/green-titles.txt`.
+- [x] T027 Review r2 N2: derived titles hold at most 240 code units, renames refuse over 320, a stored title reads back within 320 (`RT/lib/conversation.ts`). Verify: the same red and green files.
+- [x] T028 Review r2 N3: the chat loop comment sits above `chatLoop`, and `chatOpeningLine` has its own (`.skilled/bin/bots.cjs`). Verify: `rg -n -B5 '^async function chatLoop' .skilled/bin/bots.cjs` shows the loop comment.
+- [x] T029 Review r2 hardening: an operator title is checked again at display and hidden once it holds a stored value (`RT/lib/conversation.ts`). Verify: the same red and green files.
+- [x] T030 Review r2 gate. Verify: `evidence/r2/gates.txt`: 96 files, 1842 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
 - [ ] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0.
 <!-- /ANCHOR:phase-3 -->
 

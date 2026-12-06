@@ -1089,6 +1089,14 @@ export const TITLE_MAX_CHARS = 60;
 /** The most characters an operator's title may hold. */
 export const RENAME_MAX_CHARS = 80;
 
+/**
+ * The most UTF-16 code units each title may hold, four per character, so a
+ * character carrying a long run of combining marks cannot stretch a title
+ * past one line.
+ */
+export const TITLE_MAX_UNITS = 4 * TITLE_MAX_CHARS;
+export const RENAME_MAX_UNITS = 4 * RENAME_MAX_CHARS;
+
 /** The earliest character an automatic title may be cut at a space, so a long first word still leaves a title. */
 const TITLE_MIN_CUT = 30;
 
@@ -1119,6 +1127,32 @@ function graphemes(text: string): string[] {
 }
 
 /**
+ * The longest prefix of `parts` within both `count` characters and `units`
+ * UTF-16 code units. One character can carry thousands of combining marks, so
+ * the count alone does not bound the length; a character too long to fit
+ * whole keeps the code points that fit, which never splits a surrogate pair.
+ */
+function within(parts: readonly string[], count: number, units: number): string[] {
+  const kept: string[] = [];
+  let used = 0;
+  for (const part of parts) {
+    if (kept.length === count) break;
+    if (used + part.length > units) {
+      let rest = '';
+      for (const point of part) {
+        if (used + rest.length + point.length > units) break;
+        rest += point;
+      }
+      if (rest !== '') kept.push(rest);
+      break;
+    }
+    kept.push(part);
+    used += part.length;
+  }
+  return kept;
+}
+
+/**
  * The automatic title of a conversation: its first human message with a
  * leading address dropped and its white space collapsed, cut at a word under
  * the cap. It is a pure function of the file, so no model call and no second
@@ -1130,14 +1164,17 @@ function graphemes(text: string): string[] {
 export function autoTitle(messages: readonly ConversationMessage[], known: KnownSecrets): string | null {
   const first = messages.find((message) => message.role === 'human');
   if (first === undefined) return null;
-  if (findSecretLiteral(first.text, known) !== null) return null;
-  const flat = flatTitle(first.text).replace(/^@[^\s]+\s*/, '');
+  // The cleaned text is scanned too, because dropping a zero-width space or a soft hyphen can join a
+  // stored value that the raw text held in pieces.
+  const cleaned = flatTitle(first.text);
+  if (findSecretLiteral(first.text, known) !== null || findSecretLiteral(cleaned, known) !== null) return null;
+  const flat = cleaned.replace(/^@[^\s]+\s*/, '');
   if (flat === '') return null;
   const parts = graphemes(flat);
-  if (parts.length <= TITLE_MAX_CHARS) return flat;
-  const room = parts.slice(0, TITLE_MAX_CHARS);
+  if (parts.length <= TITLE_MAX_CHARS && flat.length <= TITLE_MAX_UNITS) return flat;
+  const room = within(parts, TITLE_MAX_CHARS, TITLE_MAX_UNITS - 1);
   const space = room.lastIndexOf(' ');
-  const cut = space >= TITLE_MIN_CUT ? room.slice(0, space) : parts.slice(0, TITLE_MAX_CHARS - 1);
+  const cut = space >= TITLE_MIN_CUT ? room.slice(0, space) : within(parts, TITLE_MAX_CHARS - 1, TITLE_MAX_UNITS - 1);
   return `${cut.join('').trimEnd()}…`;
 }
 
@@ -1161,7 +1198,7 @@ export function readTitle(stateRoot: string, identity: string, conversationId: s
     if (!lstatSync(path.value).isFile()) return null;
     const raw: unknown = JSON.parse(readFileSync(path.value, 'utf8'));
     if (!isPlainObject(raw) || raw.version !== 1 || typeof raw.title !== 'string' || flatTitle(raw.title) === '') return null;
-    return { version: 1, title: graphemes(flatTitle(raw.title)).slice(0, RENAME_MAX_CHARS).join(''), renamedAt: String(raw.renamedAt ?? ''), by: String(raw.by ?? '') };
+    return { version: 1, title: within(graphemes(flatTitle(raw.title)), RENAME_MAX_CHARS, RENAME_MAX_UNITS).join(''), renamedAt: String(raw.renamedAt ?? ''), by: String(raw.by ?? '') };
   } catch {
     return null;
   }
@@ -1192,7 +1229,8 @@ export function conversationTitle(
 ): { title: string | null; source: TitleSource | null } {
   if (known === null) return { title: null, source: null };
   const stored = readTitle(stateRoot, identity, conversationId);
-  if (stored !== null) return { title: stored.title, source: 'operator' };
+  // An operator's title was checked when it was written; a value stored since then hides it.
+  if (stored !== null) return findSecretLiteral(stored.title, known) === null ? { title: stored.title, source: 'operator' } : { title: null, source: null };
   const derived = autoTitle(messages, known);
   return derived === null ? { title: null, source: null } : { title: derived, source: 'auto' };
 }
@@ -1220,7 +1258,8 @@ export function renameConversation(input: {
   if (title === '') return { ok: false, reason: 'title-empty' };
   const length = graphemes(title).length;
   if (length > RENAME_MAX_CHARS) return { ok: false, reason: 'title-too-long', detail: `${length} of ${RENAME_MAX_CHARS} characters` };
-  const match = findSecretLiteral(title, input.known);
+  if (title.length > RENAME_MAX_UNITS) return { ok: false, reason: 'title-too-long', detail: `${title.length} of ${RENAME_MAX_UNITS} code units` };
+  const match = findSecretLiteral(input.title, input.known) ?? findSecretLiteral(title, input.known);
   if (match !== null) return { ok: false, reason: 'title-secret', detail: `title holds a literal of ${match.kind} ${match.name}` };
   try {
     if (!lstatSync(path.value).isFile()) return { ok: false, reason: 'conversation-missing', detail: input.conversationId };

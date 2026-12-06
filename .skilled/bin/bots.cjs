@@ -1243,10 +1243,6 @@ function pruneVerb(rt, contextValue, botId, days) {
   return 0;
 }
 
-// The loop keeps one conversation open at a terminal: readline holds the history and completes the
-// commands and the bot addresses, and every line is classified before it is dispatched, so a command
-// never reaches a run. Its exit is 0 however its runs ended, because each run's outcome is already a
-// message in the file.
 // The line a chat at a terminal opens with: the bot, the conversation, its title and how many
 // messages it holds. The title is checked against every stored value, as the list checks it, and
 // left out when the vault cannot be read.
@@ -1257,6 +1253,10 @@ function chatOpeningLine(chat, shown, messages, env) {
   return `bots: chat ${shown} · conversation ${chat.conversationId}${named} · ${messages.length} messages · /help lists the commands\n`;
 }
 
+// The loop keeps one conversation open at a terminal: readline holds the history and completes the
+// commands and the bot addresses, and every line is classified before it is dispatched, so a command
+// never reaches a run. Its exit is 0 however its runs ended, because each run's outcome is already a
+// message in the file.
 async function chatLoop(chat) {
   const readline = require('node:readline');
   const tty = process.stdin.isTTY === true;
