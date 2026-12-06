@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside session resume"
   - "aside session steer"
   - "aside session stop"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Session control
@@ -32,7 +32,7 @@ A run that may need steering starts with `aside exec --agent other --title "<sho
 
 `aside session steer <id> "<prompt>"` interrupts the current step with the new prompt. `aside session queue <id> "<prompt>"` waits for the current step and runs next. Both print a receipt and exit.
 
-`aside session stop <id>` stops a running session. `aside session archive <id>` archives a session. `aside session delete <id>` deletes it. That cannot be undone.
+`aside session stop <id>` stops a running session. `aside session archive <id>` archives a session. `aside session delete <id> --yes` deletes it. That cannot be undone.
 
 `steer`, `queue` and `delete` reject a non-local host. `list`, `inspect`, `stop`, `archive` and `resume` work on a remote host.
 

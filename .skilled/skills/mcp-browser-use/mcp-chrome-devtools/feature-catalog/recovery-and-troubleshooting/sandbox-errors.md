@@ -1,11 +1,11 @@
 ---
 title: "Linux Sandbox Errors"
-description: "User namespaces before CHROME_FLAGS fallbacks — ordered fixes for namespace errors."
+description: "User namespaces before a hand-started Chrome — ordered fixes for namespace errors."
 trigger_phrases:
   - "failed to move to new namespace"
   - "chrome sandbox linux"
   - "no-sandbox flag"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Linux Sandbox Errors
@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`Failed to move to new namespace` on Linux means the Chrome sandbox is restricted. Fix in order of preference: enable user namespaces (`sudo sysctl -w kernel.unprivileged_userns_clone=1`), then `CHROME_FLAGS="--disable-setuid-sandbox"`, and only as last resort `CHROME_FLAGS="--no-sandbox"`.
+`Failed to move to new namespace` on Linux means the Chrome sandbox is restricted. Fix in order of preference: enable user namespaces (`sudo sysctl -w kernel.unprivileged_userns_clone=1`), then Chrome started by hand with `--disable-setuid-sandbox`, and only as last resort with `--no-sandbox`. `bdg` 0.6.10 reads no `CHROME_FLAGS` variable and has no option for extra Chrome arguments, so a flagged Chrome is started outside `bdg` and attached with `bdg --chrome-ws-url <url>`.
 
 ---
 

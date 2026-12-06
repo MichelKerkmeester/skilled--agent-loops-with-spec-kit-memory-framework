@@ -105,6 +105,7 @@ The Aside mode, its catalog and playbook, and the hub routing all describe and p
 | 1 | 001-aside-mode-v2-refresh/ | Mode core files against the v2 help and probes | Complete |
 | 2 | 002-aside-catalog-and-playbook-v2/ | Feature catalog and manual testing playbook | Complete |
 | 3 | 003-hub-routing-aside-first/ | Hub order, fallback and signals | Complete |
+| 4 | 004-alignment-findings-remediation/ | Both alignment reports fixed, 80 findings over the hub and its modes | Complete |
 
 ### Phase Transition Rules
 
@@ -119,6 +120,7 @@ The Aside mode, its catalog and playbook, and the hub routing all describe and p
 |------|-----|----------|--------------|
 | 001-aside-mode-v2-refresh | 002-aside-catalog-and-playbook-v2 | Mode at 2.0.0.0 and the doctor passes | `validate.sh --strict` on the child and the doctor run |
 | 002-aside-catalog-and-playbook-v2 | 003-hub-routing-aside-first | Catalog and playbook roots list every entry | `validate.sh --strict` on the child and the link checks |
+| 003-hub-routing-aside-first | 004-alignment-findings-remediation | Every finding of the two reports is fixed or recorded with its evidence, and the packet gates are green | `validate.sh --strict` on the child, the four playbook packages, the routing gates and the 22-prompt replay |
 <!-- /ANCHOR:phase-map -->
 
 ---

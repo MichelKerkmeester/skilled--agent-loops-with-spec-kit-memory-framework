@@ -8,7 +8,7 @@ trigger_phrases:
   - "hub versus standalone skill class"
 importance_tier: normal
 contextType: implementation
-version: 1.2.13.0
+version: 1.2.14.0
 ---
 
 # Skill Root Metadata Contract
@@ -52,8 +52,8 @@ Classification deliberately ignores every other file, including generated output
 
 | Class | Roots |
 | --- | --- |
-| **H** (8) | `cli-classifier`, `cli-external-orchestration`, `mcp-browser-use`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `system-deep-loop` |
-| **S** (5) | `mcp-code-mode`, `sk-git`, `sk-prompt`, `system-skilled-advisor`, `system-spec-kit` |
+| **H** (9) | `cli-classifier`, `cli-external-orchestration`, `mcp-browser-use`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `system-deep-loop`, `system-skilled-bots` |
+| **S** (6) | `mcp-code-mode`, `sk-git`, `sk-prompt`, `system-skilled-advisor`, `system-skilled-doctor`, `system-spec-kit` |
 
 ---
 

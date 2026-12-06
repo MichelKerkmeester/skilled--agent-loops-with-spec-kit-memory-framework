@@ -1,7 +1,7 @@
 ---
 title: "BDG-015 -- Dual-instance parallel"
 description: "This scenario validates driving both isolated instances, `chrome_devtools_1` and `chrome_devtools_2`, from one `call_tool_chain` for `BDG-015`. It confirms each instance navigates and writes its own valid PNG."
-version: 1.0.2.0
+version: 1.0.4.0
 ---
 
 # BDG-015 -- Dual-instance parallel
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario validates one Code Mode run that drives two isolated MCP browser instances, `chrome_devtools_1` and `chrome_devtools_2`, for `BDG-015`. Each instance navigates to its own URL and writes its own screenshot file. A separate filesystem check confirms both files are valid PNGs. The calls run one after another. Code Mode wraps the code in a plain function, so a top-level `await` fails with `await is only valid in async functions`. Each tool call blocks until it returns, so `Promise.all` adds no concurrency and this scenario does not measure any. This scenario depends on CM-014..CM-016 (Chrome via Code Mode).
+This scenario validates one Code Mode run that drives two isolated MCP browser instances, `chrome_devtools_1` and `chrome_devtools_2`, for `BDG-015`. Each instance navigates to its own URL and writes its own screenshot file. A separate filesystem check confirms both files are valid PNGs. The calls run one after another. A tool call returns its result directly and needs no `await`. `@utcp/code-mode` 1.2.12 accepts a top-level `await`, and an earlier server build failed on one with `await is only valid in async functions`. Each tool call blocks until it returns, so `Promise.all` adds no concurrency and this scenario does not measure any. This scenario depends on CM-014..CM-016 (Chrome via Code Mode).
 
 ### Why This Matters
 
@@ -70,7 +70,7 @@ Capture the Code Mode script, the returned object with its logs, and the `ls -la
 
 ### Failure Triage
 
-1. If the logs show `await is only valid in async functions`: the script still uses `await`. Drop it, since Code Mode tool calls are synchronous. A failed run still returns `success: true` with `result: null`, so read the logs, not the success flag.
+1. If the logs show `await is only valid in async functions`: the Code Mode server is a build older than `@utcp/code-mode` 1.2.12, which accepts a top-level `await`. Drop the `await`, since a tool call returns its result directly, or update the server. A failed run still returns `success: true` with `result: null`, so read the logs, not the success flag.
 2. If one call throws "manual not found" for `chrome_devtools_2`: the second MCP is not registered. Cross-reference CM-005 (manual-namespace contract) and confirm `.utcp_config.json` includes `chrome_devtools_2` with `--isolated=true`.
 3. If both files exist but show the same page: the instances are not isolated. Confirm each manual launches its own browser process.
 

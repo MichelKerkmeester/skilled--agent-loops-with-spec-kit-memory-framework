@@ -14,9 +14,20 @@ mod common;
 #[path = "chat/support.rs"]
 mod support;
 
+use std::sync::{Arc, Mutex};
+
+use ratatui::backend::CrosstermBackend;
+use ratatui::layout::Rect;
+use ratatui::{Terminal, TerminalOptions, Viewport};
+use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+
 use bots_tui::ids::Surface;
+use bots_tui::keys::Key;
 use bots_tui::model::Transcript;
-use bots_tui::state::{Payload, State};
+use bots_tui::screens;
+use bots_tui::state::{Msg, Payload, State};
+use bots_tui::update::update;
+use bots_tui::Options;
 
 /// A size tall enough that every turn of the longest reply fits on screen at once.
 const TALL: (u16, u16) = (140, 400);
@@ -281,4 +292,238 @@ fn empty_reply_draws_a_placeholder_for_both_blank_replies() {
         "the empty reply and the whitespace-only reply each draw one placeholder"
     );
     assert_drawn(&rows, "❯ any flaky tests left in the last CI run?");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// THE FRAME TWO DRAWS WRITE, REPLAYED INTO A TERMINAL
+// ───────────────────────────────────────────────────────────────────
+
+/// The size the keycap row was measured at, wide enough that the reply that holds the keycaps
+/// sits inside the pane and the transcript runs past it.
+const MEASURED: (u16, u16) = (100, 50);
+
+/// A writer that keeps every byte a frame writes, so a test can replay the stream.
+struct Sink(Arc<Mutex<Vec<u8>>>);
+
+impl std::io::Write for Sink {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.0
+            .lock()
+            .expect("the sink lock is not poisoned")
+            .extend_from_slice(buf);
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// The bytes two frames write: the fixture's transcript as it stands, then one PgUp up.
+///
+/// Both frames go through the terminal's own diff and the crossterm backend, so the second
+/// stream is the incremental write a scrolled screen sends, not a fresh frame.
+fn scrolled_bytes(state: &mut State, (cols, rows): (u16, u16)) -> Vec<u8> {
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    // A fixed viewport names its area, so the backend never asks a real terminal how big it is.
+    let mut terminal = Terminal::with_options(
+        CrosstermBackend::new(Sink(Arc::clone(&bytes))),
+        TerminalOptions {
+            viewport: Viewport::Fixed(Rect::new(0, 0, cols, rows)),
+        },
+    )
+    .expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
+        .expect("the first frame draws");
+    update(state, Msg::Key(Key::PageUp));
+    terminal
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
+        .expect("the scrolled frame draws");
+    let written = bytes.lock().expect("the sink lock is not poisoned").clone();
+    written
+}
+
+/// A printed run split into the glyphs a terminal shows, each with the width it takes.
+///
+/// A variation selector, a combining mark and a zero-width joiner carry no column of their own,
+/// so each joins the glyph before it and the joined glyph takes the width the whole run of them
+/// shows in.
+fn glyphs(run: &str) -> Vec<(String, usize)> {
+    let mut glyphs: Vec<(String, usize)> = Vec::new();
+    for c in run.chars() {
+        let joins = match glyphs.last() {
+            Some((last, _)) => last.ends_with('\u{200d}') || UnicodeWidthChar::width(c) == Some(0),
+            None => false,
+        };
+        match glyphs.last_mut() {
+            Some((last, width)) if joins => {
+                last.push(c);
+                *width = UnicodeWidthStr::width(last.as_str()).max(1);
+            }
+            _ => glyphs.push((
+                c.to_string(),
+                UnicodeWidthChar::width(c).unwrap_or(0).max(1),
+            )),
+        }
+    }
+    glyphs
+}
+
+/// The text one frame row shows, the blank cell under a wide glyph contributing nothing.
+///
+/// Every covered cell in a drawn row holds one space, so the columns a glyph takes are dropped
+/// by one per column the glyph covers.
+fn shown_row(row: &str) -> String {
+    let mut shown = String::new();
+    let mut covered = 0;
+    for (glyph, width) in glyphs(row) {
+        if covered > 0 {
+            covered -= 1;
+            continue;
+        }
+        shown.push_str(&glyph);
+        covered = width.saturating_sub(1);
+    }
+    shown
+}
+
+/// A terminal grid as a frame's bytes leave it: a cursor the writes move, and every glyph printed
+/// at that cursor taking the columns it shows in.
+struct Screen {
+    cols: usize,
+    cells: Vec<Vec<Option<String>>>,
+    x: usize,
+    y: usize,
+}
+
+impl Screen {
+    /// A grid of untouched cells at one size.
+    fn new((cols, rows): (u16, u16)) -> Self {
+        Self {
+            cols: usize::from(cols),
+            cells: vec![vec![None; usize::from(cols)]; usize::from(rows)],
+            x: 0,
+            y: 0,
+        }
+    }
+
+    /// Takes one stream of bytes the way a terminal takes it: a cursor move lands the cursor,
+    /// and a printed glyph starts at the cursor and leaves it on the column after its last.
+    ///
+    /// Every escape sequence whose last byte is not `H` sets a colour or an attribute, so it
+    /// moves nothing.
+    fn replay(&mut self, bytes: &[u8]) {
+        let chars: Vec<char> = String::from_utf8_lossy(bytes).chars().collect();
+        let mut at = 0;
+        while at < chars.len() {
+            if chars[at] == '\u{1b}' && chars.get(at + 1) == Some(&'[') {
+                let mut end = at + 2;
+                while end < chars.len() && !('\u{40}'..='\u{7e}').contains(&chars[end]) {
+                    end += 1;
+                }
+                if chars.get(end) == Some(&'H') {
+                    let params: String = chars[at + 2..end].iter().collect();
+                    let mut parts = params.split(';');
+                    let row = parts.next().and_then(|value| value.parse().ok());
+                    let col = parts.next().and_then(|value| value.parse().ok());
+                    self.y = usize::from(row.unwrap_or(1u16).saturating_sub(1));
+                    self.x = usize::from(col.unwrap_or(1u16).saturating_sub(1));
+                }
+                at = end + 1;
+                continue;
+            }
+            let mut end = at;
+            while end < chars.len() && chars[end] != '\u{1b}' {
+                end += 1;
+            }
+            let run: String = chars[at..end].iter().collect();
+            for (glyph, width) in glyphs(&run) {
+                self.print(&glyph, width);
+            }
+            at = end;
+        }
+    }
+
+    /// Prints one glyph at the cursor and leaves the cursor on the column after it.
+    fn print(&mut self, glyph: &str, width: usize) {
+        if self.y >= self.cells.len() || self.x >= self.cols {
+            return;
+        }
+        let row = &mut self.cells[self.y];
+        // A glyph printed over a wide glyph's own first column leaves that glyph with no second
+        // column, so the column it covered shows blank.
+        let start = self.x;
+        if let Some(drawing) = row[start].clone() {
+            for step in 1..UnicodeWidthStr::width(drawing.as_str()).max(1) {
+                if start + step < self.cols {
+                    row[start + step] = Some(" ".to_string());
+                }
+            }
+        }
+        // A glyph printed over another one's covered column leaves that one with no first
+        // column either.
+        if row[start].as_deref() == Some("") && start > 0 {
+            row[start - 1] = Some(" ".to_string());
+        }
+        let mut last = start;
+        for step in 0..width {
+            let column = start + step;
+            if column >= self.cols {
+                break;
+            }
+            row[column] = Some(if step == 0 {
+                glyph.to_string()
+            } else {
+                String::new()
+            });
+            last = column;
+        }
+        self.x = last + 1;
+    }
+
+    /// The text one row shows, the columns a wide glyph covers contributing nothing.
+    fn row(&self, row: usize) -> String {
+        let Some(cells) = self.cells.get(row) else {
+            return String::new();
+        };
+        cells
+            .iter()
+            .map(|cell| match cell {
+                Some(symbol) => symbol.as_str(),
+                None => " ",
+            })
+            .collect()
+    }
+}
+
+/// A keycap row keeps every character after it when a scroll writes the frame as a diff over the
+/// frame before it.
+///
+/// The fixture's reply reads `1️⃣ リリース候補…` on one row. A diff that writes the keycap's
+/// covered column as a blank leaves the terminal's cursor one column behind where the cell list
+/// says it is, so the write that follows lands on the character after the space and takes it.
+#[test]
+fn a_keycap_row_keeps_every_character_after_a_scroll() {
+    let mut state = state_with("cjk-and-emoji.json", MEASURED);
+    let bytes = scrolled_bytes(&mut state, MEASURED);
+    let mut screen = Screen::new(MEASURED);
+    screen.replay(&bytes);
+    let drawn = support::draw_frame(&state, MEASURED.0, MEASURED.1);
+    let row = drawn
+        .iter()
+        .position(|row| row.replace(' ', "").contains("朝会のメモは三件です"))
+        .expect("the scrolled frame draws the reply that holds the keycaps");
+    assert_eq!(
+        screen.row(row),
+        shown_row(&drawn[row]),
+        "the scrolled write lost a character from row {row}"
+    );
+    assert!(
+        screen
+            .row(row)
+            .contains("1️⃣ リリース候補の切り出し、2️⃣ ダッシュボードの描画崩れ、3️⃣"),
+        "row {row} drew {:?}",
+        screen.row(row)
+    );
 }

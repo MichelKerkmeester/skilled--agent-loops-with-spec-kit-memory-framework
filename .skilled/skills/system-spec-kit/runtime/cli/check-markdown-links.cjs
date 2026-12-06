@@ -85,7 +85,18 @@ const ALLOWLIST = new Set([
 // ───────────────────────────────────────────────────────────────────
 // 3. HELPERS
 // ───────────────────────────────────────────────────────────────────
-function excluded(p) { return EXCLUDE_SEGMENTS.some((seg) => p.includes(seg)); }
+// Runtime state is gitignored except each folder's own README, so a clean clone holds only
+// those READMEs. Anything deeper is local residue whose links were never meant to resolve.
+function isUntrackedRuntimeState(p) {
+  const rest = p.split(path.sep).join('/').split('/.state/')[1];
+  if (rest === undefined) return false;
+  const parts = rest.split('/');
+  return parts.length > 2 || (parts.length === 2 && parts[1] !== 'README.md');
+}
+
+function excluded(p) {
+  return EXCLUDE_SEGMENTS.some((seg) => p.includes(seg)) || isUntrackedRuntimeState(p);
+}
 
 function walk(dir, out) {
   let entries;

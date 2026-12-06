@@ -69,16 +69,17 @@ REQ_INIT='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersi
 REQ_NOTE='{"jsonrpc":"2.0","method":"notifications/initialized"}'
 REQ_LIST='{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 
-(
-  { printf '%s\n' "$REQ_INIT"; sleep 1; printf '%s\n' "$REQ_NOTE" "$REQ_LIST"; sleep 3; } \
-    | aside mcp >"$probe_out" 2>"$probe_err"
-) &
+aside mcp >"$probe_out" 2>"$probe_err" \
+  < <(printf '%s\n' "$REQ_INIT"; sleep 1; printf '%s\n' "$REQ_NOTE" "$REQ_LIST"; sleep 3) &
 probe_pid=$!
 waited=0
 while kill -0 "$probe_pid" 2>/dev/null && [ "$waited" -lt 30 ]; do
   sleep 0.5
   waited=$((waited + 1))
 done
+# $! is `aside mcp` itself, so the signal reaches the server and not a wrapper.
+# Its own children go first, because a killed parent would orphan them.
+pkill -P "$probe_pid" 2>/dev/null || true
 kill "$probe_pid" 2>/dev/null || true
 wait "$probe_pid" 2>/dev/null || true
 

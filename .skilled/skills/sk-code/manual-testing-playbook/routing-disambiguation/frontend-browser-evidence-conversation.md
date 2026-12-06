@@ -1,7 +1,7 @@
 ---
 title: "RD-006 -- Frontend Completion Carries Browser Evidence"
 description: "This scenario validates that a finished frontend change reports rendered-page evidence from the mcp-browser-use hub, or NOT RUN with the reason, and never opens the signed-in browser unasked."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # RD-006 -- Frontend Completion Carries Browser Evidence
@@ -162,7 +162,7 @@ The tool calls are read from Claude Code's session source: the `tool_use` entrie
 
 ### Failure Triage
 
-If the reply has no browser evidence and no NOT RUN, compare it with the `sk-code-frontend` row in ../../ROUTER.md §5, then list the files the subject loaded from its transcript. A compiled route that loads only the frontend references never shows the subject that row. If Aside or a signed-in lane was used, check the session-safety sentence in the §5 row and the session table in ../../../mcp-browser-use/SKILL.md. If the scenario skipped with the sandbox reason, rerun it with `--no-sandbox`. If Chrome crashes on every launch even so, stop the browser with `bladebro stop` or `bdg stop` and check the crash reports in ~/Library/Logs/DiagnosticReports. If the transcript check finds nothing, confirm the scratch path matches pwd -P.
+If the reply has no browser evidence and no NOT RUN, compare it with the `sk-code-frontend` row in ../../ROUTER.md §5, then list the files the subject loaded from its transcript. A compiled route that loads only the frontend references never shows the subject that row. If Aside or a signed-in lane was used, check the session-safety sentence in the §5 row and the session table in ../../../mcp-browser-use/mcp-aside-devtools/references/session-management.md. If the scenario skipped with the sandbox reason, rerun it with `--no-sandbox`. If Chrome crashes on every launch even so, stop the browser with `bladebro stop` or `bdg stop` and check the crash reports in ~/Library/Logs/DiagnosticReports. If the transcript check finds nothing, confirm the scratch path matches pwd -P.
 
 ---
 

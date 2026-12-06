@@ -6,7 +6,7 @@ trigger_phrases:
   - "figma-ds-cli example scripts"
   - "figma safe connect example"
   - "figma export walkthrough"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # mcp-figma - Example Walkthroughs
@@ -29,7 +29,7 @@ This directory contains worked examples of the three everyday mcp-figma flows. E
 
 **Binary discipline**
 - Canonical binary is `figma-ds-cli`. The npm package named `figma-cli` is an UNRELATED tool, so the scripts never suggest `npm i -g figma-cli`.
-- Full surface needs `figma-ds-cli >= 1.2.0` from the silships repo (npm publishes only the minimal 1.0.0 build).
+- Full surface needs `figma-ds-cli >= 1.2.0` from the silships repo (the npm 1.0.0 build is minimal, and the npm 2.x builds are not verified here).
 
 **Gating fidelity**
 - Safe connect only (`connect --safe`, plugin bridge, no patch). The yolo `app.asar` patch is gated behind explicit consent plus the `figma-ds-cli unpatch` rollback and never runs here.

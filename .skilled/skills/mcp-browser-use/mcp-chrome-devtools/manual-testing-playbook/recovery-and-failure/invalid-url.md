@@ -1,7 +1,7 @@
 ---
 title: "BDG-020 -- Invalid URL"
 description: "This scenario validates the invalid-URL error path for `BDG-020`. It focuses on confirming `bdg <bad-url>` exits non-zero and stderr names the URL parse failure."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BDG-020 -- Invalid URL
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario validates the invalid-URL error path for `BDG-020`. It focuses on confirming `bdg not-a-url` (a string that does not parse as a URL) exits non-zero and stderr indicates a URL parse failure or invalid input — rather than silently spawning a browser that navigates nowhere.
+This scenario validates the invalid-URL error path for `BDG-020`. It focuses on confirming `bdg "fake url"`, an input with a space in it, exits non-zero and names the invalid format, instead of spawning a browser that navigates nowhere. A bare token such as `not-a-url` is not invalid to `bdg` 0.6.10: it prepends `http://` and starts a session against `http://not-a-url/`.
 
 ### Why This Matters
 
@@ -24,7 +24,7 @@ A typo or shell-escaping mistake (`bdg https//example.com` missing a colon, `bdg
 
 Operators run the exact prompt and command sequence for `BDG-020` and confirm the expected signals without contradictory evidence.
 
-- Objective: Verify `bdg not-a-url 2>&1` exits non-zero and stderr contains a URL parse / invalid input indication.
+- Objective: Verify `bdg "fake url" 2>&1` exits non-zero and the output contains an invalid-format indication.
 - Real user request: `"What happens if I typo the URL when starting bdg?"`
 - Prompt: `Start bdg with an invalid URL and confirm the URL parse error is clear.`
 - Expected execution process: run a single CLI command with a guaranteed-invalid URL; capture exit code and stderr; assert non-zero exit and parse-error message.
@@ -43,12 +43,12 @@ Operators run the exact prompt and command sequence for `BDG-020` and confirm th
 ### Commands
 
 1. Precondition: a real browser is installed (otherwise this would conflate with BDG-019); confirm with `bash: which google-chrome chromium-browser chromium 2>&1`
-2. `bash: bdg not-a-url 2>&1; echo "EXIT=$?"`
-3. `bash: bdg not-a-url 2>&1 | grep -iE "(url|invalid|parse|scheme|not.a.url)"`
+2. `bash: bdg "fake url" 2>&1; echo "EXIT=$?"`
+3. `bash: bdg "fake url" 2>&1 | grep -iE "(invalid url format|contains spaces)"`
 
 ### Expected
 
-- Step 2: exit code != 0
+- Step 2: exit code != 0. On `bdg` 0.6.10 the exit code is 80 and the output reads `Error: Invalid URL format: 'fake url' (contains spaces)`
 - Step 3: at least one match for the parse-error pattern; exit code 0 (the grep)
 
 ### Evidence
@@ -62,7 +62,7 @@ Capture full stderr, exit code, and the grep match.
 
 ### Failure Triage
 
-1. If exit code 0: bdg may be passing the raw string to Chrome which interprets it as a search query — confirm by running `bash: bdg status 2>&1` after the bad invocation; if a session is active, bdg silently accepted the input. Always run `bdg stop` after this scenario to avoid leaking a session (cross-reference BDG-022).
+1. If exit code 0: the input was not invalid to `bdg`. A bare token such as `not-a-url` or `https//example.com` is normalized to `http://<token>` and accepted, so only an empty string, a space, a truncated query or an illegal host character fails. Confirm by running `bash: bdg status 2>&1` after the bad invocation; if a session is active, bdg silently accepted the input. Always run `bdg stop` after this scenario to avoid leaking a session (cross-reference BDG-022).
 2. If exit code != 0 but stderr is opaque: capture for bug report; verify with a clearly-bad fixture like `bash: bdg "" 2>&1` (empty) and `bash: bdg "ftp://" 2>&1` (incomplete URL) — comparing all three failure modes pinpoints whether the validator is missing or just produces poor messages.
 
 ---

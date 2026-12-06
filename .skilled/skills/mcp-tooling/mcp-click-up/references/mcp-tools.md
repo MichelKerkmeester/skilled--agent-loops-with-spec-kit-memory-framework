@@ -13,7 +13,7 @@ trigger_phrases:
   - "clickup doc divider gap"
 importance_tier: "normal"
 contextType: "implementation"
-version: 1.1.21.0
+version: 1.1.22.0
 ---
 
 # Official ClickUp MCP Tools Reference
@@ -303,7 +303,7 @@ This section describes the `clickup_official` manual only. The claude.ai ClickUp
 
 ## 7. INVOCATION PATTERN (CODE MODE)
 
-Call the `mcp__code_mode__call_tool_chain` tool with one `code` string. Inside that string, every registered tool is a function. In this repository's Code Mode, top-level `await` is rejected, and a value returned from an async function comes back as `{}`. So wrap the calls in an async function and print what you need with `console.log`. The tool's result is `{ success, logs }`.
+Call the `mcp__code_mode__call_tool_chain` tool with one `code` string. Inside that string, every registered tool is a function. Tool calls return their result directly. Code Mode wraps the code in an async function (`@utcp/code-mode` 1.2.12), so a top-level `await` runs and a returned value arrives intact in `result`. An earlier server build rejected top-level `await` and returned `{}`, so the pattern below wraps the calls in an async function and prints with `console.log`, which works on both. The tool's result is `{ success, result, logs }`.
 
 ```typescript
 // The `code` string passed to mcp__code_mode__call_tool_chain

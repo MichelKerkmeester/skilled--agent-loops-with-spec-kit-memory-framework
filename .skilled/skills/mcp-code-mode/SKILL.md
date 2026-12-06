@@ -103,7 +103,7 @@ This helps with usage tracking and debugging.
 
 1. Discover tools with `search_tools()` or `list_tools()`.
 2. Confirm exact callable syntax with `tool_info()`.
-3. Execute `call_tool_chain()` with `{manual_name}.{manual_name}_{tool_name}` calls. The code runs inside a non-async function and tool calls return their result directly, so call them without `await`. A top-level `await` fails with "await is only valid in async functions". Keep `await` for promises inside an inner `async` function.
+3. Execute `call_tool_chain()` with `{manual_name}.{manual_name}_{tool_name}` calls. Tool calls return their result directly, so they need no `await`. The server wraps the code in an async function (`@utcp/code-mode` 1.2.12), so a top-level `await` on a real promise also runs, and the value the code returns arrives in `result`. An earlier server build rejected a top-level `await`.
 4. Return structured state from the TypeScript block.
 
 Full multi-tool examples live in [references/workflows.md](references/workflows.md).

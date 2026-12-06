@@ -97,25 +97,47 @@ function sharingSkillCounts(projection: AdvisorProjection): Map<string, number> 
   const cached = sharingSkillsByProjection.get(projection);
   if (cached) return cached;
   const counts = new Map<string, number>();
-  for (const skill of projection.skills) {
-    if (skill.kind !== 'skill') continue;
+  for (const skill of sharedSkills(projection)) {
     for (const token of lexicalVocabulary(skill)) counts.set(token, (counts.get(token) ?? 0) + 1);
   }
   sharingSkillsByProjection.set(projection, counts);
   return counts;
 }
 
+// The skills every checkout carries. A privately linked skill ("local-*") is
+// scored like any other, but it is left out of the rarity count: it lists none
+// of the shared skills' words, so counting it would only raise the limit and
+// make a word rare in one checkout that is common in the next.
+function sharedSkills(projection: AdvisorProjection): ProjectedSkill[] {
+  return projection.skills.filter((skill) => skill.kind === 'skill' && !skill.id.startsWith('local-'));
+}
+
+// Verbs that open a request in any domain. A skill that happens to be the only
+// one listing "open" or "copy" is not named by them: "open file" asks an editor
+// and "copy the file" a shell. Verbs that carry a domain ("click", "push",
+// "fetch") are left out, because a prompt holding one does point at its skill.
+const ORDINARY_VERBS: ReadonlySet<string> = new Set([
+  'bring', 'call', 'choose', 'clear', 'copy', 'cut', 'drop', 'find', 'keep',
+  'load', 'look', 'make', 'move', 'open', 'put', 'read', 'select', 'set',
+  'show', 'take', 'turn',
+]);
+
 // A lexical score names a skill for the confidence floor only when the prompt
 // holds one of the skill's words that few skills list. Synonyms widen recall for
 // ranking, and "run", "check" or "mode" sit in many skills' metadata, so a prompt
-// carrying only those names none of them. Command entries are left out of the
-// count, because each one repeats its owner's words.
+// carrying only those names none of them. An ordinary verb names none either,
+// however few skills list it. Command entries are left out of the count, because
+// each one repeats its owner's words, and so are privately linked skills.
 export function promptHoldsDistinctiveWord(prompt: string, skill: ProjectedSkill, projection: AdvisorProjection): boolean {
   const counts = sharingSkillCounts(projection);
-  const skillCount = projection.skills.filter((entry) => entry.kind === 'skill').length;
+  const skillCount = sharedSkills(projection).length;
   const maxSharing = Math.max(1, Math.floor(skillCount * SCORING_CALIBRATION.confidence.lexicalAnchorMaxSkillShare));
   const vocabulary = lexicalVocabulary(skill);
-  return tokenizePrompt(prompt).some((token) => vocabulary.has(token) && (counts.get(token) ?? 0) <= maxSharing);
+  return tokenizePrompt(prompt).some((token) => (
+    vocabulary.has(token)
+    && !ORDINARY_VERBS.has(token)
+    && (counts.get(token) ?? 0) <= maxSharing
+  ));
 }
 
 export function scoreLexicalLane(prompt: string, projection: AdvisorProjection): LaneMatch[] {

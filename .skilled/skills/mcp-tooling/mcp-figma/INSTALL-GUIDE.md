@@ -1,7 +1,7 @@
 ---
 title: "mcp-figma Installation Guide"
 description: "Installation and verification of the silships figma-ds-cli binary that drives Figma Desktop from the terminal, plus the safe MCP setup."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # mcp-figma Installation Guide
@@ -69,7 +69,7 @@ Not working? Go to [Troubleshooting](#9-troubleshooting).
 | --------------- | --------------------------------------------------------------------------- |
 | **GitHub**      | [silships/figma-cli](https://github.com/silships/figma-cli)                 |
 | **npm (CLI)**   | `figma-ds-cli`                                                              |
-| **npm (full)**  | `1.2.0` is repo `main` only, unpublished on npm                            |
+| **npm (full)**  | `1.2.0` is repo `main` only. npm lists `1.0.0` and `2.1.1` to `2.4.0`, unverified here |
 | **npm (stale)** | `figma-ds-cli@1.0.0` is the only published build, minimal surface           |
 | **Optional MCP**| `figma-developer-mcp` (community Framelink, via Code Mode)                  |
 | **License**     | MIT                                                                          |

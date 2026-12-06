@@ -135,6 +135,12 @@ export const PHRASE_BOOSTS: Readonly<Record<string, readonly [string, number][]>
   'audit packet docs': [['sk-code', 1.2]],
   'audit whether': [['sk-code', 1.2]],
   'audit the': [['sk-code', 1.0]],
+  // An audit of documentation is the doc hub's own phrase, and the two-word
+  // anchor above would otherwise tie the code skill with the hub that declares it.
+  'audit the docs': [['sk-doc', 1.0], ['sk-code', -1.0]],
+  // What a skill package must contain is a skill-authoring question. The bare
+  // `json` token boost names a file format, not the code skill's work.
+  'does a skill need': [['sk-doc', 0.65], ['sk-code', -0.5]],
   'documented consistently': [['sk-code', 1]],
   'scoped correctly': [['sk-code', 1]],
   'iteration is scoped': [['sk-code', 1]],

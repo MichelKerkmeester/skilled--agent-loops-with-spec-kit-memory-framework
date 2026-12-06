@@ -6,9 +6,10 @@ title: 'REPL routing'
 description: "This scenario validates the ROUTER.md Smart Router's REPL intent for `AD-R02`. It confirms a deterministic, evidence-oriented Playwright-flavored prompt scores REPL and loads exactly RESOURCE_MAP['REPL']."
 expected_intent: REPL
 expected_resources:
+  - references/repl-api.md
   - references/aside-cli-reference.md
   - references/session-management.md
-version: 1.1.5.0
+version: 1.1.6.0
 ---
 
 # AD-R02: REPL routing
@@ -21,14 +22,13 @@ This document captures the routing-recall contract, execution process, source an
 
 This scenario validates that the `mcp-aside-devtools` Smart Router's `REPL` intent signal fires on a
 deterministic, evidence-oriented browser-automation request, and that the router loads exactly
-`RESOURCE_MAP["REPL"]` — the same two resources as `TASK`, `references/aside-cli-reference.md` and
-`references/session-management.md` — per `../../ROUTER.md` §3.
+`RESOURCE_MAP["REPL"]`: `references/repl-api.md` plus the two resources `TASK` loads, `references/aside-cli-reference.md` and
+`references/session-management.md`, per `../../ROUTER.md` §3.
 
 ### Why This Matters
 
 `REPL` is the router's deterministic, proof-friendly lane (`aside repl "<JavaScript>"`), distinct
-from the outcome-oriented `TASK` lane even though both intents currently map to the same resource
-pair. Confirming `REPL` still resolves correctly on its own keyword set (`repl`, `playwright`,
+from the outcome-oriented `TASK` lane even though the two intents share two of their three resources. Confirming `REPL` still resolves correctly on its own keyword set (`repl`, `playwright`,
 `snapshot`, `screenshot`, `opentab`) keeps that distinction legible even where the loaded resources
 happen to overlap with `TASK`.
 
@@ -40,7 +40,7 @@ Operators confirm the exact prompt scores `REPL` under `../../ROUTER.md` §3's w
 that the router's `RESOURCE_MAP["REPL"]` entry matches this scenario's declared `expected_resources`.
 
 - Objective: confirm the prompt's keyword overlap with `INTENT_SIGNALS["REPL"]` selects `REPL` as the
-  top-scoring intent, and that both mapped resources exist on disk.
+  top-scoring intent, and that all three mapped resources exist on disk.
 - Real user request: `Use the deterministic repl with playwright helpers to openTab the page, take a snapshot, and save a screenshot as evidence.`
 - Prompt: `Use the deterministic repl with playwright helpers to openTab the page, take a snapshot, and save a screenshot as evidence.`
 
@@ -53,11 +53,11 @@ Use the deterministic repl with playwright helpers to openTab the page, take a s
   prompt and selects `REPL` because `repl`, `deterministic`, `playwright`, `open tab`, `snapshot`,
   `screenshot`, and `evidence` are all literal `INTENT_SIGNALS["REPL"]` keywords at weight 4 each.
 - Expected signals: `../../ROUTER.md` §3 lists `REPL` in `INTENT_SIGNALS` with those keywords;
-  `RESOURCE_MAP["REPL"]` names exactly `references/aside-cli-reference.md` and
-  `references/session-management.md`; both files exist.
+  `RESOURCE_MAP["REPL"]` names exactly `references/repl-api.md`, `references/aside-cli-reference.md` and
+  `references/session-management.md`; all three files exist.
 - Desired user-visible outcome: the router states plainly that this request routes to `REPL` and
-  bundles the CLI reference plus the session-management model before answering.
-- Pass/fail: PASS if `../../ROUTER.md` §3 names the matched `REPL` keywords and both mapped resources exist;
+  bundles the REPL API reference, the CLI reference and the session-management model before answering.
+- Pass/fail: PASS if `../../ROUTER.md` §3 names the matched `REPL` keywords and all three mapped resources exist;
   FAIL if the keyword weights or `RESOURCE_MAP["REPL"]` entry in `../../ROUTER.md` no longer matches this
   scenario's frontmatter, or either resource path is missing.
 
@@ -76,23 +76,24 @@ Use the deterministic repl with playwright helpers to openTab the page, take a s
 3. `sed -n '/^RESOURCE_MAP = {/,/^}/p' .skilled/skills/mcp-browser-use/mcp-aside-devtools/ROUTER.md`
 4. `test -e .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-cli-reference.md && echo "OK references/aside-cli-reference.md" || echo "MISS references/aside-cli-reference.md"`
 5. `test -e .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/session-management.md && echo "OK references/session-management.md" || echo "MISS references/session-management.md"`
+6. `test -e .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/repl-api.md && echo "OK references/repl-api.md" || echo "MISS references/repl-api.md"`
 
 ### Expected
 
 Step 1 shows `expected_intent: REPL`. Step 2's output lists `"REPL"` with keywords including `repl`,
 `deterministic`, `playwright`, `snapshot`, `screenshot`, and `opentab`/`open tab` at weight 4. Step 3's
-output shows `"REPL": ["references/aside-cli-reference.md", "references/session-management.md"]`.
-Steps 4-5 both print `OK`.
+output shows `"REPL": ["references/repl-api.md", "references/aside-cli-reference.md", "references/session-management.md"]`.
+Steps 4-6 all print `OK`.
 
 ### Evidence
 
-Command transcript from steps 1-5; the `INTENT_SIGNALS["REPL"]`/`RESOURCE_MAP["REPL"]` excerpts from
+Command transcript from steps 1-6; the `INTENT_SIGNALS["REPL"]`/`RESOURCE_MAP["REPL"]` excerpts from
 steps 2-3 with the matched keywords highlighted.
 
 ### Pass / Fail
 
-- **Pass**: `../../ROUTER.md` §3 names the matched `REPL` keywords and `RESOURCE_MAP["REPL"]` lists both
-  resources, and both resource paths exist.
+- **Pass**: `../../ROUTER.md` §3 names the matched `REPL` keywords and `RESOURCE_MAP["REPL"]` lists all three
+  resources, and all three resource paths exist.
 - **Fail**: the keyword set or resource map in `../../ROUTER.md` §3 no longer matches this scenario's
   frontmatter, or a resource path does not resolve.
 

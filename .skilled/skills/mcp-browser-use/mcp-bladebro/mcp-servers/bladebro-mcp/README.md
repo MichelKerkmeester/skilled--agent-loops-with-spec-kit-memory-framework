@@ -6,7 +6,7 @@ trigger_phrases:
   - "bladebro utcp manual"
   - "bladebro code mode setup"
   - "register bladebro mcp"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # bladebro-mcp
@@ -48,7 +48,7 @@ jq '.manual_call_templates[] | select(.name == "bladebro")' .utcp_config.json
 
 **Step 3: Discover in Code Mode.** In a session that loaded the manual, run `list_tools()` or `search_tools("bladebro")`, then `tool_info()` on the match, and use the `Access as:` form it prints. The live macOS run found `bladebro.bladebro_{act,see,state,run,vision}`. Names can change with the installed version, so confirm them in every session.
 
-**Step 4: Call synchronously.** Code Mode wraps the code in a synchronous function, so write `return bladebro.bladebro_see({ mode: 'content', url: 'https://example.com' })`. A call written with `await` fails with `await is only valid in async functions`. Wrap browser work in `try/finally` so the stdio process closes.
+**Step 4: Call synchronously.** A tool call returns its result directly, so write `return bladebro.bladebro_see({ mode: 'content', url: 'https://example.com' })`. `await` is not needed. `@utcp/code-mode` 1.2.12 accepts it, and an earlier server build failed on it with `await is only valid in async functions`. Wrap browser work in `try/finally` so the stdio process closes.
 
 ---
 

@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside querySelector"
   - "aside dom inspection"
 last_updated: "2026-12-06"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # DOM Inspection and JS Evaluation (DevTools parity)
@@ -31,6 +31,9 @@ aside repl --agent other --title "Inspect the DOM" --file dom.js
 ```
 
 ```js
+// A fresh `aside repl` starts with `page` unset, so open a tab first.
+await openTab('https://example.com');
+
 // 1. Interactive snapshot. Recorded: object with tree, refs and diff.
 const s1 = await snapshot(page, { interactive: true });
 console.log(s1.tree);

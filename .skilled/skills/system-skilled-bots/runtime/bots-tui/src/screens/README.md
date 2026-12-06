@@ -1,6 +1,6 @@
 ---
 title: "bots-tui src/screens: what stands where and the order the frame draws in"
-description: "The screen layer of the bots-ui terminal: the band split, the draw order, the final ASCII pass, the body that picks the active tab's pane and the four pane screens."
+description: "The screen layer of the bots-ui terminal: the band split, the draw order, the last two passes over the frame, the body that picks the active tab's pane and the four pane screens."
 trigger_phrases:
   - "bots-tui screens"
   - "terminal frame draw order"
@@ -49,7 +49,9 @@ The pane draws before the command menu, so an open menu covers the body. The ans
 
 `draw` runs a fixed sequence before any band draws. It clears the whole area, which leaves a band that draws nothing as a blank row. It returns while `state.size` is still `Size::default()`, so the frame before the loop learns its size stays empty. It builds a `Theme` from the `Options`. It draws the one `TOO_SMALL` line and nothing else below `MIN_COLS` of 24 or `MIN_ROWS` of 8. Otherwise it calls `draw_shell`.
 
-`ascii_pass` is the last step, and it runs only when the theme asks for ASCII. It walks every cell of the area and gives each non-ASCII symbol the stand-in `style::ascii::ascii_symbol` holds. A symbol that covered more than one cell leaves a space in each cell to its right, so the row keeps its width. One pass is enough because every stand-in is itself ASCII.
+`ascii_pass` runs only when the theme asks for ASCII. It walks every cell of the area and gives each non-ASCII symbol the stand-in `style::ascii::ascii_symbol` holds. A symbol that covered more than one cell leaves a space in each cell to its right, so the row keeps its width. One pass is enough because every stand-in is itself ASCII.
+
+`skip_covered_columns` is the last step of every frame. It marks the blank column a wide glyph covers as one the frame's diff leaves alone, because a terminal has already carried its cursor past both of the glyph's columns by the time such a blank arrives: written as a cell of its own, the blank and the cell after it land one column to the right and take the character the row holds there. The mark changes no symbol, so no row redraws in full.
 
 `body.rs` takes the main pane, which is the body less the bots pane and the blank column after it, and returns the number of list lines the pane built. It reads `filtered_view`, so the three list panes draw the lists the tab filter leaves, and a hidden row never draws beside a selection that walked past it. It reads `first_run`, so the three list panes draw the first-run page while the repository holds no bot. It hands the body and the optional composer to `pane_frame::paint`. The caret is allowed only in `ChatMode::Typing` with no answer panel and no command menu open, so a panel never hides a cursor behind itself.
 
@@ -59,7 +61,7 @@ The pane draws before the command menu, so an open menu covers the body. The ans
 
 ```text
 src/screens/
-├── mod.rs       # the band split, the bots pane, the draw order, the size floor and the ASCII pass
+├── mod.rs       # the band split, the bots pane, the draw order, the size floor and the last two passes
 ├── body.rs      # picks the pane of the active tab and paints it in the main pane
 ├── activity.rs  # the activity pane: a title of counts, the grouped rows and the detail text
 ├── inbox.rs     # the inbox pane: a title of counts, the open and expired items and the detail text
@@ -74,9 +76,10 @@ src/screens/
 
 | File | Item | What it owns |
 |---|---|---|
-| `mod.rs` | `draw` | Clears the area, waits for the first size, builds the theme, draws the size floor or the shell and runs the ASCII pass last. |
+| `mod.rs` | `draw` | Clears the area, waits for the first size, builds the theme, draws the size floor or the shell, runs the ASCII pass and marks the covered columns last. |
 | `mod.rs` | `draw_shell` | Draws the three shell bands, the bots pane, the body and the three panels in the order above. |
 | `mod.rs` | `ascii_pass` | Gives every non-ASCII cell its stand-in and blanks the cells a wide symbol covered. |
+| `mod.rs` | `skip_covered_columns` | Marks the blank column a wide glyph covers as one the frame's diff skips, so an incremental write cannot shift the rest of the row. |
 | `body.rs` | `draw` | Picks the pane of the active tab, allows the caret and calls `pane_frame::paint` in the main pane, and returns the list line count. |
 | `activity.rs` | `activity_pane` | Builds the title of counts from the groups the tab leaves and picks the loading, error, empty, filter miss, stale or rows body. `activity_body` builds only the lines inside the window, so a payload of thousands of rows costs what a screenful costs. |
 | `inbox.rs` | `inbox_pane` | Builds the title of counts from the open, expired and closed counts and picks the body for the pane state. `EXPIRED_NOTE` is drawn under the items once one of them has expired, and the window counts its two lines. |

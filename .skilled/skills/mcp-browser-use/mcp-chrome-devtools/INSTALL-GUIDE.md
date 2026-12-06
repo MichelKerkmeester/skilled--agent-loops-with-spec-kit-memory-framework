@@ -1,7 +1,7 @@
 ---
 title: "Chrome DevTools Installation Guide"
 description: "Installation and configuration for Chrome DevTools browser debugging through the bdg CLI and the MCP fallback."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Chrome DevTools Installation Guide
@@ -454,20 +454,16 @@ Chrome's sandbox provides process isolation. Avoid disabling it unless necessary
    sudo sysctl -w kernel.unprivileged_userns_clone=1
    ```
 
-3. Disable setuid sandbox only:
+3. Disable the setuid sandbox only, on a Chrome you start yourself:
+   `bdg` 0.6.10 reads no `CHROME_FLAGS` variable and has no option for extra Chrome arguments. To run Chrome with a sandbox flag, start Chrome yourself and attach `bdg` to it:
    ```bash
-   export CHROME_FLAGS="--disable-setuid-sandbox"
+   google-chrome --remote-debugging-port=9222 --disable-setuid-sandbox about:blank &
+   bdg --chrome-ws-url "$(curl -s http://127.0.0.1:9222/json/version | jq -r .webSocketDebuggerUrl)"
    ```
 
-4. No-sandbox as a last resort:
-   ```bash
-   export CHROME_FLAGS="--no-sandbox"
-   ```
+4. No-sandbox as a last resort: the same two commands with `--no-sandbox` in place of `--disable-setuid-sandbox`.
 
-**CI/CD security flags:**
-```bash
-export CHROME_FLAGS="--disable-gpu --disable-dev-shm-usage --remote-debugging-address=127.0.0.1"
-```
+**CI/CD flags:** inside a container `bdg` adds `--disable-gpu`, `--disable-dev-shm-usage`, `--disable-software-rasterizer` and `--single-process` by itself. Any other flag goes on a Chrome you start yourself, as in step 3.
 
 | Flag                                   | Purpose                        |
 | -------------------------------------- | ------------------------------ |
@@ -584,7 +580,7 @@ bdg stop 2>&1
 
 ### Pattern 5: Single Instance (MCP Fallback)
 
-When CLI is not sufficient, use Code Mode. Tool calls inside `call_tool_chain` return their result directly, so write them without `await`. Code Mode runs the code in a non-async function and rejects a top-level `await`.
+When CLI is not sufficient, use Code Mode. Tool calls inside `call_tool_chain` return their result directly, so write them without `await`. Code Mode wraps the code in an async function (`@utcp/code-mode` 1.2.12), so a top-level `await` runs and a returned value arrives intact in `result`. An earlier server build rejected a top-level `await`.
 
 ```typescript
 call_tool_chain(`
@@ -863,9 +859,9 @@ rm -f "$SCRATCH/cookies.json"
 | Error | Cause | Fix |
 | ----- | ----- | --- |
 | `command not found: bdg` | CLI not installed or not in PATH | Run `npm install -g browser-debugger-cli@0.6.10`. Check PATH with `npm config get prefix` |
-| `Error: Could not find Chrome` | Chrome path not set or binary missing | Set `CHROME_PATH` env var. See path examples below |
+| `Error: No Chrome installations detected` | Chrome path not set or binary missing | Set `CHROME_PATH` env var. See path examples below |
 | `Error: No active session` | Session not started or crashed | Run `bdg stop 2>&1` then retry `bdg <url> 2>&1` |
-| `Failed to move to new namespace` | Linux sandbox restriction | Enable user namespaces or set `CHROME_FLAGS`. See Linux sandbox section |
+| `Failed to move to new namespace` | Linux sandbox restriction | Enable user namespaces, or start Chrome yourself with a sandbox flag and attach with `--chrome-ws-url`. See Linux sandbox section |
 | `bdg fails on Windows` | Native Windows not supported | Install WSL with `wsl --install`, then install bdg inside WSL |
 | Chrome DevTools tools missing in Code Mode | UTCP config missing or disabled | Check `.utcp_config.json`, confirm `disabled: false`, restart your session |
 | MCP server fails to start | Port conflict or config error | Run `lsof -i :9222` and kill conflicting processes |
@@ -925,11 +921,13 @@ Fix in order of preference:
 # Option 1: Enable user namespaces (preferred)
 sudo sysctl -w kernel.unprivileged_userns_clone=1
 
-# Option 2: Disable setuid sandbox only
-export CHROME_FLAGS="--disable-setuid-sandbox"
+# Option 2: Disable setuid sandbox only. bdg 0.6.10 reads no CHROME_FLAGS
+# variable, so start Chrome yourself and attach bdg to it.
+google-chrome --remote-debugging-port=9222 --disable-setuid-sandbox about:blank &
+bdg --chrome-ws-url "$(curl -s http://127.0.0.1:9222/json/version | jq -r .webSocketDebuggerUrl)"
 
-# Option 3: No sandbox (least secure, last resort)
-export CHROME_FLAGS="--no-sandbox"
+# Option 3: No sandbox (least secure, last resort): the same two commands
+# with --no-sandbox in place of --disable-setuid-sandbox.
 ```
 
 ### CLI: Windows Not Supported

@@ -7,7 +7,7 @@ description: "This scenario validates the ROUTER.md Smart Router's UNKNOWN_FALLB
 expected_intent: none
 expected_resources: []
 blindToRouterKeywords: false
-version: 1.1.4.0
+version: 1.1.5.0
 ---
 
 # AD-N01: Negative: out of domain
@@ -50,7 +50,7 @@ Draft a two-paragraph welcome email for the new marketing hire starting on Monda
 ```
 
 - Expected execution process: the router scores every intent's keyword set against the lowercased
-  prompt; none of `TASK`, `REPL`, `MCP`, `INSTALL`, or `TROUBLESHOOT`'s keywords appear, so every
+  prompt; none of the keywords of `TASK`, `REPL`, `SESSION`, `MEMORY`, `MCP`, `INSTALL` or `TROUBLESHOOT` appear, so every
   score is `0.0`, `max(scores.values() or [0]) < 0.5` is true, and the function returns
   `load_level: "UNKNOWN_FALLBACK"`, `needs_disambiguation: true`, and `resources: []`.
 - Expected signals: `../../ROUTER.md` §3's `INTENT_SIGNALS` table shows no keyword from any intent present

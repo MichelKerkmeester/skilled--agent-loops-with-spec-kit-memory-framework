@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside page.on request"
   - "aside har"
 last_updated: "2026-12-06"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Console and Network Capture (DevTools parity)
@@ -86,7 +86,7 @@ Constraints: needs a bound tab. Redact cookies and credentials from saved eviden
 |---|---|---|
 | `manual-testing-playbook/devtools-parity/console-log-capture.md` | Manual playbook | ASD-026 console read through `page.console.logs()` (SKIP-valid without a bound session) |
 | `manual-testing-playbook/devtools-parity/console-network-capture.md` | Manual playbook | ASD-018 console and network event capture on 2.26.1206.512 (SKIP-valid without a bound session) |
-| `manual-testing-playbook/probes-and-gaps/console-probe.md` | Manual playbook | ASD-012 guarded console probe for the 1.26 line |
+| `manual-testing-playbook/probes-and-gaps/console-probe.md` | Manual playbook | ASD-012 guarded console probe on 2.26.1206.512, with the 1.26 line kept as history |
 | `manual-testing-playbook/probes-and-gaps/network-probe.md` | Manual playbook | ASD-013 guarded network probe, with the HAR gap |
 
 ---
