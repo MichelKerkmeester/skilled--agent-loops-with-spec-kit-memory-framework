@@ -35,7 +35,7 @@ const lifecycleTaxonomy = requireCjs('../../../system-deep-loop/runtime/lib/deep
 
 const STOP = lifecycleTaxonomy.STOP_REASONS;
 
-/** CLI exit codes. A refusal, a run failure and a parked run each have their own. */
+/** CLI exit codes. A refusal, a run failure, a parked run and a message that waits each have their own. */
 export const EXIT_CODES = Object.freeze({
   completed: 0,
   runFailure: 1,
@@ -43,6 +43,8 @@ export const EXIT_CODES = Object.freeze({
   recursionGuard: 3,
   refused: 4,
   awaitingDecision: 5,
+  /** A chat message that was saved and queued, and runs when the bot is free. */
+  waiting: 6,
 });
 
 /** The causes a run can be refused for before dispatch, with the exit each records. */

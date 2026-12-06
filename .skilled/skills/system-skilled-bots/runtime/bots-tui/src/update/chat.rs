@@ -782,9 +782,10 @@ pub fn on_chat_sent(
                     },
                 );
             }
+            // A line saved behind a busy bot waits for that bot, so it is no line to edit.
             // A run that failed after the message was appended puts the line back, so the
             // notice's resend key sends it again, as a refused send's line is put back below.
-            let note = if matches!(ok.code, 0 | 5) {
+            let note = if matches!(ok.code, 0 | 5 | 6) {
                 None
             } else {
                 let note = restore_queued_text(state);
@@ -793,8 +794,15 @@ pub fn on_chat_sent(
             };
             match ok.warning {
                 Some(warning) => {
+                    // A line saved behind a busy bot waits rather than fails, and a reworded
+                    // sentence must not change that, so the exit code names the line.
+                    let source = if ok.code == 6 {
+                        Source::ChatWaiting
+                    } else {
+                        Source::ChatSend
+                    };
                     state.last_error = Some(StatusLine {
-                        source: Source::ChatSend,
+                        source,
                         text: warning,
                     });
                 }
@@ -802,7 +810,11 @@ pub fn on_chat_sent(
                     let kept =
                         removed > 0 && matches!(&state.last_error, Some(line) if is_notice(line));
                     if !kept
-                        && matches!(&state.last_error, Some(line) if line.source == Source::ChatSend)
+                        && matches!(
+                            &state.last_error,
+                            Some(line)
+                                if matches!(line.source, Source::ChatSend | Source::ChatWaiting)
+                        )
                     {
                         state.last_error = None;
                     }

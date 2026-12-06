@@ -18,6 +18,7 @@ mod support;
 use bots_tui::components::pane_frame::Composer;
 use bots_tui::ids::{BotId, Surface, Tab};
 use bots_tui::keys::Key;
+use bots_tui::layout::chat::chat_notice;
 use bots_tui::layout::frame::body_rect;
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::screens;
@@ -426,6 +427,80 @@ fn vr_09_transcript_starts_at_the_top_on_a_desktop() {
         pane_row(&state, &drawn, newest_turn_row(&state, &drawn)).trim(),
         format!("{} \u{b7} now", support::HELLO),
         "the newest facts line is not the last row above the ask"
+    );
+}
+
+/// A conversation of turns at four different heights, so a desktop window that cannot hold it
+/// drops whole turns and its last cut lands short of the rows it has to draw in.
+fn turns_of_different_heights() -> Transcript {
+    let messages = vec![
+        message(Role::Human, "what changed on main since yesterday?", "ada"),
+        message(
+            Role::Bot,
+            "Three merges: the lint fix, the changelog and the CI cache bump.",
+            "bot",
+        ),
+        message(
+            Role::Human,
+            "did the cache bump land\nbefore the changelog?\nI want the release note\nin the right order.\nand the digest names the\nlint fix first either way",
+            "ada",
+        ),
+        message(Role::Bot, "It landed first.", "bot"),
+        message(
+            Role::Human,
+            "then tag 1.4.0 tonight,\nand leave 1.3.9 alone\nuntil the digest runs.\nNo hurry on the notes:\nthe release can wait\na day if it must,\nand the changelog can\nfollow it tomorrow.",
+            "ada",
+        ),
+        message(Role::Bot, "Noted.", "bot"),
+    ];
+    Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages,
+    }
+}
+
+/// A desktop window that cannot hold the whole conversation ends on the newest turn, not on a blank
+/// row: the rows its last whole-turn cut left over stand above its lines. A window scrolled up
+/// spends its last row on the marker that jumps back down, and a conversation that fits whole
+/// keeps its empty rows under its lines. The turns here stand at four heights, so the cut lands
+/// short of the rows the window has and a case that read the last turn drawn would miss the air.
+#[test]
+fn vr_09_a_desktop_window_that_cannot_hold_the_conversation_ends_on_its_last_row() {
+    let state = chat_state_at(100, 30, turns_of_different_heights());
+    let drawn = draw_frame(&state, 100, 30);
+    assert!(
+        drawn.iter().any(|row| row.contains("3 earlier messages")),
+        "the window holds the whole conversation, so its cut leaves no air: {drawn:#?}"
+    );
+    let rule = top_rule_row(&drawn);
+    // The pane keeps one blank row between the transcript's lines and the composer's rule.
+    assert_eq!(
+        pane_row(&state, &drawn, rule - 1).trim(),
+        "",
+        "the row above the composer's rule is not the pane's blank: {drawn:#?}"
+    );
+    assert_eq!(
+        pane_row(&state, &drawn, rule - 2).trim(),
+        format!("{} \u{b7} now", support::HELLO),
+        "the newest facts line is not the transcript's last row: {drawn:#?}"
+    );
+
+    let mut scrolled = chat_state_at(100, 30, turns_of_different_heights());
+    update(&mut scrolled, Msg::Key(Key::Up));
+    assert!(
+        scrolled.chat_view.scroll_from_bottom > 0,
+        "the window did not scroll"
+    );
+    let drawn = draw_frame(&scrolled, 100, 30);
+    let rule = top_rule_row(&drawn);
+    assert!(
+        drawn.iter().any(|row| row.contains("Jump to bottom")),
+        "the scrolled window draws no jump marker: {drawn:#?}"
+    );
+    assert!(
+        pane_row(&scrolled, &drawn, rule - 2).contains("Jump to bottom"),
+        "the jump marker is not the transcript's last row: {drawn:#?}"
     );
 }
 
@@ -3106,6 +3181,102 @@ fn tx_06_up_recalls_history_and_the_queued_line_stays_as_typed() {
     );
 }
 
+/// A send that exits 6 saved its line and queued it behind a bot busy with another run: the line
+/// stays out of the draft, the line queued behind it goes out, the transcript is read again, and
+/// the notice row carries the CLI's own sentence with no failed mark and no resend key in either
+/// composer mode. A waiting line is no run that ended, so nothing is announced as finished or
+/// failed. The sentence says nothing about waiting, so the exit code alone is what marks the line.
+#[test]
+fn tx_06_a_send_that_waits_for_a_busy_bot_is_not_put_back() {
+    let waiting = "bots: hello is busy; the line is held for it";
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    let effects = reply(&mut state, 6, Some(waiting));
+    assert_eq!(
+        state.chat_view.draft, "",
+        "the saved line is back in the draft"
+    );
+    assert_eq!(queued_text(&state), None);
+    assert!(
+        effects.contains(&Effect::ChatSend {
+            bot: support::hello(),
+            text: "later".to_string(),
+        }),
+        "the line queued behind it goes out: {effects:?}"
+    );
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Chat,
+                ..
+            }
+        )),
+        "the saved line is read back: {effects:?}"
+    );
+    assert!(
+        state.announced.is_none() && state.finished.is_none(),
+        "a waiting line names a run that ended: {:?} {:?}",
+        state.announced,
+        state.finished
+    );
+    for mode in [ChatMode::Typing, ChatMode::Main] {
+        state.chat_view.mode = mode;
+        let (line, key) = chat_notice(&state).expect("the notice row holds the waiting line");
+        assert_eq!(line.text, waiting, "{mode:?}");
+        assert_eq!(
+            key, None,
+            "{mode:?}: the row draws its failed mark only beside a key, so a plain line has neither"
+        );
+        let frame = draw_frame(&state, 80, 24);
+        let notice = frame
+            .iter()
+            .position(|line| line.contains("the line is held for it"))
+            .unwrap_or_else(|| panic!("{mode:?} draws no notice row:\n{}", frame.join("\n")));
+        assert!(
+            !frame[notice].contains("send again") && !frame[notice].contains("Enter type"),
+            "{mode:?}: {}",
+            frame[notice]
+        );
+        assert!(
+            frame[notice]
+                .trim_start_matches([' ', '│'])
+                .starts_with("bots: hello is busy"),
+            "{mode:?}: the row draws no mark before the line: {}",
+            frame[notice]
+        );
+    }
+}
+
+/// The next send that lands clean clears the waiting notice, so the row never keeps a sentence
+/// about a line that has since run.
+#[test]
+fn tx_06_a_send_that_lands_clean_clears_the_waiting_notice() {
+    let waiting = "bots: hello is busy; the line is held for it";
+    let mut state = hello_sent();
+    reply(&mut state, 6, Some(waiting));
+    let (line, key) = chat_notice(&state).expect("the waiting notice is drawn");
+    assert_eq!(line.text, waiting);
+    assert_eq!(key, None);
+
+    type_text(&mut state, "again");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: support::hello(),
+            text: "again".to_string(),
+        }],
+        "the next line goes out"
+    );
+    reply(&mut state, 0, None);
+    assert_eq!(
+        state.last_error, None,
+        "the waiting notice outlived the line that ran"
+    );
+}
+
 /// A first send that fails sends no queued line after it: both lines go back to the draft, the
 /// failed one first, so nothing typed is lost and nothing goes out of order.
 #[test]
@@ -3941,7 +4112,7 @@ fn tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_noth
     assert_eq!(state.chat_view.draft, "ab", "a stale index inserts nothing");
 }
 
-/// The list reads every path and caps only the matches it shows (Q132), so a file that sorts past
+/// The list reads every path and caps only the matches it shows, so a file that sorts past
 /// the first 200 paths of a repository is found by typing its name, and no more than 200 matches
 /// ever stand in the list for the arrows to reach.
 #[test]
@@ -4034,7 +4205,7 @@ impl Drop for Scratch {
 
 /// In a git repository the list is `git ls-files`' tracked and untracked files less the ignored
 /// ones and every dot path, sorted, with spaces and non-ASCII names whole. Outside one the folder
-/// is walked four levels deep, dot entries left out. Neither listing is capped (Q132). A
+/// is walked four levels deep, dot entries left out. Neither listing is capped. A
 /// repository whose `git ls-files` fails gives no files.
 #[test]
 fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {

@@ -12,6 +12,7 @@ import { spawn } from 'node:child_process';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { conversationFile, readConversation } from '../lib/conversation.js';
 import { writeNeedsYouItem, needsYouExpiry } from '../lib/needs-you.js';
 import { requestStop } from '../lib/run-control.js';
 import { runBot } from '../lib/runner.js';
@@ -19,6 +20,7 @@ import { activityReport } from '../lib/status.js';
 import { BOTS_CLI, botWorld, IDENTITY, runCli, waitFor } from './runner-support.js';
 import { cleanupTemp } from './support.js';
 
+import type { ConversationMessage } from '../lib/conversation.js';
 import type { CommandBuilder } from '../lib/dispatch.js';
 import type { BotWorld } from './runner-support.js';
 
@@ -46,6 +48,13 @@ function working(world: BotWorld): number {
   const payload = activityReport({ stateRoot: world.stateRoot, now: new Date() });
   if (!payload.ok) return 0;
   return payload.value.groups.find((group) => group.id === 'working')?.rows.length ?? 0;
+}
+
+/** The messages a conversation holds, read back the way the transcript reads them. */
+function messagesOf(world: BotWorld, conversationId: string): ConversationMessage[] {
+  const file = conversationFile(world.stateRoot, IDENTITY, conversationId);
+  if (!file.ok) throw new Error(file.reason);
+  return readConversation(file.value).messages;
 }
 
 describe('bots stop', () => {
@@ -147,7 +156,8 @@ describe('a chat message to a busy bot', () => {
     const chat = await cliAsync(world, ['chat', 'manual-ok', '--message', 'Are you there?']);
     requestStop({ stateRoot: world.stateRoot, identity: IDENTITY, botId: 'manual-ok', by: 'ada' });
     await running;
-    expect(chat.status).toBe(4);
+    expect(chat.status).toBe(6);
     expect(chat.stderr).toMatch(/manual-ok is busy with another run; your message waits and runs when it is free/);
+    expect(messagesOf(world, 'manual-ok').filter((message) => message.role === 'human').map((message) => message.text)).toEqual(['Are you there?']);
   }, 60_000);
 });

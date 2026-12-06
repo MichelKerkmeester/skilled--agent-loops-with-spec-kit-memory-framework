@@ -2615,7 +2615,7 @@ fn type_filter(state: &mut State, text: &str) {
     }
 }
 
-/// Ctrl+P on the Inbox lists Enter open and r refresh beside the five verbs and no approve or deny
+/// Ctrl+P on the Inbox lists Enter open and r refresh beside the six verbs and no approve or deny
 /// entry, and Enter on Enter open opens the selected item's prompt.
 #[test]
 fn tx_14_ctrl_p_on_inbox_lists_the_inbox_keys_and_enter_open_opens_the_prompt() {

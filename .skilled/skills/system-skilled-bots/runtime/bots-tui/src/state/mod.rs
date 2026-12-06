@@ -30,7 +30,7 @@ mod palette;
 /// The list keys, filters and selection lookups of the list panes.
 mod rows;
 
-/// The status line, the outcome marks, the toasts and the counts the header, footer and banner draw.
+/// The status line, the outcome marks, the toasts and the counts the tab strip, the status bar and the pane titles draw.
 pub mod status;
 
 // ───────────────────────────────────────────────────────────────────

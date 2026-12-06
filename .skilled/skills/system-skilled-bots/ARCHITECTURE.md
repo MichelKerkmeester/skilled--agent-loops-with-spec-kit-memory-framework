@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.96.0
+version: 1.0.97.2
 ---
 
 # Architecture: system-skilled-bots
@@ -107,7 +107,7 @@ Three facts hold for every verb:
 
 - **One environment decides the state root.** Every verb except `bots schedule` resolves the identity and the state root under the environment launchd gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:3806`, `runtime/lib/installer.ts:1072`). A run still executes under the shell's environment.
 - **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:786`). The five read verbs, `status`, `activity`, `runs`, `routines` and `inbox`, load three modules through `loadLight` instead, four for `inbox` (`.skilled/bin/bots.cjs:820`, `.skilled/bin/bots.cjs:830`). The `--with` form of `inbox` loads the same light set and never the runner. A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:771`).
-- **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:203`, `runtime/lib/run-context.ts:39`).
+- **Seven exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision, 6 a chat message saved and waiting for a free bot (`.skilled/bin/bots.cjs:203`, `runtime/lib/run-context.ts:39`).
 
 **Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so with the `intake`, `grants`, `setup` and `stop` keys the CLI has 25 verbs (`.skilled/bin/bots.cjs:266`).
 
@@ -779,7 +779,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 | The skill advisor | `graph-metadata.json`, `description.json` and the compiled route | Pick this hub and one of its modes for a prompt. It runs nothing | An unknown intent falls back to a checklist that asks which mode is meant | `ROUTER.md:108` |
 | `/doctor:bots` | `scripts/bot-check.cjs` | Read a repository's `bots/` folder and name each failed invariant. Exit 0 passes, 1 names a failed invariant, 2 is a usage or setup fault | Read-only, so a failure changes nothing | `.skilled/commands/doctor/bots.md:33`, `scripts/bot-check.cjs:159` |
 | launchd | The six job kinds in section 4 | Start `bots run`, `bots drain --scheduled`, `bots channel listen <channel>`, `bots intake listen <provider>` or one of the two service jobs with a pinned environment | A job that dies before the runner writes a record still leaves its output in `agent-logs/` | `runtime/lib/state-root.ts:662` |
-| The terminal app | The CLI calls listed in section 4 | Read four payloads, a conversation list and a transcript, answer an item, send a chat message and send five verbs on one bot | A failed read shows its first stderr line. A read times out after 10 seconds and a write after 30 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42` |
+| The terminal app | The CLI calls listed in section 4 | Read four payloads, a conversation list and a transcript, answer an item, send a chat message and send six verbs on one bot | A failed read shows its first stderr line. A read times out after 10 seconds and a write after 30 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42` |
 | A chat network | A transport inside `bots channel listen` | Link a chat, answer a prompt the chat holds or start one run | A direct chat with no link can only pair by sending back the one-time code. Anything else from it is dropped | `runtime/lib/channel-link.ts:531` |
 
 **What the runtime calls out to.**
@@ -834,7 +834,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 - `bots setup` uses the same pre-parse check (`.skilled/bin/bots.cjs:2460`) `[built: first-run-setup]`.
 - `bots workflow approve` is refused by its own bar before its arguments are parsed `[built: declared-chain]`. `bots intake` is in the refused set, refused before its arguments are parsed `[built: event-intake]`.
 - `bots grants` is refused in every form before its arguments are parsed, and the standing answer is a form of `bots answer`, which is already refused `[built: grants-and-skills]`.
-- The screen's new run, pause, resume, enable and disable commands go through the CLI, so the eleven-verb check already covers them `[built: screen-commands]`.
+- The screen's new run, stop, pause, resume, enable and disable commands go through the CLI, so the twelve-verb check already covers them `[built: screen-commands]`.
 - A workflow chain does not weaken the rule. The drain process queues the next step, and the drain is not a bot's child `[built: declared-chain]`.
 - `bots runs` and `bots workflow check` are reads and stay open `[built: record-provenance]` `[built: declared-workflows]`.
 

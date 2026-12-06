@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.65.0
+version: 1.2.67.1
 ---
 
 # Skilled Bots User Guide
@@ -399,7 +399,7 @@ A kind that cannot honor the class is refused, and the line names the kinds that
 FAIL: posture-unhonorable: bots/digest/BOT.md: posture-unhonorable (cli-claude-code cannot honor sandbox workspace-write; kinds that can: cli-codex, cli-cursor, cli-deepseek-harness)
 ```
 
-`apps` names the connector servers the run may reach, by `manual_call_templates[].name` from the checkout's `.utcp_config.json`. Omit it and the run reaches no server. A name the config does not hold is refused, never dropped:
+`apps` names the connector servers the run may reach, by `manual_call_templates[].name` from the checkout's `.utcp_config.json`. Omit it and a worktree run reaches no server. A name the config does not hold is refused, never dropped:
 
 ```text
 FAIL: apps-unknown-server: bots/digest/BOT.md: gitlab
@@ -615,7 +615,7 @@ A run either finishes, fails or stops to ask you something. This section runs a 
 
 Add `--as <name>` to record who started the run. The name lands in the run record's `actor`, and `bots activity` prints it as `actor <name>`. Without the flag the run records your OS user. A name is letters, digits, dot, dash and underscore, at most 64 characters, starting with a letter or digit. A name outside that grammar is refused `bots: --as takes a name`, and outside a tty a name that is not your OS user is refused `bots: --as needs a tty`.
 
-A run ends with one of six exit codes:
+A run ends with one of seven exit codes:
 
 | Exit | Meaning |
 |---|---|
@@ -625,10 +625,13 @@ A run ends with one of six exit codes:
 | 3 | recursion guard |
 | 4 | refused before dispatch |
 | 5 | awaiting decision |
+| 6 | a chat message saved and waiting for a free bot |
 
 Exit 4 is also what a refused `bots answer` or `bots grants` returns, and those are not runs.
 
 Exit 5 is the one to watch. A run that ends there holds the bot. While the item is open, a scheduled fire is refused `bots: <id> refused before dispatch (awaiting-decision-hold)` and a queued request is quarantined `<request-id> quarantined: held-needs-you` and never replayed. Once you answer, a queued request waits until the queued resume has run, and its line reads `<request-id> deferred`.
+
+Exit 6 comes from a chat send alone. The message was written to the conversation and queued, and it runs when the bot is free, so nothing was lost.
 
 ### 4.2 Answer a bot that is waiting on you
 
@@ -706,7 +709,7 @@ bots drain
 
 `bots drain` claims every queued request once, runs it and routes the outcome. The line names the request and what happened to it: `<request-id> ran`, `<request-id> retry`, `<request-id> deferred`, `<request-id> quarantined: <reason>` or `<request-id> lost-claim`. The parked run continues from the answer.
 
-A request for a bot that is already busy waits rather than fails. The bot is busy while another run of it holds the lease, and while an answered question of it waits for its resume. The drain puts the request back in the watched folder with one more deferral and a `notBefore` 30 seconds out, doubling with each deferral up to 15 minutes. The line reads `<request-id> deferred`, and the request spends no attempt, so a long run cannot use up the request's three attempts. A later drain that finds the time has not come prints no line for it and leaves it there, so `bots drain` prints the count left in the watched folder and exits 1. A chat message waits the same way: `bots chat` prints its working line and no reply, and exits 1, and the drain that runs the message after the busy run appends its one reply to the conversation. Read it with `bots chat <id> --transcript`. A request still waiting 6 hours after it was enqueued is quarantined `wait-bound`, with `<cause> after <n> deferrals` as its detail. A failed run counts an attempt, and the request waits before its next try too: 30 seconds after the first failure and 60 after the second, and the third quarantines the request `retry-bound`.
+A request for a bot that is already busy waits rather than fails. The bot is busy while another run of it holds the lease, and while an answered question of it waits for its resume. The drain puts the request back in the watched folder with one more deferral and a `notBefore` 30 seconds out, doubling with each deferral up to 15 minutes. The line reads `<request-id> deferred`, and the request spends no attempt, so a long run cannot use up the request's three attempts. A later drain that finds the time has not come prints no line for it and leaves it there, so `bots drain` prints the count left in the watched folder and exits 1. A chat message waits the same way: `bots chat` prints its working line and no reply, and exits 6 because the line was saved and waits, and the drain that runs the message after the busy run appends its one reply to the conversation. Read it with `bots chat <id> --transcript`. A request still waiting 6 hours after it was enqueued is quarantined `wait-bound`, with `<cause> after <n> deferrals` as its detail. A failed run counts an attempt, and the request waits before its next try too: 30 seconds after the first failure and 60 after the second, and the third quarantines the request `retry-bound`.
 
 `--scope always` writes a standing grant beside the answer, so the bot can act on that kind of action without asking again. It needs `--expires <hours>`, a whole number from 1 to 24. The item above reads `other`, and a grant on `other` is refused. On an item whose kind reads `send`, ask for one:
 
@@ -1165,7 +1168,7 @@ While the conversation has no message yet, a welcome block sits in the middle of
 
 In an open ask, a click on a choice does what its number and `Enter` do: `Deny` answers at once, and the choice that stops asking for a while opens its confirm line first, which only `Enter` (or a click on `Enter confirm` on the status bar) accepts.
 
-A chat failure stands on its own row just above the message line: its mark, what went wrong and the key that acts on it, `Enter send again` for a refused send whose text is back in the line, or `r retry` (`Esc r retry` while you type) for a failed read. A click on that key does the same. The status bar at the bottom keeps the notices about the whole screen. On a short window the failure moves to the status bar. A click in the message line starts typing, and once you type it puts the caret on the character you clicked.
+A chat failure stands on its own row just above the message line: its mark, what went wrong and the key that acts on it, `Enter send again` for a send whose text is back in the line, a refused one or a run that failed, or `r retry` (`Esc r retry` while you type) for a failed read. A click on that key does the same. The status bar at the bottom keeps the notices about the whole screen. On a short window the failure moves to the status bar. A click in the message line starts typing, and once you type it puts the caret on the character you clicked.
 
 The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you type a message. A terminal sends `Alt+1` as `Esc` then the digit, so `Esc` followed by `1` does the same:
 
@@ -1441,7 +1444,7 @@ A bot reads by its alias wherever the screen names it, in the bots column and it
 
 Press `t` to rename the conversation on screen. Type or paste the title and press `Enter`; the status bar reads `Renamed to <title>` and the pane's title follows once the list is read again. `Esc` closes the prompt and runs nothing. A title that the CLI refuses keeps the old one, and its reason shows above the message line. A title may start with `-`.
 
-Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status bar and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
+Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 6 saved the line and waits for the bot, so the pane reads the conversation again and the line does not go back into the draft. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status bar and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. A send that exits 1 with a failed run puts the line back as well, although the line and the failed reply are already in the conversation, so `Enter` sends it again as a new message. `Ctrl+U` clears the draft when you do not want that. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
 The pane reads the conversation when the tab opens, when you choose a bot, on every refresh while the tab is open and after each send, each with a 10-second deadline, and it reads the conversation list when the picker opens, when a conversation's messages land before its list was read or before the list holds it, and after a rename. A read that fails keeps the messages from the last successful read on screen and says so.
 
@@ -2760,7 +2763,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <reason>: <detail>` at exit 2 | `bots workflow check` could not run the checker itself, and the reason is `checker-error` when no FAIL line explains it | run `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
 | `bots: setup-needs-tty: nothing changed` at exit 4 | `bots setup`, `bots setup --remove` or `bots channel setup` ran with no terminal, so nobody could answer the yes a write needs, and nothing was written | run it at a terminal |
 | `bots: setup-record-malformed: <path>` at exit 4 | `bots setup --check` could not parse the setup record, so it cannot tell what setup already did. A run or a removal reports the same reason inside `bots: setup-step-failed: <step>: <detail>` at exit 1 | remove that file, then run `bots setup` again |
-| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `wait-bound`, `result-event-unrecorded`, `decision-marker-empty` or the cause a run was refused for, apart from `lease-held` and `awaiting-resume-hold`, which make the request wait instead. A `wait-bound` request waited 6 hours for a bot that stayed busy | read the reason, then fix the request or the bot |
+| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `wait-bound`, `result-event-unrecorded`, `decision-marker-empty`, `postcheck-failed`, `stopped-by-operator` or the cause a run was refused for, apart from `lease-held` and `awaiting-resume-hold`, which make the request wait instead. A `wait-bound` request waited 6 hours for a bot that stayed busy | read the reason, then fix the request or the bot |
 | `bots: read failed: <what>` | a read behind a listing failed, so the list is not the whole truth. The shapes are `bots: read failed: <id> BOT.md: <reason>`, `bots: read failed: routine state <id>`, `bots: read failed: the needs-you folder (<code>); open items may be hidden` and `bots: read failed: item <id>` | check the file or folder the line names |
 | `bots: EAGAIN: resource temporarily unavailable, read` | the secret prompt read a terminal that had nothing to give at that instant, and the read failed instead of waiting, so nothing was stored | pipe the value instead: `printf '%s\n' "$VALUE" \| bots secret set <name>` |
 

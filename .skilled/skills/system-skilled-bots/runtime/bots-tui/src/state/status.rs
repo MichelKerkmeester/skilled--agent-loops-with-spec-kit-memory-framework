@@ -80,6 +80,8 @@ pub enum Source {
     Verb,
     /// The chat pane's send.
     ChatSend,
+    /// The chat pane's send, whose line is held behind a bot busy with another run.
+    ChatWaiting,
     /// The Chat tab's rename of a conversation.
     Rename,
     /// The loop's own message.
@@ -112,14 +114,20 @@ pub struct AnsweredRow {
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// Whether a status line is the notice a send draws when it removed hidden characters.
+/// Whether a status line is a notice rather than a failure.
 ///
-/// The line carries no severity of its own, so the shape of the text is what marks it as a notice
-/// rather than a failure.
+/// A line carries no severity of its own, so the call it came from decides first: a send whose line
+/// waits behind a busy bot reports no failure, it reports a wait, so the row draws neither a mark
+/// nor a key beside it. The send that removed hidden characters reports no failure either, and its
+/// own text is what marks it a notice, since that text is the whole of what the removal says.
 pub fn is_notice(line: &StatusLine) -> bool {
-    line.source == Source::ChatSend
-        && line.text.starts_with("Removed ")
-        && line.text.ends_with(" before sending.")
+    match line.source {
+        Source::ChatWaiting => true,
+        Source::ChatSend => {
+            line.text.starts_with("Removed ") && line.text.ends_with(" before sending.")
+        }
+        _ => false,
+    }
 }
 
 /// The line the status row draws for a failed read: a refusal as its sentence, any other failure

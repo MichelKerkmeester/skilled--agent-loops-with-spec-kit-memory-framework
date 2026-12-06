@@ -373,7 +373,7 @@ mod on_shell_action {
     #[test]
     fn palette_selection_stays_in_view() {
         let mut state = state_on(Tab::Routines);
-        // A landed routine names the bot its five verbs act on, so the menu holds rows to walk.
+        // A landed routine names the bot its six verbs act on, so the menu holds rows to walk.
         state.routines.rows = vec![Routine {
             bot_id: BotId("digest".to_string()),
             ..Routine::default()

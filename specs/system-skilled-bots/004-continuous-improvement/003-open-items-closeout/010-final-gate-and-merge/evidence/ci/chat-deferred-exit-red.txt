@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 21 bytes, not echoed
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 21 bytes, not echoed
+ ❯ |process| tests/cli-logic.vitest.ts (8 tests | 1 failed) 8195ms
+     × says the message waits for the bot instead of ending with no reply 1210ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/cli-logic.vitest.ts > a chat message to a busy bot > says the message waits for the bot instead of ending with no reply
+AssertionError: expected 4 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 4
+
+ ❯ tests/cli-logic.vitest.ts:159:25
+    157|     requestStop({ stateRoot: world.stateRoot, identity: IDENTITY, botI…
+    158|     await running;
+    159|     expect(chat.status).toBe(6);
+       |                         ^
+    160|     expect(chat.stderr).toMatch(/manual-ok is busy with another run; y…
+    161|     expect(messagesOf(world, 'manual-ok').filter((message) => message.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:01:13
+   Duration  8.72s (transform 336ms, setup 0ms, import 464ms, tests 8.20s, environment 0ms)
+

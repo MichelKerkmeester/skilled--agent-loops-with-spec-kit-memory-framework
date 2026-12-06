@@ -326,7 +326,9 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
 /// The child leads its own process group, so a signal to the screen's group does not stop the
 /// run. Its stdout is null, because the reply is read from the transcript. The draft goes to its
 /// stdin as one line. Its stderr goes to a temporary file that is read after it exits and then
-/// removed, so no pipe reader has to outlive the screen.
+/// removed, so no pipe reader has to outlive the screen. A child that exits 6 saved the line and
+/// queued it behind a bot busy with another run, so its first stderr line comes back as the
+/// notice rather than a composed exit line.
 ///
 /// # Errors
 ///
@@ -395,7 +397,9 @@ pub fn chat_send_in(
                 None => format!("bots-ui: chat --message exited {code}"),
             },
         }),
-        0 | 5 => Ok(ChatOk {
+        // A send that exits 6 saved its line and queued it behind a bot busy with another run, so
+        // the CLI's own sentence is the notice the row draws and the exit line is never composed.
+        0 | 5 | 6 => Ok(ChatOk {
             code,
             warning: first_line(&stderr),
         }),

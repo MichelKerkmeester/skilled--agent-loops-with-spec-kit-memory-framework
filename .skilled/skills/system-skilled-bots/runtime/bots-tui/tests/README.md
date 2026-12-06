@@ -37,12 +37,12 @@ tests/
 ├── pty_smoke.rs        # Target: the built binary answering one item on a real pseudo-terminal
 ├── render_keys.rs      # Target: every bound key drawn, and the shell bands at both sizes
 ├── answer_flow/        # The modules `answer_flow.rs` loads: lock, no_write, prompt_list, quit, refusal, support, typing, writes
-├── chat/               # The modules `chat.rs` loads: flow, snapshot, support
+├── chat/               # The modules `chat.rs` loads: flow, identity, snapshot, support
 ├── common/             # `common/fixture.rs` builds a fake CLI, `common/frames.rs` loads a design frame and writes one back
 ├── fixtures/           # The fake bots CLI and the payloads it prints
 ├── gallery/            # The five entry modules `gallery.rs` loads: chat, frame, lists, panels, states
-├── golden/             # The recorded blocks `golden.rs` compares: lists.txt, chat.txt, panels.txt
-└── panes/              # The modules `panes.rs` loads: activity, budget, chat, clip, filter, first_run, inbox, markers, reorder, routines, sanitize, snapshot, states, support, wide, and `end_to_end.rs`, `gallery.rs` and `golden.rs` load its support module
+├── golden/             # The recorded blocks `golden.rs` compares: lists.txt, chat.txt, panels.txt, tiers.txt, keys.txt
+└── panes/              # The 30 modules `panes.rs` loads: activity, budget, chat, clip, column, dl_04 to dl_12, dl_15 to dl_17, filter, first_run, fold, ground, inbox, markers, reorder, routines, sanitize, snapshot, states, support, wide, and `end_to_end.rs`, `gallery.rs` and `golden.rs` load its support module
 ```
 
 ---
@@ -55,7 +55,7 @@ tests/
 | `architecture` | The crate's own module layout. Every file under `src/` is cut at its first test-only module and stripped of comments, then two scanners run. The import scanner checks every `crate::` name against a table of the crate modules each folder may name, and the look scanner fails on a colour, a weight, a border, a glyph or a non-ASCII byte in a file under `components/` or `screens/`. Two more tests drive the same scanners on built source, so a scanner cannot go quiet. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test architecture` |
 | `chat` | The chat tab's frames against the approved chat mockups, and the flows behind them: the send's exit routing, the footer lines each chat mode draws, the chat worker beside the reads and the quit with a send out. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat` |
 | `cli_client` | The argv `read` and `answer` build for each surface, and that a non-zero exit carries its stderr line while the next read still lands. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test cli_client` |
-| `conversations` | The six seeded conversations under `fixtures/conversations/`, each landed on the chat tab and drawn: the caption's message count, the turns that must survive whole, the markers a renderer strips, the tail the desktop size follows, wide and combining text, the failed, parked and redacted turns and the placeholder an empty reply draws. Links, block quotes, tables and rules are pinned as the raw text they draw today. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test conversations` |
+| `conversations` | The six seeded conversations under `fixtures/conversations/`, each landed on the chat tab and drawn: the caption's message count, the turns that must survive whole, the markers a renderer strips, the tail the desktop size follows, wide and combining text, the failed, parked and redacted turns and the placeholder an empty reply draws. Links draw their text and then their target, and block quotes, tables, rules and task items draw as structure with none of the characters that typed them. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test conversations` |
 | `end_to_end` | The scripted loop, from the fake CLI to a drawn frame, compared cell for cell with the design at 80x24 and 120x40. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test end_to_end` |
 | `gallery` | Every component of the library in every state, drawn from a fixture and a fixed clock. `STATES` holds the 34 component files and their 155 states, `every_component_has_every_state` holds the table and the folder together, `every_state_draws` fails a blank state and a draw that leaves its area, `every_key_reaches_a_cell` proves every ink, role, glyph, stand-in and column width of the sheet moves a cell, and `gallery_shows_every_component` prints the library as ANSI and writes the same frames under the target tmpdir. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery` |
 | `golden` | Every drawn cell, every run of styled cells and the cursor of a fixed list of frames, recorded in `golden/lists.txt`, `golden/chat.txt`, `golden/panels.txt`, `golden/tiers.txt` and `golden/keys.txt` and compared cell for cell. The tests are `golden_lists`, `golden_chat`, `golden_panels`, `golden_tiers` and `golden_key_table`, and `state_table_is_complete` holds each entry list and its recorded blocks together so a state cannot drop out unseen. | `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test golden` |
@@ -67,7 +67,7 @@ tests/
 
 `pty_smoke` opens a pseudo-terminal with `posix_openpt`, sets it to 80x24 with `TIOCSWINSZ` and starts `CARGO_BIN_EXE_bots-ui` with the slave as its controlling terminal, or without that session for the hang-up case whose closed terminal sends no signal. It writes a shim at `<tree>/.skilled/bin/bots.cjs` that hands every call to the fake CLI, presses `]`, `Enter` and `y`, then checks the log holds one `answer --scope once` line before pressing `Ctrl+D` and checking exit code 0.
 
-The redesign tests that each target root holds, one line each:
+The redesign tests that each target root holds, and the send-outcome tests the library holds, one line each:
 
 | Target | Test | What it proves |
 |---|---|---|
@@ -89,10 +89,14 @@ The redesign tests that each target root holds, one line each:
 | `chat` | `vr_09_composer_is_one_bare_row_under_nine_body_rows` | A body of eight text rows gives the composer one bare row, and a body of nine gives it the two rules as well. |
 | `chat` | `vr_09_folded_ask_draws_from_28_body_rows` | The folded ask stands above the composer's top rule beside the sidebar from 28 body rows, and a narrower body hands the same sentence to the status row. |
 | `chat` | `vr_09_transcript_starts_at_the_top_on_a_desktop` | A desktop transcript that fits reads from the top, two rows under the caption, while a narrow or short body keeps its newest turn above the composer and a filled desktop window keeps that same bottom edge. |
+| `chat` | `vr_09_a_desktop_window_that_cannot_hold_the_conversation_ends_on_its_last_row` | A desktop window that cannot hold the whole conversation ends on the newest turn's facts line, with its empty rows above its lines, and a scrolled window spends that last row on the jump marker. |
+| `chat` | `tx_06_a_send_that_waits_for_a_busy_bot_is_not_put_back` | A send that exits 6 saved its line behind a busy bot, so the draft stays empty, the line queued behind it goes out, the transcript is read again, and the notice row holds the CLI's sentence with no failed mark and no resend key in either composer mode, marked by the exit code alone though the sentence never says it waits. |
+| `chat` | `tx_06_a_send_that_lands_clean_clears_the_waiting_notice` | The next send that lands with no warning takes the waiting notice off the row, so no line about a held message outlives the send that ran. |
 | `answer_flow` | `vr_10_approve_waits_until_the_ask_is_shown` | The `y` key approves only while the last line of the question is in view, and the status row reads `read the ask first` until then. |
 | `answer_flow` | `vr_10_a_refused_panel_never_approves_an_ask_out_of_view` | After a refusal, across phone and desktop widths, short heights and every page step, `y` approves only while the drawn view holds the last line of the question. |
 | `render_keys` | `vr_05_footer_keeps_every_label_in_one_muted_weight` | Both footer lines draw in the one muted weight, so no label reads lighter or heavier than its neighbour. |
 | `pty_smoke` | `vr_16_phone_rail_bytes_reach_every_action` | Every byte the phone app's key rail sends reaches its action on a real pseudo-terminal at the phone's 46x36 size, one press at a time. |
+| `lib` | `tx_06_a_waiting_send_lands_with_the_cli_sentence` | An exit 6 lands as a saved send whose notice is the CLI's own first stderr line rather than a composed exit line. |
 
 The six redesign checks that live in `panes/wide.rs` are listed in [`panes/README.md`](panes/README.md).
 

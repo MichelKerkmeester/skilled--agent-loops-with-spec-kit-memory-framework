@@ -200,7 +200,7 @@ const USAGE = [
   '                 --no-motion draws no animation, as BOTS_NO_MOTION=1 does',
   '                 --theme opens in that theme, system by default; NO_COLOR still wins',
   '',
-  'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
+  'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision, 6 chat message saved and waiting for a free bot',
   '',
   'approvals: a bot asks before an action in this order, and the first answer wins:',
   '  1. a kind of action: pay, credentials, delete, send, share or post',
@@ -1470,7 +1470,7 @@ async function sendMessage(chat, rawText, inLoop) {
   // A deferred message was not run now and was not lost: it waits in the queue and the drain runs it later.
   if (line.outcome === 'deferred') {
     process.stderr.write(`bots: ${deferredNotice(shownBot, line.reason)}\n`);
-    return chat.rt.runner.EXIT_CODES.refused;
+    return chat.rt.runner.EXIT_CODES.waiting;
   }
   if (line.reply !== null) printMessageLine(process.stdout, `${chat.rt.conversation.botDisplayName(chat.checkoutRoot, line.reply.botId)} › `, line.reply.text);
   if (line.outcome === 'ran' && line.run !== null) {

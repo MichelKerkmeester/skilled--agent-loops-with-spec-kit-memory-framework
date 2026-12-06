@@ -20,22 +20,22 @@ The frames are ours. openhuman's composer is a design reference for the draft li
 
 ## 1. THE FRAME GRAMMAR
 
-The bands are the screen's seven, unchanged: header, tab bar, rule, body, banner, status row, two footer lines. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:21-39] The body is 17 rows at 80x24 and 33 rows at 120x40, as the screen's `body_rows()` gives. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/architecture.md:167] The Chat tab only decides what the body holds.
+The frame is three bands: the tab strip, the body and the status bar. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs:59-77] The body is 22 rows at 80x24 and 38 rows at 120x40, and the pane's own rule above and below its text leaves 20 text rows at 80x24 and 36 at 120x40, which is what the screen's `body_rows()` gives. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs:481-487] The Chat tab only decides what the body holds.
 
 | Body row | 80x24 | 120x40 | Content |
 |----------|-------|--------|---------|
-| Title | 1 | 1 | `Chat · <conversation> · <n> messages`, then `· sending… <t>` while a send is out, or `· stale <n>m` after a failed read |
-| Blank | 2 | 2 | Nothing |
-| Transcript window | 3 to 14 | 3 to 30 | The newest messages that fit, bottom aligned, so the newest line sits just above the top rule |
-| Top rule | 15 | 31 | `── <bot> ───` filled to the column width, titled with the conversation's bot id |
-| Composer | 16 | 32 | `> ` and the draft, or `(Enter to type)` while the pane is not in text entry |
-| Bottom rule | 17 | 33 | `──` filled to the column width |
+| Top rule | 1 | 1 | `── <bot> ───` filled to the column width, titled with the bot and its message count, then `· working` while a send is out, or `· stale <t>` after a failed read |
+| Transcript window | 2 to 18 | 2 to 34 | The newest messages that fit, bottom aligned, so the newest line sits just above the composer's rule |
+| Composer's top rule | 19 | 35 | `── <bot> ───` filled to the column width, titled with the conversation's bot id |
+| Composer | 20 | 36 | `❯ ` and the draft, or `❯ Enter to type` while the pane is not in text entry, over the rows the draft wraps to |
+| Composer's bottom rule | 21 | 37 | `──` filled to the column width |
+| Bottom rule | 22 | 38 | `──` filled to the column width, the pane's own closer |
 
-A body under 6 rows keeps the bare `[<bot>] > ` row with no rules.
+A pane whose text is under nine rows keeps the bare `❯` row, with no rules and no bot label.
 
 The Chat body never splits: the transcript and the composer take the whole pane at every width, and only a list body draws a detail pane beside it. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs:120-127] The facts about the conversation and its newest bot message are a panel the `d` key docks under the transcript, because the transcript has no selected row.
 
-The status row and the footer do not move. The status bar still counts open items, because a parked chat message is an inbox item like any other.
+The status bar keeps the frame's last row and counts nothing: it draws the bound keys at its left and one status line at its right. The waiting count is drawn on the Inbox tab's label and in the pane titles, because a parked chat message is an inbox item like any other.
 
 Trailing blanks are trimmed, as in the screen's mockups. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:39] Each frame is exactly 24 or 40 lines and its longest line is exactly its width, because the rule row is drawn full width.
 
@@ -59,7 +59,7 @@ The glyphs are the screen's own: `✓` done, `✗` failed, `!` needs you, `·` w
 
 A window that cannot hold every message drops whole messages from the top and draws `  ↑ <n> earlier messages · PgUp` in their place, followed by a blank line, so no message is ever drawn without its label. When an operator line is among the dropped messages, the marker also names the newest one after a separator, in the muted facts ink and clipped to the row.
 
-The composer shows the tail of a draft that is wider than its row, so the newest typed character is always on screen. A draft is one line, because `Enter` sends it and no key inserts a line feed. A stored message can still hold line feeds, which a bot reply brings (D10 in `contracts/decisions.md`).
+The composer wraps the draft and draws the rows around the caret, so the character being typed is always on screen, and it grows to five rows before the draft scrolls inside it. `Ctrl+J` adds a line feed, and so does a backslash before `Enter`, while a bare `Enter` sends the line. A stored message can hold line feeds too, which a bot reply brings (D10 in `contracts/decisions.md`).
 
 ---
 
@@ -1095,7 +1095,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 | What the frame follows | Pointer |
 |------------------------|---------|
-| The seven bands and their rows | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:21-39] |
+| The three bands and the body's rows | [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs:59-77] |
 | The placeholder these frames replace | The Chat placeholder frame of the first screen design, which these frames replaced, so the screen design no longer holds it |
 | The five pane states and the stale title | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/component-inventory.md:45-61] |
 | A transcript and a composer in one split body | [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:20-40] |
