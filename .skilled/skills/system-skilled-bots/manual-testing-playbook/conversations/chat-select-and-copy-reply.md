@@ -1,7 +1,7 @@
 ---
 title: "BOT-084 -- A copied reply returns through the composer as text or as one chip"
 description: "This scenario proves that a triple click copies the reply's own text and a double click the file path inside it as one word, each leaving `Copied N characters with pbcopy` on the status bar while `pbpaste` in a second shell prints what was taken, that a short paste lands in the composer as its text and a paste over ten lines lands as one chip that one `Backspace` takes whole, and that the send draws the pasted text as typed under its sender line with the stand-in reply under it, and the read after exit holds four messages, human, bot, human, bot."
-version: 1.0.3.1
+version: 1.0.3.2
 ---
 
 # BOT-084 -- A copied reply returns through the composer as text or as one chip
@@ -44,7 +44,7 @@ A reply is the one text the operator does not want to retype: it names the comma
 
 > **A real terminal only.** Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a chat send whose ancestry names an executor. Both sends in this scenario are covered by that guard, and only a real terminal reports a triple click, a double click and a paste.
 
-> **Executor stand-in.** `pui` and `pbots` put the shipped test executor first on `PATH`, and the block then puts the scenario's own stand-in first of all, so `runtime: {kind: cli-codex}` resolves to a shell script that never calls a model. The stand-in answers every send with the one line of `$W/reply.md`, so no turn here waits on a model.
+> **Executor stand-in.** `pui` and `pbots` put the shipped test executor first on `PATH`, and the block then puts the scenario's own stand-in first of all, so `runtime: {kind: cli-codex}` resolves to a shell script that never calls a model. The stand-in answers every send with the one line of `$W/reply.md`, so no turn here waits on a model. The bot's body names that same line and forbids a question there, so a copy of this block on a real executor answers with the line the turns copy instead of parking a clarifying question, whose needs-you mark and held second send would leave every count unmet.
 
 > **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn. The reply draws on one row at this width, so the triple click takes the whole line and the path is one word under the pointer rather than two halves of a wrap.
 
@@ -69,7 +69,7 @@ mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/sk
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s", "skilledTree": "%s"}\n' "$W/state" "$W/skilled" > "$W/checkout/bots/config.json"
-printf -- '---\nid: pb-chat\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nAnswer the chat.\n' > "$W/checkout/bots/pb-chat/BOT.md"
+printf -- '---\nid: pb-chat\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nAnswer the chat. Do not run tools or edit files. Reply with exactly this one line and nothing else: Run cargo test --locked in the crate folder, then open target/release/bots-ui. Ask nothing and print no decision line, because there is nothing to decide.\n' > "$W/checkout/bots/pb-chat/BOT.md"
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "chat bot"
 penv() { env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$@"; }
@@ -213,6 +213,7 @@ Copy the frame that catches the working line and the working title of the first 
 11. `bots: bot-unknown: pb-chat`: the checkout does not define the bot the config read names. Read `$W/checkout/bots/pb-chat/BOT.md` and the enable step's exit.
 12. The pane's top rule names the bot and the count only, `pb-chat · 2 messages`, with no conversation title: the bot's list read has not landed since the first message, so the title the runtime derives from that message is not in the screen's state yet. Wait for the next read, so the top bar's `read Ns ago` starts over, and read the rule again.
 13. The triple click copies 80 characters and `pbpaste` prints the row with its mark: the copy took the drawn row rather than the message's own text. Read `transcript_rows` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` and `text_in` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/selection.rs`, which leave the turn's mark out of a copy.
+14. The reply draws on `● needs you:` instead of `•`, and the second send draws `✗ failed: held-needs-you`: the executor asked a question instead of answering the body's line, so the runtime parked the turn, and a request for a bot with an open question is quarantined rather than run. Read `reply_mark` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` and the `awaiting-decision-hold` arm in `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts`. Answer the item on the Inbox tab and rerun the scenario, because its Expected rows hold only on the fixed reply the body names.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-128 -- A reply taller than the transcript says how much of it is below"
 description: "This scenario proves that a chat reply taller than the transcript at 80x24 shows from its start and ends its last row on a quiet marker counting the lines below, with the key that reads it whole."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-128 -- A reply taller than the transcript says how much of it is below
@@ -74,7 +74,7 @@ bot() {
     printf -- '---\nid: %s\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\n%b\n' "$1" "$2" > "$W/checkout/bots/$1/BOT.md"
   fi
 }
-bot pb-tall "Answer the chat." "You are a test bot. Reply with exactly forty lines and nothing else: tall line 01, tall line 02 and so on up to tall line 40, one per line. If the message is short one, reply with the one line: short answer"
+bot pb-tall "Answer the chat." "You are a test bot. Answer every message in exactly one way. If the message reads short one, reply with exactly one line and nothing else: short answer. Otherwise reply with exactly forty lines and nothing else: tall line 01, tall line 02 and so on up to tall line 40, one per line."
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "playbook bots"
 # Two launchers a second shell can call too: "$W/pbots" runs the bots CLI and "$W/pui" opens the screen, both in this world.
@@ -128,6 +128,7 @@ Copy the transcript rows after turn 1 and turn 3 and the viewer's last rows afte
 
 1. The whole reply fits: the model answered fewer lines. The marker draws only when the reply outgrows the transcript.
 2. The marker reads `Jump to bottom`: the transcript was scrolled. Press `End` first.
+3. The reply to `short one` comes back forty lines: the model took the long answer for a short message. The external variant relies on the bot body's short branch, so rerun turn 3 and read that reply again.
 
 ---
 
