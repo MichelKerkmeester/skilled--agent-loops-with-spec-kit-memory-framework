@@ -492,7 +492,7 @@ fn long_item() -> InboxItem {
 /// A state at the given frame size whose open menu sits over the routines list, narrowed by a
 /// filter.
 ///
-/// The routines tab names one bot on its selected row, so the menu lists the five verbs that bot
+/// The routines tab names one bot on its selected row, so the menu lists the six verbs that bot
 /// answers to beside the bot command and the filter.
 fn menu_state(filter: &str, cols: u16, rows: u16) -> State {
     let mut state = pane_support::base(cols, rows, Tab::Routines);

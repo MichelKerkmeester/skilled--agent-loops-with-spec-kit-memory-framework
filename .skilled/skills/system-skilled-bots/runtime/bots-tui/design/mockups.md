@@ -22,19 +22,19 @@ The frames are ours. openhuman's client is the design reference and is GPL-3.0-o
 
 | Row | 80x24 | 120x40 | Content |
 |-----|-------|--------|---------|
-| 1 | 1 | 1 | Header: bot count, index age, and the stale flag or `status failed` from the last `status --json` read |
-| 2 | 2 | 2 | Tab bar, the active tab in `[ ]` |
-| 3 | 3 | 3 | Rule |
-| 4 | 4-20 | 4-36 | Body: the pane, or the overlay panel |
-| 5 | 21 | 37 | Banner: the open item count, or blank |
-| 6 | 22 | 38 | Status row: the first stderr line of the last failed call, or blank |
-| 7 | 23-24 | 39-40 | Footer, two lines, generated from the key table |
+| 1 | 1 | 1 | Tab strip: the brand, the four tabs with the open count on Inbox and the runs ended since last seen on Activity, then a flag, the count waiting elsewhere or the read age at its right |
+| 2 | 2-23 | 2-39 | Body band, 22 rows at 80x24 and 38 at 120x40: the pane inside it, or the overlay panel over it |
+| 3 | 2 | 2 | Pane top rule, the title drawn into it |
+| 4 | 3-22 | 3-38 | Pane text, 20 rows at 80x24 and 36 at 120x40 |
+| 5 | 23 | 39 | Pane bottom rule |
+| 6 | 24 | 40 | Status bar left: the bound keys of the current context, the selected row's action first |
+| 7 | 24 | 40 | Status bar right: one status line, the exit hint, a toast, the newest failure, a flag the strip could not hold or a finished run, and blank when none stands |
 
-The body is 17 rows at 80x24 and 33 rows at 120x40, and the list draws `body - 2` of them, so 15 list lines at 80x24 and 31 at 120x40. The two rows the body spends are the pane title and the blank under it. A list body splits once the main region is `DETAIL_FROM`, 98 columns, wide: the list and the detail of the selected row each take half the region, one column apart, and beside the bots column the list keeps its fixed width and the detail takes the rest. A narrower list docks four lines of the same detail inside its own pane when the body has rows to spare. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs:120-127] The split is the one openhuman draws for its transcript and composer, narrowed to a list and a detail pane. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:20-40]
+The body is 22 rows at 80x24 and 38 rows at 120x40, and the pane's own rule takes two of them, so a list draws 20 lines at 80x24 and 36 at 120x40, which is what `body_rows()` gives. A list body splits once the main region is `DETAIL_FROM`, 98 columns, wide: the list and the detail of the selected row each take half the region, one column apart, and beside the bots column the list keeps its fixed width and the detail takes the rest. A narrower list docks four lines of the same detail inside its own pane when the body has rows to spare. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs:120-127] The split is the one openhuman draws for its transcript and composer, narrowed to a list and a detail pane. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:20-40]
 
-Two footer lines rather than one, because the packet requires every bound key to be drawn in the frame that binds it, and one 80-column line cannot hold the tab keys, the list keys and the quit keys together. The footer is generated from the key table, so a key with no label cannot be bound. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:95-105]
+One status bar row holds the keys at its left and one status line at its right, because the packet requires every bound key to be drawn in the frame that binds it and the bar is the one row the frame gives it. The keys are generated from the key table in context order, so a key with no label cannot be bound and the selected row's action leads the line. A key that does not fit is dropped whole by priority rather than wrapped, and the bar narrows its three-column gap to two before it drops one. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs:129-194]
 
-Line 1 carries the tab, list and open keys, and line 2 the command and exit keys. The inbox is the one context that adds `Enter open` to line 1, because opening an item is the one action its list binds beyond moving the selection. The answer keys appear only in the overlay footers, where they are bound.
+At 80 columns a list tab draws `Enter answer` on a row that needs you, or `Enter open` on the inbox, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, and the Chat tab draws `↑↓ scroll` and `Enter type` in their place. Once a status line stands at the right end the keys give it the room, so with the same failure line the row keeps `Enter answer` and `Ctrl+D exit` at 80 columns and three more keys at 120x40. The answer keys appear only in the overlay contexts, where they are bound. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs:247-261]
 
 Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 lines, and its longest line is at most its width, so a reader can check the height and the ceiling without counting spaces.
 
@@ -44,7 +44,7 @@ Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 
 
 | # | State | Components in the frame | What the frame settles |
 |---|-------|-------------------------|------------------------|
-| 1 | Shell, Activity tab, rows | Header, tab bar, activity, banner, footer | The seven groups in order, one glyph per group, the detail column at 120. The list is 17 lines against a 15-line page at 80x24, so that frame shows the first 15 and the two Recurring rows sit one page-step below. The 120x40 frame shows all 17 |
+| 1 | Shell, Activity tab, rows | Header, tab bar, activity, banner, footer | The seven groups in order, one glyph per group, the detail column at 120. The list is 17 lines against a 20-line page at 80x24, so that frame folds the four quiet groups to their headings and the 120x40 frame opens all seven |
 | 2 | Shell, Inbox tab, open and expired items | Header, tab bar, inbox, banner, footer | An open item and an expired item side by side, the expired row with no glyph, `Enter open` in the footer |
 | 3 | Shell, Routines tab, rows | Header, tab bar, routines, banner, footer | The four-part sentence on two lines, the state line under it |
 | 4 | Activity, loading | Activity | The first read, before any row exists |

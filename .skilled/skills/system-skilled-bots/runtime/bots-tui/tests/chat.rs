@@ -4112,7 +4112,7 @@ fn tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_noth
     assert_eq!(state.chat_view.draft, "ab", "a stale index inserts nothing");
 }
 
-/// The list reads every path and caps only the matches it shows (Q132), so a file that sorts past
+/// The list reads every path and caps only the matches it shows, so a file that sorts past
 /// the first 200 paths of a repository is found by typing its name, and no more than 200 matches
 /// ever stand in the list for the arrows to reach.
 #[test]
@@ -4205,7 +4205,7 @@ impl Drop for Scratch {
 
 /// In a git repository the list is `git ls-files`' tracked and untracked files less the ignored
 /// ones and every dot path, sorted, with spaces and non-ASCII names whole. Outside one the folder
-/// is walked four levels deep, dot entries left out. Neither listing is capped (Q132). A
+/// is walked four levels deep, dot entries left out. Neither listing is capped. A
 /// repository whose `git ls-files` fails gives no files.
 #[test]
 fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
