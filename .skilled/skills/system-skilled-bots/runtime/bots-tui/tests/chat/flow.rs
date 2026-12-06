@@ -1326,10 +1326,16 @@ fn ui_11_a_transcript_that_fits_does_not_scroll() {
     );
 }
 
-/// Every window from two to eight rows draws at least one message text line at every scroll step,
-/// so no window spends all its rows on facts lines and blanks. A turn takes two rows at least, its
-/// text and the facts line under it, so the sweep starts at the two rows that hold both. A message
-/// that wraps to three lines is in the sweep too.
+/// A scrolled window of four rows or more fills every row it has, and every window from two to
+/// eight rows draws each message's text at some scroll step, so no message is left readable only by
+/// its facts line. A turn takes two rows at least, its text and the facts line under it, so the
+/// sweep starts at the two rows that hold both. A message that wraps to three lines is in the sweep
+/// too.
+///
+/// A scrolled window of three rows or fewer keeps the whole-turn cut, so it owes a message text
+/// line at every step. One of four rows or more cuts its lines by line: a step of such a window can
+/// land on a facts line or on the blank between two turns, and what it owes is the filled window
+/// that moves the text by one line.
 #[test]
 fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
     let long = draft_of(200, "alphaword", "omegaword");
@@ -1368,11 +1374,20 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
             Surface::Chat,
             Payload::Chat(transcript_of(&pairs)),
         );
-        let len = bots_tui::layout::chat::chat_lines(&state, 80).len();
+        let all = bots_tui::layout::chat::chat_lines(&state, 80);
+        let len = all.len();
+        let every: Vec<String> = all
+            .into_iter()
+            .filter_map(|line| match line {
+                bots_tui::layout::chat::ChatLine::Text(text) => Some(text.line),
+                _ => None,
+            })
+            .collect();
 
         // A turn is its text and the facts line under it, so the sweep starts at the two rows a
         // turn needs and a one-row window is left out of it.
         for rows in 2..=8 {
+            let mut drawn: Vec<String> = Vec::new();
             for s in 0..=(len + 2) {
                 state.chat_view.scroll_from_bottom = s;
                 let window = bots_tui::layout::chat::chat_window(&state, 80, rows);
@@ -1381,12 +1396,30 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
                     "{label} rows={rows} s={s}: {} lines for {rows} rows: {window:?}",
                     window.len()
                 );
-                assert!(
-                    window
-                        .iter()
-                        .any(|line| matches!(line, bots_tui::layout::chat::ChatLine::Text(_))),
-                    "{label} rows={rows} s={s}: no message text drawn: {window:?}"
-                );
+                // A scrolled window of four rows or more cuts by line and draws every row it has,
+                // so no notch trades a line of the conversation for a blank.
+                if s > 0 && rows > 3 && len > rows {
+                    assert_eq!(
+                        window.len(),
+                        rows,
+                        "{label} rows={rows} s={s}: {} lines for {rows} rows: {window:?}",
+                        window.len()
+                    );
+                }
+                // A window of three rows or fewer keeps the turn cut, so it still owes a message
+                // text line at every step rather than a facts line or a blank alone.
+                if rows <= 3 {
+                    assert!(
+                        window
+                            .iter()
+                            .any(|line| matches!(line, bots_tui::layout::chat::ChatLine::Text(_))),
+                        "{label} rows={rows} s={s}: no message text drawn: {window:?}"
+                    );
+                }
+                drawn.extend(window.iter().filter_map(|line| match line {
+                    bots_tui::layout::chat::ChatLine::Text(text) => Some(text.line.clone()),
+                    _ => None,
+                }));
                 // A marker that counts zero is the jump-to-bottom button over a scroll inside the
                 // newest message's own lines, so it stands only while the window is scrolled.
                 if window
@@ -1407,6 +1440,12 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
                     );
                 }
             }
+            let missing: Vec<&String> =
+                every.iter().filter(|line| !drawn.contains(*line)).collect();
+            assert!(
+                missing.is_empty(),
+                "{label} rows={rows}: no scroll step draws {missing:?}"
+            );
         }
     }
 }

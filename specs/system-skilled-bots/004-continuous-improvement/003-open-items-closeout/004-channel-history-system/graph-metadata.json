@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A Telegram, Slack, Signal or WhatsApp message reaches its bot as one line with nothing before it, so the bot cannot follow a conversation",
     "created_at": "2026-12-05T14:20:19Z",
-    "last_save_at": "2026-12-05T19:31:26.172Z",
+    "last_save_at": "2026-12-06T17:25:28.485Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,12 +222,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a5183a5879e51f335a03cf2eb8bff4519c22bbd346291d7521c5de9342b789c7",
+    "source_fingerprint": "sha256:cfbfbccb6fc7589e480f5fae233676df574c88d15d8623044def34ce66e028be",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "4b152111c93732ab19756b89a57679d95f6b2470d828dcce889f68c5ff5c2610",
       "plan.md": "cd78f93fe3ff53dd7769e16cf29dec234975daa33a5720c19e9b6e2503e50e93",
-      "tasks.md": "45beb20d455a09ca6e38f395f961419004911cf7e927016bc0a48c03a54d3e57",
+      "tasks.md": "7c0571529e633d70fc3984a6f2a17e8eb430c87859101eba1f1d8763c2b37fd0",
       "decision-record.md": "74b1fbc7bb28095f7667404c5c974b850d749e9890e159060b5bf1a086b771c3",
       "implementation-summary.md": "a0408e17b25666b54f62f31eab18a038f6c3c9401b8ea7775cb6fa904950f6d3"
     },

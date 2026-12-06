@@ -463,27 +463,90 @@ pub(super) fn chat_marker_rows(rows: usize) -> usize {
     }
 }
 
+/// The rows a scrolled window gives the lines above the scroll position, and whether the blank
+/// that sets the jump marker off them is among the rows it has.
+///
+/// The earlier marker and the blank under it take two rows and the jump marker one, so a window
+/// of four rows draws a single line. The blank above the jump marker is the first row spent: only
+/// a window with a line to spare, under a marker that keeps such a blank, spends one on it.
+pub(super) fn chat_scrolled_room(rows: usize) -> (usize, bool) {
+    let room = rows.saturating_sub(3);
+    let blank = room > 1 && chat_marker_rows(rows) > 1;
+    (room.saturating_sub(usize::from(blank)), blank)
+}
+
+/// The largest scroll a window of these rows takes over a transcript of this many lines.
+///
+/// A scrolled window hides its rows behind the markers, so its last step is the one that brings
+/// the first line to the top of the lines it draws. A window a whole-turn cut draws in, three rows
+/// or fewer, keeps the room that cut leaves it.
+fn scroll_limit(rows: usize, len: usize) -> usize {
+    if len <= rows {
+        0
+    } else if rows > 3 {
+        len.saturating_sub(chat_scrolled_room(rows).0)
+    } else {
+        len.saturating_sub(rows.saturating_sub(chat_marker_rows(rows)))
+    }
+}
+
+/// The lines a scrolled window draws: the count of the messages above it, the blank under it, the
+/// last lines above the scroll position and the jump marker, with the blank above the marker where
+/// the window has the row.
+///
+/// The lines are cut by line rather than at the start of a turn, so every row the window has draws
+/// a line of the conversation and one notch moves the text by one line. A cut that lands inside a
+/// turn leaves that turn's mark and its first lines above the window, on the rows the reader
+/// scrolled past.
+fn scrolled_window(lines: &[ChatLine], rows: usize, scroll: usize) -> Vec<ChatLine> {
+    let (room, blank) = chat_scrolled_room(rows);
+    let end = lines.len() - scroll;
+    let start = end - room;
+    // A message counts as above the window once its facts line, the last line of its turn, stands
+    // above the first line the window draws.
+    let earlier = lines[..start]
+        .iter()
+        .filter(|line| matches!(line, ChatLine::Meta(_)))
+        .count();
+    // A message counts as below the window only while its first line is still to come.
+    let newer = lines[end..]
+        .iter()
+        .filter(|line| matches!(line, ChatLine::Text(TextLine { first: true, .. })))
+        .count();
+    let mut window = vec![ChatLine::Earlier(earlier), ChatLine::Blank];
+    window.extend(lines[start..end].iter().cloned());
+    if blank {
+        window.push(ChatLine::Blank);
+    }
+    window.push(ChatLine::Newer(newer));
+    window
+}
+
 /// The lines the transcript window draws, top first, never more than its rows.
 ///
-/// Scroll counts display lines up from the bottom. When the lines above the window's end do not
-/// fit, whole turns are dropped from the top and the marker and a blank take their place, so no
-/// turn is drawn without its mark. While the window is scrolled up past a turn, the marker for the
-/// turns below it takes its last row, under a blank row when there is room for one. A window that does not fit
-/// its lines and is either short, three rows or fewer for turns, or scrolled ends on a line of a
-/// turn, a working line or a stale note, so it never ends on a blank. A window whose cut would
-/// drop only status lines draws its last lines instead. The scroll stops where the first line
-/// reaches the top of the window, and a transcript that fits its window whole does not scroll at
-/// all.
+/// Scroll counts display lines up from the bottom. While the window is scrolled and taller than
+/// three rows it fills every row it has: it draws the lines above the scroll position, cut by line
+/// so one step of the scroll moves the text by one line, under the marker for the messages left
+/// above and over the blank and the marker that jump back down.
+///
+/// A window at rest, or one of three rows or fewer, is cut at the start of a turn instead: when
+/// the lines above its end do not fit, whole turns are dropped from the top and the marker and a
+/// blank take their place, so no turn is drawn without its mark. Such a window that does not fit
+/// its lines ends on a line of a turn, a working line or a stale note, so it never ends on a blank;
+/// a window whose cut would drop only status lines draws its last lines instead. The scroll stops
+/// where the first line reaches the top of the window, and a transcript that fits its window whole
+/// does not scroll at all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
+    let scroll = state
+        .chat_view
+        .scroll_from_bottom
+        .min(scroll_limit(rows, len));
+    if scroll > 0 && rows > 3 {
+        return scrolled_window(&lines, rows, scroll);
+    }
     let marker = chat_marker_rows(rows);
-    let limit = if len <= rows {
-        0
-    } else {
-        len.saturating_sub(rows.saturating_sub(marker))
-    };
-    let scroll = state.chat_view.scroll_from_bottom.min(limit);
     let tail = if scroll > 0 { marker } else { 0 };
     let room = rows - tail;
     let mut end = len - scroll;
@@ -561,15 +624,10 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     window
 }
 
-/// The largest scroll the window takes: the display lines that do not fit above it, less the rows
-/// the marker for the messages below it takes, so the last step still reaches the first line. A
-/// transcript that fits its window whole takes no scroll.
+/// The largest scroll the window takes: the display lines that do not fit above it, so the last
+/// step still reaches the first line. A transcript that fits its window whole takes no scroll.
 pub fn chat_max_scroll(state: &State) -> usize {
     let rows = chat_window_rows(state);
     let len = chat_lines(state, chat_width(state)).len();
-    if len <= rows {
-        0
-    } else {
-        len.saturating_sub(rows.saturating_sub(chat_marker_rows(rows)))
-    }
+    scroll_limit(rows, len)
 }

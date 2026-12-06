@@ -66,7 +66,8 @@ fn chat_line(
 ) -> Line<'static> {
     match line {
         ChatLine::Earlier(n) => {
-            // The newest operator line among the turns cut above the window.
+            // The newest operator line among the messages wholly above the window, the ones the
+            // marker counts. A turn the window cut in half is on screen, so it names nothing.
             let above = state.chat.rows.messages[..(*n).min(state.chat.rows.messages.len())]
                 .iter()
                 .rev()
@@ -131,9 +132,10 @@ fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Lin
 ///
 /// A transcript that reads from the top and fits its window whole starts on the window's first row,
 /// so its air stands under its lines and the page ends where its text does. One that cannot fit,
-/// because the window dropped whole turns or the reader scrolled it, keeps the air above its lines
-/// instead, so its last line stands on the window's last row. A body that keeps its newest turn
-/// above the composer keeps the air above the lines at every length.
+/// because the window dropped whole turns, keeps the air above its lines instead, so its last line
+/// stands on the window's last row. A body that keeps its newest turn above the composer keeps the
+/// air above the lines at every length. A scrolled window fills every row it has, so it asks for no
+/// air at all and its lines start on the window's first row.
 fn transcript_pad(state: &State, rows: usize, drawn: usize) -> usize {
     if from_the_top(state) && chat_max_scroll(state) == 0 {
         return 0;
@@ -144,8 +146,8 @@ fn transcript_pad(state: &State, rows: usize, drawn: usize) -> usize {
 /// The transcript's lines, filled out to the rows its window draws in.
 ///
 /// The air stands under the lines of a transcript that fits its window whole and reads from the
-/// top, and above them once the window cannot hold the whole conversation, so the anchor decides
-/// where the air stands while the composer stays where the body puts it either way.
+/// top, and above them once the window drops turns the conversation cannot fit, so the anchor
+/// decides where the air stands while the composer stays where the body puts it either way.
 fn transcript_lines(
     state: &State,
     look: &Look,
