@@ -8,10 +8,10 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations"
-    last_updated_at: "2026-12-06T00:40:00Z"
+    last_updated_at: "2026-12-06T06:20:00Z"
     last_updated_by: "closeout-007-crate"
-    recent_action: "Built steps 1 to 3 and authored the goal"
-    next_safe_action: "Finish the external scenario runs, then validate and hand off"
+    recent_action: "Built Q163: mode-2031 follow through the crate's own parser, BOT-129 rerun on both executors"
+    next_safe_action: "Coordinator runs the r2 review of the Q163 change"
     blockers: []
     key_files: []
     session_dedup:

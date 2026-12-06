@@ -61,7 +61,8 @@ contextType: "general"
 - [x] T025 Follow the terminal's background live (`C/src/{app,event,terminal,lib}.rs`, `C/src/screens/mod.rs`). Verify: `a_live_probe_answer_turns_into_a_background_and_keeps_input_whole` failed first (`evidence/red/theme-follow.txt`) and passed. Superseded by T027 under Q163.
 - [x] T027 Read mode-2031 reports through the crate's own input parser and remove the OSC 11 re-probe (`C/src/input/{mod,parse}.rs`, `C/src/{event,terminal,lib,app}.rs`, `C/src/{state,update,screens}/mod.rs`). Verify: the parser tests, `tests/panes/ground.rs`, `scheme_reports_are_off_on_every_way_out_and_back_on_after` and `scheme_reports_retheme_the_frame_and_lose_no_key` failed first (`evidence/red/scheme-report-*.txt`, `scheme-reports-guard.txt`) and pass.
 - [x] T028 Sum the waiting-elsewhere counts without overflow (`C/src/components/header.rs`). Verify: `waiting_counts_past_the_largest_stop_there` failed first (`evidence/red/waiting-count-overflow.txt`) and passes.
-- [ ] T029 Rerun BOT-129 on both executors after its Q163 rewrite (`evidence/scenario-runs.md`). Verify: a stub row and an external row for BOT-129 under the Q163 heading.
+- [x] T029 Rerun BOT-129 on both executors after its Q163 rewrite (`evidence/scenario-runs.md`). Verify: a stub row and an external row for BOT-129 under the Q163 heading, both PASS.
+- [x] T030 Capture the Q163 frames (`evidence/screens/q163/`). Verify: `index.md` names the three PNGs and their fills.
 - [x] T026 Author BOT-127 to BOT-130, capture `evidence/screens/step-4/`. Verify: the validator prints `scenarios=109` and `violations=0`; commits `b524a2edafb` and `551a56adb71`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -70,7 +71,7 @@ contextType: "general"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T016 Run the whole crate suite through `suite-lock.sh`. Verify: 1122 passed, 0 failed, 1 ignored at `6045d0e01d4`, and 1134 passed, 0 failed, 1 ignored with the step 4 code of `b524a2edafb`, against the baseline 1123; `git diff a727f995f8c 6045d0e01d4` adds 27 tests and removes 28 with the retired frame, banner and status row.
+- [x] T016 Run the whole crate suite through `suite-lock.sh`. Verify: 1122 passed, 0 failed, 1 ignored at `6045d0e01d4`, 1134 passed, 0 failed, 1 ignored with the step 4 code of `b524a2edafb`, and 1173 passed, 0 failed, 1 ignored with the Q163 code of `f7e222f807d`, against the baseline 1123; `git diff a727f995f8c 6045d0e01d4` adds 27 tests and removes 28 with the retired frame, banner and status row.
 - [x] T017 Run `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings`. Verify: both exit 0 with no warning printed.
 - [x] T018 Capture real frames per step (`evidence/screens/step-1/`, `step-2/`, `step-3/`, `step-4/`). Verify: each folder holds an `index.md` and the PNGs it names.
 - [x] T019 Run every new or changed scenario twice through `pi-worker.sh` (`evidence/scenario-runs.md`). Verify: the file holds a stub row and an external row per scenario.

@@ -57,3 +57,12 @@ Each run was made by a `pi-worker.sh` DeepSeek worker in a detached tmux session
 | BOT-129 | external cli-pi, llmgateway glm-5.3-flash | PASS | `s4-129-external/stdout.txt`; the scenario sends nothing to a model |
 | BOT-130 | stub (cli-codex stand-in) | PASS, 3 signals SKIP | `s4-130-stub/stdout.txt`: `stop` after `run`, the confirm line and the CLI's refusal held. SKIP with blocker for the progress line (`activity --json` names no `progress`), the count (`status --json` names no `waitingElsewhere`) and the run landing in Stopped (this tree's CLI has no `stop`): the runtime fields arrive with child 005 |
 | BOT-130 | external cli-pi, llmgateway glm-5.3-flash | PASS, same 3 signals SKIP | `s4-130-external/stdout.txt`: the same signals held and the same three skipped on the same blockers |
+
+## Q163 (release binary at `f7e222f807d`, the mode-2031 follow through the crate's own parser)
+
+BOT-129 was rewritten for Q163, so both rows below replace its step 4 rows. BOT-130 is unchanged by Q163 and keeps its step 4 rows, its three runtime-field signals SKIP until child 005 merges. Each worker ran the scenario from `scratch/doc-briefs/brief-run-bot-129.md` in a detached tmux session under `env -i`. This lane recounted the external run's logs and reads: `out-1.bin` holds one `ESC[?2031h` and one `ESC[?2031l`, `out-2.bin` none, `out-3.bin` one `ESC]11;?`, and the composer rows read `abc`, `abcdefghi` and `abcdefghijkl` with no `997` in any read.
+
+| Scenario | Executor/model | Result | Evidence |
+|---|---|---|---|
+| BOT-129 | stub (cli-codex stand-in) | PASS | `q163-129-stub/stdout.txt`: turn 1 fills `48;2;48;48;48` to `48;2;218;218;218` and back, composer `abcdefghi` then `abcdefghijkl`, no `997` or `[?`, `2031h` at byte 369 and `2031l` at 11576; turn 2 no colour change and no `2031h`; turn 3 no change and `ESC]11;?` once. The worker reran all turns on one binary after the release build changed mid-run, and redid a turn 2 it had first sent with keys |
+| BOT-129 | external cli-pi, llmgateway glm-5.3-flash | PASS | `q163-129-external/stdout.txt`: the same signals, `2031h` at byte 455 and `2031l` at 15877; turn 3 rerun after a first attempt quit on one `Ctrl+D`; the scenario sends nothing to a model |

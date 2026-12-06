@@ -470,8 +470,8 @@ while [ "$#" -gt 0 ]; do
 done
 
 case "$SET" in
-  step-1|step-2|step-3|step-4) ;;
-  *) printf 'capture: --set step-1, step-2, step-3 or step-4 is required\n' >&2; usage ;;
+  step-1|step-2|step-3|step-4|q163) ;;
+  *) printf 'capture: --set step-1, step-2, step-3, step-4 or q163 is required\n' >&2; usage ;;
 esac
 
 if [ -n "$ONLY" ]; then

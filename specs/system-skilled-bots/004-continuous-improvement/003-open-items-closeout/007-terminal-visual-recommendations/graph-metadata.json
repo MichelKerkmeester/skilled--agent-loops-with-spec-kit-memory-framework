@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The screen drew five bands with no edges between its parts, counted one question in three places and lost the bots column on every laptop width below 132 columns",
     "created_at": "2026-12-05T14:20:22Z",
-    "last_save_at": "2026-12-06T04:57:45.447Z",
+    "last_save_at": "2026-12-06T05:10:50.945Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6bf1ec6f40b3ebe1e7ca34f442fa6d2fd73ed98b65e463e243c74bb0560e445d",
+    "source_fingerprint": "sha256:752886841d8df9bba6e8e1aa70d65eaf027c65f0b59f26396068cd62f1f03022",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "670d462ec816b941f6e89d302bd404df7fbbe75890232da71a6a9a10229d2032",
       "plan.md": "f385f6191f7720b78f1078bb3bc29f919d08a3d24dcd89b81cb17d43e53acd6b",
-      "tasks.md": "039c05bb8a9b8bd28f2b69b45f52b4d4904919ac41a045c874144b01cce3c4e9",
-      "implementation-summary.md": "25415ff970227981f3f69b988ea1f814c0c9393952588a2469fded3aad74aeb7"
+      "tasks.md": "f42752013960fd7ca9bd2c6ae78db978d12acea4b27792ab101a220e43e0de89",
+      "implementation-summary.md": "8f42c0e01e64aec3718af92bd728b996eeaa74381945249806890801432a9de9"
     },
     "last_active_at": null
   }

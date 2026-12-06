@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations"
-    last_updated_at: "2026-12-06T00:30:00Z"
+    last_updated_at: "2026-12-06T06:20:00Z"
     last_updated_by: "closeout-007-crate"
-    recent_action: "Built steps 1 to 3 and filled the child docs"
-    next_safe_action: "Coordinator runs the Opus medium review of the crate lane"
+    recent_action: "Replaced the OSC 11 re-probe with mode-2031 reports through the crate's own parser (Q163)"
+    next_safe_action: "Coordinator runs the r2 review of the Q163 change"
     blockers: []
     key_files: []
     session_dedup:
@@ -80,7 +80,9 @@ The operator's ruling Q163 replaces the OSC 11 re-probe with mode-2031 colour-sc
 | `runtime/bots-tui/tests/`, `design/`, `tests/golden/` | Created and modified | `tests/panes/fold.rs`, `tests/panes/column.rs`, pins, goldens, design frames and new gallery states |
 | `USER-GUIDE.md`, `ARCHITECTURE.md`, `feature-catalog/terminal-screen/terminal-screen.md`, crate READMEs | Modified | The changed behaviour |
 | `runtime/bots-tui/src/{event,terminal}.rs`, `src/components/{header,scroll_marker}.rs`, `src/layout/chat.rs`, `src/state/{messages,palette}.rs`, `src/screens/mod.rs` | Modified | The live background probe, the waiting count, the more-below marker, the stop verb and the live ground |
-| `manual-testing-playbook/` | Created and modified | BOT-120 to BOT-130, the index, and BOT-066, BOT-076, BOT-121 and BOT-123 wording the runs corrected |
+| `manual-testing-playbook/` | Created and modified | BOT-120 to BOT-130, the index, and BOT-066, BOT-076, BOT-121 and BOT-123 wording the runs corrected; BOT-129 rewritten for Q163 |
+| `runtime/bots-tui/src/input/{mod,parse}.rs`, `THIRD_PARTY_NOTICES.md` | Created and modified | Q163: the crate's own terminal reader and crossterm's parser, lifted under MIT with its notice row |
+| `runtime/bots-tui/src/{event,terminal,lib,app}.rs`, `src/{state,update,screens}/mod.rs`, `src/state/messages.rs` | Modified | Q163: the key loop on the new reader, mode 2031 in the guard, `Msg::ColorScheme`, and the re-probe removed |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -88,7 +90,7 @@ The operator's ruling Q163 replaces the OSC 11 re-probe with mode-2031 colour-sc
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Three steps, each one commit with its real frames under `evidence/screens/<step>/`: step 1 at `75b3b13a07b`, `b16676a1ced` and `462051ae830`, step 2 at `775d76dc1a2`, step 3 at `6045d0e01d4`, step 4 at `b524a2edafb` with its screens at `551a56adb71`. Each behaviour was pinned by a failing test first (`evidence/red-runs.md`, 29 red outputs). The goldens and design frames were rewritten and read back. Each new or changed scenario ran on the release binary through an external DeepSeek pi worker, once on the stub and once on a `cli-pi` bot on llmgateway `glm-5.3-flash` (`evidence/scenario-runs.md`). The whole suite ran through `suite-lock.sh`.
+Three steps, each one commit with its real frames under `evidence/screens/<step>/`: step 1 at `75b3b13a07b`, `b16676a1ced` and `462051ae830`, step 2 at `775d76dc1a2`, step 3 at `6045d0e01d4`, step 4 at `b524a2edafb` with its screens at `551a56adb71`. Each behaviour was pinned by a failing test first (`evidence/red-runs.md`, 29 red outputs). The goldens and design frames were rewritten and read back. Each new or changed scenario ran on the release binary through an external DeepSeek pi worker, once on the stub and once on a `cli-pi` bot on llmgateway `glm-5.3-flash` (`evidence/scenario-runs.md`). The whole suite ran through `suite-lock.sh`. The Q163 change followed the same order: the design above, five red outputs (`evidence/red/scheme-report-*.txt`, `scheme-reports-guard.txt`, `waiting-count-overflow.txt`), the build at `f7e222f807d`, the screens in `evidence/screens/q163/` and two external BOT-129 runs.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -130,10 +132,10 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 
 | Check | Result |
 |-------|--------|
-| `cargo test --locked` through `suite-lock.sh` | PASS, 1134 passed, 0 failed, 1 ignored with the step 4 code (`b524a2edafb`); 1122 at `6045d0e01d4`. Baseline at `a727f995f8c`: 1123. Step 1 to 3 added 27 tests and removed 28 with the retired frame, banner and status row; step 4 added 12 |
+| `cargo test --locked` through `suite-lock.sh` | PASS, 1173 passed, 0 failed, 1 ignored with the Q163 code (`f7e222f807d`), against 1134 measured at `9ac5da06957` before it: the library 562 to 600 (30 lifted parser tests, 7 reader tests, the guard and header tests and one scheme pump test, less two probe tests), panes 141 to 142, pty_smoke 27 to 28 and end_to_end 23 to 22. Earlier: 1134 at `b524a2edafb`, 1122 at `6045d0e01d4`, baseline 1123 at `a727f995f8c` |
 | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` | PASS, both exit 0 with no warning |
 | `validate-playbook-package.cjs --package system-skilled-bots` | PASS, `scenarios=109`, `violations=0 warnings=0` |
-| Scenario runs | `evidence/scenario-runs.md`: every scenario BOT-120 to BOT-130 has a latest stub and external row reading PASS, or SKIP with a named blocker; BOT-130's three runtime-field signals SKIP until child 005 lands |
+| Scenario runs | `evidence/scenario-runs.md`: every scenario BOT-120 to BOT-130 has a latest stub and external row reading PASS, or SKIP with a named blocker; BOT-129 passed on both executors after its Q163 rewrite; BOT-130's three runtime-field signals SKIP until child 005 lands |
 <!-- /ANCHOR:verification -->
 
 ---
