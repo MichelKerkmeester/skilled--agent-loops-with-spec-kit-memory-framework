@@ -152,4 +152,29 @@ describe('orphaned claims', () => {
     expect(entries(queueOf(world).claimed)).toEqual([`${requestId}.json`, `${requestId}.json.owner.json`]);
     expect(entries(queueOf(world).quarantine)).toEqual([]);
   }, 120_000);
+
+  it('leaves a claim it recovered for a retry out of the claims it reports as not redispatched', async () => {
+    const world = botWorld();
+    const sent = enqueueFromCheckout(
+      world.checkoutRoot,
+      { workflowId: 'manual-ok', source: 'test', eventId: 'item-recovered' },
+      world.env,
+    );
+    if (!sent.ok) throw new Error(sent.reason);
+    const requestId = sent.value.requestId;
+    // No dispatch evidence: the claim died before its run started, so the pass puts the request back to try it again.
+    claimWithOwner(world, requestId, deadPid());
+    // The put-back entry waits one retry delay. The clock moves on with every read, the way a pass whose own runs
+    // outlast that delay does.
+    let passClock = Date.now();
+    const report = await drain(world, { clock: () => new Date((passClock += 60_000)) });
+    if (!report.ok) throw new Error(report.reason);
+    expect(report.value.lines).toMatchObject([
+      { requestId, outcome: 'retry', reason: 'claim-orphaned' },
+      { requestId, outcome: 'ran' },
+    ]);
+    expect(stubRunCount(world)).toBe(1);
+    expect(report.value.claimedAtStart).toEqual([]);
+    expect(entries(queueOf(world).claimed)).toEqual([]);
+  }, 120_000);
 });
