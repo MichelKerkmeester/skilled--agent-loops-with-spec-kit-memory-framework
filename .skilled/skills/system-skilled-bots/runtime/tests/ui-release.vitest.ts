@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -31,7 +32,7 @@ interface Release {
   buildManifest(input: { version: string; contract: number; commit: string; files: Array<{ target: string; path: string }> }): Record<string, unknown>;
   verifyAsset(input: { manifest: unknown; target: string; bytes: Buffer; contract: number }): { ok: true; value: { sha256: string; version: string } } | { ok: false; reason: string; detail?: string };
   downloadAndVerify(input: { base: string; target: string; contract: number; dest: string; attest?: Attest; fetch?: unknown }): Promise<{ ok: true; value: { sha256: string; version: string; path: string } } | { ok: false; reason: string; detail?: string }>;
-  ghAttestationVerifier(input: { repo: string; signerWorkflow: string; gh?: string }): Attest;
+  ghAttestationVerifier(input: { repo: string; signerWorkflow: string; sourceRef: string; gh?: string; timeoutMs?: number }): Attest;
 }
 
 type Attest = (file: string) => { ok: true } | { ok: false; reason: string; detail?: string };
@@ -126,13 +127,14 @@ describe('the release manifest', () => {
 
 const REPO = 'acme/skilled';
 const SIGNER = 'acme/skilled/.github/workflows/bots-ui-release.yml';
+const REF = 'refs/heads/main';
 
 /** A stand-in gh that records its arguments and exits with the given status. */
-function fakeGh(status: number): { gh: string; log: string } {
+function fakeGh(status: number, sleepSeconds = 0): { gh: string; log: string } {
   const dir = tempDir('bots-fake-gh-');
   const log = join(dir, 'calls.txt');
   const gh = join(dir, 'gh');
-  writeFileSync(gh, `#!/bin/sh\nprintf '%s\\n' "$*" >> "${log}"\n[ ${status} -eq 0 ] || echo "no attestation matched" >&2\nexit ${status}\n`);
+  writeFileSync(gh, `#!/bin/sh\nprintf '%s\\n' "$*" >> "${log}"\nsleep ${sleepSeconds}\n[ ${status} -eq 0 ] || echo "no attestation matched" >&2\nexit ${status}\n`);
   chmodSync(gh, 0o755);
   return { gh, log };
 }
@@ -142,11 +144,25 @@ describe('the build attestation check', () => {
     const file = join(tempDir('bots-attest-'), 'bots-ui');
     writeFileSync(file, 'binary');
     const passing = fakeGh(0);
-    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, gh: passing.gh })(file)).toEqual({ ok: true });
-    expect(readFileSync(passing.log, 'utf8')).toBe(`attestation verify ${file} --repo ${REPO} --signer-workflow ${SIGNER}\n`);
+    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, sourceRef: REF, gh: passing.gh })(file)).toEqual({ ok: true });
+    expect(readFileSync(passing.log, 'utf8')).toBe(`attestation verify ${file} --repo ${REPO} --signer-workflow ${SIGNER} --source-ref ${REF}\n`);
     const failing = fakeGh(1);
-    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, gh: failing.gh })(file)).toMatchObject({ ok: false, reason: 'ui-attestation-failed', detail: expect.stringContaining('no attestation matched') });
-    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, gh: join(tempDir('bots-no-gh-'), 'gh') })(file)).toMatchObject({ ok: false, reason: 'ui-attestation-unavailable' });
+    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, sourceRef: REF, gh: failing.gh })(file)).toMatchObject({ ok: false, reason: 'ui-attestation-failed', detail: expect.stringContaining('no attestation matched') });
+    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, sourceRef: REF, gh: join(tempDir('bots-no-gh-'), 'gh') })(file)).toMatchObject({ ok: false, reason: 'ui-attestation-unavailable' });
+  });
+
+  it('refuses a gh that does not answer in time, installs nothing and leaves no private copy', async () => {
+    const { dir } = releaseFolder();
+    const dest = join(tempDir('bots-ui-dest-'), 'bots-ui');
+    const slow = fakeGh(0, 5);
+    const copies = () => readdirSync(tmpdir()).filter((name) => name.startsWith('bots-ui-verify-')).length;
+    const before = copies();
+    const started = Date.now();
+    const done = await release.downloadAndVerify({ base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest, attest: release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, sourceRef: REF, gh: slow.gh, timeoutMs: 300 }) });
+    expect(done).toMatchObject({ ok: false, reason: 'ui-attestation-timeout' });
+    expect(Date.now() - started).toBeLessThan(4000);
+    expect(existsSync(dest)).toBe(false);
+    expect(copies()).toBe(before);
   });
 
   it('verifies a staged copy that is neither the installed path nor executable, before anything is installed', async () => {
@@ -249,6 +265,7 @@ describe('bots ui --download', () => {
     expect(run.out.join('')).toContain(`download ${dir}/bots-ui-manifest.json and ${dir}/bots-ui-aarch64-apple-darwin`);
     expect(run.out.join('')).toContain(`check its SHA-256 against the manifest and its contract against ${PAYLOAD_CONTRACT}`);
     expect(run.out.join('')).toContain('check its build attestation with gh attestation verify');
+    expect(run.out.join('')).toContain('--source-ref refs/heads/main');
     expect(run.out.join('')).toMatch(/bots: bots-ui 0\.1\.0 \(contract 1, aarch64-apple-darwin\) verified sha256 [0-9a-f]{64}, installed at /);
     expect(existsSync(bin)).toBe(true);
   });

@@ -1,7 +1,7 @@
 ---
 title: "BOT-182 -- bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed"
 description: "This scenario proves that bots ui --download, at a real terminal, names what it will download, check and install, reads a typed yes, installs the binary only when the release speaks the CLI's contract, its SHA-256 matches the release manifest and gh attestation verify ties it to the release workflow, refuses a tampered binary, a failed attestation and a missing gh with nothing installed, and refuses without a terminal."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-182 -- bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed
@@ -119,8 +119,8 @@ rm -rf "$W" && unset -f pbots download tree landed
 ### Expected
 
 - `Darwin`, an `expect` path with `expect: exit=0`, `contract: 1`, `target: <target>`, `manifest: exit=0` and `gh without a stand-in: none`.
-- The first download prints four offer lines: `  download <rel>/bots-ui-manifest.json and <rel>/bots-ui-<target>`, `  check its SHA-256 against the manifest and its contract against 1`, `  check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml` and `  install it at <tree>/.../bots-tui/target/release/bots-ui`, then `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <64 hex>, installed at <path>` and `exit=0`.
-- `gh called with: attestation verify <private copy>/bots-ui-<target> --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml`.
+- The first download prints four offer lines: `  download <rel>/bots-ui-manifest.json and <rel>/bots-ui-<target>`, `  check its SHA-256 against the manifest and its contract against 1`, `  check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main` and `  install it at <tree>/.../bots-tui/target/release/bots-ui`, then `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <64 hex>, installed at <path>` and `exit=0`.
+- `gh called with: attestation verify <private copy>/bots-ui-<target> --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main`.
 - `installed: bots-ui 0.1.0 contract 1`.
 - The tampered download prints the four offer lines, then `bots: ui-checksum-mismatch: <target> hashes to <hex>, the manifest says <hex>; nothing installed` and `exit=4`, `skilled2 target: absent` and `gh calls so far: 1`, since the checksum refuses before gh is asked.
 - The failing attestation prints the four offer lines, then `bots: ui-attestation-failed: gh attestation verify did not verify the binary against <signer workflow>: X Failed to verify: no attestations matched the signer workflow; nothing installed`, `exit=4` and `skilled3 target: absent`.
@@ -135,7 +135,7 @@ The offer lines, the verified line with its exit, the gh call, the installed ver
 
 ### Pass / Fail
 
-- **Pass**: the verified and attested binary installs and answers its version, gh is asked with the repository and the release workflow, the tampered binary, the failed attestation and the missing gh each refuse with exit 4 and nothing written, the no-terminal run is refused, and the bot run completes.
+- **Pass**: the verified and attested binary installs and answers its version, gh is asked with the repository, the release workflow and `refs/heads/main`, the tampered binary, the failed attestation and the missing gh each refuse with exit 4 and nothing written, the no-terminal run is refused, and the bot run completes.
 - **Fail**: a typed yes reads as no or fails with `EAGAIN`, a binary installs without gh verifying it, a refusal writes a file, gh is asked about a tampered binary, or the bot run fails.
 - **Skip**: only when `node`, `git` or `expect` is missing or the host is not macOS, when a real `gh` sits in `/usr/bin` or `/bin` so the missing-gh step cannot run, or for `VARIANT=external` when `pi` is not on `PATH` or lists no `llmgateway` row for `glm-5.3-flash`, or when the recursion guard refuses the run, naming the blocker.
 

@@ -49,7 +49,7 @@ A message that tells your bot to ignore its instructions now leaves a warning on
 
 ### Phase 8: other-recommendations
 
-You get four new behaviours and two guards. The injection scan reads request text when the request is built and refuses nothing, so you can see how often it fires before anything blocks. Schedules on Linux go through the same install transaction as on macOS: a first install is held with no unit written, `bots schedule enable` writes a service and a persistent timer, and uninstall removes them. `bots ui --download` names what it will fetch, check and install, and waits for your typed `yes`. It installs a binary only when three checks pass. The SHA-256 against the release manifest catches a corrupted or lone swapped file. `gh attestation verify` ties the binary to the release workflow, which catches a release someone replaced. It runs on a private copy that is not executable, so a binary that fails is never installed. `scripts/capability-report.cjs` tells you, per catalog feature, whether its listed tests passed, failed or did not run. The payload contract test catches a change to the chat transcript, the conversation list or the inbox that would break the screen while both suites stay green. `ARCHITECTURE.md` now places the project on the five harness axes.
+You get four new behaviours and two guards. The injection scan reads request text when the request is built and refuses nothing, so you can see how often it fires before anything blocks. Schedules on Linux go through the same install transaction as on macOS: a first install is held with no unit written, `bots schedule enable` writes a service and a persistent timer, and uninstall removes them. `bots ui --download` names what it will fetch, check and install, and waits for your typed `yes`. It installs a binary only when three checks pass. The SHA-256 against the release manifest catches a corrupted or lone swapped file. `gh attestation verify` ties the binary to the release workflow run from `main`, which catches a release someone replaced or built from another branch, and gives up after 60 seconds. It runs on a private copy that is not executable, so a binary that fails is never installed. `scripts/capability-report.cjs` tells you, per catalog feature, whether its listed tests passed, failed or did not run. The payload contract test catches a change to the chat transcript, the conversation list or the inbox that would break the screen while both suites stay green. `ARCHITECTURE.md` now places the project on the five harness axes.
 
 ### Files Changed
 
@@ -86,6 +86,7 @@ Each item was confirmed against the code, then its test was written and run red 
 | The injection scan is audit only | A refusal on false alarms would block real requests before anyone knows the rate |
 | Systemd behind the existing seams, not a second installer | Holds, read-back and removal stay one transaction on both platforms |
 | A held systemd label writes no unit | launchd loads nothing for a disabled label, and an uninstall must leave nothing behind |
+| Attestation pinned to `refs/heads/main` | `--signer-workflow` alone accepts the workflow dispatched from any branch, so a write-access holder could attest a binary from a branch; the publish runs from `main` (Q166) |
 | Checksum plus build attestation | The manifest shares the release's trust, so it catches corruption only; ruling Q167 added the attestation, verified before the binary is installed or made executable |
 | A cron line restricting both day fields renders two `OnCalendar=` lines | cron and launchd fire on either day; one systemd line would need both |
 | `Persistent=true` on calendar timers only | systemd ignores it on an interval timer, and launchd does not catch up after power-off at all, so the docs say so rather than claim parity |
@@ -102,6 +103,9 @@ Each item was confirmed against the code, then its test was written and run red 
 | New suites | PASS: injection-scan 6, systemd-backend 10, ui-release 8, capability-report 4, payload-contract 3 |
 | Scenario runs | PASS: BOT-180 to BOT-183 on the stub and on pi; three first external runs FAILED on a body defect and passed after the fix |
 | Playbook validator | PASS: `scenarios=138 ... violations=0 warnings=0` |
+| Review r2 reds | `evidence/r2/ui-release-red.txt` (3 failed: no `--source-ref`, a 5-second gh waited out and installed, the offer line) |
+| Review r2 rerun | PASS: BOT-182 on the stub and on pi |
+| r2 runtime `npm test` and typecheck | PASS: 101 files, 1883 passed (baseline 101 files, 1882), exit 0; typecheck exit 0 (`evidence/r2/gates.txt`) |
 | Review r1 reds | `evidence/r1/systemd-render-red.txt` (4 failed, the P1 renders `Mon *-*-01 09:00:00`), `evidence/r1/ui-release-red.txt` (7 failed, a raw `EACCES` escaping) |
 | Review r1 reruns | PASS: BOT-181 and BOT-182 on the stub and on pi |
 | r1 runtime `npm test` and typecheck | PASS: 101 files, 1882 passed (baseline 101 files, 1873), exit 0; typecheck exit 0 (`evidence/r1/gates.txt`) |

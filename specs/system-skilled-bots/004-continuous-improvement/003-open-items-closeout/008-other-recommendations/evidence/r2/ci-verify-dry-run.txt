@@ -1,0 +1,28 @@
+# The bots-systemd verify step's shell, run here with a stand-in systemd-analyze that lists each file it is given and its ExecStart line. Only the first word is /bin/true; the quoted arguments are the golden's own. systemd itself is not on this Mac.
+$ PATH=<stand-in>:$PATH bash <the step's run block from bots-runtime.yml>
+verify bot.timer as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service
+    ExecStart="/bin/true" "/home/ada/skilled/.skilled/bin/bots.cjs" "run" "digest" "--schedule-index" "0" "--repo" "/home/ada/repo" "--skilled-tree" "/hom
+  com.skilled.bots.acme-tool.digest.0.timer
+verify both-days.timer as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service
+    ExecStart="/bin/true" "/home/ada/skilled/.skilled/bin/bots.cjs" "run" "digest" "--schedule-index" "0" "--repo" "/home/ada/repo" "--skilled-tree" "/hom
+  com.skilled.bots.acme-tool.digest.0.timer
+verify interval.timer as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service
+    ExecStart="/bin/true" "/home/ada/skilled/.skilled/bin/bots.cjs" "run" "digest" "--schedule-index" "0" "--repo" "/home/ada/repo" "--skilled-tree" "/hom
+  com.skilled.bots.acme-tool.digest.0.timer
+verify drain.path as com.skilled.bots.acme-tool.drain
+  com.skilled.bots.acme-tool.drain.path
+  com.skilled.bots.acme-tool.drain.service
+    ExecStart="/bin/true" "/home/ada/skilled/.skilled/bin/bots.cjs" "drain" "--scheduled" "--repo" "/home/ada/repo" "--skilled-tree" "/home/ada/skilled"
+verify bot.service as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service
+    ExecStart="/bin/true" "/home/ada/skilled/.skilled/bin/bots.cjs" "run" "digest" "--schedule-index" "0" "--repo" "/home/ada/repo" "--skilled-tree" "/hom
+verify drain.service as com.skilled.bots.acme-tool.drain
+  com.skilled.bots.acme-tool.drain.service
+    ExecStart="/bin/true" "/home/ada/skilled/.skilled/bin/bots.cjs" "drain" "--scheduled" "--repo" "/home/ada/repo" "--skilled-tree" "/home/ada/skilled"
+verify listen.service as com.skilled.bots.acme-tool.listen-telegram
+  com.skilled.bots.acme-tool.listen-telegram.service
+    ExecStart="/bin/true" "/home/ada/skilled/.skilled/bin/bots.cjs" "channel" "listen" "telegram" "--repo" "/home/ada/repo" "--skilled-tree" "/home/ada/sk
+step exit=0

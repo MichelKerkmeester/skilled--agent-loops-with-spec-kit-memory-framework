@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.30.0
+version: 1.3.31.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1478,7 +1478,7 @@ Verify `bots ui --download` reads a typed yes at a pseudo-terminal, installs the
 #### Scenario Contract
 Prompt: `Get me the terminal screen without installing Rust.`
 
-Expected signals: `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <hex>, installed at <path>`, `gh called with: attestation verify <private copy>/... --repo ... --signer-workflow .../bots-ui-release.yml`, `installed: bots-ui 0.1.0 contract 1`, `bots: ui-checksum-mismatch` with `skilled2 target: absent`, `bots: ui-attestation-failed` and `bots: ui-attestation-unavailable` each with an absent target, and `bots: ui-download-needs-terminal` with exit 4.
+Expected signals: `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <hex>, installed at <path>`, `gh called with: attestation verify <private copy>/... --repo ... --signer-workflow .../bots-ui-release.yml --source-ref refs/heads/main`, `installed: bots-ui 0.1.0 contract 1`, `bots: ui-checksum-mismatch` with `skilled2 target: absent`, `bots: ui-attestation-failed` and `bots: ui-attestation-unavailable` each with an absent target, and `bots: ui-download-needs-terminal` with exit 4.
 
 #### Test Execution
 > **Feature File:** [BOT-182](terminal-screen/ui-download-verified-release.md)

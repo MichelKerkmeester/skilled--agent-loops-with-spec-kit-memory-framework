@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.10.0
+version: 1.1.11.0
 ---
 
 # Skilled Bots Install Guide
@@ -320,7 +320,7 @@ On macOS you can skip the build: `bots ui --download` installs the prebuilt scre
 ```text
   download <release>/bots-ui-manifest.json and <release>/bots-ui-aarch64-apple-darwin
   check its SHA-256 against the manifest and its contract against 1
-  check its build attestation with gh attestation verify --repo <repo> --signer-workflow <repo>/.github/workflows/bots-ui-release.yml
+  check its build attestation with gh attestation verify --repo <repo> --signer-workflow <repo>/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main
   install it at <path>/bots-tui/target/release/bots-ui
 Type yes to run them: yes
 bots: bots-ui 0.1.0 (contract 1, aarch64-apple-darwin) verified sha256 <hex>, installed at <path>
@@ -332,9 +332,9 @@ The download needs the GitHub CLI, `gh`, on `PATH` and signed in (`gh auth login
 |---|---|---|
 | The release's payload contract equals the CLI's | A release built for another contract | Anything about who built it |
 | The binary's SHA-256 equals the release manifest's | A corrupted download, or one asset swapped on its own | A compromised release: the manifest comes from the same release, so whoever can replace the binary can replace the manifest |
-| `gh attestation verify` ties the binary to this repository's `Bots UI Release` workflow | A binary that workflow did not build, including a whole release replaced by someone with write access | A compromise of the workflow's own source |
+| `gh attestation verify` ties the binary to this repository's `Bots UI Release` workflow run from the `main` branch | A binary that workflow did not build on `main`, including a whole release replaced by someone with write access, or a copy of the workflow dispatched from another branch | A compromise of the workflow's source on `main` itself |
 
-The attestation is checked on a private copy that is neither executable nor at the install path, so a binary that fails it is never installed or made runnable. Otherwise it prints `bots: ui-checksum-mismatch`, `bots: ui-release-target-missing`, `bots: ui-contract-mismatch`, `bots: ui-attestation-unavailable` (no `gh`), `bots: ui-attestation-failed`, `bots: ui-download-insecure` (a redirect away from https), `bots: ui-install-failed` (a disk error, with no staged file left) or `bots: ui-download-failed`, installs nothing and exits 4. There is no flag that skips a check. A no prints `bots: ui-download-declined: nothing downloaded`. Without a terminal or inside a bot run it prints `bots: ui-download-needs-terminal` and downloads nothing. On Linux there is no prebuilt binary, so build it with cargo. `BOTS_UI_RELEASE_URL` names a mirror or a folder that holds the same files.
+A release must therefore be published by dispatching `Bots UI Release` from `main`; a release built from any other branch is refused on every download. gh gets 60 seconds to answer, since it fetches the attestation over the network. The attestation is checked on a private copy that is neither executable nor at the install path, so a binary that fails it is never installed or made runnable. Otherwise it prints `bots: ui-checksum-mismatch`, `bots: ui-release-target-missing`, `bots: ui-contract-mismatch`, `bots: ui-attestation-unavailable` (no `gh`), `bots: ui-attestation-timeout` (no answer within 60 seconds), `bots: ui-attestation-failed`, `bots: ui-download-insecure` (a redirect away from https), `bots: ui-install-failed` (a disk error, with no staged file left) or `bots: ui-download-failed`, installs nothing and exits 4. There is no flag that skips a check. A no prints `bots: ui-download-declined: nothing downloaded`. Without a terminal or inside a bot run it prints `bots: ui-download-needs-terminal` and downloads nothing. On Linux there is no prebuilt binary, so build it with cargo. `BOTS_UI_RELEASE_URL` names a mirror or a folder that holds the same files.
 
 **Check:** the version line ends `contract 1`, the payload contract the CLI speaks. A different number prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` and exits 4, so run the build again.
 
@@ -683,7 +683,8 @@ Each row names the line you see, what produced it and the one thing that clears 
 | `bots: ui-release-target-missing` | No prebuilt screen exists for this machine: the release carries macOS binaries only | Build it with `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
 | `bots: ui-download-failed` | The manifest or the binary did not download, for example because no release exists yet for this contract | Build it with cargo, or set `BOTS_UI_RELEASE_URL` to a mirror |
 | `bots: ui-attestation-unavailable` | `gh` is not on `PATH`, so the build attestation cannot be checked, and nothing was installed | Install the GitHub CLI and run `gh auth login`, then `bots ui --download` again, or build with cargo |
-| `bots: ui-attestation-failed` | `gh attestation verify` did not tie the binary to the `Bots UI Release` workflow of this repository, or `gh` is not signed in. The line ends with what gh said | Run `gh auth status`. If you are signed in and it repeats, do not install that release: build with cargo and report it |
+| `bots: ui-attestation-timeout` | `gh attestation verify` did not answer within 60 seconds, usually a stalled network or a credential prompt, and nothing was installed | Check the network and `gh auth status`, then run `bots ui --download` again |
+| `bots: ui-attestation-failed` | `gh attestation verify` did not tie the binary to the `Bots UI Release` workflow of this repository run from `main`, or `gh` is not signed in. The line ends with what gh said | Run `gh auth status`. If you are signed in and it repeats, do not install that release: build with cargo and report it |
 | `bots: ui-download-insecure` | A download was redirected to an address that is not https | Check `BOTS_UI_RELEASE_URL`; a release on GitHub never does this |
 | `bots: ui-install-failed` | The verified binary could not be written or renamed into place, for example on a read-only tree or a full disk. No staged file is left | Free space or fix the folder's permissions, then run it again |
 | `install-step-failed` on Linux with `systemctl` in the detail | The user manager refused a step, often because no systemd user session is running for this account | Log in with a session that starts `systemd --user`, or run `loginctl enable-linger <you>`, then install again |

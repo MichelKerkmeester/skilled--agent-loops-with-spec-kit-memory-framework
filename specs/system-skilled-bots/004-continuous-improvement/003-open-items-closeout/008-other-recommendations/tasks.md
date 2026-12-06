@@ -69,6 +69,8 @@ contextType: "implementation"
 - [x] T020 Review r1 docs: what each download check guards against, Linux linger as an operator step, `Persistent=` on calendar timers only. Verify: the catalog validator passes and INSTALL-GUIDE section 3.7 holds the three-row check table.
 - [x] T021 Rerun BOT-181 and BOT-182 on stub and pi. Verify: `evidence/scenario-runs.md` holds four PASS r1 rows.
 - [x] T022 r1 gate under `suite-lock.sh`. Verify: `npm test` passes above 1873 and typecheck exits 0; `validate.sh --strict` prints `RESULT: PASSED`. `evidence/r1/gates.txt`: 101 files, 1882 passed, exit 0; typecheck exit 0.
+- [x] T023 Review r2 fixes: `--source-ref refs/heads/main` on the gh call, a 60-second timeout refusing `ui-attestation-timeout`, and CI replacing only the program word of ExecStart (`scripts/bots-ui-release.cjs`, `.skilled/bin/bots.cjs`, `.github/workflows/bots-runtime.yml`). Verify: `npx vitest run tests/ui-release.vitest.ts` prints 15 passed after `evidence/r2/ui-release-red.txt`; `evidence/r2/ci-verify-dry-run.txt` ends `step exit=0`.
+- [x] T024 Rerun BOT-182 and run the r2 gate. Verify: two PASS r2 rows in `evidence/scenario-runs.md`; `npm test` above 1882, typecheck exit 0, `validate.sh --strict` `RESULT: PASSED`. `evidence/r2/gates.txt`: 101 files, 1883 passed, exit 0; typecheck exit 0.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -127,7 +129,7 @@ A task blocked on the operator (the first release publish) is recorded as held w
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met except the review row and the first-publish row. Open: AC-003 waits on the coordinator's draft PR CI run (Q168), AC-006 on child 010's publish (Q166), AC-012 on the re-review.
+- [ ] CHK-020 [P0] All acceptance criteria met except the review row and the first-publish row. Open: AC-003 closes on the coordinator's draft PR CI run (Q168) and AC-006 on child 010's publish from `main` (Q166).
 - [x] CHK-021 [P0] Manual testing complete: eight PASS rows in `evidence/scenario-runs.md`.
 - [x] CHK-022 [P1] Edge cases tested: empty request text, a missing release target, no results in the report.
 - [x] CHK-023 [P1] Error scenarios validated: a tampered binary, no terminal, a held label, a malformed `injectionWarnings` list.

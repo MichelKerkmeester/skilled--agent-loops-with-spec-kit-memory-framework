@@ -28,3 +28,12 @@ BOT-181 and BOT-182 were extended for the r1 fixes and run again on the final co
 | BOT-181 | pi llmgateway/glm-5.3-flash | PASS | The same lines, with `fire: bots: pb-timer run 20261206T075148Z-f6b14ebe completed exit=0` from a real model call. Log: `r1/runs/BOT-181-external.txt`. |
 | BOT-182 | stub executor (cli-codex stand-in) | PASS | `gh without a stand-in: none`; the fourth offer line `check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow .../bots-ui-release.yml`; the verified install with `exit=0` and `gh called with: attestation verify <private copy>/bots-ui-aarch64-apple-darwin --repo ... --signer-workflow ...`; `ui-checksum-mismatch` with `skilled2 target: absent` and `gh calls so far: 1`; `ui-attestation-failed ... X Failed to verify` with `skilled3 target: absent`; `ui-attestation-unavailable: gh is not on PATH ...` with `skilled4 target: absent`, each `exit=4`; the terminal refusal; `bots: pb-ui run 20261206T075148Z-87b635fd completed`. Log: `r1/runs/BOT-182-stub.txt`. |
 | BOT-182 | pi llmgateway/glm-5.3-flash | PASS | The same download, attestation and refusal lines, then `bots: pb-ui run 20261206T075148Z-2477cfd3 completed` with `run: exit=0`. Log: `r1/runs/BOT-182-external.txt`. |
+
+## Review r2 rerun
+
+BOT-182's text changed when the attestation check gained `--source-ref refs/heads/main`, so it was run again on the final code on both executors. The logs are in `r2/runs/`, and the lane writer checked each verdict against its log. `--source-ref refs/heads/main` appears five times in each log: the four offer lines and the recorded gh call.
+
+| Scenario | Executor | Result | Evidence |
+|---|---|---|---|
+| BOT-182 | stub executor (cli-codex stand-in) | PASS | `gh called with: attestation verify <private copy>/bots-ui-aarch64-apple-darwin --repo ... --signer-workflow .../bots-ui-release.yml --source-ref refs/heads/main`; the verified install with `exit=0`; `ui-checksum-mismatch` with `gh calls so far: 1`; `ui-attestation-failed` and `ui-attestation-unavailable`, each `exit=4` with an absent target; the terminal refusal; `bots: pb-ui run 20261206T080657Z-374904bb completed`. Log: `r2/runs/BOT-182-stub.txt`. |
+| BOT-182 | pi llmgateway/glm-5.3-flash | PASS | The same lines, then `bots: pb-ui run 20261206T080658Z-20845faf completed` with `run: exit=0`. Log: `r2/runs/BOT-182-external.txt`. |

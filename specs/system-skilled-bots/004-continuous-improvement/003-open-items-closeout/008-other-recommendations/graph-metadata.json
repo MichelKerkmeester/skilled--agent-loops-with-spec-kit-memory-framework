@@ -52,15 +52,15 @@
       ".github/workflows/bots-runtime.yml",
       "evidence/release-dry-run.txt",
       "evidence/scenario-runs.md",
+      "evidence/r2/ui-release-red.txt",
+      "evidence/r2/gates.txt",
       "evidence/r1/systemd-render-red.txt",
       "evidence/r1/ui-release-red.txt",
       "evidence/r1/gates.txt",
       ".skilled/skills/system-skilled-bots/runtime/lib/injection-scan.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/systemd-seams.ts",
-      "evidence/red/4.3-typed-yes-eagain-red.txt",
-      "evidence/red/4.8-systemd-red.txt",
-      "evidence/red/4.3-ui-release-red.txt"
+      "evidence/red/4.3-typed-yes-eagain-red.txt"
     ],
     "entities": [
       {
@@ -130,21 +130,21 @@
         "source": "derived"
       },
       {
-        "name": "systemd-render-red.txt",
-        "kind": "file",
-        "path": "evidence/r1/systemd-render-red.txt",
-        "source": "derived"
-      },
-      {
         "name": "ui-release-red.txt",
         "kind": "file",
-        "path": "evidence/r1/ui-release-red.txt",
+        "path": "evidence/r2/ui-release-red.txt",
         "source": "derived"
       },
       {
         "name": "gates.txt",
         "kind": "file",
-        "path": "evidence/r1/gates.txt",
+        "path": "evidence/r2/gates.txt",
+        "source": "derived"
+      },
+      {
+        "name": "systemd-render-red.txt",
+        "kind": "file",
+        "path": "evidence/r1/systemd-render-red.txt",
         "source": "derived"
       },
       {
@@ -172,18 +172,6 @@
         "source": "derived"
       },
       {
-        "name": "4.8-systemd-red.txt",
-        "kind": "file",
-        "path": "evidence/red/4.8-systemd-red.txt",
-        "source": "derived"
-      },
-      {
-        "name": "4.3-ui-release-red.txt",
-        "kind": "file",
-        "path": "evidence/red/4.3-ui-release-red.txt",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +194,23 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "CI kept four screen payloads equal to their source and left the chat transcript, the conversation list and the inbox with grants unchecked, so a runtime change could break the screen with both suites green",
     "created_at": "2026-12-05T14:20:23Z",
-    "last_save_at": "2026-12-06T08:00:19.478Z",
+    "last_save_at": "2026-12-06T08:14:18.011Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5da40918310e7e643dd967ec28cfc0a64cbda2763a3d58b7bfcc2a32565744f2",
+    "source_fingerprint": "sha256:35933334e64c8d7183f3cdec1c3c22daadf2d87128bf7ede9dfc364c52fd9e6d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "605fce2bb17e5aafefa7ba349bb0b078ffd90cc35b3621dbab8a93da26bbe6e8",
+      "spec.md": "d8fea9198e7f9789cb60c4e40b8f67814394e6bc682f139c5b335f2f8f5311eb",
       "plan.md": "252affeb7841215b697625fad96095d6f080dac5811757dda139a27328baa130",
-      "tasks.md": "4f8bd65d84e6eff1d16d1b2ab3947793ec3149269a232846a83186cee0ed861c",
-      "implementation-summary.md": "da53f6c4b7a8a9e7b717f87b6187fa410e9dfff7e923758e6a6d4f7e15ee1e38"
+      "tasks.md": "461c5aae668494577a7c3f704e410a8884d1252cf1d86689f8aeac55a427cf65",
+      "implementation-summary.md": "e1cc3cd9f4caab4692fece26870a89b3a077ebf2bee891e35633db6055cfa5c6"
     },
     "last_active_at": null
   }

@@ -79,6 +79,7 @@ and findings belong here.
 | 4.2 | Confirmed | `tests/queue-property.vitest.ts` passes in the gate |
 | Scenario runs | Done | `evidence/scenario-runs.md`, 8 PASS after one body fix |
 | First release publish | Held | Q166 said yes; it runs in child 010 after the main merge |
+| Review r2 (PASS 0/0/3) | Done | `--source-ref refs/heads/main`, a 60-second gh timeout and the program-word-only ExecStart rewrite in CI; reds in `evidence/r2/` |
 | Review r1 (REVISE 0/1/7) | Done | All eight findings fixed with reds in `evidence/r1/`; BOT-181 and BOT-182 rerun PASS on stub and pi |
 | Linux CI row AC-003 | Held | Q168: closes on the coordinator's draft PR CI run after this child merges |
 

@@ -4,7 +4,7 @@ description: "Read-only BOT.md definition checker that audits a repository's bot
 trigger_phrases:
   - "bot-check.cjs"
   - "bots definition checker"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # system-skilled-bots / scripts
@@ -38,7 +38,7 @@ scripts/
 |---|---|
 | `bot-check.cjs` | Audits every BOT.md under the target checkout's bots folder and the repository config beside them. Exports `HARD_INVARIANTS` and `ADVISORY_INVARIANTS` for the test suite. The advisory list holds `workflow.quarantined-events` and `workflow.seen-folder-large`. It also checks the workflow files beside the bot folders. |
 | `recipe-instantiate.cjs` | Copies one recipe from `../assets/recipes/` into `bots/<id>/BOT.md` with its parameters filled and prints the recipe's operator commands. `--check` fills every shipped recipe with its samples in a temp checkout and runs `bot-check.cjs` on each. Exports `RECIPES_DIR`, `BOT_ID_PATTERN`, `loadRecipe`, `fillRecipe` and `checkRecipes`. |
-| `bots-ui-release.cjs` | The release manifest of the prebuilt terminal screen: each macOS target's file, size and SHA-256 beside the version and the payload contract. `manifest` writes it and `verify` checks one asset against it, exiting 4 on `ui-checksum-mismatch`, `ui-release-target-missing`, `ui-manifest-invalid` or `ui-contract-mismatch`. The `Bots UI Release` workflow runs both, and `bots ui --download` calls `downloadAndVerify`, which installs a binary only after the contract, the SHA-256 and the build attestation pass. The checksum catches corruption; the attestation, `ghAttestationVerifier` running `gh attestation verify` against the release workflow, catches a replaced release. Exports `MANIFEST_NAME`, `releaseTarget`, `assetName`, `buildManifest`, `verifyAsset`, `downloadAndVerify` and `ghAttestationVerifier`. Needs Node, and `gh` for a download. |
+| `bots-ui-release.cjs` | The release manifest of the prebuilt terminal screen: each macOS target's file, size and SHA-256 beside the version and the payload contract. `manifest` writes it and `verify` checks one asset against it, exiting 4 on `ui-checksum-mismatch`, `ui-release-target-missing`, `ui-manifest-invalid` or `ui-contract-mismatch`. The `Bots UI Release` workflow runs both, and `bots ui --download` calls `downloadAndVerify`, which installs a binary only after the contract, the SHA-256 and the build attestation pass. The checksum catches corruption; the attestation, `ghAttestationVerifier` running `gh attestation verify` against the release workflow and `refs/heads/main` with a 60-second timeout, catches a replaced release. Exports `MANIFEST_NAME`, `releaseTarget`, `assetName`, `buildManifest`, `verifyAsset`, `downloadAndVerify` and `ghAttestationVerifier`. Needs Node, and `gh` for a download. |
 | `capability-report.cjs` | Joins each feature catalog entry's "Validation And Tests" rows to a vitest JSON report (`--vitest`) and a cargo test log (`--cargo`) and prints one row per feature: `pass` only when every listed automated test passed, `fail` when one failed, `not run` otherwise. It runs no test, `--json` prints the rows with each test's status, and it exits 1 when a feature failed and 2 when an input does not read. |
 | `fixtures/` | Defect fixtures, one per hard invariant, described in [`fixtures/README.md`](fixtures/README.md). |
 

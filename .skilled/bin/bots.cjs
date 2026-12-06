@@ -3543,8 +3543,9 @@ function uiBuildOffer(io) {
 // test, a folder on disk.
 const UI_RELEASE_REPO = 'MichelKerkmeester/skilled-agent-harness_spec-driven-loops';
 const UI_RELEASE_BASE = `https://github.com/${UI_RELEASE_REPO}/releases/download`;
-// Only a binary this workflow built and attested is installed.
+// Only a binary this workflow built and attested from the main branch is installed.
 const UI_RELEASE_SIGNER = `${UI_RELEASE_REPO}/.github/workflows/bots-ui-release.yml`;
+const UI_RELEASE_REF = 'refs/heads/main';
 
 /**
  * Download the prebuilt screen after one typed yes, at a terminal only.
@@ -3572,13 +3573,13 @@ async function uiDownloadOffer(io) {
   const commands = [
     `download ${base}/${release.MANIFEST_NAME} and ${base}/${release.assetName(target)}`,
     `check its SHA-256 against the manifest and its contract against ${io.contract}`,
-    `check its build attestation with gh attestation verify --repo ${UI_RELEASE_REPO} --signer-workflow ${UI_RELEASE_SIGNER}`,
+    `check its build attestation with gh attestation verify --repo ${UI_RELEASE_REPO} --signer-workflow ${UI_RELEASE_SIGNER} --source-ref ${UI_RELEASE_REF}`,
     `install it at ${io.bin}`,
   ];
   if (!confirmChange(commands, { stdout: io.stdout, stderr: io.stderr, readLine: io.readLine ?? readTerminalLine })) {
     return refuse('ui-download-declined', 'nothing downloaded');
   }
-  const attest = typeof io.attest === 'function' ? io.attest : release.ghAttestationVerifier({ repo: UI_RELEASE_REPO, signerWorkflow: UI_RELEASE_SIGNER, gh: io.gh });
+  const attest = typeof io.attest === 'function' ? io.attest : release.ghAttestationVerifier({ repo: UI_RELEASE_REPO, signerWorkflow: UI_RELEASE_SIGNER, sourceRef: UI_RELEASE_REF, gh: io.gh });
   const done = await release.downloadAndVerify({ base, target, contract: io.contract, dest: io.bin, attest });
   if (!done.ok) return refuse(done.reason, `${done.detail}; nothing installed`);
   io.stdout.write(`bots: bots-ui ${done.value.version} (contract ${io.contract}, ${target}) verified sha256 ${done.value.sha256}, installed at ${done.value.path}\n`);

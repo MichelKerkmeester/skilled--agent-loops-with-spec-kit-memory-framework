@@ -15,8 +15,9 @@
 //   own. It cannot catch a compromised release: the manifest comes from the
 //   same release, so whoever can replace the binary can replace the manifest.
 // - The build attestation, checked with `gh attestation verify` against this
-//   repository and its release workflow, is what ties the bytes to a build
-//   that workflow ran. A binary it does not verify is never installed or made
+//   repository, its release workflow and the main branch, is what ties the
+//   bytes to a build that workflow ran from main, so a copy of the workflow
+//   dispatched from another branch does not pass. A binary it does not verify is never installed or made
 //   executable, and a missing gh is a refusal, not a skip.
 //
 // The workflow checks each asset with the same verify call before it
@@ -140,14 +141,22 @@ function readFailure(what, error) {
   return refuse('ui-download-failed', `${what} did not read: ${message(error)}`);
 }
 
+/** gh fetches the attestation and the signing trust root over the network, so a stalled call is cut off. */
+const ATTESTATION_TIMEOUT_MS = 60_000;
+
 /**
  * The attestation check `bots ui --download` makes: gh attestation verify on the file, scoped to
- * the repository and signed by its release workflow. A missing gh refuses as unavailable and a
- * failed verify refuses as failed; neither has a way around it.
+ * the repository, signed by its release workflow and built from the given ref. A missing gh
+ * refuses as unavailable, a gh that does not answer in time as a timeout and a failed verify as
+ * failed; none has a way around it.
  */
 function ghAttestationVerifier(input) {
   return (file) => {
-    const run = spawnSync(input.gh || 'gh', ['attestation', 'verify', file, '--repo', input.repo, '--signer-workflow', input.signerWorkflow], { encoding: 'utf8' });
+    const args = ['attestation', 'verify', file, '--repo', input.repo, '--signer-workflow', input.signerWorkflow, '--source-ref', input.sourceRef];
+    const run = spawnSync(input.gh || 'gh', args, { encoding: 'utf8', timeout: input.timeoutMs || ATTESTATION_TIMEOUT_MS, killSignal: 'SIGKILL' });
+    if (run.error && run.error.code === 'ETIMEDOUT') {
+      return refuse('ui-attestation-timeout', `gh attestation verify did not answer within ${Math.round((input.timeoutMs || ATTESTATION_TIMEOUT_MS) / 1000)} seconds, so the build attestation was not checked`);
+    }
     if (run.error) {
       if (run.error.code === 'ENOENT') return refuse('ui-attestation-unavailable', 'gh is not on PATH, so the build attestation cannot be checked; install the GitHub CLI and sign in with gh auth login');
       return refuse('ui-attestation-unavailable', `gh did not run: ${message(run.error)}`);

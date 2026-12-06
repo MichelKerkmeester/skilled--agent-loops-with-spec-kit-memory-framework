@@ -31,7 +31,7 @@ contextType: "implementation"
 | **Phase** | 8 of 10 |
 | **Predecessor** | 007-terminal-visual-recommendations |
 | **Successor** | 009-docs-refresh |
-| **Handoff Criteria** | `validate.sh <child> --strict` prints `RESULT: PASSED`, every acceptance row is Met except the review row, the publish row (child 010, Q166) and the Linux CI row (the coordinator's draft PR, Q168), and `evidence/scenario-runs.md` holds a stub and an external row per new scenario |
+| **Handoff Criteria** | `validate.sh <child> --strict` prints `RESULT: PASSED`, every acceptance row is Met except the publish row (child 010, Q166) and the Linux CI row (the coordinator's draft PR, Q168), and `evidence/scenario-runs.md` holds a stub and an external row per new scenario |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -156,7 +156,7 @@ REQ ids run in one sequence across the P0 and P1 tables.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | A systemd host to prove the units on | Med | Golden units on every platform, a fake `systemctl` in tests and BOT-181, and the `bots-systemd` CI job with `systemd-analyze calendar` on Linux |
-| Risk | A release replaced by someone with write access | High | The SHA-256 manifest comes from the same release, so it catches corruption or one swapped asset only. The build attestation, checked with `gh attestation verify --signer-workflow` before the binary is installed or made executable, is what catches a replaced release. The publish job alone holds write, id-token and attestation permissions |
+| Risk | A release replaced by someone with write access | High | The SHA-256 manifest comes from the same release, so it catches corruption or one swapped asset only. The build attestation, checked with `gh attestation verify --signer-workflow <release workflow> --source-ref refs/heads/main` before the binary is installed or made executable, is what catches a replaced release or a copy of the workflow dispatched from another branch. The publish job alone holds write, id-token and attestation permissions |
 | Risk | The injection scan raises false alarms on real traffic | Low | Audit only: nothing is refused until the rate is measured |
 | Risk | A payload sample in the crate lags the runtime | Med | The lag is named exactly in `payload-shapes.json`, and the crate update is listed for the coordinator |
 <!-- /ANCHOR:risks -->

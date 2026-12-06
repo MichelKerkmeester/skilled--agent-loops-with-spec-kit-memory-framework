@@ -172,8 +172,9 @@ jobs:
           done
 
       # verify parses every directive the way the user manager would. Each trigger is checked
-      # beside the service it starts, named by its label as the installer names it, and each
-      # ExecStart becomes /bin/true, because the golden paths name a machine that is not this one.
+      # beside the service it starts, named by its label as the installer names it. Only the
+      # first ExecStart word becomes /bin/true, because the golden program path names a machine
+      # that is not this one; every quoted argument after it still goes through systemd's parser.
       - name: Verify every golden unit with the systemd user manager's parser
         run: |
           set -euo pipefail
@@ -191,7 +192,8 @@ jobs:
             test -n "$name"
             dir="$(mktemp -d)"
             service="$(service_for "$name")"
-            sed 's|^ExecStart=.*|ExecStart=/bin/true|' "$service" > "$dir/$name.service"
+            sed 's|^ExecStart="[^"]*"|ExecStart="/bin/true"|' "$service" > "$dir/$name.service"
+            grep -q '^ExecStart="/bin/true" ' "$dir/$name.service"
             case "$unit" in
               *.service) ;;
               *) cp "$unit" "$dir/$name.${unit##*.}" ;;
