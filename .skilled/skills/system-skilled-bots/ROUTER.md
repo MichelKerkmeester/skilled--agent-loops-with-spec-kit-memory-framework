@@ -6,7 +6,7 @@ trigger_phrases:
   - "system-skilled-bots routing"
 importance_tier: normal
 contextType: general
-version: 1.0.13.0
+version: 1.0.13.1
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -59,13 +59,16 @@ RESOURCE_MAP = {
         "skilled-bot-creation/references/bot-definition.md"
     ],
     "RUN": [
+        "skilled-bot-execution/references/approval-ladder.md",
+        "skilled-bot-execution/references/messaging-channels.md",
         "skilled-bot-execution/references/run-queue-and-answer.md"
     ],
     "SCHEDULE": [
         "skilled-bot-scheduling/references/schedule-lifecycle.md"
     ],
     "STATUS": [
-        "skilled-bot-status/references/status-and-inbox.md"
+        "skilled-bot-status/references/status-and-inbox.md",
+        "skilled-bot-status/references/terminal-screen.md"
     ],
 }
 ```

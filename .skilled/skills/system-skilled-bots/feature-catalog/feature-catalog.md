@@ -10,7 +10,7 @@ trigger_phrases:
   - "recipe gallery"
   - "first-run setup"
 last_updated: "2026-12-06"
-version: 1.0.28.0
+version: 1.0.28.1
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -447,7 +447,7 @@ Joins the status index, the install records and launchctl print into one bots st
 
 #### Current Reality
 
-`bots status` shows every installed bot with its last run, delivery and one row state such as `ok`, `never-run`, `held`, `completed`, `needs-reinstall` or `run-folder-gone`. A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, and it ends with `duration <n>m` after those parts when the last run measured its elapsed minutes, at most one decimal. `bots status --json` carries both as `lastRun.branch` and `lastRun.worktreePath` and the measured minutes as `lastRun.durationMinutes`. `bots status` also prints one line per configured channel, `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down`, and one tab-separated `quarantined <identity> <reason> <count> <id,id,...>` line per identity and quarantine reason, while `--json` carries them as a top-level key `listeners` and a last top-level key `quarantined`, and a listener job never draws a bot row. Status reads three fields from `launchctl print` and answers `unknown` otherwise. `bots inbox` lists open and expired needs-you items. Neither opens a run folder. `bots runs` is the read over every run record, newest first, one line per run with its exit reason, `duration <n>m` or `duration -` and `cost $<n>` or `cost -`, and it writes nothing. The status mode's other read, `bots activity`, groups what every bot is doing and has its own entry.
+`bots status` shows every installed bot with its last run, delivery and one row state such as `ok`, `never-run`, `held`, `completed`, `needs-reinstall` or `run-folder-gone`. A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, and it ends with `duration <n>m` after those parts when the last run measured its elapsed minutes, at most one decimal. `bots status --json` carries both as `lastRun.branch` and `lastRun.worktreePath` and the measured minutes as `lastRun.durationMinutes`. `bots status` also prints one line per configured channel, `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down`, and one tab-separated `quarantined <identity> <reason> <count> <id,id,...>` line per identity and quarantine reason, while `--json` carries them as a top-level key `listeners` and a top-level key `quarantined`, and a listener job never draws a bot row. Status reads three fields from `launchctl print` and answers `unknown` otherwise. `bots inbox` lists open and expired needs-you items. Neither opens a run folder. `bots runs` is the read over every run record, newest first, one line per run with its exit reason, `duration <n>m` or `duration -` and `cost $<n>` or `cost -`, and it writes nothing. The status mode's other read, `bots activity`, groups what every bot is doing and has its own entry.
 
 #### Source Files
 

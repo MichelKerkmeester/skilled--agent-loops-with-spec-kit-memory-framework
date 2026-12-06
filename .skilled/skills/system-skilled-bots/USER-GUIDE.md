@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.67.0
+version: 1.2.67.1
 ---
 
 # Skilled Bots User Guide
@@ -399,7 +399,7 @@ A kind that cannot honor the class is refused, and the line names the kinds that
 FAIL: posture-unhonorable: bots/digest/BOT.md: posture-unhonorable (cli-claude-code cannot honor sandbox workspace-write; kinds that can: cli-codex, cli-cursor, cli-deepseek-harness)
 ```
 
-`apps` names the connector servers the run may reach, by `manual_call_templates[].name` from the checkout's `.utcp_config.json`. Omit it and the run reaches no server. A name the config does not hold is refused, never dropped:
+`apps` names the connector servers the run may reach, by `manual_call_templates[].name` from the checkout's `.utcp_config.json`. Omit it and a worktree run reaches no server. A name the config does not hold is refused, never dropped:
 
 ```text
 FAIL: apps-unknown-server: bots/digest/BOT.md: gitlab
@@ -2763,7 +2763,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <reason>: <detail>` at exit 2 | `bots workflow check` could not run the checker itself, and the reason is `checker-error` when no FAIL line explains it | run `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
 | `bots: setup-needs-tty: nothing changed` at exit 4 | `bots setup`, `bots setup --remove` or `bots channel setup` ran with no terminal, so nobody could answer the yes a write needs, and nothing was written | run it at a terminal |
 | `bots: setup-record-malformed: <path>` at exit 4 | `bots setup --check` could not parse the setup record, so it cannot tell what setup already did. A run or a removal reports the same reason inside `bots: setup-step-failed: <step>: <detail>` at exit 1 | remove that file, then run `bots setup` again |
-| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `wait-bound`, `result-event-unrecorded`, `decision-marker-empty` or the cause a run was refused for, apart from `lease-held` and `awaiting-resume-hold`, which make the request wait instead. A `wait-bound` request waited 6 hours for a bot that stayed busy | read the reason, then fix the request or the bot |
+| `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `wait-bound`, `result-event-unrecorded`, `decision-marker-empty`, `postcheck-failed`, `stopped-by-operator` or the cause a run was refused for, apart from `lease-held` and `awaiting-resume-hold`, which make the request wait instead. A `wait-bound` request waited 6 hours for a bot that stayed busy | read the reason, then fix the request or the bot |
 | `bots: read failed: <what>` | a read behind a listing failed, so the list is not the whole truth. The shapes are `bots: read failed: <id> BOT.md: <reason>`, `bots: read failed: routine state <id>`, `bots: read failed: the needs-you folder (<code>); open items may be hidden` and `bots: read failed: item <id>` | check the file or folder the line names |
 | `bots: EAGAIN: resource temporarily unavailable, read` | the secret prompt read a terminal that had nothing to give at that instant, and the read failed instead of waiting, so nothing was stored | pipe the value instead: `printf '%s\n' "$VALUE" \| bots secret set <name>` |
 
