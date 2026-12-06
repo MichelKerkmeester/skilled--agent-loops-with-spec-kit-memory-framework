@@ -56,7 +56,7 @@ The doc alignment for the topic found 33 drifts, from a five-key routine block t
 
 Setup now takes the inline code marks off each manual step before it prints, so the terminal reads `https://t.me/BotFather` bare while the sheet keeps the marks its render check needs. Scenario BOT-184 proves it on the stub and on pi.
 
-Every published picture was retaken at `744bb64dcea`: 112 desktop frames, 16 phone frames and 34 component pictures. Two shots are new, the aliases in the bots column and the rename prompt. The terminal contact sheet now shows all 162 on one page. The orphan banner picture is gone, and the 25 reference patterns the second review declined are recorded with today's reasons.
+Every published picture was retaken at `744bb64dcea`: 112 desktop frames, 16 phone frames and 34 component pictures. Of the re-rendered pictures, 14 came out byte-identical to the earlier files (12 under `components/desktop` and the two too-small frames 71 and 76), because the render is deterministic and those frames did not change. Two shots are new, the aliases in the bots column and the rename prompt. The terminal contact sheet now shows all 162 on one page. The orphan banner picture is gone, and the 25 reference patterns the second review declined are recorded with today's reasons.
 
 ### Files Changed
 

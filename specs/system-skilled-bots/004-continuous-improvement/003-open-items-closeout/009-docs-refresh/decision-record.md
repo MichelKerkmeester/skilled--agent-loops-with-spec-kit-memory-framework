@@ -72,11 +72,11 @@ The second reference review, `specs/system-skilled-bots/004-continuous-improveme
 
 | Pattern | Source | Why it stays out |
 |---|---|---|
-| Blanket re-run of an orphaned claim with a recovery notice | Omnigent | Our resumed child starts cold, with no live session holding its context. Child 005 built the safe split instead: an orphaned request that never started dispatching is re-queued, and one that did start re-runs only when its bot opts in with `recovery: true`, at most twice a day, with a recovery preamble (Q156, `runtime/lib/definition.ts:96`) |
+| Blanket re-run of an orphaned claim with a recovery notice | Omnigent, as ranked first in the prior review | Our resumed child starts cold, with no live session holding its context. Child 005 built the safe split instead: an orphaned request that never started dispatching is re-queued, and one that did start re-runs only when its bot opts in with `recovery: true`, at most twice a day, with a recovery preamble (Q156, `runtime/lib/definition.ts:96`) |
 | A model auditor after every round | LongHorizon-Harness | It doubles the cost of every run. The `postcheck` shell command gives the same gate at no model cost (`runtime/lib/definition.ts:105`) |
 | Conversation compaction by a summary call | TrueForge, Pi, OpenHands SDK | It needs a second model call per chat run. Child 004 built the channel history, and the cut stays at the last 40 messages and 8,000 characters with a note naming how many earlier lines the bot cannot see (`runtime/lib/conversation.ts:39`, `runtime/lib/conversation.ts:42`). No measurement since shows the cut hurting a run |
 | The five in-conversation stuck patterns | OpenHands SDK | They read tool events inside one harness loop, which the runtime never sees. The fatigue stop still names the most common reason a routine stalls (`runtime/lib/routine-state.ts:41`) |
-| A freshness check before a reply lands | OpenMatter | The cause it guards against is gone: child 004 renders the conversation from its file just before the run, so a queued line sees every reply before it. A second check at delivery would compare a file with itself |
+| A freshness check before a reply lands | OpenMatter, as ranked fifth in the prior review | The cause it guards against is gone: child 004 renders the conversation from its file just before the run, so a queued line sees every reply before it. A second check at delivery would compare a file with itself |
 | Durable engines, Postgres locks, Durable Objects, fenced leases in a database | Pydantic AI, Restate, UseAgent, Open Inspect, OpenMA | Each needs a server. The seen marker, the rename claim and the lease nonce cover the same ground on one machine, and child 003 made liveness check the process start time as well as the pid (`runtime/lib/request-queue.ts:138`) |
 | Mid-turn steering, truncated tool-call guards, large tool-result trimming | Pi, Codex, TrueForge | The executor CLI owns the turn. Our levers are the prompt, the `bots stop` verb and the next run |
 
@@ -84,7 +84,7 @@ The second reference review, `specs/system-skilled-bots/004-continuous-improveme
 
 | Pattern | Source | Why it stays out |
 |---|---|---|
-| A hold window before an attention notice | Pane | Pane damps a prompt a screen scraper sees appear and vanish. Our needs-you item is a file that only an answer or an expiry removes, so there is no flicker to damp |
+| A hold window before an attention notice | Pane and the prior review's fourth UI item | Pane damps a prompt a screen scraper sees appear and vanish. Our needs-you item is a file that only an answer or an expiry removes, so there is no flicker to damp |
 | Status detection by reading an agent's screen, with per-agent manifests | Herdr | The screen hosts no agent terminal. Every state comes from a run record, the stronger source |
 | Jump hints on a home-row alphabet | Agent Deck | The lists hold a handful of rows, the bots column takes a click or `Alt+J` and `Alt+K`, and the command menu filters by name |
 | A fuzzy session finder with regex and sort modes | Pi | The bot picker lists a few bots and their titled conversations, and `bots chat --search` reads every conversation literally |

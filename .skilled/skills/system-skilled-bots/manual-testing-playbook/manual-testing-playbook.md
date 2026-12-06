@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.35.0
+version: 1.3.36.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -2342,7 +2342,7 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts` | The link code and the roster | BOT-033, BOT-034 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-approval.vitest.ts` | The approval index and the reply grammar | BOT-033 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-queue.vitest.ts` | The durable send queue and the unknown state | BOT-058 |
-| `.skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts` | The step sheets, the Slack manifest and the sheet lines setup prints without inline code marks | BOT-184 |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts` | The step sheets, the Slack manifest and the sheet lines setup prints without inline code marks | BOT-184 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/busy-wait.vitest.ts` | Busy bot waits | BOT-091, BOT-096 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/dispatch-group.vitest.ts` | Process group and heartbeat lease | BOT-092 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/pid-reuse.vitest.ts` | Reused pid claims | BOT-093 |

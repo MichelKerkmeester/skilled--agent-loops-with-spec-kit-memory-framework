@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.50.0
+version: 1.0.51.0
 ---
 
 # Bots Terminal Screen
@@ -435,15 +435,13 @@ An `http` or `https` link in a chat reply, a detail page or the detail column is
 
 ### The Bands
 
-The frame splits into five bands. The body takes the rows the other four leave, so a 24-row terminal gives the body 19 rows and a 40-row terminal gives it 35. A terminal at the floor keeps three body rows.
+The frame splits into three bands. The body takes the rows the other two leave, so a 24-row terminal gives the body 22 rows and a 40-row terminal gives it 38. A terminal at the floor keeps six body rows, four of them text rows inside the pane's rule.
 
 | Band | Rows | What it draws |
 |------|------|---------------|
-| Top bar | 1 | The brand, the four tabs and the bot count or the warning flag at the right |
-| Rule | 1 | The full-width line, heavy under the active tab |
-| Body | the rest | The tab's screen, the bots sidebar beside it and any open panel docked under it |
-| Status row | 1 | The exit hint, a failure, the flag the top bar could not hold, a run that just finished, or the working text with the needs-you notice |
-| Footer | 2 | The two key lines, muted whole |
+| Top, the tab strip | 1 | The brand, the four tabs and, at the right edge, the warning flag or the read age |
+| Body, the panes | the height less 2 | The tab's screen, the bots sidebar beside it and any open panel docked under it |
+| Footer, the status bar | 1 | The keys at its left, muted whole, and at its right the exit hint, a failure, the flag the top bar could not hold, a run that just finished or the working text with the needs-you notice |
 
 Nothing is drawn until the first resize arrives, so the frame before the loop knows its size stays empty.
 
@@ -799,7 +797,7 @@ The screen draws in a terminal of at least 24 columns and 8 rows. Below either b
 
 | Size | What draws |
 |------|------------|
-| 24 columns by 8 rows | The five bands, with a three-row body |
+| 24 columns by 8 rows | The three bands, with a six-row body |
 | 24 to 99 columns, 28 body rows or more | The list with four lines of the selected row docked under a rule |
 | 24 to 99 columns, under 28 body rows | The list alone |
 | 100 columns or wider | The list and the selected row's bot page beside it as text, with no rule between |

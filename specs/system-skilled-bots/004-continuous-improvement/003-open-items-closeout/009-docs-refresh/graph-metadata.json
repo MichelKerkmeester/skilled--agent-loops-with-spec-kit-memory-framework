@@ -56,11 +56,11 @@
       ".skilled/bin/bots.cjs",
       "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md",
       "evidence/scenario-runs.md",
-      "evidence/pointers-verified.txt",
-      "evidence/alignment/run1-report.md",
-      "evidence/alignment/run5-report.md",
-      "evidence/red/channel-setup-red.txt",
-      "evidence/green/channel-setup-green.txt"
+      ".skilled/commands/README.txt",
+      ".skilled/commands/bots/assets/bots-run-auto.yaml",
+      ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+      ".skilled/commands/bots/assets/bots-run-presentation.txt",
+      ".skilled/commands/doctor/bots.md"
     ],
     "entities": [
       {
@@ -154,33 +154,33 @@
         "source": "derived"
       },
       {
-        "name": "pointers-verified.txt",
+        "name": "README.txt",
         "kind": "file",
-        "path": "evidence/pointers-verified.txt",
+        "path": ".skilled/commands/README.txt",
         "source": "derived"
       },
       {
-        "name": "run1-report.md",
+        "name": "bots-run-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "bots-run-confirm.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "bots-run-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/bots/assets/bots-run-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "bots.md",
         "kind": "doc",
-        "path": "evidence/alignment/run1-report.md",
-        "source": "derived"
-      },
-      {
-        "name": "run5-report.md",
-        "kind": "doc",
-        "path": "evidence/alignment/run5-report.md",
-        "source": "derived"
-      },
-      {
-        "name": "channel-setup-red.txt",
-        "kind": "file",
-        "path": "evidence/red/channel-setup-red.txt",
-        "source": "derived"
-      },
-      {
-        "name": "channel-setup-green.txt",
-        "kind": "file",
-        "path": "evidence/green/channel-setup-green.txt",
+        "path": ".skilled/commands/doctor/bots.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The close-out's children changed the CLI, the runtime and the screen faster than the docs followed",
     "created_at": "2026-12-05T14:20:24Z",
-    "last_save_at": "2026-12-06T12:23:06.789Z",
+    "last_save_at": "2026-12-06T13:41:10.420Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:90c7f1f5b3537ed2af8c499c57f8b52d5fdd2414fc83281292432f554058a3e1",
+    "source_fingerprint": "sha256:b124b3b45b6526fa20b7fd73286b136e78129f961639816c8e4d09beac218abd",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "42e6928215deef901ad7043b6fc8f9dcfd129e4ebe4b152383c4180084a4af13",
+      "spec.md": "30825a9749a29e5689abfaf83b02edf783b72001154b4ae2ed5a844734b1120e",
       "plan.md": "a2b88f60434c9df391ae070e049b7eef1e41ee91aa9c6020891cff83305a8668",
       "tasks.md": "1fa31c0ad59def76c2778e66a68145b2628fd33095c59ee954ee44bf637b1e1c",
-      "decision-record.md": "eb773b25530c6dcba9e5b3f7b738899cf17b80ffb16a23460808c21d53bf7a4c",
-      "implementation-summary.md": "19240eb4deac5818beccfd1a6f13ade037d13e1fb38893fbc5242e74ce07233c"
+      "decision-record.md": "f035c0b042fb60ddbe8e2023ce08f54f96ebf18a4a65558e85f1692898961132",
+      "implementation-summary.md": "cca16708e0fd7aabdabae1c4e0b2a8150672e244f37c8d155986819c5441aeb0"
     },
     "last_active_at": null
   }

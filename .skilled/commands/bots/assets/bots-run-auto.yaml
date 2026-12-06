@@ -28,7 +28,7 @@ upstream_assets:
 
 inputs:
   execution_mode: "AUTONOMOUS"
-  verb: "Required. run, enqueue, drain, answer, chat, channel, remember or skill propose."
+  verb: "Required. run (the default when the first token is a bot id), enqueue, drain, answer, chat, channel, remember or skill propose."
   bot_id: "Required for run, enqueue and chat."
   item_id: "Required for answer, read from bots inbox."
   answer_text: "Required for answer."

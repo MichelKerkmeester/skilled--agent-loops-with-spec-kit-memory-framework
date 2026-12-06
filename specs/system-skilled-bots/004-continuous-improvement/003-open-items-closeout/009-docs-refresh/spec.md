@@ -116,6 +116,11 @@ AssertionError: expected '1. Open BotFather at `https://t.me/Bo…' to be '1. Op
 | `.skilled/skills/system-skilled-bots/assets/screenshots/` | Modify | Re-captured pictures, indexes and contact sheets; `banner.png` deleted |
 | `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` | Modify | The `NO_COLOR` row names the binary's own read |
 | `.skilled/bin/bots.cjs` | Modify | One comment, same line count |
+| `.skilled/commands/README.txt` | Modify | The `:auto` and `:confirm` answer names the create checkpoint |
+| `.skilled/commands/bots/assets/bots-run-auto.yaml` | Modify | The `verb` input names the default run verb |
+| `.skilled/commands/bots/assets/bots-run-confirm.yaml` | Modify | The `verb` input names the default run verb |
+| `.skilled/commands/bots/assets/bots-run-presentation.txt` | Modify | The `verb` row names the default run verb |
+| `.skilled/commands/doctor/bots.md` | Modify | The setup leg passes `--repo "{root}"` |
 <!-- /ANCHOR:scope -->
 
 ---
