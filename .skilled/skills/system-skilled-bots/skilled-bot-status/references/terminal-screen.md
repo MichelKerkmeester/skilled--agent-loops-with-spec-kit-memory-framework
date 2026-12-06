@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.55.0
+version: 1.0.55.1
 ---
 
 # Bots Terminal Screen
@@ -152,6 +152,8 @@ The detail's bar reads `d/Esc close` and then `Ctrl+D exit`, and help lists `d d
 | `t` | overlay, not typing, not gone, not sending | Enter text mode | `t type` | 1 |
 | `n` | overlay, not typing, not gone, not sending | Answer `deny` with `--scope deny` | `n deny` | 1 |
 | `y` | overlay, no options, not typing, not gone, not sending, no confirm line | Answer `approve` with `--scope once`, and only while the last line of the question is in view | `y approve once` | 1 |
+| `Enter` | overlay, confirm line | Answer `approve` with `--scope always` for one hour, and only while the confirm line is in view | `Enter confirm` | 1 |
+| `Esc` | overlay, confirm line | Close the confirm line and go back to the list, writing nothing, with the cursor left on the grant row | `Esc back` | 1 |
 | any printable character | overlay, typing | Append it to the typed line | `type answer` | 1 |
 | `Enter` | overlay, typing | Send the typed line with `--scope once`, unless it is blank after trimming | `Enter send` | 1 |
 | `Backspace` | overlay, typing | Delete the last character of the typed line | `Bksp delete` | 1 |
@@ -800,6 +802,7 @@ The screen draws in a terminal of at least 24 columns and 8 rows. Below either b
 | 24 to 99 columns, 28 text rows inside the pane (30 body rows) or more | The list with four lines of the selected row docked under a rule |
 | 24 to 99 columns, under 28 text rows inside the pane (under 30 body rows) | The list alone |
 | 100 columns or wider | The list and the selected row's bot page beside it, each in its own pane and rule, one column apart |
+| 107 to 131 columns, with a bot installed | The bots column in its compact form at the body's left edge, its own rule from column 1 to column 6 with no title, one line per bot with its tile and its state glyph, then `+<n>` for the bots that do not fit and the pane from column 8 |
 | 132 columns or wider, with a bot installed | The bots sidebar at the body's left edge, its own rule from column 1 to column 30 and the pane from column 32 |
 | Below 24 columns or below 8 rows | The one too-small line |
 

@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 8: other-recommendations"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Three setup tasks, eight implementation tasks and thirteen verification tasks that land the remaining recommendations, from the injection scan and systemd units to the release manifest and capability report."
 trigger_phrases:
   - "other recommendations tasks"
 importance_tier: "important"

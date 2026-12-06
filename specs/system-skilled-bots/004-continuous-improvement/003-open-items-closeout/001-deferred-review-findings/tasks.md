@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 1: deferred-review-findings"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Two setup tasks, nine implementation tasks and three verification tasks that close the four deferred review findings, from the OSC 8 link runs and the failed-line restore to the packager walk."
 trigger_phrases:
   - "deferred review findings tasks"
 importance_tier: "normal"

@@ -206,7 +206,7 @@
     ],
     "causal_summary": "A chat reply with long links costs hundreds of kilobytes on every full redraw, because each link cell carries the whole OSC 8 pair",
     "created_at": "2026-12-05T14:20:16Z",
-    "last_save_at": "2026-12-05T15:35:27.944Z",
+    "last_save_at": "2026-12-06T17:25:19.556Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,12 +217,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:31726b9f6bfeb2954ab3b79b77071689487e855d2d44a4312afc501507011c9f",
+    "source_fingerprint": "sha256:4d8972c0f9f5f8f917eae23ee91e33262fd30b61591647bb1acb78622f42a07f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "538e3be588c897f1018ac2726586f1c31969bdd0095668ba9052b825b4c54d88",
       "plan.md": "db9e5f966bc804ac9b1dbecb06bdd6f65520e6e3d0bec9765cfe192f021e3300",
-      "tasks.md": "6fe5b1b21a03bd63d56377ad7e1497af4fd3eea9f9de7c156ba3c51169f29da6",
+      "tasks.md": "ce04e03076f8f02b5ea4efd7798556e9cc53b0a70f19a38a1c519b1ea1be3195",
       "implementation-summary.md": "163be04d3970bb7df43194b0bbb6a1a7f82a30fc9f60839226268b24eb7992ae"
     },
     "last_active_at": null

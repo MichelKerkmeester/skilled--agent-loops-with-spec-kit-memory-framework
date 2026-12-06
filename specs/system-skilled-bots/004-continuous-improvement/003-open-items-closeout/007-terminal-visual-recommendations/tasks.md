@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 7: terminal-visual-recommendations"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Three setup tasks, twenty-seven implementation tasks and six verification tasks that redraw the terminal in direction B, from the three bands and the compact column to the mode 2031 input reader."
 trigger_phrases:
   - "terminal visual recommendations tasks"
 importance_tier: "normal"

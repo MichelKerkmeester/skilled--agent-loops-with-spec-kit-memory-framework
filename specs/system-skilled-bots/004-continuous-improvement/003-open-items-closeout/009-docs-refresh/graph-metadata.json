@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The close-out's children changed the CLI, the runtime and the screen faster than the docs followed",
     "created_at": "2026-12-05T14:20:24Z",
-    "last_save_at": "2026-12-06T14:30:12.785Z",
+    "last_save_at": "2026-12-06T17:25:35.992Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,12 +222,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ca3564c6a559db8147effe16cb6d28668838881157003fbf6cd786196eddc3a9",
+    "source_fingerprint": "sha256:3b695f4e874019435c86517fa05a65ead2ccfca9a1d953936a8e1e71b37ec11c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "061a905d560dd391c1c85e7d367aeeccae172b927e7e08d38b6b5d8e7450b533",
       "plan.md": "a2b88f60434c9df391ae070e049b7eef1e41ee91aa9c6020891cff83305a8668",
-      "tasks.md": "1fa31c0ad59def76c2778e66a68145b2628fd33095c59ee954ee44bf637b1e1c",
+      "tasks.md": "9d0af7d2bc3941c88c664df5798e887bf4bbfbbaacbef16d1825e5f1e690abd8",
       "decision-record.md": "f035c0b042fb60ddbe8e2023ce08f54f96ebf18a4a65558e85f1692898961132",
       "implementation-summary.md": "cca16708e0fd7aabdabae1c4e0b2a8150672e244f37c8d155986819c5441aeb0"
     },

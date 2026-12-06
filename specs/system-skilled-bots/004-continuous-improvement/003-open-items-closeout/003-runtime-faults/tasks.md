@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 3: runtime faults"
-description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
+description: "Four setup tasks, twelve implementation tasks and fifteen verification tasks that fix four runtime faults in the bots queue, the dispatch group and the deep-loop lock, each with the test that decides it."
 trigger_phrases:
   - "runtime faults tasks"
 importance_tier: "important"

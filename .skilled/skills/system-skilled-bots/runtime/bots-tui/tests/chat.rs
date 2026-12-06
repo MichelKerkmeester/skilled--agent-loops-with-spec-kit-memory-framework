@@ -19,6 +19,7 @@ use bots_tui::components::pane_frame::Composer;
 use bots_tui::ids::{BotId, Surface, Tab};
 use bots_tui::keys::Key;
 use bots_tui::layout::chat::chat_notice;
+use bots_tui::layout::chat::ChatLine;
 use bots_tui::layout::frame::body_rect;
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::screens;
@@ -1774,6 +1775,146 @@ fn tx_26_a_wheel_step_scrolls_the_transcript_one_step() {
     update(&mut state, Msg::Wheel { up: true });
     assert_eq!(state.chat_view.scroll_from_bottom, 2);
     assert_eq!(state.chat_view.draft, "");
+}
+
+/// A conversation of ten turns at four heights, some of them wrapped over several lines, so a
+/// desktop window holds fewer lines than the conversation and no turn divides its rows evenly.
+fn turns_at_four_heights() -> Transcript {
+    let heights = [1usize, 4, 2, 6, 1, 3, 5, 2, 1, 4];
+    let messages = heights
+        .iter()
+        .enumerate()
+        .map(|(at, height)| {
+            let (role, by) = if at % 2 == 0 {
+                (Role::Human, "ada")
+            } else {
+                (Role::Bot, "bot")
+            };
+            let text: Vec<String> = (1..=*height)
+                .map(|line| format!("turn {} line {line}", at + 1))
+                .collect();
+            message(role, &text.join("\n"), by)
+        })
+        .collect();
+    Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages,
+    }
+}
+
+/// The rows one scrolled window draws between its two markers: the lines above the scroll position,
+/// with the blank that sets the jump marker off its last line left out.
+fn rows_between_the_markers(window: &[ChatLine]) -> Vec<ChatLine> {
+    let head = window
+        .iter()
+        .position(|line| matches!(line, ChatLine::Earlier(_)))
+        .expect("a scrolled window opens on the earlier marker");
+    let tail = window
+        .iter()
+        .rposition(|line| matches!(line, ChatLine::Newer(_)))
+        .expect("a scrolled window ends on the jump marker");
+    let mut rows = window[head + 1..tail].to_vec();
+    // The blank row the earlier marker keeps under it, and the one the jump marker keeps above it.
+    if matches!(rows.first(), Some(ChatLine::Blank)) {
+        rows.remove(0);
+    }
+    if matches!(rows.last(), Some(ChatLine::Blank)) {
+        rows.pop();
+    }
+    rows
+}
+
+/// The count the earlier marker of one window names.
+fn earlier_count(window: &[ChatLine]) -> usize {
+    window
+        .iter()
+        .find_map(|line| match line {
+            ChatLine::Earlier(n) => Some(*n),
+            _ => None,
+        })
+        .expect("the window draws the earlier marker")
+}
+
+/// One notch of the wheel moves the scrolled transcript by exactly one line at every turn height:
+/// every row the window has is filled with the lines above the scroll position, cut by line rather
+/// than at the start of a turn, so the top of the pane never flips between a whole message and a
+/// run of blank rows. The count above the window falls only as a message really leaves it, and the
+/// last notch reaches the first message's first line.
+///
+/// The first notch is exempt from the one-line step alone: it is where the jump marker's rows
+/// appear, and the window at rest keeps the rows its whole-turn cut gives it.
+#[test]
+fn tx_26_every_wheel_notch_moves_the_transcript_one_line() {
+    let mut state = chat_state_at(100, 30, turns_at_four_heights());
+    let rows = bots_tui::layout::chat::chat_window_rows(&state);
+    let width = bots_tui::layout::chat::chat_width(&state);
+    let most = bots_tui::layout::chat::chat_max_scroll(&state);
+    assert!(rows > 6, "the window holds {rows} transcript rows");
+    assert!(most > 8, "the conversation notches only {most} times");
+
+    let mut counted = Vec::new();
+    let mut previous: Option<Vec<ChatLine>> = None;
+    for scroll in 1..=most {
+        state.chat_view.scroll_from_bottom = scroll;
+        let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+        assert_eq!(
+            window.len(),
+            rows,
+            "scroll {scroll} fills {} of the window's {rows} rows, so blank rows stand in it: \
+             {window:?}",
+            window.len()
+        );
+        let lines = rows_between_the_markers(&window);
+        assert!(
+            !lines.is_empty(),
+            "scroll {scroll} draws no line: {window:?}"
+        );
+        counted.push(earlier_count(&window));
+        if let Some(previous) = previous.as_ref() {
+            assert_eq!(
+                &lines[1..],
+                &previous[..previous.len() - 1],
+                "scroll {scroll} does not draw the lines of scroll {} moved down one row: \
+                 {window:?}",
+                scroll - 1
+            );
+        }
+        previous = Some(lines);
+    }
+
+    // The marker counts the messages wholly above the window, so scrolling up through the
+    // transcript uncovers them: the count falls by at most the one message a notch can reach and
+    // never rises.
+    for (at, pair) in counted.windows(2).enumerate() {
+        assert!(
+            pair[1] <= pair[0],
+            "the count rises from {} to {} at scroll {}: {counted:?}",
+            pair[0],
+            pair[1],
+            at + 2
+        );
+        assert!(
+            pair[0] - pair[1] <= 1,
+            "the count falls from {} to {} at scroll {}, more messages than left the window: \
+             {counted:?}",
+            pair[0],
+            pair[1],
+            at + 2
+        );
+    }
+    assert_eq!(
+        counted.last().copied(),
+        Some(0),
+        "the last notch has no message above it: {counted:?}"
+    );
+
+    let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+    let first = bots_tui::layout::chat::chat_lines(&state, width)[0].clone();
+    assert!(
+        window.contains(&first),
+        "the first message's first line is not in the top window: {window:?}"
+    );
 }
 
 // ───────────────────────────────────────────────────────────────────
