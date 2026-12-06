@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.52.0
+version: 1.0.53.0
 ---
 
 # Bots Terminal Screen
@@ -274,7 +274,7 @@ While the filter is open every printable key is text, so `[`, `]` and `?` filter
 | `Ctrl+Z` | help | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | help | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
 
-The panel draws no title and no box. Every key draws one row: the key label, then a longer description of what the key does. A long description wraps under its own column. It lists the labels bound where it was opened, opening on the group for that context, and names a group for each mode the tab can reach: `Typing a message` and `Choosing a bot` on the Chat tab, `Answering a prompt` on the Inbox tab and `Command menu` everywhere. A section name heads its keys in the panel's one bold, and a row whose line is `help` is listed there and never drawn on a footer line.
+The panel draws no title and no box. Every key draws one row: the key label, then a longer description of what the key does. A long description wraps under its own column. It lists the labels bound where it was opened, opening on the group for that context, and names a group for each mode the tab can reach: `Typing a message` and `Choosing a bot` on the Chat tab, `Answering a prompt` on the Inbox tab and `Command menu` everywhere. A section name heads its keys in the panel's one bold, and a row whose line is `help` is listed there and never drawn on the status bar.
 
 ### The Too-Small Screen
 
@@ -286,7 +286,7 @@ The too-small screen draws no footer, so that label reaches the operator only th
 
 ### The Footer
 
-The keys draw on the status bar's one row, from its left edge. Every two of them stand three blank columns apart, or two for the whole row where the wide gap would not leave room for every key the row could draw, and a key draws in the accent and in bold with the words after it muted. A label is drawn only when the whole row still fits, so a narrow terminal loses labels rather than cutting one in half.
+The keys draw on the status bar's one row, from its left edge. They stand three blank columns apart, or two for the whole row where that wide gap would not leave room for every key it could draw, and a key draws in the accent and in bold with the words after it muted. A label is drawn only when the whole row still fits, so a narrow terminal loses labels rather than cutting one in half.
 
 The row holds the key table's first-line keys and then its second-line keys, in the table's order, one label per action, so a second key for the same action never takes the room of a key that does more. A label is kept by priority rather than from the right: `Ctrl+D exit` first, then `? help` and the selected row's own action, then the other close and quit keys, then the rest. The selected row's own action, `Enter answer` on a needs-you Activity row and `Enter open` on the Inbox tab, leads the row, so the key that acts on the row is the first label. The kept labels draw in that order, so a narrow row reads in the same order as a wide one. `Ctrl+C exit` is listed in help only, so the row names one exit key.
 
@@ -301,14 +301,13 @@ The row holds the key table's first-line keys and then its second-line keys, in 
 | Overlay, decision | `↑↓ move`, `1-9 pick`, `t type`, `n deny`, `y approve once`, `Esc close`, `Enter pick`, `Ctrl+D exit` |
 | Overlay, choice | `↑↓ move`, `1-9 pick`, `t type`, `n deny`, `Esc close`, `Enter pick`, `Ctrl+D exit` |
 | Overlay, typing | `type answer`, `Enter send`, `Bksp delete`, `Esc close`, `←→ Home End move`, `Ctrl+D exit` |
-| Overlay, confirm line | `Enter confirm`, `Esc back`, `Ctrl+D exit` |
+| Overlay, confirm line | `Enter confirm`, `Esc back`, `Ctrl+C close`, `Ctrl+D exit` |
 | Overlay, sending or gone | `Esc close`, `Ctrl+D exit` |
 | Palette | `↑↓ select`, `type to filter`, `Bksp delete`, `Enter select`, `Esc close`, `Ctrl+D exit` |
-| Palette, confirm line | `Enter confirm`, `Esc back`, `Ctrl+D exit` |
+| Palette, confirm line | `Enter confirm`, `Esc back`, `Ctrl+C close`, `Ctrl+D exit` |
 | Detail | `d/Esc close`, `Ctrl+D exit` |
 | Themes | `↑↓ preview`, `Enter keep`, `Esc restore`, `Ctrl+D exit` |
 | Help panel | `↑↓ scroll`, `Esc/? close`, `Ctrl+D exit` |
-| Too small | `Ctrl+D exit` |
 
 While a drill is pending `Esc back` joins the row after the tab keys. `[ ] cycle`, `PgUp/PgDn page`, `Ctrl+P commands`, `Alt+T theme`, `Ctrl+F search`, `Ctrl+O transcript`, `Alt+N next waiting`, `Alt+J/K bots`, `d detail`, the readline keys, `Shift+Enter`, `Alt+Enter`, the backslash before `Enter` and `Ctrl+S` are listed in help only and never draw on the row.
 
@@ -455,7 +454,7 @@ On a terminal each drawn frame sits in a DEC mode 2026 bracket, one begin sequen
 
 ### The Top Bar
 
-The strip is one row. It tries four forms and keeps the first that fits: every tab as its digit and label with the brand first and the right-hand text at the edge, then that row without the right-hand text, then the active tab's label with every other tab a bare digit and the right-hand text back, then that row without the right-hand text. The brand and the labels give way last, so a middling row keeps every tab and the narrowest row keeps every digit. At 80 columns the strip draws the full form, at 46 the compact form and at 24 the compact bare form.
+The strip is one row. It tries four forms and keeps the first that fits: every tab as its digit and label with the brand first and the right-hand text at the edge, then that row without the right-hand text, then the active tab's label with every other tab a bare digit and the right-hand text back, then that row without the right-hand text. The brand and the labels give way last, so a middling row keeps every tab and the narrowest row keeps every digit. At 80 columns with the read age at its right edge the strip draws the full form, at 46 the compact form and at 24 the compact bare form.
 
 The strip draws on the chrome pair across its full width. Each tab the frame is not showing stands on a quiet chip one step above the strip where the look draws a surface, and the active tab draws a solid chip of its own ink and fill, in reverse where the tier holds no fill, so the tab on screen is the one the eye lands on.
 
