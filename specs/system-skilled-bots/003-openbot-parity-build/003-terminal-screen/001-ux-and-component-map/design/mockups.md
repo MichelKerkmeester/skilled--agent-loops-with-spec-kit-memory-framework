@@ -2002,7 +2002,7 @@ Too small · Ctrl+D exit
 | Colour | System is the default palette and Mono is the one the `ui` verb selects when `NO_COLOR` is set, by passing `--mono`. Meaning is always in the glyph and the label, so a Mono frame is the same frame with every colour reset. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:61-82] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:61-62] |
 | Reverse video on the focused row | Drawn here as `❯` in the gutter and `[ ]` on the active tab, so the frame reads the same in a plain-text diff. The reverse video is added on top of the mark, never instead of it. |
 | The cursor in free text | Drawn as `> ` before the typed text. The real cursor sits after the last character. |
-| The 5-second refresh | No frame changes when a read returns the same rows. The header's index age is the only cell that moves. |
+| The 5-second refresh | No frame changes when a read returns the same rows. The read age at the tab strip's right end is the only cell that moves. |
 | A 2,000-row list | The frame shows 15 list lines at 80x24 and 31 at 120x40. The list scrolls, and the selection stays visible. The frame is the window, not the list. |
 | The too-small screen at 20 columns | The message is drawn truncated to the frame width, so at 20 columns it reads `Too small · Ctrl+D e`. It fits whole from 23 columns up. |
 | The overlay over a scrolled list | The panel clears its own area, so the rows behind it are not drawn. The tab strip and the status bar stay visible, which is how the operator keeps their place. |

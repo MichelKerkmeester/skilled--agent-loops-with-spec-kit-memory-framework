@@ -2,9 +2,9 @@
 // MODULE: Scroll Marker
 // ───────────────────────────────────────────────────────────────────
 
-//! The three markers a transcript draws: the count hidden above a scrolled window, the count
-//! hidden below it, and the lines of a turn too tall for the window left below its last row, each
-//! naming the key that reaches what it hides.
+//! The markers a transcript draws: the count hidden above a scrolled window, the earlier lines
+//! above it where no whole message is, the count hidden below it, and the lines of a turn too tall
+//! for the window left below its last row, each naming the key that reaches what it hides.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -84,6 +84,28 @@ pub fn earlier_line_naming(
         width,
         ellipsis,
     )
+}
+
+/// The line naming the earlier lines above a scrolled window that holds no whole message, with the
+/// key that pages up to them and no count, shortened to the longest form that fits.
+///
+/// Only part of the first message stands above such a window, so it names the lines rather than a
+/// count, and it names no operator line because none of them is wholly above. A frame too narrow
+/// for the full form drops the key and then the noun, so the marker never wraps and never ends
+/// mid-word.
+pub fn earlier_lines_line(width: usize, look: &Look) -> Line<'static> {
+    let up = look.glyph(|glyphs| glyphs.arrow_up);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let forms = [
+        format!("  {up} Earlier lines {separator} PgUp"),
+        format!("  {up} Earlier lines"),
+        format!("  {up} Earlier"),
+    ];
+    let text = forms
+        .into_iter()
+        .find(|form| UnicodeWidthStr::width(form.as_str()) <= width)
+        .unwrap_or_else(|| format!("  {up}"));
+    Line::styled(text, look.role(|roles| roles.note))
 }
 
 /// The line naming the messages below the scrolled window, drawn from the marker itself.

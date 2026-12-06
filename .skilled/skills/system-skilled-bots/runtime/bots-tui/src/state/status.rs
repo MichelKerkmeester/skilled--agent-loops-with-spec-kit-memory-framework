@@ -152,7 +152,7 @@ pub fn open_count(state: &State) -> usize {
         .count()
 }
 
-/// The number of bot rows, which is what the header counts.
+/// The number of bot rows the last status read returned.
 pub fn bot_count(state: &State) -> usize {
     state
         .status
