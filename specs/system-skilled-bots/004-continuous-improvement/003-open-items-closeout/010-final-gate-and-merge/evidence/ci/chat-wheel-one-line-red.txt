@@ -1,0 +1,26 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat tx_26_every_wheel_notch
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.83s
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test tx_26_every_wheel_notch_moves_the_transcript_one_line ... FAILED
+
+failures:
+
+---- tx_26_every_wheel_notch_moves_the_transcript_one_line stdout ----
+
+thread 'tx_26_every_wheel_notch_moves_the_transcript_one_line' (315296069) panicked at tests/chat.rs:1861:9:
+assertion `left == right` failed: scroll 2 fills 21 of the window's 22 rows, so blank rows stand in it: [Earlier(6), Blank, Text(TextLine { index: 6, line: "turn 7 line 1", first: true, md: None, join: Line }), Text(TextLine { index: 6, line: "turn 7 line 2", first: false, md: None, join: Line }), Text(TextLine { index: 6, line: "turn 7 line 3", first: false, md: None, join: Line }), Text(TextLine { index: 6, line: "turn 7 line 4", first: false, md: None, join: Line }), Text(TextLine { index: 6, line: "turn 7 line 5", first: false, md: None, join: Line }), Meta(6), Blank, Text(TextLine { index: 7, line: "turn 8 line 1", first: true, md: Some(MdLine { segs: [Seg { text: "turn 8 line 1", mark: Plain }], code: None, join: Line }), join: Line }), Text(TextLine { index: 7, line: "turn 8 line 2", first: false, md: Some(MdLine { segs: [Seg { text: "turn 8 line 2", mark: Plain }], code: None, join: Line }), join: Line }), Meta(7), Blank, Text(TextLine { index: 8, line: "turn 9 line 1", first: true, md: None, join: Line }), Meta(8), Blank, Text(TextLine { index: 9, line: "turn 10 line 1", first: true, md: Some(MdLine { segs: [Seg { text: "turn 10 line 1", mark: Plain }], code: None, join: Line }), join: Line }), Text(TextLine { index: 9, line: "turn 10 line 2", first: false, md: Some(MdLine { segs: [Seg { text: "turn 10 line 2", mark: Plain }], code: None, join: Line }), join: Line }), Text(TextLine { index: 9, line: "turn 10 line 3", first: false, md: Some(MdLine { segs: [Seg { text: "turn 10 line 3", mark: Plain }], code: None, join: Line }), join: Line }), Blank, Newer(0)]
+  left: 21
+ right: 22
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tx_26_every_wheel_notch_moves_the_transcript_one_line
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 207 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test chat`
+exit: 101
