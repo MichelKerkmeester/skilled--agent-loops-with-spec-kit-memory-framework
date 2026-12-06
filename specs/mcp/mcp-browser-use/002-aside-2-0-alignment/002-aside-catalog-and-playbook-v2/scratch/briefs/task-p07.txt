@@ -1,0 +1,9 @@
+TARGET: .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/screenshot-pdf-capture.md
+
+TASK: Update the target so every statement in it matches the reference files and the FACTS THAT CHANGED. Read the target in full first. File-specific points:
+1. PNG and PDF writes were recorded on 2.26.1206.512.
+
+VERIFY (run these and read the output before the status line):
+  rg -c '1\.26\.626\.1517' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/screenshot-pdf-capture.md     # must print nothing
+  rg -c -- '--session ' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/screenshot-pdf-capture.md           # must print nothing
+  rg -c '—|;' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/screenshot-pdf-capture.md                     # em dash or semicolon count. Fix any that sit in prose you wrote. Semicolons inside code are fine.

@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "mcp/mcp-browser-use/002-aside-2-0-alignment/001-aside-mode-v2-refresh",
+  "description": "Phase 1: aside-mode-v2-refresh",
+  "keywords": [
+    "phase",
+    "aside-mode-v2-refresh"
+  ],
+  "lastUpdated": "2026-12-06T09:57:25.591Z",
+  "specId": "001",
+  "folderSlug": "aside-mode-v2-refresh",
+  "parentChain": [
+    "mcp",
+    "mcp-browser-use",
+    "002-aside-2-0-alignment"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "06-12-26_10-47__aside-2-0-alignment-packet-scaffolded-in-three.md",
+    "06-12-26_10-57__closed-phase-001-of-the-aside-2-0-alignment-six.md"
+  ]
+}

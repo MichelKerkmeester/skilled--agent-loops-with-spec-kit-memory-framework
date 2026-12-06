@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "mcp/mcp-browser-use/002-aside-2-0-alignment/001-aside-mode-v2-refresh",
+  "spec_folder": "mcp/mcp-browser-use/002-aside-2-0-alignment/001-aside-mode-v2-refresh",
+  "parent_id": "mcp/mcp-browser-use/002-aside-2-0-alignment",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "aside mode v2 refresh",
+      "phase 1 aside mode v2 refresh",
+      "aside mode v2 refresh plan",
+      "aside mode v2 refresh tasks",
+      "aside mode v2 refresh acceptance criteria",
+      "aside mode v2 refresh goal",
+      "aside mode v2 refresh implementation summary"
+    ],
+    "key_topics": [
+      "aside",
+      "mode",
+      "refresh",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary",
+      "mcp-aside-devtools"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scripts/README.md",
+      "changelog/v2.0.0.0.md",
+      "scratch/probes/command-check.sh",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/SKILL.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-cli-reference.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/session-management.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/mcp-wiring.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/troubleshooting.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/repl-api.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-2-0-research-2026-12-06.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/discovery-fixture-2026-12-06.json",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/assets/utcp-aside-manual.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/doctor.sh",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/install.sh"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "scripts/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.0.0.0.md",
+        "kind": "doc",
+        "path": "changelog/v2.0.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "command-check.sh",
+        "kind": "script",
+        "path": "scratch/probes/command-check.sh",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "aside-cli-reference.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-cli-reference.md",
+        "source": "derived"
+      },
+      {
+        "name": "session-management.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/session-management.md",
+        "source": "derived"
+      },
+      {
+        "name": "mcp-wiring.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/mcp-wiring.md",
+        "source": "derived"
+      },
+      {
+        "name": "troubleshooting.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/troubleshooting.md",
+        "source": "derived"
+      },
+      {
+        "name": "repl-api.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/repl-api.md",
+        "source": "derived"
+      },
+      {
+        "name": "aside-2-0-research-2026-12-06.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-2-0-research-2026-12-06.md",
+        "source": "derived"
+      },
+      {
+        "name": "discovery-fixture-2026-12-06.json",
+        "kind": "config",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/discovery-fixture-2026-12-06.json",
+        "source": "derived"
+      },
+      {
+        "name": "utcp-aside-manual.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/assets/utcp-aside-manual.md",
+        "source": "derived"
+      },
+      {
+        "name": "doctor.sh",
+        "kind": "script",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/doctor.sh",
+        "source": "derived"
+      },
+      {
+        "name": "install.sh",
+        "kind": "script",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/install.sh",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The mcp-aside-devtools mode teaches Aside 1.26.626.1517 while the installed CLI is 2.26.1206.512",
+    "created_at": "2026-12-06T09:29:48Z",
+    "last_save_at": "2026-12-06T10:25:43.612Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:715a258fc79eb76f50c09541ea7b51c33989d7414d358b7e538dbd9c0e802342",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ebbfcfb016caaece1318def44dac02bbe706f431092c9d312d4eb63e35edacc4",
+      "plan.md": "226fa4a730b6661162b5de1956a22ef3cec595575ece8ecd0551c425bd214a97",
+      "tasks.md": "eb7078d425a6d6cc83f7e5e4da92283e264205c3947673511fca0e1238e6bcf1",
+      "implementation-summary.md": "f25669aa1cd4d5a2d19b8f72f2290b3e97824cae26df8fd22e533d472fd7665d"
+    },
+    "last_active_at": null
+  }
+}

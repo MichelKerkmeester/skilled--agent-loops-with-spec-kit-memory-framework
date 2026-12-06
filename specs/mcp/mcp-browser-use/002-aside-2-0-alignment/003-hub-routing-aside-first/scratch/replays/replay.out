@@ -1,0 +1,22 @@
+route:mcp-aside-devtools           | open this site and check the form
+route:mcp-chrome-devtools          | run a Lighthouse audit on this page
+route:mcp-aside-devtools           | use aside session resume
+route:mcp-chrome-devtools          | call Network.enable through raw cdp
+route:mcp-chrome-devtools          | export a har of this page load
+route:mcp-chrome-devtools          | attach to my own chrome and read the console
+route:mcp-chrome-devtools          | record a performance trace of the checkout page
+route:mcp-aside-devtools           | aside exec book a table for two
+route:mcp-aside-devtools           | search my aside memory for the invoice email
+route:mcp-aside-devtools           | aside history search for the pricing page I saw
+route:mcp-aside-devtools           | aside host use my laptop
+route:mcp-aside-devtools           | create an aside sub-profile for the second account
+route:mcp-aside-devtools           | aside skills list
+defer:                             | leaving aside memory usage, why is the build slow
+defer:                             | set that aside and fix the login bug
+defer:                             | the session history is lost after a restart
+defer:                             | add a memory search endpoint to the api
+defer:                             | write a unit test for the form validator
+defer:                             | host the docs on a remote host
+route:mcp-aside-devtools           | automate the browser to download the report
+route:mcp-bladebro                 | stealth browser scrape without bot detection
+route:mcp-chrome-devtools          | open this site and run a lighthouse audit

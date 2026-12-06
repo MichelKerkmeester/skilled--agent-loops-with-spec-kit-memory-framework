@@ -1,0 +1,109 @@
+{
+  "recorded": "2026-12-06",
+  "aside_version": "2.26.1206.512",
+  "probe": "direct stdio: initialize + tools/list against `aside mcp` and `aside mcp --memory`",
+  "modes": {
+    "default": [
+      {
+        "name": "browser_profiles",
+        "required": [],
+        "properties": []
+      },
+      {
+        "name": "repl",
+        "required": [
+          "code"
+        ],
+        "properties": [
+          "agent",
+          "code",
+          "profile_id",
+          "session_title",
+          "title"
+        ]
+      },
+      {
+        "name": "memory_search",
+        "required": [
+          "queries"
+        ],
+        "properties": [
+          "max_results",
+          "queries"
+        ]
+      },
+      {
+        "name": "exec",
+        "required": [
+          "prompt"
+        ],
+        "properties": [
+          "agent",
+          "profile_id",
+          "prompt",
+          "session_id",
+          "session_title",
+          "title"
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "name": "memory_search",
+        "required": [
+          "queries"
+        ],
+        "properties": [
+          "max_results",
+          "queries"
+        ]
+      },
+      {
+        "name": "memory_read",
+        "required": [
+          "path"
+        ],
+        "properties": [
+          "path"
+        ]
+      },
+      {
+        "name": "history_search",
+        "required": [],
+        "properties": [
+          "app",
+          "domain",
+          "from",
+          "limit",
+          "offset",
+          "queries",
+          "to"
+        ]
+      },
+      {
+        "name": "history_read",
+        "required": [
+          "ids"
+        ],
+        "properties": [
+          "context_lines",
+          "ids",
+          "match",
+          "offset"
+        ]
+      }
+    ]
+  },
+  "server": {
+    "serverInfo": {
+      "name": "aside",
+      "version": "2.26.1206.512"
+    },
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+      "tools": {
+        "listChanged": true
+      }
+    }
+  }
+}

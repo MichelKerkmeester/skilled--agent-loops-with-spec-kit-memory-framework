@@ -1,0 +1,17 @@
+TARGET: .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md
+
+TASK: Create the target as a new feature catalog entry. Copy the exact structure of .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/agent-tasks.md:
+the same frontmatter keys (title, description, trigger_phrases, version: 1.0.0.0), then "# <Title>", then
+"## 1. OVERVIEW", "## 2. HOW IT WORKS", "## 3. SOURCE FILES" (with the "### Implementation" and
+"### Validation And Tests" tables, same column headers) and "## 4. SOURCE METADATA" (Group, Canonical catalog
+source `feature-catalog.md`, Feature file path, Related references). Read that model file first.
+In the Implementation table list only files that exist under M (the references you used). In the
+Validation And Tests table list only the playbook file named below, with type "Manual playbook".
+State the capability class (READ-ONLY or MUTATING) in the overview. Say plainly which commands were read
+from help and not run. Content:
+Title "Session control". The `aside session` group: list, inspect, resume, stop, steer, queue, archive, delete. `steer` interrupts the current step and `queue` waits for it. `steer`, `queue` and `delete` reject a non-local host. After a `timed_out` result, inspect or stop before any retry. `aside settings save-sessions` decides whether CLI runs show on the chat list. Sources: aside-cli-reference.md and session-management.md. Playbook: `manual-testing-playbook/agent-task/session-inspect-stop.md` (ASD-022) and `manual-testing-playbook/agent-task/session-continuation.md` (ASD-005).
+
+VERIFY (run these and read the output before the status line):
+  rg -c '1\.26\.626\.1517' .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md     # must print nothing
+  rg -c -- '--session ' .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md           # must print nothing
+  rg -c '—|;' .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md                     # em dash or semicolon count. Fix any that sit in prose you wrote. Semicolons inside code are fine.

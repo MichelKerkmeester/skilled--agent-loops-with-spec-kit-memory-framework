@@ -1,11 +1,11 @@
 ---
 title: "mcp-browser-use"
-description: "Parent hub for three browser modes: Chrome DevTools, Aside and Bladebro, routed by workflowMode through mode-registry.json."
+description: "Parent hub for three browser modes: Aside, Bladebro and Chrome DevTools, routed by workflowMode through mode-registry.json."
 trigger_phrases:
   - "mcp-browser-use"
   - "browser use hub"
-  - "chrome devtools aside bladebro"
-version: 1.1.5.0
+  - "aside bladebro chrome devtools"
+version: 1.2.0.0
 ---
 
 # mcp-browser-use
@@ -20,16 +20,16 @@ version: 1.1.5.0
 
 | Aspect | What it delivers |
 |---|---|
-| **Use it for** | Browser work in the MCP family: inspection and debugging, deterministic signed-in proof and stealth or agentic browsing |
-| **Invoke with** | A request that names a browser mode, or the hub identity `mcp-browser-use` |
+| **Use it for** | Browser work in the MCP family: general and signed-in browser tasks through Aside, stealth or agentic browsing through Bladebro and Chrome-only debugging through Chrome DevTools |
+| **Invoke with** | A browser task, a request that names a browser mode, or the hub identity `mcp-browser-use` |
 | **Routes to** | Three workflow packets through `mode-registry.json` and `hub-router.json` |
-| **Produces** | The selected mode's result, or a disambiguation question when the request names no mode |
+| **Produces** | The selected mode's result, or a disambiguation question when the request names no browser work and no mode |
 
 ### What It Does
 
 The hub is the single public skill identity for three browser modes. `hub-router.json` scores the request and picks one mode. `mode-registry.json` maps that mode to its packet folder. The hub itself holds no per-mode logic, so each packet keeps its own contract.
 
-Generic browser-automation phrasing names no tool, so the hub asks which mode the reader means instead of guessing.
+Generic browser work goes to Aside first. The Aside mode runs `command -v aside` before anything else. When Aside is not installed, unreachable or signed out, the request goes to Bladebro, and to Chrome DevTools when Bladebro is unavailable too. Raw CDP, Lighthouse, performance traces, HAR export and the user's own Chrome always go to Chrome DevTools.
 
 ---
 
@@ -39,11 +39,11 @@ Each mode is one packet folder with its own `SKILL.md`, `ROUTER.md` and changelo
 
 | Packet | Kind | Use it for | Pointer |
 |---|---|---|---|
-| `mcp-chrome-devtools/` | workflow | Chrome DevTools inspection, debugging, Lighthouse audits, performance traces and attaching to the user's own Chrome | [`README.md`](./mcp-chrome-devtools/README.md) |
-| `mcp-aside-devtools/` | workflow | Deterministic signed-in REPL runs and captured REPL evidence | [`README.md`](./mcp-aside-devtools/README.md) |
+| `mcp-aside-devtools/` | workflow | General browser work first: agent tasks on signed-in sites, deterministic REPL runs with captured evidence, session control and read-only memory and history | [`README.md`](./mcp-aside-devtools/README.md) |
 | `mcp-bladebro/` | workflow | Stealth browsing, agentic branching and attachment to a caller-owned or already-open browser that names no Chrome | [`README.md`](./mcp-bladebro/README.md) |
+| `mcp-chrome-devtools/` | workflow | Raw CDP, Lighthouse audits, performance traces, HAR export and attaching to the user's own Chrome | [`README.md`](./mcp-chrome-devtools/README.md) |
 
-The tie-break order is Chrome DevTools, then Aside, then Bladebro. It settles overlap between debugging and stealth work. It also settles overlap between signed-in proof and agentic signed-in work.
+The tie-break order is Aside, then Bladebro, then Chrome DevTools. It settles which mode leads when a request scores more than one. It is also the fallback order when a mode is unavailable.
 
 ---
 
@@ -67,6 +67,7 @@ Releases live in `changelog/` with one file per release, named `v[version].md`. 
 
 | Release | Entry |
 |---|---|
+| 1.2.0.0 | [`changelog/v1.2.0.0.md`](./changelog/v1.2.0.0.md) |
 | 1.1.5.0 | [`changelog/v1.1.5.0.md`](./changelog/v1.1.5.0.md) |
 | 1.1.4.0 | [`changelog/v1.1.4.0.md`](./changelog/v1.1.4.0.md) |
 | 1.1.3.0 | [`changelog/v1.1.3.0.md`](./changelog/v1.1.3.0.md) |

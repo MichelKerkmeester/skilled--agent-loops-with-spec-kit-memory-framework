@@ -1,0 +1,33 @@
+[system][warning] DO NOT cut a snapshot with slice() - you're hiding important context from it. Print it whole with console.log(s); a long snapshot is truncated for you, with a notice.
+
+✔︎ Opened a new tab and set it active: tabs[0], page → Example Domain (https://example.com/)
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+{
+ "title": "Example Domain",
+ "url": "https://example.com/",
+ "on_console": "throws: page event \"console\" is not supported. Read page.console.logs() instead. Supported events: close, crash, dialog, domcontentloaded, download, filechooser, frameattached, framedetached, framenavigated, ",
+ "on_request": "ok",
+ "on_response": "ok",
+ "console_logs_type": "object",
+ "console_logs": "[{\"level\":\"log\",\"message\":\"probe-line\",\"timestamp\":\"2026-12-06T09:30:26.472Z\"}]",
+ "context_type": "undefined",
+ "context": "throws: not a function",
+ "snapshot_keys": [
+  "tree",
+  "refs",
+  "diff"
+ ],
+ "tree_head": "# note: interactive (clickable / focusable) elements only.\n- title: \"Example Domain\" [url=https://example.com/]\n- text: \"This domain is for use in documentation",
+ "png_bytes": 84637,
+ "png_magic": "89504e47",
+ "pwd": "/Users/michelkerkmeester/.aside/u/0/sessions/2026-12-06_C2ZNnYyDNz3repSe",
+ "globals": [
+  "subProfiles:object",
+  "annotatedScreenshot:function",
+  "attachActiveBrowserTab:function",
+  "listBrowserTabs:function",
+  "fetch:function",
+  "display:function"
+ ]
+}

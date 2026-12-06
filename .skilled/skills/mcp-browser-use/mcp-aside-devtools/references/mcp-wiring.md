@@ -1,36 +1,38 @@
 ---
 title: Aside MCP Wiring
-description: Aside MCP server transport, handshake, version-pinned tool inventory, runtime rediscovery procedure, and the Code Mode UTCP registration posture.
+description: Aside MCP server modes, handshake, recorded tool inventories, runtime rediscovery and the Code Mode registration posture on Aside 2.x.
 trigger_phrases:
   - "aside mcp server"
   - "aside tools list"
   - "aside utcp manual"
   - "aside code mode"
   - "aside mcp handshake"
+  - "aside mcp memory"
+  - "aside browser_profiles"
 importance_tier: normal
 contextType: reference
-version: 1.0.3.0
+version: 2.0.0.0
 ---
 
 # Aside MCP Wiring
 
-Launch, discovery, and Code Mode wiring reference for the Aside MCP server.
+Launch, discovery and Code Mode wiring reference for the Aside MCP server.
 
 ## 1. OVERVIEW
 
 ### Purpose
 
-How the Aside MCP server is launched, what it exposed when live-probed, why the tool inventory must be rediscovered at runtime, and how the registered Code Mode manual is shaped.
+How the Aside MCP server is launched, which tools each of its three modes exposed when probed, why the inventory is rediscovered at runtime and how the registered Code Mode manual is shaped.
 
 ### When to Use
 
-Use this reference to verify transport and registration, then rediscover the live tool schema before invocation.
+Use this reference to verify transport and registration, then rediscover the live tool schema before a call.
 
 ---
 
-## 2. TRANSPORT
+## 2. TRANSPORT AND MODES
 
-`aside mcp` is a client-spawned local **stdio** process. The published client configuration is:
+`aside mcp` is a local **stdio** process the client spawns. The published client configuration is:
 
 ```json
 {
@@ -40,64 +42,78 @@ Use this reference to verify transport and registration, then rediscover the liv
 }
 ```
 
-No URL, port, bearer token, API-key env var, or OAuth field appears in any published or live-observed surface; there is no evidence for a remote HTTP/SSE endpoint on this exported server. Auth is account/session-based: the MCP server inherits the logged-in CLI account/provider context and exposes no account/auth option of its own.
+There is no URL, port, token or credential field. The server uses the signed-in CLI account.
+
+| Mode | Launch | Serves |
+|---|---|---|
+| Browser (default) | `aside mcp` | Agent tasks, the REPL, profile listing and memory search |
+| Memory | `aside mcp --memory` | Read-only memory and history tools, with no browser control |
+| Computer Use | `aside mcp --computer-use [--app <NAME_OR_BUNDLE_ID>]` | One `repl` tool whose only app API is `computer`, for native apps on this machine |
+
+All three accept `--account`, `--profile`, `--host` and `--incognito`.
+
+The Computer Use mode works only after the user turns Computer Use on (`aside settings computer-use enable`, or the app's settings) and it follows the app's allowed-apps rules. Turning it on is the user's decision. This skill never enables it and never starts that mode unless the user asked for native-app control. It was not started here.
 
 ---
 
-## 3. HANDSHAKE AND TOOL INVENTORY (VERSION-PINNED)
+## 3. HANDSHAKE AND TOOL INVENTORY
 
-Live handshake observed 2026-07-16 against installed version `1.26.626.1517`:
+Recorded on 2026-12-06 against build `2.26.1206.512` by a direct stdio probe (`initialize`, then `tools/list`). The fixture is [`discovery-fixture-2026-12-06.json`](./discovery-fixture-2026-12-06.json).
 
 ```json
 {
   "protocolVersion": "2024-11-05",
   "capabilities": {"tools": {"listChanged": true}},
-  "serverInfo": {"name": "aside", "version": "1.26.626.1517"}
+  "serverInfo": {"name": "aside", "version": "2.26.1206.512"}
 }
 ```
 
-Live `tools/list` returned exactly **one tool: `repl`** — re-confirmed through Code Mode discovery on 2026-07-16 as the single `aside.*` registry entry `aside.aside.repl` ([`discovery-fixture-2026-07-16.json`](./discovery-fixture-2026-07-16.json)):
-- Required inputs: `title` (string) + `code` (string); `execution.taskSupport: forbidden`.
-- Persistent sandboxed ES2023+ REPL with Playwright APIs; 120-second call timeout; no default/external modules; no `import`/`require`; all calls share one persistent scope (`const`/`let` persist across calls).
-- Full helper surface from the 2026-07-16 fixture (supersedes the earlier version-pinned "advertised helpers" description):
-  - Console and display: `console.log`, `display(input)`
-  - Browser state: `page`, `tabs`
-  - Tab helpers: `listBrowserTabs()`, `attachBrowserTab(targetId)`, `attachActiveBrowserTab()`, `getTabByTargetId(targetId)`, `openTab(url)`, `closeTab(tab)`
-  - Evidence: `snapshot(page, options?)` (primary read method), `page.screenshot(options?)`, `locator.screenshot(options?)` (default type `webp`, `margin` default 8), `page.pdf(options?)`, `annotatedScreenshot(page)`
-  - Node and utilities: `fs` (`node:fs/promises`), `pwd`, `path`, `Buffer`, `sleep(ms)`, `fetch(url)` (user's cookies)
-- Fixture-documented rules: `console.log` is the only way to return data (no last-expression return); the REPL starts as a neutral session — call `listBrowserTabs()` first and, for a read-only step, prefer `attachActiveBrowserTab()`/`attachBrowserTab(targetId)` over `openTab()` when a relevant tab may already be open. A step that clicks, types or presses keys opens its own tab with `openTab()` and never attaches to the user's tab, as `session-management.md` sets out.
+### Default Mode
 
-There are **no** first-class `navigate`, `dom`, `screenshot`, `console`, or `network` MCP tools in this version.
+| Tool | Required | Other inputs | Purpose |
+|---|---|---|---|
+| `exec` | `prompt` | `session_id`, `profile_id`, `agent`, `title`, `session_title` | Run the browser agent on signed-in sites. Returns a session that `session_id` continues |
+| `repl` | `code` | `profile_id`, `agent`, `title`, `session_title` | Run Playwright-style JavaScript against open pages. 120-second timeout |
+| `browser_profiles` | none | none | List browser profiles. Pass a returned id as `profile_id` |
+| `memory_search` | `queries` | `max_results` | Semantic search over Aside's memory |
+
+### Memory Mode
+
+| Tool | Required | Other inputs |
+|---|---|---|
+| `memory_search` | `queries` | `max_results` |
+| `memory_read` | `path` | none |
+| `history_search` | none | `queries`, `from`, `to`, `app`, `domain`, `limit`, `offset` |
+| `history_read` | `ids` | `match`, `context_lines`, `offset` |
+
+The history tools return results only while Context Awareness is on in the Aside app.
+
+Pass `agent` and `title` on every `exec` and `repl` call, as on the CLI, so the user sees who is using their browser and why. On the 1.26 line the server had one tool, `repl`, and `title` was a required input. Omit `profile_id` when continuing an `exec` session with `session_id`. Changing `profile_id` on `repl` resets its variables and attached tabs.
 
 ### Rediscovery Is Mandatory
 
-Because `tools.listChanged: true` and the schema is runtime-discovered, the one-tool inventory is version-pinned evidence, not a permanent contract. Before any invocation path:
+`tools.listChanged` is true and Aside ships weekly, so the inventory above is evidence for one build. Before a call path is used:
 
-1. `initialize` → `tools/list` against the spawned process (or capture via `scripts/doctor.sh`).
-2. After UTCP registration: Code Mode `search_tools()` / `list_tools()` / `tool_info()` on every intended callable.
-3. Save the discovered schema as a versioned fixture; never hardcode tool names or input schemas.
+1. Run `initialize` and `tools/list` against the spawned process, or run `scripts/doctor.sh`, which does both.
+2. In Code Mode, run `list_tools()` or `search_tools()`, then `tool_info()` on each callable you intend to use.
+3. When the inventory differs, save a new dated fixture. Never hardcode tool names or input schemas.
 
 ---
 
-## 4. BROWSER-PROFILE BINDING
+## 4. PROFILE SELECTION
 
-A fresh `aside mcp` process is transport-healthy but **not browser-capable by itself**. Live probe: `listBrowserTabs()` returned:
+A server process uses the account's first browser profile unless told otherwise. To pick another:
 
-```text
-This task is not bound to a browser profile. Open it in Aside browser and try again.
-```
+1. Call `browser_profiles`.
+2. Pass a returned `profileId` as `profile_id` to `repl` or to a new `exec` session.
 
-Starting the MCP server does not grant control of an arbitrary browser; a task/profile binding is a prerequisite. Report this state (`PROFILE_UNBOUND`) distinctly from auth failure — it is not a missing bearer token.
-
-**UNKNOWN**: the supported user-facing procedure for binding an MCP process to an existing Aside browser task/profile is undocumented. When the error appears, surface it verbatim with the docs pointer and stop; do not improvise a binding workaround.
+On builds before 2.x a fresh `aside mcp` process could answer `This task is not bound to a browser profile. Open it in Aside browser and try again.` and no selection call existed. If that message appears on 2.x, it is still a binding failure and not an auth failure. Check that the Aside app is running and signed in, list the profiles, pass one explicitly and stop if it persists.
 
 ---
 
 ## 5. CODE MODE REGISTRATION (REGISTERED)
 
-> **Registration status: REGISTERED** (2026-07-16). The `aside` manual below is present in `.utcp_config.json` `manual_call_templates[]` — verify with jq, do not re-add it. The canonical byte-true snapshot lives in [`../assets/utcp-aside-manual.md`](../assets/utcp-aside-manual.md). **Callable discovery: DONE (2026-07-16)** via a direct stdio MCP probe of CodeMode-MCP (`initialize`, `tools/call`: `list_tools`/`search_tools`/`tool_info`; fixture: [`discovery-fixture-2026-07-16.json`](./discovery-fixture-2026-07-16.json)). Discovery lists the registry name **`aside.aside.repl`** (dot-separated `{manual}.{server}.{tool}` — not the previously predicted `aside.aside_repl` registry form); the TypeScript callable inside `call_tool_chain` is **`aside.aside_repl(args)`** per the fixture's `Access as:` line.
-
-The registered entry in `.utcp_config.json` `manual_call_templates[]`:
+The `aside` manual is registered in `.utcp_config.json` `manual_call_templates[]`. Verify it with jq and do not add it again. The snapshot is in [`../assets/utcp-aside-manual.md`](../assets/utcp-aside-manual.md).
 
 ```json
 {
@@ -117,30 +133,37 @@ The registered entry in `.utcp_config.json` `manual_call_templates[]`:
 ```
 
 Registration notes:
-- `command: "aside"` assumes PATH; resolve the absolute path via `command -v aside` under the Code Mode server's environment and substitute if needed.
-- `env: {}` is correct — auth is account/session-based, not env-var.
-- Post-registration validation: `jq empty .utcp_config.json` → Code Mode `search_tools({ task_description: "Aside browser automation", limit: 20 })` → `tool_info()` on every intended callable → invoke only discovered `aside.aside_<tool>()` inside `call_tool_chain()` → return structured `{ success, data, errors, timestamp }` → preserve stderr/timeout details without leaking browser data.
-- Callable naming, **CONFIRMED by live discovery 2026-07-16** ([`discovery-fixture-2026-07-16.json`](./discovery-fixture-2026-07-16.json)): the registry/discovery name returned by `list_tools`/`search_tools` is **`aside.aside.repl`** (dot-separated `{manual}.{server}.{tool}`); the TypeScript call surface inside `call_tool_chain` is **`aside.aside_repl(args)`** per the repository convention `{manual_name}.{manual_name}_{tool_name}` (`mcp-code-mode/references/naming-convention.md`) and the fixture's `Access as:` line. The two forms are different by design — use the dotted form when querying discovery, the underscore form when writing the TS call.
 
-### UNRESOLVED: Single vs Dual Manual
+- `command: "aside"` assumes PATH. When Code Mode's environment differs, resolve the absolute path with `command -v aside` there and substitute it as a reviewed config change.
+- `env: {}` is correct. No credential goes into `.utcp_config.json` or `.env`.
+- The manual starts the default mode, so it carries memory search and no history tools.
 
-One lineage proposed registering `aside_1`/`aside_2` manuals (mirroring `chrome_devtools_1/2`) for parallel agent sessions; another explicitly eliminated cloning Chrome's dual-isolated-manual layout because Aside has no `--isolated=true` equivalent and no isolation guarantee. **Current posture: ONE manual + a single-writer lock per account/profile.** The live browser-binding finding (one profile-bound task per MCP process, binding procedure undocumented) weighs toward the conservative position, but the deciding multi-client isolation test has not been run. Do not add a second manual without that evidence and a separate decision.
+### Callable Names
+
+Recorded on 2026-12-06 with Code Mode `list_tools()`: the registry names are `aside.aside.exec`, `aside.aside.repl`, `aside.aside.browser_profiles` and `aside.aside.memory_search`. The registry form is dotted, `{manual}.{server}.{tool}`.
+
+Inside `call_tool_chain` the TypeScript callable takes the underscore form `{manual}.{manual}_{tool}`, so `aside.aside_repl(args)`, `aside.aside_exec(args)`, `aside.aside_browser_profiles(args)` and `aside.aside_memory_search(args)`. `aside.aside_repl` was confirmed by `tool_info` on 2026-07-16. The other three follow the same convention and were not called here, so confirm each with `tool_info()` before its first use.
+
+### One Manual
+
+Exactly one `aside` manual is registered, on purpose. A second manual for `aside mcp --memory` has no caller today, because the default server already searches memory and the CLI covers history. A second parallel browser manual needs a controlled multi-client test first, as [session-management.md](./session-management.md) section 6 explains.
 
 ---
 
 ## 6. INVOCATION PATTERN
 
-Once discovery-confirmed (the manual is registered; confirmation needs a fresh Code Mode session), run MCP browser operations inside `call_tool_chain()` with explicit timeouts (the `repl` tool advertises a 120-second call timeout), try/catch around every call, and cleanup in `finally`. Verify artifacts independently of the tool response (a screenshot is a non-empty file with PNG magic bytes; structured capture must parse and contain a known marker).
+Run MCP browser work inside `call_tool_chain()` with an explicit timeout, a `try` and `catch` around each call and cleanup in `finally`. Check artifacts yourself: a screenshot is a non-empty file with the PNG signature, and structured output must parse.
 
-Operational lifecycle notes: connection failures preserve stderr and timeout details — distinguish a dead stdio child from an unavailable/incompatible Aside daemon/browser. Observed idle telemetry on `1.26.626.1517`: `discoveryIdleTimeoutMs: 300000`, `replIdleTimeoutMs: 1800000` — diagnostic observations, not configuration guarantees, and their cross-release stability is UNKNOWN.
+An `exec` call starts an agent task that can outlive the tool call. Keep the returned session id and report it, so the task can be inspected or stopped with `aside session inspect <id>` and `aside session stop <id>`.
 
 ---
 
 ## 7. REFERENCES AND RELATED RESOURCES
 
-- [aside-cli-reference.md](./aside-cli-reference.md) — CLI surface and REPL helpers.
-- [session-management.md](./session-management.md) — daemon, binding, and concurrency model.
-- [troubleshooting.md](./troubleshooting.md) — MCP failure taxonomy and recovery.
-- [../mcp-servers/aside-mcp/README.md](../mcp-servers/aside-mcp/README.md) — registration package pointer.
-- Repository contracts: `.skilled/skills/mcp-code-mode/SKILL.md` (naming convention, discovery, structured results).
-- Primary sources: <https://docs.aside.com/help/developers#use-mcp>, <https://docs.aside.com/changelog/components.md>.
+- [aside-cli-reference.md](./aside-cli-reference.md): CLI surface.
+- [repl-api.md](./repl-api.md): what the `repl` tool's sandbox offers.
+- [session-management.md](./session-management.md): profiles, hosts and concurrency.
+- [troubleshooting.md](./troubleshooting.md): MCP failure states.
+- [../mcp-servers/aside-mcp/README.md](../mcp-servers/aside-mcp/README.md): registration package pointer.
+- Repository contract: `.skilled/skills/mcp-code-mode/SKILL.md`.
+- Primary sources: `aside mcp --help`, <https://docs.aside.com/help/developers>.

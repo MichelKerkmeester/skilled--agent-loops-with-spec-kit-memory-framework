@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "mcp/mcp-browser-use/002-aside-2-0-alignment/002-aside-catalog-and-playbook-v2",
+  "spec_folder": "mcp/mcp-browser-use/002-aside-2-0-alignment/002-aside-catalog-and-playbook-v2",
+  "parent_id": "mcp/mcp-browser-use/002-aside-2-0-alignment",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "aside catalog and playbook v2",
+      "phase 2 aside catalog and playbook v2",
+      "aside catalog and playbook v2 plan",
+      "aside catalog and playbook v2 tasks",
+      "aside catalog and playbook v2 acceptance criteria",
+      "aside catalog and playbook v2 goal",
+      "aside catalog and playbook v2 implementation summary"
+    ],
+    "key_topics": [
+      "aside",
+      "catalog",
+      "playbook",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary",
+      "mode"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "feature-catalog/feature-catalog.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      "changelog/v2.0.0.0.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/feature-catalog.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/memory/memory-and-history.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/repl/site-skills.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/repl/sub-profiles.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/remote-hosts.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/unbound-profile-error.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/json-result-shape.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/four-tool-inventory.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": "feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": "manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.0.0.0.md",
+        "kind": "doc",
+        "path": "changelog/v2.0.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "session-control.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md",
+        "source": "derived"
+      },
+      {
+        "name": "memory-and-history.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/memory/memory-and-history.md",
+        "source": "derived"
+      },
+      {
+        "name": "site-skills.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/repl/site-skills.md",
+        "source": "derived"
+      },
+      {
+        "name": "sub-profiles.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/repl/sub-profiles.md",
+        "source": "derived"
+      },
+      {
+        "name": "remote-hosts.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/remote-hosts.md",
+        "source": "derived"
+      },
+      {
+        "name": "unbound-profile-error.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/unbound-profile-error.md",
+        "source": "derived"
+      },
+      {
+        "name": "session-inspect-stop.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md",
+        "source": "derived"
+      },
+      {
+        "name": "json-result-shape.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/json-result-shape.md",
+        "source": "derived"
+      },
+      {
+        "name": "four-tool-inventory.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/four-tool-inventory.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Aside",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The Aside mode's feature catalog and manual testing playbook describe Aside 1.26.626.1517",
+    "created_at": "2026-12-06T09:29:49Z",
+    "last_save_at": "2026-12-06T10:20:01.219Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:86eddf37b4bb74db47c97ac5ee8e9b35c24fd0a4812e7ca6e0e476e392776f94",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "245b92eda5a1b6fda6ef187e81450754ab0d52251df5e9121ce0dc781b376cab",
+      "plan.md": "ce41c0a2ecbbac1a728a6810626369095ca3df544bb2b64493d55f3377c47761",
+      "tasks.md": "306ef39d6db992459cbc87173e6f157b3e78923d213460aaa3cc3f8a360eccb5",
+      "implementation-summary.md": "799f8a5970bffb1fb9bc070e72a4aff939bc938a163ed6f2761cc9012c1d5d3c"
+    },
+    "last_active_at": null
+  }
+}

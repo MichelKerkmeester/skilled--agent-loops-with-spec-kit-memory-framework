@@ -1,18 +1,18 @@
 {
   "skill": "mcp-browser-use",
-  "version": "1.1.5.0",
+  "version": "1.2.0.0",
   "routerPolicy": {
     "defaultMode": null,
     "ambiguityDelta": 1,
     "tieBreak": [
-      "mcp-chrome-devtools",
       "mcp-aside-devtools",
-      "mcp-bladebro"
+      "mcp-bladebro",
+      "mcp-chrome-devtools"
     ],
     "outcomes": {
-      "single": "one dominant browser signal routes to one mode",
+      "single": "one dominant browser signal routes to one mode, and generic browser work routes to Aside",
       "orderedBundle": "multiple explicitly named browser tools route in tie-break order",
-      "defer": "unclear or generic browser phrasing asks for disambiguation"
+      "defer": "a request that names no browser work and no mode asks for disambiguation"
     },
     "defaultResource": [
       "ROUTER.md",
@@ -21,27 +21,18 @@
     "defaultResourceSemantics": "fallback-only",
     "defaultResourceContract": "A scored route assembles exactly the selected mode's declared resources. defaultResource is consulted only when no mode scores, and then only as the defer-time suggestion offered alongside disambiguation. It is never added to a scored route's resource set.",
     "discoveryClasses": [
-      "hub-identity",
-      "generic-browser-automation"
+      "hub-identity"
     ],
-    "discoveryClassesContract": "Classes listed here are hub discovery and defer evidence only. No mode's scoring classes reference them, so a prompt that matches only discovery vocabulary scores zero modes and takes the defer outcome instead of fanning out to every mode."
+    "discoveryClassesContract": "Classes listed here are hub discovery and defer evidence only. No mode's scoring classes reference them, so a prompt that matches only discovery vocabulary scores zero modes and takes the defer outcome instead of fanning out to every mode. Generic browser work is not a discovery class: it scores the Aside mode."
   },
   "routerSignals": {
-    "mcp-chrome-devtools": {
-      "weight": 4,
-      "classes": [
-        "chrome-devtools-aliases",
-        "browser-debug"
-      ],
-      "resources": [
-        "mcp-chrome-devtools/SKILL.md"
-      ]
-    },
     "mcp-aside-devtools": {
       "weight": 4,
       "classes": [
         "aside-devtools-aliases",
-        "aside-repl-evidence"
+        "aside-v2-surface",
+        "aside-repl-evidence",
+        "generic-browser-work"
       ],
       "resources": [
         "mcp-aside-devtools/SKILL.md"
@@ -56,6 +47,16 @@
       "resources": [
         "mcp-bladebro/SKILL.md"
       ]
+    },
+    "mcp-chrome-devtools": {
+      "weight": 4,
+      "classes": [
+        "chrome-devtools-aliases",
+        "browser-debug"
+      ],
+      "resources": [
+        "mcp-chrome-devtools/SKILL.md"
+      ]
     }
   },
   "vocabularyClasses": {
@@ -67,16 +68,22 @@
         "hub-router"
       ]
     },
-    "generic-browser-automation": {
-      "note": "Discovery-only. Generic browser-automation phrasing names no tool, so it never scores a mode. A prompt that matches only these phrases defers. The Aside and Bladebro agentic phrasing lives here too, because a bare agentic request belongs to neither mode.",
+    "generic-browser-work": {
+      "note": "Generic browser work that names no tool. It scores the Aside mode, because Aside is the first choice for browser work. The Aside mode checks that Aside is available and hands the request to Bladebro, then to Chrome DevTools, when it is not. Chrome-only vocabulary such as Lighthouse, HAR export and raw CDP sits in the Chrome DevTools classes and is never listed here. Each phrase names a site, a page or the browser itself, because a bare \"check the form\" or \"web browser\" also describes code work.",
       "keywords": [
         "browser automation",
         "automate the browser",
-        "web browser",
         "agentic browser",
         "ai browser automation",
         "browser agent",
-        "natural language browser"
+        "natural language browser",
+        "open this site",
+        "open this website",
+        "open the site",
+        "visit this url",
+        "fill out the form on",
+        "fill in the form on",
+        "check the form on"
       ]
     },
     "chrome-devtools-aliases": {
@@ -106,7 +113,7 @@
       ]
     },
     "browser-debug": {
-      "note": "Debugging and inspection vocabulary. It stays here and out of the Bladebro classes, so a debugging request resolves to Chrome DevTools and never to Bladebro on its own.",
+      "note": "Debugging and inspection vocabulary. It stays here and out of the Bladebro and Aside classes, so a debugging request that names these terms scores Chrome DevTools.",
       "keywords": [
         "inspect the dom",
         "screenshot capture",
@@ -144,6 +151,37 @@
         "in aside"
       ]
     },
+    "aside-v2-surface": {
+      "note": "Aside 2.x command groups. Each phrase carries a subcommand or a possessive, because a bare \"aside memory\" or \"aside history\" also reads as ordinary English after \"leaving\" or \"setting\".",
+      "keywords": [
+        "aside exec",
+        "aside session resume",
+        "aside session list",
+        "aside session inspect",
+        "aside session stop",
+        "aside session steer",
+        "aside session queue",
+        "the aside session",
+        "an aside session",
+        "my aside session",
+        "my aside sessions",
+        "aside memory search",
+        "my aside memory",
+        "aside history search",
+        "my aside history",
+        "aside host use",
+        "aside host list",
+        "aside host profiles",
+        "aside remote host",
+        "aside skills list",
+        "aside skills show",
+        "aside skills install",
+        "aside site skill",
+        "aside sub-profile",
+        "aside sub profile",
+        "aside subprofile"
+      ]
+    },
     "aside-repl-evidence": {
       "note": "Deterministic REPL replay and evidence capture. These phrases carry no agentic or stealth qualifier, because agentic and stealth signed-in work belongs to the Bladebro classes.",
       "keywords": [
@@ -169,7 +207,7 @@
       ]
     },
     "bladebro-workflow": {
-      "note": "Agentic branching, stealth signed-in work and caller-owned browser attachment. Tie-break order places Chrome DevTools first on debugging overlap and Aside first on deterministic signed-in overlap.",
+      "note": "Agentic branching, stealth signed-in work and caller-owned browser attachment. Tie-break order places Aside first, then Bladebro, then Chrome DevTools.",
       "keywords": [
         "agentic signed-in",
         "stealth signed-in",

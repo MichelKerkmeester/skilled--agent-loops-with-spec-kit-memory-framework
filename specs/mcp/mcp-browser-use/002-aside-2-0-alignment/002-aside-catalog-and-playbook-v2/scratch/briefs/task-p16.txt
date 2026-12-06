@@ -1,0 +1,10 @@
+TARGET: .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/network-probe.md
+
+TASK: Update the target so every statement in it matches the reference files and the FACTS THAT CHANGED. Read the target in full first. File-specific points:
+1. ASD-013 now has a recorded outcome on 2.26.1206.512: both listeners register and a following `page.goto` delivered two requests and two responses with status 200.
+2. No native HAR export.
+
+VERIFY (run these and read the output before the status line):
+  rg -c '1\.26\.626\.1517' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/network-probe.md     # must print nothing
+  rg -c -- '--session ' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/network-probe.md           # must print nothing
+  rg -c '—|;' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/network-probe.md                     # em dash or semicolon count. Fix any that sit in prose you wrote. Semicolons inside code are fine.

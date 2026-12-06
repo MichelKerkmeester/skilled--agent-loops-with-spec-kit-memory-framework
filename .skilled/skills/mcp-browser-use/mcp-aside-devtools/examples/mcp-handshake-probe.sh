@@ -57,10 +57,18 @@ else
   head -5 "$out_file"
 fi
 
-if grep -q '"name":"repl"' "$out_file" 2>/dev/null || grep -q '"name": "repl"' "$out_file" 2>/dev/null; then
-  echo "PASS: 'repl' tool discovered (matches the version-pinned research inventory)."
+# The default server on Aside 2.x lists these four tools. A missing one means
+# the installed build differs from the build the docs were recorded on.
+absent=""
+for tool in exec repl browser_profiles memory_search; do
+  if ! grep -Eq "\"name\": ?\"$tool\"" "$out_file" 2>/dev/null; then
+    absent="$absent $tool"
+  fi
+done
+if [ -z "$absent" ]; then
+  echo "PASS: exec, repl, browser_profiles and memory_search discovered (matches the recorded inventory)."
 else
-  echo "NOTE: inventory differs from the documented single 'repl' tool — version drift."
+  echo "NOTE: inventory differs from the four documented default tools. Not listed:$absent. Version drift."
   echo "Save this fixture and re-evaluate the workflow before invoking anything."
 fi
 
