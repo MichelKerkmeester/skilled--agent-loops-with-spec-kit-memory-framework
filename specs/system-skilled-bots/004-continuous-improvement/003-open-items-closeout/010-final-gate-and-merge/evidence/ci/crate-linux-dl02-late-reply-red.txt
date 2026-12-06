@@ -1,0 +1,60 @@
+PR #122 head 022b73bf64d, job 146124280568 (Bots terminal screen crate, ubuntu), temporary step, round 1 of 2. Round 2 and the regular test step passed (37 passed each).
+
+test dl_02_a_late_reply_is_not_typed ... FAILED
+test vr_16_phone_rail_bytes_reach_every_action ... ok
+test a_quiet_minute_starts_few_cli_calls has been running for over 60 seconds
+test a_quiet_minute_starts_few_cli_calls ... ok
+
+failures:
+
+---- dl_02_a_late_reply_is_not_typed stdout ----
+
+thread 'dl_02_a_late_reply_is_not_typed' (4364) panicked at tests/pty_smoke.rs:484:9:
+the screen never drew the Chat composer after Alt+4 (the reply was written 2.212144619s after the start) within 15s. Last screen:
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 5s ago 
+ ╭─ Activity · 2 need you · 1 working · 1 failed ─────────────────────────────╮ 
+ │ Needs you 2                                                                │ 
+ │   ● hello                                                          10d ago │ 
+ │     Ship the release?                                                      │ 
+ │   ● digest                                                         10d ago │ 
+ │     Which channel?                                                         │ 
+ │                                                                            │ 
+ │ Working 1                                                                  │ 
+ │   ◑ nightly-report                                                     now │ 
+ │                                                                            │ 
+ │ ▸ Scheduled 2                                                              │ 
+ │ ▸ Done 1                                                                   │ 
+ │ ▸ Stopped 1                                                                │ 
+ │                                                                            │ 
+ ╰────────────────────────────────────────────────────────────────────────────╯ 
+  ────────────────────────────────────────────────────────────────────────────  
+  Commands                                                              0 of 0  
+                                                                                
+  /1e1e/1e1e                                                                    
+                                                                                
+  Nothing matches 1e1e/1e1e.                                                    
+                                                                                
+ ↑↓ select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit   
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/panicking.rs:698:5
+   1: core::panicking::panic_fmt
+             at /rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:80:14
+   2: pty_smoke::wait_screen_from
+             at ./tests/pty_smoke.rs:484:9
+   3: pty_smoke::dl_02_a_late_reply_is_not_typed
+             at ./tests/pty_smoke.rs:3464:5
+   4: pty_smoke::dl_02_a_late_reply_is_not_typed::{{closure}}
+             at ./tests/pty_smoke.rs:3417:37
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+   6: core::ops::function::FnOnce::call_once
+             at /rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    dl_02_a_late_reply_is_not_typed
+
+test result: FAILED. 36 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 62.59s
+
