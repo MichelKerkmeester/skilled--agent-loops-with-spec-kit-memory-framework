@@ -1081,8 +1081,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 | Not shown | Why, and where it is settled |
 |-----------|------------------------------|
-| Colour | As in the screen: meaning is in the glyph and the label, so a Mono frame is the same frame with every colour reset. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:2079] |
-| The cursor in the composer | Drawn as `> ` before the draft, as the screen draws free text. The real cursor sits after the last character. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:2081] |
+| Colour | As in the screen: meaning is in the glyph and the label, so a Mono frame is the same frame with every colour reset. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:2002] |
+| The cursor in the composer | Drawn as `> ` before the draft, as the screen draws free text. The real cursor sits after the last character. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:2004] |
 | A scrolled transcript | `↑` and `↓` move the window one line and `PgUp` and `PgDn` one window in the `main` context. A new message moves the window back to the bottom only when it was already at the bottom, so reading an older message is never interrupted |
 | The palette over the Chat tab | The screen's palette frame, unchanged, because the palette is reached from `main` only. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:1907] |
 | A send refused before anything was appended | It draws frame C4 with the refusal's first stderr line in the status row, the draft kept and no new message. `key-map-delta.md` section 4 has the rule |

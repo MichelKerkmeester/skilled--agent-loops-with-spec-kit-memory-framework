@@ -3604,18 +3604,25 @@ fn a_quiet_minute_starts_few_cli_calls() {
     let logged = std::fs::read_to_string(&log).unwrap_or_default();
 
     // The screen is quit and the folder removed before the count is judged, so a failure leaves
-    // neither behind.
+    // neither behind. The quit is bounded: a screen that ignores Ctrl+D is killed, so the reader
+    // sees its end and the count below is still reported instead of the case hanging.
     press(&mut session.keys, b"\x04");
     std::thread::sleep(Duration::from_millis(200));
     press(&mut session.keys, b"\x04");
+    let quit = wait_exit(&mut session.running, Duration::from_secs(10));
+    if quit.is_none() {
+        let _ = session.running.child.kill();
+        let _ = session.running.child.wait();
+    }
     let _ = session.reader.join();
     stop.store(true, Ordering::SeqCst);
     let _ = answering.join();
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+    let _ = std::fs::remove_dir_all(&dir);
 
     assert!(
         started <= budget,
         "a quiet minute started {started} bots calls, over the budget of {budget}:\n{}",
         logged.lines().skip(before).collect::<Vec<_>>().join("\n")
     );
+    assert!(quit.is_some(), "the screen did not exit after Ctrl+D");
 }

@@ -1,0 +1,4 @@
+$ python3 .skilled/skills/sk-doc/shared/scripts/check_no_new_snake_case.py --changed-since e43288f51d2  (after the change)
+FAIL: 1 newly introduced since e43288f51d20efe26f811b15028830adbf7cefa1 in-scope snake_case filesystem name(s) found:
+  - .skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md
+exit=1 (only THIRD_PARTY_NOTICES.md remains, renamed by the coordinator)

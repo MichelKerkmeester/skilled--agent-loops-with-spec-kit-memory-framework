@@ -1112,8 +1112,12 @@ mod tests {
         close(writer);
     }
 
-    /// The restore's emptying alone leaves the slave nothing a close would wait for: bytes in its
-    /// output queue that nobody read are gone afterwards, with no copy thread to drain them.
+    /// The restore's emptying alone leaves the slave nothing a close would wait for. On macOS the
+    /// slave keeps an output queue that a close drains, so the bytes nobody read must be gone
+    /// afterwards. A Linux slave keeps no such queue: its writes land in the master's read buffer,
+    /// which a flush on the slave leaves alone, and its close never waits for a reader. There the
+    /// close itself must return promptly, and it runs on a helper thread so a hang fails the case
+    /// instead of holding the suite.
     #[test]
     fn emptying_the_queues_leaves_a_close_nothing_to_wait_for() {
         let _serial = crate::terminal::TEST_LOCK
@@ -1138,11 +1142,23 @@ mod tests {
             "the write left nothing in the slave's output queue"
         );
         empty_queues(slave);
-        assert!(
-            !pending(master),
-            "the slave's output queue still holds bytes"
-        );
-        close(slave);
+        if cfg!(target_os = "macos") {
+            assert!(
+                !pending(master),
+                "the slave's output queue still holds bytes"
+            );
+            close(slave);
+        } else {
+            let (closed, done) = std::sync::mpsc::channel();
+            std::thread::spawn(move || {
+                close(slave);
+                let _ = closed.send(());
+            });
+            assert!(
+                done.recv_timeout(Duration::from_secs(2)).is_ok(),
+                "closing the slave still waited after its queues were emptied"
+            );
+        }
         close(master);
     }
 

@@ -856,7 +856,9 @@ fn every_key_reaches_a_cell() {
 }
 
 /// Every component and every state of it printed as ANSI, so `-- --nocapture` shows the library in
-/// the terminal, and the same frames written under the target folder for a later comparison.
+/// the terminal, and the same frames written under the target folder for a later comparison. Each
+/// file takes the component's name in kebab case, because a picture rendered from it keeps the
+/// stem and the repository's names are kebab case.
 #[test]
 fn gallery_shows_every_component() {
     let entries = all();
@@ -879,9 +881,10 @@ fn gallery_shows_every_component() {
         for line in &ansi {
             println!("{line}");
         }
-        let ansi_path = folder.join(format!("{component}.ans"));
+        let stem = component.replace('_', "-");
+        let ansi_path = folder.join(format!("{stem}.ans"));
         std::fs::write(&ansi_path, body(&ansi)).expect("the gallery ansi file writes");
-        let plain_path = folder.join(format!("{component}.txt"));
+        let plain_path = folder.join(format!("{stem}.txt"));
         std::fs::write(&plain_path, body(&plain)).expect("the gallery text file writes");
     }
 }

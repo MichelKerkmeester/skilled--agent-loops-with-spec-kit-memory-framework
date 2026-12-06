@@ -1,0 +1,4 @@
+$ node .skilled/skills/sk-doc/shared/scripts/cite-drift-gate.mjs --base e43288f51d2
+286 older unresolved or past-end citations, not blocking
+(no new broken citation line, no BLOCKED line)
+exit=0
