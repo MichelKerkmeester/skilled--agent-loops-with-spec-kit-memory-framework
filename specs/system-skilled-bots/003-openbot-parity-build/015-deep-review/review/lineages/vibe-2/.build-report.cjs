@@ -63,7 +63,9 @@ const rows = registry.openFindings.slice().sort((a, b) => (
   SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || a.findingId.localeCompare(b.findingId)
 ));
 
-const cell = (value) => String(value === null || value === undefined || value === '' ? 'UNKNOWN' : value).replace(/\|/gu, '\\|');
+// Backslashes are escaped before pipes, so a value ending in a backslash cannot
+// turn the escaped pipe after it back into a cell break.
+const cell = (value) => String(value === null || value === undefined || value === '' ? 'UNKNOWN' : value).replace(/\\/gu, '\\\\').replace(/\|/gu, '\\|');
 
 const registryBlocks = rows.map((finding) => {
   const detail = DETAILS[finding.findingId] || { impact: 'UNKNOWN', fix: 'UNKNOWN' };

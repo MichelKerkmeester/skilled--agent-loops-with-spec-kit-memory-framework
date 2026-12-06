@@ -1,0 +1,6 @@
+$ node check-cell.cjs specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/lineages/vibe-2/.build-report.cjs   (before the fix)
+{"input":"C:\\path\\| x","escaped":"C:\\path\\\\| x","cellBreaks":1,"readBack":"C:\\path\\ x","pass":false}
+{"input":"a | b","escaped":"a \\| b","cellBreaks":0,"readBack":"a | b","pass":true}
+{"input":"trailing \\","escaped":"trailing \\","cellBreaks":0,"readBack":"trailing \\","pass":true}
+{"input":"plain","escaped":"plain","cellBreaks":0,"readBack":"plain","pass":true}
+exit=1
