@@ -1,3 +1,15 @@
+---
+title: "Slack channel setup"
+description: "The steps only the operator can do for a Slack channel, what bots channel setup slack does, its vault names and how remove undoes it."
+trigger_phrases:
+  - "slack channel setup"
+  - "bots channel setup slack"
+  - "slack app tokens"
+importance_tier: "normal"
+contextType: "reference"
+version: 1.0.0.0
+---
+
 # Slack channel setup
 
 This is the sheet `bots channel setup slack` prints, and it lists the steps only the operator can do. Setup does the rest after a typed yes.
@@ -11,7 +23,7 @@ This is the sheet `bots channel setup slack` prints, and it lists the steps only
 
 ## What setup does
 
-- Prints the prefilled create link https://api.slack.com/apps?new_app=1&manifest_yaml=<encoded>, which carries the shipped manifest.
+- Prints the prefilled create link `https://api.slack.com/apps?new_app=1&manifest_yaml=<encoded>`, which carries the shipped manifest.
 - Prompts the app-level token and the bot token with echo off and stores each in the vault.
 - Prints the link code, installs the `listen:slack` job and waits for the app to link.
 

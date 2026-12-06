@@ -1,0 +1,5 @@
+$ node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-hub-vocabulary-source.cjs
+DRIFT system-skilled-bots          alias=0 stage-two=6 triggers=0 packets=0 stage-two-reverse=3
+checked=9 hub(s), drift=6
+RESULT: FAILED
+exit=1

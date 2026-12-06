@@ -7,7 +7,7 @@
 // here rather than in an operator's repository.
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
@@ -20,6 +20,10 @@ import { cleanupTemp, isolatedEnv, tempDir } from './support.js';
 const SCRIPTS = resolve(import.meta.dirname, '..', '..', 'scripts');
 const HELPER = join(SCRIPTS, 'recipe-instantiate.cjs');
 const RECIPES = resolve(import.meta.dirname, '..', '..', 'assets', 'recipes');
+// A recipe's definition ships as plain text, not markdown: the skill doc checks
+// read every markdown file under assets/ as a skill doc, and a definition's
+// {{token}} placeholders are not valid YAML until they are filled.
+const RECIPE_DEFINITION = 'bot.txt';
 const SHIPPED = ['artifact-hand-off', 'ci-queue-worker', 'clickup-code-review', 'commit-reviewer', 'nightly-report', 'review-then-fix'];
 
 interface Run {
@@ -37,10 +41,11 @@ function run(...args: string[]): Run {
 afterEach(() => cleanupTemp());
 
 describe('WF-13 every shipped recipe passes the checker', () => {
-  it('ships the six recipes, each with BOT.md and recipe.json', () => {
+  it('ships the six recipes, each with its plain-text definition and recipe.json and no markdown', () => {
     for (const name of SHIPPED) {
-      expect(existsSync(join(RECIPES, name, 'BOT.md')), name).toBe(true);
+      expect(existsSync(join(RECIPES, name, RECIPE_DEFINITION)), name).toBe(true);
       expect(existsSync(join(RECIPES, name, 'recipe.json')), name).toBe(true);
+      expect(readdirSync(join(RECIPES, name)).filter((file) => file.endsWith('.md')), name).toEqual([]);
     }
   }, 120_000);
 
@@ -76,10 +81,10 @@ describe('WF-13 every shipped recipe passes the checker', () => {
 });
 
 describe('WF-13 unknown key fails the gate and names the recipe', () => {
-  it('fails only the recipe whose BOT.md carries an unknown frontmatter key', () => {
+  it('fails only the recipe whose definition carries an unknown frontmatter key', () => {
     const copy = tempDir();
     cpSync(RECIPES, copy, { recursive: true });
-    const bot = join(copy, 'artifact-hand-off', 'BOT.md');
+    const bot = join(copy, 'artifact-hand-off', RECIPE_DEFINITION);
     writeFileSync(bot, readFileSync(bot, 'utf8').replace('id: {{bot_id}}\n', 'id: {{bot_id}}\nbogus_key: true\n'));
 
     const result = run('--check', '--recipes-dir', copy);
@@ -237,10 +242,10 @@ describe('WF-13 guards refuse a bad fill or a broken recipe', () => {
     expect(existsSync(join(checkout, 'bots'))).toBe(false);
   }, 120_000);
 
-  it('fails the gate for a recipe whose BOT.md lost its origin line', () => {
+  it('fails the gate for a recipe whose definition lost its origin line', () => {
     const copy = tempDir();
     cpSync(RECIPES, copy, { recursive: true });
-    const bot = join(copy, 'nightly-report', 'BOT.md');
+    const bot = join(copy, 'nightly-report', RECIPE_DEFINITION);
     const lines = readFileSync(bot, 'utf8').split('\n');
     expect(lines[1].startsWith('# Origin: recipe ')).toBe(true);
     lines.splice(1, 1);
@@ -264,10 +269,10 @@ describe('WF-13 guards refuse a bad fill or a broken recipe', () => {
     expect(result.stdout).toMatch(/^FAIL: nightly-report: parameters-invalid/m);
   }, 120_000);
 
-  it('fails the gate for a recipe whose BOT.md uses an undeclared token', () => {
+  it('fails the gate for a recipe whose definition uses an undeclared token', () => {
     const copy = tempDir();
     cpSync(RECIPES, copy, { recursive: true });
-    const bot = join(copy, 'nightly-report', 'BOT.md');
+    const bot = join(copy, 'nightly-report', RECIPE_DEFINITION);
     writeFileSync(bot, `${readFileSync(bot, 'utf8')}Also read {{not_declared}}.\n`);
 
     const result = run('--check', '--recipes-dir', copy);

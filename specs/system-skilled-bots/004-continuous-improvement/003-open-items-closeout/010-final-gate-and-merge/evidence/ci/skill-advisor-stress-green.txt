@@ -1,0 +1,14 @@
+$ (cd .skilled/skills/system-skilled-advisor/runtime && npx vitest run tests/doctor-routing-slice.vitest.ts tests/command-routing-slice.vitest.ts tests/routing-golden-prompts.vitest.ts tests/routing-registry-drift-guard.vitest.ts tests/routing-parity-deep-skills.vitest.ts tests/scorer/route-gates.vitest.ts tests/compiled-routing-hub-registry.vitest.ts tests/compiled-routing-consumption.vitest.ts)
+ Test Files  8 passed (8)
+      Tests  118 passed (118)
+exit=0
+
+$ npm test   (advisor runtime, via suite-lock)
+ Test Files  195 passed (195)
+      Tests  3575 passed | 4 skipped (3579)
+exit=0
+
+$ npm run test:stress -- --config vitest.stress.config.ts
+ Test Files  21 passed (21)
+      Tests  62 passed (62)
+exit=0

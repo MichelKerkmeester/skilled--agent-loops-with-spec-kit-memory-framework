@@ -1,0 +1,15 @@
+$ bash .skilled/skills/system-skilled-advisor/runtime/scripts/check-skill-doc-frontmatter.sh . --coverage
+FAIL .skilled/skills/system-skilled-bots/assets/channels/signal.md: no leading frontmatter block
+FAIL .skilled/skills/system-skilled-bots/assets/channels/slack.md: no leading frontmatter block
+FAIL .skilled/skills/system-skilled-bots/assets/channels/telegram.md: no leading frontmatter block
+FAIL .skilled/skills/system-skilled-bots/assets/channels/whatsapp.md: no leading frontmatter block
+FAIL .skilled/skills/system-skilled-bots/assets/recipes/artifact-hand-off/BOT.md: title missing or empty; description missing or empty; trigger_phrases missing or empty; importance_tier missing; contextType missing
+FAIL .skilled/skills/system-skilled-bots/assets/recipes/ci-queue-worker/BOT.md: title missing or empty; description missing or empty; trigger_phrases missing or empty; importance_tier missing; contextType missing
+FAIL .skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/BOT.md: title missing or empty; description missing or empty; trigger_phrases missing or empty; importance_tier missing; contextType missing
+FAIL .skilled/skills/system-skilled-bots/assets/recipes/commit-reviewer/BOT.md: title missing or empty; description missing or empty; trigger_phrases missing or empty; importance_tier missing; contextType missing
+FAIL .skilled/skills/system-skilled-bots/assets/recipes/nightly-report/BOT.md: title missing or empty; description missing or empty; trigger_phrases missing or empty; importance_tier missing; contextType missing
+FAIL .skilled/skills/system-skilled-bots/assets/recipes/review-then-fix/BOT.md: title missing or empty; description missing or empty; trigger_phrases missing or empty; importance_tier missing; contextType missing
+FAIL .skilled/skills/system-skilled-bots/assets/screenshots/components/index.md: trigger_phrases must have 3-8 items (found 2)
+FAIL .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md: trigger_phrases must have 3-8 items (found 2)
+FAIL mode=coverage scope=all-skills docs=100 carrying-detailed-block=90 violations=12
+exit=1

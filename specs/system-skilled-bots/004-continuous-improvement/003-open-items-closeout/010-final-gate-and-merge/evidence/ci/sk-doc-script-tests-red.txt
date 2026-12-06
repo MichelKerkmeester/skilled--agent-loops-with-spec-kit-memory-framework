@@ -1,0 +1,10 @@
+$ python3 -m pytest -q -p no:cacheprovider .skilled/skills/sk-doc/scripts/tests/test_frontmatter_fleet.py
+E         .skilled/skills/system-skilled-bots/assets/recipes/artifact-hand-off/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/ci-queue-worker/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/commit-reviewer/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/nightly-report/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/review-then-fix/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+FAILED .skilled/skills/sk-doc/scripts/tests/test_frontmatter_fleet.py::test_tracked_frontmatter_parses_as_yaml
+1 failed, 1 passed in 4.69s
+exit=1

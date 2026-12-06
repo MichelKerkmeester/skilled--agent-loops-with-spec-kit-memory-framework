@@ -1,0 +1,8 @@
+$ (cd .skilled/skills/system-skilled-bots/runtime && npx vitest run tests/recipe-gate.vitest.ts)   # new test against the old recipe file name
+     × ships the six recipes, each with its plain-text definition and recipe.json and no markdown 3ms
+     × fails only the recipe whose definition carries an unknown frontmatter key 7ms
+     × fails the gate for a recipe whose definition lost its origin line 5ms
+     × fails the gate for a recipe whose definition uses an undeclared token 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 20 passed (24)
+exit=1

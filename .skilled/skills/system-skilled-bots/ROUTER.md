@@ -6,7 +6,7 @@ trigger_phrases:
   - "system-skilled-bots routing"
 importance_tier: normal
 contextType: general
-version: 1.0.11.0
+version: 1.0.12.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -48,7 +48,7 @@ DEFAULT_RESOURCE = []
 SHARED_CONTROL_RESOURCES = []
 
 INTENT_SIGNALS = {
-    "CREATE":   {"weight": 4, "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "bot.md", "new bot", "bot template", "bots:create", "apps a bot may reach", "bot recipe", "make a bot that triggers when"]},
+    "CREATE":   {"weight": 4, "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "bot.md", "new bot", "bot template", "bots:create", "bot recipe", "a bot from a recipe", "make a bot that triggers when"]},
     "RUN":      {"weight": 4, "keywords": ["run the bot", "run a bot", "drain the bot queue", "drain the bot", "enqueue a bot run", "answer the bot", "bots answer", "bot's pending request", "bots run", "bots drain", "bots enqueue", "bot run request", "answer a needs-you", "bot's needs-you", "run the nightly-digest bot", "run my nightly bot", "run the nightly bot", "kick off the nightly-digest bot", "queue a bot run", "bots chat", "chat with the bot", "chat with my bot", "send a chat message to the bot", "bot conversation", "bots channel", "link the bot to", "link a chat channel to the bot", "bot messaging channel", "bot channel roster", "bot answers on", "bots remember", "make the bot remember", "the bot remember", "bot memory", "fact for this bot", "bots skill propose", "bot skill proposal", "propose a bot skill from the run", "add a skill to my bot", "manage bot channels", "remember for the bot", "propose a bot skill", "bot's memory", "in the bot's memory", "keep the bot thread", "bot once now", "run the bot once", "bot once", "skill from the finished bot run", "skill from the bot run", "~drain bot", "~run bot", "~start the bot", "~launch the bot", "~answer needs-you", "~talk bot", "~chat the bot", "~chat bot", "~link chat", "~bot memory", "~bot remember", "bots:run"]},
     "SCHEDULE": {"weight": 4, "keywords": ["schedule a bot", "schedule the bot", "pause the bot", "resume the bot", "enable the bot", "disable the bot", "bots schedule", "bot schedule", "launchd bot", "bot on a schedule", "cron bot", "pause the nightly-digest bot", "schedule for the nightly-digest bot", "bot on a launchd", "~bot schedule", "~schedule bot", "~pause bot", "~resume bot", "~enable bot", "~disable bot", "bots:schedule"]},
     "STATUS":   {"weight": 4, "keywords": ["bot status", "bots status", "bots runs", "bot run history", "list bot runs", "last bot run", "which bots are installed", "installed bots", "bot inbox", "bots inbox", "what do the bots need from me", "open bot needs-you items", "bot runs", "bot needs-you", "bot needs me", "status of my bots", "needs-you inbox", "bot's schedule needs", "bots activity", "bot activity", "bot activity feed", "what the bot did", "what is every bot doing", "what did the bots do", "bots routines", "bot routines", "routine bots", "which bot routines are enabled", "bot routine failure streak", "bots ui", "bots terminal screen", "bots ui key bindings", "bots ui glyphs", "bots ui too small", "terminal screen for the bots", "what every bot is doing", "routine bots with their failure streak", "where the bot ran", "~bot doing", "~installed bots", "bots:status"]},

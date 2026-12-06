@@ -137,7 +137,6 @@
     "bots ui glyphs",
     "bots ui too small",
     "bot answers on",
-    "apps a bot may reach",
     "what every bot is doing",
     "routine bots with their failure streak",
     "where the bot ran",
@@ -159,7 +158,8 @@
     "make a bot that triggers when",
     "bots runs",
     "bot run history",
-    "list bot runs"
+    "list bot runs",
+    "a bot from a recipe"
   ],
   "derived": {
     "trigger_phrases": [
@@ -350,7 +350,6 @@
     "bots ui glyphs",
     "bots ui too small",
     "bot answers on",
-    "apps a bot may reach",
     "what every bot is doing",
     "routine bots with their failure streak",
     "where the bot ran",
@@ -360,7 +359,8 @@
     "make a bot that triggers when",
     "bots runs",
     "bot run history",
-    "list bot runs"
+    "list bot runs",
+    "a bot from a recipe"
   ],
   "intent_signals_keep": [
     "drain the bot",

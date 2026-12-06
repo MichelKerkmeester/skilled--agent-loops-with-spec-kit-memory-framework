@@ -1,0 +1,5 @@
+$ (cd .skilled/skills/system-skilled-advisor/runtime && npx vitest run tests/doctor-routing-slice.vitest.ts)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "doctor-b-advisor-05 [B-skill-advisor] \"router reach check\": top=system-skilled-bots (want command-doctor-skill-advisor-router-reach), second=command-doctor-skill-advisor-router-reach (want null)",
+      Tests  1 failed | 1 passed (2)
+exit=1

@@ -1,0 +1,12 @@
+$ (cd .skilled/skills/system-skilled-bots/runtime && npx vitest run tests/recipe-gate.vitest.ts tests/first-run-setup.vitest.ts)
+ Test Files  2 passed (2)
+      Tests  106 passed (106)
+exit=0
+
+$ npm test   (bots runtime, via suite-lock; baseline 1884 passed)
+ Test Files  101 passed (101)
+      Tests  1884 passed (1884)
+exit=0
+
+$ npm run typecheck
+exit=0

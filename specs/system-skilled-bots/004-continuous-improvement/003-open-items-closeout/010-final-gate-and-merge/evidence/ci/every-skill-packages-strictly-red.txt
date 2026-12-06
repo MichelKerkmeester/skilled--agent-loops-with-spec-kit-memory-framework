@@ -1,0 +1,41 @@
+$ python3 .skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py .skilled/skills/system-skilled-bots --check --strict
+Strict mode: 45 contract requirement(s) unmet
+Generated package file 'THIRD_PARTY_NOTICES.md' must use kebab-case (lowercase letters, digits, and hyphens)
+Resource doc 'assets/channels/signal.md' has no frontmatter (expected 5-field block: title, description, trigger_phrases, importance_tier, contextType)
+Resource doc 'assets/channels/slack.md' has no frontmatter (expected 5-field block: title, description, trigger_phrases, importance_tier, contextType)
+Resource doc 'assets/channels/telegram.md' has no frontmatter (expected 5-field block: title, description, trigger_phrases, importance_tier, contextType)
+Resource doc 'assets/channels/whatsapp.md' has no frontmatter (expected 5-field block: title, description, trigger_phrases, importance_tier, contextType)
+Resource doc 'assets/recipes/artifact-hand-off/BOT.md' missing frontmatter field(s): title, description, trigger_phrases, importance_tier, contextType
+Resource doc 'assets/recipes/ci-queue-worker/BOT.md' missing frontmatter field(s): title, description, trigger_phrases, importance_tier, contextType
+Resource doc 'assets/recipes/clickup-code-review/BOT.md' missing frontmatter field(s): title, description, trigger_phrases, importance_tier, contextType
+Resource doc 'assets/recipes/commit-reviewer/BOT.md' missing frontmatter field(s): title, description, trigger_phrases, importance_tier, contextType
+Resource doc 'assets/recipes/nightly-report/BOT.md' missing frontmatter field(s): title, description, trigger_phrases, importance_tier, contextType
+Resource doc 'assets/recipes/review-then-fix/BOT.md' missing frontmatter field(s): title, description, trigger_phrases, importance_tier, contextType
+render check: assets/channels/README.md:13 The first H2 should be "overview"
+found "Keeping them true".
+render check: assets/channels/signal.md:7 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/signal.md:14 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/slack.md:14 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/telegram.md:7 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/telegram.md:16 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/whatsapp.md:7 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/whatsapp.md:9 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/whatsapp.md:10 Bare URL outside a link target
+wrap it as [title](url).
+render check: assets/channels/whatsapp.md:15 Bare URL outside a link target
+wrap it as [title](url).
+(plus 24 PNG kebab-case items)
+Result: FAIL
+exit=1
+
+$ python3 .skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py .skilled/skills/system-skilled-bots/skilled-bot-creation --check --strict
+❌ Strict mode: 1 contract requirement(s) unmet -- Description 137 chars exceeds soft target of 130
+Result: FAIL
+exit=1
