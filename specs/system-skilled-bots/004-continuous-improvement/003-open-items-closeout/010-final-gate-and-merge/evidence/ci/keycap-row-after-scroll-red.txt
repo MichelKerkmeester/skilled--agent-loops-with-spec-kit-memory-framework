@@ -1,0 +1,24 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test conversations a_keycap_row_keeps_every_character_after_a_scroll
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests/conversations.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/conversations-39b2300989fc42ce)
+
+running 1 test
+test a_keycap_row_keeps_every_character_after_a_scroll ... FAILED
+
+failures:
+
+---- a_keycap_row_keeps_every_character_after_a_scroll stdout ----
+
+thread 'a_keycap_row_keeps_every_character_after_a_scroll' (317804749) panicked at tests/conversations.rs:517:5:
+assertion `left == right` failed: the scrolled write lost a character from row 10
+  left: " │   朝会のメモは三件です。1\u{fe0f}\u{20e3}   リース候補の切り出し、2\u{fe0f}\u{20e3}   ッシュボードの描画崩れ、3\u{fe0f}\u{20e3}             │ "
+ right: " │   朝会のメモは三件です。1\u{fe0f}\u{20e3} リリース候補の切り出し、2\u{fe0f}\u{20e3} ダッシュボードの描画崩れ、3\u{fe0f}\u{20e3}             │ "
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_keycap_row_keeps_every_character_after_a_scroll
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test conversations`
