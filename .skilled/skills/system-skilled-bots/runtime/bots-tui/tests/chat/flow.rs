@@ -221,7 +221,7 @@ fn keys_main_lines() {
     let one = footer_keys::key_line(&state, FooterLine::One, 80);
     let two = footer_keys::key_line(&state, FooterLine::Two, 80);
     assert_eq!(one, "Alt+1..4 tabs · ↑↓ scroll · Enter type");
-    assert_eq!(two, "/ commands · ? help · b bot · Ctrl+D exit");
+    assert_eq!(two, "/ commands · ? help · b bot · t title · Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
 }
 

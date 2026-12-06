@@ -133,6 +133,30 @@ impl Program {
         argv
     }
 
+    /// The argv of one conversation rename. The `--` ends the options, so a bot id is never read as a flag.
+    ///
+    /// The title is one argument, so it reaches the CLI as typed and no shell ever reads it.
+    pub fn chat_rename_argv(
+        &self,
+        bot: &BotId,
+        conversation: Option<&str>,
+        title: &str,
+    ) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push("chat".to_string());
+        argv.push("--rename".to_string());
+        argv.push(title.to_string());
+        if let Some(conversation) = conversation {
+            argv.push("--conversation".to_string());
+            argv.push(conversation.to_string());
+        }
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
     /// The argv of one chat send. `--message -` reads the text from stdin, so the draft is never in a process table.
     pub fn chat_send_argv(&self, bot: &BotId) -> Vec<String> {
         let mut argv = self.leading.clone();

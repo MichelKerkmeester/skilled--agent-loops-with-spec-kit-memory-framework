@@ -35,7 +35,7 @@ fn chat_hint(state: &State) -> Option<String> {
         .chat_view
         .bot
         .as_ref()
-        .map(|bot| printable(&bot.0))
+        .map(|bot| printable(&crate::state::bot_name(state, &bot.0)))
         .unwrap_or_default();
     state
         .chat_view
@@ -229,7 +229,7 @@ pub fn chat_composer_block(
             bottom: None,
         };
     }
-    let name = printable(&bot.0);
+    let name = printable(&crate::state::bot_name(state, &bot.0));
     let start = draft_start(state, &rows, drawn);
     let below = rows.len().saturating_sub(start).saturating_sub(drawn);
     Composer {

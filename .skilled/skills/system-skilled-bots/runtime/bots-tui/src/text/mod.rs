@@ -195,6 +195,62 @@ pub(crate) fn wrap_joined(text: &str, width: usize) -> Vec<(String, crate::text:
     lines
 }
 
+/// The most characters a title keeps before it is drawn, so a payload of any length costs one cut.
+pub const TITLE_MAX_CHARS: usize = 320;
+
+/// Whether a character is a format character a title must not carry: the bidirectional marks,
+/// overrides and isolates, the zero-width space and word joiner, the byte-order mark, the soft
+/// hyphen, the invisible operators and the tag characters. The zero-width joiner and non-joiner
+/// stay, because emoji sequences and some scripts are built with them.
+fn format_char(c: char) -> bool {
+    matches!(
+        c,
+        '\u{ad}'
+            | '\u{600}'..='\u{605}'
+            | '\u{61c}'
+            | '\u{6dd}'
+            | '\u{70f}'
+            | '\u{180e}'
+            | '\u{200b}'
+            | '\u{200e}'..='\u{200f}'
+            | '\u{202a}'..='\u{202e}'
+            | '\u{2060}'..='\u{2064}'
+            | '\u{2066}'..='\u{206f}'
+            | '\u{feff}'
+            | '\u{fff9}'..='\u{fffb}'
+            | '\u{e0000}'..='\u{e007f}'
+    )
+}
+
+/// A conversation title made safe to draw, absent when nothing printable is left.
+///
+/// A title is runtime text the screen did not write, so it is cleaned again here: every control
+/// character becomes a space, every format character leaves, runs of white space become one space
+/// and the ends are trimmed. At most `TITLE_MAX_CHARS` characters are kept, and the drawing site
+/// cuts the rest to its width by display cells.
+pub fn title_line(text: &str) -> Option<String> {
+    let mut line = String::new();
+    let mut blank = false;
+    for c in text.chars() {
+        if format_char(c) {
+            continue;
+        }
+        if c.is_control() || c.is_whitespace() {
+            blank = !line.is_empty();
+            continue;
+        }
+        if line.chars().count() >= TITLE_MAX_CHARS {
+            break;
+        }
+        if blank {
+            line.push(' ');
+            blank = false;
+        }
+        line.push(c);
+    }
+    (!line.is_empty()).then_some(line)
+}
+
 /// The `http` and `https` links in one drawn row, as half-open ranges of char indexes.
 ///
 /// Only those two schemes are links, so a payload cannot hand the terminal a target for another

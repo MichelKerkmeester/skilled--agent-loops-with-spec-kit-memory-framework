@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.48.0
+version: 1.0.49.0
 ---
 
 # Bots Terminal Screen
@@ -194,14 +194,15 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `Esc`, `Ctrl+O` | the transcript viewer | Close the viewer; the Chat window and the draft are as they were | `Esc/Ctrl+O close` | the viewer's line |
 | `Enter` | main, Chat tab | Enter typing mode, keeping the draft | `Enter type` | 1 |
 | `b` | main, Chat tab | Open the bot picker | `b bot` | 2 |
+| `t` | main, Chat tab, a bot chosen | Open the rename prompt for the conversation on screen above the composer: typing fills it, `Backspace` deletes, `Enter` runs `bots chat --rename <title>` (with `--conversation <name>` on a named conversation) and `Esc` closes it with nothing run. A refusal shows on the notice row | `t title` | 2 |
 | `?` | chat, typing, the draft empty | Open help | `? every key` | 1 |
 | any printable character | chat, typing | Append it to the draft at the caret | `type message` | help |
 | `Enter` | chat, typing, no send in flight | Send the draft, unless it is blank after trimming | `Enter send` | 1 |
 | `Enter` | chat, typing, a send in flight, no line queued | Hold the draft as one queued line to the same bot and conversation, drawn muted directly above the composer, and send it as typed when the send returns. With a line already queued `Enter` does nothing and the draft stays. A send that fails sends no queued line: both go back to the draft, the failed one first. No key edits a queued line, and a click on it focuses the composer | `Enter queue` | 1 |
-| `@` | chat, typing, at a word start | Type `@` and open the file list directly above the composer: the start folder's files from one `git ls-files --cached --others --exclude-standard` inside a repository or a four-level walk outside one (each with a two-second limit, no files on a failure), dot paths left out, sorted, every path read and at most 200 matches shown, no file read | `@ file` | help |
+| `@` | chat, typing, at a word start | Type `@` and open the list directly above the composer. Once a letter follows the `@` it first offers each listed bot's alias, then its id, as `@<name>` rows for the names that start with the typed text. Then come the start folder's files from one `git ls-files --cached --others --exclude-standard` inside a repository or a four-level walk outside one (each with a two-second limit, no files on a failure), dot paths left out, sorted, every path read and at most 200 matches shown, no file read | `@ file` | help |
 | Printable keys, `Backspace` | the file list | Edit the text after `@` and narrow the list; a space, or a `Backspace` that removes the `@`, closes it | none | - |
 | `Up`, `Down` | the file list | Move the highlight | `↑↓ move` | the list's key row |
-| `Enter` | the file list | Put the highlighted relative path in place of the `@` and its text, sending nothing. With no match the list shows `no files` and `Enter` closes it, keeping the text | `Enter insert` | the list's key row |
+| `Enter` | the file list | Put the highlighted `@<name>` row, or the highlighted relative path, in place of the `@` and its text, sending nothing. With no match the list shows `no files` and `Enter` closes it, keeping the text | `Enter insert` | the list's key row |
 | `Esc` | the file list | Close the list and keep the typed `@` and its text | `Esc close` | the list's key row |
 | `Ctrl+G` | chat, typing | Write the draft to an owner-only temporary file, step the screen aside as `Ctrl+Z` does, run `VISUAL` or else `EDITOR` on it, read the file back as the draft and remove it. With neither variable set, or an editor that does not start or exits non-zero, the status row says so and the draft stays | `Ctrl+G editor` | help |
 | `Up` | chat, typing | Move the caret up a draft row, and recall the previous sent line from the first row | `↑↓ history` | 1 |
@@ -292,7 +293,7 @@ The footer is two lines of whole labels separated by ` · `. A label is drawn on
 | Activity | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page`, led by `Enter answer · ` while a needs-you row is selected | `/ commands · ? help · Ctrl+D exit` |
 | Inbox | `Enter open · Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+D exit` |
 | Routines | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+D exit` |
-| Chat, main | `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` | `/ commands · ? help · b bot · Ctrl+D exit` |
+| Chat, main | `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` | `/ commands · ? help · b bot · t title · Ctrl+D exit` |
 | Chat, typing | `Enter send · Ctrl+J new line · Esc leave · ? every key`, the last only while the draft is empty, when `?` opens help; with text typed `?` is a letter. While a send is out and no line is queued `Enter queue` takes the place of `Enter send`, and with a line queued neither is drawn | `Ctrl+D exit` |
 | Chat, typing, a send in flight | `Ctrl+J new line · Esc leave · ? every key` | `Ctrl+D exit` |
 | Chat, picking | `↑↓ select · Enter choose · Esc close` | `Ctrl+C close · Ctrl+D exit` |
@@ -493,7 +494,7 @@ A selected row draws on the selection pair edge to edge, from its first cell to 
 
 The list opens on a caption of counts, each named only while it is above zero: `2 need you · 1 working · 1 failed`. A list whose counted states are all zero names its row count instead, so its first line never reads as an empty list, and a filter appends ` · filter <text>` to the caption. A stale list keeps its rows and dates them, drawing `stale <n>m` in the caption's place in the page's own weight.
 
-Each group draws its `title` as a muted heading with the count of its rows, then one line per row: the focus mark, the state marker, the bot id and the age at the row's right end, with at least one blank between the name and the age. The time column reads `now` on a `working` row, the schedule phrase on a `recurring` row and the age of `at` everywhere else. A `needs_you` row draws the first open item's question under its name in the muted ink, indented four columns, and the question never carries the selection's weight.
+Each group draws its `title` as a muted heading with the count of its rows, then one line per row: the focus mark, the state marker, the bot's name, its alias when the bot has one, and the age at the row's right end, with at least one blank between the name and the age. The time column reads `now` on a `working` row, the schedule phrase on a `recurring` row and the age of `at` everywhere else. A `needs_you` row draws the first open item's question under its name in the muted ink, indented four columns, and the question never carries the selection's weight.
 
 Blank rows stand between the blocks as far as they fit, from the top, with one kept under the list. A list that does not fit with all of its blank rows draws none of them, because a row of content is worth more than the air between two blocks. The selection is a bold focus mark and a bold name, with no reverse video, and the pane scrolls as little as keeps the selected row whole, the top winning a tie.
 
@@ -503,7 +504,7 @@ The detail beside the list is the selected row's bot page, as text with no borde
 
 ### The Inbox Pane
 
-The list opens on a caption of counts, each named only while it is above zero: `2 need you · 1 expired`. The groups follow in four fixed blocks, `Permission needed`, `Waiting for you`, `Expired` and `Closed`, and both open blocks share one block so no blank row stands between a permission and the questions that wait beside it. A decision that offers no replies goes under `Permission needed`, and one that offers replies goes under `Waiting for you` with every other kind, the same test that titles the answer panel `Question`. Each group draws its heading with the count of its items, then two lines per item: the focus mark, the `●` mark on an open item, the question and the age at the row's right end, then the bot id indented four columns under the question.
+The list opens on a caption of counts, each named only while it is above zero: `2 need you · 1 expired`. The groups follow in four fixed blocks, `Permission needed`, `Waiting for you`, `Expired` and `Closed`, and both open blocks share one block so no blank row stands between a permission and the questions that wait beside it. A decision that offers no replies goes under `Permission needed`, and one that offers replies goes under `Waiting for you` with every other kind, the same test that titles the answer panel `Question`. Each group draws its heading with the count of its items, then two lines per item: the focus mark, the `●` mark on an open item, the question and the age at the row's right end, then the bot's name, its alias when it has one, indented four columns under the question.
 
 An item's time is the age of `at`, and an answered item draws its outcome word in the age's place, `approved`, `denied` or `answered`, until the next successful inbox read, so the operator sees the key took effect. An expired or answered row is dimmed and its gutter is blank.
 

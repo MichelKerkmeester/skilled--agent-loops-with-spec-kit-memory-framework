@@ -162,7 +162,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, empty
@@ -238,7 +238,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, loaded
@@ -314,7 +314,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, composing
@@ -542,7 +542,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, parked with its item id
@@ -618,7 +618,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, failed with its reason
@@ -694,7 +694,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, redacted reply
@@ -770,7 +770,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, unanswered message
@@ -846,7 +846,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, stale with the rows kept
@@ -922,7 +922,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, load error with no rows
@@ -998,7 +998,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 ```
 
 ### Chat, bot picker

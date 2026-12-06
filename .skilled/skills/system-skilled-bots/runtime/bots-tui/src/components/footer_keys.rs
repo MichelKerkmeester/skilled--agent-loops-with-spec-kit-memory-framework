@@ -56,7 +56,7 @@ fn label_rows(state: &State, line: FooterLine) -> Vec<&'static Row> {
         }
         // An open file list takes every key but a few for itself and names its own on its row, so
         // the footer keeps only the keys that still reach the table.
-        if state.file_list.is_some()
+        if (state.file_list.is_some() || state.rename.is_some())
             && !matches!(row.key, crate::keys::KeyMatch::Exact(key) if crate::state::file_list_passes(key))
         {
             continue;

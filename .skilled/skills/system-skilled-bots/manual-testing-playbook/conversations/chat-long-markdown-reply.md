@@ -1,7 +1,7 @@
 ---
 title: "BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps"
 description: "This scenario proves that one chat send answered with a long markdown document draws its heading, nested bullets, ordered items, task items and fenced code as structure rather than as markers, that the window ends on the reply's newest row, that `Up` and `PgUp` scroll it while `↑ 1 earlier message · PgUp` and `↓ Jump to bottom · End` name the two ends and `End` returns, and that a narrower terminal rewraps the reply with the bullet hangs kept."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps
@@ -145,7 +145,7 @@ pb-chat · 0 messages · working
 ### Turn 3 -- Up and PgUp scroll the window and add the jump marker
 
 - Keys: press `Esc`, then `Up` twice, then `PgUp`.
-- Expected: `Esc` leaves the composer, so the status bar names `Alt+1..4 tabs` first in place of `Enter send`, then `↑↓ scroll`, `Enter type`, `/ commands`, `? help` and `b bot`, since no draft is waiting to be sent.
+- Expected: `Esc` leaves the composer, so the status bar names `Alt+1..4 tabs` first in place of `Enter send`, then `↑↓ scroll`, `Enter type`, `/ commands`, `? help`, `b bot` and `t title`, since no draft is waiting to be sent.
 - Expected: each `Up` moves the window one display line and `PgUp` moves it one window, and the jump marker takes the window's last row with a blank row above it, because the marker is the button that returns to the newest row and it says so.
 - Expected: the reply's rows above the marker do not move, because the window anchors on a turn's first row and this one reply is longer than the window. The scroll is read from the two markers and from the window's own rows ending where they end, not from new text arriving.
 

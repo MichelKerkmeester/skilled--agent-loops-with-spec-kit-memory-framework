@@ -30,6 +30,7 @@ state/
 ├── chat.rs     # the chat view, picker rows, searches, held asks and notices
 ├── context.rs  # the key context stack, the conditions a row reads and the exit hint
 ├── help.rs     # the help panel's groups, title and rows
+├── identity.rs # a bot's alias, a conversation's title and the rename prompt
 ├── messages.rs # the messages, the effects and the replies
 ├── overlay.rs  # the answer panel's data, rows and grant expiry
 ├── palette.rs  # the command menu, its entries and the theme list
@@ -48,13 +49,14 @@ state/
 | `chat.rs` | `ChatSending`, `ChatQueued`, `FileList`, `ChatView`, `ChatMode`, `PickerRow`, `HistorySearch`, `TranscriptSearch`, `HELD_REASONS`, `FILE_LIST_MAX`, `NoticeKey`, `print_text`, `chat_bots`, `picker_rows`, `picker_highlighted_row`, `history_matches`, `chat_queued_line`, `file_list_filter`, `file_list_matches`, `file_list_passes`, `refusal_of`, `refusal_words`, `chat_held`, `chat_held_step_words`, `notice_key_label`, `chat_unanswered`, `ChatView::sending_to_chosen` |
 | `context.rs` | `ExitHint`, `EXIT_HINT_MS`, `exit_hint_text`, `context_stack`, `cond`, `chat_fields_open` |
 | `help.rs` | `Help`, `help_groups`, `help_title`, `help_lines`, `help_key_rows` |
+| `identity.rs` | `RenamePrompt`, `bot_alias`, `bot_name`, `bot_name_with_id`, `conversation_title`, `shown_title` |
 | `messages.rs` | `Msg`, `Read`, `Payload`, `AnswerOk`, `ReadError`, `AnswerError`, `ChatOk`, `ChatError`, `FailKind`, `Effect`, `Scope`, `Verb`, `Verb::word` |
 | `overlay.rs` | `GRANT_HOURS`, `Overlay`, `OverlayView`, `Phase`, `grant_expiry`, `ListRow`, `list_rows`, `row_label` |
 | `palette.rs` | `Palette`, `ThemeList`, `Command`, `MenuEntry`, `theme_choices`, `Command::name`, `menu_bot`, `palette_listed`, `palette_armed` |
 | `rows.rs` | `ActivityKey`, `tab_filter`, `filtered_view`, `activity_key` |
 | `status.rs` | `FINISHED_MS`, `Finished`, `Announced`, `Toast`, `TOAST_MS`, `StatusLine`, `Source`, `Outcome`, `AnsweredRow`, `is_notice`, `read_failure_text`, `open_count`, `bot_count`, `working_count`, `finished_run`, `spinner_moving`, `first_run` |
 
-`mod.rs` declares the eight modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other seven are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
+`mod.rs` declares the nine modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other eight are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
 
 ### The state, the remote payload and the pane view
 
@@ -87,6 +89,8 @@ A refusal is read once. `refusal_of` pulls the reason and detail out of the JSON
 `Palette` keeps the filter, the selected entry, the scroll, the confirm the menu waits on and whether a move armed the first row. `palette_listed` builds the entries where the menu opened, ranks word-start matches above matches inside a word and leaves out the keys that open the menu or exit. `palette_armed` reports whether `Enter` runs a row. `theme_choices` offers all four themes, or Mono alone while colour is off. `Help` holds the panel's scroll, `help_groups` builds the groups its opening context and its modes draw, `help_title` names the tab and `help_lines` wraps each key with its description.
 
 `rows.rs` owns the filters and the selection keys. `filtered_view` clones the state with every list payload narrowed to rows whose bot id contains that tab's filter, and `activity_key` builds a run key or a slot key so the selection follows a run as it moves between groups.
+
+`identity.rs` owns the names the screen draws. `bot_alias` reads a bot's alias from its status row, else the checkout's alias map, and keeps only an alias of 1 to 32 lowercase letters, digits and dashes, so other runtime text never draws as a name. `bot_name` is the alias or the id, `bot_name_with_id` is `<alias> (<id>)` or the id, `conversation_title` reads a conversation's title from the last list read of its bot through `text::title_line`, and `shown_title` is the title of the conversation the Chat tab shows. `RenamePrompt` is the open rename prompt: the bot, the named conversation or none, and the title typed so far. `chat.rs` offers each bot's alias and id as `@<name>` rows ahead of the files once a letter follows the at-sign.
 
 `status.rs` owns what the status bar and the tab strip count. `Source` names the call a line came from and `StatusLine` holds it. `Toast` ages out after `TOAST_MS` and `Finished` after `FINISHED_MS`. `Announced` holds the run a chat send named, so a later Activity read does not name that run again. `AnsweredRow` marks an answered item with its outcome and the inbox generation. `finished_run` compares two activity reads by bot and run id and reports a run that went from working to done or failed, with a failure leading. `open_count`, `bot_count` and `working_count` count the rows the header, banner and title draw, `spinner_moving` is true while a chat send is out and `first_run` is a status read that names no bot.
 

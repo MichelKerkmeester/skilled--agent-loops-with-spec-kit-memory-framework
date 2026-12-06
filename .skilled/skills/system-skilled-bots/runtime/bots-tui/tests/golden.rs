@@ -1264,6 +1264,7 @@ fn conversation(name: &str, at: &str) -> ConversationSummary {
     ConversationSummary {
         conversation_id: name.to_string(),
         last_message_at: at.to_string(),
+        ..ConversationSummary::default()
     }
 }
 

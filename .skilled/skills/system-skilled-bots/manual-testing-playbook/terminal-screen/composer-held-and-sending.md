@@ -1,7 +1,7 @@
 ---
 title: "BOT-062 -- A send out draws the working line and a refusal holds the composer"
 description: "This scenario proves that a send out draws the working line with its spinner and its elapsed count while the composer draws no hint and a second Enter sends nothing, that the reply lands when the stand-in executor answers after eight seconds, and that a bot dropped from the checkout while the screen is open refuses the next send, keeps the draft, draws the refusal and its next step on the notice row, and holds the composer at rest with `Enter` unbound."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-062 -- A send out draws the working line and a refusal holds the composer
@@ -119,7 +119,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: press `Esc`.
 - Expected: the composer's row reads `❯ bot-unknown: pb-chat`, the refusal drawn in place of the draft.
-- Expected: the status bar names `Alt+1..4 tabs` first and keeps `↑↓ scroll`, `/ commands`, `? help`, `b bot` and `Ctrl+D exit`, with no `Enter type`, because the main `Enter` row binds only while the composer is not held, so `Enter` does nothing. The bar no longer names `[ ] cycle` or `PgUp/PgDn page`, which still work.
+- Expected: the status bar names `Alt+1..4 tabs` first and keeps `↑↓ scroll`, `/ commands`, `? help`, `b bot`, `t title` and `Ctrl+D exit`, with no `Enter type`, because the main `Enter` row binds only while the composer is not held, so `Enter` does nothing. The bar no longer names `[ ] cycle` or `PgUp/PgDn page`, which still work.
 - Expected: `b` opens the bot picker, the way out the next step names. Press `Esc` to close it.
 
 ### Turn 7 -- the conversation on disk holds both turns and no refused line

@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `cli/` owns every child process the screen starts. A function here builds an argv, starts the bots CLI, waits for it under a deadline the program carries and turns what comes back into a payload, a warning or an error. No other module in the crate builds a `Command`, so the deadline, the quit flag and the failure line behave the same for a read, a write and a chat send.
 
-`argv.rs` holds the program and the argv of every verb. `child.rs` starts, waits for and kills a child, `parse.rs` turns stdout and stderr into payloads, lines and refusal names, `read.rs` holds the reads and the merged refresh and `write.rs` holds the answers, the operator verbs and the chat send. `mod.rs` declares the five modules and re-exports what the rest of the crate names.
+`argv.rs` holds the program and the argv of every verb. `child.rs` starts, waits for and kills a child, `parse.rs` turns stdout and stderr into payloads, lines and refusal names, `read.rs` holds the reads and the merged refresh and `write.rs` holds the answers, the operator verbs, the conversation rename and the chat send. `mod.rs` declares the five modules and re-exports what the rest of the crate names.
 
 The folder composes text and starts processes. It draws nothing and holds no state, so a caller passes the state's error types in and gets one back. A call reports the line a reader sees rather than a bare exit code, and a read returns the payload with the first stderr line as its warning.
 
@@ -33,7 +33,7 @@ cli/
 ├── child.rs    # starts, waits for and kills a child
 ├── parse.rs    # stdout and stderr turned into payloads, lines and refusals
 ├── read.rs     # the read calls and the merged refresh
-├── write.rs    # the answers, the operator verbs and the chat send
+├── write.rs    # the answers, the operator verbs, the rename and the chat send
 └── README.md
 ```
 
@@ -44,11 +44,11 @@ cli/
 | File | Key items |
 |---|---|
 | `mod.rs` | The five module declarations, the re-exports, `test_dir`, `test_program` |
-| `argv.rs` | `Program`, `Program::production`, `read_argv`, `answer_argv`, `verb_argv`, `chat_transcript_argv`, `chat_transcript_in_argv`, `chat_list_argv`, `chat_send_argv`, `chat_send_in_argv`, `verb`, `rerun_command` |
+| `argv.rs` | `Program`, `Program::production`, `read_argv`, `answer_argv`, `verb_argv`, `chat_transcript_argv`, `chat_transcript_in_argv`, `chat_list_argv`, `chat_rename_argv`, `chat_send_argv`, `chat_send_in_argv`, `verb`, `rerun_command` |
 | `child.rs` | `Stop`, `ReadOutput`, `CHAT_SEND_COUNT`, `command`, `poll_step`, `wait_for`, `wait_with`, `read_output` |
 | `parse.rs` | `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `check_version_for`, `no_payload_for`, `exit_line`, `first_line`, `refusal_name`, `run_helper` |
 | `read.rs` | `RefreshDocument`, `RefreshPart`, `read`, `read_refresh`, `chat_transcript`, `chat_transcript_in`, `chat_list` |
-| `write.rs` | `answer`, `send_verb`, `send_verb_unbounded`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `without_progress` |
+| `write.rs` | `answer`, `send_verb`, `send_verb_unbounded`, `rename`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `without_progress` |
 
 `mod.rs` holds no call of its own. It declares the five modules and re-exports the calls, and it re-exports `check_version_for`, `exit_line` and `no_payload_for` to the crate so a sibling module can compose the same line.
 

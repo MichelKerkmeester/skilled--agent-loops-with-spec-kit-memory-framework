@@ -1,0 +1,8 @@
+# The pick-reads-the-list test was replaced when the list read moved from the pick to the landing of
+# the transcript read (so a send and a pick keep their effects). Red shown by disabling the one line
+# effects.extend(list_owed_conversations(state)) in src/update/mod.rs, then restored. 2026-12-06T07:42:33Z
+# command: cargo test --locked --test chat id_a_landed_transcript
+test identity::id_a_landed_transcript_reads_its_conversation_list_once ... FAILED
+thread 'identity::id_a_landed_transcript_reads_its_conversation_list_once' (299656933) panicked at tests/chat/identity.rs:508:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.00s
+exit=101

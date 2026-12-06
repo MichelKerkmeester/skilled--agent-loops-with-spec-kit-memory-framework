@@ -16,7 +16,7 @@ use unicode_width::UnicodeWidthStr;
 use crate::components::clip_spans;
 use crate::components::status_mark::{marker, state_color};
 use crate::model::{parse_utc, InboxItem, ItemState, RunState, StatusRow};
-use crate::state::{bot_working, bots_by_attention, run_failed, unseen, State};
+use crate::state::{bot_name, bot_working, bots_by_attention, run_failed, unseen, State};
 use crate::style::look::{Look, Surface};
 use crate::text::age::age;
 use crate::text::printable;
@@ -278,10 +278,11 @@ pub fn title(state: &State, look: &Look) -> Line<'static> {
 }
 
 /// A bot's first line: the mark, the tile, the name and, while the newest line speaks about now,
-/// the age of what it says at the column's right edge.
+/// the age of what it says at the column's right edge. The name is the one the screen draws for the
+/// bot, its alias when it has one.
 fn first_line(
     look: &Look,
-    row: &StatusRow,
+    shown_name: &str,
     news: &News,
     marked: bool,
     width: usize,
@@ -289,10 +290,10 @@ fn first_line(
     fresh: bool,
 ) -> Line<'static> {
     let meta = look.role(|roles| roles.row_meta);
-    let name = printable(&row.bot_id);
+    let name = printable(shown_name);
     let mut spans = Vec::new();
     if tiles {
-        spans.push(tile(look, &first_letter(&row.bot_id), marked));
+        spans.push(tile(look, &first_letter(shown_name), marked));
     }
     spans.push(Span::raw(" "));
     spans.push(Span::styled(name.clone(), look.role(|roles| roles.row)));
@@ -395,7 +396,7 @@ pub fn sidebar_lines_with_tiles(
             let look = if marked { &banded } else { look };
             lines.push(first_line(
                 look,
-                row,
+                &bot_name(state, &row.bot_id),
                 news,
                 marked,
                 width,
@@ -411,7 +412,7 @@ pub fn sidebar_lines_with_tiles(
             let look = if marked { &banded } else { look };
             lines.push(first_line(
                 look,
-                row,
+                &bot_name(state, &row.bot_id),
                 news,
                 marked,
                 width,
@@ -429,7 +430,7 @@ pub fn sidebar_lines_with_tiles(
             let look = if marked { &banded } else { look };
             lines.push(first_line(
                 look,
-                row,
+                &bot_name(state, &row.bot_id),
                 news,
                 marked,
                 width,
@@ -470,7 +471,13 @@ pub fn compact_lines(
     } else {
         rows.saturating_sub(1)
     };
-    let names: Vec<&str> = bots.iter().map(|row| row.bot_id.as_str()).collect();
+    // The tile names the bot as the screen does, so an alias is told apart from the other shown
+    // names and not from the ids it hides.
+    let displayed: Vec<String> = bots
+        .iter()
+        .map(|row| bot_name(state, &row.bot_id))
+        .collect();
+    let names: Vec<&str> = displayed.iter().map(String::as_str).collect();
     let labels = tile_labels(&names);
     let mut lines: Vec<Line<'static>> = bots
         .iter()

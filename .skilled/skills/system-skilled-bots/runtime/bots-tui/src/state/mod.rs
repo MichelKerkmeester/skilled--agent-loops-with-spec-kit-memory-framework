@@ -15,6 +15,9 @@ mod context;
 /// The help panel's data, groups and lines.
 mod help;
 
+/// The names the screen draws for a bot and a conversation, and the rename prompt.
+mod identity;
+
 /// The messages the loop reduces, the effects it returns and the replies they carry.
 mod messages;
 
@@ -64,6 +67,10 @@ use context::{cond_with, help_stack, stack_of};
 pub(crate) use context::{detail_open, selected_row};
 
 pub use help::{help_groups, help_key_rows, help_lines, help_title, Help};
+
+pub use identity::{
+    bot_alias, bot_name, bot_name_with_id, conversation_title, shown_title, RenamePrompt,
+};
 
 pub use messages::{
     AnswerError, AnswerOk, ChatError, ChatOk, Effect, FailKind, Msg, Payload, Read, ReadError,
@@ -238,6 +245,8 @@ pub struct State {
     pub editor: Option<Vec<String>>,
     /// The at-sign file list, absent while it is closed.
     pub file_list: Option<FileList>,
+    /// The Chat tab's rename prompt, absent while it is closed.
+    pub rename: Option<RenamePrompt>,
     /// How many file lists have opened, so a listing that lands after its list closed is dropped.
     pub file_lists_opened: u64,
     /// The theme picked from the theme list, absent while the screen draws the one it opened with.
@@ -352,6 +361,7 @@ impl Default for State {
             mouse: false,
             editor: None,
             file_list: None,
+            rename: None,
             file_lists_opened: 0,
             theme: None,
             launch_theme: ThemeName::System,

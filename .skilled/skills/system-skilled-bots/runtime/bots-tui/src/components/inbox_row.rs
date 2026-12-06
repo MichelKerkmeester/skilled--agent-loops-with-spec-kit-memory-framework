@@ -137,9 +137,11 @@ pub fn inbox_row_line(state: &State, look: &Look, item: &InboxItem, width: usize
     clip_spans(spans, width, ellipsis)
 }
 
-/// The second line of an inbox row: the bot the item came from, under the question it asks.
-pub fn inbox_bot_line(look: &Look, item: &InboxItem, width: usize) -> Line<'static> {
-    let text = format!("{}{}", " ".repeat(INDENT), printable(&item.bot_id));
+/// The second line of an inbox row: the bot the item came from, by the name the screen draws for
+/// it, under the question it asks.
+pub fn inbox_bot_line(state: &State, look: &Look, item: &InboxItem, width: usize) -> Line<'static> {
+    let name = crate::state::bot_name(state, &item.bot_id);
+    let text = format!("{}{}", " ".repeat(INDENT), printable(&name));
     Line::styled(
         clip(&text, width, look.glyph(|glyphs| glyphs.ellipsis)),
         look.role(|roles| roles.row_meta),

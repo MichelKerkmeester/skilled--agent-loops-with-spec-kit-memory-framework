@@ -1,0 +1,70 @@
+# crate half red run, 2026-12-06T07:35:28Z, worktree 656, before any behaviour change
+# command: cargo test --locked --test chat id_  (stub helpers return today's behaviour)
+   Compiling static_assertions v1.1.0
+test identity::id_a_title_is_made_safe_to_draw ... FAILED
+test identity::id_choosing_a_bot_reads_its_conversation_list ... FAILED
+test identity::id_the_checkout_alias_map_names_a_bot_its_row_does_not ... FAILED
+test identity::id_the_list_payload_reads_titles_and_the_alias ... ok
+test identity::id_the_finished_run_notice_names_the_bot_by_its_alias ... FAILED
+test identity::id_esc_cancels_the_rename ... FAILED
+test identity::id_the_at_list_offers_aliases_and_inserts_the_address ... FAILED
+test identity::id_the_full_bots_column_names_the_bot_by_its_alias ... FAILED
+test identity::id_a_bot_reads_by_its_alias_and_one_without_by_its_id ... FAILED
+test identity::id_a_compact_tile_reads_the_shortest_unique_part_of_the_shown_name ... FAILED
+test identity::id_a_landed_rename_reads_the_list_again ... FAILED
+test identity::id_an_empty_at_list_offers_files_alone ... ok
+test identity::id_the_rename_argv_passes_the_title_as_one_argument ... FAILED
+test identity::id_the_status_payload_reads_the_alias_keys ... ok
+test identity::id_the_rename_key_opens_a_prompt_and_enter_renames ... FAILED
+test identity::id_the_rename_key_is_in_the_help_and_the_key_line ... FAILED
+test identity::id_the_picker_bot_row_keeps_the_id_beside_the_alias ... FAILED
+test identity::id_the_chat_title_and_a_reply_name_the_bot_by_its_alias ... FAILED
+test identity::id_a_draft_with_an_alias_address_draws_and_sends_unchanged ... ok
+test identity::id_the_chat_title_names_the_conversation_title ... FAILED
+test identity::id_a_refused_rename_shows_on_the_notice_row ... FAILED
+test identity::id_the_picker_draws_a_conversation_by_its_title_and_id ... FAILED
+test identity::id_a_reply_from_an_addressed_bot_names_its_alias ... FAILED
+test identity::id_activity_and_inbox_rows_name_the_bot_by_its_alias ... FAILED
+test identity::id_an_alias_outside_the_grammar_reads_as_the_id ... ok
+test identity::id_long_and_wide_titles_draw_within_the_pane ... FAILED
+thread 'identity::id_a_title_is_made_safe_to_draw' (299571727) panicked at tests/chat/identity.rs:337:5:
+assertion `left == right` failed
+  left: Some("\u{1b}[31mred\u{1b}[0m title")
+ right: Some("[31mred [0m title")
+thread 'identity::id_choosing_a_bot_reads_its_conversation_list' (299571731) panicked at tests/chat/identity.rs:494:5:
+thread 'identity::id_the_checkout_alias_map_names_a_bot_its_row_does_not' (299571737) panicked at tests/chat/identity.rs:144:5:
+assertion `left == right` failed
+  left: "digest"
+ right: "dee"
+thread 'identity::id_the_finished_run_notice_names_the_bot_by_its_alias' (299571738) panicked at tests/chat/identity.rs:233:5:
+thread 'identity::id_esc_cancels_the_rename' (299571732) panicked at tests/chat/identity.rs:422:5:
+assertion `left == right` failed
+  left: None
+ right: Some("ab")
+thread 'identity::id_the_at_list_offers_aliases_and_inserts_the_address' (299571734) panicked at tests/chat/identity.rs:577:5:
+assertion `left == right` failed: ["help.md"]
+  left: Some("help.md")
+ right: Some("@helper")
+thread 'identity::id_the_full_bots_column_names_the_bot_by_its_alias' (299571739) panicked at tests/chat/identity.rs:178:5:
+thread 'identity::id_a_bot_reads_by_its_alias_and_one_without_by_its_id' (299571721) panicked at tests/chat/identity.rs:127:5:
+assertion `left == right` failed
+  left: "hello"
+ right: "helper"
+thread 'identity::id_a_compact_tile_reads_the_shortest_unique_part_of_the_shown_name' (299571722) panicked at tests/chat/identity.rs:200:5:
+thread 'identity::id_a_landed_rename_reads_the_list_again' (299571724) panicked at tests/chat/identity.rs:477:5:
+thread 'identity::id_the_rename_argv_passes_the_title_as_one_argument' (299571743) panicked at tests/chat/identity.rs:525:5:
+assertion `left == right` failed
+  left: ["/skilled/.skilled/bin/bots.cjs"]
+ right: ["/skilled/.skilled/bin/bots.cjs", "chat", "--rename", "a; rm -rf ~ $(x)", "--repo", "/repo", "--", "hello"]
+thread 'identity::id_the_rename_key_opens_a_prompt_and_enter_renames' (299571745) panicked at tests/chat/identity.rs:394:5:
+thread 'identity::id_the_rename_key_is_in_the_help_and_the_key_line' (299571744) panicked at tests/chat/identity.rs:508:5:
+thread 'identity::id_the_picker_bot_row_keeps_the_id_beside_the_alias' (299571741) panicked at tests/chat/identity.rs:256:5:
+thread 'identity::id_the_chat_title_and_a_reply_name_the_bot_by_its_alias' (299571735) panicked at tests/chat/identity.rs:242:5:
+thread 'identity::id_the_chat_title_names_the_conversation_title' (299571736) panicked at tests/chat/identity.rs:306:5:
+thread 'identity::id_a_refused_rename_shows_on_the_notice_row' (299571725) panicked at tests/chat/identity.rs:460:9:
+thread 'identity::id_the_picker_draws_a_conversation_by_its_title_and_id' (299571742) panicked at tests/chat/identity.rs:328:5:
+thread 'identity::id_a_reply_from_an_addressed_bot_names_its_alias' (299571726) panicked at tests/chat/identity.rs:662:5:
+thread 'identity::id_activity_and_inbox_rows_name_the_bot_by_its_alias' (299571728) panicked at tests/chat/identity.rs:216:5:
+thread 'identity::id_long_and_wide_titles_draw_within_the_pane' (299571733) panicked at tests/chat/identity.rs:381:5:
+test result: FAILED. 5 passed; 21 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.03s
+exit=101

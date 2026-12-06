@@ -152,6 +152,8 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
         }
         Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
         Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
+        // A refused rename names the CLI's reason, and the key that fixes it is the rename key.
+        Source::Rename => Some((line, None)),
         _ => None,
     }
 }
@@ -159,6 +161,15 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
 /// The search line drawn above the composer while a search is open: the transcript search's text,
 /// its place among the matches and its keys, or the history search's text and keys.
 pub fn chat_search_line(state: &State) -> Option<String> {
+    // The rename prompt stands where a search line would, on the Chat tab only, with the end of
+    // what was typed kept in view and the two keys that end it.
+    if let Some(prompt) = &state.rename {
+        if state.active_tab != Tab::Chat {
+            return None;
+        }
+        let typed = crate::text::tail_within(&crate::text::printable(&prompt.text), 48);
+        return Some(format!("title: {typed}_ · Enter rename · Esc cancel"));
+    }
     if let Some(search) = &state.transcript_search {
         let found = transcript_matches(state).len();
         let query = crate::text::printable(&search.query);

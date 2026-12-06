@@ -18,7 +18,7 @@ use crate::components::status_mark::{marker, state_color};
 use crate::ids::EpochMs;
 use crate::layout::chat::TextLine;
 use crate::model::{parse_utc, Message, Role, RunState};
-use crate::state::{chat_unanswered, State};
+use crate::state::{bot_name, chat_unanswered, State};
 use crate::style::look::Look;
 use crate::text::age::age;
 use crate::text::{clip, printable};
@@ -75,7 +75,7 @@ pub fn meta_line(state: &State, look: &Look, index: usize, width: usize) -> Line
                 "  {} {} {}",
                 printable(&message.by),
                 look.glyph(|glyphs| glyphs.arrow_to),
-                printable(&message.bot_id)
+                printable(&bot_name(state, &message.bot_id))
             );
             let missing = if chat_unanswered(state, index) {
                 format!(" {separator} no reply yet")
@@ -89,11 +89,14 @@ pub fn meta_line(state: &State, look: &Look, index: usize, width: usize) -> Line
                 format!("{names}{missing}")
             }
         }
-        Role::Bot => format!("  {} {separator} {age}", printable(&message.bot_id)),
+        Role::Bot => format!(
+            "  {} {separator} {age}",
+            printable(&bot_name(state, &message.bot_id))
+        ),
         Role::Unknown(raw) => format!(
             "  {} {separator} {} {separator} {age}",
             printable(raw),
-            printable(&message.bot_id)
+            printable(&bot_name(state, &message.bot_id))
         ),
     };
     Line::styled(clip(&text, width, ellipsis), look.role(|roles| roles.hint))

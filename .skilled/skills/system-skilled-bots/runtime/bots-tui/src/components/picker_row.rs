@@ -15,7 +15,9 @@ use crate::components::clip_spans;
 use crate::components::empty_state::CHAT_NO_BOTS;
 use crate::ids::BotId;
 use crate::layout::palette::window_start;
-use crate::state::{picker_highlighted_row, picker_rows, PickerRow, State};
+use crate::state::{
+    bot_name_with_id, conversation_title, picker_highlighted_row, picker_rows, PickerRow, State,
+};
 use crate::style::look::{Look, Surface};
 use crate::text::{clip, printable};
 
@@ -43,15 +45,21 @@ fn row_style(look: &Look, marked: bool) -> Style {
     }
 }
 
-/// One picker row: the focus mark and the bot id when it is the highlighted bot, two spaces and
-/// the id otherwise.
-fn chat_picker_row(look: &Look, bot: &BotId, marked: bool, width: usize) -> Line<'static> {
+/// One picker row: the focus mark and the bot's name when it is the highlighted bot, two spaces and
+/// the name otherwise. A bot with an alias reads `alias (id)`, so the id stays in reach here.
+fn chat_picker_row(
+    state: &State,
+    look: &Look,
+    bot: &BotId,
+    marked: bool,
+    width: usize,
+) -> Line<'static> {
     let banded = look.on(Surface::Selection);
     // The highlighted bot is built on the selection surface, so its inks are the ones chosen
     // against the band, and the list paints the band under it.
     let look = if marked { &banded } else { look };
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let name = printable(&bot.0);
+    let name = printable(&bot_name_with_id(state, &bot.0));
     let style = row_style(look, marked);
     if marked {
         return clip_spans(
@@ -66,16 +74,23 @@ fn chat_picker_row(look: &Look, bot: &BotId, marked: bool, width: usize) -> Line
     Line::styled(clip(&format!("  {name}"), width, ellipsis), style)
 }
 
-/// One conversation row of the picker: the name indented under its bot, with the focus mark and
-/// the marking a marked bot row uses when the row is the highlighted one.
+/// One conversation row of the picker: the conversation indented under its bot, by its title with
+/// its id after it, or by its id alone when it has no title, with the focus mark and the marking a
+/// marked bot row uses when the row is the highlighted one.
 fn chat_picker_conversation_row(
+    state: &State,
     look: &Look,
+    bot: &BotId,
     conversation: &str,
     marked: bool,
     width: usize,
 ) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let name = printable(conversation);
+    let id = printable(conversation);
+    let name = match conversation_title(state, bot, conversation) {
+        Some(title) => format!("{title} ({id})"),
+        None => id,
+    };
     let style = row_style(look, marked);
     if marked {
         // The same mark and weight as a bot row, so a row reads the same whichever kind it is.
@@ -92,11 +107,17 @@ fn chat_picker_conversation_row(
 }
 
 /// One row of the picker, drawn as its kind and marked when it is the highlighted row.
-fn chat_picker_line(look: &Look, row: &PickerRow, marked: bool, width: usize) -> Line<'static> {
+fn chat_picker_line(
+    state: &State,
+    look: &Look,
+    row: &PickerRow,
+    marked: bool,
+    width: usize,
+) -> Line<'static> {
     match row {
-        PickerRow::Bot(bot) => chat_picker_row(look, bot, marked, width),
-        PickerRow::Conversation(_, conversation) => {
-            chat_picker_conversation_row(look, conversation, marked, width)
+        PickerRow::Bot(bot) => chat_picker_row(state, look, bot, marked, width),
+        PickerRow::Conversation(bot, conversation) => {
+            chat_picker_conversation_row(state, look, bot, conversation, marked, width)
         }
     }
 }
@@ -112,7 +133,7 @@ pub fn chat_picker_row_title(state: &State, look: &Look, width: usize) -> Line<'
     let row = picker_highlighted_row(state)
         .filter(|highlighted| rows.contains(highlighted))
         .unwrap_or_else(|| first.clone());
-    chat_picker_line(look, &row, true, width)
+    chat_picker_line(state, look, &row, true, width)
 }
 
 /// The picker's highlighted row and the first and past-the-last rows its window draws, so the
@@ -158,7 +179,13 @@ pub fn chat_picker_lines(
     let (selected, start, end) = picker_window(state, list_rows);
     let mut lines: Vec<Line<'static>> = Vec::new();
     for (position, row) in rows.iter().enumerate().take(end).skip(start) {
-        lines.push(chat_picker_line(look, row, position == selected, width));
+        lines.push(chat_picker_line(
+            state,
+            look,
+            row,
+            position == selected,
+            width,
+        ));
     }
     if note {
         lines.push(Line::from(""));

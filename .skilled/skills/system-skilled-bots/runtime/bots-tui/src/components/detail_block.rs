@@ -21,7 +21,9 @@ use crate::components::routine_row::routine_start;
 use crate::components::status_mark::{marker, state_color};
 use crate::ids::BotId;
 use crate::model::{parse_utc, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
-use crate::state::{chat_bots, chat_unanswered, ChatMode, PaneState, State};
+use crate::state::{
+    bot_name_with_id, chat_bots, chat_unanswered, shown_title, ChatMode, PaneState, State,
+};
 use crate::style::look::Look;
 use crate::style::metrics::DOCK_LINES;
 use crate::text::age::{age, clock, when};
@@ -503,7 +505,7 @@ pub fn activity_dock(
             dock_said(&text, meta, width, look)
         });
     docked(vec![
-        dock_head(&row.bot_id, &head, width, look),
+        dock_head(&bot_name_with_id(state, &row.bot_id), &head, width, look),
         or_blank(ask),
         or_blank(words),
         or_blank(actor),
@@ -612,7 +614,7 @@ pub fn inbox_dock(
         }
     });
     docked(vec![
-        dock_head(&item.bot_id, &words, width, look),
+        dock_head(&bot_name_with_id(state, &item.bot_id), &words, width, look),
         dock_said(&printable(&item.question), word, width, look),
         or_blank(expiry),
         // The key that answers the item is worth naming only while the item still takes one.
@@ -716,7 +718,12 @@ pub fn routines_dock(
         dock_said(&text, meta, width, look)
     });
     docked(vec![
-        dock_head(&routine.bot_id.0, &head, width, look),
+        dock_head(
+            &bot_name_with_id(state, &routine.bot_id.0),
+            &head,
+            width,
+            look,
+        ),
         dock_said(&printable(&routine.what), word, width, look),
         or_blank(next),
         or_blank(run),
@@ -772,7 +779,8 @@ pub fn chat_detail(
             .as_ref()
             .filter(|selected| bots.contains(*selected));
         if let Some(selected) = selected {
-            lines.push(chat_detail_line("bot", &selected.0, width, look));
+            let name = bot_name_with_id(state, &selected.0);
+            lines.push(chat_detail_line("bot", &name, width, look));
             lines.push(chat_detail_line("conversation", &selected.0, width, look));
             // The count belongs to the chosen conversation, so it is drawn only for that row.
             if Some(selected) == bot && state.chat.last_ok_at.is_some() {
@@ -790,7 +798,13 @@ pub fn chat_detail(
         return lines;
     };
     lines.push(chat_detail_line("conversation", &bot.0, width, look));
-    lines.push(chat_detail_line("default bot", &bot.0, width, look));
+    // The title leads with what the conversation is about, and the bot keeps its id beside its
+    // alias, so the fields always name the id the CLI takes.
+    if let Some(title) = shown_title(state) {
+        lines.push(chat_detail_line("title", &title, width, look));
+    }
+    let name = bot_name_with_id(state, &bot.0);
+    lines.push(chat_detail_line("default bot", &name, width, look));
     // The raw line a failed read came with stays here, since the status row says it in words.
     if let Some(error) = state
         .chat

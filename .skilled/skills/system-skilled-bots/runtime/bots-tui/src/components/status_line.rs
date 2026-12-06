@@ -51,7 +51,8 @@ fn finished_parts(state: &State, look: &Look) -> Option<Vec<(String, Style)>> {
         RunState::Failed => "failed",
         _ => "done",
     };
-    let mut text = format!(" {} {outcome}", crate::text::printable(&finished.bot));
+    let name = crate::state::bot_name(state, &finished.bot);
+    let mut text = format!(" {} {outcome}", crate::text::printable(&name));
     if finished.more > 0 {
         text.push_str(&format!(" +{}", finished.more));
     }

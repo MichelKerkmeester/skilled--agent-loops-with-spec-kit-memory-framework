@@ -172,6 +172,7 @@ fn picker_conversations() -> State {
     state.chat_view.conversations = vec![ConversationSummary {
         conversation_id: "standup".to_string(),
         last_message_at: chat_support::NOW.to_string(),
+        ..ConversationSummary::default()
     }];
     state
 }

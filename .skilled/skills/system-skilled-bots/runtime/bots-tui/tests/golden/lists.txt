@@ -18848,7 +18848,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
  │    │ │ ❯ Enter to type                                                                                             │
  │    │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -19034,8 +19034,10 @@ style 39:55-55 fg=Blue bg=Reset mod=BOLD
 style 39:56-60 fg=Reset bg=Reset mod=DIM
 style 39:64-64 fg=Blue bg=Reset mod=BOLD
 style 39:65-68 fg=Reset bg=Reset mod=DIM
-style 39:72-77 fg=Blue bg=Reset mod=BOLD
-style 39:78-82 fg=Reset bg=Reset mod=DIM
+style 39:72-72 fg=Blue bg=Reset mod=BOLD
+style 39:73-78 fg=Reset bg=Reset mod=DIM
+style 39:82-87 fg=Blue bg=Reset mod=BOLD
+style 39:88-92 fg=Reset bg=Reset mod=DIM
 
 === clip: a 37-cell question 80x24 color
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              read 0s ago
@@ -27790,7 +27792,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
  │    │ │                                                                                                             │
  │    │ │                                                                                                             │
  ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   Ctrl+D exit
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -27967,8 +27969,10 @@ style 39:55-55 fg=Blue bg=Reset mod=BOLD
 style 39:56-60 fg=Reset bg=Reset mod=DIM
 style 39:64-64 fg=Blue bg=Reset mod=BOLD
 style 39:65-68 fg=Reset bg=Reset mod=DIM
-style 39:72-77 fg=Blue bg=Reset mod=BOLD
-style 39:78-82 fg=Reset bg=Reset mod=DIM
+style 39:72-72 fg=Blue bg=Reset mod=BOLD
+style 39:73-78 fg=Reset bg=Reset mod=DIM
+style 39:82-87 fg=Blue bg=Reset mod=BOLD
+style 39:88-92 fg=Reset bg=Reset mod=DIM
 
 === keys: the chat tab with a bot 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
