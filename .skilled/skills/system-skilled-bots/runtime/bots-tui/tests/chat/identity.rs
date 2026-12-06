@@ -21,7 +21,7 @@ use bots_tui::model::{
 };
 use bots_tui::state::{
     bot_name, bot_name_with_id, help_lines, AnswerError, AnswerOk, ChatMode, Effect, FailKind,
-    Finished, Msg, Payload, Read, Size, State,
+    Finished, Msg, Payload, Read, ReadError, Size, State,
 };
 use bots_tui::style::look::{Look, Tier};
 use bots_tui::style::sheet::SHEET;
@@ -796,4 +796,58 @@ fn id_routines_the_detail_head_and_the_ask_row_name_the_alias() {
     land_chat(&mut state, "chat-transcript.json");
     let drawn = draw_frame(&state, 140, 40).join("\n");
     assert!(drawn.contains("helper asks: Ship the release?"), "{drawn}");
+}
+
+/// Lands the shipped transcript of `hello` and returns the effects the landing asked for.
+fn land_transcript(state: &mut State) -> Vec<Effect> {
+    let generation = state.chat.generation;
+    update(
+        state,
+        Msg::Fetched {
+            surface: Surface::Chat,
+            generation,
+            outcome: Ok(Read {
+                payload: Payload::Chat(support::transcript("chat-transcript.json")),
+                warning: None,
+            }),
+        },
+    )
+}
+
+/// A list read the screen asked for on its own, to learn a title, fails quietly: the status bar
+/// keeps the notice it had, and the next landing of the same transcript asks for no list again,
+/// so a list that keeps failing is not read on every poll.
+#[test]
+fn id_a_list_read_for_a_title_fails_quietly_and_once() {
+    let mut state = support::base(80, 24);
+    let effects = land_transcript(&mut state);
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ListConversations { .. })),
+        "{effects:?}"
+    );
+    state.last_error = Some(bots_tui::state::StatusLine {
+        source: bots_tui::state::status::Source::Shell,
+        text: "Ctrl+Z: no shell to suspend to".to_string(),
+    });
+    update(
+        &mut state,
+        Msg::ConversationsListed {
+            bot: hello(),
+            outcome: Err(ReadError {
+                kind: FailKind::Exit(4),
+                line: "bots-ui: chat --list --json printed bot other, not hello".to_string(),
+            }),
+        },
+    );
+    let notice = state.last_error.as_ref().map(|line| line.text.clone());
+    assert_eq!(notice.as_deref(), Some("Ctrl+Z: no shell to suspend to"));
+    let effects = land_transcript(&mut state);
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ListConversations { .. })),
+        "{effects:?}"
+    );
 }

@@ -1084,6 +1084,7 @@ pub fn list_conversations(state: &mut State) -> Vec<Effect> {
         return Vec::new();
     }
     state.chat_view.listing = true;
+    state.chat_view.listing_quiet = false;
     vec![Effect::ListConversations { bot }]
 }
 
@@ -1094,6 +1095,7 @@ pub fn on_conversations_listed(
     outcome: Result<Read, ReadError>,
 ) -> Vec<Effect> {
     state.chat_view.listing = false;
+    let quiet = std::mem::take(&mut state.chat_view.listing_quiet);
     match outcome {
         Ok(Read {
             payload: Payload::Conversations(list),
@@ -1106,6 +1108,8 @@ pub fn on_conversations_listed(
             }
         }
         Ok(_) => {}
+        // A title is a nicety, so a read the screen asked for on its own keeps a failure to itself.
+        Err(_) if quiet => {}
         Err(error) => {
             state.last_error = Some(StatusLine {
                 source: Source::Read(Surface::Chat),
@@ -1139,7 +1143,20 @@ pub fn list_owed_conversations(state: &mut State) -> Vec<Effect> {
     if read && (listed || state.chat.rows.messages.is_empty()) {
         return Vec::new();
     }
-    list_conversations(state)
+    let asked = (
+        bot.clone(),
+        shown.to_string(),
+        state.chat.rows.messages.len(),
+    );
+    if state.chat_view.owed_list.as_ref() == Some(&asked) {
+        return Vec::new();
+    }
+    let effects = list_conversations(state);
+    if !effects.is_empty() {
+        state.chat_view.owed_list = Some(asked);
+        state.chat_view.listing_quiet = true;
+    }
+    effects
 }
 
 /// Opens the rename prompt for the conversation on screen, empty, while the Chat tab is at rest on

@@ -1,7 +1,7 @@
 ---
 title: "BOT-173 -- The bot picker lists a bot with its id and a conversation by its title"
 description: "This scenario proves that the bot picker reads each bot with an alias as `<alias> (<id>)`, lists a named conversation as `<title> (<name>)`, and that choosing it puts the title in the pane title."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-173 -- The bot picker lists a bot with its id and a conversation by its title
@@ -45,6 +45,8 @@ The picker is where the operator chooses a session. A row that shows only `stand
 > **Two executor variants.** Set `VARIANT=stub` for the shipped stand-in executor, which replies `stub done`, or `VARIANT=external` for real `cli-pi` bots on llmgateway `glm-5.3-flash`. The external variant needs the `pi` CLI logged in to llmgateway and network access, and the wording of a real reply is not graded.
 
 > **The world.** Three bots: `pb-chat` carries `alias: helper`, `pb-hal` carries `alias: hal` and `pb-plain` carries no alias.
+
+> **The screen opens with the message line holding the keys.** The Chat tab opens in typing mode, so a letter typed there goes into the message. A turn that presses `t`, `b` or `d` first presses `Esc` and waits one second, so the screen is at rest and the status bar names `b bot` and `t title`.
 
 ### Commands
 
@@ -96,7 +98,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 1 -- the bot rows keep the id
 
-- Action: open the screen at 140 columns by 30 rows, press `Alt+4`, press `b` and copy the picker.
+- Action: open the screen at 140 columns by 30 rows, press `Alt+4`, press `Esc` and wait one second, press `b` and copy the picker.
 - Expected: bot rows reading `helper (pb-chat)`, `hal (pb-hal)` and `pb-plain`.
 
 ### Turn 2 -- the conversation row reads its title

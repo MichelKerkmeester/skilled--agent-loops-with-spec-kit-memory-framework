@@ -1,7 +1,7 @@
 ---
 title: "BOT-178 -- A scripted conversation addresses bots by alias and id from the screen"
 description: "This scenario proves through a scripted three-line conversation typed into the screen that `@<alias>` and `@<id>` in a message reach the addressed bot, that the turns name that bot by its alias, and that an unknown address is refused with the line returned to the draft."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-178 -- A scripted conversation addresses bots by alias and id from the screen
@@ -120,7 +120,7 @@ The scripted lines below are typed into the screen's message line in order, one 
 
 ### Turn 4 -- the records keep the id
 
-- Action: press `Esc`, then `Ctrl+D` twice, and run `"$W/pbots" chat --transcript --json -- pb-chat | grep -oE '"botId": ?"pb-hal"' | wc -l`.
+- Action: press `Esc`, then `Ctrl+D` twice, and run `"$W/pbots" chat pb-chat --transcript --json | grep -oE '"botId": ?"pb-hal"' | wc -l`.
 - Expected: a count of at least 2, so the replies are stored under the id.
 
 ### Expected

@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.30.0
+version: 1.3.31.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -2199,7 +2199,7 @@ Verify `@` and a letter list matching aliases then ids as `@<name>` rows ahead o
 #### Scenario Contract
 Prompt: `Help me address another bot by its nickname while I type.`
 
-Expected signals: `@hal` and `@helper` ahead of `hello.txt`, `@helper` in the draft, three `@pb-` rows, and no `@` row for a bare `@`.
+Expected signals: `@helper` and `@hal` ahead of `hello.txt`, `@helper` in the draft, three `@pb-` rows, and no `@` row for a bare `@`.
 
 #### Test Execution
 > **Feature File:** [BOT-177](bot-identity/screen-at-alias-completion.md)

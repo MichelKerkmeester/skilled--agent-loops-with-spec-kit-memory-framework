@@ -1,7 +1,7 @@
 ---
 title: "BOT-175 -- The t key renames the conversation on screen and Esc cancels"
 description: "This scenario proves that `t` on the Chat tab opens a title prompt, that `Enter` renames the conversation through the CLI and the pane title follows, that `Esc` closes the prompt with nothing run, and that the key is listed on the status bar and in help."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-175 -- The t key renames the conversation on screen and Esc cancels
@@ -45,6 +45,8 @@ Renaming a session from the screen saves a trip to the CLI. If the prompt ran on
 > **Two executor variants.** Set `VARIANT=stub` for the shipped stand-in executor, which replies `stub done`, or `VARIANT=external` for real `cli-pi` bots on llmgateway `glm-5.3-flash`. The external variant needs the `pi` CLI logged in to llmgateway and network access, and the wording of a real reply is not graded.
 
 > **The world.** Three bots: `pb-chat` carries `alias: helper`, `pb-hal` carries `alias: hal` and `pb-plain` carries no alias.
+
+> **The screen opens with the message line holding the keys.** The Chat tab opens in typing mode, so a letter typed there goes into the message. A turn that presses `t`, `b` or `d` first presses `Esc` and waits one second, so the screen is at rest and the status bar names `b bot` and `t title`.
 
 ### Commands
 
@@ -100,7 +102,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 2 -- the prompt opens and renames
 
-- Action: press `t` and copy the row above the composer. Type `Release notes`, copy the row again, then press `Enter` and copy the status bar and the pane rule.
+- Action: press `Esc` and wait one second, press `t` and copy the row above the composer. Type `Release notes`, copy the row again, then press `Enter` and copy the status bar and the pane rule.
 - Expected: the row reads `title: _ · Enter rename · Esc cancel`, then `title: Release notes_ · Enter rename · Esc cancel`. After `Enter` the row is gone, the status bar reads `Renamed to Release notes`, and within a few seconds the pane rule reads `helper · Release notes · 2 messages`.
 
 ### Turn 3 -- Esc cancels

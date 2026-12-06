@@ -1,7 +1,7 @@
 ---
 title: "BOT-177 -- The at-sign list offers bot aliases and ids before the files"
 description: "This scenario proves that typing `@` and a letter in the composer lists the matching bots' aliases first and then their ids as `@<name>` rows ahead of the files, that `Enter` puts the chosen name in the draft, and that a bare `@` still lists files only."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-177 -- The at-sign list offers bot aliases and ids before the files
@@ -22,11 +22,11 @@ Addressing another bot from the composer is a typing task the screen can finish.
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove `@h` lists `@hal` and `@helper` first, `@he` lists `@helper`, `@pb` lists `@pb-chat`, `@pb-hal` and `@pb-plain`, `Enter` inserts `@helper`, and a bare `@` lists files with no `@` row.
+- Objective: Prove `@h` lists `@helper` and `@hal` first, `@he` lists `@helper`, `@pb` lists `@pb-chat`, `@pb-hal` and `@pb-plain`, `Enter` inserts `@helper`, and a bare `@` lists files with no `@` row.
 - Real user request: `Help me address another bot by its nickname while I type.`
 - Prompt: `Help me address another bot by its nickname while I type.`
 - Expected execution process: build the world, open the screen, type at-sign prefixes and read the list each time, exit, remove the world.
-- Expected signals: list rows `@hal` and `@helper` for `@h`, `@helper` for `@he`, three `@pb-` rows for `@pb`, a draft holding `@helper`, and file rows with no `@` row for a bare `@`.
+- Expected signals: list rows `@helper` and `@hal` for `@h`, `@helper` for `@he`, three `@pb-` rows for `@pb`, a draft holding `@helper`, and file rows with no `@` row for a bare `@`.
 - Desired user-visible outcome: the operator completes a bot name like a file name.
 - Pass/fail: PASS if each list and the insert read as above. FAIL if an alias row is missing, an id row comes before an alias row, or a bare `@` lists a bot.
 
@@ -97,7 +97,7 @@ cd / && rm -rf "$W" && unset -f bot
 ### Turn 1 -- aliases first
 
 - Action: open the screen at 140 columns by 30 rows on `pb-chat`, press `Enter` to type, type `@h` and copy the list above the composer.
-- Expected: the first two rows read `@hal` and `@helper`, and the file `hello.txt` follows them.
+- Expected: the first two rows read `@helper` and `@hal`, the aliases in the order of their bots' ids, and the file `hello.txt` follows them.
 
 ### Turn 2 -- the list narrows and inserts
 
@@ -116,7 +116,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Expected
 
-- `@h` lists `@hal` then `@helper` ahead of `hello.txt`.
+- `@h` lists `@helper` then `@hal` ahead of `hello.txt`.
 - `@he` narrows to `@helper`, and `Enter` inserts it.
 - `@pb` lists the three ids.
 - A bare `@` lists no bot.

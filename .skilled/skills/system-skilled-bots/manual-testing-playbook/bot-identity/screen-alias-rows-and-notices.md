@@ -1,7 +1,7 @@
 ---
 title: "BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id"
 description: "This scenario proves that the Activity row, the Inbox item, the status bar's finished-run line and the Chat ask row draw a bot's alias, and that the Activity and Inbox detail heads read the alias with the id beside it."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id
@@ -47,6 +47,8 @@ The Activity and Inbox tabs are where an operator decides what to answer. If a r
 > **The world.** Three bots: `pb-chat` carries `alias: helper`, `pb-hal` carries `alias: hal` and `pb-plain` carries no alias.
 
 > **The question is stub-only.** In the stub variant `pb-ask` parks `Ship the release now?` through the stub's `STUB:decide=` directive. In the external variant `pb-ask` answers like the others, so the Inbox turn is graded in the stub variant only and the external variant grades the Activity rows and the finished-run line.
+
+> **The screen opens with the message line holding the keys.** The Chat tab opens in typing mode, so a letter typed there goes into the message. A turn that presses `t`, `b` or `d` first presses `Esc` and waits one second, so the screen is at rest and the status bar names `b bot` and `t title`.
 
 ### Commands
 
@@ -112,7 +114,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 4 -- the Chat ask row (stub variant)
 
-- Action: press `Alt+4`, press `b`, select `asker (pb-ask)`, press `Enter` and copy the rows above the message line.
+- Action: press `Alt+4`, press `Esc` and wait one second, press `b`, select `asker (pb-ask)`, press `Enter` and copy the rows above the message line.
 - Expected: the ask row reads `asker asks: Ship the release now?` followed by its key.
 
 ### Expected

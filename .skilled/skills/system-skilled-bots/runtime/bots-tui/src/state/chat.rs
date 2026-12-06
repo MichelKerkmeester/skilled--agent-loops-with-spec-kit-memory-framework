@@ -103,6 +103,12 @@ pub struct ChatView {
     pub conversations_for: Option<BotId>,
     /// A conversation list read is out.
     pub listing: bool,
+    /// The list read out is one the screen asked for on its own to learn a title, so a failure of
+    /// it draws no line over the notice the operator is reading.
+    pub listing_quiet: bool,
+    /// The bot, conversation and message count the last list read for a title was asked at, so a
+    /// list that keeps failing is asked for once per new message and not on every poll.
+    pub owed_list: Option<(BotId, String, usize)>,
     /// The operator turned code highlighting off, so a fenced block draws in one colour.
     pub highlight_off: bool,
 }

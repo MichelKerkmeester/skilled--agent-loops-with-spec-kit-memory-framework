@@ -1,7 +1,7 @@
 ---
 title: "BOT-174 -- A hostile, long or wide conversation title draws safely inside the pane"
 description: "This scenario proves that a conversation title holding a terminal escape and a direction override draws as plain text with neither taking effect, and that a long title of wide characters is cut inside the pane title without breaking its rule."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-174 -- A hostile, long or wide conversation title draws safely inside the pane
@@ -47,6 +47,8 @@ A title is text the screen did not write: a hand edit, a bug or a crafted file c
 > **The world.** Three bots: `pb-chat` carries `alias: helper`, `pb-hal` carries `alias: hal` and `pb-plain` carries no alias.
 
 > **The sizes matter.** Read the pane title at 140 by 30, 120 by 30 and 80 by 24.
+
+> **The screen opens with the message line holding the keys.** The Chat tab opens in typing mode, so a letter typed there goes into the message. A turn that presses `t`, `b` or `d` first presses `Esc` and waits one second, so the screen is at rest and the status bar names `b bot` and `t title`.
 
 ### Commands
 
@@ -107,7 +109,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 2 -- the hostile title draws as text
 
-- Action: at 140 by 30, press `b`, select `helper (pb-chat)`, select the `standup` conversation row and press `Enter`. Copy the whole screen.
+- Action: at 140 by 30, press `Esc` and wait one second, press `b`, select `helper (pb-chat)`, select the `standup` conversation row and press `Enter`. Copy the whole screen.
 - Expected: the picker row and the pane title hold `Ship evil plan` in that order, perhaps with the bracket text left of the removed escape after it, the screen above and below is not cleared, no word draws reversed, and the frame's rules are whole.
 
 ### Expected

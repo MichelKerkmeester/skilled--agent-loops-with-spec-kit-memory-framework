@@ -1,7 +1,7 @@
 ---
 title: "BOT-172 -- The Chat pane names its bot by alias and its conversation by title"
 description: "This scenario proves that the Chat pane's title reads the bot's alias and the conversation's title, that the turns and the composer name the alias, and that the Chat fields keep the id beside it."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-172 -- The Chat pane names its bot by alias and its conversation by title
@@ -45,6 +45,8 @@ The pane title is the line that says which bot and which session the operator is
 > **Two executor variants.** Set `VARIANT=stub` for the shipped stand-in executor, which replies `stub done`, or `VARIANT=external` for real `cli-pi` bots on llmgateway `glm-5.3-flash`. The external variant needs the `pi` CLI logged in to llmgateway and network access, and the wording of a real reply is not graded.
 
 > **The world.** Three bots: `pb-chat` carries `alias: helper`, `pb-hal` carries `alias: hal` and `pb-plain` carries no alias.
+
+> **The screen opens with the message line holding the keys.** The Chat tab opens in typing mode, so a letter typed there goes into the message. A turn that presses `t`, `b` or `d` first presses `Esc` and waits one second, so the screen is at rest and the status bar names `b bot` and `t title`.
 
 ### Commands
 
@@ -105,7 +107,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 3 -- the fields keep the id
 
-- Action: press `d` and copy the panel that opens under the transcript.
+- Action: press `Esc` and wait one second, press `d` and copy the panel that opens under the transcript.
 - Expected: the panel lists `conversation` `pb-chat`, `title` `Plan the release notes for Friday` and `default bot` `helper (pb-chat)`.
 
 ### Expected

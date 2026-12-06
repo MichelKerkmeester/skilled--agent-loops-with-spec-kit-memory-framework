@@ -1,7 +1,7 @@
 ---
 title: "BOT-176 -- A refused rename shows the CLI's reason on the notice row and keeps the title"
 description: "This scenario proves that a rename the CLI refuses, an empty title, a title over 80 characters, a title holding a stored secret and a conversation with no file, shows the CLI's line on the Chat notice row and changes no title."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-176 -- A refused rename shows the CLI's reason on the notice row and keeps the title
@@ -45,6 +45,8 @@ A rename the CLI refuses must say why on the screen, or the operator thinks it l
 > **Two executor variants.** Set `VARIANT=stub` for the shipped stand-in executor, which replies `stub done`, or `VARIANT=external` for real `cli-pi` bots on llmgateway `glm-5.3-flash`. The external variant needs the `pi` CLI logged in to llmgateway and network access, and the wording of a real reply is not graded.
 
 > **The world.** Three bots: `pb-chat` carries `alias: helper`, `pb-hal` carries `alias: hal` and `pb-plain` carries no alias.
+
+> **The screen opens with the message line holding the keys.** The Chat tab opens in typing mode, so a letter typed there goes into the message. A turn that presses `t`, `b` or `d` first presses `Esc` and waits one second, so the screen is at rest and the status bar names `b bot` and `t title`.
 
 ### Commands
 
@@ -96,7 +98,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 1 -- an empty title
 
-- Action: open the screen at 140 columns by 30 rows on `pb-chat`, press `t`, then `Enter` with nothing typed, and copy the row above the message line.
+- Action: open the screen at 140 columns by 30 rows on `pb-chat`, press `Esc` and wait one second, press `t`, then `Enter` with nothing typed, and copy the row above the message line.
 - Expected: `bots: chat --rename needs a title`.
 
 ### Turn 2 -- a title over 80 characters
