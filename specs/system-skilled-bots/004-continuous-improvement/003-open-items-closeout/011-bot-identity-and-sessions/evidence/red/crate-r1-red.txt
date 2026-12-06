@@ -1,0 +1,37 @@
+# Review r1 of the crate half: one red test per behaviour fix (P0-1, P1-1, P2-1 to P2-4, P2-6), at e1e0966e115 plus the tests.
+# 2026-12-06T09:02:19Z. command: cargo test --locked --test chat id_r1_
+test identity::id_r1_a_picker_list_read_is_never_quiet ... FAILED
+test identity::id_r1_an_alias_equal_to_another_bots_id_reads_as_the_id ... FAILED
+test identity::id_r1_a_changed_chat_closes_the_rename_and_renames_nothing ... FAILED
+test identity::id_r1_an_alias_two_bots_share_reads_as_each_id ... FAILED
+test identity::id_r1_a_paste_fills_the_rename_prompt_as_one_line ... FAILED
+test identity::id_r1_the_picker_cuts_a_long_title_before_the_id ... FAILED
+test identity::id_r1_a_narrow_prompt_keeps_the_typed_end_in_view ... FAILED
+test identity::id_r1_the_grant_row_names_the_alias_and_the_id ... FAILED
+test identity::id_r1_a_bots_column_click_never_moves_the_chat_under_an_open_rename ... FAILED
+test identity::id_r1_the_confirm_line_names_the_alias_and_the_id ... FAILED
+thread 'identity::id_r1_a_picker_list_read_is_never_quiet' (302249302) panicked at tests/chat/identity.rs:1023:5:
+  left: None
+ right: Some("bots: the list failed")
+thread 'identity::id_r1_an_alias_equal_to_another_bots_id_reads_as_the_id' (302249303) panicked at tests/chat/identity.rs:940:5:
+  left: "digest"
+ right: "hello"
+thread 'identity::id_r1_a_changed_chat_closes_the_rename_and_renames_nothing' (302249299) panicked at tests/chat/identity.rs:921:5:
+  left: Some((BotId("hello"), None, "X"))
+ right: None
+thread 'identity::id_r1_an_alias_two_bots_share_reads_as_each_id' (302249304) panicked at tests/chat/identity.rs:954:5:
+  left: "ace"
+ right: "hello"
+thread 'identity::id_r1_a_paste_fills_the_rename_prompt_as_one_line' (302249301) panicked at tests/chat/identity.rs:972:5:
+  left: Some("")
+ right: Some("Release notes")
+thread 'identity::id_r1_the_picker_cuts_a_long_title_before_the_id' (302249307) panicked at tests/chat/identity.rs:1001:5:
+thread 'identity::id_r1_a_narrow_prompt_keeps_the_typed_end_in_view' (302249300) panicked at tests/chat/identity.rs:986:5:
+thread 'identity::id_r1_the_grant_row_names_the_alias_and_the_id' (302249306) panicked at tests/chat/identity.rs:1072:5:
+thread 'identity::id_r1_a_bots_column_click_never_moves_the_chat_under_an_open_rename' (302249298) panicked at tests/chat/identity.rs:903:5:
+  left: Some(BotId("digest"))
+ right: Some(BotId("hello"))
+thread 'identity::id_r1_the_confirm_line_names_the_alias_and_the_id' (302249305) panicked at tests/chat/identity.rs:1053:5:
+test result: FAILED. 0 passed; 10 failed; 0 ignored; 0 measured; 193 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test chat`
+exit=101

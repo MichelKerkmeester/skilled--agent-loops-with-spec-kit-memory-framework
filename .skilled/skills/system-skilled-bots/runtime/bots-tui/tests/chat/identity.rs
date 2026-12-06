@@ -186,7 +186,7 @@ fn id_the_full_bots_column_names_the_bot_by_its_alias() {
 }
 
 /// A compact tile is the shortest leading part of the shown name no other shown name shares, so an
-/// alias that shares a first letter with another bot takes two letters, and Q157 still holds.
+/// alias that shares a first letter with another bot takes two letters and every tile stays unique.
 #[test]
 fn id_a_compact_tile_reads_the_shortest_unique_part_of_the_shown_name() {
     let mut state = support::base(120, 30);
@@ -867,4 +867,211 @@ fn id_the_welcome_block_names_the_alias() {
     assert!(drawn.contains("send to helper"), "{drawn}");
     assert!(drawn.contains("helper \u{b7} "), "{drawn}");
     assert!(!drawn.contains("send to hello"), "{drawn}");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 8. REVIEW ROUND ONE
+// ───────────────────────────────────────────────────────────────────
+
+/// The screen cell where `text` first draws in the bots column, as (column, row).
+fn column_cell(state: &State, cols: u16, rows: u16, text: &str) -> (u16, u16) {
+    let drawn = draw_frame(state, cols, rows);
+    for (row, line) in drawn.iter().enumerate() {
+        let left: String = line.chars().take(30).collect();
+        if let Some(at) = left.find(text) {
+            let column = left[..at].chars().count();
+            return (
+                u16::try_from(column).expect("fits"),
+                u16::try_from(row).expect("fits"),
+            );
+        }
+    }
+    panic!("no {text:?} in the bots column:\n{}", drawn.join("\n"));
+}
+
+/// A click on another bot's line in the bots column while the rename prompt is open does not move
+/// the chat, so the rename `Enter` asks for still names the conversation on screen.
+#[test]
+fn id_r1_a_bots_column_click_never_moves_the_chat_under_an_open_rename() {
+    let mut state = helper_state(140, 30);
+    // The screen opened with `--mouse`, as the bots column takes a click only then.
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Char('t')));
+    assert!(state.rename.is_some(), "t opens the prompt");
+    let (column, row) = column_cell(&state, 140, 30, "digest");
+    update(&mut state, Msg::Click { column, row });
+    assert_eq!(
+        state.chat_view.bot,
+        Some(hello()),
+        "the click moved the chat"
+    );
+    type_keys(&mut state, "X");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(rename_of(&effects), Some((hello(), None, "X".to_string())));
+}
+
+/// When the chosen bot or conversation changes by any path while the prompt is open, the prompt
+/// closes, and an `Enter` that meets a prompt for another conversation renames nothing.
+#[test]
+fn id_r1_a_changed_chat_closes_the_rename_and_renames_nothing() {
+    let mut state = helper_state(80, 24);
+    update(&mut state, Msg::Key(Key::Char('t')));
+    type_keys(&mut state, "X");
+    state.chat_view.bot = Some(BotId("digest".to_string()));
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(rename_of(&effects), None, "{effects:?}");
+    assert!(state.rename.is_none());
+
+    let mut state = helper_state(80, 24);
+    update(&mut state, Msg::Key(Key::Char('t')));
+    state.chat_view.conversation = Some("standup".to_string());
+    update(&mut state, Msg::Release);
+    assert!(
+        state.rename.is_none(),
+        "a prompt for another conversation stayed open"
+    );
+}
+
+/// An alias that is another bot's id is never drawn, because the id wins as the CLI reads it.
+#[test]
+fn id_r1_an_alias_equal_to_another_bots_id_reads_as_the_id() {
+    let mut state = support::base(120, 30);
+    land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(aliased_status(&[("hello", "digest")])),
+    );
+    assert_eq!(bot_name(&state, "hello"), "hello");
+    assert_eq!(bot_name(&state, "digest"), "digest");
+    assert_eq!(bot_name_with_id(&state, "hello"), "hello");
+}
+
+/// An alias two bots share names neither of them.
+#[test]
+fn id_r1_an_alias_two_bots_share_reads_as_each_id() {
+    let mut state = support::base(120, 30);
+    land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(aliased_status(&[("hello", "ace"), ("digest", "ace")])),
+    );
+    assert_eq!(bot_name(&state, "hello"), "hello");
+    assert_eq!(bot_name(&state, "digest"), "digest");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Char('@')));
+    if let Some(id) = state.file_list.as_ref().map(|list| list.id) {
+        update(&mut state, Msg::FilesListed { id, files: vec![] });
+        type_keys(&mut state, "a");
+        let matches = bots_tui::state::file_list_matches(&state);
+        assert!(!matches.contains(&"@ace".to_string()), "{matches:?}");
+    }
+}
+
+/// A paste while the rename prompt is open goes into the title as one line.
+#[test]
+fn id_r1_a_paste_fills_the_rename_prompt_as_one_line() {
+    let mut state = helper_state(80, 24);
+    update(&mut state, Msg::Key(Key::Char('t')));
+    update(&mut state, Msg::Paste("Release\r\nnotes\u{7}".to_string()));
+    assert_eq!(
+        state.rename.as_ref().map(|prompt| prompt.text.as_str()),
+        Some("Release notes")
+    );
+    assert_eq!(state.chat_view.draft, "");
+}
+
+/// On a narrow pane the prompt keeps the end of what was typed and its caret in view.
+#[test]
+fn id_r1_a_narrow_prompt_keeps_the_typed_end_in_view() {
+    let mut state = helper_state(40, 24);
+    update(&mut state, Msg::Key(Key::Char('t')));
+    type_keys(&mut state, "abcdefghijklmnopqrstuvwxyz0123");
+    let drawn = draw_frame(&state, 40, 24).join("\n");
+    assert!(drawn.contains("0123_"), "{drawn}");
+}
+
+/// A long title in the picker is cut before the conversation id, so the id stays readable.
+#[test]
+fn id_r1_the_picker_cuts_a_long_title_before_the_id() {
+    let mut state = helper_state(60, 24);
+    let long = "a very long title that goes on and on well past the picker's edge";
+    land_list(
+        &mut state,
+        vec![titled("standup", Some(long), Some("operator"))],
+    );
+    state.chat_view.mode = ChatMode::Picking;
+    state.chat_view.picker_selected = Some(hello());
+    let drawn = draw_frame(&state, 60, 24).join("\n");
+    assert!(drawn.contains("(standup)"), "{drawn}");
+}
+
+/// The picker's own list read shows its failure even when a quiet title read was already out.
+#[test]
+fn id_r1_a_picker_list_read_is_never_quiet() {
+    let mut state = helper_state(80, 24);
+    state.chat_view.conversations_for = None;
+    state.chat_view.listing = true;
+    state.chat_view.listing_quiet = true;
+    update(&mut state, Msg::Key(Key::Char('b')));
+    update(
+        &mut state,
+        Msg::ConversationsListed {
+            bot: hello(),
+            outcome: Err(ReadError {
+                kind: FailKind::Exit(2),
+                line: "bots: the list failed".to_string(),
+            }),
+        },
+    );
+    let notice = state.last_error.as_ref().map(|line| line.text.clone());
+    assert_eq!(notice.as_deref(), Some("bots: the list failed"));
+}
+
+/// The command menu's confirm line names the bot by its alias with its id.
+#[test]
+fn id_r1_the_confirm_line_names_the_alias_and_the_id() {
+    let mut state = support::base(100, 30);
+    land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(aliased_status(&[("digest", "dee")])),
+    );
+    let routines: bots_tui::model::RoutinesPayload = serde_json::from_str(
+        &std::fs::read_to_string(support::payload_path("routines.json")).expect("reads"),
+    )
+    .expect("parses");
+    land(
+        &mut state,
+        Surface::Routines,
+        Payload::Routines(routines.routines),
+    );
+    state.active_tab = Tab::Routines;
+    update(&mut state, Msg::Key(Key::Char('/')));
+    type_keys(&mut state, "pause");
+    update(&mut state, Msg::Key(Key::Enter));
+    let drawn = draw_frame(&state, 100, 30);
+    let line = drawn
+        .iter()
+        .find(|line| line.contains("Send bots pause"))
+        .unwrap_or_else(|| panic!("no confirm line:\n{}", drawn.join("\n")));
+    assert!(line.contains("dee (digest)"), "{line}");
+}
+
+/// The answer panel's grant row names the bot by its alias with its id.
+#[test]
+fn id_r1_the_grant_row_names_the_alias_and_the_id() {
+    let mut state = helper_state(100, 30);
+    for item in &mut state.inbox.rows {
+        if item.bot_id == "hello" {
+            item.grants = Some(bots_tui::model::Grant {
+                kind: "send".to_string(),
+                rung: "kind".to_string(),
+            });
+        }
+    }
+    state.active_tab = Tab::Inbox;
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(state.overlay.is_some(), "Enter opens the answer panel");
+    let drawn = draw_frame(&state, 100, 30).join("\n");
+    assert!(drawn.contains("from helper (hello)"), "{drawn}");
 }

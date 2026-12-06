@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.59.0
+version: 1.2.60.0
 ---
 
 # Skilled Bots User Guide
@@ -1433,9 +1433,9 @@ You get one conversation with one bot, read and written from the screen, and the
 
 The first visit chooses the bot for you when the status read lists one and opens the picker when it lists more.
 
-A bot reads by its alias wherever the screen names it, in the bots column and its tiles, the Activity, Inbox and Routines rows, a reply's line, the message line and the pane's title, and by `<alias> (<id>)` in the picker and the details beside a list, so the id the CLI takes is always one key away. A bot with no alias reads by its id as before. The pane's title names the conversation's title when it has one, as `helper · Standup notes · 4 messages`. A title is cleaned before it draws: control characters become a space, invisible direction and joining marks leave, and a long or wide title is cut to the pane with `…`.
+A bot reads by its alias wherever the screen names it, in the bots column and its tiles, the Activity, Inbox and Routines rows, a reply's line, the message line and the pane's title, and by `<alias> (<id>)` in the picker and the details beside a list, so the id the CLI takes is always one key away. A bot with no alias reads by its id as before, and so does a bot whose alias is another bot's id or is shared with another bot, because the CLI reads an id first. Every confirm line for a write names both, as `to helper (pb-chat)`. The pane's title names the conversation's title when it has one, as `helper · Standup notes · 4 messages`. A title is cleaned before it draws: control characters become a space, invisible direction and joining marks leave, and a long or wide title is cut to the pane with `…`.
 
-Press `t` to rename the conversation on screen. Type the title and press `Enter`; the status bar reads `Renamed to <title>` and the pane's title follows once the list is read again. `Esc` closes the prompt and runs nothing. A title that the CLI refuses keeps the old one, and its reason shows above the message line. A title that starts with `-` is read by the CLI as an option and refused.
+Press `t` to rename the conversation on screen. Type or paste the title and press `Enter`; the status bar reads `Renamed to <title>` and the pane's title follows once the list is read again. `Esc` closes the prompt and runs nothing. A title that the CLI refuses keeps the old one, and its reason shows above the message line. A title that starts with `-` is read by the CLI as an option and refused.
 
 Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status bar and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 

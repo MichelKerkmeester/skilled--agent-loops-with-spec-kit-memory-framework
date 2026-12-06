@@ -1,7 +1,7 @@
 ---
 title: "BOT-175 -- The t key renames the conversation on screen and Esc cancels"
 description: "This scenario proves that `t` on the Chat tab opens a title prompt, that `Enter` renames the conversation through the CLI and the pane title follows, that `Esc` closes the prompt with nothing run, and that the key is listed on the status bar and in help."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-175 -- The t key renames the conversation on screen and Esc cancels
@@ -22,11 +22,11 @@ Renaming a session from the screen saves a trip to the CLI. If the prompt ran on
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove `Renamed to Release notes` shows, the pane title reads `helper · Release notes · 2 messages`, the CLI list agrees, and a cancelled rename changes nothing.
+- Objective: Prove `Renamed to Release notes` shows, the pane title reads `helper · Release notes · 2 messages`, the CLI list agrees, a cancelled rename changes nothing, a paste fills the prompt as one line, and a click on another bot while the prompt is open leaves the chat where it was.
 - Real user request: `Let me rename this chat from the screen.`
 - Prompt: `Let me rename this chat from the screen.`
 - Expected execution process: build the world, send one CLI message, open the screen, rename, cancel a second rename, read the CLI list, exit, remove the world.
-- Expected signals: `t title` on the status bar, a `title:` prompt row, `Renamed to Release notes`, the pane title `helper · Release notes · 2 messages`, and a list line ending `  Release notes`.
+- Expected signals: `t title` on the status bar, a `title:` prompt row, `Renamed to Release notes`, the pane title `helper · Release notes · 2 messages`, `title: Paste notes_` after a paste, the rule still on `helper` after a click on `hal`, and a list line ending `  Release notes`.
 - Desired user-visible outcome: the operator renames a session in place.
 - Pass/fail: PASS if the rename lands, the pane follows and the cancel runs nothing. FAIL if the rename does not land, the pane keeps the old title, or `Esc` renames.
 
@@ -86,8 +86,8 @@ printf '#!/bin/sh\nexec env %s "%s" "%s" "$@" --repo "%s"\n' "$WENV" "$NODE" "$B
 printf '#!/bin/sh\nexec env %s TERM="${TERM:-xterm-256color}" "%s" --repo "%s" --skilled-tree "%s" "$@"\n' "$WENV" "$UI" "$W/checkout" "$REPO_ROOT" > "$W/pui" && chmod +x "$W/pui"
 for b in $(ls "$W/checkout/bots" | grep -v config.json); do "$W/pbots" enable "$b" >/dev/null 2>&1; echo "enable $b: exit=$?"; done
 "$W/pbots" chat pb-chat --message "Plan the release notes for Friday" </dev/null; echo "chat: exit=$?"
-# Open the screen at 140 columns by 30 rows, follow the turns below, then press Ctrl+D twice.
-cd "$W/checkout" && "$W/pui"
+# Open the screen at 140 columns by 30 rows with the mouse on, follow the turns below, then press Ctrl+D twice.
+cd "$W/checkout" && "$W/pui" --mouse
 ```
 
 ```bash
@@ -107,29 +107,47 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 3 -- Esc cancels
 
-- Action: press `t`, type `Nope`, press `Esc` and copy the pane rule. Press `Ctrl+D` twice, then run `"$W/pbots" chat pb-chat --list`.
-- Expected: the prompt row is gone and the rule still reads `helper · Release notes · 2 messages`. The list line for `pb-chat` ends `  Release notes`.
+- Action: press `t`, type `Nope`, press `Esc` and copy the pane rule.
+- Expected: the prompt row is gone and the rule still reads `helper · Release notes · 2 messages`.
+
+### Turn 4 -- a paste fills the prompt as one line
+
+- Action: press `t`, then paste a two-line text: in tmux, `set-buffer` with the text `Paste` and `notes` on two lines, then `paste-buffer -p -t run`. Copy the row above the composer, then press `Esc`.
+- Expected: the row reads `title: Paste notes_ · Enter rename · Esc cancel`, the two lines joined by one space, and nothing goes into the message line. After `Esc` the row is gone.
+
+### Turn 5 -- a click on another bot leaves the prompt on the conversation shown
+
+- Action: press `t` and type `Kept`. Find the cell where `hal` starts in the bots column on the last capture (1-based column and row), and click it with the terminal's own mouse bytes: a press then a release, `1b 5b 3c 30 3b <column digits> 3b <row digits> 4d` and the same with `6d`, each digit as its hex byte, so column 7 row 6 is `send-keys -H 1b 5b 3c 30 3b 37 3b 36 4d 1b 5b 3c 30 3b 37 3b 36 6d`. Copy the screen, then press `Esc`.
+- Expected: the pane rule still reads `helper · Release notes · 2 messages`, so the chat did not move to `hal`, and the prompt row still reads `title: Kept_ · Enter rename · Esc cancel`. After `Esc` nothing was renamed.
+
+### Turn 6 -- the CLI agrees
+
+- Action: press `Ctrl+D` twice, then run `"$W/pbots" chat pb-chat --list` and `"$W/pbots" chat pb-hal --list`.
+- Expected: the list line for `pb-chat` ends `  Release notes`, and `pb-hal` lists no conversation titled `Kept`.
 
 ### Expected
 
 - `t title` on the status bar and in help.
 - The prompt row, `Renamed to Release notes`, and the pane title `helper · Release notes · 2 messages`.
 - `Esc` renames nothing and the CLI list ends `  Release notes`.
+- A paste reads `title: Paste notes_`.
+- A bots-column click with the prompt open leaves the chat on `helper` and the prompt on `Kept`.
 
 ### Evidence
 
-Copy the status bar, the help rows, the prompt row twice, the toast, the pane rule after each turn and the CLI list. Name the variant.
+Copy the status bar, the help rows, the prompt row at turns 2, 4 and 5, the toast, the pane rule after each turn and the CLI lists. Name the variant.
 
 ### Pass / Fail
 
 - **Pass**: every expected line above holds in the variant run.
-- **Fail**: the key is missing, the rename does not land, the pane keeps the old title, or the cancel renamed.
+- **Fail**: the key is missing, the rename does not land, the pane keeps the old title, the cancel renamed, a paste does not reach the prompt, or a click moves the chat while the prompt is open.
 - **Skip**: no interactive terminal or tmux, `cargo` missing or the release build failing, the CLI refusing with `child-write-refused` or exit 3 because the run sits inside an AI session, or for the external variant `pi` missing, not logged in or the model never answering, naming the blocker
 
 ### Failure Triage
 
 1. `t` types a `t` into the message: the composer held the keys. Press `Esc` first, so the screen is at rest.
 2. The toast shows and the title does not follow: the list read after the rename failed. Run `"$W/pbots" chat pb-chat --list --json`.
+3. A click does nothing at any time: the screen was opened without `--mouse`, or the bytes name the wrong cell; the column and row are 1-based.
 
 ---
 

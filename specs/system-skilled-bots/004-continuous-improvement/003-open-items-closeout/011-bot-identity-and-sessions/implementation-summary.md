@@ -200,7 +200,7 @@ No behaviour BOT-162 checks changed, so no scenario was rerun.
 
 1. **A channel chat cannot rename its own conversation from the chat.** Rename it from the CLI with `bots chat <bot> --rename <title> --conversation <channel conversation id>`, which `--list` prints.
 2. **The alias checker findings are not in the checker's hard-invariant list.** Decided by the coordinator after review r1: they stay out, with no one-defect fixtures, because they already fail the check by name.
-3. **A rename from the screen to a title starting with `-` is refused.** The CLI's option parser reads it as an option and prints `option --rename needs a value`, which the screen shows on the notice row. Adding `rename` to the CLI's free-text options in `.skilled/bin/bots.cjs` would take it; that file is the runtime lane's.
+3. **A rename from the screen to a title starting with `-` is refused.** The CLI's option parser reads it as an option and prints `option --rename needs a value`, which the screen shows on the notice row. The runtime lane's fix, which adds `rename` to the CLI's free-text options in `.skilled/bin/bots.cjs`, closes this; the screen needs no change, since it already passes the title as one argument. The USER-GUIDE line that names the refusal is left for the coordinator's merge of that fix.
 4. **An `AGENTS.md` added after the approval holds every unattended run** until `bots enable`, an install or a hand run approves it. That is the intent, and the refusal names the file.
 <!-- /ANCHOR:limitations -->
 

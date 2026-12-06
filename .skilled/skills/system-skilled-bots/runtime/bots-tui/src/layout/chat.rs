@@ -8,6 +8,8 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use unicode_width::UnicodeWidthStr;
+
 use crate::ids::{Surface, Tab};
 use crate::model::{InboxItem, ItemState, Role};
 use crate::state::{
@@ -156,6 +158,25 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
         Source::Rename => Some((line, None)),
         _ => None,
     }
+}
+
+/// The rename prompt's row at one width, its two-space indent included: `title: ` and the end of
+/// what was typed with its caret, then the two keys that end it while they fit. The typed text
+/// gives way from its start, so the newest characters and the caret stay in view, and the keys
+/// leave before the typed text would shrink under a few cells.
+pub fn rename_line(text: &str, width: usize) -> String {
+    const HEAD: &str = "  title: ";
+    const KEYS: &str = " \u{b7} Enter rename \u{b7} Esc cancel";
+    const FLOOR: usize = 8;
+    let typed = crate::text::printable(text);
+    let fixed = HEAD.len() + 1;
+    let keys_width = UnicodeWidthStr::width(KEYS);
+    let (room, keys) = match width.checked_sub(fixed + keys_width) {
+        Some(room) if room >= FLOOR => (room, KEYS),
+        _ => (width.saturating_sub(fixed), ""),
+    };
+    let tail = crate::text::tail_within(&typed, room);
+    format!("{HEAD}{tail}_{keys}")
 }
 
 /// The search line drawn above the composer while a search is open: the transcript search's text,

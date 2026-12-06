@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.32.0
+version: 1.3.33.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -2121,7 +2121,7 @@ Verify the Activity row, the Inbox item, the finished-run line and the Chat ask 
 #### Scenario Contract
 Prompt: `Use the nicknames on the Activity and Inbox tabs too.`
 
-Expected signals: ` helper done`, Activity rows `helper` and `asker`, the head `helper (pb-chat)`, and in the stub variant `asker (pb-ask)` and `asker asks: Ship the release now?`.
+Expected signals: ` helper done`, Activity rows `helper` and `asker`, the head `helper (pb-chat)`, the confirm line `Send bots pause to helper (pb-chat)?`, and in the stub variant `asker (pb-ask)` and `asker asks: Ship the release now?`.
 
 #### Test Execution
 > **Feature File:** [BOT-171](bot-identity/screen-alias-rows-and-notices.md)
@@ -2173,7 +2173,7 @@ Verify `t` opens a title prompt, `Enter` renames through the CLI and the pane fo
 #### Scenario Contract
 Prompt: `Let me rename this chat from the screen.`
 
-Expected signals: `t title`, `title: _ · Enter rename · Esc cancel`, `Renamed to Release notes` and `helper · Release notes · 2 messages`.
+Expected signals: `t title`, `title: _ · Enter rename · Esc cancel`, `Renamed to Release notes`, `helper · Release notes · 2 messages`, `title: Paste notes_` after a paste, and the rule still on `helper` after a click on `hal` with the prompt open.
 
 #### Test Execution
 > **Feature File:** [BOT-175](bot-identity/screen-rename-key.md)

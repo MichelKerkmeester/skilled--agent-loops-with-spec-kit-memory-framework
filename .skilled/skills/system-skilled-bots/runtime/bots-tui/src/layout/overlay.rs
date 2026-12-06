@@ -361,7 +361,8 @@ fn replies(
     let mut rows: Vec<(usize, usize)> = Vec::with_capacity(list.len());
     for (index, row) in list.iter().enumerate() {
         let start = lines.len();
-        let label = crate::state::row_label(overlay, *row, state.now, state.local_offset);
+        let bot = crate::state::bot_name_with_id(state, &overlay.item.bot_id);
+        let label = crate::state::row_label(overlay, *row, &bot, state.now, state.local_offset);
         // The reply the keys would send draws bold, and the panel puts the mark in the columns its
         // number is indented by.
         let ink = match state.overlay_view.cursor {
@@ -538,7 +539,7 @@ pub fn grant_confirm_text(state: &State, overlay: &Overlay) -> Option<String> {
     Some(format!(
         "Approve this and stop asking for {} from {} until {}?",
         printable(&grant.kind),
-        printable(&overlay.item.bot_id),
+        printable(&crate::state::bot_name_with_id(state, &overlay.item.bot_id)),
         short_date(
             state.now,
             crate::state::grant_expiry(state.now),

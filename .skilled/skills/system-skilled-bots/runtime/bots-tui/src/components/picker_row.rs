@@ -10,6 +10,7 @@
 
 use ratatui::style::Style;
 use ratatui::text::{Line, Span};
+use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::empty_state::CHAT_NO_BOTS;
@@ -74,6 +75,9 @@ fn chat_picker_row(
     Line::styled(clip(&format!("  {name}"), width, ellipsis), style)
 }
 
+/// The cells a conversation row stands in from the pane's edge, its mark included.
+const CONVERSATION_INDENT: usize = 4;
+
 /// One conversation row of the picker: the conversation indented under its bot, by its title with
 /// its id after it, or by its id alone when it has no title, with the focus mark and the marking a
 /// marked bot row uses when the row is the highlighted one.
@@ -87,8 +91,15 @@ fn chat_picker_conversation_row(
 ) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let id = printable(conversation);
+    // The id is what `--conversation` takes, so a long title is cut first and the id stays whole.
     let name = match conversation_title(state, bot, conversation) {
-        Some(title) => format!("{title} ({id})"),
+        Some(title) => {
+            let tail = format!(" ({id})");
+            let room = width
+                .saturating_sub(CONVERSATION_INDENT)
+                .saturating_sub(UnicodeWidthStr::width(tail.as_str()));
+            format!("{}{tail}", clip(&title, room, ellipsis))
+        }
         None => id,
     };
     let style = row_style(look, marked);

@@ -1,7 +1,7 @@
 ---
 title: "BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id"
 description: "This scenario proves that the Activity row, the Inbox item, the status bar's finished-run line and the Chat ask row draw a bot's alias, and that the Activity and Inbox detail heads read the alias with the id beside it."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id
@@ -26,7 +26,7 @@ The Activity and Inbox tabs are where an operator decides what to answer. If a r
 - Real user request: `Use the nicknames on the Activity and Inbox tabs too.`
 - Prompt: `Use the nicknames on the Activity and Inbox tabs too.`
 - Expected execution process: build the world, open the screen, run two bots from a second shell, read Activity, Inbox and Chat, exit, remove the world.
-- Expected signals: a status bar line ` helper done`, an Activity row `helper`, a detail head `helper (pb-chat)`, and in the stub variant an Inbox item over `asker` with the head `asker (pb-ask)`.
+- Expected signals: a status bar line ` helper done`, an Activity row `helper`, a detail head `helper (pb-chat)`, a confirm line `Send bots pause to helper (pb-chat)?`, and in the stub variant an Inbox item over `asker` with the head `asker (pb-ask)`.
 - Desired user-visible outcome: every list reads the chosen name and the id stays one look away.
 - Pass/fail: PASS if the rows read the aliases and the heads carry both names. FAIL if a row reads `pb-chat` or `pb-ask` alone.
 
@@ -119,20 +119,24 @@ cd / && rm -rf "$W" && unset -f bot
 - Action: resize the window to 140 columns by 40 rows (`tmux resize-window -x 140 -y 40`), because the ask row draws only beside the bots column in a body of 28 rows or more. Press `Alt+4`, press `Esc` and wait one second, press `b`, select `asker (pb-ask)`, press `Enter` and copy the rows above the message line.
 - Expected: the ask row reads `asker asks: Ship the release now?` followed by its key.
 
-### Expected
+### Turn 5 -- a write confirmation names both
+
+- Action: press `Alt+1` and select the `helper` row. Press `/`, type `pause`, press `Enter` once and copy the panel. Press `Esc` twice, so nothing is sent.
+- Expected: the confirm line reads `confirm  Send bots pause to helper (pb-chat)? Nothing is sent before Enter or y.`, and no `pause` was sent: the `helper` row stays where it was.
 
 - The finished-run line reads ` helper done`.
 - Activity rows read `helper` and `asker`, the detail head `helper (pb-chat)`.
 - Stub variant: the Inbox item names `asker` with the head `asker (pb-ask)`, and the ask row reads `asker asks: Ship the release now?`.
+- The command menu's confirm line reads `Send bots pause to helper (pb-chat)?`.
 
 ### Evidence
 
-Copy the status bar line, the Activity list with its detail column, and in the stub variant the Inbox list and the ask row. Name the variant.
+Copy the status bar line, the Activity list with its detail column, the confirm line, and in the stub variant the Inbox list and the ask row. Name the variant.
 
 ### Pass / Fail
 
 - **Pass**: every expected line above holds in the variant run.
-- **Fail**: a row, a line or the ask row names `pb-chat` or `pb-ask` alone, or a detail head lacks the id.
+- **Fail**: a row, a line or the ask row names `pb-chat` or `pb-ask` alone, a detail head or the confirm line lacks the id or the alias, or the pause is sent.
 - **Skip**: no interactive terminal or tmux, `cargo` missing or the release build failing, the CLI refusing with `child-write-refused` or exit 3 because the run sits inside an AI session, or for the external variant `pi` missing, not logged in or the model never answering, naming the blocker
 
 ### Failure Triage

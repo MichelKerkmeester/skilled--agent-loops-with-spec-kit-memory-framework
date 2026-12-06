@@ -230,6 +230,8 @@ fn format_char(c: char) -> bool {
 /// cuts the rest to its width by display cells.
 pub fn title_line(text: &str) -> Option<String> {
     let mut line = String::new();
+    // The characters kept so far, counted as they are pushed so the cut costs one pass.
+    let mut kept = 0;
     let mut blank = false;
     for c in text.chars() {
         if format_char(c) {
@@ -239,14 +241,16 @@ pub fn title_line(text: &str) -> Option<String> {
             blank = !line.is_empty();
             continue;
         }
-        if line.chars().count() >= TITLE_MAX_CHARS {
+        if kept >= TITLE_MAX_CHARS {
             break;
         }
         if blank {
             line.push(' ');
+            kept += 1;
             blank = false;
         }
         line.push(c);
+        kept += 1;
     }
     (!line.is_empty()).then_some(line)
 }

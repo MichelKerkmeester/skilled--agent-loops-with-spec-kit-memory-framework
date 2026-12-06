@@ -49,7 +49,7 @@ use self::answers::{on_answered, on_verb_sent};
 use self::chat::{
     chat_first_choice, chat_on_paste, early_draft, file_list_key, history_search_key,
     list_owed_conversations, on_chat_action, on_chat_sent, on_conversations_listed, on_renamed,
-    open_rename, rename_key, transcript_search_key, viewer_key,
+    open_rename, rename_key, rename_paste, transcript_search_key, viewer_key,
 };
 use self::lists::{
     clamp_scroll, on_drill_action, on_list_action, open_next_waiting, show_bot, show_bot_step,
@@ -74,11 +74,26 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         }
     );
     let effects = reduce(state, msg);
+    close_stale_rename(state);
     if status_read {
         crate::state::baseline_seen(state);
     }
     crate::state::note_seen(state);
     effects
+}
+
+/// Closes the rename prompt once the Chat tab no longer shows the conversation it was opened for,
+/// whatever moved it, so a rename never lands on a conversation the operator is not looking at.
+fn close_stale_rename(state: &mut State) {
+    let stale = state.rename.as_ref().is_some_and(|prompt| {
+        state.active_tab != Tab::Chat
+            || state.chat_view.mode != crate::state::ChatMode::Main
+            || state.chat_view.bot.as_ref() != Some(&prompt.bot)
+            || state.chat_view.conversation != prompt.conversation
+    });
+    if stale {
+        state.rename = None;
+    }
 }
 
 /// Reduces one message and returns the effects it asks for.
@@ -242,6 +257,11 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
                     .query
                     .push_str(text.lines().next().unwrap_or_default());
                 search.at = 0;
+                return Vec::new();
+            }
+            if let Some(prompt) = state.rename.as_mut() {
+                // A title is one line, so a pasted line break reads as a space.
+                prompt.text.push_str(&rename_paste(&text));
                 return Vec::new();
             }
             overlay_on_paste(state, &text);
@@ -488,6 +508,7 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         && state.help.is_none()
         && state.themes.is_none()
         && state.overlay.is_none()
+        && state.rename.is_none()
         && !state.chat_detail;
     // A bot's line in the bots column shows that bot, on the Chat tab and on every list.
     if bare && row != 0 && !state.too_small() {

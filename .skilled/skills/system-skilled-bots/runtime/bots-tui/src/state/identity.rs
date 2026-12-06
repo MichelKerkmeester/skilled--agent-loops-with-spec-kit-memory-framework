@@ -51,9 +51,8 @@ fn alias_ok(alias: &str) -> bool {
         && chars.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
-/// The alias the last status read gives a bot: its own row's alias, else the checkout's alias map,
-/// absent when neither names one the runtime could have written.
-pub fn bot_alias(state: &State, bot: &str) -> Option<String> {
+/// The alias a status read declares for a bot: its own row's alias, else the checkout's alias map.
+fn declared_alias(state: &State, bot: &str) -> Option<String> {
     let rows = &state.status.rows;
     let from_row = rows
         .rows
@@ -65,7 +64,43 @@ pub fn bot_alias(state: &State, bot: &str) -> Option<String> {
             .as_ref()
             .and_then(|scope| scope.aliases.get(bot).cloned())
     };
-    from_row.or_else(from_scope).filter(|alias| alias_ok(alias))
+    from_row.or_else(from_scope)
+}
+
+/// Every bot id the last status read names, from its bot rows and its checkout's alias map.
+fn listed_ids(state: &State) -> Vec<String> {
+    let rows = &state.status.rows;
+    let mut ids: Vec<String> = rows
+        .rows
+        .iter()
+        .filter(|row| row.kind == "bot")
+        .map(|row| row.bot_id.clone())
+        .collect();
+    if let Some(scope) = rows.checkout.as_ref() {
+        ids.extend(scope.aliases.keys().cloned());
+    }
+    ids.sort();
+    ids.dedup();
+    ids
+}
+
+/// The alias the last status read gives a bot, absent when it names none the runtime could have
+/// written, or one that is a listed bot's id or that another listed bot carries too.
+///
+/// Only the checker refuses a clash, and it may not have run, so the screen applies the CLI's
+/// own rule: an id always wins, and a shared alias names no one, so a drawn name always leads to
+/// the bot it is drawn for.
+pub fn bot_alias(state: &State, bot: &str) -> Option<String> {
+    let alias = declared_alias(state, bot).filter(|alias| alias_ok(alias))?;
+    let ids = listed_ids(state);
+    if ids.contains(&alias) {
+        return None;
+    }
+    let carriers = ids
+        .iter()
+        .filter(|id| declared_alias(state, id).as_deref() == Some(alias.as_str()))
+        .count();
+    (carriers <= 1).then_some(alias)
 }
 
 /// The name the screen draws for a bot: its alias when it has one, its id otherwise.

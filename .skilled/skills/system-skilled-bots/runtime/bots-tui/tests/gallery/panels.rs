@@ -307,7 +307,7 @@ fn confirms() -> Vec<Entry> {
             |frame, area, look| {
                 let confirm = (Verb::Run, BotId("digest".to_string()));
                 let style = look.role(|roles| roles.panel);
-                palette_confirm::draw_confirm_line(frame, area, &confirm, style)
+                palette_confirm::draw_confirm_line(frame, area, &confirm, "digest", style)
             },
         ),
     ]

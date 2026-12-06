@@ -1080,11 +1080,13 @@ pub fn list_conversations(state: &mut State) -> Vec<Effect> {
     let Some(bot) = state.chat_view.bot.clone() else {
         return Vec::new();
     };
+    // A read the operator asked for is never quiet, also when a quiet title read is already out
+    // and this one waits on it.
+    state.chat_view.listing_quiet = false;
     if state.chat_view.listing {
         return Vec::new();
     }
     state.chat_view.listing = true;
-    state.chat_view.listing_quiet = false;
     vec![Effect::ListConversations { bot }]
 }
 
@@ -1194,6 +1196,12 @@ pub(super) fn rename_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
         Key::Esc | Key::Ctrl('c') => state.rename = None,
         Key::Enter => {
             let prompt = state.rename.take()?;
+            // A prompt opened for another conversation than the one on screen renames nothing.
+            let shown = state.chat_view.bot.as_ref() == Some(&prompt.bot)
+                && state.chat_view.conversation == prompt.conversation;
+            if !shown {
+                return Some(Vec::new());
+            }
             return Some(vec![Effect::RenameConversation {
                 bot: prompt.bot,
                 conversation: prompt.conversation,
@@ -1203,6 +1211,22 @@ pub(super) fn rename_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
         _ => {}
     }
     Some(Vec::new())
+}
+
+/// A paste as rename text: one line, each line break, tab or carriage return a single space and
+/// every other control character dropped.
+pub(super) fn rename_paste(text: &str) -> String {
+    let mut line = String::new();
+    for c in text.chars() {
+        if matches!(c, '\n' | '\r' | '\t') {
+            if !line.ends_with(' ') {
+                line.push(' ');
+            }
+        } else if !c.is_control() {
+            line.push(c);
+        }
+    }
+    line
 }
 
 /// The rename's reply: a landed rename says so on the status row and reads the list again, so the
