@@ -131,6 +131,9 @@ fn run_child_typing(
         });
     }
     let mut child = command.spawn().expect("the child starts");
+    // The command still owns the three slave handles it gave the child. Left open here, they
+    // keep a Linux master readable-but-empty after the child ends, so the collector never ends.
+    drop(command);
     let output = Arc::new(Mutex::new(Vec::new()));
     // SAFETY: `dup` returns a fresh descriptor the reader alone owns.
     let mut reader = unsafe { File::from_raw_fd(libc::dup(master)) };
