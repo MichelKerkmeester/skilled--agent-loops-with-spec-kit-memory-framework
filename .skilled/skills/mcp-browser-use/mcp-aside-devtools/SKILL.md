@@ -224,7 +224,7 @@ Aside ships an `aside-browser` skill that `aside skills install` writes into cod
 
 Aside covers part of the Chrome DevTools surface through one lane: the Playwright `page` API inside `aside repl`.
 Full patterns and playbook scenarios live in the DevTools-parity feature family ([`feature-catalog/devtools-parity/`](feature-catalog/devtools-parity/)).
-Status labels: `recorded` ran on the build named in `references/aside-cli-reference.md` and returned the stated result; `documented` comes from Aside's guide and was not run; `gap` means no Aside equivalent.
+Status labels: `recorded` ran on the build named in `references/aside-cli-reference.md` and returned the stated result; `documented` comes from Aside's guide and was not run; `not yet run` is a pattern no probe on that build covered; `gap` means no Aside equivalent.
 
 | DevTools capability | Aside repl pattern | Status |
 |---|---|---|
@@ -233,8 +233,8 @@ Status labels: `recorded` ran on the build named in `references/aside-cli-refere
 | Console capture | `page.console.logs()` | recorded. `page.on('console')` throws |
 | Network capture | `page.on('request' \| 'response', ...)` registered before the navigation | recorded |
 | HAR export | A script can write its own JSON from the network events | **gap: no native HAR** |
-| Cookies + storage | `page.evaluate(document.cookie / localStorage)` for names and keys | recorded for names. **Context cookies a gap**: `page.context` is undefined |
-| Performance timing | `page.evaluate(performance.getEntriesByType(...))` | recorded |
+| Cookies + storage | `page.evaluate(document.cookie / localStorage)` for names and keys | not yet run on this build. **Context cookies a gap**: `page.context` is undefined, which is recorded |
+| Performance timing | `page.evaluate(performance.getEntriesByType(...))` | not yet run |
 | Lighthouse audit | External tooling required | **gap** |
 | Navigate + multi-tab | `openTab` / `attachBrowserTab` / `page.goto` / `tabs` | recorded for `openTab` and `page.goto` |
 | Several accounts of one site | `subProfiles.create(name)`, `openTab(url, { subProfile })` | documented |

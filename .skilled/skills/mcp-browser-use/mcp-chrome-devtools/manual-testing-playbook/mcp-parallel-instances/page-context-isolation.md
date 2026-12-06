@@ -1,7 +1,7 @@
 ---
 title: "BDG-018 -- Page-context isolation cross-instance"
 description: "This scenario validates cookie/storage isolation between `chrome_devtools_1` and `chrome_devtools_2` for `BDG-018`. It focuses on confirming a cookie set in instance 1 does not appear in instance 2."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BDG-018 -- Page-context isolation cross-instance
@@ -24,11 +24,11 @@ Cross-instance isolation is the core security and correctness contract for paral
 
 Operators run the exact prompt and command sequence for `BDG-018` and confirm the expected signals without contradictory evidence.
 
-- Objective: Verify a cookie `bdg_test=BDG-018` set in `chrome_devtools_1` appears in `chrome_devtools_1`'s `getCookies` output and does NOT appear in `chrome_devtools_2`'s `getCookies` output.
+- Objective: Verify a cookie `bdg_test=BDG-018` set in `chrome_devtools_1` appears when `evaluate_script` reads `document.cookie` on `chrome_devtools_1` and does NOT appear when the same read runs on `chrome_devtools_2`.
 - Real user request: `"Confirm that cookies set in one MCP browser don't leak to the other one."`
 - Prompt: `As a manual-testing orchestrator, set a cookie in chrome_devtools_1 then check it does NOT appear in chrome_devtools_2 through Code Mode against both MCP instances. Verify cookie isolation. Return a concise user-facing pass/fail verdict with the main reason.` (RCAF format)
 - Expected execution process: navigate both instances to the same origin; set cookie in instance 1 via `evaluate_script`; read `document.cookie` via `evaluate_script` on both; assert cookie present in 1, absent in 2; write the script as plain synchronous JavaScript with no `await`, since Code Mode tool calls block until they return.
-- Expected signals: cookie set succeeds in instance 1; `getCookies` on instance 1 includes `bdg_test`; `getCookies` on instance 2 does NOT include `bdg_test`.
+- Expected signals: cookie set succeeds in instance 1; the `document.cookie` read on instance 1 includes `bdg_test`; the same read on instance 2 does NOT include `bdg_test`.
 - Desired user-visible outcome: A short report listing the cookie name in instance 1, "absent in instance 2", and "ISOLATION CONFIRMED" with a PASS verdict.
 - Pass/fail: PASS if all three signals hold; FAIL if the cookie set fails, instance 1 doesn't see the cookie, or instance 2 sees it (isolation broken).
 

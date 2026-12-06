@@ -5,7 +5,7 @@ trigger_phrases:
   - "could not find chrome"
   - "chrome path not found"
   - "CHROME_PATH"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Missing Browser
@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-When no Chrome/Chromium/Edge is resolvable, `bdg <url>` fails with a clear `Error: Could not find Chrome` naming the missing binary. Fix by setting `CHROME_PATH` (macOS: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; Linux: `/usr/bin/google-chrome`) and persisting it in the shell profile.
+When no Chrome/Chromium/Edge is resolvable, `bdg <url>` fails with a clear `Error: No Chrome installations detected`, or names the bad path when `CHROME_PATH` points at a file that does not exist. Fix by setting `CHROME_PATH` (macOS: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; Linux: `/usr/bin/google-chrome`) and persisting it in the shell profile.
 
 ---
 

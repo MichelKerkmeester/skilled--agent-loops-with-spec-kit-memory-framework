@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside skills show"
   - "aside skills install"
   - "aside aside-browser skill"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Site skills
@@ -20,7 +20,7 @@ Browses Aside's own site skills and installs Aside's own agent skill. A site ski
 
 The capability class is MUTATING for the group as a whole, because `aside skills install` writes files outside this repository. `aside skills list` and `aside skills show` are READ-ONLY.
 
-Only `aside skills list` was run here. It was recorded on 2.26.1206.512 on 2026-12-06. `aside skills show` and `aside skills install` were read from help and not run. Not yet run on 2.26.1206.512.
+`aside skills list` and `aside skills show slack` were recorded on 2.26.1206.512 on 2026-12-06. `aside skills install` was read from help and not run. Not yet run on 2.26.1206.512.
 
 ---
 
@@ -53,8 +53,9 @@ The `aside skills` group is new in 2.x. The 1.26 line shipped four subcommands a
 | File | Type | Role |
 |---|---|---|
 | `manual-testing-playbook/cli-lifecycle/help-fixture.md` | Manual playbook | ASD-002 captures the help that lists the `aside skills` group |
+| `manual-testing-playbook/cli-lifecycle/site-skills-browse.md` | Manual playbook | ASD-027 lists the site skills and prints one |
 
-No scenario yet exercises `aside skills show` or `aside skills install`.
+No scenario runs `aside skills install`, because it writes into coding agents and is operator-invoked.
 
 ---
 

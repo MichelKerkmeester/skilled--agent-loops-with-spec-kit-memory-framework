@@ -105,6 +105,24 @@ describe('read-only prompt that attaches to the operator\'s own Chrome', () => {
   });
 });
 
+describe('read-only prompt that names an Aside CLI surface', () => {
+  it('lifts the browser hub when a list, show or inspect verb meets an Aside noun', () => {
+    expect(readOnlyRouteAllowed('list my aside sessions and inspect the one that is still running.', skill('mcp-browser-use'))).toBe(true);
+    expect(readOnlyRouteAllowed('list the aside site skills and show me the gmail one.', skill('mcp-browser-use'))).toBe(true);
+    expect(readOnlyRouteAllowed('list the aside hosts and pick the remote machine to run on.', skill('mcp-browser-use'))).toBe(true);
+    expect(readOnlyRouteAllowed('tell me which aside account and profile my session would use.', skill('mcp-browser-use'))).toBe(true);
+  });
+
+  it('keeps the browser hub floored when aside is an ordinary word', () => {
+    expect(readOnlyRouteAllowed('explain why the allocator sets aside memory for the cache.', skill('mcp-browser-use'))).toBe(false);
+    expect(readOnlyRouteAllowed('list the tasks we set aside history for.', skill('mcp-browser-use'))).toBe(false);
+  });
+
+  it('keeps another skill gated on the same Aside prompt', () => {
+    expect(readOnlyRouteAllowed('list my aside sessions.', skill('sk-code'))).toBe(false);
+  });
+});
+
 describe('read-only prompt about the trigger index', () => {
   it('lets spec-kit answer an explain prompt about a trigger-index lookup', () => {
     expect(readOnlyRouteAllowed('explain which run-output files the trigger index omits.', skill('system-spec-kit'))).toBe(true);

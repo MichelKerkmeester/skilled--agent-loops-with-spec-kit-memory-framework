@@ -121,6 +121,12 @@
       "declaredBy": "sk-doc",
       "wonBy": "system-spec-kit",
       "reason": "A parent hub's mode packet is sk-doc's to author; system-spec-kit owns spec packets. sk-doc declares the phrase exactly and loses by 0.002 to the winner's 'packet' vocabulary, the same shape as 'operator validation'. Not resolvable by vocabulary; belongs to the lexical-lane work."
+    },
+    {
+      "phrase": "core web vitals",
+      "declaredBy": "mcp-browser-use",
+      "wonBy": "sk-code",
+      "reason": "Core Web Vitals names both a Lighthouse measurement and a frontend code fix. The hub keeps the phrase so a measurement request reaches Chrome DevTools at stage two, and sk-code ranking first for the bare phrase is the intended tie-break, as the hub ROUTER.md records."
     }
   ]
 }

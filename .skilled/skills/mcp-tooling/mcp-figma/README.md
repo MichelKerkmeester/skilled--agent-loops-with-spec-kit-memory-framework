@@ -8,7 +8,7 @@ trigger_phrases:
   - "render in figma"
   - "drive figma from the terminal"
   - "figma mcp"
-version: 1.1.12.0
+version: 1.1.13.0
 ---
 
 # mcp-figma
@@ -53,7 +53,7 @@ figma-ds-cli --version
 command -v figma-ds-cli
 ```
 
-This checkout prints `1.2.0`. The second command prints the path of the binary that answered. That path differs per machine. Any version at or above `1.2.0` carries safe connect, the daemon verbs, `extract` and `import`. npm publishes only a `1.0.0` build without them, so an older string means install from the silships repo first:
+This checkout prints `1.2.0`. The second command prints the path of the binary that answered. That path differs per machine. Any version at or above `1.2.0` carries safe connect, the daemon verbs, `extract` and `import`. The npm `1.0.0` build lacks them, so an older string means install from the silships repo first. npm has since also published `2.1.1` through `2.4.0` (checked 2026-12-06), which this skill has not verified.
 
 ```bash
 bash scripts/install.sh --source repo --force
@@ -216,7 +216,7 @@ This skill is the transport. It reads Figma and writes Figma. The `sk-design-md-
 |---|---|
 | README structure | `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/mcp-tooling/mcp-figma/README.md --type readme` reports zero issues |
 | Setup diagnostics | `bash .skilled/skills/mcp-tooling/mcp-figma/scripts/doctor.sh` prints a `✓` line for the platform, Node, the resolved binary, Figma Desktop and the registered `figma` manual. The daemon lines report no token, no PID file and a closed port until a connect runs |
-| Binary identity | `figma-ds-cli --version` prints `1.2.0` or newer, not the `1.0.0` npm build |
+| Binary identity | `figma-ds-cli --version` prints `1.2.0` or newer, not the `1.0.0` npm build. The npm `2.x` builds are not verified here |
 | Daemon health | `figma-ds-cli daemon status` prints `✓ Daemon is running on port 3456` after a connect |
 | Playbook | `manual-testing-playbook/manual-testing-playbook.md` holds 20 scenarios across 7 categories. The default set performs no destructive Figma write |
 

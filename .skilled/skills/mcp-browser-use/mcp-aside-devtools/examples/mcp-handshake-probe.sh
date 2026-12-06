@@ -23,16 +23,17 @@ echo "Probing 'aside mcp' over stdio (output: $out_file)"
 
 # Close stdin after the requests; a watchdog kills the child if it survives
 # EOF so the probe never hangs and never leaves a stray server process.
-(
-  { printf '%s\n' "$REQ_INIT"; sleep 1; printf '%s\n' "$REQ_NOTE" "$REQ_LIST"; sleep 3; } \
-    | aside mcp >"$out_file" 2>"$err_file"
-) &
+aside mcp >"$out_file" 2>"$err_file" \
+  < <(printf '%s\n' "$REQ_INIT"; sleep 1; printf '%s\n' "$REQ_NOTE" "$REQ_LIST"; sleep 3) &
 probe_pid=$!
 waited=0
 while kill -0 "$probe_pid" 2>/dev/null && [ "$waited" -lt 30 ]; do
   sleep 0.5
   waited=$((waited + 1))
 done
+# $! is `aside mcp` itself, so the signal reaches the server and not a wrapper.
+# Its own children go first, because a killed parent would orphan them.
+pkill -P "$probe_pid" 2>/dev/null || true
 kill "$probe_pid" 2>/dev/null || true
 wait "$probe_pid" 2>/dev/null || true
 
@@ -61,7 +62,7 @@ fi
 # the installed build differs from the build the docs were recorded on.
 absent=""
 for tool in exec repl browser_profiles memory_search; do
-  if ! grep -Eq "\"name\": ?\"$tool\"" "$out_file" 2>/dev/null; then
+  if ! grep -Eq "\"name\"[[:space:]]*:[[:space:]]*\"$tool\"" "$out_file" 2>/dev/null; then
     absent="$absent $tool"
   fi
 done

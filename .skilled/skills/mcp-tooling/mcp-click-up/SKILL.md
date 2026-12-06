@@ -175,7 +175,7 @@ Reference: `references/mcp-tools.md` and `mcp-servers/clickup-mcp/README.md`
 
 **Invocation via Code Mode.** Register the manual first, as the registration step above describes: `call_tool_chain` finds no `clickup_official` tools until that step runs. Call `mcp__code_mode__call_tool_chain` with one `code` string, not an array of `{tool, input}` records.
 Every server tool name already starts with `clickup_`. Its callable name repeats that prefix: `clickup_official.clickup_official_clickup_<tool>`.
-Top-level `await` is rejected, and a returned value comes back as `{}`. Wrap calls in an async function and print with `console.log`:
+Tool calls return their result directly. Code Mode wraps the code in an async function (`@utcp/code-mode` 1.2.12), so a top-level `await` runs and a returned value arrives intact in `result`. An earlier server build rejected top-level `await` and returned `{}`, so the pattern below, an async function that prints with `console.log`, works on both:
 ```typescript
 (async () => {
   const doc = await clickup_official.clickup_official_clickup_create_document({

@@ -5,7 +5,7 @@ trigger_phrases:
   - "bdg start session"
   - "open url in browser cli"
   - "start browser debugging session"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Session Start
@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`bdg <url> 2>&1` launches Chrome/Chromium and opens a CDP session against the given URL. Exactly one session is active at a time: `bdg` has no session-id, name, or selector option, so a second `bdg <url>` replaces the first.
+`bdg <url> 2>&1` launches Chrome/Chromium and opens a CDP session against the given URL. Exactly one session is active at a time: `bdg` has no session-id, name, or selector option, so a second `bdg <url>` fails with `Error: Session already running` until you run `bdg stop`.
 
 ---
 

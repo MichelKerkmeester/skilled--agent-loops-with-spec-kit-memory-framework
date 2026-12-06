@@ -10,7 +10,7 @@ trigger_phrases:
   - "figma code mode variable not found"
 importance_tier: "normal"
 contextType: "implementation"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Figma CLI Troubleshooting
@@ -172,7 +172,7 @@ $ figma-ds-cli daemon status
 # error: unknown command 'daemon'
 ```
 
-**Cause**: you have the **npm-published `figma-ds-cli@1.0.0`**, a minimal build. npm only ever published `1.0.0` (no `--safe`, no `daemon`, no `extract`/`import`/`a11y`/`slot`, ~12 commands total). The full surface this skill documents is **1.2.0**, which is **unpublished on npm** and exists only in the silships repo.
+**Cause**: you have the **npm-published `figma-ds-cli@1.0.0`**, a minimal build. The npm `1.0.0` build is minimal (no `--safe`, no `daemon`, no `extract`/`import`/`a11y`/`slot`, ~12 commands total). The full surface this skill documents is **1.2.0**, which was never published on npm and comes from the silships repo. npm has since also published `2.1.1` through `2.4.0` (checked 2026-12-06), which this skill has not verified.
 
 **Fix**:
 

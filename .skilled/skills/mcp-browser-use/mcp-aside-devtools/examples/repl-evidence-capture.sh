@@ -15,6 +15,9 @@
 #   url          page to open (default https://example.com)
 #   session-dir  folder relative to the REPL session folder, under ./tmp
 #                (default ./tmp)
+# Environment:
+#   ASIDE_AGENT_ID  name of the calling runtime, passed as --agent and shown
+#                   to the user in Aside (default other)
 # Exit codes: 0 artifact verified, 1 any step or verification failed.
 
 set -euo pipefail

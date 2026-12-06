@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside element screenshot"
   - "aside pdf"
 last_updated: "2026-12-06"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Screenshots, Element Captures, and PDF (DevTools parity)
@@ -16,7 +16,7 @@ version: 1.0.4.0
 
 Chrome DevTools' capture-screenshot, capture-full-size and capture-node commands cover a page image, a full-page image and a single-element image. `aside repl` exposes two page-level calls, `page.screenshot(options?)` and `page.pdf(options?)`, plus `annotatedScreenshot(page)` for an image with ref ids drawn on it. Recorded on 2.26.1206.512 on 2026-12-06: `page.screenshot({ path: './artifacts/probe.png' })` wrote 84,637 bytes that start with the PNG signature, and `page.pdf({ path: './artifacts/p.pdf' })` wrote a file that starts with `%PDF`. Section 5 of [`../../references/repl-api.md`](../../references/repl-api.md) is the current record. Section 3 of [`../../references/aside-2-0-research-2026-12-06.md`](../../references/aside-2-0-research-2026-12-06.md) lists the probes that were run.
 
-No per-element capture call is recorded on 2.26.1206.512. `annotatedScreenshot(page)` exists on the build as a function and was not called there. So the element-capture part of this page is a gap rather than a recorded capability. Not yet run on 2.26.1206.512.
+No per-element capture call is recorded on 2.26.1206.512. `annotatedScreenshot(page)` exists on the build as a function and was not called there. So element capture is documented but not recorded: the `repl` tool exposes `locator.screenshot(options?)`, which captures a single element and was not run on 2.26.1206.512. Not yet run on 2.26.1206.512.
 
 Capability class: MUTATING (writes artifacts to operator-directed paths). The honesty rule is unchanged. An artifact is proven by its bytes. A PNG is a non-empty file whose first four bytes are `89 50 4e 47`. A PDF starts with `%PDF`. A successful tool response never substitutes for the file check.
 

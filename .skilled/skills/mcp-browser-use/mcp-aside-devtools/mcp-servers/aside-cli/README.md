@@ -6,7 +6,7 @@ trigger_phrases:
   - "install aside"
   - "aside binary"
   - "aside curl installer"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # aside-cli
@@ -28,7 +28,7 @@ version: 1.0.3.0
 
 ### Why This Package Exists
 
-mcp-aside-devtools drives the real Aside command groups rather than reimplementing them. The 2.x groups are `aside exec`, `aside repl`, `aside mcp`, `aside session`, `aside host`, `aside account`, `aside memory`, `aside history`, `aside skills`, `aside guide`, `aside settings` and `aside update`. This folder is not vendored source: it is the install pointer the parent packet's `INSTALL-GUIDE.md` and `scripts/install.sh` align with. Distribution is a curl-piped installer. `npm install -g aside` and GitHub-package installs were researched and ruled out.
+mcp-aside-devtools drives the real Aside command groups rather than reimplementing them. The 2.x groups are `aside exec`, `aside repl`, `aside mcp`, `aside session`, `aside host`, `aside account`, `aside login`, `aside logout`, `aside memory`, `aside history`, `aside skills`, `aside guide`, `aside settings` and `aside update`. This folder is not vendored source: it is the install pointer the parent packet's `INSTALL-GUIDE.md` and `scripts/install.sh` align with. Distribution is a curl-piped installer. `npm install -g aside` and GitHub-package installs were researched and ruled out.
 
 ### What It Does
 

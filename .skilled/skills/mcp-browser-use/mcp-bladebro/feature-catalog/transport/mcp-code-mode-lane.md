@@ -6,7 +6,7 @@ trigger_phrases:
   - "bladebro mcp"
   - "bladebro code mode"
   - "bladebro call_tool_chain"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # MCP lane through Code Mode (bladebro mcp)
@@ -31,7 +31,7 @@ A Code Mode session that loaded the manual runs `list_tools()` or `search_tools(
 
 ### Synchronous Calls
 
-Code Mode wraps the code in a synchronous function, so a call is written as `return bladebro.bladebro_see({...})`. A call written with `await` failed with `await is only valid in async functions`. Browser work sits in `try/finally` so the stdio process closes.
+A tool call returns its result directly, so a call is written as `return bladebro.bladebro_see({...})`. On an earlier Code Mode server build a call written with `await` failed with `await is only valid in async functions`. `@utcp/code-mode` 1.2.12 wraps the code in an async function and accepts it. Browser work sits in `try/finally` so the stdio process closes.
 
 ### Parallel Isolated Sessions
 

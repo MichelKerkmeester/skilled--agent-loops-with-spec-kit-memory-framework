@@ -5,7 +5,7 @@ trigger_phrases:
   - "isolated browser instances"
   - "--isolated=true"
   - "cookie isolation cross instance"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Context Isolation
@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-Each chrome_devtools manual runs `chrome-devtools-mcp` with `--isolated=true`, giving every instance its own browser process with independent cookie and storage state. A cookie set in `chrome_devtools_1` never appears in `chrome_devtools_2`.
+The two isolated manuals, `chrome_devtools_1` and `chrome_devtools_2`, run `chrome-devtools-mcp` with `--isolated=true`, giving each its own browser process with independent cookie and storage state. A cookie set in `chrome_devtools_1` never appears in `chrome_devtools_2`.
 
 ---
 

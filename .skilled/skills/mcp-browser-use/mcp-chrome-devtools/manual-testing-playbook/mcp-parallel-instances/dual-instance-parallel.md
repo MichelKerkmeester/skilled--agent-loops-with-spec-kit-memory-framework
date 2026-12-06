@@ -1,7 +1,7 @@
 ---
 title: "BDG-015 -- Dual-instance parallel"
 description: "This scenario validates driving both isolated instances, `chrome_devtools_1` and `chrome_devtools_2`, from one `call_tool_chain` for `BDG-015`. It confirms each instance navigates and writes its own valid PNG."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BDG-015 -- Dual-instance parallel
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario validates one Code Mode run that drives two isolated MCP browser instances, `chrome_devtools_1` and `chrome_devtools_2`, for `BDG-015`. Each instance navigates to its own URL and writes its own screenshot file. A separate filesystem check confirms both files are valid PNGs. The calls run one after another. Code Mode wraps the code in a plain function, so a top-level `await` fails with `await is only valid in async functions`. Each tool call blocks until it returns, so `Promise.all` adds no concurrency and this scenario does not measure any. This scenario depends on CM-014..CM-016 (Chrome via Code Mode).
+This scenario validates one Code Mode run that drives two isolated MCP browser instances, `chrome_devtools_1` and `chrome_devtools_2`, for `BDG-015`. Each instance navigates to its own URL and writes its own screenshot file. A separate filesystem check confirms both files are valid PNGs. The calls run one after another. A tool call returns its result directly and needs no `await`. `@utcp/code-mode` 1.2.12 accepts a top-level `await`, and an earlier server build failed on one with `await is only valid in async functions`. Each tool call blocks until it returns, so `Promise.all` adds no concurrency and this scenario does not measure any. This scenario depends on CM-014..CM-016 (Chrome via Code Mode).
 
 ### Why This Matters
 

@@ -1,0 +1,1013 @@
+[
+  {
+    "id": "L1-1",
+    "source_id": "L1-1",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P0",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/recovery-and-failure/dead-mcp-process.md",
+    "line": "51",
+    "issue": "The recovery step runs `examples/mcp-handshake-probe.sh` relative to the working directory, but the playbook states the working directory is the project root (manual-testing-playbook.md:60), where no `examples/` directory exists, so the step dies with exit 127. Every other transport scenario uses the packet path (mcp-handshake.md:45, tools-list-discovery.md:45, four-tool-inventory.md:46, manual-testing-playbook.md:265).",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && bash examples/mcp-handshake-probe.sh \"${TMPDIR}/asd015-recovery\"; echo EXIT=$?",
+      "exit": 127,
+      "out": "bash: examples/mcp-handshake-probe.sh: No such file or directory\nEXIT=127"
+    },
+    "fix": {
+      "old": "5. `bash: bash examples/mcp-handshake-probe.sh /tmp/asd015-recovery` — fresh spawn recovers.",
+      "new": "5. `bash: bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/mcp-handshake-probe.sh /tmp/asd015-recovery` — fresh spawn recovers."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-1",
+    "source_id": "L2-1",
+    "lane": "L2",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P0",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/feature-catalog.md",
+    "line": "81",
+    "issue": "The documented raw-CDP form `bdg cdp <Method> ['<json>']` passes JSON as a second positional argument, which bdg 0.6.10 rejects as a usage error (exit 1). `bdg cdp` takes exactly one positional (the method); JSON parameters must go through `--params '<json>'`, the form every other doc in the packet uses.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && bdg cdp Emulation.setDeviceMetricsOverride '{\"width\":375,\"height\":667}'; echo exit=$?",
+      "exit": 1,
+      "out": "error: too many arguments for 'cdp'. Expected 1 argument but got 2.\nexit=1"
+    },
+    "fix": {
+      "old": "`bdg cdp <Method> ['<json>']` — execute any discovered CDP method with optional JSON parameters.",
+      "new": "`bdg cdp <Method> --params '<json>'` — execute any discovered CDP method, passing optional JSON parameters through `--params`."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-2",
+    "source_id": "L3-2",
+    "lane": "L3",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/manual-testing-playbook/mcp-parallel-instances/page-context-isolation.md",
+    "line": "27",
+    "issue": "The Objective and the Expected signals read the cookie from `getCookies` output on `chrome_devtools_1` and `chrome_devtools_2`. chrome-devtools-mcp 0.26.0 registers 36 tools and none is named getCookies; the same doc's Commands block (lines 50-56) and its Source Files row (line 97) already say the cookie is read with `evaluate_script` on `document.cookie`, so the Objective sends the operator to a tool that does not exist.",
+    "evidence": {
+      "cmd": "cd ~/.npm/_npx/4b37ef06ad5cc29b/node_modules/chrome-devtools-mcp && rg -o \"name: '[a-z_]+'\" -N build/src/tools/*.js | sed \"s/.*name: '//;s/'//\" | sort -u | tr '\\n' ' '",
+      "exit": 0,
+      "out": "click click_at close_page drag emulate evaluate_script execute_webmcp_tool fill fill_form get_console_message get_memory_snapshot_details get_network_request get_nodes_by_class get_tab_id handle_dialog hover install_extension lighthouse_audit list_extensions list_network_requests list_pages list_webmcp_tools load_memory_snapshot navigate_page new_page performance_analyze_insight performance_start_trace performance_stop_trace press_key reload_extension resize_page screencast_start screencast_stop select_page take_memory_snapshot take_screenshot take_snapshot trigger_extension_action type_text uninstall_extension upload_file wait_for "
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-2",
+    "source_id": "L4-2",
+    "lane": "L4",
+    "surface": "compiled-routing",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md",
+    "line": "44",
+    "issue": "The doc says the compiled router 'serves exactly eight parent hubs' and its Section 2 table lists eight; the same eight-hub claim recurs at lines 28, 83 and 118. The hub registry now holds nine entries, all with defaultOn true, and the ninth hub `system-skilled-bots` is compiled-serving with its own rollout child and activation manifest. Code: .skilled/bin/lib/compiled-routing/hub-registry.json, 009-parent-hub-rollout/011-system-skilled-bots/, 013-live-activation/activation/system-skilled-bots/manifest.json (servingAuthority 'compiled').",
+    "evidence": {
+      "cmd": "node -e \"const h=require('./.skilled/bin/lib/compiled-routing/hub-registry.json'); console.log(h.hubs.length+': '+h.hubs.map(x=>x.id).join(', '))\"",
+      "exit": 0,
+      "out": "9: sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, cli-classifier, sk-doc, sk-design, mcp-browser-use, system-skilled-bots"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-2",
+    "source_id": "L1-2",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "478",
+    "issue": "Scenario ASD-014 expects the doctor to print \"the official curl install command\", but scripts/doctor.sh never mentions curl (grep count 0); its missing-binary branch prints `Install (operator-invoked): bash scripts/install.sh, which verifies the pinned installer digest` (scripts/doctor.sh:43) and exits 0. A correct doctor run therefore fails this scenario's own pass criteria.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use/mcp-aside-devtools && grep -c curl scripts/doctor.sh; sed -n '43p' scripts/doctor.sh",
+      "exit": 1,
+      "out": "0\n  info \"Install (operator-invoked): bash scripts/install.sh, which verifies the pinned installer digest\""
+    },
+    "fix": {
+      "old": "the output includes the official curl install command as guidance only.",
+      "new": "the output includes the install pointer `bash scripts/install.sh` as guidance only."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-5",
+    "source_id": "L1-5",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/screenshots-and-pdf.md",
+    "line": "19",
+    "issue": "The page calls element capture \"a gap\", which per SKILL.md's status vocabulary means no Aside equivalent. Element capture exists on 2.26.1206.512: `page.locator(...).screenshot()` is a function in the CLI REPL sandbox and the `repl` tool documents `locator.screenshot(options?)` (references/discovery-fixture-2026-07-16.json). It is unprobed, not absent, so the label should be documented-but-not-recorded.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && aside repl --agent other --title \"locator screenshot probe\" --file \"${TMPDIR}/l1-locator-probe.js\"",
+      "exit": 0,
+      "out": "{\"locatorScreenshot\":\"function\",\"error\":\"Selector \\\"h1\\\" not found\"} — the method resolves and runs; only the test selector was missing."
+    },
+    "fix": {
+      "old": "So the element-capture part of this page is a gap rather than a recorded capability.",
+      "new": "So element capture is documented but not recorded: the `repl` tool exposes `locator.screenshot(options?)`, which captures a single element and was not run on 2.26.1206.512."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-6",
+    "source_id": "L1-6",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md",
+    "line": "35",
+    "issue": "`aside session delete <id>` without `--yes` is rejected in non-interactive mode; the CLI exits 2 and prints \"Can't delete session ... without --yes\". `aside session --help` shows `aside session delete ses_01HQ7B --yes`, and references/session-management.md:61 records the `--yes` form. The page presents the bare form as the way to delete.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && bash -c 'aside session delete ses_doesnotexist1234; echo EXIT=$?'",
+      "exit": 0,
+      "out": "Error: Can't delete session ses_doesnotexist1234 without --yes in non-interactive mode.\n  aside session delete ses_doesnotexist1234 --yes\nEXIT=2"
+    },
+    "fix": {
+      "old": "`aside session delete <id>` deletes it.",
+      "new": "`aside session delete <id> --yes` deletes it."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-7",
+    "source_id": "L1-7",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/dom-inspection.md",
+    "line": "30",
+    "issue": "The published run `aside repl --agent other --title \"Inspect the DOM\" --file dom.js` is followed by a script whose first call is `snapshot(page, { interactive: true })` with no `openTab` or attach. A fresh `aside repl --file` process starts with `page` null (aside repl --help: \"page starts unset\"; repl-api.md:45), so the script throws immediately. The sibling parity pages open a tab first (console-and-network-capture.md:36, cookies-and-storage.md:36, screenshots-and-pdf.md:32).",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && printf 'const s1 = await snapshot(page, { interactive: true });\\nconsole.log(s1.tree);\\n' > \"${TMPDIR}/l1-dom-probe.js\" && aside repl --agent other --title \"dom probe\" --file \"${TMPDIR}/l1-dom-probe.js\"",
+      "exit": 0,
+      "out": "TypeError: Cannot read properties of null (reading 'url')\n    at <eval> (repl.js:1:26)\n[error | 13ms]"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-8",
+    "source_id": "L1-8",
+    "lane": "L1",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/intra-routing-recall/repl.md",
+    "line": "84",
+    "issue": "The expected step-3 output lists two REPL resources, but ROUTER.md:96 maps REPL to three: `references/repl-api.md`, `references/aside-cli-reference.md` and `references/session-management.md`. The frontmatter (lines 8-10) and the prose \"names exactly ... and ...\" repeat the same two-resource claim, so an operator running the documented command sees three entries and, by this page's Fail rule, reports a resource-map drift that does not exist.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use/mcp-aside-devtools && rg -n '^    \"REPL\": \\[' ROUTER.md",
+      "exit": 0,
+      "out": "96:    \"REPL\": [\"references/repl-api.md\", \"references/aside-cli-reference.md\", \"references/session-management.md\"],"
+    },
+    "fix": {
+      "old": "output shows `\"REPL\": [\"references/aside-cli-reference.md\", \"references/session-management.md\"]`.",
+      "new": "output shows `\"REPL\": [\"references/repl-api.md\", \"references/aside-cli-reference.md\", \"references/session-management.md\"]`."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-9",
+    "source_id": "L1-9",
+    "lane": "L1",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/intra-routing-recall/holdout-repl.md",
+    "line": "60",
+    "issue": "\"`RESOURCE_MAP[\"REPL\"]` names exactly `references/aside-cli-reference.md` and `references/session-management.md`\" is false: ROUTER.md:96 declares three REPL resources, including `references/repl-api.md`. The frontmatter (lines 8-10) and the pass rule (line 46, \"both mapped resources exist\") check only two of the three files the router loads.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use/mcp-aside-devtools && rg -n '^    \"REPL\": \\[' ROUTER.md",
+      "exit": 0,
+      "out": "96:    \"REPL\": [\"references/repl-api.md\", \"references/aside-cli-reference.md\", \"references/session-management.md\"],"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-2",
+    "source_id": "L2-2",
+    "lane": "L2",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/INSTALL-GUIDE.md",
+    "line": "459",
+    "issue": "The Linux sandbox remedy tells the reader to export `CHROME_FLAGS`, but bdg 0.6.10 never reads that variable and has no option for extra Chrome arguments; the only browser env var it honours is `CHROME_PATH`. The same no-op appears at lines 464, 469 (CI/CD flags), 868 and 929-932, so the prescribed fix leaves the namespace error in place.",
+    "evidence": {
+      "cmd": "cd /opt/homebrew/lib/node_modules/browser-debugger-cli && grep -rho \"process\\.env\\['[A-Z_]*'\\]\" dist --include=\"*.js\" | sort -u | grep -i chrome",
+      "exit": 0,
+      "out": "process.env['CHROME_PATH']"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-3",
+    "source_id": "L3-3",
+    "lane": "L3",
+    "surface": "D27",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-code-mode/SKILL.md",
+    "line": "106",
+    "issue": "Step 3 states `The code runs inside a non-async function` and that `A top-level await fails with \"await is only valid in async functions\"`. The server wraps every script in an async IIFE and awaits an inner async function around the user code: `(async function(){ try { const __result = await (async function(){ ${code} })(); __resolveResult(...) } ... })()`. Top-level await therefore parses and runs, and the body's return value is resolved back to the caller; a probe of that exact wrapper shape returned 7 instead of raising.",
+    "evidence": {
+      "cmd": "sed -n '178,189p' .skilled/skills/mcp-code-mode/mcp-server/node_modules/@utcp/code-mode/dist/index.js",
+      "exit": 0,
+      "out": "      const wrappedCode = `\n        (async function() {\n          try {\n            const __result = await (async function() {\n              ${code}\n            })();\n            __resolveResult.applySync(undefined, [JSON.stringify({ __result: __result === undefined ? null : __result })]);"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-3",
+    "source_id": "L2-3",
+    "lane": "L2",
+    "surface": "D3",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/recovery-and-troubleshooting/sandbox-errors.md",
+    "line": "17",
+    "issue": "Two of the four ordered fixes are `CHROME_FLAGS=\"--disable-setuid-sandbox\"` and `CHROME_FLAGS=\"--no-sandbox\"`, but bdg 0.6.10 does not read `CHROME_FLAGS` at all (only `CHROME_PATH` among browser env vars) and exposes no flag for extra Chrome arguments, so following steps 2 and 3 does not clear the namespace error.",
+    "evidence": {
+      "cmd": "cd /opt/homebrew/lib/node_modules/browser-debugger-cli && grep -rho \"process\\.env\\['[A-Z_]*'\\]\" dist --include=\"*.js\" | sort -u | grep -i chrome",
+      "exit": 0,
+      "out": "process.env['CHROME_PATH']"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-4",
+    "source_id": "L3-4",
+    "lane": "L3",
+    "surface": "D30",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-tooling/mcp-click-up/references/mcp-tools.md",
+    "line": "306",
+    "issue": "The doc says `In this repository's Code Mode, top-level await is rejected, and a value returned from an async function comes back as {}`. The same async-IIFE wrapper runs the code and resolves its return value to the caller (`__resolveResult` with `__result`), so top-level await works and a returned value arrives intact; the advice to wrap calls in an async function is only needed to get a return value, not to avoid a rejection.",
+    "evidence": {
+      "cmd": "node --input-type=module -e 'const code = \"const x = await Promise.resolve(7); return x;\"; const wrapped = `(async function(){ const __result = await (async function(){ ${code} })(); return __result; })()`; console.log(\"resolved:\", await new Function(\"return \" + wrapped)());'",
+      "exit": 0,
+      "out": "resolved: 7"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-4",
+    "source_id": "L2-4",
+    "lane": "L2",
+    "surface": "D4",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/cli-bdg-lifecycle/session-start.md",
+    "line": "17",
+    "issue": "A second `bdg <url>` does not replace the running session. bdg 0.6.10 refuses the start through the daemon (`SESSION_ALREADY_RUNNING`) and prints `Error: Session already running` with `Stop and restart: bdg stop && bdg <url>`, then exits non-zero; the first session stays untouched until `bdg stop`.",
+    "evidence": {
+      "cmd": "grep -o \"Error: Session already running\\|Stop and restart: bdg stop && bdg <url>\" /opt/homebrew/lib/node_modules/browser-debugger-cli/dist/ui/messages/errors.js | sort -u",
+      "exit": 0,
+      "out": "Error: Session already running\nStop and restart: bdg stop && bdg <url>"
+    },
+    "fix": {
+      "old": "so a second `bdg <url>` replaces the first.",
+      "new": "so a second `bdg <url>` fails with `Error: Session already running` until you run `bdg stop`."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-5",
+    "source_id": "L2-5",
+    "lane": "L2",
+    "surface": "D5",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/manual-testing-playbook/dom-and-screenshot/eval-javascript.md",
+    "line": "67",
+    "issue": "`bdg dom eval` is not limited to port 9222: the command declares `-p, --port` (default 9222) and the handler validates it and passes it to `verifyTargetExists(metadata, port)`, then drives the tab over the session's own `webSocketDebuggerUrl`. A session started with `-p <other port>` works as `bdg dom eval --port <session port> \"...\"`; the doc instead denies the flag and prescribes restarting the session without `-p`.",
+    "evidence": {
+      "cmd": "bdg dom eval --help | grep -E '^Usage|-p, --port'",
+      "exit": 0,
+      "out": "Usage: bdg dom eval [options] <script>\n  -p, --port <number>  Chrome debugging port (default: 9222)"
+    },
+    "fix": {
+      "old": "In bdg 0.6.10, `dom eval` only finds the tab on port 9222.",
+      "new": "In bdg 0.6.10, `dom eval` looks for the tab on port 9222 unless you pass `--port <session port>`."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-1",
+    "source_id": "L3-1",
+    "lane": "L3",
+    "surface": "D8",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/manual-testing-playbook/recovery-and-failure/invalid-url.md",
+    "line": "15",
+    "issue": "The doc says `bdg not-a-url` is `a string that does not parse as a URL` and that it `exits non-zero` with a URL parse failure in stderr; the Pass condition is `exit code != 0`. bdg 0.6.10 normalizes any bare token by prepending `http://` (dist/utils/url.js, normalizeUrl + validateUrl returns valid for `not-a-url`), so the run exits 0, prints `Session Started` and `Target: http://not-a-url/`, and the scenario can never pass as written.",
+    "evidence": {
+      "cmd": "timeout 45 bdg --headless not-a-url >/tmp/bdg-out.txt 2>/tmp/bdg-err.txt; echo EXIT=$?; head -8 /tmp/bdg-err.txt",
+      "exit": 0,
+      "out": "EXIT=0\n[bdg] Starting daemon...\n[bdg] Daemon started successfully\n\nSession Started\n\nTarget: http://not-a-url/"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-1",
+    "source_id": "L4-1",
+    "lane": "L4",
+    "surface": "figma-to-code",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/sk-code/sk-code-frontend/references/figma-to-code.md",
+    "line": "187",
+    "issue": "The reference says `aside repl` runs 'only on macOS'. The Aside CLI installs and runs on macOS and Linux, and on Linux it drives an Aside app on another machine. Code: mcp-aside-devtools/references/aside-cli-reference.md:28 ('a standalone CLI for macOS and Linux'), scripts/install.sh:65-70 (Darwin|Linux platform gate, x64/aarch64), scripts/doctor.sh:21-24, INSTALL-GUIDE.md:69.",
+    "evidence": {
+      "cmd": "rg -n \"CLI for macOS and Linux\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-cli-reference.md",
+      "exit": 0,
+      "out": "28:Aside is an AI browser with a standalone CLI for macOS and Linux. This file records the command surface of build `2.26.1206.512` ..."
+    },
+    "fix": {
+      "old": "because `aside repl` runs on the user's signed-in account, and only on macOS.",
+      "new": "because `aside repl` runs on the user's signed-in account, on macOS or on Linux, where the CLI drives an Aside app on another machine."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C1",
+    "source_id": "C1",
+    "lane": "critic",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/references/troubleshooting.md",
+    "line": "204",
+    "issue": "The canonical \"Browser not found\" section quotes `Error: Could not find Chrome/Chromium executable` as the symptom a `bdg <url>` run prints, but bdg 0.6.10 contains no such string (0 files in the installed package). With nothing resolvable it prints `Error: No Chrome installations detected`, and a bad `CHROME_PATH` prints `Chrome binary override (CHROME_PATH) points to \"<path>\", but that file does not exist.`, so the diagnosis section starts from a line the CLI never emits.",
+    "evidence": {
+      "cmd": "cd /opt/homebrew/lib/node_modules/browser-debugger-cli && grep -rl \"Could not find Chrome/Chromium executable\" dist | wc -l; grep -n \"No Chrome installations detected\" dist/ui/messages/chrome.js",
+      "exit": 0,
+      "out": "0\n23:        lines.push('Error: No Chrome installations detected\\n');"
+    },
+    "fix": {
+      "old": "Error: Could not find Chrome/Chromium executable",
+      "new": "Error: No Chrome installations detected"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C2",
+    "source_id": "C2",
+    "lane": "critic",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/README.md",
+    "line": "217",
+    "issue": "The packet README's troubleshooting table quotes the same nonexistent `Error: Could not find Chrome/Chromium executable`. bdg 0.6.10 prints `Error: No Chrome installations detected` when no browser resolves, so the row documents a symptom no run produces and points the reader at it from `references/troubleshooting.md`.",
+    "evidence": {
+      "cmd": "cd /opt/homebrew/lib/node_modules/browser-debugger-cli && grep -rl \"Could not find Chrome/Chromium executable\" dist | wc -l",
+      "exit": 0,
+      "out": "0"
+    },
+    "fix": {
+      "old": "`Error: Could not find Chrome/Chromium executable`",
+      "new": "`Error: No Chrome installations detected`"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C3",
+    "source_id": "C3",
+    "lane": "critic",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-code-mode/README.md",
+    "line": "173",
+    "issue": "The shared transport README introduces the hub as dispatching its modes in the order \"Chrome DevTools, Aside and Bladebro\", which contradicts the Aside-first contract every hub file now carries: mcp-browser-use/SKILL.md section 1 lists Aside first, README.md:46 gives the tie-break as Aside, then Bladebro, then Chrome DevTools, and hub-router.json tieBreak matches. A reader of the Code Mode doc takes Chrome DevTools for the first choice.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && rg -n -A5 '\"tieBreak\"' .skilled/skills/mcp-browser-use/hub-router.json | head -7",
+      "exit": 0,
+      "out": "    \"tieBreak\": [\n      \"mcp-aside-devtools\",\n      \"mcp-bladebro\",\n      \"mcp-chrome-devtools\"\n    ],"
+    },
+    "fix": {
+      "old": "The [mcp-browser-use](../mcp-browser-use/SKILL.md) hub dispatches three browser modes: Chrome DevTools, Aside and Bladebro.",
+      "new": "The [mcp-browser-use](../mcp-browser-use/SKILL.md) hub dispatches three browser modes in tie-break order: Aside first, then Bladebro, then Chrome DevTools."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-15",
+    "source_id": "L1-15",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/INSTALL-GUIDE.md",
+    "line": "164",
+    "issue": "The step says the cited fixture \"lists four registry names in the dotted `{manual}.{server}.{tool}` form\", but references/discovery-fixture-2026-12-06.json stores only bare MCP names (`browser_profiles`, `repl`, `memory_search`, `exec`) and contains no `aside.aside.*` string, so the verification a reader runs on that file finds no dotted names. The dotted names come from the separate Code Mode `list_tools()` run recorded at references/aside-2-0-research-2026-12-06.md:63.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && jq -r '.modes.default[].name' .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/discovery-fixture-2026-12-06.json; rg -c 'aside\\.aside' .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/discovery-fixture-2026-12-06.json",
+      "exit": 1,
+      "out": "browser_profiles\nrepl\nmemory_search\nexec\nno dotted names"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-16",
+    "source_id": "L1-16",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-online-research-2026-07-17.md",
+    "line": "51",
+    "issue": "The bullet still presents the removed global `--session` flag as the way to continue a session and labels it CONFIRMED against \"the version-pinned surface already captured in aside-cli-reference.md\". Build 2.26.1206.512 has no `--session` flag (aside --help contains none), and the referenced file now says the flag is gone in 2.x (aside-cli-reference.md:32); continuation is `aside session resume <id>`.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && aside --help 2>&1 | grep -c -- '--session'; rg -n 'That flag is gone in 2.x' .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-cli-reference.md",
+      "exit": 1,
+      "out": "0\n32:The 1.26 line and earlier had four subcommands (`account`, `exec`, `repl`, `mcp`) and a global `--session` flag. That flag is gone in 2.x."
+    },
+    "fix": {
+      "old": "- `aside --session <session-id> \"<task>\"` — continue an existing session. [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)",
+      "new": "- `aside session resume <session-id> \"<task>\"` — continue an existing session. The 2.x build has no global `--session` flag. [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-17",
+    "source_id": "L1-17",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/mcp-servers/aside-cli/README.md",
+    "line": "31",
+    "issue": "The enumeration claims to be \"The 2.x groups\" but omits `aside login` and `aside logout`, which the installed build lists as top-level commands (aside --help lines 53 and 55) and which the packet counts among the ten newer groups (manual-testing-playbook/cli-lifecycle/help-fixture.md:21).",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && aside --help 2>&1 | grep -nE '^  (login|logout)'",
+      "exit": 0,
+      "out": "53:  login [options]             Sign the CLI in by confirming a code in Settings >\n55:  logout                      Sign the CLI out and revoke its credentials"
+    },
+    "fix": {
+      "old": "The 2.x groups are `aside exec`, `aside repl`, `aside mcp`, `aside session`, `aside host`, `aside account`, `aside memory`, `aside history`, `aside skills`, `aside guide`, `aside settings` and `aside update`.",
+      "new": "The 2.x groups are `aside exec`, `aside repl`, `aside mcp`, `aside session`, `aside host`, `aside account`, `aside login`, `aside logout`, `aside memory`, `aside history`, `aside skills`, `aside guide`, `aside settings` and `aside update`."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-18",
+    "source_id": "L1-18",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/repl-evidence/repl-screenshot-artifact.md",
+    "line": "73",
+    "issue": "The supplemental check names `examples/repl-evidence-capture.sh` relative to the project root, where no `examples/` directory exists, so the command cannot run; the same page's source table (line 91) and every other example reference use the packet path.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && ls examples/repl-evidence-capture.sh; test -e .skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/repl-evidence-capture.sh && echo OK full path exists",
+      "exit": 0,
+      "out": "ls: examples/repl-evidence-capture.sh: No such file or directory\nOK full path exists"
+    },
+    "fix": {
+      "old": "- Run `examples/repl-evidence-capture.sh` and compare its PASS line with the step 2 JSON.",
+      "new": "- Run `.skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/repl-evidence-capture.sh` and compare its PASS line with the step 2 JSON."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-3",
+    "source_id": "L1-3",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "81",
+    "issue": "The capture-hygiene sentence cites the wrong rule. SKILL.md ALWAYS rule 6 is the single-writer/stderr rule (SKILL.md:161); the rule that keeps captures out of the repository and redacts values is ALWAYS rule 8 (SKILL.md:163).",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use/mcp-aside-devtools && rg -n '^[68]\\. ' SKILL.md",
+      "exit": 0,
+      "out": "161:6. Keep a single-writer rule per account and profile, and capture stderr with `2>&1`.\n163:8. Keep captures out of the repository and out of replies. ..."
+    },
+    "fix": {
+      "old": "(SKILL.md ALWAYS rule 6)",
+      "new": "(SKILL.md ALWAYS rule 8)"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-4",
+    "source_id": "L1-4",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/cookies-and-storage.md",
+    "line": "21",
+    "issue": "Same wrong cross-reference: the \"record names and keys only\" instruction is SKILL.md ALWAYS rule 8 (SKILL.md:163), not rule 6 (SKILL.md:161, the single-writer rule).",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use/mcp-aside-devtools && rg -n '^[68]\\. ' SKILL.md",
+      "exit": 0,
+      "out": "161:6. Keep a single-writer rule per account and profile, and capture stderr with `2>&1`.\n163:8. Keep captures out of the repository and out of replies. Cookie and storage reads, network captures, ..."
+    },
+    "fix": {
+      "old": "(SKILL.md ALWAYS rule 6)",
+      "new": "(SKILL.md ALWAYS rule 8)"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-7",
+    "source_id": "L3-7",
+    "lane": "L3",
+    "surface": "D15",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/references/troubleshooting.md",
+    "line": "270",
+    "issue": "The version_confirmed step annotates `bdg --version 2>&1` output as `✓ v1.0.0`. The pinned and installed binary prints `0.6.10` with no `v` prefix, and browser-debugger-cli has no 1.0.0 release at all (npm latest is 0.23.0), so the sample shows output the skill's own install command never produces.",
+    "evidence": {
+      "cmd": "bdg --version; npm view browser-debugger-cli version",
+      "exit": 0,
+      "out": "0.6.10\n0.23.0"
+    },
+    "fix": {
+      "old": "✓ v1.0.0",
+      "new": "✓ 0.6.10"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-10",
+    "source_id": "L1-10",
+    "lane": "L1",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/intra-routing-recall/holdout-repl.md",
+    "line": "56",
+    "issue": "\"`snapshot` is the sole literal `INTENT_SIGNALS[\"REPL\"]` keyword present\" is false under the router's own matching rule: ROUTER.md:137 matches with `if keyword in text`, and the prompt says \"replayed\", which contains the REPL keyword `repl`. Two REPL keywords hit, so the scenario scores 8, not 4. The page's step 3 hides this by grepping with `-ow`.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use/mcp-aside-devtools && rg -n 'if keyword in text:' ROUTER.md; python3 -c \"p='Step through the page in exact scripted order and snapshot every state so the run can be replayed identically as proof.'.lower(); print([k for k in ['repl','snapshot'] if k in p])\"",
+      "exit": 0,
+      "out": "137:            if keyword in text:\n['repl', 'snapshot']"
+    },
+    "fix": {
+      "old": "prompt; `snapshot` is the sole literal `INTENT_SIGNALS[\"REPL\"]` keyword present, so `REPL` scores",
+      "new": "prompt; `snapshot` and `repl` (matched inside `replayed`) are the two literal `INTENT_SIGNALS[\"REPL\"]` keywords present, so `REPL` scores"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-11",
+    "source_id": "L1-11",
+    "lane": "L1",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/intra-routing-recall/mcp.md",
+    "line": "32",
+    "issue": "\"`MCP` is the one intent whose declared set has three entries instead of two\" is false: ROUTER.md:96 gives REPL three entries and ROUTER.md:99 gives MCP three, so two intents have three-resource sets, not one.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use/mcp-aside-devtools && rg -n '^    \"(REPL|MCP)\": \\[' ROUTER.md",
+      "exit": 0,
+      "out": "96:    \"REPL\": [\"references/repl-api.md\", \"references/aside-cli-reference.md\", \"references/session-management.md\"],\n99:    \"MCP\": [\"references/mcp-wiring.md\", \"references/session-management.md\", \"assets/utcp-aside-manual.md\"],"
+    },
+    "fix": {
+      "old": "`MCP` is the one intent whose declared set has three entries",
+      "new": "`MCP` is one of the two intents, with `REPL`, whose declared set has three entries"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-12",
+    "source_id": "L1-12",
+    "lane": "L1",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/benchmark/README.md",
+    "line": "11",
+    "issue": "The page presents itself as the index of the hub's benchmark runs but lists only 3 of the 7 run folders that exist. The four 2026-11-24 two-stage runs (compiled, --follow-up, --p2-triage, --second-follow-up) are missing, including the p2-triage run that reports/README.md:26 records as superseding the listed 2026-11-21 run, so a reader takes a superseded run for the current one.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled/.skilled/skills/mcp-browser-use && ls benchmark/reports/compiled-routing/; rg -n '^\\| 2026-11-24' benchmark/reports/README.md | head -2",
+      "exit": 0,
+      "out": "2026-11-21--two-stage-replay--compiled\n2026-11-24--two-stage-replay--compiled\n2026-11-24--two-stage-replay--compiled--follow-up\n2026-11-24--two-stage-replay--compiled--p2-triage\n2026-11-24--two-stage-replay--compiled--second-follow-up\n26:| 2026-11-24 | ...--p2-triage/ ... 55 PASS, 1 FAIL"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-13",
+    "source_id": "L1-13",
+    "lane": "L1",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/benchmark/README.md",
+    "line": "34",
+    "issue": "The verdict states the admission check \"reports 7 pass and 0 drift\", but the playbook now holds eight hub-routing scenarios (MT-014 was added in hub v1.2.0.0) and the check prints \"8 pass, 0 drift, 0 stale, 0 n/a\".",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && node .skilled/bin/compiled-route-admission.cjs --hub mcp-browser-use | tail -2",
+      "exit": 0,
+      "out": "  mcp-browser-use             pass                    8 pass, 0 drift, 0 stale, 0 n/a\nEvery hub passes the admission check."
+    },
+    "fix": {
+      "old": "reports 7 pass and 0 drift.",
+      "new": "reports 8 pass, 0 drift and 0 stale."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-14",
+    "source_id": "L1-14",
+    "lane": "L1",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/holdout-agentic-browser.md",
+    "line": "22",
+    "issue": "\"Bare agentic phrasing is discovery-only in `hub-router.json`\" is false. The only discovery class is `hub-identity` (hub-router.json:23-25); agentic wording is scoring vocabulary, with \"agentic browser\" in `generic-browser-work` (which scores Aside) and \"agentic signed-in\"/\"agentic branching\" in `bladebro-workflow`. This prompt defers because it matches no keyword at all.",
+    "evidence": {
+      "cmd": "cd ~/MEGA/Development/Skilled && node .skilled/bin/compiled-route.cjs --hub mcp-browser-use --prompt \"agentic browser\"",
+      "exit": 0,
+      "out": "{\"hubId\":\"mcp-browser-use\",\"action\":\"route\",\"selectionKind\":\"single\",\"targets\":[{\"workflowMode\":\"mcp-aside-devtools\",...}]}"
+    },
+    "fix": {
+      "old": "Bare agentic phrasing is discovery-only in `hub-router.json`, so the hub defers and asks the caller to name the outcome.",
+      "new": "This wording matches no keyword in `hub-router.json`, where `agentic browser` scores Aside and `agentic signed-in` scores Bladebro, so the hub defers and asks the caller to name the outcome."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-8",
+    "source_id": "L2-8",
+    "lane": "L2",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/INSTALL-GUIDE.md",
+    "line": "866",
+    "issue": "The troubleshooting table quotes `Error: Could not find Chrome`, which bdg 0.6.10 never prints. The real diagnostics are `Error: No Chrome installations detected` when nothing is installed, and the `Chrome binary override (CHROME_PATH) points to ...` errors when `CHROME_PATH` is wrong.",
+    "evidence": {
+      "cmd": "grep -rl \"Could not find Chrome\" /opt/homebrew/lib/node_modules/browser-debugger-cli/dist | wc -l; grep -n \"No Chrome installations detected\" /opt/homebrew/lib/node_modules/browser-debugger-cli/dist/ui/messages/chrome.js",
+      "exit": 0,
+      "out": "       0\n23:        lines.push('Error: No Chrome installations detected\\n');"
+    },
+    "fix": {
+      "old": "| `Error: Could not find Chrome` | Chrome path not set or binary missing | Set `CHROME_PATH` env var. See path examples below |",
+      "new": "| `Error: No Chrome installations detected` | Chrome path not set or binary missing | Set `CHROME_PATH` env var. See path examples below |"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-6",
+    "source_id": "L3-6",
+    "lane": "L3",
+    "surface": "D34",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-tooling/mcp-figma/README.md",
+    "line": "56",
+    "issue": "The doc states `npm publishes only a 1.0.0 build without them`, and line 219 plus references/troubleshooting.md:175 repeat that npm only ever published 1.0.0. The registry now lists 1.0.0 and 2.1.1, 2.1.2, 2.2.0, 2.2.1, 2.3.0, 2.4.0 from the same silships repository, so `npm i -g figma-ds-cli` installs 2.4.0, not the minimal 1.0.0 the doc warns about.",
+    "evidence": {
+      "cmd": "npm view figma-ds-cli versions --json; npm view figma-ds-cli repository.url maintainers",
+      "exit": 0,
+      "out": "[\"1.0.0\",\"2.1.1\",\"2.1.2\",\"2.2.0\",\"2.2.1\",\"2.3.0\",\"2.4.0\"]\nrepository.url = 'git+https://github.com/silships/figma-cli.git'\nmaintainers = 'silships <sbormueller@gmail.com>'"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-5",
+    "source_id": "L3-5",
+    "lane": "L3",
+    "surface": "D38",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-tooling/mcp-mobbin/ROUTER.md",
+    "line": "80",
+    "issue": "The routing map describes `references/tool-surface.md` as `the one-tool surface`. The packet documents three live tools (`search_screens`, `search_flows`, `search_sections`) and its own SKILL.md calls the live three-tool surface a supersession of the one-tool baseline.",
+    "evidence": {
+      "cmd": "rg -n \"THREE read tools|three-tool surface|one-tool\" .skilled/skills/mcp-tooling/mcp-mobbin/references/tool-surface.md .skilled/skills/mcp-tooling/mcp-mobbin/SKILL.md",
+      "exit": 0,
+      "out": "SKILL.md:19:> `list_tools` returned **THREE** read tools. Registry names are `mobbin.mobbin.{search_screens,search_flows,search_sections}` (dot-separated).\nSKILL.md:99:### The live three-tool surface (supersedes the one-tool baseline, 2026-07-16)\nreferences/tool-surface.md:25:- `list_tools` returned **THREE read tools**: registry names `mobbin.mobbin.search_screens`, `mobbin.mobbin.search_flows` and `mobbin.mobbin.search_sections`"
+    },
+    "fix": {
+      "old": "the one-tool surface, args, response shape",
+      "new": "the three-tool surface, args, response shape"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-6",
+    "source_id": "L2-6",
+    "lane": "L2",
+    "surface": "D6",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/feature-catalog.md",
+    "line": "71",
+    "issue": "`bdg cdp --describe <domain>` returns domain metadata (description, command and event counts) plus a nextStep pointing at `bdg cdp <Domain> --list`; it returns no method signatures. Signatures and parameters come from `--list` on the domain or from `--describe <Method>`.",
+    "evidence": {
+      "cmd": "bdg cdp --describe Page",
+      "exit": 0,
+      "out": "{\n  \"type\": \"domain\",\n  \"domain\": \"Page\",\n  \"description\": \"Actions and events related to the inspected page belong to the page domain.\",\n  \"commands\": 61,\n  \"events\": 28,\n  \"nextStep\": \"Use: bdg cdp Page --list (to see all methods)\"\n}"
+    },
+    "fix": {
+      "old": "`bdg cdp --describe <domain|method>` — method signatures for a domain, or parameters and return type for one method.",
+      "new": "`bdg cdp --describe <domain|method>` — domain metadata (description, command and event counts) for a domain, or parameters and return type for one method."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-7",
+    "source_id": "L2-7",
+    "lane": "L2",
+    "surface": "D7",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/recovery-and-troubleshooting/missing-browser.md",
+    "line": "17",
+    "issue": "bdg 0.6.10 never emits `Error: Could not find Chrome`; the string does not exist in the package. With nothing resolvable it prints `Error: No Chrome installations detected`, and a bad `CHROME_PATH` produces `Chrome binary override (CHROME_PATH) points to \"<path>\", but that file does not exist.`",
+    "evidence": {
+      "cmd": "grep -rl \"Could not find Chrome\" /opt/homebrew/lib/node_modules/browser-debugger-cli/dist | wc -l; grep -n \"No Chrome installations detected\" /opt/homebrew/lib/node_modules/browser-debugger-cli/dist/ui/messages/chrome.js",
+      "exit": 0,
+      "out": "       0\n23:        lines.push('Error: No Chrome installations detected\\n');"
+    },
+    "fix": {
+      "old": "`bdg <url>` fails with a clear `Error: Could not find Chrome` naming the missing binary.",
+      "new": "`bdg <url>` fails with a clear `Error: No Chrome installations detected`, or names the bad path when `CHROME_PATH` points at a file that does not exist."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-9",
+    "source_id": "L2-9",
+    "lane": "L2",
+    "surface": "D8",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/recovery-and-troubleshooting/port-conflict.md",
+    "line": "17",
+    "issue": "bdg 0.6.10 pre-reserves the port and converts the internal `EADDRINUSE` into its own message, so a user never sees `EADDRINUSE: address already in use :::9222`. The visible failure is `Port 9222 is already in use.` followed by bdg's own remedies (`bdg cleanup --aggressive`, `bdg cleanup --force`, `lsof -ti:9222 | xargs kill -9`, `bdg <url> --port 9223`).",
+    "evidence": {
+      "cmd": "grep -n \"is already in use\" /opt/homebrew/lib/node_modules/browser-debugger-cli/dist/ui/messages/chrome.js",
+      "exit": 0,
+      "out": "225: * Generate error when CDP port is already in use.\n231:    return joinLines(`Port ${port} is already in use.\\n`, 'This usually means Chrome i"
+    },
+    "fix": {
+      "old": "`EADDRINUSE: address already in use :::9222` means another process holds it",
+      "new": "`Port 9222 is already in use.` means another process holds it"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-10",
+    "source_id": "L2-10",
+    "lane": "L2",
+    "surface": "D9",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/mcp-parallel-instances/context-isolation.md",
+    "line": "17",
+    "issue": "Only `chrome_devtools_1` and `chrome_devtools_2` run with `--isolated=true`; the third registered manual, `chrome_devtools_live`, runs `chrome_devtools-mcp@0.26.0 --autoConnect` and attaches to the user's own Chrome, so it has neither its own browser process nor independent cookie/storage state.",
+    "evidence": {
+      "cmd": "jq -r '.manual_call_templates[] | select(.name|startswith(\"chrome_devtools\")) | \"\\(.name): \\(.config.mcpServers[.name].args|join(\" \"))\"' .utcp_config.json",
+      "exit": 0,
+      "out": "chrome_devtools_1: chrome-devtools-mcp@0.26.0 --isolated=true\nchrome_devtools_live: chrome-devtools-mcp@0.26.0 --autoConnect\nchrome_devtools_2: chrome-devtools-mcp@0.26.0 --isolated=true"
+    },
+    "fix": {
+      "old": "Each chrome_devtools manual runs `chrome-devtools-mcp` with `--isolated=true`, giving every instance its own browser process with independent cookie and storage state.",
+      "new": "The two isolated manuals, `chrome_devtools_1` and `chrome_devtools_2`, run `chrome-devtools-mcp` with `--isolated=true`, giving each its own browser process with independent cookie and storage state."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-3",
+    "source_id": "L4-3",
+    "lane": "L4",
+    "surface": "feature-flag",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-spec-kit/feature-catalog/governance/feature-flag-governance.md",
+    "line": "54",
+    "issue": "The eligibility sentence claims to give 'the hub set listed in the compiled-routing hub registry' but enumerates eight hubs. The registry has nine; `system-skilled-bots` is missing, and it is defaultOn true with a compiled-serving manifest. Code: .skilled/bin/lib/compiled-routing/hub-registry.json.",
+    "evidence": {
+      "cmd": "node -e \"const h=require('./.skilled/bin/lib/compiled-routing/hub-registry.json'); console.log(h.hubs.map(x=>x.id+'='+x.defaultOn).join(' '))\"",
+      "exit": 0,
+      "out": "sk-code=true system-deep-loop=true mcp-tooling=true cli-external-orchestration=true cli-classifier=true sk-doc=true sk-design=true mcp-browser-use=true system-skilled-bots=true"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-6",
+    "source_id": "L4-6",
+    "lane": "L4",
+    "surface": "playbook-RD-006",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/sk-code/manual-testing-playbook/routing-disambiguation/frontend-browser-evidence-conversation.md",
+    "line": "165",
+    "issue": "Failure triage points the reader at 'the session table in ../../../mcp-browser-use/SKILL.md'. The hub SKILL.md has no session table; its Session and Permission Model section names the five layers and points at references/session-management.md, whose section 2 STATE LAYERS holds the table. Code: .skilled/skills/mcp-browser-use/mcp-aside-devtools/SKILL.md:140 and references/session-management.md:33-43.",
+    "evidence": {
+      "cmd": "rg -n \"holds the table\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/SKILL.md; rg -n \"STATE LAYERS\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/references/session-management.md",
+      "exit": 0,
+      "out": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/SKILL.md:140:Five state layers, each with its own lifetime: the agent session, the REPL session, the browser profile, a Sub-profile and the host. `references/session-management.md` holds the table.\n.skilled/skills/mcp-browser-use/mcp-aside-devtools/references/session-management.md:33:## 2. STATE LAYERS"
+    },
+    "fix": {
+      "old": "the session table in ../../../mcp-browser-use/SKILL.md",
+      "new": "the session table in ../../../mcp-browser-use/mcp-aside-devtools/references/session-management.md"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-5",
+    "source_id": "L4-5",
+    "lane": "L4",
+    "surface": "README",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": "README.md",
+    "line": "299",
+    "issue": "The hub summary assigns Aside only 'deterministic signed-in proof' and leads with Chrome DevTools. The hub routes generic browser work to Aside first and its tie-break order is Aside, Bladebro, then Chrome DevTools; Aside also owns agent tasks, session control and read-only memory and history. Code: .skilled/skills/mcp-browser-use/README.md:32 and :46, SKILL.md:77, mode-registry.json mode order (mcp-aside-devtools first).",
+    "evidence": {
+      "cmd": "rg -n \"Generic browser work goes to Aside first|tie-break order is Aside\" .skilled/skills/mcp-browser-use/README.md",
+      "exit": 0,
+      "out": ".skilled/skills/mcp-browser-use/README.md:32:Generic browser work goes to Aside first. The Aside mode runs `command -v aside` before anything else. When Aside is not installed, unreachable or signed out, the request goes to Bladebro, and to Chrome DevTools when Bladebro is unavailable too.\n.skilled/skills/mcp-browser-use/README.md:46:The tie-break order is Aside, then Bladebro, then Chrome DevTools."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-4",
+    "source_id": "L4-4",
+    "lane": "L4",
+    "surface": "skill-root-metadata",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md",
+    "line": "55",
+    "issue": "The 'Current fleet' rows report 'H (8)' and 'S (5)'. The gate enforcing this contract classifies 15 roots: H is 9, adding `system-skilled-bots` (it carries mode-registry.json and hub-router.json), and S is 6, adding `system-skilled-doctor`. Code: .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs byClass output.",
+    "evidence": {
+      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs --format json",
+      "exit": 0,
+      "out": "\"checked\": 15, \"byClass\": { \"H\": [\"cli-classifier\",\"cli-external-orchestration\",\"mcp-browser-use\",\"mcp-tooling\",\"sk-code\",\"sk-design\",\"sk-doc\",\"system-deep-loop\",\"system-skilled-bots\"], \"S\": [\"mcp-code-mode\",\"sk-git\",\"sk-prompt\",\"system-skilled-advisor\",\"system-skilled-doctor\",\"system-spec-kit\"] }"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  }
+]

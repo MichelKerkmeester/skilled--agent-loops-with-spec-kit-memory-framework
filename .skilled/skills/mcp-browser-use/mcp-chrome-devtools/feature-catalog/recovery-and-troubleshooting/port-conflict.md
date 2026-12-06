@@ -5,7 +5,7 @@ trigger_phrases:
   - "port 9222 in use"
   - "EADDRINUSE 9222"
   - "cdp port conflict"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Port Conflict
@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-The Chrome DevTools Protocol runs on localhost port 9222. `EADDRINUSE: address already in use :::9222` means another process holds it: find it with `lsof -i :9222`, free it with `kill -9 $(lsof -t -i :9222)`, and confirm `lsof -i :9222` returns nothing.
+The Chrome DevTools Protocol runs on localhost port 9222. `Port 9222 is already in use.` means another process holds it: find it with `lsof -i :9222`, free it with `kill -9 $(lsof -t -i :9222)`, and confirm `lsof -i :9222` returns nothing.
 
 ---
 

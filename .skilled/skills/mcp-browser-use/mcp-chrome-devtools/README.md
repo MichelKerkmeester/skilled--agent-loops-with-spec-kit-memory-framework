@@ -7,7 +7,7 @@ trigger_phrases:
   - "bdg"
   - "screenshot"
   - "browser automation"
-version: 1.0.26.0
+version: 1.0.27.0
 ---
 
 # mcp-chrome-devtools
@@ -214,7 +214,7 @@ The skill is not a cross-browser test framework. It drives Chromium-based browse
 | What you see | Why | Fix |
 |---|---|---|
 | `bash: bdg: command not found` | npm installed the binary somewhere that is not on PATH | Run `npm install -g browser-debugger-cli@0.6.10`, then check `npm config get prefix` to find its `bin` folder |
-| `Error: Could not find Chrome/Chromium executable` | No browser binary at a standard path | Set `CHROME_PATH` to your browser executable and confirm with `ls -la "$CHROME_PATH"` |
+| `Error: No Chrome installations detected` | No browser binary at a standard path | Set `CHROME_PATH` to your browser executable and confirm with `ls -la "$CHROME_PATH"` |
 | `Error: Session already running` | An earlier run never called `bdg stop` | Run `bdg stop 2>&1`. In a script, register `trap "bdg stop 2>&1" EXIT INT TERM` |
 | `Error: Method 'Page.screenshot' not found` | The method name does not exist | `bdg cdp --search screenshot` finds the real name, here `Page.captureScreenshot` |
 | `Error: Session target not found` from `bdg dom eval`, exit 83 | bdg 0.6.10 looks for the tab on port 9222 only. A session on another port has no tab there | Start the session without `-p` when 9222 is free, or read the value with `bdg cdp Runtime.evaluate --params '<json>'`. See `references/troubleshooting.md` §6 |

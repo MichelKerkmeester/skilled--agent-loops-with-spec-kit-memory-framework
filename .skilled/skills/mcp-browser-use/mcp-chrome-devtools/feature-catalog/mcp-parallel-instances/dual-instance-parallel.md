@@ -5,7 +5,7 @@ trigger_phrases:
   - "parallel browser testing"
   - "chrome_devtools_2"
   - "compare production staging browsers"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Dual-Instance Parallel
@@ -14,7 +14,7 @@ version: 1.0.2.0
 
 ## 1. OVERVIEW
 
-Two isolated manuals (`chrome_devtools_1`, `chrome_devtools_2`) each run their own browser process, so a single `call_tool_chain()` can navigate both and capture both screenshots, for example production and staging side by side. Write the calls as plain synchronous JavaScript. Code Mode runs the code in a plain function, so a top-level `await` fails. Each tool call blocks until it returns, so the calls run one after another and `Promise.all` adds no concurrency. Two live browsers in one run is what the single-session `bdg` CLI cannot provide. The third manual, `chrome_devtools_live`, attaches to the user's own Chrome instead and is not part of this pattern (see `live-instance.md`).
+Two isolated manuals (`chrome_devtools_1`, `chrome_devtools_2`) each run their own browser process, so a single `call_tool_chain()` can navigate both and capture both screenshots, for example production and staging side by side. Write the calls as plain synchronous JavaScript. A tool call returns its result directly and needs no `await`, though `@utcp/code-mode` 1.2.12 accepts one. Each tool call blocks until it returns, so the calls run one after another and `Promise.all` adds no concurrency. Two live browsers in one run is what the single-session `bdg` CLI cannot provide. The third manual, `chrome_devtools_live`, attaches to the user's own Chrome instead and is not part of this pattern (see `live-instance.md`).
 
 ---
 

@@ -6,7 +6,7 @@ trigger_phrases:
   - "aside memory list"
   - "aside history search"
   - "aside mcp memory"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Memory and history
@@ -70,6 +70,7 @@ Evidence. These commands were read from help and not run, to keep the user's mem
 | File | Type | Role |
 |---|---|---|
 | `manual-testing-playbook/mcp-transport/memory-mode-discovery.md` | Manual playbook | ASD-025 memory mode tool discovery and read-only memory search |
+| `manual-testing-playbook/cli-lifecycle/memory-history-search.md` | Manual playbook | ASD-030 CLI memory and history search, counts only |
 
 ---
 

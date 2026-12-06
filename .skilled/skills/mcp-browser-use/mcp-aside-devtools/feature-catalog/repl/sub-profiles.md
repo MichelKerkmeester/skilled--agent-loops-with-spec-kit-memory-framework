@@ -7,7 +7,7 @@ trigger_phrases:
   - "subProfiles.create"
   - "aside second account"
   - "aside separate cookie jar"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Sub-profiles
@@ -68,9 +68,8 @@ A CLI REPL session is always incognito. How a Sub-profile behaves there was not 
 
 | File | Type | Role |
 |---|---|---|
-| `manual-testing-playbook/repl-evidence/repl-open-tab.md` | Manual playbook | ASD-006 REPL open tab, the nearest scenario to a Sub-profile run |
-
-No Sub-profile scenario exists yet.
+| `manual-testing-playbook/repl-evidence/sub-profile-second-account.md` | Manual playbook | ASD-028 creates a Sub-profile, opens a tab in it and removes it |
+| `manual-testing-playbook/repl-evidence/repl-open-tab.md` | Manual playbook | ASD-006 REPL open tab |
 
 ---
 

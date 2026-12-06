@@ -9,7 +9,7 @@ expected_resources:
   - references/mcp-wiring.md
   - references/session-management.md
   - assets/utcp-aside-manual.md
-version: 1.1.5.0
+version: 1.1.6.0
 ---
 
 # AD-R03: MCP routing
@@ -29,7 +29,7 @@ declared resources, `references/mcp-wiring.md`, `references/session-management.m
 
 Under this packet's `fallback-only` default-resource semantics (`../../ROUTER.md` §3, `DEFAULT_RESOURCE_SEMANTICS
 = "fallback-only"`), a scored route loads exactly its intent's declared resource set — never a partial
-subset and never the unioned default. `MCP` is the one intent whose declared set has three entries
+subset and never the unioned default. `MCP` is one of the two intents, with `REPL`, whose declared set has three entries
 instead of two, including the `assets/utcp-aside-manual.md` UTCP manual snapshot needed for Code Mode
 wiring. This scenario's gold adjudication is that the full three-resource set is bundled, not that the
 router blesses or trims it to two.

@@ -5,7 +5,7 @@ trigger_phrases:
   - "browser tests in ci"
   - "ci visual regression pipeline"
   - "bdg pipeline integration"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # CI Integration
@@ -22,7 +22,7 @@ The viewport matrix also fails on a console error, read from `bdg console --list
 
 ## 2. HOW IT WORKS
 
-The scripts use configurable thresholds for automated validation and timestamped output for historical comparison. Each script calls `bdg stop` inline rather than through a trap, and CI environments add security flags (`--disable-gpu --disable-dev-shm-usage --remote-debugging-address=127.0.0.1`) via `CHROME_FLAGS`.
+The scripts use configurable thresholds for automated validation and timestamped output for historical comparison. Each script calls `bdg stop` inline rather than through a trap, and inside a container `bdg` adds `--disable-gpu`, `--disable-dev-shm-usage`, `--disable-software-rasterizer` and `--single-process` by itself. `bdg` 0.6.10 reads no `CHROME_FLAGS` variable.
 
 ---
 
