@@ -1,7 +1,7 @@
 ---
 title: "BDG-009 -- Eval JavaScript"
 description: "This scenario validates JavaScript evaluation in the active page for `BDG-009`. It focuses on confirming `bdg dom eval \"document.title\"` returns the page title string."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BDG-009 -- Eval JavaScript
@@ -64,7 +64,7 @@ Capture session status, raw eval output, and the grep match output.
 
 1. If eval returns `undefined` or errors: confirm session is alive via `bdg status 2>&1` and the page has finished loading with `bdg dom eval "document.readyState"` — if not `complete`, the eval ran before parse finished.
 2. If eval returns a value but the grep misses: dump the raw output with `bdg dom eval "JSON.stringify({title: document.title, url: location.href})"` and verify the URL is actually `example.com` — the active session may have navigated elsewhere (cross-reference BDG-008 for selector-level confirmation).
-3. If eval exits 83 with `Session target not found` while the tab is still open: check the port with `bdg status --json | jq '.port'`. In bdg 0.6.10, `dom eval` only finds the tab on port 9222. Restart the session without `-p` when 9222 is free, or read the title with `bdg cdp Runtime.evaluate --params '{"expression":"document.title","returnByValue":true}'`. See `references/troubleshooting.md` §6.
+3. If eval exits 83 with `Session target not found` while the tab is still open: check the port with `bdg status --json | jq '.port'`. In bdg 0.6.10, `dom eval` looks for the tab on port 9222 unless you pass `--port <session port>`. Restart the session without `-p` when 9222 is free, or read the title with `bdg cdp Runtime.evaluate --params '{"expression":"document.title","returnByValue":true}'`. See `references/troubleshooting.md` §6.
 
 ### Optional Supplemental Checks
 

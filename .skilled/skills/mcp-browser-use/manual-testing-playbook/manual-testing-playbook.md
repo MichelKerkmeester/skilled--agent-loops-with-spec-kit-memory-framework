@@ -1,7 +1,7 @@
 ---
 title: "mcp-browser-use: Manual Testing Playbook"
 description: "Operator index for mcp-browser-use hub routing across its three browser modes, two blind holdouts and the defer contract."
-version: 1.2.0.0
+version: 1.2.1.0
 ---
 
 # mcp-browser-use: Manual Testing Playbook
@@ -46,7 +46,8 @@ The playbook holds 8 routing scenarios in one category. Five came over from the 
 
 ## 4. DETERMINISTIC COMMAND NOTATION
 
-- Each scenario runs one command: `node .skilled/bin/compiled-route.cjs --hub mcp-browser-use --prompt-file <task-file>`, after the scenario prompt is written to that file with the file-write tool. A file has no closing line, so nothing in the prompt reaches the shell.
+- Each scenario runs one command through `node .skilled/bin/compiled-route.cjs --hub mcp-browser-use`. The scenario files print the inline form, `--prompt "<text>"`, which is safe for their fixed prompts because none holds a quote, a backtick or a dollar sign.
+- For any other prompt use `--prompt-file <task-file>`, after the prompt is written to that file with the file-write tool. A file has no closing line, so nothing in the prompt reaches the shell.
 - The prompt is quoted exactly as the scenario gives it.
 
 ---

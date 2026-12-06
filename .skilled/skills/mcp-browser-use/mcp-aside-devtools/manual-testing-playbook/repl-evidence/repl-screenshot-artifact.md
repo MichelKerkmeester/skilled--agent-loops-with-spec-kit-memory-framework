@@ -1,7 +1,7 @@
 ---
 title: "ASD-007 -- Screenshot artifact verification"
 description: "This scenario validates REPL screenshot evidence for `ASD-007`. It focuses on writing a real PNG via `page.screenshot` into the session folder and verifying it by existence, a size above 0 and magic bytes inside the same REPL evaluation."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # ASD-007 -- Screenshot artifact verification
@@ -70,7 +70,7 @@ The full step 2 output, which carries the session folder, the file size and the 
 ### Optional Supplemental Checks
 
 - Compare `returnedBytes` with `size`. When `page.screenshot` returns the bytes, the two should match. The example script logged 84,666 for both on build 2.26.1206.512.
-- Run `examples/repl-evidence-capture.sh` and compare its PASS line with the step 2 JSON.
+- Run `.skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/repl-evidence-capture.sh` and compare its PASS line with the step 2 JSON.
 
 ---
 

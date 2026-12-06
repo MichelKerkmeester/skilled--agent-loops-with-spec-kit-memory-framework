@@ -9,7 +9,7 @@ trigger_phrases:
 importance_tier: normal
 contextType: reference
 last_updated: "2026-07-17"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Aside Online Research Refresh (2026-07-17)
@@ -48,7 +48,7 @@ Use this document as corroborating source evidence, then re-capture the installe
 **CONFIRMED (S1, S2, S4)** — the online docs corroborate the version-pinned surface already captured in [`aside-cli-reference.md`](aside-cli-reference.md); nothing new was added or removed:
 
 - `aside "<task>"` — start a natural-language browser-agent session. [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)
-- `aside --session <session-id> "<task>"` — continue an existing session. [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)
+- `aside session resume <session-id> "<task>"` — continue an existing session. The 2.x build has no global `--session` flag. [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)
 - `aside --account <id> "<task>"` — target a specific account for a single run (documented for `aside` and `aside exec`). [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)
 - `aside account list` — list accounts (current marked with `*`). [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)
 - `aside account status [id]` — show current or specific account status. [SOURCE: https://docs.aside.com/help/developers.md](https://docs.aside.com/help/developers.md)

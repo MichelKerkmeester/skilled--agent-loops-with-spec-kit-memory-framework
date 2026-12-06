@@ -11,7 +11,7 @@ trigger_phrases:
   - "session target not found"
 importance_tier: normal
 contextType: implementation
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # Troubleshooting Guide
@@ -201,7 +201,7 @@ nvm use 20
 **Symptoms**:
 ```bash
 $ bdg https://example.com
-Error: Could not find Chrome/Chromium executable
+Error: No Chrome installations detected
 ```
 
 **Diagnosis**:
@@ -267,7 +267,7 @@ command -v bdg  # → ✓ Installed
 
 **Validation**: `installation_verified`
 
-bdg --version 2>&1  # → ✓ v1.0.0
+bdg --version 2>&1  # → ✓ 0.6.10
 
 **Validation**: `version_confirmed`
 

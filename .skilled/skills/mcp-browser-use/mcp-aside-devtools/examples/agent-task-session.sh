@@ -28,6 +28,10 @@ EOF
 
 [ $# -ge 1 ] || { usage; exit 1; }
 TASK_PROMPT="$1"; shift
+# A leading -h or --help asks for this script's usage, it is not a prompt.
+case "$TASK_PROMPT" in
+  -h|--help) usage; exit 0 ;;
+esac
 # aside would parse a prompt that starts with a dash as one of its own flags,
 # and "--update" would start an update the operator never asked for.
 case "$TASK_PROMPT" in

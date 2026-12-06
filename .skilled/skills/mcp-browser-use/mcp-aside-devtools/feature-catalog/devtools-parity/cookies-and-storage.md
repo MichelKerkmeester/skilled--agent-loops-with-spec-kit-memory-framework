@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside sessionStorage"
   - "aside context cookies"
 last_updated: "2026-12-06"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Cookies and Web Storage (DevTools parity)
@@ -18,7 +18,7 @@ Chrome DevTools' Application panel (Cookies, Local Storage, Session Storage) map
 
 **Recorded result on Aside 2.26.1206.512 (2026-12-06).** The probe read `typeof page.context` against `https://example.com` and it came back undefined. The probe did not call `page.context()`. Context cookies, including HttpOnly ones and their domains, cannot be read this way. `addCookies()` is unavailable for the same reason. The `page.evaluate` read of page-visible cookie names and storage keys is not among the probes the research record lists. Not yet run on 2.26.1206.512. A run on the 1.26 line, on 2026-11-22, read those names and keys without error. Retry `page.context().cookies()` only when a later build reports `typeof page.context` as `"function"`.
 
-Capability class: READ-ONLY for reads of cookie names and storage keys, MUTATING for writes such as `localStorage.setItem`. Cookies and storage are sensitive. Redact values from every log, transcript, saved capture, report and reply. Record names and keys only (SKILL.md ALWAYS rule 6). Saved password values stay hidden from the agent, per `references/session-management.md` section 4.
+Capability class: READ-ONLY for reads of cookie names and storage keys, MUTATING for writes such as `localStorage.setItem`. Cookies and storage are sensitive. Redact values from every log, transcript, saved capture, report and reply. Record names and keys only (SKILL.md ALWAYS rule 8). Saved password values stay hidden from the agent, per `references/session-management.md` section 4.
 
 ---
 

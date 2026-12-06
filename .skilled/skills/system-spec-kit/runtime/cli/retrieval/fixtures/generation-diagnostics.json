@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7687,
-    "ok": 21571,
+    "missing-frontmatter": 7693,
+    "ok": 21578,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30888,
+  "documentsScanned": 30901,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "9cfd921974c1de38421c8c01d26e1bb45fb0381f91ad63fd221b535d3a9759c3",
+  "manifestHash": "8205558460a53f1a4e0379eb610c37f3c092936b0357f319b01a84a2665a05ce",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48165,
+      "ok": 48171,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -8668,8 +8668,26 @@
     },
     {
       "category": "missing-frontmatter",
+      "line": 1,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/2026-12-06--manual-testing-playbook--sub-profile-and-memory/README.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/2026-12-06--manual-testing-playbook--sub-profile-and-memory/source.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
       "line": 2,
       "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/direct-task.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/host-list-status.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -8706,6 +8724,18 @@
       "category": "missing-frontmatter",
       "line": 2,
       "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/install-version.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/memory-history-search.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/site-skills-browse.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -8874,6 +8904,12 @@
       "category": "missing-frontmatter",
       "line": 2,
       "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/repl-evidence/repl-screenshot-artifact.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/repl-evidence/sub-profile-second-account.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -62249,6 +62285,10 @@
     },
     {
       "path": "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/scratch",
       "reason": "excluded directory"
     },
     {

@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside cli"
   - "aside mcp"
   - "browser agent task"
-version: 2.0.0.0
+version: 2.0.1.0
 ---
 
 # mcp-aside-devtools
@@ -128,7 +128,7 @@ Browser work enters through the `mcp-browser-use` hub mode signal. A weighted in
 
 ### The Routing Rule
 
-The skill prefers the CLI. A goal with approvals or sign-in routes to the agent-task lane. A deterministic proof step routes to the REPL lane. Work that must chain with other Code Mode tools routes to the MCP path. The router maps five intent domains to reference files and suggests the CLI reference when nothing matches.
+The skill prefers the CLI. A goal with approvals or sign-in routes to the agent-task lane. A deterministic proof step routes to the REPL lane. Work that must chain with other Code Mode tools routes to the MCP path. The router maps seven intent domains to reference files and suggests the CLI reference when nothing matches.
 
 ### The CLI Lanes
 
@@ -207,7 +207,7 @@ Not with any documented isolation. Keep one manual and one writer per account an
 | CLI health | `command -v aside && aside --version 2>&1 && aside account status 2>&1` prints a path, a version string and a signed-in account |
 | Doctor | `bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/doctor.sh` prints a ✓, ! or ✗ line per check and exits 1 only when the `aside` manual is missing from `.utcp_config.json` |
 | MCP handshake | `bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/mcp-handshake-probe.sh` prints the protocol version and the discovered tools, then prints `Fixture saved: <path>` and a reminder to rediscover |
-| Skill package | `python3 .skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py .skilled/skills/mcp-browser-use/mcp-aside-devtools --check` reports `Result: PASS` and one warning for the JSON fixture under `references/` |
+| Skill package | `python3 .skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py .skilled/skills/mcp-browser-use/mcp-aside-devtools --check` reports `Result: PASS` with three warnings: the `SKILL.md` word count and the two JSON fixtures under `references/` |
 
 ---
 
@@ -230,7 +230,7 @@ Not with any documented isolation. Keep one manual and one writer per account an
 | [`scripts/doctor.sh`](./scripts/doctor.sh) | Read-only diagnostics |
 | [`scripts/install.sh`](./scripts/install.sh) | Operator-invoked install wrapper |
 | [`scripts/README.md`](./scripts/README.md) | Script side effects and usage |
-| [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md) | Capability inventory over the five intent domains |
+| [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md) | Capability inventory over the six capability areas |
 | [`manual-testing-playbook/manual-testing-playbook.md`](./manual-testing-playbook/manual-testing-playbook.md) | Manual scenarios across the lanes |
 | [`mcp-servers/aside-cli/README.md`](./mcp-servers/aside-cli/README.md) | CLI install pointer |
 | [`mcp-servers/aside-mcp/README.md`](./mcp-servers/aside-mcp/README.md) | MCP registration pointer |

@@ -1,7 +1,7 @@
 ---
 title: "MCP Chrome DevTools: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the mcp-chrome-devtools skill."
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # MCP Chrome DevTools: Manual Testing Playbook
@@ -383,9 +383,9 @@ Expected signals: Step 1: `CHROME_PATH=/nonexistent/chrome bdg https://example.c
 Verify `bdg <bad-url>` reports a clear error.
 
 #### Scenario Contract
-Prompt summary: As a manual-testing orchestrator, attempt to start bdg with an invalid URL (e.g., not-a-url) through the bdg CLI against an installed Chrome. Verify the error names the URL parse failure. Return a concise user-facing pass/fail verdict with the main reason.
+Prompt summary: As a manual-testing orchestrator, attempt to start bdg with an invalid URL (e.g., "fake url", which contains a space) through the bdg CLI against an installed Chrome. Verify the error names the URL parse failure. Return a concise user-facing pass/fail verdict with the main reason.
 
-Expected signals: Step 1: `bdg not-a-url 2>&1` exits non-zero; Step 2: stderr indicates URL parse / invalid input.
+Expected signals: Step 1: `bdg "fake url" 2>&1` exits non-zero; Step 2: the output names the invalid URL format.
 
 #### Test Execution
 > **Feature File:** [BDG-020](../manual-testing-playbook/recovery-and-failure/invalid-url.md)

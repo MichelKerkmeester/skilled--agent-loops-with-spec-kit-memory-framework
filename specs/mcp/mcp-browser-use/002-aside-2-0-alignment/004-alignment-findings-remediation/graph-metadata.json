@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "packet_id": "mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation",
+  "spec_folder": "mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation",
+  "parent_id": "mcp/mcp-browser-use/002-aside-2-0-alignment",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "alignment findings remediation",
+      "phase 4 alignment findings remediation",
+      "alignment findings remediation plan",
+      "alignment findings remediation tasks",
+      "alignment findings remediation acceptance criteria",
+      "004-alignment-findings-remediation operator decisions",
+      "alignment findings remediation implementation summary"
+    ],
+    "key_topics": [
+      "alignment",
+      "findings",
+      "remediation",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "004-alignment-findings-remediation",
+      "operator",
+      "decisions",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/changelog/skilled/v4.3.0.0.md",
+      "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/spec.md",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts",
+      ".skilled/skills/mcp-browser-use/hub-router.json",
+      ".skilled/skills/system-spec-kit/runtime/cli/check-markdown-links.cjs",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-tooling/manifest.json",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json",
+      "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/mcp-tooling/manifest.json",
+      ".skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+      ".skilled/skills/mcp-browser-use/mcp-bladebro/manual-testing-playbook/mcp-lane/mcp-tools-and-code-mode.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "v4.3.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.3.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "lexical.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fusion.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".skilled/skills/mcp-browser-use/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "check-markdown-links.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/check-markdown-links.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-tooling/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "router-reach-allowlist.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json",
+        "source": "derived"
+      },
+      {
+        "name": "skill-graph.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json",
+        "source": "derived"
+      },
+      {
+        "name": "explicit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "mcp-tools-and-code-mode.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-bladebro/manual-testing-playbook/mcp-lane/mcp-tools-and-code-mode.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The two alignment reports raised 80 findings over the browser hub, the Aside mode and the docs that describe them",
+    "created_at": "2026-12-06T16:42:23Z",
+    "last_save_at": "2026-12-06T18:42:21.269Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:3a4ec52f430a7ff7e7bb150847179f2651720fb541931f8fcacde1244d959e83",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c3535ed585cafba0ee20553c82264fadbf5c4b1c2d9bd205940b925a9ecf809b",
+      "plan.md": "9ed215b8bb054fa367bc8a7cf0da4055df6adb398d78c6b1da6eb6ceb4c95209",
+      "tasks.md": "970a68e4a3c2a4c9c6639ae85980f3e95a9278d172e0a75b9c3d59a11abfef95",
+      "decision-record.md": "ed941f7a3cdb79e007c1a67a80e613fb0a5f0fd867460e624cf6185e7de7d967",
+      "implementation-summary.md": "d9ca0ca31f4b746726df25db676e2e78f9289310a3529965794646e5d8c97776"
+    },
+    "last_active_at": null
+  }
+}

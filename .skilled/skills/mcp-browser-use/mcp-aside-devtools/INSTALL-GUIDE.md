@@ -1,7 +1,7 @@
 ---
 title: "Aside CLI Installation Guide"
 description: "Install the Aside AI-browser CLI on macOS and Linux, sign in, understand the permission tiers and verify the Aside MCP wiring for Code Mode."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Aside CLI Installation Guide
@@ -161,7 +161,7 @@ Post-registration validation sequence:
 
 1. `jq empty .utcp_config.json` — syntax gate.
 2. Code Mode `search_tools({ task_description: "Aside browser automation", limit: 20 })`.
-3. `tool_info()` on every intended callable. Discovery was recorded on 2026-12-06 against build `2.26.1206.512`, with the fixture in [`references/discovery-fixture-2026-12-06.json`](references/discovery-fixture-2026-12-06.json). It lists four registry names in the dotted `{manual}.{server}.{tool}` form: `aside.aside.exec`, `aside.aside.repl`, `aside.aside.browser_profiles` and `aside.aside.memory_search`. Inside `call_tool_chain` the TypeScript callable takes the underscore form `{manual}.{manual}_{tool}`, which gives `aside.aside_repl(args)`, `aside.aside_exec(args)`, `aside.aside_browser_profiles(args)` and `aside.aside_memory_search(args)`. Only `aside.aside_repl` was confirmed with `tool_info`, so confirm each callable before its first use.
+3. `tool_info()` on every intended callable. Discovery was recorded on 2026-12-06 against build `2.26.1206.512`, with the fixture in [`references/discovery-fixture-2026-12-06.json`](references/discovery-fixture-2026-12-06.json). The fixture lists the four bare MCP tool names: `exec`, `repl`, `browser_profiles` and `memory_search`. Code Mode registers them in the dotted `{manual}.{server}.{tool}` form, `aside.aside.exec`, `aside.aside.repl`, `aside.aside.browser_profiles` and `aside.aside.memory_search`, as the `list_tools()` run in [`references/aside-2-0-research-2026-12-06.md`](references/aside-2-0-research-2026-12-06.md) records. Inside `call_tool_chain` the TypeScript callable takes the underscore form `{manual}.{manual}_{tool}`, which gives `aside.aside_repl(args)`, `aside.aside_exec(args)`, `aside.aside_browser_profiles(args)` and `aside.aside_memory_search(args)`. Only `aside.aside_repl` was confirmed with `tool_info`, so confirm each callable before its first use.
 4. Invoke only discovered callables inside `call_tool_chain()` with try/catch, explicit timeouts (the `repl` tool advertises 120 s), and cleanup in `finally`.
 
 Notes: `env: {}` is correct, because auth comes from the signed-in CLI account and no transport credential exists. Resolve `command: "aside"` to an absolute path if the Code Mode server's PATH differs. Exactly **one** manual is registered, on purpose. A second manual for `aside mcp --memory` has no caller today, because the default server already searches memory and the CLI covers history. A second parallel browser manual needs a controlled multi-client test first. Never add a second `aside` manual without that test.

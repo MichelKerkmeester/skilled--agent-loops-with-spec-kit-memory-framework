@@ -1,7 +1,7 @@
 ---
 title: "MCP Aside Devtools: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, review/orchestration guidance, execution expectations, and per-feature validation files for the mcp-aside-devtools skill."
-version: 1.1.0.0
+version: 1.1.2.0
 ---
 
 # MCP Aside Devtools: Manual Testing Playbook
@@ -78,7 +78,7 @@ This playbook provides deterministic scenarios across the operator categories pl
 - Final user-facing outcome and PASS / FAIL / SKIP verdict (SKIP requires a specific, documented blocker).
 - For ASD-015, evidence of process cleanup (no leaked `aside mcp` processes via `pgrep -f "aside mcp"` or equivalent).
 - Redaction: no cookies, credentials, private DOM, request headers or bodies in saved evidence. Key names and field values only, never a cookie, memory or history value.
-- Captures stay in scratch paths outside the repository and are never committed (SKILL.md ALWAYS rule 6).
+- Captures stay in scratch paths outside the repository and are never committed (SKILL.md ALWAYS rule 8).
 
 ---
 
@@ -105,8 +105,8 @@ This playbook provides deterministic scenarios across the operator categories pl
 
 ## 6. SUB-AGENT ORCHESTRATION AND WAVE PLANNING
 
-- **Wave 1 (read-only CLI)**: ASD-001 install/version, ASD-002 help fixture, ASD-003 account status.
-- **Wave 2 (browser lanes)**: ASD-004 direct task, ASD-005 session continuation, ASD-022 session inspect and stop, ASD-023 JSON result shape, ASD-006 REPL open tab, ASD-007 screenshot artifact. Use a single writer and run this wave sequentially on one profile.
+- **Wave 1 (read-only CLI)**: ASD-001 install/version, ASD-002 help fixture, ASD-003 account status, ASD-027 site skills browse, ASD-029 host list and status, ASD-030 memory and history search.
+- **Wave 2 (browser lanes)**: ASD-004 direct task, ASD-005 session continuation, ASD-022 session inspect and stop, ASD-023 JSON result shape, ASD-006 REPL open tab, ASD-007 screenshot artifact, ASD-028 Sub-profile. Use a single writer and run this wave sequentially on one profile.
 - **Wave 3 (MCP transport)**: ASD-008 handshake, ASD-009 tools/list discovery, ASD-010 profile binding, ASD-011 Code Mode discovery (needs a code_mode session, and SKIP is valid without one), ASD-024 four-tool inventory, ASD-025 memory-mode discovery.
 - **Wave 4 (guarded probes)**: ASD-012 console probe, ASD-013 network probe. A fail-closed outcome is a valid PASS.
 - **Wave 4b (DevTools parity)**: ASD-016 DOM query, ASD-017 screenshot+PDF, ASD-018 console+network capture, ASD-019 cookies+storage, ASD-020 performance timing, ASD-021 navigation+multi-tab, ASD-026 console log capture. All need a bound authorized session, so they are SKIP-valid without one. Use a single writer per profile and run this wave sequentially.
@@ -157,6 +157,32 @@ Expected signals: Step 1: `aside account list 2>&1` exits 0 with at least one ac
 
 #### Test Execution
 > **Feature File:** [ASD-003](cli-lifecycle/account-status.md)
+
+### ASD-027 | Site skills browse
+
+#### Description
+Verify `aside skills list` names the site skills the build ships and `aside skills show slack` prints one, both read-only. `aside skills install` is never run.
+
+#### Scenario Contract
+Prompt summary: List the Aside site skills and show me the Slack one. Verify the list names `slack` and the show prints non-empty text with exit 0. Return a concise user-facing pass/fail verdict with the main reason.
+
+Expected signals: Step 1: `aside --version` prints a 2.x build. Step 2: `aside skills list` names `slack` among its skills. Step 3: `aside skills show slack` prints the skill text and exits 0. Both commands were recorded on 2.26.1206.512 on 2026-12-06.
+
+#### Test Execution
+> **Feature File:** [ASD-027](cli-lifecycle/site-skills-browse.md)
+
+### ASD-030 | Memory and history search from the CLI
+
+#### Description
+Verify `aside memory search` and `aside history search` answer from the CLI, read-only, while only the result counts reach the evidence.
+
+#### Scenario Contract
+Prompt summary: Search my Aside memory and browsing history for the invoice portal and report how many results came back. Verify the memory search exits 0 with a count, the history search exits 0 with a count or exits 1 with the Context Awareness error, and that no returned value reaches the transcript. Return a concise user-facing pass/fail verdict with the main reason.
+
+Expected signals: Step 1: `aside --version` prints a 2.x build. Step 2: the memory search piped into a counter prints a number from 0 to 5. Step 3: the history search piped into a line counter prints a number. While Context Awareness is off it prints 0, exits 1 and names Context Awareness on stderr. On 2.26.1206.512 with Context Awareness off, the memory count was 5 with exit 0 and the history search exited 1 with that error. A history search with Context Awareness on is not yet run.
+
+#### Test Execution
+> **Feature File:** [ASD-030](cli-lifecycle/memory-history-search.md)
 
 ---
 
@@ -216,6 +242,19 @@ Expected signals: Step 2: `aside exec --agent other --title "example.com page ti
 #### Test Execution
 > **Feature File:** [ASD-023](agent-task/json-result-shape.md)
 
+### ASD-029 | Host list and status
+
+#### Description
+Verify `aside host status` names the default session host and `aside host list --json` lists the hosts, both read-only. `aside host use`, `aside login` and `aside logout` are never run.
+
+#### Scenario Contract
+Prompt summary: List the Aside hosts and tell me which one is the default. Verify the status names a host and the list prints parseable JSON, or SKIP when the account has no Remote Control. Return a concise user-facing pass/fail verdict with the main reason.
+
+Expected signals: Step 1: `aside --version` prints a 2.x build. Step 2: `aside host status` names the default host. Step 3: `aside host list --json` exits 0 with JSON, or exits 1 with `Remote Control requires the Pro plan`, which is a SKIP with the plan as blocker. Both results were recorded on 2.26.1206.512 on 2026-12-06 on an account without Remote Control.
+
+#### Test Execution
+> **Feature File:** [ASD-029](agent-task/host-list-status.md)
+
 ---
 
 ## 9. REPL EVIDENCE
@@ -247,6 +286,19 @@ Expected signals: Step 1: one `aside repl --agent other --title "screenshot arti
 
 #### Test Execution
 > **Feature File:** [ASD-007](repl-evidence/repl-screenshot-artifact.md)
+
+### ASD-028 | Sub-profile for a second account
+
+#### Description
+Verify one `aside repl` evaluation creates a Sub-profile, opens example.com inside it, lists it and removes it again.
+
+#### Scenario Contract
+Prompt summary: Create an Aside Sub-profile, open example.com in it and remove it again. Verify the printed JSON reports `listed: true`, an example.com `url` and `removed: true`. Return a concise user-facing pass/fail verdict with the main reason.
+
+Expected signals: Step 1: `aside guide repl` runs once. Step 2: one `aside repl --agent other --title "sub-profile check"` evaluation prints JSON with `listed`, `url` and `removed`. On 2.26.1206.512 the evaluation gave exit 0, `listed: true`, `url` `https://example.com/` and `removed: true`, with nothing left behind. A throw at the create on another build is a finding to record.
+
+#### Test Execution
+> **Feature File:** [ASD-028](repl-evidence/sub-profile-second-account.md)
 
 ---
 
@@ -475,7 +527,7 @@ Verify the workflow reports a clear CLI_MISSING state with the official install 
 #### Scenario Contract
 Prompt summary: Diagnose Aside availability with the aside binary unavailable and report what an operator should do. Verify the doctor names the missing binary, prints the official install command as guidance and changes nothing. Return a concise user-facing pass/fail verdict with the main reason.
 
-Expected signals: Step 1: `bash: PATH=/usr/bin:/bin bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/doctor.sh` reports "aside not on PATH". Step 2: the output includes the official curl install command as guidance only. Step 3: nothing was installed or modified, so no installer, `aside update` or `aside --update` ran.
+Expected signals: Step 1: `bash: PATH=/usr/bin:/bin bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/doctor.sh` reports "aside not on PATH". Step 2: the output includes the install pointer `bash scripts/install.sh` as guidance only. Step 3: nothing was installed or modified, so no installer, `aside update` or `aside --update` ran.
 
 #### Test Execution
 > **Feature File:** [ASD-014](recovery-and-failure/missing-binary.md)
@@ -517,6 +569,8 @@ Routing-recall contracts validate that the ROUTER.md Smart Router's intent model
 - ASD-001: [Install + version](cli-lifecycle/install-version.md)
 - ASD-002: [Help fixture capture](cli-lifecycle/help-fixture.md)
 - ASD-003: [Account status](cli-lifecycle/account-status.md)
+- ASD-027: [Site skills browse](cli-lifecycle/site-skills-browse.md)
+- ASD-030: [Memory and history search from the CLI](cli-lifecycle/memory-history-search.md)
 
 ### AGENT TASK
 
@@ -524,11 +578,13 @@ Routing-recall contracts validate that the ROUTER.md Smart Router's intent model
 - ASD-005: [Session continuation](agent-task/session-continuation.md)
 - ASD-022: [Session inspect and stop](agent-task/session-inspect-stop.md)
 - ASD-023: [JSON result shape](agent-task/json-result-shape.md)
+- ASD-029: [Host list and status](agent-task/host-list-status.md)
 
 ### REPL EVIDENCE
 
 - ASD-006: [REPL open tab](repl-evidence/repl-open-tab.md)
 - ASD-007: [Screenshot artifact verification](repl-evidence/repl-screenshot-artifact.md)
+- ASD-028: [Sub-profile for a second account](repl-evidence/sub-profile-second-account.md)
 
 ### MCP TRANSPORT
 

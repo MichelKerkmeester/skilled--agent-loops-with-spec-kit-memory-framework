@@ -1,5 +1,5 @@
 {
-  "corpusHash": "0ea65f9e3ed24efe135703f4f0bbdcf66ce079d222474074860a751fdfcf1a13",
+  "corpusHash": "f9d71c5421488c37e25e0bc34b7ca14d0e529aa61192349f25675908a020f94a",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30888,
+  "includedPathCount": 30901,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -2056,6 +2056,8 @@
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/2026-11-22--manual-testing-playbook--routing-recall/source.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/2026-11-22--manual-testing-playbook--signed-in-live/README.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/2026-11-22--manual-testing-playbook--signed-in-live/source.md",
+    ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/2026-12-06--manual-testing-playbook--sub-profile-and-memory/README.md",
+    ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/2026-12-06--manual-testing-playbook--sub-profile-and-memory/source.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/README.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/changelog/v1.0.0.0.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/changelog/v1.1.0.0.md",
@@ -2083,6 +2085,7 @@
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/screenshots-and-pdf.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/feature-catalog.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/install/install-and-doctor.md",
+    ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/install/settings-and-update.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/mcp/mcp-transport-and-code-mode.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/memory/memory-and-history.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/repl/repl-evidence-capture.md",
@@ -2093,12 +2096,15 @@
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/task/session-control.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/troubleshoot/troubleshooting-recipes.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/direct-task.md",
+    ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/host-list-status.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/json-result-shape.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-continuation.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/account-status.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/help-fixture.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/install-version.md",
+    ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/memory-history-search.md",
+    ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/site-skills-browse.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/console-log-capture.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/console-network-capture.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/cookies-storage.md",
@@ -2127,6 +2133,7 @@
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/recovery-and-failure/missing-binary.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/repl-evidence/repl-open-tab.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/repl-evidence/repl-screenshot-artifact.md",
+    ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/repl-evidence/sub-profile-second-account.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/mcp-servers/aside-cli/README.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/mcp-servers/aside-mcp/README.md",
     ".skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-2-0-research-2026-12-06.md",
@@ -13862,6 +13869,12 @@
     "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first/plan.md",
     "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first/spec.md",
     "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first/tasks.md",
+    "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/acceptance-criteria.md",
+    "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/decision-record.md",
+    "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/implementation-summary.md",
+    "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/plan.md",
+    "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/spec.md",
+    "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/tasks.md",
     "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/decision-record.md",
     "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/goal.md",
     "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/spec.md",
@@ -30920,7 +30933,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "9cfd921974c1de38421c8c01d26e1bb45fb0381f91ad63fd221b535d3a9759c3",
+  "manifestHash": "8205558460a53f1a4e0379eb610c37f3c092936b0357f319b01a84a2665a05ce",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -35592,6 +35605,10 @@
     },
     {
       "path": "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation/scratch",
       "reason": "excluded directory"
     },
     {

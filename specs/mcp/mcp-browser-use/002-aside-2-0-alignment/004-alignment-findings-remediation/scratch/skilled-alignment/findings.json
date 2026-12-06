@@ -1,0 +1,800 @@
+[
+  {
+    "id": "A-1",
+    "source_id": "1",
+    "lane": "A",
+    "surface": "S15",
+    "standard": ".github/workflows",
+    "severity": "P0",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-spec-kit/runtime/cli/check-markdown-links.cjs",
+    "line": "38",
+    "issue": "The ci-markdown-links step fails at HEAD because the guard's ROOTS (line 29) walk .skilled/skills and excluded() (line 88) tests EXCLUDE_SEGMENTS, which has no .state entry. All 442 broken links live under .skilled/skills/.state/openbot-build, a gitignored, untracked archive tree (.gitignore:135); none is under mcp-browser-use. So this commit did not cause the failure - a clean clone has no .state tree - but the blocking step cannot run green in this checkout, and the links it names are in archived worktree copies that must not be edited. Adding '/.state/' to EXCLUDE_SEGMENTS clears every hit: a patched copy run from the repository root printed '0 broken' and exited 0.",
+    "evidence": {
+      "cmd": "node .skilled/skills/system-spec-kit/runtime/cli/check-markdown-links.cjs",
+      "exit": 1,
+      "out": "check-markdown-links: 8670 files, 16732 links checked, 442 broken\\n  .skilled/skills/.state/openbot-build/close-goal-types.md  ](../../../../hooks/goal/bin/goal.cjs)  [442/442 lines start .skilled/skills/.state/openbot-build]|patched copy with '/.state/' added: EXIT=0 'check-markdown-links: 7959 files, 16235 links checked, 0 broken'"
+    },
+    "fix": {
+      "old": "  'node_modules', 'z_archive', 'z-future', '.worktrees', '_archive', 'review-archive',",
+      "new": "  'node_modules', 'z_archive', 'z-future', '.worktrees', '_archive', 'review-archive', '/.state/',"
+    },
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "pre-existing (critic)",
+    "critic_override": {
+      "verdict": "pre-existing",
+      "note": "All 442 broken links sit under `.skilled/skills/.state/openbot-build/`, which is untracked and gitignored (`.gitignore:135` `.skilled/skills/.state/*/*`; `git ls-files --error-unmatch` on `close-goal-types.md` fails). A clean checkout has no `.state` tree, so the ci-markdown-links step passes at HEAD in CI, and `check-markdown-links.cjs` is not one of the 169 files in the range. The guard's ROOTS/EXCLUDE list is unchanged, so the defect predates the scope.",
+      "lane_severity": "P0"
+    }
+  },
+  {
+    "id": "BAT-04",
+    "source_id": "S15-ci-markdown-links",
+    "lane": "battery",
+    "surface": "S15",
+    "standard": ".github/workflows",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "S15-ci-markdown-links failed (exit 1).",
+    "evidence": {
+      "cmd": "node .skilled/skills/system-spec-kit/runtime/cli/check-markdown-links.cjs",
+      "exit": 1,
+      "out": "  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/completion-sentinel/README.md  ](../../../logs/completion-sentinel-advisories.log)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/decision-capture/README.md  ](../../../hooks/decision-capture/lib/capture-core.mjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/doctor-update/README.md  ](../../../commands/doctor/scripts/release-update.cjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/goal/README.md  ](../../../../.opencode/plugins/opencode-goal.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/goal/README.md  ](../../../../.opencode/commands/goal-opencode.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/goal/README.md  ](../../../../.opencode/plugins/opencode-goal.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/goal/README.md  ](../../../../.opencode/commands/goal-opencode.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/goal/README.md  ](../../../hooks/goal/goal-plugin.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/goal/README.md  ](../../system-spec-kit/)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../../../.opencode/plugins/system-deep-loop-guard.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../../hooks/subagent-dispatch-guard/lib/subagent-dispatch-guard.cjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../system-deep-loop/mode-registry.json)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../system-deep-loop/SKILL.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../system-deep-loop/mode-registry.json)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../../../.opencode/plugins/system-deep-loop-guard.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../../hooks/subagent-dispatch-guard/claude/task-dispatch-guard.cjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../../../.opencode/plugins/system-deep-loop-guard.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../../hooks/subagent-dispatch-guard/lib/subagent-dispatch-guard.cjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../system-deep-loop/SKILL.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../system-deep-loop/mode-registry.json)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/loop-guard/README.md  ](../../../hooks/subagent-dispatch-guard/claude/task-dispatch-guard.cjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../system-spec-kit/runtime/cli/observability/smart-router-telemetry.ts)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../../../.opencode/plugins/system-skilled-advisor.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../system-skilled-advisor/SKILL.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../system-skilled-advisor/SKILL.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../../../.opencode/plugins/system-skilled-advisor.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../system-spec-kit/runtime/cli/observability/smart-router-telemetry.ts)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../system-spec-kit/runtime/cli/observability/smart-router-measurement.ts)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/smart-router-telemetry/README.md  ](../../system-spec-kit/runtime/cli/observability/smart-router-analyze.ts)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/spec-gate/README.md  ](../../../../.opencode/plugins/system-spec-gate.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/spec-gate/README.md  ](../../system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/spec-gate/README.md  ](../../system-spec-kit/shared/gate-3-classifier.ts)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/spec-gate/README.md  ](../../../../AGENTS.md)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/spec-gate/README.md  ](../../../../.opencode/plugins/system-spec-gate.js)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/spec-gate/README.md  ](../../system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs)\n  .skilled/skills/.state/openbot-build/archive/worktrees/637-openbot-020-terminal-ux-plan/.skilled/skills/.state/spec-gate/README.md  ](../../system-spec-kit/shared/gate-3-classifier.ts)\n  .skilled/skills/.state/openbot-build/close-goal-types.md  ](../../../../hooks/goal/bin/goal.cjs)\n  .skilled/skills/.state/openbot-build/close-goal-types.md  ](../../../../hooks/goal/bin/goal.cjs)\n\nFix the link, or - if it is an intentional placeholder/example - add it to the ALLOWLIST in this script.",
+      "ci_gated": true,
+      "ci_workflows": [
+        "markdown-link-integrity.yml > markdown-link-integrity > Check markdown link integrity (whole-repo)"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-02",
+    "source_id": "S7-skill-graph-freshness",
+    "lane": "battery",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "S7-skill-graph-freshness failed (exit 1).",
+    "evidence": {
+      "cmd": "node .skilled/commands/doctor/scripts/skill-graph-freshness.cjs --strict",
+      "exit": 1,
+      "out": "Skill-graph freshness panel (read-only)\n  compiled skill-graph.json : 15 skills, generated_at 2026-11-30T18:02:29.202842+00:00\n  SQLite skill-graph.sqlite : 16 nodes\n  on-disk graph-metadata    : 15 skills (source of truth)\n  scan rule                 : depth-1 only (direct children of .skilled/skills); nested folders are not read\n  STALE COMPILED: skill-graph.json generated_at 2026-11-30T18:02:29.202842+00:00 is older than the newest source stamp 2026-12-06T00:00:00.000Z (mcp-browser-use); regenerate it with: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_graph_compiler.py --export-json\n  UNREADABLE graph-metadata: none\n  ZOMBIE (in SQLite, not on disk): none\n  MISSING (on disk, not in SQLite): none\n  FAMILY MISMATCH SQLite vs disk: none\n  GHOST (in compiled json, not on disk): none\n  MISSING (on disk, not in compiled json): none\n  FAMILY MISMATCH compiled vs disk: none\n  SIGNAL DRIFT compiled vs disk: mcp-browser-use\n  NULL derived timestamp: none\n  (report-only - the canonical reindex is operator-gated; nothing was written)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "routing-registry-drift.yml > routing-drift > Compiled skill graph freshness - compiled json matches graph-metadata"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "D-01",
+    "source_id": "D-01",
+    "lane": "D",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/graph-metadata.json",
+    "line": "259",
+    "issue": "Re-stamping derived.last_updated_at to 2026-12-06 (it was 2026-11-24 at e43288f51d2) without regenerating the compiled graph leaves .skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json at generated_at 2026-11-30T18:02:29.202842+00:00 and at the hub's previous 87 intent signals instead of the 110 now on disk, which the panel prints as SIGNAL DRIFT. The gate is live: .github/workflows/routing-registry-drift.yml triggers on '.skilled/skills/*/graph-metadata.json' and on '**/SKILL.md', and its step 'Compiled skill graph freshness' runs this check with --strict under 'set -euo pipefail', so the push fails on this commit. Routing itself keeps working while the drift is open, because the daemon scores graph-metadata.json directly and reports live at generation 3703; the compiled export, its skill_graph_query/--export-json consumers and the gate are what still carry the old vocabulary. Fix: run the regeneration command the panel names, 'python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_graph_compiler.py --export-json', and commit the regenerated json with the metadata change.",
+    "evidence": {
+      "cmd": "node .skilled/commands/doctor/scripts/skill-graph-freshness.cjs --strict",
+      "exit": 1,
+      "out": "  compiled skill-graph.json : 15 skills, generated_at 2026-11-30T18:02:29.202842+00:00\n  on-disk graph-metadata    : 15 skills (source of truth)\n  STALE COMPILED: skill-graph.json generated_at 2026-11-30T18:02:29.202842+00:00 is older than the newest source stamp 2026-12-06T00:00:00.000Z (mcp-browser-use); regenerate it with: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_graph_compiler.py --export-json\n  FAMILY MISMATCH compiled vs disk: none\n  SIGNAL DRIFT compiled vs disk: mcp-browser-use\nEXIT=1"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "A-2",
+    "source_id": "2",
+    "lane": "A",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/doctor.sh",
+    "line": "82",
+    "issue": "The probe watchdog signals only the background subshell that runs the pipeline, never the `aside mcp` process inside it, so a child that outlives stdin EOF keeps running after the script exits. That contradicts the guarantee stated at doctor.sh:61-62 ('A watchdog kills the child if it survives EOF, so the probe never hangs and never leaves a process behind') and repeated at examples/mcp-handshake-probe.sh:36 (claim at :24-25), and it breaks the playbook's own zero-leak check, `pgrep -f \"aside mcp\"` in manual-testing-playbook/recovery-and-failure/dead-mcp-process.md step 6 and mcp-transport/mcp-handshake.md step 2. Reach: the hang case the comment names. Fix: capture the `aside mcp` pid (FIFO-fed pipeline or coprocess) and signal that, or run the pipeline in its own process group and signal the group, rather than killing the wrapper subshell.",
+    "evidence": {
+      "cmd": "PATH=<aside stub whose 'mcp' ignores stdin>:... bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/scripts/doctor.sh",
+      "exit": 0,
+      "out": "doctor rc=0 elapsed=16s|! No initialize response from 'aside mcp'|LEAK CONFIRMED: pid 92226 (aside mcp) still running after doctor.sh exited|92226 S bash .../bin/aside mcp|same run of examples/mcp-handshake-probe.sh: probe rc=1 elapsed=15s, LEAK CONFIRMED pid 93559"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "B-1",
+    "source_id": "B-1",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/SKILL.md",
+    "line": "237",
+    "issue": "The DevTools-parity table marks two capabilities `recorded` where the packet's own evidence says they were never run on the build the label is defined against. Line 227 defines `recorded` as \"ran on the build named in `references/aside-cli-reference.md`\", and that file (line 28) names `2.26.1206.512`. Line 237 says Performance timing `page.evaluate(performance.getEntriesByType(...))` is `recorded`, but feature-catalog/devtools-parity/performance-timing.md:21 and :62 say \"The Performance API calls in section 2 were not run. Not yet run on 2.26.1206.512\", feature-catalog.md:105 lists the same row as `not yet run`, and references/aside-2-0-research-2026-12-06.md:73-75 lists no performance probe. Line 236 says Cookies + storage is `recorded for names`, but cookies-and-storage.md:19 and :27 say the `page.evaluate` name/key read \"is not among the probes the research record lists. Not yet run on 2.26.1206.512. A run on the 1.26 line, on 2026-11-22, read those names and keys without error\" — a 1.26 result promoted to a 2.x label. This contradicts the packet's binding D1 decision (every Aside claim from help, `aside guide` or a recorded probe on 2.26.1206.512) and its own Quality Target at SKILL.md:196 (\"zero capability claims beyond the installed help, the discovered inventory and the recorded probes\"). It also uses a third status vocabulary (`recorded`/`documented`/`gap`) that has no `not yet run`, while feature-catalog.md:79 uses `recorded`/`not yet run`/`gap`, so the same evidence class is named two ways across the packet. Class-of-bug: two rows of one table, so read the feature files' own labels rather than patching one cell. Case: a reader trusts the table, skips the ASD-020 and ASD-019 probes, and reports Performance-API timing and cookie-name reads as build-verified.",
+    "evidence": {
+      "cmd": "rg -n \"Performance timing|Cookies \\+ storage\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/SKILL.md; rg -n \"Not yet run on 2.26.1206.512\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/performance-timing.md .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/cookies-and-storage.md",
+      "exit": 0,
+      "out": "236:| Cookies + storage | `page.evaluate(document.cookie / localStorage)` for names and keys | recorded for names. **Context cookies a gap**: `page.context` is undefined |\n237:| Performance timing | `page.evaluate(performance.getEntriesByType(...))` | recorded |\n.../cookies-and-storage.md:19: ... The `page.evaluate` read of page-visible cookie names and storage keys is not among the probes the research record lists. Not yet run on 2.26.1206.512. A run on the 1.26 line, on 2026-11-22, read those names and keys without error.\n.../performance-timing.md:21: ... The Performance API calls in section 2 were not run. Not yet run on 2.26.1206.512.\n.../performance-timing.md:62: Not yet run on 2.26.1206.512."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "B-2",
+    "source_id": "B-2",
+    "lane": "B",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "517",
+    "issue": "Four capabilities this commit adds to the feature catalog have no executable scenario in the playbook, so the lens \"a new feature has a scenario\" is unmet for them: site skills (feature-catalog/repl/site-skills.md, new, pointed at ASD-002 help-fixture only, which checks that the `aside skills` group is printed and exercises nothing), sub-profiles (feature-catalog/repl/sub-profiles.md, new, points at ASD-006 as \"the nearest scenario\" with no Sub-profile step), remote hosts and `aside login` (feature-catalog/task/remote-hosts.md, new, states \"No remote-host scenario exists yet\"), and CLI memory/history search (feature-catalog/memory/memory-and-history.md, new, covered only by ASD-025, which asserts the `aside mcp --memory` tools/list and calls no tool). The playbook holds 26 scenarios across seven categories and none is a site-skills, Sub-profile, host or CLI memory scenario. Section 5 (line 101) makes release readiness depend on \"coverage is complete\", which these four break. Case: an operator works through the release checklist for this 2.0 change, finds every catalog area represented by some ASD id, and ships a packet where three of the five new REPL/task capabilities have never been executed.",
+    "evidence": {
+      "cmd": "rg -c \"^### ASD-\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md; rg -n \"site skill|sub-profile|subprofile|remote host|aside memory search\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md",
+      "exit": 0,
+      "out": "26\n61:- The host is macOS or Linux on arm64 or x64. Windows installs from the Aside app. A Linux host has no local Aside app, so it drives one through a remote host.\n(only hit is a precondition sentence; no `### ASD-` scenario section matches any of the four capabilities)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "B-3",
+    "source_id": "B-3",
+    "lane": "B",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/holdout-agentic-browser.md",
+    "line": "22",
+    "issue": "The holdout still pins the routing rule this commit replaced. Line 22 says \"Bare agentic phrasing is discovery-only in `hub-router.json`, so the hub defers and asks the caller to name the outcome\", and encodes a `generic-browser-automation` discovery class that no longer exists. This commit deleted that class from `routerPolicy.discoveryClasses` (now `[\"hub-identity\"]` only), replaced it with `vocabularyClasses[\"generic-browser-work\"]` wired into `routerSignals[\"mcp-aside-devtools\"]`, and rewrote `discoveryClassesContract` to state the opposite: \"Generic browser work is not a discovery class: it scores the Aside mode.\" The gold (`defer`) still replays green, so the defect is not the expected outcome but the stated mechanism: the file teaches a retired rule and its own failure triage (line 60) sends operators to \"the classes in `hub-router.json`\" to check a class the same commit removed. Case: the hub's generic-browser-work vocabulary widens in a later change, MT-H04 starts routing, and the operator reads this overview, concludes a discovery class was re-added by mistake, and rewrites the gold instead of accepting the route the current contract prescribes.",
+    "evidence": {
+      "cmd": "rg -n \"discovery-only\" .skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/holdout-agentic-browser.md; rg -n \"discoveryClasses\" .skilled/skills/mcp-browser-use/hub-router.json",
+      "exit": 0,
+      "out": "holdout-agentic-browser.md:22: ... Bare agentic phrasing is discovery-only in `hub-router.json`, so the hub defers and asks the caller to name the outcome.\nhub-router.json: \"discoveryClasses\": [\"hub-identity\"]\nhub-router.json: \"discoveryClassesContract\": \"... Generic browser work is not a discovery class: it scores the Aside mode.\""
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "unchanged in range"
+  },
+  {
+    "id": "X-1",
+    "source_id": "X-1",
+    "lane": "critic",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/intra-routing-recall/repl.md",
+    "line": "56",
+    "issue": "The commit adds `references/repl-api.md` to `RESOURCE_MAP[\"REPL\"]` (ROUTER.md section 3 now lists three leaves, `repl-api.md` first), but AD-R02 still declares the old two-resource list at line 8 and states the map \"names exactly\" those two. Its own Pass/Fail line fails the scenario when ROUTER.md's entry stops matching the frontmatter, so this routing-recall scenario now self-fails. The blind holdout AD-H01 repeats the same two resources at holdout-repl.md:8 and the same claim at :60. Nothing catches it: validate-playbook-package passes with scenarios=34, violations=0 because it does not re-derive `expected_resources` from ROUTER.md, and the compiled-route admission check replays only hub-routing golds. The same suite's negative control still enumerates only the five pre-change intents (negative.md:53). Fix by judgment: re-derive both REPL scenarios and the negative control's intent list from the current ROUTER.md.",
+    "evidence": {
+      "cmd": "sed -n '/^RESOURCE_MAP = {/,/^}/p' .skilled/skills/mcp-browser-use/mcp-aside-devtools/ROUTER.md; sed -n '8,10p;56p;60,61p' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/intra-routing-recall/repl.md; sed -n '8,10p;60p' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/intra-routing-recall/holdout-repl.md",
+      "exit": 0,
+      "out": "\"REPL\": [\"references/repl-api.md\", \"references/aside-cli-reference.md\", \"references/session-management.md\"]\nexpected_resources:\n  - references/aside-cli-reference.md\n  - references/session-management.md\n  `RESOURCE_MAP[\"REPL\"]` names exactly `references/aside-cli-reference.md` and\n- Pass/fail: PASS if `../../ROUTER.md` §3 names the matched `REPL` keywords and both mapped resources exist;\n  FAIL if the keyword weights or `RESOURCE_MAP[\"REPL\"]` entry in `../../ROUTER.md` no longer matches this\nholdout: same two `expected_resources` and the same \"names exactly\" claim at line 60"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "D-02",
+    "source_id": "D-02",
+    "lane": "D",
+    "surface": "S8",
+    "standard": "system-skilled-advisor (with .skilled/repo-rules/skill-hub-routing.md section 1)",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/ROUTER.md",
+    "line": "55",
+    "issue": "Five of the phrases this change adds reach no skill at stage one: 'aside session list', 'aside session inspect', 'aside host list', 'aside skills list', 'aside skills show'. The same words as an operator types them also return nothing above the 0.8 bar: 'list my Aside sessions' returns an empty recommendation list, and 'List the Aside site skills and show me the Gmail one', 'inspect the aside session before I retry it' and 'List the Aside hosts and pick the remote machine to run on' return no skill. The compiled stage-two router routes every bare phrase to mcp-aside-devtools, and 'list my Aside sessions' and 'show me the aside site skills' route there too, so the two stages disagree about the same phrasing, which skill-hub-routing.md section 1 names as a defect to fix on both sides. The mode's SKILL.md section 1 lists 'aside session', 'aside host' and 'aside skills' among its activation triggers, so the requests are inside the stated contract. The index is not stale and not un-reindexed: 'aside exec', also added by this change, scores 0.8966 at generation 3703. The phase replay only exercised the legacy hub-router (003-hub-routing-aside-first/scratch/replays/replay.out, which routes these phrases) plus six advisor rows that contain none of them, so the advisor side of the new vocabulary was never probed. Fix: replace the command-id phrases with request-shaped phrases that clear the bar, probe each one as an operator would type it, and re-run the reach check.",
+    "evidence": {
+      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs --hub mcp-browser-use",
+      "exit": 1,
+      "out": "FAIL mcp-browser-use              declared=110 wrong-hub=  0 outranked=  1 no-reach=  5 allowed=  0 probe-error=  0 stale=  0 operator-local=  0\n       no-reach   aside session list\n       no-reach   aside session inspect\n       no-reach   aside host list\n       no-reach   aside skills list\n       no-reach   aside skills show\nadvisor generation: 3703\n(advisor probe, bar 0.8) 'list my Aside sessions' -> (empty recommendation list); 'List the Aside site skills and show me the Gmail one' -> (none); 'List the Aside hosts and pick the remote machine to run on' -> (none)\n(compiled stage two) 'aside session list' -> route mcp-aside-devtools; 'aside skills show' -> route mcp-aside-devtools; 'list my Aside sessions' -> route mcp-aside-devtools"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-01",
+    "source_id": "P05",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P05 \"List my Aside sessions and inspect the one that is still running\" expected mcp-browser-use/mcp-aside-devtools; top-1 was command-doctor-setup.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"List my Aside sessions and inspect the one that is still running\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was command-doctor-setup"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-02",
+    "source_id": "P06",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P06 \"inspect the aside session before I retry it\" expected mcp-browser-use/mcp-aside-devtools; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"inspect the aside session before I retry it\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-03",
+    "source_id": "P10",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P10 \"Search my Aside browsing history for the invoice portal\" expected mcp-browser-use/mcp-aside-devtools; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"Search my Aside browsing history for the invoice portal\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-04",
+    "source_id": "P11",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P11 \"List the Aside site skills and show me the Gmail one\" expected mcp-browser-use/mcp-aside-devtools; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"List the Aside site skills and show me the Gmail one\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-05",
+    "source_id": "P12",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P12 \"aside skills show the gmail site skill\" expected mcp-browser-use/mcp-aside-devtools; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"aside skills show the gmail site skill\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-06",
+    "source_id": "P14",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P14 \"List the Aside hosts and pick the remote machine to run on\" expected mcp-browser-use/mcp-aside-devtools; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"List the Aside hosts and pick the remote machine to run on\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-07",
+    "source_id": "P16",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P16 \"Tell me which Aside account and profile my session would use\" expected mcp-browser-use/mcp-aside-devtools; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"Tell me which Aside account and profile my session would use\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-08",
+    "source_id": "P17",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P17 \"Start the Aside MCP server and list the browser profiles it serves\" expected mcp-browser-use/mcp-aside-devtools; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"Start the Aside MCP server and list the browser profiles it serves\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-09",
+    "source_id": "P25",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P25 \"open this page in the editor and fix the typo\" expected sk-doc; top-1 was mcp-browser-use.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"open this page in the editor and fix the typo\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was mcp-browser-use"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "X-2",
+    "source_id": "X-2",
+    "lane": "critic",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/graph-metadata.json",
+    "line": "137",
+    "issue": "\"List my Aside sessions and inspect the one that is still running\" returns `command-doctor-setup` at exactly the 0.80 bar as the only recommendation, with no `mcp-browser-use` row, so an in-domain session-control request is pointed at `/doctor:setup`. The phrase `my aside sessions` is declared in `intent_signals` and scores 0.88 on its own, but one added clause drops it under the bar; `list my aside sessions` and `aside session list` are empty too. `ci-router-vocabulary-reach` cannot see this failure kind: it scores declared phrases and reports the five bare no-reach rows that D-02 records, with no wrong-skill control. This is the wrong-skill variant of D-02's family - distinct outcome and distinct remedy (request-shaped session phrases that survive a clause, plus a reach case for the operator sentence).",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"List my Aside sessions and inspect the one that is still running\"}' --format json",
+      "exit": 0,
+      "out": "recommendations: [('command-doctor-setup', 0.8, 0.138, 'lexical')]; ambiguous: False; threshold: 0.8; no mcp-browser-use row\n(same advisor) 'my aside sessions' -> mcp-browser-use/0.88; 'list my aside sessions' -> (empty); 'aside session list' -> (empty)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "A-3",
+    "source_id": "3",
+    "lane": "A",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/agent-task-session.sh",
+    "line": "33",
+    "issue": "The new dash guard reads the first positional argument as the task prompt, so `--help` and `-h` never reach the parser's own `-h|--help` branch at line 45: the script prints 'The task prompt must not start with '-' and exits 1 instead of printing usage and exiting 0. Verified with a patched copy: --help then exits 0 with the usage text, --update is still refused with exit 1, and the resume path is unchanged.",
+    "evidence": {
+      "cmd": "PATH=<aside stub> bash .skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/agent-task-session.sh --help",
+      "exit": 1,
+      "out": "The task prompt must not start with '-' (got '--help').\\nUsage: agent-task-session.sh \"<task prompt>\" [--session <id>] [--account <id>] [--agent <id>]"
+    },
+    "fix": {
+      "old": "TASK_PROMPT=\"$1\"; shift\\n# aside would parse a prompt that starts with a dash as one of its own flags,",
+      "new": "TASK_PROMPT=\"$1\"; shift\\n# A leading -h/--help is this script's help, not a prompt.\\ncase \"$TASK_PROMPT\" in\\n  -h|--help) usage; exit 0 ;;\\nesac\\n# aside would parse a prompt that starts with a dash as one of its own flags,"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "A-4",
+    "source_id": "4",
+    "lane": "A",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/mcp-handshake-probe.sh",
+    "line": "64",
+    "issue": "The inventory loop that this commit added allows at most one space between the JSON key and value, while doctor.sh:103, added in the same commit for the same check, allows any whitespace. A pretty-printed tools/list such as {\"name\" : \"exec\"} or {\"name\":  \"exec\"} makes the probe report 'NOTE: inventory differs from the four documented default tools ... Version drift' for a server that lists all four, while doctor.sh finds them. Verified: the current pattern misses both forms, doctor.sh's pattern matches both.",
+    "evidence": {
+      "cmd": "printf '{\"tools\":[{\"name\" : \"exec\"},{\"name\":  \"repl\"}]}' > /tmp/pretty.json; for tool in exec repl; do grep -Eq \"\\\"name\\\": ?\\\"$tool\\\"\" /tmp/pretty.json; done",
+      "exit": 1,
+      "out": "old-regex exec: NO MATCH (false drift)|new-regex exec: MATCH|old-regex repl: NO MATCH (false drift)|new-regex repl: MATCH"
+    },
+    "fix": {
+      "old": "  if ! grep -Eq \"\\\"name\\\": ?\\\"$tool\\\"\" \"$out_file\" 2>/dev/null; then",
+      "new": "  if ! grep -Eq \"\\\"name\\\"[[:space:]]*:[[:space:]]*\\\"$tool\\\"\" \"$out_file\" 2>/dev/null; then"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C6",
+    "source_id": "C6",
+    "lane": "C",
+    "surface": "S13",
+    "standard": ".env.example header contract",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/repl-evidence-capture.sh",
+    "line": "55",
+    "issue": "ASIDE_AGENT_ID is read from the environment and changes the --agent value the script passes, yet it is absent from .env.example, from ENV-REFERENCE.md and from the script's own usage block, which documents only [url] [session-dir]. Judged settable but script-local: no system component reads it and .env is loaded only for the Section 1 Code Mode secrets, so it does not belong in .env.example; the defect is that the knob is discoverable only in examples/README.md:65. Its sibling in the same folder, agent-task-session.sh, exposes the identical knob as a documented option (--agent <id>, usage line 13, parsed at line 44), so the two example scripts use different interfaces for one setting.",
+    "evidence": {
+      "cmd": "node .skilled/commands/assets/local-skilled-alignment/check-env-tokens.cjs --scope .../scope.json --out .../C/env-tokens.json",
+      "exit": 1,
+      "out": "UNLISTED ASIDE_AGENT_ID  .skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/repl-evidence-capture.sh:55\nSTATUS=FINDINGS check-env-tokens: files=5 tokens=1 unlisted=1"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "ENV-01",
+    "lane": "env",
+    "surface": "S13",
+    "standard": ".env.example header contract",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/repl-evidence-capture.sh",
+    "line": "55",
+    "issue": "ASIDE_AGENT_ID is read in changed code but .env.example does not list it.",
+    "evidence": {
+      "cmd": "node .skilled/commands/assets/local-skilled-alignment/check-env-tokens.cjs --scope ~/.local/state/local-skilled-alignment/Skilled/20261206T145046Z/scope.json --out ~/.local/state/local-skilled-alignment/Skilled/20261206T145046Z/env-tokens.json",
+      "exit": 1,
+      "out": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/repl-evidence-capture.sh:55"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "B-5",
+    "source_id": "B-5",
+    "lane": "B",
+    "surface": "S3",
+    "standard": "sk-doc/sk-create-feature-catalog",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/feature-catalog.md",
+    "line": "131",
+    "issue": "`aside settings` is a new 2.0 command group — four subcommands (`get`, `save-sessions`, `computer-use`, `analytics`) per references/aside-cli-reference.md section 2 — and it has no catalog entry and no line in the capability count, although it carries a permission switch the packet explicitly forbids itself from touching (SKILL.md NEVER rule 4, \"Enable Computer Use, Context Awareness, Full access\"). It survives only as passing prose inside task/session-control.md:41 and mcp/mcp-transport-and-code-mode.md:32. `aside update` is in the same position: named in install/install-and-doctor.md:24 and troubleshoot/troubleshooting-recipes.md:24, absent from the §5 Install table and from the 26-capability total. The lens \"every new feature ... has an entry\" is only partly met. Case: a reader scans the capability inventory for the switch that gates Computer Use, finds no settings capability listed, and misses that `aside settings computer-use enable` is the operator-only precondition behind the `aside mcp --computer-use` entry that is listed.",
+    "evidence": {
+      "cmd": "rg -n \"aside settings\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/feature-catalog.md",
+      "exit": 1,
+      "out": "(no output; exit 1 — `aside settings` does not appear in the catalog root)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "X-3",
+    "source_id": "X-3",
+    "lane": "critic",
+    "surface": "S3",
+    "standard": "sk-doc/sk-create-feature-catalog",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/console-and-network-capture.md",
+    "line": "89",
+    "issue": "The DevTools-parity catalog row still describes ASD-012 as the probe \"for the 1.26 line\", while this commit rewrote that scenario to record both halves on 2.26.1206.512 (`page.on('console')` throws, `page.console.logs()` returns one entry) and demotes 1.26 to history. An operator scanning the catalog reads the console probe as legacy and can skip it on the build the packet targets. This row was not updated even though the file itself was changed in this commit and no lane read it.",
+    "evidence": {
+      "cmd": "sed -n '89p' .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/console-and-network-capture.md; sed -n '3p;15p' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/console-probe.md",
+      "exit": 0,
+      "out": "| `manual-testing-playbook/probes-and-gaps/console-probe.md` | Manual playbook | ASD-012 guarded console probe for the 1.26 line |\ndescription: \"This scenario validates the console-capture gap for `ASD-012`... The listener error and the `page.console.logs()` entry shape are both recorded on 2.26.1206.512...\"\nA probe on 2.26.1206.512 recorded both halves of the answer."
+    },
+    "fix": {
+      "old": "| `manual-testing-playbook/probes-and-gaps/console-probe.md` | Manual playbook | ASD-012 guarded console probe for the 1.26 line |",
+      "new": "| `manual-testing-playbook/probes-and-gaps/console-probe.md` | Manual playbook | ASD-012 guarded console probe on 2.26.1206.512, with the 1.26 line kept as history |"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "B-4",
+    "source_id": "B-4",
+    "lane": "B",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "49",
+    "issue": "The root playbook's deterministic command notation mandates the file-based invocation — \"Each scenario runs one command: `node .skilled/bin/compiled-route.cjs --hub mcp-browser-use --prompt-file <task-file>`, after the scenario prompt is written to that file with the file-write tool. A file has no closing line, so nothing in the prompt reaches the shell\" — while all eight hub-routing scenarios, including the MT-014 file added by this commit, run the inline `--prompt \"<text>\"` form. `compiled-route.cjs` accepts both (`--prompt`, `--prompt-file`, `--prompt-stdin`), so no scenario fails; the rule and the corpus simply disagree, and the new MT-014 reproduces the superseded form the same change's SKILL.md and ROUTER.md promote to. Case: an operator follows section 4, writes the prompt to a task file, and then cannot reconcile the command with the exact command sequence each scenario prints.",
+    "evidence": {
+      "cmd": "rg -n -- '--prompt-file' .skilled/skills/mcp-browser-use/manual-testing-playbook/manual-testing-playbook.md; rg -c -- '--prompt \"' .skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/generic-browser-work-aside.md",
+      "exit": 0,
+      "out": "49:- Each scenario runs one command: `node .skilled/bin/compiled-route.cjs --hub mcp-browser-use --prompt-file <task-file>`, after the scenario prompt is written to that file with the file-write tool. A file has no closing line, so nothing in the prompt reaches the shell.\n2"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C1",
+    "source_id": "C1",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": "README.md",
+    "line": "299",
+    "issue": "The root README section for mcp-browser-use was not updated by the scope and now misdescribes the hub in three ways. It leads with 'Chrome DevTools for inspection, debugging, Lighthouse and traces', but the shipped hub gives Aside the page-model, DOM-read and console/network band and leaves Chrome DevTools only raw CDP, Lighthouse, performance traces, HAR export and the user's own Chrome (SKILL.md:29, capability matrix rows 1-3). It describes Aside as only 'deterministic signed-in proof', so three capabilities the scope added are absent: session control (list/inspect/resume/steer/queue/stop), read-only memory and history, and Linux support. A reader of the front page is told the pre-change order and the pre-change Aside scope, while the hub README, SKILL.md, hub-router.json, mode-registry.json and changelog all state Aside first. The lens asks for exactly this beyond-touched-lines check, and the S6 lens repeats it: the section still describes what the scope removed.",
+    "evidence": {
+      "cmd": "rg -n \"Aside comes before Bladebro\" .skilled/skills/mcp-browser-use/SKILL.md && awk 'NR==299' README.md",
+      "exit": 0,
+      "out": ".skilled/skills/mcp-browser-use/SKILL.md:77:- **tie-break**: the order that ranks modes when more than one scores. Aside comes before Bladebro. Bladebro comes before Chrome DevTools.  ||  README.md:299:**[mcp-browser-use]** routes browser work to three modes: Chrome DevTools for inspection, debugging, Lighthouse and traces, Aside for deterministic signed-in proof, and Bladebro for stealth and agentic browsing."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "unchanged in range"
+  },
+  {
+    "id": "C3",
+    "source_id": "C3",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/README.md",
+    "line": "210",
+    "issue": "The Verification table states a result the command no longer produces: it promises 'one warning for the JSON fixture under references/', and the run reports three. The scope grew SKILL.md to 3019 words (over the 3000 recommendation) and added discovery-fixture-2026-12-06.json beside the 2026-07-16 fixture, so a reader who runs the documented check sees a result that disagrees with the README and cannot tell whether the skill is in the state the README describes.",
+    "evidence": {
+      "cmd": "python3 .skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py .skilled/skills/mcp-browser-use/mcp-aside-devtools --check",
+      "exit": 0,
+      "out": "✅ Skill is valid!\n\n⚠️  3 warning(s):\n   • SKILL.md has 3019 words (recommended max: 3000)\n   • Unexpected file type in references/: references/discovery-fixture-2026-07-16.json (expected: .md)\n   • Unexpected file type in references/: references/discovery-fixture-2026-12-06.json (expected: .md)\n\nResult: PASS"
+    },
+    "fix": {
+      "old": "reports `Result: PASS` and one warning for the JSON fixture under `references/`",
+      "new": "reports `Result: PASS` with three warnings: the `SKILL.md` word count and the two JSON fixtures under `references/`"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C4",
+    "source_id": "C4",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/README.md",
+    "line": "131",
+    "issue": "A derived count went stale inside a file the scope rewrote. README 131 says 'The router maps five intent domains to reference files'; the router now scores seven (TASK, REPL, SESSION, MEMORY, MCP, INSTALL, TROUBLESHOOT), because this scope added the SESSION and MEMORY intents. The count matched the pre-change ROUTER.md (TASK, REPL, MCP, INSTALL, TROUBLESHOOT) and was left behind when the intents were added, so the mode's own summary of its router contradicts its router.",
+    "evidence": {
+      "cmd": "rg -n \"Pattern 1: Simple Intent Routing\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/ROUTER.md",
+      "exit": 0,
+      "out": "64:- Pattern 1: Simple Intent Routing - TASK/REPL/SESSION/MEMORY/MCP/INSTALL/TROUBLESHOOT intents select the real flat `references/*.md` resources plus the flat `assets/utcp-aside-manual.md` snapshot."
+    },
+    "fix": {
+      "old": "The router maps five intent domains to reference files",
+      "new": "The router maps seven intent domains to reference files"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C5",
+    "source_id": "C5",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/README.md",
+    "line": "233",
+    "issue": "The Related Documents row for the feature catalog still says 'five intent domains'. The catalog now lists six capability areas (Task, Repl, Mcp, Memory, Install, Troubleshoot), because this scope added the Memory area with memory-and-history.md, and the router it borrows the phrase from now has seven intents. Under either reading of 'intent domains' the number five is wrong, so the pointer understates the inventory a reader is being sent to.",
+    "evidence": {
+      "cmd": "rg -c \"^\\| (Task|Repl|Mcp|Memory|Install|Troubleshoot) \\|\" .skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/feature-catalog.md",
+      "exit": 0,
+      "out": "6"
+    },
+    "fix": {
+      "old": "Capability inventory over the five intent domains",
+      "new": "Capability inventory over the six capability areas"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-01",
+    "source_id": "S6-release-coverage",
+    "lane": "battery",
+    "surface": "S6",
+    "standard": "sk-doc/sk-create-changelog",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "S6-release-coverage failed (exit 1).",
+    "evidence": {
+      "cmd": "node .skilled/commands/assets/local-skilled-alignment/check-release-coverage.cjs --scope ~/.local/state/local-skilled-alignment/Skilled/20261206T145046Z/scope.json --repo ~/MEGA/Development/Skilled",
+      "exit": 1,
+      "out": "MISSING release-notes mcp-browser-use required by .skilled/skills/mcp-browser-use/changelog/v1.2.0.0.md\nMISSING release-notes mcp-aside-devtools required by .skilled/skills/mcp-browser-use/mcp-aside-devtools/changelog/v2.0.0.0.md\nSTATUS=FINDINGS check-release-coverage: required=2 missing=2 notes=.skilled/changelog/skilled/v4.3.0.0.md",
+      "ci_gated": false,
+      "ci_workflows": []
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C2",
+    "source_id": "C2",
+    "lane": "C",
+    "surface": "S6",
+    "standard": "sk-doc/sk-create-changelog",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/changelog/skilled/v4.3.0.0.md",
+    "line": "44",
+    "issue": "The open root release note names neither skill that bumped in this commit. .skilled/skills/mcp-browser-use/changelog/v1.2.0.0.md and .skilled/skills/mcp-browser-use/mcp-aside-devtools/changelog/v2.0.0.0.md are the two newest skill entries, and v4.3.0.0.md has no row, section or mention of either ('aside' and 'mcp-browser-use' both return zero hits), so an operator reading the release never learns that generic browser work now routes to Aside or that the Aside mode moved to build 2.26.1206.512 with session, memory and four-tool support. Both skills already appear as component folders (.skilled/changelog/mcp-browser-use/{parent,mcp-aside-devtools} symlinks), so the gap is only the framework note. The changelog standard's step 3 extends the open entry rather than opening a new one.",
+    "evidence": {
+      "cmd": "node .skilled/commands/assets/local-skilled-alignment/check-release-coverage.cjs --scope .../scope.json --repo ~/MEGA/Development/Skilled",
+      "exit": 1,
+      "out": "MISSING release-notes mcp-browser-use required by .skilled/skills/mcp-browser-use/changelog/v1.2.0.0.md\nMISSING release-notes mcp-aside-devtools required by .skilled/skills/mcp-browser-use/mcp-aside-devtools/changelog/v2.0.0.0.md\nSTATUS=FINDINGS check-release-coverage: required=2 missing=2 notes=.skilled/changelog/skilled/v4.3.0.0.md"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "unchanged in range"
+  },
+  {
+    "id": "BAT-03",
+    "source_id": "S7-router-vocabulary-reach:.skilled/skills/mcp-browser-use",
+    "lane": "battery",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use",
+    "line": null,
+    "issue": "S7-router-vocabulary-reach failed for .skilled/skills/mcp-browser-use (exit 1).",
+    "evidence": {
+      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs --hub mcp-browser-use",
+      "exit": 1,
+      "out": "FAIL mcp-browser-use              declared=110 wrong-hub=  0 outranked=  1 no-reach=  5 allowed=  0 probe-error=  0 stale=  0 operator-local=  0\n       outranked  core web vitals                            sk-code=0.9500, mcp-browser-use=0.9161\n       no-reach   aside session list\n       no-reach   aside session inspect\n       no-reach   aside host list\n       no-reach   aside skills list\n       no-reach   aside skills show\n\nchecked=1 hub(s), wrong-hub=0, outranked=1, no-reach=5, allowed=0, probe-error=0, stale=0, operator-local=0\nadvisor generation: 3703\nRESULT: FAILED",
+      "ci_gated": false,
+      "ci_workflows": []
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "D-03",
+    "source_id": "D-03",
+    "lane": "D",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/ROUTER.md",
+    "line": "54",
+    "issue": "The hub declares 'core web vitals' on three routing surfaces (ROUTER.md LIGHTHOUSE_TRACE at line 54, hub-router.json browser-debug at line 133, graph-metadata.json intent_signals) and loses that phrase to sk-code: 0.9161 against 0.9500 for the bare phrase, 0.8632 against 0.9031 for 'core web vitals regressed on the landing page'. An outranked row is a failing kind, so the run ends RESULT: FAILED with exit 1 even though the five no-reach rows are non-failing by construction. The phrase predates this commit (present at e43288f51d2), and ROUTER.md line 33 records the loss as expected ('where sk-code still ranks first for it'), so the change documents a red gate rather than clearing it while adding five more dead phrases to the same run. Fix, by judgment: either drop the phrase from the hub's declared vocabulary and leave Core Web Vitals to frontend-code work, or record the dispute in .skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json as {phrase: 'core web vitals', declaredBy: 'mcp-browser-use', wonBy: 'sk-code'} with a reason, which is the mechanism that file exists for.",
+    "evidence": {
+      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs --hub mcp-browser-use",
+      "exit": 1,
+      "out": "FAIL mcp-browser-use              declared=110 wrong-hub=  0 outranked=  1 no-reach=  5 allowed=  0 probe-error=  0 stale=  0 operator-local=  0\n       outranked  core web vitals                            sk-code=0.9500, mcp-browser-use=0.9161\nRESULT: FAILED\n(advisor probe) 'core web vitals regressed on the landing page' -> sk-code=0.9031, mcp-browser-use=0.8632, local-webflow=0.8368"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "pre-existing (critic)",
+    "critic_override": {
+      "verdict": "pre-existing",
+      "note": "`core web vitals` is declared by the hub before the range: it is unchanged context at ROUTER.md:54 and in hub-router.json's LIGHTHOUSE_TRACE class (`git show e43288f51d2:...ROUTER.md` line 54 carries it), and hub ROUTER.md:33 already records the sk-code loss as expected. The outranked row was failing before this commit; the commit's own regression is the five no-reach rows that D-02 records, so the gate stays red on this change through D-02 rather than through this row.",
+      "lane_severity": "P2"
+    }
+  },
+  {
+    "id": "D-04",
+    "source_id": "D-04",
+    "lane": "D",
+    "surface": "S8",
+    "standard": "system-skilled-advisor (with .skilled/repo-rules/skill-hub-routing.md section 4)",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/mcp-browser-use/hub-router.json",
+    "line": "71",
+    "issue": "The generic-browser-work class this change adds ('open this site', 'open this website', 'open the site', 'visit this url', lines 71-85, carried into graph-metadata.json intent_signals) matches page-editor prose. 'open this page in the editor and fix the typo' returns mcp-browser-use=0.8200 and sk-doc=0.8200 with the hub listed first, and 'open this site and fix the typo in the editor' returns mcp-browser-use=0.8527 and nothing else, so the hub takes an editor request at stage one; the hub then defers at stage two, so no browser mode starts, but sk-doc is no longer what the operator is offered. The parent commit's hub-router.json carries no 'open this' phrase and keeps its generic class discovery-only, so the only declared match for 'open this page' is new here; whether the parent state already scored this prompt is inferred, not measured, and replaying it at e43288f51d2 would confirm it. skill-hub-routing.md section 4 requires replaying each new alias against a plausible out-of-domain phrase, and the phase log records the same 0.82 tie as an unresolved deviation ('No advisor baseline was taken before the change'). Fix: narrow the class to phrasings that name the browser rather than a page, then re-probe this editor prompt and record it as a canary case.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"open this site and fix the typo in the editor\"}' --format json",
+      "exit": 0,
+      "out": "bar: 0.8\n'open this page in the editor and fix the typo' -> mcp-browser-use=0.8200, sk-doc=0.8200\n'open this site and fix the typo in the editor' -> mcp-browser-use=0.8527 (no other skill above the bar)\n(compiled stage two) 'open this page in the editor and fix the typo' -> defer (no browser mode)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  }
+]

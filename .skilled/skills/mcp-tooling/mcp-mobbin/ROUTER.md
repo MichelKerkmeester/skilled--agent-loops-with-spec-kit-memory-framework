@@ -6,7 +6,7 @@ trigger_phrases:
   - "mcp-mobbin routing"
 importance_tier: normal
 contextType: general
-version: 1.0.4.0
+version: 1.0.5.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -77,7 +77,7 @@ TASK CONTEXT
 The router discovers markdown resources recursively from `references/` and `assets/`, then applies intent scoring. This skill uses a **flat intent router**: no keyed `references/<key>/` subdirectories. References are the primary loaded resources; the single asset is the registered manual's reference shape.
 
 ```text
-references/tool-surface.md      # the one-tool surface, args, response shape, workflows, plan gating
+references/tool-surface.md      # the three-tool surface, args, response shape, workflows, plan gating
 references/mcp-wiring.md        # registered manual, mcp-remote bridge, OAuth/DCR/PKCE, naming, discovery
 references/troubleshooting.md   # failure modes + fixes
 assets/utcp-mobbin-manual.md    # Registered manual's reference shape + post-registration checklist

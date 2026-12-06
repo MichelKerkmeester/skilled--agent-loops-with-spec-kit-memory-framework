@@ -8,7 +8,7 @@ expected_resources: []
 expected_workflow_mode: defer
 expected_leaf_resources: []
 blindToRouterKeywords: true
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # MT-H04 -- Blind holdout: autonomous signed-in browser task defers
@@ -19,7 +19,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-The prompt names no tool. It asks the browser to act by itself and to save signed-in proof of each step. Under `mcp-tooling` this gold routed to `mcp-aside-devtools`, because Aside was then the only browser mode for that work. `mcp-browser-use` adds Bladebro, and its router splits the two halves of this request: agentic work in a signed-in browser belongs to Bladebro, deterministic signed-in proof belongs to Aside. Bare agentic phrasing is discovery-only in `hub-router.json`, so the hub defers and asks the caller to name the outcome.
+The prompt names no tool. It asks the browser to act by itself and to save signed-in proof of each step. Under `mcp-tooling` this gold routed to `mcp-aside-devtools`, because Aside was then the only browser mode for that work. `mcp-browser-use` adds Bladebro, and its router splits the two halves of this request: agentic work in a signed-in browser belongs to Bladebro, deterministic signed-in proof belongs to Aside. This wording matches no keyword in `hub-router.json`, where `agentic browser` scores Aside and `agentic signed-in` scores Bladebro, so the hub defers and asks the caller to name the outcome.
 
 The gold changed from `mcp-aside-devtools` to `defer` on 2026-11-21, by operator decision, when the first run under the new hub deferred. The prompt is unchanged.
 

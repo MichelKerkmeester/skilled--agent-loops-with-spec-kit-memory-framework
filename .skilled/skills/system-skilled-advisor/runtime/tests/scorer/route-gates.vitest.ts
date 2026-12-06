@@ -105,6 +105,24 @@ describe('read-only prompt that attaches to the operator\'s own Chrome', () => {
   });
 });
 
+describe('read-only prompt that names an Aside CLI surface', () => {
+  it('lifts the browser hub when a list, show or inspect verb meets an Aside noun', () => {
+    expect(readOnlyRouteAllowed('list my aside sessions and inspect the one that is still running.', skill('mcp-browser-use'))).toBe(true);
+    expect(readOnlyRouteAllowed('list the aside site skills and show me the gmail one.', skill('mcp-browser-use'))).toBe(true);
+    expect(readOnlyRouteAllowed('list the aside hosts and pick the remote machine to run on.', skill('mcp-browser-use'))).toBe(true);
+    expect(readOnlyRouteAllowed('tell me which aside account and profile my session would use.', skill('mcp-browser-use'))).toBe(true);
+  });
+
+  it('keeps the browser hub floored when aside is an ordinary word', () => {
+    expect(readOnlyRouteAllowed('explain why the allocator sets aside memory for the cache.', skill('mcp-browser-use'))).toBe(false);
+    expect(readOnlyRouteAllowed('list the tasks we set aside history for.', skill('mcp-browser-use'))).toBe(false);
+  });
+
+  it('keeps another skill gated on the same Aside prompt', () => {
+    expect(readOnlyRouteAllowed('list my aside sessions.', skill('sk-code'))).toBe(false);
+  });
+});
+
 describe('read-only prompt about the trigger index', () => {
   it('lets spec-kit answer an explain prompt about a trigger-index lookup', () => {
     expect(readOnlyRouteAllowed('explain which run-output files the trigger index omits.', skill('system-spec-kit'))).toBe(true);
@@ -283,5 +301,22 @@ describe('declared phrase written around a name', () => {
       expect(botPhraseEvidence(prompt).filter((item) => item.startsWith('author~'))).toEqual([]);
     }
     expect(botPhraseEvidence('chat with the weekly-report bot')).toContain('author~:chat with the bot');
+  });
+});
+
+describe('phrases the doc hub declares and the code skill would otherwise tie', () => {
+  const projection = createFixtureProjection([skill('sk-code'), skill('sk-doc')]);
+  const explicitScore = (prompt: string, id: string): number => (
+    scoreExplicitLane(prompt, projection).find((match) => match.skillId === id)?.score ?? 0
+  );
+
+  it('ranks the doc hub above the code skill on a docs audit and a skill-contents question', () => {
+    for (const prompt of ['audit the docs', 'which json files does a skill need']) {
+      expect(explicitScore(prompt, 'sk-doc')).toBeGreaterThan(explicitScore(prompt, 'sk-code'));
+    }
+  });
+
+  it('leaves an audit of anything else with the code skill', () => {
+    expect(explicitScore('audit the parser', 'sk-code')).toBeGreaterThan(explicitScore('audit the parser', 'sk-doc'));
   });
 });

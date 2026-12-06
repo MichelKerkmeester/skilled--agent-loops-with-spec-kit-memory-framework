@@ -7,7 +7,7 @@ trigger_phrases:
   - "design reference"
   - "ui reference search"
   - "real app screens"
-version: 1.1.10.0
+version: 1.1.11.0
 ---
 
 # mcp-refero
@@ -182,7 +182,7 @@ Skip it when the work is the design judgment itself. Skip Mobbin research for `m
 | `refero.refero_search_styles` not found | A single-prefix name was used. The convention doubles the prefix for tools already named `refero_*` | Use `refero.refero_refero_<tool>(...)` and confirm the exact callable with `tool_info` first |
 | `-32000 Connection closed` on every call | Code Mode runs on Node 25 or newer, where isolated-vm has no build and `call_tool_chain` crashes | Operator side: run Code Mode on Node 24 |
 | A `get_style` or `get_screen` batch fails | Full styles run about 10-15k characters each, so a large batch is too big | Retry with fewer IDs, 3-4 styles per batch |
-| `await is only valid in async functions` | The chain body contains a top-level `await` | Call synchronously inside the body, with no `await` |
+| `await is only valid in async functions` | An older Code Mode server build met a top-level `await`. `@utcp/code-mode` 1.2.12 accepts it | Update the server, or call synchronously inside the body, since a tool call needs no `await` |
 | 429 or quota exhaustion | Pro is 8,000 calls per month. No short-window limit is published | Relay the provider's message verbatim. Never invent a backoff schedule |
 | Discovery shows missing or extra tools | The provider surface drifted from the documented eight-tool contract | Fail closed, report the drift and stop. A changed surface needs a reviewed packet update |
 

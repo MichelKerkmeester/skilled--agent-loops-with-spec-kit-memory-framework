@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside capabilities"
   - "aside chrome devtools parity"
 last_updated: "2026-12-06"
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # mcp-aside-devtools: Feature Catalog
@@ -99,8 +99,10 @@ Operator-invoked setup and diagnostics: the official curl installer for macOS an
 |---|---|---|---|
 | CLI install (operator-invoked) | Official curl bootstrap installer. The wrapper adds a platform gate, a pinned sha256 check and idempotency | MUTATING (host install) | `bash scripts/install.sh` |
 | Health diagnostics | Read-only doctor: binary, version, account, MCP handshake, the four default tools and the registered manual | READ-ONLY | `bash scripts/doctor.sh` |
+| CLI settings | Read the effective settings. The `save-sessions`, `computer-use` and `analytics` switches are operator-invoked | READ-ONLY to read, MUTATING to switch | `aside settings get` |
+| CLI update (operator-invoked) | Check for and install the newest release | MUTATING (host install) | `aside update` |
 
-See [`install/install-and-doctor.md`](install/install-and-doctor.md) for prerequisites, the preflight fixture discipline and the never-install-implicitly rule.
+See [`install/install-and-doctor.md`](install/install-and-doctor.md) for prerequisites, the preflight fixture discipline and the never-install-implicitly rule. See [`install/settings-and-update.md`](install/settings-and-update.md) for the settings group, the Computer Use switch and the updater.
 
 ---
 
@@ -180,10 +182,10 @@ Each area maps to its per-feature files. The DevTools-parity family holds six le
 | 2 | Task | 6 | [`task/agent-tasks.md`](task/agent-tasks.md), [`task/session-control.md`](task/session-control.md), [`task/remote-hosts.md`](task/remote-hosts.md) |
 | 3 | Repl | 4 | [`repl/repl-evidence-capture.md`](repl/repl-evidence-capture.md), [`repl/site-skills.md`](repl/site-skills.md), [`repl/sub-profiles.md`](repl/sub-profiles.md) |
 | 4 | Mcp | 3 | [`mcp/mcp-transport-and-code-mode.md`](mcp/mcp-transport-and-code-mode.md) |
-| 5 | Install | 2 | [`install/install-and-doctor.md`](install/install-and-doctor.md) |
+| 5 | Install | 4 | [`install/install-and-doctor.md`](install/install-and-doctor.md), [`install/settings-and-update.md`](install/settings-and-update.md) |
 | 6 | Troubleshoot | 2 | [`troubleshoot/troubleshooting-recipes.md`](troubleshoot/troubleshooting-recipes.md) |
 | 7 | DevTools Parity | 6 | `devtools-parity/` (6 leaves) |
 | 8 | Memory | 3 | [`memory/memory-and-history.md`](memory/memory-and-history.md) |
-| **Total** | **6 areas + parity** | **26 capabilities** | **16 per-feature files** |
+| **Total** | **6 areas + parity** | **28 capabilities** | **17 per-feature files** |
 
 > The command surface is the one `aside --help` prints on the installed build, and [`../references/aside-cli-reference.md`](../references/aside-cli-reference.md) records it for `2.26.1206.512`. Nothing else may be invented. Two items are not yet run on that build: whether a fresh `aside mcp` process binds a profile without an explicit `profile_id`, and which permission mode the server inherits. The capability gaps (no native HAR export, no Lighthouse audit, no parallel isolation, no raw CDP, no context cookies) are documented in the DevTools-parity family.

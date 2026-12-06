@@ -1,7 +1,7 @@
 ---
 title: "mcp-chrome-devtools: Feature Catalog"
 description: "Unified feature inventory for the mcp-chrome-devtools skill: the bdg CLI (primary, 300+ CDP methods across 53 domains) and the Chrome DevTools MCP via Code Mode (fallback, 29 exposed tools, dual isolated instances plus a live instance in the user's own Chrome)."
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # mcp-chrome-devtools: Feature Catalog
@@ -68,7 +68,7 @@ See [`cli-bdg-lifecycle/session-stop.md`](cli-bdg-lifecycle/session-stop.md)
 See [`protocol-discovery/list-cdp-domains.md`](protocol-discovery/list-cdp-domains.md)
 
 ### Describe domain or method
-`bdg cdp --describe <domain|method>` — method signatures for a domain, or parameters and return type for one method.
+`bdg cdp --describe <domain|method>` — domain metadata (description, command and event counts) for a domain, or parameters and return type for one method.
 
 See [`protocol-discovery/describe-domain.md`](protocol-discovery/describe-domain.md)
 
@@ -78,7 +78,7 @@ See [`protocol-discovery/describe-domain.md`](protocol-discovery/describe-domain
 See [`protocol-discovery/search-cdp-method.md`](protocol-discovery/search-cdp-method.md)
 
 ### Raw CDP execution
-`bdg cdp <Method> ['<json>']` — execute any discovered CDP method with optional JSON parameters.
+`bdg cdp <Method> --params '<json>'` — execute any discovered CDP method, passing optional JSON parameters through `--params`.
 
 See [`protocol-discovery/raw-cdp-command.md`](protocol-discovery/raw-cdp-command.md)
 
@@ -218,7 +218,7 @@ See [`recovery-and-troubleshooting/dead-session.md`](recovery-and-troubleshootin
 See [`recovery-and-troubleshooting/port-conflict.md`](recovery-and-troubleshooting/port-conflict.md)
 
 ### Linux sandbox errors
-User namespaces before `CHROME_FLAGS` fallbacks — ordered fixes for `Failed to move to new namespace`.
+User namespaces before a hand-started Chrome: ordered fixes for `Failed to move to new namespace`.
 
 See [`recovery-and-troubleshooting/sandbox-errors.md`](recovery-and-troubleshooting/sandbox-errors.md)
 

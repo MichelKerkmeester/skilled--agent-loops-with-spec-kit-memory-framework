@@ -723,6 +723,14 @@ export function readOnlyRouteAllowed(
     && /\b(network waterfall|network tab|network request|dev ?tools|browser console|page inspector|dom inspector|(chrome|browser) performance trace|inspect (the )?(network|dom|page|element|browser)|(attach|connect)(es|ed|ing)? (to |with )?my (own|signed[- ]in|logged[- ]in) chrome|chrome[_ -]?devtools[_ -]live)\b/.test(promptLower)) {
     return true;
   }
+  // Listing or inspecting Aside sessions, hosts, site skills, history or
+  // profiles runs the Aside CLI, so the read-only verb names a browser task
+  // and not a request for an explanation. The noun has to follow the product
+  // name directly, and the idiom "set aside memory" names no product.
+  if (skillId === 'mcp-browser-use'
+    && /(?<!\b(?:set|sets|setting|put|puts|putting|leave|leaves|left|step|cast|lay|laid|push|brush) )\baside (?:cli |browser )?(?:sessions?|hosts?|(?:site )?skills|(?:browsing )?history|memory|accounts?|(?:browser )?profiles?|mcp|repl)\b/.test(promptLower)) {
+    return true;
+  }
   if (skillId === 'sk-code' && /\bgate-3-classifier\.ts\b/.test(promptLower)) {
     return true;
   }

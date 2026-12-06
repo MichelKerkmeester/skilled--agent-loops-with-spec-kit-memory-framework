@@ -1,7 +1,7 @@
 ---
 title: "BDG-017 -- Multi-tab same instance"
 description: "This scenario validates `new_page` for `BDG-017`. It focuses on confirming additional pages can be opened within a single `chrome_devtools_1` instance and switched between via `select_page`."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BDG-017 -- Multi-tab same instance
@@ -85,7 +85,7 @@ Capture the Code Mode script, returned object, and the resolved page count.
 
 ### Failure Triage
 
-1. If the call fails with `await is only valid in async functions`: the script still uses `await`; drop it, since Code Mode tool calls are synchronous.
+1. If the call fails with `await is only valid in async functions`: the Code Mode server is a build older than `@utcp/code-mode` 1.2.12, which accepts a top-level `await`. Drop the `await`, since a tool call returns its result directly, or update the server.
 2. If `pageCount` is 0 or 1 after a clean `new_page`: return the raw `list_pages` result and compare it with the `<id>: <url>` line format, since a format change upstream breaks `listOf` before it breaks the tool; cross-reference CM-016 for the canonical multi-page response shape.
 3. If `select_page` fails validation with `expected number`: `id1` or `id2` is undefined because no line matched its URL; cross-reference BDG-016 (close + select) for the same ID handling.
 

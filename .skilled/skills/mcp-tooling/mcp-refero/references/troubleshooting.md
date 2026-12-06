@@ -9,7 +9,7 @@ trigger_phrases:
   - "refero tools not resolving"
 importance_tier: normal
 contextType: implementation
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Refero Troubleshooting
@@ -37,7 +37,7 @@ Open this when a Refero call fails, stalls or returns less than expected: match 
 | `refero.*` tools do not resolve in Code Mode | The manual ships disabled and the ask step has not registered it in this session, or OAuth has not been completed | Run the ask step so `register_manual` registers the manual; confirm the `refero` manual is present in `.utcp_config.json` (read-only grep or `scripts/doctor.sh`); escalate the OAuth step to the operator |
 | A callable name fails (`refero.refero_search_styles` not found) | Single-prefix name used; the convention doubles the prefix for tools already named `refero_*` | Use `refero.refero_refero_<tool>(...)`, and confirm the exact callable with `tool_info` first. Never hard-code either form as ground truth |
 | Every call returns `-32000 Connection closed` and Code Mode drops | Code Mode is running on Node 25 (isolated-vm has no Node 25 build; `call_tool_chain` SIGSEGVs) | **Operator-side:** run Code Mode on Node 24. This is current local operational evidence, not a server property |
-| `await is only valid in async functions...` | Top-level `await` in the `call_tool_chain` body | Call synchronously inside the body, no `await`, per the live-verified pattern |
+| `await is only valid in async functions...` | Top-level `await` in the `call_tool_chain` body on an older Code Mode server build. `@utcp/code-mode` 1.2.12 accepts it | Update the server, or call synchronously inside the body, since a tool call needs no `await` |
 | A `get_style` / `get_screen` / `get_flow` batch fails | Batch too large (full styles are ~10-15k chars each; a local observation caps flow batches at 10) | Retry with fewer IDs (3-4 styles per batch). The flow cap is a local observation, not a published contract; confirm via `tool_info` |
 | Sparse or empty flow results | Query too specific for the flow corpus | Broaden the query, or search screens and reconstruct the journey, reporting the reconstruction as inference |
 | Styles search misses in-app or iOS material | Styles coverage is web marketing/product pages only | Use the screens layer with `platform: "web"` or `"ios"` for in-app and iOS patterns |

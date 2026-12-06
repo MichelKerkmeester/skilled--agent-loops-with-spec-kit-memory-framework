@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside host use"
   - "aside login"
   - "aside remote control"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Remote hosts
@@ -44,7 +44,7 @@ The setup is the operator's. Per Aside's docs, a remote host needs a Pro or Max 
 
 Two failures are easy to confuse. `REMOTE_HOST_OFFLINE` means `aside host list` does not show the device as online. Keep Aside open on that machine and confirm the plan and the setting with the user. A rejected session command on a remote host is the local-host limit. It is not a sign-out.
 
-Evidence. `aside host status` was recorded on 2.26.1206.512 on 2026-12-06, read-only. `aside host list`, `profiles`, `use`, `login` and `logout` were read from the installed help and were not run. Remote Control itself came from Aside's docs and was not run. Not yet run on 2.26.1206.512.
+Evidence. `aside host status` was recorded on 2.26.1206.512 on 2026-12-06, read-only, and printed `local`. `aside host list --json` was recorded the same day on an account without Remote Control: it exited 1 with `Remote Control requires the Pro plan`. `aside host profiles`, `use`, `login` and `logout` were read from the installed help and were not run. Remote Control itself came from Aside's docs and was not run. Not yet run on 2.26.1206.512.
 
 ---
 
@@ -62,7 +62,10 @@ Evidence. `aside host status` was recorded on 2.26.1206.512 on 2026-12-06, read-
 
 | File | Type | Role |
 |---|---|---|
-| `manual-testing-playbook/cli-lifecycle/account-status.md` | Manual playbook | ASD-003 account status, the nearest scenario. No remote-host scenario exists yet |
+| `manual-testing-playbook/agent-task/host-list-status.md` | Manual playbook | ASD-029 host status and host list, read-only |
+| `manual-testing-playbook/cli-lifecycle/account-status.md` | Manual playbook | ASD-003 account status |
+
+No scenario runs a session on a remote host, because the setup is the operator's.
 
 ---
 

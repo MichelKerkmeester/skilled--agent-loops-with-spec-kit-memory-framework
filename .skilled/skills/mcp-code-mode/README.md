@@ -7,7 +7,7 @@ trigger_phrases:
   - "mcp tools"
   - "tool orchestration"
   - "context reduction"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # mcp-code-mode
@@ -170,7 +170,7 @@ The [mcp-tooling](../mcp-tooling/SKILL.md) hub dispatches six modes. Three of th
 | [mcp-refero](../mcp-tooling/mcp-refero/SKILL.md) | Read-only UI reference search |
 | [mcp-mobbin](../mcp-tooling/mcp-mobbin/SKILL.md) | Read-only app and screen research |
 
-The [mcp-browser-use](../mcp-browser-use/SKILL.md) hub dispatches three browser modes: Chrome DevTools, Aside and Bladebro. Each uses its CLI when installed and reaches its MCP server through Code Mode when the CLI is missing or the task needs an MCP-only capability.
+The [mcp-browser-use](../mcp-browser-use/SKILL.md) hub dispatches three browser modes in tie-break order: Aside first, then Bladebro, then Chrome DevTools. Each uses its CLI when installed and reaches its MCP server through Code Mode when the CLI is missing or the task needs an MCP-only capability.
 
 ---
 

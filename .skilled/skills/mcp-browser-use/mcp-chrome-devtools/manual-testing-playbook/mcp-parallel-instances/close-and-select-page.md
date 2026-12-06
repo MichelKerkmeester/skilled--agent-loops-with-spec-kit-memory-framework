@@ -1,7 +1,7 @@
 ---
 title: "BDG-016 -- Close + select page"
 description: "This scenario validates page-level lifecycle operations for `BDG-016`. It focuses on confirming `close_page` and `select_page` correctly manage multiple pages within a single MCP instance."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BDG-016 -- Close + select page
@@ -84,7 +84,7 @@ Capture the Code Mode script, both page IDs, and the `ls -la` / `xxd` output for
 
 ### Failure Triage
 
-1. If the call fails with `await is only valid in async functions`: the script still uses `await`; drop it, since Code Mode tool calls are synchronous.
+1. If the call fails with `await is only valid in async functions`: the Code Mode server is a build older than `@utcp/code-mode` 1.2.12, which accepts a top-level `await`. Drop the `await`, since a tool call returns its result directly, or update the server.
 2. If `close_page` or `select_page` fails validation with `expected number`: `id1` or `id2` is undefined, so `listOf` found no matching line. Return `opened` raw and compare it with the `<id>: <url>` line format; cross-reference CM-016 for the canonical multi-page response shape.
 3. If `select_page` throws "page not found" for `id2`: confirm `id2` came from the `new_page` result and not from a stale list; cross-reference CM-014 for the via-Code-Mode call shape and BDG-014 to confirm the single-instance baseline still passes.
 

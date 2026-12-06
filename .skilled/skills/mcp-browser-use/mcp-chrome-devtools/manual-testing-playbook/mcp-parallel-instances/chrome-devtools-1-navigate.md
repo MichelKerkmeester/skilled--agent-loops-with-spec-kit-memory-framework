@@ -1,7 +1,7 @@
 ---
 title: "BDG-014 -- chrome_devtools_1 navigate via Code Mode"
 description: "This scenario validates Code Mode invocation of `chrome_devtools_1` for `BDG-014`. It focuses on confirming a navigate + screenshot round-trip via the manual-namespace contract returns valid bytes."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BDG-014 -- chrome_devtools_1 navigate via Code Mode
@@ -68,7 +68,7 @@ Capture the Code Mode script, the returned object (or summarized fields), and th
 
 ### Failure Triage
 
-1. If the call fails with `await is only valid in async functions`: the script still uses `await`; drop it, since Code Mode tool calls are synchronous.
+1. If the call fails with `await is only valid in async functions`: the Code Mode server is a build older than `@utcp/code-mode` 1.2.12, which accepts a top-level `await`. Drop the `await`, since a tool call returns its result directly, or update the server.
 2. If the call errors with "manual not found" or "tool not found": confirm the namespace pattern matches CM-005: the call must be `chrome_devtools_1.chrome_devtools_1_<tool>`, not `chrome_devtools_1_<tool>` directly; cross-reference CM-014 for the canonical Chrome via Code Mode pattern.
 3. If the file is missing or zero bytes: inspect the raw return object for an error envelope instead of a normal response; cross-reference CM-015 for the `take_screenshot` `filePath` contract and confirm the underlying browser launched (`chrome-devtools-mcp` starts its own Chrome instance per manual; this is independent of the `bdg` CLI).
 

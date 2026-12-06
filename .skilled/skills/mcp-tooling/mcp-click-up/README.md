@@ -7,7 +7,7 @@ trigger_phrases:
   - "task management"
   - "time tracking"
   - "click up"
-version: 1.1.9.0
+version: 1.1.10.0
 ---
 
 # mcp-click-up
@@ -173,7 +173,7 @@ ClickUp's hosted server sits at `https://mcp.clickup.com/mcp`. The `clickup_offi
 
 Code Mode names every tool `clickup_official.clickup_official_<tool>`. Every server tool name already starts with `clickup_`, so the callable form repeats the prefix: `clickup_official.clickup_official_clickup_create_task`. A name with one `clickup_` does not exist.
 
-Wrap calls in an async function and print with `console.log`. This Code Mode rejects top-level `await`. A value returned from the async function comes back as `{}`.
+Wrap calls in an async function and print with `console.log`. That pattern works on every server build. Code Mode wraps the code in an async function (`@utcp/code-mode` 1.2.12), so a top-level `await` runs and a returned value arrives intact in `result`. An earlier build rejected top-level `await` and returned `{}`.
 
 The MCP has no dry-run and no offline mode, so daily writes stay on `cupt`. The MCP is the only route for a task whose description carries markdown, and for documents, workspace search, lists and folders, task relations, chat and reminders. Documents are read and written page by page. No tool deletes a page.
 
