@@ -109,7 +109,10 @@ export interface DrainLine {
 /** Holds what one drain pass reports. */
 export interface DrainReport {
   lines: DrainLine[];
-  /** Entries already in the claimed folder when the pass began: in flight elsewhere, or left by a crash. Never redispatched here. */
+  /**
+   * Entries already in the claimed folder when the pass began: in flight elsewhere, or left by a crash. A claim the
+   * pass puts back for another attempt is left out, because that pass dispatches it again.
+   */
   claimedAtStart: string[];
   /** Entries in the watched folder when the pass ended. */
   remaining: number;
@@ -598,6 +601,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
 
   const claimedAtStart = listClaimed(folders);
   const lines: DrainLine[] = [];
+  // A claim put back for another attempt is dispatched by this same pass, so it is no longer one that stays in flight.
+  const putBack = new Set<string>();
   // A claim whose drain died is quarantined rather than re-run when any run of it may have started, because that drain
   // may already have dispatched it. With no such evidence it was never dispatched, so it goes back with one more attempt.
   for (const name of claimedAtStart) {
@@ -622,6 +627,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         const back = retryRequest(folders, name, parsed.value, now());
         if (!back.ok && back.reason === 'request-vanished') continue;
         if (!back.ok) return back;
+        putBack.add(name);
         lines.push({ requestId, outcome: 'retry', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
         continue;
       }
@@ -641,6 +647,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
           const back = retryRequest(folders, name, { ...parsed.value, recovery: { runId, at: [...recent, at.toISOString()] } }, at, false);
           if (!back.ok && back.reason === 'request-vanished') continue;
           if (!back.ok) return back;
+          putBack.add(name);
           lines.push({ requestId, outcome: 'retry', reason: RECOVERED_CLAIM_REASON, runId: null, run: null, reply: null });
           continue;
         }
@@ -796,5 +803,5 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
 
   const stopped = await runInLanes(listed, input.lanes ?? context.value.config.drainLanes ?? 1, (name) => laneOf(input.checkoutRoot, context.value.config, folders.inbox, name), handle);
   if (stopped !== null) return stopped;
-  return { ok: true, value: { lines, claimedAtStart, remaining: listInbox(folders).length } };
+  return { ok: true, value: { lines, claimedAtStart: claimedAtStart.filter((name) => !putBack.has(name)), remaining: listInbox(folders).length } };
 }
