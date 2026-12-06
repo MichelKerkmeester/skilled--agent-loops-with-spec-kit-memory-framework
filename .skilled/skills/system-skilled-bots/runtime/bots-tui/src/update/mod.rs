@@ -453,13 +453,7 @@ fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
         // also while a draft is typed, where the arrows walk the draft and the history instead.
         Tab::Chat if state.chat_view.mode == ChatMode::Picking => on_chat_action(state, step),
         Tab::Chat => {
-            let most = chat_max_scroll(state);
-            let view = &mut state.chat_view;
-            view.scroll_from_bottom = if up {
-                (view.scroll_from_bottom + 1).min(most)
-            } else {
-                view.scroll_from_bottom.saturating_sub(1)
-            };
+            chat::scroll_lines(state, up);
             Vec::new()
         }
         Tab::Activity | Tab::Inbox | Tab::Routines => on_list_action(state, step),

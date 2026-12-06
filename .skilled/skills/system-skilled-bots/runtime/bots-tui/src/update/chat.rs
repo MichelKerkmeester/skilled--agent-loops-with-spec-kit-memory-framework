@@ -11,8 +11,8 @@
 use crate::ids::{BotId, Surface, Tab};
 use crate::keys::{Action, Key};
 use crate::layout::chat::{
-    chat_draft_width, chat_lines, chat_max_scroll, chat_width, chat_window_rows,
-    transcript_matches, viewer_max, viewer_rows,
+    chat_draft_width, chat_lines, chat_max_scroll, chat_scroll, chat_width, transcript_matches,
+    viewer_max, viewer_rows,
 };
 use crate::model::{RunState, Transcript};
 use crate::text::draft::{
@@ -106,6 +106,68 @@ pub(super) fn transcript_search_jump(state: &mut State) {
         .saturating_sub(line + 1)
         .saturating_sub(1)
         .min(chat_max_scroll(state));
+    off_rest_lines(state);
+}
+
+/// Moves the transcript's scroll one line, up or down.
+///
+/// The lines under the window at rest are the ones its marker leaves to the whole-transcript
+/// viewer, so up from rest opens the scrolled window just over them and down returns to rest rather
+/// than to a view of them.
+pub(super) fn scroll_lines(state: &mut State, up: bool) {
+    let steps = chat_scroll(state);
+    let most = chat_max_scroll(state);
+    let scroll = state.chat_view.scroll_from_bottom.min(most);
+    state.chat_view.scroll_from_bottom = if up {
+        if scroll <= steps.base {
+            steps.line
+        } else {
+            (scroll + 1).min(most)
+        }
+    } else {
+        let down = scroll.saturating_sub(1);
+        if down <= steps.base {
+            0
+        } else {
+            down
+        }
+    };
+}
+
+/// Moves the transcript's scroll one page, up or down, keeping one line of the text in view.
+///
+/// A page up from a scrolled window ends on the line that window opened on, and a page up from rest
+/// ends on the first line the window at rest drew. A page down that would come to rest among the
+/// lines under that window returns to rest instead.
+pub(super) fn scroll_page(state: &mut State, up: bool) {
+    let steps = chat_scroll(state);
+    let most = chat_max_scroll(state);
+    let scroll = state.chat_view.scroll_from_bottom.min(most);
+    state.chat_view.scroll_from_bottom = if up {
+        if scroll <= steps.base {
+            steps.from_rest
+        } else {
+            (scroll + steps.page).min(most)
+        }
+    } else {
+        let down = scroll.saturating_sub(steps.page);
+        if down <= steps.base {
+            0
+        } else {
+            down
+        }
+    };
+}
+
+/// Lifts the transcript's scroll off the lines under the window at rest, where a search hit or a
+/// read that keeps the reader's place would leave it. The window at rest and the scrolled window
+/// over it are the only views of the transcript a key or a read may leave standing.
+pub(super) fn off_rest_lines(state: &mut State) {
+    let steps = chat_scroll(state);
+    if state.chat_view.scroll_from_bottom == 0 || state.chat_view.scroll_from_bottom > steps.base {
+        return;
+    }
+    state.chat_view.scroll_from_bottom = steps.line;
 }
 
 /// A key while the transcript search is open. While it takes typing, a character and Backspace
@@ -149,6 +211,7 @@ pub(super) fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<E
             let scroll = search.scroll;
             state.transcript_search = None;
             state.chat_view.scroll_from_bottom = scroll.min(chat_max_scroll(state));
+            off_rest_lines(state);
         }
         Key::Char(c) if search.typing => {
             search.query.push(c);
@@ -369,26 +432,19 @@ pub(super) fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
     match state.chat_view.mode {
         ChatMode::Main => match action {
             Action::MoveUp => {
-                state.chat_view.scroll_from_bottom =
-                    (state.chat_view.scroll_from_bottom + 1).min(chat_max_scroll(state));
+                scroll_lines(state, true);
                 Vec::new()
             }
             Action::MoveDown => {
-                state.chat_view.scroll_from_bottom =
-                    state.chat_view.scroll_from_bottom.saturating_sub(1);
+                scroll_lines(state, false);
                 Vec::new()
             }
             Action::PageUp => {
-                state.chat_view.scroll_from_bottom = (state.chat_view.scroll_from_bottom
-                    + chat_window_rows(state))
-                .min(chat_max_scroll(state));
+                scroll_page(state, true);
                 Vec::new()
             }
             Action::PageDown => {
-                state.chat_view.scroll_from_bottom = state
-                    .chat_view
-                    .scroll_from_bottom
-                    .saturating_sub(chat_window_rows(state));
+                scroll_page(state, false);
                 Vec::new()
             }
             Action::JumpToBottom => {
@@ -1385,7 +1441,7 @@ mod on_chat_action {
     use crate::ids::ItemId;
     use crate::keys::Context;
     use crate::layout::chat::{
-        chat_composer_framed, chat_text_lines, chat_window, ChatLine, TextLine,
+        chat_composer_framed, chat_text_lines, chat_window, chat_window_rows, ChatLine, TextLine,
     };
     use crate::model::{InboxItem, ItemState, Message, Role, StatusPayload, StatusRow};
     use crate::state::{context_stack, FailKind, Msg, Palette, Size, Verb};

@@ -15,7 +15,7 @@ use crate::model::{
     Transcript,
 };
 
-use super::chat::reconcile_picker;
+use super::chat::{off_rest_lines, reconcile_picker};
 use super::lists::reconcile_selection;
 use super::overlay::reconcile_overlay;
 use crate::state::{
@@ -230,6 +230,9 @@ pub(super) fn on_read(
         state.chat_view.scroll_from_bottom = (state.chat_view.scroll_from_bottom
             + after.saturating_sub(before))
         .min(chat_max_scroll(state));
+        // The lines the read added can leave the kept place among the ones under the window at
+        // rest, which the whole-transcript viewer owns.
+        off_rest_lines(state);
     }
     reconcile_selection(state, surface);
     if surface == Surface::Inbox {
