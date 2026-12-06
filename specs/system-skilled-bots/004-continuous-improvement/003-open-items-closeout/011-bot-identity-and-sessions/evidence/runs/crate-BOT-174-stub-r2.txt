@@ -1,0 +1,39 @@
+Verdict: **PASS**. One clause of turn 1 did not hold as worded, measured and named below. Nothing else deviated. Run was single, `VARIANT=stub`, detached tmux on socket `c011r2-174-stub` with a clean env.
+
+Setup facts: `block.sh` is byte-identical to the scenario's lines 58 to 97 (`diff` exit 0). The block reported `Finished \`release\` profile [optimized] target(s) in 0.46s`, `exit=0`, `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.VkHV8EPStJ`, three `enable …: exit=0`, two `chat: exit=0`, `rename wide: exit=0` and `title file: exit=0`. No repository file was edited (`git status --porcelain` returned 0 lines).
+
+Turn 1, the wide title at three widths. The three signals that matter held at every width. The title starts `helper · 漢漢`, it is cut with `…`, and the count is cut before it, so the rule ends `… ──╮` at 140 and 120 and `… ─╮` at 80.
+
+1. 140x30: `╭─ helper · 漢漢…(45 漢)…漢… ──╮`, line measures 139 cells.
+2. 120x30: same shape, 47 漢, line measures 119 cells.
+3. 80x24: same shape, 31 漢, line measures 79 cells.
+
+The screen did not exit. The pane reported `bots-ui` at all three reads.
+
+The clause that did not hold: "the rule's last character `╮` stands in the pane's last column". `╮` is the rule's last character, but it stands in column 139 of 140, column 119 of 120, column 79 of 80. Every frame row starts with one blank column and measures one cell narrower than the pane, so the frame keeps a one column margin at each side. I ruled out a miscount on a throwaway 140 wide pane: 140 `A` characters came back as 140, `…` and `─` measured one cell, `漢` two. The margin is deliberate in the source, `BODY_MARGIN = 1` (`src/style/metrics.rs:23`) applied by `split_body` (`src/layout/frame.rs`). So the corner keeps a fixed column at every width, and the rule neither breaks nor overruns, but that column is the body's last, not the pane's.
+
+Turn 2, the hostile title. All signals held.
+
+1. Picker row: `❯ Ship evil plan [2J[Hgone (standup)`, words in order, the override and the escape gone, the bracket text `[2J[H` drawn as text.
+2. Pane title after Enter: `╭─ helper · Ship evil plan [2J[Hgone · 2 messages ────…────╮`.
+3. Not cleared: the transcript above still held `❯ Draft the standup` and `• stub done`, the composer and the footer keys line below were intact.
+4. No reversed word: an attribute capture (`capture-pane -e`) on that row showed only bold, colour and reset sequences, no reverse.
+5. Frame whole: 28 frame rows at width 139, ending `╮`, 26 times `│`, `╯`.
+
+The screen exited on two `Ctrl+D` presses. The exit restored the normal screen, which is where the block's own output above was read.
+
+External variant: not run. This was the stub, so no real reply or run applies. The stub's replies did land twice as `helper › stub done`, each followed by `chat: exit=0`, and the wide rename took 80 `漢`.
+
+Files in `$R` (18, all gitignored):
+
+1. Turn 1: `turn-1-140x30.txt`, `turn-1-120x30.txt`, `turn-1-80x24.txt`.
+2. Turn 2: `turn-2a-esc.txt`, `turn-2b-picker.txt`, `turn-2c-convpicker.txt`, `turn-2d-titlepicker.txt`.
+3. Turn 2, continued: `turn-2e-commands.txt`, `turn-2f-filter.txt`, `turn-2g-picker-down.txt`, `turn-2-140x30.txt`.
+4. Block and exit: `turn-2-140x30-esc.txt`, `block.sh`, `block-output.txt`, `after-ui-exit.txt`, `final.txt`.
+5. Probe artifacts from the Pi bash guard: `probe2.txt`, `t.txt`.
+
+Two things worth knowing before someone repeats this run. `Ctrl+D` needs both presses inside two seconds (`EXIT_HINT_MS = 2_000`, `src/state/context.rs:34`), and my first pair 2 seconds apart left the screen up. At about 8 seconds the first frame drew `helper · 2 messages` before the wide title arrived, so reading the title the instant the tab bar appears can catch a pre-load frame.
+
+Cleanup: my server is gone, the ruler servers are gone, `clean-path.sh` on the printed world returned 0 and the path no longer exists, and I did not run the scenario's own cleanup block.
+
+The one thing for you to decide is the wording of turn 1: either the scenario says "the body's last column" and the deviation disappears, or the frame margin is the defect and the corner changes. Nothing else is blocked on you.

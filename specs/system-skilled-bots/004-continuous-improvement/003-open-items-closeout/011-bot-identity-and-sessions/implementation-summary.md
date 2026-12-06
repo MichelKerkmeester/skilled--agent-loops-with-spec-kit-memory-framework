@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
-    last_updated_at: "2026-12-06T07:30:00Z"
-    last_updated_by: "runtime-half"
-    recent_action: "Runtime half built, scenarios run on stub and pi, gate run"
-    next_safe_action: "Crate half draws the fields named in the payload contract"
+    last_updated_at: "2026-12-06T09:30:00Z"
+    last_updated_by: "crate-half"
+    recent_action: "Crate half built and run on stub and pi"
+    next_safe_action: "Coordinator's review of both halves closes AC-016"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-011-bot-identity-and-sessions"
       parent_session_id: null
-    completion_pct: 80
+    completion_pct: 95
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-bot-identity-and-sessions |
-| **Completed** | In progress: the runtime half on 2026-12-06, the crate half pending |
+| **Completed** | In progress: the runtime half and the crate half on 2026-12-06, the review pending |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -54,6 +54,12 @@ A title costs nothing to keep: it is worked out from the first human message eac
 An alias is a second name with the id's characters. An id always wins when an address is read, so an alias can never take another bot's messages, and the checker refuses one two bots share or one equal to an id. Records, memory and approvals stay keyed by the id, so changing an alias orphans nothing.
 
 `AGENTS.md` sits just before the body in every freshly composed prompt, after the memory, so the task stays last and closest to the model. It is capped at 8,192 bytes, passes the body's secret check, and is covered by the definition approval: if a run edits it, the next unattended run refuses `definition-drifted` until you approve the change.
+
+### The Terminal Screen (Crate Half)
+
+The screen now calls a bot what you call it. Wherever it names a bot, the bots column and its tiles, the Activity, Inbox and Routines rows, a reply's line, the welcome block, the ask row, the message line, the pane title and the notices, it draws the alias, and the id stays one look away as `<alias> (<id>)` in the picker, the detail heads and the Chat fields. A compact tile is the shortest unique part of the name you see, so `helper` and `hal` read `HE` and `HA`.
+
+The Chat pane's title names the conversation, `helper · Standup notes · 2 messages`, and the picker lists a named conversation by its title. A title is cleaned again before it draws, so an escape or a direction override in a hand-edited title shows as plain text, and a long or wide one is cut to the pane. `t` opens a rename prompt above the message line; `Enter` runs the CLI's `--rename` and the pane follows, `Esc` runs nothing, and a refusal shows its reason on the notice row. Typing `@` and a letter lists the bots' aliases and ids ahead of the files.
 
 ### Files Changed
 
@@ -79,6 +85,23 @@ An alias is a second name with the id's characters. An id always wins when an ad
 | `manual-testing-playbook/bot-identity/*.md` (8) and the root playbook | Created / Modified | BOT-160 to BOT-167 |
 
 All paths above are under `.skilled/skills/system-skilled-bots/` except `.skilled/bin/bots.cjs`.
+
+The crate half, under `.skilled/skills/system-skilled-bots/runtime/bots-tui/`:
+
+| File | Action | Purpose |
+|------|--------|---------|
+| `src/state/identity.rs` | Created | `bot_alias`, `bot_name`, `bot_name_with_id`, `conversation_title`, `shown_title`, `RenamePrompt` |
+| `src/model.rs` | Modified | `alias` on status rows and list payloads, `aliases` on the checkout, `title` and `titleSource` on list entries |
+| `src/text/mod.rs` | Modified | `title_line` and `TITLE_MAX_CHARS` |
+| `src/state/{mod,messages,status,chat}.rs` | Modified | The rename effect and reply, `Source::Rename`, the at-sign bot rows, the quiet once-per-message list read |
+| `src/update/{mod,chat}.rs` | Modified | `open_rename`, `rename_key`, `on_renamed`, `list_owed_conversations` |
+| `src/keys/{mod,chat}.rs`, `src/keys/tests.rs` | Modified | The `t title` row |
+| `src/cli/{argv,write,mod}.rs`, `src/data.rs`, `src/app.rs` | Modified | `chat_rename_argv`, `rename`, `Job::Rename`, the alias in the desktop notices |
+| `src/components/*.rs`, `src/screens/{chat,inbox,routines}.rs`, `src/layout/{chat,overlay}.rs` | Modified | Every site that names a bot, the pane title, the picker rows, the prompt row and the notice row |
+| `tests/chat/identity.rs` | Created | 29 cases |
+| `tests/fixtures/payloads/chat-list.json`, the goldens, `design/chat-mockups.md` and its packet copy | Modified | The additive fields and the `t title` label |
+| `README.md` and the module READMEs, `USER-GUIDE.md` section 6, `skilled-bot-status/references/terminal-screen.md`, two catalog entries, four playbook pages that quote the status bar | Modified | The alias, the title, the `t` key and the at-sign rows |
+| `manual-testing-playbook/bot-identity/screen-*.md` (10) and the root playbook | Created / Modified | BOT-170 to BOT-179 |
 
 ### Payload Contract For The Crate Half
 
@@ -145,6 +168,7 @@ No behaviour BOT-162 checks changed, so no scenario was rerun.
 | The key set is 21, not the "17 to 18" the brief named (ADR-002) | The code already held 20 keys; the docs' 17 was stale, so every list now matches the code |
 | `AGENTS.md` sits after the memory and just before the body, inside the definition approval (ADR-003) | The task stays last, and a run that edits its own personality is held until the operator approves it |
 | Memory gets no new work (ADR-004) | Each bot already reads its own memory file and the shared one |
+| The screen draws the alias in place of the id and keeps `<alias> (<id>)` where a bot is picked or examined (ADR-005) | Lists read by the chosen name without widening, and the id the CLI takes stays one look away |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -161,6 +185,12 @@ No behaviour BOT-162 checks changed, so no scenario was rerun.
 | Scenario runs | 16 final rows PASS on stub and pi, 0 FAIL, 0 SKIP (`evidence/scenario-runs.md`), BOT-162 and BOT-167 by their review r1 runs |
 | `cargo test --locked` | Not run: no crate file or fixture changed in this half |
 | `validate.sh --strict` | Errors 0, Warnings 0, `RESULT: PASSED` |
+| Crate red before green | `evidence/red/crate-identity-red.txt` 21 failed; `crate-list-on-landing-red.txt`, `crate-more-sites-red.txt`, `crate-detail-heads-red.txt`, `crate-quiet-list-red.txt`, `crate-welcome-red.txt`, each green after |
+| Crate `cargo test --locked` under `suite-lock.sh` | 16 targets, 1198 passed, 0 failed, 1 ignored, exit 0 (baseline 1169 passed, 1 ignored; +29), `evidence/crate-gates.txt` |
+| `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` | Both exit 0 |
+| Crate playbook validator | `scenarios=155 categories=19 operator=149 violations=0` (baseline 145/0) |
+| Crate scenario runs | BOT-170 to BOT-179 on stub and pi, `evidence/scenario-runs.md` crate-half rows |
+| Bots `npm test` | Not run for the crate half: no runtime file or fixture it reads changed |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -170,7 +200,8 @@ No behaviour BOT-162 checks changed, so no scenario was rerun.
 
 1. **A channel chat cannot rename its own conversation from the chat.** Rename it from the CLI with `bots chat <bot> --rename <title> --conversation <channel conversation id>`, which `--list` prints.
 2. **The alias checker findings are not in the checker's hard-invariant list.** Decided by the coordinator after review r1: they stay out, with no one-defect fixtures, because they already fail the check by name.
-3. **An `AGENTS.md` added after the approval holds every unattended run** until `bots enable`, an install or a hand run approves it. That is the intent, and the refusal names the file.
+3. **A rename from the screen to a title starting with `-` is refused.** The CLI's option parser reads it as an option and prints `option --rename needs a value`, which the screen shows on the notice row. Adding `rename` to the CLI's free-text options in `.skilled/bin/bots.cjs` would take it; that file is the runtime lane's.
+4. **An `AGENTS.md` added after the approval holds every unattended run** until `bots enable`, an install or a hand run approves it. That is the intent, and the refusal names the file.
 <!-- /ANCHOR:limitations -->
 
 ---

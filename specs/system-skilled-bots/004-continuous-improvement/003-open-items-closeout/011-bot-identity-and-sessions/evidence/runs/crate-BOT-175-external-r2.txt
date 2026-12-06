@@ -1,0 +1,55 @@
+**Verdict: PASS, VARIANT=external.** Every expected signal appeared: `t title` on the at-rest bar and in help, the prompt row in both states, `Renamed to Release notes`, the pane rule `helper · Release notes · 2 messages`, and the CLI list line ending `  Release notes`. `Esc` renamed nothing. The external variant produced a real model reply, not the stub.
+
+## Turn 1, the key is listed: SEEN, with one wording note
+
+At open the bar was the typing-mode bar, not the expected one: ` Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit`. That is the state the file's own line 49 warns about, the composer holds the keys, so the `t` there would be a letter. `?` at that point opened help on the composer page and listed no `t title` row (first row `Enter send   Send the draft to the bot`).
+
+After closing help and pressing `Esc`, the bar read ` Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit`, with `t title` between `b bot` and `Ctrl+D exit` as expected, and `?` at rest listed `b bot   Choose which bot the chat talks to` and `t title   Rename the conversation on screen`.
+
+The turn's action says to copy the status bar without the `Esc` that line 49 requires, so I captured both states rather than grade the typing-mode bar. Both expected lines hold at rest.
+
+## Turn 2, the prompt opens and renames: SEEN
+
+1. Row above the composer after `t`: `title: _ · Enter rename · Esc cancel`.
+2. Same row after typing: `title: Release notes_ · Enter rename · Esc cancel`, composer untouched at `❯ Enter to type`.
+3. After `Enter`: no `title:` row left (grep count 0), and the bar carried the toast at its right edge, `Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit                      Renamed to Release notes`.
+4. Pane rule before the rename read `helper · Plan the release notes for Friday · 2 messages`, and matched `helper · Release notes · 2 messages` on the first half-second poll after `Enter`.
+
+## Turn 3, Esc cancels: SEEN
+
+1. Second prompt opened as `title: _ · Enter rename · Esc cancel`, typed as `title: Nope_ · Enter rename · Esc cancel`.
+2. After `Esc` the row was gone (grep count 0), the rule still read `helper · Release notes · 2 messages`, the bar returned to the at-rest keys, and no rename toast appeared.
+3. `"$W/pbots" chat pb-chat --list` printed `pb-chat  cli  2026-12-06T08:26:56Z  Release notes`.
+
+## External variant: a real run landed
+
+The dispatch ran and answered. `[executor-audit] child stdout 136 bytes, not echoed` preceded `helper › Let's draft Friday's release notes by listing the key changes, fixes, and known issues from this` and the pane wrapped the remainder onto the next line. The reply is not `stub done`, and the in-screen transcript showed the same answer. The full text including its punctuation is in `final.txt`. `pi` logged two warnings on the run, `Warning: No project session found with id 'dd1d1941-84ac-4daa-a62d-227bd6a52c76'; creating a new session with that id.` and `Warning: No models match pattern "opencode-go/hy4-flash-free"`. Neither stopped the answer, and I did not verify which model produced it. Wording is not graded.
+
+Setup receipts from the capture: build `Finished \`release\` profile [optimized] target(s) in 0.14s` with `exit=0`, three `enable <bot>: exit=0` lines, and `chat: exit=0`.
+
+## Two things the run showed that the playbook wording does not
+
+1. Turn 1 needs the same `Esc` that Turn 2 opens with, otherwise the copied bar is the typing-mode bar and the expected `t title` is absent by design.
+2. `Ctrl+D` twice only quits when the presses are close together. Pressed about a second apart, the bar showed `Second Ctrl+D quits` and the screen stayed up. A pair 0.3 seconds apart exited to `bash-3.2$`.
+
+## State
+
+Nothing in the repository was written by me. All writes went to `$R`, the tmux server on socket `c011r2-175-external` was killed, and the world `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.JHO0dieNK1` was removed with `clean-path.sh` (exit 0, path now absent). The scenario's cleanup block was not run.
+
+One caveat you can verify. `git status` shows staged edits in the packet and in `screen-untrusted-title.md`, `welcome.rs` and `tests/chat/identity.rs`, with mtimes from 09:27:37 to 09:28:18, inside my session window. I ran no write into the tree, so those are most likely sibling workers in this shared worktree, but confirm it in the packet rather than taking my reading.
+
+Files in `$R`:
+
+```
+block.sh  final.txt  post-exit-history.txt  scrollback-now.txt
+turn-1a-open.txt  turn-1b-help.txt  turn-1b-help-scroll12.txt
+turn-1b-help-scroll24.txt  turn-1c-help-closed.txt  turn-1d-at-rest-bar.txt
+turn-1e-rest-help.txt  turn-2a-rest.txt  turn-2b-prompt-open.txt
+turn-2c-typed.txt  turn-2d-renamed.txt  turn-2e-pane-followed.txt
+turn-3a-prompt-open.txt  turn-3b-typed.txt  turn-3c-cancelled.txt
+turn-3d-ctrld1.txt  turn-3e-exited.txt  turn-3f-exited2.txt  turn-3g-list.txt
+```
+
+Nothing is still running, so no resume condition applies.
+
+Your move: decide whether those two playbook wording points become a fix in `screen-rename-key.md` before this PASS is recorded as evidence.

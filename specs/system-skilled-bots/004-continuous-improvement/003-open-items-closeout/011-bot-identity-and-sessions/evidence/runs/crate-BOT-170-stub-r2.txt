@@ -1,0 +1,35 @@
+**Verdict: PASS for BOT-170 with `VARIANT=stub`.** Both graded readings hold and no graded line or tile is built from an id that has an alias. One line outside both readings does name the id, and I quote it at the end so you can judge whether it belongs to this scenario.
+
+**Run.** Detached tmux on socket `c011r2-170-stub` with a clean environment and `bash --noprofile --norc`, opened at 140x30 then resized to 120x30. The build finished at once, `Finished release profile [optimized] target(s) in 0.24s` then `exit=0`. The block printed `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.MQB8P1lrYl` and enabled all three bots, each at `exit=0`. The tab bar line holding `1 Activity` appeared inside the first 20 second poll, so no long wait was needed.
+
+**Turn 1, the full column at 140x30 after `Alt+1`.** Expected names `helper`, `hal` and `pb-plain`, and no line reading `pb-chat` or `pb-hal`. Seen. From `turn-1.txt`:
+
+```
+ │  H  helper ○               │ │ No items yet                                                                │
+ │  H  hal ○                  │ │                                                                             │
+ │  P  pb-plain ○             │ │                                                                             │
+```
+
+A grep for `pb-chat` and `pb-hal` over the whole turn 1 capture printed `NONE`.
+
+**Turn 2, the compact band at 120x30, one second after the resize.** Expected tiles `HE`, `HA` and `P`, each followed by its glyph inside the column, and no `PC`, `PH` or `PP`. Seen. From `turn-2.txt`:
+
+```
+ │HE ○│ │ No items yet                                                                                                │
+ │HA ○│ │ When a bot takes on something for you, it shows up here                                                     │
+ │ P ○│ │ with what it is doing and what it needs from you.                                                           │
+```
+
+A grep for `PC`, `PH` and `PP` over the whole turn 2 capture printed `NONE`. `tmux display` reported `120x30`, inside the 107 to 131 band. In the same capture the narrow body list drew `H  helper ○`, `H  hal ○` and `P  pb-plain ○`, which the scenario does not grade but which agrees with the tiles.
+
+**External variant.** Not run. `VARIANT` was `stub`, nothing was sent to any bot, so no reply and no run landed. I dispatched no CLI and no agent.
+
+**The one line outside the graded readings.** The launch capture, taken on the Chat tab before `Alt+1`, named the same bot two ways. Its pane rule read `╭─ helper · 0 messages ─...`, the composer read `❯   Message helper`, and the welcome block heading read `pb-chat · 3 bots ready` with the send line `type + Enter   send to pb-chat`. The column on the same screen already read `helper`, so the alias was loaded when that heading drew. The producer is `src/components/welcome.rs` `heading()`, which prints `printable(bot)` for the block's bot id. Turn 1 reads the column after `Alt+1` and turn 2 reads the compact tiles, so neither graded window contains this line, and the scenario's other clauses about lines and tiles sit beside tiles and glyphs, so I did not grade it as a BOT-170 failure. Under the most literal reading of §2, `FAIL if any line or tile is built from pb-chat or pb-hal`, this is the only line in the whole run that would trip it.
+
+**Screen exit and cleanup.** A single `Ctrl+D` drew `Second Ctrl+D quits` in the footer, and the pair pressed together exited to `bash-3.2$`, which is line 14 of `final.txt`. I killed only my server (`kill-server`) and removed the world with `clean-path.sh` at `exit=0`, and the path no longer exists. No repository file was edited. `git status --porcelain` lists nine modified files under `manual-testing-playbook/`, none of them the scenario file I read, and this run wrote only inside the run folder, which `git check-ignore` resolves to `.gitignore:136`.
+
+**Files in `$R`:** `block.sh`, `final.txt`, `launch.txt`, `turn-1.txt`, `turn-2.txt`.
+
+**Status.** Observed: both graded expected signals, the build and enable exits, the 120x30 size, the cleanup. Inferred: that the welcome heading is a defect rather than deliberate, since I found no scenario that grades that block in a world where the bot has an alias. Known residual risk: none known for the graded readings, and the welcome heading is ungraded by this scenario. Only the operator can verify whether that heading is intended.
+
+Yours to decide: whether `pb-chat · 3 bots ready` on a bot with alias `helper` should be filed as a defect for a welcome block scenario, or pulled into BOT-170 as a third reading.

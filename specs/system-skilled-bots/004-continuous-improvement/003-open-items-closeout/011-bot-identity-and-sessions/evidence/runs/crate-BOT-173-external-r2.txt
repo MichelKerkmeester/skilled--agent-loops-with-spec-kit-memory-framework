@@ -1,0 +1,82 @@
+## Verdict: PASS (BOT-173, `VARIANT=external`)
+
+Run folder: `.skilled/skills/.state/vibe-runs/c011/173-external-r2-run`
+
+### Turn 1, bot rows keep the id
+
+Seen. From `turn-1.txt`, picker open with header `choose a bot`:
+
+```
+ │ ❯ helper (pb-chat)                                                                                      │
+ │     Standup notes (standup)                                                                             │
+ │   hal (pb-hal)                                                                                          │
+ │   pb-plain                                                                                              │
+```
+
+All three expected bot rows hold their id. Left column shows `Bots 3` with `helper`, `hal`, `pb-plain`, and `helper` carries `Run ended 15s ago`.
+
+### Turn 2, the conversation row reads its title
+
+Seen. From `turn-2.txt`, under the selected `helper (pb-chat)`:
+
+```
+ │ ❯ helper (pb-chat)                                                                                      │
+ │     Standup notes (standup)                                                                             │
+```
+
+The row carries the title, not the bare name. The selected-cursor frame before `Enter` is in `turn-3a-selected.txt`, showing `❯ Standup notes (standup)`.
+
+### Turn 3, the chosen conversation's title
+
+Seen. From `turn-3.txt`, the pane top rule after `Enter`:
+
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · Standup notes · 2 messages ───────────────────────────────────────────────────────────────────╮
+```
+
+The body also carries both messages: `❯ Draft the standup` with `michelkerkmeester → helper · now`, and the reply body with `helper · now`.
+
+### External variant: a real run and reply landed
+
+From `final.txt` scrollback of the first window:
+
+```
+· helper · working…
+[executor-audit] child stdout 103 bytes, not echoed
+helper › Yesterday I finished the API auth work, today I'll write integration tests, and there are no blockers.
+chat: exit=0
+renamed standup: Standup notes
+rename: exit=0
+```
+
+So the `chat` dispatch ran a real `cli-pi` bot, exited 0, produced 103 bytes of child stdout, and its sentence is the reply the pane later showed as one of the 2 messages. The rename also exited 0, which is what makes the title present. Two non fatal warnings appeared at boot, `Warning: No project session found with id '849f118d-...'; creating a new session with that id.` and `Warning: No models match pattern "opencode-go/hy4-flash-free"`; neither stopped the run and neither touches a graded signal.
+
+### Run mechanics worth naming
+
+- The exit key needed a genuine double press. Two `C-d` presses two seconds apart left the screen running (`after-ctrl-d-full.txt`). The `?` help panel states `Ctrl+D exit   Press twice to leave the screen, the second press quits`, and two presses 0.2 seconds apart exited; the pane then reported `cmd=bash`. This is my sending, not a screen defect.
+- My own tool layer refused one command shape with `Pi dispatch denied: ... not through a variable or alias`, because I had put `tmux` in a shell variable. Rerunning with literal `tmux -L c011r2-173-external` calls worked, so this is my harness, not the bots runtime.
+
+### Cleanup and repo state
+
+- `tmux -L c011r2-173-external kill-server`, exit 0, and `list-sessions` now reports no server.
+- World `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Ey4rtIFqqg` removed with `clean-path.sh`, exit 0, confirmed gone. The scenario's own cleanup block was not run.
+- No repository file edited by me. `git status --porcelain` shows 9 modified playbook files, all pre existing from other work in this tree, none written during this run.
+
+### Files in `$R`
+
+| File | What it holds |
+|---|---|
+| `block.sh` | The scenario block, copied unchanged |
+| `boot.txt` | Build, enables and the chat dispatch start |
+| `screen-up.txt` | First capture with the tab bar up |
+| `poll.txt` | Poll capture |
+| `turn-1.txt` | Picker, bot rows |
+| `turn-2.txt` | Picker, conversation row |
+| `turn-3a-selected.txt` | Cursor on the conversation row |
+| `turn-3.txt` | Pane top rule `helper · Standup notes · 2 messages` |
+| `after-ctrl-d-1.txt` | First `C-d`, still running |
+| `after-ctrl-d-full.txt` | Full capture, still running |
+| `help.txt` | The `?` key map naming the double press rule |
+| `final.txt` | `capture-pane -S -400` after exit, with `chat: exit=0`, the reply, `rename: exit=0` |
+
+Nothing is the operator's to do for this scenario; the verdict is PASS on all three expected signals with the external variant confirmed live.

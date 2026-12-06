@@ -1,0 +1,49 @@
+## Verdict
+
+**FAIL** for the external variant, on one expected signal only: the finished-run line never drew. Every alias row and every detail head that did draw carried the alias, and none named the id alone.
+
+Contract note: §2's summary fail clause (a row or head naming `pb-chat`/`pb-ask` alone) would read PASS, while §3's pass clause ("every expected line above holds in the variant run") does not. §3 is the execution contract, so I judged against §3 and report the split rather than pick silently.
+
+## Per-turn signals
+
+**Turn 1, finished-run line: NOT SEEN.**
+- Side shell, first run: `bots: pb-chat run 20261206T083823Z-a5b4fefd is waiting on a decision: item 20261206T083823Z-a5b4fefd. See bots inbox.` then `exit=5`.
+- The run record confirms the outcome: `"reason": "awaiting-decision"`, `"class": "operator"`, `"needsYouItemId": "20261206T083823Z-a5b4fefd"`.
+- Screen after the run (`turn-1b-after-run.txt`): Activity header `Activity · 1 needs you`, row `❯ ● helper      11s ago`. Bottom bar reads `Enter answer   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit`, with nothing at its right end. No ` helper done` at any point.
+- This is not a passed window: `src/state/status.rs` draws the finished line only for a run that went Working to Done or Failed (`finished_run`, filter `matches!(row.state, RunState::Done | RunState::Failed)`), and the line lives 5s (`FINISHED_MS: EpochMs = 5_000`). A run that parks a decision never produces it.
+- I repeated turn 1 once, as the brief allows. The repeat was refused before dispatch: `bots: pb-chat refused before dispatch (awaiting-decision-hold): answer it first: bots inbox lists item 20261206T083823Z-a5b4fefd` and `exit=4`. I did not answer the item, and 120 polls of the bottom bar over 60s recorded only ` Enter answer   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit`.
+
+**Turn 2, Activity row and detail head: SEEN.**
+- Side shell: `bots: pb-ask run 20261206T084044Z-1c811437 completed`, `exit=0`, with `[executor-audit] child stdout 6 bytes, not echoed`.
+- List (`turn-2d-helper-selected.txt`): `❯ ● helper                                2m ago` and `  ✓ asker                                31s ago`. No row reads `pb-chat` or `pb-ask`.
+- Detail head: `╭─ helper (pb-chat) · 1 needs you ─────`.
+- Also observed while the selection was on the second row (`turn-2c`): `╭─ asker (pb-ask) ─────`.
+
+**Turn 3 (scenario marks it stub-only, run anyway): NOT GRADED, observed form holds.**
+- `Alt+2` gives Inbox `Permission needed 1`, item title `❯ ● There is no chat message to answer ...  2m ago` with `helper` indented under it, and head `╭─ helper (pb-chat) · Wants your approval ───`.
+- The stub item `Ship the release now?` over `asker` is absent, as the scenario note predicts for external. The item's bot line reads `helper`, not `pb-chat`.
+
+**Turn 4 (stub-only, run anyway): NOT GRADED, ask row absent.**
+- Resize confirmed `140x40`; `Alt+4`; `Esc`; the bar named `b bot   t title` at rest.
+- `b` opened the picker: `❯ asker (pb-ask)`, `  helper (pb-chat)`, `  hal (pb-hal)`, `  pb-plain`, hint `↑↓ select   Enter choose`. `Enter` on `asker (pb-ask)`.
+- Rows above the message line: `asker · 4 bots ready`, `✓ Last run ended 50s ago`, message line `❯ Enter to type`. No `asker asks: Ship the release now?` row, expected since `pb-ask` answered instead of parking.
+
+## External variant: real work landed
+
+Both dispatches reached the model (`evidence/dispatch-*.intent.json` records `command: "pi"`, `-p ... --model llmgateway/glm-5.3-flash`, and `completion.json` records `exitStatus: 0`).
+- `pb-chat`: 91 bytes of child stdout; the reply asked a question (`There is no chat message to answer` [dash in the raw text] `what question should I respond to?`), which the runtime classified as a decision and parked.
+- `pb-ask`: 6 bytes of child stdout, run completed, the reply `asked` as its prompt instructs.
+- Two pi warnings appeared in the side shell and did not stop either reply: `Warning: No project session found with id '471de94f-...'; creating a new session with that id.` and `Warning: No models match pattern "opencode-go/hy4-flash-free"`.
+
+## Files in `$R`
+
+`block.sh`, `final.txt`, `side-poll-t2.txt`, `side-t1-raw.txt`, `side-t1-scrollback.txt`, `side-t2-raw.txt`, `startup-history.txt`, `turn-0-initial.txt`, `turn-1-repeat-statuslines.txt`, `turn-1a-activity-tab.txt`, `turn-1b-after-run.txt`, `turn-1b-before-repeat.txt`, `turn-2a-activity-after-ask.txt`, `turn-2b-after-up.txt`, `turn-2c-after-down-helper-selected.txt`, `turn-2d-helper-selected.txt`, `turn-3-inbox.txt`, `turn-4a-chat.txt`, `turn-4b-bot-picker.txt`, `turn-4c-after-choose-asker.txt`, plus `evidence/`: `BOT-pb-ask.md`, `BOT-pb-chat.md`, `dispatch-20261206T083823Z-a5b4fefd.completion.json`, `dispatch-20261206T083823Z-a5b4fefd.intent.json`, `needs-you-pb-chat.json`, `record-pb-chat.json`.
+
+## Runner notes
+
+- Two of my bash calls were blocked by this pi session's own dispatch guard (`Pi dispatch denied: the command does not prove one direct executor...`) because they mixed a `-p` flag with `$` expansions; I re-shaped them with literal paths and brace ranges. Neither block cost a bot action: the first `pb-chat` dispatch had already run, and the second was a refused repeat.
+- The block's build printed `Finished \`release\` profile [optimized] target(s) in 0.10s`, `exit=0`; all four enables printed `exit=0`; `final.txt` holds the world line `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.I859cha3U9`.
+- Cleanup: `tmux -L c011r3-171-external kill-server` (`exit=0`), then `clean-path.sh` on that exact path (`exit=0`); the path is gone, no process from it remains, and the other tmux servers in the socket directory are untouched. I wrote nothing outside `$R`.
+- Two tracked files changed during my run by another worker, not by me: `specs/.../011-bot-identity-and-sessions/evidence/crate-gates.txt` (`09:41`, crate test suite counts my run never executed) and `tasks.md` (`09:42`).
+
+The one thing left to decide is the operator's: whether the external variant's `pb-chat` prompt should require a plain answer, since a real model asking a question converts turn 1's graded finished-run line into a needs-you item and the awaiting-decision hold then rejects the repeat.

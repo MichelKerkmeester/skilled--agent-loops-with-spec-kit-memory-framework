@@ -62,7 +62,7 @@ contextType: "general"
 - [x] T013 Author BOT-160 to BOT-167 and the root playbook entries (`PB/bot-identity/`). Verify: the validator prints `scenarios=134 categories=19 ... violations=0`.
 - [x] T014 Run each scenario on the stub and on pi through `pi-worker.sh` workers. Verify: `evidence/scenario-runs.md` holds a row per run.
 - [x] T015 Gate: full `npm test` under `suite-lock.sh`, typecheck, validator, strict validation. Verify: `evidence/gates.txt`: 96 files, 1830 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
-- [ ] T016 Commit the runtime half in the worktree. Verify: `git log -1` names this child in its `Spec:` trailer.
+- [x] T016 Commit the runtime half in the worktree. Verify: `git log -1` names this child in its `Spec:` trailer. Evidence: `git log --oneline --grep 'Spec: system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions' 741e5c3f4a9` lists `df00d6c4a42`, `ce6d4b4efe8`, `4670429fab7` and `759840e7abe`.
 - [x] T018 Review r1 P1-1: the chat loop's opening line checks its title against every stored value (`.skilled/bin/bots.cjs` `chatOpeningLine`, `RT/lib/conversation.ts` `titleSecrets`). Verify: red `evidence/r1/red-identity.txt`, green `evidence/r1/green-identity.txt`.
 - [x] T019 Review r1 P2-1: a folder, link or unreadable `AGENTS.md` is approved as `unreadable`, never thrown (`RT/lib/approval.ts`). Verify: the same red and green files.
 - [x] T020 Review r1 P2-2 and P2-3: titles cut on grapheme boundaries and drop bidi, direction-mark, zero-width-space and byte-order-mark characters (`RT/lib/conversation.ts`). Verify: the same red and green files.
@@ -76,7 +76,14 @@ contextType: "general"
 - [x] T028 Review r2 N3: the chat loop comment sits above `chatLoop`, and `chatOpeningLine` has its own (`.skilled/bin/bots.cjs`). Verify: `rg -n -B5 '^async function chatLoop' .skilled/bin/bots.cjs` shows the loop comment.
 - [x] T029 Review r2 hardening: an operator title is checked again at display and hidden once it holds a stored value (`RT/lib/conversation.ts`). Verify: the same red and green files.
 - [x] T030 Review r2 gate. Verify: `evidence/r2/gates.txt`: 96 files, 1842 passed, exit 0; typecheck exit 0; validator 134/0; strict `RESULT: PASSED`.
-- [ ] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0.
+- [x] T017 Crate half: Chat tab titles, the rename key, the alias in place of the id and `@<alias>` in the composer (`RT/bots-tui`). Verify: `cargo test --locked` exits 0. Evidence: `evidence/crate-gates.txt`, 16 targets, 1198 passed, 0 failed, 1 ignored, exit 0.
+- [x] T031 Crate red first: the alias, title, rename and at-sign cases in `RT/bots-tui/tests/chat/identity.rs`. Verify: `evidence/red/crate-identity-red.txt` 21 failed, then green.
+- [x] T032 Crate alias sites found after the first green: the Routines row, the detail heads, the ask row, the last reply, the answer head, the welcome block (`RT/bots-tui/src/`). Verify: `evidence/red/crate-more-sites-red.txt`, `crate-detail-heads-red.txt`, `crate-welcome-red.txt`, each red then green.
+- [x] T033 Crate list read on transcript landing, quiet and once per message (`RT/bots-tui/src/update/chat.rs`). Verify: `evidence/red/crate-list-on-landing-red.txt`, `crate-quiet-list-red.txt`; `ui_32_an_orphaned_screen_keeps_running_after_ctrl_z` 6 of 6 after, 1 of 6 before.
+- [x] T034 Crate docs: the crate README and module READMEs, USER-GUIDE section 6, the status reference, the feature catalog, the playbook pages that quote the Chat status bar, and ADR-005. Verify: `rg -n 't title' .skilled/skills/system-skilled-bots/USER-GUIDE.md` prints the key row.
+- [x] T035 Author BOT-170 to BOT-179 and the root playbook entries (`PB/bot-identity/screen-*.md`). Verify: validator `scenarios=155 categories=19 operator=149 violations=0`.
+- [x] T036 Run BOT-170 to BOT-179 on the stub and on pi through `pi-worker.sh` workers. Verify: `evidence/scenario-runs.md` crate-half rows.
+- [x] T037 Crate gate: full `cargo test --locked` under `suite-lock.sh`, `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`. Verify: `evidence/crate-gates.txt`.
 <!-- /ANCHOR:phase-3 -->
 
 ---

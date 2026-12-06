@@ -1,0 +1,39 @@
+**Verdict: FAIL as the scenario is written at 140 by 30, and the product is not at fault.** Turns 1, 2 and 3 show every expected line. Turn 4's ask row is absent at the size the scenario fixes, and the same row draws the exact expected text when the window is 140 by 40. Nothing refused, no exit 3, no missing tool, so SKIP does not apply.
+
+**Turn 1, status bar: seen.**
+Last line of the screen, at 30 rows, about 3 seconds after `pb-chat` exited:
+`Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit                                                                ✓ helper done`
+The right end reads `✓ helper done`, so ` helper done` follows the run's mark. No line anywhere read `pb-chat done`. The side window showed `bots: pb-chat run 20261206T081342Z-dfa8ba94 completed` and `exit=0`.
+
+**Turn 2, Activity rows and head: seen.**
+The list held both rows by alias:
+`❯ ✓ helper                               20s ago`
+`  ● asker                                 8s ago`
+with `    Ship the release now?` under asker. No Activity row read `pb-chat` or `pb-ask`. The detail head read `╭─ helper (pb-chat) ─────────────────────────────────╮`. `pb-ask` parked instead of finishing: `bots: pb-ask run 20261206T081355Z-348568b0 is waiting on a decision: item 20261206T081355Z-348568b0. See bots inbox.` and `exit=5`.
+
+**Turn 3, Inbox item and head: seen.**
+`❯ ● Ship the release now?                10s ago`
+`    asker`
+and the detail head `╭─ asker (pb-ask) · Wants your approval ─────────────╮`.
+
+**Turn 4, ask row: not seen at 30 rows.** At 140 by 30, after `Alt+4`, `Esc`, `b`, the picker showed `❯ asker (pb-ask)` and Enter returned to the conversation, the row above the composer rule stayed blank:
+`│ │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────── asker ── │`
+`│ │ ❯ Enter to type`
+Two captures taken seconds apart both had no `asks:` text. A temporary resize to 140 by 40 drew it at once:
+`● asker asks: Ship the release now? · Alt+2 → inbox`
+I resized back to 140 by 30 and the row was gone again.
+
+The cause is a size gate, and it is by design, not a regression. `style/metrics.rs:99` holds `pub const CHAT_ASK_ROWS: usize = 28`, `state/mod.rs:477` computes body rows as terminal rows minus four, and `layout/chat.rs:114` returns no ask row below 28 body rows. So the row needs 32 terminal rows. The crate's own test proves the row at 40 rows: `state_at(140, 40)` then `assert_eq!(drawn[32], "● hello asks: Ship the release? · Alt+2 → inbox")`. The constant has been 28 since it was introduced, and was already 28 in the commit that added the 18 operator scenarios, so the scenario's 30-row height was wrong when written.
+
+**External variant:** not run. This was the stub variant only, so no real `pi` reply and no external run landed. The stub executor's output was deliberately withheld: `[executor-audit] child stdout 10 bytes, not echoed`.
+
+**What I left behind.** No repository file was edited, `git status --porcelain` is empty. My tmux server is killed. The world `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.5vgMC85kY3` was removed with `clean-path.sh` and confirmed absent. Other `bots-ui` processes still running point at other worlds (`tmp.72CTpM4613`, `tmp.iYOEocjPcG`, `tmp.h8NP5ZJcwh`), not mine, so I left them alone.
+
+**Files in the run folder** (`.skilled/skills/.state/vibe-runs/c011/171-stub-r2-run`):
+1. `block.sh`, the copied first block, 35 lines
+2. `screen-up.txt`, `side.txt`, `final.txt`
+3. `turn-1.txt`, `turn-1a-before-run.txt`
+4. `turn-2.txt`, `turn-2a-after-ask.txt`, `turn-2b-asker-selected.txt`
+5. `turn-3.txt`, `turn-4.txt`, `turn-4a-chat.txt`, `turn-4b-esc.txt`, `turn-4c-b.txt`, `turn-4-still-30rows.txt`, `turn-4-back-to-30rows.txt`, `diag-40rows.txt`
+
+Your move: decide whether the fix belongs in the document or the constant. The cheapest and most faithful reading is the document, so change Turn 4 and the overview to open at 140 by 40, or split the run so the ask row is read after a resize. The alternative is to lower `CHAT_ASK_ROWS` to 26, which contradicts the crate test and the docstring that argues for a tall body. I recommend the document change.

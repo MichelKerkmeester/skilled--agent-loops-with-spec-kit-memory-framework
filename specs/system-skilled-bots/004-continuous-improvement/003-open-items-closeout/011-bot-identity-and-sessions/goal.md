@@ -83,7 +83,9 @@ and findings belong here.
 | Runtime half: titles, rename, alias, `AGENTS.md` | Done | `evidence/red/` red, then green; `runtime/tests/bot-identity.vitest.ts` 15 passed |
 | Runtime scenarios BOT-160 to BOT-167 | Done | `evidence/scenario-runs.md`: 16 final rows PASS on stub and pi |
 | Runtime gate | Done | `evidence/gates.txt`: 1830 passed in 96 files, typecheck 0, validator 134/0, strict PASSED |
-| Crate half | Pending | Worktree 656 after child 007 |
+| Crate half: aliases, titles, the `t` rename, at-sign bot names | Done | `evidence/red/crate-*.txt` red, then green; `evidence/crate-gates.txt` 1198 passed in 16 targets, fmt and clippy 0 |
+| Crate scenarios BOT-170 to BOT-179 | Done | `evidence/scenario-runs.md` crate-half rows on stub and pi |
+| Coordinator's review (AC-016) | Pending | - |
 
 ### Deviations and findings
 
@@ -91,5 +93,7 @@ and findings belong here.
 |------|------|
 | `spec.md` filled from Q159 to Q162 before the goal | The scaffold carried no requirements, so the goal had no source; the builder deepens it |
 | Criterion 1 says `bots chat --list` with no bot | The CLI needs the bot: `bots chat <bot> --list`; the scenarios and docs use that form |
+| A crate full run failed a pty test five times in six | The new list read on transcript landing drew its failure over the `Ctrl+Z` notice; it is now quiet and asked once per message, and the test passes six of six |
+| A rename title starting with `-` is refused by the CLI's parser | Recorded as a known limitation; the fix is in the runtime lane's `.skilled/bin/bots.cjs` |
 | The brief said the key set goes from 17 to 18 | The code already held 20 keys, so it is now 21 and every doc list matches the code (ADR-002) |
 <!-- /ANCHOR:log -->

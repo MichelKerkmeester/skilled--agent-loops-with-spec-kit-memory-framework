@@ -1,38 +1,40 @@
-# Crate half gate at c2e08f303b1, 2026-12-06T08:27:05Z
+# Crate half gate at 92dac737d7b (code as of 51171114a19), 2026-12-06T08:41:53Z
 # suite-lock.sh cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
      Running unittests src/lib.rs
-test result: ok. 582 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.32s
+test result: ok. 582 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.38s
      Running unittests src/main.rs
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests/answer_flow.rs
-test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.16s
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
      Running tests/architecture.rs
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
      Running tests/chat.rs
-test result: ok. 192 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.34s
+test result: ok. 193 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.34s
      Running tests/cli_client.rs
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.03s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.05s
      Running tests/conversations.rs
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests/end_to_end.rs
-test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
      Running tests/gallery.rs
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
      Running tests/golden.rs
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.76s
      Running tests/interposer.rs
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
      Running tests/notices.rs
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests/panes.rs
-test result: ok. 142 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test result: ok. 142 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.25s
      Running tests/pty_smoke.rs
-test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.69s
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.29s
      Running tests/render_keys.rs
-test result: ok. 126 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.66s
+test result: ok. 126 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.94s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 exit=0
-# total: 16 targets, 1197 passed, 0 failed, 1 ignored (baseline 1169 passed, 1 ignored, 16 targets)
+# total: 16 targets, 1198 passed, 0 failed, 1 ignored (baseline 1169 passed, 1 ignored, 16 targets; +29)
 # cargo fmt --check: exit 0
 # cargo clippy --locked --all-targets -- -D warnings: exit 0
 # ui_32_an_orphaned_screen_keeps_running_after_ctrl_z alone, 6 runs each: base 741e5c3f4a9 6/6 pass; before the quiet list read 1/6; after it 6/6
+# playbook validator: scenarios=155 categories=19 operator=149 violations=0 (baseline 145/0)
+# validate.sh --strict: Errors 0, Warnings 0, RESULT: PASSED; check-goal.cjs: RESULT: PASSED (5/5 checks)

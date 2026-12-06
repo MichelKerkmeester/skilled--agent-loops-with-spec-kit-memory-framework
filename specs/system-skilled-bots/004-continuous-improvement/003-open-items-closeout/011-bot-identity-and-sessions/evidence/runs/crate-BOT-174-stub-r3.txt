@@ -1,0 +1,41 @@
+## Verdict: PASS (BOT-174, `VARIANT=stub`)
+
+Run: socket `c011r3-174-stub`, size 140x30 as opened, screen up 4s after the block started. World printed by the block: `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.gDh7LN4EzY`, removed with `clean-path.sh` (exit=0, "world removed"). Block exit lines: `Finished release profile ... in 0.04s`, `exit=0`; `enable pb-chat/hal/plain: exit=0`; both `chat: exit=0`; `rename wide: exit=0`; `title file: exit=0`.
+
+### Turn 1: wide title at three widths
+
+| Width | Top rule (quoted from the capture) | `╮` visual column | Frame right edge vs window |
+|---|---|---|---|
+| 140x30 | `╭─ helper · 漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢… ──╮` | 139 | one column in from 140 |
+| 120x30 | `╭────╮ ╭─ helper · 漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢… ──╮` | 119 | one column in from 120 |
+| 80x24 | `╭─ helper · 漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢… ─╮` | 79 | one column in from 80 |
+
+- Starts `helper · 漢漢`: seen at all three widths.
+- Cut with `…`: seen, exactly one U+2026 per capture (checked in bytes).
+- Ends with `2 messages` or cut before it: cut before the count at all three widths (`… ──╮`, `… ─╮`).
+- `╮` in the frame's last column, one column in from the right edge: seen. Top and bottom rules end in the same column at each width (139/139, 119/119, 79/79).
+- Screen does not exit: seen, status bar `Alt+1..4 tabs ... Ctrl+D exit` present after each resize.
+
+Wording note: "the same column at every width" cannot hold literally since the widths differ; I measured it as the same offset (one column in from the right edge), which held. At 80 columns the Bots panel disappears and Chat takes the full width. Not graded.
+
+### Turn 2: hostile title
+
+- Picker row: `❯ Ship evil plan [2J[Hgone (standup)`, so `Ship evil plan` in that order, with the bracket text left of the removed escape after it. Seen.
+- Pane title: `╭─ helper · Ship evil plan [2J[Hgone · 2 messages ─────...────╮`. Seen.
+- Screen above and below not cleared: seen, the Bots panel, the conversation (`❯ Draft the standup`, `• stub done`), the composer and both composer rules are intact.
+- No word draws reversed: no U+202E or U+202C in any capture (`RLO=0 PDF=0`), and the words read left to right.
+- Frame's rules whole: seen, top rule at column 139 ending `╮`, bottom rules ending `╯` in the same column.
+- No ESC byte in any capture (`ESC=0`), so neither the `[2J` clear nor the `[H` home reached the terminal.
+
+### External variant
+Not run. `VARIANT=stub` only, so no real reply or real run applies. The stub did reply: block output `helper › stub done` and the chat pane `• stub done`.
+
+### Notes
+- One flow correction inside turn 2, no turn repeated: my first `Enter` on the `helper (pb-chat)` row closed the picker onto the bot's default (wide title) conversation. I reopened with `b`, moved `Down` to the conversation row and pressed `Enter`, which is the same turn's named actions.
+- Exit key: single `C-d` twice produced no visible change (screen still up, no confirm prompt). Two `C-d` sent back to back exited the app to `bash-3.2$`. My follow-up raw 0x04 then hit the bare prompt and closed the only window, so the server was gone before a fresh `-S -400` read. `final.txt` is the post-exit capture I did take (`-S -40`), which holds the entire block output and the prompt, so no line is missing; only the wider scrollback window was not reissued.
+- `git status --porcelain` shows `M .../evidence/crate-gates.txt` and `M .../tasks.md`. Neither is mine: I wrote only in `$R`, and no command in the block targets the spec folder. A sibling worker is the likely author.
+
+### Files in `$R` (`.../specs_spec/.skilled/skills/.state/vibe-runs/c011/174-stub-r3-run`)
+`block.sh`, `poll.txt`, `block-output.txt`, `block-main.txt`, `turn-1.txt`, `turn-1b.txt`, `turn-1c.txt`, `turn-2-rest.txt`, `turn-2-picker.txt`, `turn-2-picker-down.txt`, `turn-2-convs.txt`, `turn-2.txt`, `after-c-d1.txt`, `after-c-d2.txt`, `after-c-d3.txt`, `after-0x04.txt`, `final.txt`
+
+Operationally, the only thing left for you: nothing from me, the world and my tmux server are both gone.

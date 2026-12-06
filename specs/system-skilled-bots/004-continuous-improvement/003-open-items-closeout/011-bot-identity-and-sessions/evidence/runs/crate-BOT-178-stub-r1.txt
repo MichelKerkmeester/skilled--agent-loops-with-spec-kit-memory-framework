@@ -1,0 +1,98 @@
+## Verdict: FAIL for the scenario as written (Turn 4's command cannot run). Every product behaviour the scenario names in Expected holds.
+
+Setup: `VARIANT=stub`, world `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Gf0BusfIxt`, detached tmux `-L c011-178-stub` with clean env, screen at 140x30. Boot evidence from `$R/boot-1.txt`:
+
+```
+    Finished `release` profile [optimized] target(s) in 0.57s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Gf0BusfIxt
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+```
+
+No exit 3, no `child-write-refused`, no recursion refusal. Pre-screen CLI chat landed: `helper › stub done` / `chat: exit=0` (`$R/turn-4e.txt`).
+
+### Turn 1: alias address. Signal SEEN.
+
+Screen was on pb-chat while hal answered. Tab bar: ` bots   1 Activity   2 Inbox   3 Routines   4 Chat ... read 0s ago`; title `╭─ helper · Hello · 4 messages ──╮`. Newest turns (`$R/turn-1.txt` lines 9-13):
+
+```
+❯ @hal Reply with one short sentence: what is an alias?
+  michelkerkmeester → hal · now
+• stub done
+  hal · in 0s
+```
+
+Draft as typed, `@hal` included. Facts line ends `→ hal`. Reply starts `hal ·`. Sidebar shows `H  hal ◑ / ◑ Working`; no `pb-hal` anywhere on the pane.
+
+### Turn 2: id address. Signal SEEN.
+
+`$R/turn-2.txt` lines 15-19:
+
+```
+❯ @pb-hal Reply with one short sentence: what is an id?
+  michelkerkmeester → hal · now
+• stub done
+  hal · in 0s
+```
+
+Facts line ends `→ hal`, reply starts `hal ·`, neither facts line reads `pb-hal`. The only `pb-hal` on the pane is inside the draft text, which the scenario requires to be shown as typed.
+
+### Turn 3: unknown address. Signal SEEN.
+
+`$R/turn-3.txt` line 25 and 27:
+
+```
+✗ bots: bot-unknown: nobody · Enter send again
+❯ @nobody hello
+```
+
+No new turn landed: the title still reads `6 messages` exactly as in turn 2, and the newest turn on the pane is still the `@pb-hal` one. Draft returned intact.
+
+### Turn 4: records keep the id. Signal NOT SEEN as commanded; SEEN with the id before the flags.
+
+Liftoff worked: `Esc` left typing mode, and the quit sequence needed a third `Ctrl+D` (`Second Ctrl+D quits and drops the unsent draft to pb-chat`, `$R/turn-4c.txt`), after which the shell returned. The command copied verbatim from the playbook produced (`$R/turn-4-usage.txt`, `.err` and `.out`):
+
+```
+bash-3.2$ "$W/pbots" chat --transcript --json -- pb-chat | grep -oE '"botId": ?"pb-hal"' | wc -l
+bots: unexpected argument: --repo
+usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
+...
+       0
+exit=2
+```
+
+Root cause, from the block itself (block.sh line 30) and the CLI's own grammar (`$R/turn-4-scroll.txt` line 35): the world launcher appends the repo flag after `"$@"` (`exec env ... node bots.cjs "$@" --repo "<checkout>"`), and the playbook's explicit `--` closes option parsing, so `--repo` is read as an unexpected positional. The CLI wants the id first: `chat <id> [--message <text> | --transcript [--json] | ...]`.
+
+With the same query and same grep, id moved before the flags (`"$W/pbots" chat pb-chat --transcript --json`, exit 0, `$R/t4-fixed.out`), the count is 4, not under 2:
+
+```
+"botId": ?"pb-hal"  -> 4
+```
+
+Message-level records (`$R/t4-fixed.out`, 6 messages): `Hello`/`stub done` are `botId=pb-chat`; the `@hal` and `@pb-hal` exchanges are 4 records with `botId=pb-hal`; the `@nobody` line stored nothing. So no line reached `pb-chat`, the stored replies carry `pb-hal`, and the refused line appended nothing. The Expected line "the stored replies carry `pb-hal`" holds. The scenario's own Turn 4 command is the only thing that failed.
+
+### External variant
+
+Not run. Task specified `VARIANT=stub` only, so no external reply or run landed in this run; nothing to grade there.
+
+### Cleanup and one honest gap
+
+Screen exited, server ended, world removed with the named cleaner on the printed path (`clean exit=0`, path gone). Do not use `rm -rf`. `$R/final.txt` is **empty**: my two `Ctrl+D` at the shell prompt closed the last window and the tmux server before the capture ran, so a post-exit capture was not obtainable. The last full-screen capture is `$R/turn-4h.txt`, and the widest scrollback is `$R/turn-4-scroll2.txt` (`capture-pane -S -400`, taken mid-run).
+
+### Files in `$R`
+
+`block.sh`, `boot-1.txt`, `turn-0.txt`, `turn-1.txt`, `turn-1a.txt`, `turn-1b.txt`, `turn-2.txt`, `turn-2a.txt`, `turn-3.txt`, `turn-3a.txt`, `turn-4a.txt`, `turn-4b.txt`, `turn-4c.txt`, `turn-4d.txt`, `turn-4e.txt`, `turn-4f.txt`, `turn-4g.txt`, `turn-4h.txt`, `turn-4-scroll.txt`, `turn-4-scroll2.txt`, `turn-4-usage.txt`, `t4-scenario.out`, `t4-scenario.err`, `t4-fixed.out`, `t4-fixed.err`, `final.txt` (0 bytes).
+
+### Proposed amendment (not applied, no repository file edited)
+
+`bot-identity/screen-alias-test-conversation.md` Turn 4, replace the command with the id first:
+
+`"$W/pbots" chat pb-chat --transcript --json | grep -oE '"botId": ?"pb-hal"' | wc -l`
+
+Alternative, keeping the `--` form, call the CLI directly with the repo flag before the separator: `node .skilled/bin/bots.cjs chat --transcript --json --repo "$W/checkout" -- pb-chat`.
+
+Operator action: decide whether this closeout reads as a product pass with a playbook defect or as a scenario fail, and fix the one command form. Nothing else is yours to do; the world and tmux server are gone and no repository file was touched.
+

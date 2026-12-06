@@ -1,0 +1,48 @@
+## Verdict: FAIL (as the scenario is written)
+
+The four refusal lines never appear when the turns are run as written. The screen opens with the composer focused, so `t` and `b` are typed into the draft, and `Enter` sends. The refusal path itself works and reproduces exactly when one `Esc` is pressed first (labelled probe below), so the defect is in the document's Turn 1 action, not in the rename refusals.
+
+Variant: `VARIANT=stub`, screen at 140x30 (confirmed `140x30`). Block evidence: `Finished 'release' profile [optimized] target(s) in 0.18s`, `exit=0`, `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.2XqfjJ8CRp`, `enable pb-chat: exit=0`, `chat: exit=0`, `bots: secret pb-token stored (file)`, `secret: exit=0`. One warning, `bash: child setpgid (35248 to 35248): Operation not permitted`, did not stop the stub run.
+
+### Graded run, turns as written
+
+| Turn | Expected | Seen? | Exact line |
+|---|---|---|---|
+| 1 | `bots: chat --rename needs a title` | **No** | `t` reached the composer: row 27 of turn-1-after-t read `❯ t`. After `Enter` the transcript gained `❯ t` and `• stub done`, and the pane title became `helper · Plan the release notes for Friday · 4 messages`. No notice row appeared |
+| 2 | `bots: title-too-long: 81 of 80 characters` | **No** | Composer row read `❯ txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`, and the title line became `helper · Plan the release notes for Friday · 6 messages` |
+| 3 | row starts `bots: title-secret`, rule `helper · Plan the release notes for Friday · 2 messages` | **No** | Draft held `❯ tlogin zq-planted-7781abc`; the send was refused by a different guard: `✗ bots: body-secret: message holds a literal of key vault:pb-token · Enter send again`. Rule read `helper · Plan the release notes for Friday · 6 messages` |
+| 4 | `bots: conversation-missing: pb-plain` | **No** | No picker opened; `b`, `Enter`, `t`, `x` all stayed in the draft: `❯ tlogin zq-planted-7781abcbtx`, with the body-secret line still on row 25 |
+| 5 | `pb-chat` line ends `  Plan the release notes for Friday` | **Yes** | `pb-chat  cli  2026-12-06T08:07:30Z  Plan the release notes for Friday` (`list_exit=0`) |
+
+Aggregate expected signals: "Four refusal lines on the notice row, in turn order" was **not** met in this run. "No `Renamed` toast" held: `grep -rn "Renamed"` over the run folder found nothing. "The list title unchanged" held.
+
+### Cause
+
+On open the composer holds the keys: footer `Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit`, and the composer row read `❯   Message helper`. `t`/`b` are Main-context keys and only exist after `Esc`; the at-rest footer then reads `Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit`.
+
+### Labelled probe (not the graded run): one `Esc` before the first `t`
+
+After `Esc` the composer read `❯ Enter to type`, and `t` opened the prompt row `  title: _ · Enter rename · Esc cancel`. Then every expected line appeared:
+
+1. Turn 1: row 25 `bots: chat --rename needs a title`
+2. Turn 2: row 25 `bots: title-too-long: 81 of 80 characters`
+3. Turn 3: row 25 `bots: title-secret: title holds a literal of key vault:pb-token`, rule still `helper · Plan the release notes for Friday · 6 messages`
+4. Turn 4: picker `╭─ choose a bot ─...`, row `❯ pb-plain`, chosen pane `pb-plain · 0 messages`, then row 25 `bots: conversation-missing: pb-plain`
+
+The rule's title component held throughout; its `2 messages` count was no longer reachable in this world because the graded cascade had already sent messages into it, so only the count differed, not the title. Final lists: `pb-chat  cli  2026-12-06T08:07:30Z  Plan the release notes for Friday`, and `pb-plain --list` printed nothing.
+
+### External variant
+
+Not run. This run was `VARIANT=stub` only; the stub reply `helper › stub done` and the in-screen `• stub done` rows did land for the messages the cascade sent.
+
+### Proposed amendment (not applied)
+
+`bot-identity/screen-rename-refusals.md` Turn 1 action should read `press Esc to leave typing, press t, then Enter ...`. Turns 2 to 4 need no `Esc` because each prompt and the picker close back into Main. The sibling `bot-identity/screen-title-test-conversation.md` already carries `Esc` in its turn and names this exact failure in its triage: "`t` types into the message: press `Esc` first."
+
+Cleanup: server `c011-176-stub` killed, world removed with `clean-path.sh` (exit 0, path gone), repository untouched (`git status --porcelain` empty). Nothing was committed and no other CLI or agent was dispatched.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/176-stub-run`)
+
+`block.sh`, `world-log.txt`, `turn-0.txt`, `turn-1-after-t.txt`, `turn-1.txt`, `turn-1b.txt`, `turn-2-before-enter.txt`, `turn-2.txt`, `turn-3-before-enter.txt`, `turn-3.txt`, `turn-4-after-b.txt`, `turn-4-before-enter.txt`, `turn-4.txt`, `turn-5-after-first-ctrl-d.txt`, `turn-5-shell.txt`, `turn-5.txt`, `probe-0-open.txt`, `probe-1-after-esc.txt`, `probe-1-after-t.txt`, `probe-1.txt`, `probe-2-typed.txt`, `probe-2.txt`, `probe-3-typed.txt`, `probe-3.txt`, `probe-4-picker.txt`, `probe-4-selected.txt`, `probe-4-picked.txt`, `probe-4-typed.txt`, `probe-4.txt`, `probe-5-shell.txt`, `probe-5.txt`, `final.txt`, plus the aborted first attempt `attempt-a-shell.txt`, `attempt-a-turn-0.txt`, `attempt-a-turn-1-after-t.txt`, `attempt-a-turn-1.txt`.
+
+Your move: amend Turn 1 of `screen-rename-refusals.md` with the `Esc`, then this scenario re-runs clean.

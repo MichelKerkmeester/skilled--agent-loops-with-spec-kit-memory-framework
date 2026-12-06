@@ -1,0 +1,74 @@
+## Verdict: PASS (VARIANT=stub)
+
+Run folder: `.skilled/skills/.state/vibe-runs/c011/179-stub-run` (26 files, listed below). Session `tmux -L c011-179-stub`, 140x30, clean `env -i` environment. The block booted cleanly: `Finished \`release\` profile [optimized] target(s) in 0.16s`, `exit=0`, `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.A5raRpxBK8`, and `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`.
+
+No picker opened. The screen opened straight on the first bot, so the scenario's "otherwise" branch applied: rule `╭─ helper · 0 messages ──...`, composer `❯   Message helper`, identity `pb-chat · 3 bots ready`. No `child-write-refused` and no exit 3 ever appeared.
+
+### Turn 1: the first message names the conversation
+Expected `helper · Plan the release notes for Friday · 2 messages`. **Seen.** Two seconds after send the capture read `╭─ helper · 2 messages ──...`; by the settled capture it read:
+
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · Plan the release notes for Friday · 2 messages ───────────────────────────────────────────────╮
+ │  H  helper                 │ │ ❯ Plan the release notes for Friday                                                                     │
+ │     Run ended 13s ago      │ │ • stub done                                                                                            │
+```
+
+Timing stated honestly: the title was absent in the capture taken about two seconds after the reply and present in the one taken about eight seconds after, so the list read on landing ran, just after the reply. That is still within the expected "within a few seconds".
+
+### Turn 2: the rename from the screen
+Expected `Renamed to Release notes`, then `helper · Release notes · 2 messages`. **Seen.**
+
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · Release notes · 2 messages ───────────────────────────────────────────────────╮
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit                      Renamed to Release notes
+```
+
+The prompt itself opened as `  title: _ · Enter rename · Esc cancel` with the footer `Ctrl+D exit`.
+
+### Turn 3: a later message keeps the name
+Expected `helper · Release notes · 4 messages`. **Seen**, with both replies visible:
+
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · Release notes · 4 messages ───────────────────────────────────────────────────╮
+ │  H  helper                 │ │ ❯ What goes in first?                                                                                   │
+ │     Run ended 5s ago       │ │ • stub done                                                                                            │
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit                                                         ✓ helper done
+```
+
+### Turn 4: the CLI agrees
+Expected `"title": "Release notes"` and `"titleSource": "operator"`. **Seen**, back at the shell after exit, on the printed world path:
+
+```
+bash-3.2$ "$W/pbots" chat pb-chat --list --json; echo "exit=$?"
+{
+  "version": 1,
+  "botId": "pb-chat",
+  "alias": "helper",
+  "conversations": [
+    {
+      "conversationId": "pb-chat",
+      "lastMessageAt": "2026-12-06T08:09:48.766Z",
+      "title": "Release notes",
+      "titleSource": "operator"
+    }
+  ]
+}
+exit=0
+```
+
+Exit was `Ctrl+D`, hint `Second Ctrl+D quits`, then the shell, so the screen exited cleanly on two presses within the hint window.
+
+### External variant: not run, and no real reply could land
+This run was `VARIANT=stub` only. There was no real external reply or run: the only reply text was the stand-in's `• stub done` (twice), with the bot row reading `Run ended 5s ago` and the status `✓ helper done`. Those do prove a run dispatched and landed through the bots runtime, but through the stub executor, not `cli-pi`.
+
+### Deviations and notes (no effect on the graded signals)
+- Turn 2 key sequence: after `t` I pressed an extra `Enter` (conditioned by the composer's `Enter to type` habit), which submitted an empty title and the CLI refused: `bots: chat --rename needs a title`, with the prompt staying open and showing `title: es_`. I then typed into the open prompt, saw `title: Release notes_`, and pressed `Enter`, which renamed. The scenario's literal sequence (`t`, type, `Enter`) is correct: the rename prompt takes characters directly, per `update/README.md` line 91. My extra `Enter` was the tester error, not the runtime's.
+- While that prompt was reopening, part of a fast `-l` burst was dropped (`Release notes` arrived as `es`); paced typing afterward landed whole. Saved as `turn-2c-typed.txt`.
+- Two of my own outer harness bash calls were refused before execution with `Pi dispatch denied: the command does not prove one direct executor` because they assigned piped output to a shell variable. One of them was an `Enter` send after typing line 1, which was re-sent; nothing inside the tmux session saw either refusal.
+
+### Files in `$R`
+`block.sh`, `boot-1.txt`, `boot-history.txt`, `final.txt`, `turn-1.txt`, `turn-1a-enter.txt`, `turn-1b-typed.txt`, `turn-1c-reply.txt`, `turn-1d-settled.txt`, `turn-2.txt`, `turn-2a-esc.txt`, `turn-2b-t.txt`, `turn-2c-typed.txt`, `turn-2d-cleared.txt`, `turn-2e-typed.txt`, `turn-2f-renamed.txt`, `turn-3.txt`, `turn-3a-typed.txt`, `turn-3b-reply.txt`, `turn-4.txt`, `turn-4a-exit1.txt`, `turn-4b-exit2.txt`, `turn-4c-hint.txt`, `turn-4d-exited.txt`, `turn-4e-exited.txt`, `turn-4f-list.txt`.
+
+Cleanup done as instructed: `tmux -L c011-179-stub kill-server` returned 0 and the server is gone, and `clean-path.sh /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.A5raRpxBK8` returned 0 with the path now absent. The scenario's own cleanup block was not run. `git status --porcelain` in the repository returns zero lines, so no repository file was touched.
+
+Nothing is left for the operator on this scenario; the one open question the evidence raises is whether the title landing several seconds after the reply (rather than in the same frame) is acceptable to product, since it is why turn 1 needs a wait rather than an immediate read.

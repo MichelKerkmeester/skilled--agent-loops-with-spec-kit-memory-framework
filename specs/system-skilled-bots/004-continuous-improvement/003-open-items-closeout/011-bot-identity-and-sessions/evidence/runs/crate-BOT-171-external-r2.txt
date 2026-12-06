@@ -1,0 +1,49 @@
+## Verdict
+
+**PASS** for the external variant on the graded signals (the finished-run line and the Activity rows/heads). Two deviations from the written turns are listed at the end; they do not change what the screen showed but the operator should know how the evidence was reached.
+
+Screen came up: `bots   1 Activity   2 Inbox   3 Routines   4 Chat ... read 4s ago` (`boot.txt`). Boot record in `final.txt` shows `Finished 'release' profile [optimized] target(s) in 0.16s`, `exit=0`, `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.h8NP5ZJcwh`, `enable pb-ask: exit=0`, `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`.
+
+## Turn 1, a finished run names its alias
+
+Expected: status bar right end reads ` helper done` after the run's mark, never `pb-chat done`.
+
+- Saw it: `Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit ... ✓ helper done`, the mark `✓` then the words ` helper done` at the right end (`turn-1-finished-line.txt`, from `cap/catchh/a1-039.txt`, taken at `read 0s ago`).
+- The row behind it: `  ✓ helper                               11s ago`, detail head `╭─ helper (pb-chat) ──...`.
+- `pb-chat done` appears in 0 of the 1977 screen captures.
+- Caveat: the very first pb-chat run (`bots: pb-chat run 20261206T081630Z-1c4ff677 completed`, `exit=0`) did produce the Done row (`✓ helper 10s ago`, head `helper (pb-chat)`), but my post-run read landed after the line had expired. `state/status.rs` sets `FINISHED_MS = 5_000`, and my first read was refused by my own harness (`Pi dispatch denied: ...`), then taken about 25 s after the run. The line quoted above comes from a later pb-chat run.
+
+## Turn 2, the Activity row and its detail head
+
+Expected: rows named `helper` and `asker`, no row named `pb-chat` or `pb-ask`, head `helper (pb-chat)`.
+
+- List (`turn-2-activity.txt`, after `"$W/pbots" run pb-ask` finished): `❯ ✓ helper                               11m ago`, `  ✓ asker                                 6s ago`, `  ✓ helper                               10m ago`, plus `⊘ helper` rows whose reason reads `awaiting-decision-hold ...`.
+- Head beside the selected helper row: `╭─ helper (pb-chat) · 1 needs you ──...`, and on the Done row selection `╭─ helper (pb-chat) ──...`.
+- No row anywhere is named `pb-chat` or `pb-ask`; the only `pb-chat`/`pb-ask` occurrences on screen are inside heads such as `helper (pb-chat)`.
+- Bonus: selecting an asker row showed `╭─ asker (pb-ask) ──...` (`turn-2-row-asker-detail.txt`).
+
+## Turns 3 and 4 (stub only)
+
+Not run, per the scenario: "the Inbox turn is graded in the stub variant only and the external variant grades the Activity rows and the finished-run line". Bonus capture from the external world: the Inbox item `● What chat message should I answer?` with `helper` indented under it and head `helper (pb-chat) · Wants your approval` (`inbox-before-answer.txt`). That is the real model's question, not the stub's `Ship the release now?`.
+
+## External variant: real replies landed
+
+- Second shell: `bots: pb-chat run 20261206T083111Z-49d6e607 completed`; earlier `bots: pb-ask run 20261206T082947Z-fb29f730 completed`.
+- Run records: `posture.executorKind` `cli-pi`, `model` `glm-5.3-flash`, `exit.reason` `converged`.
+- Model output in the run folders: `No chat message has arrived yet, so there's nothing to answer.` (the pb-chat run behind `✓ helper done`) and `asked` (pb-ask).
+- Dispatcher preamble seen in the side shell: `[executor-audit] child stdout N bytes, not echoed`, `Warning: No session found with id ...; creating a new session`, `Warning: No models match pattern "opencode-go/hy4-flash-free"`.
+
+## Deviations and caveats
+
+1. My first post-run read was refused by my own tool gate (`Pi dispatch denied: the command does not prove one direct executor`), which cost the 5 s window on the first run.
+2. Chasing the line, I ran pb-chat five more times. The real model answered three of those runs, but turned three into a parked question, after which the CLI refused further dispatch: `bots: pb-chat refused before dispatch (awaiting-decision-hold): answer it first: bots inbox lists item 20261206T082045Z-4c588257`.
+3. To clear that hold I answered the question in the Inbox (Alt+2, Enter, `4` Type an answer, typed `hello`, Enter), which is not a BOT-171 turn. The next timed pb-chat run produced `✓ helper done`.
+4. Extra pb-ask runs were used to confirm the same status line on a second alias: `Ctrl+D exit ... ✓ asker done` (`cap/catch/a2-039.txt`).
+
+Cleanup: tmux server `c011r2-171-external` killed, world removed with `clean-path.sh` on the printed path, no leftover processes for that world, `git status --porcelain` empty, `$R` is gitignored.
+
+## Files in $R (`.skilled/skills/.state/vibe-runs/c011/171-external-r2-run`)
+
+Top level: `after-answer.txt`, `after-screen-exit.txt`, `after-screen-exit2.txt`, `after-screen-exit3.txt`, `answer-and-watch.sh`, `answer-open.txt`, `answer-typed-open.txt`, `block.sh`, `boot.txt`, `catch-finished.sh`, `catch-helper.sh`, `final-window0.txt`, `final.txt`, `inbox-before-answer.txt`, `select-asker.sh`, `side-ask3.txt`, `side-c.txt`, `side-now.txt`, `side-turn1b.txt`, `side-turn2.txt`, `try-finished.sh`, `try-one.sh`, `turn-0-activity-tab.txt`, `turn-1-finished-line.txt`, `turn-1-statusbar.txt`, `turn-2-activity.txt`, `turn-2-before.txt`, `turn-2-final-screen.txt`, `turn-2-row-asker-detail.txt`, `turn-2-row-asker.txt`, `turn-2-row-helper.txt`, `turn2.sh`, `watch-ask.sh`, `world.txt`.
+
+Plus `cap/`: 1631 loose frames, `cap/answer` 110, `cap/ask3` 43, `cap/catch` 149, `cap/catchh` 39, `cap/select` 5.

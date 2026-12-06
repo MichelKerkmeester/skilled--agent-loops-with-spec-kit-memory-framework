@@ -1,0 +1,107 @@
+Scenario run complete. Cleanup done, repository untouched.
+
+## Verdict: PASS
+
+All four graded fail conditions stayed clear (no alias row missing, no id row before an alias row, `Enter` never sent, bare `@` listed no bot). One wording gap in the scenario's Turn 1 sentence is documented under Turn 1 and under Notes.
+
+Variant: `VARIANT=external`. World: `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.M8cvdMjkGb`, removed after the run. Screen opened at 140x30 on `pb-chat` (left panel `H helper / H hal / P pb-plain`, header `helper · Hello · 2 messages`).
+
+## Turn 1, `@h`, alias rows first
+
+Saw: an alias row carrying `@` and no file row above it, and `hello.txt` after them.
+
+```
+❯ @helper
+  @hal
+  bots/pb-chat/BOT.md
+  bots/pb-hal/BOT.md
+  hello.txt
+```
+
+Mismatch against the Expected line "the first two rows read `@hal` and `@helper`, and the file `hello.txt` follows them":
+
+- The two rows are `@helper` then `@hal`, not `@hal` then `@helper`. Both are aliases and both lead every file row, so the Objective (`@h` lists `@hal` and `@helper` first) holds, and the Fail list ("an id row precedes an alias row") is not triggered. The alphabetical order the sentence asserts is not what the build does.
+- `hello.txt` does follow them, but two `BOT.md` file rows sit between, not immediately after.
+
+Cause, read from `state/chat.rs` `bot_addresses`: rows are built in bot-list order (alias then id per bot, here `pb-chat` then `pb-hal`), then a stable `sort_by_key` moves aliases ahead of ids. `pb-chat` comes first in the list, so `@helper` precedes `@hal`. The crate test `id_the_at_list_offers_aliases_and_inserts_the_address` only pins `@helper` first, so the shipped intent is "aliases lead", and this scenario's row-order sentence is stale. Doc fix, not a behaviour regression, and the code is the operator's call to change, not mine.
+
+## Turn 2, `@he` narrows, `Enter` inserts
+
+Saw the list narrow to one bot row, then the insert:
+
+```
+❯ @helper
+  hello.txt
+```
+
+After `Enter` the list closed and the draft read:
+
+```
+❯ @helper
+```
+
+Header stayed `helper · Hello · 2 messages` before and after, so nothing was sent. Footer back to `Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit`. Expected signal holds.
+
+## Turn 3, `@pb`, ids offered too
+
+```
+❯ @pb-chat
+  @pb-hal
+  @pb-plain
+  bots/pb-chat/BOT.md
+  bots/pb-hal/BOT.md
+```
+
+All three ids, in that order, ahead of the file rows. Expected signal holds. `bots/pb-plain/BOT.md` is absent from the file rows because its path holds no `h`, which is the documented filter.
+
+## Turn 4, bare `@` lists files only
+
+`Esc` closed the list with `@pb` still in the draft, `Ctrl+U` cleared it, then `@`:
+
+```
+❯ bots/config.json
+  bots/pb-chat/BOT.md
+  bots/pb-hal/BOT.md
+  bots/pb-plain/BOT.md
+  hello.txt
+```
+
+No row starts with `@`. Expected signal holds.
+
+## External variant: a real reply landed
+
+One real external run landed, from the block's own `chat` call before the screen opened. From `final.txt`:
+
+```
+· helper · working…
+[executor-audit] child stdout 33 bytes, not echoed
+Warning: No project session found with id 'cbbc3659-2fa3-42df-8473-1f2bca366d34'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+helper › Hello! How can I help you today?
+chat: exit=0
+```
+
+On screen the reply drew as `• Hello! How can I help you today?` under `helper · now`, and later `Run ended 1m ago`. The turns sent nothing, so no run started from the screen. The wording is not graded. Flag worth a look: `Warning: No models match pattern "opencode-go/hy4-flash-free"` while the bot declares `model: glm-5.3-flash`, so the answer came from a fallback, not the declared selector.
+
+## Notes
+
+- Environment: the pane carried `CLINE_API_KEY`, `MISTRAL_API_KEY`, `SHELL`, `LOGNAME`, `COLORTERM` and an extended `PATH` beyond the four values I passed. A separate probe with only `HOME`, `PATH` and `TERM` showed the same extra set, so it is injected by the harness shell, not by tmux. No variable named an AI executor, the tmux server's parent was pid 1, and the runtime accepted the dispatch, so no recursion refusal occurred.
+- `@h` sent as one `-l` write did not open the list at all (draft got `@h`, no rows). Retried keystroke by keystroke, which is how a real terminal types and how the crate test drives it, and the list opened. Recording this as a harness paste effect, not a product signal.
+- `Ctrl+D` needs two consecutive presses: the first drew `Second Ctrl+D quits` in the footer and the second left the screen. That matches `chat_send_does_not_hold_the_quit` in `app.rs`. Intervening keys reset it, which is why my first attempts did not exit.
+- One of my bash calls was blocked before execution by the harness guard, message `Pi dispatch denied: the command does not prove one direct executor`, because I had wrapped tmux in a shell variable. Nothing was dispatched by me; I rewrote the command with literal words and the same step ran. No CLI or agent was dispatched at any point.
+- Cleanup: `kill-server` returned 0 and `list-sessions` then reported `no server running on /private/tmp/tmux-501/c011-177-external`. The world was removed with `clean-path.sh` (exit 0, path now absent), not `rm -rf`, and the scenario's own cleanup block was not run. `git status --porcelain` is empty, so no repository file changed.
+
+## Files in `$R`
+
+`.skilled/skills/.state/vibe-runs/c011/177-external-run/`
+
+- `block.sh`
+- `turn-1.txt`
+- `turn-1a-after-enter.txt`
+- `turn-1b-at-only.txt`
+- `turn-2a-he.txt`
+- `turn-2b-after-enter.txt`
+- `turn-3.txt`
+- `turn-4.txt`
+- `turn-4a-after-esc.txt`
+- `final.txt`
