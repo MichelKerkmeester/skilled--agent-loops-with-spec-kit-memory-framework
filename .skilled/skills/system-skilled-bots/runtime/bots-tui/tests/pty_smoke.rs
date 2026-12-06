@@ -3421,11 +3421,27 @@ fn dl_02_a_late_reply_is_not_typed() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let started = Instant::now();
-    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
-    // Nothing answers the query in the window, so the reply written below is one the start has
-    // already stopped waiting for.
-    let first = wait_screen_from(
+    // The screen is started without waiting for a frame, because the reply has to be written right
+    // after the query, before the slow first reads.
+    let mut session = spawn_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    // The start writes its query before it draws anything, so waiting for it here names the write
+    // the reply is timed from.
+    wait_bytes(
+        &session.output,
+        0,
+        b"\x1b]11;?\x1b\\",
+        Duration::from_secs(15),
+    );
+    // The start reads answers for 200 ms after it writes the query, so half a second after the
+    // query is past that window. The key loop starts when the window ends, so the answer written
+    // here still lands in the first moments of the two seconds the loop drops a late answer.
+    std::thread::sleep(Duration::from_millis(500));
+    press(&mut session.keys, b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\");
+    // The screen opens on Chat, so the case leaves it for Activity the way every other case does,
+    // and a reply typed as keys would have opened something over the composer this wait needs.
+    leave_chat_start(&session.output, &mut session.keys, COLS, ROWS);
+
+    let drawn = wait_screen_from(
         &session.output,
         0,
         COLS,
@@ -3434,43 +3450,56 @@ fn dl_02_a_late_reply_is_not_typed() {
         Duration::from_secs(15),
         |rows| row_holds(rows, TOP_ROW, "Activity") && holds(rows, "Needs you"),
     );
-    // The rule under the top bar draws the active tab's underline heavier than the rest, and no
-    // clock reaches that row, so it is the tab the frame shows read where a terminal without colour
-    // still draws it.
-    let tab = first[TOP_ROW + 1].clone();
-
-    // The screen stops watching for a late reply two seconds after its key loop starts, so the
-    // case only proves the rule when its reply is written inside that time. The age is named in
-    // every failure, so a machine too slow to draw the first frame in time says so.
-    let sent_after = started.elapsed();
-    press(&mut session.keys, b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\");
-    std::thread::sleep(Duration::from_millis(500));
-
-    let drawn = screen(&after(&session.output, 0));
-    assert_eq!(
-        drawn[TOP_ROW + 1],
-        tab,
-        "the late reply, written {sent_after:?} after the start, switched the tab"
-    );
     assert!(
         !panel_open(&drawn),
-        "the late reply, written {sent_after:?} after the start, opened a panel. Last screen:\n{}",
+        "the late reply opened a panel. Last screen:\n{}",
         drawn.join("\n")
     );
+    // The rule under the top bar carries the focused pane's title, which names the tab the screen
+    // is on, and no clock reaches that row, so the tab a frame shows is read there where a terminal
+    // without colour still draws it.
+    let tab = drawn[TOP_ROW + 1].clone();
 
     // A key pressed after the reply still reaches the screen, so the rule let go of nothing it
     // could not prove was the terminal's.
     press(&mut session.keys, b"\x1b4");
-    wait_screen_from(
+    let chat = wait_screen_from(
         &session.output,
         0,
         COLS,
         ROWS,
-        &format!(
-            "the Chat composer after Alt+4 (the reply was written {sent_after:?} after the start)"
-        ),
+        "the Chat composer after Alt+4",
         Duration::from_secs(15),
         |rows| holds(rows, "Enter send"),
+    );
+    // The composer keeps its draft, so a reply typed as keys before the first frame would still
+    // stand in it.
+    assert!(
+        !holds(&chat, "rgb:"),
+        "the late reply was typed into the composer. Last screen:\n{}",
+        chat.join("\n")
+    );
+    assert!(
+        chat[TOP_ROW + 1] != tab,
+        "Alt+4 did not move the tab underline"
+    );
+
+    press(&mut session.keys, b"\x1b1");
+    let activity = wait_screen_from(
+        &session.output,
+        0,
+        COLS,
+        ROWS,
+        "the Activity tab after Alt+1",
+        Duration::from_secs(15),
+        |rows| rows[TOP_ROW + 1] != chat[TOP_ROW + 1] && holds(rows, "Needs you"),
+    );
+    // The reply is written before the first frame, so the tab that frame showed is the tab Alt+1
+    // selects again, and a reply typed as keys would have switched the tab before that frame drew.
+    assert_eq!(
+        activity[TOP_ROW + 1],
+        tab,
+        "the late reply switched the tab before the first frame"
     );
 
     drop(quit_and_read(session));
