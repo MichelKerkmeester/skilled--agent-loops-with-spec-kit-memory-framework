@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.19.0
+version: 1.0.20.0
 ---
 
 # system-skilled-bots
@@ -77,7 +77,7 @@ The tie-break order is status, create, schedule, then run, so a request that nam
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) and [`assets/architecture-map.html`](./assets/architecture-map.html) | How every part of the bots connects, as built and as planned, in ASCII diagrams and one HTML system map | See where behavior lives and what a change touches |
 | [`scripts/bot-check.cjs`](./scripts/bot-check.cjs) | The read-only definition checker | Prove a `bots/` folder and its workflow files before anything installs it |
 | [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md) | The current-state feature inventory with source and test anchors | Find which module and test back a bot capability |
-| [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) | Every file in this skill that lifts code or rules from a third-party project, with its source path, its licence and what changed | Check what is lifted and under which licence before you reuse or redistribute it |
+| [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md) | Every file in this skill that lifts code or rules from a third-party project, with its source path, its licence and what changed | Check what is lifted and under which licence before you reuse or redistribute it |
 
 ### Code standards
 

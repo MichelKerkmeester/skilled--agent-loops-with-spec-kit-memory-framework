@@ -6,7 +6,7 @@ trigger_phrases:
   - "system-skilled-bots routing"
 importance_tier: normal
 contextType: general
-version: 1.0.11.0
+version: 1.0.12.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -88,7 +88,7 @@ RESOURCE_MAP = {
 - [`mode-registry.json`](./mode-registry.json): the mode registry that maps each `workflowMode` to its packet.
 - [`leaf-manifest.json`](./leaf-manifest.json): the generated inventory of routed leaves.
 - [`SKILL.md`](./SKILL.md): the hub routing entry point.
-- [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md): the files in this skill that lift code or rules from a third-party project, with each source path, licence and change.
+- [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md): the files in this skill that lift code or rules from a third-party project, with each source path, licence and change.
 
 ---
 

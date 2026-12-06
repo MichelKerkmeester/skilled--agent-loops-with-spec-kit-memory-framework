@@ -28,7 +28,7 @@
 //
 // Lifted from OpenAI Codex, codex-rs/tui/src/external_editor.rs at commit
 // 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc. The licence text is in
-// .skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md.
+// .skilled/skills/system-skilled-bots/THIRD-PARTY-NOTICES.md.
 //
 // This file was changed from the source: this header and the section banners
 // were added; `tokio::process::Command` became `std::process::Command`, so the

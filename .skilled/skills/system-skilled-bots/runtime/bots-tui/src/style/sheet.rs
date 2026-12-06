@@ -7,7 +7,7 @@ use super::look::*;
 pub const SHEET: Sheet = Sheet {
     // Inks: the named colours every role draws in.
     // The three hues a tier picks are Orca's light phone palette values, MIT, see
-    // THIRD_PARTY_NOTICES.md.
+    // THIRD-PARTY-NOTICES.md.
     colors: Inks {
         text: DEFAULT,
         dim: tiers(DEFAULT, idx(244), hex("#808080")),
@@ -51,7 +51,7 @@ pub const SHEET: Sheet = Sheet {
         pane_rule_focus: role(Accent),
         pane_title_focus: role(Accent).bold(),
         footer_key: role(Accent).bold(),
-        tile_selected: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD_PARTY_NOTICES.md.
+        tile_selected: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD-PARTY-NOTICES.md.
         pane_title: role(Text),
         divider: role(Dim).dim16(),
         group_heading: role(Text).bold(),

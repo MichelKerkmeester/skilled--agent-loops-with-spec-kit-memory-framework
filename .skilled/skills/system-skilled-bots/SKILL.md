@@ -134,6 +134,6 @@ system-skilled-bots/
 - [`USER-GUIDE.md`](USER-GUIDE.md): how to use the CLI, the terminal app, the messaging clients and bot workflows.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`assets/architecture-map.html`](assets/architecture-map.html): how every part connects, as built and as planned, with the HTML system map.
 - [`feature-catalog/feature-catalog.md`](feature-catalog/feature-catalog.md): current-state feature inventory.
-- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md): the adapted third-party sources and their licences.
+- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md): the adapted third-party sources and their licences.
 
 The `.skilled/skills/system-skilled-bots/runtime/bots-tui` Rust crate is written and reviewed against `sk-code` through its [`sk-code-skilled`](../sk-code/sk-code-skilled/SKILL.md) surface, whose Rust set lives in [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That set holds no rendering or terminal-state rules for ratatui or crossterm yet, so read [`skilled-bot-status/references/terminal-screen.md`](skilled-bot-status/references/terminal-screen.md) for how the screen draws and holds its state.

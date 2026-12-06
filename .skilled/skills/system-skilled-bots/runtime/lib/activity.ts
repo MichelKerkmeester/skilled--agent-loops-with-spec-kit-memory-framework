@@ -4,7 +4,7 @@
 //
 // The seven groups, their titles and their order follow OpenBot's
 // app/src/lib/bot-lifecycle/activity-groups.ts (MIT, see
-// THIRD_PARTY_NOTICES.md beside the runtime). A reader who knows that screen
+// THIRD-PARTY-NOTICES.md beside the runtime). A reader who knows that screen
 // finds the same groups here in the same order, so the two reads can be
 // compared without a translation table.
 //

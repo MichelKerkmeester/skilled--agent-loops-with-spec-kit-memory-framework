@@ -9,7 +9,7 @@
 // Lifted from Rakazo, packages/core/src/messages/secret-matcher.ts,
 // Copyright 2026 Rakazo contributors, used under the Apache License,
 // Version 2.0 (SPDX-License-Identifier: Apache-2.0). The licence text is
-// in THIRD_PARTY_NOTICES.md at the root of this skill.
+// in THIRD-PARTY-NOTICES.md at the root of this skill.
 //
 // Changes from the source: this header and the numbered section dividers
 // were added and comment sentences that held a semicolon were reworded.

@@ -47,7 +47,7 @@ Frozen choices. Changing one is an amendment.
 | D1 | The parent holds only `spec.md`, `goal.md` and the operator rulings. |
 | D2 | One writer per file. Runtime lane: 003, 004, 005, then 011's and 008's runtime halves. Crate lane: 001's crate half, 006, 007, 011's crate half, one crate writer. |
 | D3 | Every behaviour fix lands with a test that failed first, once the finding is confirmed in code. |
-| D4 | Lifts only from MIT or Apache-2.0, each with a `THIRD_PARTY_NOTICES.md` row. `fable-review.md` "Do not adopt" rows stay unbuilt, with reasons. |
+| D4 | Lifts only from MIT or Apache-2.0, each with a `THIRD-PARTY-NOTICES.md` row. `fable-review.md` "Do not adopt" rows stay unbuilt, with reasons. |
 | D5 | Claude agents and reviews: Opus 5.5 medium, at most three (Q127). DeepSeek workers: `pi-worker.sh`, at most eight, disjoint files (Q133). Full suites: `suite-lock.sh`. |
 | D6 | Installs, release publishes, pushes to `main` and worktree removals wait for the operator's yes. |
 | D7 | A child closes only when review leaves no P0 or P1 open. |
@@ -122,4 +122,5 @@ and findings belong here.
 | Q146 adds D8 and a scenario-run criterion | Criteria merged to stay at seven and under 4,000 characters: the two suites share one criterion, the validator and the run record share another |
 | Q141 widens Fable item 1.3 | A full history system replaces the size M append, so it is its own child, 004 |
 | Q159 adds child 011 | To stay under 4,000 characters, decision prose was shortened without changing meaning and the suite criterion runs `cargo test` inside the same `cd` |
+| Q170 renames the notices file | D4 names `THIRD-PARTY-NOTICES.md`, a wording amendment only: the naming guard and the strict packaging check reject the old name |
 <!-- /ANCHOR:log -->
