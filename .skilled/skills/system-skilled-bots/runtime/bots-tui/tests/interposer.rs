@@ -66,8 +66,16 @@ fn is_cooked(fd: RawFd) -> bool {
 
 /// Opens a pseudo-terminal and returns its master, its slave and the slave's path.
 fn open_pty() -> (RawFd, RawFd, String) {
+    // `ptsname` answers from one buffer the whole process shares, so one case names its slave
+    // at a time.
+    static NAMING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _naming = NAMING
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    // Every descriptor here closes on exec, so a child another case starts at the same moment
+    // does not inherit this terminal and hold it open.
     // SAFETY: `posix_openpt` takes flags only and returns a descriptor this function owns.
-    let master = unsafe { libc::posix_openpt(libc::O_RDWR | libc::O_NOCTTY) };
+    let master = unsafe { libc::posix_openpt(libc::O_RDWR | libc::O_NOCTTY | libc::O_CLOEXEC) };
     assert!(master >= 0);
     // SAFETY: `master` is the descriptor `posix_openpt` just returned.
     assert_eq!(unsafe { libc::grantpt(master) }, 0);
@@ -76,7 +84,12 @@ fn open_pty() -> (RawFd, RawFd, String) {
     // SAFETY: the master is unlocked, so `ptsname` returns a NUL-terminated path, read at once.
     let path = unsafe { CStr::from_ptr(libc::ptsname(master)) }.to_owned();
     // SAFETY: `path` is NUL-terminated and lives for the call.
-    let slave = unsafe { libc::open(path.as_ptr(), libc::O_RDWR | libc::O_NOCTTY) };
+    let slave = unsafe {
+        libc::open(
+            path.as_ptr(),
+            libc::O_RDWR | libc::O_NOCTTY | libc::O_CLOEXEC,
+        )
+    };
     assert!(slave >= 0);
     let size = libc::winsize {
         ws_row: 24,
@@ -91,8 +104,9 @@ fn open_pty() -> (RawFd, RawFd, String) {
 
 /// A standard stream the child owns, duplicated from the slave.
 fn slave_stdio(slave: RawFd) -> Stdio {
-    // SAFETY: `dup` returns a fresh descriptor that the `OwnedFd` alone owns.
-    Stdio::from(unsafe { OwnedFd::from_raw_fd(libc::dup(slave)) })
+    // SAFETY: the call returns a fresh descriptor that the `OwnedFd` alone owns. It closes on
+    // exec, and the child still gets it on its own stream through `dup2`.
+    Stdio::from(unsafe { OwnedFd::from_raw_fd(libc::fcntl(slave, libc::F_DUPFD_CLOEXEC, 0)) })
 }
 
 /// Runs the child that leaves the way `how` names on a fresh pseudo-terminal, waits for it, and
@@ -136,7 +150,7 @@ fn run_child_typing(
     drop(command);
     let output = Arc::new(Mutex::new(Vec::new()));
     // SAFETY: `dup` returns a fresh descriptor the reader alone owns.
-    let mut reader = unsafe { File::from_raw_fd(libc::dup(master)) };
+    let mut reader = unsafe { File::from_raw_fd(libc::fcntl(master, libc::F_DUPFD_CLOEXEC, 0)) };
     let sink = Arc::clone(&output);
     let collector = std::thread::spawn(move || {
         let mut chunk = [0u8; 4096];

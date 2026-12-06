@@ -101,8 +101,17 @@ struct Screen {
 /// The slave is opened by path rather than through `openpty`, because `openpty` needs libutil on
 /// Linux and this crate links nothing extra.
 fn open_pty() -> (RawFd, RawFd) {
+    // `ptsname` answers from one buffer the whole process shares, so two cases opening a terminal
+    // at once could read each other's slave path. One case names its slave at a time.
+    static NAMING: Mutex<()> = Mutex::new(());
+    let _naming = NAMING
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    // Every descriptor here closes on exec. The cases run in parallel and each one starts a
+    // screen, so a descriptor left inheritable would reach the screens of the other cases, and a
+    // slave held there keeps a Linux master open after its own screen has gone.
     // SAFETY: `posix_openpt` takes flags only and returns a descriptor this function owns.
-    let master = unsafe { libc::posix_openpt(libc::O_RDWR | libc::O_NOCTTY) };
+    let master = unsafe { libc::posix_openpt(libc::O_RDWR | libc::O_NOCTTY | libc::O_CLOEXEC) };
     assert!(
         master >= 0,
         "posix_openpt failed: {}",
@@ -144,7 +153,12 @@ fn open_pty() -> (RawFd, RawFd) {
 
     // SAFETY: `slave_path` is a NUL-terminated path and the flags ask for a read-write
     // descriptor that does not become this process's controlling terminal.
-    let slave = unsafe { libc::open(slave_path.as_ptr(), libc::O_RDWR | libc::O_NOCTTY) };
+    let slave = unsafe {
+        libc::open(
+            slave_path.as_ptr(),
+            libc::O_RDWR | libc::O_NOCTTY | libc::O_CLOEXEC,
+        )
+    };
     assert!(
         slave >= 0,
         "opening the pseudo-terminal slave failed: {}",
@@ -184,9 +198,11 @@ fn set_size_to(slave: RawFd, cols: usize, rows: usize) {
 
 /// Duplicates the slave descriptor into a standard stream the child owns.
 fn slave_stdio(slave: RawFd) -> Stdio {
-    // SAFETY: `slave` is an open descriptor for the length of the call and `dup` returns a
+    // The copy closes on exec like the slave itself. The child still gets it, because the
+    // standard library places it on the child's own stream with `dup2`, which clears the flag.
+    // SAFETY: `slave` is an open descriptor for the length of the call and the call returns a
     // fresh descriptor that nothing else owns.
-    let copy = unsafe { libc::dup(slave) };
+    let copy = unsafe { libc::fcntl(slave, libc::F_DUPFD_CLOEXEC, 0) };
     assert!(copy >= 0, "dup of the pseudo-terminal slave failed");
     // SAFETY: `copy` is a fresh descriptor from `dup`, so the `OwnedFd` is its only owner.
     Stdio::from(unsafe { OwnedFd::from_raw_fd(copy) })
@@ -260,8 +276,9 @@ fn write_held_shim(path: &Path, log: &Path) {
 /// The master returns an error once the child is gone, so a failed read ends the thread rather
 /// than the test.
 fn start_reader(master: RawFd, output: Arc<Mutex<Vec<u8>>>) -> std::thread::JoinHandle<()> {
-    // SAFETY: `master` is an open descriptor and `dup` returns a fresh one the thread owns.
-    let copy = unsafe { libc::dup(master) };
+    // SAFETY: `master` is an open descriptor and the call returns a fresh one the thread owns,
+    // closed on exec so no screen started meanwhile inherits it.
+    let copy = unsafe { libc::fcntl(master, libc::F_DUPFD_CLOEXEC, 0) };
     assert!(copy >= 0, "dup of the pseudo-terminal master failed");
     // SAFETY: `copy` is a fresh descriptor from `dup` and the thread is its only owner.
     let mut reader = unsafe { File::from_raw_fd(copy) };
@@ -3404,6 +3421,7 @@ fn dl_02_a_late_reply_is_not_typed() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
+    let started = Instant::now();
     let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
     // Nothing answers the query in the window, so the reply written below is one the start has
     // already stopped waiting for.
@@ -3421,14 +3439,22 @@ fn dl_02_a_late_reply_is_not_typed() {
     // still draws it.
     let tab = first[TOP_ROW + 1].clone();
 
+    // The screen stops watching for a late reply two seconds after its key loop starts, so the
+    // case only proves the rule when its reply is written inside that time. The age is named in
+    // every failure, so a machine too slow to draw the first frame in time says so.
+    let sent_after = started.elapsed();
     press(&mut session.keys, b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\");
     std::thread::sleep(Duration::from_millis(500));
 
     let drawn = screen(&after(&session.output, 0));
-    assert_eq!(drawn[TOP_ROW + 1], tab, "the late reply switched the tab");
+    assert_eq!(
+        drawn[TOP_ROW + 1],
+        tab,
+        "the late reply, written {sent_after:?} after the start, switched the tab"
+    );
     assert!(
         !panel_open(&drawn),
-        "the late reply opened a panel. Last screen:\n{}",
+        "the late reply, written {sent_after:?} after the start, opened a panel. Last screen:\n{}",
         drawn.join("\n")
     );
 
@@ -3440,7 +3466,9 @@ fn dl_02_a_late_reply_is_not_typed() {
         0,
         COLS,
         ROWS,
-        "the Chat composer after Alt+4",
+        &format!(
+            "the Chat composer after Alt+4 (the reply was written {sent_after:?} after the start)"
+        ),
         Duration::from_secs(15),
         |rows| holds(rows, "Enter send"),
     );
