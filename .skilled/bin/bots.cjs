@@ -3644,8 +3644,8 @@ async function uiVerb(parsed) {
     process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract ${contract}. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml\n`);
     return 4;
   }
-  // The binary reads no environment variable of its own, so the two display
-  // choices travel as flags.
+  // The binary reads NO_COLOR and TERM itself as well, and the flags carry the
+  // choices made on this command line.
   const args = ['--repo', checkoutRoot, '--skilled-tree', skilledTree];
   const noColor = process.env.NO_COLOR;
   if (typeof noColor === 'string' && noColor !== '') args.push('--mono');

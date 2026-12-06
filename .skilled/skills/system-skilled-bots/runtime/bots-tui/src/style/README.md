@@ -39,7 +39,7 @@ See the result in every component:
 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The run prints all 34 components in all 156 states with colour, and writes the same frames under the target folder so two runs can be compared.
+The run prints all 34 components in all 155 states with colour, and writes the same frames under the target folder so two runs can be compared.
 
 ### 2.2 A weight
 
@@ -201,8 +201,9 @@ A sentence, a label and a key label stay in the file that holds them. A glyph in
 | `CHAT_ASK_ROWS` | 28 | The body rows from which the chat pane folds its bot's open ask above the composer. |
 | `COMPOSER_MAX_ROWS` | 5 | The rows the composer grows to at most. |
 | `HELP_CELL` | 24 | The columns one help label holds. |
+| `HELP_DESCRIPTION_MIN` | 16 | The fewest columns a key's description keeps beside its cell before it moves under the key. |
 
-These sizes stay out of the sheet because the key logic reads them. A size the keys measure with has to move with the key that measures it. A wrong value here changes what a key does and not only what a frame shows, so such a change needs its own test. Thirteen of the twenty-three are named in `state.rs` beside the key logic. The rest are read by `layout/` and by the drawing code that calls it, so a key pages through the same value the frame draws. Three of them are read by no code today: `DETAIL_BAND`, `PROMPT_MAX_ROWS` and `PROMPT_LABEL` outlived the frame that measured with them, so a change to one of those three moves nothing on the screen. `PANEL_PADDING` is also read by `Look::panel_box`, so a border's padding and the arithmetic that stands in for it cannot drift apart. `state.rs` names `style::metrics` and nothing else of `style`, so no ink, role or glyph reaches the state.
+These sizes stay out of the sheet because the key logic reads them. A size the keys measure with has to move with the key that measures it. A wrong value here changes what a key does and not only what a frame shows, so such a change needs its own test. Seventeen of the twenty-seven are named in `state/` beside the key logic. The rest are read by `layout/` and by the drawing code that calls it, so a key pages through the same value the frame draws. Three of them are read by no code today: `DETAIL_BAND`, `PROMPT_MAX_ROWS` and `PROMPT_LABEL` outlived the frame that measured with them, so a change to one of those three moves nothing on the screen. `PANEL_PADDING` is also read by `Look::panel_box`, so a border's padding and the arithmetic that stands in for it cannot drift apart. `state.rs` names `style::metrics` and nothing else of `style`, so no ink, role or glyph reaches the state.
 
 The indent is not a key. Two columns are written into the row strings in `components/activity_row.rs` and `components/composer.rs`. Two more come out of a line's width in `components/error_body.rs` and `screens/chat.rs`. `state::chat_text_lines` gives a turn four columns, which decides how many lines the turn takes and so how far a key scrolls. A key in the sheet would change some of those places and not others, and no test would see the half it missed. Changing the indent is a code change with its tests.
 

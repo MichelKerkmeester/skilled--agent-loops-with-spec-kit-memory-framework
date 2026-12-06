@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.34.0
+version: 1.3.35.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 159 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 153 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 151 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 160 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 154 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 152 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -356,7 +356,7 @@ Expected signals: one notification, a delivery entry with `"state":"attempted"` 
 
 ## 11. REQUEST QUEUE (`BOT-018..BOT-019`, `BOT-024..BOT-025`, `BOT-091`, `BOT-093`, `BOT-180`)
 
-Six scenarios on queued runs: a repeated event stays one run, a refused request goes to quarantine instead of looping, a bot whose definition changed after approval is not run, and a commit queues a request without running anything. The two remaining cover a busy bot's request that waits instead of failing and a reused pid that never keeps a dead claim or lease alive. A queued run uses only an approved definition, so each drain scenario approves its bot with `bots enable` first. BOT-025 queues and never drains, so it needs no approval.
+Seven scenarios on queued runs: a repeated event stays one run, a refused request goes to quarantine instead of looping, a bot whose definition changed after approval is not run, and a commit queues a request without running anything. Two more cover a busy bot's request that waits instead of failing and a reused pid that never keeps a dead claim or lease alive, and BOT-180 a request whose text tries to redirect the bot, which still runs and carries a warning. A queued run uses only an approved definition, so each drain scenario approves its bot with `bots enable` first. BOT-025 queues and never drains, so it needs no approval.
 
 ### BOT-018 | An event queued twice runs once when the queue drains
 
@@ -453,7 +453,7 @@ Expected signals: `inbox: evt-inj-1 warnings=[...override-instructions...prompt-
 
 ## 12. SCHEDULE LIFECYCLE (`BOT-020..BOT-021`, `BOT-181`)
 
-Two scenarios on stopping and scheduling a bot. BOT-021 writes into the account's launchd domain, and it ends by removing what it installed. BOT-036 and BOT-038 install launchd jobs too, and the wave plan runs all three one at a time.
+Three scenarios on stopping and scheduling a bot, BOT-181 through the Linux systemd seams. BOT-021 writes into the account's launchd domain, and it ends by removing what it installed. BOT-036 and BOT-038 install launchd jobs too, and the wave plan runs all three one at a time.
 
 ### BOT-020 | Pause and disable stop a bot's runs until lifted
 
@@ -498,7 +498,7 @@ Expected signals: `hold: first-install loaded: false units: none`, the `.service
 
 ## 13. STATUS AND INBOX (`BOT-022..BOT-023`, `BOT-183`)
 
-Two scenarios on reading what the bots did and what they need.
+Three scenarios on reading what the bots did and what they need, BOT-183 through the capability report.
 
 ### BOT-022 | Status says when its index is stale and a rebuild catches up
 
@@ -1090,7 +1090,7 @@ Expected signals: the first record's `actor` is the OS user, the foreign `--as` 
 
 ## 17. TERMINAL SCREEN (`BOT-043..BOT-045`, `BOT-059..BOT-076`, `BOT-090`, `BOT-094..BOT-095`, `BOT-100..BOT-104`, `BOT-120..BOT-130`, `BOT-182`)
 
-40 scenarios. BOT-043 to BOT-045 cover the `ui` refusal, the inbox pane keys and the drawn key set, and run without a tty. BOT-059 to BOT-076 have an operator open `bots-ui` and press the keys: start-up, the welcome forms, the composer, the notice row, tabs, help and the command menu, the detail view, themes, mono and ASCII, markdown, status signals, the mouse, selection and copy, links, small terminals and the phone sizes. BOT-090 checks that a long link costs one OSC 8 pair per row. BOT-094 and BOT-095 are the two real-window checks the operator runs, each with a headless part an agent runner can run, so a run with no display records the window turns `SKIP` and reports the frames it read. BOT-100 to BOT-104 cover the keys that take the operator to what needs them: the next-waiting key and the answer that moves on, the bots column in attention order with its click and keys, the unseen-run mark, the notice that names the item and the footer that leads with the selected row's action. BOT-120 checks the frame itself: the tab strip, the titled panes and the status bar of keys, at two sizes and under mono and ASCII. BOT-121 folds the quiet Activity groups when the list outgrows its pane, BOT-122 draws the compact bots column from 107 columns, and BOT-123 lists every defined bot with a never-run bot last. BOT-124 checks a failed row without a reason and the weight of a fresh done run, BOT-125 the no-motion switch, and BOT-126 the quotes, task items, tables and rules a chat reply draws. BOT-127 checks the compact tiles that tell bots apart, BOT-128 the marker under a reply taller than the transcript, BOT-129 the live follow of a light or dark switch, and BOT-130 the stop verb, the working row's progress and the count of what waits elsewhere.
+41 scenarios. BOT-043 to BOT-045 cover the `ui` refusal, the inbox pane keys and the drawn key set, and run without a tty. BOT-059 to BOT-076 have an operator open `bots-ui` and press the keys: start-up, the welcome forms, the composer, the notice row, tabs, help and the command menu, the detail view, themes, mono and ASCII, markdown, status signals, the mouse, selection and copy, links, small terminals and the phone sizes. BOT-090 checks that a long link costs one OSC 8 pair per row. BOT-094 and BOT-095 are the two real-window checks the operator runs, each with a headless part an agent runner can run, so a run with no display records the window turns `SKIP` and reports the frames it read. BOT-100 to BOT-104 cover the keys that take the operator to what needs them: the next-waiting key and the answer that moves on, the bots column in attention order with its click and keys, the unseen-run mark, the notice that names the item and the footer that leads with the selected row's action. BOT-120 checks the frame itself: the tab strip, the titled panes and the status bar of keys, at two sizes and under mono and ASCII. BOT-121 folds the quiet Activity groups when the list outgrows its pane, BOT-122 draws the compact bots column from 107 columns, and BOT-123 lists every defined bot with a never-run bot last. BOT-124 checks a failed row without a reason and the weight of a fresh done run, BOT-125 the no-motion switch, and BOT-126 the quotes, task items, tables and rules a chat reply draws. BOT-127 checks the compact tiles that tell bots apart, BOT-128 the marker under a reply taller than the transcript, BOT-129 the live follow of a light or dark switch, BOT-130 the stop verb, the working row's progress and the count of what waits elsewhere, and BOT-182 the verified release download of `bots ui --download`.
 
 ### BOT-043 | The ui verb refuses a missing crate and a missing binary, and the crate is MIT
 
@@ -1814,9 +1814,9 @@ Expected signals: the body at 16,384 bytes runs, the body at 16,385 bytes exits 
 
 ---
 
-## 23. CHANNELS (`BOT-058`)
+## 23. CHANNELS (`BOT-058`, `BOT-184`)
 
-One scenario on the durable send queue, the `unknown` state and the channel list, with the listener line the list prints.
+Two scenarios: the durable send queue, the `unknown` state and the channel list, with the listener line the list prints, and the step sheet `bots channel setup` prints without inline code marks.
 
 ### BOT-058 | A queued send is written before the I/O and an unknown send is never retried
 
@@ -1830,6 +1830,19 @@ Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-i
 
 #### Test Execution
 > **Feature File:** [BOT-058](channels/queue-unknown-not-retried.md)
+
+### BOT-184 | Channel setup prints its step sheet without inline code marks
+
+#### Description
+Verify channel setup prints the sheet's manual steps with the BotFather address bare and no backtick, and writes nothing when the first prompt gets no answer.
+
+#### Scenario Contract
+Prompt: `Set up Telegram for my bots and show me the steps I have to do myself.`
+
+Expected signals: the shipped sheet holding the address in backticks, the printed first step reading `1. Open BotFather at https://t.me/BotFather and send /newbot.`, no backtick in the printed output, the token prompt after the four steps and no channel config under the state root.
+
+#### Test Execution
+> **Feature File:** [BOT-184](channels/setup-sheet-prints-plain.md)
 
 ---
 ## 24. RUN CONTROL (`BOT-140..BOT-155`)
@@ -2329,6 +2342,7 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts` | The link code and the roster | BOT-033, BOT-034 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-approval.vitest.ts` | The approval index and the reply grammar | BOT-033 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/channel-queue.vitest.ts` | The durable send queue and the unknown state | BOT-058 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts` | The step sheets, the Slack manifest and the sheet lines setup prints without inline code marks | BOT-184 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/busy-wait.vitest.ts` | Busy bot waits | BOT-091, BOT-096 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/dispatch-group.vitest.ts` | Process group and heartbeat lease | BOT-092 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/pid-reuse.vitest.ts` | Reused pid claims | BOT-093 |
@@ -2479,3 +2493,4 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-181 | A schedule installed through the Linux seams writes a persistent systemd timer, fires its service command and is removed | Schedule Lifecycle | [BOT-181](schedule-lifecycle/systemd-timer-backend.md) | [launchd-installer](../feature-catalog/scheduling/launchd-installer.md) |
 | BOT-182 | bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed | Terminal Screen | [BOT-182](terminal-screen/ui-download-verified-release.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
 | BOT-183 | The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise | Status And Inbox | [BOT-183](status-and-inbox/capability-report-rows.md) | [capability-report](../feature-catalog/foundations/capability-report.md) |
+| BOT-184 | Channel setup prints its step sheet without inline code marks | Channels | [BOT-184](channels/setup-sheet-prints-plain.md) | [messaging-channels](../feature-catalog/operator-loop/messaging-channels.md) |

@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots channel"
   - "chat channel transports"
   - "answer a bot from chat"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Messaging channels
@@ -29,7 +29,7 @@ A link completed from a group can carry one warning line beside the link reply, 
 
 Signal and WhatsApp add one kept-alive job each, `daemon:signal` and `tunnel:whatsapp`, under the labels `com.skilled.bots.<identity key>.daemon-signal` and `.tunnel-whatsapp`, with records at `installs/daemon.signal.json` and `installs/tunnel.whatsapp.json`, and `bots enable`, `bots disable` and `bots schedule uninstall` act on them as they do on a listener job. The daemon job runs `signal-cli daemon --http 127.0.0.1:8080` with no account flag. The tunnel job runs the named `skilled-bots` tunnel by default and a quick tunnel on request, and each job pins its host tool's path at install, so a plain install takes the tool found on PATH and an install with no tool, or a tunnel with no recorded kind, is refused `tool-path-invalid` or `tunnel-kind-invalid`.
 
-`bots channel setup <channel>` takes a channel from nothing to a linked chat in one command. It prints the channel's step sheet, installs a missing `signal-cli` or `cloudflared` with brew, stores the secrets with echo off, writes the channel config, probes the provider, adds the operator as the first roster owner, installs and enables the channel's jobs and links the chat, and every brew install and launchd job waits for one typed yes. A rerun re-checks every step from the top and resumes at the first that is not done, and `--check` reports each step's state from local state alone. `--remove` reverses the steps setup itself did. Progress sits in `setup.json` under the identity's state folder, holding secret names and never a value. The step sheets under `assets/channels/` hold the lines only the operator can follow.
+`bots channel setup <channel>` takes a channel from nothing to a linked chat in one command. It prints the channel's step sheet, installs a missing `signal-cli` or `cloudflared` with brew, stores the secrets with echo off, writes the channel config, probes the provider, adds the operator as the first roster owner, installs and enables the channel's jobs and links the chat, and every brew install and launchd job waits for one typed yes. A rerun re-checks every step from the top and resumes at the first that is not done, and `--check` reports each step's state from local state alone. `--remove` reverses the steps setup itself did. Progress sits in `setup.json` under the identity's state folder, holding secret names and never a value. The step sheets under `assets/channels/` hold the lines only the operator can follow, and setup prints each without its inline code marks, so an address reads bare in the terminal.
 
 A listener's state comes from that channel's listen lease, which is up only while the lease's process is alive and started since boot, otherwise down. `bots channel list` prints `listener <channel> up since <instant>` or `listener <channel> down` after each channel row, then one `held <channel> <conversation> <count>` line per chat holding a prompt, one `window whatsapp <chatId> open until <instant>`, `closed since <instant>` or `unknown` line per linked WhatsApp chat and one `notApprover <actor> <count>` line per actor a chat refused. `--json` rows carry `held`, `listener` and `listenerSince`, and the document carries a top-level `notApprover` list of `{actor, failures, lastAttemptAt}` and a top-level `windows` list of `{channel, chatId, state, until, since}`.
 

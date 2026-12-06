@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots chat"
   - "chat transcript"
   - "at-bot routing"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Bot conversations (bots chat)
@@ -23,9 +23,9 @@ A person talks to a bot from a terminal instead of writing a request file, and t
 
 ### One Message, One Run
 
-`bots chat <id>` sends one message to one bot, and each message is one run. The message is appended to the conversation file first and then exactly that request is drained, so the reply printed at the terminal answers this message and never another conversation's. `--message -` reads the text from stdin, so a pasted token never sits in a process table. With neither `--message`, `--transcript` nor `--list` the verb opens a loop that `/exit` or `/quit` leaves, and a line that starts with `/` is a command, so a message that must start with a slash is sent with `--message`.
+`bots chat <id>` sends one message to one bot, and each message is one run. The message is appended to the conversation file first and then exactly that request is drained, so the reply printed at the terminal answers this message and never another conversation's. `--message -` reads the text from stdin, so a pasted token never sits in a process table. With none of `--message`, `--transcript`, `--list`, `--search`, `--rename`, `--reset`, `--delete` or `--prune` the verb opens a loop that `/exit` or `/quit` leaves, and a line that starts with `/` is a command, so a message that must start with a slash is sent with `--message`.
 
-The exit of a send is the run's own: 0 when it completed, 1 on a run failure, 2 on a usage error, 4 when the message was refused and 5 when the run parked a question. A parked run prints the command that answers it, and the loop itself exits 0 however its runs ended, because each outcome is already a message in the file. Inside a bot run a send is refused `child-write-refused` with exit 2, while `--transcript` and `--list` stay open because they write nothing.
+The exit of a send is the run's own: 0 when it completed, 1 on a run failure, 2 on a usage error, 4 when the message was refused and 5 when the run parked a question. A parked run prints the command that answers it, and the loop itself exits 0 however its runs ended, because each outcome is already a message in the file. Inside a bot run a send is refused `child-write-refused` with exit 2, while `--transcript`, `--list` and `--search` stay open because they write nothing.
 
 ### The Conversation File
 

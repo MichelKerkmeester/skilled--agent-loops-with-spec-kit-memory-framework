@@ -1,0 +1,16 @@
+01	phone-activity	-	-	key M-1	46x36	settled	emulated/01-phone-activity.png	-
+02	phone-inbox	-	-	key M-2	46x36	settled	emulated/02-phone-inbox.png	-
+03	phone-routines	-	-	key M-3	46x36	settled	emulated/03-phone-routines.png	-
+04	phone-chat	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	46x36	settled	emulated/04-phone-chat.png	-
+05	phone-approval	-	-	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once	46x36	settled	emulated/05-phone-approval.png	-
+06	phone-typing	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter	46x36	settled	emulated/06-phone-typing.png	-
+07	phone-empty	-	-	key M-1	46x36	settled	emulated/07-phone-empty.png	-
+08	wide-activity	-	-	key M-1	92x12	settled	emulated/08-wide-activity.png	-
+09	wide-inbox	-	-	key M-2	92x12	settled	emulated/09-wide-inbox.png	-
+10	wide-routines	-	-	key M-3	92x12	settled	emulated/10-wide-routines.png	-
+11	wide-chat	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	92x12	settled	emulated/11-wide-chat.png	-
+12	wide-approval	-	-	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once	92x12	settled	emulated/12-wide-approval.png	-
+13	wide-typing	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait Two threads wait on you ; key Enter	92x12	settled	emulated/13-wide-typing.png	-
+14	wide-empty	-	-	key M-1	92x12	settled	emulated/14-wide-empty.png	-
+15	phone-start	-	-	wait Message archive	46x36	settled	emulated/15-phone-start.png	-
+16	wide-start	-	-	wait Message archive	92x12	settled	emulated/16-wide-start.png	-

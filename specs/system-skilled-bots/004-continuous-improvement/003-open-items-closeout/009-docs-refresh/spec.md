@@ -1,34 +1,36 @@
 ---
 title: "Feature Specification: Phase 9: docs-refresh"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+description: "The bots skill's docs had drifted from the code the close-out built: stale CLI line pointers, counts and verb lists, an orphan banner picture, screenshots from before the redesign, and a channel sheet that printed its backticks. This child aligns every doc with the code, fixes the sheet at its printer, records the declined patterns and re-captures the whole picture set."
 trigger_phrases:
   - "docs refresh"
   - "phase 9 docs refresh"
-importance_tier: "normal"
-contextType: "general"
+  - "screenshot refresh"
+  - "do not adopt record"
+  - "channel setup sheet backticks"
+importance_tier: "important"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
 # Feature Specification: Phase 9: docs-refresh
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 2 -->
 ---
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
-| **Level** | 1 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Level** | 2 |
+| **Priority** | P1 |
+| **Status** | In Progress |
 | **Created** | 2026-12-05 |
-| **Branch** | `scaffold/009-docs-refresh` |
+| **Branch** | `worktrees/655-openbot-closeout-runtime`, at `744bb64dcea` when this child started |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 9 of 10 |
 | **Predecessor** | 008-other-recommendations |
 | **Successor** | 010-final-gate-and-merge |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | `validate.sh <child> --strict` prints `RESULT: PASSED`, every acceptance row is Met except the coordinator's review row, the doc alignment rerun lists no open finding, and `evidence/scenario-runs.md` holds a stub and an external PASS for BOT-184 |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -36,35 +38,53 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 9** of the Open items closeout children specification.
+This is **Phase 9** of the open items close-out: the docs refresh after children 003 to 008 and 011 merged. It takes item 4.5 of `002-reference-repo-review/research/fable-review.md` and 4.9's five-axes row, and the operator's ruling Q165 that the whole published `assets/screenshots` set is re-captured once, here.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: the bots skill's docs, its playbook and feature catalog, the published pictures, `ENV-REFERENCE.md`'s one bots row, one comment in `.skilled/bin/bots.cjs`, and the channel setup printer `runtime/lib/channel-setup.ts` with its test. No crate source file changes.
 
 **Dependencies**:
-- [To be defined during planning]
+- Children 003 to 008 and 011 merged, so the docs and pictures describe the merged head.
+- The release binary built from the crate at the head, and the capture harness copied from children 002 and 007 of this close-out.
+- `pi-worker.sh` DeepSeek workers for the Q146 scenario runs.
 
 **Deliverables**:
-- [To be defined during planning]
+- Every finding of `/local-doc-alignment system-skilled-bots` fixed, and a rerun with none open.
+- Every `bots.cjs` pointer in `ARCHITECTURE.md` re-pointed and checked.
+- The channel sheet printed without its inline code marks, with a red-first test and scenario BOT-184.
+- The 25 Do not adopt rows recorded in `decision-record.md`.
+- 112 desktop frames, 16 phone frames and 34 component pictures taken at the head, with one contact sheet holding every picture.
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+The close-out's children changed the CLI, the runtime and the screen faster than the docs followed. `ARCHITECTURE.md` cited `main` at a line that is now a closing brace, docs counted five menu verbs where the screen has six, the component index listed a banner the crate no longer draws, and every published screenshot showed the screen before the redesign. `bots channel setup telegram` printed the sheet's link with the backticks that the markdown check needs, so an operator copying it took the marks along.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+A reader of any bots doc, picture or setup sheet sees what the merged head does, and each claim can be checked against a line it cites.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
+Before the fix, `bots channel setup telegram` run under `script -q` in a throwaway world, with no token typed, printed:
+
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+1. Open BotFather at `https://t.me/BotFather` and send /newbot.
+2. Give the bot a name, then a username that ends in bot.
+3. Keep the token BotFather replies with. Setup asks for it with echo off.
+4. When setup prints a link code, open the bot's t.me link it prints and send the code to the bot.
+secret value for telegram: 
+```
+
+The new test, run before the fix with `npx vitest run tests/channel-setup.vitest.ts -t "without the inline code marks"`:
+
+```text
+ FAIL  |light| tests/channel-setup.vitest.ts > CS-04 the shipped Slack manifest and step sheets > prints a sheet link as the operator types it, without the inline code marks
+AssertionError: expected '1. Open BotFather at `https://t.me/Bo…' to be '1. Open BotFather at https://t.me/Bot…' // Object.is equality
+      Tests  1 failed | 43 skipped (44)
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,76 +92,116 @@ This is **Phase 9** of the Open items closeout children specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- Fix every finding of the doc alignment run for the topic `system-skilled-bots`, and every old name the brief lists.
+- Re-point the 131 `bots.cjs:N` pointers in `ARCHITECTURE.md`, and add the bots column and the binary's environment reads to its terminal app section.
+- Strip inline code marks from each manual step line at the printer, `manualLines` in `runtime/lib/channel-setup.ts`.
+- Record the Do not adopt rows, remove the orphan `banner.png`, fix the two `chat-mockups.md` citations in both copies, and shorten the hub description to 130 characters or fewer.
+- Re-capture the published picture set and build one contact sheet of every picture.
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- Crate source changes - the crate lane owns them; a stale crate comment is named in the handoff instead.
+- The parent's `spec.md`, `goal.md` and `decision-record.md` - the coordinator owns them.
+- Real-window shots - waived for every set since ADR-002 of the screen-capture child, because they drive the operator's session.
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts` | Modify | `manualLines` strips inline code marks |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts` | Modify | The red-first test for the bare sheet line |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/channels/setup-sheet-prints-plain.md` | Create | Scenario BOT-184 |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `USER-GUIDE.md`, `SKILL.md` and the skill's READMEs, references, catalog and playbook | Modify | Alignment fixes, pointers, counts |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/` | Modify | Re-captured pictures, indexes and contact sheets; `banner.png` deleted |
+| `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` | Modify | The `NO_COLOR` row names the binary's own read |
+| `.skilled/bin/bots.cjs` | Modify | One comment, same line count |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
+
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] | [YOUR_VALUE_HERE: How to verify it's done] |
+| REQ-001 | Every doc alignment finding is fixed | A rerun of `/local-doc-alignment system-skilled-bots` reports no open finding |
+| REQ-002 | The setup sheet prints bare | The new vitest case fails before the fix and passes after, and BOT-184 passes on the stub and on pi |
+| REQ-003 | Every published picture shows the head | Every desktop, phone and component picture is rendered from a capture or gallery run at the head, and the contact sheet's `<img>` count equals `find assets/screenshots -name '*.png' | wc -l` |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] | [YOUR_VALUE_HERE: How to verify it's done] |
+| REQ-004 | Every `bots.cjs` pointer lands on its statement | Each of the 131 pointers printed beside its line and read |
+| REQ-005 | Each Do not adopt row has a current reason | `decision-record.md` ADR-001 holds 25 rows, 7, 7, 5 and 6 by section |
+| REQ-006 | Counts match | The playbook index, the component index, the gallery READMEs and the scenario counts agree with the validator and `STATES` |
+| REQ-007 | The hub description fits | Strict packaging passes with no description warning, and the hub routing gates pass |
 <!-- /ANCHOR:requirements -->
 
 ---
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: The alignment rerun's report lists 0 open findings.
+- **SC-002**: The playbook validator prints `scenarios=160` and `violations=0`.
+- **SC-003**: The contact sheet's `<img>` count equals the PNG count under `assets/screenshots`.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Dependency | The release binary at the head | Pictures of an older build | The harness refuses a crate with uncommitted source changes, and the index records the head |
+| Risk | A shot whose wait text drifted captures the wrong moment | Med | A shot whose text never shows is a failure line, each was read and its expectation corrected, and the final run lists none |
 <!-- /ANCHOR:risks -->
 
 ---
 
-<!-- ANCHOR:questions -->
-## 7. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
+<!-- ANCHOR:nfr -->
+## L2: NON-FUNCTIONAL REQUIREMENTS
+<!-- /ANCHOR:nfr -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+### Performance
+- **NFR-P01**: N/A, the one code change strips marks from at most a few sheet lines per setup run.
+
+### Security
+- **NFR-S01**: The scenario logs carry the gateway key redacted, checked by a search for the key's value.
+
+### Reliability
+- **NFR-R01**: The capture harness works only in temp roots and writes nothing outside its named output folder.
+
+<!-- ANCHOR:edge-cases -->
+## L2: EDGE CASES
+
+- Empty input: a sheet line with no backtick prints unchanged.
+- Maximum input: a line with several code spans loses each pair, and a lone backtick with no partner stays.
+- Failure path: setup with no terminal prints the plan and `bots: setup-needs-tty: nothing changed` instead of the sheet.
+<!-- /ANCHOR:edge-cases -->
+
+<!-- ANCHOR:complexity -->
+## L2: COMPLEXITY ASSESSMENT
+
+| Dimension | Score | Notes |
+|-----------|-------|-------|
+| Scope | 16/25 | About 60 doc files, 162 pictures, one code line |
+| Risk | 6/25 | Docs and pictures, one printer line with its test |
+| Research | 10/20 | Each finding re-checked against the code before the fix |
+| **Total** | **32/70** | **Level 2** |
+<!-- /ANCHOR:complexity -->
+
+<!-- ANCHOR:questions -->
+## 10. OPEN QUESTIONS
+
+- None blocks this child. The stale crate comment in `src/ids.rs` that names Activity as the opening tab is named for the crate lane.
 <!-- /ANCHOR:questions -->
 
 ---
-
-

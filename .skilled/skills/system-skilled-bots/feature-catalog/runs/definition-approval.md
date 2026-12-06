@@ -7,7 +7,7 @@ trigger_phrases:
   - "definition-drifted"
   - "approve a bot definition"
   - "bot definition drift"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Definition approval
@@ -24,7 +24,7 @@ A run with write access to the checkout can edit its own `BOT.md` or the reposit
 
 ### What Gets Approved
 
-An approval is the `sha256` hash of the bot's `BOT.md` and of the checkout's `bots/config.json`, with the time and the operator act that wrote it. A config file that does not exist hashes as `absent`, so adding one later reads as a change. The record lives at `<stateRoot>/<identity>/approvals/<bot>.json`, under the user-level state root where no run can write.
+An approval is the `sha256` hash of the bot's `BOT.md`, of the bot's `AGENTS.md` (recorded as `absent` when the bot has none) and of the checkout's `bots/config.json`, with the time and the operator act that wrote it. A config file that does not exist hashes as `absent`, so adding one later reads as a change. The record lives at `<stateRoot>/<identity>/approvals/<bot>.json`, under the user-level state root where no run can write.
 
 Three operator acts write it. `bots schedule install <id>` approves the bytes its preflight vetted. `bots enable <id>` approves the files as they are now, and it does so for a bot with no installed schedule too, so its queued requests may run. Every hand-typed `bots run <id>` approves the files it is about to run, because the operator typing it is the approval.
 

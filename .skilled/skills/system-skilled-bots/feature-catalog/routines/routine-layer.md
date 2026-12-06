@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots routines"
   - "routine block"
   - "until outcome"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Routine layer
@@ -23,7 +23,7 @@ An author writes the schedule and the definition of done in one place instead of
 
 ### The block
 
-A `routine` block carries five keys: `what`, `starts`, `does`, `until` and `until_check`. `what` is one non-empty sentence naming the job. `starts` holds one start, several cron starts or one cron start beside one event start, each parsed by the same trigger parser a `trigger` key uses. Several cron starts merge into the one job the installer writes, the first one is the trigger, and the 15-minute floor is read over their merged slots, while two or more cron starts beside any other start are refused `routine-starts-multiple-cron`. A cron start beside an event start is the poll start: the event start stays the trigger and the cron start is when the ClickUp intake polls for a status move it missed, with `bots intake listen clickup --team <id>`, and it never runs the bot by itself. `does` is `act` or `tell`. `until` is the outcome in the author's words and `until_check` is the one command that measures it.
+A `routine` block carries six keys: `what`, `starts`, `does`, `until`, `until_check` and `continue`, the number of runs, from 1 to 10, queued in a row while the `until_check` still fails. `what` is one non-empty sentence naming the job. `starts` holds one start, several cron starts or one cron start beside one event start, each parsed by the same trigger parser a `trigger` key uses. Several cron starts merge into the one job the installer writes, the first one is the trigger, and the 15-minute floor is read over their merged slots, while two or more cron starts beside any other start are refused `routine-starts-multiple-cron`. A cron start beside an event start is the poll start: the event start stays the trigger and the cron start is when the ClickUp intake polls for a status move it missed, with `bots intake listen clickup --team <id>`, and it never runs the bot by itself. `does` is `act` or `tell`. `until` is the outcome in the author's words and `until_check` is the one command that measures it.
 
 One source decides when a bot runs, so a routine beside a `trigger` key is refused `routine-trigger-conflict`. Every other defect comes back as a named refusal rather than a throw, so the checker reports every bad file instead of stopping at the first: an unknown key, an empty `starts` list, a second start, a cron that is not the first start and a `does` value outside the two allowed ones.
 
@@ -62,7 +62,7 @@ A start is phrased as `by hand`, `on commit`, `on queue <name>`, `on <source> <e
 | File | Layer | Role |
 |---|---|---|
 | `.skilled/bin/bots.cjs` | Script | The `routines` verb and the `enable` path that answers the fatigue notice and restarts the streak |
-| `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | The five keys, the parse refusals, the trigger render, the start phrase, the delivery mapping and the 900-second floor |
+| `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | The six keys, the parse refusals, the trigger render, the start phrase, the delivery mapping and the 900-second floor |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Shared | The routine state file, the last run, the until outcome, the derived failure streak, the fatigue stop and the local-only failure notice |
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Shared | Refuses a routine beside a trigger and derives the trigger from the first start |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Shared | Runs the until check after a completed run, refuses a completed or fatigued bot and evaluates fatigue after a failure |

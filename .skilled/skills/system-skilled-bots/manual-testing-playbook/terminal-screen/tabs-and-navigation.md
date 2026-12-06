@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with the status bar naming `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -195,7 +195,7 @@ Copy the frame at five decisive moments: the composer at rest after Turn 1, the 
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The four labels, the `(N)` count, the `from <tab>` crumb and the `read <age>` at the strip's right end |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | The status bar's labels, in their order, kept by priority and drawn whole |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>` and the drawn draft rows |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/banner.rs` | The `Alt+2` key the detail and chat lines name when they point at the inbox |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs` | `inbox_key`, the `Alt+2` key the detail and chat lines name when they point at the inbox, read from the key table |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The status bar's right end: the exit hint, a toast, a failure line, the strip's flag and a finished run |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs` | The prompt's title, facts line and numbered choices the drill opens |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/activity.rs` | The `Activity · 1 needs you` title on the pane's rule and the `Needs you` group the parked row draws under |

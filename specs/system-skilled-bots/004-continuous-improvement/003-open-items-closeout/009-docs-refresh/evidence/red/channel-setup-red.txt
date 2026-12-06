@@ -1,0 +1,25 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |light| tests/channel-setup.vitest.ts > CS-04 the shipped Slack manifest and step sheets > prints a sheet link as the operator types it, without the inline code marks
+AssertionError: expected '1. Open BotFather at `https://t.me/Bo…' to be '1. Open BotFather at https://t.me/Bot…' // Object.is equality
+
+Expected: "1. Open BotFather at https://t.me/BotFather and send /newbot."
+Received: "1. Open BotFather at `https://t.me/BotFather` and send /newbot."
+
+ ❯ tests/channel-setup.vitest.ts:403:24
+    401|     const sheet = manualSteps('telegram');
+    402|     const printed = world.out.slice(0, sheet.length);
+    403|     expect(printed[0]).toBe('1. Open BotFather at https://t.me/BotFath…
+       |                        ^
+    404|     for (const line of printed) expect(line, line).not.toContain('`');
+    405|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 skipped (44)
+   Start at  12:13:21
+   Duration  756ms (transform 441ms, setup 0ms, import 648ms, tests 9ms, environment 0ms)
+

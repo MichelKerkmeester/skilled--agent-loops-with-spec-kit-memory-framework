@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.49.0
+version: 1.0.50.0
 ---
 
 # Bots Terminal Screen
@@ -42,11 +42,11 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 
 ### Key Sources
 
-- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` - the key table, the eight contexts and the menu entries.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` - the key table, the ten contexts and the menu entries.
 - `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/` - the style sheet, its three colour tiers, its surface pairs, the glyph table and the ASCII stand-ins.
 - `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` - the terminal guard, the start-up background query and the synchronized-output bracket.
 - `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/` - the sanitiser and the one age formatter.
-- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/` - the five bands, the body split, the pane geometry and the docked panels.
+- `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/` - the three bands, the body split, the pane geometry and the docked panels.
 - `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/` - the shell's draw order and the four pane bodies.
 - `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/` - the top bar, the tab row, the rule, the bots sidebar, the status row, the footer, the composer, the turn and the docked panels.
 - `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/` - the reducer, the context stack, the pane states and the answer path.
@@ -314,6 +314,7 @@ The menu lists its commands, then the keys of the context it was opened from, wh
 | Entry | Runs |
 |-------|------|
 | `run` | Send `bots run -- <bot>` after the confirm line |
+| `stop` | Send `bots stop -- <bot>` after the confirm line, which ends the bot's run in flight |
 | `pause` | Send `bots pause -- <bot>` after the confirm line |
 | `resume` | Send `bots resume -- <bot>` after the confirm line |
 | `enable` | Send `bots enable -- <bot>` after the confirm line |
@@ -323,11 +324,11 @@ The menu lists its commands, then the keys of the context it was opened from, wh
 | `bot` | Choose the bot and show it on the Chat tab |
 | `filter` | Keep the opening list's rows whose bot id contains the text after the command word |
 
-The five verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `Enter open` and `d detail` are listed on Activity, Inbox and Routines whether or not a row is selected, `d detail` only where no detail column is drawn, and on an empty list `Enter` on either runs nothing. `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the five verbs, then `print` as the sixth entry, then `bot`, and no `filter`, because it draws no list. `print` is a menu command, not a key. It arms the write and draws a toast, and the text is taken at exit, so a reply that lands after it is printed too. The write comes after the terminal is restored, so it lands in the shell's scrollback, or on the pipe a redirected stdout names.
+The six verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `Enter open` and `d detail` are listed on Activity, Inbox and Routines whether or not a row is selected, `d detail` only where no detail column is drawn, and on an empty list `Enter` on either runs nothing. `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the six verbs, then `print` as the seventh entry, then `bot`, and no `filter`, because it draws no list. `print` is a menu command, not a key. It arms the write and draws a toast, and the text is taken at exit, so a reply that lands after it is printed too. The write comes after the terminal is restored, so it lands in the shell's scrollback, or on the pipe a redirected stdout names.
 
 Every key entry is named by its key label and described by its help text, and `Enter` on one runs what that key does there, so `r refresh` reads the visible tab again and `Enter open` opens the selected item's prompt on the Inbox and drills into the selected row on Activity and Routines.
 
-`Enter` runs a read command at once and draws a confirm line for the five verbs, so one stray `Enter` never acts on a bot, and a verb still waits on the confirm line. The confirm line reads `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and the command is sent only while that line is drawn whole.
+`Enter` runs a read command at once and draws a confirm line for the six verbs, so one stray `Enter` never acts on a bot, and a verb still waits on the confirm line. The confirm line reads `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and the command is sent only while that line is drawn whole.
 
 The panel docks to the bottom of the main pane, and its title line carries `<n> of <matches>` at the right, the position of the selection in the list and the count of entries, which reads `0 of 0` when the filter matches nothing. Typing narrows the list, and the commands whose name or a detail word starts with the text rank above the ones that hold it inside a word. A key entry matches on its label only. A filter that matches only inside a word arms no row, so `Enter` runs nothing until an arrow picks one. The selected entry carries the focus mark and the bold weight. The letters of an entry's name that match the filter draw bold, in mono and ASCII too.
 
@@ -720,7 +721,7 @@ An enum value the screen does not know is kept as its raw text and drawn with th
 | The read worker | `data.rs` and `cli/` | The job queue and the one running read, answer or verb child | Touch the state or draw |
 | The chat worker | `data.rs` and `cli/` | Its own job queue and the one running chat send | Touch the state or draw |
 
-There is one message channel. Its sender is cloned once to the input thread, once to the read worker and once to the chat worker, and every message the reducer sees arrives on it. The read worker's job channel carries `Effect::Fetch`, `Effect::FetchConversation`, `Effect::ListConversations`, `Effect::Answer` and `Effect::Verb` and nothing else. The chat worker's job channel carries `Effect::ChatSend` and `Effect::ChatSendTo` and nothing else.
+There is one message channel. Its sender is cloned once to the input thread, once to the read worker and once to the chat worker, and every message the reducer sees arrives on it. The read worker's job channel carries `Effect::Fetch`, `Effect::FetchRefresh`, `Effect::FetchConversation`, `Effect::ListConversations`, `Effect::Answer` and `Effect::Verb` and nothing else. The chat worker's job channel carries `Effect::ChatSend` and `Effect::ChatSendTo` and nothing else.
 
 The draw thread takes one message with a blocking receive, drains every message already waiting, reduces each and then draws once, so a burst of replies costs one draw.
 

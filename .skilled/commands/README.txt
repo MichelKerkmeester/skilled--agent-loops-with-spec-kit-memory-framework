@@ -276,7 +276,7 @@ The `speckit:complete`, `speckit:implement` and `speckit:plan` commands add a th
 
 **Q: What is the difference between `:auto` and `:confirm` mode?**
 
-A: `:auto` runs all steps in sequence without pausing. `:confirm` pauses at the checkpoints its workflow defines and waits for your approval before continuing. A bots confirm workflow stops once. `/bots:run`, `/bots:schedule` and `/bots:status` stop before the verb runs, and `/bots:create` stops after the BOT.md draft is written and before the handoff to `/doctor:bots`. A create confirm workflow pauses at each step. Use `:auto` when you trust the workflow and want speed. Use `:confirm` when you want to review or adjust the work before it executes.
+A: `:auto` runs all steps in sequence without pausing. `:confirm` pauses at the checkpoints its workflow defines and waits for your approval before continuing. A bots confirm workflow stops once. `/bots:run`, `/bots:schedule` and `/bots:status` stop before the verb runs, and `/bots:create` stops after the BOT.md draft is written and before the handoff to `/doctor:bots`. A create confirm workflow stops once, at its one checkpoint after the BOT.md draft is written and before the handoff to `/doctor:bots`. Use `:auto` when you trust the workflow and want speed. Use `:confirm` when you want to review or adjust the work before it executes.
 
 **Q: Can I use a command without specifying a mode?**
 

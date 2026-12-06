@@ -1,106 +1,125 @@
 ---
 title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+description: "The bots skill's docs, setup sheet and pictures now describe the merged close-out head: 33 alignment findings fixed, 131 CLI pointers re-pointed, the Telegram sheet printed without backticks, and 162 pictures retaken on one contact sheet."
 trigger_phrases:
   - "docs refresh implementation summary"
-importance_tier: "normal"
-contextType: "general"
+importance_tier: "important"
+contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/009-docs-refresh"
-    last_updated_at: "2026-12-05T14:20:24Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialize continuity block"
-    next_safe_action: "Replace template defaults on first save"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh"
+    last_updated_at: "2026-12-06T15:00:00Z"
+    last_updated_by: "docs-refresh-lane"
+    recent_action: "Fixed the docs, the sheet and the pictures, ran BOT-184 twice"
+    next_safe_action: "Coordinator review"
     blockers: []
-    key_files: []
+    key_files:
+      - ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      - ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      - ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/contact-sheet.html"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "scaffold-009-docs-refresh"
+      session_id: "docs-refresh-009"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 90
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 2 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 
 ---
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 009-docs-refresh |
-| **Completed** | 2026-12-05 |
-| **Level** | 1 |
+| **Completed** | In progress, 2026-12-06 |
+| **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
 ---
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+You can now read any bots doc, open any published picture or run channel setup and see what the merged close-out head does. The docs had fallen behind six children of code, the pictures showed the screen before its redesign, and the Telegram sheet printed its link with backticks around it.
 
 ### Phase 9: docs-refresh
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+The doc alignment for the topic found 33 drifts, from a five-key routine block that has six keys to a command menu that lost `stop` in four places, and each was fixed after its cited code was read again. `ARCHITECTURE.md` cites the CLI 131 times by line, and every pointer now lands on the statement its sentence names. Its terminal app section gains the bots column and the environment the binary reads itself.
+
+Setup now takes the inline code marks off each manual step before it prints, so the terminal reads `https://t.me/BotFather` bare while the sheet keeps the marks its render check needs. Scenario BOT-184 proves it on the stub and on pi.
+
+Every published picture was retaken at `744bb64dcea`: 112 desktop frames, 16 phone frames and 34 component pictures. Two shots are new, the aliases in the bots column and the rename prompt. The terminal contact sheet now shows all 162 on one page. The orphan banner picture is gone, and the 25 reference patterns the second review declined are recorded with today's reasons.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts` | Modified | `manualLines` strips inline code marks |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts` | Modified | The red-first test |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/channels/setup-sheet-prints-plain.md` | Created | BOT-184 |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `USER-GUIDE.md`, `SKILL.md` | Modified | Pointers, section 4.5, verb lists, the hub description |
+| The skill's feature catalog, playbook, references and READMEs | Modified | The alignment fixes and counts |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/` | Modified | 160 pictures retaken, 2 added, `banner.png` deleted, indexes and the contact sheet rewritten |
+| `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md`, `.skilled/bin/bots.cjs` | Modified | The `NO_COLOR` row and the comment beside it |
+| `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` | Modified | Kept byte-identical to `chat-mockups.md` |
+| `scratch/capture/` | Created | The harness the set was taken with, the shot lists and `publish-sheet.py` |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The sheet fix went test first: the new case failed on the backticked line, then passed with 44 of 44 in the file. Two DeepSeek workers ran BOT-184. The first pair failed on the scenario's own anchored grep, because the pseudo-terminal writes `^D` ahead of the first step. The scenario was fixed and both reruns passed. The pictures came from one release binary through the capture harness, and every shot whose wait text had drifted was read and corrected until the final run held no failed shot.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Strip the marks at the printer, keep them in the sheets | The sheets must pass the markdown render check, and only the terminal print needs plain text |
+| Re-point line pointers rather than reword them to names | The document promises `path:line` citations, and the citation gate checks them |
+| Run the alignment critic on a cli-pi DeepSeek executor | The command's default critic is a Claude agent, which the brief rules out |
+| Correct the command menu scenario from a probe frame | The screen builds 21 entries at 100x30 today, not 16, and the probe drew them |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Sheet test red then green | PASS, `evidence/red/`, `evidence/green/` |
+| BOT-184 stub and pi | PASS, `evidence/scenario-runs.md` |
+| Contact sheet count | PASS, 162 `<img>` sources and 162 PNG files |
+| Capture runs | PASS, 101 settled and 11 nosettle desktop, 16 settled phone |
+| Alignment runs | 33, 24, 13 and 9 findings across runs 1 to 4, all fixed. Run 5 read no doc, provider daily cap |
+| Close gate | `npm test` 1885 of 1885 (baseline 1884), typecheck, `cargo test`, fmt and clippy `-D warnings` all exit 0 |
+| CI doc checks | All 14 of `gates.sh` exit 0, playbook `scenarios=160 violations=0` |
+| Scenario runs | BOT-184 twice, BOT-040, BOT-043 and BOT-057 once each, all PASS |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **No clean alignment run yet.** Each run sampled new drifts, 33, 24, 13 and 9, and all were fixed. The run meant to confirm zero hit the provider's daily cap and read nothing, so a rerun after 19:49 UTC on 2026-12-06 closes AC-001.
+2. **Help and command menu scenario.** Its counts now follow a probe frame of the screen, and no worker has run the interactive scenario since. A run from a real terminal confirms them.
+3. **A stale crate comment.** `src/ids.rs` still says the screen opens on Activity. It opens on Chat. The crate lane owns the file.
+4. **Component roles.** The component index's states and counts come from the gallery at the head. Its Inputs and Roles columns were kept, not re-derived.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

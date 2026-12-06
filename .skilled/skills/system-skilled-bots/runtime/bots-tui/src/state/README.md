@@ -27,6 +27,7 @@ The folder holds no look. It names the chosen theme but no colour, weight, borde
 ```text
 state/
 ├── mod.rs      # the state, the remote payload and the pane view
+├── attention.rs # the waiting items, the attention order of the bots and the unseen runs
 ├── chat.rs     # the chat view, picker rows, searches, held asks and notices
 ├── context.rs  # the key context stack, the conditions a row reads and the exit hint
 ├── help.rs     # the help panel's groups, title and rows
@@ -46,6 +47,7 @@ state/
 | File | Key items |
 |---|---|
 | `mod.rs` | `PaneState`, `Remote`, `Size`, `PaneView`, `DrillOrigin`, `RowFilters`, `State`, `Selection`, `RowCount`, `utc`, `start_state`, `PaneView::default`, `Remote::pane_state`, `State::identity_pending`, `State::too_small`, `State::body_rows`, `State::page_rows`, `State::detail_column`, `State::wide`, `State::sidebar` |
+| `attention.rs` | `waiting_items`, `next_needs_you`, `bot_working`, `run_failed`, `unseen`, `unseen_count`, `shown_bot`, `baseline_seen`, `note_seen`, `bots_by_attention`, `step_bot`, `step_order`, `failed_runs` |
 | `chat.rs` | `ChatSending`, `ChatQueued`, `FileList`, `ChatView`, `ChatMode`, `PickerRow`, `HistorySearch`, `TranscriptSearch`, `HELD_REASONS`, `FILE_LIST_MAX`, `NoticeKey`, `print_text`, `chat_bots`, `picker_rows`, `picker_highlighted_row`, `history_matches`, `chat_queued_line`, `file_list_filter`, `file_list_matches`, `file_list_passes`, `refusal_of`, `refusal_words`, `chat_held`, `chat_held_step_words`, `notice_key_label`, `chat_unanswered`, `ChatView::sending_to_chosen` |
 | `context.rs` | `ExitHint`, `EXIT_HINT_MS`, `exit_hint_text`, `context_stack`, `cond`, `chat_fields_open` |
 | `help.rs` | `Help`, `help_groups`, `help_title`, `help_lines`, `help_key_rows` |
@@ -56,7 +58,7 @@ state/
 | `rows.rs` | `ActivityKey`, `tab_filter`, `filtered_view`, `activity_key` |
 | `status.rs` | `FINISHED_MS`, `Finished`, `Announced`, `Toast`, `TOAST_MS`, `StatusLine`, `Source`, `Outcome`, `AnsweredRow`, `is_notice`, `read_failure_text`, `open_count`, `bot_count`, `working_count`, `finished_run`, `spinner_moving`, `first_run` |
 
-`mod.rs` declares the nine modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other eight are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
+`mod.rs` declares the ten modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other nine are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
 
 ### The state, the remote payload and the pane view
 

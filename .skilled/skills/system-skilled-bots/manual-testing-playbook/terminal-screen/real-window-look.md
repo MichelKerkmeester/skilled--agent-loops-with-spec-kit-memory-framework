@@ -1,7 +1,7 @@
 ---
 title: "BOT-094 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids"
 description: "This scenario proves that the desktop-grade look holds in a real terminal window: at 140 columns by 40 rows the tab strip and the status bar on the chrome fill, the active tab's accent chip and the selection band the shown bot stands on and the one the selected row stands on each read as distinct from the page while the composer and the chat turns stand on the page, that a 24-bit background fill draws as a grey block, that the four tabs switched ten times and a chat scroll draw no torn frame and no `?2026` text, that 46x36 still docks the detail and 92x12 still draws the bare composer, and that the same three frames are read headless in a private tmux server with the pane title `pb-chat · 2 messages` on the chat pane's top rule at 140x40 and 46x36 and the composer row `Message pb-chat` at 92x12."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-094 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids
@@ -216,8 +216,8 @@ Copy the three panes step 3 captured, each under the count and the `exit=` its g
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `MIN_COLS` 24 at 12, `MIN_ROWS` 8 at 15, `CHROME_ROWS` 5 at 19, `SIDEBAR_FROM` 132 at 23, `DETAIL_FROM` 100 at 35, `DOCK_FROM_ROWS` 28 at 49, `DOCK_ROWS` 6 at 53, `DOCK_LINES` 4 at 57 and `COMPOSER_FRAMED_ROWS` 8 at 78, the constants the three headless sizes sit on |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` | The synchronized output mode at 79, `write_sync_bracket` at 139, crossterm's `BeginSynchronizedUpdate` at 149, the bracket's begin and end at 363 and 369, and the test that pins `\x1b[?2026h` at 908 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `MIN_COLS` 24 at 12, `MIN_ROWS` 8 at 15, `CHROME_ROWS` 5 at 19, `SIDEBAR_FROM` 132 at 27, `DETAIL_FROM` 100 at 49, `DOCK_FROM_ROWS` 28 at 63, `DOCK_ROWS` 6 at 67, `DOCK_LINES` 4 at 71 and `COMPOSER_FRAMED_ROWS` 8 at 95, the constants the three headless sizes sit on |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs` | The synchronized output mode at 88, `write_sync_bracket` at 151, crossterm's `BeginSynchronizedUpdate` at 161, the bracket's begin and end at 435 and 441, and the test that pins `\x1b[?2026h` at 996 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs` | The pane frame's title, list and detail rows, the raised sheet at 313 and 323, and the dock's rule at 348 to 355 |
 | `terminal-screen/phone-grid.md` | The sizes, the dock rows, the bare composer row and the status bar this scenario re-reads in a window |
 | `conversations/live-bot-first-conversation.md` | The live bot file, its budget line, its preconditions and the reason `HOME` is left alone |

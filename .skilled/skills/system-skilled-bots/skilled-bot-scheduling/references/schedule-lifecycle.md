@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot schedule lifecycle"
 importance_tier: normal
 contextType: reference
-version: 1.0.12.0
+version: 1.0.13.0
 ---
 
 # Bot Schedules: Install, Enable, Pause and Uninstall
@@ -49,7 +49,7 @@ Each verb takes `--repo <path>` for the consumer checkout.
 
 ## 3. SAFETY
 
-Installing writes a launchd agent into the user's `~/Library/LaunchAgents` and loads it. A first install is always held disabled, so nothing fires until `bots enable`. Confirm the bot id and the repository before installing, and read `bots status` afterwards: an install whose recorded runner path no longer resolves shows as needing reinstall.
+Installing writes a launchd agent into the user's `~/Library/LaunchAgents` and loads it on macOS, and a systemd user service and timer loaded with `systemctl --user` on Linux. A first install is always held disabled, so nothing fires until `bots enable`. Confirm the bot id and the repository before installing, and read `bots status` afterwards: an install whose recorded runner path no longer resolves shows as needing reinstall.
 
 A channel listener's job is labelled `com.skilled.bots.<identity key>.listen-<channel>` and its install record sits at `installs/listen.<channel>.json`, so a bot's uninstall sweep never takes it for a bot's job. It runs `bots channel listen <channel>`, starts at login and restarts after any exit, with at least 60 seconds between starts. `bots status` prints each configured channel's listener line, and the terminal screen draws `listener down: <channels>` when one is down.
 

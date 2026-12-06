@@ -1,7 +1,7 @@
 ---
 title: "BOT-095 -- The seven main screens captured by hand from a real terminal window"
 description: "This scenario proves that the seven main screens of the terminal screen can be shot by hand from a 140 by 40 macOS Terminal window, that each of the seven frames holds the rows its published picture holds, and that the seven pictures land in the skill's capture set under the window- prefix the set's index gives a real-window shot."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-095 -- The seven main screens captured by hand from a real terminal window
@@ -20,7 +20,7 @@ Under the frames the block runs one binary against two worlds. `pui` draws the w
 
 ### Why This Matters
 
-The build's capture set holds 103 desktop frames and 16 phone frames drawn from a fixed payload, and none of them is a real window. A real window is the only place the set's own font, its own line height and its own colour rendering are on show, so a set without one cannot say what the screen looks like on the machine the operator actually uses. The seven window shots were waived for one reason: a run that opens a Terminal window drives the operator's session, and a run that sizes and shoots a window reaches into a desktop no agent should touch. A waiver is not a substitute for the picture. It moves the picture to the one actor allowed to take it.
+The build's capture set holds 112 desktop frames and 16 phone frames drawn from a fixed payload, and none of them is a real window. A real window is the only place the set's own font, its own line height and its own colour rendering are on show, so a set without one cannot say what the screen looks like on the machine the operator actually uses. The seven window shots were waived for one reason: a run that opens a Terminal window drives the operator's session, and a run that sizes and shoots a window reaches into a desktop no agent should touch. A waiver is not a substitute for the picture. It moves the picture to the one actor allowed to take it.
 
 Taking it by hand costs a second check, because a hand-taken picture can be of the wrong screen, the wrong size or a frame that never settled. So the block draws the same seven frames headless first and greps each for the words that make it that screen. The operator then holds the window picture against a frame whose rows are already known, and the picture stops being a matter of memory.
 
@@ -270,10 +270,10 @@ Copy the seven text files and the count and exit each grep printed. Copy the sev
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/activity.rs` | `activity_pane` at 141 and the group heading drawn at 365, which is where the `Needs you 1` line the frame holds comes from |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `chat_pane` at 624, where the pane's title, the transcript, the notice row and the composer are assembled |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/activity.rs` | `activity_pane` at 143 and the group heading drawn at 365, which is where the `Needs you 1` line the frame holds comes from |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `chat_pane` at 577, where the pane's title, the transcript, the notice row and the composer are assembled |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs` | `TITLE` at 30, `NO_BOT` at 33, `TAB_ROWS` at 58 and `first_run_body` at 119, the page the empty world draws |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs` | `dock` at 179, `content` at 232, the numbered list at 357 and `title` at 424, where `Permission needed` and `Approve once` come from |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs` | `dock` at 179, `content` at 232, the numbered list at 357 and `title` at 425, where `Permission needed` and `Approve once` come from |
 | `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` | The seven shot names, the 140x40 grid they were taken at and the `window-` prefix a real-window shot takes |
 
 The seven real-window shots these turns close are waived by [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/decision-record.md:133] under [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:173], which leaves the pictures to the operator's own hands. The `window-` prefix and the folder a real-window shot sits in are [SOURCE: .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md:21]. The 140x40 grid of the published set is [SOURCE: .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md:37].

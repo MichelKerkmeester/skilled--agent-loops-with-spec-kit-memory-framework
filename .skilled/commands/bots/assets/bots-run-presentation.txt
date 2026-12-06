@@ -12,7 +12,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 
 | Field | Required | Resolution |
 |-------|----------|------------|
-| `verb` | Yes | Required. run (the default when the first token is a bot id), enqueue, drain, answer, chat, channel, remember or skill propose. |
+| `verb` | Yes | Required. run, enqueue, drain, answer, chat, channel, remember or skill propose. |
 | `bot_id` | Yes | Required for run, enqueue and chat. |
 | `item_id` | Yes | Required for answer, read from bots inbox. |
 | `answer_text` | Yes | Required for answer. |
