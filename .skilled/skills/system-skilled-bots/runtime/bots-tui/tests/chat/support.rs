@@ -259,3 +259,21 @@ pub fn draw_frame(state: &State, cols: u16, rows: u16) -> Vec<String> {
 pub fn expected(heading: &str, size: &str) -> Vec<String> {
     super::common::frames::load_frame_in("chat-mockups.md", heading, size)
 }
+
+/// One frame row with the pane's side rules and the blanks beside them taken off, so a case reads
+/// the words a row draws inside its pane.
+pub fn inner(row: &str) -> String {
+    let row = row.trim();
+    let row = row.strip_prefix('\u{2502}').unwrap_or(row);
+    let row = row.strip_suffix('\u{2502}').unwrap_or(row);
+    row.trim().to_string()
+}
+
+/// One frame row with the pane's left rule and everything from its right rule on taken off, so a
+/// case reads the row's indent and words where the pane draws them.
+pub fn in_pane(row: &str) -> String {
+    let row = row.trim_end();
+    let row = row.strip_suffix('\u{2502}').unwrap_or(row);
+    let row = row.strip_prefix(" \u{2502}").unwrap_or(row);
+    row.trim_end().to_string()
+}

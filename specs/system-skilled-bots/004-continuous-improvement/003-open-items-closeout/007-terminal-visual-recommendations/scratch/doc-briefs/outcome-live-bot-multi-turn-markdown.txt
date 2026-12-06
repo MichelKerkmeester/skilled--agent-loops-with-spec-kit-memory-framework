@@ -1,0 +1,1 @@
+OUTCOME exit_code=0 outcome=finished process=0 out=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c007/doc-live-bot-multi-turn-markdown executor=cli-pi

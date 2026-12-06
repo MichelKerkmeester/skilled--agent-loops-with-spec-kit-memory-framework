@@ -1,7 +1,7 @@
 ---
 title: "BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour"
 description: "This scenario proves that a reply's headings draw without their hashes, that its bullets draw on the sheet's `◦`, that bold, italic and inline code take their own look, that a nested list, a numbered list, a rust, a python and a diff fence, an untagged fence, a table, a blockquote and a link each draw as the screen reads them, and that `Alt+H` turns the block colouring off and back on with every character unchanged, while the operator's own line draws as it was typed."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour
@@ -144,7 +144,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 4 -- the transcript still holds the markdown the screen drew
 
 - Action: press `Ctrl+D`, read the hint, press `Ctrl+D` again inside its two second window, then read the block's last command.
-- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status row and does not quit. The second leaves the screen.
+- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status bar and does not quit. The second leaves the screen.
 - Expected: back in the shell, `pbots chat pb-chat --transcript --json` prints `"version": 1`, `"conversationId": "pb-chat"` and both messages with `exit=0`, and the reply's own text still holds every hash, every bullet marker and every fence line it was written with.
 - Expected: that read is the proof that the render is a drawing step and not a rewrite, because the stored text and the drawn frame differ by exactly the markers and the inks.
 

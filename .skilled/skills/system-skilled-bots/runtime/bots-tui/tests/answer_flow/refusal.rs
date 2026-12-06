@@ -39,9 +39,13 @@ fn refusal_shows_stderr_and_keeps_item() {
                 .find(|item| item.id == ItemId(HELLO.to_string()))
                 .expect("the hello row is still listed");
             assert_eq!(row.state, ItemState::Open);
-            assert_eq!(
-                draw(app)[21].trim_end(),
-                " \u{2717} bots: answer-not-approver"
+            // The failure line stands at the right end of the status bar.
+            assert!(
+                draw(app)[23]
+                    .trim_end()
+                    .ends_with("\u{2717} bots: answer-not-approver"),
+                "{:?}",
+                draw(app)[23]
             );
             assert_frame("Decision overlay, refused", &draw(app), &[]);
             assert_frame_at("Decision overlay, refused", 120, 40, &draw_wide(app), &[]);
@@ -67,7 +71,13 @@ fn item_busy_refusal_keeps_the_overlay() {
             );
             let overlay = app.state.overlay.as_ref().expect("the overlay stays open");
             assert_eq!(overlay.item_id, ItemId(HELLO.to_string()));
-            assert_eq!(draw(app)[21].trim_end(), " \u{2717} bots: item-busy");
+            assert!(
+                draw(app)[23]
+                    .trim_end()
+                    .ends_with("\u{2717} bots: item-busy"),
+                "{:?}",
+                draw(app)[23]
+            );
 
             assert_eq!(press(app, Key::Char('y')), None);
             assert!(app.settle(SETTLE));
@@ -88,15 +98,18 @@ fn gone_class_refusal_moves_to_gone() {
             assert!(app.settle(SETTLE));
 
             assert_eq!(phase(app), Some(Phase::Gone));
-            assert_eq!(
-                draw(app)[21].trim_end(),
-                " \u{2717} bots: item-answered-differently"
+            assert!(
+                draw(app)[23]
+                    .trim_end()
+                    .ends_with("\u{2717} bots: item-answered-differently"),
+                "{:?}",
+                draw(app)[23]
             );
             // The fixture's inbox read lists both items open again, so the bar's count is the
             // fixture's and the status row is read above: the panel is what this frame settles.
             let drawn = draw(app);
             let mut skip = above_panel(&drawn);
-            skip.push(21);
+            skip.push(23);
             assert_frame("Decision overlay, gone", &drawn, &skip);
             // Only this case compares the wide frame, so the list behind the panel is part of it.
             assert_frame_at("Decision overlay, gone", 120, 40, &draw_wide(app), &[]);
@@ -161,7 +174,7 @@ fn expired_item_cannot_be_answered() {
         // names that age beside the state word.
         let title = drawn
             .iter()
-            .find(|row| row.starts_with(" Permission needed  archive"))
+            .find(|row| row.starts_with("  Permission needed  archive"))
             .unwrap_or_else(|| panic!("the panel draws no title for the expired item: {drawn:?}"));
         assert!(
             title.trim_end().ends_with(" \u{b7} expired"),
@@ -170,7 +183,7 @@ fn expired_item_cannot_be_answered() {
         assert!(
             drawn
                 .iter()
-                .any(|row| row.trim_end() == " This item is no longer open. Esc closes."),
+                .any(|row| row.trim_end() == "  This item is no longer open. Esc closes."),
             "{drawn:?}"
         );
 

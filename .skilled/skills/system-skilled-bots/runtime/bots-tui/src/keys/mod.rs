@@ -494,6 +494,22 @@ pub fn rows() -> impl Iterator<Item = &'static Row> {
         .chain(THEME_ROWS)
 }
 
+/// The label of the key bound to the inbox tab, read from the key table so it is never typed twice.
+pub fn inbox_key() -> String {
+    for row in rows() {
+        if row.context != Context::Main || row.action != Action::SelectTab(Tab::Inbox) {
+            continue;
+        }
+        return match row.key {
+            KeyMatch::Exact(Key::Alt(c)) => format!("Alt+{c}"),
+            KeyMatch::Exact(Key::Ctrl(c)) => format!("Ctrl+{}", c.to_uppercase()),
+            KeyMatch::Exact(Key::Char(c)) => format!("{c}"),
+            _ => "?".to_string(),
+        };
+    }
+    "?".to_string()
+}
+
 /// The first row whose context, key and conditions match.
 pub fn resolve_in<'a>(
     rows: impl Iterator<Item = &'a Row>,

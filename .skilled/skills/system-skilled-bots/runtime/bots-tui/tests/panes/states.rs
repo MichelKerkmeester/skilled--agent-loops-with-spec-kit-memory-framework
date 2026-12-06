@@ -9,8 +9,12 @@ use bots_tui::ids::{Surface, Tab};
 use bots_tui::state::{PaneState, Payload};
 use bots_tui::Options;
 
-/// The body's first row, which a page's title and a list's first line both take.
+/// The pane's first text row, under its top rule, which a page's title and a list's first line
+/// both take.
 const FIRST_ROW: usize = 2;
+
+/// The pane's top rule, which carries its title.
+const TITLE_ROW: usize = 1;
 
 /// The three data panes, each with the verb its loading line names.
 const LOADING: [(&str, &str); 3] = [
@@ -35,9 +39,9 @@ const STATES: [&str; 12] = [
     "Routines, error with no rows",
 ];
 
-/// One drawn row with the padding the buffer fills it with taken off.
-fn row(drawn: &[String], y: usize) -> &str {
-    drawn[y].trim_end()
+/// One drawn row read inside the pane's rule, with the padding the buffer fills it with taken off.
+fn row(drawn: &[String], y: usize) -> String {
+    in_pane(&drawn[y])
 }
 
 /// The ASCII options, so a pane draws its ASCII column.
@@ -81,7 +85,11 @@ fn error_keeps_rows_and_sets_stale() {
 
     assert_eq!(state.activity.pane_state(), PaneState::Stale);
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    assert_eq!(row(&drawn, FIRST_ROW), " stale 2m");
+    assert!(
+        drawn[TITLE_ROW].contains(" Activity \u{b7} stale 2m "),
+        "the title does not date the kept rows: {:?}",
+        drawn[TITLE_ROW]
+    );
     assert!(
         drawn
             .iter()
@@ -100,7 +108,11 @@ fn error_keeps_rows_and_sets_stale() {
 
     assert_eq!(state.inbox.pane_state(), PaneState::Stale);
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    assert_eq!(row(&drawn, FIRST_ROW), " stale 2m");
+    assert!(
+        drawn[TITLE_ROW].contains(" Inbox \u{b7} stale 2m "),
+        "the title does not date the kept rows: {:?}",
+        drawn[TITLE_ROW]
+    );
     assert!(
         drawn.iter().any(|line| line.contains("Ship the release?")),
         "the kept items are still drawn: {drawn:?}"

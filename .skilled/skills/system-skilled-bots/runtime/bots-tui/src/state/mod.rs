@@ -39,11 +39,14 @@ use ratatui::layout::Rect;
 use crate::ids::{BotId, EpochMs, ItemId, Tab};
 use crate::model::{ActivityGroup, InboxItem, Routine, StatusPayload, Transcript};
 use crate::style::look::ThemeName;
-use crate::style::metrics::{CHROME_ROWS, DETAIL_FROM, MIN_COLS, MIN_ROWS, SIDEBAR_FROM, WIDE};
+use crate::style::metrics::{
+    BODY_MARGIN, CHROME_ROWS, COMPACT_COLUMN_FROM, COMPACT_COLUMN_WIDTH, DETAIL_FROM, MIN_COLS,
+    MIN_ROWS, SIDEBAR_FROM, SIDEBAR_WIDTH, WIDE,
+};
 
 pub use attention::{
     baseline_seen, bot_working, bots_by_attention, failed_runs, next_needs_you, note_seen,
-    run_failed, shown_bot, step_bot, unseen, unseen_count, waiting_items,
+    run_failed, shown_bot, step_bot, step_order, unseen, unseen_count, waiting_items,
 };
 pub use chat::{
     chat_bots, chat_held, chat_held_step_words, chat_queued_line, chat_unanswered,
@@ -77,9 +80,11 @@ pub use palette::{
 
 pub(crate) use palette::palette_keys;
 
-pub use rows::{activity_key, filtered_view, tab_filter, ActivityKey};
+pub use rows::{
+    activity_folding, activity_key, filtered_view, folds, group_open, tab_filter, ActivityKey,
+};
 
-pub(crate) use rows::{activity_keys, inbox_keys, routine_keys};
+pub(crate) use rows::{activity_keys, activity_row_keys, inbox_keys, routine_keys};
 
 pub use status::{
     bot_count, finished_run, first_run, is_notice, open_count, read_failure_text, spinner_moving,
@@ -239,6 +244,9 @@ pub struct State {
     pub theme: Option<ThemeName>,
     /// The theme `--theme` opened the screen in, which the theme list opens on until one is picked.
     pub launch_theme: ThemeName,
+    /// Whether the colour scheme the terminal last reported while the screen runs is dark, absent
+    /// until a report arrives, so the start-up reading stands until then.
+    pub live_dark: Option<bool>,
     /// Colour is off whatever the theme, by `NO_COLOR`, `TERM=dumb`, a piped stdout or `--mono`,
     /// so the theme list offers Mono alone.
     pub colour_off: bool,
@@ -347,6 +355,7 @@ impl Default for State {
             file_lists_opened: 0,
             theme: None,
             launch_theme: ThemeName::System,
+            live_dark: None,
             colour_off: false,
             themes: None,
             filters: Default::default(),
@@ -454,20 +463,35 @@ impl State {
         self.size.cols < MIN_COLS || self.size.rows < MIN_ROWS
     }
 
-    /// The rows left for the body once the bands are taken.
+    /// The text rows a pane holds once the bands and the pane's own rules are taken.
     pub fn body_rows(&self) -> usize {
-        usize::from(self.size.rows).saturating_sub(usize::from(CHROME_ROWS))
+        // The pane's own rules take a row above and below its text.
+        usize::from(self.size.rows)
+            .saturating_sub(usize::from(CHROME_ROWS))
+            .saturating_sub(2)
     }
 
     /// The list rows a pane can draw, at least one.
     pub fn page_rows(&self) -> usize {
-        self.body_rows().saturating_sub(2).max(1)
+        self.body_rows().max(1)
     }
 
     /// Whether a list body draws the detail column beside its rows, beside the sidebar or from
     /// the width the column needs.
     pub fn detail_column(&self) -> bool {
-        self.sidebar() || self.size.cols >= DETAIL_FROM
+        // The pane split reads the main region, which is the terminal less the body's margins, so
+        // the key logic reads the same width rather than the terminal's.
+        let column = match self.column_width() {
+            0 => 0,
+            width => width + 1,
+        };
+        self.sidebar()
+            || self
+                .size
+                .cols
+                .saturating_sub(BODY_MARGIN * 2)
+                .saturating_sub(column)
+                >= DETAIL_FROM
     }
 
     /// Whether the terminal is wide enough for the detail column.
@@ -478,7 +502,30 @@ impl State {
     /// Whether the frame draws the bots sidebar, which takes the body's left columns from
     /// `SIDEBAR_FROM` once a status read names a bot to draw in it.
     pub fn sidebar(&self) -> bool {
-        self.size.cols >= SIDEBAR_FROM && self.status.rows.rows.iter().any(|row| row.kind == "bot")
+        self.size.cols >= SIDEBAR_FROM && self.has_bots()
+    }
+
+    /// Whether the frame draws the bots column in its one-line compact form, from
+    /// `COMPACT_COLUMN_FROM` up to the full column's width, once a status read names a bot.
+    pub fn compact_column(&self) -> bool {
+        (COMPACT_COLUMN_FROM..SIDEBAR_FROM).contains(&self.size.cols) && self.has_bots()
+    }
+
+    /// The columns the bots column takes at the body's left edge, its rule included, and 0 where
+    /// the frame draws no column.
+    pub fn column_width(&self) -> u16 {
+        if self.sidebar() {
+            SIDEBAR_WIDTH
+        } else if self.compact_column() {
+            COMPACT_COLUMN_WIDTH
+        } else {
+            0
+        }
+    }
+
+    /// Whether a status read names a bot for the column to list.
+    fn has_bots(&self) -> bool {
+        self.status.rows.rows.iter().any(|row| row.kind == "bot")
     }
 }
 

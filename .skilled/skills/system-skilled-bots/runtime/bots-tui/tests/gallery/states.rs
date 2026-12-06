@@ -191,7 +191,7 @@ fn body_entry(
         cols,
         rows,
         draw: Box::new(move |frame, area, look| {
-            paint(frame, area, look, build(look, area), None, false);
+            paint(frame, area, look, build(look, area), None, false, true);
         }),
     }
 }

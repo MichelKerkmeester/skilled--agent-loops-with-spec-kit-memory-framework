@@ -1,7 +1,7 @@
 ---
 title: "BOT-068 -- Mono and ASCII sources"
 description: "This scenario proves that `NO_COLOR` with a value, `TERM=dumb`, the `--mono` flag and a piped stdout each draw the whole frame with no colour while keeping every glyph, weight and label and offering `Mono` alone in the theme list, that a forced mono wins over the theme `--theme dark` names, that `NO_COLOR` set to an empty value is not mono by itself, that a piped screen also captures no mouse, and that `--ascii` draws the ASCII table's fallbacks in place of every symbol."
-version: 1.0.2.0
+version: 1.0.2.1
 ---
 
 # BOT-068 -- Mono and ASCII sources
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-068`. It names the five ways th
 
 ## 1. OVERVIEW
 
-The operator opens the screen seven ways. Four of them force mono, and on each the frame draws with no colour while keeping every glyph, weight and label: `NO_COLOR=1 pui`, a launch with `TERM=dumb`, `pui --mono`, and a piped `pui | cat` whose bytes the operator checks for colour sequences. The fifth launch, `NO_COLOR= pui` with an empty value, is not mono by itself, so colour comes back and the theme list names all four themes again. On the four mono launches the operator presses `Esc` to leave the composer, then `Alt+T`, and the list offers `Mono` alone. On the piped run the screen writes into a pipe instead of a terminal, and the operator reads the bytes: no sequence that sets a colour, and no mouse capture. A sixth launch with `--theme dark --mono` shows a forced mono winning over the theme the flag names, and a seventh with `--ascii` swaps every symbol for its fallback: `❯` as `>`, `·` as `-`, `─` as `-`, `━` as `=`, the arrows as `^` and `v`. The block ends with a checkout read, which holds no change.
+The operator opens the screen seven ways. Four of them force mono, and on each the frame draws with no colour while keeping every glyph, weight and label: `NO_COLOR=1 pui`, a launch with `TERM=dumb`, `pui --mono`, and a piped `pui | cat` whose bytes the operator checks for colour sequences. The fifth launch, `NO_COLOR= pui` with an empty value, is not mono by itself, so colour comes back and the theme list names all four themes again. On the four mono launches the operator presses `Esc` to leave the composer, then `Alt+T`, and the list offers `Mono` alone. On the piped run the screen writes into a pipe instead of a terminal, and the operator reads the bytes: no sequence that sets a colour, and no mouse capture. A sixth launch with `--theme dark --mono` shows a forced mono winning over the theme the flag names, and a seventh with `--ascii` swaps every symbol for its fallback: `❯` as `>`, `·` as `-`, `─` as `-`, each pane corner as `+`, each side as `|`, the arrows as `^` and `v`. The block ends with a checkout read, which holds no change.
 
 ### Why This Matters
 
@@ -26,7 +26,7 @@ An operator on a dumb terminal, inside a pipe or over a link that drops colour m
 - Real user request: `Show me every way the screen gives up colour and still reads the same, and the mode that swaps its symbols for ASCII.`
 - Prompt: `Show me every way the screen gives up colour and still reads the same, and the mode that swaps its symbols for ASCII.`
 - Expected execution process: build the binary, open the screen five ways and read the theme list after `Esc` and `Alt+T` on the mono ones, pipe one run into a byte check, open the screen with `--theme dark --mono` and with `--ascii`, then read the checkout.
-- Expected signals: the four mono launches each draw the frame with no colour and the list as `Theme` and `❯ Mono`; the piped bytes hold no sequence that sets a colour and no `^[[?1000h`; the empty `NO_COLOR` launch draws colour and the list as `Theme`, `❯ System`, `  Dark`, `  Light` and `  Mono`; the forced mono launch offers `❯ Mono` alone although `--theme dark` named a theme; the `--ascii` frame draws `-` and `=` on the rule row, `-` separators and `^v` in the footer, and `>` marks.
+- Expected signals: the four mono launches each draw the frame with no colour and the list as `Theme` and `❯ Mono`; the piped bytes hold no sequence that sets a colour and no `^[[?1000h`; the empty `NO_COLOR` launch draws colour and the list as `Theme`, `❯ System`, `  Dark`, `  Light` and `  Mono`; the forced mono launch offers `❯ Mono` alone although `--theme dark` named a theme; the `--ascii` frame draws `+` corners and `-` rules on each pane, `^v` for the arrows on the status bar, and `>` marks.
 - Desired user-visible outcome: the operator sees a screen that reads the same with no colour, knows exactly which launches take the colour away, and has a frame whose every symbol the plainest terminal can draw.
 - Pass/fail: PASS if the four mono launches each draw no colour with `❯ Mono` alone, the piped bytes hold no colour sequence and no capture sequence, the empty `NO_COLOR` launch draws colour with all four themes listed, the forced mono launch ignores its theme, and the `--ascii` frame draws the named fallbacks. FAIL if a mono launch draws colour, the piped bytes hold a colour or capture sequence, the empty `NO_COLOR` launch offers `Mono` alone, `--theme dark` puts a colour back, or an `--ascii` cell holds a symbol the table does not name.
 
@@ -42,7 +42,7 @@ An operator on a dumb terminal, inside a pipe or over a link that drops colour m
 
 > **No live state.** The world holds one chat bot of its own under a throwaway folder, and `pbots` and `pui` both read that folder's state root, so nothing here touches the operator's own bots.
 
-> **The size matters.** Resize the terminal to 80 columns by 24 rows before the first turn. The footer line Turn 7 quotes is asserted at that size, the piped first frame then fills the byte check on its own, and the theme list needs the room.
+> **The size matters.** Resize the terminal to 80 columns by 24 rows before the first turn. The status bar line Turn 7 quotes is asserted at that size, the piped first frame then fills the byte check on its own, and the theme list needs the room.
 
 > **Option must be Meta.** `Alt+T` is the only key that opens the list, and the screen binds it as Meta and `t`. Where the terminal sends no Meta for Option the list turns are a Skip: `/`, then the `Alt+T theme` entry, runs the same action from the command menu.
 
@@ -98,11 +98,11 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- `NO_COLOR` with a value draws the frame with no colour
 
 - Action: launch with `NO_COLOR=1 pui` at 80 columns by 24 rows. Wait until the composer's one row reads `❯   Message pb-chat`, press `Esc`, so the composer reads `❯ Enter to type`, then press `Alt+T` with Option held. Read the list, press `Esc` to close it, then press `Ctrl+D` twice to leave.
-- Expected: the whole frame draws with no colour, because `NO_COLOR` set to a value that is not empty is a request for mono, and the environment can only add mono, never take it away. Weights do the work instead: the ` bots` brand and the active tab label stay bold, the heavy rule stays under the active tab, and the `❯` marks stay.
+- Expected: the whole frame draws with no colour, because `NO_COLOR` set to a value that is not empty is a request for mono, and the environment can only add mono, never take it away. Weights do the work instead: the ` bots` brand and the active tab label stay bold, the active tab draws no chip, and the `❯` marks stay.
 - Expected: the list draws `Theme` and one row, `❯ Mono`, because a colourless screen offers the one theme it can draw.
-- Expected: while the list holds the keys, the footer's first line reads `↑↓ preview · Enter keep · Esc restore`.
+- Expected: while the list holds the keys, the status bar reads `↑↓ preview   Enter keep   Esc restore   Ctrl+D exit`.
 - Expected: the welcome block still reads `pb-chat · 1 bot ready` and names the key lines `type + Enter`, `Alt+1 2 3`, `?`, `Esc /` and `click`, because `NO_COLOR` changes no mouse flag: `TERM` is `xterm-256color` and stdout is a terminal.
-- Expected: the first `Ctrl+D` press draws `Second Ctrl+D quits` on the status row, and the second one leaves.
+- Expected: the first `Ctrl+D` press draws `Second Ctrl+D quits` at the status bar's right end, and the second one leaves.
 
 ### Turn 2 -- `TERM=dumb` forces mono and leaves the mouse alone
 
@@ -128,7 +128,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 5 -- an empty `NO_COLOR` is not mono by itself
 
 - Action: from the shell, launch `NO_COLOR= pui`, wait for the composer, press `Esc`, then `Alt+T`. Read the list, press `Esc`, then press `Ctrl+D` twice.
-- Expected: the frame draws in colour again, and the list draws five rows: `Theme`, then `❯ System`, `  Dark`, `  Light` and `  Mono`, with the cursor on `System` because the list opens on the theme the screen draws.
+- Expected: the frame draws in colour again, and the list draws `Theme` over `❯ System`, `  Dark`, `  Light` and `  Mono`, with the cursor on `System` because the list opens on the theme the screen draws.
 - Expected: the mono sources that forced colour off in Turns 1 to 4 are absent here, so the frame is the one a plain `pui` draws.
 
 ### Turn 6 -- a forced mono wins over `--theme dark`
@@ -139,9 +139,9 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 7 -- `--ascii` draws the ASCII table
 
-- Action: from the shell, launch `pui --ascii`, wait for the composer, and read the rule row. Press `Esc`, read the footer's first line and the composer's prompt, press `Alt+T`, read the list's cursor, press `Esc`, then press `Ctrl+D` twice.
-- Expected: the rule row draws `-` along its length with `=` under the active tab's label, in place of `─` and `━`.
-- Expected: the footer's first line reads `Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type`: the separators draw `-` in place of `·`, and the last pass maps the `↑` and `↓` of the `↑↓ scroll` label to `^` and `v`.
+- Action: from the shell, launch `pui --ascii`, wait for the composer, and read the chat pane's rule. Press `Esc`, read the status bar and the composer's prompt, press `Alt+T`, read the list's cursor, press `Esc`, then press `Ctrl+D` twice.
+- Expected: the chat pane's rule draws `+` at all four corners, `-` along its edges and `|` down its sides, in place of `╭`, `╮`, `╰`, `╯`, `─` and `│`, and nothing draws an `=` underline.
+- Expected: the status bar reads `Alt+1..4 tabs  ^v scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit`: the keys keep the spaces between them, because the bar separates them with a space and not a glyph, and the last pass maps the `↑` and `↓` of the `↑↓ scroll` label to `^` and `v`.
 - Expected: the composer at rest reads `> Enter to type` and the list's cursor row reads `> Mono`, because the `❯` mark draws `>`.
 - Expected: the last pass over every cell replaces any symbol the per-site choices left with its fallback from the table, and a symbol with no fallback draws `?`. The table: `·` `-`, `…` `.`, `→` `>`, `←` `<`, `↑` `^`, `↓` `v`, `❯` `>`, `›` `>`, `─` `-`, `│` `|`, `●` `!`, `◑` `*`, `◌` `o`, `⊘` `-`, `⎿` `\`, any other box-drawing run `+`, and anything else `?`.
 - Expected: no cell of the frame holds a byte at or above 0x80, because the pass runs after everything else has drawn.
@@ -153,12 +153,12 @@ rm -rf "$W" && unset -f penv pbots pui
 - The piped check printing `no colour sequence` and `no mouse capture sequence` over its 2000 bytes.
 - The empty `NO_COLOR` launch drawing colour, the list as `Theme`, `❯ System`, `  Dark`, `  Light` and `  Mono`.
 - `--theme dark --mono` drawing no colour with `❯ Mono` alone.
-- The `--ascii` frame drawing `-` and `=` on the rule row, `-` separators and `^v` in the footer, `>` marks, and no byte at or above 0x80 anywhere.
+- The `--ascii` frame drawing `+` corners, `-` rules and `|` sides on its pane, `^v` for the arrows on the status bar, `>` marks, and no byte at or above 0x80 anywhere.
 - The checkout holding no change.
 
 ### Evidence
 
-Keep the two check lines from the piped run with their `exit=0`, and the piped bytes file. Copy the theme list from each launch: four with `❯ Mono`, one with the five rows. Copy the rule row, the footer line and the `> Mono` cursor from the `--ascii` launch. Keep the empty `git status` with its `exit=0`.
+Keep the two check lines from the piped run with their `exit=0`, and the piped bytes file. Copy the theme list from each launch: four with `❯ Mono`, one with all four themes listed. Copy the pane's rule, the status bar and the `> Mono` cursor from the `--ascii` launch. Keep the empty `git status` with its `exit=0`.
 
 ### Pass / Fail
 
@@ -175,7 +175,7 @@ Keep the two check lines from the piped run with their `exit=0`, and the piped b
 5. The piped run sits still: the terminal is too small for one frame to fill 2000 bytes, so each one-second tick adds only the reset. Resize to 80 columns by 24 rows before Turn 4.
 6. The empty `NO_COLOR` launch offers `❯ Mono` alone: the empty value was read as a request. Confirm the launch is `NO_COLOR= pui` with the value empty and no `--mono` on the line.
 7. `--theme dark --mono` draws colour: the forced mono did not survive the theme pick. Read the code that copies a theme name over the screen's theme and confirm it keeps the mono flag.
-8. The footer under `--ascii` still reads `·` and `↑↓`: the pass did not run. Confirm the launch carried `--ascii` and rebuild the binary.
+8. The status bar under `--ascii` still reads `↑↓` in `↑↓ scroll`: the pass did not run. Confirm the launch carried `--ascii` and rebuild the binary.
 9. `Alt+T` does nothing: the composer held the keys and `Esc` did not come first, or the terminal sends no Meta for Option. Press `Esc` and try again, or open `/` and run the `Alt+T theme` entry.
 10. A `?` sits in a reply's text under `--ascii`: the payload carried a symbol the table has no fallback for, and the last arm drew it. That is the pass working, not a fault; the frame's own labels never draw one.
 
@@ -205,12 +205,12 @@ Keep the two check lines from the piped run with their `exit=0`, and the piped b
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/` | The theme list opening on the drawn theme |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/theme_list.rs` | The `Theme` title, the marked rows and the `❯ Mono` test |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | The key lines and the click line that needs the mouse |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | The separator and the Chat footer line the turns quote |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/rule.rs` | The light rule and the heavy underline |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | The status bar's keys, built from the key table, and the status line at its right end |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/rule.rs` | The pane's thin rounded rule and the title on its top edge |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The `❯` prompt and the words at rest and while typing |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/` | The theme list's rows, the `↑↓ scroll` label and `Alt+T` in main |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/end_to_end.rs` | The piped-screen test and the colour scan the byte check mirrors |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs` | The footer line `↑↓ preview · Enter keep · Esc restore` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs` | The status bar labels `↑↓ preview`, `Enter keep` and `Esc restore` |
 
 The three mono sources that come from the environment and the pipe, and the list then showing Mono only, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:122], and the same rule stated for a launch that also names a theme is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:246]. The rule that Mono and ASCII keep every glyph and label meaning is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md:100].
 

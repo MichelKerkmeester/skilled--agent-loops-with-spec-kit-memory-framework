@@ -284,7 +284,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         action: Action::PageUp,
         label: "PgUp/PgDn page",
         description: "Move up or down one page",
-        line: FooterLine::Two,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Overlay,
@@ -293,7 +293,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         action: Action::PageDown,
         label: "PgUp/PgDn page",
         description: "Move up or down one page",
-        line: FooterLine::Two,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Overlay,

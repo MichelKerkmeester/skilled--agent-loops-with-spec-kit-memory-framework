@@ -311,9 +311,13 @@ fn ui_28_no_color_and_a_dumb_term_draw_mono() {
 fn frame_loader_reads_frame_1() {
     let frame = load_frame("Shell, Activity tab, rows", "80x24");
     assert_eq!(frame.len(), 24);
-    assert_eq!(
-        frame[2].trim_end(),
-        " 2 need you \u{b7} 1 working \u{b7} 1 failed"
+    // The pane's title on its top rule counts the runs.
+    assert!(
+        frame[1].starts_with(
+            " \u{256d}\u{2500} Activity \u{b7} 2 need you \u{b7} 1 working \u{b7} 1 failed "
+        ),
+        "{:?}",
+        frame[1]
     );
     for line in &frame {
         assert_eq!(line.width(), 80, "{line:?}");

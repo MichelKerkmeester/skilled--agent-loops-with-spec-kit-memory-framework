@@ -1,0 +1,22 @@
+$ cargo test --locked --lib terminal::tests::scheme_reports
+
+running 1 test
+test terminal::tests::scheme_reports_are_off_on_every_way_out_and_back_on_after ... FAILED
+
+failures:
+
+---- terminal::tests::scheme_reports_are_off_on_every_way_out_and_back_on_after stdout ----
+
+thread 'terminal::tests::scheme_reports_are_off_on_every_way_out_and_back_on_after' (294274471) panicked at src/terminal.rs:1046:9:
+assertion `left == right` failed: the reports go on last
+  left: Some((Title, true))
+ right: Some((ColorSchemeReports, true))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    terminal::tests::scheme_reports_are_off_on_every_way_out_and_back_on_after
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

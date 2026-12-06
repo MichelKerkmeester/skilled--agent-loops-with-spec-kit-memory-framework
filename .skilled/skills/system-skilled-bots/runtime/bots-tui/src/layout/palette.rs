@@ -178,14 +178,16 @@ pub fn panels_main(state: &State, main: Rect) -> Rect {
     above_input(state, main)
 }
 
-/// The rows of a main pane above the Chat input: its row and, where the body holds them, the two
-/// rules around it.
+/// The rows of a main pane above the Chat input: its row, where the body holds them the two rules
+/// around it, and the pane's own bottom rule under all of it.
 pub fn above_input(state: &State, main: Rect) -> Rect {
-    let input = if crate::layout::chat::chat_composer_framed(state) {
+    let composer = if crate::layout::chat::chat_composer_framed(state) {
         3
     } else {
         1
     };
+    let edge = u16::from(main.height >= crate::layout::pane::RULED_FROM_ROWS);
+    let input = composer + edge;
     Rect::new(
         main.x,
         main.y,
@@ -455,7 +457,7 @@ mod tests {
         }
         let placed = menu(&state, main(80, 35));
         assert!(placed.confirm);
-        assert_eq!(placed.window, (0, 6));
+        assert_eq!(placed.window, (0, 7));
         // A five-row pane holds the head and its rule alone, so the line is left out and the keys
         // read that as nothing to send.
         let floor = menu(&state, main(80, 5));

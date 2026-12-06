@@ -58,23 +58,22 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 145 states.
-const STATES: [(&str, usize); 35] = [
-    ("activity_row", 9),
-    ("banner", 2),
+/// number of gallery entries it holds. The counts add up to the library's 151 states.
+const STATES: [(&str, usize); 34] = [
+    ("activity_row", 12),
     ("composer", 7),
     ("detail_block", 6),
     ("empty_state", 8),
     ("error_body", 2),
     ("first_run", 2),
     ("footer_keys", 9),
-    ("group_heading", 2),
-    ("header", 5),
+    ("group_heading", 5),
+    ("header", 6),
     ("help_panel", 2),
     ("highlight", 2),
     ("inbox_row", 5),
     ("loading", 1),
-    ("markdown", 2),
+    ("markdown", 3),
     ("overlay_panel", 10),
     ("palette_confirm", 2),
     ("palette_panel", 5),
@@ -83,10 +82,10 @@ const STATES: [(&str, usize); 35] = [
     ("pane_title", 3),
     ("picker_row", 4),
     ("routine_row", 2),
-    ("rule", 5),
-    ("scroll_marker", 4),
+    ("rule", 3),
+    ("scroll_marker", 6),
     ("selection_mark", 1),
-    ("sidebar", 3),
+    ("sidebar", 6),
     ("status_line", 7),
     ("status_mark", 8),
     ("tab_bar", 4),
@@ -269,7 +268,7 @@ fn pick_reaches<T: Copy + Debug + PartialEq, S: Copy>(lines: &[Line<T, S>], shee
 }
 
 /// Every ink line of the sheet, destructured so an ink the sheet gains fails to compile here.
-fn every_ink() -> [Line<Colour, Inks>; 26] {
+fn every_ink() -> [Line<Colour, Inks>; 21] {
     let Inks {
         text,
         dim,
@@ -286,19 +285,14 @@ fn every_ink() -> [Line<Colour, Inks>; 26] {
         unknown,
         tile_ink,
         tile_band,
-        band_text,
-        band_mark,
-        band,
         code,
         keyword,
         literal,
         added,
-        chip_question,
-        chip_question_text,
-        chip_failed,
-        chip_failed_text,
+        tab_ink,
+        tab_fill,
     } = SHEET.colors;
-    let lines: [Line<Colour, Inks>; 26] = [
+    let lines: [Line<Colour, Inks>; 21] = [
         ("text", text, |inks| &mut inks.text),
         ("dim", dim, |inks| &mut inks.dim),
         ("accent", accent, |inks| &mut inks.accent),
@@ -314,38 +308,32 @@ fn every_ink() -> [Line<Colour, Inks>; 26] {
         ("unknown", unknown, |inks| &mut inks.unknown),
         ("tile_ink", tile_ink, |inks| &mut inks.tile_ink),
         ("tile_band", tile_band, |inks| &mut inks.tile_band),
-        ("band_text", band_text, |inks| &mut inks.band_text),
-        ("band_mark", band_mark, |inks| &mut inks.band_mark),
-        ("band", band, |inks| &mut inks.band),
         ("code", code, |inks| &mut inks.code),
         ("keyword", keyword, |inks| &mut inks.keyword),
         ("literal", literal, |inks| &mut inks.literal),
         ("added", added, |inks| &mut inks.added),
-        ("chip_question", chip_question, |inks| {
-            &mut inks.chip_question
-        }),
-        ("chip_question_text", chip_question_text, |inks| {
-            &mut inks.chip_question_text
-        }),
-        ("chip_failed", chip_failed, |inks| &mut inks.chip_failed),
-        ("chip_failed_text", chip_failed_text, |inks| {
-            &mut inks.chip_failed_text
-        }),
+        ("tab_ink", tab_ink, |inks| &mut inks.tab_ink),
+        ("tab_fill", tab_fill, |inks| &mut inks.tab_fill),
     ];
     pick_reaches(&lines, SHEET.colors);
     lines
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 56] {
+fn every_role() -> [Line<Role, Roles>; 57] {
     let Roles {
         app_title,
         flag_failed,
         flag_stale,
         tab,
         tab_active,
-        tab_underline,
-        rule,
+        tab_chip,
+        tab_count,
+        pane_rule,
+        pane_rule_focus,
+        pane_title_focus,
+        footer_key,
+        tile_selected,
         pane_title,
         divider,
         group_heading,
@@ -361,21 +349,17 @@ fn every_role() -> [Line<Role, Roles>; 56] {
         mark_working,
         mark_scheduled,
         mark_done,
+        mark_done_unseen,
         mark_stopped,
         mark_failed,
         mark_recurring,
         mark_unknown,
-        chip_needs_you,
-        chip_failed,
-        turn_band,
-        turn_band_mark,
         turn_text,
         composer,
         composer_rule,
         composer_rule_typing,
         hint,
         note,
-        banner,
         status,
         status_failed,
         footer,
@@ -396,16 +380,25 @@ fn every_role() -> [Line<Role, Roles>; 56] {
         code_added,
         code_removed,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 56] = [
+    let lines: [Line<Role, Roles>; 57] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
         ("tab", tab, |roles| &mut roles.tab),
         ("tab_active", tab_active, |roles| &mut roles.tab_active),
-        ("tab_underline", tab_underline, |roles| {
-            &mut roles.tab_underline
+        ("tab_chip", tab_chip, |roles| &mut roles.tab_chip),
+        ("tab_count", tab_count, |roles| &mut roles.tab_count),
+        ("pane_rule", pane_rule, |roles| &mut roles.pane_rule),
+        ("pane_rule_focus", pane_rule_focus, |roles| {
+            &mut roles.pane_rule_focus
         }),
-        ("rule", rule, |roles| &mut roles.rule),
+        ("pane_title_focus", pane_title_focus, |roles| {
+            &mut roles.pane_title_focus
+        }),
+        ("footer_key", footer_key, |roles| &mut roles.footer_key),
+        ("tile_selected", tile_selected, |roles| {
+            &mut roles.tile_selected
+        }),
         ("pane_title", pane_title, |roles| &mut roles.pane_title),
         ("divider", divider, |roles| &mut roles.divider),
         ("group_heading", group_heading, |roles| {
@@ -431,6 +424,9 @@ fn every_role() -> [Line<Role, Roles>; 56] {
             &mut roles.mark_scheduled
         }),
         ("mark_done", mark_done, |roles| &mut roles.mark_done),
+        ("mark_done_unseen", mark_done_unseen, |roles| {
+            &mut roles.mark_done_unseen
+        }),
         ("mark_stopped", mark_stopped, |roles| {
             &mut roles.mark_stopped
         }),
@@ -440,14 +436,6 @@ fn every_role() -> [Line<Role, Roles>; 56] {
         }),
         ("mark_unknown", mark_unknown, |roles| {
             &mut roles.mark_unknown
-        }),
-        ("chip_needs_you", chip_needs_you, |roles| {
-            &mut roles.chip_needs_you
-        }),
-        ("chip_failed", chip_failed, |roles| &mut roles.chip_failed),
-        ("turn_band", turn_band, |roles| &mut roles.turn_band),
-        ("turn_band_mark", turn_band_mark, |roles| {
-            &mut roles.turn_band_mark
         }),
         ("turn_text", turn_text, |roles| &mut roles.turn_text),
         ("composer", composer, |roles| &mut roles.composer),
@@ -459,7 +447,6 @@ fn every_role() -> [Line<Role, Roles>; 56] {
         }),
         ("hint", hint, |roles| &mut roles.hint),
         ("note", note, |roles| &mut roles.note),
-        ("banner", banner, |roles| &mut roles.banner),
         ("status", status, |roles| &mut roles.status),
         ("status_failed", status_failed, |roles| {
             &mut roles.status_failed
@@ -497,7 +484,7 @@ fn every_role() -> [Line<Role, Roles>; 56] {
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 25] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 29] {
     let Glyphs {
         needs_you,
         working,
@@ -519,13 +506,17 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 25] {
         arrow_up,
         arrow_down,
         ellipsis,
-        tab_underline,
-        bot_mark,
-        divider_tee,
-        underline_tee,
         list_bullet,
+        quote_bar,
+        idle,
+        fold_closed,
+        fold_open,
+        corner_top_left,
+        corner_top_right,
+        corner_bottom_left,
+        corner_bottom_right,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 25] = [
+    let lines: [Line<Glyph, Glyphs>; 29] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -550,15 +541,23 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 25] {
         ("arrow_up", arrow_up, |glyphs| &mut glyphs.arrow_up),
         ("arrow_down", arrow_down, |glyphs| &mut glyphs.arrow_down),
         ("ellipsis", ellipsis, |glyphs| &mut glyphs.ellipsis),
-        ("tab_underline", tab_underline, |glyphs| {
-            &mut glyphs.tab_underline
-        }),
-        ("bot_mark", bot_mark, |glyphs| &mut glyphs.bot_mark),
-        ("divider_tee", divider_tee, |glyphs| &mut glyphs.divider_tee),
-        ("underline_tee", underline_tee, |glyphs| {
-            &mut glyphs.underline_tee
-        }),
         ("list_bullet", list_bullet, |glyphs| &mut glyphs.list_bullet),
+        ("quote_bar", quote_bar, |glyphs| &mut glyphs.quote_bar),
+        ("idle", idle, |glyphs| &mut glyphs.idle),
+        ("fold_closed", fold_closed, |glyphs| &mut glyphs.fold_closed),
+        ("fold_open", fold_open, |glyphs| &mut glyphs.fold_open),
+        ("corner_top_left", corner_top_left, |glyphs| {
+            &mut glyphs.corner_top_left
+        }),
+        ("corner_top_right", corner_top_right, |glyphs| {
+            &mut glyphs.corner_top_right
+        }),
+        ("corner_bottom_left", corner_bottom_left, |glyphs| {
+            &mut glyphs.corner_bottom_left
+        }),
+        ("corner_bottom_right", corner_bottom_right, |glyphs| {
+            &mut glyphs.corner_bottom_right
+        }),
     ];
     pick_reaches(&lines, SHEET.glyphs);
     lines
@@ -995,7 +994,7 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
     use bots_tui::state::Msg;
     use bots_tui::update::update;
     for (cols, rows) in SURROUNDING_SIZES {
-        let status_row = usize::from(rows) - 3;
+        let status_row = usize::from(rows) - 1;
         for case in [
             "loading",
             "failed",
@@ -1095,7 +1094,7 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 );
                 if framed {
                     assert!(
-                        drawn.rows[want - 1].contains("chat refused"),
+                        drawn.rows[want - 1].contains("chat ref"),
                         "notice above the queued line at {cols}x{rows}:\n{}",
                         drawn.rows.join("\n")
                     );
@@ -1105,8 +1104,10 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 let at = drawn
                     .rows
                     .iter()
-                    .position(|row| row.contains("chat refused"))
-                    .unwrap_or_else(|| panic!("no notice at {cols}x{rows}"));
+                    .position(|row| row.contains("chat ref"))
+                    .unwrap_or_else(|| {
+                        panic!("no notice at {cols}x{rows}:\n{}", drawn.rows.join("\n"))
+                    });
                 let framed = drawn.prompt >= 3
                     && drawn.rows[drawn.prompt - 1].contains(&"\u{2500}".repeat(20));
                 let want = if framed { drawn.prompt - 2 } else { status_row };
@@ -1145,11 +1146,9 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
             let frame_rows: Vec<String> = (0..rows)
                 .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
                 .collect();
-            // Nothing of the composer ever lands on the top bar or the rule under it.
+            // Nothing of the composer ever lands on the top bar.
             assert!(
-                frame_rows[0].contains("Chat")
-                    && !frame_rows[0].contains('\u{276f}')
-                    && !frame_rows[1].contains('\u{276f}'),
+                frame_rows[0].contains("Chat") && !frame_rows[0].contains('\u{276f}'),
                 "the {panel} at {cols}x{rows} drew over the top bar:\n{}",
                 frame_rows.join("\n")
             );
@@ -1177,7 +1176,10 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 drawn.prompt + 1
             };
             let under = drawn.rows[from..status_row].iter().any(rule);
-            let above = drawn.rows[2..drawn.prompt.saturating_sub(u16::from(framed) as usize)]
+            let above = drawn.rows[1..drawn
+                .prompt
+                .saturating_sub(u16::from(framed) as usize)
+                .max(1)]
                 .iter()
                 .any(|row| !row.trim().is_empty());
             assert!(

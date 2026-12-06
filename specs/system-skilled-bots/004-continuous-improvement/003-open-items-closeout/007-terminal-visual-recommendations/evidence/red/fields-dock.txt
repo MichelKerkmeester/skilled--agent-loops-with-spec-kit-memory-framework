@@ -1,0 +1,7 @@
+Red: at 92x12 the Chat fields panel kept a pane of three rows, the composer and its rules alone,
+and docked under the input rather than above it.
+cargo test --locked --test render_keys tx_03_on_a_short
+thread 'tx_03_on_a_short_body_a_panel_docks_above_the_chat_input' panicked at tests/render_keys.rs:3881:17:
+the fields at 92x12 is under the input
+Fix: draw_shell docks the fields above the input while the kept pane holds no transcript row
+above the composer and its rules.

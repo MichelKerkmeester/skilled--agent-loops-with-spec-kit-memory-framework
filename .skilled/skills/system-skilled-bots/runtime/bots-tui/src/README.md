@@ -58,7 +58,8 @@ src/
 ├── cli/            # runs the bots verbs and the helper tools as child processes
 ├── clipboard.rs    # where a copy goes: the clipboard tool, the tmux buffer or OSC 52
 ├── data.rs         # the read worker, the chat worker and the thread guard
-├── event.rs        # crossterm events, the clock and the signal message
+├── event.rs        # the key loop's events, the clock and the signal message
+├── input/          # the pseudo-terminal interposer in front of crossterm's own reader
 ├── ids.rs          # the names every module shares: the ids, the clock, the tabs and the surfaces
 ├── keys/           # the key table, its contexts and the footer labels
 ├── lib.rs          # the argument parser, the version line and the run entry
@@ -93,10 +94,11 @@ src/
 | `clipboard.rs` | Where a copy goes, chosen from the environment: `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, the tmux paste buffer inside tmux, and OSC 52 over SSH, plus the toast each copy leaves. | `Clipboard`, `Clipboard::plan`, `Clipboard::from_env`, `Clipboard::run_tools`, `Tool`, `Copied`, `osc52`, `toast_text` |
 | `selection.rs` | The in-app text selection: the cells a drag, a double-click or a triple-click covers in the body, and the text they hold in the drawn frame. | `Selection`, `Selection::covers`, `Selection::text`, `frame`, `word_at`, `line_at`, `url_at` |
 | `data.rs` | The worker thread that runs every read, the merged refresh and the two writes, and the chat worker that runs each send. | `Job`, `Job::FetchRefresh`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
+| `input/` | The pseudo-terminal interposer: the real terminal on a saved descriptor, a slave on descriptor 0 for crossterm's own reader, and a copy thread whose filter takes the mode-2031 colour-scheme reports out and passes every other byte unchanged. It pauses around the editor and a stop and restores descriptor 0 on every way out. | `install`, `start`, `pause`, `uninstall`, `terminal_stdin`, `Filter` |
 | `event.rs` | The terminal events and the clock. | `EventSource`, `Clock`, `SystemClock`, `TerminalEvents`, `ScriptedEvents`, `map_key`, `map_event`, `signal_message` |
 | `terminal.rs` | The terminal guard, the signal handling and the suspend. | `Mode`, `Modes`, `CrosstermModes`, `Guard`, `suspend`, `install_signal_handler`, `take_signal`, `input_is_terminal`, `hung_up` |
 | `text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms. | `printable`, `strip_hidden`, `clip`, `pad`, `count`, `tail`, `head_within`, `tail_within`, `age::span`, `age::age_label`, `age::stale_label`, `age::instant`, `age::age`, `age::clock`, `age::short_date`, `age::when` |
-| `style/` | The style sheet, its types and resolver, the theme, the sizes and the ASCII table. | `SHEET`, `Sheet`, `Inks`, `Roles`, `Glyphs`, `Spacing`, `Borders`, `Colour`, `Ink`, `Role`, `Glyph`, `Look`, `Tier`, `BorderKind`, `idx`, `hex`, `tiers`, `role`, `on_top`, `glyph`, `Theme`, `Colors`, `MIN_COLS`, `MIN_ROWS`, `CHROME_ROWS`, `SIDEBAR_FROM`, `SIDEBAR_WIDTH`, `DETAIL_FROM`, `WIDE`, `DETAIL_WIDTH`, `DOCK_ROWS`, `PROMPT_MAX_ROWS`, `ascii_symbol` |
+| `style/` | The style sheet, its types and resolver, the theme, the sizes and the ASCII table. | `SHEET`, `Sheet`, `Inks`, `Roles`, `Glyphs`, `Spacing`, `Borders`, `Colour`, `Ink`, `Role`, `Glyph`, `Look`, `Tier`, `BorderKind`, `idx`, `hex`, `tiers`, `role`, `on_top`, `glyph`, `Theme`, `Colors`, `MIN_COLS`, `MIN_ROWS`, `CHROME_ROWS`, `BODY_MARGIN`, `SIDEBAR_FROM`, `SIDEBAR_WIDTH`, `DETAIL_FROM`, `WIDE`, `DETAIL_WIDTH`, `DOCK_ROWS`, `PROMPT_MAX_ROWS`, `ascii_symbol` |
 | `layout/` | The five bands and the body split, a pane's geometry by kind, the blank rows between groups and the dock and windows every panel takes. | `TOO_SMALL`, `Bands`, `BodySplit`, `bands`, `split_body`, `body_rect`, `PaneKind`, `Geometry`, `geometry`, `rhythm`, `Ink`, `Run`, `ContentLine`, `Content`, `ListLayout`, `rule_rows`, `dock`, `split`, `content`, `ask_shown`, `status_text`, `grant_confirm_text`, `answer_value`, `view_size`, `layout`, `Menu`, `HelpRow`, `Help`, `menu`, `help`, `pane`, `help_rows`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `palette_confirm_shown` |
 | `components/` | The 35 visual parts of the screen, one part per file. | `clip_spans` and one draw or line builder per part, such as `header::draw_top_bar`, `sidebar::sidebar_lines`, `tab_bar::row` and `overlay_panel::draw` |
 | `screens/` | The band split, the draw order, the ASCII pass and the four pane screens. | `draw`, `draw_shell`, `ascii_pass`, `body::draw`, `activity::activity_pane`, `inbox::inbox_pane`, `routines::routines_pane`, `chat::chat_pane` |
@@ -113,7 +115,7 @@ src/
 |---|---|
 | Child processes | Only `cli/` builds a `Command` and spawns a child. `data.rs` asks it for a call and never starts one itself. |
 | Terminal modes | Only `terminal.rs` turns raw mode, the alternate screen, bracketed paste and the hidden cursor on and off, and only it installs the signal handler. |
-| Terminal events | Only `event.rs` polls and reads crossterm events and reads the terminal size. |
+| Terminal events | Only `input/` reads the terminal's input bytes and the size after a resize, and only `event.rs` runs the key loop over what it reads. |
 | Key table | Only `keys/` defines a `Row`. `update/` resolves a press through `keys::resolve`, `state/palette.rs` asks the same call which action a menu entry runs, and `components/footer_keys.rs` and `components/banner.rs` read the table for their labels. |
 | Payload shapes | Only `model.rs` derives `Deserialize` for a payload struct. `ids.rs` derives it on the `ItemId` and `BotId` newtypes those payloads carry. |
 | Drawing | Only `screens/` decides what draws and in what order. `app.rs` owns the `Terminal` and calls `screens::draw` once per frame, and a component draws only into the area a screen hands it. |

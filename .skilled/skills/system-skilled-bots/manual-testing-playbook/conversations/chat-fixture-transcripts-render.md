@@ -1,7 +1,7 @@
 ---
 title: "BOT-086 -- The conversation fixtures render their transcript rows as built"
 description: "This scenario proves that each conversation transcript the crate ships as a fixture, seeded one JSON message per line into the world's own state root, draws the rows the built screen draws: markdown as structure with no marker reaching a cell, fenced code coloured per tag with Alt+H putting the colour away, long paragraphs wrapped between words, CJK and emoji holding two cells with no drift in the rows below, the failed, parked and redacted turns on their own marks with the fields panel naming the redacted secret, and a reply with nothing to say drawing a bare bullet over blank rows."
-version: 1.0.2.0
+version: 1.0.2.1
 ---
 
 # BOT-086 -- The conversation fixtures render their transcript rows as built
@@ -14,7 +14,7 @@ This document is the execution contract for `BOT-086`. It names the six fixtures
 
 The operator builds the release binary, makes a throwaway world holding one chat bot, and defines a `seed` shell function that converts one of the crate's conversation fixtures into the one-JSON-message-per-line file the runtime stores. Six fixtures live at `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/`: `markdown-every-block.json` (6 messages: headings at three levels, bold, italic, inline code, a link, nested bullets, a numbered list, a task list, a blockquote, a table, a rule and a fenced `bash` block), `code-languages.json` (12 messages: fenced blocks tagged `rust`, `python`, `typescript`, `yaml`, `bash`, `json` and `diff`, one untagged log block and one curl line over 120 characters), `long-wrapped.json` (40 messages of single paragraphs over 400 characters), `cjk-and-emoji.json` (8 messages of Japanese, Chinese, Korean and Arabic text, a ZWJ family emoji, a flag, a skin tone, keycaps, a long CJK line with no space and a code block with CJK comments), `failed-turn.json` (12 messages: a failed reply, the same request sent again and answered, a parked `needs you:` reply and a reply holding `[redacted: deploy-token]`) and `empty-reply.json` (6 messages: one reply with empty text and one holding only blank lines and spaces).
 
-For each fixture the operator seeds the world, opens the screen at 100 columns by 50 rows, reads the rows the transcript draws, and leaves with `Ctrl+D` twice. Every fixture draws under the caption that counts its messages, on the marks, hangs and facts lines the turn builder builds, with the transcript window opening on the newest turns under an `↑ N earlier messages · PgUp` marker whenever the conversation is longer than its window. After the last fixture the operator reads the transcript as JSON, which prints the six messages of the last seeded file.
+For each fixture the operator seeds the world, opens the screen at 100 columns by 50 rows, reads the rows the transcript draws, and leaves with `Ctrl+D` twice. Every fixture draws inside the chat pane's rule, under the title on its top rule that counts the messages, on the marks, hangs and facts lines the turn builder builds, with the transcript window opening on the newest turns under an `↑ N earlier messages · PgUp` marker whenever the conversation is longer than its window. After the last fixture the operator reads the transcript as JSON, which prints the six messages of the last seeded file.
 
 ### Why This Matters
 
@@ -28,9 +28,9 @@ The fixtures are the crate's own long, realistic conversations, written so that 
 - Real user request: `Seed each conversation fixture the crate ships into my bot's chat, one at a time, and show me the transcript rows each one draws.`
 - Prompt: `Seed each conversation fixture the crate ships into my bot's chat, one at a time, and show me the transcript rows each one draws.`
 - Expected execution process: build the binary, make the world with one chat bot, define the seed function, then for each of the six fixtures seed the world, open the screen at 100 columns by 50 rows, read the rows, leave with `Ctrl+D` twice, and read the transcript as JSON after the last one.
-- Expected signals: the captions `pb-chat · 6 messages`, `pb-chat · 12 messages`, `pb-chat · 40 messages`, `pb-chat · 8 messages`, `pb-chat · 12 messages` and `pb-chat · 6 messages`; headings drawn without their hashes, bullets on the sheet's `◦`, task rows keeping `[x]` and `[ ]` as text, the blockquote, the table and the rule drawn as the text they were written with; the seven code tags each coloured by its kind with no fence row and no language tag on screen, and `Alt+H` taking the colour off and back on with every character unchanged; the long paragraphs breaking only between words; CJK, the flag, the family emoji, the keycaps and the skin tone each two cells wide with the rows below undrifted; `✗ failed: executor exited 1`, `● needs you: Deploy to staging now? (item 20261130T101500Z-1a2b3c4d)` and the fields panel row `redacted      deploy-token`; the bare bullet for the empty reply and the blank rows under the bullet for the whitespace reply; `exit=0` and a transcript of six messages from the last read.
+- Expected signals: the pane titles `pb-chat · 6 messages`, `pb-chat · 12 messages`, `pb-chat · 40 messages`, `pb-chat · 8 messages`, `pb-chat · 12 messages` and `pb-chat · 6 messages`; headings drawn without their hashes, bullets on the sheet's `◦`, task rows keeping `[x]` and `[ ]` as text, the blockquote, the table and the rule drawn as the text they were written with; the seven code tags each coloured by its kind with no fence row and no language tag on screen, and `Alt+H` taking the colour off and back on with every character unchanged; the long paragraphs breaking only between words; CJK, the flag, the family emoji, the keycaps and the skin tone each two cells wide with the rows below undrifted; `✗ failed: executor exited 1`, `● needs you: Deploy to staging now? (item 20261130T101500Z-1a2b3c4d)` and the fields panel row `redacted      deploy-token`; the bare bullet for the empty reply and the blank rows under the bullet for the whitespace reply; `exit=0` and a transcript of six messages from the last read.
 - Desired user-visible outcome: the operator sees each fixture read from its file and drawn as the built screen draws it, and can compare any row against the fixture's own text.
-- Pass/fail: PASS if each fixture's caption counts its messages and the rows its turn names draw as named. FAIL if a marker character (`#`, `-`, `*`, a backtick or a fence row) reaches a cell, a wrap cuts a word, a wide row shifts the rows under it, a mark draws on the wrong state, the fields panel names another secret, a caption counts another number, or the read holds another count.
+- Pass/fail: PASS if each fixture's pane title counts its messages and the rows its turn names draw as named. FAIL if a marker character (`#`, `-`, `*`, a backtick or a fence row) reaches a cell, a wrap cuts a word, a wide row shifts the rows under it, a mark draws on the wrong state, the fields panel names another secret, a pane title counts another number, or the read holds another count.
 
 ---
 
@@ -44,7 +44,7 @@ The fixtures are the crate's own long, realistic conversations, written so that 
 
 > **The conversation is seeded, not written.** The block defines a `seed` function that converts one fixture into the file the runtime stores, `<stateRoot>/local%2Fbots-playbook/conversations/pb-chat.jsonl`, one JSON message per line, so the screen reads a whole conversation without a send per message. Every seeded human message records the actor the fixture was written with, `ada`, in its `by` key, and the pane draws the stored name rather than the login of whoever ran the screen. Nothing here reads a live state root.
 
-> **The size matters.** Open the screen at 100 columns by 50 rows and keep it there for every fixture. The body is 45 rows, the caption takes two and the framed composer three, so the transcript window is 39 rows and one press of `PgUp` moves it 39 rows toward the top of the conversation, stopping at each fixture's own highest scroll. A shorter window changes which rows the turns name, and a terminal under 24 columns or 8 rows draws `Too small · Ctrl+D exit` alone.
+> **The size matters.** Open the screen at 100 columns by 50 rows and keep it there for every fixture. The pane holds 46 text rows at this size, the terminal's rows less the tab strip, the status bar and the pane's own two rules; the framed composer takes three of them and one blank row sets the transcript off from it, so the transcript window is 42 rows and one press of `PgUp` moves it 42 rows toward the top of the conversation, stopping at each fixture's own highest scroll. A shorter window changes which rows the turns name, and a terminal under 24 columns or 8 rows draws `Too small · Ctrl+D exit` alone.
 
 > **The ages are the clock's.** The facts line under a seeded turn counts that message's own timestamp against the operator's clock, so the ages in the blocks below are the counts the fixtures stand at when they are four days back; on a later day each count grows, and a clock that stands before the fixtures draws the `in Nd` form instead. Record the ages this run draws. `now` is the age of a turn that lands under a minute before the frame, so a seeded turn never draws it.
 
@@ -100,16 +100,14 @@ pbots chat pb-chat --transcript --json; echo "exit=$?"
 rm -rf "$W" && unset -f penv pbots pui
 ```
 
-The rows below quote the transcript rows as the screen draws them at 100 columns by 50 rows. A row of the operator's own turn is drawn on one band, so it carries spaces out to one cell past the turn's widest row; the blocks drop that padding, and the empty rows the body leaves under the newest turn are dropped too. Rows the turn does not read stand between the quoted rows where the blocks show a gap.
+The rows below quote the transcript rows as the screen draws them at 100 columns by 50 rows. Every drawn row pads its text out to the pane's text width, which is what keeps the pane's right rule in its column; the blocks drop that padding along with the pane's rule column and the blank column inside it at each side, and the empty rows the pane leaves under the newest turn are dropped too. Rows the turn does not read stand between the quoted rows where the blocks show a gap.
 
 ### Turn 1 -- the markdown fixture draws every block kind as structure
 
 - Keys: run `seed markdown-every-block.json`, run `pui`, wait for the two reads, read the rows the window opens on, press `Esc` and then `PgUp` once (the window stops at the top of the conversation), read the rows there, then press `Ctrl+D` twice.
-- Expected: the caption reads `pb-chat · 6 messages`, and the window opens on the newest turns under the marker that names the four it hides.
+- Expected: the title on the pane's top rule reads `pb-chat · 6 messages`, and the window opens on the newest turns under the marker that names the four it hides.
 
 ```text
-pb-chat · 6 messages
-
   ↑ 4 earlier messages · PgUp
 
 ❯ any numbers on queue latency from last week?
@@ -183,7 +181,7 @@ pb-chat · 6 messages
 ### Turn 2 -- the code fixture colours every tag and Alt+H puts the colour away
 
 - Keys: run `seed code-languages.json`, run `pui`, read the rows the window opens on, press `Esc`, then `Alt+H`, then `Alt+H` again, then `PgUp`, then `PgUp` again (the window stops at the top), then press `Ctrl+D` twice.
-- Expected: the caption reads `pb-chat · 12 messages`, and the window opens on the last three turns. The untagged log block draws one row per log line in the one block look, the `diff` block draws its rows with the removed line and the added line each in their own ink, and the `json` block draws its braces and strings in the JSON looks, every fence row and every language tag gone.
+- Expected: the title on the pane's top rule reads `pb-chat · 12 messages`, and the window opens on the last three turns. The untagged log block draws one row per log line in the one block look, the `diff` block draws its rows with the removed line and the added line each in their own ink, and the `json` block draws its braces and strings in the JSON looks, every fence row and every language tag gone.
 
 ```text
   2026-11-30T13:58:02Z WARN ingest::worker retry attempt 3 failed status=500
@@ -271,7 +269,7 @@ pb-chat · 6 messages
 ### Turn 3 -- the long fixture wraps its paragraphs with no cut word
 
 - Keys: run `seed long-wrapped.json`, run `pui`, wait for the two reads, read the rows the window opens on, then press `Ctrl+D` twice.
-- Expected: the caption reads `pb-chat · 40 messages`, and the window opens on the newest turns under the marker naming the thirty-six it hides. Four turns of long paragraphs draw, and every break lands on the space between two words.
+- Expected: the title on the pane's top rule reads `pb-chat · 40 messages`, and the window opens on the newest turns under the marker naming the thirty-six it hides. Four turns of long paragraphs draw, and every break lands on the space between two words.
 
 ```text
   ↑ 36 earlier messages · PgUp
@@ -303,12 +301,12 @@ pb-chat · 6 messages
   pb-chat · 3d ago
 ```
 
-- Expected: a wrapped row hangs two cells in, under the reply's mark or the question's band, and no row carries a word cut at the column or a hyphen the writer never typed. The question's own rows keep the band behind them, one cell past the turn's widest row.
+- Expected: a wrapped row hangs two cells in, under the reply's `•` or the operator turn's `❯`, and no row carries a word cut at the column or a hyphen the writer never typed. The operator's own turn stands on the page with no fill behind it, so nothing on screen marks its width.
 
 ### Turn 4 -- the wide fixture holds its two-cell columns
 
 - Keys: run `seed cjk-and-emoji.json`, run `pui`, read the rows the window opens on, press `Esc` and then `PgUp` once (the window stops at the top), read the rows there, then press `Ctrl+D` twice.
-- Expected: the caption reads `pb-chat · 8 messages`, and the window opens on the last five turns. The long CJK line with no space breaks at the column, forty-eight characters of CJK per row, and the rows under it start at the same two-cell hang, so no row drifts.
+- Expected: the title on the pane's top rule reads `pb-chat · 8 messages`, and the window opens on the last five turns. The long CJK line with no space breaks at the column, forty-eight characters of CJK per row, and the rows under it start at the same two-cell hang, so no row drifts.
 
 ```text
 • レイアウトは方向に依存しない作りなので、右から左の文章でも崩れません。確認用に、空白を含まない長
@@ -352,7 +350,7 @@ pb-chat · 6 messages
 ### Turn 5 -- the failed fixture draws its three marks and names the redacted secret
 
 - Keys: run `seed failed-turn.json`, run `pui`, read the rows the window opens on, press `Esc`, then `d`, read the fields panel, press `Esc` to close it, then press `Ctrl+D` twice.
-- Expected: the caption reads `pb-chat · 12 messages`, and the window opens under a marker naming the two turns it hides, with the failed turn, the parked turn and the redacted reply all in view. The failed reply opens on the failed mark and keeps its words; the parked reply opens on the needs-you mark and keeps its question and its item id; the redacted reply draws as text with the bracketed token in it.
+- Expected: the title on the pane's top rule reads `pb-chat · 12 messages`, and the window opens under a marker naming the two turns it hides, with the failed turn, the parked turn and the redacted reply all in view. The failed reply opens on the failed mark and keeps its words; the parked reply opens on the needs-you mark and keeps its question and its item id; the redacted reply draws as text with the bracketed token in it.
 
 ```text
 ❯ good. now deploy the payments service to staging so I can demo the refund flow
@@ -401,7 +399,7 @@ redacted      deploy-token
 ### Turn 6 -- the empty fixture draws a bare bullet over blank rows
 
 - Keys: run `seed empty-reply.json`, run `pui`, wait for the two reads, read the rows the window opens on (the whole conversation fits its window, so no marker draws), then press `Ctrl+D` twice.
-- Expected: the caption reads `pb-chat · 6 messages`. The empty reply draws the reply mark and its one space with no text after it, and its facts line under it; the whitespace reply draws the mark, then the rows its two blank lines and one two-space line give, which read as blank rows, and its facts line under that.
+- Expected: the title on the pane's top rule reads `pb-chat · 6 messages`. The empty reply draws the reply mark and its one space with no text after it, and its facts line under it; the whitespace reply draws the mark, then the rows its two blank lines and one two-space line give, which read as blank rows, and its facts line under that.
 
 ```text
 ❯ how did the release branch hold up overnight?
@@ -427,11 +425,11 @@ redacted      deploy-token
   pb-chat · 4d ago
 ```
 
-- Expected: the two rows between the whitespace reply's bullet and its facts line hold only the reply's two-cell hang and the line's own two spaces, so the block shows them as the blank-looking rows they are. No reply draws a placeholder word, and the caption still counts six.
+- Expected: the two rows between the whitespace reply's bullet and its facts line hold only the reply's two-cell hang and the line's own two spaces, so the block shows them as the blank-looking rows they are. No reply draws a placeholder word, and the pane title still counts six.
 
 ### Expected
 
-- Every caption counts its fixture: `pb-chat · 6 messages`, `pb-chat · 12 messages`, `pb-chat · 40 messages`, `pb-chat · 8 messages`, `pb-chat · 12 messages`, `pb-chat · 6 messages`, in that order.
+- Every pane title counts its fixture: `pb-chat · 6 messages`, `pb-chat · 12 messages`, `pb-chat · 40 messages`, `pb-chat · 8 messages`, `pb-chat · 12 messages`, `pb-chat · 6 messages`, in that order.
 - The markdown fixture draws headings without hashes, bullets on `◦`, the nested item two cells further in, the ordered rows on their own numbers, the task rows on `[x]` and `[ ]`, the blockquote, the table and the rule as text, and the bold, italic and code words in their own inks with no marker in a cell.
 - The code fixture draws the `rust`, `python`, `typescript`, `yaml`, `bash`, `json` and `diff` blocks each in their own colouring, the untagged log block in the one block look, no fence row and no tag on screen, code lines kept at their indent and wrapped hard between characters, and `Alt+H` taking the colour off and back on with the text unchanged.
 - The long fixture breaks its paragraphs only between words, every continuation row two cells in.
@@ -442,23 +440,23 @@ redacted      deploy-token
 
 ### Evidence
 
-Copy the frame each turn names: the markdown fixture's open rows and its top-of-conversation rows after one `PgUp`; the code fixture's open rows, its `Alt+H` state twice, and its rows after each of the two `PgUp` presses; the long fixture's open rows with the caption; the wide fixture's open rows and its rows after one `PgUp`; the failed fixture's open rows and the fields panel with `redacted      deploy-token` in it; the empty fixture's open rows. Note the ages and the earlier counts this run draws, and copy the whole transcript object with `exit=0` from step 8.
+Copy the frame each turn names: the markdown fixture's open rows and its top-of-conversation rows after one `PgUp`; the code fixture's open rows, its `Alt+H` state twice, and its rows after each of the two `PgUp` presses; the long fixture's open rows with its pane title; the wide fixture's open rows and its rows after one `PgUp`; the failed fixture's open rows and the fields panel with `redacted      deploy-token` in it; the empty fixture's open rows. Note the ages and the earlier counts this run draws, and copy the whole transcript object with `exit=0` from step 8.
 
 ### Pass / Fail
 
-- **Pass**: each caption counts its fixture, every row each turn names draws as named, the `Alt+H` toggle changes no character, the fields panel names `redacted      deploy-token`, and the read prints `exit=0` with the six messages of the last seeded fixture.
-- **Fail**: a `#`, a `-`, a `*`, a backtick or a fence row reaches a cell, a wrap cuts a word or a wide cell, a row below a wide row drifts, a mark draws on the wrong state, the fields panel names another secret or another count, a caption counts another number, or the read holds another count or order.
+- **Pass**: each pane title counts its fixture, every row each turn names draws as named, the `Alt+H` toggle changes no character, the fields panel names `redacted      deploy-token`, and the read prints `exit=0` with the six messages of the last seeded fixture.
+- **Fail**: a `#`, a `-`, a `*`, a backtick or a fence row reaches a cell, a wrap cuts a word or a wide cell, a row below a wide row drifts, a mark draws on the wrong state, the fields panel names another secret or another count, a pane title counts another number, or the read holds another count or order.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage
 
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate table in the phase 003 spec before running any turn.
 2. `bots: bot-unknown: pb-chat`: the checkout does not define the bot the config read names. Read `$W/checkout/bots/pb-chat/BOT.md` and the `exit=` of the enable step.
-3. The caption reads `pb-chat · 0 messages` or the welcome block draws: the seed wrote no lines the read could parse. Read `$W/state/local%2Fbots-playbook/conversations/pb-chat.jsonl` and run the seed's `node` conversion by hand for the fixture the turn names.
+3. The pane's title reads `pb-chat · 0 messages` or the welcome block draws: the seed wrote no lines the read could parse. Read `$W/state/local%2Fbots-playbook/conversations/pb-chat.jsonl` and run the seed's `node` conversion by hand for the fixture the turn names.
 4. A `#`, `-`, `*` or backtick reaches a cell: the pane drew the turn's text rather than its render. Read the `md` field of the row's `TextLine` and the branch of the reply line that takes it.
 5. A paragraph row cuts a word or a wide cell: the wrap broke at the column instead of the last space. Read the wrap that walks glyphs and the text column it walks at.
 6. The rows under a wide row start at another column: the width table gave a character the wrong cells. Read the width the pane measures and the row the hang pads.
-7. The earlier count differs from the turn's number: the window is another height than 39 rows. Read the terminal's own size, then the caption and composer rows the body spends.
+7. The earlier count differs from the turn's number: the window is another height than 42 rows. Read the terminal's own size, then the composer rows and the blank row above them that the pane spends.
 8. The fields panel shows no `redacted` row: the newest bot message is not the redacted one, so another fixture is still seeded. Run the seed for `failed-turn.json` again, then reopen the screen.
 9. The sender line names another account: the pane draws the `by` key the file holds. Read the seeded line's `"by"` in `pb-chat.jsonl` before reading the pane.
 
@@ -482,15 +480,15 @@ Copy the frame each turn names: the markdown fixture's open rows and its top-of-
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | The role each mark draws in, and the sheet's list glyph that replaces every bullet and task marker |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/highlight.rs` | The per-tag tokenizer and the token looks the fenced blocks draw in |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs` | The chat fields panel, its label column and the redacted line it names |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot and counts its messages |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The pane title that names the bot and counts its messages, drawn on the pane's top rule |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers and the counts they name |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs` | The parse of every block kind, the fenced blocks and the glyph wrap |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | The text column, the transcript lines and the scrolled window the pane draws |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The order the caption, the transcript window, the notice row and the composer draw in |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The order the pane title on the rule, the transcript window, the notice row and the composer draw in |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs` | The transcript read the screen and the shell both make |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/` | The six seeded transcripts and their README |
 
-The message keys, with `by` carrying the human actor and `by: "bot"` a bot message, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:153]. The transcript envelope the read prints is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:156]. The `failed: ` and `needs you: ` prefixes a parked or failed run writes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The docked chat fields `d` opens on the Chat tab are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:113]. The marks, the hang and the facts line are drawn at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:43`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:151` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73`, and the mark a failed or parked text chooses at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:191`. The per-mark looks are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs:29`, the parse is `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:100`, the fenced block lines `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:195` and the glyph wrap `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:415`. The text column and the transcript lines are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:312` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:381`, the window with its markers `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454`, the caption `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs:53`, the fields panel `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:769` with its redacted line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:763`, and the transcript read `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:284`.
+The message keys, with `by` carrying the human actor and `by: "bot"` a bot message, are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:153]. The transcript envelope the read prints is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:156]. The `failed: ` and `needs you: ` prefixes a parked or failed run writes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:157]. The docked chat fields `d` opens on the Chat tab are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:113]. The marks, the hang and the facts line are drawn at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:43`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:151` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73`, and the mark a failed or parked text chooses at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:191`. The per-mark looks are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs:29`, the parse is `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:100`, the fenced block lines `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:195` and the glyph wrap `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:415`. The text column and the transcript lines are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:312` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:381`, the window with its markers `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454`, the pane title `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs:53`, the fields panel `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:769` with its redacted line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:763`, and the transcript read `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:284`.
 
 ---
 

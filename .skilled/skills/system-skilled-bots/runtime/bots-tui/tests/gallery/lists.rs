@@ -117,6 +117,35 @@ fn group_headings() -> Vec<Entry> {
                 look,
             ))
         }),
+        // A quiet group draws folded to its heading, open while the selection is in it, and on
+        // the selection band with the focus mark while the heading itself is selected.
+        paragraph_entry("group_heading", "folded", 24, 1, |width, look| {
+            Paragraph::new(group_heading::fold_line(
+                "Done",
+                4,
+                group_heading::Fold::Closed,
+                width,
+                look,
+            ))
+        }),
+        paragraph_entry("group_heading", "open", 24, 1, |width, look| {
+            Paragraph::new(group_heading::fold_line(
+                "Done",
+                4,
+                group_heading::Fold::Open,
+                width,
+                look,
+            ))
+        }),
+        paragraph_entry("group_heading", "selected", 24, 1, |width, look| {
+            Paragraph::new(group_heading::fold_line(
+                "Done",
+                4,
+                group_heading::Fold::Selected,
+                width,
+                look,
+            ))
+        }),
     ]
 }
 
@@ -208,6 +237,55 @@ fn activity_rows() -> Vec<Entry> {
                 Some(&selected),
                 width,
             );
+            Paragraph::new(line)
+        },
+    ));
+    // A failed run from a payload that carries why it ended draws the reason under its name.
+    let mut failed = activity_group("failed");
+    failed.rows[0].reason = Some("timed out after 300s".to_string());
+    failed.rows[0].detail = Some("timeout".to_string());
+    entries.push(paragraph_entry(
+        "activity_row",
+        "failed with a reason",
+        ROW_COLS,
+        2,
+        move |width, look| {
+            let line =
+                activity_row_line(&fixed_clock(), look, &failed, &failed.rows[0], None, width);
+            Paragraph::new(line)
+        },
+    ));
+    // A working run whose payload says what it is doing draws that under its name.
+    let mut doing = activity_group("working");
+    doing.rows[0].progress = Some(bots_tui::model::RunProgress {
+        output_bytes: 4096,
+        last_output_at: Some("2026-11-25T21:13:58.000Z".to_string()),
+        last_event: Some("assistant".to_string()),
+    });
+    entries.push(paragraph_entry(
+        "activity_row",
+        "working with progress",
+        ROW_COLS,
+        2,
+        move |width, look| {
+            let line = activity_row_line(&fixed_clock(), look, &doing, &doing.rows[0], None, width);
+            Paragraph::new(line)
+        },
+    ));
+    // A done run the operator has not looked at yet draws its glyph and name heavier.
+    let mut fresh = activity_group("done");
+    fresh.rows[0].run_id = Some("r2".to_string());
+    entries.push(paragraph_entry(
+        "activity_row",
+        "done, not yet seen",
+        ROW_COLS,
+        1,
+        move |width, look| {
+            let mut state = fixed_clock();
+            state
+                .seen_runs
+                .push((fresh.rows[0].bot_id.clone(), "r1".to_string()));
+            let line = activity_row_line(&state, look, &fresh, &fresh.rows[0], None, width);
             Paragraph::new(line)
         },
     ));

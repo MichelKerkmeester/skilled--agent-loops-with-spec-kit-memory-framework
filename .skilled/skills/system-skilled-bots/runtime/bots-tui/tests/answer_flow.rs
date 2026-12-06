@@ -198,9 +198,12 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
         );
     }
     // The status row is one row wide, so it draws the failure line alone rather than a cut command.
-    assert_eq!(
-        rows[21].trim_end(),
-        " \u{2717} bots-ui: answer timed out after 1s, it may have landed"
+    assert!(
+        rows[23]
+            .trim_end()
+            .ends_with("\u{2717} bots-ui: answer timed out after 1s, it may have landed"),
+        "{:?}",
+        rows[23]
     );
     // The panel wraps the command, so the rows joined back up hold it whole.
     let joined = rows
@@ -447,20 +450,20 @@ fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
         open(app, HELLO);
 
         let drawn = draw(app);
-        let approve = line_row(&drawn, "   1. Approve once");
+        let approve = line_row(&drawn, "    1. Approve once");
         assert_eq!(
             drawn[approve + 1].trim_end(),
-            "   2. Approve and stop asking for send from hello until 22:14",
+            "    2. Approve and stop asking for send from hello until 22:14",
             "the grant does not stand as row two: {drawn:#?}"
         );
         assert_eq!(
             drawn[approve + 2].trim_end(),
-            "   3. Deny",
+            "    3. Deny",
             "the deny row does not follow the grant: {drawn:#?}"
         );
         assert_eq!(
             drawn[approve + 3].trim_end(),
-            "   4. Type an answer…",
+            "    4. Type an answer…",
             "the typed row does not end the list: {drawn:#?}"
         );
         assert_frame("Decision overlay, grant present", &drawn, &[]);
@@ -481,20 +484,18 @@ fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
         let drawn = draw(app);
         assert!(
             drawn.iter().any(|row| row.trim_end()
-                == " Approve this and stop asking for send from hello until 22:14?"),
+                == "  Approve this and stop asking for send from hello until 22:14?"),
             "{drawn:?}"
         );
         assert!(
             drawn
                 .iter()
-                .any(|row| row.trim_end() == " waiting for Enter · nothing is written yet"),
+                .any(|row| row.trim_end() == "  waiting for Enter · nothing is written yet"),
             "{drawn:?}"
         );
-        assert_eq!(drawn[22].trim_end(), " Enter confirm · Esc back");
-        assert_eq!(
-            drawn[23].trim_end(),
-            " PgUp/PgDn page · Ctrl+C close · Ctrl+D exit"
-        );
+        for label in ["Enter confirm", "Esc back", "Ctrl+D exit"] {
+            assert!(drawn[23].contains(label), "{label}: {}", drawn[23]);
+        }
 
         press(app, Key::Enter);
         assert!(app.settle(SETTLE), "the standing answer lands");
@@ -516,8 +517,8 @@ fn ui_30_only_a_decision_item_with_a_grant_draws_the_grant_row() {
             "{drawn:?}"
         );
         assert_eq!(
-            line_row(&drawn, "   2. Deny"),
-            line_row(&drawn, "   1. Approve once") + 1,
+            line_row(&drawn, "    2. Deny"),
+            line_row(&drawn, "    1. Approve once") + 1,
             "the decision item without a grant does not draw deny as row two: {drawn:#?}"
         );
         press(app, Key::Esc);
@@ -538,7 +539,7 @@ fn ui_30_only_a_decision_item_with_a_grant_draws_the_grant_row() {
         let drawn = draw(app);
         assert!(
             drawn.iter().any(|row| row.trim_end()
-                == "   2. Approve and stop asking for send from hello until 22:14"),
+                == "    2. Approve and stop asking for send from hello until 22:14"),
             "{drawn:?}"
         );
 
@@ -580,10 +581,16 @@ fn ui_30_the_cursor_or_a_digit_opens_the_confirm_line_and_only_enter_sends() {
         assert_eq!(app.state.overlay_view.cursor, Some(1));
         assert_eq!(phase(app), Some(Phase::Idle));
         let drawn = draw(app);
-        assert_eq!(
-            drawn[22].trim_end(),
-            " ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close"
-        );
+        for label in [
+            "↑↓ move",
+            "1-9 pick",
+            "t type",
+            "n deny",
+            "y approve once",
+            "Esc close",
+        ] {
+            assert!(drawn[23].contains(label), "{label}: {}", drawn[23]);
+        }
 
         assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");
         assert!(app.settle(SETTLE), "the digit sends nothing");
@@ -638,9 +645,10 @@ fn ui_30_no_letter_key_picks_the_grant_row() {
 #[test]
 fn vr_10_approve_waits_until_the_ask_is_shown() {
     flow("vr-10-approve-waits", "ok", |app, fx| {
-        // The question wraps over two lines of the smallest panel, so the ask and the end of the
-        // panel cannot stand in the view together.
+        // The question wraps over two lines of the smallest panel and the grant gives the item
+        // four replies, so the ask and the end of the panel cannot stand in the view together.
         land_question(app, HELLO, "Ship it before the freeze?");
+        land_grant(app, HELLO);
         app.handle(Msg::Resize { cols: 24, rows: 8 });
         open(app, HELLO);
 

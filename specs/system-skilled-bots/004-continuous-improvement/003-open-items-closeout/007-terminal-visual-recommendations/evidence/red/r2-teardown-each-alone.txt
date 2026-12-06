@@ -1,0 +1,10 @@
+# Review r2 F5: each teardown guard alone. Mutation run on the fixed build: the copy thread's
+# master read and empty_queues' tcflush both replaced by no-ops, then restored.
+# cargo test --locked --lib -- the_copy_thread_drains emptying_the_queues
+test input::tests::emptying_the_queues_leaves_a_close_nothing_to_wait_for ... FAILED
+test input::tests::the_copy_thread_drains_what_the_slave_writes ... FAILED
+the slave's output queue still holds bytes
+the slave's output queue filled after 1024 bytes: nothing drains it
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 580 filtered out; finished in 5.03s
+# restored:
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.21s

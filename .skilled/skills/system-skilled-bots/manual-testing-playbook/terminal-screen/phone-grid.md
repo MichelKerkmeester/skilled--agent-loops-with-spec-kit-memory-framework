@@ -1,12 +1,12 @@
 ---
-title: "BOT-076 -- The phone sizes dock the detail, bare the composer and say the ask in the status row"
-description: "This scenario proves that 46x36 docks four detail lines of the selected row under a rule in the pane's last six rows, that the Chat tab keeps the newest turn above a framed composer, that Inbox Enter swaps the dock for the answer panel under one rule at the bottom of the main pane, that 92x12 draws a body of seven rows with no dock and the chat composer as one bare row with the newest turn still in view, and that on a short body the ask and a chat read failure are said in the status row."
-version: 1.0.2.0
+title: "BOT-076 -- The phone sizes dock the detail, bare the composer and say a failed read on the status bar"
+description: "This scenario proves that 46x36 docks four detail lines of the selected row under a rule in the pane's last six rows, that the Chat tab keeps the newest turn above a framed composer, that Inbox Enter swaps the dock for the answer panel under one rule at the bottom of the main pane, that 92x12 draws a pane of eight text rows with no dock and the chat composer as one bare row with the newest turn still in view, and that on a short body a chat read failure is said at the status bar's right end."
+version: 1.0.3.0
 ---
 
-# BOT-076 -- The phone sizes dock the detail, bare the composer and say the ask in the status row
+# BOT-076 -- The phone sizes dock the detail, bare the composer and say a failed read on the status bar
 
-This document is the execution contract for `BOT-076`. It names the two phone sizes, the dock, the bare composer and the rows that carry the ask and a failed read, and it gives one bash block an operator runs from a plain terminal.
+This document is the execution contract for `BOT-076`. It names the two phone sizes, the dock, the bare composer and the rows that carry a failed read, and it gives one bash block an operator runs from a plain terminal.
 
 ---
 
@@ -14,25 +14,25 @@ This document is the execution contract for `BOT-076`. It names the two phone si
 
 The operator builds the release binary and makes a throwaway world with two bots: a chat bot and an asking bot whose prompt carries the decision marker and two options. The block parks one needs-you item with the asking bot, sends `hello` to the chat bot so the shipped stub executor answers `stub done`, and opens the screen, which chooses the bot the last send went to and finds its transcript already holding both turns.
 
-The operator resizes the window to 46 columns by 36 rows, the portrait shape a phone over SSH gives: the Activity list docks four detail lines of the selected row under a rule in the pane's last six rows, the Chat tab keeps the newest turn above a framed composer, and Inbox Enter gives the bottom of the main pane to the answer panel under one rule, the question wrapping and the two options numbered beside `Deny` and the typed line. The operator then resizes to 92 columns by 12 rows, the landscape shape: a body of seven rows with no dock, the caption gone and the composer as one bare row, with the newest turn still in view.
+The operator resizes the window to 46 columns by 36 rows, the portrait shape a phone over SSH gives: the Activity list docks four detail lines of the selected row under a rule in the pane's last six rows, the Chat tab keeps the newest turn above a framed composer, and Inbox Enter gives the bottom of the main pane to the answer panel under one rule, the question wrapping and the two options numbered beside `Deny` and the typed line. The operator then resizes to 92 columns by 12 rows, the landscape shape: a pane of eight text rows under its titled rule with no dock and the composer as one bare row, with the newest turn still in view.
 
-On the short body the operator drops the chat bot from a second shell and presses `r`: the transcript read fails, and because the composer draws no rules the Chat pane has no notice row of its own, so the status row says the failure, as it has said the ask the whole session. The operator leaves with `Ctrl+D` twice, reads the constants the turns measured and the JSON inbox the session left.
+On the short body the operator drops the chat bot from a second shell and, with the composer at rest, presses `r`: the transcript read fails, and because the composer draws no rules the Chat pane has no notice row of its own, so the status bar says the failure at its right end. The operator leaves with `Ctrl+D` twice, reads the constants the turns measured and the JSON inbox the session left.
 
 ### Why This Matters
 
-A phone over SSH shows about 46 columns by 36 rows in portrait and 92 by 12 in landscape, and a screen that laid the desktop out at those sizes would put the one row the operator needs behind the keyboard or off the pane. The dock is the bargain portrait makes: the list gives up six rows so the selected row's facts stay inside the bottom of the frame, where a phone's keyboard leaves them alone. The landscape body is the opposite bargain: seven rows cannot spare the dock's six, so the composer drops its rules to one bare row and the caption goes with them, because a reply the reader can see is worth more than the count of the replies it cannot.
+A phone over SSH shows about 46 columns by 36 rows in portrait and 92 by 12 in landscape, and a screen that laid the desktop out at those sizes would put the one row the operator needs behind the keyboard or off the pane. The dock is the bargain portrait makes: the list gives up six rows so the selected row's facts stay inside the bottom of the frame, where a phone's keyboard leaves them alone. The landscape body is the opposite bargain: eight text rows cannot spare the dock's six, so the composer drops its rules to one bare row, because a reply the reader can see is worth more than the count of the replies it cannot.
 
-The status row is the third bargain. On a body that short there is no notice row above the composer to carry a failure, and there is no folded ask row anywhere below the sidebar's width, so both move to the status row; an ask said twice or a failure said nowhere would either double-charge the operator for one question or leave them typing into a read that never lands.
+The status bar is the third bargain. On a pane that short there is no notice row above the composer to carry a failure, so the failure moves to the status bar's right end. The ask is never said there: the tab strip counts it as `2 Inbox (1)` and the Activity title counts it again, so one question is never charged twice on one row.
 
 ---
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove the two phone sizes draw the frames the constants promise: the portrait dock of four detail lines under a rule, the answer panel docked at the bottom of the main pane, the landscape body of seven rows with the composer as one bare row, and the ask and a chat read failure said in the status row on a short body.
+- Objective: Prove the two phone sizes draw the frames the constants promise: the portrait dock of four detail lines under a rule, the answer panel docked at the bottom of the main pane, the landscape pane of eight text rows with the composer as one bare row, and a chat read failure said on the status bar on a short body.
 - Real user request: `Show me my screen the way a phone sees it: the docked detail and the answer panel in portrait, the bare composer in landscape, and where the ask and a failed read are said.`
 - Prompt: `Show me my screen the way a phone sees it: the docked detail and the answer panel in portrait, the bare composer in landscape, and where the ask and a failed read are said.`
-- Expected execution process: build the release binary, park one needs-you item and send `hello` in the throwaway world, open the screen, resize to 46x36 and read the Activity dock, the Chat tab and the Inbox answer panel, resize to 92x12 and read the seven-row body, drop the chat bot and press `r` to fail the read, then leave with `Ctrl+D` twice and read the constants and the JSON inbox.
-- Expected signals: the dock's rule, four detail lines and blank row at 46x36; `● 1 needs you · Alt+2 → inbox` on the status row; the caption `pb-chat · 2 messages` with `❯ hello` and `• stub done` above the composer's top rule; the panel's `  1. ship now`, `  2. wait for review`, `  3. Deny` and `  4. Type an answer…` under one rule at the bottom of the main pane; at 92x12 the seven-row body with the composer as one bare row and `• stub done` in view; `✗ pb-chat is not a bot in this repository.` on the status row after the failed read; `  Messages from the last successful read stay on screen.` under the turns; `❯ bot-unknown: pb-chat` at rest with no `Enter type` in footer line 1; the constants printed with their lines; the item still open in the JSON.
+- Expected execution process: build the release binary, park one needs-you item and send `hello` in the throwaway world, open the screen, resize to 46x36 and read the Activity dock, the Chat tab and the Inbox answer panel, resize to 92x12 and read the eight-row pane, drop the chat bot and press `r` to fail the read, then leave with `Ctrl+D` twice and read the constants and the JSON inbox.
+- Expected signals: the dock's rule, four detail lines and blank row at 46x36; `Activity · 1 needs you` opening the Activity title and no count on the status bar; the chat title `pb-chat · 2 messages` on the pane's rule with `❯ hello` and `• stub done` above the composer's top rule; the panel's `  1. ship now`, `  2. wait for review`, `  3. Deny` and `  4. Type an answer…` under one rule at the bottom of the main pane; at 92x12 the eight text rows with the composer as one bare row and `• stub done` in view; `✗ pb-chat is not a bot in this repository.` at the status bar's right end after the failed read; `  Messages from the last successful read stay on screen.` under the turns; `❯ bot-unknown: pb-chat` at rest with no `Enter type` on the status bar; the constants printed with their lines; the item still open in the JSON.
 - Desired user-visible outcome: the operator sees a phone-sized frame keep the selected row, the newest reply and the one question that waits on them exactly where a phone can reach, and sees a failed read say itself where the short body still has room.
 - Pass/fail: PASS if the portrait dock, the answer panel, the landscape bare row and the status-row lines draw as named, the newest turn stays above the composer at both sizes, and the constants match the frames. FAIL if a size draws another size's frame, a detail or a reply is cut where the turn says it is whole, the panel draws without its rule or its numbered rows, the failed read leaves no line, or the constants disagree with the turns.
 
@@ -99,14 +99,14 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- 46 columns by 36 rows dock the selected row's detail
 
 - Action: resize the terminal window to 46 columns by 36 rows, press `Alt+1`, and wait for the Activity read to land.
-- Expected: the body is 31 rows, the terminal's rows less the five chrome rows, and the pane's last six rows are the dock: one rule row of `─` across the pane, the selected row's detail on the four lines under it and a blank row that keeps the detail off the status row.
-- Expected: the list draws alone above the rule in the 23 rows the dock leaves, because 46 columns is under the 100 the detail column needs and 31 body rows are over the 28 a dock needs.
-- Expected: the status row reads `● 1 needs you · Alt+2 → inbox`, because the row is too narrow to hold the working count beside the notice and drops the count whole, and the folded ask row itself draws only beside the bots sidebar, which needs 132 columns.
+- Expected: the pane holds 32 text rows, the terminal's rows less the tab strip, the status bar and the pane's two rules, and the pane's last six text rows are the dock: one rule row of `─` across the text, the selected row's detail on the four lines under it and a blank row that keeps the detail off the pane's bottom rule.
+- Expected: the list draws alone above the rule in the 26 rows the dock leaves, because 46 columns is under the 100 the detail column needs and 32 text rows are over the 28 a dock needs.
+- Expected: the Activity pane's title opens with `Activity · 1 needs you`, cut with `…` where the 46 columns run out, and the status bar holds keys alone, because the counts live on the title and the tab strip and never on the status bar.
 
 ### Turn 2 -- the Chat tab keeps the newest turn above the composer
 
-- Action: press `Alt+4` and wait for the caption to count two messages.
-- Expected: the caption reads `pb-chat · 2 messages` on the pane's first row with a blank row under it, and the two turns `❯ hello` and `• stub done`, each with one muted facts line under it, stand at the bottom of the transcript directly above the composer's top rule, because 46 columns is under the 80 that start a transcript at the top of its pane.
+- Action: press `Alt+4` and wait for the pane's title to count two messages.
+- Expected: the pane's rule carries the title `pb-chat · 2 messages`, and the two turns `❯ hello` and `• stub done`, each with one muted facts line under it, stand at the bottom of the transcript directly above the composer's top rule, because 46 columns is under the 80 that start a transcript at the top of its pane.
 - Expected: the composer draws its two rules and its row reads `❯   Message pb-chat`, and no folded ask row stands above the top rule.
 
 ### Turn 3 -- Inbox Enter docks the answer panel at the bottom of the main pane
@@ -118,27 +118,27 @@ rm -rf "$W" && unset -f penv pbots pui
 - Action: press `Esc`.
 - Expected: the panel closes, the list is laid out in the whole body again and the item's detail docks under its rule a second time.
 
-### Turn 4 -- 92 columns by 12 rows draw the seven-row body and the bare composer
+### Turn 4 -- 92 columns by 12 rows draw eight text rows and the bare composer
 
 - Action: press `Alt+4`, then resize the terminal window to 92 columns by 12 rows.
-- Expected: the body holds seven rows: the five transcript rows that carry `❯ hello` and `• stub done` whole with their facts lines, one blank row, and the composer as the body's seventh row, one bare row with no rule above or below it, because seven body rows are under the eight the composer's rules and the caption need.
-- Expected: no caption draws above the transcript and no detail docks anywhere, because seven body rows are under the 28 a dock needs, and the newest turn stays in view above the bare row, because 92 columns is over the 80 but seven rows are under the 20 the top form needs.
-- Expected: the status row reads `● 1 needs you · Alt+2 → inbox` at its right edge, with the working count at its left, because the folded ask row still draws only beside the sidebar.
+- Expected: the pane holds eight text rows under its titled rule: the transcript rows that carry `❯ hello` and `• stub done` whole with their facts lines, a blank row, and the composer as the last text row, one bare row with no rule above or below it, because eight text rows are under the nine the composer's rules need.
+- Expected: no detail docks anywhere, because eight text rows are under the 28 a dock needs, and the newest turn stays in view above the bare row, because 92 columns is over the 80 but eight rows are under the 22 the top form needs.
+- Expected: the status bar names no count and no notice; the tab strip's `2 Inbox (1)` carries the ask.
 
-### Turn 5 -- a chat read failure on the short body is said in the status row
+### Turn 5 -- a chat read failure on the short body is said on the status bar
 
-- Action: in a second shell, set `W` to the world path step 1 printed and run `git -C "$W/checkout" rm -rq bots/pb-chat && git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -qm drop; echo "exit=$?"`. Back in the screen, press `r`.
+- Action: in a second shell, set `W` to the world path step 1 printed and run `git -C "$W/checkout" rm -rq bots/pb-chat && git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -qm drop; echo "exit=$?"`. Back in the screen, press `Esc` if the composer is typing, because a typed `r` is text, then press `r`.
 - Expected: the drop prints `exit=0`, and the transcript read fails, because the runtime refuses the conversation of a bot the checkout no longer defines.
-- Expected: the status row reads `✗ pb-chat is not a bot in this repository.`, because on a short body the composer draws no rules, the Chat pane has no notice row of its own, and the status row carries the failure instead.
+- Expected: the status bar's right end reads `✗ pb-chat is not a bot in this repository.`, because on a short body the composer draws no rules, the Chat pane has no notice row of its own, and the status bar carries the failure instead.
 - Expected: the transcript keeps the turns of the last successful read and draws `  Messages from the last successful read stay on screen.` under them, so `• stub done` stays in view above the bare composer row.
 - Action: press `Esc`.
-- Expected: at rest the bare composer row reads `❯ bot-unknown: pb-chat`, and footer line 1 reads `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page` with no `Enter type`, because the read's refusal holds the composer and the main `Enter` row binds only while the composer is not held.
+- Expected: at rest the bare composer row reads `❯ bot-unknown: pb-chat`, and the status bar names `↑↓ scroll` with no `Enter type`, because the read's refusal holds the composer and the main `Enter` row binds only while the composer is not held.
 
 ### Turn 6 -- the constants the turns measured
 
-- Action: press `Ctrl+D`, read the status row, then press `Ctrl+D` again inside its two second window, and run the block's step 3.
-- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status row and does not quit, because the draft is empty.
-- Expected: the two `rg` lines print the size claims: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6 and `DOCK_LINES` 4 in `metrics.rs`, `COMPOSER_FRAMED_ROWS` 8 and `CHAT_ASK_ROWS` 28 beside them, and `TOP_COLS` 80 with `TOP_ROWS` 20 in `chat.rs`, each at the line the turns read the frame from.
+- Action: press `Ctrl+D`, read the status bar, then press `Ctrl+D` again inside its two second window, and run the block's step 3.
+- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` at the status bar's right end and does not quit, because the draft is empty.
+- Expected: the two `rg` lines print the size claims: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6 and `DOCK_LINES` 4 in `metrics.rs`, `COMPOSER_FRAMED_ROWS` 9 and `CHAT_ASK_ROWS` 28 beside them, and `TOP_COLS` 80 with `TOP_ROWS` 22 in `chat.rs`, each at the line the turns read the frame from.
 
 ### Turn 7 -- the item the session parked is still open
 
@@ -148,22 +148,22 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Expected
 
 - At 46x36 the Activity pane's last six rows are the dock: one rule row of `─`, four detail lines of the selected row and a blank row, with the list alone above it.
-- The status row reads `● 1 needs you · Alt+2 → inbox` at 46x36, and the working count stands beside it at 92x12.
-- At 46x36 the Chat tab draws the caption `pb-chat · 2 messages` and keeps `❯ hello` and `• stub done` above the composer's top rule, and the composer's row reads `❯   Message pb-chat`.
+- The Activity title opens with `Activity · 1 needs you` at 46x36, and the status bar names no count at either size.
+- At 46x36 the Chat tab draws the title `pb-chat · 2 messages` on its rule and keeps `❯ hello` and `• stub done` above the composer's top rule, and the composer's row reads `❯   Message pb-chat`.
 - Inbox Enter docks the answer panel under one rule at the bottom of the main pane, reading `Question` with `pb-ask` and its age, the question wrapped, and `  1. ship now`, `  2. wait for review`, `  3. Deny` and `  4. Type an answer…`; `Esc` gives the dock back.
-- At 92x12 the body is seven rows with no dock and no caption, the composer is one bare row with no rules, and `• stub done` stays in view.
-- The failed read draws `✗ pb-chat is not a bot in this repository.` on the status row, the stale note `  Messages from the last successful read stay on screen.` under the turns, and at rest `❯ bot-unknown: pb-chat` in the bare composer with no `Enter type` in footer line 1.
-- The constants print: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6, `DOCK_LINES` 4, `COMPOSER_FRAMED_ROWS` 8, `CHAT_ASK_ROWS` 28, `TOP_COLS` 80, `TOP_ROWS` 20.
+- At 92x12 the pane holds eight text rows with no dock, the composer is one bare row with no rules, and `• stub done` stays in view.
+- The failed read draws `✗ pb-chat is not a bot in this repository.` at the status bar's right end, the stale note `  Messages from the last successful read stay on screen.` under the turns, and at rest `❯ bot-unknown: pb-chat` in the bare composer with no `Enter type` on the status bar.
+- The constants print: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6, `DOCK_LINES` 4, `COMPOSER_FRAMED_ROWS` 9, `CHAT_ASK_ROWS` 28, `TOP_COLS` 80, `TOP_ROWS` 22.
 - The JSON inbox holds the one item open with its question and both options.
 
 ### Evidence
 
-Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule, its four detail lines and the status row's notice; the Chat tab at 46x36 with the caption and the two turns above the composer's top rule; the open answer panel at 46x36 with its rule and its numbered rows; the seven-row Chat body at 92x12 with the bare composer; the frame after the failed read with the status row's failure and the stale note; and the held bare composer at rest with footer line 1. Keep the build's `exit=0`, the park's `exit=5`, the send's `exit=0`, both `rg` exits and the JSON inbox read.
+Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule, its four detail lines and the Activity title's count; the Chat tab at 46x36 with the titled rule and the two turns above the composer's top rule; the open answer panel at 46x36 with its rule and its numbered rows; the eight-row Chat pane at 92x12 with the bare composer; the frame after the failed read with the status bar's failure and the stale note; and the held bare composer at rest with the status bar. Keep the build's `exit=0`, the park's `exit=5`, the send's `exit=0`, both `rg` exits and the JSON inbox read.
 
 ### Pass / Fail
 
-- **Pass**: the portrait dock, the answer panel, the landscape bare row and the status-row lines draw as named, the newest turn stays above the composer at both sizes, the failed read says itself in the status row and holds the composer at rest, and the constants match the frames the turns read.
-- **Fail**: a size draws another size's frame, a detail or a reply is cut where the turn says it is whole, the panel draws without its rule or its numbered rows, the caption or the dock survives at 92x12, the failed read leaves no line or draws a notice row the short body cannot hold, or the constants disagree with the turns.
+- **Pass**: the portrait dock, the answer panel, the landscape bare row, the titles and the status bar draw as named, the newest turn stays above the composer at both sizes, the failed read says itself on the status bar and holds the composer at rest, and the constants match the frames the turns read.
+- **Fail**: a size draws another size's frame, a detail or a reply is cut where the turn says it is whole, the panel draws without its rule or its numbered rows, a dock or composer rules survive at 92x12, the failed read leaves no line or draws a notice row the short body cannot hold, or the constants disagree with the turns.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage
@@ -172,7 +172,7 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 2. The screen opens on the no-bot welcome: the first status read failed. Run `pbots status --json` and read its exit before resizing.
 3. The park exits other than 5: the decision marker was not read. Read the bot's prompt in `$W/checkout/bots/pb-ask/BOT.md` and confirm the `STUB:decide=` and both `STUB:option=` lines are there.
 4. The dock never draws after the resize: the window did not take the resize, because nothing is drawn until a resize arrives. Resize again and read the size the terminal reports; inside tmux run `tmux resize-window -t <window> -x 46 -y 36`.
-5. The status row carries no needs-you notice: the inbox read has not landed, the item expired or a panel covers the row. Press `r`, wait for the read, and close any panel before reading the row.
+5. The Activity title carries no needs-you count: the inbox and activity reads have not landed, or the item expired. Press `r` and wait for the read before reading the title.
 6. The answer panel draws no numbered rows: the item's options did not reach the overlay. Run `pbots inbox --json` and read the `options` the item carries.
 7. The failed read never draws: the drop was not committed, so the checkout still defines the bot. Run `git -C "$W/checkout" log --oneline -1` and confirm the `drop` commit.
 8. The composer keeps `Message pb-chat` at rest after the failed read: the read's refusal was not one the composer holds. Read `HELD_REASONS` in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` and confirm `bot-unknown` is among them.
@@ -193,12 +193,12 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `DOCK_FROM_ROWS` 28 at 49, `DOCK_ROWS` 6 at 53, `DOCK_LINES` 4 at 57, `COMPOSER_FRAMED_ROWS` 8 at 78 and `CHAT_ASK_ROWS` 28 at 82 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 45, `TOP_ROWS` 20 at 48, `from_the_top` at 79 and the pane assembly at 394 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `DOCK_FROM_ROWS` 28 at 54, `DOCK_ROWS` 6 at 58, `DOCK_LINES` 4 at 62, `COMPOSER_FRAMED_ROWS` 9 at 86 and `CHAT_ASK_ROWS` 28 at 90 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 49, `TOP_ROWS` 22 at 53, `from_the_top` at 92 and the pane assembly at 569 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs` | The dock geometry: `docked` at 95 and the dock rectangle at 107 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs` | Draws the dock's rule, its four detail lines and the blank row under them |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs` | `dock` at 178, the panel content at 231, the numbered replies at 350 and `title` at 423 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | `chat_composer_framed` at 100, `chat_captioned` at 112, `chat_ask_item` at 122 and `chat_notice` at 147 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | `chat_composer_framed` at 99, `chat_ask_item` at 111 and `chat_notice` at 136 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs` | `read_failure_text` at 112 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs` | `wrap` at 157 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The failure line at 44, the lead order at 143 and the notice beside the count at 227 |

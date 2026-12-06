@@ -60,7 +60,7 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::PrevTab,
         label: "[ ] cycle",
         description: "Go to the previous or the next tab",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Main,
@@ -69,7 +69,7 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::NextTab,
         label: "[ ] cycle",
         description: "Go to the previous or the next tab",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Main,
@@ -222,7 +222,7 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::PrevTab,
         label: "[ ] cycle",
         description: "Go to the previous or the next tab",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Inbox,
@@ -231,7 +231,7 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::NextTab,
         label: "[ ] cycle",
         description: "Go to the previous or the next tab",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Inbox,
@@ -456,7 +456,7 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::HelpPageUp,
         label: "PgUp/PgDn page",
         description: "Move up or down one page",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Help,
@@ -465,7 +465,7 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::HelpPageDown,
         label: "PgUp/PgDn page",
         description: "Move up or down one page",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Help,

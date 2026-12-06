@@ -17,8 +17,8 @@ use super::plain_look;
 use super::reads::refresh;
 use crate::ids::{BotId, ItemId};
 use crate::state::{
-    activity_key, activity_keys, filtered_view, inbox_keys, next_needs_you, routine_keys,
-    selected_row, DrillOrigin, Effect, OverlayView, State, Toast, TOAST_MS,
+    activity_key, activity_keys, activity_row_keys, filtered_view, inbox_keys, next_needs_you,
+    routine_keys, selected_row, DrillOrigin, Effect, OverlayView, State, Toast, TOAST_MS,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -352,10 +352,15 @@ pub(super) fn open_waiting_after(state: &mut State, after: Option<&ItemId>) -> V
 
 /// Shows the next or the previous bot in the bots column's order, wrapping.
 pub fn show_bot_step(state: &mut State, forward: bool) -> Vec<Effect> {
-    match crate::state::step_bot(state, forward) {
-        Some(bot) => show_bot(state, &bot),
-        None => Vec::new(),
+    // A list with no row for the next bot keeps its selection, so the walk moves on to the bot
+    // after it rather than stalling where it stands.
+    for bot in crate::state::step_order(state, forward) {
+        let effects = show_bot(state, &bot);
+        if crate::state::shown_bot(state) == Some(bot.as_str()) {
+            return effects;
+        }
     }
+    Vec::new()
 }
 
 /// Shows one bot in the main pane: on the Chat tab its conversation, and on a list tab the first row
@@ -375,9 +380,11 @@ pub fn show_bot(state: &mut State, bot: &str) -> Vec<Effect> {
             super::chat::choose_chat_bot(state, BotId(bot.to_string()))
         }
         Tab::Activity => {
-            let key = activity_keys(state).into_iter().find(|key| match key {
+            // A row a folded group holds is found too, and selecting it opens the group.
+            let key = activity_row_keys(state).into_iter().find(|key| match key {
                 crate::state::ActivityKey::Run { bot_id, .. }
                 | crate::state::ActivityKey::Slot { bot_id, .. } => bot_id == bot,
+                crate::state::ActivityKey::Heading { .. } => false,
             });
             if let Some(key) = key {
                 state.activity_view.selected = Some(key);

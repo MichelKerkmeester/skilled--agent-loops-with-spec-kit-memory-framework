@@ -2,8 +2,8 @@
 // MODULE: State Chip Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The needs-you and failed glyphs stand on a one-cell chip in a list row, while the detail, the
-//! dock, the sidebar and a screen that keeps no fill draw the bare glyph.
+//! The needs-you and failed glyphs draw in their state's ink with no chip behind them, in a list
+//! row as in the detail, the dock and the sidebar, and a screen that keeps no fill draws the same.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -109,7 +109,7 @@ fn list_geometry(state: &State) -> Geometry {
 /// The column of bots, present where the body is wide enough to spare it and has read one.
 fn sidebar_of(size: &str, state: &State) -> Rect {
     let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
-    split_body(body, state.sidebar())
+    split_body(body, state.column_width())
         .sidebar
         .unwrap_or_else(|| panic!("{size} draws no sidebar column"))
 }
@@ -134,23 +134,35 @@ fn glyph_cells(cells: &Buffer, rect: Rect, glyphs: &[char]) -> Vec<(u16, u16)> {
     found
 }
 
-/// Asserts a cell draws its glyph on the chip's own fill and ink.
-fn assert_on_chip(size: &str, case: &str, cells: &Buffer, x: u16, y: u16, fill: Color, ink: Color) {
+/// Asserts a cell draws its glyph in its state's ink on no chip: on the page in the state's own
+/// colour, which is the colour the chip once filled with, and on a band in an ink the band keeps.
+fn assert_on_chip(
+    size: &str,
+    case: &str,
+    cells: &Buffer,
+    x: u16,
+    y: u16,
+    fill: Color,
+    _ink: Color,
+) {
+    assert_off_chip(size, case, cells, x, y);
     let drawn = &cells[(x, y)];
-    assert_eq!(
-        drawn.bg,
-        fill,
-        "{case} at {size} ({x},{y}) draws {:?} on {:?}, not its chip's fill {fill:?}",
-        drawn.symbol(),
-        drawn.bg
-    );
-    assert_eq!(
-        drawn.fg,
-        ink,
-        "{case} at {size} ({x},{y}) draws {:?} in {:?}, not its chip's ink {ink:?}",
-        drawn.symbol(),
-        drawn.fg
-    );
+    if drawn.bg == Color::Reset {
+        assert_eq!(
+            drawn.fg,
+            fill,
+            "{case} at {size} ({x},{y}) draws {:?} in {:?}, not its state's ink {fill:?}",
+            drawn.symbol(),
+            drawn.fg
+        );
+    } else {
+        assert_ne!(
+            drawn.fg,
+            Color::Reset,
+            "{case} at {size} ({x},{y}) draws {:?} on a band in the page's ink",
+            drawn.symbol()
+        );
+    }
 }
 
 /// Asserts a cell stands on neither chip's fill.
@@ -221,9 +233,9 @@ fn focus_cell(size: &str, case: &str, cells: &Buffer, list: Rect) -> (u16, u16) 
 // 3. THE TEST
 // ───────────────────────────────────────────────────────────────────
 
-/// The needs-you and failed glyphs of a list row stand on a one-cell chip, the same row keeps its
-/// chip on the selection band, and the inbox detail, the sidebar and every screen that keeps no
-/// fill draw the bare glyph.
+/// The needs-you and failed glyphs of a list row draw in their state's ink on no chip, the same
+/// row on the selection band keeps an ink of its own, and the inbox detail, the sidebar and every
+/// screen that keeps no fill draw the bare glyph.
 #[test]
 fn dl_09_needs_you_and_failed_glyphs_sit_on_a_chip() {
     for (cols, rows) in SIZES {
@@ -251,6 +263,14 @@ fn dl_09_needs_you_and_failed_glyphs_sit_on_a_chip() {
             FAILED_CHIP,
             FAILED_INK,
         );
+        // The Done group draws folded until the selection opens it, so its row is read with the
+        // heading selected.
+        let mut opened = reading(cols, rows, Tab::Activity);
+        opened.activity_view.selected = Some(bots_tui::state::ActivityKey::Heading {
+            group: "done".to_string(),
+        });
+        let cells = shell(&opened, &colour());
+        let list = list_geometry(&opened).list;
         let done = glyph_cells(&cells, list, &[DONE]);
         assert!(
             !done.is_empty(),

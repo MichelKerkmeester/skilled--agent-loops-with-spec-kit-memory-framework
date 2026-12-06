@@ -118,7 +118,7 @@ fn io_25_filter_that_matches_nothing_says_so() {
     let drawn = frame(&state);
     let rows: Vec<&str> = drawn.lines().collect();
     assert_eq!(
-        rows[2].trim_end(),
+        in_pane(rows[2]),
         " Nothing matches zzz.",
         "the body's first row does not name the filter the miss came from:\n{drawn}"
     );

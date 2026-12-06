@@ -1,0 +1,6 @@
+Red: once the tab strip carried the read age, a drill from Activity to the Inbox lost its
+"from Activity" crumb at 80 columns, so nothing said where Esc returns.
+cargo test --locked --test render_keys
+thread 'tx_24_a_drill_to_the_inbox_returns_after_the_prompt_closes' panicked at tests/render_keys.rs:2873:5:
+assertion failed: draw(&state, 80, 24)[0].contains("from Activity")
+Fix: tab_bar::row lets the read age, which is no warning, give way to the crumb on a full row.

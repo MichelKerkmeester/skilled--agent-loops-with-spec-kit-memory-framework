@@ -1,0 +1,6 @@
+# Review r2 F3 red: the panic hook body moved into panic_restore() unchanged, a stand-in interposer, the terminal lent through run_outside
+# cargo test --locked --lib a_panic_while
+test terminal::tests::a_panic_while_the_terminal_is_lent_leaves_the_interposer_in ... FAILED
+thread 'terminal::tests::a_panic_while_the_terminal_is_lent_leaves_the_interposer_in' (297586686) panicked at src/terminal.rs:1353:9:
+a panic while the terminal was lent took the interposer out
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 579 filtered out; finished in 0.00s

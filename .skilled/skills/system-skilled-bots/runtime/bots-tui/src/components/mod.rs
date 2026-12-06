@@ -7,7 +7,6 @@
 /// One activity row: the focus mark, the state marker and the three columns.
 pub mod activity_row;
 /// The sentence counting the items waiting on an answer.
-pub mod banner;
 /// The draft box under the transcript: its rule, prompt, hint and caret.
 pub mod composer;
 /// The detail column every pane draws for its selected row.

@@ -1,7 +1,7 @@
 ---
 title: "BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields"
-description: "This scenario proves that at 90x30 with a row selected `d` covers the whole body with the row's detail and `d` or Esc closes it, that from 100 columns the detail column already draws beside the list and `d` does nothing, that from 28 body rows the list docks four detail lines under a rule at the pane's bottom, and that on the Chat tab with no draft `d` docks the conversation's fields panel under the transcript and `d` or Esc closes it."
-version: 1.0.2.0
+description: "This scenario proves that at 90x30 with a row selected `d` covers the whole body with the row's detail and `d` or Esc closes it, that from 100 columns the detail pane already draws beside the list and `d` does nothing, that from 28 text rows the list docks four detail lines under a rule at the pane's bottom, and that on the Chat tab with no draft `d` docks the conversation's fields panel under the transcript and `d` or Esc closes it."
+version: 1.0.3.0
 ---
 
 # BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields
@@ -26,7 +26,7 @@ The detail is one fact set with three places to draw, and each place serves a di
 - Real user request: `Show me d opens the selected row's detail over the body, that it does nothing once the detail column draws, that a tall narrow list docks four of its lines, and that on Chat it docks the conversation's fields.`
 - Prompt: `Show me d opens the selected row's detail over the body, that it does nothing once the detail column draws, that a tall narrow list docks four of its lines, and that on Chat it docks the conversation's fields.`
 - Expected execution process: build the release binary, build the throwaway world with two bots, park one item with the second bot, open the screen at 90x30, do the eight turns in it, leave with Ctrl+D twice, then read the inbox and the transcript the park wrote.
-- Expected signals: the Activity list holding the caption `1 needs you`, the heading `Needs you 1` and the pb-ask row with the parked question under its name; the page over the whole body after `d`, naming `pb-ask`, carrying `● 1 needs you`, the question and `Waiting for your answer · Alt+2 → inbox`, with `d/Esc close` on footer line 1; the list back after Esc and after a second `d`; the detail column beside the list at 110 columns with `d` changing nothing; the rule row and the four dock lines at 90x40, the third reading `Waiting for your answer · Alt+2 → inbox`; the fields panel under the transcript on Chat with its `Detail` line, `conversation` and `default bot` naming `pb-ask`, a `messages` field reading `2` and `answer in` reading `Inbox, Alt+2`; `screen exit=0`; and the inbox read holding one item whose `state` reads `open`.
+- Expected signals: the Activity pane titled `Activity · 1 needs you` on its rule, the heading `Needs you 1` and the pb-ask row with the parked question under its name; the page over the whole body after `d`, titled `pb-ask · 1 needs you` on its rule, the question and `Waiting for your answer · Alt+2 → inbox`, with `d/Esc close` on the status bar; the list back after Esc and after a second `d`; the detail pane beside the list at 110 columns with `d` changing nothing; the dock's rule and its four lines at 90x40, the third reading `Waiting for your answer · Alt+2 → inbox`; the fields panel under the transcript on Chat with its `Detail` line, `conversation` and `default bot` naming `pb-ask`, a `messages` field reading `2` and `answer in` reading `Inbox, Alt+2`; `screen exit=0`; and the inbox read holding one item whose `state` reads `open`.
 - Desired user-visible outcome: the operator sees the selected row's detail in the form the frame has room for at every size, the conversation's fields on demand on Chat, and the same two keys closing each view.
 - Pass/fail: PASS if every named string appears in the turn named for it, the page covers the body at 90x30 and Esc and `d` each close it, the column stands beside the list at 110 columns and `d` changes nothing there, the dock draws its rule and four lines at 90x40, the fields panel docks under the transcript on Chat and Esc and `d` each close it, and the inbox read holds the parked item open. FAIL if the page draws beside the list instead of over it, a closer leaves the page or the panel open, `d` opens the page at 110 columns, the dock is missing at 90x40 or does not hold four lines, the fields panel opens with a draft typed or names the wrong conversation, or the item reads answered.
 
@@ -40,7 +40,7 @@ The detail is one fact set with three places to draw, and each place serves a di
 
 Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a chat send whose ancestry names an executor.
 
-> **The sizes matter.** Open the terminal at 90 columns by 30 rows before the first turn: a terminal window resize, or under tmux `tmux resize-window -x 90 -y 30`. At 90 columns the body draws no detail column, and 30 rows is under the 28 body rows a dock needs, so the list stands alone and `d` is bound.
+> **The sizes matter.** Open the terminal at 90 columns by 30 rows before the first turn: a terminal window resize, or under tmux `tmux resize-window -x 90 -y 30`. At 90 columns the body draws no detail column, and the 26 text rows a 30-row terminal leaves are under the 28 a dock needs, so the list stands alone and `d` is bound.
 
 > **No live state.** The world holds two bots, `pb-chat` and `pb-ask`, in a throwaway checkout, and the stub executor parks the ask, so no read here touches a real bot.
 
@@ -90,35 +90,35 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: with the terminal at 90 columns by 30 rows, run the block. When the first reads have landed, press `Alt+1`, then press `Down` once.
 - Expected: the park printed `exit=5`, the screen opens on the Chat tab with pb-ask chosen, because the park was the last chat this checkout recorded, and `Alt+1` marks `1 Activity` active in the tab row `1 Activity`, `2 Inbox`, `3 Routines`, `4 Chat`.
-- Expected: the Activity list's first line reads `1 needs you`, the group heading under it reads `Needs you 1`, and the row's name line names `pb-ask` with the row's age at its right end.
+- Expected: the Activity pane's rule carries the title `Activity · 1 needs you`, the group heading on the first text row reads `Needs you 1`, and the row's name line names `pb-ask` with the row's age at its right end.
 - Expected: under the name line the row draws the parked question `Ship the release notes now or wait for review?`.
 
 ### Turn 2 -- `d` covers the whole body with the row's detail
 
 - Action: press `d`.
-- Expected: the caption, the heading and the rows are gone: the body draws the row's detail page alone, from the body's first row to its last, and the five chrome bands around it stay.
-- Expected: the page's first line names `pb-ask` and carries `● 1 needs you`.
+- Expected: the heading and the rows are gone: the pane draws the row's detail page alone, from its first text row to its last, and the tab strip and the status bar around it stay.
+- Expected: the pane's rule carries the title `pb-ask · 1 needs you`, the bot and what it does now.
 - Expected: the page shows the parked question `Ship the release notes now or wait for review?` and, under it, the line `Waiting for your answer · Alt+2 → inbox`.
 - Expected: the facts line carries `asked` with the row's age and its date, and the line under it names the run's actor.
-- Expected: the footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2.
+- Expected: the status bar reads `d/Esc close` and then `Ctrl+D exit`.
 
 ### Turn 3 -- `d` and Esc each close the page
 
 - Action: press Esc, then press `d`, then press `d`.
-- Expected: Esc closes the page and the list returns with `pb-ask` still selected, the caption `1 needs you` and the row's question under its name.
+- Expected: Esc closes the page and the list returns with `pb-ask` still selected, the title `Activity · 1 needs you` and the row's question under its name.
 - Expected: the first `d` opens the page again and the second closes it the same way, so both closers land on the same list with the same row.
 
 ### Turn 4 -- from 100 columns the detail column draws and `d` does nothing
 
 - Action: resize the terminal window to 110 columns by 30 rows; under tmux, run `tmux resize-window -x 110 -y 30`.
-- Expected: the list keeps its caption, heading and rows, and the selected row's detail draws beside it as a column: the same facts the page drew, standing beside the rows with no rule between the list and the column.
+- Expected: the list keeps its title, heading and rows, and the selected row's detail draws beside it in a pane of its own, titled `pb-ask · 1 needs you` on its rule, one blank column past the list's rule.
 - Expected: pressing `d` now changes nothing: no page opens and the frame keeps the column.
 - Expected: the source agrees with the frame. The list's `d` row carries the `NoDetailColumn` condition, and the column draws from 100 columns, `DETAIL_FROM` in `metrics.rs`, so at 110 columns the condition fails and `d` matches no row.
 
 ### Turn 5 -- at 28 body rows or more the list docks four detail lines under a rule
 
 - Action: resize the terminal window to 90 columns by 40 rows; under tmux, run `tmux resize-window -x 90 -y 40`.
-- Expected: the body now holds 35 rows, 40 less the 5 chrome rows, so the list keeps its rows and the pane's bottom draws a rule row with four detail lines of the selected row under it and a blank row under those.
+- Expected: the pane now holds 36 text rows, 40 less the tab strip, the status bar and the pane's two rules, so the list keeps its rows and the pane's bottom draws a rule row with four detail lines of the selected row under it and a blank row under those.
 - Expected: the dock's first line names `pb-ask` and carries `needs you` with the row's age after a `·`.
 - Expected: the dock's second line carries the parked question `Ship the release notes now or wait for review?` behind the needs-you mark `●`.
 - Expected: the dock's third line reads `Waiting for your answer · Alt+2 → inbox`.
@@ -130,7 +130,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: Esc leaves typing and the composer reads `❯ Enter to type`, because while a message is typed `d` is a letter of the draft and opens nothing.
 - Expected: `d` docks the fields panel at the pane's bottom under one rule, and the transcript and the composer keep the rows above it.
 - Expected: the panel's first line reads `Detail`, and the fields under it read `conversation` and `default bot` with `pb-ask`, a `messages` field reading `2`, a `last reply` field naming `pb-ask` and `needs you` with the reply's clock, `run` and `item` fields carrying the parked run's ids, and `answer in` reading `Inbox, Alt+2`.
-- Expected: the footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2.
+- Expected: the status bar reads `d/Esc close` and then `Ctrl+D exit`.
 
 ### Turn 7 -- `d` and Esc each close the fields panel
 
@@ -141,21 +141,21 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 8 -- the screen exits and the parked item is still open
 
 - Action: press `Ctrl+D`, read the hint, then press `Ctrl+D` again inside its two second window.
-- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status row and the screen stays, because the draft is empty.
+- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` at the status bar's right end and the screen stays, because the draft is empty.
 - Expected: the second `Ctrl+D` leaves the screen with `screen exit=0`, and the read steps print a JSON inbox whose `items` array holds one row with `state` reading `open`, and a transcript whose newest message starts `needs you: `.
 
 ### Expected
 
-- The park printed `exit=5`, and the Activity list holds the caption `1 needs you`, the heading `Needs you 1` and the pb-ask row with `Ship the release notes now or wait for review?` under its name.
-- `d` at 90x30 covers the whole body with the page naming `pb-ask`, carrying `● 1 needs you`, the question and `Waiting for your answer · Alt+2 → inbox`, and Esc and `d` each close it.
-- From 100 columns the detail column draws beside the list and `d` does nothing.
-- At 35 body rows the list docks a rule row and four detail lines, the third reading `Waiting for your answer · Alt+2 → inbox`.
+- The park printed `exit=5`, and the Activity pane is titled `Activity · 1 needs you`, the heading `Needs you 1` and the pb-ask row with `Ship the release notes now or wait for review?` under its name.
+- `d` at 90x30 covers the whole body with the page titled `pb-ask · 1 needs you` on its rule, the question and `Waiting for your answer · Alt+2 → inbox`, and Esc and `d` each close it.
+- From 100 columns the detail pane draws beside the list and `d` does nothing.
+- At 36 text rows the list docks a rule row and four detail lines, the third reading `Waiting for your answer · Alt+2 → inbox`.
 - On the Chat tab with no draft `d` docks the fields panel with its `Detail` line and its fields, and Esc and `d` each close it.
 - The screen leaves on the second Ctrl+D with `screen exit=0`, and the inbox read holds one item whose `state` reads `open`.
 
 ### Evidence
 
-Each turn's screen text as it appeared: the Activity list with the parked row in turn 1, the page over the whole body with its footer in turn 2, the list after each close in turn 3, the column beside the list and the unchanged frame after `d` in turn 4, the dock's rule and its four lines in turn 5, the fields panel with its `Detail` line and its fields in turn 6, the pane after each close in turn 7, and the status row after the first Ctrl+D in turn 8. The whole terminal transcript of the command block, with the park's `exit=5`, the screen's `screen exit=0` and every other `exit=` line, is the record of the run.
+Each turn's screen text as it appeared: the Activity list with the parked row in turn 1, the page over the whole body with its footer in turn 2, the list after each close in turn 3, the pane beside the list and the unchanged frame after `d` in turn 4, the dock's rule and its four lines in turn 5, the fields panel with its `Detail` line and its fields in turn 6, the pane after each close in turn 7, and the status bar after the first Ctrl+D in turn 8. The whole terminal transcript of the command block, with the park's `exit=5`, the screen's `screen exit=0` and every other `exit=` line, is the record of the run.
 
 ### Pass / Fail
 

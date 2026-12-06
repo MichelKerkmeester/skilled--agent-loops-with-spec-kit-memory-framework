@@ -13,7 +13,7 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
-use crate::components::status_mark::{marker, state_chip};
+use crate::components::status_mark::{marker, state_color};
 use crate::model::{ActivityGroup, ActivityRow, ItemState, RunState};
 use crate::state::{activity_key, ActivityKey, State};
 use crate::style::look::{Look, Surface};
@@ -59,10 +59,84 @@ pub fn question(state: &State, row: &ActivityRow) -> Option<String> {
         .map(|item| printable(&item.question))
 }
 
+/// Why a failed or a stopped row ended, from a payload that carries it, and what it rests on.
+/// A payload with no reason, an older one, leaves the row on its one line.
+pub fn reason(row: &ActivityRow) -> Option<(String, Option<String>)> {
+    if !matches!(row.state, RunState::Failed | RunState::Stopped) {
+        return None;
+    }
+    let reason = printable(row.reason.as_deref()?.trim());
+    if reason.is_empty() {
+        return None;
+    }
+    let detail = row
+        .detail
+        .as_deref()
+        .map(|detail| printable(detail.trim()))
+        .filter(|detail| !detail.is_empty());
+    Some((reason, detail))
+}
+
+/// What a working row's run is doing, from a payload that carries its progress: the last event it
+/// printed and how long ago, then how much it has written, or that it has written nothing yet.
+pub fn progress(state: &State, look: &Look, row: &ActivityRow) -> Option<String> {
+    if row.state != RunState::Working {
+        return None;
+    }
+    let progress = row.progress.as_ref()?;
+    let Some(at) = progress.last_output_at.as_deref() else {
+        return Some("no output yet".to_string());
+    };
+    let event = progress
+        .last_event
+        .as_deref()
+        .map(|event| printable(event.trim()))
+        .filter(|event| !event.is_empty())
+        .unwrap_or_else(|| "output".to_string());
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    Some(format!(
+        "last {event} {} {separator} {}",
+        age(state.now, at),
+        bytes(progress.output_bytes)
+    ))
+}
+
+/// A byte count in the largest unit that keeps it at one decimal place or more.
+fn bytes(n: u64) -> String {
+    const KB: f64 = 1024.0;
+    let value = n as f64;
+    if value < KB {
+        format!("{n} B")
+    } else if value < KB * KB {
+        format!("{:.1} KB", value / KB)
+    } else {
+        format!("{:.1} MB", value / (KB * KB))
+    }
+}
+
+/// Whether a done row's run ended after the run the operator last saw for its bot. Before the
+/// first status read sets what was seen, no run counts as news.
+pub fn done_unseen(state: &State, row: &ActivityRow) -> bool {
+    if row.state != RunState::Done {
+        return false;
+    }
+    let Some(run) = row.run_id.as_deref() else {
+        return false;
+    };
+    state
+        .seen_runs
+        .iter()
+        .find(|(bot, _)| bot == &row.bot_id)
+        .is_some_and(|(_, seen)| run > seen.as_str())
+}
+
 /// How many display lines one activity row takes: its name line and, under a needs-you row, the
-/// question it waits on.
+/// question it waits on, under a failed or stopped row the reason it ended, or under a working row
+/// what its run is doing.
 pub fn activity_row_lines(state: &State, row: &ActivityRow) -> usize {
-    if row.state == RunState::NeedsYou && question(state, row).is_some() {
+    let asks = row.state == RunState::NeedsYou && question(state, row).is_some();
+    let doing = row.state == RunState::Working && row.progress.is_some();
+    if asks || doing || reason(row).is_some() {
         2
     } else {
         1
@@ -89,10 +163,20 @@ pub fn activity_row_line(
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     // The selected row is named by its focus glyph and by the weight of the name alone, so the row
     // still reads with no colour and with no background to spend on a mark.
+    let fresh = done_unseen(state, row);
     let name = if is_selected {
         text.patch(look.role(|roles| roles.row_band))
+    } else if fresh {
+        // A result not yet looked at takes the selected weight on its name, a weight and no ink,
+        // so it reads apart without colour.
+        text.patch(look.role(|roles| roles.row_selected))
     } else {
         text
+    };
+    let mark_style = if fresh {
+        look.role(|roles| roles.mark_done_unseen)
+    } else {
+        state_color(look, &row.state)
     };
     let focus = if is_selected {
         look.glyph(|glyphs| glyphs.focus_mark)
@@ -111,7 +195,7 @@ pub fn activity_row_line(
     let mut lines = vec![clip_spans(
         vec![
             Span::styled(format!("{focus} "), name),
-            Span::styled(marker(&row.state, look), state_chip(look, &row.state)),
+            Span::styled(marker(&row.state, look), mark_style),
             Span::styled(format!(" {bot}"), name),
             Span::styled(format!("{}{time}", " ".repeat(gap)), meta),
         ],
@@ -128,6 +212,24 @@ pub fn activity_row_line(
                 ellipsis,
             ));
         }
+    }
+    if let Some((reason, detail)) = reason(row) {
+        // The reason takes the quiet ink and the state's ink stays on the glyph above it.
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let text = match detail {
+            Some(detail) => format!("    {reason} {separator} {detail}"),
+            None => format!("    {reason}"),
+        };
+        lines.push(clip_spans(vec![Span::styled(text, meta)], width, ellipsis));
+    }
+    if let Some(doing) = progress(state, look, row) {
+        // What the run is doing sits under its name in the quiet ink, so the working glyph above
+        // stays the one moving thing on the row.
+        lines.push(clip_spans(
+            vec![Span::styled(format!("    {doing}"), meta)],
+            width,
+            ellipsis,
+        ));
     }
     lines
 }
@@ -194,5 +296,145 @@ mod tests {
         let quiet = row("digest", RunState::NeedsYou);
         assert_eq!(question(&state, &quiet), None);
         assert_eq!(activity_row_lines(&state, &quiet), 1);
+    }
+
+    /// The plain text of the lines one row draws at a width, the row unselected.
+    fn drawn(state: &State, row: &ActivityRow) -> Vec<String> {
+        let look = Look::new(
+            &crate::style::sheet::SHEET,
+            crate::style::look::Tier::C16,
+            false,
+            false,
+        );
+        let group = ActivityGroup::default();
+        activity_row_line(state, &look, &group, row, None, 40)
+            .iter()
+            .map(|line| {
+                line.spans
+                    .iter()
+                    .map(|span| span.content.as_ref())
+                    .collect()
+            })
+            .collect()
+    }
+
+    /// A failed or a stopped row carries the reason it ended on a second line, in the quiet ink, the
+    /// way a needs-you row carries its question.
+    #[test]
+    fn a_failed_or_stopped_row_says_why_on_its_second_line() {
+        let state = State::default();
+        for run in [RunState::Failed, RunState::Stopped] {
+            let mut ended = row("nightly", run.clone());
+            ended.reason = Some("timed out after 300s".to_string());
+            assert_eq!(activity_row_lines(&state, &ended), 2, "{run:?}");
+            let lines = drawn(&state, &ended);
+            assert_eq!(lines[1], "    timed out after 300s", "{run:?}");
+        }
+    }
+
+    /// A working row whose payload says what the run is doing draws that on a second line: the last
+    /// event the run printed, how long ago, and how much it has written.
+    #[test]
+    fn a_working_row_says_what_the_run_is_doing() {
+        use crate::model::RunProgress;
+        let state = State {
+            now: crate::model::parse_utc("2026-11-25T21:12:07.000Z").unwrap_or_default(),
+            ..State::default()
+        };
+        let mut live = row("nightly", RunState::Working);
+        live.progress = Some(RunProgress {
+            output_bytes: 2048,
+            last_output_at: Some("2026-11-25T21:12:04.000Z".to_string()),
+            last_event: Some("assistant".to_string()),
+        });
+        assert_eq!(activity_row_lines(&state, &live), 2);
+        assert_eq!(
+            drawn(&state, &live)[1],
+            "    last assistant 3s ago \u{b7} 2.0 KB"
+        );
+        live.progress = Some(RunProgress {
+            output_bytes: 0,
+            last_output_at: None,
+            last_event: None,
+        });
+        assert_eq!(drawn(&state, &live)[1], "    no output yet");
+        live.progress = Some(RunProgress {
+            output_bytes: 312,
+            last_output_at: Some("2026-11-25T21:12:04.000Z".to_string()),
+            last_event: None,
+        });
+        assert_eq!(
+            drawn(&state, &live)[1],
+            "    last output 3s ago \u{b7} 312 B"
+        );
+    }
+
+    /// A working row from a payload with no progress keeps its one line, and progress on a row that
+    /// is not working draws nothing.
+    #[test]
+    fn a_row_with_no_progress_keeps_one_line() {
+        use crate::model::RunProgress;
+        let state = State::default();
+        let live = row("nightly", RunState::Working);
+        assert_eq!(activity_row_lines(&state, &live), 1);
+        let mut done = row("nightly", RunState::Done);
+        done.progress = Some(RunProgress {
+            output_bytes: 10,
+            last_output_at: None,
+            last_event: None,
+        });
+        assert_eq!(activity_row_lines(&state, &done), 1);
+    }
+
+    /// A row from a payload with no reason keeps its one line, and a done row never draws one.
+    #[test]
+    fn a_row_with_no_reason_keeps_one_line() {
+        let state = State::default();
+        let older = row("nightly", RunState::Failed);
+        assert_eq!(activity_row_lines(&state, &older), 1);
+        assert_eq!(drawn(&state, &older).len(), 1);
+        let mut done = row("nightly", RunState::Done);
+        done.reason = Some("completed".to_string());
+        assert_eq!(activity_row_lines(&state, &done), 1);
+    }
+
+    /// A done row whose run the operator has not looked at takes a weight on its glyph and its name,
+    /// and drops it once the run is seen.
+    #[test]
+    fn a_done_run_not_yet_seen_draws_heavier() {
+        use ratatui::style::Modifier;
+        let look = Look::new(
+            &crate::style::sheet::SHEET,
+            crate::style::look::Tier::C16,
+            true,
+            false,
+        );
+        let mut state = State::default();
+        state
+            .seen_runs
+            .push(("nightly".to_string(), "r1".to_string()));
+        let mut done = row("nightly", RunState::Done);
+        done.run_id = Some("r2".to_string());
+        let group = ActivityGroup::default();
+        let lines = activity_row_line(&state, &look, &group, &done, None, 40);
+        let bold = |index: usize| {
+            lines[0].spans[index]
+                .style
+                .add_modifier
+                .contains(Modifier::BOLD)
+        };
+        assert!(bold(1), "the glyph is not heavier: {:?}", lines[0]);
+        assert!(bold(2), "the name is not heavier: {:?}", lines[0]);
+
+        done.run_id = Some("r1".to_string());
+        let lines = activity_row_line(&state, &look, &group, &done, None, 40);
+        assert!(!lines[0].spans[1]
+            .style
+            .add_modifier
+            .contains(Modifier::BOLD));
+        assert!(!lines[0].spans[2]
+            .style
+            .add_modifier
+            .contains(Modifier::BOLD));
     }
 }

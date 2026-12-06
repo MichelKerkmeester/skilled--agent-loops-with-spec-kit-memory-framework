@@ -161,6 +161,13 @@ impl EventSource for TerminalEvents {
         // A screen whose keys arrive from a pipe or a file has no terminal to hang up, so the watch
         // is asked for only when the keys come from a terminal.
         let watched = crate::terminal::input_is_terminal();
+        // While the screen follows the terminal's theme the interposer in front of crossterm takes
+        // the colour-scheme reports out of the input, and each one comes here as a message. A
+        // screen without the interposer never sets the sink and never hears a report.
+        let reports = tx.clone();
+        crate::input::set_report_sink(Box::new(move |dark| {
+            let _ = reports.send(Msg::ColorScheme { dark });
+        }));
         pump(
             &tx,
             self.clock.as_ref(),
@@ -169,7 +176,15 @@ impl EventSource for TerminalEvents {
             self.swallow,
             SWALLOW_LIMIT,
             crossterm::event::poll,
-            crossterm::event::read,
+            || {
+                let event = crossterm::event::read();
+                // crossterm reads the new size from the real terminal, and the pseudo-terminal in
+                // front of it takes the same size, so the two never disagree.
+                if let Ok(Event::Resize(..)) = event {
+                    crate::input::sync_size();
+                }
+                event
+            },
         );
     }
 }
@@ -277,7 +292,7 @@ fn pump(
         match poll(wait) {
             Ok(true) => {
                 let Ok(event) = read() else {
-                    let _ = tx.send(Msg::InputClosed);
+                    let _ = tx.send(closed_message(watched));
                     return;
                 };
                 if !admit(tx, event, &mut swallow, &mut candidate) {
@@ -288,7 +303,7 @@ fn pump(
             Ok(false) => {}
             // A poll error means the terminal went away, so the loop reports closed input.
             Err(_) => {
-                let _ = tx.send(Msg::InputClosed);
+                let _ = tx.send(closed_message(watched));
                 return;
             }
         }
@@ -298,6 +313,18 @@ fn pump(
             }
             last_tick = Instant::now();
         }
+    }
+}
+
+/// What a failed read or poll stands for: a hang-up when the terminal hung up, which ends the
+/// screen as the signal would, and closed input otherwise.
+fn closed_message(watched: bool) -> Msg {
+    if watched && crate::terminal::hung_up() {
+        Msg::Terminate {
+            signal: libc::SIGHUP,
+        }
+    } else {
+        Msg::InputClosed
     }
 }
 
@@ -457,13 +484,16 @@ fn open_shape(keys: &[KeyEvent]) -> Shape {
 }
 
 /// The character a key event types when no modifier is held. The body of an answer is plain
-/// characters, so a modified key there is never part of it.
+/// characters, so a modified key there is never part of it, with one exception: crossterm reports
+/// an upper-case letter as that letter with Shift, so a terminal that answers in upper-case hex
+/// sends Shift+`E` for its `E`, and that press counts as the plain letter.
 fn plain_char(key: &KeyEvent) -> Option<char> {
-    if matches!(key.kind, KeyEventKind::Release) || !key.modifiers.is_empty() {
+    if matches!(key.kind, KeyEventKind::Release) {
         return None;
     }
-    match key.code {
-        KeyCode::Char(c) => Some(c),
+    match (key.code, key.modifiers) {
+        (KeyCode::Char(c), modifiers) if modifiers.is_empty() => Some(c),
+        (KeyCode::Char(c), KeyModifiers::SHIFT) if c.is_ascii_uppercase() => Some(c),
         _ => None,
     }
 }
@@ -962,6 +992,53 @@ mod tests {
         source.join().unwrap();
         let got: Vec<Msg> = rx.try_iter().collect();
         assert!(typed(&got).is_empty(), "{got:?}");
+    }
+
+    /// A late reply written in upper-case hex is still the terminal's. crossterm reports an
+    /// upper-case letter as that letter with Shift, so the body's `E` arrives as Shift+`E`, and the
+    /// rule must take it as the hex digit it is rather than replay the reply as typed keys.
+    #[test]
+    fn dl_02_a_late_reply_in_upper_case_hex_is_not_typed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let events: Vec<Event> = late_reply("1E1E/FFFF/0a0A")
+            .into_iter()
+            .map(|event| match event {
+                Event::Key(key)
+                    if matches!(key.code, KeyCode::Char(c) if c.is_ascii_uppercase()) =>
+                {
+                    Event::Key(KeyEvent::new(key.code, KeyModifiers::SHIFT))
+                }
+                other => other,
+            })
+            .collect();
+        for swallow in [Swallow::Armed, Swallow::Open] {
+            let events = match swallow {
+                // An open rule starts after the opener and `11;rgb:`, which the window read.
+                Swallow::Open => events[8..].to_vec(),
+                _ => events.clone(),
+            };
+            let (rx, source) = spawn_scripted(swallow, Duration::from_secs(2), events);
+            source.join().unwrap();
+            let got: Vec<Msg> = rx.try_iter().collect();
+            assert!(typed(&got).is_empty(), "{swallow:?}: {got:?}");
+        }
+    }
+
+    /// A Shift letter that is no hex digit still ends the candidate, so the held keys and the letter
+    /// reach the screen as typed.
+    #[test]
+    fn dl_02_a_shift_letter_past_hex_is_replayed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events = late_reply("1e")[..9].to_vec();
+        events.push(press('G', KeyModifiers::SHIFT));
+        let (rx, source) = spawn_scripted(Swallow::Armed, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert_eq!(typed(&got).len(), 10, "{got:?}");
     }
 
     /// A real Alt+] followed by an ordinary key cannot become a reply, so both keys go out as soon

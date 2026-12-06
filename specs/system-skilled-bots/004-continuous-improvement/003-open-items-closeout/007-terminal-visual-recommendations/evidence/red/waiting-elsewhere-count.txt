@@ -1,0 +1,25 @@
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.29s
+     Running unittests src/lib.rs (target/debug/deps/bots_tui-3fe2326a1898cc03)
+
+running 2 tests
+test model::tests::the_runtime_progress_and_waiting_elsewhere_fields_parse ... ok
+test components::header::tests::items_waiting_elsewhere_draw_as_one_count ... FAILED
+
+failures:
+
+---- components::header::tests::items_waiting_elsewhere_draw_as_one_count stdout ----
+
+thread 'components::header::tests::items_waiting_elsewhere_draw_as_one_count' (291086391) panicked at src/components/header.rs:329:9:
+assertion `left == right` failed
+  left: ("read 12s ago", Tab)
+ right: ("3 waiting elsewhere", TabCount)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    components::header::tests::items_waiting_elsewhere_draw_as_one_count
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 558 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

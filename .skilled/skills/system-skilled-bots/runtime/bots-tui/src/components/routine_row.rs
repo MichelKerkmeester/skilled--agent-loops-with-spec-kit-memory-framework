@@ -188,6 +188,15 @@ fn switch_line(look: &Look, routine: &Routine, width: usize) -> Line<'static> {
                 " {separator} last run {}",
                 printable(&run.outcome)
             ));
+            // A run that did not complete names why, where the payload carries a reason.
+            let why = run
+                .reason
+                .as_deref()
+                .map(|reason| printable(reason.trim()))
+                .filter(|reason| !reason.is_empty() && run.outcome != "completed");
+            if let Some(why) = why {
+                text.push_str(&format!(": {why}"));
+            }
         }
         if let Some(missed) = routine.missed.as_ref().filter(|missed| missed.count > 0) {
             let slots = usize::try_from(missed.count).unwrap_or(usize::MAX);
@@ -278,6 +287,7 @@ mod tests {
                 run_id: "20261130T181500Z-digest".to_string(),
                 at: "2026-11-30T18:15:00.000Z".to_string(),
                 outcome: "completed".to_string(),
+                reason: None,
             }),
             switch: "enabled".to_string(),
             ..Routine::default()
@@ -385,6 +395,20 @@ mod tests {
         assert_eq!(
             text(&routine_line(&look(), &unrun, 3, None, 60, NOW, utc)),
             "    enabled"
+        );
+    }
+
+    /// A failed last run names why on the switch line, from a payload that carries the reason.
+    #[test]
+    fn a_failed_last_run_names_its_reason() {
+        let mut routine = fired();
+        if let Some(run) = routine.last_run.as_mut() {
+            run.outcome = "failed".to_string();
+            run.reason = Some("the model refused".to_string());
+        }
+        assert_eq!(
+            text(&routine_line(&look(), &routine, 3, None, 60, NOW, utc)),
+            "    enabled \u{b7} last run failed: the model refused"
         );
     }
 }

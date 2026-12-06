@@ -129,12 +129,6 @@ pub enum Ink {
     TileInk,
     /// The band behind a bot's initial.
     TileBand,
-    /// The text of the operator's turn, drawn on its band.
-    BandText,
-    /// The prompt mark that opens the operator's turn, drawn on its band.
-    BandMark,
-    /// The band behind the operator's turn.
-    Band,
     /// Code a reply quotes inline.
     Code,
     /// A word a highlighted language reserves.
@@ -143,14 +137,10 @@ pub enum Ink {
     Literal,
     /// A line a highlighted diff adds.
     Added,
-    /// The chip behind a needs-you glyph.
-    ChipQuestion,
-    /// The needs-you glyph on its chip.
-    ChipQuestionText,
-    /// The chip behind a failed glyph.
-    ChipFailed,
-    /// The failed glyph on its chip.
-    ChipFailedText,
+    /// The words of the active tab on its accent chip.
+    TabInk,
+    /// The accent chip behind the active tab.
+    TabFill,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -187,13 +177,6 @@ pub struct Inks {
     /// The band behind a bot's initial, which the 16-colour tier leaves to the terminal's own
     /// background, so no band shows there.
     pub tile_band: Colour,
-    /// The text of the operator's turn on its band.
-    pub band_text: Colour,
-    /// The prompt mark of the operator's turn on its band.
-    pub band_mark: Colour,
-    /// The band behind the operator's turn, which the 16-colour tier leaves to the terminal's own
-    /// background, so no band shows there.
-    pub band: Colour,
     /// Code a reply quotes inline.
     pub code: Colour,
     /// A word a highlighted language reserves.
@@ -202,14 +185,11 @@ pub struct Inks {
     pub literal: Colour,
     /// A line a highlighted diff adds.
     pub added: Colour,
-    /// The chip behind a needs-you glyph.
-    pub chip_question: Colour,
-    /// The needs-you glyph on its chip.
-    pub chip_question_text: Colour,
-    /// The chip behind a failed glyph.
-    pub chip_failed: Colour,
-    /// The failed glyph on its chip.
-    pub chip_failed_text: Colour,
+    /// The words of the active tab on its chip, chosen against the chip's fill.
+    pub tab_ink: Colour,
+    /// The accent chip behind the active tab, which the 16-colour tier leaves to the terminal so
+    /// the tab draws in reverse there.
+    pub tab_fill: Colour,
 }
 
 /// Which side of mid grey the terminal's background sits on.
@@ -327,10 +307,20 @@ pub struct Roles {
     pub tab: Role,
     /// The tab the frame is showing.
     pub tab_active: Role,
-    /// The stretch of the rule under the active tab, which marks the tab the frame shows.
-    pub tab_underline: Role,
-    /// A horizontal rule between two bands.
-    pub rule: Role,
+    /// The active tab drawn as a solid accent chip on the tab strip.
+    pub tab_chip: Role,
+    /// The count of waiting items beside the Inbox tab.
+    pub tab_count: Role,
+    /// The thin rounded rule around a pane that does not hold the keys.
+    pub pane_rule: Role,
+    /// The rule around the pane that holds the keys.
+    pub pane_rule_focus: Role,
+    /// The title of the pane that holds the keys, drawn on its rule.
+    pub pane_title_focus: Role,
+    /// A key on the status bar, ahead of its quiet label.
+    pub footer_key: Role,
+    /// The initial tile of the bot the main pane shows, the one tile that keeps its fill.
+    pub tile_selected: Role,
     /// The title of a pane.
     pub pane_title: Role,
     /// The column between two panes.
@@ -363,6 +353,9 @@ pub struct Roles {
     pub mark_scheduled: Role,
     /// The mark for a run that finished.
     pub mark_done: Role,
+    /// The mark for a run that finished and the operator has not looked at yet: the done ink with
+    /// a weight, so a fresh result reads apart from last week's, and Mono keeps it.
+    pub mark_done_unseen: Role,
     /// The mark for a run that was stopped.
     pub mark_stopped: Role,
     /// The mark for a run that failed.
@@ -371,14 +364,6 @@ pub struct Roles {
     pub mark_recurring: Role,
     /// The mark for a state word this build does not know.
     pub mark_unknown: Role,
-    /// The needs-you glyph on its chip.
-    pub chip_needs_you: Role,
-    /// The failed glyph on its chip.
-    pub chip_failed: Role,
-    /// The text of the operator's turn, drawn on the band behind it.
-    pub turn_band: Role,
-    /// The prompt mark that opens the operator's turn, drawn on the band behind it.
-    pub turn_band_mark: Role,
     /// The words of a turn of the transcript.
     pub turn_text: Role,
     /// The line the operator types on.
@@ -391,8 +376,6 @@ pub struct Roles {
     pub hint: Role,
     /// A note beside the shell.
     pub note: Role,
-    /// The band a warning is drawn in.
-    pub banner: Role,
     /// The status line.
     pub status: Role,
     /// The status line when the last reading failed.
@@ -485,16 +468,24 @@ pub struct Glyphs {
     pub arrow_down: Glyph,
     /// The mark that stands for text cut short, which `clip` measures.
     pub ellipsis: Glyph,
-    /// The rule under the active tab, which sets the tab apart from its neighbours.
-    pub tab_underline: Glyph,
-    /// The mark beside the bot the main pane draws, in the column's first cell.
-    pub bot_mark: Glyph,
-    /// The sidebar divider meeting the rule above the body.
-    pub divider_tee: Glyph,
-    /// The sidebar divider meeting the underline of the active tab.
-    pub underline_tee: Glyph,
     /// The mark that opens an item of a reply's list.
     pub list_bullet: Glyph,
+    /// The bar a block quote's lines start with in a reply.
+    pub quote_bar: Glyph,
+    /// The mark after a bot that never ran, in the bots column.
+    pub idle: Glyph,
+    /// The mark before a folded group's heading.
+    pub fold_closed: Glyph,
+    /// The mark before a folded group's heading while the group is open.
+    pub fold_open: Glyph,
+    /// The top left corner of a pane's rounded rule.
+    pub corner_top_left: Glyph,
+    /// The top right corner of a pane's rounded rule.
+    pub corner_top_right: Glyph,
+    /// The bottom left corner of a pane's rounded rule.
+    pub corner_bottom_left: Glyph,
+    /// The bottom right corner of a pane's rounded rule.
+    pub corner_bottom_right: Glyph,
 }
 
 /// The frames a moving mark steps through, with the ASCII frames drawn in their place.
@@ -639,6 +630,8 @@ pub struct Look {
     /// Whether the terminal is known to read an OSC 8 hyperlink pair, which a mono or an ASCII
     /// frame never writes.
     links: bool,
+    /// Whether the working mark stands still, so the spinner returns the working glyph.
+    still: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -894,23 +887,20 @@ fn pairs_pass(
 /// without a slot of its own.
 fn surface_ink(pair: Pair, inks: &Inks, ink: Ink) -> Colour {
     match ink {
-        Ink::Text | Ink::Accent | Ink::Unknown | Ink::BandText => pair.text,
+        Ink::Text | Ink::Unknown => pair.text,
         Ink::Dim | Ink::Scheduled | Ink::Done | Ink::Stopped | Ink::Recurring => pair.muted,
         Ink::Stale | Ink::Working => pair.working,
         Ink::NeedsYou => pair.question,
         Ink::Error | Ink::Failed => pair.failed,
         Ink::TileInk
         | Ink::TileBand
-        | Ink::BandMark
-        | Ink::Band
         | Ink::Code
         | Ink::Keyword
         | Ink::Literal
         | Ink::Added
-        | Ink::ChipQuestion
-        | Ink::ChipQuestionText
-        | Ink::ChipFailed
-        | Ink::ChipFailedText => inks.get(ink),
+        | Ink::Accent
+        | Ink::TabInk
+        | Ink::TabFill => inks.get(ink),
     }
 }
 
@@ -933,17 +923,12 @@ impl Inks {
             Ink::Unknown => self.unknown,
             Ink::TileInk => self.tile_ink,
             Ink::TileBand => self.tile_band,
-            Ink::BandText => self.band_text,
-            Ink::BandMark => self.band_mark,
-            Ink::Band => self.band,
             Ink::Code => self.code,
             Ink::Keyword => self.keyword,
             Ink::Literal => self.literal,
             Ink::Added => self.added,
-            Ink::ChipQuestion => self.chip_question,
-            Ink::ChipQuestionText => self.chip_question_text,
-            Ink::ChipFailed => self.chip_failed,
-            Ink::ChipFailedText => self.chip_failed_text,
+            Ink::TabInk => self.tab_ink,
+            Ink::TabFill => self.tab_fill,
         }
     }
 }
@@ -1055,6 +1040,7 @@ impl Look {
             surface: None,
             held: false,
             links: false,
+            still: false,
         }
     }
 
@@ -1116,15 +1102,16 @@ impl Look {
             surface: Some(surface),
             held: self.held,
             links: self.links,
+            still: self.still,
         }
     }
 
-    /// The look an open ask draws with: the ask surface where this look stands on a raised
-    /// sheet, so the ask reads as the one filled block of the detail column, and this look
-    /// unchanged anywhere else, so a page or a dock draws its ask with no fill.
+    /// The look an open ask draws with: the ask surface where this look stands on the page or on a
+    /// raised sheet, so the ask reads as the one filled block of a detail pane, and this look
+    /// unchanged on any other plane.
     pub const fn asking(self) -> Look {
         match self.surface {
-            Some(Surface::Raised) => self.on(Surface::Ask),
+            None | Some(Surface::Raised) => self.on(Surface::Ask),
             _ => self,
         }
     }
@@ -1143,7 +1130,14 @@ impl Look {
             surface: self.surface,
             held: true,
             links: self.links,
+            still: self.still,
         }
+    }
+
+    /// This look with the working mark held still when `on`, so the spinner returns the working
+    /// glyph rather than a frame.
+    pub const fn stilled(self, on: bool) -> Look {
+        Look { still: on, ..self }
     }
 
     /// This look with the terminal's link support set to `on`.
@@ -1162,6 +1156,7 @@ impl Look {
             surface: self.surface,
             held: self.held,
             links: on,
+            still: self.still,
         }
     }
 
@@ -1300,6 +1295,9 @@ impl Look {
     /// The frame is read from the instant rather than counted, so the same instant always draws
     /// the same frame and a test can name it.
     pub fn spinner(&self, at_ms: i64) -> &'static str {
+        if self.still {
+            return self.glyph(|glyphs| glyphs.working);
+        }
         let frames = if self.ascii {
             self.sheet.spinner.stand_ins
         } else {
@@ -1360,7 +1358,7 @@ mod tests {
     use crate::style::sheet::SHEET;
 
     /// Every ink, so a sweep can try each one without naming a role.
-    const INKS: [Ink; 26] = [
+    const INKS: [Ink; 21] = [
         Ink::Text,
         Ink::Dim,
         Ink::Accent,
@@ -1376,17 +1374,12 @@ mod tests {
         Ink::Unknown,
         Ink::TileInk,
         Ink::TileBand,
-        Ink::BandText,
-        Ink::BandMark,
-        Ink::Band,
         Ink::Code,
         Ink::Keyword,
         Ink::Literal,
         Ink::Added,
-        Ink::ChipQuestion,
-        Ink::ChipQuestionText,
-        Ink::ChipFailed,
-        Ink::ChipFailedText,
+        Ink::TabInk,
+        Ink::TabFill,
     ];
 
     /// Every surface, so a sweep can try each one.
@@ -1528,11 +1521,12 @@ mod tests {
         );
     }
 
-    /// A part that needs a band behind it reads the tier's own background, so the tile draws its
-    /// bracketed stand-in where the tier holds none: past the sixteen words, and never under mono.
+    /// A part that needs a band behind it reads the tier's own background, so the shown bot's tile
+    /// draws its bracketed stand-in where the tier holds none: past the sixteen words, and never
+    /// under mono.
     #[test]
     fn filled_reads_the_band_a_tier_holds() {
-        let tile_band = |look: &Look| look.filled(|roles| roles.tile);
+        let tile_band = |look: &Look| look.filled(|roles| roles.tile_selected);
         assert!(
             !tile_band(&Look::new(&SHEET, Tier::C16, false, false)),
             "the 16-colour tier holds no band for the tile"
@@ -1556,49 +1550,6 @@ mod tests {
             !Look::new(&SHEET, Tier::Rgb, false, false).filled(|roles| roles.row),
             "a role on no background fills no band"
         );
-    }
-
-    /// The operator's band draws its own pair at the two richer tiers, and it draws no background
-    /// at the 16-colour tier, under mono or in an ASCII frame, where the prompt mark alone tells
-    /// the turn from the reply under it.
-    #[test]
-    fn band_holds_the_designed_pair_where_it_draws() {
-        for (tier, text, mark, band) in [
-            (
-                Tier::C256,
-                Color::Indexed(254),
-                Color::Indexed(248),
-                Color::Indexed(237),
-            ),
-            (
-                Tier::Rgb,
-                Color::Rgb(0xe6, 0xe6, 0xe6),
-                Color::Rgb(0xa8, 0xa8, 0xa8),
-                Color::Rgb(0x3a, 0x3a, 0x3a),
-            ),
-        ] {
-            let look = Look::new(&SHEET, tier, false, false);
-            let body = look.role(|roles| roles.turn_band);
-            assert_eq!(body.fg, Some(text), "the turn text at {tier:?}");
-            assert_eq!(body.bg, Some(band), "the turn band at {tier:?}");
-            let prompt = look.role(|roles| roles.turn_band_mark);
-            assert_eq!(prompt.fg, Some(mark), "the prompt mark at {tier:?}");
-            assert_eq!(prompt.bg, Some(band), "the mark's band at {tier:?}");
-            assert!(look.banded(|roles| roles.turn_band), "no band at {tier:?}");
-        }
-        for (tier, mono, ascii) in [
-            (Tier::C16, false, false),
-            (Tier::C256, true, false),
-            (Tier::Rgb, true, false),
-            (Tier::C256, false, true),
-            (Tier::Rgb, false, true),
-        ] {
-            let look = Look::new(&SHEET, tier, mono, ascii);
-            assert!(
-                !look.banded(|roles| roles.turn_band),
-                "a band draws at {tier:?} with mono {mono} and ascii {ascii}"
-            );
-        }
     }
 
     /// Mono drops both colours at every tier and keeps the 16-colour weights, so a meaning never
@@ -1628,12 +1579,12 @@ mod tests {
             (Tier::C256, Some(Color::Indexed(244)), false),
             (Tier::Rgb, Some(Color::Rgb(128, 128, 128)), false),
         ] {
-            let style = Look::new(&SHEET, tier, false, false).role(|r| r.rule);
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.pane_rule);
             assert_eq!(style.fg, fg, "muted at {tier:?}");
             assert_eq!(style.add_modifier.contains(Modifier::DIM), dim);
             assert!(!style.add_modifier.contains(Modifier::BOLD));
         }
-        let muted = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.rule);
+        let muted = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.pane_rule);
         assert_eq!(muted.fg, None, "muted keeps a colour under mono");
         assert!(
             muted.add_modifier.contains(Modifier::DIM),
@@ -1698,12 +1649,17 @@ mod tests {
             assert!(!style.add_modifier.contains(Modifier::DIM));
         }
 
-        // Text and accent: the terminal's own foreground at every tier, so the reader's palette wins.
-        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+        // Text: the terminal's own foreground at every tier, so the reader's palette wins. Accent:
+        // one blue that marks focus alone, the terminal's own blue at sixteen colours.
+        for (tier, blue) in [
+            (Tier::C16, Color::Blue),
+            (Tier::C256, Color::Indexed(32)),
+            (Tier::Rgb, Color::Rgb(0x00, 0x87, 0xd7)),
+        ] {
             let text = Look::new(&SHEET, tier, false, false).role(|r| r.row);
             assert_eq!(text.fg, Some(Color::Reset), "text at {tier:?}");
             let accent = Look::new(&SHEET, tier, false, false).role(|r| r.composer_rule_typing);
-            assert_eq!(accent.fg, Some(Color::Reset), "accent at {tier:?}");
+            assert_eq!(accent.fg, Some(blue), "accent at {tier:?}");
             assert!(
                 accent.add_modifier.contains(Modifier::BOLD),
                 "accent loses its bold at {tier:?}"
@@ -1749,6 +1705,19 @@ mod tests {
         assert_eq!(ascii.spinner(500), "-", "the third ASCII frame");
         assert_eq!(ascii.spinner(750), "\\", "a backslash draws fourth");
         assert_eq!(ascii.spinner(1_000), "|", "four frames wrap");
+    }
+
+    /// A still look draws the working glyph at every instant, its ASCII stand-in under ASCII, so
+    /// the mark never steps.
+    #[test]
+    fn a_still_look_draws_the_working_glyph() {
+        let still = Look::new(&SHEET, Tier::C16, false, false).stilled(true);
+        let working = still.glyph(|glyphs| glyphs.working);
+        for at in [0, 250, 500, 2_500] {
+            assert_eq!(still.spinner(at), working, "at {at}");
+        }
+        let ascii = Look::new(&SHEET, Tier::C16, false, true).stilled(true);
+        assert_eq!(ascii.spinner(250), ascii.glyph(|glyphs| glyphs.working));
     }
 
     /// A role with no background of its own takes the surface fill, and every ink drawn over a
@@ -1836,21 +1805,21 @@ mod tests {
         );
     }
 
-    /// A role that names its own background keeps it, so a tile and an operator band are never
-    /// repainted by the surface they happen to sit on.
+    /// A role that names its own background keeps it, so the shown bot's tile and the active tab's
+    /// chip are never repainted by the surface they happen to sit on.
     #[test]
     fn dl_01_a_role_with_its_own_fill_keeps_it() {
         let look = Look::new(&SHEET, Tier::Rgb, false, false);
         for surface in SURFACES {
             assert_eq!(
-                look.on(surface).role(|roles| roles.tile),
-                look.role(|roles| roles.tile),
+                look.on(surface).role(|roles| roles.tile_selected),
+                look.role(|roles| roles.tile_selected),
                 "the tile moves on {surface:?}"
             );
             assert_eq!(
-                look.on(surface).role(|roles| roles.turn_band),
-                look.role(|roles| roles.turn_band),
-                "the operator's band moves on {surface:?}"
+                look.on(surface).role(|roles| roles.tab_chip),
+                look.role(|roles| roles.tab_chip),
+                "the tab chip moves on {surface:?}"
             );
         }
     }
@@ -2035,10 +2004,10 @@ mod tests {
         );
     }
 
-    /// An ask reads as the one filled block of the detail column where the detail stands on a
-    /// raised sheet, so the ask takes the ask surface there and keeps its own look elsewhere.
+    /// An ask reads as the one filled block of the detail pane, on the page or on a raised sheet,
+    /// and keeps its own look on a selection.
     #[test]
-    fn asking_fills_only_a_raised_ask() {
+    fn asking_fills_an_ask_on_the_page_or_a_raised_sheet() {
         let look = Look::new(&SHEET, Tier::Rgb, false, false);
         let ask = look.fill(Surface::Ask);
         assert!(ask.is_some(), "the ask draws a fill at Rgb");
@@ -2054,9 +2023,9 @@ mod tests {
             "the row on the raised ask sits on the ask fill"
         );
         assert_eq!(
-            look.asking().role(|roles| roles.row),
-            look.role(|roles| roles.row),
-            "a page keeps the row it had"
+            look.asking().role(|roles| roles.row).bg,
+            ask,
+            "the row on a page's ask sits on the ask fill"
         );
         assert_eq!(
             look.on(Surface::Selection).asking().role(|roles| roles.row),

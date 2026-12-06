@@ -1,0 +1,3 @@
+Head: 6045d0e01d4b937d07aa3b9bb5a974d39dcff15e
+bots-ui: bots-ui 0.1.0 contract 1
+window: skipped

@@ -45,6 +45,8 @@ pub enum ChatLine {
     Earlier(usize),
     /// The marker for the messages below the window, holding how many there are.
     Newer(usize),
+    /// The marker under a turn too tall for the window, holding how many of its lines are below.
+    Below(usize),
     /// One line of a message's text.
     Text(TextLine),
     /// The muted facts line under the message at this index.
@@ -81,19 +83,18 @@ pub fn viewer_max(state: &State) -> usize {
     viewer_lines(state).len().saturating_sub(viewer_rows(state))
 }
 
-/// The columns the transcript and the composer draw in. Beside the bots sidebar they take the
-/// pane's own width, because the column of air in front of the pane is margin enough. Below that
-/// width they take the terminal less the one column of margin the chat keeps at each side.
+/// The columns the transcript and the composer draw in: the chat pane's text columns.
 pub fn chat_width(state: &State) -> usize {
-    // The sidebar takes the frame's left columns, so the transcript is cut to the pane the frame
-    // splits off rather than to the terminal, which would measure a line wider than it draws.
-    if state.sidebar() {
-        return usize::from(crate::layout::frame::body_rect(state).width);
-    }
-    usize::from(state.size.cols).saturating_sub(2)
+    // The transcript is cut to the text columns inside the chat pane's rule, which is what the
+    // pane draws in at every width.
+    crate::layout::pane::geometry(
+        crate::layout::frame::body_rect(state),
+        crate::layout::pane::PaneKind::Chat,
+    )
+    .width
 }
 
-/// Whether the chat composer draws its two rules: a body of eight rows or more with a bot chosen.
+/// Whether the chat composer draws its two rules: a body of nine rows or more with a bot chosen.
 ///
 /// The composer draws in every state a chosen bot's read can leave the pane in, loading and failed
 /// included, so a key that types always types into a row the screen shows.
@@ -101,16 +102,6 @@ pub fn chat_composer_framed(state: &State) -> bool {
     state.body_rows() >= COMPOSER_FRAMED_ROWS
         && state.chat_view.bot.is_some()
         && state.chat_view.mode != ChatMode::Picking
-}
-
-/// Whether the chat pane draws its caption above the transcript.
-///
-/// The caption and the composer's rules arrive together, so the two rows the caption and its blank
-/// row take are spent only on a body tall enough to frame the composer under them. A shorter body
-/// gives them to the transcript, because a reply the reader can see is worth more than the count of
-/// the replies it cannot.
-pub fn chat_captioned(state: &State) -> bool {
-    state.body_rows() >= COMPOSER_FRAMED_ROWS
 }
 
 /// The open Inbox item the chat's bot waits on, which the chat pane folds above its composer.
@@ -199,12 +190,10 @@ pub fn chat_search_line(state: &State) -> Option<String> {
     ))
 }
 
-/// The rows above the transcript's window: the caption with the blank row under it, then the row
-/// the folded ask takes.
+/// The rows above the transcript's window: the row the folded ask takes and the rows of the lines
+/// that dock above the composer. The caption stands on the pane's rule and takes none.
 pub(super) fn chat_head_rows(state: &State) -> usize {
-    let caption = if chat_captioned(state) { 2 } else { 0 };
-    caption
-        + usize::from(chat_ask_item(state).is_some())
+    usize::from(chat_ask_item(state).is_some())
         + usize::from(chat_notice(state).is_some())
         + usize::from(chat_held_step(state).is_some())
         + usize::from(chat_search_line(state).is_some())
@@ -509,8 +498,20 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         (lines[end - room..end].to_vec(), end)
     } else if let Some(at) = before.last().copied() {
         let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
-        window.extend(lines[at..at + room - 2].iter().cloned());
-        (window, at + room - 2)
+        // A turn too tall for the window shows from its start, so its last row says how much of
+        // it is below and the key that reads it whole, unless the newer marker already stands
+        // there.
+        let below = if tail == 0 && room > 3 { 1 } else { 0 };
+        let stop = at + room - 2 - below;
+        window.extend(lines[at..stop].iter().cloned());
+        if below > 0 {
+            let hidden = lines[stop..end]
+                .iter()
+                .filter(|line| matches!(line, ChatLine::Text(_)))
+                .count();
+            window.push(ChatLine::Below(hidden));
+        }
+        (window, stop)
     } else {
         (lines[end - room..end].to_vec(), end)
     };

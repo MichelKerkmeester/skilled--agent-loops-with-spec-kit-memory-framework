@@ -3,7 +3,7 @@
 // ───────────────────────────────────────────────────────────────────
 
 //! The bands and frames around a pane: `header`, `tab_bar`, `rule`, `sidebar`, `too_small`,
-//! `pane_frame`, `pane_title`, `banner`, `status_line` and `footer_keys`.
+//! `pane_frame`, `pane_title`, `status_line` and `footer_keys`.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -15,8 +15,8 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
-use bots_tui::components::pane_title::{chat_title, filtered_title, stale_title};
-use bots_tui::components::{banner, footer_keys, header, rule, sidebar, status_line, too_small};
+use bots_tui::components::pane_title::{chat_title, filtered_title, rule_title, stale_title};
+use bots_tui::components::{footer_keys, header, rule, sidebar, status_line, too_small};
 use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::ExitKey;
 use bots_tui::layout::pane::PaneKind;
@@ -56,6 +56,24 @@ pub fn entries() -> Vec<Entry> {
             state.status.rows.listeners = vec![listener("telegram", "down")];
             let _ = header::draw_top_bar(frame, area, &state, look);
         }),
+        // Open items in other identities take the read age's place as one count.
+        entry(
+            "header",
+            "waiting elsewhere",
+            100,
+            1,
+            |frame, area, look| {
+                let mut state = counts();
+                state.status.rows.checkout = Some(bots_tui::model::CheckoutScope {
+                    waiting_elsewhere: vec![bots_tui::model::WaitingElsewhere {
+                        identity: "skilled-scratch/other".to_string(),
+                        waiting: 2,
+                    }],
+                    ..bots_tui::model::CheckoutScope::default()
+                });
+                let _ = header::draw_top_bar(frame, area, &state, look);
+            },
+        ),
         // A row too narrow for the count or the flag keeps the tabs and hands the text back.
         entry("header", "flag overflow", 24, 1, |frame, area, look| {
             let mut state = counts();
@@ -85,42 +103,24 @@ pub fn entries() -> Vec<Entry> {
         entry("tab_bar", "an unseen run", 140, 1, |frame, area, look| {
             let _ = header::draw_top_bar(frame, area, &unseen_state(Tab::Chat), look);
         }),
-        entry(
-            "rule",
-            "under the first tab",
-            100,
-            1,
-            |frame, area, look| rule::draw(frame, area, &state_on(Tab::Activity), look),
-        ),
-        // The count widens the label, so the underline reaches further under an open inbox.
-        entry(
-            "rule",
-            "under the inbox count",
-            46,
-            1,
-            |frame, area, look| rule::draw(frame, area, &counts_on(Tab::Inbox), look),
-        ),
-        entry("rule", "under the last tab", 24, 1, |frame, area, look| {
-            rule::draw(frame, area, &counts_on(Tab::Chat), look)
+        // The pane rule that holds the keys: the title on the top edge in the accent, the counts in
+        // their state's colour, and the four rounded corners.
+        entry("rule", "focused with counts", 60, 4, |frame, area, look| {
+            let title = rule_title(
+                "Activity",
+                "1 needs you \u{b7} 2 working \u{b7} 1 failed",
+                look,
+            );
+            rule::draw(frame, area, &title, true, look)
         }),
-        // The column of bots breaks the rule where its divider rises to it, so the tee is drawn in
-        // the weight the cells beside it already carry: the light rule where the active tab leaves
-        // that column light, and the tab's own underline where it covers the column. The state is a
-        // whole 140x40 frame, because the column arrives at a width and never below it.
-        entry(
-            "rule",
-            "over the bots divider",
-            140,
-            1,
-            |frame, area, look| rule::draw(frame, area, &sidebar_state(Tab::Activity), look),
-        ),
-        entry(
-            "rule",
-            "under the tab over the bots divider",
-            140,
-            1,
-            |frame, area, look| rule::draw(frame, area, &sidebar_state(Tab::Inbox), look),
-        ),
+        // Every other pane draws its rule and title quiet.
+        entry("rule", "quiet", 40, 3, |frame, area, look| {
+            rule::draw(frame, area, &Line::from("hello"), false, look)
+        }),
+        // A title too long for the edge is cut with the ellipsis.
+        entry("rule", "a long title", 16, 3, |frame, area, look| {
+            rule::draw(frame, area, &Line::from("Activity and more"), true, look)
+        }),
         // The column draws its own rectangle, which is the one the shell hands it beside the pane.
         entry("sidebar", "four bots", 29, 35, |frame, area, look| {
             let lines = sidebar::sidebar_lines(
@@ -174,6 +174,66 @@ pub fn entries() -> Vec<Entry> {
                 }
             },
         ),
+        // A bot the checkout defines that never ran stands last with its idle mark.
+        entry(
+            "sidebar",
+            "a bot that never ran",
+            29,
+            35,
+            |frame, area, look| {
+                let mut state = sidebar_state(Tab::Activity);
+                state.status.rows.rows.push(bots_tui::model::StatusRow {
+                    kind: "bot".to_string(),
+                    identity: "skilled-scratch/hello".to_string(),
+                    bot_id: "zeta-new".to_string(),
+                    state: "never-run".to_string(),
+                    ..bots_tui::model::StatusRow::default()
+                });
+                let lines = sidebar::sidebar_lines(
+                    &state,
+                    look,
+                    Some("hello"),
+                    usize::from(area.width),
+                    usize::from(area.height),
+                );
+                frame.render_widget(Paragraph::new(lines), area);
+            },
+        ),
+        // From 107 columns to 131 the column draws one line per bot: its tile and its glyph.
+        entry("sidebar", "compact", 4, 6, |frame, area, look| {
+            let lines = sidebar::compact_lines(
+                &sidebar_state(Tab::Activity),
+                look,
+                Some("hello"),
+                usize::from(area.height),
+            );
+            frame.render_widget(Paragraph::new(lines), area);
+        }),
+        // Bots that share a first letter take the first letters of their first two words.
+        entry(
+            "sidebar",
+            "compact, shared letters",
+            4,
+            6,
+            |frame, area, look| {
+                let mut state = sidebar_state(Tab::Activity);
+                for bot in ["pb-alpha", "pb-beta"] {
+                    state.status.rows.rows.push(bots_tui::model::StatusRow {
+                        kind: "bot".to_string(),
+                        bot_id: bot.to_string(),
+                        state: "idle".to_string(),
+                        ..bots_tui::model::StatusRow::default()
+                    });
+                }
+                let lines = sidebar::compact_lines(
+                    &state,
+                    look,
+                    Some("pb-alpha"),
+                    usize::from(area.height),
+                );
+                frame.render_widget(Paragraph::new(lines), area);
+            },
+        ),
         entry("too_small", "one", 23, 1, too_small::draw),
         entry("pane_frame", "narrow", 80, 10, |frame, area, look| {
             let separator = look.glyph(|glyphs| glyphs.separator);
@@ -196,7 +256,7 @@ pub fn entries() -> Vec<Entry> {
                 caret: 2,
                 bottom: Some(Line::from(divider.repeat(usize::from(area.width)))),
             };
-            paint(frame, area, look, body, Some(composer), false);
+            paint(frame, area, look, body, Some(composer), false, true);
         }),
         // The list tab's body at a width that splits: the rows at the left and the selected row's
         // page beside them, which is where the tile, the ask and the facts are drawn.
@@ -208,7 +268,7 @@ pub fn entries() -> Vec<Entry> {
                 Payload::Activity(pane_support::activity_fixture()),
             );
             let body = activity_pane(&state, look, area);
-            paint(frame, area, look, body, None, false);
+            paint(frame, area, look, body, None, false, true);
         }),
         // The one body that still sets a rule between its halves, so the divider is drawn here.
         entry("pane_frame", "wide chat", 120, 10, |frame, area, look| {
@@ -226,7 +286,7 @@ pub fn entries() -> Vec<Entry> {
                 ],
                 kind: PaneKind::Chat,
             };
-            paint(frame, area, look, body, None, false);
+            paint(frame, area, look, body, None, false, true);
         }),
         entry("pane_title", "plain", 48, 1, |frame, area, look| {
             let mut state = chat_support::base(80, 24);
@@ -257,35 +317,17 @@ pub fn entries() -> Vec<Entry> {
             let title = filtered_title(&title, "hello", look);
             title_row(frame, area, &title, look);
         }),
-        entry("banner", "one item", 40, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Inbox);
-            pane_support::land(&mut state, Payload::Inbox(vec![item("a", ItemState::Open)]));
-            banner::draw(frame, area, &state, look)
+        // The bar end says nothing until something happens, so the plain bar names keys alone.
+        entry("status_line", "keys alone", 80, 1, |frame, area, look| {
+            bar(frame, area, &activity_state(), look)
         }),
-        entry("banner", "several", 40, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Inbox);
-            let items = vec![
-                item("a", ItemState::Open),
-                item("b", ItemState::Open),
-                item("c", ItemState::Expired),
-            ];
-            pane_support::land(&mut state, Payload::Inbox(items));
-            banner::draw(frame, area, &state, look)
-        }),
-        entry(
-            "status_line",
-            "working count",
-            80,
-            1,
-            |frame, area, look| status_line::draw_status(frame, area, &activity_state(), look),
-        ),
         entry("status_line", "failure", 80, 1, |frame, area, look| {
             let mut state = activity_state();
             state.last_error = Some(StatusLine {
                 source: Source::Read(Surface::Inbox),
                 text: "bots: inbox --json exited 1: index locked".to_string(),
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         // The re-run command is drawn only while the whole line fits the row.
         entry(
@@ -303,7 +345,7 @@ pub fn entries() -> Vec<Entry> {
                     rerun: Some("bots answer -- a approve --scope once".to_string()),
                     ..overlay()
                 });
-                status_line::draw_status(frame, area, &state, look)
+                bar(frame, area, &state, look)
             },
         ),
         // A send's removal notice is not a failure, so it draws in the plain status role.
@@ -313,7 +355,7 @@ pub fn entries() -> Vec<Entry> {
                 source: Source::ChatSend,
                 text: "Removed 2 hidden characters before sending.".to_string(),
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         entry("status_line", "exit hint", 80, 1, |frame, area, look| {
             let mut state = activity_state();
@@ -321,7 +363,7 @@ pub fn entries() -> Vec<Entry> {
                 key: ExitKey::CtrlC,
                 at: 0,
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         entry(
             "status_line",
@@ -336,7 +378,7 @@ pub fn entries() -> Vec<Entry> {
                 });
                 state.chat_view.bot = Some(BotId("hello".to_string()));
                 state.chat_view.draft = "is the release ready?".to_string();
-                status_line::draw_status(frame, area, &state, look)
+                bar(frame, area, &state, look)
             },
         ),
         // The row keeps its failure ink and draws no character, which is what a failure whose
@@ -347,10 +389,10 @@ pub fn entries() -> Vec<Entry> {
                 source: Source::Shell,
                 text: String::new(),
             });
-            status_line::draw_status(frame, area, &state, look)
+            bar(frame, area, &state, look)
         }),
         entry("footer_keys", "list", 80, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Routines), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Routines), look, &[])
         }),
         // A selected needs-you row puts the key that answers it first.
         entry(
@@ -358,33 +400,33 @@ pub fn entries() -> Vec<Entry> {
             "needs-you row",
             80,
             2,
-            |frame, area, look| footer_keys::draw(frame, area, &needs_you_row_state(), look),
+            |frame, area, look| footer_keys::draw(frame, area, &needs_you_row_state(), look, &[]),
         ),
         entry("footer_keys", "inbox", 80, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Inbox), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Inbox), look, &[])
         }),
         entry("footer_keys", "chat", 80, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Chat), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Chat), look, &[])
         }),
         entry("footer_keys", "typing", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Chat);
             state.chat_view.mode = ChatMode::Typing;
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         entry("footer_keys", "answer panel", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Inbox);
             state.overlay = Some(overlay());
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         entry("footer_keys", "palette", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Inbox);
             state.palette = Some(Palette::default());
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         entry("footer_keys", "help", 80, 2, |frame, area, look| {
             let mut state = state_on(Tab::Inbox);
             state.help = Some(Help::default());
-            footer_keys::draw(frame, area, &state, look)
+            footer_keys::draw(frame, area, &state, look, &[])
         }),
         // A drag over two rows marks the end of the first and the start of the second.
         entry("selection_mark", "two rows", 20, 2, |frame, area, look| {
@@ -404,7 +446,7 @@ pub fn entries() -> Vec<Entry> {
         }),
         // A label that does not fit is dropped whole, so a narrow row keeps the keys that matter.
         entry("footer_keys", "shortened", 30, 2, |frame, area, look| {
-            footer_keys::draw(frame, area, &state_on(Tab::Activity), look)
+            footer_keys::draw(frame, area, &state_on(Tab::Activity), look, &[])
         }),
     ]
 }
@@ -541,4 +583,16 @@ fn title_row(frame: &mut Frame, area: Rect, title: &str, look: &Look) {
         Paragraph::new(title.to_string()).style(look.role(|roles| roles.pane_title)),
         area,
     );
+}
+
+/// The status bar as the shell draws it: the keys at its left and the bar end at its right, with
+/// the bar end's inks chosen against the chrome fill.
+fn bar(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
+    let status = status_line::bar_parts(
+        state,
+        &look.on(bots_tui::style::look::Surface::Chrome),
+        usize::from(area.width),
+        None,
+    );
+    footer_keys::draw(frame, area, state, look, &status);
 }

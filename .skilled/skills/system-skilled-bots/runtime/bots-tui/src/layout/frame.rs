@@ -2,7 +2,7 @@
 // MODULE: Frame Bands
 // ───────────────────────────────────────────────────────────────────
 
-//! The five bands the frame splits into, and the body they leave.
+//! The three bands the frame splits into, and the body they leave.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -11,7 +11,7 @@
 use ratatui::layout::Rect;
 
 use crate::state::State;
-use crate::style::metrics::{CHROME_ROWS, SIDEBAR_WIDTH};
+use crate::style::metrics::{BODY_MARGIN as MARGIN, CHROME_ROWS};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -24,43 +24,31 @@ use crate::style::metrics::{CHROME_ROWS, SIDEBAR_WIDTH};
 /// glyph.
 pub const TOO_SMALL: &str = "Too small · Ctrl+D exit";
 
-/// The columns between the bots sidebar and the main pane: the blank column, the divider and the
-/// blank column after it, so neither side of the line touches a word.
-const DIVIDER_BAND: u16 = 3;
-
-/// The columns the main pane gives up at the frame's right edge, so its last content column never
-/// sits against the terminal's own last cell.
-const MAIN_MARGIN: u16 = 2;
+/// The page columns between two panes, so two rules never touch.
+pub const PANE_GAP: u16 = 1;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
 
-/// The five bands the shell splits the frame into.
+/// The three bands the shell splits the frame into.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Bands {
-    /// The top bar row: the brand, the tabs and the warning or the bot count at its right edge.
+    /// The tab strip: the brand, the tabs and the warning or the read age at its right edge.
     pub top: Rect,
-    /// The rule under the top bar, heavy under the tab the frame is showing.
-    pub rule: Rect,
     /// The rows the panes draw into.
     pub body: Rect,
-    /// The status row: the working count beside the needs-you notice.
-    pub status: Rect,
-    /// The two key lines.
+    /// The status bar: the keys at its left and the status line at its right.
     pub footer: Rect,
 }
 
-/// The body split by the bots sidebar: the column of bots, the divider under it and the pane
-/// beside them.
+/// The body split by the bots column: the column's pane and the region the main panes take.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BodySplit {
-    /// The column of bots, present while the sidebar is drawn.
+    /// The bots column's pane, rule included, present while the column is drawn.
     pub sidebar: Option<Rect>,
-    /// The column the divider draws in, present beside the sidebar and absent without it.
-    pub divider: Option<u16>,
-    /// The rectangle the pane and every panel draw into, which is the whole body without the
-    /// sidebar and absent its divider.
+    /// The region the main panes and every panel draw into, rules included, which is the body
+    /// less its margins and, beside the column, less the column and the gap after it.
     pub main: Rect,
 }
 
@@ -68,70 +56,63 @@ pub struct BodySplit {
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// Splits the frame into the five bands, with the body taking the rows the other four leave.
+/// Splits the frame into the three bands, with the body taking the rows the other two leave.
 pub fn bands(area: Rect) -> Bands {
     let h = area.height;
     Bands {
-        top: Rect::new(area.x, area.y, area.width, 1),
-        rule: Rect::new(area.x, area.y.saturating_add(1), area.width, 1),
+        top: Rect::new(area.x, area.y, area.width, h.min(1)),
         body: Rect::new(
             area.x,
-            area.y.saturating_add(2),
+            area.y.saturating_add(1),
             area.width,
             h.saturating_sub(CHROME_ROWS),
         ),
-        status: Rect::new(
-            area.x,
-            area.y.saturating_add(h.saturating_sub(3)),
-            area.width,
-            1,
-        ),
         footer: Rect::new(
             area.x,
-            area.y.saturating_add(h.saturating_sub(2)),
+            area.y.saturating_add(h.saturating_sub(1)),
             area.width,
-            h.min(2),
+            h.min(1),
         ),
     }
 }
 
-/// The body split into the bots sidebar, the divider that separates it from the pane and the pane
-/// itself.
+/// The body split into the bots column's pane, `column` columns wide with its rule, and the region
+/// the main panes take. A `column` of 0 draws no column.
 ///
-/// A body with no sidebar is the main rectangle whole, so a frame too narrow for the column or one
-/// that has read no bot draws exactly as it did. Beside the sidebar the pane stops two columns
-/// short of the body's right edge, which keeps a row's own age off the terminal's last cell.
-pub fn split_body(body: Rect, sidebar: bool) -> BodySplit {
-    if !sidebar {
+/// The body keeps one page column at each side, and beside the column one more between the two
+/// panes, so the rules stand apart as separate panes on the page.
+pub fn split_body(body: Rect, column: u16) -> BodySplit {
+    let inner = Rect::new(
+        body.x.saturating_add(MARGIN),
+        body.y,
+        body.width.saturating_sub(MARGIN * 2),
+        body.height,
+    );
+    if column == 0 {
         return BodySplit {
             sidebar: None,
-            divider: None,
-            main: body,
+            main: inner,
         };
     }
-    let divider = body.x.saturating_add(SIDEBAR_WIDTH).saturating_add(1);
+    let taken = column.saturating_add(PANE_GAP);
     BodySplit {
-        sidebar: Some(Rect::new(body.x, body.y, SIDEBAR_WIDTH, body.height)),
-        divider: Some(divider),
+        sidebar: Some(Rect::new(inner.x, inner.y, column, inner.height)),
         main: Rect::new(
-            body.x
-                .saturating_add(SIDEBAR_WIDTH)
-                .saturating_add(DIVIDER_BAND),
-            body.y,
-            body.width
-                .saturating_sub(SIDEBAR_WIDTH + DIVIDER_BAND + MAIN_MARGIN),
-            body.height,
+            inner.x.saturating_add(taken),
+            inner.y,
+            inner.width.saturating_sub(taken),
+            inner.height,
         ),
     }
 }
 
-/// The body rectangle a frame of the state's size draws its pane into.
+/// The region a frame of the state's size draws its main panes into, rules included.
 ///
 /// It goes through `bands` and `split_body`, so the state, the frame and the key logic never
-/// disagree about where the pane sits or how wide a line in it is.
+/// disagree about where the panes sit or how wide a line in them is.
 pub fn body_rect(state: &State) -> Rect {
     let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
-    split_body(body, state.sidebar()).main
+    split_body(body, state.column_width()).main
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -142,20 +123,17 @@ pub fn body_rect(state: &State) -> Rect {
 mod tests {
     use super::*;
 
-    /// The five bands sit on the rows the shell names, and the body takes what is left.
+    /// The three bands sit on the rows the shell names, and the body takes what is left.
     #[test]
-    fn bands_split_the_five_bands() {
+    fn bands_split_the_three_bands() {
         let b = bands(Rect::new(0, 0, 80, 24));
         assert_eq!(b.top, Rect::new(0, 0, 80, 1));
-        assert_eq!(b.rule, Rect::new(0, 1, 80, 1));
-        assert_eq!(b.body, Rect::new(0, 2, 80, 19));
-        assert_eq!(b.status, Rect::new(0, 21, 80, 1));
-        assert_eq!(b.footer, Rect::new(0, 22, 80, 2));
+        assert_eq!(b.body, Rect::new(0, 1, 80, 22));
+        assert_eq!(b.footer, Rect::new(0, 23, 80, 1));
 
         let b = bands(Rect::new(0, 0, 120, 40));
-        assert_eq!(b.body, Rect::new(0, 2, 120, 35));
-        assert_eq!(b.status, Rect::new(0, 37, 120, 1));
-        assert_eq!(b.footer, Rect::new(0, 38, 120, 2));
+        assert_eq!(b.body, Rect::new(0, 1, 120, 38));
+        assert_eq!(b.footer, Rect::new(0, 39, 120, 1));
     }
 
     /// Every small frame splits without an underflow, down to a zero-sized one.
@@ -170,47 +148,35 @@ mod tests {
         }
     }
 
-    /// A body with no sidebar is the main rectangle whole and holds neither a column nor a divider,
-    /// so a frame that has read no bot draws exactly the body it drew before.
+    /// A body with no column keeps one page column at each side for the main panes.
     #[test]
-    fn split_body_keeps_the_body_whole_without_the_sidebar() {
-        let body = Rect::new(0, 2, 140, 35);
-        let split = split_body(body, false);
+    fn split_body_keeps_a_margin_without_the_sidebar() {
+        let split = split_body(Rect::new(0, 1, 140, 35), 0);
         assert_eq!(split.sidebar, None);
-        assert_eq!(split.divider, None);
-        assert_eq!(split.main, body);
+        assert_eq!(split.main, Rect::new(1, 1, 138, 35));
     }
 
-    /// Beside the sidebar the body holds the column of bots, the divider one blank column past it
-    /// and the pane two blank columns after the divider.
+    /// Beside the column the body holds the column's pane, one page column and the main region.
     #[test]
-    fn split_body_seats_the_sidebar_the_divider_and_the_pane() {
-        let split = split_body(Rect::new(0, 2, 140, 35), true);
-        assert_eq!(split.sidebar, Some(Rect::new(0, 2, 29, 35)));
-        assert_eq!(split.divider, Some(30));
-        assert_eq!(split.main, Rect::new(32, 2, 106, 35));
+    fn split_body_seats_the_sidebar_and_the_main_region() {
+        let split = split_body(Rect::new(0, 1, 140, 35), 30);
+        assert_eq!(split.sidebar, Some(Rect::new(1, 1, 30, 35)));
+        assert_eq!(split.main, Rect::new(32, 1, 107, 35));
 
-        let split = split_body(Rect::new(0, 2, 132, 35), true);
-        assert_eq!(split.main, Rect::new(32, 2, 98, 35));
+        let split = split_body(Rect::new(0, 1, 132, 35), 30);
+        assert_eq!(split.main, Rect::new(32, 1, 99, 35));
     }
 
-    /// The split reads its columns from the body, so a body that starts away from the frame's corner
-    /// keeps the same three parts in the same order.
-    #[test]
-    fn split_body_reads_its_columns_from_the_body() {
-        let split = split_body(Rect::new(3, 1, 140, 20), true);
-        assert_eq!(split.sidebar, Some(Rect::new(3, 1, 29, 20)));
-        assert_eq!(split.divider, Some(33));
-        assert_eq!(split.main, Rect::new(35, 1, 106, 20));
-    }
-
-    /// The pane covers the whole body one column below the width the sidebar arrives at, so a
-    /// terminal that is one column narrow never gives up its columns to a column of bots.
+    /// The main region covers the whole body below the width the column arrives at, so a terminal
+    /// one column narrow never gives up its columns to a column of bots.
     #[test]
     fn body_rect_takes_the_pane_from_the_sidebar_width_up() {
-        assert_eq!(body_rect(&state(140, 1)), Rect::new(32, 2, 106, 35));
-        assert_eq!(body_rect(&state(132, 1)), Rect::new(32, 2, 98, 35));
-        assert_eq!(body_rect(&state(131, 1)), Rect::new(0, 2, 131, 35));
+        assert_eq!(body_rect(&state(140, 1)), Rect::new(32, 1, 107, 38));
+        assert_eq!(body_rect(&state(132, 1)), Rect::new(32, 1, 99, 38));
+        // From 107 to 131 columns the compact column takes six columns and the gap after it.
+        assert_eq!(body_rect(&state(131, 1)), Rect::new(8, 1, 122, 38));
+        assert_eq!(body_rect(&state(107, 1)), Rect::new(8, 1, 98, 38));
+        assert_eq!(body_rect(&state(106, 1)), Rect::new(1, 1, 104, 38));
     }
 
     /// A state at one size whose status read names this many bot rows.

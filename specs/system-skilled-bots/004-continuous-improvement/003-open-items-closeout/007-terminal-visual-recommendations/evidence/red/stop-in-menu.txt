@@ -1,0 +1,24 @@
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.11s
+     Running tests/render_keys.rs (target/debug/deps/render_keys-f8fa24a0e15f01ce)
+
+running 1 test
+test palette_lists_every_binding ... FAILED
+
+failures:
+
+---- palette_lists_every_binding stdout ----
+
+thread 'palette_lists_every_binding' (291109641) panicked at tests/render_keys.rs:955:5:
+assertion `left == right` failed
+  left: ["run", "pause", "resume", "enable", "disable", "bot", "filter", "? help", "r refresh", "Ctrl+L redraw", "Alt+T theme", "Ctrl+Z suspend", "Alt+N next waiting", "Enter open", "d detail"]
+ right: ["run", "stop", "pause", "resume", "enable", "disable", "bot", "filter", "? help", "r refresh", "Ctrl+L redraw", "Alt+T theme", "Ctrl+Z suspend", "Alt+N next waiting", "Enter open", "d detail"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    palette_lists_every_binding
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test render_keys`

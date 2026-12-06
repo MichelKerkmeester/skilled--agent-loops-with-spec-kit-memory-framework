@@ -236,7 +236,7 @@ pub fn marker_count(drawn: &[String], glyph: char) -> Option<usize> {
 /// panel from different lists draw a different list above it. Reading only the rows the panel owns
 /// keeps each case's frame about the panel rather than about the list behind it.
 pub fn above_panel(drawn: &[String]) -> Vec<usize> {
-    let rule = format!(" {}", "\u{2500}".repeat(78));
+    let rule = format!("  {}", "\u{2500}".repeat(76));
     let at = drawn
         .iter()
         .position(|row| row.trim_end() == rule)

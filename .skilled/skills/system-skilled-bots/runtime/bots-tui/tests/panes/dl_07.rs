@@ -2,8 +2,8 @@
 // MODULE: Raised Detail Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The selected row's facts stand on the raised surface beside a wide list or in the dock under a
-//! narrow one, while the list they were read from keeps the page and a mono screen draws no fill.
+//! The selected row's facts stand on the page in a pane of their own beside a wide list or in the
+//! dock under a narrow one, as the list they were read from does, and a mono screen draws no fill.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -90,38 +90,23 @@ fn on_part(part: Option<Rect>, x: u16, y: u16) -> bool {
     })
 }
 
-/// Asserts the detail's raised rectangle stands on the fill on every cell but the tile's own, and
-/// that every word on it keeps an ink of its own, so no word vanishes into the sheet it was lifted
-/// onto.
+/// Asserts the detail column keeps the page on every cell, as every pane does inside its rule, so
+/// no cell of it stands on the raised fill.
 fn assert_column(size: &str, body: Rect, g: &Geometry, cells: &Buffer) {
     let detail = g
         .detail
         .unwrap_or_else(|| panic!("{size} draws no detail column"));
-    // The sheet covers the column and the blank column before it, out to the pane's right edge.
     let left = detail.x.saturating_sub(1);
-    let raised = Rect::new(left, body.y, body.right().saturating_sub(left), body.height);
-    // The first line opens with the bot's tile, a part that names its own pair and is drawn over
-    // the sheet rather than on it, so its cells are the one place the fill gives way.
-    let tile = tile_rect(g);
-    for y in raised.top()..raised.bottom() {
-        for x in raised.left()..raised.right() {
+    let column = Rect::new(left, body.y, body.right().saturating_sub(left), body.height);
+    for y in column.top()..column.bottom() {
+        for x in column.left()..column.right() {
             let drawn = &cells[(x, y)];
-            if !on_part(tile, x, y) {
-                assert_eq!(
-                    drawn.bg,
-                    RAISED,
-                    "{size} column ({x},{y}) draws {:?} off the raised fill",
-                    drawn.symbol()
-                );
-            }
-            if drawn.symbol() != " " {
-                assert_ne!(
-                    drawn.fg,
-                    Color::Reset,
-                    "{size} column ({x},{y}) draws {:?} in the page's ink",
-                    drawn.symbol()
-                );
-            }
+            assert_ne!(
+                drawn.bg,
+                RAISED,
+                "{size} column ({x},{y}) draws {:?} on the raised fill",
+                drawn.symbol()
+            );
         }
     }
 }
@@ -162,27 +147,17 @@ fn assert_list_on_page(
     }
 }
 
-/// Asserts the dock keeps its rule on the page and raises every row under it, so the docked facts
-/// read as a sheet below the list rather than as a band of the page.
+/// Asserts the dock keeps its rule and every row under it on the page, so the docked facts read
+/// as the pane's own text under a rule.
 fn assert_dock(size: &str, g: &Geometry, cells: &Buffer) {
     let dock = g.dock.unwrap_or_else(|| panic!("{size} draws no dock"));
-    for x in dock.left()..dock.right() {
-        let drawn = &cells[(x, dock.y)];
-        assert_eq!(
-            drawn.bg,
-            Color::Reset,
-            "{size} dock rule ({x},{}) draws {:?} off the page",
-            dock.y,
-            drawn.symbol()
-        );
-    }
-    for y in dock.y.saturating_add(1)..dock.bottom() {
+    for y in dock.top()..dock.bottom() {
         for x in dock.left()..dock.right() {
             let drawn = &cells[(x, y)];
-            assert_eq!(
+            assert_ne!(
                 drawn.bg,
                 RAISED,
-                "{size} dock ({x},{y}) does not raise this cell: {:?}",
+                "{size} dock ({x},{y}) raises this cell: {:?}",
                 drawn.symbol()
             );
         }
@@ -240,10 +215,9 @@ fn assert_mono(size: &str, body: Rect, g: &Geometry, colour: &Buffer, mono: &Buf
 // 4. THE TEST
 // ───────────────────────────────────────────────────────────────────
 
-/// The selected row's facts stand on the raised surface beside a wide list or in the dock under a
-/// narrow one, the list beside a column stays on the page and a body with no room for either
-/// raises nothing. A mono screen keeps no fill and draws the words the colour frame draws apart
-/// from the tile's bracketed stand-in.
+/// The selected row's facts stand on the page beside a wide list or in the dock under a narrow
+/// one, the list beside a column stays on the page and a body with no room for either raises
+/// nothing. A mono screen keeps no fill and draws the words the colour frame draws.
 #[test]
 fn dl_07_detail_is_raised_and_the_list_is_not() {
     for (cols, rows, kind, placement) in SIZES {

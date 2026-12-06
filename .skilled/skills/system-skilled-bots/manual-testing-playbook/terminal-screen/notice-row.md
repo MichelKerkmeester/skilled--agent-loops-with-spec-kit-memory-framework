@@ -1,7 +1,7 @@
 ---
 title: "BOT-063 -- The notice row above the composer names a failed send and a failed read"
 description: "This scenario proves that a chat send which appends a failed turn draws its exit line and `Enter send again` on the notice row above the composer, that a successful send can still leave the executor's audit note there, and that a failed conversation read draws the row with `r retry`, or `Esc r retry` while typing, until the file is readable again."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-063 -- The notice row above the composer names a failed send and a failed read
@@ -115,7 +115,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the read fails, and the notice row reads `✗ bots: chat --transcript --json exited 1: ` then the runtime's own error naming the file it could not open, then ` · r retry`. The row clips the sentence with `…` before the key label where the whole line does not fit, which a full path usually makes happen.
 - Expected: the label is `r retry`, because the chat is at rest and `r` reaches the refresh key there.
 - Expected: the transcript keeps every turn it held, because a failed read records its line and leaves the rows alone.
-- Expected: the status row does not repeat the failure, because the row above the composer carries it. On a body too short for the composer's rules the same line moves to the status row, so the failure is never lost.
+- Expected: the status bar does not repeat the failure, because the row above the composer carries it. On a body too short for the composer's rules the same line moves to the status bar, so the failure is never lost.
 
 ### Turn 5 -- the same failure names two keys while the composer is typing
 
@@ -129,7 +129,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Action: press `Ctrl+Z`, run `chmod 600 "$W/state/local%2Fbots-playbook/conversations/pb-chat.jsonl"`, run `fg`, then press `r`. Then press `Ctrl+D`, read the hint, and press `Ctrl+D` again inside its two second window.
 - Expected: the read lands, so the notice row is gone and the transcript's last turn is the body's last row again.
 - Expected: the transcript draws the same turns it drew before the read failed, including both failed turns and the stub's answer.
-- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status row and does not quit, because no draft is waiting. The second leaves the screen.
+- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status bar and does not quit, because no draft is waiting. The second leaves the screen.
 - Expected: back in the shell, `pbots chat pb-chat --transcript --json` prints `"version": 1`, `"conversationId": "pb-chat"` and every message the transcript drew, each `will fail` line followed by a reply beginning `failed: ` and `stub send` followed by `stub done`, with `exit=0`.
 
 ### Expected
@@ -153,7 +153,7 @@ Copy the whole frame at five decisive moments: after Turn 1, where the failed tu
 ### Failure Triage
 
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate list in the phase 003 spec before running any turn.
-2. No notice row, and the status row carries the failure instead: the body is under `COMPOSER_FRAMED_ROWS` rows, so the composer draws no rules and the row has nowhere to stand. Resize to 30 rows and repeat the turn.
+2. No notice row, and the status bar carries the failure instead: the body is under `COMPOSER_FRAMED_ROWS` rows, so the composer draws no rules and the row has nowhere to stand. Resize to 30 rows and repeat the turn.
 3. The transcript gains no turn and the row names a refusal: the send appended nothing, which is exit 2 or 4, so the text came back to the draft. Read the sentence, then press `Enter` to send the kept line again.
 4. The row reads `bots: chat --message exited 3: ` and no turn lands: the recursion guard refused the send because the screen ran inside an AI session. Run it from a plain terminal.
 5. The stub send still fails after the stand-in is removed: the `rm` did not remove the file the screen resolves, or it ran in another shell. Run `ls "$W/bin"` while the screen is suspended, remove `codex` there, then resume and send again.
@@ -186,7 +186,7 @@ Copy the whole frame at five decisive moments: after Turn 1, where the failed tu
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The notice row's mark, its clipped sentence and the separator before the key label, and the click target on that label |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs` | `chat_send_in` maps exit 2 and 4 to no appended message and composes the exit line the row draws |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The failed mark a reply whose text begins `failed: ` opens on |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The status row leaves out a failure the notice row carries, and folds it in on a short body |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The status bar leaves out a failure the notice row carries, and folds it in on a short body |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The hint row the composer draws at rest and while typing |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs` | The failed glyph, the reply bullet, the separator and the ellipsis |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The `r refresh` row |
@@ -194,7 +194,7 @@ Copy the whole frame at five decisive moments: after Turn 1, where the failed tu
 | `.skilled/bin/bots.cjs` | `sendMessage` appends the line, writes the working line and returns the run's exit |
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | The audit note the row shows, with the byte count it reports |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/codex-stub.cjs` | The stub's `stub done` line, ten bytes |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | `tx_26_a_chat_failure_draws_on_the_notice_row` pins the row, its key and the fold onto the status row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | `tx_26_a_chat_failure_draws_on_the_notice_row` pins the row, its key and the fold onto the status bar |
 
 The row, its key and its two modes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/decision-record.md:1540]. The click that runs the row's key is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/spec.md:188].
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-074 -- A modified click opens a reply's link and a missing opener says why"
-description: "This scenario proves that a Cmd-click on macOS, or a Ctrl-click elsewhere, opens an `https` link from a reply in the browser, that a plain click on the link selects nothing, that a double-click selects the link as one word and copies it on release, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener reads `Open failed:` with the reason on the status row."
-version: 1.0.2.0
+description: "This scenario proves that a Cmd-click on macOS, or a Ctrl-click elsewhere, opens an `https` link from a reply in the browser, that a plain click on the link selects nothing, that a double-click selects the link as one word and copies it on release, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener reads `Open failed:` with the reason on the status bar."
+version: 1.0.3.0
 ---
 
 # BOT-074 -- A modified click opens a reply's link and a missing opener says why
@@ -14,26 +14,26 @@ This document is the execution contract for `BOT-074`. It names the click that o
 
 The operator builds the screen, writes a one-line reply to a stand-in executor's file, and sends the line `links please` to one throwaway chat bot. The reply reads `Docs at https://example.com/docs and the file src/app.rs`, so the transcript holds one `https` link and one file path a click can land on.
 
-The operator then reads the reply row with the mouse. A press with the modifier key the platform takes, `Cmd` on macOS or `Ctrl` elsewhere, opens the link in the browser and draws nothing on the status row, because the opener runs on a thread of its own and speaks only on a failure. A plain click on the link selects nothing. A double-click selects the link as one word and the release that follows copies it, so the status row names the copy. A modified click on the file path opens nothing, because only a word starting `https://` or `http://` opens.
+The operator then reads the reply row with the mouse. A press with the modifier key the platform takes, `Cmd` on macOS or `Ctrl` elsewhere, opens the link in the browser and draws nothing on the status bar, because the opener runs on a thread of its own and speaks only on a failure. A plain click on the link selects nothing. A double-click selects the link as one word and the release that follows copies it, so the status bar names the copy. A modified click on the file path opens nothing, because only a word starting `https://` or `http://` opens.
 
-The operator leaves, opens the screen again with a `PATH` that holds no opener program, only the node dir and the stand-in dir, and modified-clicks the link once more. The opener's name is not on that `PATH`, so the spawn fails and the status row reads `Open failed:` with the reason.
+The operator leaves, opens the screen again with a `PATH` that holds no opener program, only the node dir and the stand-in dir, and modified-clicks the link once more. The opener's name is not on that `PATH`, so the spawn fails and the status bar reads `Open failed:` with the reason.
 
 ### Why This Matters
 
 A link in a reply is text the screen drew and nothing more, unless the screen hands it to the browser. The hand-off has to be exact in both directions: a click that opens too much, a plain click included, turns every read of a transcript into an accident, and a click that opens too little leaves the operator copying the address out by hand. The word boundary is the same boundary the selection uses, so a double-click proves it without a browser at all.
 
-The failure half matters as much as the success half. The opener is spawned by name on a thread of its own, so a machine without the program cannot tell the screen in the moment; the only place it can speak is the status row, and it has three seconds to say why. An operator who sees nothing happen and no reason learns nothing, and an operator who sees `Open failed:` with the program's name knows exactly which piece their machine lacks.
+The failure half matters as much as the success half. The opener is spawned by name on a thread of its own, so a machine without the program cannot tell the screen in the moment; the only place it can speak is the status bar, and it has three seconds to say why. An operator who sees nothing happen and no reason learns nothing, and an operator who sees `Open failed:` with the program's name knows exactly which piece their machine lacks.
 
 ---
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove a modified click on an `https` link in a reply opens it in the browser, that a plain click on it selects nothing, that a double-click selects the link as one word, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener draws `Open failed:` with the reason on the status row.
-- Real user request: `Open the links in my bot's replies with a click, and tell me on the status row why when nothing opens.`
-- Prompt: `Open the links in my bot's replies with a click, and tell me on the status row why when nothing opens.`
+- Objective: Prove a modified click on an `https` link in a reply opens it in the browser, that a plain click on it selects nothing, that a double-click selects the link as one word, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener draws `Open failed:` with the reason on the status bar.
+- Real user request: `Open the links in my bot's replies with a click, and tell me on the status bar why when nothing opens.`
+- Prompt: `Open the links in my bot's replies with a click, and tell me on the status bar why when nothing opens.`
 - Expected execution process: build the release binary, write the stand-in reply, open the screen, send `links please`, modified-click the link, plain-click it, double-click it, modified-click the file path, leave with `Ctrl+D` twice, open the screen again with a `PATH` that holds only the node dir and the stand-in dir, modified-click the link again, leave, then read the conversation as JSON.
-- Expected signals: the reply row `Docs at https://example.com/docs and the file src/app.rs` under the mark `•`; the browser opening `https://example.com/docs` with no status row line after the modified click; no selection ink and no copy line after the plain click; the link drawn reversed as one word and a `Copied 24 characters with` line after the double-click; no toast after the file path click; and `Open failed: open not found` on macOS or `Open failed: xdg-open not found` elsewhere after the second launch.
-- Desired user-visible outcome: the operator opens a reply's link with the click their terminal already reports, reads a double-click as a one-word selection they can copy, and reads the reason on the status row when the machine has no opener.
+- Expected signals: the reply row `Docs at https://example.com/docs and the file src/app.rs` under the mark `•`; the browser opening `https://example.com/docs` with no status bar line after the modified click; no selection ink and no copy line after the plain click; the link drawn reversed as one word and a `Copied 24 characters with` line after the double-click; no toast after the file path click; and `Open failed: open not found` on macOS or `Open failed: xdg-open not found` elsewhere after the second launch.
+- Desired user-visible outcome: the operator opens a reply's link with the click their terminal already reports, reads a double-click as a one-word selection they can copy, and reads the reason on the status bar when the machine has no opener.
 - Pass/fail: PASS if the modified click opens the link and draws nothing, the plain click selects nothing, the double-click selects the link as one word, the file path click opens nothing, and the second launch draws the failed open with the opener's name. FAIL if the browser opens on a plain click, the double-click selects more or less than the link, the file path opens anything, the first open draws a failure, or the second launch opens the browser or draws no `Open failed:` line.
 
 ---
@@ -42,7 +42,7 @@ The failure half matters as much as the success half. The opener is spawned by n
 
 ### Prompt
 
-- Prompt: `Open the links in my bot's replies with a click, and tell me on the status row why when nothing opens.`
+- Prompt: `Open the links in my bot's replies with a click, and tell me on the status bar why when nothing opens.`
 
 > **A real terminal only.** Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a chat send whose ancestry names an executor. This scenario sends one line, so the guard applies to it.
 
@@ -54,7 +54,7 @@ The failure half matters as much as the success half. The opener is spawned by n
 
 > **The key and the program differ by platform.** The modified key is `Cmd` on macOS and `Ctrl` elsewhere, and a terminal that reports the key as `Super` is taken as well. The opener program is `open` on macOS and `xdg-open` elsewhere. Read both once in the help panel's `Mouse` section and use this machine's pair throughout.
 
-> **The toast lasts three seconds.** A copy line and a failed open line each hold the status row for three seconds. Read the row at once after the click that draws it.
+> **The toast lasts three seconds.** A copy line and a failed open line each hold the status bar for three seconds. Read the row at once after the click that draws it.
 
 ### Commands
 
@@ -106,20 +106,20 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 2 -- the modified click opens the link
 
 - Action: move the pointer over `https://example.com/docs` in the reply row, hold the modifier key this platform takes, `Cmd` on macOS or `Ctrl` elsewhere, and press the left button once.
-- Expected: the browser opens `https://example.com/docs`, and nothing else changes: the opener runs on a thread of its own and sends a line only when it fails, so the status row holds what it held before the click and no toast is drawn.
+- Expected: the browser opens `https://example.com/docs`, and nothing else changes: the opener runs on a thread of its own and sends a line only when it fails, so the status bar holds what it held before the click and no toast is drawn.
 - Expected: no selection is drawn, because a modified press opens and never starts one.
 
 ### Turn 3 -- a plain click on the link selects nothing
 
 - Action: press the left button once on the link with no modifier held, then let go.
-- Expected: nothing is selected and no ink is drawn: a plain press on the body holds the press for a drag and draws nothing of its own, and the release copies nothing, so the status row names no `Copied` line.
+- Expected: nothing is selected and no ink is drawn: a plain press on the body holds the press for a drag and draws nothing of its own, and the release copies nothing, so the status bar names no `Copied` line.
 - Expected: the link does not open, because only a press with `Ctrl` or `Super` held opens, and a plain press is a click and nothing more.
 
 ### Turn 4 -- a double-click selects the link as one word
 
 - Action: press the left button twice on the link, the two presses within half a second on the same cell, then let go.
 - Expected: the link draws reversed as one selection that starts on its first `h` and ends on its last `s`, the word whole, because a double-click selects the word under the pointer and the URL's `:`, `/` and `.` are word characters to the selection.
-- Expected: the release copies the selection, and the status row answers with a copy line, `Copied 24 characters with` the tools this machine and session take. On a machine with no clipboard tool the row reads `Copy failed:` naming what it lacks, which is the copy's business and not the selection's.
+- Expected: the release copies the selection, and the status bar answers with a copy line, `Copied 24 characters with` the tools this machine and session take. On a machine with no clipboard tool the row reads `Copy failed:` naming what it lacks, which is the copy's business and not the selection's.
 - Expected: the browser does not open, because a double-click is two plain presses and neither opens.
 
 ### Turn 5 -- a modified click on the file path opens nothing
@@ -129,11 +129,11 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: nothing opens and no toast is drawn, because only a word starting `https://` or `http://` opens, and a file path is any other word.
 - Expected: the transcript does not move and the reply row stays where it was.
 
-### Turn 6 -- a missing opener names itself on the status row
+### Turn 6 -- a missing opener names itself on the status bar
 
 - Action: press `Ctrl+D`, read the hint `Second Ctrl+D quits`, press `Ctrl+D` again, then run the block's third step, which opens the screen with a `PATH` that holds only the node dir and the stand-in dir. In that screen, modified-click `https://example.com/docs` in the reply row once more.
-- Expected: the status row reads `Open failed: open not found` on macOS or `Open failed: xdg-open not found` elsewhere, drawn with the failed mark the sheet holds, `✗` in the coloured form and `x` in the ASCII form, because the opener is spawned by name and the name is not on this `PATH`.
-- Expected: the browser opens nothing, and within three seconds the status row returns to what it drew before the click, because that is the toast's whole life.
+- Expected: the status bar reads `Open failed: open not found` on macOS or `Open failed: xdg-open not found` elsewhere, drawn with the failed mark the sheet holds, `✗` in the coloured form and `x` in the ASCII form, because the opener is spawned by name and the name is not on this `PATH`.
+- Expected: the browser opens nothing, and within three seconds the status bar returns to what it drew before the click, because that is the toast's whole life.
 - Expected: the reply row is unchanged, because a failed open draws a line and nothing else.
 
 ### Turn 7 -- the transcript holds the one exchange
@@ -145,7 +145,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Expected
 
 - The reply draws under `•` as `Docs at https://example.com/docs and the file src/app.rs`, with the operator's line above it under `❯`.
-- The modified click opens `https://example.com/docs` in the browser and draws nothing on the status row.
+- The modified click opens `https://example.com/docs` in the browser and draws nothing on the status bar.
 - The plain click draws no selection, names no copy line and opens nothing.
 - The double-click draws the link reversed as one word, and the release draws `Copied 24 characters with` the tools this machine takes, or `Copy failed:` where it has none.
 - The modified click on the file path opens nothing and draws no toast.
@@ -154,7 +154,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-Copy the whole frame at five moments: after Turn 1, where the operator's row and the reply row stand; after Turn 3, where the link is uninked and the status row is bare; after Turn 4, where the link draws reversed and the status row names the copy; after Turn 5, where the link's ink is gone and nothing opened; and after Turn 6, where the status row reads `Open failed:` with the failed mark. Keep the build's `exit=0`, the enable's `exit=0`, and the whole transcript read with its two lines.
+Copy the whole frame at five moments: after Turn 1, where the operator's row and the reply row stand; after Turn 3, where the link is uninked and the status bar is bare; after Turn 4, where the link draws reversed and the status bar names the copy; after Turn 5, where the link's ink is gone and nothing opened; and after Turn 6, where the status bar reads `Open failed:` with the failed mark. Keep the build's `exit=0`, the enable's `exit=0`, and the whole transcript read with its two lines.
 
 ### Pass / Fail
 
@@ -195,7 +195,7 @@ Copy the whole frame at five moments: after Turn 1, where the operator's row and
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/selection.rs` | The word reader that makes a URL one word, the sentence punctuation it drops, and the link read that opens only words starting `https://` or `http://` |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | The opener defaults to `open` on macOS and `xdg-open` elsewhere, the open spawns it on a thread of its own and leaves the `Open failed:` toast on a failure, and the half second a double-click has |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/child.rs` | The helper runner that spawns the opener program by name, so a program the `PATH` lacks fails as the program's name and `not found` |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | Draws the toast on the status row, the failed mark with the text, ahead of every other line the row holds |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | Draws the toast on the status bar, the failed mark with the text, ahead of every other line the row holds |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/clipboard.rs` | The copy toast's words, `Copied N characters with` and `Copy failed:`, and `no clipboard tool` where it found none |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The reply's mark and the facts row under a turn |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | `tx_26_a_modified_click_opens_a_web_link_and_a_plain_click_selects_nothing`, which maps `Ctrl` and `Super` to the open and a plain press to a click, and `tx_26_a_double_click_selects_a_word_and_a_triple_click_its_line` |

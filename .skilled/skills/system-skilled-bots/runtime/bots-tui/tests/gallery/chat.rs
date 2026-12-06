@@ -19,7 +19,7 @@ use bots_tui::components::composer::chat_composer_block;
 use bots_tui::components::highlight::code_spans;
 use bots_tui::components::markdown::md_spans;
 use bots_tui::components::picker_row::{chat_picker_lines, chat_picker_row_title};
-use bots_tui::components::scroll_marker::{earlier_line, newer_line};
+use bots_tui::components::scroll_marker::{below_line, earlier_line, newer_line};
 use bots_tui::components::turn::{meta_line, text_line};
 use bots_tui::components::welcome::{welcome_rows, Form};
 use bots_tui::components::working_line;
@@ -377,7 +377,8 @@ fn highlight_entries() -> Vec<Entry> {
     ]
 }
 
-/// The two markdown states: the inline marks with a heading and a list, and a fenced block.
+/// The markdown states: the inline marks with a heading and a list, a fenced block, and the quote,
+/// task items, table and rule a reply draws as structure.
 fn markdown_entries() -> Vec<Entry> {
     vec![
         markdown_entry(
@@ -385,6 +386,10 @@ fn markdown_entries() -> Vec<Entry> {
             "# Release\nShips **today** with *one* fix in `ci.yml`:\n- the cache bump",
         ),
         markdown_entry("block", "```rust\nfn main() {\n    let n = 1;\n}\n```"),
+        markdown_entry(
+            "quote, tasks, table and rule",
+            "> Fewer handoffs.\n- [x] staged\n- [ ] canary\n| p | ms |\n| - | - |\n| p99 | 890 |\n---",
+        ),
     ]
 }
 
@@ -460,7 +465,8 @@ fn turn_entries() -> Vec<Entry> {
     ]
 }
 
-/// The four marker states: the line above the window and the three forms of the line below it.
+/// The six marker states: the line above the window, the three forms of the line below it, and
+/// the whole and bare forms of the line under a turn too tall for the window.
 fn marker_entries() -> Vec<Entry> {
     vec![
         marker_entry("earlier", NEWER_FULL_COLS, |width, look| {
@@ -474,6 +480,12 @@ fn marker_entries() -> Vec<Entry> {
         }),
         marker_entry("newer bare", NEWER_BARE_COLS, |width, look| {
             newer_line(3, width, look)
+        }),
+        marker_entry("below whole", NEWER_FULL_COLS, |width, look| {
+            below_line(26, width, look)
+        }),
+        marker_entry("below bare", NEWER_BARE_COLS, |width, look| {
+            below_line(26, width, look)
         }),
     ]
 }

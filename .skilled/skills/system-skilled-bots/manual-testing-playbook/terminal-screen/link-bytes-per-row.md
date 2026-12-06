@@ -1,7 +1,7 @@
 ---
 title: "BOT-090 -- A long link costs one OSC 8 pair per row, not one per cell"
 description: "This scenario proves that a chat reply holding six links of about 100 characters, drawn on a terminal that takes links, reaches the terminal with every OSC 8 open matched by a close, no pair wrapping a single character, and at most one open per link row per frame, so a redraw pays a link's target once per row instead of once per cell."
-version: 1.0.0.0
+version: 1.0.0.1
 ---
 
 # BOT-090 -- A long link costs one OSC 8 pair per row, not one per cell
@@ -93,7 +93,7 @@ rm -rf "$W" && unset -f penv pbots
 ### Turn 1 -- the screen opens on the links bot
 
 - Action: run step 2 and wait for the first reads to land.
-- Expected: the caption reads `pb-links · 0 messages` and the composer row reads `❯   Message pb-links`.
+- Expected: the pane's title on its top rule reads `pb-links · 0 messages`, and the composer row reads `❯   Message pb-links`.
 
 ### Turn 2 -- the reply of six links lands and the rows redraw
 

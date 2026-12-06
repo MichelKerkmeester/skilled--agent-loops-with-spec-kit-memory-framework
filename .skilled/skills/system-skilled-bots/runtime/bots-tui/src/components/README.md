@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `components/` holds every visible part of the bots-ui screen. Each file owns one part, and each part is a plain function that takes a `Look` and either returns the lines it built or draws them into a ratatui `Frame`. The folder reads the state it is handed. It opens no file, starts no process and never reads the clock.
 
-The parts fall into four kinds. A row part builds one line of a list from one payload row. A body part builds the title, list and detail lines of one pane state, wrapped in `pane_frame::Body`. A shell part draws one band of the frame, such as the top bar or the status row. A panel part docks to the bottom of the main pane under one bold rule, such as the command menu, the help panel or the answer panel. The bots sidebar is the one shell part that returns the lines its column is drawn from instead of drawing them.
+The parts fall into four kinds. A row part builds one line of a list from one payload row. A body part builds the title, list and detail lines of one pane state, wrapped in `pane_frame::Body`. A shell part draws one band of the frame, such as the tab strip or the status bar. A panel part docks to the bottom of the main pane under one bold rule, such as the command menu, the help panel or the answer panel. The bots pane is the one shell part that returns the lines its column is drawn from instead of drawing them.
 
 On a terminal whose look draws surfaces, the parts also give the frame its depth. A part that draws on a plane names it through `Look::on`, one of the chrome, raised, selection or ask surfaces, so the roles it asks for resolve against that plane's pair, a pair of six colours: the fill and the five inks chosen against it. The four surfaces draw only at 256 colours and truecolor, so a 16-colour, mono or `--ascii` frame keeps the page and every part draws as it did. No part names a fill value of its own.
 
@@ -47,7 +47,7 @@ On a terminal whose look draws surfaces, the parts also give the frame its depth
 
 A part that returns lines leaves the placement to its caller. `pane_frame::paint` draws the pane title, the list, the detail column or the dock under it and the composer, then sets the terminal cursor on the composer's caret. A part that draws a band is handed one band and a panel part is handed the main pane, so the band split and the sidebar split stay in `screens/` and `layout/`.
 
-The depth a surface gives is painted by the part that owns the rectangle, not by the lines it returns. `pane_frame::paint` paints each list row that stands on the raised fill across the body's whole width, paints the selection band across the list, raises the detail column, the dock and the composer, paints the open ask as one filled block inside the raised column, and writes the OSC 8 pair into the cells of a web link. `panel::raise` paints a docked panel's rows the same way. A fill reaches the blanks between a part's runs because a `Paragraph` styles only the cells that hold a glyph.
+The fills are painted by the part that owns the rectangle, not by the lines it returns. `pane_frame::paint` draws each pane's rule with its title, paints the selection band across the list, fills an open ask as one block inside the detail pane's rule, and writes the OSC 8 pair into the cells of a web link. `panel::raise` paints a docked panel's rows on the raised fill. A fill reaches the blanks between a part's runs because a `Paragraph` styles only the cells that hold a glyph.
 
 The look is the only source of a colour, a weight, a border or a glyph. `Look::role` returns the `Style` of a role, `Look::glyph` returns the character a glyph line names, `Look::spacing` returns the column widths and `Look::panel_box` returns the bordered box a frame may draw a panel's rows inside. `Look::on` scopes the look to one surface, so the roles a part asks for resolve against that surface's pair, `Look::surface_style` paints a whole rectangle with its fill, `Look::links` says whether the frame may carry an OSC 8 pair and `Look::banded` says whether the band behind an operator turn draws at this look.
 
@@ -63,15 +63,14 @@ The folder is flat. Every Rust file below holds one part, and `mod.rs` is the ro
 src/components/
 ├── mod.rs              # the library root and clip_spans, the styled cut the row parts share
 ├── activity_row.rs     # one activity row: the focus mark, the state marker and three columns
-├── banner.rs           # the needs-you notice at the right of the status row and the key that reaches the inbox
-├── composer.rs         # the chat composer: draft rows, caret, two muted rules and the bare row a short body draws, raised by the pane as an input editor
+├── composer.rs         # the chat composer: draft rows, caret, two muted rules and the bare row a short body draws
 ├── detail_block.rs     # the detail text of the selected row, beside a wide list or in the dock a narrow one holds
 ├── empty_state.rs      # the empty pane lines, the filter miss note and the notes a pane reuses
 ├── error_body.rs       # the body a pane draws when its first read failed
 ├── first_run.rs        # the body the three list panes draw while no bot is installed
-├── footer_keys.rs      # the two key lines under the body, read from the key table
+├── footer_keys.rs      # the status bar: the keys at its left, read from the key table, and the bar end at its right
 ├── group_heading.rs    # the heading line over a group of activity rows
-├── header.rs           # the top bar: the brand, the four tabs and the warning or the bot count at its right edge, on the chrome fill with the active tab cut out onto the page
+├── header.rs           # the tab strip: the brand, the four tabs and the read age or a flag at its right edge, on the chrome fill with the active tab on its accent chip
 ├── highlight.rs        # the role each kind of code draws in, and a one-line block helper the gallery draws with
 ├── help_panel.rs       # the help panel: the bold rule it docks under and the sections of keys it pages
 ├── inbox_row.rs        # one inbox row: the focus mark, the needs-you gutter and four columns
@@ -80,22 +79,22 @@ src/components/
 ├── overlay_panel.rs    # the answer panel: the rule it docks under, its scrolling view and the cursor mark
 ├── palette_confirm.rs  # the confirm rows a menu draws under its entries and the lone line a frame shows without one
 ├── palette_panel.rs    # the command menu: its rule, title line, filter line, rows and confirm text
-├── pane_frame.rs       # one pane's caption, list, detail, composer, the surface fills, the OSC 8 cells and the paint call
-├── pane_title.rs       # the caption line of a pane: the filtered caption, the stale age and the chat caption
+├── pane_frame.rs       # one pane's rule and title, list, detail pane, composer, the fills, the OSC 8 cells and the paint call
+├── pane_title.rs       # the title a pane carries on its rule: the counts, the filter, the stale age and the chat's bot and message count
 ├── panel.rs            # the bold rule every docked panel draws, the raised rows under it and the bordered box a frame may still use
 ├── picker_row.rs       # the chat picker's bot and conversation rows and the note under them
 ├── routine_row.rs      # one routine's four display lines, the first carrying the focus mark
-├── rule.rs             # the rule under the top bar, heavy under the active tab
+├── rule.rs             # the thin rounded rule around a pane with its title on the top edge
 ├── scroll_marker.rs    # the markers naming the messages a scrolled transcript hides
 ├── selection_mark.rs   # the selection role patched over the cells a selection covers
-├── sidebar.rs          # the bots sidebar: its count, the tile, the name and the newest line of each bot
-├── status_line.rs      # the status row: the exit hint, the failure, the unplaced flag, a run that just finished or the working text
-├── status_mark.rs      # the marker glyph one run state draws, the style it draws in and the chip the needs-you and failed glyphs take
+├── sidebar.rs          # the bots pane: its count, the tile, the name, the state mark and the newest line of each bot
+├── status_line.rs      # the status bar's right end: the exit hint, a toast, the failure, the unplaced flag or a run that just finished
+├── status_mark.rs      # the marker glyph one run state draws and the style it draws in
 ├── tab_bar.rs          # the tab row: its four forms and the columns the active tab's cut-out and underline cover
 ├── theme_list.rs       # the theme list: its rule, its title and one row per theme, the cursor marked
 ├── too_small.rs        # the one line drawn below the size floor
 ├── turn.rs             # one transcript turn: its mark, its text and the muted facts under it, the lines the chat pane raises as one exchange
-├── welcome.rs          # the Chat block centred while a conversation holds no turn: its forms, its key lines and the raised fill under them
+├── welcome.rs          # the Chat block centred while a conversation holds no turn: its forms and its key lines
 ├── working_line.rs     # the line a chat turn draws while the bot behind it works
 └── README.md
 ```
@@ -108,26 +107,26 @@ src/components/
 |---|---|---|
 | `mod.rs` | `clip_spans` | Cuts styled spans to a display width, keeps each span's style and marks the cut with the sheet ellipsis, so a wide cell is never split. |
 | `pane_frame.rs` | `Pane`, `Body`, `Composer` | The three shapes a pane screen passes on. `Pane` names the pane and the verb its loading line shows, `Body` carries the title, the list lines, the detail lines and the `PaneKind` that says where the detail goes, and `Composer` carries the draft rows, the caret and the two rules. |
-| `pane_frame.rs` | `paint` | Draws one pane, in the detail column beside a wide list or in the dock under a narrow one, and returns the number of list lines it built, which `screens::body::draw` returns to the pane budget test, so a long payload costs no more than a short one. It paints the raised rows and the selection band, raises the detail column, the dock and the composer, paints an open ask on its own rectangle inside the raised column, and writes the OSC 8 link cells. |
-| `pane_frame.rs` | `band`, `sheet_rows` | Paints a row that stands on the selection fill or the raised fill across the rectangle's whole width, before its paragraph draws. The fill reaches the row's first and last cell and covers the blanks between spans, and a look that draws no surface paints nothing. |
+| `pane_frame.rs` | `paint` | Draws one pane, in the detail column beside a wide list or in the dock under a narrow one, and returns the number of list lines it built, which `screens::body::draw` returns to the pane budget test, so a long payload costs no more than a short one. It draws the pane's rule with its title, lifts a detail page's first line onto the detail pane's rule, paints the selection band, fills an open ask inside the detail pane's rule and writes the OSC 8 link cells. |
+| `pane_frame.rs` | `band`, `sheet_rows` | Paints a row that stands on the selection fill across the rectangle's whole width, before its paragraph draws. The fill reaches the row's first and last cell and covers the blanks between spans, and a look that draws no surface paints nothing. |
 | `pane_frame.rs` | `link_cells` | Writes one OSC 8 pair into the cells of each `http` or `https` run in a chat reply, a detail page, the detail column or the dock. A look without links writes nothing, so every cell keeps its text, its ink and its fill. |
 | `pane_frame.rs` | `LinkRuns` | The backend wrapper the screen draws through. It sends each run of neighbouring same-target link cells in one draw as one open, the bare characters and one close, so a link's bytes grow with its length once per row. |
 | `panel.rs` | `raise` | Paints a docked panel's rows, blank rows included, on the raised surface under its rule and returns the rectangle and the look those rows draw with. |
-| `header.rs` | `draw_top_bar` | Draws the top bar on the chrome fill and cuts the active tab's columns back onto the page, so the tab joins the page under it. A look that draws no surface keeps the row as it was. |
-| `status_mark.rs` | `state_chip` | The one place a needs-you or failed glyph takes its one-cell chip. Every other state and every look that keeps no background draws the bare glyph through `state_color`. |
-| `welcome.rs` | `welcome_rows` | The welcome block's rows on the raised fill, with the rows that centre it left on the page. |
-| `turn.rs` | `text_line`, `meta_line` | The lines of one turn and its facts. The chat pane groups them with their replies into one exchange, paints the raised fill under the group and leaves the blank between exchanges on the page. |
-| `composer.rs` | `chat_composer_block` | The composer's rows and caret and, in a tall body, its two rules. `pane_frame::paint` raises the rectangle from the top rule to the bottom rule, or the bare row a short body draws, so the composer reads as an input editor. |
+| `header.rs` | `draw_top_bar` | Draws the tab strip on the chrome fill with the active tab on its accent chip and the read age or a flag at its right end. A look that draws no surface keeps the row as it was and names the active tab by its weight. |
+| `status_mark.rs` | `state_color`, `marker` | A state draws as its glyph in its own colour, never on a chip, at every tier. |
+| `welcome.rs` | `welcome_rows` | The welcome block's rows, centred on the page inside the chat pane's rule. |
+| `turn.rs` | `text_line`, `meta_line` | The lines of one turn and its facts. The chat pane draws every turn as plain text on the page, a blank row between two exchanges. |
+| `composer.rs` | `chat_composer_block` | The composer's rows and caret and, in a tall body, its two rules. `pane_frame::paint` draws it at the foot of the text inside the chat pane's rule, on the page between its own two rules. |
 | `panel.rs` | `rule_line`, `block` | `rule_line` is the bold rule a docked panel draws across its top row, the one mark that sets it off from the pane above. `block` is the bordered box a frame may still draw a panel's rows inside, and a nonzero `above` or `below` adds a right-aligned count of the rows it hides. |
-| `sidebar.rs` | `sidebar_lines`, `sidebar_lines_with_tiles` | The column of bots, two lines per bot in a tall column and one line each in a short one, with the mark in the first column on the bot the main pane draws. |
+| `sidebar.rs` | `sidebar_lines`, `sidebar_lines_with_tiles` | The column of bots, two lines per bot in a tall column and one line each in a short one, each name followed by its state mark, the bot the main pane draws on the selection band. |
 | `markdown.rs` | `md_spans` | The spans of one rendered reply line: the sheet's list mark in place of the typed marker and each block run in its kind's role while highlighting is on. |
 | `highlight.rs` | `token_style`, `code_spans` | `token_style` is the one place a kind of code meets its role, and a rendered reply's block runs reach it through `md_spans`. `code_spans` tokenizes one standalone line by its tag. No screen calls it: the gallery and this file's tests draw with it. |
 | `theme_list.rs` | `theme_lines`, `draw_themes` | The theme list's rows and its draw, a window around the cursor on a short body. |
 | `status_mark.rs` | `marker`, `state_color` | The one place a `RunState` becomes a character and the one place it becomes a style, so a state reads the same in every list. |
-| `pane_title.rs` | `stale_title`, `filtered_title`, `chat_title` | The caption lines a pane draws, with the tab filter, the age of the last good read and the chat conversation's own state. |
+| `pane_title.rs` | `stale_title`, `filtered_title`, `chat_title` | The titles a pane carries on its rule, with the tab filter, the age of the last good read and the chat conversation's own state. |
 | `empty_state.rs` | `ACTIVITY_EMPTY_TITLE`, `ACTIVITY_EMPTY_SENTENCE`, `INBOX_EMPTY_TITLE`, `INBOX_EMPTY_SENTENCE`, `ROUTINES_EMPTY_TITLE`, `ROUTINES_EMPTY_SENTENCE`, `ERROR_NOTE`, `NO_ROW_SELECTED` | The fixed words a pane or the detail column draws when it holds nothing, so one state reads the same in every pane. |
 | `first_run.rs` | `first_run_body` | The page the three list panes draw while the repository holds no bot, naming the setup command and the one gap the reader can close. |
-| `footer_keys.rs` | `labels`, `key_line` | The labels a footer line draws, in table order and by priority, so a narrow row keeps the keys that matter and drops whole labels only. |
+| `footer_keys.rs` | `labels`, `bar_line`, `draw` | The labels the status bar draws, in table order and by priority, so a narrow bar keeps the keys that matter and drops whole labels only, and the bar end's words at its right. |
 
 ---
 

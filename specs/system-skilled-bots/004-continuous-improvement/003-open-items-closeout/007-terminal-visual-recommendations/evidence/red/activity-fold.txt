@@ -1,0 +1,31 @@
+test fold::ascii_folds_draw_plus_and_minus ... FAILED
+test fold::a_click_on_a_folded_heading_opens_it ... FAILED
+test fold::the_quiet_groups_draw_folded ... FAILED
+test fold::a_selected_heading_opens_its_group ... FAILED
+
+failures:
+
+--
+thread 'fold::ascii_folds_draw_plus_and_minus' (288811808) panicked at tests/panes/fold.rs:122:5:
+[
+    "",
+    " +- Activity - 2 need you - 1 working - 1 failed -----------------------------+",
+--
+thread 'fold::a_click_on_a_folded_heading_opens_it' (288811806) panicked at tests/panes/fold.rs:100:10:
+the Done heading draws
+
+---- fold::the_quiet_groups_draw_folded stdout ----
+--
+thread 'fold::the_quiet_groups_draw_folded' (288811809) panicked at tests/panes/fold.rs:46:9:
+▸ Scheduled 2 in [
+    "",
+    " ╭─ Activity · 2 need you · 1 working · 1 failed ─────────────────────────────╮",
+--
+thread 'fold::a_selected_heading_opens_its_group' (288811807) panicked at tests/panes/fold.rs:68:5:
+[
+    "",
+    " ╭─ Activity · 2 need you · 1 working · 1 failed ─────────────────────────────╮",
+--
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 129 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test panes`

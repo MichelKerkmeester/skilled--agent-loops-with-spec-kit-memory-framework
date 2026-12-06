@@ -1,0 +1,4 @@
+thread 'wide::vr_15_landscape_draws_every_screen_without_a_cut_key' (287114283) panicked at tests/panes/wide.rs:663:5:
+assertion `left == right` failed: the composer is not the body's one bare row: 8 of 9
+  left: 8
+ right: 9

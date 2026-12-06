@@ -1431,14 +1431,18 @@ mod on_overlay_action {
         );
     }
 
-    /// A decision item whose question wraps over two lines of the smallest panel, so the ask can
-    /// sit outside the view the replies are inside.
+    /// A decision item with a grant, whose question wraps over two lines of the smallest panel, so
+    /// its four replies fill the view and the ask can sit outside it.
     fn wrapped_ask_item() -> InboxItem {
         InboxItem {
             id: ItemId(GRANT_ID.to_string()),
             bot_id: "hello".to_string(),
             question: "Ship it before the freeze?".to_string(),
             state: ItemState::Open,
+            grants: Some(crate::model::Grant {
+                kind: "send".to_string(),
+                rung: "kind".to_string(),
+            }),
             ..InboxItem::default()
         }
     }
@@ -1559,7 +1563,7 @@ mod on_overlay_action {
     fn ui_30_enter_sends_only_while_the_confirm_line_is_shown() {
         // A body of seven rows is shorter than the grant, its question and the notice it ends on,
         // so the panel pages and the confirm line can stand outside the view.
-        let mut state = grant_state(80, 12);
+        let mut state = grant_state(80, 9);
 
         let effects = update(&mut state, Msg::Key(Key::Char('2')));
         assert!(effects.is_empty(), "{effects:?}");

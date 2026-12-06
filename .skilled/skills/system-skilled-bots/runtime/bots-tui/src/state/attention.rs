@@ -154,9 +154,13 @@ pub fn unseen_count(state: &State) -> usize {
 /// to on a list tab and the bot whose conversation the chat pane shows.
 pub fn shown_bot(state: &State) -> Option<&str> {
     match state.active_tab {
-        Tab::Activity => state.activity_view.selected.as_ref().map(|key| match key {
-            ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => bot_id.as_str(),
-        }),
+        // A folded group's heading names no bot.
+        Tab::Activity => match state.activity_view.selected.as_ref()? {
+            ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => {
+                Some(bot_id.as_str())
+            }
+            ActivityKey::Heading { .. } => None,
+        },
         Tab::Inbox => {
             let id = state.inbox_view.selected.as_ref()?;
             state
@@ -224,7 +228,7 @@ pub fn note_seen(state: &mut State) {
 }
 
 /// How much a bot asks for attention, the most first: items waiting on an answer, then a failed
-/// run not seen yet, then a run at work, then the rest.
+/// run not seen yet, then a run at work, then the rest, and last a bot that has never run.
 fn rank(state: &State, row: &StatusRow) -> u8 {
     let bot = row.bot_id.as_str();
     if waiting_items(state).iter().any(|item| item.bot_id == bot) {
@@ -236,6 +240,9 @@ fn rank(state: &State, row: &StatusRow) -> u8 {
     }
     if bot_working(state, bot) {
         return 2;
+    }
+    if row.last_run.is_none() {
+        return 4;
     }
     3
 }
@@ -268,23 +275,33 @@ pub fn bots_by_attention(state: &State) -> Vec<&StatusRow> {
 /// The bot after or before the shown one in attention order, wrapping, or the first bot when the
 /// main pane shows none.
 pub fn step_bot(state: &State, forward: bool) -> Option<String> {
+    step_order(state, forward).into_iter().next()
+}
+
+/// Every bot but the shown one, in the order a walk meets them from the shown one, wrapping: the
+/// next bot first. With no bot shown the walk starts at the top of the column.
+///
+/// A list tab may hold no row for a bot, so the walk tries each in turn until one can be shown.
+pub fn step_order(state: &State, forward: bool) -> Vec<String> {
     let bots: Vec<&str> = bots_by_attention(state)
         .into_iter()
         .map(|row| row.bot_id.as_str())
         .collect();
-    if bots.is_empty() {
-        return None;
-    }
     let Some(at) = shown_bot(state).and_then(|shown| bots.iter().position(|bot| *bot == shown))
     else {
-        return bots.first().map(|bot| bot.to_string());
+        return bots.iter().map(|bot| bot.to_string()).collect();
     };
-    let next = if forward {
-        (at + 1) % bots.len()
-    } else {
-        (at + bots.len() - 1) % bots.len()
-    };
-    Some(bots[next].to_string())
+    let count = bots.len();
+    (1..count)
+        .map(|step| {
+            let index = if forward {
+                (at + step) % count
+            } else {
+                (at + count - step) % count
+            };
+            bots[index].to_string()
+        })
+        .collect()
 }
 
 /// The bots whose last run failed, each with that run's id, for the notice a failed run posts.

@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
 
-The sheet has seven parts: 26 inks, 56 roles, 25 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border, two column widths and the two sets of surface pairs. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. A surface pair is a fill and the inks chosen against it, and one set serves a dark page and the other a light one. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+The sheet has seven parts: 26 inks, 57 roles, 29 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border, two column widths and the two sets of surface pairs. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. A surface pair is a fill and the inks chosen against it, and one set serves a dark page and the other a light one. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
 
 There are three sheets. `SHEET` is the system theme, the sheet as written. `DARK` lifts the quiet inks `dim` and `stopped` for a dark background, and `LIGHT` darkens them, takes blue for the accent and the working mark, magenta for a stale reading and a light pair for the operator's band. Each one starts from `SHEET` and changes only those inks, so every role, glyph, width and surface pair is shared. `sheet_for` in `sheet.rs` picks the sheet a `ThemeName` from `look.rs` draws with, and Mono draws `SHEET` with every colour dropped.
 
@@ -39,7 +39,7 @@ See the result in every component:
 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The run prints all 34 components in all 145 states with colour, and writes the same frames under the target folder so two runs can be compared.
+The run prints all 34 components in all 156 states with colour, and writes the same frames under the target folder so two runs can be compared.
 
 ### 2.2 A weight
 
@@ -127,13 +127,13 @@ The 16-colour weights exist because a colour alone cannot carry a meaning at tha
 
 ### 3.3 Surfaces
 
-A surface is a plane a part draws on. There are four: the frame's chrome, a raised panel or prompt, a row or run of cells the operator picked out and an open ask. The sheet holds a surface pair for chrome, raised and selection, a fill and the inks chosen against it, because a fill changes what every ink over it can hold. The ask draws through the chrome pair, so a question keeps the frame's own colours rather than inventing a fourth fill.
+A surface is a plane a part draws on. There are four: the frame's chrome, which is the tab strip and the status bar, a raised docked panel, a row or run of cells the operator picked out and an open ask. Every pane stands on the page inside its rule. The sheet holds a surface pair for chrome, raised and selection, a fill and the inks chosen against it, because a fill changes what every ink over it can hold. The ask draws through the chrome pair, so a question keeps the frame's own colours rather than inventing a fourth fill.
 
 A part names the plane and never a colour. `Look::on(surface)` returns the look scoped to that plane, and a role drawn under it takes the pair's fill behind it and the pair's ink for every ink that carries a meaning, so a state keeps its contrast on any fill. The inks that are the sheet's own art, such as a tile's letter or a code span, keep their sheet ink, and a role that names its own background keeps it. A later `on` replaces an earlier one, so the innermost plane a part is drawn on decides the fill under it.
 
 A surface draws only where the terminal can hold a background: at 256 colours and at truecolor, never at the 16-colour tier, under Mono or in an `--ascii` frame. Where it does not draw, the frame keeps the style it had.
 
-A terminal can report either background at start, so both pair sets ship with the sheet, one for each polarity. The start asks for it with an OSC 11 query and waits up to 200 ms for the answer before the first frame. A reply whose luminance is 0.18 or above picks the light pairs, a page below that picks the dark ones and silence picks dark. A reply that misses the window is swallowed rather than typed into the screen. `BOTS_NO_BG_QUERY=1` skips the query, and `--theme dark` or `--theme light` overrides what the terminal reported.
+A terminal can report either background at start, so both pair sets ship with the sheet, one for each polarity. The start asks for it with an OSC 11 query and waits up to 200 ms for the answer before the first frame. A reply whose luminance is 0.18 or above picks the light pairs, a page below that picks the dark ones and silence picks dark. A reply that misses the window is swallowed rather than typed into the screen. Under the same conditions the screen turns on the terminal's mode-2031 colour-scheme reports, and each report redraws the frame for the polarity it names, keeping the start-up page where it lies on that side. `BOTS_NO_BG_QUERY=1` skips the query, and `--theme dark` or `--theme light` overrides what the terminal reported.
 
 ### 3.4 Tiers, backgrounds and Mono
 
@@ -177,15 +177,18 @@ A sentence, a label and a key label stay in the file that holds them. A glyph in
 |---|---|---|
 | `MIN_COLS` | 24 | The narrowest frame the shell draws. |
 | `MIN_ROWS` | 8 | The shortest frame the shell draws. |
-| `CHROME_ROWS` | 5 | The rows the five bands around the body take, the top bar, the rule, the status row and the two footer rows. |
+| `CHROME_ROWS` | 2 | The rows the two bands around the body take, the tab strip and the status bar. |
+| `BODY_MARGIN` | 1 | The page columns at each side of the body, so a pane's rule never sits on the terminal's edge. |
 | `SIDEBAR_FROM` | 132 | The width from which the frame draws the bots sidebar beside the pane. |
-| `SIDEBAR_WIDTH` | 29 | The columns the bots sidebar takes at the body's left edge. |
+| `COMPACT_COLUMN_FROM` | 107 | The width from which the frame draws the compact one-line bots column, below `SIDEBAR_FROM`. |
+| `COMPACT_COLUMN_WIDTH` | 6 | The compact column's columns, its rule included. |
+| `SIDEBAR_WIDTH` | 30 | The columns the bots pane takes at the body's left edge, its rule included. |
 | `SIDEBAR_LIST` | 48 | The columns a list keeps beside the sidebar. |
-| `DETAIL_FROM` | 100 | The width from which a list tab draws its detail text beside the list. |
+| `DETAIL_FROM` | 98 | The main region's width from which a list tab draws its detail in a pane beside the list, a 100-column terminal less the body's margins. |
 | `WIDE` | 120 | The width from which the detail column shows. |
 | `DETAIL_BAND` | 48 | The columns the detail column and its rule took, which `DETAIL_WIDTH` counts from. |
 | `DETAIL_WIDTH` | 47 | The columns a detail line is cut to. |
-| `DOCK_FROM_ROWS` | 28 | The body rows from which a narrow list tab docks four detail lines above the status row. |
+| `DOCK_FROM_ROWS` | 28 | The text rows inside a pane's rules from which a narrow list tab docks four detail lines at the pane's foot. |
 | `DOCK_ROWS` | 6 | The rows a dock takes, its rule, four lines and the blank row under them. |
 | `DOCK_LINES` | 4 | The detail lines a dock holds. |
 | `PANEL_MAX_COLS` | 100 | A panel's widest width. |
@@ -194,7 +197,7 @@ A sentence, a label and a key label stay in the file that holds them. A glyph in
 | `PROMPT_MAX_ROWS` | 17 | The rows a prompt covered at its tallest. |
 | `PROMPT_LABEL` | 9 | The columns a prompt field's key took. |
 | `ROUTINE_LINES` | 4 | The display lines one routine takes. |
-| `COMPOSER_FRAMED_ROWS` | 8 | The body rows from which the composer draws its two rules. |
+| `COMPOSER_FRAMED_ROWS` | 9 | The pane's text rows from which the composer draws its two rules. |
 | `CHAT_ASK_ROWS` | 28 | The body rows from which the chat pane folds its bot's open ask above the composer. |
 | `COMPOSER_MAX_ROWS` | 5 | The rows the composer grows to at most. |
 | `HELP_CELL` | 24 | The columns one help label holds. |

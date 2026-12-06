@@ -1,0 +1,18 @@
+test markdown_link_draws_its_text_then_its_target ... ok
+test markdown_task_items_draw_a_mark_for_their_state ... FAILED
+test markdown_quotes_tables_and_rules_draw_as_structure ... FAILED
+test markdown_every_block_strips_inline_marks_and_draws_lists_and_code ... ok
+
+failures:
+--
+thread 'markdown_task_items_draw_a_mark_for_their_state' (290061423) panicked at tests/conversations.rs:63:5:
+the frame never drew "✓ Shadow mode enabled in staging":
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago 
+--
+thread 'markdown_quotes_tables_and_rules_draw_as_structure' (290061422) panicked at tests/conversations.rs:63:5:
+the frame never drew "▎ Retro theme of the sprint: fewer handoffs, smaller diffs.":
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago 
+--
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test conversations`

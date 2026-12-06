@@ -1,0 +1,6 @@
+Red: the status bar drew a failure in the page's error ink on the chrome strip, an ink nothing
+chose against that fill.
+cargo test --locked --test golden
+thread 'dl_sweep_every_recorded_state_keeps_its_cells' panicked at tests/golden.rs:3171:17:
+Activity, stale with the rows kept 80x24 dark (33, 23) draws "✗" in Rgb(228, 0, 20) on a fill, and no ink a surface chose is that colour
+Fix: draw_shell builds the status line with the look on the chrome surface.

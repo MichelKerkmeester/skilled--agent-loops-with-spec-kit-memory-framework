@@ -33,9 +33,13 @@ const PHONE_ROWS: usize = 36;
 /// The row the frame draws its top bar on, where the active tab's label stands.
 const TOP_ROW: usize = 0;
 
-/// The row the frame draws its status row on, three rows above the frame's last because the status
-/// row and the two key rows are the rows under the body.
-const STATUS_ROW: usize = PHONE_ROWS - 3;
+/// The row the focused pane draws its title on, the top rule under the tab strip, where the Activity
+/// pane counts what needs you.
+const TITLE_ROW: usize = 1;
+
+/// The row the frame draws its status bar on, the frame's last: the keys and, at its right end, a
+/// failure while one stands.
+const BAR_ROW: usize = PHONE_ROWS - 1;
 
 /// How long a press of the phone rail may take to show on the screen.
 const PHONE_LIMIT: Duration = Duration::from_secs(15);
@@ -519,6 +523,13 @@ fn wait_draft_rows(
     limit: Duration,
 ) -> Vec<String> {
     let prompt = format!("❯ {first}");
+    // A row is read inside the pane's rule, so the rule's own glyphs never join the words.
+    let inner = |row: &str| {
+        let row = row.trim();
+        let row = row.strip_prefix('\u{2502}').unwrap_or(row);
+        let row = row.strip_suffix('\u{2502}').unwrap_or(row);
+        row.trim().to_string()
+    };
     let started = Instant::now();
     loop {
         let rows = {
@@ -529,7 +540,7 @@ fn wait_draft_rows(
         };
         let drawn = rows
             .windows(2)
-            .any(|pair| pair[0].trim() == prompt.as_str() && pair[1].trim() == second);
+            .any(|pair| inner(&pair[0]) == prompt.as_str() && inner(&pair[1]) == second);
         if drawn {
             return rows;
         }
@@ -1355,15 +1366,11 @@ fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_co
         &[("TERM_PROGRAM", "iTerm.app")],
         write_held_shim,
     );
-    // The status row's notice counts the open items, so it proves the first read landed with one
-    // item held back. Its exact count is waited for, because the Activity caption also says
-    // `need you` and counts activity rows rather than the held inbox read.
+    // The Inbox tab counts the open items, so its exact count proves the first read landed with
+    // one item held back. The Activity title also says `need you`, but it counts activity rows
+    // rather than the held inbox read.
     let held = open - 1;
-    let notice_text = if held == 1 {
-        "1 needs you".to_string()
-    } else {
-        format!("{held} need you")
-    };
+    let notice_text = format!("Inbox ({held})");
     wait_screen(&session.output, &notice_text, Duration::from_secs(15));
     let offset = written(&session.output);
     std::fs::write(dir.join(SHOWN_MARKER), b"").expect("the marker is written");
@@ -1407,6 +1414,24 @@ fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
     );
     suspend_the_job_and_continue_it(&dir, &line, true);
 
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A screen that follows the theme, with the interposer in front of crossterm, stops on Ctrl+Z
+/// and hands the terminal to the shell, which reads the `fg` typed at its prompt, and after the
+/// continue the keys reach the screen through the interposer again.
+#[test]
+fn interposer_ctrl_z_stops_and_continues_a_following_screen() {
+    let dir = case_dir("interposer-suspend");
+    let repo = dir.join("repo");
+    let tree = dir.join("tree");
+    let line = format!(
+        "BOTS_NO_BG_QUERY=0 COLORTERM= NO_COLOR= '{}' --repo '{}' --skilled-tree '{}'\n",
+        env!("CARGO_BIN_EXE_bots-ui"),
+        repo.display(),
+        tree.display(),
+    );
+    suspend_the_job_and_continue_it(&dir, &line, true);
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
@@ -1790,8 +1815,8 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
 
     let mut held = start_held_screen(&dir, false, true);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal, and the next poll is five seconds away.
@@ -1825,8 +1850,8 @@ fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
 
     let mut held = start_held_screen(&dir, false, true);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // SAFETY: `held.running.child.id()` is the pid of the child this test spawned and `SIGTERM`
     // only asks that process to end.
@@ -1866,8 +1891,8 @@ fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
 
     let mut held = start_held_screen(&dir, true, true);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal, and the next poll is five seconds away.
@@ -1902,8 +1927,8 @@ fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
 
     let mut held = start_held_screen(&dir, false, false);
 
-    // The status row's notice comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "need you", Duration::from_secs(15));
+    // The Inbox tab's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "Inbox (", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal.
@@ -1955,7 +1980,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the first frame at the phone's size",
         PHONE_LIMIT,
-        |rows| row_holds(rows, TOP_ROW, "Activity") && row_holds(rows, STATUS_ROW, "need you"),
+        |rows| row_holds(rows, TOP_ROW, "Activity") && row_holds(rows, TITLE_ROW, "need you"),
     );
 
     // Alt plus a digit is what the rail sends for the four tab keys. The Chat tab keeps the bot the
@@ -2030,8 +2055,8 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         |rows| mark_row(rows) == Some(marked),
     );
 
-    // The two paging keys page the same list. The status row keeps the notice it draws while nothing
-    // has failed, so a page that raised a failure is caught by the line it would have replaced.
+    // The two paging keys page the same list. The status bar draws no failure while nothing has
+    // failed, so a page that raised one is caught by the mark it would draw there.
     press(&mut session.keys, b"\x1b[5~");
     press(&mut session.keys, b"\x1b[6~");
     wait_screen_from(
@@ -2041,7 +2066,11 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the paged list with no failure in the status row",
         PHONE_LIMIT,
-        |rows| mark_row(rows) != Some(marked) && row_holds(rows, STATUS_ROW, "need you"),
+        |rows| {
+            mark_row(rows) != Some(marked)
+                && row_holds(rows, TITLE_ROW, "need you")
+                && !row_holds(rows, BAR_ROW, "\u{2717}")
+        },
     );
     press(&mut session.keys, b"\x1b[5~");
     wait_screen_from(
@@ -2051,7 +2080,11 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the list back on its first row",
         PHONE_LIMIT,
-        |rows| mark_row(rows) == Some(marked) && row_holds(rows, STATUS_ROW, "need you"),
+        |rows| {
+            mark_row(rows) == Some(marked)
+                && row_holds(rows, TITLE_ROW, "need you")
+                && !row_holds(rows, BAR_ROW, "\u{2717}")
+        },
     );
 
     // Enter on the inbox opens the answer panel, whose first line puts two spaces between the ask and
@@ -2174,9 +2207,9 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         cleared,
         PHONE_COLS,
         PHONE_ROWS,
-        "the status row the redraw draws again",
+        "the status bar the redraw draws again",
         PHONE_LIMIT,
-        |rows| row_holds(rows, STATUS_ROW, "need you"),
+        |rows| row_holds(rows, BAR_ROW, "exit"),
     );
 
     // The first Ctrl+C draws the exit hint and the second one leaves. The chat draft is kept when the
@@ -2336,6 +2369,380 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
     );
     assert_eq!(count(&bytes, b"\x1b[>1u"), count(&bytes, b"\x1b[<1u"));
 
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A terminal that reports its colour scheme under mode 2031 gets the mode turned on at start and
+/// off at exit. A light report written together with keys, and a dark report split across two
+/// writes, each redraw the frame, and every key typed around them lands in the draft as typed,
+/// with no byte of a report typed into it.
+#[test]
+fn scheme_reports_retheme_the_frame_and_lose_no_key() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-scheme-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+    let dark_colours = colour_sgr(&after(&session.output, 0));
+
+    let light_from = written(&session.output);
+    press(&mut session.keys, b"\x1b[?997;2nab");
+    wait_screen(&session.output, "\u{276f} ab", Duration::from_secs(10));
+    press(&mut session.keys, b"\x1b[?99");
+    std::thread::sleep(Duration::from_millis(30));
+    press(&mut session.keys, b"7;1n");
+    press(&mut session.keys, b"cd");
+    let rows = wait_screen(&session.output, "\u{276f} abcd", Duration::from_secs(10));
+    assert!(
+        !rows
+            .iter()
+            .any(|row| row.contains("997") || row.contains("[?")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    let light_colours = colour_sgr(&after(&session.output, light_from));
+    assert!(
+        light_colours
+            .iter()
+            .any(|colour| !dark_colours.contains(colour)),
+        "the light report drew no colour the dark frame had not drawn"
+    );
+
+    let bytes = quit_and_read(session);
+    let on = find(&bytes, b"\x1b[?2031h").unwrap_or_else(|| {
+        panic!(
+            "the screen never turned scheme reports on. Captured bytes:\n{}",
+            String::from_utf8_lossy(&bytes)
+        )
+    });
+    let off = bytes
+        .windows(8)
+        .rposition(|window| window == b"\x1b[?2031l")
+        .expect("the screen turned scheme reports off at exit");
+    assert!(
+        on < off,
+        "the reports are turned off after they are turned on"
+    );
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// The path of the terminal a running process has as its controlling terminal, read with `ps`.
+fn controlling_tty(pid: u32) -> String {
+    let out = Command::new("ps")
+        .args(["-o", "tty=", "-p", &pid.to_string()])
+        .output()
+        .expect("ps runs");
+    let name = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    assert!(!name.is_empty(), "ps named no terminal for {pid}");
+    format!("/dev/{name}")
+}
+
+/// The path a running process's descriptor 0 names, read with `lsof`.
+fn stdin_path(pid: u32) -> String {
+    let out = Command::new("lsof")
+        .args(["-a", "-p", &pid.to_string(), "-d", "0", "-Fn"])
+        .output()
+        .expect("lsof runs");
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .find_map(|line| line.strip_prefix('n'))
+        .unwrap_or_default()
+        .to_string()
+}
+
+/// Moves a following screen to the Chat composer on the `hello` bot and waits for it.
+fn open_hello_composer(session: &mut Screen) {
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+}
+
+/// A fresh temp folder for one case.
+fn case_dir(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-{name}-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    dir
+}
+
+/// The screen reads its keys through a pseudo-terminal in front of crossterm: its descriptor 0 is a
+/// terminal other than the one it runs on, which stays its controlling terminal, whether or not it
+/// follows the terminal's theme.
+#[test]
+fn interposer_puts_a_pseudo_terminal_on_stdin() {
+    let dir = case_dir("interposer-stdin");
+    let session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    let pid = session.running.child.id();
+    let real = controlling_tty(pid);
+    let stdin = stdin_path(pid);
+    assert!(
+        stdin.starts_with("/dev/tty") || stdin.starts_with("/dev/pts/"),
+        "descriptor 0 is no terminal: {stdin:?}"
+    );
+    assert_ne!(
+        stdin, real,
+        "descriptor 0 is still the real terminal, so no interposer stands in front of crossterm"
+    );
+    drop(quit_and_read(session));
+
+    let plain = start_screen_env(&dir, COLS, ROWS, &[], &[], write_shim);
+    wait_screen(&plain.output, "need you", Duration::from_secs(15));
+    let pid = plain.running.child.id();
+    let stdin = stdin_path(pid);
+    assert!(
+        !stdin.is_empty() && stdin != controlling_tty(pid),
+        "a screen that does not follow reads the real terminal directly: {stdin:?}"
+    );
+    drop(quit_and_read(plain));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A report whose escape byte arrives alone, a few milliseconds before its rest, is still one
+/// report: the frame re-themes and nothing of it is typed, and a lone Esc pressed on its own still
+/// leaves the composer.
+#[test]
+fn interposer_holds_a_report_cut_after_its_escape() {
+    let dir = case_dir("interposer-split");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    open_hello_composer(&mut session);
+    let dark_colours = colour_sgr(&after(&session.output, 0));
+    let from = written(&session.output);
+    press(&mut session.keys, b"\x1b");
+    std::thread::sleep(Duration::from_millis(3));
+    press(&mut session.keys, b"[?997;2nxy");
+    let rows = wait_screen(&session.output, "\u{276f} xy", Duration::from_secs(10));
+    assert!(
+        !rows
+            .iter()
+            .any(|row| row.contains("997") || row.contains("[?")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    let light_colours = colour_sgr(&after(&session.output, from));
+    assert!(
+        light_colours
+            .iter()
+            .any(|colour| !dark_colours.contains(colour)),
+        "the light report drew no colour the dark frame had not drawn"
+    );
+    press(&mut session.keys, b"\x1b");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A report cut after `ESC [ ? 9 9` whose rest comes a tenth of a second later, as a slow link or a
+/// terminal multiplexer can deliver it, is still one report: the frame re-themes and the keys after
+/// it land as typed.
+#[test]
+fn interposer_holds_a_report_split_for_a_tenth_of_a_second() {
+    let dir = case_dir("interposer-slow-split");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    open_hello_composer(&mut session);
+    let dark_colours = colour_sgr(&after(&session.output, 0));
+    let from = written(&session.output);
+    press(&mut session.keys, b"\x1b[?99");
+    std::thread::sleep(Duration::from_millis(100));
+    press(&mut session.keys, b"7;2njk");
+    let rows = wait_screen(&session.output, "\u{276f} jk", Duration::from_secs(10));
+    assert!(
+        !rows
+            .iter()
+            .any(|row| row.contains("997") || row.contains("[?")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    let light_colours = colour_sgr(&after(&session.output, from));
+    assert!(
+        light_colours
+            .iter()
+            .any(|colour| !dark_colours.contains(colour)),
+        "the light report drew no colour the dark frame had not drawn"
+    );
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A screen that does not follow the theme never turns the reports on, but a report that reaches it
+/// anyway costs no key: the keys after it land as typed and the screen still quits on `Ctrl+D`.
+#[test]
+fn a_report_to_a_screen_that_does_not_follow_loses_no_key() {
+    let dir = case_dir("interposer-unasked");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &[], write_shim);
+    open_hello_composer(&mut session);
+    press(&mut session.keys, b"\x1b[?997;2nab");
+    let rows = wait_screen(&session.output, "\u{276f} ab", Duration::from_secs(10));
+    assert!(
+        !rows.iter().any(|row| row.contains("997")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A bracketed paste whose text holds escape sequences, a report among them, reaches the screen as
+/// one paste: the frame keeps its colours, the paste's plain text lands in the draft and the key
+/// typed after it lands too.
+#[test]
+fn interposer_passes_a_paste_with_escapes_whole() {
+    let dir = case_dir("interposer-paste");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    open_hello_composer(&mut session);
+    let from = written(&session.output);
+    press(
+        &mut session.keys,
+        b"\x1b[200~one\x1b[?997;2ntwo\x1b[Bthree\x1b[201~z",
+    );
+    let rows = wait_screen(&session.output, "three", Duration::from_secs(10));
+    let draft = rows
+        .iter()
+        .find(|row| row.contains("three"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(
+        draft.contains("one") && draft.contains("two") && draft.contains("z"),
+        "the paste or the key after it did not land whole: {draft:?}"
+    );
+    let colours = colour_sgr(&after(&session.output, from));
+    let dark_colours = colour_sgr(&after(&session.output, 0)[..from]);
+    assert!(
+        colours.iter().all(|colour| dark_colours.contains(colour)),
+        "a report inside a paste re-themed the frame"
+    );
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// `Ctrl+G` on a following screen hands the real terminal to the editor as its stdin: the editor
+/// reads every byte typed while it runs from descriptor 0, holds no descriptor of any other
+/// terminal, and once it is gone the screen takes keys again with none lost.
+#[test]
+fn interposer_hands_the_real_terminal_to_the_editor() {
+    let dir = case_dir("interposer-editor");
+    let tmp = dir.join("tmp");
+    std::fs::create_dir_all(&tmp).expect("the temp folder is created");
+    let ttys = dir.join("ttys.txt");
+    let stdin = dir.join("stdin.txt");
+    let editor = dir.join("edit.sh");
+    std::fs::write(
+        &editor,
+        format!(
+            "#!/bin/sh\ntty > '{}'\nfor n in $(ls /dev/fd); do if [ -t \"$n\" ]; then eval \"tty <&$n\" >> '{}'; fi; done\nprintf 'editor-reads\\n'\nIFS= read -r line\nprintf '\\n%s\\n' \"$line\" >> \"$1\"\n",
+            stdin.display(),
+            ttys.display()
+        ),
+    )
+    .expect("the editor script is written");
+    let status = Command::new("chmod")
+        .arg("755")
+        .arg(&editor)
+        .status()
+        .expect("chmod runs");
+    assert!(status.success());
+    let editor_path = editor.to_string_lossy().into_owned();
+    let tmp_path = tmp.to_string_lossy().into_owned();
+    let mut envs = query_envs().to_vec();
+    envs.extend([
+        ("TMPDIR", tmp_path.as_str()),
+        ("EDITOR", editor_path.as_str()),
+        ("VISUAL", ""),
+    ]);
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &envs, write_shim);
+    open_hello_composer(&mut session);
+    let real = controlling_tty(session.running.child.id());
+    let interposed = stdin_path(session.running.child.id());
+    assert_ne!(
+        interposed, real,
+        "the screen reads the real terminal directly"
+    );
+    press(&mut session.keys, b"draft");
+    wait_screen(&session.output, "\u{276f} draft", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+
+    let before = written(&session.output);
+    press(&mut session.keys, b"\x07");
+    wait_bytes(
+        &session.output,
+        before,
+        b"editor-reads",
+        Duration::from_secs(15),
+    );
+    press(&mut session.keys, b"typed in the editor\r");
+    wait_draft_rows(
+        &session.output,
+        "draft",
+        "typed in the editor",
+        Duration::from_secs(15),
+    );
+    // The editor reads the real terminal on its stdin. The suite opens its own pseudo-terminals
+    // without close-on-exec, so a screen and its editor may inherit the ends of cases running
+    // beside this one, but never the interposer's own slave.
+    let read_from = std::fs::read_to_string(&stdin).expect("the editor named its stdin");
+    assert_eq!(
+        read_from.trim(),
+        real,
+        "the editor's stdin is not the real terminal"
+    );
+    let listed = std::fs::read_to_string(&ttys).expect("the editor listed its terminals");
+    assert!(
+        !listed.lines().any(|line| line.trim() == interposed),
+        "the editor holds the interposer's pseudo-terminal {interposed}: {listed}"
+    );
+    press(&mut session.keys, b"xyz");
+    wait_screen(&session.output, "xyz", Duration::from_secs(10));
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A resize of the real terminal reaches a following screen as a resize to the new size: the frame
+/// is drawn again at 100 by 30, with its status bar on the new last row.
+#[test]
+fn interposer_passes_a_resize_at_the_new_size() {
+    let dir = case_dir("interposer-resize");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    let rows = wait_screen(&session.output, "need you", Duration::from_secs(15));
+    let bar = rows[ROWS - 1].trim().to_string();
+    assert!(!bar.is_empty(), "the 80 by 24 frame drew no status bar");
+    let word = bar
+        .split_whitespace()
+        .next()
+        .expect("the bar holds a word")
+        .to_string();
+    let from = written(&session.output);
+    use std::os::fd::AsRawFd as _;
+    set_size_to(session.keys.as_raw_fd(), 100, 30);
+    wait_screen_from(
+        &session.output,
+        from,
+        100,
+        30,
+        "the status bar on row 30 after the resize",
+        Duration::from_secs(10),
+        |drawn| drawn[29].contains(&word),
+    );
+    press(&mut session.keys, b"\x1b4");
+    drop(quit_and_read(session));
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 

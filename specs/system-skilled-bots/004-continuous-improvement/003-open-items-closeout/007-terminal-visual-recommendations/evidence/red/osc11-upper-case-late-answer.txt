@@ -1,0 +1,32 @@
+# r1 F1 leftover, red before the fix, against 0fbc151861a plus the new test
+# cargo test --locked --lib dl_02_a_
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.94s
+     Running unittests src/lib.rs (target/debug/deps/bots_tui-3fe2326a1898cc03)
+
+running 10 tests
+test terminal::tests::dl_02_a_reply_closes_the_window_early ... ok
+test event::tests::dl_02_a_late_reply_is_not_typed ... ok
+test event::tests::dl_02_a_late_reply_ending_in_bel_is_not_typed ... ok
+test event::tests::dl_02_a_late_reply_in_upper_case_hex_is_not_typed ... FAILED
+test event::tests::dl_02_a_lone_alt_bracket_is_delivered_when_the_rule_disarms ... ok
+test event::tests::dl_02_a_paste_inside_a_candidate_replays_it ... ok
+test event::tests::dl_02_a_typed_alt_bracket_is_replayed ... ok
+test event::tests::dl_02_a_window_that_ended_inside_a_reply_starts_open ... ok
+test event::tests::dl_02_a_shift_letter_past_hex_is_replayed ... ok
+test event::tests::dl_02_a_resize_inside_a_late_reply_does_not_break_the_swallow ... ok
+
+failures:
+
+---- event::tests::dl_02_a_late_reply_in_upper_case_hex_is_not_typed stdout ----
+
+thread 'event::tests::dl_02_a_late_reply_in_upper_case_hex_is_not_typed' (296009150) panicked at src/event.rs:1036:13:
+Armed: [Key(Alt(']')), Key(Char('1')), Key(Char('1')), Key(Char(';')), Key(Char('r')), Key(Char('g')), Key(Char('b')), Key(Char(':')), Key(Char('1')), Key(Char('E')), Key(Char('1')), Key(Char('E')), Key(Char('/')), Key(Char('F')), Key(Char('F')), Key(Char('F')), Key(Char('F')), Key(Char('/')), Key(Char('0')), Key(Char('a')), Key(Char('0')), Key(Char('A')), Key(Alt('\\')), InputClosed]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    event::tests::dl_02_a_late_reply_in_upper_case_hex_is_not_typed
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 592 filtered out; finished in 1.01s
+
+error: test failed, to rerun pass `--lib`

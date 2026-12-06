@@ -2,20 +2,24 @@
 // MODULE: Footer Key Lines
 // ───────────────────────────────────────────────────────────────────
 
-//! The two key lines under the body, built from the key table.
+//! The status bar under the body: its keys, built from the key table, and the status line at its
+//! right end.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
+use ratatui::style::Style;
+use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
+use crate::components::clip_spans;
 use crate::keys::{FooterLine, Row};
 use crate::state::State;
-use crate::style::look::{Look, Tier};
+use crate::style::look::{Look, Surface, Tier};
 use crate::style::sheet::SHEET;
 
 // ───────────────────────────────────────────────────────────────────
@@ -121,14 +125,79 @@ pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
         .join(gap.as_str())
 }
 
-/// Each label a footer line draws in the band, with the first column it takes and the column
-/// past its last, so a click can name the label under it.
-pub fn hint_spans(state: &State, area: Rect, line: FooterLine) -> Vec<(u16, u16, &'static Row)> {
-    let width = usize::from(area.width.saturating_sub(1));
-    let gap = UnicodeWidthStr::width(separator(&plain_look()).as_str());
+/// The gap between two keys on the status bar.
+const BAR_GAP: &str = "   ";
+
+/// The narrower gap the bar falls back to when its keys do not all fit with the wide one.
+const BAR_GAP_TIGHT: &str = "  ";
+
+/// Every key the status bar could draw, the first footer line's then the second's, one label per
+/// action, so a second key for the same action never takes the room of a key that does more.
+fn bar_candidates(state: &State) -> Vec<&'static Row> {
+    let mut rows = label_rows(state, FooterLine::One);
+    for row in label_rows(state, FooterLine::Two) {
+        if !rows.iter().any(|kept| kept.label == row.label) {
+            rows.push(row);
+        }
+    }
+    let mut unique: Vec<&'static Row> = Vec::new();
+    for row in rows {
+        if !unique.iter().any(|kept| kept.action == row.action) {
+            unique.push(row);
+        }
+    }
+    unique
+}
+
+/// The gap the bar draws its keys with at a width: the wide one while every key fits with it.
+fn bar_gap(state: &State, width: usize) -> &'static str {
+    let rows = bar_candidates(state);
+    let all: Vec<&'static str> = rows.iter().map(|row| row.label).collect();
+    if drawn_width(&rows, &all, BAR_GAP) <= width {
+        BAR_GAP
+    } else {
+        BAR_GAP_TIGHT
+    }
+}
+
+/// The rows the status bar draws, each kept by its priority while the bar's width holds them.
+fn bar_rows(state: &State, width: usize) -> Vec<&'static Row> {
+    let rows = bar_candidates(state);
+    let gap = bar_gap(state, width);
+    let mut kept: Vec<&'static str> = Vec::new();
+    for priority in 1..=4u8 {
+        for row in &rows {
+            if crate::keys::label_priority(row) != priority {
+                continue;
+            }
+            let mut candidate = kept.clone();
+            candidate.push(row.label);
+            if drawn_width(&rows, &candidate, gap) <= width {
+                kept = candidate;
+            }
+        }
+    }
+    rows.into_iter()
+        .filter(|row| kept.contains(&row.label))
+        .collect()
+}
+
+/// The status bar's keys as one plain line at a width, the keys a reader sees from the left.
+pub fn bar_line(state: &State, width: usize) -> String {
+    bar_rows(state, width)
+        .iter()
+        .map(|row| row.label)
+        .collect::<Vec<&'static str>>()
+        .join(bar_gap(state, width))
+}
+
+/// The columns each key on the status bar spans, with the row it stands for, so a click on a key
+/// can act as the key.
+pub fn hint_spans(state: &State, area: Rect, width: usize) -> Vec<(u16, u16, &'static Row)> {
+    let gap = UnicodeWidthStr::width(bar_gap(state, width));
     let mut at = usize::from(area.x).saturating_add(1);
     let mut spans = Vec::new();
-    for row in kept_rows(state, line, width) {
+    for row in bar_rows(state, width) {
         let wide = UnicodeWidthStr::width(row.label);
         let start = u16::try_from(at).unwrap_or(u16::MAX);
         let end = u16::try_from(at.saturating_add(wide)).unwrap_or(u16::MAX);
@@ -138,21 +207,19 @@ pub fn hint_spans(state: &State, area: Rect, line: FooterLine) -> Vec<(u16, u16,
     spans
 }
 
-/// The key a click on one footer cell runs: the key of the label drawn there, when every row that
-/// label stands for here runs one action.
-///
-/// A label that names several keys doing different things, such as `↑↓ select` or
-/// `Alt+1..4 tabs`, cannot say which one a click means, so it runs nothing. The blank between two
-/// labels and the band past the last one run nothing either.
+/// The key a click on the status bar names, when the cell holds a key whose label acts the same
+/// way in every row that draws it.
 pub fn key_at(state: &State, column: u16, row: u16) -> Option<crate::keys::Key> {
     let band =
         crate::layout::frame::bands(Rect::new(0, 0, state.size.cols, state.size.rows)).footer;
-    let line = match row.checked_sub(band.y)? {
-        0 => FooterLine::One,
-        1 if band.height >= 2 => FooterLine::Two,
-        _ => return None,
-    };
-    let (_, _, hit) = hint_spans(state, band, line)
+    if row != band.y || band.height == 0 {
+        return None;
+    }
+    let look = plain_look();
+    let status =
+        crate::components::status_line::bar_parts(state, &look, usize::from(band.width), None);
+    let width = keys_width(band, &status);
+    let (_, _, hit) = hint_spans(state, band, width)
         .into_iter()
         .find(|(start, end, _)| column >= *start && column < *end)?;
     let same = label_rows_all(state, hit.label);
@@ -165,8 +232,6 @@ pub fn key_at(state: &State, column: u16, row: u16) -> Option<crate::keys::Key> 
     }
 }
 
-/// Every row bound here that carries this label, so a click can tell whether the label names one
-/// action or several.
 fn label_rows_all(state: &State, label: &str) -> Vec<&'static Row> {
     let stack = crate::state::context_stack(state);
     let facts = crate::state::cond(state);
@@ -177,36 +242,84 @@ fn label_rows_all(state: &State, label: &str) -> Vec<&'static Row> {
         .collect()
 }
 
-/// The one-row band a footer line draws in, one column in from the left edge, empty when the area
-/// has no such row.
-///
-/// The keys start where the row's own text starts, so the footer reads as one column of the page
-/// and not as a band of its own.
-fn row(area: Rect, index: u16) -> Rect {
-    Rect {
-        x: area.x.saturating_add(1),
-        y: area.y.saturating_add(index),
-        width: area.width.saturating_sub(1),
-        height: area.height.saturating_sub(index).min(1),
+/// The columns the keys may take: the bar less its margin cells and, while a status line stands at
+/// its right end, that line and a gap before it.
+fn keys_width(area: Rect, status: &[(String, Style)]) -> usize {
+    let status_width: usize = status
+        .iter()
+        .map(|(text, _)| UnicodeWidthStr::width(text.as_str()))
+        .sum();
+    let reserved = match status_width {
+        0 => 0,
+        wide => wide + BAR_GAP.len(),
+    };
+    usize::from(area.width)
+        .saturating_sub(2)
+        .saturating_sub(reserved)
+}
+
+/// Splits a label into the key and the words after it at its first blank, so the key reads in
+/// the accent and the words quiet.
+fn split_label(label: &str) -> (&str, &str) {
+    match label.find(' ') {
+        Some(at) => (&label[..at], &label[at..]),
+        None => (label, ""),
     }
 }
 
-/// Draws the two key lines into the footer band, each one computed for the columns it fills.
-pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
-    let style = look.role(|roles| roles.footer);
-    // The band gives its first column to the margin `row` leaves, so a label that needs the last
-    // column of the band still fits.
-    let width = usize::from(area.width.saturating_sub(1));
-    frame.render_widget(
-        Paragraph::new(key_line(state, FooterLine::One, width)).style(style),
-        row(area, 0),
-    );
-    if area.height >= 2 {
-        frame.render_widget(
-            Paragraph::new(key_line(state, FooterLine::Two, width)).style(style),
-            row(area, 1),
-        );
+/// Draws the status bar: the chrome strip, the keys from its left edge and the status line at its
+/// right end.
+pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look, status: &[(String, Style)]) {
+    if area.height == 0 {
+        return;
     }
+    let bar = Rect::new(area.x, area.y, area.width, 1);
+    let strip = look.on(Surface::Chrome);
+    let fill = look.surface_style(Surface::Chrome);
+    frame.buffer_mut().set_style(bar, fill);
+    let width = keys_width(bar, status);
+    let gap = bar_gap(state, width);
+    let mut spans: Vec<Span<'static>> = vec![Span::raw(" ")];
+    for (index, row) in bar_rows(state, width).into_iter().enumerate() {
+        if index > 0 {
+            spans.push(Span::raw(gap));
+        }
+        let (key, words) = split_label(row.label);
+        spans.push(Span::styled(
+            key.to_string(),
+            strip.role(|roles| roles.footer_key),
+        ));
+        spans.push(Span::styled(
+            words.to_string(),
+            strip.role(|roles| roles.footer),
+        ));
+    }
+    frame.render_widget(Paragraph::new(Line::from(spans)).style(fill), bar);
+    let status_width: usize = status
+        .iter()
+        .map(|(text, _)| UnicodeWidthStr::width(text.as_str()))
+        .sum();
+    if status_width == 0 {
+        return;
+    }
+    let room = usize::from(bar.width).saturating_sub(2);
+    let shown = status_width.min(room);
+    let x = bar
+        .right()
+        .saturating_sub(1)
+        .saturating_sub(u16::try_from(shown).unwrap_or(u16::MAX));
+    let line = clip_spans(
+        status
+            .iter()
+            .map(|(text, style)| Span::styled(text.clone(), fill.patch(*style)))
+            .collect(),
+        room,
+        look.glyph(|glyphs| glyphs.ellipsis),
+    );
+    frame.render_widget(
+        Paragraph::new(line),
+        Rect::new(x, bar.y, u16::try_from(shown).unwrap_or(u16::MAX), 1),
+    );
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -236,7 +349,7 @@ mod tests {
         let chat = state_on(Tab::Chat);
         assert_eq!(
             key_line(&chat, FooterLine::One, 80),
-            "Alt+1..4 tabs \u{b7} [ ] cycle \u{b7} \u{2191}\u{2193} scroll \u{b7} PgUp/PgDn page \u{b7} Enter type"
+            "Alt+1..4 tabs \u{b7} \u{2191}\u{2193} scroll \u{b7} Enter type"
         );
 
         let activity = state_on(Tab::Activity);
@@ -278,24 +391,42 @@ mod tests {
         assert_eq!(line(80), "/ commands \u{b7} ? help \u{b7} Ctrl+D exit");
     }
 
-    /// Both key lines start one column in, and each one keeps every label that fits in W-1.
+    /// The status bar draws one key per action, so the command menu's `Ctrl+C close` gives its
+    /// room to the keys that do something else, and it narrows its gap before it drops a key.
+    #[test]
+    fn the_bar_draws_one_key_per_action_and_narrows_its_gap() {
+        let palette = State {
+            palette: Some(Palette::default()),
+            ..state_on(Tab::Activity)
+        };
+        let wide = bar_line(&palette, 200);
+        assert!(wide.contains("Esc close"), "{wide}");
+        assert!(!wide.contains("Ctrl+C close"), "{wide}");
+        assert!(wide.contains(BAR_GAP), "{wide}");
+        let all = UnicodeWidthStr::width(wide.as_str());
+        let tight = bar_line(&palette, all - 2);
+        assert!(!tight.contains(BAR_GAP), "{tight}");
+        assert_eq!(
+            tight.split(BAR_GAP_TIGHT).count(),
+            wide.split(BAR_GAP).count(),
+            "{tight}"
+        );
+    }
+
+    /// The status bar starts one column in and keeps every key that fits in W-1.
     #[test]
     fn footer_lines_start_one_column_in() {
         let state = state_on(Tab::Activity);
-        let mut terminal = Terminal::new(TestBackend::new(34, 2)).expect("the test terminal opens");
+        let mut terminal = Terminal::new(TestBackend::new(34, 1)).expect("the test terminal opens");
         terminal
             .draw(|frame| {
                 let area = frame.area();
-                draw(frame, area, &state, &plain_look());
+                draw(frame, area, &state, &plain_look(), &[]);
             })
             .expect("the frame draws");
         let buffer = terminal.backend().buffer();
-        for (index, line) in [FooterLine::One, FooterLine::Two].into_iter().enumerate() {
-            let drawn: String = (0..34u16)
-                .map(|x| buffer[(x, index as u16)].symbol())
-                .collect();
-            let expected = format!(" {}", key_line(&state, line, 33));
-            assert_eq!(drawn.trim_end(), expected, "line {index}");
-        }
+        let drawn: String = (0..34u16).map(|x| buffer[(x, 0)].symbol()).collect();
+        let expected = format!(" {}", bar_line(&state, 33));
+        assert_eq!(drawn.trim_end(), expected);
     }
 }

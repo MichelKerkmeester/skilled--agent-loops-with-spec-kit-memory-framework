@@ -1,0 +1,29 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests/panes.rs (target/debug/deps/panes-f0429eac747875a7)
+
+running 1 test
+test column::a_compact_tile_reads_the_shortest_unique_leading_part ... FAILED
+
+failures:
+
+---- column::a_compact_tile_reads_the_shortest_unique_leading_part stdout ----
+
+thread 'column::a_compact_tile_reads_the_shortest_unique_leading_part' (290802499) panicked at tests/panes/column.rs:176:9:
+no PA tile: [
+    "[H]●",
+    " D ●",
+    " N ◑",
+    " A  ",
+    " A ○",
+    " P ○",
+    " P ○",
+]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    column::a_compact_tile_reads_the_shortest_unique_leading_part
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 139 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test panes`

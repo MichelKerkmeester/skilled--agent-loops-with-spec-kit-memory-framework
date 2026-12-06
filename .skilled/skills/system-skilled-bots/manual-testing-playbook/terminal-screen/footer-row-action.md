@@ -1,7 +1,7 @@
 ---
 title: "BOT-104 -- The footer leads with the key that acts on the selected row and names one exit key"
-description: "This scenario proves that on the Activity tab a selected needs-you row puts `Enter answer` first on the footer and that `Enter` opens its question, that the Inbox tab leads with `Enter open`, and that the second footer line reads `/ commands · ? help · Ctrl+D exit` with no `Ctrl+C exit`."
-version: 1.0.0.0
+description: "This scenario proves that on the Activity tab a selected needs-you row puts `Enter answer` first on the status bar and that `Enter` opens its question, that the Inbox tab leads with `Enter open`, and that the bar is one row whose labels stand apart by spaces, with no second line under it and no `Ctrl+C exit` drawn."
+version: 1.0.0.1
 ---
 
 # BOT-104 -- The footer leads with the key that acts on the selected row and names one exit key
@@ -12,25 +12,25 @@ This document is the execution contract for `BOT-104`. It names the world, the k
 
 ## 1. OVERVIEW
 
-The operator builds the release binary and a throwaway world with one asking bot, parks its question and opens the screen at 120 columns by 30 rows. On the Activity tab the needs-you row is selected and the footer leads with `Enter answer`. `Enter` opens the question. On the Inbox tab the footer leads with `Enter open`. The second footer line names one exit key.
+The operator builds the release binary and a throwaway world with one asking bot, parks its question and opens the screen at 120 columns by 30 rows. On the Activity tab the needs-you row is selected and the status bar, the one footer row under the body, names `Enter answer` first. `Enter` opens the question. On the Inbox tab the bar names `Enter open` first. The bar names one exit key, `Ctrl+D exit`, and no second line sits under it.
 
 The scenario runs twice, once per executor variant: the stub variant with the shipped stand-in executor, and the external variant with real `cli-pi` bots on llmgateway `glm-5.3-flash`.
 
 ### Why This Matters
 
-The key that answers the selected row was listed in help only, so the footer named tabs and paging but not the one key that acts, and it spent two labels on two exit keys. Leading with the row action shows the operator what `Enter` will do.
+The key that answers the selected row was listed in help only, so the bar named tabs and paging but not the one key that acts. Leading with the row action shows the operator what `Enter` will do, and the bar names one exit key, `Ctrl+D exit`, while `Ctrl+C exit` stays in the help panel.
 
 ---
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove that the footer leads with the selected row's action and names one exit key.
+- Objective: Prove that the status bar names the selected row's action first and names one exit key.
 - Real user request: `Show me in the footer what Enter does on the row I am on.`
 - Prompt: `Show me in the footer what Enter does on the row I am on.`
-- Expected execution process: build the binary, make the world, park one question, open the screen, press `Alt+1`, select the needs-you row, read the footer, press `Enter`, press `Esc`, press `Alt+2`, read the footer, leave with `Ctrl+D` twice.
-- Expected signals: the park prints `exit=5`; on Activity with the needs-you row selected the first footer line starts `Enter answer ·`; `Enter` opens the prompt for `pb-ask`; on Inbox the first footer line starts `Enter open ·`; the second footer line reads `/ commands · ? help · Ctrl+D exit` on both tabs.
+- Expected execution process: build the binary, make the world, park one question, open the screen, press `Alt+1`, select the needs-you row, read the status bar, press `Enter`, press `Esc`, press `Alt+2`, read the bar, leave with `Ctrl+D` twice.
+- Expected signals: the park prints `exit=5`; on Activity with the needs-you row selected the status bar names `Enter answer` first, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, with no `·` between the pairs; `Enter` opens the prompt for `pb-ask`, and the bar names `Esc close` while the panel stands; on Inbox the bar names `Enter open` first, with the same labels after it; the bar is the screen's one bottom row, with no second line under it and no `Ctrl+C exit` drawn.
 - Desired user-visible outcome: the operator reads what `Enter` does first on the footer.
-- Pass/fail: PASS if both footer lines read as listed and `Enter` opens the question. FAIL if `Enter answer` is missing or not first, or `Ctrl+C exit` is drawn.
+- Pass/fail: PASS if the bar names the row action first on both tabs and `Enter` opens the question. FAIL if `Enter answer` is missing or not first, if a second bar line stands under the first, or if `Ctrl+C exit` is drawn.
 
 ---
 
@@ -96,33 +96,33 @@ rm -rf "$W" && unset -f bot
 ### Turn 1 -- the Activity footer leads with `Enter answer`
 
 - Action: press `Alt+1`, then `Up` or `Down` until the `pb-ask` row under the needs-you heading is selected.
-- Expected: the first footer line starts `Enter answer ·` and the second reads `/ commands · ? help · Ctrl+D exit`.
+- Expected: the status bar names `Enter answer` first, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, with no `·` between the pairs and no second line under the bar.
 
 ### Turn 2 -- `Enter` answers the row
 
 - Action: press `Enter`, read the frame, then press `Esc`.
-- Expected: the prompt for `pb-ask` opens with its question.
+- Expected: the prompt for `pb-ask` opens with its question, and the status bar names `Esc close` while the panel stands.
 
 ### Turn 3 -- the Inbox footer leads with `Enter open`
 
 - Action: press `Alt+2`, then `Ctrl+D` twice within two seconds. The drill of Turn 2 may already have selected the Inbox tab, so `Alt+2` can change nothing here.
-- Expected: the first footer line starts `Enter open ·` and the second reads `/ commands · ? help · Ctrl+D exit`.
+- Expected: the status bar names `Enter open` first, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, with no `·` between the pairs.
 
 ### Expected
 
 - `exit=5` for the park.
-- `Enter answer ·` first on Activity and `Enter open ·` first on Inbox.
+- `Enter answer` first on the Activity bar and `Enter open` first on Inbox.
 - `Enter` on the Activity row opens the `pb-ask` prompt.
-- No `Ctrl+C exit` on the second footer line.
+- No second bar line, and no `Ctrl+C exit` drawn on the bar.
 
 ### Evidence
 
-Copy the two footer lines on each tab and the prompt frame. Copy the park line with its exit. Name the variant, and for the external variant the model the dispatch receipt names.
+Copy the status bar on each tab, the bar the answer panel draws while it stands, and the prompt frame. Copy the park line with its exit. Name the variant, and for the external variant the model the dispatch receipt names.
 
 ### Pass / Fail
 
 - **Pass**: every expected line above holds.
-- **Fail**: the first label is anything but the row action, `Enter` opens nothing, or `Ctrl+C exit` is drawn.
+- **Fail**: the first label is anything but the row action, `Enter` opens nothing, a second bar line is drawn under the status bar, or `Ctrl+C exit` is drawn.
 - **Skip**: no interactive terminal or tmux, `cargo` missing or the release build failing, the CLI refusing with `child-write-refused` or exit 3 because the run sits inside an AI session, or for the external variant `pi` missing, not logged in or the model never asking, naming the blocker
 
 ### Failure Triage
@@ -146,8 +146,8 @@ Copy the two footer lines on each tab and the prompt frame. Copy the park line w
 | File | Role |
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/lists.rs` | The `Enter answer` row on a needs-you Activity row |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs` | `leads` names the selected row's action, which a footer line draws first |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | The footer line puts the leading row first |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs` | `leads` marks the selected row's action, which the bar draws first |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | The status bar puts the leading row first |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | `Ctrl+C exit` is listed in help only |
 
 ---

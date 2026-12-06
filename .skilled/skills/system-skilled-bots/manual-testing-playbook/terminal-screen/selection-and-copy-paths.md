@@ -1,10 +1,10 @@
 ---
-title: "BOT-073 -- Every selection the body marks is copied, and the status row names the path it took"
-description: "This scenario proves that a drag across a reply reverses its cells and on release leaves `Copied 9 characters with pbcopy` on the status row while `pbpaste` prints `stub done`, that a double click takes the word and a triple click the whole drawn line, that `Ctrl+Shift+C` copies the held selection again and does nothing with nothing selected, that an arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each clear the selection, and that the copy names `pbcopy and tmux`, `OSC 52` or `Copy failed: pbcopy not found` as the environment says."
-version: 1.0.2.0
+title: "BOT-073 -- Every selection the body marks is copied, and the status bar names the path it took"
+description: "This scenario proves that a drag across a reply reverses its cells and on release leaves `Copied 9 characters with pbcopy` on the status bar while `pbpaste` prints `stub done`, that a double click takes the word and a triple click the whole drawn line, that `Ctrl+Shift+C` copies the held selection again and does nothing with nothing selected, that an arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each clear the selection, and that the copy names `pbcopy and tmux`, `OSC 52` or `Copy failed: pbcopy not found` as the environment says."
+version: 1.0.2.1
 ---
 
-# BOT-073 -- Every selection the body marks is copied, and the status row names the path it took
+# BOT-073 -- Every selection the body marks is copied, and the status bar names the path it took
 
 This document is the execution contract for `BOT-073`. It names the three selection gestures, the key that copies again, the seven triggers that clear a selection and every path a copy takes, and it gives one bash block an operator runs from a plain terminal.
 
@@ -14,13 +14,13 @@ This document is the execution contract for `BOT-073`. It names the three select
 
 The operator builds the release binary and opens the screen on a throwaway world that holds one chat bot. The operator sends `hello`, and the stub executor answers `stub done`, so the transcript holds an operator turn and a reply with text to select.
 
-The operator then works every gesture on that reply: a drag across two of its words, a double click on one word and a triple click on the row. Each gesture reverses the cells it covers, and the release copies them, so the status row names the tool that took the copy and the number of characters it took. The operator checks the same text with `pbpaste`.
+The operator then works every gesture on that reply: a drag across two of its words, a double click on one word and a triple click on the row. Each gesture reverses the cells it covers, and the release copies them, so the status bar names the tool that took the copy and the number of characters it took. The operator checks the same text with `pbpaste`.
 
-The operator then proves the copy key and the clearing rules: `Ctrl+Shift+C` copies the held selection again and does nothing with nothing selected, while an arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each drop the selection. The operator relaunches the screen inside a private tmux server, then with `SSH_CONNECTION` set, then with a PATH that holds only the folder node lives in, and reads the status row each time: the tmux buffer takes the copy as well, the SSH launch goes out as OSC 52, and the bare PATH leaves `Copy failed:` with the reason.
+The operator then proves the copy key and the clearing rules: `Ctrl+Shift+C` copies the held selection again and does nothing with nothing selected, while an arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each drop the selection. The operator relaunches the screen inside a private tmux server, then with `SSH_CONNECTION` set, then with a PATH that holds only the folder node lives in, and reads the status bar each time: the tmux buffer takes the copy as well, the SSH launch goes out as OSC 52, and the bare PATH leaves `Copy failed:` with the reason.
 
 ### Why This Matters
 
-A copy is invisible work. The text either lands somewhere the operator can paste it or it does not, and the only evidence on the screen is the line the status row draws for three seconds. A row that said only that a copy happened would leave the operator to guess which clipboard holds it, and on a host reached over SSH the wrong guess is the remote machine's clipboard, a place they will never paste from.
+A copy is invisible work. The text either lands somewhere the operator can paste it or it does not, and the only evidence on the screen is the one line the status bar's right end holds for three seconds. A row that said only that a copy happened would leave the operator to guess which clipboard holds it, and on a host reached over SSH the wrong guess is the remote machine's clipboard, a place they will never paste from.
 
 The selection mark matters for the same reason. The release copies the cells the operator sees reversed and nothing else, so a mark that drifted from the text under it would copy a different line than the one they read.
 
@@ -30,7 +30,7 @@ The clearing rules keep the mark honest. A selection that outlived a scroll, a r
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove a drag, a double click and a triple click each select the body cells under the pointer and copy them on release, that `Ctrl+Shift+C` copies the held selection again, that seven triggers clear it, and that the status row names the copy path or the reasons it failed.
+- Objective: Prove a drag, a double click and a triple click each select the body cells under the pointer and copy them on release, that `Ctrl+Shift+C` copies the held selection again, that seven triggers clear it, and that the status bar names the copy path or the reasons it failed.
 - Real user request: `Show me selecting and copying text on the bot screen, every path a copy can take, and what the screen says when a copy fails.`
 - Prompt: `Show me selecting and copying text on the bot screen, every path a copy can take, and what the screen says when a copy fails.`
 - Expected execution process: build the release binary, open the screen on a throwaway world, send `hello`, drag, double click and triple click on the reply, press `Ctrl+Shift+C` with and without a held selection, clear the selection each way, relaunch inside a private tmux server, then with `SSH_CONNECTION` set and then with a PATH that holds only the node folder, and read the conversation as JSON.
@@ -52,7 +52,7 @@ The clearing rules keep the mark honest. A selection that outlived a scroll, a r
 
 > **The copies are real.** The plain, tmux and SSH launches replace the contents of the operator's own clipboard, because that is the only way to prove the text arrived. The failing launch replaces nothing, which is the point of it.
 
-> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn, so the header, the transcript, the status row and the footer all draw, and the reply's row holds `• stub done` whole.
+> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn, so the tab strip, the transcript and the status bar all draw, and the reply's row holds `• stub done` whole.
 
 ### Commands
 
@@ -85,7 +85,7 @@ TMUX_BIN="$(command -v tmux)"
 penv "$TMUX_BIN" -L bots-copy -f /dev/null new -s bots-copy -c "$W/checkout" "env HOME='$W/acct' SKILLED_BOTS_STATE_ROOT='$W/state' PATH='$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin' '$UI' --repo '$W/checkout' --skilled-tree '$REPO_ROOT'; printf '\ntmux buffer: '; '$TMUX_BIN' show-buffer; exec sh"; echo "exit=$?"
 # 4. Turn 9: over SSH the copy goes out as OSC 52, with the local tools left out of the plan.
 penv SSH_CONNECTION="1 2 3 4" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT"; echo "exit=$?"
-# 5. Turn 10: a PATH with no clipboard tool and no tmux leaves the failure on the status row.
+# 5. Turn 10: a PATH with no clipboard tool and no tmux leaves the failure on the status bar.
 env -u TMUX HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$(dirname "$NODE")" TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT"; echo "exit=$?"
 # 6. Turn 11: read the conversation the screen left in the throwaway state root.
 pbots chat pb-chat --transcript --json; echo "exit=$?"
@@ -100,28 +100,28 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: type `hello` and press `Enter`, then wait for the reply.
 - Expected: the transcript draws the operator's turn `❯ hello` and, under a blank line, the reply `• stub done`, each with one muted facts line under it.
-- Expected: the composer's hint comes back after the send, so its row reads `❯   Message pb-chat` and the caption counts the two messages the transcript holds.
+- Expected: the composer's hint comes back after the send, so its row reads `❯   Message pb-chat`, and the title on the pane's rule counts the two messages the transcript holds, as `pb-chat · 2 messages`.
 
 ### Turn 2 -- the drag marks the cells and the release copies them
 
 - Action: press on the `s` of `stub done`, drag to the `e`, then release.
 - Expected: while the button is held every cell from the press to the pointer draws reversed, with its glyphs and its ink kept, because the selection role patches the cells it covers rather than repainting them.
-- Expected: the pointer stops at the body's edge, so a drag past the reply row cannot reach the tab bar, the status row or the footer.
-- Expected: on release the status row reads `Copied 9 characters with pbcopy` on macOS, and on Linux it names the first tool that took the copy, one of `wl-copy`, `xclip` and `xsel`.
+- Expected: the pointer stops at the body's edge, so a drag past the reply row cannot reach the tab strip or the status bar.
+- Expected: on release the right end of the status bar reads `Copied 9 characters with pbcopy` on macOS, and on Linux it names the first tool that took the copy, one of `wl-copy`, `xclip` and `xsel`.
 - Expected: `pbpaste` in a second shell prints `stub done`, and the text stays on the clipboard after the row's three seconds are gone.
 
 ### Turn 3 -- the double click takes the word, and the same run takes a path or a link
 
 - Action: double click on `done`.
 - Expected: the word `done` draws reversed and nothing beside it, because the double click takes the run of non-blank cells under the pointer and drops the punctuation that ends a sentence.
-- Expected: on release the status row reads `Copied 4 characters with pbcopy`, and `pbpaste` prints `done`.
+- Expected: on release the right end of the status bar reads `Copied 4 characters with pbcopy`, and `pbpaste` prints `done`.
 - Expected: a file path or a link is one run of non-blank cells, so the same double click takes it whole; this reply holds neither, so the word is the case this turn observes.
 
 ### Turn 4 -- the triple click takes the whole drawn line
 
 - Action: triple click on the reply row.
 - Expected: the whole drawn row reverses, the reply mark and the space after it included, so the selection reads `• stub done`.
-- Expected: on release the status row reads `Copied 11 characters with pbcopy`, and `pbpaste` prints `• stub done`.
+- Expected: on release the right end of the status bar reads `Copied 11 characters with pbcopy`, and `pbpaste` prints `• stub done`.
 - Expected: the muted facts line under the reply is not part of the selection, because the triple click takes the one row under the pointer.
 
 ### Turn 5 -- `Ctrl+Shift+C` copies the held selection again, and does nothing with nothing selected
@@ -131,7 +131,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: `Up` moves the transcript one line where it has somewhere to go and drops the mark, because a moving key clears the selection.
 - Expected: the second `Ctrl+Shift+C` draws no toast and changes no cell, because with nothing selected the copy key does nothing.
 - Action: press `Ctrl+C` once, then `Esc`.
-- Expected: `Ctrl+C` alone draws `Second Ctrl+C quits` on the status row, which is the key `Ctrl+Shift+C` did not act as, and `Esc` puts the hint away without quitting.
+- Expected: `Ctrl+C` alone draws `Second Ctrl+D quits` at the right end of the status bar, which is the key `Ctrl+Shift+C` did not act as, and `Esc` puts the hint away without quitting.
 
 ### Turn 6 -- an arrow key, `Enter` and a typed character each clear the selection
 
@@ -157,22 +157,22 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 8 -- inside tmux the copy reaches the tmux paste buffer too
 
 - Action: run the block's step 3, drag `stub done` in the screen it opens, press `Ctrl+D` twice, then read the buffer line the session prints.
-- Expected: the status row reads `Copied 9 characters with pbcopy and tmux` on macOS, or the same line with the local tool the host took on Linux, because the tmux buffer is taken as well as the local tool rather than instead of it.
+- Expected: the right end of the status bar reads `Copied 9 characters with pbcopy and tmux` on macOS, or the same line with the local tool the host took on Linux, because the tmux buffer is taken as well as the local tool rather than instead of it.
 - Expected: once the screen has left, the session prints `tmux buffer: stub done`, which is `tmux show-buffer` printing the text the release put in the paste buffer.
 - Expected: the private server leaves the operator's own tmux sessions and their paste buffers alone.
 
 ### Turn 9 -- over SSH the copy goes out as OSC 52
 
-- Action: run the block's step 4, drag `stub done`, read the status row, then press `Ctrl+D` twice.
-- Expected: the row reads `Copied 9 characters with OSC 52`, because a non-empty `SSH_CONNECTION` takes every local tool out of the plan and writes the sequence instead.
+- Action: run the block's step 4, drag `stub done`, read the status bar, then press `Ctrl+D` twice.
+- Expected: the right end of the status bar reads `Copied 9 characters with OSC 52`, because a non-empty `SSH_CONNECTION` takes every local tool out of the plan and writes the sequence instead.
 - Expected: outside tmux the row names OSC 52 alone, and inside tmux it reads `Copied 9 characters with OSC 52 and tmux`, because the paste buffer is still taken beside the sequence.
 - Expected: whether the text reaches the operator's clipboard is their terminal's business, because OSC 52 is a sequence a terminal may honour or drop; the row names the path the screen took.
 - Expected: no `pbcopy`, `wl-copy`, `xclip` or `xsel` runs on this launch, because the plan holds no local tool over SSH.
 
 ### Turn 10 -- a PATH with no clipboard tool leaves `Copy failed:` with the reason
 
-- Action: run the block's step 5, drag `stub done`, read the status row, then press `Ctrl+D` twice.
-- Expected: the row opens on the failed mark and reads `✗ Copy failed: pbcopy not found` on macOS, because the PATH holds the node folder alone and the plan's one local tool cannot start.
+- Action: run the block's step 5, drag `stub done`, read the status bar, then press `Ctrl+D` twice.
+- Expected: the right end of the status bar opens on the failed mark and reads `✗ Copy failed: pbcopy not found` on macOS, because the PATH holds the node folder alone and the plan's one local tool cannot start.
 - Expected: on Linux the row names every tool the plan held, each with `not found`, so `✗ Copy failed: xclip not found, xsel not found`, or `✗ Copy failed: wl-copy not found, xclip not found, xsel not found` when a Wayland display is set.
 - Expected: the failed row lasts its three seconds like any other toast, and no paste buffer takes the copy, because the launch unsets `TMUX` even where the operator's shell runs inside tmux.
 
@@ -190,11 +190,11 @@ rm -rf "$W" && unset -f penv pbots pui
 - An arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each drop the mark, and the copy key then finds nothing.
 - Inside tmux the row reads `Copied 9 characters with pbcopy and tmux` and `tmux show-buffer` prints the text.
 - Over SSH the row reads `Copied 9 characters with OSC 52`.
-- The bare PATH leaves `✗ Copy failed: pbcopy not found` on the status row, and the conversation still holds the one send.
+- The bare PATH leaves `✗ Copy failed: pbcopy not found` on the status bar, and the conversation still holds the one send.
 
 ### Evidence
 
-Copy the whole frame at seven decisive moments: the reply row with the drag's reversed cells still held; the status row after the release; the word and the line each reversed before their release; the bare status row after the second `Ctrl+Shift+C` with nothing selected, beside the row that reads `Second Ctrl+C quits`; and the failing launch's row with its failed mark. Keep the `pbpaste` output from the plain, tmux and SSH launches, the `tmux buffer:` line the session prints, the three relaunch exits, and the transcript read with its two messages.
+Copy the whole frame at seven decisive moments: the reply row with the drag's reversed cells still held; the status bar after the release; the word and the line each reversed before their release; the bare status bar after the second `Ctrl+Shift+C` with nothing selected, beside the row that reads `Second Ctrl+D quits`; and the failing launch's row with its failed mark. Keep the `pbpaste` output from the plain, tmux and SSH launches, the `tmux buffer:` line the session prints, the three relaunch exits, and the transcript read with its two messages.
 
 ### Pass / Fail
 
@@ -206,7 +206,7 @@ Copy the whole frame at seven decisive moments: the reply row with the drag's re
 
 1. `command not found: cargo`: the Rust toolchain is absent. Install it and rerun step 1, which builds the one binary every turn reads.
 2. The screen opens with no bot and an error line: the status read failed. Run `pbots status --json` and read its exit and message before blaming the copy.
-3. The status row draws no toast after a release: the row is held by the exit hint, or the three seconds passed. Read `exit_hint_text` before the toast in the status row's lead order and `TOAST_MS`.
+3. The status bar draws no toast after a release: the row is held by the exit hint, or the three seconds passed. Read `exit_hint_text` before the toast in the status bar's lead order and `TOAST_MS`.
 4. `Copy failed: pbcopy not found` on a host that has `pbcopy`: the launch inherited a PATH without `/usr/bin`. Read the launch line and the way `run_helper` names a program it could not start.
 5. The drag copies nothing: the press started outside the body, the drag ended on its anchor, or the mouse was never captured. Read `press_cell`, `on_drag` and the capture rule.
 6. The word or the line copies fewer characters than the row draws: the row's first or last cell is blank, so the selection stopped short. Read `word_at` and `line_at`.
@@ -235,7 +235,7 @@ Copy the whole frame at seven decisive moments: the reply row with the drag's re
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | The copy key, the clearing messages and the release copy |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/selection.rs` | Reads the selected cells, the word and the line from the drawn frame |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/selection_mark.rs` | Patches the selection role over the cells it covers |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | Draws the copy's toast on the status row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | Draws the copy's toast on the status bar |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | Turns `Ctrl+Shift+C` into the copy key and leaves `Ctrl+C` alone |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/parse.rs` | Runs each clipboard tool and names why one failed |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/end_to_end.rs` | Asserts the local tool, the tmux buffer, the OSC 52 path and the failure row |

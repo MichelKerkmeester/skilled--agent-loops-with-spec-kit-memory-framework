@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                  read 2s ago
+ ╭─ archive · 4 messages ─────────────────────────────────────────────────────────────────────────╮
+ │ ❯ what changed on main since yesterday?                                                        │
+ │   ada → hello · 10d ago                                                                        │
+ │                                                                                                │
+ │ • Three merges: the lint fix, the changelog and the CI cache bump.                             │
+ │   hello · 10d ago                                                                              │
+ │                                                                                                │
+ │ ❯ @digest summarize the open review threads                                                    │
+ │   ada → digest · 10d ago                                                                       │
+ │                                                                                                │
+ │ • Two threads wait on you: the release notes and the cache key.                                │
+ │   digest · 10d ago                                                                             │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── archive ── │
+ │ ❯ abcdefghijkl                                                                                 │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+cursor 17 26 1

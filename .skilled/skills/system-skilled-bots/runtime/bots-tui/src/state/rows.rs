@@ -9,7 +9,8 @@
 // ───────────────────────────────────────────────────────────────────
 
 use crate::ids::{BotId, ItemId, Tab};
-use crate::model::{ActivityGroup, ActivityRow};
+use crate::model::{ActivityGroup, ActivityRow, ItemState, RunState};
+use crate::style::metrics::{DOCK_FROM_ROWS, DOCK_ROWS};
 
 use super::State;
 
@@ -40,10 +41,23 @@ pub enum ActivityKey {
         /// The row's own timestamp.
         at: String,
     },
+    /// The heading of a group that folds, which the selection can stand on to open the group.
+    Heading {
+        /// The group's id.
+        group: String,
+    },
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 3. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The Activity groups that ask nothing of the reader, so they draw folded to their heading until
+/// the selection opens one, once the whole list is taller than the pane.
+const FOLDED_GROUPS: [&str; 4] = ["scheduled", "done", "stopped", "recurring"];
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// The row filter of one tab, empty on Chat.
@@ -96,9 +110,79 @@ pub fn activity_key(group: &ActivityGroup, row: &ActivityRow) -> ActivityKey {
     }
 }
 
-/// The selection keys of the activity pane, in the order the pane draws its rows.
+/// Whether an Activity group is one of the quiet groups that fold.
+pub fn folds(group: &ActivityGroup) -> bool {
+    FOLDED_GROUPS.contains(&group.id.as_str())
+}
+
+/// Whether the quiet groups fold: the whole list, every group open with a heading over its rows
+/// and a blank row between two groups, is taller than the rows the Activity pane holds, so the
+/// list cannot be read on one screen.
+///
+/// The measure ignores the selection and any open panel, so opening a group or a panel never
+/// refolds the list under the reader.
+pub fn activity_folding(state: &State) -> bool {
+    let shown = filtered_view(state);
+    let groups: Vec<&ActivityGroup> = shown
+        .activity
+        .rows
+        .iter()
+        .filter(|group| !group.rows.is_empty())
+        .collect();
+    let gaps = groups.len().saturating_sub(1);
+    let lines: usize = groups
+        .iter()
+        .map(|group| {
+            let rows: usize = group
+                .rows
+                .iter()
+                .map(|row| {
+                    // A needs-you row draws the question its open item asks on a line of its own.
+                    let asks =
+                        row.state == RunState::NeedsYou
+                            && shown.inbox.rows.iter().any(|item| {
+                                item.state == ItemState::Open && item.bot_id == row.bot_id
+                            });
+                    if asks {
+                        2
+                    } else {
+                        1
+                    }
+                })
+                .sum();
+            1 + rows
+        })
+        .sum();
+    // A narrow pane tall enough to dock the selected row's detail gives the dock its rows.
+    let body = state.body_rows();
+    let docked = !state.detail_column() && body >= usize::from(DOCK_FROM_ROWS);
+    let room = body.saturating_sub(if docked { usize::from(DOCK_ROWS) } else { 0 });
+    lines + gaps > room
+}
+
+/// Whether a group draws its rows: a group that never folds always does, every group does while
+/// the list fits its pane, and a folded one while the selection stands on its heading or on one
+/// of its rows.
+pub fn group_open(group: &ActivityGroup, selected: Option<&ActivityKey>, folding: bool) -> bool {
+    if !folds(group) || !folding {
+        return true;
+    }
+    match selected {
+        Some(ActivityKey::Heading { group: id }) => id == &group.id,
+        Some(key) => group
+            .rows
+            .iter()
+            .any(|row| &activity_key(group, row) == key),
+        None => false,
+    }
+}
+
+/// The selection keys of the activity pane, in the order the pane draws its lines: while the list
+/// folds, a quiet group's heading, then the rows of every group that is open.
 pub(crate) fn activity_keys(state: &State) -> Vec<ActivityKey> {
     let shown = filtered_view(state);
+    let selected = state.activity_view.selected.as_ref();
+    let folding = activity_folding(state);
     let mut keys = Vec::new();
     for group in shown
         .activity
@@ -106,11 +190,30 @@ pub(crate) fn activity_keys(state: &State) -> Vec<ActivityKey> {
         .iter()
         .filter(|group| !group.rows.is_empty())
     {
-        for row in &group.rows {
-            keys.push(activity_key(group, row));
+        if folding && folds(group) {
+            keys.push(ActivityKey::Heading {
+                group: group.id.clone(),
+            });
+        }
+        if group_open(group, selected, folding) {
+            for row in &group.rows {
+                keys.push(activity_key(group, row));
+            }
         }
     }
     keys
+}
+
+/// The selection keys of every activity row, folded or not, in draw order, so a lookup by bot finds
+/// a row a folded group holds.
+pub(crate) fn activity_row_keys(state: &State) -> Vec<ActivityKey> {
+    let shown = filtered_view(state);
+    shown
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter().map(|row| activity_key(group, row)))
+        .collect()
 }
 
 /// The selection keys of the inbox pane, in the order the pane draws its rows.

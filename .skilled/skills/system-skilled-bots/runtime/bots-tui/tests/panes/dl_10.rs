@@ -98,7 +98,9 @@ fn needs_you(cols: u16, rows: u16) -> State {
 fn selected_bot(size: &str, case: &str, state: &State) -> String {
     match state.activity_view.selected.as_ref() {
         Some(ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. }) => bot_id.clone(),
-        None => panic!("{case} at {size} selects no activity row to read the ask off"),
+        Some(ActivityKey::Heading { .. }) | None => {
+            panic!("{case} at {size} selects no activity row to read the ask off")
+        }
     }
 }
 
@@ -141,8 +143,9 @@ fn raised_rect(size: &str, case: &str, body: Rect, g: &Geometry) -> Rect {
     let detail = g
         .detail
         .unwrap_or_else(|| panic!("{case} at {size} draws no detail column"));
+    // The ask fills the detail pane inside its rule, the padding column on each side included.
     let left = detail.x.saturating_sub(1);
-    Rect::new(left, body.y, body.right().saturating_sub(left), body.height)
+    Rect::new(left, body.y, detail.width.saturating_add(2), body.height)
 }
 
 /// The row of the detail column that holds a needle, so a case reads the row it names.
@@ -259,7 +262,7 @@ fn assert_ask_block(
         );
     }
     for &y in &rows {
-        for x in raised.left().saturating_add(1)..raised.right().saturating_sub(1) {
+        for x in raised.left()..raised.right() {
             assert_eq!(
                 cells[(x, y)].bg,
                 fill,
@@ -267,11 +270,12 @@ fn assert_ask_block(
                 cells[(x, y)].symbol()
             );
         }
-        for x in [raised.left(), raised.right().saturating_sub(1)] {
+        // The pane's rule on each side stands on the page, so the ask's fill stops inside it.
+        for x in [raised.left().saturating_sub(1), raised.right()] {
             assert_eq!(
                 cells[(x, y)].bg,
-                RAISED,
-                "{case} at {size} ({x},{y}) draws {:?} off the raised fill at the sheet's edge",
+                Color::Reset,
+                "{case} at {size} ({x},{y}) draws {:?} off the page at the pane's rule",
                 cells[(x, y)].symbol()
             );
         }
@@ -481,8 +485,9 @@ fn dl_10_open_ask_is_filled_with_no_border() {
         assert_no_ask(size, case, body, &cells, asking);
     }
 
-    // A body too narrow for the column docks its detail, and the dock and the whole page draw
-    // the ask on their own surfaces rather than on the sheet's block.
+    // A body too narrow for the column docks its detail, and the dock draws the ask in its own
+    // four lines rather than as a block, while the page drawn over the body is a detail pane of
+    // its own and fills the ask as the column does.
     let size = "46x36";
     let docked = needs_you(46, 36);
     let body = body_rect(&docked);
@@ -506,7 +511,11 @@ fn dl_10_open_ask_is_filled_with_no_border() {
     );
     let body = body_rect(&page);
     let cells = shell(&page, &colour());
-    assert_no_ask(size, "the page", body, &cells, fill);
+    assert!(
+        (body.top()..body.bottom())
+            .any(|y| (body.left()..body.right()).any(|x| cells[(x, y)].bg == fill)),
+        "the page at {size} draws no ask block"
+    );
 
     // A mono screen keeps no fill at all and draws the colour frame's words.
     let state = needs_you(120, 40);

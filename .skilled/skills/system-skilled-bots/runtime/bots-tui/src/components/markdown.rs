@@ -43,6 +43,23 @@ pub fn md_spans(look: &Look, line: &MdLine, highlight: bool) -> Vec<Span<'static
                 Span::styled(seg.text.clone(), token_style(look, token))
             }
             Mark::Block(_) => Span::styled(seg.text.clone(), look.role(|roles| roles.md_block)),
+            Mark::QuoteBar => Span::styled(
+                look.glyph(|glyphs| glyphs.quote_bar),
+                look.role(|roles| roles.md_bullet),
+            ),
+            Mark::Rule => Span::styled(
+                look.glyph(|glyphs| glyphs.rule)
+                    .repeat(seg.text.chars().count()),
+                look.role(|roles| roles.divider),
+            ),
+            Mark::TaskDone => Span::styled(
+                look.glyph(|glyphs| glyphs.done),
+                look.role(|roles| roles.mark_done),
+            ),
+            Mark::TaskOpen => Span::styled(
+                look.glyph(|glyphs| glyphs.idle),
+                look.role(|roles| roles.row_meta),
+            ),
         })
         .collect()
 }

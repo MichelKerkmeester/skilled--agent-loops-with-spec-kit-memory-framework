@@ -12,7 +12,7 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
-use crate::components::status_mark::state_chip;
+use crate::components::status_mark::state_color;
 use crate::model::{InboxItem, ItemState, RunState};
 use crate::state::{Outcome, State};
 use crate::style::look::{Look, Surface};
@@ -106,7 +106,7 @@ pub fn inbox_row_line(state: &State, look: &Look, item: &InboxItem, width: usize
         " ".repeat(2)
     };
     let mark_style = if open {
-        state_chip(look, &RunState::NeedsYou)
+        state_color(look, &RunState::NeedsYou)
     } else {
         text
     };

@@ -1,0 +1,6 @@
+01	activity-132x30	132	30	-	-	-	no	2 need you · 1 working	key M-1
+02	activity-107x30	107	30	-	-	-	no	2 need you · 1 working	key M-1
+03	activity-100x30	100	30	-	-	-	no	2 need you · 1 working	key M-1
+04	activity-80x24	80	24	-	-	-	no	2 need you · 1 working	key M-1
+05	inbox-100x30	100	30	-	-	-	no	2 need you · 1 expired	key M-2
+06	chat-80x24	80	24	-	-	-	no	what changed on main since yesterday?	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter

@@ -9,7 +9,7 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::text::Line;
+use ratatui::text::{Line, Span};
 
 use crate::components::detail_block::{inbox_detail, inbox_dock};
 use crate::components::empty_state::{filter_miss_body, inbox_empty_body, title_weight};
@@ -24,7 +24,7 @@ use crate::ids::{ItemId, Tab};
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{InboxItem, ItemState};
 use crate::state::{PaneState, State};
-use crate::style::look::{Look, Surface};
+use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
 use crate::text::wrap;
@@ -87,8 +87,6 @@ struct Listing<'a> {
 /// One line of the inbox list, before the window decides which of them reaches the pane.
 #[derive(Clone, Copy)]
 enum Entry<'a> {
-    /// The caption of counts.
-    Caption,
     /// A blank row between two blocks.
     Gap,
     /// A group's heading, naming how many items the group holds.
@@ -323,7 +321,7 @@ fn inbox_body(
         Header::Caption => (filtered_title(&listing.caption(look), filter, look), meta),
         Header::Stale(age) => ((*age).to_string(), title_weight(look)),
     };
-    let visible = usize::from(area.height).saturating_sub(g.docked_rows());
+    let visible = g.visible;
     // An expired item is the only reason to say what an expired item cannot do.
     let note: Vec<String> = if listing.expired.is_empty() {
         Vec::new()
@@ -349,10 +347,9 @@ fn inbox_body(
     }
     let gaps = rhythm(&heights, visible);
 
+    // The caption stands on the pane's rule, so the entries start with the first group.
     let mut entries: Vec<Entry> = Vec::new();
-    let mut block = 0usize;
-    entries.push(Entry::Caption);
-    block = push_gap(&mut entries, &gaps, block);
+    let mut block = 1usize;
     // Both open groups share one block, so no blank row stands between a permission and the
     // questions that wait beside it.
     if open_height > 0 {
@@ -416,7 +413,6 @@ fn inbox_body(
             continue;
         }
         lines.push(match entry {
-            Entry::Caption => Line::styled(clip(&caption, g.width, ellipsis), weight),
             Entry::Gap => Line::from(""),
             Entry::Heading(title, rows) => group_heading::line(title, *rows, g.width, look),
             Entry::Question(item) => {
@@ -443,7 +439,17 @@ fn inbox_body(
         });
     }
 
-    let title = Line::default();
+    let title = match &header {
+        Header::Caption => crate::components::pane_title::rule_title(INBOX.name, &caption, look),
+        Header::Stale(_) => Line::from(vec![
+            Span::raw(format!(
+                "{} {} ",
+                INBOX.name,
+                look.glyph(|glyphs| glyphs.separator)
+            )),
+            Span::styled(caption.clone(), weight),
+        ]),
+    };
     // The page is laid out in the column the pane paints it into, so a wide body keeps a fact on
     // one line and the split's own edge never cuts one.
     let detail_width = g
@@ -456,13 +462,11 @@ fn inbox_body(
         });
         return (page, Vec::new(), start);
     }
-    // The frame paints the column and the dock on the raised plane, so their inks are chosen there.
-    let raised = look.on(Surface::Raised);
     let detail = match selected_item(state) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
         // lines of the same page in the dock there, so the selected item's words stay on screen.
-        Some(item) if g.dock.is_some() => inbox_dock(state, item, g.width, &raised),
-        Some(item) => inbox_detail(state, item, detail_width, &raised),
+        Some(item) if g.dock.is_some() => inbox_dock(state, item, g.width, look),
+        Some(item) => inbox_detail(state, item, detail_width, look),
         None => Vec::new(),
     };
     let body = Body {
@@ -545,12 +549,9 @@ mod tests {
         state.inbox.error = Some("bots: inbox --json exited 1: index locked".to_string());
         state.inbox.last_ok_at = Some(state.now - 90_000);
         let body = inbox_pane(&state, &look, Rect::new(0, 0, 100, 25));
-        assert_eq!(words(&body.lines[0]), "stale 1m");
-        assert_eq!(body.lines[0].style, title_weight(&look));
-        assert!(
-            body.title.spans.is_empty(),
-            "the caption is the list's own row"
-        );
+        // The pane's rule carries the age in the counts' place, so the list starts on its rows.
+        assert_eq!(words(&body.title), "Inbox \u{b7} stale 1m");
+        assert_eq!(body.title.spans[1].style, title_weight(&look));
     }
 
     /// A body too narrow for the detail column and tall enough to spare the bottom rows docks four

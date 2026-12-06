@@ -14,48 +14,44 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`screens/` decides what stands where on the frame and in which order the frame is drawn. It reads a `State` and the `Options`, splits the terminal area into five bands, splits the body beside the bots sidebar, draws each band and hands the main pane to the pane of the active tab. Nothing here holds state, opens a file or starts a process.
+`screens/` decides what stands where on the frame and in which order the frame is drawn. It reads a `State` and the `Options`, splits the terminal area into three bands, splits the body beside the bots pane, draws each band and hands the main pane to the pane of the active tab. Nothing here holds state, opens a file or starts a process.
 
-`mod.rs` holds the band split, the bots sidebar, the draw order and the ASCII pass. `body.rs` picks the pane of the active tab. `activity.rs`, `inbox.rs`, `routines.rs` and `chat.rs` each build one pane from the parts in `components/`, and each returns the lines it built rather than drawing them.
+`mod.rs` holds the band split, the bots pane, the draw order and the ASCII pass. `body.rs` picks the pane of the active tab. `activity.rs`, `inbox.rs`, `routines.rs` and `chat.rs` each build one pane from the parts in `components/`, and each returns the lines it built rather than drawing them.
 
 ---
 
 ## 2. ARCHITECTURE
 
-The five bands are fixed. The body takes the rows the other four leave, so a frame of height `h` places the bands like this.
+The three bands are fixed. The body takes the rows the other two leave, so a frame of height `h` places the bands like this.
 
 ```text
 band      rows            what draws there
-top       row 0           the brand, the four tabs and the bot count or the warning flag
-rule      row 1           the rule, heavy under the tab the frame is showing
-body      rows 2 .. h-3   the bots sidebar and the pane of the active tab
-status    row h-3         the exit hint, the newest failure, the unplaced flag or the working text
-footer    rows h-2, h-1   the two key lines
+top       row 0           the tab strip: the brand, the four tabs with the active one on a chip, and the read age or a flag
+body      rows 1 .. h-2   the bots pane and the pane of the active tab, each inside its own rounded rule
+footer    row h-1         the status bar: the keys at the left, and a toast, the exit hint, a failure or a finished run at the right
 ```
 
-The body is `h - 5` rows tall, so the floor of 24 columns by 8 rows still leaves it three rows.
+The body is `h - 2` rows tall and a pane's two rules take two of them, so the floor of 24 columns by 8 rows still leaves four text rows.
 
 `draw_shell` fixes the order, and that order is not the band order. A later draw covers an earlier one, so the order is the rule that keeps a panel readable.
 
 ```text
- 1  the top bar
- 2  rule
- 3  status row
- 4  footer key lines
- 5  the bots sidebar and its divider
- 6  the body's pane
- 7  the answer panel, when one is open
- 8  the command menu, when one is open
- 9  the help panel, when one is open
+ 1  the tab strip
+ 2  the status bar, its right end measured first so the keys take the room it leaves
+ 3  the bots pane
+ 4  the body's pane
+ 5  the answer panel, when one is open
+ 6  the command menu, when one is open
+ 7  the help panel, when one is open
 ```
 
-The pane draws before the command menu, so an open menu covers the body. The answer panel draws after the pane, so it covers the body too. The help panel draws last, so the keys it lists never sit under another panel. All three panels draw into the main pane, so a column of bots stays whole and a panel never opens across the divider.
+The pane draws before the command menu, so an open menu covers the body. The answer panel draws after the pane, so it covers the body too. The help panel draws last, so the keys it lists never sit under another panel. All three panels draw into the main pane, so a column of bots stays whole and a panel never opens across the gap between the panes.
 
 `draw` runs a fixed sequence before any band draws. It clears the whole area, which leaves a band that draws nothing as a blank row. It returns while `state.size` is still `Size::default()`, so the frame before the loop learns its size stays empty. It builds a `Theme` from the `Options`. It draws the one `TOO_SMALL` line and nothing else below `MIN_COLS` of 24 or `MIN_ROWS` of 8. Otherwise it calls `draw_shell`.
 
 `ascii_pass` is the last step, and it runs only when the theme asks for ASCII. It walks every cell of the area and gives each non-ASCII symbol the stand-in `style::ascii::ascii_symbol` holds. A symbol that covered more than one cell leaves a space in each cell to its right, so the row keeps its width. One pass is enough because every stand-in is itself ASCII.
 
-`body.rs` takes the main pane, which is the body less the sidebar and its divider, and returns the number of list lines the pane built. It reads `filtered_view`, so the three list panes draw the lists the tab filter leaves, and a hidden row never draws beside a selection that walked past it. It reads `first_run`, so the three list panes draw the first-run page while the repository holds no bot. It hands the body and the optional composer to `pane_frame::paint`. The caret is allowed only in `ChatMode::Typing` with no answer panel and no command menu open, so a panel never hides a cursor behind itself.
+`body.rs` takes the main pane, which is the body less the bots pane and the blank column after it, and returns the number of list lines the pane built. It reads `filtered_view`, so the three list panes draw the lists the tab filter leaves, and a hidden row never draws beside a selection that walked past it. It reads `first_run`, so the three list panes draw the first-run page while the repository holds no bot. It hands the body and the optional composer to `pane_frame::paint`. The caret is allowed only in `ChatMode::Typing` with no answer panel and no command menu open, so a panel never hides a cursor behind itself.
 
 ---
 
@@ -63,11 +59,11 @@ The pane draws before the command menu, so an open menu covers the body. The ans
 
 ```text
 src/screens/
-├── mod.rs       # the band split, the sidebar, the draw order, the size floor and the ASCII pass
+├── mod.rs       # the band split, the bots pane, the draw order, the size floor and the ASCII pass
 ├── body.rs      # picks the pane of the active tab and paints it in the main pane
-├── activity.rs  # the activity pane: a caption of counts, the grouped rows and the detail text
-├── inbox.rs     # the inbox pane: a caption of counts, the open and expired items and the detail text
-├── routines.rs  # the routines pane: a caption of counts, four lines per routine and the detail text
+├── activity.rs  # the activity pane: a title of counts, the grouped rows and the detail text
+├── inbox.rs     # the inbox pane: a title of counts, the open and expired items and the detail text
+├── routines.rs  # the routines pane: a title of counts, four lines per routine and the detail text
 ├── chat.rs      # the chat pane: picker, transcript window and composer
 └── README.md
 ```
@@ -79,12 +75,12 @@ src/screens/
 | File | Item | What it owns |
 |---|---|---|
 | `mod.rs` | `draw` | Clears the area, waits for the first size, builds the theme, draws the size floor or the shell and runs the ASCII pass last. |
-| `mod.rs` | `draw_shell` | Draws the five shell bands, the bots sidebar and its divider, the body and the three panels in the order above. |
+| `mod.rs` | `draw_shell` | Draws the three shell bands, the bots pane, the body and the three panels in the order above. |
 | `mod.rs` | `ascii_pass` | Gives every non-ASCII cell its stand-in and blanks the cells a wide symbol covered. |
 | `body.rs` | `draw` | Picks the pane of the active tab, allows the caret and calls `pane_frame::paint` in the main pane, and returns the list line count. |
-| `activity.rs` | `activity_pane` | Builds the caption of counts from the groups the tab leaves and picks the loading, error, empty, filter miss, stale or rows body. `activity_body` builds only the lines inside the window, so a payload of thousands of rows costs what a screenful costs. |
-| `inbox.rs` | `inbox_pane` | Builds the caption of counts from the open, expired and closed counts and picks the body for the pane state. `EXPIRED_NOTE` is drawn under the items once one of them has expired, and the window counts its two lines. |
-| `routines.rs` | `routines_pane` | Builds the caption of counts from the routine count and picks the body for the pane state. Each routine takes `ROUTINE_LINES` display lines, so the selected line is the routine index times four. |
+| `activity.rs` | `activity_pane` | Builds the title of counts from the groups the tab leaves and picks the loading, error, empty, filter miss, stale or rows body. `activity_body` builds only the lines inside the window, so a payload of thousands of rows costs what a screenful costs. |
+| `inbox.rs` | `inbox_pane` | Builds the title of counts from the open, expired and closed counts and picks the body for the pane state. `EXPIRED_NOTE` is drawn under the items once one of them has expired, and the window counts its two lines. |
+| `routines.rs` | `routines_pane` | Builds the title of counts from the routine count and picks the body for the pane state. Each routine takes `ROUTINE_LINES` display lines, so the selected line is the routine index times four. |
 | `chat.rs` | `chat_pane` | Builds the picker rows or the transcript window and the composer, and returns them as a `Body` and an optional `Composer`. |
 | `chat.rs` | `chat_line`, `STALE_NOTE` | Turns one `ChatLine` into a line through the scroll marker, the turn, the working line or the stale note. |
 

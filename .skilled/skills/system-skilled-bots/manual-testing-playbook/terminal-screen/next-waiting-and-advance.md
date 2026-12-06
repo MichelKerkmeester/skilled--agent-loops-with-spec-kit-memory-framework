@@ -1,7 +1,7 @@
 ---
 title: "BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after"
 description: "This scenario proves that `Alt+N` opens the oldest open question on the Inbox tab from the Chat tab, that a second `Alt+N` in the open prompt moves to the next question and wraps, and that an approve that lands on a prompt the key opened moves straight on to the next waiting question until none waits."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-100`. It names the world, the k
 
 ## 1. OVERVIEW
 
-The operator builds the release binary and a throwaway world with one chat bot and two asking bots, parks one question from each asking bot, then opens the screen at 140 columns by 40 rows. From the Chat tab `Alt+N` opens the oldest question on the Inbox tab. `Alt+N` again moves the prompt to the other question, and once more wraps back. Approving with `y` sends the answer, and once it lands the prompt opens the other question by itself. Approving that one leaves nothing waiting, and the status row says so.
+The operator builds the release binary and a throwaway world with one chat bot and two asking bots, parks one question from each asking bot, then opens the screen at 140 columns by 40 rows. From the Chat tab `Alt+N` opens the oldest question on the Inbox tab. `Alt+N` again moves the prompt to the other question, and once more wraps back. Approving with `y` sends the answer, and once it lands the prompt opens the other question by itself. Approving that one leaves nothing waiting, and the status bar says so.
 
 The scenario runs twice, once per executor variant: the stub variant with the shipped stand-in executor, and the external variant with real `cli-pi` bots on llmgateway `glm-5.3-flash`.
 
@@ -28,7 +28,7 @@ Five waiting questions used to cost five round trips of `Esc`, `Alt+2`, an arrow
 - Real user request: `Take me to the next thing that needs me, and after I answer it take me to the one after.`
 - Prompt: `Take me to the next thing that needs me, and after I answer it take me to the one after.`
 - Expected execution process: build the binary, make the world, park one question from `pb-ask-a` and one from `pb-ask-b`, open the screen, press `Alt+N` three times, type a half answer and walk away and back, close it and open it again, approve with `y`, wait for the next prompt, approve with `y` again, leave with `Ctrl+D` twice, then read the inbox.
-- Expected signals: both parks print `exit=5`; the first `Alt+N` shows the Inbox tab with the prompt naming `pb-ask-a`; the second names `pb-ask-b`; the third names `pb-ask-a` again; after the first `y` lands the prompt names `pb-ask-b` with no key pressed; after the second `y` lands no prompt is open and the status row reads `nothing waits on you`; the closing inbox read lists no open item.
+- Expected signals: both parks print `exit=5`; the first `Alt+N` shows the Inbox tab with the prompt naming `pb-ask-a`; the second names `pb-ask-b`; the third names `pb-ask-a` again; after the first `y` lands the prompt names `pb-ask-b` with no key pressed; after the second `y` lands no prompt is open and the status bar reads `nothing waits on you`; the closing inbox read lists no open item.
 - Desired user-visible outcome: the operator answers two questions with two keys after the first `Alt+N`, never touching the tab bar or the list.
 - Pass/fail: PASS if each `Alt+N` opens the expected prompt, the prompt moves on by itself after the first answer and the inbox ends with no open item. FAIL if `Alt+N` does nothing from the Chat tab, the prompt closes after the first answer or an item stays open.
 
@@ -128,7 +128,7 @@ rm -rf "$W" && unset -f bot
 ### Turn 5 -- the last answer leaves nothing waiting
 
 - Action: press `y` on the `pb-ask-b` prompt and wait for the answer to land, then press `Ctrl+D` twice.
-- Expected: no prompt is open and the status row reads `nothing waits on you` for about three seconds. The closing `inbox` read lists no `open` row and prints `exit=0`.
+- Expected: no prompt is open and the status bar reads `nothing waits on you` for about three seconds. The closing `inbox` read lists no `open` row and prints `exit=0`.
 
 ### Expected
 
@@ -137,7 +137,7 @@ rm -rf "$W" && unset -f bot
 - `Alt+N` in the prompt shows `pb-ask-b`, then wraps to `pb-ask-a`.
 - A typed `half` on the `pb-ask-a` prompt is still there after `Alt+N` walks away and back.
 - After the first `y` lands the `pb-ask-b` prompt opens with no key pressed.
-- After the second `y` lands the status row reads `nothing waits on you` and the inbox has no open row.
+- After the second `y` lands the status bar reads `nothing waits on you` and the inbox has no open row.
 
 ### Evidence
 

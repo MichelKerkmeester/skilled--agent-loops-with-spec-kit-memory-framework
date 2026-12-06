@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ Activity · 2 need you · 1 working · 1 failed ─────────────────────────────╮
+ │ Needs you 2                                                                │
+ │   ● hello                                                          10d ago │
+ │     Ship the release?                                                      │
+ │   ● digest                                                         10d ago │
+ │     Which channel?                                                         │
+ │                                                                            │
+ │ Working 1                                                                  │
+ │   ◑ nightly-report                                                     now │
+ │                                                                            │
+ │ ❯ Scheduled 2                                                              │
+ │   ◌ digest                                                          9d ago │
+ │   ◌ nightly-report                                                  9d ago │
+ │                                                                            │
+ │ ▸ Done 1                                                                   │
+ │ ▸ Stopped 1                                                                │
+ │                                                                            │
+ │ Failed 1                                                                   │
+ │   ✗ nightly-report                                                 10d ago │
+ │                                                                            │
+ │ ▸ Recurring 2                                                              │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+cursor 16 21 0

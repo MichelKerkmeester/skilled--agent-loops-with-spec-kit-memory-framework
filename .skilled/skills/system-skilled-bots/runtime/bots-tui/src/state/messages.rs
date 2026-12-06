@@ -85,6 +85,11 @@ pub enum Msg {
         /// The terminal's rows.
         rows: u16,
     },
+    /// The terminal switched its colour scheme, reported under mode 2031.
+    ColorScheme {
+        /// The scheme is dark.
+        dark: bool,
+    },
     /// The time.
     Tick {
         /// Milliseconds since the Unix epoch.
@@ -347,11 +352,13 @@ pub enum Scope {
     Always(u32),
 }
 
-/// The five operator verbs the command menu sends through the write worker, each on one bot.
+/// The six operator verbs the command menu sends through the write worker, each on one bot.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verb {
     /// Run the bot now.
     Run,
+    /// End the bot's run in flight.
+    Stop,
     /// Hold the bot's runs after the lease.
     Pause,
     /// Lift a pause.
@@ -371,6 +378,7 @@ impl Verb {
     pub fn word(self) -> &'static str {
         match self {
             Verb::Run => "run",
+            Verb::Stop => "stop",
             Verb::Pause => "pause",
             Verb::Resume => "resume",
             Verb::Enable => "enable",

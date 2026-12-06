@@ -1,6 +1,6 @@
 ---
 title: "bots-tui src/layout: where things go on the screen"
-description: "The geometry of the bots-ui frame: the five bands, the body split beside the bots sidebar, a pane's list, detail column and dock, the answer panel's docked rows and the menu and help panel windows."
+description: "The geometry of the bots-ui frame: the three bands, the body split beside the bots pane, a pane's rule, list, detail pane and dock, the answer panel's docked rows and the menu and help panel windows."
 trigger_phrases:
   - "bots-tui layout geometry"
   - "frame bands and pane geometry"
@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `layout/` owns where things go on the screen. A function here takes a rectangle, a state or both and returns a rectangle, a line list, a count or a line range. Nothing in the folder draws a cell, so a component asks where its view is and then draws into it.
 
-`frame.rs` splits the terminal into the five bands the shell uses and splits the body beside the bots sidebar. `pane.rs` splits a body into the title rows and the list window, gives a list body its detail column or the four-line dock under it and hands out the blank rows between groups. `overlay.rs` docks the answer panel to the bottom of the main pane, turns its content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` docks the command menu and the help panel under one rule, gives each of them its entry window and its rows and decides whether the confirm line can be read whole.
+`frame.rs` splits the terminal into the three bands the shell uses and splits the body beside the bots pane. `pane.rs` splits a body into the title rows and the list window, gives a list body its detail pane or the four-line dock under it and hands out the blank rows between groups. `overlay.rs` docks the answer panel to the bottom of the main pane, turns its content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` docks the command menu and the help panel under one rule, gives each of them its entry window and its rows and decides whether the confirm line can be read whole.
 
 The folder holds no style. It names no colour, no weight, no border and no glyph. The sizes it measures with come from `style::metrics`, so the frame, the key logic and the layout read one set of numbers.
 
@@ -27,7 +27,7 @@ The folder holds no style. It names no colour, no weight, no border and no glyph
 ```text
 layout/
 ├── mod.rs      # declares the four modules
-├── frame.rs    # the five bands, the body split and the body rectangle
+├── frame.rs    # the three bands, the body split and the body rectangle
 ├── pane.rs     # a pane's geometry by kind and the blank rows between groups
 ├── overlay.rs  # the answer panel's dock, lines, rows, mark and view
 ├── palette.rs  # the menu and the help panel, their windows and the confirm line
@@ -50,19 +50,17 @@ layout/
 
 ### Frame bands
 
-`bands(area)` returns a `Bands` with five rectangles:
+`bands(area)` returns a `Bands` with three rectangles:
 
 | Band | Where it sits |
 |---|---|
-| `top` | The first row. |
-| `rule` | The second row. |
-| `body` | From the third row to the row before the status row, `area.height - CHROME_ROWS` rows tall, and `CHROME_ROWS` is 5. |
-| `status` | One row, three rows above the bottom. |
-| `footer` | The last two rows or every remaining row on a shorter terminal. |
+| `top` | The first row, the tab strip. |
+| `body` | Every row between the strip and the status bar, `area.height - CHROME_ROWS` rows tall, and `CHROME_ROWS` is 2. |
+| `footer` | The last row, the status bar. |
 
 Every offset goes through saturating arithmetic, so a smaller frame yields empty rectangles and never an underflow. `body_rect(state)` builds a rectangle from the state's size, takes the body band from `bands` and splits it with `split_body`, so the reducer and the frame never disagree about where the pane sits or how wide a line in it is. `TOO_SMALL` is the one line the shell draws when the terminal is below the floor, and its `·` stays inside the sentence because the frame tests compare the drawn row against this text.
 
-`split_body(body, sidebar)` returns a `BodySplit` with the column of bots, the column the divider draws in and the rectangle the pane draws into. With no sidebar the pane keeps the whole body. Beside the sidebar the column takes `SIDEBAR_WIDTH` (29) columns, the divider stands one column past it at column 30 and the pane starts at column 32 and stops two columns short of the body's right edge. The state asks for the sidebar from `SIDEBAR_FROM` (132) columns up while a bot is installed.
+`split_body(body, column)` returns a `BodySplit` with the bots column's pane and the region the main panes draw into, rules included. `column` is the column's width, 0 for none. The body keeps `BODY_MARGIN` (1) page column at each side. With no column the main region is the body less those margins. Beside it the column's pane takes `column` columns, its rule included, and the main region starts `PANE_GAP` (1) blank column after it. `State::column_width` gives `SIDEBAR_WIDTH` (30) from `SIDEBAR_FROM` (132) columns up, `COMPACT_COLUMN_WIDTH` (6) from `COMPACT_COLUMN_FROM` (107) to 131, and 0 below, while a status read names a bot. The compact pane's text sits in `pane::compact_inset`, one column in from each side. Inside a region `pane::geometry` draws a rule around each pane from `RULED_FROM_ROWS` (3) rows and splits a list from its detail pane once the region is `DETAIL_FROM` (98) columns wide.
 
 ### Pane geometry
 
@@ -71,16 +69,16 @@ Every offset goes through saturating arithmetic, so a smaller frame yields empty
 | `PaneKind` | The body |
 |---|---|
 | `List` | The rows body of a list tab. |
-| `SidebarList` | The rows body of a list tab beside the bots sidebar. |
+| `SidebarList` | The rows body of a list tab beside the bots pane. |
 | `Chat` | The rows body of the chat tab. |
 | `Page` | A body that holds no rows, such as the empty, loading, error, filter-miss and first-run pages. |
-| `SidebarPage` | A body that holds no rows beside the bots sidebar. |
+| `SidebarPage` | A body that holds no rows beside the bots pane. |
 
-A page and a transcript keep one column free at each side of the band and never split, so the list starts one column in and runs from two rows below the top to the bottom at every width. A list body from `DETAIL_FROM` (100) columns up gives its right-hand half to the detail text: the list keeps `(area.width - 2) / 2` columns from one column in, the detail starts four columns past the list and stops two columns before the area's edge and no rule stands between them. A list body narrower than that and at least `DOCK_FROM_ROWS` (28) rows tall docks its detail instead: the bottom `DOCK_ROWS` (6) rows take one rule row, `DOCK_LINES` (4) detail lines and a blank row, and the list gives those rows up.
+A page and a transcript stand in one pane and never split, so the text starts on the first row inside the pane's top rule and runs to the row above its bottom rule at every width. A list body from `DETAIL_FROM` (98) region columns up, which a 100-column terminal reaches, gives its right-hand half to a detail pane of its own: the list's pane keeps `(area.width - 1) / 2` columns and the detail's pane starts one page column past it, each with the page's first line, the bot and what it does now, lifted onto its rule as the title. A list body narrower than that with at least `DOCK_FROM_ROWS` (28) text rows inside its rules docks its detail inside its own pane instead: the bottom `DOCK_ROWS` (6) text rows take one rule row, `DOCK_LINES` (4) detail lines and a blank row, and the list gives those rows up.
 
-A body beside the bots sidebar takes no inset, because the blank column and the divider in front of it already hold a row off the screen's own edge. `SidebarList` keeps the fixed `SIDEBAR_LIST` (48) columns for the list, leaves three blank columns and gives the rest of the pane to the detail text. `SidebarPage` keeps the pane's whole width.
+Every pane's text stands two columns inside its rule, the side and one blank. `SidebarList` keeps the fixed `SIDEBAR_LIST` (48) text columns for the list inside its own rule, leaves one page column and gives the rest of the region to the detail pane. `List` from `DETAIL_FROM` splits the region into two halves one page column apart. `SidebarPage` keeps the region's whole width.
 
-In every case `visible` is the number of list lines the pane shows, after the title row, its blank row and any dock, and `width` is the column count list lines are cut to. `Geometry::docked_rows` is the rows a dock takes, which the list window gives up so the selected row never scrolls under the rule.
+In every case `visible` is the number of list lines the pane shows, inside the pane's two rules and above any dock, and `width` is the column count list lines are cut to. `Geometry::docked_rows` is the rows a dock takes, which the list window gives up so the selected row never scrolls under the rule.
 
 `rhythm(heights, rows)` hands out the blank rows between blocks: one after each block from the top while the rows last, none after the last and none at all when the content does not fit with a row left under the list.
 

@@ -131,6 +131,7 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
     if let Some(bot) = &bot {
         for verb in [
             Verb::Run,
+            Verb::Stop,
             Verb::Pause,
             Verb::Resume,
             Verb::Enable,

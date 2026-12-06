@@ -158,7 +158,7 @@ impl std::io::Write for Sink {
     }
 }
 
-/// One inbox item in the open state, so the banner counts it.
+/// One inbox item in the open state, so the Inbox tab counts it.
 fn open_item(id: &str) -> InboxItem {
     InboxItem {
         id: ItemId(id.to_string()),
@@ -1062,10 +1062,11 @@ fn tx_26_a_release_copies_through_the_local_tool_and_the_toast_names_it() {
         toast.text,
         "Copy failed: /nonexistent/bots-tui-xclip not found"
     );
-    let row = bots_tui::components::status_line::status_row(
+    let row = bots_tui::components::status_line::bar_text(
         &app.state,
         80,
         &bots_tui::style::Theme::new(&Options::default()).look(),
+        None,
     );
     assert!(row.contains("Copy failed"), "{row}");
 }

@@ -32,6 +32,9 @@ static STDOUT_TERMINAL: OnceLock<bool> = OnceLock::new();
 /// Whether the installed guard captures the mouse, so every leave turns capture off and a return
 /// from a suspend turns it on again. Without `--mouse` it stays false and capture is never on.
 static MOUSE: AtomicBool = AtomicBool::new(false);
+/// Whether the installed guard turned colour-scheme reports on, so every leave turns them off and
+/// a return turns them on again. Off unless the screen follows the terminal's theme.
+static SCHEME: AtomicBool = AtomicBool::new(false);
 /// Whether a frame's bracket is open, so a leave that interrupts a draw closes it first and a clean
 /// leave writes no stray close.
 static SYNC_OPEN: AtomicBool = AtomicBool::new(false);
@@ -48,6 +51,12 @@ pub const BG_WINDOW: Duration = Duration::from_millis(200);
 
 /// The escape that opens a background colour reply, which is the one the query asks for.
 const BG_REPLY_PREFIX: &[u8] = b"\x1b]11;rgb:";
+
+/// The sequence that turns the terminal's colour-scheme reports, mode 2031, on.
+pub const SCHEME_REPORTS_ON: &[u8] = b"\x1b[?2031h";
+
+/// The sequence that turns the terminal's colour-scheme reports off.
+pub const SCHEME_REPORTS_OFF: &[u8] = b"\x1b[?2031l";
 
 /// The escape that opens a primary device attributes reply, which closes what a start will hear.
 const DA_REPLY_PREFIX: &[u8] = b"\x1b[?";
@@ -77,6 +86,9 @@ pub enum Mode {
     /// Synchronized output, opened before a frame is drawn and closed after it, so the terminal
     /// shows the frame whole rather than half painted.
     SyncUpdate,
+    /// Colour-scheme reports, mode 2031, so the terminal says when it switches between light and
+    /// dark. On only while the screen follows the terminal's theme.
+    ColorSchemeReports,
 }
 
 /// The terminal mode calls the guard makes.
@@ -155,8 +167,17 @@ fn write_sync_bracket(
 impl Modes for CrosstermModes {
     fn set(&self, mode: Mode, on: bool) -> std::io::Result<()> {
         match (mode, on) {
-            (Mode::Raw, true) => crossterm::terminal::enable_raw_mode(),
-            (Mode::Raw, false) => crossterm::terminal::disable_raw_mode(),
+            // crossterm sets raw mode on descriptor 0, which is the interposer's pseudo-terminal
+            // while the screen follows the theme, so the real terminal behind it is set too.
+            (Mode::Raw, true) => {
+                crossterm::terminal::enable_raw_mode()?;
+                crate::input::set_real_raw(true)
+            }
+            (Mode::Raw, false) => {
+                let slave = crossterm::terminal::disable_raw_mode();
+                let real = crate::input::set_real_raw(false);
+                slave.and(real)
+            }
             (Mode::AlternateScreen, true) => {
                 crossterm::execute!(std::io::stdout(), crossterm::terminal::EnterAlternateScreen)
             }
@@ -208,6 +229,16 @@ impl Modes for CrosstermModes {
             (Mode::SyncUpdate, false) => {
                 write_sync_bracket(&mut std::io::stdout(), on, stdout_is_terminal())
             }
+            // crossterm has no command for mode 2031, so the two sequences are written raw.
+            (Mode::ColorSchemeReports, on) => {
+                let mut out = std::io::stdout();
+                out.write_all(if on {
+                    SCHEME_REPORTS_ON
+                } else {
+                    SCHEME_REPORTS_OFF
+                })?;
+                out.flush()
+            }
         }
     }
 }
@@ -220,7 +251,12 @@ fn leave_all(modes: &dyn Modes) {
     if SYNC_OPEN.swap(false, Ordering::SeqCst) {
         let _ = modes.set(Mode::SyncUpdate, false);
     }
-    // Capture is the last mode on, so it is the first one off, and only when it was turned on.
+    // The reports are the last mode on, so they are the first one off, and only when they were
+    // turned on, so no report reaches a shell or an editor that would type it.
+    if SCHEME.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::ColorSchemeReports, false);
+    }
+    // Capture is on after the rest, so it goes off before them, and only when it was turned on.
     if MOUSE.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::MouseCapture, false);
     }
@@ -237,17 +273,30 @@ fn leave_all(modes: &dyn Modes) {
 }
 
 /// Restores from the panic hook. `try_lock` rather than `lock` keeps a panic that interrupts a
-/// restore from deadlocking on the lock that restore already holds.
-fn restore_active() {
+/// restore from deadlocking on the lock that restore already holds. It reports whether the screen
+/// held the terminal: `false` while the lock is held, because a stop or an editor has it then.
+fn restore_active() -> bool {
     let active = match ACTIVE.try_lock() {
         Ok(active) => active,
         Err(std::sync::TryLockError::Poisoned(poisoned)) => poisoned.into_inner(),
-        Err(std::sync::TryLockError::WouldBlock) => return,
+        Err(std::sync::TryLockError::WouldBlock) => return false,
     };
     if let Some((modes, restored)) = active.as_ref() {
         if !restored.swap(true, Ordering::SeqCst) {
             leave_all(modes.as_ref());
         }
+    }
+    true
+}
+
+/// The panic hook's restore: the modes go off, then the real terminal goes back on descriptor 0
+/// before the previous hook prints on it. While a stop or an editor has the terminal, both are
+/// left alone: crossterm's reader is registered on the pseudo-terminal, and swapping descriptor 0
+/// under it would leave the screen with no keys once the terminal comes back. The interposer then
+/// comes out when the screen's own handle drops.
+fn panic_restore() {
+    if restore_active() {
+        crate::input::uninstall();
     }
 }
 
@@ -268,7 +317,22 @@ impl Guard {
     ///
     /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
     pub fn install_with(modes: Arc<dyn Modes>, mouse: bool) -> std::io::Result<Guard> {
+        Guard::install_following(modes, mouse, false)
+    }
+
+    /// Turns the modes on as `install_with` does, and colour-scheme reports last when `scheme` is
+    /// set, and returns the guard that turns them all off.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
+    pub fn install_following(
+        modes: Arc<dyn Modes>,
+        mouse: bool,
+        scheme: bool,
+    ) -> std::io::Result<Guard> {
         MOUSE.store(false, Ordering::SeqCst);
+        SCHEME.store(false, Ordering::SeqCst);
         SYNC_OPEN.store(false, Ordering::SeqCst);
         for mode in [
             Mode::Raw,
@@ -291,6 +355,15 @@ impl Guard {
                 return Err(error);
             }
         }
+        if scheme {
+            SCHEME.store(true, Ordering::SeqCst);
+            if let Err(error) = modes.set(Mode::ColorSchemeReports, true) {
+                leave_all(modes.as_ref());
+                MOUSE.store(false, Ordering::SeqCst);
+                SCHEME.store(false, Ordering::SeqCst);
+                return Err(error);
+            }
+        }
 
         if let Err(error) = install_signal_handler() {
             leave_all(modes.as_ref());
@@ -309,7 +382,7 @@ impl Guard {
         HOOK.call_once(|| {
             let previous = std::panic::take_hook();
             std::panic::set_hook(Box::new(move |info| {
-                restore_active();
+                panic_restore();
                 // The previous hook runs after the restore, so the backtrace prints on a usable
                 // terminal.
                 previous(info);
@@ -329,6 +402,7 @@ impl Guard {
         if !self.restored.swap(true, Ordering::SeqCst) {
             leave_all(self.modes.as_ref());
             MOUSE.store(false, Ordering::SeqCst);
+            SCHEME.store(false, Ordering::SeqCst);
         }
 
         let mut active = match ACTIVE.lock() {
@@ -393,6 +467,8 @@ pub fn suspend() -> bool {
     if orphaned {
         return false;
     }
+    // The interposer's copy thread stops reading first, so no byte typed at the shell is taken.
+    let paused = crate::input::pause();
     leave_all(modes.as_ref());
     // SAFETY: a group id of 0 names this process's own group, which installs no handler for a
     // stop signal, so the default action stops every member until the shell continues it.
@@ -400,6 +476,7 @@ pub fn suspend() -> bool {
         libc::kill(0, libc::SIGTSTP);
     }
     enter_all(modes.as_ref());
+    drop(paused);
     true
 }
 
@@ -415,13 +492,17 @@ pub fn run_outside<T>(f: impl FnOnce() -> T) -> T {
         drop(active);
         return f();
     };
+    // The interposer's copy thread stops reading first, so every byte typed reaches the program.
+    let paused = crate::input::pause();
     leave_all(modes.as_ref());
     let out = f();
     enter_all(modes.as_ref());
+    drop(paused);
     out
 }
 
-/// Turns every mode on again after a stop, capture last and only when the guard turned it on.
+/// Turns every mode on again after a stop, capture and then the scheme reports last, each only
+/// when the guard turned it on.
 ///
 /// The shell may have changed the modes while the screen was stopped, so every mode is set again
 /// in the order the guard installs them, and one failure cannot skip the rest.
@@ -438,6 +519,9 @@ fn enter_all(modes: &dyn Modes) {
     }
     if MOUSE.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::MouseCapture, true);
+    }
+    if SCHEME.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::ColorSchemeReports, true);
     }
 }
 
@@ -505,8 +589,13 @@ pub fn input_is_terminal() -> bool {
 /// hang-up, so the screen has to notice it from its own watch instead of waiting for that read to
 /// return.
 pub fn hung_up() -> bool {
+    // Behind the interposer descriptor 0 is a pseudo-terminal that never hangs up, so the real
+    // terminal is asked, and the copy thread's record of its end counts too.
+    if crate::input::real_closed() {
+        return true;
+    }
     let mut polled = libc::pollfd {
-        fd: 0,
+        fd: crate::input::real_fd().unwrap_or(0),
         events: libc::POLLHUP,
         revents: 0,
     };
@@ -674,12 +763,14 @@ fn write_bg_query() {
 /// key pressed in the first moments of a start arrives here, and a start that acted on it would
 /// take a key the operator meant for the screen.
 pub fn query_background(window: Duration) -> BgReply {
+    // The answer is read off the real terminal, which sits behind the interposer once it is in.
+    let fd = crate::input::real_fd().unwrap_or(0);
     write_bg_query();
     read_window(
         window,
         |wait| {
             let mut asked = libc::pollfd {
-                fd: 0,
+                fd,
                 events: libc::POLLIN,
                 revents: 0,
             };
@@ -690,7 +781,7 @@ pub fn query_background(window: Duration) -> BgReply {
         |buffer| {
             // SAFETY: `buffer` is a live slice and the count is its own length, so the read writes
             // no further than the end of that slice.
-            unsafe { libc::read(0, buffer.as_mut_ptr().cast(), buffer.len()) }
+            unsafe { libc::read(fd, buffer.as_mut_ptr().cast(), buffer.len()) }
         },
     )
 }
@@ -1003,6 +1094,65 @@ mod tests {
         }
     }
 
+    /// Under the follow the guard turns scheme reports on after the other modes and off before
+    /// them on a quit, around the editor, across a stop and on a panic, and turns them on again
+    /// once the screen has the terminal back. Without the follow it never names them.
+    #[test]
+    fn scheme_reports_are_off_on_every_way_out_and_back_on_after() {
+        let _serial = serial();
+        let reports = |entries: &[(Mode, bool)]| -> Vec<bool> {
+            entries
+                .iter()
+                .filter(|(mode, _)| *mode == Mode::ColorSchemeReports)
+                .map(|(_, on)| *on)
+                .collect()
+        };
+        clear_active();
+        let modes = Arc::new(RecordingModes::new(None));
+        let dyn_modes: Arc<dyn Modes> = modes.clone();
+        let guard = Guard::install_following(dyn_modes, false, true).unwrap();
+        assert_eq!(
+            modes.entries().last(),
+            Some(&(Mode::ColorSchemeReports, true)),
+            "the reports go on last"
+        );
+        run_outside(|| ());
+        assert_eq!(reports(&modes.entries()), vec![true, false, true]);
+        leave_all(modes.as_ref());
+        assert_eq!(
+            modes.entries()[modes.entries().len() - 7],
+            (Mode::ColorSchemeReports, false),
+            "the reports go off before the other modes"
+        );
+        enter_all(modes.as_ref());
+        assert_eq!(
+            reports(&modes.entries()),
+            vec![true, false, true, false, true]
+        );
+        let result = std::panic::catch_unwind(|| panic!("guard test panic"));
+        assert!(result.is_err());
+        assert_eq!(reports(&modes.entries()).last(), Some(&false));
+        drop(guard);
+        assert_eq!(
+            reports(&modes.entries()),
+            vec![true, false, true, false, true, false]
+        );
+
+        clear_active();
+        let quit = Arc::new(RecordingModes::new(None));
+        let dyn_quit: Arc<dyn Modes> = quit.clone();
+        drop(Guard::install_following(dyn_quit, true, true).unwrap());
+        assert_eq!(reports(&quit.entries()), vec![true, false]);
+
+        clear_active();
+        let plain = Arc::new(RecordingModes::new(None));
+        let dyn_plain: Arc<dyn Modes> = plain.clone();
+        let guard = Guard::install_following(dyn_plain, false, false).unwrap();
+        run_outside(|| ());
+        drop(guard);
+        assert!(reports(&plain.entries()).is_empty());
+    }
+
     #[test]
     fn restore_runs_on_panic() {
         let _serial = serial();
@@ -1184,5 +1334,31 @@ mod tests {
         assert_eq!(answer.page, Some((30, 30, 30)));
         assert_eq!(answer.end, QueryEnd::Answered);
         assert!(elapsed < Duration::from_secs(1), "{elapsed:?}");
+    }
+
+    /// A panic while the terminal is lent to an editor or a shell leaves descriptor 0 and the
+    /// interposer alone, so crossterm's reader still works when the screen takes the terminal back.
+    #[test]
+    fn a_panic_while_the_terminal_is_lent_leaves_the_interposer_in() {
+        let _serial = serial();
+        clear_active();
+        assert!(crate::input::install_stand_in(), "the stand-in installs");
+        let lent = std::thread::spawn(|| {
+            let modes: Arc<dyn Modes> = Arc::new(RecordingModes::new(None));
+            *ACTIVE.lock().unwrap_or_else(|error| error.into_inner()) =
+                Some((modes, Arc::new(AtomicBool::new(false))));
+            run_outside(|| {
+                let other = std::thread::spawn(panic_restore);
+                other.join().expect("the restore ran");
+                crate::input::installed()
+            })
+        });
+        let still_in = lent.join().expect("the lent run ended");
+        clear_active();
+        crate::input::uninstall();
+        assert!(
+            still_in,
+            "a panic while the terminal was lent took the interposer out"
+        );
     }
 }

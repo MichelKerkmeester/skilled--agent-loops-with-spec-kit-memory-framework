@@ -2,8 +2,9 @@
 // MODULE: Scroll Marker
 // ───────────────────────────────────────────────────────────────────
 
-//! The two markers a scrolled transcript draws: the count hidden above it and the count hidden
-//! below it, each naming the key that walks back to it.
+//! The three markers a transcript draws: the count hidden above a scrolled window, the count
+//! hidden below it, and the lines of a turn too tall for the window left below its last row, each
+//! naming the key that reaches what it hides.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -88,4 +89,27 @@ pub fn earlier_line_naming(
 /// The line naming the messages below the scrolled window, drawn from the marker itself.
 pub fn newer_line(n: usize, width: usize, look: &Look) -> Line<'static> {
     Line::styled(newer_marker(n, width, look), look.role(|roles| roles.note))
+}
+
+/// The quiet line under a turn too tall for the window: how many of its lines are below and the
+/// key that reads the transcript whole, shortened to the longest form that fits.
+pub fn below_line(n: usize, width: usize, look: &Look) -> Line<'static> {
+    let down = look.glyph(|glyphs| glyphs.arrow_down);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let forms = [
+        format!(
+            "  {down} {} {separator} Ctrl+O read all",
+            count(n, "more line", "more lines")
+        ),
+        format!(
+            "  {down} {} {separator} Ctrl+O",
+            count(n, "more line", "more lines")
+        ),
+        format!("  {down} {n} more"),
+    ];
+    let text = forms
+        .into_iter()
+        .find(|form| UnicodeWidthStr::width(form.as_str()) <= width)
+        .unwrap_or_else(|| format!("  {down}"));
+    Line::styled(text, look.role(|roles| roles.note))
 }

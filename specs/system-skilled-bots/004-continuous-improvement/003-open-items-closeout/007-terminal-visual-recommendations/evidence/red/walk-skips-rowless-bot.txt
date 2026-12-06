@@ -1,0 +1,8 @@
+thread 'update::attention_tests::alt_j_on_a_list_passes_a_bot_with_no_row' (290426069) panicked at src/update/attention_tests.rs:238:5:
+assertion `left == right` failed: the walk stalled on gamma
+  left: Some(ItemId("i1"))
+ right: Some(ItemId("i2"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.00s
+

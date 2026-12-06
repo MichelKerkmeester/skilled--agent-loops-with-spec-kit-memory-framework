@@ -51,10 +51,16 @@ fn dl_04_top_bar_row_carries_the_chrome_fill() {
             ..Options::default()
         };
         let (state, cells) = shell(cols, rows, &dark);
+        // The active tab's chip and the quiet chips behind the other tabs draw their own fills, so
+        // the strip's fill is read on every other column.
         let (start, length) = tab_bar::underline_span(&state, cols);
-        let skip = start..start + length;
+        let chips = tab_bar::row(&state, cols).chips;
+        let skip = |x: &u16| {
+            (start..start + length).contains(x)
+                || chips.iter().any(|&(from, to)| (from..to).contains(x))
+        };
         for x in 0..cols {
-            if skip.contains(&x) {
+            if skip(&x) {
                 continue;
             }
             let cell = &cells[(x, 0)];
@@ -72,7 +78,7 @@ fn dl_04_top_bar_row_carries_the_chrome_fill() {
         };
         let (_, cells) = shell(cols, rows, &table);
         for x in 0..cols {
-            if skip.contains(&x) {
+            if skip(&x) {
                 continue;
             }
             assert_eq!(cells[(x, 0)].bg, DARK_256, "{size} c256 col {x}");
@@ -88,7 +94,7 @@ fn dl_04_top_bar_row_carries_the_chrome_fill() {
         };
         let (_, cells) = shell(cols, rows, &light);
         for x in 0..cols {
-            if skip.contains(&x) {
+            if skip(&x) {
                 continue;
             }
             assert_eq!(cells[(x, 0)].bg, LIGHT, "{size} truecolor light col {x}");

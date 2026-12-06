@@ -2,8 +2,8 @@
 // MODULE: Active Tab Run Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The active tab's run is cut out of the chrome strip and stands on the page, so the tab reads as
-//! joined to the page under it while the strip keeps its fill on the columns beside it.
+//! The active tab's run stands on a solid chip in the accent, so the tab reads at a glance while
+//! the strip keeps its own fill around it, and a mono screen draws the same words.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -17,8 +17,8 @@ use bots_tui::state::{Payload, State};
 use bots_tui::style::look::Tier;
 use bots_tui::Options;
 
-/// The dark chrome fill at truecolor.
-const DARK: Color = Color::Rgb(0x30, 0x30, 0x30);
+/// The active tab's chip fill at truecolor on the dark pairs.
+const CHIP: Color = Color::Rgb(0x00, 0x87, 0xd7);
 
 /// The two sizes the run is read at: the mockup frame and the portrait one.
 const SIZES: [(u16, u16); 2] = [(80, 24), (46, 36)];
@@ -36,9 +36,8 @@ fn shell(cols: u16, rows: u16, tab: Tab, opts: &Options) -> (State, Buffer) {
     (state, buffer)
 }
 
-/// The active tab's run leaves the strip and stands on the page, so no cell of it carries the fill
-/// while the columns beside it do, and a screen that draws no fill keeps every word where the
-/// cut-out draws it.
+/// Every cell of the active tab's run stands on the accent chip and no cell outside it does,
+/// while a screen that draws no fill keeps every word where the chip draws it.
 #[test]
 fn dl_05_active_tab_run_stands_on_the_page() {
     for (cols, rows) in SIZES {
@@ -51,26 +50,11 @@ fn dl_05_active_tab_run_stands_on_the_page() {
             let (start, length) = tab_bar::underline_span(&state, cols);
             let end = start + length;
 
-            for x in start..end {
+            for x in 0..cols {
                 assert_eq!(
-                    cells[(x, 0)].bg,
-                    Color::Reset,
-                    "{cols}x{rows} {tab:?} column {x} inside the cut-out carries the fill"
-                );
-            }
-            if start > 0 {
-                assert_eq!(
-                    cells[(start - 1, 0)].bg,
-                    DARK,
-                    "{cols}x{rows} {tab:?} column {} before the cut-out carries no fill",
-                    start - 1
-                );
-            }
-            if end < cols {
-                assert_eq!(
-                    cells[(end, 0)].bg,
-                    DARK,
-                    "{cols}x{rows} {tab:?} column {end} after the cut-out carries no fill"
+                    cells[(x, 0)].bg == CHIP,
+                    (start..end).contains(&x),
+                    "{cols}x{rows} {tab:?} column {x} on the chip"
                 );
             }
 

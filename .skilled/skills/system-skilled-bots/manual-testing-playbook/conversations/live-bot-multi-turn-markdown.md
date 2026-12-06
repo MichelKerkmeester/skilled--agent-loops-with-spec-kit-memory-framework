@@ -1,7 +1,7 @@
 ---
 title: "BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block"
 description: "This scenario proves that a live GLM 5.3 Flash reply through llmgateway lands on the Chat tab drawn as markdown with the sheet's list glyph and a coloured bash block that Alt+H strips and restores, that the second send carries the first exchange to the model so the follow-up answer refers back to the list, that a drag over the block's lines copies them with a Copied N characters toast, and that every send stayed inside the scratch state root under the route llmgateway/glm-5.3-flash."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-088`. It names the sends, the d
 
 ## 1. OVERVIEW
 
-The operator builds the release binary, makes a throwaway world whose `config.json` points the state root and the skilled tree inside the world, and defines one chat bot whose runtime is the real `pi` CLI with the model `glm-5.3-flash`, mapped onto the llmgateway route `llmgateway/glm-5.3-flash`. A check names the `pi` binary and the llmgateway login before any send, then one smoke send from the shell proves the live route end to end and leaves two messages in the conversation. The screen opens on that conversation with the composer already in typing mode. The operator sends the markdown prompt, reads the reply's list glyph and coloured bash block, and toggles the colouring off and back with `Alt+H`. A second send asks which of the three uses is the most common, and the reply refers back to the list because the runtime rendered the first exchange into the conversation block the model received. A drag across the block's two lines copies them, and the status row confirms the copy. The operator leaves with `Ctrl+D` twice and reads the transcript, the route and the state root: six messages, the route in the run records, and nothing outside the world.
+The operator builds the release binary, makes a throwaway world whose `config.json` points the state root and the skilled tree inside the world, and defines one chat bot whose runtime is the real `pi` CLI with the model `glm-5.3-flash`, mapped onto the llmgateway route `llmgateway/glm-5.3-flash`. A check names the `pi` binary and the llmgateway login before any send, then one smoke send from the shell proves the live route end to end and leaves two messages in the conversation. The screen opens on that conversation with the composer already in typing mode. The operator sends the markdown prompt, reads the reply's list glyph and coloured bash block, and toggles the colouring off and back with `Alt+H`. A second send asks which of the three uses is the most common, and the reply refers back to the list because the runtime rendered the first exchange into the conversation block the model received. A drag across the block's two lines copies them, and the status bar confirms the copy. The operator leaves with `Ctrl+D` twice and reads the transcript, the route and the state root: six messages, the route in the run records, and nothing outside the world.
 
 ### Why This Matters
 
@@ -26,7 +26,7 @@ A stub proves the pipes; it cannot prove what an operator actually reads, becaus
 - Real user request: `Chat with my bot for real: ask it for three uses of a terminal UI as a markdown list with a bash example, ask which of those three is the most common, then drag over the code block to copy it.`
 - Prompt: `Chat with my bot for real: ask it for three uses of a terminal UI as a markdown list with a bash example, ask which of those three is the most common, then drag over the code block to copy it.`
 - Expected execution process: build the binary, make the world with the live bot, check `command -v pi` and the llmgateway login, smoke send one message from the shell, open the screen on the Chat tab, send the markdown prompt and read the draw, toggle `Alt+H` off and on, send the follow-up question, drag across the block's lines and read the toast, leave with `Ctrl+D` twice, then read the transcript, the route and the state root.
-- Expected signals: the smoke send prints `· pb-live · working…`, the audit line and `pb-live › ` with one sentence, then `exit=0`; the screen opens under the caption `pb-live · 2 messages` with the composer in typing mode; the markdown reply draws the three items on the sheet's list glyph and the bash block in coloured runs, plain and back again across `Alt+H`; the follow-up reply names one of the three uses; the drag leaves `Copied N characters with pbcopy` on the status row; `Second Ctrl+D quits`, then `exit=0` with `messages=6`, the grep printing `llmgateway/glm-5.3-flash` and the `ls` showing the runs stayed in the world.
+- Expected signals: the smoke send prints `· pb-live · working…`, the audit line and `pb-live › ` with one sentence, then `exit=0`; the screen opens with `pb-live · 2 messages` as the title on the Chat pane's top rule and the composer in typing mode; the markdown reply draws the three items on the sheet's list glyph and the bash block in coloured runs, plain and back again across `Alt+H`; the follow-up reply names one of the three uses; the drag leaves `Copied N characters with pbcopy` on the status bar; `Second Ctrl+D quits`, then `exit=0` with `messages=6`, the grep printing `llmgateway/glm-5.3-flash` and the `ls` showing the runs stayed in the world.
 - Desired user-visible outcome: the operator reads a real model's reply as markdown, asks a question that builds on it, lifts the code block back to their shell with a drag, and knows every word of it stayed inside a throwaway world.
 - Pass/fail: PASS if both replies are non-empty, the first is drawn as markdown with the list glyph and the coloured block, `Alt+H` strips and restores the colouring, the second reply names one of the three uses, the drag confirms the copy, the read counts six messages and the route `llmgateway/glm-5.3-flash` prints from the state root. FAIL if a send fails or a reply lands empty, the first reply draws as plain text with the model's own `-` bullets, the toggle changes nothing, the second reply ignores the list, the copy never confirms, the count differs, or the route is absent from the state root. Model wording varies between runs, so grade structure, not wording.
 
@@ -98,46 +98,46 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 2 -- the screen opens on the conversation the smoke send wrote
 
 - Action: run `pui`, and look at the Chat tab once the first reads have landed.
-- Expected: the screen opens on the Chat tab (state.rs:2936) with the bot already chosen, because the smoke send left the last-chat record (conversation.ts:481), and the composer in typing mode (state.rs:2950), so every key below lands with no key pressed first. The caption reads `pb-live · 2 messages` (pane_title.rs:69) and the smoke exchange stands under it, the operator's line on `❯` (sheet.rs:107) and the reply on `•` (sheet.rs:108), each turn with its facts line under the mark.
+- Expected: the screen opens on the Chat tab (state.rs:2936) with the bot already chosen, because the smoke send left the last-chat record (conversation.ts:481), and the composer in typing mode (state.rs:2950), so every key below lands with no key pressed first. The title on the pane's top rule reads `pb-live · 2 messages` (pane_title.rs:69) and the smoke exchange stands under it, the operator's line on `❯` (sheet.rs:107) and the reply on `•` (sheet.rs:108), each turn with its facts line under the mark.
 
 ### Turn 3 -- the markdown prompt draws as markdown
 
 - Action: type `List three uses of a terminal UI as a markdown bullet list, then show a two-line bash example in a fenced block.` and press `Enter` (`Enter send`, keys.rs:1126). Wait for the reply.
-- Expected: while the send is out, the working line `⠋ pb-live is working… 0s` stands where the reply will land, the mark one of `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` stepping every 250 ms and the elapsed label climbing while the model runs (working_line.rs:29, event.rs:31), and the caption carries the working word (pane_title.rs:76). A live turn is not instant, so the working line is a state to read, not a frame to catch.
+- Expected: while the send is out, the working line `⠋ pb-live is working… 0s` stands where the reply will land, the mark one of `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` stepping every 250 ms and the elapsed label climbing while the model runs (working_line.rs:29, event.rs:31), and the title on the pane's rule carries the working word (pane_title.rs:76). A live turn is not instant, so the working line is a state to read, not a frame to catch.
 - Expected: the reply lands on `•` and draws as markdown. The three items open on the sheet's list glyph `◦`, so no `-` the model wrote reaches a cell (markdown.rs:38, sheet.rs:121, markdown.rs:77). The fenced bash block draws one coloured run per token, because `bash` names the shell table (markdown.rs:42, highlight.rs:149, text/markdown.rs:154).
-- Expected: the reply is taller than the transcript window a 24-row terminal holds, so whole messages leave the window from the top and the earlier marker counts them, `  ↑ N earlier messages · PgUp`, N whatever this reply's height gives up (scroll_marker.rs:53). Press `PgUp` (`PgUp/PgDn page`, keys.rs:1072) until the three bullets stand in the window and check them, then `End` (`End bottom`, keys.rs:1090) to return to the newest.
+- Expected: the reply is taller than the transcript window a 24-row terminal holds, so whole messages leave the window from the top and the earlier marker counts them, `  ↑ N earlier messages · PgUp`, N whatever this reply's height gives up (scroll_marker.rs:53). Press `PgUp` (keys.rs:1072) until the three bullets stand in the window and check them, then `End` (keys.rs:1090) to return to the newest.
 - Expected: press `Alt+H` and every run of the block takes the one plain block look with the characters unchanged (keys.rs:213, state.rs:2487, markdown.rs:45); press `Alt+H` again and the colours come back.
 
 ### Turn 4 -- the follow-up answer refers back to the list
 
 - Action: type `Which of those three is the most common? Answer in one sentence.` and press `Enter`. Wait for the reply.
 - Expected: the reply is one short sentence that names one of the three uses of the first turn. The expectation is sourced, not guessed: the drain renders each chat run's prompt from the conversation file just before the run, as a `<conversation>` block that holds the stored messages with the run's own message last (request-drain.ts:301, conversation.ts:657), so the earlier turns are sent to the model on every send, and two exchanges sit far under the block's cap of the newest 40 messages or 8,000 characters (conversation.ts:36, conversation.ts:39, spec.md:164), so no part of the first exchange can be cut.
-- Expected: the caption reads `pb-live · 6 messages` once the reply lands.
+- Expected: the title on the pane's top rule reads `pb-live · 6 messages` once the reply lands.
 
 ### Turn 5 -- a drag over the block lines copies them
 
 - Action: press on the first line of the bash block, drag across both of its lines, and release. Mouse capture is on by default (lib.rs:128), and nothing in this scenario turns it off.
-- Expected: the drag selects every cell from the press to the pointer (state.rs:1834) and the release copies the selection because it holds more than blanks (state.rs:1191, state.rs:1821). The status row shows the toast, on macOS `Copied N characters with pbcopy` (clipboard.rs:159, clipboard.rs:170), N the characters the selected cells hold, so the scenario does not pin the number.
+- Expected: the drag selects every cell from the press to the pointer (state.rs:1834) and the release copies the selection because it holds more than blanks (state.rs:1191, state.rs:1821). The status bar shows the toast, on macOS `Copied N characters with pbcopy` (clipboard.rs:159, clipboard.rs:170), N the characters the selected cells hold, so the scenario does not pin the number.
 
 ### Turn 6 -- the screen is left and the reads name the route
 
 - Action: press `Ctrl+D` twice, the second press while the exit hint stands, then run the reads of step 3 in the shell.
-- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status row (state.rs:2024) and the screen stays open; the second closes it with the shell prompt back.
+- Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` on the status bar (state.rs:2024) and the screen stays open; the second closes it with the shell prompt back.
 - Expected: the transcript read prints `exit=0` and six messages in the order they were appended: the smoke pair, the markdown pair, the follow-up pair. Each `human` entry carries `runId: null` and each `bot` entry a run id (spec.md:154). The model wording varies between runs, so the texts differ; the count and the roles do not. A reply that landed empty prints `(no reply)` (conversation.ts:275), and that is a FAIL.
 - Expected: `grep -rho 'llmgateway/glm-5.3-flash' "$W/state" | sort -u` prints the route, and `ls "$W/state"` lists the world's state folders and nothing outside it, with the executor lineage state under `$W/skilled/.skilled/skills/.state/system-skilled-bots/`.
 
 ### Expected
 
 - The smoke send printing `· pb-live · working…`, the audit line, `pb-live › ` with one short sentence and `exit=0`.
-- The screen opening under the caption `pb-live · 2 messages` with the composer in typing mode.
+- The screen opening with `pb-live · 2 messages` as the title on the Chat pane's top rule and the composer in typing mode.
 - The working line `⠋ pb-live is working… 0s` standing while the markdown send is out, the reply drawing the three items on `◦` and the bash block in coloured runs, plain across `Alt+H` and coloured again on the second press.
-- The follow-up reply naming one of the three uses, under the caption `pb-live · 6 messages`.
-- The drag leaving `Copied N characters with pbcopy` on the status row.
+- The follow-up reply naming one of the three uses, under the title `pb-live · 6 messages` on the pane's top rule.
+- The drag leaving `Copied N characters with pbcopy` on the status bar.
 - `Second Ctrl+D quits`, then `exit=0` with `messages=6` in smoke, markdown and follow-up pairs, the grep printing `llmgateway/glm-5.3-flash`, and the `ls` showing the runs stayed in the world.
 
 ### Evidence
 
-Copy the smoke send's three lines with `exit=0`. Copy the frame the screen opens on with the caption `pb-live · 2 messages`. Copy the working line while the markdown send is out, the window with the three bullets, the coloured block, and the block again with the colouring off and back on. Copy the follow-up reply and the caption `pb-live · 6 messages`. Copy the status row with the copy toast. Copy the exit hint, the whole transcript object with `exit=0`, the count line with the six role and text lines, the grep line naming the route, and the `ls` of the state root.
+Copy the smoke send's three lines with `exit=0`. Copy the frame the screen opens on, with `pb-live · 2 messages` as the title on the Chat pane's top rule. Copy the working line while the markdown send is out, the window with the three bullets, the coloured block, and the block again with the colouring off and back on. Copy the follow-up reply and the title `pb-live · 6 messages` on the pane's top rule. Copy the status bar with the copy toast. Copy the exit hint, the whole transcript object with `exit=0`, the count line with the six role and text lines, the grep line naming the route, and the `ls` of the state root.
 
 ### Pass / Fail
 
@@ -154,7 +154,7 @@ Copy the smoke send's three lines with `exit=0`. Copy the frame the screen opens
 5. The first reply draws as plain text with `-` bullets: the model ignored the markdown ask. Check `Alt+H` first, because a toggle left off draws every block in the one plain look, then send the turn again; three plain replies in a row point at the draw, so read `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs`.
 6. The drag copies nothing: the press landed outside the body, or the drag ended on its own anchor, which selects nothing. Drag across at least two cells inside the transcript, and check that mouse capture is on (lib.rs:128).
 7. `bots: bot-unknown: pb-live`: the checkout does not define the bot. Read `$W/checkout/bots/pb-live/BOT.md` and the `exit=` of the enable step.
-8. The caption counts another number: a read landed between a send and its reply, or a send appended nothing. Count the transcript read against the six messages the turns drew; the next poll settles it.
+8. The title counts another number: a read landed between a send and its reply, or a send appended nothing. Count the transcript read against the six messages the turns drew; the next poll settles it.
 
 ---
 
@@ -180,9 +180,9 @@ Copy the smoke send's three lines with `exit=0`. Copy the frame the screen opens
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a send in flight draws where the reply will land |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | The bullet glyph, the coloured block runs and the one plain look when the colouring is off |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/highlight.rs` | The tag table that names `bash` a shell language |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The caption that names the bot, counts its messages and carries the working word |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The pane title that names the bot, counts its messages and carries the working word |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier marker that counts what left the transcript window |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/clipboard.rs` | The toast a copy leaves on the status row |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/clipboard.rs` | The toast a copy leaves on the status bar |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs` | The `bots chat --message -` argv the screen builds for one send |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs` | Mouse capture on by default and what turns it off |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs` | The prompt mark, the reply mark, the list glyph, the failed glyph and the spinner frames |

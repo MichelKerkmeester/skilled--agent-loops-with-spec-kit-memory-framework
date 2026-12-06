@@ -14,7 +14,6 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::activity_row::{activity_time, state_word};
-use crate::components::banner;
 use crate::components::clip_spans;
 use crate::components::group_heading;
 use crate::components::inbox_row::{is_open, item_word};
@@ -40,35 +39,76 @@ fn strong(look: &Look) -> Style {
         .patch(look.role(|roles| roles.row_selected))
 }
 
-/// The bot's initial on the sheet's tile.
-///
-/// A tier that holds a band draws the letter with a column of air at each side, and a tier without
-/// one brackets the same letter, so both forms take the same three columns.
-fn tile(bot: &str, look: &Look) -> Span<'static> {
-    // Only an ASCII letter is uppercased, so the tile stays one cell whatever the id holds.
-    let letter = bot
-        .chars()
-        .next()
-        .map(|first| first.to_ascii_uppercase())
-        .unwrap_or(' ');
-    if look.filled(|roles| roles.tile) {
-        Span::styled(format!(" {letter} "), look.role(|roles| roles.tile))
-    } else {
-        Span::styled(format!("[{letter}]"), strong(look))
-    }
-}
-
-/// The first line of a bot page: the tile, the bot's id and the line saying what the bot does now.
+/// The first line of a bot page: the bot's id in the weight a page's name takes and, after the
+/// separator, what the bot or its item is doing now. A detail pane lifts the line onto its own top
+/// rule as the pane's title, and a page or a dock draws it as its first line, so a page drawn over
+/// the list still says the state the hidden row would have said.
 fn header_line(bot: &str, now: Vec<Span<'static>>, width: usize, look: &Look) -> Line<'static> {
-    let mut spans = vec![
-        tile(bot, look),
-        Span::styled(format!("  {}", printable(bot)), strong(look)),
-    ];
+    let mut spans = vec![Span::styled(printable(bot), strong(look))];
     if !now.is_empty() {
-        spans.push(Span::raw("  "));
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        spans.push(Span::styled(
+            format!(" {separator} "),
+            look.role(|roles| roles.row_meta),
+        ));
         spans.extend(now);
     }
     clip_spans(spans, width, look.glyph(|glyphs| glyphs.ellipsis))
+}
+
+/// What a bot does now, for the first line of its activity page: the count of its items waiting
+/// on an answer, or that one of its runs is at work, each in its state's ink.
+fn activity_now(state: &State, row: &ActivityRow, look: &Look) -> Vec<Span<'static>> {
+    let open = state
+        .inbox
+        .rows
+        .iter()
+        .filter(|item| item.bot_id == row.bot_id && is_open(state, item))
+        .count();
+    let working = state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter())
+        .any(|run| run.bot_id == row.bot_id && run.state == RunState::Working);
+    if open > 0 {
+        vec![Span::styled(
+            count(open, "needs you", "need you"),
+            state_color(look, &RunState::NeedsYou),
+        )]
+    } else if working {
+        vec![Span::styled(
+            "working".to_string(),
+            state_color(look, &RunState::Working),
+        )]
+    } else {
+        Vec::new()
+    }
+}
+
+/// The words for the state an inbox item is in, for the first line of its page.
+fn inbox_now(state: &State, item: &InboxItem, open: bool, look: &Look) -> Vec<Span<'static>> {
+    let words = if open {
+        ask_word(item).to_string()
+    } else if item.state == ItemState::Expired {
+        "Expired".to_string()
+    } else {
+        item_word(state, item)
+    };
+    if words.is_empty() {
+        return Vec::new();
+    }
+    vec![Span::styled(words, look.role(|roles| roles.row_meta))]
+}
+
+/// The phrase a routine starts on, for the first line of its page. A routine with no start repeats
+/// on nothing, and a start that names nothing draws no phrase, so the line says nothing then.
+fn routine_now(routine: &Routine, look: &Look) -> Vec<Span<'static>> {
+    let start = routine_start(routine);
+    if routine.starts.is_empty() || start.trim().is_empty() {
+        return Vec::new();
+    }
+    vec![Span::styled(start, look.role(|roles| roles.row_meta))]
 }
 
 /// The words an ask takes: a decision that offers no replies asks for a permission, and one that
@@ -89,16 +129,6 @@ fn open_item<'a>(state: &'a State, bot: &str) -> Option<&'a InboxItem> {
         .rows
         .iter()
         .find(|item| item.bot_id == bot && is_open(state, item))
-}
-
-/// Whether the activity read holds a run of this bot at work.
-fn working(state: &State, bot: &str) -> bool {
-    state
-        .activity
-        .rows
-        .iter()
-        .flat_map(|group| group.rows.iter())
-        .any(|row| row.bot_id == bot && row.state == RunState::Working)
 }
 
 /// One piece of prose wrapped to the column, so a question or a phrase keeps every word it holds.
@@ -292,7 +322,12 @@ pub fn activity_detail(
 ) -> Vec<Line<'static>> {
     let separator = look.glyph(|glyphs| glyphs.separator);
     let arrow = look.glyph(|glyphs| glyphs.arrow_to);
-    let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![activity_header(state, row, width, look)]];
+    let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![header_line(
+        &row.bot_id,
+        activity_now(state, row, look),
+        width,
+        look,
+    )]];
     // The ask is what the page exists to answer, so it stands above the facts that explain it.
     // The open ask is the one block the eye lands on, so it stands on the ask surface in the
     // raised column, and a page or dock look draws it as before.
@@ -307,7 +342,7 @@ pub fn activity_detail(
         let words = format!(
             "{} {separator} {} {arrow} inbox",
             ask_word(item),
-            banner::inbox_key()
+            crate::keys::inbox_key()
         );
         ask.extend(prose(
             &words,
@@ -367,39 +402,6 @@ pub fn activity_detail(
         blocks.push(section("Upcoming", &next, state, width, look));
     }
     page(blocks)
-}
-
-/// The first line of the activity detail: the tile, the bot's id and what the bot does now.
-fn activity_header(state: &State, row: &ActivityRow, width: usize, look: &Look) -> Line<'static> {
-    let open = state
-        .inbox
-        .rows
-        .iter()
-        .filter(|item| item.bot_id == row.bot_id && is_open(state, item))
-        .count();
-    let now = if open > 0 {
-        vec![
-            Span::styled(
-                look.glyph(|glyphs| glyphs.needs_you),
-                state_color(look, &RunState::NeedsYou),
-            ),
-            Span::styled(
-                format!(" {}", count(open, "needs you", "need you")),
-                look.role(|roles| roles.row_meta),
-            ),
-        ]
-    } else if working(state, &row.bot_id) {
-        vec![
-            Span::styled(
-                look.glyph(|glyphs| glyphs.working),
-                state_color(look, &RunState::Working),
-            ),
-            Span::styled(" Working", look.role(|roles| roles.row_meta)),
-        ]
-    } else {
-        Vec::new()
-    };
-    header_line(&row.bot_id, now, width, look)
 }
 
 /// One dock line: the bot in the weight a page's name takes, then the rest of the line muted, so
@@ -479,7 +481,7 @@ pub fn activity_dock(
             &format!(
                 "{} {separator} {} {arrow} inbox",
                 ask_word(item),
-                banner::inbox_key()
+                crate::keys::inbox_key()
             ),
             meta,
             width,
@@ -516,8 +518,12 @@ pub fn inbox_detail(
     look: &Look,
 ) -> Vec<Line<'static>> {
     let open = is_open(state, item);
-    let mut blocks: Vec<Vec<Line<'static>>> =
-        vec![vec![inbox_header(state, item, open, width, look)]];
+    let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![header_line(
+        &item.bot_id,
+        inbox_now(state, item, open, look),
+        width,
+        look,
+    )]];
     // The open ask is the one block the eye lands on, so it stands on the ask surface in the
     // raised column, and a page or dock look draws it as before.
     let asking = if open { look.asking() } else { *look };
@@ -572,29 +578,6 @@ pub fn inbox_detail(
     page(blocks)
 }
 
-/// The first line of the inbox detail: the tile, the bot's id and the state the item is in.
-fn inbox_header(
-    state: &State,
-    item: &InboxItem,
-    open: bool,
-    width: usize,
-    look: &Look,
-) -> Line<'static> {
-    let words = if open {
-        ask_word(item).to_string()
-    } else if item.state == ItemState::Expired {
-        "Expired".to_string()
-    } else {
-        item_word(state, item)
-    };
-    let now = if words.is_empty() {
-        Vec::new()
-    } else {
-        vec![Span::styled(words, look.role(|roles| roles.row_meta))]
-    };
-    header_line(&item.bot_id, now, width, look)
-}
-
 /// The docked detail of the selected inbox item: the bot with the words that name the wait, the
 /// question, the expiry and the key that answers it, in the four lines a phone has under the list.
 pub fn inbox_dock(
@@ -644,7 +627,12 @@ pub fn routines_detail(
     width: usize,
     look: &Look,
 ) -> Vec<Line<'static>> {
-    let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![routines_header(routine, width, look)]];
+    let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![header_line(
+        &routine.bot_id.0,
+        routine_now(routine, look),
+        width,
+        look,
+    )]];
     blocks.push(prose(
         &routine.what,
         width,
@@ -685,20 +673,6 @@ pub fn routines_detail(
     }
     blocks.push(facts);
     page(blocks)
-}
-
-/// The first line of the routines detail: the tile, the bot's id and the phrase the routine starts
-/// on.
-fn routines_header(routine: &Routine, width: usize, look: &Look) -> Line<'static> {
-    // A routine with no start repeats on nothing, and a start that names nothing draws no phrase,
-    // so the line says nothing rather than a dash.
-    let start = routine_start(routine);
-    let now = if routine.starts.is_empty() || start.trim().is_empty() {
-        Vec::new()
-    } else {
-        vec![Span::styled(start, look.role(|roles| roles.row_meta))]
-    };
-    header_line(&routine.bot_id.0, now, width, look)
 }
 
 /// The docked detail of the selected routine: the bot with its start, what it does, its next fire
@@ -886,7 +860,7 @@ pub fn chat_detail(
             if let Some(item) = item_id(&reply.text) {
                 lines.push(chat_detail_line("item", &item, width, look));
             }
-            let answer = format!("Inbox, {}", banner::inbox_key());
+            let answer = format!("Inbox, {}", crate::keys::inbox_key());
             lines.push(chat_detail_line("answer in", &answer, width, look));
         } else if let Some(reason) = reply.text.strip_prefix("failed: ") {
             let first = reason.lines().next().unwrap_or_default();
@@ -993,6 +967,7 @@ mod tests {
                 run_id: "20261125T181500Z-digest".to_string(),
                 at: "2026-11-25T18:15:00.000Z".to_string(),
                 outcome: "completed".to_string(),
+                reason: None,
             }),
             last_fire: Some(LastFire {
                 fired_at: "2026-11-25T18:15:04.000Z".to_string(),
@@ -1018,10 +993,10 @@ mod tests {
         lines.iter().map(said).collect()
     }
 
-    /// The first line is the bot's initial on the sheet tile, its id and what it does now, and a
-    /// tier with no band brackets the same initial instead.
+    /// The first line is the bot's name and what it does now, which the pane draws as its title on
+    /// the rule, with no tile on any tier.
     #[test]
-    fn the_first_line_holds_the_tile_the_id_and_the_now_line() {
+    fn the_first_line_names_the_bot_and_what_it_does_now() {
         let look = bare();
         let mark = look.glyph(|glyphs| glyphs.needs_you);
         let asks = row("hello", RunState::NeedsYou);
@@ -1034,10 +1009,12 @@ mod tests {
                 "2026-11-26T17:44:04.000Z",
             )],
         );
-        let bracketed = drawn(&activity_detail(&state, &asks, 47, &look));
-        assert_eq!(bracketed[0], format!("[H]  hello  {mark} 1 needs you"));
+        let bare_lines = drawn(&activity_detail(&state, &asks, 47, &look));
+        assert_eq!(bare_lines[0], "hello \u{b7} 1 needs you");
         let filled = drawn(&activity_detail(&state, &asks, 47, &band()));
-        assert_eq!(filled[0], format!(" H   hello  {mark} 1 needs you"));
+        assert_eq!(filled[0], "hello \u{b7} 1 needs you");
+        // The state is said in words, so the line draws no mark the selected row already draws.
+        assert!(!bare_lines[0].contains(mark));
     }
 
     /// The page is one block under another with a blank line between them, so the ask, the facts
@@ -1059,15 +1036,12 @@ mod tests {
             )],
         );
         let expected = [
-            format!(
-                "[H]  hello  {} 1 needs you",
-                look.glyph(|glyphs| glyphs.needs_you)
-            ),
+            "hello \u{b7} 1 needs you".to_string(),
             String::new(),
             "Ship the release?".to_string(),
             format!(
                 "Wants your approval {separator} {} {arrow} inbox",
-                banner::inbox_key()
+                crate::keys::inbox_key()
             ),
             String::new(),
             format!("asked 7d ago {separator} 18 Nov 21:12"),
@@ -1110,10 +1084,7 @@ mod tests {
         };
         let state = state(vec![group("Working", vec![at_work.clone()])], Vec::new());
         let expected = [
-            format!(
-                "[N]  nightly-report  {} Working",
-                look.glyph(|glyphs| glyphs.working)
-            ),
+            "nightly-report \u{b7} working".to_string(),
             String::new(),
             format!("working {separator} now"),
             "by ada".to_string(),
@@ -1225,7 +1196,7 @@ mod tests {
         asks.options = vec!["email".to_string(), "chat".to_string()];
         let state = state(Vec::new(), vec![asks.clone()]);
         let expected = [
-            "[D]  digest  Waiting for your answer".to_string(),
+            "digest \u{b7} Waiting for your answer".to_string(),
             String::new(),
             "Which channel?".to_string(),
             "  1. email".to_string(),
@@ -1283,7 +1254,7 @@ mod tests {
         gone.state = ItemState::Expired;
         let state = state(Vec::new(), vec![gone.clone()]);
         let lines = drawn(&inbox_detail(&state, &gone, 47, &look));
-        assert_eq!(lines[0], "[A]  archive  Expired");
+        assert_eq!(lines[0], "archive \u{b7} Expired");
         assert!(!lines.iter().any(|line| line == "Enter answers it."));
         assert!(lines.iter().any(|line| line == "permission"));
         assert!(lines.iter().any(|line| line.starts_with("expired 6d ago")));
@@ -1301,7 +1272,7 @@ mod tests {
         let state = state(vec![group("Needs you", vec![quiet.clone()])], Vec::new());
         assert_eq!(
             drawn(&activity_detail(&state, &quiet, 47, &look)),
-            vec!["[A]  archive".to_string()]
+            vec!["archive".to_string()]
         );
     }
 
@@ -1314,7 +1285,7 @@ mod tests {
         let routine = digest_routine();
         let state = state(Vec::new(), Vec::new());
         let expected = [
-            "[D]  digest  every 6h".to_string(),
+            format!("digest {separator} every 6h"),
             String::new(),
             "the morning digest".to_string(),
             String::new(),
@@ -1360,7 +1331,7 @@ mod tests {
                 format!("{mark} Ship the release?"),
                 format!(
                     "Wants your approval {separator} {} {arrow} inbox",
-                    banner::inbox_key()
+                    crate::keys::inbox_key()
                 ),
                 format!("by ada {separator} 18 Nov 21:12"),
             ][..]

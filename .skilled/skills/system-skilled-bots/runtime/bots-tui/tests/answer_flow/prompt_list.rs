@@ -68,17 +68,23 @@ fn ui_05_enter_twice_sends_nothing_and_a_digit_picks_the_shown_row() {
         assert!(answers(fx).is_empty(), "{:?}", answers(fx));
 
         let drawn = draw(app);
-        let approve = line_row(&drawn, "   1. Approve once");
-        assert_eq!(drawn[approve + 1].trim_end(), "   2. Deny", "{drawn:#?}");
+        let approve = line_row(&drawn, "    1. Approve once");
+        assert_eq!(drawn[approve + 1].trim_end(), "    2. Deny", "{drawn:#?}");
         assert_eq!(
             drawn[approve + 2].trim_end(),
-            "   3. Type an answer…",
+            "    3. Type an answer…",
             "the typed row does not end the decision list: {drawn:#?}"
         );
-        assert_eq!(
-            drawn[22].trim_end(),
-            " ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close"
-        );
+        for label in [
+            "↑↓ move",
+            "1-9 pick",
+            "t type",
+            "n deny",
+            "y approve once",
+            "Esc close",
+        ] {
+            assert!(drawn[23].contains(label), "{label}: {}", drawn[23]);
+        }
 
         assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");
         assert!(app.settle(SETTLE), "the digit lands");
@@ -92,7 +98,7 @@ fn ui_05_enter_twice_sends_nothing_and_a_digit_picks_the_shown_row() {
         assert_eq!(app.state.overlay_view.cursor, Some(1));
         let drawn = draw(app);
         assert!(
-            drawn.iter().any(|row| row.trim_end() == " ❯ 2. chat"),
+            drawn.iter().any(|row| row.trim_end() == "  ❯ 2. chat"),
             "the cursor mark does not stand on the chosen reply: {drawn:#?}"
         );
 
@@ -141,14 +147,14 @@ fn ui_03_a_choice_list_ends_with_type_an_answer_and_t_sends_a_typed_line_once() 
     flow("ui-03-type-row", "ok", |app, fx| {
         open(app, DIGEST);
         let drawn = draw(app);
-        let typed = line_row(&drawn, "   4. Type an answer…");
+        let typed = line_row(&drawn, "    4. Type an answer…");
         assert_eq!(
             typed,
-            line_row(&drawn, "   3. Deny") + 1,
+            line_row(&drawn, "    3. Deny") + 1,
             "the typed row does not end the choice list: {drawn:#?}"
         );
-        assert!(drawn[22].contains("t type"), "{}", drawn[22]);
-        assert!(!drawn[22].contains("y approve once"), "{}", drawn[22]);
+        assert!(drawn[23].contains("t type"), "{}", drawn[23]);
+        assert!(!drawn[23].contains("y approve once"), "{}", drawn[23]);
 
         press(app, Key::Char('t'));
         assert_eq!(phase(app), Some(Phase::Typing));
@@ -177,13 +183,13 @@ fn ui_04_a_long_question_with_twelve_options_pages_and_picks_the_last_option() {
     flow("ui-04-long-twelve", "ok", |app, fx| {
         let options: Vec<String> = (1..=12).map(|n| format!("option {n}")).collect();
         land(app, long_item(options));
-        // A body of eighteen rows holds eleven of the panel's lines, so the list pages.
-        app.handle(Msg::Resize { cols: 80, rows: 18 });
+        // A frame of fifteen rows holds eleven of the panel's lines, so the list pages.
+        app.handle(Msg::Resize { cols: 80, rows: 15 });
         open(app, LONG);
-        let (cols, rows) = (80u16, 18u16);
-        // The panel's rule is its first row and the body's last row is its last one.
+        let (cols, rows) = (80u16, 15u16);
+        // The panel's rule is its first row and the row above the status bar is its last one.
         let rule = above_panel(&draw_at(app, cols, rows)).len();
-        let floor = rows - 4;
+        let floor = rows - 2;
 
         let first = draw_at(app, cols, rows);
         let text = frame_text(&first);
@@ -257,9 +263,9 @@ fn ui_04_enter_on_a_partly_shown_row_pages_and_sends_nothing() {
         let mut options: Vec<String> = (1..=12).map(|n| format!("option {n}")).collect();
         options[4] = long_option;
         land(app, long_item(options));
-        // A body of eighteen rows ends inside the wrapped option, so the row the cursor lands on
+        // A frame of fifteen rows ends inside the wrapped option, so the row the cursor lands on
         // is only partly shown and Enter may not send it.
-        app.handle(Msg::Resize { cols: 80, rows: 18 });
+        app.handle(Msg::Resize { cols: 80, rows: 15 });
         open(app, LONG);
 
         for _ in 0..5 {

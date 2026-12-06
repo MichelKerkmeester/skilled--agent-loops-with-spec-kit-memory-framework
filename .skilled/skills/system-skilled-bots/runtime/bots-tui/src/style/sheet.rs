@@ -11,7 +11,9 @@ pub const SHEET: Sheet = Sheet {
     colors: Inks {
         text: DEFAULT,
         dim: tiers(DEFAULT, idx(244), hex("#808080")),
-        accent: DEFAULT,
+        // The accent marks focus alone: the pane that holds the keys, its title, the active tab and
+        // a key on the status bar. This blue clears the rule floor on a dark and a light page.
+        accent: tiers(BLUE, idx(32), hex("#0087d7")),
         stale: YELLOW,
         error: tiers(RED, idx(160), hex("#e40014")),
         needs_you: tiers(YELLOW, idx(166), hex("#ea580c")),
@@ -26,18 +28,14 @@ pub const SHEET: Sheet = Sheet {
         tile_band: tiers(DEFAULT, idx(153), hex("#b3dbf4")),
         // The band behind an operator turn, with no 16-colour value, so the prompt mark alone
         // marks the turn there.
-        band_text: tiers(DEFAULT, idx(254), hex("#e6e6e6")),
-        band_mark: tiers(DEFAULT, idx(248), hex("#a8a8a8")),
-        band: tiers(DEFAULT, idx(237), hex("#3a3a3a")),
         code: tiers(CYAN, idx(31), hex("#0087af")),
         keyword: tiers(MAGENTA, idx(133), hex("#af5faf")),
         literal: tiers(GREEN, idx(64), hex("#5f8700")),
         added: tiers(GREEN, idx(28), hex("#008700")),
         // The two state chips: a fill and the glyph ink on it, with no 16-colour value, so the glyph alone draws there.
-        chip_question: tiers(DEFAULT, idx(166), hex("#ea580c")),
-        chip_question_text: tiers(DEFAULT, idx(16), hex("#000000")),
-        chip_failed: tiers(DEFAULT, idx(160), hex("#e40014")),
-        chip_failed_text: tiers(DEFAULT, idx(231), hex("#ffffff")),
+        // The active tab's chip, with no 16-colour value, so the tab draws in reverse there.
+        tab_ink: tiers(DEFAULT, idx(16), hex("#000000")),
+        tab_fill: tiers(DEFAULT, idx(32), hex("#0087d7")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -47,38 +45,40 @@ pub const SHEET: Sheet = Sheet {
         flag_stale: role(Stale),
         tab: role(Dim).dim16(),
         tab_active: role(Text).bold(),
-        tab_underline: role(Accent).bold(),
-        rule: role(Dim).dim16(),
+        tab_chip: role(TabInk).on(TabFill).bold().reversed16(),
+        tab_count: role(NeedsYou).bold(),
+        pane_rule: role(Dim).dim16(),
+        pane_rule_focus: role(Accent),
+        pane_title_focus: role(Accent).bold(),
+        footer_key: role(Accent).bold(),
+        tile_selected: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD_PARTY_NOTICES.md.
         pane_title: role(Text),
         divider: role(Dim).dim16(),
-        group_heading: role(Dim).dim16(),
+        group_heading: role(Text).bold(),
         row: role(Text),
         row_closed: role(Dim).dim(),
         row_meta: role(Dim).dim16(),
-        tile: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD_PARTY_NOTICES.md.
-        row_selected: on_top().bold(),           // no ink: it patches the row it lies on
-        row_band: on_top().bold(),               // no ink: the selection surface fills its band
-        selection: on_top().reversed(),          // no ink: it patches the cells it lies on
+        tile: role(Dim),
+        row_selected: on_top().bold(), // no ink: it patches the row it lies on
+        row_band: on_top().bold(),     // no ink: the selection surface fills its band
+        selection: on_top().reversed(), // no ink: it patches the cells it lies on
         detail: role(Text),
         mark_needs_you: role(NeedsYou).bold16(),
         mark_working: role(Working),
         mark_scheduled: role(Scheduled).dim16(),
         mark_done: role(Done).dim16(),
+        mark_done_unseen: role(Done).bold(),
         mark_stopped: role(Stopped).dim16(),
         mark_failed: role(Failed),
         mark_recurring: role(Recurring).dim16(),
         mark_unknown: role(Unknown),
-        chip_needs_you: role(ChipQuestionText).on(ChipQuestion).bold(),
-        chip_failed: role(ChipFailedText).on(ChipFailed).bold(),
-        turn_band: role(BandText).on(Band),
-        turn_band_mark: role(BandMark).on(Band),
+        // The transcript reads plain on the page, so the operator's turn carries no band.
         turn_text: role(Text),
         composer: role(Text),
         composer_rule: role(Dim).dim16(),
         composer_rule_typing: role(Accent).bold(),
         hint: role(Dim).dim16(),
         note: role(Text),
-        banner: role(Text),
         status: role(Text),
         status_failed: role(Text),
         footer: role(Dim).dim16(),
@@ -122,11 +122,15 @@ pub const SHEET: Sheet = Sheet {
         arrow_up: glyph("↑", "^"),
         arrow_down: glyph("↓", "v"),
         ellipsis: glyph("…", "..."),
-        tab_underline: glyph("━", "="),
-        bot_mark: glyph("▌", "|"),
-        divider_tee: glyph("┬", "+"),
-        underline_tee: glyph("┯", "+"),
         list_bullet: glyph("◦", "-"),
+        quote_bar: glyph("▎", "|"),
+        idle: glyph("○", "."),
+        fold_closed: glyph("▸", "+"),
+        fold_open: glyph("▾", "-"),
+        corner_top_left: glyph("╭", "+"),
+        corner_top_right: glyph("╮", "+"),
+        corner_bottom_left: glyph("╰", "+"),
+        corner_bottom_right: glyph("╯", "+"),
     },
 
     // Spinner: the working mark's frames, then their --ascii stand-ins.
@@ -206,6 +210,9 @@ pub const DARK: Sheet = Sheet {
     colors: Inks {
         dim: tiers(GRAY, idx(248), hex("#a8a8a8")),
         stopped: tiers(GRAY, idx(248), hex("#a8a8a8")),
+        accent: tiers(LIGHT_BLUE, idx(110), hex("#84bfeb")),
+        tab_fill: tiers(DEFAULT, idx(110), hex("#84bfeb")),
+        tab_ink: tiers(DEFAULT, idx(234), hex("#1e1e1e")),
         ..SHEET.colors
     },
     ..SHEET
@@ -218,12 +225,11 @@ pub const LIGHT: Sheet = Sheet {
     colors: Inks {
         dim: tiers(BLACK, idx(241), hex("#636363")),
         stopped: tiers(BLACK, idx(241), hex("#636363")),
-        accent: BLUE,
+        accent: tiers(BLUE, idx(25), hex("#1d6fb8")),
+        tab_fill: tiers(DEFAULT, idx(25), hex("#1d6fb8")),
+        tab_ink: tiers(DEFAULT, idx(231), hex("#ffffff")),
         working: BLUE,
         stale: MAGENTA,
-        band_text: tiers(DEFAULT, idx(234), hex("#1e1e1e")),
-        band_mark: tiers(DEFAULT, idx(241), hex("#636363")),
-        band: tiers(DEFAULT, idx(253), hex("#dedede")),
         ..SHEET.colors
     },
     ..SHEET
@@ -251,7 +257,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 25] {
+    fn every_glyph() -> [(&'static str, Glyph); 29] {
         let Glyphs {
             needs_you,
             working,
@@ -273,11 +279,15 @@ mod tests {
             arrow_up,
             arrow_down,
             ellipsis,
-            tab_underline,
-            bot_mark,
-            divider_tee,
-            underline_tee,
             list_bullet,
+            quote_bar,
+            idle,
+            fold_closed,
+            fold_open,
+            corner_top_left,
+            corner_top_right,
+            corner_bottom_left,
+            corner_bottom_right,
         } = SHEET.glyphs;
         [
             ("needs_you", needs_you),
@@ -300,24 +310,33 @@ mod tests {
             ("arrow_up", arrow_up),
             ("arrow_down", arrow_down),
             ("ellipsis", ellipsis),
-            ("tab_underline", tab_underline),
-            ("bot_mark", bot_mark),
-            ("divider_tee", divider_tee),
-            ("underline_tee", underline_tee),
             ("list_bullet", list_bullet),
+            ("quote_bar", quote_bar),
+            ("idle", idle),
+            ("fold_closed", fold_closed),
+            ("fold_open", fold_open),
+            ("corner_top_left", corner_top_left),
+            ("corner_top_right", corner_top_right),
+            ("corner_bottom_left", corner_bottom_left),
+            ("corner_bottom_right", corner_bottom_right),
         ]
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 56] {
+    fn every_role() -> [(&'static str, Role); 57] {
         let Roles {
             app_title,
             flag_failed,
             flag_stale,
             tab,
             tab_active,
-            tab_underline,
-            rule,
+            tab_chip,
+            tab_count,
+            pane_rule,
+            pane_rule_focus,
+            pane_title_focus,
+            footer_key,
+            tile_selected,
             pane_title,
             divider,
             group_heading,
@@ -333,21 +352,17 @@ mod tests {
             mark_working,
             mark_scheduled,
             mark_done,
+            mark_done_unseen,
             mark_stopped,
             mark_failed,
             mark_recurring,
             mark_unknown,
-            chip_needs_you,
-            chip_failed,
-            turn_band,
-            turn_band_mark,
             turn_text,
             composer,
             composer_rule,
             composer_rule_typing,
             hint,
             note,
-            banner,
             status,
             status_failed,
             footer,
@@ -374,8 +389,13 @@ mod tests {
             ("flag_stale", flag_stale),
             ("tab", tab),
             ("tab_active", tab_active),
-            ("tab_underline", tab_underline),
-            ("rule", rule),
+            ("tab_chip", tab_chip),
+            ("tab_count", tab_count),
+            ("pane_rule", pane_rule),
+            ("pane_rule_focus", pane_rule_focus),
+            ("pane_title_focus", pane_title_focus),
+            ("footer_key", footer_key),
+            ("tile_selected", tile_selected),
             ("pane_title", pane_title),
             ("divider", divider),
             ("group_heading", group_heading),
@@ -391,21 +411,17 @@ mod tests {
             ("mark_working", mark_working),
             ("mark_scheduled", mark_scheduled),
             ("mark_done", mark_done),
+            ("mark_done_unseen", mark_done_unseen),
             ("mark_stopped", mark_stopped),
             ("mark_failed", mark_failed),
             ("mark_recurring", mark_recurring),
             ("mark_unknown", mark_unknown),
-            ("chip_needs_you", chip_needs_you),
-            ("chip_failed", chip_failed),
-            ("turn_band", turn_band),
-            ("turn_band_mark", turn_band_mark),
             ("turn_text", turn_text),
             ("composer", composer),
             ("composer_rule", composer_rule),
             ("composer_rule_typing", composer_rule_typing),
             ("hint", hint),
             ("note", note),
-            ("banner", banner),
             ("status", status),
             ("status_failed", status_failed),
             ("footer", footer),

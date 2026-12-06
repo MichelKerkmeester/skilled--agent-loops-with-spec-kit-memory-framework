@@ -18,23 +18,23 @@ use bots_tui::state::{ActivityKey, Msg, Payload, State};
 use bots_tui::update::update;
 use bots_tui::Options;
 
-/// The body rows a 120x40 terminal leaves for the pane.
-const BODY_ROWS: usize = 35;
+/// The text rows a 120x40 terminal leaves inside the pane's rule.
+const BODY_ROWS: usize = 36;
 
-/// The rows one page key moves by, the body less the two rows a titled body spends on its title
-/// and the gap under it.
-const PAGE_ROWS: usize = 33;
+/// The rows one page key moves by: every text row, since the pane's title stands on its rule.
+const PAGE_ROWS: usize = 36;
 
 /// One row of the large payload, named by its index.
 fn row(index: usize) -> ActivityRow {
     ActivityRow {
         bot_id: format!("b{index}"),
         identity: "x".to_string(),
-        state: RunState::Done,
+        state: RunState::Failed,
         at: NOW.to_string(),
         actor: None,
         run_id: Some(format!("r{index}")),
         schedule: None,
+        ..ActivityRow::default()
     }
 }
 
@@ -47,14 +47,14 @@ fn group(id: String, title: String, first: usize, count: usize) -> ActivityGroup
     }
 }
 
-/// The 2,000 rows in one group, landed on the activity tab at 120x40.
+/// The 2,000 rows in one group that never folds, landed on the activity tab at 120x40.
 fn one_group() -> State {
     let mut state = base(120, 40, Tab::Activity);
     land(
         &mut state,
         Payload::Activity(vec![group(
-            "done".to_string(),
-            "Done".to_string(),
+            "failed".to_string(),
+            "Failed".to_string(),
             0,
             2_000,
         )]),
@@ -123,15 +123,15 @@ fn two_thousand_rows_visit_at_most_the_body_height() {
     }
     let (bot, run) = selected_row(&state);
     assert_eq!(
-        run, "r1320",
-        "forty pages of 33 rows land on the 1,321st row"
+        run, "r1440",
+        "forty pages of 36 rows land on the 1,441st row"
     );
-    assert_eq!(bot, "b1320", "the 1,321st row belongs to the 1,321st bot");
+    assert_eq!(bot, "b1440", "the 1,441st row belongs to the 1,441st bot");
     let (drawn, count) = draw_body(&state, 120, 40, Options::default());
     assert_within_budget(&state, count);
     assert!(
-        focus_row(&drawn).contains("b1320"),
-        "the focus row does not hold b1320: {}",
+        focus_row(&drawn).contains("b1440"),
+        "the focus row does not hold b1440: {}",
         focus_row(&drawn)
     );
 

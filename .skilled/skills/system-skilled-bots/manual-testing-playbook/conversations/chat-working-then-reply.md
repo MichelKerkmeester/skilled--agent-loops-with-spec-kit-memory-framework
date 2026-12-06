@@ -1,7 +1,7 @@
 ---
 title: "BOT-078 -- A send out draws the working line and the waiting draft sends once the reply lands"
 description: "This scenario proves that a send out draws the working line with its spinner and its elapsed count while the composer draws no hint and Enter sends nothing, that a draft typed meanwhile keeps its text, that the whole reply lands at once after about six seconds with the sender line under the operator's turn, and that the next Enter sends the waiting draft as a second turn."
-version: 1.0.2.0
+version: 1.0.2.1
 ---
 
 # BOT-078 -- A send out draws the working line and the waiting draft sends once the reply lands
@@ -26,7 +26,7 @@ A send that takes seconds is the one moment a chat screen can invite a mistake: 
 - Real user request: `Send my bot a check and show me it is working while it waits, keep my next line typed meanwhile, and send it once the reply lands.`
 - Prompt: `Send my bot a check and show me it is working while it waits, keep my next line typed meanwhile, and send it once the reply lands.`
 - Expected execution process: build the world with a stand-in executor that answers after six seconds, open the screen, send `check main`, watch the working line and the composer while the send is out, type `and the release notes` and press Enter, wait for the reply, press Enter to send the waiting draft, wait for the second reply, then leave the screen and read the conversation.
-- Expected signals: the working line draws a spinner frame and `pb-chat is working… 0s` with the frames stepping every 250 ms and the seconds climbing, the composer's row holds the prompt alone and the footer stands its `Enter send` label down while the send is out, a second Enter sends nothing and the draft keeps `and the release notes`, the reply `• Checked the three merges. All green.` lands whole after about six seconds under the operator's turn `❯ check main` with `  <account> → pb-chat · now` under it, the caption counts `pb-chat · 2 messages`, and the next Enter sends the waiting draft as the second turn so the transcript read holds four messages in order.
+- Expected signals: the working line draws a spinner frame and `pb-chat is working… 0s` with the frames stepping every 250 ms and the seconds climbing, the composer's row holds the prompt alone and the status bar leaves its `Enter send` label out while the send is out, a second Enter sends nothing and the draft keeps `and the release notes`, the reply `• Checked the three merges. All green.` lands whole after about six seconds under the operator's turn `❯ check main` with `  <account> → pb-chat · now` under it, the title on the pane's rule counts `pb-chat · 2 messages`, and the next Enter sends the waiting draft as the second turn so the transcript read holds four messages in order.
 - Desired user-visible outcome: the operator sees the wait counted where the reply will stand, keeps the line they typed meanwhile, and sees both exchanges in the conversation on disk.
 - Pass/fail: PASS if the working line counts the send out while the composer draws no hint and Enter sends nothing, the draft keeps its text and survives the reply landing, the reply lands whole, and the waiting draft sends as the second turn. FAIL if the composer keeps its hint while the send is out, an Enter during the send sends a line, the draft is lost, the reply never lands or lands in pieces, or the transcript read misses an exchange.
 
@@ -101,7 +101,7 @@ No run yet
 ```
 
 - Expected: the draft leaves the composer and the transcript's one line becomes the working line: a spinner frame, a space, then `pb-chat is working… 0s`.
-- Expected: the caption reads `pb-chat · 0 messages · working` and the welcome block folds for as long as the send is out.
+- Expected: the title on the pane's rule reads `pb-chat · 0 messages · working` and the welcome block folds for as long as the send is out.
 - Expected: the composer draws no hint: its row holds the prompt `❯` alone, with no `Message pb-chat` after it.
 
 ### Turn 3 -- the draft keeps new text and Enter sends nothing while the send is out
@@ -114,8 +114,8 @@ No run yet
 
 - Expected: the block catches one instant of the working line: the mark steps through the frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` one frame every 250 ms, and the words count the seconds since the send, `pb-chat is working… 1s`, then `2s`, climbing while the stand-in sleeps.
 - Expected: the typing went into the draft, and the composer's row reads `❯ and the release notes`.
-- Expected: the `Enter` sends nothing: the `Enter send` row binds only while no send is out, so the send stays out, the draft keeps its text and the footer stands its `Enter send` label down.
-- Expected: a transcript read the screen polls may land while the send is out, because the conversation file already holds the sent line; when it does, the operator's turn `❯ check main` draws above the working line with `  <account> → pb-chat · now` under it and the caption counts it, `pb-chat · 1 message · working`.
+- Expected: the `Enter` sends nothing: the `Enter send` row binds only while no send is out, so the send stays out, the draft keeps its text and the status bar leaves its `Enter send` label out.
+- Expected: a transcript read the screen polls may land while the send is out, because the conversation file already holds the sent line; when it does, the operator's turn `❯ check main` draws above the working line with `  <account> → pb-chat · now` under it and the title on the pane's rule counts it, `pb-chat · 1 message · working`.
 
 ### Turn 4 -- the reply lands whole and the working line goes
 
@@ -132,8 +132,8 @@ No run yet
 - Expected: after about six seconds the working line gives its row back and the transcript draws the two turns: the operator's `❯ check main` and, under a blank line, the reply `• Checked the three merges. All green.`, each with one muted facts line under it.
 - Expected: the facts line under the operator's turn names the sender the send records, the operator's own account name, so it reads `  <account> → pb-chat · now` with `<account>` the account the screen runs under; the reply's facts line reads `  pb-chat · now`. Each facts line reads `now` while its turn is under a minute old.
 - Expected: the whole reply lands at once: no row of it draws before the read the send's landing issues brings it, because this chat streams no tokens.
-- Expected: the caption reads `pb-chat · 2 messages` and the composer still holds the draft, `❯ and the release notes`.
-- Expected: the operator's turn sits on one band one cell wider than its longest line at the colour tiers, so the row the block draws carries the turn's ink past the text; under mono, at the 16-colour tier and in ASCII the prompt mark alone names the turn.
+- Expected: the title on the pane's rule reads `pb-chat · 2 messages` and the composer still holds the draft, `❯ and the release notes`.
+- Expected: the operator's turn stands on the page with no band and no raised sheet behind it, so the transcript reads as plain text inside the chat pane's rule, and `❯` alone names the operator's turn while `•` alone names the reply.
 
 ### Turn 5 -- Enter sends the waiting draft as the second turn
 
@@ -150,7 +150,7 @@ No run yet
 ```
 
 - Expected: the draft leaves the composer and the second send goes out: the working line stands again under a blank line after the first exchange, and the seconds climb from `0s`.
-- Expected: the caption reads `pb-chat · 2 messages · working` and the composer's row holds the prompt `❯` alone.
+- Expected: the title on the pane's rule reads `pb-chat · 2 messages · working` and the composer's row holds the prompt `❯` alone.
 
 ### Turn 6 -- the second reply lands and the conversation holds two exchanges
 
@@ -171,13 +171,13 @@ No run yet
 ```
 
 - Expected: after about six more seconds the second working line goes and the second exchange stands under the first in the same shapes: `❯ and the release notes` with its facts line, a blank line, then `• Checked the three merges. All green.` with `  pb-chat · now`.
-- Expected: the caption reads `pb-chat · 4 messages` and the composer offers the line again: its row reads `❯   Message pb-chat`.
+- Expected: the title on the pane's rule reads `pb-chat · 4 messages` and the composer offers the line again: its row reads `❯   Message pb-chat`.
 - Expected: the first exchange's facts lines read `now` while its turns are under a minute old, then keep the age formatter's unit, `4m ago` and the like.
 
 ### Turn 7 -- the conversation on disk holds both exchanges in order
 
 - Action: press `Ctrl+D`, read the hint, then press `Ctrl+D` again inside its two second window, and run the block's transcript read.
-- Expected: the first `Ctrl+D` draws the exit hint on the status row and does not quit: `Second Ctrl+D quits`, with no drop form, because the waiting draft went out as the second turn.
+- Expected: the first `Ctrl+D` draws the exit hint on the status bar and does not quit: `Second Ctrl+D quits`, with no drop form, because the waiting draft went out as the second turn.
 - Expected: the transcript read prints `exit=0` and a JSON whose `messages` array holds four entries in order: `human` `check main`, `bot` `Checked the three merges. All green.`, `human` `and the release notes`, `bot` `Checked the three merges. All green.`.
 
 ### Expected
@@ -226,7 +226,7 @@ Copy the frame at four decisive moments: the working line with its spinner and e
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | Draws the working line, its spinner mark and the elapsed count |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | Draws a turn's text and the muted facts line under it |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | Draws the draft and drops the hint while a send is out |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | Draws the caption's count and the working word |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | Draws the pane title's count and the working word |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | Draws the welcome block the pane shows before the first send |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | Assembles the chat pane the turns draw in |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | Holds the send in flight and the draft the composer draws |
@@ -235,7 +235,7 @@ Copy the frame at four decisive moments: the working line with its spinner and e
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs` | Ticks the working mark every 250 ms while a send is out |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | Asserts a send stays with its bot and a failed send restores its draft |
 
-The working line's mark, words and elapsed count are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs:29]. The facts line under a turn is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73]. The `Enter send` row bound only while no send is out is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:124]. The hint the composer drops while a send is out is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs:30]. The caption's count and working word are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs:53]. The spinner frames are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs:125] and the 250 ms working tick is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs:31]. The send's landing and the read it issues are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:739].
+The working line's mark, words and elapsed count are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs:29]. The facts line under a turn is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73]. The `Enter send` row bound only while no send is out is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:124]. The hint the composer drops while a send is out is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs:30]. The pane title's count and working word are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs:53]. The spinner frames are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs:125] and the 250 ms working tick is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs:31]. The send's landing and the read it issues are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:739].
 
 ---
 

@@ -21,6 +21,8 @@ pub mod event;
 pub mod external_editor;
 /// The names every module shares.
 pub mod ids;
+/// The pseudo-terminal interposer that takes the colour-scheme reports out before crossterm reads.
+pub mod input;
 /// The key table.
 pub mod keys;
 /// Where things go on the screen.
@@ -87,6 +89,8 @@ pub struct Env<'a> {
     pub term_program: Option<&'a OsStr>,
     /// `BOTS_NO_BG_QUERY`, which asks the start not to query the terminal's background.
     pub no_bg_query: Option<&'a OsStr>,
+    /// `BOTS_NO_MOTION`, which asks the screen to draw the working mark still.
+    pub no_motion: Option<&'a OsStr>,
 }
 
 /// The parsed command line.
@@ -115,6 +119,9 @@ pub struct Args {
     pub links: bool,
     /// Leave the start-up background query unsent, so the screen draws from the fixed greys.
     pub no_bg_query: bool,
+    /// Draw the working mark still and keep the loop on its one-second clock, for a slow link or a
+    /// screen reader, where each spinner step is a redraw.
+    pub no_motion: bool,
     /// The theme the screen opens in.
     pub theme: ThemeName,
     /// Print the version line and leave.
@@ -140,6 +147,8 @@ pub struct Options {
     pub theme: ThemeName,
     /// What the terminal reported about its background at start.
     pub ground: Ground,
+    /// The working mark stands still and the loop never ticks faster for it.
+    pub no_motion: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -158,6 +167,7 @@ impl Args {
             links: self.links,
             theme: self.theme,
             ground: Ground::default(),
+            no_motion: self.no_motion,
         }
     }
 
@@ -183,6 +193,14 @@ impl Args {
     /// Records whether the terminal named by `TERM_PROGRAM` reads an OSC 8 hyperlink pair.
     pub fn with_env_links(mut self, term_program: Option<&OsStr>) -> Args {
         self.links = link_terminal(term_program);
+        self
+    }
+
+    /// Turns motion off when the environment asks for it, keeping a `--no-motion` already parsed.
+    ///
+    /// The value has to be exactly `1`, as for the background query switch.
+    pub fn with_env_no_motion(mut self, value: Option<&OsStr>) -> Args {
+        self.no_motion = self.no_motion || value == Some(OsStr::new("1"));
         self
     }
 
@@ -301,6 +319,7 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             }
             "--mono" => args.mono = true,
             "--ascii" => args.ascii = true,
+            "--no-motion" => args.no_motion = true,
             "--bell" => args.bell = true,
             "--bell-failed" => {
                 args.bell = true;
@@ -400,8 +419,32 @@ pub fn run(args: Args) -> i32 {
     // A screen that crashed with its editor open left its draft file behind, so a start removes
     // every draft whose screen is gone.
     external_editor::sweep_stale_drafts(&std::env::temp_dir());
-    let guard = match terminal::Guard::install_with(Arc::new(terminal::CrosstermModes), args.mouse)
-    {
+    // A screen that may ask the terminal for its background also follows its colour-scheme
+    // reports, so a switch between light and dark redraws the frame at once. A terminal that never
+    // reports keeps the start-up reading.
+    let wants_follow = should_query(
+        std::io::stdin().is_terminal(),
+        std::io::stdout().is_terminal(),
+        &args,
+    );
+    // A colour-scheme report must never reach crossterm's reader, which would hold it and lose
+    // every key after it, so a pseudo-terminal goes in front of that reader before its first read
+    // and before the guard sets raw mode, which then lands on the pseudo-terminal. It goes in
+    // whenever stdin is a terminal, so even a report the screen never asked for costs no key. A screen that
+    // cannot put it in does not turn the reports on. It is declared before the guard, so it is
+    // uninstalled after the guard has turned every mode off.
+    let interposer = if std::io::stdin().is_terminal() {
+        input::install().ok()
+    } else {
+        None
+    };
+    let follow = wants_follow && interposer.is_some();
+    input::set_following(follow);
+    let guard = match terminal::Guard::install_following(
+        Arc::new(terminal::CrosstermModes),
+        args.mouse,
+        follow,
+    ) {
         Ok(guard) => guard,
         Err(error) => {
             eprintln!("bots-ui: the terminal did not open: {error}");
@@ -412,11 +455,7 @@ pub fn run(args: Args) -> i32 {
     // The query goes out once the guard holds the terminal, so the answer is read before the loop
     // reads a key. A terminal that answers lets the look derive its fills from the page it draws
     // on, and one that stays silent keeps the fixed greys.
-    let (ground, swallow) = if should_query(
-        std::io::stdin().is_terminal(),
-        std::io::stdout().is_terminal(),
-        &args,
-    ) {
+    let (ground, swallow) = if follow {
         let reply = terminal::query_background(terminal::BG_WINDOW);
         let ground = Ground {
             polarity: reply.page.map(polarity_of).unwrap_or_default(),
@@ -424,11 +463,21 @@ pub fn run(args: Args) -> i32 {
         };
         // An answer that misses the window reaches the loop as key presses, so the loop holds what
         // could be that answer and drops only what proves to be it.
-        let swallow = swallow_for(reply.end);
-        (ground, swallow)
+        (ground, swallow_for(reply.end))
     } else {
         (Ground::default(), Swallow::Off)
     };
+    // The copy thread starts only after the query, so the answer the query read off the real
+    // terminal never reaches the pseudo-terminal. A thread that cannot start leaves the key loop
+    // with no input at all, so the screen stops here rather than draw a frame that takes no key.
+    if interposer.is_some() {
+        if let Err(error) = input::start() {
+            drop(guard);
+            drop(interposer);
+            eprintln!("bots-ui: the terminal did not open: {error}");
+            return 1;
+        }
+    }
 
     let mut terminal = match ratatui::Terminal::new(components::pane_frame::LinkRuns::new(
         ratatui::backend::CrosstermBackend::new(std::io::stdout()),
@@ -464,6 +513,7 @@ pub fn run(args: Args) -> i32 {
         std::mem::forget(terminal);
     }
     drop(guard);
+    drop(interposer);
     // The modes are off once the guard is gone, so the conversation lands in the shell's own
     // scrollback, or on the pipe stdout names, as plain lines.
     if let Some(text) = &exit.print {
@@ -515,13 +565,14 @@ pub fn main_with_env(argv: &[String], env: &Env) -> i32 {
                     )
                     .with_env_select(env.term_program)
                     .with_env_links(env.term_program)
-                    .with_env_no_bg_query(env.no_bg_query))
+                    .with_env_no_bg_query(env.no_bg_query)
+                    .with_env_no_motion(env.no_motion))
             }
         }
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--theme system|dark|light|mono] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme system|dark|light|mono] | --version"
             );
             2
         }
@@ -547,6 +598,28 @@ mod args {
         assert!(parsed.version);
         assert!(version_line().ends_with(" contract 1"));
         assert_eq!(main_with(&strings(&["--version"])), 0);
+    }
+
+    /// `--no-motion` and `BOTS_NO_MOTION=1` each hold the working mark still, and any other value
+    /// of the switch leaves the motion on.
+    #[test]
+    fn no_motion_comes_from_the_flag_or_the_switch() {
+        let base = strings(&["--repo", "/r", "--skilled-tree", "/s"]);
+        let mut flagged = base.clone();
+        flagged.push("--no-motion".to_string());
+        let parsed = parse_args(&flagged).expect("--no-motion parses");
+        assert!(parsed.no_motion);
+        assert!(parsed.options().no_motion);
+        let plain = parse_args(&base).expect("the flags parse");
+        assert!(!plain.options().no_motion);
+        let switched = plain.clone().with_env_no_motion(Some(OsStr::new("1")));
+        assert!(switched.options().no_motion);
+        for value in ["", "0", "yes"] {
+            let kept = plain.clone().with_env_no_motion(Some(OsStr::new(value)));
+            assert!(!kept.no_motion, "{value:?} turned motion off");
+        }
+        // The switch only adds the flag, so an unset switch keeps a parsed `--no-motion`.
+        assert!(parsed.with_env_no_motion(None).no_motion);
     }
 
     #[test]

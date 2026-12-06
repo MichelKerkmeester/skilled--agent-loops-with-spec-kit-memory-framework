@@ -512,17 +512,17 @@ fn palette_up_and_down_move_the_selection() {
         active_tab: Tab::Routines,
         ..crate::state::State::default()
     };
-    // A landed routine names the bot its five verbs act on, so the menu holds more than two entries.
+    // A landed routine names the bot its six verbs act on, so the menu holds more than two entries.
     state.routines.rows = vec![crate::model::Routine {
         bot_id: crate::ids::BotId("digest".to_string()),
         ..crate::model::Routine::default()
     }];
     state.routines_view.selected = Some(crate::ids::BotId("digest".to_string()));
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
-    // The five verbs, the filter command, the six keys of the Routines list, the theme key and the
+    // The six verbs, the filter command, the six keys of the Routines list, the theme key and the
     // next-waiting key.
     let count = crate::state::palette_listed(&state).len();
-    assert_eq!(count, 14);
+    assert_eq!(count, 15);
 
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Down));
     let palette = state.palette.as_ref().expect("the palette is open");
@@ -563,7 +563,7 @@ fn list_keys_move_the_selection() {
         ..State::default()
     };
     state.inbox.generation = 1;
-    let items: Vec<InboxItem> = (0..20)
+    let items: Vec<InboxItem> = (0..40)
         .map(|n| InboxItem {
             id: ItemId(format!("i{n}")),
             ..InboxItem::default()
@@ -589,14 +589,14 @@ fn list_keys_move_the_selection() {
     assert_eq!(state.inbox_view.selected, Some(ItemId("i0".to_string())));
 
     update(&mut state, Msg::Key(Key::PageDown));
-    assert_eq!(state.inbox_view.selected, Some(ItemId("i17".to_string())));
-    // The scroll is the first display line the pane draws: the caption, a heading and two
-    // lines an item, so `i17` and the bot line under it end the window.
-    assert_eq!(state.inbox_view.scroll, 19);
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i20".to_string())));
+    // The scroll is the first display line the pane draws: a heading and two lines an item, with
+    // the caption on the pane's rule, so `i20` and the bot line under it end the window.
+    assert_eq!(state.inbox_view.scroll, 23);
     update(&mut state, Msg::Key(Key::PageDown));
-    assert_eq!(state.inbox_view.selected, Some(ItemId("i19".to_string())));
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i39".to_string())));
     update(&mut state, Msg::Key(Key::PageUp));
-    assert_eq!(state.inbox_view.selected, Some(ItemId("i2".to_string())));
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i19".to_string())));
 
     assert_eq!(
         resolve(
@@ -620,47 +620,25 @@ fn list_keys_move_the_selection() {
 
     assert_eq!(
         crate::components::footer_keys::labels(&state, FooterLine::One),
-        [
-            "Enter open",
-            "Alt+1..4 tabs",
-            "[ ] cycle",
-            "↑↓ jk select",
-            "PgUp/PgDn page"
-        ]
+        ["Enter open", "Alt+1..4 tabs", "↑↓ select"]
     );
 
     state.active_tab = Tab::Activity;
     assert_eq!(
         crate::components::footer_keys::labels(&state, FooterLine::One),
-        [
-            "Alt+1..4 tabs",
-            "[ ] cycle",
-            "↑↓ jk select",
-            "PgUp/PgDn page"
-        ]
+        ["Alt+1..4 tabs", "↑↓ select"]
     );
 
     state.active_tab = Tab::Routines;
     assert_eq!(
         crate::components::footer_keys::labels(&state, FooterLine::One),
-        [
-            "Alt+1..4 tabs",
-            "[ ] cycle",
-            "↑↓ jk select",
-            "PgUp/PgDn page"
-        ]
+        ["Alt+1..4 tabs", "↑↓ select"]
     );
 
     state.active_tab = Tab::Chat;
     assert_eq!(
         crate::components::footer_keys::labels(&state, FooterLine::One),
-        [
-            "Alt+1..4 tabs",
-            "[ ] cycle",
-            "↑↓ scroll",
-            "PgUp/PgDn page",
-            "Enter type"
-        ]
+        ["Alt+1..4 tabs", "↑↓ scroll", "Enter type"]
     );
 
     let before = (
@@ -930,4 +908,10 @@ fn chat_rows_keep_their_count() {
             row.label
         );
     }
+}
+
+/// The inbox key's label is the one the key table binds to the inbox tab.
+#[test]
+fn the_inbox_key_reads_the_key_table() {
+    assert_eq!(super::inbox_key(), "Alt+2");
 }
