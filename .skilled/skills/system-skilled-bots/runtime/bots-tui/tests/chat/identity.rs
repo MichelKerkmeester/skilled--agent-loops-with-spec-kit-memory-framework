@@ -774,6 +774,18 @@ fn id_routines_the_detail_head_and_the_ask_row_name_the_alias() {
     state.active_tab = Tab::Activity;
     let drawn = draw_frame(&state, 120, 30).join("\n");
     assert!(drawn.contains("helper (hello)"), "{drawn}");
+    state.active_tab = Tab::Inbox;
+    let drawn = draw_frame(&state, 120, 30).join("\n");
+    assert!(
+        drawn.contains("helper (hello)"),
+        "the Inbox detail head: {drawn}"
+    );
+    state.active_tab = Tab::Routines;
+    let drawn = draw_frame(&state, 120, 30).join("\n");
+    assert!(
+        drawn.contains("dee (digest)"),
+        "the Routines detail head: {drawn}"
+    );
 
     // The ask row stands above the composer only beside the bots column, in a tall body.
     state.active_tab = Tab::Chat;

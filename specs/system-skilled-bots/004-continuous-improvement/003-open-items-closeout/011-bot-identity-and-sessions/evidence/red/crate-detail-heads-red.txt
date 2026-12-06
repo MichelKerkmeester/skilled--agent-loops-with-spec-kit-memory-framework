@@ -1,0 +1,8 @@
+# The Inbox and Routines detail heads still drew the raw id after the second pass. Red shown by putting
+# both header_line calls in detail_block.rs back to the raw id, then restored. 2026-12-06T07:56:20Z
+# command: cargo test --locked --test chat id_routines
+test identity::id_routines_the_detail_head_and_the_ask_row_name_the_alias ... FAILED
+thread 'identity::id_routines_the_detail_head_and_the_ask_row_name_the_alias' (299983846) panicked at tests/chat/identity.rs:779:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.01s
+the Inbox detail head
+exit=101

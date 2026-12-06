@@ -521,7 +521,7 @@ pub fn inbox_detail(
 ) -> Vec<Line<'static>> {
     let open = is_open(state, item);
     let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![header_line(
-        &item.bot_id,
+        &bot_name_with_id(state, &item.bot_id),
         inbox_now(state, item, open, look),
         width,
         look,
@@ -630,7 +630,7 @@ pub fn routines_detail(
     look: &Look,
 ) -> Vec<Line<'static>> {
     let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![header_line(
-        &routine.bot_id.0,
+        &bot_name_with_id(state, &routine.bot_id.0),
         routine_now(routine, look),
         width,
         look,
