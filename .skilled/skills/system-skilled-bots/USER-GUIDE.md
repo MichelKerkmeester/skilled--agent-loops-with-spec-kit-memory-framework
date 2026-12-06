@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.66.0
+version: 1.2.67.0
 ---
 
 # Skilled Bots User Guide
@@ -1168,7 +1168,7 @@ While the conversation has no message yet, a welcome block sits in the middle of
 
 In an open ask, a click on a choice does what its number and `Enter` do: `Deny` answers at once, and the choice that stops asking for a while opens its confirm line first, which only `Enter` (or a click on `Enter confirm` on the status bar) accepts.
 
-A chat failure stands on its own row just above the message line: its mark, what went wrong and the key that acts on it, `Enter send again` for a refused send whose text is back in the line, or `r retry` (`Esc r retry` while you type) for a failed read. A click on that key does the same. The status bar at the bottom keeps the notices about the whole screen. On a short window the failure moves to the status bar. A click in the message line starts typing, and once you type it puts the caret on the character you clicked.
+A chat failure stands on its own row just above the message line: its mark, what went wrong and the key that acts on it, `Enter send again` for a send whose text is back in the line, a refused one or a run that failed, or `r retry` (`Esc r retry` while you type) for a failed read. A click on that key does the same. The status bar at the bottom keeps the notices about the whole screen. On a short window the failure moves to the status bar. A click in the message line starts typing, and once you type it puts the caret on the character you clicked.
 
 The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you type a message. A terminal sends `Alt+1` as `Esc` then the digit, so `Esc` followed by `1` does the same:
 
@@ -1444,7 +1444,7 @@ A bot reads by its alias wherever the screen names it, in the bots column and it
 
 Press `t` to rename the conversation on screen. Type or paste the title and press `Enter`; the status bar reads `Renamed to <title>` and the pane's title follows once the list is read again. `Esc` closes the prompt and runs nothing. A title that the CLI refuses keeps the old one, and its reason shows above the message line. A title may start with `-`.
 
-Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 6 saved the line and waits for the bot, so the pane reads the conversation again and the line does not go back into the draft. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status bar and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
+Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 6 saved the line and waits for the bot, so the pane reads the conversation again and the line does not go back into the draft. A send that exits 2 or 4 appended nothing, so its first stderr line shows in the status bar and the line goes back into the draft, but only while you are still on the bot and conversation it was sent from. A send that exits 1 with a failed run puts the line back as well, although the line and the failed reply are already in the conversation, so `Enter` sends it again as a new message. `Ctrl+U` clears the draft when you do not want that. After a switch it goes into no other draft. On another conversation of the same bot `Up` still recalls it, because the history belongs to the bot. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
 The pane reads the conversation when the tab opens, when you choose a bot, on every refresh while the tab is open and after each send, each with a 10-second deadline, and it reads the conversation list when the picker opens, when a conversation's messages land before its list was read or before the list holds it, and after a rename. A read that fails keeps the messages from the last successful read on screen and says so.
 
