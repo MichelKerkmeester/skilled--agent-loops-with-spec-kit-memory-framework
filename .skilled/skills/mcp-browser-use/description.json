@@ -1,7 +1,7 @@
 {
   "name": "mcp-browser-use",
   "description": "Parent hub for three browser modes: mcp-aside-devtools first for general and signed-in browser work, agent tasks, deterministic REPL proof, session control and read-only memory and history, mcp-bladebro for stealth and agentic browser work, and mcp-chrome-devtools for raw CDP, Lighthouse audits, performance traces, HAR export and the user's own Chrome. workflowMode selects the packet through mode-registry.json and hub-router.json. mcp-code-mode is shared infrastructure and not a hub member.",
-  "version": "1.2.0.0",
+  "version": "1.2.1.0",
   "importance_tier": "high",
   "keywords": [
     "mcp-browser-use",
