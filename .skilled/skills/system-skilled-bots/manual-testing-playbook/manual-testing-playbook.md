@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.38.0
+version: 1.3.38.1
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -774,7 +774,7 @@ Verify a scrolled conversation keeps its place and Jump to bottom returns.
 #### Scenario Contract
 Prompt: `Scroll back through this long conversation, show me a reply landing without my window jumping, and get me back to the newest line in one key.`
 
-Expected signals: the pane's title `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages`, naming the bot, the conversation's own title and the count. `  ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…` on the window's first row with a blank row under it, the count and then the newest operator line above the window. `  ↓ M newer messages · Jump to bottom · End` on its last row with a blank row above it once the window is scrolled. The same title counting `41 messages` with the working word cut to `work…` at the rule's end while the send is out, then counting `42 messages` once both messages land. The window still on the older turns it was reading across the landing, with the reply below it. The newest rows `❯ ping`, `  <account> → pb-chat · 1m ago`, `• new reply while you read` and `  pb-chat · 1m ago` ending the window after `End`, with the five rows the cut leaves standing above the earlier marker and no notice row above the composer. The earlier marker back at `  ↑ 38 earlier messages · PgUp` after `End`. `  ↓ Jump to bottom · End` with no count after one wheel notch. `exit=0` and a transcript of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`.
+Expected signals: the pane's title `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages`, naming the bot, the conversation's own title and the count. `  ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…` on the window's first row with a blank row under it, the count and then the newest operator line above the window. `  ↓ M newer messages · Jump to bottom · End` on its last row with a blank row above it once the window is scrolled. The same title counting `40 messages` until the poll that brings the sent line into the transcript and `41 messages` on the frame it lands on, with the working word cut to `work…` at the rule's end while the send is out, then counting `42 messages` once both messages land. The window still on the older turns it was reading across the landing, with the reply below it. The newest rows `❯ ping`, `  <account> → pb-chat · 1m ago`, `• new reply while you read` and `  pb-chat · 1m ago` ending the window after `End`, with the five rows the cut leaves standing above the earlier marker and no notice row above the composer. The earlier marker back at `  ↑ 38 earlier messages · PgUp` after `End`. `  ↓ Jump to bottom · End` with no count after one wheel notch. `exit=0` and a transcript of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`.
 
 #### Test Execution
 > **Feature File:** [BOT-085](conversations/chat-scroll-and-jump-to-bottom.md)
