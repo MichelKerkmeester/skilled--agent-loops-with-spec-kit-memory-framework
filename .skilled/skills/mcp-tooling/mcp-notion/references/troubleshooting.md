@@ -10,7 +10,7 @@ trigger_phrases:
   - "notion mcp manual not found"
 importance_tier: "normal"
 contextType: "general"
-version: 0.1.2.0
+version: 0.1.3.0
 ---
 
 # mcp-notion Troubleshooting Guide
@@ -88,7 +88,7 @@ The remote MCP backend does NOT accept these tokens — it uses interactive OAut
 **Fix:**
 ```bash
 # Confirm the variable is exported to the mode's environment
-env | grep -c notion_NOTION_TOKEN     # expect 1
+awk 'BEGIN{for(k in ENVIRON) print k}' | grep -c notion_NOTION_TOKEN     # expect 1
 
 # Re-copy the token: Notion → Settings → Connections → your integration → Internal Integration Secret
 # Then re-set notion_NOTION_TOKEN and re-run Quick Diagnostics step 2.

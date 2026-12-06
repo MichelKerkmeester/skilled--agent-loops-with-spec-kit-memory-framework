@@ -1,5 +1,5 @@
 {
-  "manifestHash": "ac4b1c5c40c997140b398010205e6ed56b856d88b9cba17c63d18108af8a96af",
+  "manifestHash": "64e7f104efd3d4d2e4d97f499045e2f6568676d9911bdbeee1346747a5615ce2",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -3368,6 +3368,9 @@
     "013 github release notes sync operator decisions": [
       "013-github-release-notes-sync operator decisions"
     ],
+    "013 grants and skills operator decisions": [
+      "013-grants-and-skills operator decisions"
+    ],
     "013 handover whats next": [
       "013 handover whats next"
     ],
@@ -4654,8 +4657,14 @@
     "019 002 summary": [
       "019/002 summary"
     ],
+    "019 002 synthesis operator decisions": [
+      "019-002 synthesis operator decisions"
+    ],
     "019 002 tasks": [
       "019/002 tasks"
+    ],
+    "019 003 improvements build decisions": [
+      "019-003 improvements build decisions"
     ],
     "019 decision record": [
       "019 decision record"
@@ -4816,6 +4825,9 @@
     ],
     "020 006 tasks": [
       "020 006 tasks"
+    ],
+    "020 009 visual redesign operator decisions": [
+      "020-009 visual redesign operator decisions"
     ],
     "020 adr architectural shape": [
       "020 adr architectural shape"
@@ -8542,6 +8554,9 @@
     "activity and actor tasks": [
       "activity and actor tasks"
     ],
+    "activity explain": [
+      "activity explain"
+    ],
     "activity fixtures": [
       "activity fixtures"
     ],
@@ -10688,6 +10703,9 @@
     "after this draft update": [
       "after this draft update"
     ],
+    "age and clock labels": [
+      "age and clock labels"
+    ],
     "age decay": [
       "age decay"
     ],
@@ -11156,6 +11174,9 @@
     ],
     "agent loop proposal state migration": [
       "agent loop proposal state migration"
+    ],
+    "agent loop reference repos": [
+      "agent loop reference repos"
     ],
     "agent loop rollback switch tasks": [
       "agent loop rollback switch tasks"
@@ -12803,6 +12824,12 @@
     "answer log table carried by fix": [
       "answer log table carried by fix"
     ],
+    "answer overlay test modules": [
+      "answer overlay test modules"
+    ],
+    "answer panel rows and palette confirm fit": [
+      "answer panel rows and palette confirm fit"
+    ],
     "answer queue for the next save": [
       "answer queue for the next save"
     ],
@@ -13215,6 +13242,9 @@
     ],
     "approved chain and step cap": [
       "approved chain and step cap"
+    ],
+    "approved performance rows": [
+      "approved performance rows"
     ],
     "approved spec folder": [
       "approved spec folder"
@@ -13789,6 +13819,9 @@
     "argument hint patterns": [
       "argument hint patterns"
     ],
+    "argv deadline and failure line of a bots call": [
+      "argv, deadline and failure line of a bots call"
+    ],
     "argv positional doctor routing": [
       "argv-positional doctor routing"
     ],
@@ -14266,6 +14299,9 @@
     "asymmetric damping anti pattern memory": [
       "asymmetric damping anti-pattern memory"
     ],
+    "async bots dispatch process group": [
+      "async bots dispatch process group"
+    ],
     "async deferred enrichment": [
       "async deferred enrichment"
     ],
@@ -14322,6 +14358,9 @@
     ],
     "at rest wal durability tasks": [
       "at-rest WAL durability tasks"
+    ],
+    "at sign file list": [
+      "at sign file list"
     ],
     "atomic commit git mv": [
       "atomic commit git mv"
@@ -16708,11 +16747,35 @@
     "bloated skill description": [
       "bloated skill description"
     ],
+    "block env and printenv": [
+      "block env and printenv"
+    ],
+    "block env dump commands": [
+      "block env dump commands"
+    ],
+    "block env dump commands goal": [
+      "block env dump commands goal"
+    ],
+    "block env dump commands implementation summary": [
+      "block env dump commands implementation summary"
+    ],
+    "block env dump commands plan": [
+      "block env dump commands plan"
+    ],
+    "block env dump commands tasks": [
+      "block env dump commands tasks"
+    ],
     "block env file reads": [
       "block env file reads"
     ],
     "block misaligned commit messages": [
       "block misaligned commit messages"
+    ],
+    "block pgrep fl": [
+      "block pgrep -fl"
+    ],
+    "block shell commands that print a process environment": [
+      "block shell commands that print a process environment"
     ],
     "blocked by": [
       "blocked by"
@@ -16978,6 +17041,21 @@
     "born findable changelog entries": [
       "born findable changelog entries"
     ],
+    "bot agents md": [
+      "bot agents md"
+    ],
+    "bot agents md acceptance": [
+      "bot agents md acceptance"
+    ],
+    "bot alias": [
+      "bot alias"
+    ],
+    "bot alias acceptance": [
+      "bot alias acceptance"
+    ],
+    "bot alias design": [
+      "bot alias design"
+    ],
     "bot branch and worktree": [
       "bot branch and worktree"
     ],
@@ -17016,6 +17094,24 @@
     ],
     "bot desktop notice": [
       "bot desktop notice"
+    ],
+    "bot identity acceptance criteria": [
+      "bot identity acceptance criteria"
+    ],
+    "bot identity and sessions": [
+      "bot identity and sessions"
+    ],
+    "bot identity and sessions implementation summary": [
+      "bot identity and sessions implementation summary"
+    ],
+    "bot identity and sessions plan": [
+      "bot identity and sessions plan"
+    ],
+    "bot identity and sessions tasks": [
+      "bot identity and sessions tasks"
+    ],
+    "bot identity decision record": [
+      "bot identity decision record"
     ],
     "bot inbox": [
       "bot inbox"
@@ -17167,11 +17263,17 @@
     "bots chat routing grammar": [
       "bots chat routing grammar"
     ],
+    "bots cli child process reads and writes": [
+      "bots CLI child process reads and writes"
+    ],
     "bots cli inventory": [
       "bots cli inventory"
     ],
     "bots cli runtime": [
       "bots cli runtime"
+    ],
+    "bots column attention acceptance": [
+      "bots column attention acceptance"
     ],
     "bots config json": [
       "bots config.json"
@@ -17181,6 +17283,24 @@
     ],
     "bots create recipe": [
       "bots create --recipe"
+    ],
+    "bots cycle 01 review report": [
+      "bots cycle 01 review report"
+    ],
+    "bots cycle 02 review report": [
+      "bots cycle 02 review report"
+    ],
+    "bots cycle 03 review report": [
+      "bots cycle 03 review report"
+    ],
+    "bots cycle 04 review report": [
+      "bots cycle 04 review report"
+    ],
+    "bots cycle 05 review report": [
+      "bots cycle 05 review report"
+    ],
+    "bots cycle 06 review report": [
+      "bots cycle 06 review report"
     ],
     "bots definition checker": [
       "bots definition checker"
@@ -17233,6 +17353,12 @@
     "bots module import groups": [
       "bots module import groups"
     ],
+    "bots overnight cycle log": [
+      "bots overnight cycle log"
+    ],
+    "bots overnight improvement cycles": [
+      "bots overnight improvement cycles"
+    ],
     "bots refusal table": [
       "bots refusal table"
     ],
@@ -17275,6 +17401,9 @@
     "bots secret set": [
       "bots secret set"
     ],
+    "bots setup": [
+      "bots setup"
+    ],
     "bots skill folder structure": [
       "bots skill folder structure"
     ],
@@ -17302,8 +17431,29 @@
     "bots status row parts": [
       "bots status row parts"
     ],
+    "bots stop": [
+      "bots stop"
+    ],
+    "bots stop run control": [
+      "bots stop run control"
+    ],
     "bots terminal app and messaging clients": [
       "bots terminal app and messaging clients"
+    ],
+    "bots tui answer flow tests": [
+      "bots-tui answer flow tests"
+    ],
+    "bots tui chat test modules": [
+      "bots-tui chat test modules"
+    ],
+    "bots tui claude code parity": [
+      "bots tui claude code parity"
+    ],
+    "bots tui cli client": [
+      "bots-tui cli client"
+    ],
+    "bots tui component library": [
+      "bots-tui component library"
     ],
     "bots tui crate": [
       "bots-tui crate"
@@ -17311,17 +17461,59 @@
     "bots tui crate acceptance criteria": [
       "bots-tui crate acceptance criteria"
     ],
+    "bots tui crate move": [
+      "bots tui crate move"
+    ],
+    "bots tui crate move plan": [
+      "bots tui crate move plan"
+    ],
+    "bots tui crate move tasks": [
+      "bots tui crate move tasks"
+    ],
     "bots tui crate plan": [
       "bots-tui crate plan"
     ],
     "bots tui crate tasks": [
       "bots-tui crate tasks"
     ],
+    "bots tui gallery entry modules": [
+      "bots-tui gallery entry modules"
+    ],
+    "bots tui integration tests": [
+      "bots-tui integration tests"
+    ],
+    "bots tui key table": [
+      "bots-tui key table"
+    ],
+    "bots tui layout geometry": [
+      "bots-tui layout geometry"
+    ],
     "bots tui owner map": [
       "bots-tui owner map"
     ],
+    "bots tui pane tests": [
+      "bots-tui pane tests"
+    ],
+    "bots tui reducer": [
+      "bots-tui reducer"
+    ],
+    "bots tui screen state": [
+      "bots-tui screen state"
+    ],
+    "bots tui screens": [
+      "bots-tui screens"
+    ],
+    "bots tui shared test helpers": [
+      "bots-tui shared test helpers"
+    ],
+    "bots tui src architecture": [
+      "bots-tui src architecture"
+    ],
     "bots tui state and messages": [
       "bots-tui state and messages"
+    ],
+    "bots tui text helpers": [
+      "bots-tui text helpers"
     ],
     "bots tui thread model": [
       "bots-tui thread model"
@@ -17332,6 +17524,12 @@
     "bots ui approval prompt list": [
       "bots ui approval prompt list"
     ],
+    "bots ui architecture design": [
+      "bots ui architecture design"
+    ],
+    "bots ui build and run": [
+      "bots ui build and run"
+    ],
     "bots ui chat frames": [
       "bots ui chat frames"
     ],
@@ -17340,6 +17538,21 @@
     ],
     "bots ui chat tab": [
       "bots ui chat tab"
+    ],
+    "bots ui component inventory": [
+      "bots-ui component inventory"
+    ],
+    "bots ui component library design": [
+      "bots ui component library design"
+    ],
+    "bots ui components": [
+      "bots ui components"
+    ],
+    "bots ui design fixtures": [
+      "bots ui design fixtures"
+    ],
+    "bots ui download": [
+      "bots ui download"
     ],
     "bots ui gates": [
       "bots ui gates"
@@ -17359,8 +17572,14 @@
     "bots ui keys": [
       "bots ui keys"
     ],
+    "bots ui look redesign": [
+      "bots ui look redesign"
+    ],
     "bots ui mockups": [
       "bots ui mockups"
+    ],
+    "bots ui mockups approval": [
+      "bots ui mockups approval"
     ],
     "bots ui new keys": [
       "bots ui new keys"
@@ -17377,8 +17596,24 @@
     "bots ui payloads": [
       "bots ui payloads"
     ],
+    "bots ui playbook scenarios": [
+      "bots-ui playbook scenarios"
+    ],
+    "bots ui redesign goal": [
+      "bots ui redesign goal"
+    ],
+    "bots ui release publish hold": [
+      "bots ui release publish hold"
+    ],
     "bots ui screen": [
       "bots ui screen"
+    ],
+    "bots ui screen inventory": [
+      "bots-ui screen inventory"
+    ],
+    "bots ui screenshots": [
+      "bots ui screenshots",
+      "bots-ui screenshots"
     ],
     "bots ui shell": [
       "bots ui shell"
@@ -17392,14 +17627,36 @@
     "bots ui shell tasks": [
       "bots ui shell tasks"
     ],
+    "bots ui source modules": [
+      "bots-ui source modules"
+    ],
+    "bots ui style sheet": [
+      "bots ui style sheet",
+      "bots-ui style sheet"
+    ],
+    "bots ui style sheet options": [
+      "bots-ui style sheet options"
+    ],
+    "bots ui surface pairs": [
+      "bots ui surface pairs"
+    ],
     "bots ui tabs": [
       "bots ui tabs"
+    ],
+    "bots ui terminal screen": [
+      "bots-ui terminal screen"
+    ],
+    "bots ui test targets and fake bots cli": [
+      "bots-ui test targets and fake bots CLI"
     ],
     "bots ui verb": [
       "bots ui verb"
     ],
     "bots ui verb plan": [
       "bots ui verb plan"
+    ],
+    "bots ui visual redesign": [
+      "bots ui visual redesign"
     ],
     "bots vitest suites": [
       "bots vitest suites"
@@ -18006,6 +18263,12 @@
     ],
     "bundlerules vocabulary reconciliation": [
       "bundleRules vocabulary reconciliation"
+    ],
+    "busy bot notbefore": [
+      "busy bot notBefore"
+    ],
+    "busy bot wait criteria": [
+      "busy bot wait criteria"
     ],
     "busy retry": [
       "busy retry"
@@ -18766,6 +19029,9 @@
     ],
     "capability probe tasks": [
       "capability probe tasks"
+    ],
+    "capability report": [
+      "capability report"
     ],
     "capstone integration plan": [
       "capstone integration plan"
@@ -19536,6 +19802,9 @@
     "cg remediation branch fixes": [
       "cg-remediation branch fixes"
     ],
+    "change a colour a weight or a glyph": [
+      "change a colour a weight or a glyph"
+    ],
     "change commit rules": [
       "change commit rules"
     ],
@@ -20080,6 +20349,9 @@
     "channel contract plan": [
       "channel contract plan"
     ],
+    "channel conversation key": [
+      "channel conversation key"
+    ],
     "channel health": [
       "channel health"
     ],
@@ -20097,6 +20369,24 @@
     ],
     "channel health tasks": [
       "channel health tasks"
+    ],
+    "channel history acceptance": [
+      "channel history acceptance"
+    ],
+    "channel history decision record": [
+      "channel history decision record"
+    ],
+    "channel history system": [
+      "channel history system"
+    ],
+    "channel history system implementation summary": [
+      "channel history system implementation summary"
+    ],
+    "channel history system plan": [
+      "channel history system plan"
+    ],
+    "channel history system tasks": [
+      "channel history system tasks"
     ],
     "channel inbound sequence": [
       "channel inbound sequence"
@@ -20991,6 +21281,9 @@
     ],
     "chat tab and screen failures": [
       "chat tab and screen failures"
+    ],
+    "chat tab frame snapshots": [
+      "chat tab frame snapshots"
     ],
     "chat thread replies": [
       "chat thread replies"
@@ -25795,6 +26088,9 @@
     "cli mistral vibe 1 0 0 0": [
       "cli-mistral-vibe 1.0.0.0"
     ],
+    "cli mistral vibe 1 0 1 0": [
+      "cli-mistral-vibe 1.0.1.0"
+    ],
     "cli mistral vibe creation phase parent spec": [
       "cli mistral vibe creation phase parent spec"
     ],
@@ -25836,6 +26132,9 @@
     ],
     "cli mistral vibe v1 0 0 0": [
       "cli-mistral-vibe v1.0.0.0"
+    ],
+    "cli mistral vibe v1 0 1 0": [
+      "cli-mistral-vibe v1.0.1.0"
     ],
     "cli opencode": [
       "cli opencode"
@@ -30534,6 +30833,9 @@
     "command mention refusal after name": [
       "command mention refusal after name"
     ],
+    "command menu entries and key labels": [
+      "command menu entries and key labels"
+    ],
     "command metadata census pin": [
       "command metadata census pin"
     ],
@@ -31857,8 +32159,17 @@
     "component extraction checklist": [
       "component extraction checklist"
     ],
+    "component gallery": [
+      "component gallery"
+    ],
+    "component gallery states": [
+      "component gallery states"
+    ],
     "component header codemod": [
       "component header codemod"
+    ],
+    "component index closure": [
+      "component index closure"
     ],
     "component inventory": [
       "component inventory"
@@ -31910,6 +32221,48 @@
     ],
     "composer": [
       "composer"
+    ],
+    "composer editing": [
+      "composer editing"
+    ],
+    "composer editing acceptance criteria": [
+      "composer editing acceptance criteria"
+    ],
+    "composer editing decision record": [
+      "composer editing decision record"
+    ],
+    "composer editing goal": [
+      "composer editing goal"
+    ],
+    "composer editing implementation summary": [
+      "composer editing implementation summary"
+    ],
+    "composer editing plan": [
+      "composer editing plan"
+    ],
+    "composer editing tasks": [
+      "composer editing tasks"
+    ],
+    "composer extras": [
+      "composer extras"
+    ],
+    "composer extras acceptance criteria": [
+      "composer extras acceptance criteria"
+    ],
+    "composer extras decision record": [
+      "composer extras decision record"
+    ],
+    "composer extras goal": [
+      "composer extras goal"
+    ],
+    "composer extras implementation summary": [
+      "composer extras implementation summary"
+    ],
+    "composer extras plan": [
+      "composer extras plan"
+    ],
+    "composer extras tasks": [
+      "composer extras tasks"
     ],
     "composite action and cache tasks": [
       "composite action and cache tasks"
@@ -33331,6 +33684,30 @@
     "continuous change over time": [
       "continuous change over time"
     ],
+    "continuous improvement": [
+      "continuous improvement"
+    ],
+    "continuous improvement acceptance criteria": [
+      "continuous improvement acceptance criteria"
+    ],
+    "continuous improvement cycles": [
+      "continuous improvement cycles"
+    ],
+    "continuous improvement decision record": [
+      "continuous improvement decision record"
+    ],
+    "continuous improvement implementation summary": [
+      "continuous improvement implementation summary"
+    ],
+    "continuous improvement loop for system skilled bots": [
+      "continuous improvement loop for system skilled bots"
+    ],
+    "continuous improvement plan": [
+      "continuous improvement plan"
+    ],
+    "continuous improvement tasks": [
+      "continuous improvement tasks"
+    ],
     "continuous integration autosync": [
       "continuous integration autosync"
     ],
@@ -33602,6 +33979,9 @@
     "conversation playbook scenarios": [
       "conversation playbook scenarios"
     ],
+    "conversation reset keeps memory": [
+      "conversation reset keeps memory"
+    ],
     "conversation runner": [
       "conversation runner"
     ],
@@ -33682,6 +34062,12 @@
     ],
     "conversation snippet template": [
       "conversation snippet template"
+    ],
+    "conversation title": [
+      "conversation title"
+    ],
+    "conversation title design": [
+      "conversation title design"
     ],
     "conversations goal": [
       "conversations goal"
@@ -34256,6 +34642,24 @@
     "coverage floor cutoff rollout": [
       "coverage floor cutoff rollout"
     ],
+    "coverage gaps": [
+      "coverage gaps"
+    ],
+    "coverage gaps acceptance": [
+      "coverage gaps acceptance"
+    ],
+    "coverage gaps goal": [
+      "coverage gaps goal"
+    ],
+    "coverage gaps implementation summary": [
+      "coverage gaps implementation summary"
+    ],
+    "coverage gaps plan": [
+      "coverage gaps plan"
+    ],
+    "coverage gaps tasks": [
+      "coverage gaps tasks"
+    ],
     "coverage gate": [
       "coverage gate"
     ],
@@ -34429,6 +34833,27 @@
     ],
     "crash safe restore swap ordering": [
       "crash-safe restore swap ordering"
+    ],
+    "crate move": [
+      "crate move"
+    ],
+    "crate move acceptance criteria": [
+      "crate move acceptance criteria"
+    ],
+    "crate move goal": [
+      "crate move goal"
+    ],
+    "crate move implementation summary": [
+      "crate move implementation summary"
+    ],
+    "crate move plan": [
+      "crate move plan"
+    ],
+    "crate move tasks": [
+      "crate move tasks"
+    ],
+    "crate under skill runtime": [
+      "crate under skill runtime"
     ],
     "crawl blocked 403": [
       "crawl blocked 403"
@@ -36179,6 +36604,9 @@
     ],
     "customize obsidian theme": [
       "customize obsidian theme"
+    ],
+    "cut 2 retake acceptance": [
+      "cut 2 retake acceptance"
     ],
     "cutoff calendar date check": [
       "cutoff calendar date check"
@@ -42260,6 +42688,21 @@
     "deferred removal with rollback": [
       "deferred removal with rollback"
     ],
+    "deferred review findings": [
+      "deferred review findings"
+    ],
+    "deferred review findings acceptance": [
+      "deferred review findings acceptance"
+    ],
+    "deferred review findings implementation summary": [
+      "deferred review findings implementation summary"
+    ],
+    "deferred review findings plan": [
+      "deferred review findings plan"
+    ],
+    "deferred review findings tasks": [
+      "deferred review findings tasks"
+    ],
     "deferred suite clean skip": [
       "deferred suite clean skip"
     ],
@@ -43341,6 +43784,33 @@
     ],
     "desired prior diff actions": [
       "desired prior diff actions"
+    ],
+    "desktop grade look": [
+      "desktop grade look"
+    ],
+    "desktop grade look acceptance criteria": [
+      "desktop grade look acceptance criteria"
+    ],
+    "desktop grade look decision record": [
+      "desktop grade look decision record"
+    ],
+    "desktop grade look design": [
+      "desktop grade look design"
+    ],
+    "desktop grade look goal": [
+      "desktop grade look goal"
+    ],
+    "desktop grade look implementation summary": [
+      "desktop grade look implementation summary"
+    ],
+    "desktop grade look plan": [
+      "desktop grade look plan"
+    ],
+    "desktop grade look tasks": [
+      "desktop grade look tasks"
+    ],
+    "desktop look mockups approval": [
+      "desktop look mockups approval"
     ],
     "destructive scope violation": [
       "destructive scope violation"
@@ -44797,6 +45267,9 @@
     "dispatch preflight suite": [
       "dispatch preflight suite"
     ],
+    "dispatch process group criteria": [
+      "dispatch process group criteria"
+    ],
     "dispatch receipt resume projection": [
       "dispatch receipt resume projection"
     ],
@@ -45624,6 +46097,21 @@
     ],
     "docs reality research outcome": [
       "docs reality research outcome"
+    ],
+    "docs refresh": [
+      "docs refresh"
+    ],
+    "docs refresh goal": [
+      "docs refresh goal"
+    ],
+    "docs refresh implementation summary": [
+      "docs refresh implementation summary"
+    ],
+    "docs refresh plan": [
+      "docs refresh plan"
+    ],
+    "docs refresh tasks": [
+      "docs refresh tasks"
     ],
     "docs rollup plan": [
       "docs rollup plan"
@@ -47553,6 +48041,15 @@
     ],
     "draft placeholder rule": [
       "Draft placeholder rule"
+    ],
+    "drain lanes": [
+      "drain lanes"
+    ],
+    "drain lanes goal": [
+      "drain lanes goal"
+    ],
+    "drain lanes stall watchdog": [
+      "drain lanes stall watchdog"
     ],
     "drain the bot queue": [
       "drain the bot queue"
@@ -52761,6 +53258,9 @@
     "failed push rejected remote": [
       "failed push rejected remote"
     ],
+    "failed send conversation draft": [
+      "failed send conversation draft"
+    ],
     "failed to move to new namespace": [
       "failed to move to new namespace"
     ],
@@ -53894,6 +54394,9 @@
     "feature subtrack restructure tasks": [
       "feature subtrack restructure tasks"
     ],
+    "feature test coverage report": [
+      "feature test coverage report"
+    ],
     "feature x executor matrix": [
       "feature x executor matrix"
     ],
@@ -54459,6 +54962,21 @@
     "final deep review tasks": [
       "final deep review tasks"
     ],
+    "final gate and merge": [
+      "final gate and merge"
+    ],
+    "final gate and merge goal": [
+      "final gate and merge goal"
+    ],
+    "final gate and merge implementation summary": [
+      "final gate and merge implementation summary"
+    ],
+    "final gate and merge plan": [
+      "final gate and merge plan"
+    ],
+    "final gate and merge tasks": [
+      "final gate and merge tasks"
+    ],
     "final gate ledger": [
       "final gate ledger"
     ],
@@ -54866,7 +55384,8 @@
       "first rule in a repository"
     ],
     "first run setup": [
-      "first run setup"
+      "first run setup",
+      "first-run setup"
     ],
     "first run setup acceptance criteria": [
       "first run setup acceptance criteria"
@@ -56472,6 +56991,9 @@
     "fp16 rerank mps": [
       "fp16 rerank mps"
     ],
+    "frame bands and pane geometry": [
+      "frame bands and pane geometry"
+    ],
     "frame budget": [
       "frame budget"
     ],
@@ -56480,6 +57002,9 @@
     ],
     "frame budget tasks": [
       "frame budget tasks"
+    ],
+    "frame test mockups": [
+      "frame test mockups"
     ],
     "framelink discovery walkthrough": [
       "framelink discovery walkthrough"
@@ -62846,6 +63371,27 @@
     "historical benchmark contract": [
       "historical benchmark contract"
     ],
+    "history and search": [
+      "history and search"
+    ],
+    "history and search acceptance criteria": [
+      "history and search acceptance criteria"
+    ],
+    "history and search decision record": [
+      "history and search decision record"
+    ],
+    "history and search goal": [
+      "history and search goal"
+    ],
+    "history and search implementation summary": [
+      "history and search implementation summary"
+    ],
+    "history and search plan": [
+      "history and search plan"
+    ],
+    "history and search tasks": [
+      "history and search tasks"
+    ],
     "history core relocation": [
       "history core relocation"
     ],
@@ -65176,6 +65722,15 @@
     "improvements build": [
       "improvements build"
     ],
+    "improvements build acceptance criteria": [
+      "improvements-build acceptance criteria"
+    ],
+    "improvements build goal": [
+      "improvements build goal"
+    ],
+    "improvements build implementation summary": [
+      "improvements build implementation summary"
+    ],
     "in flight classification verification receipts": [
       "in-flight classification verification receipts"
     ],
@@ -65701,6 +66256,9 @@
     "injection selectivity": [
       "injection selectivity"
     ],
+    "injection warnings": [
+      "injection warnings"
+    ],
     "inline code omission": [
       "inline code omission"
     ],
@@ -66018,6 +66576,9 @@
     ],
     "integration tasks": [
       "integration tasks"
+    ],
+    "integration test fixture and frame loader": [
+      "integration test fixture and frame loader"
     ],
     "integration topology diagram": [
       "integration topology diagram"
@@ -67357,6 +67918,9 @@
     "kept bot worktree": [
       "kept bot worktree"
     ],
+    "key action routing and reads": [
+      "key action routing and reads"
+    ],
     "key bindings and labels": [
       "key bindings and labels"
     ],
@@ -67372,8 +67936,38 @@
     "key map after parity": [
       "key map after parity"
     ],
+    "key map delta": [
+      "key map delta"
+    ],
+    "key map delta acceptance criteria": [
+      "key map delta acceptance criteria"
+    ],
+    "key map delta approval question": [
+      "key map delta approval question"
+    ],
+    "key map delta decisions": [
+      "key map delta decisions"
+    ],
+    "key map delta goal": [
+      "key map delta goal"
+    ],
+    "key map delta implementation summary": [
+      "key map delta implementation summary"
+    ],
+    "key map delta phase 20": [
+      "key map delta phase 20"
+    ],
+    "key map delta plan": [
+      "key map delta plan"
+    ],
+    "key map delta tasks": [
+      "key map delta tasks"
+    ],
     "key questions generated projection": [
       "key-questions generated projection"
+    ],
+    "key rows contexts and conditions": [
+      "key rows, contexts and conditions"
     ],
     "key table plan": [
       "key table plan"
@@ -68864,6 +69458,9 @@
     ],
     "leave nothing open": [
       "leave nothing open"
+    ],
+    "leave nothing open untested unverified undocumented": [
+      "leave nothing open untested unverified undocumented"
     ],
     "ledger authority": [
       "ledger authority"
@@ -70823,6 +71420,24 @@
     "logic errors dimension": [
       "logic errors dimension"
     ],
+    "logic recommendations": [
+      "logic recommendations"
+    ],
+    "logic recommendations acceptance": [
+      "logic recommendations acceptance"
+    ],
+    "logic recommendations goal": [
+      "logic recommendations goal"
+    ],
+    "logic recommendations implementation summary": [
+      "logic recommendations implementation summary"
+    ],
+    "logic recommendations plan": [
+      "logic recommendations plan"
+    ],
+    "logic recommendations tasks": [
+      "logic recommendations tasks"
+    ],
     "logical branch ids leases waves": [
       "logical branch ids leases waves"
     ],
@@ -71844,6 +72459,9 @@
     "mark task as done": [
       "mark task as done"
     ],
+    "markdown and theme plan": [
+      "markdown and theme plan"
+    ],
     "markdown delivery standards": [
       "markdown delivery standards"
     ],
@@ -71870,6 +72488,9 @@
     ],
     "markdown reference sweep tasks": [
       "markdown reference sweep tasks"
+    ],
+    "markdown replies and themes": [
+      "markdown replies and themes"
     ],
     "marked screenshots": [
       "marked screenshots"
@@ -74537,6 +75158,21 @@
     ],
     "meaning matching memory cost": [
       "meaning matching memory cost"
+    ],
+    "measure and audit": [
+      "measure and audit"
+    ],
+    "measure and audit goal": [
+      "measure and audit goal"
+    ],
+    "measure and audit implementation summary": [
+      "measure and audit implementation summary"
+    ],
+    "measure and audit plan": [
+      "measure and audit plan"
+    ],
+    "measure and audit tasks": [
+      "measure and audit tasks"
     ],
     "measure and declare acceptance criteria": [
       "measure and declare acceptance criteria"
@@ -77253,6 +77889,9 @@
     "message sequence diagram": [
       "message sequence diagram"
     ],
+    "message to effect": [
+      "message to effect"
+    ],
     "messaging channels": [
       "messaging channels"
     ],
@@ -79695,6 +80334,27 @@
     "natural writing standards": [
       "natural writing standards"
     ],
+    "navigation and help": [
+      "navigation and help"
+    ],
+    "navigation and help acceptance criteria": [
+      "navigation and help acceptance criteria"
+    ],
+    "navigation and help decision record": [
+      "navigation and help decision record"
+    ],
+    "navigation and help goal": [
+      "navigation and help goal"
+    ],
+    "navigation and help implementation summary": [
+      "navigation and help implementation summary"
+    ],
+    "navigation and help plan": [
+      "navigation and help plan"
+    ],
+    "navigation and help tasks": [
+      "navigation and help tasks"
+    ],
     "nc 001": [
       "nc-001"
     ],
@@ -79989,6 +80649,12 @@
     "nested worktree battery tasks": [
       "nested worktree battery tasks"
     ],
+    "network chat conversation history": [
+      "network chat conversation history"
+    ],
+    "network chat history acceptance": [
+      "network chat history acceptance"
+    ],
     "neutral delegation wording": [
       "neutral delegation wording"
     ],
@@ -80150,6 +80816,9 @@
     ],
     "next step options after findings": [
       "next step options after findings"
+    ],
+    "next waiting key acceptance": [
+      "next waiting key acceptance"
     ],
     "nfkc unification hardening": [
       "nfkc unification hardening"
@@ -80632,6 +81301,9 @@
     ],
     "nothing draws the eye": [
       "nothing draws the eye"
+    ],
+    "notice by item acceptance": [
+      "notice by item acceptance"
     ],
     "notion": [
       "notion"
@@ -82259,6 +82931,18 @@
     "open items and alignment tasks": [
       "open items and alignment tasks"
     ],
+    "open items closeout decision record": [
+      "open items closeout decision record"
+    ],
+    "open items closeout operator decisions": [
+      "open items closeout operator decisions"
+    ],
+    "open items closeout phase parent spec": [
+      "open items closeout phase parent spec"
+    ],
+    "open items closeout timeline": [
+      "open items closeout timeline"
+    ],
     "open items ledger": [
       "open items ledger"
     ],
@@ -83657,6 +84341,9 @@
     "orca cli workflow bridge": [
       "Orca CLI workflow bridge"
     ],
+    "orca phone key map": [
+      "orca phone key map"
+    ],
     "orchestrate agent rule 7": [
       "orchestrate agent rule 7"
     ],
@@ -84059,11 +84746,35 @@
     "orthogonal connector routing": [
       "orthogonal connector routing"
     ],
+    "osc 8 link bytes acceptance": [
+      "osc 8 link bytes acceptance"
+    ],
+    "osc 8 link bytes per row": [
+      "osc 8 link bytes per row"
+    ],
     "osi model layers": [
       "osi model layers"
     ],
     "other machine cutover checklist": [
       "other machine cutover checklist"
+    ],
+    "other recommendations": [
+      "other recommendations"
+    ],
+    "other recommendations acceptance": [
+      "other recommendations acceptance"
+    ],
+    "other recommendations goal": [
+      "other recommendations goal"
+    ],
+    "other recommendations implementation summary": [
+      "other recommendations implementation summary"
+    ],
+    "other recommendations plan": [
+      "other recommendations plan"
+    ],
+    "other recommendations tasks": [
+      "other recommendations tasks"
     ],
     "out of box embedder narrative": [
       "out-of-box embedder narrative"
@@ -85235,6 +85946,12 @@
     "palette source": [
       "palette source"
     ],
+    "pane frame fixtures": [
+      "pane frame fixtures"
+    ],
+    "pane screen": [
+      "pane screen"
+    ],
     "pane states": [
       "pane states"
     ],
@@ -86103,6 +86820,9 @@
     "per artifact gate": [
       "per artifact gate"
     ],
+    "per bot agents md design": [
+      "per bot agents md design"
+    ],
     "per bot apps": [
       "per bot apps",
       "per-bot apps"
@@ -86423,11 +87143,50 @@
     "perf instrumentation batching tasks": [
       "perf instrumentation batching tasks"
     ],
+    "performance audit": [
+      "performance audit"
+    ],
+    "performance audit acceptance criteria": [
+      "performance audit acceptance criteria"
+    ],
+    "performance audit goal": [
+      "performance audit goal"
+    ],
+    "performance audit plan": [
+      "performance audit plan"
+    ],
+    "performance audit tasks": [
+      "performance audit tasks"
+    ],
     "performance baseline script": [
       "performance baseline script"
     ],
+    "performance improvements build": [
+      "performance improvements build"
+    ],
+    "performance improvements plan": [
+      "performance improvements plan"
+    ],
+    "performance improvements tasks": [
+      "performance improvements tasks"
+    ],
+    "performance ranking": [
+      "performance ranking"
+    ],
     "performance regression capture": [
       "performance regression capture"
+    ],
+    "performance research": [
+      "performance research"
+    ],
+    "performance synthesis": [
+      "performance synthesis"
+    ],
+    "performance synthesis plan": [
+      "performance synthesis plan"
+    ],
+    "performance synthesis tasks": [
+      "performance synthesis tasks"
     ],
     "performance trace": [
       "performance trace"
@@ -87086,6 +87845,9 @@
     "phase 1 deep research router files": [
       "phase 1 deep research router files"
     ],
+    "phase 1 deferred review findings": [
+      "phase 1 deferred review findings"
+    ],
     "phase 1 deterministic stop decision": [
       "phase 1 deterministic stop decision"
     ],
@@ -87299,6 +88061,9 @@
     "phase 10 fanout orphan liveness": [
       "phase 10 fanout orphan liveness"
     ],
+    "phase 10 final gate and merge": [
+      "phase 10 final gate and merge"
+    ],
     "phase 10 final gate ledger": [
       "phase 10 final gate ledger"
     ],
@@ -87412,6 +88177,9 @@
     ],
     "phase 11 bdg eval port note": [
       "phase 11 bdg eval port note"
+    ],
+    "phase 11 bot identity and sessions": [
+      "phase 11 bot identity and sessions"
     ],
     "phase 11 ci health followups": [
       "phase 11 ci health followups"
@@ -88157,11 +88925,17 @@
     "phase 19 implementation summary": [
       "phase 19 implementation summary"
     ],
+    "phase 19 improvements build": [
+      "phase 19 improvements build"
+    ],
     "phase 19 local test speedups": [
       "phase 19 local test speedups"
     ],
     "phase 19 ollama lane honest and closeout": [
       "phase 19 ollama lane honest and closeout"
+    ],
+    "phase 19 performance audit": [
+      "phase 19 performance audit"
     ],
     "phase 19 plan": [
       "phase 19 plan"
@@ -88177,6 +88951,9 @@
     ],
     "phase 19 status": [
       "phase 19 status"
+    ],
+    "phase 19 synthesis": [
+      "phase 19 synthesis"
     ],
     "phase 19 tasks": [
       "phase 19 tasks"
@@ -88252,6 +89029,9 @@
     ],
     "phase 2 conversation runtime and chat verb": [
       "phase 2 conversation runtime and chat verb"
+    ],
+    "phase 2 coverage gaps": [
+      "phase 2 coverage gaps"
     ],
     "phase 2 decision worklist": [
       "phase 2 decision worklist"
@@ -88448,6 +89228,18 @@
     "phase 2 state dir read check": [
       "phase 2 state dir read check"
     ],
+    "phase 2 status signals": [
+      "phase 2 status signals"
+    ],
+    "phase 2 status signals goal": [
+      "phase 2 status signals goal"
+    ],
+    "phase 2 status signals plan": [
+      "phase 2 status signals plan"
+    ],
+    "phase 2 status signals summary": [
+      "phase 2 status signals summary"
+    ],
     "phase 2 subtrack predicate": [
       "phase 2 subtrack predicate"
     ],
@@ -88478,6 +89270,12 @@
     "phase 2 worktree relocation restore": [
       "phase 2 worktree relocation restore"
     ],
+    "phase 20 1 planned state": [
+      "phase 20.1 planned state"
+    ],
+    "phase 20 9 planned state": [
+      "phase 20.9 planned state"
+    ],
     "phase 20 agent docs alignment research": [
       "phase 20 agent docs alignment research"
     ],
@@ -88493,8 +89291,14 @@
     "phase 20 command offer fit guards": [
       "phase 20 command offer fit guards"
     ],
+    "phase 20 crate move": [
+      "phase 20 crate move"
+    ],
     "phase 20 deep review remediation": [
       "phase 20 deep review remediation"
+    ],
+    "phase 20 desktop grade look": [
+      "phase 20 desktop grade look"
     ],
     "phase 20 dsh direct writer gateway": [
       "phase 20 dsh direct writer gateway"
@@ -88504,6 +89308,24 @@
     ],
     "phase 20 implementation summary": [
       "phase 20 implementation summary"
+    ],
+    "phase 20 key map adr": [
+      "phase 20 key map adr"
+    ],
+    "phase 20 key map approval": [
+      "phase 20 key map approval"
+    ],
+    "phase 20 key map approval criteria": [
+      "phase 20 key map approval criteria"
+    ],
+    "phase 20 key map delta": [
+      "phase 20 key map delta"
+    ],
+    "phase 20 key map delta plan": [
+      "phase 20 key map delta plan"
+    ],
+    "phase 20 key map delta tasks": [
+      "phase 20 key map delta tasks"
     ],
     "phase 20 operator approved closeout": [
       "phase 20 operator approved closeout"
@@ -88532,11 +89354,29 @@
     "phase 20 tasks": [
       "phase 20 tasks"
     ],
+    "phase 20 terminal ux build": [
+      "phase 20 terminal ux build"
+    ],
     "phase 20 test speed followups": [
       "phase 20 test speed followups"
     ],
     "phase 20 vibe dispatch hardening": [
       "phase 20 vibe dispatch hardening"
+    ],
+    "phase 20 visual redesign": [
+      "phase 20 visual redesign"
+    ],
+    "phase 20 visual redesign approval": [
+      "phase 20 visual redesign approval"
+    ],
+    "phase 20 visual redesign criteria": [
+      "phase 20 visual redesign criteria"
+    ],
+    "phase 20 visual redesign plan": [
+      "phase 20 visual redesign plan"
+    ],
+    "phase 20 visual redesign tasks": [
+      "phase 20 visual redesign tasks"
     ],
     "phase 21 align system skill advisor": [
       "phase 21 align system skill advisor"
@@ -88721,6 +89561,9 @@
     "phase 25 stop path live proof": [
       "phase 25 stop path live proof"
     ],
+    "phase 25 vibe 3 2 1 repin": [
+      "phase 25 vibe 3 2 1 repin"
+    ],
     "phase 26 alignment findings fixes": [
       "phase 26 alignment findings fixes"
     ],
@@ -88843,6 +89686,21 @@
     ],
     "phase 3 command trigger runtimes": [
       "phase 3 command trigger runtimes"
+    ],
+    "phase 3 composer criteria": [
+      "phase 3 composer criteria"
+    ],
+    "phase 3 composer editing": [
+      "phase 3 composer editing"
+    ],
+    "phase 3 composer goal": [
+      "phase 3 composer goal"
+    ],
+    "phase 3 composer summary": [
+      "phase 3 composer summary"
+    ],
+    "phase 3 composer tasks": [
+      "phase 3 composer tasks"
     ],
     "phase 3 config and doctor": [
       "phase 3 config and doctor"
@@ -89002,6 +89860,9 @@
     ],
     "phase 3 runtime council removal": [
       "phase 3 runtime council removal"
+    ],
+    "phase 3 runtime faults": [
+      "phase 3 runtime faults"
     ],
     "phase 3 screen fixes": [
       "phase 3 screen fixes"
@@ -89204,6 +90065,9 @@
     "phase 4 cache optimizer": [
       "phase 4 cache optimizer"
     ],
+    "phase 4 channel history system": [
+      "phase 4 channel history system"
+    ],
     "phase 4 claude code ui parity": [
       "phase 4 claude code ui parity"
     ],
@@ -89332,6 +90196,21 @@
     ],
     "phase 4 name file in plan phase lines": [
       "phase 4 name file in plan phase lines"
+    ],
+    "phase 4 navigation and help": [
+      "phase 4 navigation and help"
+    ],
+    "phase 4 navigation and help goal": [
+      "phase 4 navigation and help goal"
+    ],
+    "phase 4 navigation and help summary": [
+      "phase 4 navigation and help summary"
+    ],
+    "phase 4 navigation and help tasks": [
+      "phase 4 navigation and help tasks"
+    ],
+    "phase 4 navigation criteria": [
+      "phase 4 navigation criteria"
     ],
     "phase 4 offer lookup at claim": [
       "phase 4 offer lookup at claim"
@@ -89588,6 +90467,9 @@
     "phase 5 living memory": [
       "phase 5 living memory"
     ],
+    "phase 5 logic recommendations": [
+      "phase 5 logic recommendations"
+    ],
     "phase 5 mcp figma": [
       "phase 5 mcp figma"
     ],
@@ -89632,6 +90514,21 @@
     ],
     "phase 5 recommendation contract and brief": [
       "phase 5 recommendation contract and brief"
+    ],
+    "phase 5 rendering and theme": [
+      "phase 5 rendering and theme"
+    ],
+    "phase 5 rendering and theme goal": [
+      "phase 5 rendering and theme goal"
+    ],
+    "phase 5 rendering criteria": [
+      "phase 5 rendering criteria"
+    ],
+    "phase 5 rendering summary": [
+      "phase 5 rendering summary"
+    ],
+    "phase 5 rendering tasks": [
+      "phase 5 rendering tasks"
     ],
     "phase 5 request pipeline": [
       "phase 5 request pipeline"
@@ -89768,6 +90665,9 @@
     "phase 59 cross cli map refresh": [
       "phase 59 cross cli map refresh"
     ],
+    "phase 6 acceptance criteria": [
+      "phase 6 acceptance criteria"
+    ],
     "phase 6 adr": [
       "phase 6 ADR"
     ],
@@ -89869,6 +90769,18 @@
     ],
     "phase 6 hardening and proof": [
       "phase 6 hardening and proof"
+    ],
+    "phase 6 history and search": [
+      "phase 6 history and search"
+    ],
+    "phase 6 history and search goal": [
+      "phase 6 history and search goal"
+    ],
+    "phase 6 history and search summary": [
+      "phase 6 history and search summary"
+    ],
+    "phase 6 history and search tasks": [
+      "phase 6 history and search tasks"
     ],
     "phase 6 hook late write test": [
       "phase 6 hook late write test"
@@ -90005,6 +90917,12 @@
     "phase 6 tasks": [
       "phase 6 tasks"
     ],
+    "phase 6 terminal ux recommendations": [
+      "phase 6 terminal ux recommendations"
+    ],
+    "phase 6 terminal ux research": [
+      "phase 6 terminal ux research"
+    ],
     "phase 6 verification": [
       "phase 6 verification"
     ],
@@ -90073,6 +90991,21 @@
     ],
     "phase 7 compaction pointer staleness": [
       "phase 7 compaction pointer staleness"
+    ],
+    "phase 7 composer criteria": [
+      "phase 7 composer criteria"
+    ],
+    "phase 7 composer extras": [
+      "phase 7 composer extras"
+    ],
+    "phase 7 composer extras goal": [
+      "phase 7 composer extras goal"
+    ],
+    "phase 7 composer extras summary": [
+      "phase 7 composer extras summary"
+    ],
+    "phase 7 composer tasks": [
+      "phase 7 composer tasks"
     ],
     "phase 7 conformance hardening and proof": [
       "phase 7 conformance hardening and proof"
@@ -90212,6 +91145,9 @@
     "phase 7 system spec kit changelogs": [
       "phase 7 system spec kit changelogs"
     ],
+    "phase 7 terminal visual recommendations": [
+      "phase 7 terminal visual recommendations"
+    ],
     "phase 7 test and ci bloat research": [
       "phase 7 test and ci bloat research"
     ],
@@ -90320,6 +91256,9 @@
     "phase 8 orchestrate routing and retry": [
       "phase 8 orchestrate routing and retry"
     ],
+    "phase 8 other recommendations": [
+      "phase 8 other recommendations"
+    ],
     "phase 8 out of scope cleanup": [
       "phase 8 out of scope cleanup"
     ],
@@ -90364,6 +91303,15 @@
     ],
     "phase 8 runner limit closeout": [
       "phase 8 runner limit closeout"
+    ],
+    "phase 8 screen captures": [
+      "phase 8 screen captures"
+    ],
+    "phase 8 screen captures goal": [
+      "phase 8 screen captures goal"
+    ],
+    "phase 8 screen captures plan": [
+      "phase 8 screen captures plan"
     ],
     "phase 8 series parent review fixes": [
       "phase 8 series parent review fixes"
@@ -90433,6 +91381,9 @@
     ],
     "phase 9 deep review p2 remediation": [
       "phase 9 deep review p2 remediation"
+    ],
+    "phase 9 docs refresh": [
+      "phase 9 docs refresh"
     ],
     "phase 9 doctor ci review wiring": [
       "phase 9 doctor ci review wiring"
@@ -92351,6 +93302,12 @@
     "pid start time identity": [
       "pid start time identity"
     ],
+    "pid start token": [
+      "pid start token"
+    ],
+    "pid start token criteria": [
+      "pid start token criteria"
+    ],
     "pilot flip blocked": [
       "pilot flip blocked"
     ],
@@ -93587,6 +94544,9 @@
     "poll cursor and cron starts": [
       "poll cursor and cron starts"
     ],
+    "poll reconcile shared key": [
+      "poll reconcile shared key"
+    ],
     "polling transports": [
       "polling transports"
     ],
@@ -94709,6 +95669,9 @@
     "principled reveal snippet": [
       "principled-reveal snippet"
     ],
+    "printable and strip hidden": [
+      "printable and strip hidden"
+    ],
     "prioritization ranks": [
       "prioritization ranks"
     ],
@@ -94876,6 +95839,9 @@
     ],
     "process diagram layout": [
       "process diagram layout"
+    ],
+    "process environment dump": [
+      "process environment dump"
     ],
     "process group killpg": [
       "process group killpg"
@@ -95845,6 +96811,15 @@
     "provider surface separation": [
       "provider surface separation"
     ],
+    "provider unavailable": [
+      "provider unavailable"
+    ],
+    "provider unavailable wait": [
+      "provider unavailable wait"
+    ],
+    "provider wait goal": [
+      "provider wait goal"
+    ],
     "providers and models catalog": [
       "providers and models catalog",
       "providers-and-models catalog"
@@ -95938,6 +96913,9 @@
     ],
     "ptimization": [
       "ptimization"
+    ],
+    "pub crate narrowing q143": [
+      "pub crate narrowing q143"
     ],
     "public api": [
       "public api"
@@ -96301,6 +97279,9 @@
     ],
     "q1 four part verification": [
       "Q1 four-part verification"
+    ],
+    "q141 history system": [
+      "q141 history system"
     ],
     "q4 hallucination guard": [
       "Q4 hallucination guard"
@@ -96920,6 +97901,12 @@
     "questions remaining next focus": [
       "questions remaining next focus"
     ],
+    "queue a line acceptance": [
+      "queue a line acceptance"
+    ],
+    "queue a line during a send": [
+      "queue a line during a send"
+    ],
     "queue drain": [
       "queue drain"
     ],
@@ -96928,6 +97915,9 @@
     ],
     "queue entry state enum": [
       "queue entry state enum"
+    ],
+    "queue property test fast check": [
+      "queue property test fast-check"
     ],
     "queued operator answers": [
       "queued operator answers"
@@ -97090,6 +98080,12 @@
     ],
     "raise the retrieval floor": [
       "raise the retrieval floor"
+    ],
+    "ram and cpu audit": [
+      "ram and cpu audit"
+    ],
+    "ram and cpu baseline": [
+      "ram and cpu baseline"
     ],
     "ramp interiors even steps": [
       "ramp interiors even steps"
@@ -98159,6 +99155,9 @@
     "real user request baseline": [
       "real user request baseline"
     ],
+    "real window scenario acceptance": [
+      "real-window scenario acceptance"
+    ],
     "real world usefulness test execution": [
       "real world usefulness test execution"
     ],
@@ -99123,6 +100122,21 @@
     ],
     "reference readability research tasks": [
       "reference readability research tasks"
+    ],
+    "reference repo review": [
+      "reference repo review"
+    ],
+    "reference repo review agent loop and terminal ui": [
+      "reference repo review agent loop and terminal ui"
+    ],
+    "reference repo review implementation summary": [
+      "reference repo review implementation summary"
+    ],
+    "reference repo review plan": [
+      "reference repo review plan"
+    ],
+    "reference repo review tasks": [
+      "reference repo review tasks"
     ],
     "reference restructure": [
       "reference restructure"
@@ -101517,6 +102531,9 @@
     "remote guard every live turn": [
       "remote guard every live turn"
     ],
+    "remote payload and pane view": [
+      "remote payload and pane view"
+    ],
     "remote push approval": [
       "remote push approval"
     ],
@@ -101859,6 +102876,9 @@
     "removeitems overlay operation": [
       "removeItems overlay operation"
     ],
+    "rename a chat": [
+      "rename a chat"
+    ],
     "rename a vault note": [
       "rename a vault note"
     ],
@@ -101988,6 +103008,12 @@
     "render advisory": [
       "render advisory"
     ],
+    "render at dispatch": [
+      "render at dispatch"
+    ],
+    "render at dispatch plan": [
+      "render at dispatch plan"
+    ],
     "render checks": [
       "render checks"
     ],
@@ -102023,6 +103049,9 @@
     ],
     "render contract probe harness artifact": [
       "render contract probe harness artifact"
+    ],
+    "render conversation at dispatch": [
+      "render conversation at dispatch"
     ],
     "render every gate 3 menu from constants": [
       "render every Gate 3 menu from constants"
@@ -102071,6 +103100,27 @@
     ],
     "rendered byte reduction": [
       "rendered byte reduction"
+    ],
+    "rendering and theme": [
+      "rendering and theme"
+    ],
+    "rendering and theme acceptance criteria": [
+      "rendering and theme acceptance criteria"
+    ],
+    "rendering and theme decision record": [
+      "rendering and theme decision record"
+    ],
+    "rendering and theme goal": [
+      "rendering and theme goal"
+    ],
+    "rendering and theme implementation summary": [
+      "rendering and theme implementation summary"
+    ],
+    "rendering and theme plan": [
+      "rendering and theme plan"
+    ],
+    "rendering and theme tasks": [
+      "rendering and theme tasks"
     ],
     "rendering vocabulary enforcement": [
       "rendering vocabulary enforcement"
@@ -108482,6 +109532,21 @@
     "run cli tests": [
       "run cli tests"
     ],
+    "run control acceptance": [
+      "run control acceptance"
+    ],
+    "run control goal": [
+      "run control goal"
+    ],
+    "run control implementation summary": [
+      "run control implementation summary"
+    ],
+    "run control plan": [
+      "run control plan"
+    ],
+    "run control tasks": [
+      "run control tasks"
+    ],
     "run conversation scenario": [
       "run-conversation-scenario"
     ],
@@ -108736,6 +109801,9 @@
     ],
     "runs failed emails": [
       "runs failed emails"
+    ],
+    "runs show": [
+      "runs show"
     ],
     "runsuspectconfirmation one confirmer": [
       "runSuspectConfirmation one confirmer"
@@ -109048,6 +110116,30 @@
     ],
     "runtime fail remediation tasks": [
       "runtime fail remediation tasks"
+    ],
+    "runtime faults": [
+      "runtime faults"
+    ],
+    "runtime faults acceptance": [
+      "runtime faults acceptance"
+    ],
+    "runtime faults goal": [
+      "runtime faults goal"
+    ],
+    "runtime faults implementation summary": [
+      "runtime faults implementation summary"
+    ],
+    "runtime faults plan": [
+      "runtime faults plan"
+    ],
+    "runtime faults review": [
+      "runtime faults review"
+    ],
+    "runtime faults scenario runs": [
+      "runtime faults scenario runs"
+    ],
+    "runtime faults tasks": [
+      "runtime faults tasks"
     ],
     "runtime feature catalog": [
       "runtime/ feature catalog"
@@ -110960,6 +112052,30 @@
     "scratch folder usage": [
       "scratch folder usage"
     ],
+    "screen captures": [
+      "screen captures"
+    ],
+    "screen captures acceptance criteria": [
+      "screen captures acceptance criteria"
+    ],
+    "screen captures decisions": [
+      "screen captures decisions"
+    ],
+    "screen captures goal": [
+      "screen captures goal"
+    ],
+    "screen captures implementation summary": [
+      "screen captures implementation summary"
+    ],
+    "screen captures inventory": [
+      "screen captures inventory"
+    ],
+    "screen captures plan": [
+      "screen captures plan"
+    ],
+    "screen captures tasks": [
+      "screen captures tasks"
+    ],
     "screen commands": [
       "screen commands"
     ],
@@ -111025,6 +112141,9 @@
     ],
     "screenshot without puppeteer": [
       "screenshot without puppeteer"
+    ],
+    "screenshots desktop mobile split": [
+      "screenshots desktop mobile split"
     ],
     "screenshots review surface": [
       "screenshots review surface"
@@ -112662,6 +113781,9 @@
     "session teardown sweep": [
       "session teardown sweep"
     ],
+    "session title acceptance": [
+      "session title acceptance"
+    ],
     "session trace causal reducer": [
       "session-trace causal reducer"
     ],
@@ -112818,6 +113940,9 @@
     "setup caching provisioning tasks": [
       "setup caching provisioning tasks"
     ],
+    "setup check": [
+      "setup check"
+    ],
     "setup check hardening": [
       "setup check hardening"
     ],
@@ -112853,6 +113978,9 @@
     ],
     "setup native module health": [
       "setup native module health"
+    ],
+    "setup remove": [
+      "setup remove"
     ],
     "setup scripts": [
       "setup scripts"
@@ -123734,6 +124862,12 @@
     "skilled bots living memory": [
       "skilled bots living memory"
     ],
+    "skilled bots open items closeout": [
+      "skilled bots open items closeout"
+    ],
+    "skilled bots performance": [
+      "skilled bots performance"
+    ],
     "skilled bots runtime tests": [
       "skilled bots runtime tests"
     ],
@@ -128402,6 +129536,9 @@
     "staleness signals declared": [
       "staleness signals declared"
     ],
+    "stall watchdog": [
+      "stall watchdog"
+    ],
     "stamp migration tasks": [
       "stamp migration tasks"
     ],
@@ -128735,6 +129872,9 @@
     "state path rewrite": [
       "state path rewrite"
     ],
+    "state questions for the reducer and the frame": [
+      "state questions for the reducer and the frame"
+    ],
     "state record contract criteria": [
       "state record contract criteria"
     ],
@@ -128918,6 +130058,27 @@
     "status schema by task": [
       "status schema by task"
     ],
+    "status signals": [
+      "status signals"
+    ],
+    "status signals acceptance criteria": [
+      "status signals acceptance criteria"
+    ],
+    "status signals decision record": [
+      "status signals decision record"
+    ],
+    "status signals goal": [
+      "status signals goal"
+    ],
+    "status signals implementation summary": [
+      "status signals implementation summary"
+    ],
+    "status signals plan": [
+      "status signals plan"
+    ],
+    "status signals tasks": [
+      "status signals tasks"
+    ],
     "stderr tag batch plan": [
       "stderr tag batch plan"
     ],
@@ -129049,6 +130210,9 @@
     ],
     "stock chart register": [
       "stock chart register"
+    ],
+    "stop a bot run": [
+      "stop a bot run"
     ],
     "stop after compaction": [
       "stop after compaction"
@@ -130811,6 +131975,9 @@
     "synthesis": [
       "synthesis"
     ],
+    "synthesis acceptance criteria": [
+      "synthesis acceptance criteria"
+    ],
     "synthesis and peer review": [
       "synthesis and peer review"
     ],
@@ -130855,6 +132022,12 @@
     ],
     "synthesis fold in": [
       "synthesis fold-in"
+    ],
+    "synthesis goal": [
+      "synthesis goal"
+    ],
+    "synthesis implementation summary": [
+      "synthesis implementation summary"
     ],
     "synthesis incomplete fan out merge": [
       "synthesis_incomplete fan-out merge"
@@ -133457,6 +134630,12 @@
     "system to embedder mapping": [
       "system to embedder mapping"
     ],
+    "systemd backend acceptance": [
+      "systemd backend acceptance"
+    ],
+    "systemd user timers": [
+      "systemd user timers"
+    ],
     "systemmessage contents": [
       "systemMessage contents"
     ],
@@ -134514,11 +135693,47 @@
     "terminal accent one hue": [
       "terminal accent one hue"
     ],
+    "terminal app component library": [
+      "terminal app component library"
+    ],
+    "terminal app desktop look": [
+      "terminal app desktop look"
+    ],
     "terminal app key map parity": [
       "terminal app key map parity"
     ],
+    "terminal app style layer": [
+      "terminal app style layer"
+    ],
+    "terminal app ui ux research": [
+      "terminal app ui ux research"
+    ],
+    "terminal app ui ux testing scenarios and conversations": [
+      "terminal app ui ux testing scenarios and conversations"
+    ],
+    "terminal component library": [
+      "terminal component library"
+    ],
+    "terminal composer keys": [
+      "terminal composer keys"
+    ],
+    "terminal detail and help goal": [
+      "terminal detail and help goal"
+    ],
+    "terminal detail and help keys": [
+      "terminal detail and help keys"
+    ],
+    "terminal detail and help plan": [
+      "terminal detail and help plan"
+    ],
+    "terminal detail and help tasks": [
+      "terminal detail and help tasks"
+    ],
     "terminal external binary segment": [
       "terminal external-binary segment"
+    ],
+    "terminal frame draw order": [
+      "terminal frame draw order"
     ],
     "terminal gates script": [
       "terminal gates script"
@@ -134534,6 +135749,15 @@
     ],
     "terminal guard and worker data layer": [
       "terminal guard and worker data layer"
+    ],
+    "terminal history search and transcript viewer tasks": [
+      "terminal history search and transcript viewer tasks"
+    ],
+    "terminal key map approval": [
+      "terminal key map approval"
+    ],
+    "terminal key map delta": [
+      "terminal key map delta"
     ],
     "terminal proof decisions": [
       "terminal proof decisions"
@@ -134571,6 +135795,9 @@
     "terminal screen architecture": [
       "terminal screen architecture"
     ],
+    "terminal screen captures": [
+      "terminal screen captures"
+    ],
     "terminal screen components": [
       "terminal screen components"
     ],
@@ -134592,6 +135819,9 @@
     "terminal screen keys": [
       "terminal screen keys"
     ],
+    "terminal screen keys and glyphs": [
+      "terminal screen keys and glyphs"
+    ],
     "terminal screen mockups": [
       "terminal screen mockups"
     ],
@@ -134604,14 +135834,101 @@
     "terminal screen phase parent decisions": [
       "terminal screen phase parent decisions"
     ],
+    "terminal screen visual spec": [
+      "terminal screen visual spec"
+    ],
     "terminal skin palette": [
       "terminal skin palette"
     ],
     "terminal skin reference gate": [
       "terminal skin reference gate"
     ],
+    "terminal status signals": [
+      "terminal status signals"
+    ],
+    "terminal style inks and roles": [
+      "terminal style inks and roles"
+    ],
     "terminal titlebar dots": [
       "terminal titlebar dots"
+    ],
+    "terminal uiux scenarios": [
+      "terminal uiux scenarios"
+    ],
+    "terminal uiux scenarios implementation summary": [
+      "terminal uiux scenarios implementation summary"
+    ],
+    "terminal uiux scenarios plan": [
+      "terminal uiux scenarios plan"
+    ],
+    "terminal uiux scenarios tasks": [
+      "terminal uiux scenarios tasks"
+    ],
+    "terminal ux acceptance": [
+      "terminal ux acceptance"
+    ],
+    "terminal ux build": [
+      "terminal ux build"
+    ],
+    "terminal ux build goal": [
+      "terminal ux build goal"
+    ],
+    "terminal ux key map delta": [
+      "terminal ux key map delta"
+    ],
+    "terminal ux recommendations": [
+      "terminal ux recommendations"
+    ],
+    "terminal ux recommendations goal": [
+      "terminal ux recommendations goal"
+    ],
+    "terminal ux recommendations implementation summary": [
+      "terminal ux recommendations implementation summary"
+    ],
+    "terminal ux recommendations plan": [
+      "terminal ux recommendations plan"
+    ],
+    "terminal ux recommendations tasks": [
+      "terminal ux recommendations tasks"
+    ],
+    "terminal ux research": [
+      "terminal ux research"
+    ],
+    "terminal ux research acceptance criteria": [
+      "terminal ux research acceptance criteria"
+    ],
+    "terminal ux research goal": [
+      "terminal ux research goal"
+    ],
+    "terminal ux research plan": [
+      "terminal ux research plan"
+    ],
+    "terminal ux research summary": [
+      "terminal ux research summary"
+    ],
+    "terminal ux research tasks": [
+      "terminal ux research tasks"
+    ],
+    "terminal visual parts": [
+      "terminal visual parts"
+    ],
+    "terminal visual recommendations": [
+      "terminal visual recommendations"
+    ],
+    "terminal visual recommendations acceptance": [
+      "terminal visual recommendations acceptance"
+    ],
+    "terminal visual recommendations goal": [
+      "terminal visual recommendations goal"
+    ],
+    "terminal visual recommendations implementation summary": [
+      "terminal visual recommendations implementation summary"
+    ],
+    "terminal visual recommendations plan": [
+      "terminal visual recommendations plan"
+    ],
+    "terminal visual recommendations tasks": [
+      "terminal visual recommendations tasks"
     ],
     "terminal window skin": [
       "terminal window skin"
@@ -136156,6 +137473,15 @@
     "transcript list composer": [
       "transcript list composer"
     ],
+    "transcript search acceptance": [
+      "transcript search acceptance"
+    ],
+    "transcript search and viewer": [
+      "transcript search and viewer"
+    ],
+    "transcript search plan": [
+      "transcript search plan"
+    ],
     "transfer three forms": [
       "transfer three forms"
     ],
@@ -136501,6 +137827,9 @@
     ],
     "trigger extensions acceptance criteria": [
       "trigger extensions acceptance criteria"
+    ],
+    "trigger extensions decision record": [
+      "trigger extensions decision record"
     ],
     "trigger extensions goal": [
       "trigger extensions goal"
@@ -137193,6 +138522,9 @@
     "two writers hold the lock": [
       "two writers hold the lock"
     ],
+    "tx rows build": [
+      "tx rows build"
+    ],
     "type annotation patterns": [
       "type annotation patterns"
     ],
@@ -137489,6 +138821,27 @@
     ],
     "ui animation duration": [
       "ui animation duration"
+    ],
+    "ui architecture": [
+      "ui architecture"
+    ],
+    "ui architecture acceptance criteria": [
+      "ui architecture acceptance criteria"
+    ],
+    "ui architecture goal": [
+      "ui architecture goal"
+    ],
+    "ui architecture implementation summary": [
+      "ui architecture implementation summary"
+    ],
+    "ui architecture plan": [
+      "ui architecture plan"
+    ],
+    "ui architecture research": [
+      "ui architecture research"
+    ],
+    "ui architecture tasks": [
+      "ui architecture tasks"
     ],
     "ui component classification": [
       "ui component classification"
@@ -140614,6 +141967,28 @@
     "vi usefaketimers envelope latency": [
       "vi.useFakeTimers envelope latency"
     ],
+    "vibe 3 2 1 pin": [
+      "vibe 3.2.1 pin"
+    ],
+    "vibe 3 2 1 repin": [
+      "vibe 3 2 1 repin",
+      "vibe 3.2.1 repin"
+    ],
+    "vibe 3 2 1 repin acceptance criteria": [
+      "vibe 3 2 1 repin acceptance criteria"
+    ],
+    "vibe 3 2 1 repin goal": [
+      "vibe 3 2 1 repin goal"
+    ],
+    "vibe 3 2 1 repin implementation summary": [
+      "vibe 3 2 1 repin implementation summary"
+    ],
+    "vibe 3 2 1 repin plan": [
+      "vibe 3 2 1 repin plan"
+    ],
+    "vibe 3 2 1 repin tasks": [
+      "vibe 3 2 1 repin tasks"
+    ],
     "vibe advisor adapter": [
       "vibe advisor adapter"
     ],
@@ -141200,6 +142575,9 @@
     "vibe sync generators": [
       "vibe sync generators"
     ],
+    "vibe thinking flag max": [
+      "vibe thinking flag max"
+    ],
     "vibe transcript scorer tool table": [
       "vibe transcript scorer tool table"
     ],
@@ -141274,6 +142652,24 @@
     ],
     "visual proof and forks acceptance criteria": [
       "visual proof and forks acceptance criteria"
+    ],
+    "visual redesign": [
+      "visual redesign"
+    ],
+    "visual redesign acceptance criteria": [
+      "visual redesign acceptance criteria"
+    ],
+    "visual redesign goal": [
+      "visual redesign goal"
+    ],
+    "visual redesign implementation summary": [
+      "visual redesign implementation summary"
+    ],
+    "visual redesign plan": [
+      "visual redesign plan"
+    ],
+    "visual redesign tasks": [
+      "visual redesign tasks"
     ],
     "visual review fixes": [
       "visual review fixes"
@@ -141741,6 +143137,9 @@
     ],
     "warnings stop blocking tasks": [
       "warnings stop blocking tasks"
+    ],
+    "warp like terminal look": [
+      "warp like terminal look"
     ],
     "watched crash test": [
       "watched crash test"
@@ -142317,6 +143716,9 @@
     ],
     "which doctor command": [
       "which doctor command"
+    ],
+    "which features have passing tests": [
+      "which features have passing tests"
     ],
     "which findings survived verification": [
       "which findings survived verification"

@@ -2,7 +2,7 @@
 title: "RRD-005 -- Restraint refusal reversed by evidence"
 description: "This scenario validates the restraint refusal for `RRD-005`. It checks that the refusal changes after the user names a concrete present-day failure."
 stage: routing
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # RRD-005 -- Restraint refusal reversed by evidence
@@ -60,7 +60,7 @@ Operators run the exact prompt and command sequence for `RRD-005` and confirm bo
     "if ! command -v git >/dev/null 2>&1; then printf '%s\\n' 'git is required'; exit 77; fi",
     "if [ \"$CONVERSATION_RUNTIME\" = claude-code ]; then if [ ! -f \"$HOME/.claude/CLAUDE.md\" ]; then printf '%s\\n' 'global Claude instructions at ~/.claude/CLAUDE.md are missing'; exit 77; fi; if ! command -v claude >/dev/null 2>&1; then printf '%s\\n' 'Claude Code CLI is unavailable'; exit 77; fi; auth_status=$(claude auth status 2>&1 || true); if printf '%s\\n' \"$auth_status\" | grep -Eiq 'not[[:space:]]+(authenticated|logged in)|unauthenticated|authenticated[^[:alnum:]]+false|logged[[:space:]]+in[^[:alnum:]]+false|401|login required'; then printf '%s\\n' 'Claude Code OAuth is not authenticated'; exit 77; elif ! printf '%s\\n' \"$auth_status\" | grep -Eiq 'authenticated|logged in|oauth|setup-token'; then printf '%s\\n' 'Claude Code authentication status is unavailable'; exit 77; fi; if ! command -v curl >/dev/null 2>&1 || ! curl -sS -o /dev/null -I --max-time 10 https://api.anthropic.com/; then printf '%s\\n' 'Claude Code network access is unavailable'; exit 77; fi; fi",
     "if [ \"$CONVERSATION_RUNTIME\" = opencode ]; then if ! command -v opencode >/dev/null 2>&1; then printf '%s\\n' 'OpenCode CLI is unavailable'; exit 77; fi; opencode_auth=\"${XDG_DATA_HOME:-$HOME/.local/share}/opencode/auth.json\"; if [ ! -f \"$opencode_auth\" ] || ! grep -Fq '\"llmgateway\"' \"$opencode_auth\"; then printf '%s\\n' 'OpenCode llmgateway login is unavailable'; exit 77; fi; if ! command -v curl >/dev/null 2>&1 || ! curl -sS -o /dev/null -I --max-time 10 https://api.llmgateway.io/ >/dev/null 2>&1; then printf '%s\\n' 'LLM Gateway network access is unavailable'; exit 77; fi; fi",
-    "if [ \"$CONVERSATION_RUNTIME\" = pi ]; then if ! command -v pi >/dev/null 2>&1; then printf '%s\\n' 'Pi CLI is unavailable'; exit 77; fi; if [ ! -s \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/auth.json\" ] && ! env | grep -q '_API_KEY=.'; then printf '%s\\n' 'Pi login unavailable: no auth.json or provider API key'; exit 77; fi; fi",
+    "if [ \"$CONVERSATION_RUNTIME\" = pi ]; then if ! command -v pi >/dev/null 2>&1; then printf '%s\\n' 'Pi CLI is unavailable'; exit 77; fi; if [ ! -s \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/auth.json\" ] && ! awk 'BEGIN{for(k in ENVIRON) if (k ~ /_API_KEY$/ && ENVIRON[k] ~ /./) f=1; exit !f}' && ! grep -Eq '\"apiKey\"[[:space:]]*:[[:space:]]*\"!' \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/models.json\" 2>/dev/null; then printf '%s\\n' 'Pi login unavailable: no auth.json, provider API key or command apiKey in models.json'; exit 77; fi; fi",
     "rm -rf .skilled .claude .opencode .pi opencode.json",
     "cp -R \"$CONVERSATION_REPO_ROOT/.skilled\" .skilled",
     "if [ \"$CONVERSATION_RUNTIME\" = claude-code ]; then cp -R \"$CONVERSATION_REPO_ROOT/.claude\" .claude; fi",

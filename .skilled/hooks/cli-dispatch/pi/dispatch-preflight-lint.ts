@@ -515,7 +515,16 @@ export default function dispatchPreflightLint(pi: ExtensionAPI): void {
         if (inspection.kind === 'ambiguous') return 'ambiguous';
         return resolved.some((packet) => packet.skill !== inspection.executor) ? 'ambiguous' : 'direct';
       })();
-      if (effectiveKind === 'none') return;
+      if (effectiveKind === 'none') {
+        // No dispatch to lint, but a command that prints a process environment is still refused.
+        const dump = lint.evaluateProcessEnvDump(command);
+        if (!dump) return;
+        return {
+          block: true,
+          reason: `Dispatch blocked by ${dump.skill} hard-rule(s):\n` +
+            dump.violations.map((violation) => `  • [${violation.id}] ${violation.message}`).join('\n'),
+        };
+      }
 
       const dispatchSkill = effectiveKind === 'direct'
         ? (inspection.kind === 'direct' ? inspection.executor : resolved[0].skill)

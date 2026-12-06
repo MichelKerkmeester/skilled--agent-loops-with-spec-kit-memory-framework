@@ -8,7 +8,7 @@ trigger_phrases:
   - "opencode circular dispatch refusal"
 importance_tier: important
 contextType: implementation
-version: 1.4.3.0
+version: 1.4.4.0
 ---
 
 # OpenCode CLI - Self-Invocation Guard (ADR-001)
@@ -40,8 +40,8 @@ A running cli-opencode skill never dispatches itself. The guard trips on ANY pos
 command -v opencode || echo "Not installed. Run: brew install opencode (macOS) or curl -fsSL https://opencode.ai/v2/install | bash"
 
 # SELF-INVOCATION GUARD (ADR-001 layered detection)
-# Layer 1: env var lookup — any OPENCODE_* variable except OPENCODE_API_KEY
-env | grep -v '^OPENCODE_API_KEY=' | grep -q '^OPENCODE_' && echo "ERROR: OPENCODE_* env detected — already inside OpenCode."
+# Layer 1: env var lookup — any OPENCODE_* variable except OPENCODE_API_KEY. Names only: the preflight refuses `env`.
+awk 'BEGIN{for(k in ENVIRON) print k}' | grep -v '^OPENCODE_API_KEY$' | grep -q '^OPENCODE_' && echo "ERROR: OPENCODE_* env detected — already inside OpenCode."
 # Layer 2: process ancestry — opencode in parent tree
 ps -o command= -p "$PPID" | grep -q opencode && echo "ERROR: opencode parent process detected."
 # Layer 3: state lock-file probe

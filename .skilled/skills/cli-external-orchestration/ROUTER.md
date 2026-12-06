@@ -8,7 +8,7 @@ trigger_phrases:
   - "cli dispatch resource map"
 importance_tier: important
 contextType: general
-version: 1.7.17.0
+version: 1.7.18.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -82,7 +82,7 @@ per-mode references, it is not part of the first slice.
   experimental. LLM Gateway answered a keyed run on 2026-11-06 and is the
   default. OpenCode Go answered one on 2026-11-07 and runs only when named.
 - **cli-mistral-vibe leaves** — the Mistral Vibe CLI command reference (the
-  `vibe 3.1.2` pin, the three prompt sources, the print-mode flag set and the four
+  `vibe 3.2.1` pin, the three prompt sources, the print-mode flag set and the four
   budgets) and the packet's prompt-quality card a request to dispatch a one-task
   `vibe -p` run loads. The packet carries no integration-pattern guide, and it
   loads this card on every run, so the card takes that slot. The mode remains

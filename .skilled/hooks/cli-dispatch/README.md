@@ -1,6 +1,6 @@
 ---
 title: "Dispatch Hooks: CLI Dispatch Preflight + Audit"
-description: "Checks CLI dispatches against skill hard rules and records completed calls that match a dispatch shape for Claude, Codex, Cursor, Devin, OpenCode, Pi and DSH. Vibe runs the preflight only."
+description: "Checks CLI dispatches against skill hard rules, refuses shell commands that print a process environment and records completed calls that match a dispatch shape for Claude, Codex, Cursor, Devin, OpenCode, Pi and DSH. Vibe runs the preflight only."
 trigger_phrases:
   - "dispatch preflight lint"
   - "dispatch audit trail"
@@ -8,6 +8,9 @@ trigger_phrases:
   - "opencode dispatch audit"
   - "opencode dispatch preflight"
   - "cli dispatch audit plugin"
+  - "block pgrep -fl"
+  - "block env and printenv"
+  - "process environment dump"
 ---
 
 # Dispatch Hooks: CLI Dispatch Preflight + Audit
@@ -20,6 +23,8 @@ trigger_phrases:
 
 Claude, Codex, Cursor, Devin, OpenCode, Pi and DSH run both adapters. Vibe runs preflight only. Every preflight uses [the hard-rule core](./lib/dispatch-rule-checks.mjs). Audit adapters use [the audit core](./lib/dispatch-audit.mjs).
 
+The preflight also holds every shell command to one rule that belongs to no skill. A command that would print a process environment is refused, because a key passed to a process sits in that listing. [The environment dump rule](./lib/process-env-dump.mjs) holds it.
+
 The preflight key is `dispatch-guard` and its switch is `SYSTEM_DISPATCH_GUARD_DISABLED`. The audit key is `dispatch` and its switch is `CLI_DISPATCH_AUDIT_DISABLED`. `SYSTEM_DISPATCH_DISABLED` disables both concerns. `SYSTEM_HOOKS_DISABLED` disables both with every other repo hook.
 
 ---
@@ -27,6 +32,14 @@ The preflight key is `dispatch-guard` and its switch is `SYSTEM_DISPATCH_GUARD_D
 ## 2. HOW IT WORKS
 
 `evaluateDispatch(command, skillsRoot)` resolves each dispatch in a command and reads that skill's `hard-rules.json`. It calls `evaluate` for each rule set and returns its violations in command order. A `block` or `error` severity denies the call. Other severities become advisories.
+
+After the skill verdicts, `evaluateDispatch` appends one more for every command, dispatch or not. `processEnvDumpTarget` in `lib/process-env-dump.mjs` reads the command text and names the form that would print a process environment. The verdict comes back as the pseudo-skill `env-dump-guard` with one `block` violation, `process-env-dump`, so each adapter that denies on `block` denies it with no change of its own. The Pi adapter returns before `evaluateDispatch` on a command with no dispatch, so it calls `evaluateProcessEnvDump` on that path.
+
+The refused forms are `ps` with an environment flag (`ps e`, `ps eww`, `ps auxe`, `ps -E`), `pgrep` or `pkill` with both `-l` and `-f` in any order, `env` or `printenv` with no program after them (piped or not, and `printenv NAME` too), `export` with no name or `-p`, `declare` and `typeset` with `-p` or no name, a bare `set` and any word that names `/proc/<pid>/environ`. `printenv NAME` is refused because no rule on the name can tell a safe variable from a secret one.
+
+The forms that run a program or only touch the shell stay allowed: `env VAR=x cmd`, `env -u X cmd`, `env -i ... cmd`, `pgrep -f pattern`, `pgrep -l pattern`, `ps -p PID -o pid=`, `kill -0 PID`, `set -e` and `export NAME=value`. The refusal names the safe replacements: `pgrep -f <pattern>` for process ids, `kill -0 <pid>` for liveness, `[ -n "${NAME-}" ] && echo set` to test that a variable is set without printing it and `awk 'BEGIN{for(k in ENVIRON) print k}' | grep <pattern>` to search variable names without their values. The awk form runs the same in bash and zsh, which `compgen -e` does not, because zsh has no `compgen`.
+
+The rule reads command text with a shell tokenizer cut down from the one in [the env secret guard](../env-secret-guard/README.md). It sees through chains, groups, substitutions, quote tricks, wrappers, `eval` and `bash -c`, and it skips a here-document body unless a shell reads it. It does not see inline code that reads the environment, such as `python3 -c 'import os; print(os.environ)'`, a script file that dumps it, `echo "$NAME"` for one variable or an operand run by a wrapper outside its list, such as `timeout 5 env`. A bash array assignment such as `cmd=(env)` reads as a bare `env` and is refused. The dispatch-guard switch can be set in `hook-flags.env`, a file in the checkout, unlike the switch of the env secret guard. The Codex adapter reads only a string command, and the OpenCode plugin does nothing when the checkout has no skills folder.
 
 Pi's `shouldDenyPiDispatch` checks whether the user request authorizes the named executor before the shared rules run.
 The preflight also captures interactive or RPC text on `input` for that check.
@@ -84,7 +97,8 @@ The runtime folders hold adapter code or an index entry to its real file. The sh
 
 | File | Responsibility |
 |---|---|
-| [Hard-rule core](./lib/dispatch-rule-checks.mjs) | Resolves dispatches and evaluates each skill's hard rules. |
+| [Hard-rule core](./lib/dispatch-rule-checks.mjs) | Resolves dispatches and evaluates each skill's hard rules. It also appends the process-environment verdict. |
+| [Environment dump rule](./lib/process-env-dump.mjs) | Reads a shell command and names the form that would print a process environment. |
 | [Audit core](./lib/dispatch-audit.mjs) | Builds scrubbed JSONL records and appends them to the audit log. |
 | [Hook flag resolver](../shared/hook-flags.cjs) | Resolves the concern switches and master switch. |
 | [Hooks index](../README.md) | Lists the runtime coverage matrix and switch index. |
@@ -114,7 +128,7 @@ Both concerns are enabled by default. The resolver treats `1`, `true`, `yes` or 
 
 ## 7. VALIDATION
 
-The hard-rule suite is [hard-rule tests](./lib/dispatch-rule-checks.test.mjs). The audit suite is [audit tests](./lib/dispatch-audit.test.mjs).
+The hard-rule suite is [hard-rule tests](./lib/dispatch-rule-checks.test.mjs). The environment dump suite is [environment dump tests](./lib/process-env-dump.test.mjs). The audit suite is [audit tests](./lib/dispatch-audit.test.mjs).
 
 Run the smoke test from the repository root.
 

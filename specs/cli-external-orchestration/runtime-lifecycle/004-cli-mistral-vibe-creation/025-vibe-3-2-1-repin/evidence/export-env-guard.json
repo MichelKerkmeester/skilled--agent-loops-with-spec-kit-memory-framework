@@ -1,0 +1,401 @@
+{
+  "outcome": "finished",
+  "stop_reason": null,
+  "error": null,
+  "session_id": "fd1e31a3-7e57-c14a-5eb7-fe0918d6d5ea",
+  "usage": {
+    "input_tokens": 48519,
+    "output_tokens": 2065,
+    "cached_input_tokens": 42112,
+    "total_tokens": 50584
+  },
+  "cost_usd": 0.0,
+  "steps": 5,
+  "config": {
+    "active_model": "deepseek-flash",
+    "catalog_model_aliases": {
+      "mistral-large-4-0": [
+        "mistral-large-4"
+      ],
+      "zai-glm-5-3": [
+        "glm-5-3",
+        "zai-glm-5",
+        "zai-glm-latest"
+      ]
+    },
+    "catalog_recommended_model": "mistral-large-4-0",
+    "catalog_default_model": "",
+    "providers": [
+      {
+        "name": "mistral",
+        "api_base": "https://api.mistral.ai/v1",
+        "api_key_env_var": "MISTRAL_API_KEY",
+        "browser_auth_base_url": "https://console.mistral.ai",
+        "browser_auth_api_base_url": "https://console.mistral.ai/api",
+        "browser_auth_allow_origin_rewrite": false,
+        "preserve_api_base": false,
+        "api_style": "openai",
+        "backend": "mistral",
+        "reasoning_field_name": "reasoning_content",
+        "emits_finish_reason": true,
+        "tool_result_images": null,
+        "project_id": "",
+        "region": "",
+        "extra_headers": {},
+        "credential_command": []
+      },
+      {
+        "name": "llamacpp",
+        "api_base": "http://127.0.0.1:8080/v1",
+        "api_key_env_var": "",
+        "browser_auth_base_url": null,
+        "browser_auth_api_base_url": null,
+        "browser_auth_allow_origin_rewrite": false,
+        "preserve_api_base": false,
+        "api_style": "openai",
+        "backend": "generic",
+        "reasoning_field_name": "reasoning_content",
+        "emits_finish_reason": true,
+        "tool_result_images": null,
+        "project_id": "",
+        "region": "",
+        "extra_headers": {},
+        "credential_command": []
+      }
+    ],
+    "models": {
+      "mistral-large-4-0": {
+        "name": "mistral-large-4-0",
+        "provider": "mistral",
+        "alias": "mistral-large-4-0",
+        "display_name": "Mistral Large 4",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "medium",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "supports_images": true,
+        "max_context_length": 1048576,
+        "auto_compact_threshold": 400000,
+        "requires": null
+      },
+      "zai-glm-5-3": {
+        "name": "zai-glm-5-3",
+        "provider": "mistral",
+        "alias": "zai-glm-5-3",
+        "display_name": "GLM 5.3 (Mistral Hosted)",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "high",
+        "thinking_levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "supports_images": false,
+        "max_context_length": 1048576,
+        "auto_compact_threshold": 400000,
+        "requires": null
+      },
+      "zai-glm-5-3-flash": {
+        "name": "zai-glm-5-3-flash",
+        "provider": "mistral",
+        "alias": "zai-glm-5-3-flash",
+        "display_name": "GLM 5.3 Flash (Mistral Hosted)",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "high",
+        "thinking_levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "supports_images": true,
+        "max_context_length": 1048576,
+        "auto_compact_threshold": 400000,
+        "requires": null
+      },
+      "deepseek-v4-1-flash-1017": {
+        "name": "deepseek-v4-1-flash-1017",
+        "provider": "mistral",
+        "alias": "deepseek-v4-1-flash-1017",
+        "display_name": "DeepSeek V4.1 Flash (Mistral Hosted)",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "high",
+        "thinking_levels": [
+          "off",
+          "low",
+          "high",
+          "max"
+        ],
+        "supports_images": true,
+        "max_context_length": 1048576,
+        "auto_compact_threshold": 400000,
+        "requires": null
+      },
+      "deepseek-flash": {
+        "name": "deepseek-v4-1-flash-1017",
+        "provider": "mistral",
+        "alias": "deepseek-flash",
+        "display_name": null,
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "max",
+        "thinking_levels": [
+          "off",
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
+        "supports_images": null,
+        "max_context_length": null,
+        "auto_compact_threshold": null,
+        "requires": null
+      },
+      "glm-flash": {
+        "name": "zai-glm-5-3-flash",
+        "provider": "mistral",
+        "alias": "glm-flash",
+        "display_name": null,
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "max",
+        "thinking_levels": [
+          "off",
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
+        "supports_images": null,
+        "max_context_length": null,
+        "auto_compact_threshold": null,
+        "requires": null
+      }
+    },
+    "allowed_models": [
+      "deepseek-v4-1-flash-1017",
+      "zai-glm-5-3-flash"
+    ],
+    "compaction_model": null,
+    "vision_model": null,
+    "utility_models": {
+      "title": "",
+      "smart_approve": "",
+      "prompt_suggestion": ""
+    },
+    "auto_compact_threshold": null,
+    "active_transcribe_model": "voxtral-realtime",
+    "transcribe_providers": [
+      {
+        "name": "mistral",
+        "api_base": "wss://api.mistral.ai",
+        "api_key_env_var": "MISTRAL_API_KEY",
+        "client": "mistral"
+      }
+    ],
+    "transcribe_models": [
+      {
+        "name": "voxtral-mini-transcribe-realtime-2602",
+        "provider": "mistral",
+        "alias": "voxtral-realtime",
+        "sample_rate": 16000,
+        "encoding": "pcm_s16le",
+        "language": "en",
+        "target_streaming_delay_ms": 500
+      }
+    ],
+    "active_tts_model": "voxtral-tts",
+    "tts_providers": [
+      {
+        "name": "mistral",
+        "api_base": "https://api.mistral.ai",
+        "api_key_env_var": "MISTRAL_API_KEY",
+        "client": "mistral"
+      }
+    ],
+    "tts_models": [
+      {
+        "name": "voxtral-mini-tts-latest",
+        "provider": "mistral",
+        "alias": "voxtral-tts",
+        "voice": "gb_jane_neutral",
+        "response_format": "wav"
+      }
+    ],
+    "tools": {
+      "write_file": {
+        "permission": "always"
+      },
+      "edit": {
+        "permission": "always"
+      }
+    },
+    "outside_workdir": "ask",
+    "enabled_tools": [],
+    "disabled_tools": [
+      "ask_user_question",
+      "cron"
+    ],
+    "mcp_servers": [],
+    "enable_connectors": true,
+    "enable_mcp": true,
+    "experimental_enable_document_library_connector": false,
+    "experimental_enable_mistral_mcp_connector": false,
+    "connectors": [],
+    "agent_paths": [],
+    "enabled_agents": [],
+    "disabled_agents": [],
+    "default_agent": "default",
+    "default_approval_policy": "accept-edits",
+    "approval_timeout_seconds": null,
+    "smart_approve_available": true,
+    "enable_auto_approve": true,
+    "skill_paths": [],
+    "enabled_skills": [],
+    "disabled_skills": [],
+    "enabled_plugins": [],
+    "disabled_plugins": [],
+    "experimental_enable_remote_plugins": false,
+    "experimental_enable_registry_skills": false,
+    "enable_model_catalog": true,
+    "enable_builtin_models": true,
+    "experimental_enable_bash_descriptions": false,
+    "experimental_enable_storage_usage": false,
+    "enable_pr_monitoring": true,
+    "experimental_enable_pr_auto_fix": false,
+    "experimental_local_runtime_session_api": true,
+    "smart_approve_in_app_server": false,
+    "experimental_target_runtime": false,
+    "enable_otel": false,
+    "otel_endpoint": "",
+    "otel_redaction": "default",
+    "console_base_url": "https://console.mistral.ai",
+    "theme": "auto",
+    "applied_migrations": [],
+    "disable_welcome_banner_animation": false,
+    "disable_selection_animation": false,
+    "cursor_blink": true,
+    "vim_keybindings": false,
+    "show_dangerous_directory_warning": true,
+    "autocopy_to_clipboard": true,
+    "enable_mouse_capture": true,
+    "enable_sticky_prompt": true,
+    "enable_user_hints": true,
+    "collapse_turn_details": false,
+    "enable_file_autocomplete": true,
+    "file_watcher_for_autocomplete": true,
+    "ask_confirmation_on_exit": true,
+    "displayed_workdir": "",
+    "context_warnings": false,
+    "voice_mode_enabled": false,
+    "narrator_enabled": false,
+    "show_thinking_nodes": true,
+    "show_subagent_status_list": true,
+    "worktree_limit": 15,
+    "auto_worktree": false,
+    "worktree_copy_on_write": true,
+    "bypass_tool_permissions": false,
+    "raise_on_compaction_failure": false,
+    "enable_telemetry": true,
+    "system_prompt_id": "cli",
+    "system_prompt_behavior": "",
+    "managed_shell_tools_enabled": false,
+    "enable_background_processes": true,
+    "enable_subagents": true,
+    "max_subagents": 32,
+    "max_concurrent_subagents": 32,
+    "compaction_prompt_id": "compact",
+    "title_prompt_id": "session_title",
+    "include_commit_signature": true,
+    "include_model_info": true,
+    "include_project_context": true,
+    "include_prompt_detail": true,
+    "strict_config": false,
+    "enable_update_checks": true,
+    "enable_auto_update": true,
+    "enable_notifications": true,
+    "keep_awake": false,
+    "experimental_enable_tab_status": true,
+    "enable_system_trust_store": true,
+    "client_cert": null,
+    "client_key": null,
+    "client_key_passphrase": null,
+    "api_timeout": 720.0,
+    "api_retry_max_elapsed_time": 300.0,
+    "max_goal_token_budget": null,
+    "api_stream_idle_timeout": 300.0,
+    "agent_max_output_tokens": 0,
+    "compaction_max_output_tokens": 0,
+    "compaction_reasoning_limit_tokens": 32000,
+    "output_limit_retries": 6,
+    "api_connect_timeout": 10.0,
+    "api_write_timeout": 30.0,
+    "api_pool_timeout": 10.0,
+    "vibe_base_url": "https://chat.mistral.ai",
+    "vibe_code_sessions_base_url": "https://chat.mistral.ai",
+    "log_level": null,
+    "project_context": {
+      "default_commit_count": 5,
+      "timeout_seconds": 2.0
+    },
+    "session_logging": {
+      "save_dir": "/private/tmp/claude-501/s/590740588871/scratchpad/run10.pr1o/.vibe-home/logs/session",
+      "session_prefix": "session",
+      "enabled": true,
+      "generate_titles": true
+    },
+    "experiments": {
+      "enable": true,
+      "api_host": "https://experiments.mistral.services/",
+      "client_key": "sdk-OE8yJgTXZY6tj"
+    }
+  },
+  "warnings": [
+    {
+      "message": "Tool call denied: file_system.bash (needs approval, which a headless run cannot give)",
+      "source": "file_system.bash"
+    }
+  ],
+  "schema_version": 1,
+  "vibe_version": "3.2.1",
+  "journal_dir": "session",
+  "started_at": "2026-12-05T12:51:35.981481Z",
+  "ended_at": "2026-12-05T12:52:01.341958Z",
+  "limits": {
+    "max_turns": null,
+    "max_price": null,
+    "max_tokens": null,
+    "time_limit_s": null
+  },
+  "exit_code": 0
+}

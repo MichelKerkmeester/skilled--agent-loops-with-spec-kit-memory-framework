@@ -1,7 +1,7 @@
 ---
 title: "cli-opencode: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the cli-opencode CLI orchestrator skill."
-version: 1.4.34.0
+version: 1.4.35.0
 ---
 
 # cli-opencode: Manual Testing Playbook
@@ -72,7 +72,7 @@ Coverage note: Every scenario targets OpenCode 2 (2.3.2). Effort rides on `-m` a
 2. OpenCode CLI is installed and on PATH: `command -v opencode` returns a non-empty path. If absent, install via `brew install opencode` (macOS) or `curl -fsSL https://opencode.ai/v2/install | bash`.
 3. OpenCode 2 is 2.3.2 ([install reference](../references/install-and-versions.md)). Drift is handled per `references/cli-reference.md` §9.
 4. The default model resolves: `opencode models --standalone` must list the `llmgateway/` prefix for `llmgateway/deepseek-v4.1-flash-1017`. The `opencode-go/` route stays selectable but needs its own login first (`opencode auth login opencode-go`). Multi-provider scenarios additionally need: direct Kimi For Coding credentials when exercising `kimi-for-coding/k2p7`.
-5. The active runtime for use case 1 and 3 scenarios is NOT OpenCode itself. Confirm by checking no `OPENCODE_*` env vars other than `OPENCODE_API_KEY` are set: `env | grep -v '^OPENCODE_API_KEY=' | grep -q '^OPENCODE_' && echo IN-OPENCODE || echo OK`. Use case 2 scenarios (CO-026, CO-027, CO-028) explicitly include the parallel-session keywords required to permit the dispatch from inside OpenCode.
+5. The active runtime for use case 1 and 3 scenarios is NOT OpenCode itself. Confirm by checking no `OPENCODE_*` env vars other than `OPENCODE_API_KEY` are set: `awk 'BEGIN{for(k in ENVIRON) print k}' | grep -v '^OPENCODE_API_KEY$' | grep -q '^OPENCODE_' && echo IN-OPENCODE || echo OK`. Use case 2 scenarios (CO-026, CO-027, CO-028) explicitly include the parallel-session keywords required to permit the dispatch from inside OpenCode.
 6. The skill's reference and asset files exist at `.skilled/skills/cli-external-orchestration/cli-opencode/{references,assets}/` so prompt-quality, template and routing scenarios resolve.
 7. The `code_mode` MCP server is registered in `opencode.json` and the `system-skilled-advisor` plugin is loaded, so use case 1 (CO-006) can call `spec_kit_skill_advisor_status` and reach Code Mode's manuals. Use case 3 (CO-021) additionally needs `.skilled/skills/system-spec-kit/runtime/cli/retrieval/lookup-trigger-index.mjs` present on disk.
 8. The operator's repo root resolves via `REPO_ROOT="$(pwd)"` (run from the project root). `run` has no directory flag, so it starts in the directory instead (`cd <path> && opencode run ...`). The `<repo-root>` placeholders in prose refer to the same value. Adapt to a different absolute path only if a scenario explicitly requires a non-default repo (e.g., CO-029 cross-repo dispatch derives a sibling path via `dirname "$(pwd)"`).

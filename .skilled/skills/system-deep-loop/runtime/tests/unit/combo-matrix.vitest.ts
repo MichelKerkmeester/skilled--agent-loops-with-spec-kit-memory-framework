@@ -119,7 +119,7 @@ function writeStubBinary(binDir: string, name: string): string {
     : name === 'dsh'
       ? '#!/bin/sh\nif [ "$1" = "--version" ]; then echo 0.2.2-rc.3; exit 0; fi\nexit 0\n'
       : name === 'vibe'
-        ? '#!/bin/sh\nif [ "$1" = "--version" ]; then echo 3.1.2; exit 0; fi\nexit 0\n'
+        ? '#!/bin/sh\nif [ "$1" = "--version" ]; then echo 3.2.1; exit 0; fi\nexit 0\n'
         : '#!/bin/sh\nexit 0\n';
   writeFileSync(stubPath, script, { mode: 0o755 });
   return stubPath;
@@ -173,7 +173,7 @@ function expectedRepresentativeArgs(kind: ExecutorKind, model: string | undefine
         '--prompt-file', join(realpathSync(MATRIX_OPTIONS.lineageDir), 'vibe-prompt.txt'),
         '--output-dir', join(realpathSync(MATRIX_OPTIONS.lineageDir), 'vibe-output'),
         '--trust', '--model', model ?? '', '--auto-approve',
-        '--enabled-tools', 'read_file', '--enabled-tools', 'grep',
+        '--enabled-tools', 'read_file',
       ];
   }
 }

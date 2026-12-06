@@ -1,22 +1,22 @@
 ---
 title: "Mistral Vibe Dispatch Mode"
-description: "`cli-mistral-vibe` is the eighth workflow mode. It composes and checks a one-task `vibe -p` print-mode dispatch over a closed two-alias DeepSeek and GLM roster, and it remains experimental. Print mode is pinned on vibe 3.1.2 from captures in this repository; both roster rows are hand-written, `allowed_models` closes the roster by model name, and ACP (`vibe-acp`) is deferred."
+description: "`cli-mistral-vibe` is the eighth workflow mode. It composes and checks a one-task `vibe -p` print-mode dispatch over a closed two-alias DeepSeek and GLM roster, and it remains experimental. Print mode is pinned on vibe 3.2.1 from captures in this repository; both roster rows are hand-written, `allowed_models` closes the roster by model name, and ACP (`vibe-acp`) is deferred."
 trigger_phrases:
   - "Mistral Vibe Dispatch Mode"
   - "mistral vibe"
   - "vibe print mode"
   - "delegate to vibe"
   - "cli-mistral-vibe"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Mistral Vibe Dispatch Mode (vibe)
 
 ## 1. OVERVIEW
 
-`cli-mistral-vibe` is the eighth workflow mode. It composes and checks a one-task `vibe -p` print-mode dispatch over a closed two-alias DeepSeek and GLM roster, and it remains experimental. Print mode is pinned on vibe 3.1.2 from captures in this repository; both roster rows are hand-written, `allowed_models` closes the roster by model name, and ACP (`vibe-acp`) is deferred.
+`cli-mistral-vibe` is the eighth workflow mode. It composes and checks a one-task `vibe -p` print-mode dispatch over a closed two-alias DeepSeek and GLM roster, and it remains experimental. Print mode is pinned on vibe 3.2.1 from captures in this repository; both roster rows are hand-written, `allowed_models` closes the roster by model name, and ACP (`vibe-acp`) is deferred.
 
-Vibe picks its model from a config row, not from a reasoning flag. Print mode has no reasoning option, and effort is the row's `thinking` field, so the packet fixes the model through a hand-written roster row and fixes the rest through the argv shape. A caller reaches the mode through the hub like any sibling.
+Vibe picks its model and its reasoning effort from a config row. Vibe 3.2.1 added a `--thinking` flag that overrides the row, so the packet fixes the model through a hand-written roster row, keeps the row at `max` and has the closed-roster rule refuse any other level. A caller reaches the mode through the hub like any sibling.
 
 ---
 
@@ -28,7 +28,7 @@ The hub selects the mode on Vibe vocabulary only: `mistral vibe`, `vibe -p`, `vi
 
 ### The Dispatch Shape
 
-A dispatch starts from a fresh scratch directory outside the checkout, points `VIBE_HOME` at a directory inside it and copies the repository's `.vibe/config.toml` into that home. It exports `MISTRAL_API_KEY`, probes `command -v vibe` and `vibe --version` for `vibe 3.1.2`, renders the repository hooks into the home, then runs `AI_SESSION_CHILD=1 vibe -p TEXT --model <alias> --output-dir DIR </dev/null`, with `VIBE_SPEC_FOLDER` naming the packet when the task has one. A run counts as complete only when `DIR/export.json` records `exit_code` 0 and `outcome` `finished`. A clean stdout proves nothing: `--output` carries no exit code, and a denied tool call returns to the model as a tool error while the turn continues.
+A dispatch starts from a fresh scratch directory outside the checkout, points `VIBE_HOME` at a directory inside it and copies the repository's `.vibe/config.toml` into that home. It exports `MISTRAL_API_KEY`, probes `command -v vibe` and `vibe --version` for `vibe 3.2.1`, renders the repository hooks into the home, then runs `AI_SESSION_CHILD=1 vibe -p TEXT --model <alias> --output-dir DIR </dev/null`, with `VIBE_SPEC_FOLDER` naming the packet when the task has one. A run counts as complete only when `DIR/export.json` records `exit_code` 0 and `outcome` `finished`. A clean stdout proves nothing: `--output` carries no exit code, and a denied tool call returns to the model as a tool error while the turn continues.
 
 ### Enforcement
 

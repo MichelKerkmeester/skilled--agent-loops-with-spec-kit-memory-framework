@@ -10,7 +10,7 @@ trigger_phrases:
   - "vibe home isolation"
 importance_tier: normal
 contextType: implementation
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Mistral Vibe - Runtime Folder and Sync
@@ -58,7 +58,7 @@ Trust is a per-dispatch gate, not an install setting. Two things grant it:
 - `--trust` on the command line, which trusts the working directory for that invocation only.
 - An entry in the home's `trusted_folders.toml`.
 
-`--trust` from a subdirectory does not apply the root `.vibe/config.toml`: it trusts the subdirectory, which never covers its parent, and the run records `allowed_models` as `[]`. A dispatch that must apply the repository config writes `trusted = ["<checkout root>"]` into its fresh home's `trusted_folders.toml` before the run. With that file the config loads under `VIBE_STRICT_CONFIG=1` and `--model mistral-medium-3.5` exits 1 with `usage_error` (`specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/006-vibe-runtime-folder-and-mirrors/scratch/trust-probe.md`).
+`--trust` from a subdirectory does not apply the root `.vibe/config.toml`: it trusts the subdirectory, which never covers its parent, and the run records `allowed_models` as `[]`. A dispatch that must apply the repository config writes `trusted = ["<checkout root>"]` into its fresh home's `trusted_folders.toml` before the run. With that file the config loads under `VIBE_STRICT_CONFIG=1` and, on vibe 3.1.2, `--model mistral-medium-3.5` exited 1 with `usage_error` (`specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/006-vibe-runtime-folder-and-mirrors/scratch/trust-probe.md`).
 
 ### Root-Only Discovery
 

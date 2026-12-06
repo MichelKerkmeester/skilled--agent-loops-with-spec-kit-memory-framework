@@ -2,23 +2,23 @@
 name: cli-mistral-vibe
 description: "Mistral Vibe (vibe) CLI executor for pinned print-mode one-task dispatch over a closed two-alias DeepSeek and GLM roster."
 allowed-tools: [Bash, Read, Glob, Grep]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Mistral Vibe CLI Orchestrator - Cross-AI Task Delegation
 
-> **Experimental mode.** Print mode is pinned on vibe 3.1.2 from captures in this repository.
+> **Experimental mode.** Print mode is pinned on vibe 3.2.1 from captures in this repository.
 > Both roster rows are hand-written, `allowed_models` closes the roster by model name, and ACP
 > (`vibe-acp`) is deferred.
 
 > **CRITICAL: SELF-INVOCATION PROHIBITED**
 >
-> This skill dispatches to the Mistral Vibe binary (`vibe`). If the agent reading this skill is itself running inside Vibe, the skill MUST refuse to load and build no `vibe` command. The detection signals are `VIBE_SESSION=1` in the environment, which Vibe 3.1.2 sets on every shell command it spawns (`vibe/core/utils/shell.py` in the installed package), and `vibe-rs` or `vibe-app-server` in the process ancestry.
+> This skill dispatches to the Mistral Vibe binary (`vibe`). If the agent reading this skill is itself running inside Vibe, the skill MUST refuse to load and build no `vibe` command. The detection signals are `VIBE_SESSION=1` in the environment, which Vibe 3.2.1 sets on every shell command it spawns (`vibe/core/utils/shell.py` in the installed package), and `vibe-rs` or `vibe-app-server` in the process ancestry.
 >
 > A running CLI skill never dispatches itself. The cli-X skills are for **cross-AI delegation only**, never self-invocation.
 
 Orchestrate Mistral Vibe (`vibe`, uv tool package `mistral-vibe`) for one-task print-mode runs: a read-only review, a single scoped implementation or an independent second opinion, with the model fixed by a hand-written roster row.
-The packet's one pin record is [cli-reference.md](./references/cli-reference.md) section 1, and every flag it names was captured from a 3.1.2 run or read from the code that writes the record.
+The packet's one pin record is [cli-reference.md](./references/cli-reference.md) section 1, and every flag it names was captured from a 3.2.1 run or read from the code that writes the record.
 Each live result applies only to the route and behavior the saved capture exercised. Keep every behavior outside the saved captures marked UNKNOWN with the reason.
 
 **Core principle**: the model row owns reasoning effort, so the caller owns composition. Every dispatch names exactly one roster alias, runs print mode from a scratch cwd with a disposable `VIBE_HOME`, and counts as complete only when `export.json` records `exit_code` 0 and `outcome` `finished`.
@@ -37,7 +37,7 @@ Each live result applies only to the route and behavior the saved capture exerci
 ### When NOT to Use
 
 - **You ARE Vibe already.** If `VIBE_SESSION=1` is set, or `vibe-rs` or `vibe-app-server` is in the process ancestry, this skill refuses to load. Self-invocation creates a circular dispatch loop and burns tokens for no value. Do the work in the current session instead.
-- `vibe` is not on PATH, or `vibe --version` does not print `vibe 3.1.2`.
+- `vibe` is not on PATH, or `vibe --version` does not print `vibe 3.2.1`.
 - Neither the Vibe sign-in key in the macOS keychain nor an exported `MISTRAL_API_KEY` is available.
 - The task needs ACP (`vibe-acp`), an interactive session, a human answer mid-run or a persistent client.
 - The task needs a model outside `deepseek-flash` and `glm-flash`, or reasoning effort other than the row's `max`.
@@ -64,7 +64,7 @@ The deep-loop executor kind, the `.vibe/` runtime folder and the hook bundle bel
 
 **Print mode is the only dispatch surface.** `vibe -p TEXT`, a pipe into a bare `vibe -p`, and `vibe --prompt-file PATH` all run headless. ACP (`vibe-acp`) is a stdio JSON-RPC agent that writes no `export.json` and has no exit taxonomy, so it is deferred and is not a dispatch surface.
 
-**Closed roster: non-roster aliases are FORBIDDEN.** Two aliases exist, `deepseek-flash` and `glm-flash`, each a `mistral`-provider row with `thinking = "max"`. [providers-and-models.md](./references/providers-and-models.md) section 3 is the one place the ids and rows are recorded. Vibe refuses an unknown id, but its built-in `mistral-medium-3.5` stays selectable beside the roster unless `allowed_models` lists the two model names, which only the repository config in a trusted folder applies. The preflight is the only gate.
+**Closed roster: non-roster aliases are FORBIDDEN.** Two aliases exist, `deepseek-flash` and `glm-flash`, each a `mistral`-provider row with `thinking = "max"`. [providers-and-models.md](./references/providers-and-models.md) section 3 is the one place the ids and rows are recorded. Vibe refuses an unknown id, but its built-in catalog rows (`mistral-large-4-0`, `zai-glm-5-3` and the two catalog rows that share the roster's model names but run at `high`) sit beside the roster, and `allowed_models` lists the two model names only through the repository config in a trusted folder. The preflight is the only gate.
 
 ### The Dispatch Shape
 
@@ -72,12 +72,12 @@ The deep-loop executor kind, the `.vibe/` runtime folder and the hook bundle bel
 cd "$RUN_DIR" && node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$RUN_DIR/.vibe-home" && AI_SESSION_CHILD=1 VIBE_SPEC_FOLDER="$REPO/$SPEC_FOLDER" VIBE_HOME="$RUN_DIR/.vibe-home" vibe -p "$PROMPT" --model deepseek-flash --output-dir "$RUN_DIR/out" </dev/null
 ```
 
-`$RUN_DIR` is a fresh temp directory outside the checkout. Swap `deepseek-flash` for `glm-flash` to use the other roster alias; no other value is allowed. The shape carries no `--trust`, because the run starts outside the checkout and there is no project config to trust. The repository hooks reach the run through the home instead: `node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$VIBE_HOME"` writes `$VIBE_HOME/hooks.toml` with every guard and the session-start hook anchored to the checkout by absolute path, and Vibe loads the home file whatever the cwd. `AI_SESSION_CHILD=1` keeps the spec gate from denying the child's writes, and `VIBE_SPEC_FOLDER` names the packet whose goal slice the session-start hook injects; drop it when the task is bound to no packet. The annotated shape, the flag set and the four budgets are in [cli-reference.md](./references/cli-reference.md) sections 3 and 4.
+`$RUN_DIR` is a fresh temp directory outside the checkout. Swap `deepseek-flash` for `glm-flash` to use the other roster alias; no other value is allowed. The shape carries no `--trust`, because the run starts outside the checkout and there is no project config to trust. The repository hooks reach the run through the home instead: `node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$VIBE_HOME"` writes `$VIBE_HOME/hooks.toml` with every guard and the session-start hook anchored to the checkout by absolute path, and Vibe loads the home file whatever the cwd. `AI_SESSION_CHILD=1` keeps the spec gate from denying the child's writes, and `VIBE_SPEC_FOLDER` names the packet whose goal slice the session-start hook injects; drop it when the task is bound to no packet. A run that writes files outside its cwd, such as a speckit implement task, adds `--add-dir "$TARGET_DIR"` before `--output-dir`, with `$TARGET_DIR` a scratch directory outside any checkout. The default `accept-edits` policy then runs `write_file` and `edit` with no approval flag, and `--auto-approve` is added only when the task needs the shell. The write-run shape is in [cli-reference.md](./references/cli-reference.md) section 4. The annotated shape, the flag set and the four budgets are in [cli-reference.md](./references/cli-reference.md) sections 3 and 4.
 
 ### Dispatch Lifecycle
 
 1. Create the scratch cwd, point `VIBE_HOME` at a fresh directory inside it, copy `$REPO/.vibe/config.toml` to `$VIBE_HOME/config.toml`, and render the repository hooks into the home with `render-home-hooks.cjs`.
-2. Export `MISTRAL_API_KEY`, run `command -v vibe` and `vibe --version </dev/null`, and refuse anything but `vibe 3.1.2`.
+2. Export `MISTRAL_API_KEY`, run `command -v vibe` and `vibe --version </dev/null`, and refuse anything but `vibe 3.2.1`.
 3. Pick exactly one roster alias and confirm the run's home carries its row.
 4. Compose the prompt with [prompt-quality-card.md](./assets/prompt-quality-card.md): the child preamble first, then the inlined persona, then the task.
 5. Run the dispatch shape, keeping stdout, stderr and the exit code apart.
@@ -86,17 +86,19 @@ cd "$RUN_DIR" && node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$
 ### Dispatch-Critical Gotchas
 
 - **A clean stdout proves nothing.** `--output` carries no exit code, and a denied tool call returns to the model as a tool error while the turn continues, so a run whose tool calls were denied can still exit 0. Read `export.json`.
-- **No reasoning flag exists.** Effort is the model row's `thinking` field, and `max` is a property of the row. A dispatch cannot raise or lower it on the command line.
-- **An empty home offers one model.** A fresh `VIBE_HOME` with no `config.toml` answers `Available: mistral-medium-3.5`, so `--model deepseek-flash` exits 1 with `usage_error`. The home a dispatch uses must carry the two rows, so the caller copies the repository's `.vibe/config.toml` into it first: `cp "$REPO/.vibe/config.toml" "$VIBE_HOME/config.toml"`. That copy also brings `allowed_models`, which closes `mistral-medium-3.5` out.
+- **`--thinking` overrides the row, so a dispatch omits it.** Effort is the model row's `thinking` field, and the row carries `max`. Vibe 3.2.1 added `--thinking <LEVEL>`, and a `--thinking low` run recorded row `thinking` `low` in `export.json`. The dispatch passes no `--thinking`, and `vibe-closed-roster` refuses any value but `max`. A run that passed `--thinking max` beside the row finished with the row at `max`.
+- **Print mode approves by policy, and the policy is `accept-edits`.** `write_file` and `edit` run with no flag, and `bash` is denied with `Tool call denied: file_system.bash (needs approval, which a headless run cannot give)` while the run still exits 0 and records `finished`. `--auto-approve` lets `bash` run, and `config.tools` in `export.json` shows which posture applied: `write_file` and `edit` at `always` by default, `{}` under `--auto-approve`. `--approval-policy` is not adopted, because `--auto-approve` already says the same thing and the lineage runner uses it.
+- **Vibe can upgrade itself.** `enable_auto_update` and `enable_update_checks` default to `true`, and the installed binary moved from 3.1.2 to 3.2.1 with no re-pin. The cause of that upgrade is UNKNOWN. The version preflight is what catches a move. Both keys written at the top of a `config.toml` recorded `false` in `export.json`, so an operator can set them in `~/.vibe/config.toml`, though whether that stops an upgrade is UNKNOWN. The repository's `.vibe/config.toml` is unchanged.
+- **An empty home offers only catalog rows.** A fresh `VIBE_HOME` with no `config.toml` answers `Available: deepseek-v4-1-flash-1017, mistral-large-4-0, zai-glm-5-3, zai-glm-5-3-flash`, so `--model deepseek-flash` exits 1 with `usage_error`. The home a dispatch uses must carry the two rows, so the caller copies the repository's `.vibe/config.toml` into it first: `cp "$REPO/.vibe/config.toml" "$VIBE_HOME/config.toml"`. That copy also brings `allowed_models`, which names the two roster rows.
 - **The typed command leaves the process table.** `vibe` is a Python launcher that execs the bundled Rust `vibe-rs`, which talks to `vibe-app-server`, so a recursion guard matches `vibe-rs` and `vibe-app-server`.
 - **Interactive Vibe exits 1.** A bare `vibe`, or a pipe with no `-p`, fails with `Error: Interactive mode needs a terminal. Use -p/--prompt to run without one.`
 - **`--output-dir` is the only audit trail.** It writes `export.json` and the session journal on every exit, whatever the exit code.
-- **`--add-dir` loads that folder's hooks too.** A build run that writes into the checkout passes `--add-dir "$REPO"`, and Vibe then also loads `$REPO/.vibe/hooks.toml`. Those hooks find the checkout with `git rev-parse --show-toplevel`, which prints nothing from a cwd outside git, so every hook fails with `Cannot find module '/.vibe/plugins/repo-guards/spec-gate.mjs'` and every tool call is skipped. Start such a run from a scratch folder inside the checkout, below its root, with `VIBE_HOME` still outside it.
+- **`--add-dir` loads that folder's hooks too, and 3.2.1 behaves the same.** A build run that writes into the checkout passes `--add-dir "$REPO"`, and Vibe then also loads `$REPO/.vibe/hooks.toml`. Those hooks find the checkout with `git rev-parse --show-toplevel`, which prints nothing from a cwd outside git, so every hook fails with `Cannot find module '/.vibe/plugins/repo-guards/spec-gate.mjs'` and every tool call is skipped. Start such a run from a scratch folder inside the checkout, below its root, with `VIBE_HOME` still outside it. The captured run finished and wrote into the checkout, and Vibe 3.2.1 prints `Duplicate hook name` for each of the 18 hooks, because the home copy and the checkout's own `.vibe/hooks.toml` declare the same names. The warnings go to stderr and change no outcome. A scratch directory outside any checkout needs none of this: `--add-dir "$RUN_DIR/target"` from a scratch cwd wrote its file with every guard loading cleanly.
 
 ### Provider Preflight
 
 Use the key the Vibe browser sign-in (`vibe --setup`) stores in the macOS keychain, item `ai.mistral.vibe`, account `MISTRAL_API_KEY`. Mistral bills that key to the plan's Vibe budget and any other Mistral key to the separate API budget, and a `MISTRAL_API_KEY` in the environment overrides the keychain. Export `MISTRAL_API_KEY="$(/usr/bin/security find-generic-password -s ai.mistral.vibe -a MISTRAL_API_KEY -w)"` before launch, and fall back to another key only when the keychain has none. The deep-loop runner makes this swap itself for a `cli-mistral-vibe` lineage. With no key and no sign-in, the provider falls back to browser sign-in, which an unattended run cannot complete, and a keyless run has exited 1 with `Missing MISTRAL_API_KEY`.
-Fail closed — do not build a command — when neither key is available, when `command -v vibe` fails, or when `vibe --version` does not print `vibe 3.1.2`. Surface the missing item and stop. Never pass a key in a prompt or write one into the checkout.
+Fail closed — do not build a command — when neither key is available, when `command -v vibe` fails, or when `vibe --version` does not print `vibe 3.2.1`. Surface the missing item and stop. Never pass a key in a prompt or write one into the checkout.
 
 ---
 
@@ -106,7 +108,7 @@ The seven fail-closed rules live in [hard-rules.json](./hard-rules.json): `print
 
 ### ✅ ALWAYS
 
-1. Run `command -v vibe` and `vibe --version </dev/null` before every dispatch, and refuse anything but `vibe 3.1.2`.
+1. Run `command -v vibe` and `vibe --version </dev/null` before every dispatch, and refuse anything but `vibe 3.2.1`.
 2. Export `MISTRAL_API_KEY` in the child's environment, set to the Vibe sign-in key when the keychain holds one, and name the variable in the prompt rather than its value.
 3. Dispatch print mode: `vibe -p TEXT ... </dev/null`, a pipe into a bare `vibe -p`, or `vibe --prompt-file PATH ... </dev/null`.
 4. Set `VIBE_HOME` to a fresh directory outside the checkout, on the same command line as the run, and render the repository hooks into it before the run.
@@ -126,7 +128,7 @@ The seven fail-closed rules live in [hard-rules.json](./hard-rules.json): `print
 3. Never run with `VIBE_HOME` unset or inside the checkout.
 4. Never read the outcome from stdout, from `--output json` or from the exit status alone.
 5. Never name an alias outside `deepseek-flash` and `glm-flash`, and never write a model row for one.
-6. Never pass a reasoning flag. None exists.
+6. Never pass `--thinking` with a level other than `max`. The row already carries `max`, so a dispatch omits the flag.
 7. Never put a key, dotenv content or a credential value in a prompt or a file in the checkout.
 8. Never dispatch Vibe from inside a Vibe run, and never rely on `vibe` as the process name a guard matches.
 9. Never make Vibe a default route. DevPass, the LLM Gateway route at `llmgateway/deepseek-v4.1-flash-1017`, stays the default on every runtime.
@@ -134,7 +136,7 @@ The seven fail-closed rules live in [hard-rules.json](./hard-rules.json): `print
 
 ### ⚠️ ESCALATE IF
 
-1. `vibe` is missing from PATH or `vibe --version` does not print `vibe 3.1.2`.
+1. `vibe` is missing from PATH or `vibe --version` does not print `vibe 3.2.1`.
 2. Neither the sign-in key nor `MISTRAL_API_KEY` is available, or a run fails with `402 API budget exhausted`.
 3. The task needs a model outside the two aliases, or reasoning effort other than the row's `max`.
 4. The task needs ACP, a hook, the `.vibe/` runtime folder or the deep-loop executor kind.
@@ -167,7 +169,7 @@ The seven fail-closed rules live in [hard-rules.json](./hard-rules.json): `print
 
 ### Dispatch Completion
 
-- `vibe` is on PATH at `vibe 3.1.2` and `MISTRAL_API_KEY` is exported before launch.
+- `vibe` is on PATH at `vibe 3.2.1` and `MISTRAL_API_KEY` is exported before launch.
 - The argv carries print mode, one roster alias, `--output-dir`, `</dev/null`, a disposable `VIBE_HOME`, `AI_SESSION_CHILD=1` and a scratch cwd, and the home holds the rendered `hooks.toml`.
 - `export.json` records `exit_code` 0 and `outcome` `finished`, and the workspace changes pass the caller's verification gates.
 
@@ -187,7 +189,7 @@ The hub owns advisor identity, mode registration and router policy. This packet 
 
 ### Deep-Loop Integration
 
-The shared runtime is the sole process adapter for lineages, through its `cli-mistral-vibe` executor kind. This packet supplies the rules, the roster and the prompt mechanics. Vibe runs only as a fan-out lineage beside a second executor group, and a single-executor run is refused. The runner gives each lineage its own `VIBE_HOME`, closes stdin, and scores the lineage from `export.json`. A lineage with no `sandboxMode` runs with `--auto-approve` and has no confinement. A `read-only` lineage runs with only the `read_file` and `grep` tools, a compensating tool allowlist rather than an OS boundary, and `parseExecutorConfig` rejects any other `sandboxMode`. The runner renders the repository hooks into each lineage's home and passes `VIBE_SPEC_FOLDER`, so the guards and the goal slice reach the lineage even though it trusts only its own folder; the spec gate stays off there, because the runner sets `SYSTEM_SPEC_GATE_DISABLED=1` for every lineage.
+The shared runtime is the sole process adapter for lineages, through its `cli-mistral-vibe` executor kind. This packet supplies the rules, the roster and the prompt mechanics. Vibe runs only as a fan-out lineage beside a second executor group, and a single-executor run is refused. The runner gives each lineage its own `VIBE_HOME`, closes stdin, and scores the lineage from `export.json`. A lineage with no `sandboxMode` runs with `--auto-approve` and has no confinement. A `read-only` lineage runs with only the `read_file` tool, because 3.2.1 reports `grep` as matching no tool, a compensating tool allowlist rather than an OS boundary, and `parseExecutorConfig` rejects any other `sandboxMode`. The runner renders the repository hooks into each lineage's home and passes `VIBE_SPEC_FOLDER`, so the guards and the goal slice reach the lineage even though it trusts only its own folder; the spec gate stays off there, because the runner sets `SYSTEM_SPEC_GATE_DISABLED=1` for every lineage.
 
 ### Code and Spec Integration
 

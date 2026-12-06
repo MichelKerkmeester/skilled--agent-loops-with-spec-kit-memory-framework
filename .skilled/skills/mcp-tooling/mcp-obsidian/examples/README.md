@@ -5,7 +5,7 @@ trigger_phrases:
   - "obsidian examples"
   - "notesmd-cli workflow"
   - "obsidian mcp roundtrip"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # mcp-obsidian - Example Scripts
@@ -264,7 +264,7 @@ notesmd-cli list-vaults
 
 ```bash
 # Confirm a token is present without printing it
-printenv OBSIDIAN_API_KEY >/dev/null && echo "set" || echo "UNSET"
+[ -n "${OBSIDIAN_API_KEY+x}" ] && echo "set" || echo "UNSET"
 
 # Confirm the configured endpoint after opening Obsidian and enabling Local REST API
 curl -sk -H "Authorization: Bearer $OBSIDIAN_API_KEY" \

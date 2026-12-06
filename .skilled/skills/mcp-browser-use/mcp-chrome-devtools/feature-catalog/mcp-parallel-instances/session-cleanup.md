@@ -5,7 +5,7 @@ trigger_phrases:
   - "mcp session cleanup"
   - "close browser pages finally"
   - "chrome mcp cleanup"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Session Cleanup (MCP)
@@ -20,7 +20,7 @@ Always close browser instances when done: wrap Code Mode browser operations in `
 
 ## 2. HOW IT WORKS
 
-SKILL.md §3 "MCP Session Cleanup" makes the finally-block mandatory; §3 "Invocation Pattern" repeats it as part of the invocation contract. Unclosed pages hold browser processes open, the same leak class the CLI playbook detects with `pgrep -fl chrome`.
+SKILL.md §3 "MCP Session Cleanup" makes the finally-block mandatory; §3 "Invocation Pattern" repeats it as part of the invocation contract. Unclosed pages hold browser processes open, the same leak class the CLI playbook detects with `pgrep -f chrome`.
 
 ---
 

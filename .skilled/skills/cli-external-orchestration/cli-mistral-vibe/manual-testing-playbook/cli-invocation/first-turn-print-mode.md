@@ -1,7 +1,7 @@
 ---
 title: "VIB-CLI-001 -- First-turn print-mode run"
 description: "This scenario validates that a keyed Vibe print-mode turn on the deepseek-flash alias finishes and writes an export.json outcome record with exit_code 0 and outcome finished."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # VIB-CLI-001 -- First-turn print-mode run
@@ -26,7 +26,7 @@ A Vibe turn prints its reply to stdout and writes no exit code there. `--output 
 - Real user request: `Run one Vibe print-mode turn on deepseek-flash and tell me from the run record whether it finished. Do not read the verdict from the console text.`
 - Prompt: `Quote the line in your context that starts with "**Objective:**" exactly, then stop. Use no tools.`
 - Expected execution process: Create a scratch folder and a disposable `VIBE_HOME` -> copy the repository config into the home -> render the repository hooks into the home -> run print mode with one roster alias and `--output-dir` -> read `out/export.json` and require the `0`/`finished` pair.
-- Expected signals: The process exits `0`. `out/export.json` records `exit_code` `0`, `outcome` `finished`, `stop_reason` null, `error` null and `vibe_version` `3.1.2`. `config.active_model` is `deepseek-flash`. `journal_dir` is `session`. With the rendered home hooks and `VIBE_SPEC_FOLDER` set, the reply quotes the bound packet's `**Objective:**` line; `VIB-GOAL-002` covers the slice itself.
+- Expected signals: The process exits `0`. `out/export.json` records `exit_code` `0`, `outcome` `finished`, `stop_reason` null, `error` null and `vibe_version` `3.2.1`. `config.active_model` is `deepseek-flash`. `journal_dir` is `session`. With the rendered home hooks and `VIBE_SPEC_FOLDER` set, the reply quotes the bound packet's `**Objective:**` line; `VIB-GOAL-002` covers the slice itself.
 - Evidence: The command transcript with its exit code, and the `export.json` record with the fields above quoted.
 - Desired user-visible outcome: A clear statement that the turn finished, with the alias and the outcome pair a later caller can reproduce.
 - Pass/fail: PASS if `export.json` records `exit_code` `0` and `outcome` `finished` on `deepseek-flash`. FAIL if the pair is anything else, if `active_model` names another alias, or if the verdict is read from stdout alone.
@@ -37,7 +37,7 @@ A Vibe turn prints its reply to stdout and writes no exit code there. `--output 
 
 ### Recommended Orchestration Process
 
-1. Confirm `command -v vibe` and `vibe --version </dev/null` prints `vibe 3.1.2`.
+1. Confirm `command -v vibe` and `vibe --version </dev/null` prints `vibe 3.2.1`.
 2. Confirm `MISTRAL_API_KEY` is exported in the child's environment, by name only.
 3. Create one scratch folder outside the checkout and a disposable home inside it.
 4. Copy `$REPO/.vibe/config.toml` into the home, so the two roster rows and `allowed_models` are present, and render the repository hooks into it with `render-home-hooks.cjs`.
@@ -59,12 +59,12 @@ node -e 'const j=require(process.argv[1]); console.log(JSON.stringify({exit_code
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| VIB-CLI-001 | First-turn print-mode run | Prove a keyed print-mode turn finishes on deepseek-flash | `Quote the line in your context that starts with "**Objective:**" exactly, then stop. Use no tools.` | 1. `REPO="$(pwd -P)"; RUN_DIR="$(mktemp -d)"; VIBE_HOME="$RUN_DIR/.vibe-home"` -> 2. `cp "$REPO/.vibe/config.toml" "$VIBE_HOME/config.toml"` and `node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$VIBE_HOME"` -> 3. run the dispatch shape from section 3 with `--model deepseek-flash` -> 4. read `out/export.json` with the `node -e` reader | Step 3: exit `0`. Step 4: `exit_code` `0`, `outcome` `finished`, `active_model` `deepseek-flash`, `vibe_version` `3.1.2` | The saved record `specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/011-vibe-context-and-goal-hooks/scratch/first-turn/export.json`, read with `node` on the recorded date | PASS if the pair is `0`/`finished` on `deepseek-flash`. FAIL if the pair differs, the alias differs, or the verdict comes from stdout | 1. Read `export.json` before stdout. 2. If `outcome` is `usage_error`, confirm the home carried `config.toml`. 3. If `active_model` differs, confirm `--model` named a roster alias and the home held its row |
+| VIB-CLI-001 | First-turn print-mode run | Prove a keyed print-mode turn finishes on deepseek-flash | `Quote the line in your context that starts with "**Objective:**" exactly, then stop. Use no tools.` | 1. `REPO="$(pwd -P)"; RUN_DIR="$(mktemp -d)"; VIBE_HOME="$RUN_DIR/.vibe-home"` -> 2. `cp "$REPO/.vibe/config.toml" "$VIBE_HOME/config.toml"` and `node "$REPO/.vibe/plugins/repo-guards/render-home-hooks.cjs" "$VIBE_HOME"` -> 3. run the dispatch shape from section 3 with `--model deepseek-flash` -> 4. read `out/export.json` with the `node -e` reader | Step 3: exit `0`. Step 4: `exit_code` `0`, `outcome` `finished`, `active_model` `deepseek-flash`, `vibe_version` `3.2.1` | The saved record `specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/evidence/export-vib-cli-001.json`, read with `node` on 2026-12-05 | PASS if the pair is `0`/`finished` on `deepseek-flash`. FAIL if the pair differs, the alias differs, or the verdict comes from stdout | 1. Read `export.json` before stdout. 2. If `outcome` is `usage_error`, confirm the home carried `config.toml`. 3. If `active_model` differs, confirm `--model` named a roster alias and the home held its row |
 
 ### Failure Triage
 
 1. Read `export.json` before stdout, and quote the `exit_code` and `outcome` pair.
-2. If the pair is `1`/`usage_error`, confirm the home carried a `config.toml` with the two roster rows; an empty home offers only `mistral-medium-3.5`.
+2. If the pair is `1`/`usage_error`, confirm the home carried a `config.toml` with the two roster rows; an empty home offers only the catalog rows and no roster alias.
 3. If `active_model` names another alias, confirm the command named `deepseek-flash` or `glm-flash` and nothing else.
 4. If `export.json` is absent, confirm `--output-dir` was passed and pointed outside the checkout.
 

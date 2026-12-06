@@ -20,7 +20,7 @@
   {
     "id": "vibe-closed-roster",
     "check": "vibe-closed-roster",
-    "message": "`--model` MUST name a roster alias, `deepseek-flash` or `glm-flash` (rows for `deepseek-v4-1-flash-1017` and `zai-glm-5-3-flash` on provider `mistral`, both `thinking = \"max\"`). Vibe refuses an unknown id (exit 1, `Error: Unknown model`), but its built-in `mistral-medium-3.5` stays selectable beside the roster unless `allowed_models` closes it, so this check is the gate. The built-in free `zai-glm-5-3-flash` row is not selectable. The full roster lives in references/providers-and-models.md.",
+    "message": "`--model` MUST name a roster alias, `deepseek-flash` or `glm-flash` (rows for `deepseek-v4-1-flash-1017` and `zai-glm-5-3-flash` on provider `mistral`, both `thinking = \"max\"`). Vibe refuses an unknown id (exit 1, `Error: Unknown model`), but its built-in catalog rows (`mistral-large-4-0`, and two rows that share the roster's model names but run at `thinking` `high`) stay selectable beside the roster unless `allowed_models` closes them, so this check is the gate. The full roster lives in references/providers-and-models.md. `--thinking` overrides the row's level, so a dispatch either omits it or passes `max`, and any other level is refused.",
     "severity": "error"
   },
   {

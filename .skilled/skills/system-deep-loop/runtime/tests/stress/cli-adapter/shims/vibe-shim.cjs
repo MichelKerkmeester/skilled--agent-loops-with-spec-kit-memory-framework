@@ -13,7 +13,7 @@ const {
 } = require('node:fs');
 const { dirname, join } = require('node:path');
 
-const VIBE_VERSION = '3.1.2';
+const VIBE_VERSION = '3.2.1';
 const SHIM_KIND = 'cli-mistral-vibe';
 
 function flagValue(args, flag) {

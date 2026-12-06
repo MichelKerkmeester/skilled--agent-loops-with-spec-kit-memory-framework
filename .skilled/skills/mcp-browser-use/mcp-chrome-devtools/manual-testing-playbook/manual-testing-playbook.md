@@ -1,7 +1,7 @@
 ---
 title: "MCP Chrome DevTools: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the mcp-chrome-devtools skill."
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # MCP Chrome DevTools: Manual Testing Playbook
@@ -63,7 +63,7 @@ This playbook provides deterministic operator scenarios validating the `mcp-chro
 - The user request that triggered the orchestration flow.
 - The orchestrator prompt (verbatim).
 - Final user-facing outcome and PASS / FAIL / SKIP verdict (SKIP requires a specific, documented sandbox blocker).
-- For destructive scenarios, evidence of session cleanup (no leaked browser processes via `pgrep -fl chrome` or equivalent).
+- For destructive scenarios, evidence of session cleanup (no leaked browser processes via `pgrep -f chrome` or equivalent).
 
 ---
 
@@ -147,7 +147,7 @@ Verify `bdg stop` cleanly terminates an active session.
 #### Scenario Contract
 Prompt summary: As a manual-testing orchestrator, stop the active bdg session through the bdg CLI against an active session. Verify subsequent bdg status reports no active session. Return a concise user-facing pass/fail verdict with the main reason.
 
-Expected signals: Step 1: `bdg stop` exits 0; Step 2: `bdg status` shows no active session; Step 3: no leaked Chrome processes (`pgrep -fl chrome` returns empty or only unrelated processes).
+Expected signals: Step 1: `bdg stop` exits 0; Step 2: `bdg status` shows no active session; Step 3: no leaked Chrome processes (`pgrep -f chrome` returns empty or only unrelated processes).
 
 #### Test Execution
 > **Feature File:** [BDG-004](../manual-testing-playbook/cli-bdg-lifecycle/session-stop.md)

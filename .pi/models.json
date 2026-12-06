@@ -4,7 +4,7 @@
       "name": "DevPass (LLM Gateway)",
       "api": "openai-completions",
       "baseUrl": "https://api.llmgateway.io/v1",
-      "apiKey": "${LLMGATEWAY_API_KEY}",
+      "apiKey": "!security find-generic-password -s llmgateway-api-key -w",
       "compat": {
         "sendSessionAffinityHeaders": true
       },

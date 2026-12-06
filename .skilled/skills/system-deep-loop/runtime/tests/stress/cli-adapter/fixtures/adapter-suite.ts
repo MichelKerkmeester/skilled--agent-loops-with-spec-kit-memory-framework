@@ -485,7 +485,7 @@ export function defineAdapterStressSuite(kind: AdapterKind): void {
         const built = buildCommand(fixture, 'read-only');
         expect(readOnlyArgs).toEqual(expect.arrayContaining([
           '--trust', '--auto-approve', '--model', MODEL_BY_KIND[kind],
-          '--enabled-tools', 'read_file', 'grep',
+          '--enabled-tools', 'read_file',
         ]));
         expect(readOnlyArgs).not.toContain('--sandbox');
         expect(readOnlyArgs).not.toContain('--permission-mode');

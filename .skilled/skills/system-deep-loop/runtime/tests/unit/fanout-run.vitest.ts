@@ -2148,7 +2148,7 @@ describe('fanout-run.cjs — cli-mistral-vibe adapter', () => {
     VIBE_VERSION: string;
   };
 
-  function writeVibeStub(binDir: string, version = '3.1.2'): string {
+  function writeVibeStub(binDir: string, version = '3.2.1'): string {
     const stubPath = join(binDir, 'vibe');
     writeFileSync(
       stubPath,
@@ -2185,7 +2185,7 @@ describe('fanout-run.cjs — cli-mistral-vibe adapter', () => {
 
     expect([...VIBE_ALLOWED_MODELS]).toEqual([...VIBE_SUPPORTED_MODELS]);
     expect([...VIBE_ALLOWED_MODELS]).toEqual([...VIBE_ROSTER_ALIASES]);
-    expect(VIBE_VERSION).toBe('3.1.2');
+    expect(VIBE_VERSION).toBe('3.2.1');
     expect(isVibeBinaryAvailable(env)).toBe(true);
 
     const command = buildLineageCommand(
@@ -2253,7 +2253,7 @@ describe('fanout-run.cjs — cli-mistral-vibe adapter', () => {
     ) as { args: string[]; env?: Record<string, string>; effectiveConfig: Record<string, unknown> };
 
     const readOnly = build('read-only');
-    expect(readOnly.args.slice(-4)).toEqual(['--enabled-tools', 'read_file', '--enabled-tools', 'grep']);
+    expect(readOnly.args.slice(-2)).toEqual(['--enabled-tools', 'read_file']);
     expect(readOnly.effectiveConfig).toMatchObject({ sandboxMode: 'read-only', sandboxEnforcement: 'compensating' });
     // The session-start hook's rebuild writes outside any tool, so read-only turns it off.
     expect(readOnly.env?.SPECKIT_DIST_AUTO_REBUILD).toBe('0');
@@ -2292,7 +2292,7 @@ describe('fanout-run.cjs — cli-mistral-vibe adapter', () => {
         repoRoot: makeVibeRepo(),
         lineageDir: makeTempDir('fanout-run-vibe-wrong-version-lineage-'),
       },
-    )).toThrow(/requires vibe 3\.1\.2; found '3\.0\.0'/);
+    )).toThrow(/requires vibe 3\.2\.1; found '3\.0\.0'/);
   });
 
   it('rejects an off-roster model alias', () => {
@@ -2352,7 +2352,7 @@ describe('fanout-run.cjs — cli-mistral-vibe adapter', () => {
     const binDir = makeTempDir('fanout-run-vibe-partial-bin-');
     writeFileSync(join(binDir, 'vibe'), [
       '#!/bin/sh',
-      'if [ "$1" = "--version" ]; then printf "vibe 3.1.2\\n"; exit 0; fi',
+      'if [ "$1" = "--version" ]; then printf "vibe 3.2.1\\n"; exit 0; fi',
       'lineage_dir=$(dirname "$VIBE_HOME")',
       'output_dir=""',
       'while [ $# -gt 0 ]; do',
@@ -2397,7 +2397,7 @@ describe('fanout-run.cjs — cli-mistral-vibe adapter', () => {
     const binDir = makeTempDir('fanout-run-vibe-replicas-bin-');
     writeFileSync(join(binDir, 'vibe'), [
       '#!/bin/sh',
-      'if [ "$1" = "--version" ]; then printf "vibe 3.1.2\\n"; exit 0; fi',
+      'if [ "$1" = "--version" ]; then printf "vibe 3.2.1\\n"; exit 0; fi',
       'lineage_dir=$(dirname "$VIBE_HOME")',
       'output_dir=""',
       'while [ $# -gt 0 ]; do',
@@ -6863,7 +6863,7 @@ describe('fanout-run.cjs — expansive depth frontier', () => {
     const stubPath = join(binDir, 'vibe');
     writeFileSync(stubPath, [
       '#!/bin/sh',
-      'if [ "$1" = "--version" ]; then printf "vibe 3.1.2\\n"; exit 0; fi',
+      'if [ "$1" = "--version" ]; then printf "vibe 3.2.1\\n"; exit 0; fi',
       'lineage_dir=$(dirname "$VIBE_HOME")',
       'output_dir=""',
       'while [ $# -gt 0 ]; do',

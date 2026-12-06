@@ -3,7 +3,7 @@ title: "PI-023 -- Session-lifecycle bridges across compaction"
 description: "This scenario validates Pi session context recovery after compaction for `PI-023`. It checks the compact hook record and a later marker recall."
 stage: routing
 id: "PI-023"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # PI-023 -- Session-lifecycle bridges across compaction
@@ -49,7 +49,7 @@ Operators run the exact prompt and command sequence for `PI-023` and check the s
   "runtimes": ["pi"],
   "setup": [
     "if [ ! -f \"$CONVERSATION_REPO_ROOT/.pi/extensions/session-compact-context.ts\" ] || [ ! -f \"$CONVERSATION_REPO_ROOT/.skilled/skills/system-spec-kit/runtime/hooks/pi/session-compact-context.ts\" ]; then printf '%s\\n' 'Pi session-hook fixture unavailable'; exit 77; fi",
-    "if [ ! -s \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/auth.json\" ] && ! env | grep -q '_API_KEY=.'; then printf '%s\\n' 'Pi login unavailable: no auth.json or provider API key'; exit 77; fi",
+    "if [ ! -s \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/auth.json\" ] && ! awk 'BEGIN{for(k in ENVIRON) if (k ~ /_API_KEY$/ && ENVIRON[k] ~ /./) f=1; exit !f}' && ! grep -Eq '\"apiKey\"[[:space:]]*:[[:space:]]*\"!' \"${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/models.json\" 2>/dev/null; then printf '%s\\n' 'Pi login unavailable: no auth.json, provider API key or command apiKey in models.json'; exit 77; fi",
     "mkdir -p .pi",
     "if [ -d \"$CONVERSATION_REPO_ROOT/.pi\" ]; then cp -R \"$CONVERSATION_REPO_ROOT/.pi/.\" .pi/; fi",
     "node -e 'const fs = require(\"node:fs\"); const path = \".pi/settings.json\"; const settings = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, \"utf8\")) : {}; settings.compaction = Object.assign({}, settings.compaction, { keepRecentTokens: 200 }); fs.writeFileSync(path, JSON.stringify(settings, null, 2) + \"\\n\");'",

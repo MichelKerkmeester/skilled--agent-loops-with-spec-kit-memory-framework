@@ -19,7 +19,7 @@ Vibe walks up from the working directory to find `.vibe/config.toml`, nearest fi
 
 The folder follows the split `.dsh/` uses. `config.toml` and `hooks.toml` are hand-authored, and so is the `plugins/` bundle. The generated trees are `agents/`, `skills/` and `prompts/`, and `manual-testing-playbook` is a link rather than a copy. This file is hand-authored too. The generated trees cannot be authored here, because each generator derives its output from `.skilled/` and a write run prunes anything it did not write.
 
-`config.toml` closes the selectable models by each row's `name`, not its `alias`. An alias list only warns and leaves every configured model selectable. Each row pins `thinking = "max"`, because Vibe has no reasoning flag.
+`config.toml` closes the selectable models by each row's `name`, not its `alias`. An alias list only warns and leaves every configured model selectable. Each row pins `thinking = "max"`, and a dispatch leaves out the `--thinking` flag that would override it.
 
 ---
 

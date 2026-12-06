@@ -6,7 +6,7 @@ trigger_phrases:
   - "vibe print mode"
   - "delegate to vibe"
   - "vibe cli"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # cli-mistral-vibe
@@ -23,7 +23,7 @@ version: 1.0.6.0
 |---|---|
 | **Use it for** | One bounded print-mode task: a read-only review, a single scoped implementation or an independent second opinion |
 | **Invoke with** | "mistral vibe", "vibe -p", "vibe print mode" or "delegate to vibe" |
-| **Works on** | A machine with the pinned `vibe 3.1.2` binary on PATH, a scratch working directory and a disposable `VIBE_HOME` |
+| **Works on** | A machine with the pinned `vibe 3.2.1` binary on PATH, a scratch working directory and a disposable `VIBE_HOME` |
 | **Produces** | An `export.json` outcome record in the run's output folder, the answer text on stdout and any workspace changes |
 
 ### What It Does
@@ -56,7 +56,7 @@ command -v vibe
 vibe --version </dev/null
 ```
 
-Expected output: the first line prints the path of the `vibe` executable on PATH, and the second prints `vibe 3.1.2`. Stop when either line differs, because the packet is pinned on that release.
+Expected output: the first line prints the path of the `vibe` executable on PATH, and the second prints `vibe 3.2.1`. Stop when either line differs, because the packet is pinned on that release.
 
 **Step 3: Dispatch print mode from the scratch directory.** Export `MISTRAL_API_KEY` in the child's environment first, and name the variable in the prompt rather than its value. The run repeats the render on its own line, because the dispatch preflight checks one command at a time.
 
@@ -167,7 +167,7 @@ Stay out when the work needs an interactive session, because an unattended run h
 |---|---|---|
 | `vibe` is not found | The binary is not on PATH | Install the pinned uv tool package `mistral-vibe`, then rerun the probe |
 | `vibe --version` prints another release | A different release is installed | Re-pin from a fresh capture before any dispatch uses it |
-| Exit 1 with `usage_error` and `Available: mistral-medium-3.5` | The `VIBE_HOME` carried no `config.toml`, so the roster rows were absent | Copy `$REPO/.vibe/config.toml` into the home before the run |
+| Exit 1 with `usage_error` and an `Available:` list with no roster alias | The `VIBE_HOME` carried no `config.toml`, so the roster rows were absent | Copy `$REPO/.vibe/config.toml` into the home before the run |
 | Exit 1 with `Missing MISTRAL_API_KEY` | The `mistral` provider fell back to browser sign-in, which an unattended run cannot complete | Export `MISTRAL_API_KEY` in the child's environment |
 | Exit 1 with `Error: Interactive mode needs a terminal` | A bare `vibe` ran, or a pipe arrived with no `-p` | Use `-p TEXT`, `--prompt-file PATH` or a pipe into a bare `vibe -p` |
 | A clean stdout but no trustworthy verdict | `--output` carries no exit code, and a denied tool call still lets the turn continue | Read `exit_code` and `outcome` from `export.json`, then read the session journal for the deny |
@@ -184,7 +184,7 @@ Effort is the model row's `thinking` field, and `max` is a property of that row.
 
 ### Why copy `config.toml` into the run's home?
 
-A fresh home with no config offers one model, so `--model deepseek-flash` exits 1 with `usage_error` and lists `Available: mistral-medium-3.5`. The copy adds the two roster rows and the `allowed_models` close, which takes the built-in row out of the selectable set.
+A fresh home with no config offers only catalog rows, so `--model deepseek-flash` exits 1 with `usage_error` and lists `Available: deepseek-v4-1-flash-1017, mistral-large-4-0, zai-glm-5-3, zai-glm-5-3-flash`. The copy adds the two roster rows and the `allowed_models` list of their model names.
 
 ### Does a clean stdout mean the run worked?
 
@@ -192,7 +192,7 @@ No. `--output` carries no exit code, and a denied tool call returns to the model
 
 ### Can a lineage dispatch Vibe?
 
-Yes, as a fan-out lineage beside a second executor group, through the shared runtime's `cli-mistral-vibe` executor kind. A single-executor run is refused. A lineage with no `sandboxMode` runs with `--auto-approve` and with no confinement, so give it only work you would let run unattended. A `read-only` lineage runs with only the `read_file` and `grep` tools, a compensating tool allowlist rather than an OS boundary, and `parseExecutorConfig` rejects any other `sandboxMode`. The runner renders the repository's guard hooks into the lineage's home and passes `VIBE_SPEC_FOLDER`, so the guards and the goal slice still apply. The spec gate stays off there, because the runner sets `SYSTEM_SPEC_GATE_DISABLED=1` for every lineage.
+Yes, as a fan-out lineage beside a second executor group, through the shared runtime's `cli-mistral-vibe` executor kind. A single-executor run is refused. A lineage with no `sandboxMode` runs with `--auto-approve` and with no confinement, so give it only work you would let run unattended. A `read-only` lineage runs with only the `read_file` tool, because 3.2.1 reports `grep` as matching no tool, a compensating tool allowlist rather than an OS boundary, and `parseExecutorConfig` rejects any other `sandboxMode`. The runner renders the repository's guard hooks into the lineage's home and passes `VIBE_SPEC_FOLDER`, so the guards and the goal slice still apply. The spec gate stays off there, because the runner sets `SYSTEM_SPEC_GATE_DISABLED=1` for every lineage.
 
 ---
 
@@ -202,7 +202,7 @@ Yes, as a fan-out lineage beside a second executor group, through the shared run
 |---|---|
 | README structure | The validator command below reports `Total issues: 0` and exits 0 |
 | Dispatch rules | The rule check below prints `7` and the seven rule ids |
-| Availability | `command -v vibe` prints a path and `vibe --version` prints `vibe 3.1.2` |
+| Availability | `command -v vibe` prints a path and `vibe --version` prints `vibe 3.2.1` |
 | Provider key | `MISTRAL_API_KEY` is exported in the child's environment |
 | Completion | `export.json` records `exit_code` 0 and `outcome` `finished` |
 | Operator scenarios | `manual-testing-playbook/` holds 41 scenarios across nine folders and 14 adapter stress cells |

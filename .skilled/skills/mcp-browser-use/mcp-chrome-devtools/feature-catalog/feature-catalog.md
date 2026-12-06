@@ -1,7 +1,7 @@
 ---
 title: "mcp-chrome-devtools: Feature Catalog"
 description: "Unified feature inventory for the mcp-chrome-devtools skill: the bdg CLI (primary, 300+ CDP methods across 53 domains) and the Chrome DevTools MCP via Code Mode (fallback, 29 exposed tools, dual isolated instances plus a live instance in the user's own Chrome)."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # mcp-chrome-devtools: Feature Catalog
@@ -223,7 +223,7 @@ User namespaces before `CHROME_FLAGS` fallbacks — ordered fixes for `Failed to
 See [`recovery-and-troubleshooting/sandbox-errors.md`](recovery-and-troubleshooting/sandbox-errors.md)
 
 ### Cleanup leak detection
-`pgrep -fl chrome` before/after `bdg stop` — detect and clear leaked browser processes.
+`pgrep -f chrome` before/after `bdg stop` — detect and clear leaked browser processes.
 
 See [`recovery-and-troubleshooting/cleanup-leak.md`](recovery-and-troubleshooting/cleanup-leak.md)
 
