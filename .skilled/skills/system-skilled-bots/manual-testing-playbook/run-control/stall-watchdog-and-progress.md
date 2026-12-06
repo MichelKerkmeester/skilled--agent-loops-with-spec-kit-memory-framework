@@ -1,7 +1,7 @@
 ---
 title: "BOT-147 -- A run that writes nothing for its stall bound is ended as stalled, and a live run shows its progress"
 description: "This scenario validates run control and recovery for `BOT-147`. It focuses on `stall_minutes` ending a run whose child wrote nothing, the `progress` field on live activity rows, and the key being refused for a kind that writes nothing until it ends."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-147 -- A run that writes nothing for its stall bound is ended as stalled, and a live run shows its progress
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-A bot may declare `stall_minutes: <n>`. While its run works, the runner watches the size of the run's stdout log once a second and counts every chunk the child writes to stderr as work too. When neither has moved for that many minutes, the runner ends the child's process group and records exit `stalled`, class `environment`, with `no output for <n> s` as detail. Every working row in `bots activity --json` carries `progress`: the bytes written, when the log last grew and the type word of the last JSON event, never the output text, and the text form prints it as `last event <word> <n>s ago, <bytes> bytes` or `no output yet`. A stall stays out of the failure streak. `cli-pi`, `cli-cursor`, `cli-devin` and `cli-mistral-vibe` write nothing until they end, so a working run of theirs would read as stalled, and the key is refused `stall_minutes-unsupported` for them. The external variant, a `cli-pi` bot, checks that refusal.
+A bot may declare `stall_minutes: <n>`. While its run works, the runner watches the size of the run's stdout log once a second and counts every chunk the child writes to stderr as work too. When neither has moved for that many minutes, the runner ends the child's process group and records exit `stalled`, class `environment`, with `no output for <n> s` as detail. Every working row in `bots activity --json` carries `progress`: the bytes written, when the log last grew and the type word of the last JSON event, never the output text, and the text form prints it as `last event <word> <n>s ago, <bytes> bytes` or `no output yet`. A stall stays out of the failure streak. `native`, `cli-pi`, `cli-cursor`, `cli-devin` and `cli-mistral-vibe` write nothing until they end, so a working run of theirs would read as stalled, and the key is refused `stall_minutes-unsupported` for them. The external variant, a `cli-pi` bot, checks that refusal.
 
 ### Why This Matters
 

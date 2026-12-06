@@ -1,0 +1,21 @@
+{
+  "level": "2",
+  "specFolder": "mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first",
+  "description": "Phase 3: hub-routing-aside-first",
+  "keywords": [
+    "phase",
+    "hub-routing-aside-first"
+  ],
+  "lastUpdated": "2026-12-06T10:24:54.431Z",
+  "specId": "003",
+  "folderSlug": "hub-routing-aside-first",
+  "parentChain": [
+    "mcp",
+    "mcp-browser-use",
+    "002-aside-2-0-alignment"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "06-12-26_11-24__closed-phase-003-the-mcp-browser-use-hub-ranks.md"
+  ]
+}

@@ -1,0 +1,73 @@
+Linux crate job, PR #122 head d8adbc8b9ac, temporary diagnostic step, whole pseudo-terminal target in parallel, round 1 of 2 (round 2 failed the same three).
+
+=== whole target, round 1
+^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+^[[1m^[[92m     Running^[[0m tests/pty_smoke.rs (target/debug/deps/pty_smoke-d2e989b2c7be03ad)
+
+running 37 tests
+test a_report_to_a_screen_that_does_not_follow_loses_no_key ... FAILED
+test dl_02_a_late_reply_is_not_typed ... FAILED
+test interposer_hands_the_real_terminal_to_the_editor ... FAILED
+test a_quiet_minute_starts_few_cli_calls has been running for over 60 seconds
+test answers_one_item_in_a_pseudo_terminal has been running for over 60 seconds
+
+failures:
+
+---- a_report_to_a_screen_that_does_not_follow_loses_no_key stdout ----
+
+thread 'a_report_to_a_screen_that_does_not_follow_loses_no_key' (4373) panicked at tests/pty_smoke.rs:2801:9:
+the screen did not exit after Ctrl+D
+stack backtrace:
+             at ./tests/pty_smoke.rs:2801:9
+             at ./tests/pty_smoke.rs:2603:10
+             at ./tests/pty_smoke.rs:2592:60
+
+---- dl_02_a_late_reply_is_not_typed stdout ----
+
+thread 'dl_02_a_late_reply_is_not_typed' (4375) panicked at tests/pty_smoke.rs:467:9:
+the screen never drew the Chat composer after Alt+4 within 15s. Last screen:
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 5s ago 
+ ╭─ Activity · 2 need you · 1 working · 1 failed ─────────────────────────────╮ 
+ │ Needs you 2                                                                │ 
+ │   ● hello                                                          10d ago │ 
+ │     Ship the release?                                                      │ 
+ │   ● digest                                                         10d ago │ 
+ │     Which channel?                                                         │ 
+ │                                                                            │ 
+ │ Working 1                                                                  │ 
+ │   ◑ nightly-report                                                     now │ 
+ │                                                                            │ 
+ │ ▸ Scheduled 2                                                              │ 
+ │ ▸ Done 1                                                                   │ 
+ │ ▸ Stopped 1                                                                │ 
+ │                                                                            │ 
+ ╰────────────────────────────────────────────────────────────────────────────╯ 
+  ────────────────────────────────────────────────────────────────────────────  
+  Commands                                                              0 of 0  
+                                                                                
+  /1e1e/1e1e                                                                    
+                                                                                
+  Nothing matches 1e1e/1e1e.                                                    
+                                                                                
+ ↑↓ select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit   
+stack backtrace:
+             at ./tests/pty_smoke.rs:467:9
+             at ./tests/pty_smoke.rs:3438:5
+             at ./tests/pty_smoke.rs:3400:37
+
+---- interposer_hands_the_real_terminal_to_the_editor stdout ----
+
+thread 'interposer_hands_the_real_terminal_to_the_editor' (5964) panicked at tests/pty_smoke.rs:645:9:
+the terminal never wrote "editor-reads" within 15s. Wrote:
+^[[?2031l^[[?1006l^[[?1015l^[[?1003l^[[?1002l^[[?1000l^[[23;0t^[[?25h^[[<1u^[[?2004l^[[?1049l/tmp/bots-tui-pty-interposer-editor-4371/edit.sh: 1: eval: Syntax error: Bad fd number
+^[[?1049h^[[?2004h^[[>1u^[[?25l^[[22;0t^[[?1000h^[[?1002h^[[?1003h^[[?1015h^[[?1006h^[[?2031h^[[2J^[]2;! 2 waiting - bots^[\^[[?2026h^[[1;1H^[[39;48;5;236m ^[[1m^[[38;5;254;48;5;236mbots^[[22m^[[39;48;5;236m  ^[[39;48;5;237m ^[[38;5;248;48;5;237m1^[[39;48;5;237m ^[[38;5;248;48;5;237mActivity^[[39;48;5;237m ^[[39;48;5;236m ^[[39;48;5;237m ^[[38;5;248;48;5;237m2^[[39;48;5;237m ^[[38;5;248;48;5;237mI
+stack backtrace:
+             at ./tests/pty_smoke.rs:645:9
+             at ./tests/pty_smoke.rs:2688:5
+             at ./tests/pty_smoke.rs:2644:54
+
+
+failures:
+    a_report_to_a_screen_that_does_not_follow_loses_no_key
+    dl_02_a_late_reply_is_not_typed
+    interposer_hands_the_real_terminal_to_the_editor

@@ -1,0 +1,17 @@
+TARGET: .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md
+
+TASK: Create the target as a new manual testing playbook scenario. Copy the exact structure of
+.skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/tools-list-discovery.md: the same frontmatter keys (title, description, version: 1.0.0.0),
+the same headings in the same order ("## 1. OVERVIEW" with "### Why This Matters", "## 2. SCENARIO CONTRACT"
+with the same bullet labels, "## 3. TEST EXECUTION" with "### Prompt", "### Commands", "### Expected",
+"### Evidence", "### Pass / Fail", "### Failure Triage", then "## 4. SOURCE FILES" with both tables and
+"## 5. SOURCE METADATA" with Group, Playbook ID, Canonical root source and Feature file path).
+Read that model file first. The Prompt text must be identical in section 2 and section 3.
+State in the overview whether a probe recorded this on 2.26.1206.512 or it is "Not yet run on 2.26.1206.512."
+Content:
+Playbook ID ASD-022, title "ASD-022 -- Session inspect and stop", Group AGENT TASK. The tester starts a task with `aside exec --agent other --title "..." --json --timeout 30s "<long task>"`, reads the session id, runs `aside session inspect <id>`, then `aside session stop <id>`, then `aside session inspect <id>` again. It proves a timed-out wait leaves a running session that must be inspected or stopped before a retry. Not yet run on 2.26.1206.512. Anchors: references/aside-cli-reference.md and references/session-management.md.
+
+VERIFY (run these and read the output before the status line):
+  rg -c '1\.26\.626\.1517' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md     # must print nothing
+  rg -c -- '--session ' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md           # must print nothing
+  rg -c '—|;' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md                     # em dash or semicolon count. Fix any that sit in prose you wrote. Semicolons inside code are fine.

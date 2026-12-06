@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "mcp/mcp-browser-use/002-aside-2-0-alignment/002-aside-catalog-and-playbook-v2",
+  "description": "Phase 2: aside-catalog-and-playbook-v2",
+  "keywords": [
+    "phase",
+    "aside-catalog-and-playbook-v2"
+  ],
+  "lastUpdated": "2026-12-06T10:20:01.219Z",
+  "specId": "002",
+  "folderSlug": "aside-catalog-and-playbook-v2",
+  "parentChain": [
+    "mcp",
+    "mcp-browser-use",
+    "002-aside-2-0-alignment"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "06-12-26_11-04__phase-002-is-in-progress-the-plan-and-task-list.md",
+    "06-12-26_11-19__phase-002-closed-the-aside-feature-catalog-and.md"
+  ]
+}

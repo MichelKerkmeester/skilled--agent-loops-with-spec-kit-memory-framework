@@ -15,7 +15,7 @@
       {
         "target": "sk-code",
         "weight": 0.5,
-        "context": "Browser evidence for sk-code implementation and debugging: DevTools inspection and Lighthouse or trace audits from mcp-chrome-devtools, deterministic signed-in REPL evidence from mcp-aside-devtools, and agentic or stealth signed-in runs from mcp-bladebro."
+        "context": "Browser evidence for sk-code implementation and debugging: general and signed-in browser runs and deterministic REPL evidence from mcp-aside-devtools, agentic or stealth signed-in runs from mcp-bladebro, and DevTools inspection and Lighthouse or trace audits from mcp-chrome-devtools."
       }
     ],
     "siblings": [],
@@ -123,7 +123,42 @@
     "attach to the browser i have open",
     "chrome live manual",
     "core web vitals",
-    "in aside"
+    "in aside",
+    "aside exec",
+    "aside session resume",
+    "aside session list",
+    "aside session inspect",
+    "aside session stop",
+    "aside session steer",
+    "aside session queue",
+    "the aside session",
+    "an aside session",
+    "my aside session",
+    "my aside sessions",
+    "aside memory search",
+    "my aside memory",
+    "aside history search",
+    "my aside history",
+    "aside host use",
+    "aside host list",
+    "aside host profiles",
+    "aside remote host",
+    "aside skills list",
+    "aside skills show",
+    "aside skills install",
+    "aside site skill",
+    "aside sub-profile",
+    "aside sub profile",
+    "aside subprofile",
+    "browser automation",
+    "automate the browser",
+    "open this site",
+    "open this website",
+    "open the site",
+    "visit this url",
+    "fill out the form on",
+    "fill in the form on",
+    "check the form on"
   ],
   "derived": {
     "trigger_phrases": [
@@ -140,7 +175,9 @@
       "bladebro",
       "mcp-bladebro",
       "stealth browser",
-      "bladebro rb"
+      "bladebro rb",
+      "aside exec",
+      "aside session resume"
     ],
     "key_topics": [
       "mcp-browser-use",
@@ -159,13 +196,15 @@
       "agentic-browser"
     ],
     "intent_signals": [
+      "aside browser task",
+      "aside session control",
+      "aside memory and history search",
+      "deterministic signed-in aside proof",
+      "agentic or stealth signed-in bladebro work",
+      "attach to an open browser",
       "chrome devtools inspection",
       "run lighthouse",
-      "record a performance trace",
-      "deterministic signed-in aside proof",
-      "aside browser task",
-      "agentic or stealth signed-in bladebro work",
-      "attach to an open browser"
+      "record a performance trace"
     ],
     "source_docs": [
       "SKILL.md",
@@ -215,9 +254,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "mcp-browser-use is the single public advisor identity for three browser modes. mcp-chrome-devtools covers inspection and debugging through bdg, plus Lighthouse audits and performance traces through the Chrome DevTools MCP. mcp-aside-devtools covers deterministic signed-in REPL proof and captured REPL evidence. mcp-bladebro covers stealth browsing, agentic branching and work in a caller-owned browser. The hub holds no per-mode logic: hub-router.json selects the mode, and mode-registry.json maps it to its packet. Generic browser-automation and bare agentic-browser phrasing defers instead of fanning out. The modes share mcp-code-mode as external infrastructure.",
+    "causal_summary": "mcp-browser-use is the single public advisor identity for three browser modes. mcp-aside-devtools comes first: it covers general and signed-in browser work, agent tasks, deterministic REPL proof, session control and read-only memory and history. mcp-bladebro covers stealth browsing, agentic branching and work in a caller-owned browser, and it is the first fallback when Aside is unavailable. mcp-chrome-devtools covers raw CDP and inspection through bdg, plus Lighthouse audits, performance traces and HAR export, and it is the last fallback. The hub holds no per-mode logic: hub-router.json selects the mode, and mode-registry.json maps it to its packet. A request that names no browser work and no mode defers. The modes share mcp-code-mode as external infrastructure.",
     "created_at": "2026-11-21T00:00:00.000Z",
-    "last_updated_at": "2026-11-24T00:00:00.000Z",
+    "last_updated_at": "2026-12-06T00:00:00.000Z",
     "sanitizer_version": "sanitizeSkillLabel:v2"
   },
   "intent_signals_generated": [
@@ -286,6 +325,41 @@
     "attach to the browser i have open",
     "chrome live manual",
     "core web vitals",
-    "in aside"
+    "in aside",
+    "aside exec",
+    "aside session resume",
+    "aside session list",
+    "aside session inspect",
+    "aside session stop",
+    "aside session steer",
+    "aside session queue",
+    "the aside session",
+    "an aside session",
+    "my aside session",
+    "my aside sessions",
+    "aside memory search",
+    "my aside memory",
+    "aside history search",
+    "my aside history",
+    "aside host use",
+    "aside host list",
+    "aside host profiles",
+    "aside remote host",
+    "aside skills list",
+    "aside skills show",
+    "aside skills install",
+    "aside site skill",
+    "aside sub-profile",
+    "aside sub profile",
+    "aside subprofile",
+    "browser automation",
+    "automate the browser",
+    "open this site",
+    "open this website",
+    "open the site",
+    "visit this url",
+    "fill out the form on",
+    "fill in the form on",
+    "check the form on"
   ]
 }

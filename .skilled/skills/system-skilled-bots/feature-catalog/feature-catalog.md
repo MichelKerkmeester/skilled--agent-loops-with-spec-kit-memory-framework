@@ -10,7 +10,7 @@ trigger_phrases:
   - "recipe gallery"
   - "first-run setup"
 last_updated: "2026-12-06"
-version: 1.0.27.0
+version: 1.0.28.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -133,7 +133,7 @@ Ships six BOT.md recipes that run on today's runtime, which /bots:create copies 
 
 #### Current Reality
 
-Six recipes ship under `assets/recipes/`: `nightly-report` (a cron report), `commit-reviewer` (a cron review of new commits that reads a vault token), `ci-queue-worker` (a queue bot CI feeds), `review-then-fix` (a manual bot that asks before it fixes), `artifact-hand-off` (a queue bot gated by a precheck on a file an earlier step writes) and `clickup-code-review` (an event bot the ClickUp intake feeds). Each folder holds a `BOT.md` with an origin comment and a `recipe.json` whose parameters are `{name, prompt, required}`. A recipe is copied when a bot is created, so no `BOT.md` points at one. The create route prints the recipe's operator commands and runs none. `scripts/recipe-instantiate.cjs --check` fills every recipe with its samples and runs the definition checker on each, and `runtime/tests/recipe-gate.vitest.ts` runs that gate in the suite.
+Six recipes ship under `assets/recipes/`: `nightly-report` (a cron report), `commit-reviewer` (a cron review of new commits that reads a vault token), `ci-queue-worker` (a queue bot CI feeds), `review-then-fix` (a manual bot that asks before it fixes), `artifact-hand-off` (a queue bot gated by a precheck on a file an earlier step writes) and `clickup-code-review` (an event bot the ClickUp intake feeds). Each folder holds a `bot.txt` with an origin comment and a `recipe.json` whose parameters are `{name, prompt, required}`. A recipe is copied when a bot is created, so no `BOT.md` points at one. The create route prints the recipe's operator commands and runs none. `scripts/recipe-instantiate.cjs --check` fills every recipe with its samples and runs the definition checker on each, and `runtime/tests/recipe-gate.vitest.ts` runs that gate in the suite.
 
 #### Source Files
 
@@ -483,7 +483,7 @@ Sends each chat message to one bot as one run, keeps the exchange in one append-
 
 #### Current Reality
 
-`bots chat <id>` sends one message to one bot and each message is one run. The message is appended to the conversation file first and then exactly that request is drained, so the reply printed at the terminal answers this message. `--message -` reads the text from stdin, and with neither `--message` nor `--transcript` the verb opens a loop that `/exit` or `/quit` leaves. The exit is the run's own, 0 completed, 1 failed, 2 usage, 4 refused and 5 parked, and a send inside a bot run is refused `child-write-refused`. One conversation is one append-only file under the identity's `conversations` folder, one JSON message per line with nine keys, and a line that does not parse is skipped and counted rather than repaired. A message that starts with `@<bot-id>` routes to that bot for that one message, and a name with no `BOT.md` is refused `bot-unknown`. The run receives the newest 40 messages within 8,000 characters inside one labelled block, and `--transcript` prints the stored messages back.
+`bots chat <id>` sends one message to one bot and each message is one run. The message is appended to the conversation file first and then exactly that request is drained, so the reply printed at the terminal answers this message. `--message -` reads the text from stdin, and with none of `--message`, `--transcript`, `--list`, `--search`, `--rename`, `--reset`, `--delete` or `--prune` the verb opens a loop that `/exit` or `/quit` leaves. The exit is the run's own, 0 completed, 1 failed, 2 usage, 4 refused and 5 parked, and a send inside a bot run is refused `child-write-refused`. One conversation is one append-only file under the identity's `conversations` folder, one JSON message per line with nine keys, and a line that does not parse is skipped and counted rather than repaired. A message that starts with `@<bot-id>` routes to that bot for that one message, and a name with no `BOT.md` is refused `bot-unknown`. The run receives the newest 40 messages within 8,000 characters inside one labelled block, and `--transcript` prints the stored messages back.
 
 #### Source Files
 
@@ -517,11 +517,11 @@ Lets one block in a BOT.md say what the bot is for, when it starts, whether it a
 
 #### Current Reality
 
-A `routine` block carries five keys: `what`, `starts`, `does`, `until` and `until_check`. `starts` holds one start, several cron starts or one cron start beside one event start, and several cron starts merge into the one job the installer writes, with the first one the trigger and the 15-minute floor read over their merged slots, while two or more cron starts beside any other start are refused `routine-starts-multiple-cron`. A cron start beside an event start is the poll start, where the event start stays the trigger and the cron start is when the ClickUp intake polls for a status move it missed with `bots intake listen clickup --team <id>` and never runs the bot by itself, and the start that renders the trigger is the one the installer, slot accounting and status read, so a routine beside a `trigger` key is refused `routine-trigger-conflict`. `does: tell` sends nothing and maps to local-only delivery, so a `delivery` key beside it is refused `routine-tell-with-targets`. After a completed run the runner runs `until_check`, and exit 0 records `until.met` true, stamps `untilMetAt` and sets the `completed` switch, while a later run of a completed bot is refused `routine-completed` and the state file also records the last run's id, instant and outcome. A cron start may not fire more often than every 900 seconds, and the repository's `fatigueThreshold` failed runs in a row, ten by default, write one needs-you item asking `This bot failed <n> runs in a row, most often <reason>. Enable it again?`, set the `disabled` switch and refuse later runs `routine-fatigued`. `bots routines` lists every bot with a routine block, one tab-separated row each from the bot id and `what` to `streak <n>`, and `--json` prints the same rows as one document with `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
+A `routine` block carries six keys: `what`, `starts`, `does`, `until`, `until_check` and `continue`, the number of runs, from 1 to 10, queued in a row while the `until_check` still fails. `starts` holds one start, several cron starts or one cron start beside one event start, and several cron starts merge into the one job the installer writes, with the first one the trigger and the 15-minute floor read over their merged slots, while two or more cron starts beside any other start are refused `routine-starts-multiple-cron`. A cron start beside an event start is the poll start, where the event start stays the trigger and the cron start is when the ClickUp intake polls for a status move it missed with `bots intake listen clickup --team <id>` and never runs the bot by itself, and the start that renders the trigger is the one the installer, slot accounting and status read, so a routine beside a `trigger` key is refused `routine-trigger-conflict`. `does: tell` sends nothing and maps to local-only delivery, so a `delivery` key beside it is refused `routine-tell-with-targets`. After a completed run the runner runs `until_check`, and exit 0 records `until.met` true, stamps `untilMetAt` and sets the `completed` switch, while a later run of a completed bot is refused `routine-completed` and the state file also records the last run's id, instant and outcome. A cron start may not fire more often than every 900 seconds, and the repository's `fatigueThreshold` failed runs in a row, ten by default, write one needs-you item asking `This bot failed <n> runs in a row, most often <reason>. Enable it again?`, set the `disabled` switch and refuse later runs `routine-fatigued`. `bots routines` lists every bot with a routine block, one tab-separated row each from the bot id and `what` to `streak <n>`, and `--json` prints the same rows as one document with `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
 
 #### Source Files
 
-See [`routines/routine-layer.md`](routines/routine-layer.md) for the five keys, the floor, the until outcome and the fatigue stop, with full implementation and test file listings.
+See [`routines/routine-layer.md`](routines/routine-layer.md) for the six keys, the floor, the until outcome and the fatigue stop, with full implementation and test file listings.
 
 ---
 
@@ -535,7 +535,7 @@ Shows what every bot is doing, grouped into needs you, working, scheduled, done,
 
 #### Current Reality
 
-`bots activity` prints its rows under seven group ids in one fixed order: `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring`. Each group is fed by one source, and a group with no rows is left out, so an empty read prints `bots: no activity`. Every row carries the same seven fields: `botId`, `identity`, `state`, `at`, `actor`, `runId` and `schedule`. `actor` names the person a run belongs to, resolved from an explicit `--as`, then the operator pinned into a scheduled job's environment, then the OS user. The read refreshes the status index on the way and deletes nothing, and `bots activity --json` prints the same read as one document.
+`bots activity` prints its rows under seven group ids in one fixed order: `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring`. Each group is fed by one source, and a group with no rows is left out, so an empty read prints `bots: no activity`. Every row carries the same ten fields: `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`. `actor` names the person a run belongs to, resolved from an explicit `--as`, then the operator pinned into a scheduled job's environment, then the OS user. The read refreshes the status index on the way and deletes nothing, and `bots activity --json` prints the same read as one document.
 
 #### Source Files
 
@@ -643,7 +643,7 @@ Lets a bot carry named skill bodies into its prompt whole, inside one labelled b
 
 #### Current Reality
 
-`skills` is a frontmatter key holding a list of skill names, and an absent key reads as an empty list. Each named body is read from `.skilled/skills/<name>/SKILL.md` and reaches the prompt whole inside one `<skill_content name="<name>">` block, in the order the definition lists the names. One body is capped at 16,384 bytes and one list at 20,480 bytes, and neither cap truncates. A body's digest is the lower-case SHA-256 hex of its bytes, and a body that differs from its pin refuses `skill-changed`. `bots skill propose <run-id>` turns one finished run into a draft `SKILL.md` and raises one needs-you item to answer with confirm or reject, and the operator moves a confirmed draft into place.
+`skills` is a frontmatter key holding a list of skill names, and an absent key reads as an empty list. Each named body is read from `.skilled/skills/<name>/SKILL.md` and reaches the prompt whole inside one `<skill_content name="<name>">` block, in the order the definition lists the names. One body is capped at 16,384 bytes and one list at 20,480 bytes, and neither cap truncates. A body's digest is the lower-case SHA-256 hex of its bytes, and a body that differs from its pin refuses `skill-changed`. `bots skill propose <run-id>` turns one finished run into a draft `SKILL.md` and raises one needs-you item to answer with confirm or reject, and a confirm installs the reviewed draft as `.skilled/skills/<name>/SKILL.md`.
 
 #### Source Files
 

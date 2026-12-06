@@ -1,7 +1,7 @@
 ---
 title: "ASD-009 -- tools/list runtime discovery"
-description: "This scenario validates runtime tool discovery for `ASD-009`. It focuses on capturing the tools/list inventory as a fixture and reporting drift from the version-pinned single-repl result."
-version: 1.0.1.0
+description: "This scenario validates runtime tool discovery for `ASD-009`. It focuses on capturing the tools/list inventory as a fixture and reporting drift from the four-tool inventory recorded on build 2.26.1206.512."
+version: 1.0.2.0
 ---
 
 # ASD-009 -- tools/list runtime discovery
@@ -12,11 +12,11 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario runs `tools/list` against a spawned `aside mcp` process, saves the inventory as a fixture, and compares it against the research-pinned result (exactly one `repl` tool with required `title` + `code` inputs).
+This scenario runs `tools/list` against a spawned `aside mcp` process, saves the inventory as a fixture and compares it against the inventory recorded on build 2.26.1206.512 on 2026-12-06. That record holds four default tools: `exec`, `repl`, `browser_profiles` and `memory_search`. `repl` requires only `code`.
 
 ### Why This Matters
 
-The server advertises `tools.listChanged: true`, which makes any hardcoded tool list a defect. The packet's hardest rule — discover, never assume — is only enforceable if discovery itself is a tested, repeatable operation with saved fixtures per installed version.
+The server advertises `tools.listChanged: true`, so any hardcoded tool list becomes a defect after the next release. The packet's hardest rule is discover, never assume. Discovery carries that rule only when it is a tested and repeatable operation that saves a fixture for each installed build.
 
 ---
 
@@ -24,13 +24,13 @@ The server advertises `tools.listChanged: true`, which makes any hardcoded tool 
 
 Operators run the exact prompt and command sequence for `ASD-009` and confirm the expected signals without contradictory evidence.
 
-- Objective: Verify `tools/list` returns a tools array, the fixture is saved, and the presence/absence of the `repl` tool is explicitly reported. Inventory drift is a finding, not a failure.
+- Objective: Verify `tools/list` returns a tools array, the fixture is saved, and every recorded default tool is found or its absence is reported. Inventory drift is a finding, not a failure.
 - Real user request: `"What can the Aside MCP server on this machine actually do, right now?"`
-- Prompt: `Discover the Aside MCP tool inventory at runtime, save it as a fixture, and compare against the documented single-repl result.`
+- Prompt: `Discover the Aside MCP tool inventory at runtime, save it as a fixture and compare against the recorded four-tool result.`
 - Expected execution process: probe run, fixture save, drift comparison.
-- Expected signals: non-empty tools array; fixture file on disk; explicit drift statement.
-- Desired user-visible outcome: The discovered tool names and required inputs, the fixture path, and the drift verdict.
-- Pass/fail: PASS if discovery ran and the fixture saved (regardless of drift); FAIL if tools/list returned nothing or the fixture was not persisted.
+- Expected signals: non-empty tools array. Fixture file on disk. Explicit drift statement that names any missing or extra tool.
+- Desired user-visible outcome: The discovered tool names and required inputs, the fixture path and the drift verdict.
+- Pass/fail: PASS if discovery ran and the fixture saved, regardless of drift. FAIL if tools/list returned nothing or the fixture was not persisted.
 
 ---
 
@@ -38,7 +38,7 @@ Operators run the exact prompt and command sequence for `ASD-009` and confirm th
 
 ### Prompt
 
-- Prompt: `Discover the Aside MCP tool inventory at runtime, save it as a fixture, and compare against the documented single-repl result.`
+- Prompt: `Discover the Aside MCP tool inventory at runtime, save it as a fixture and compare against the recorded four-tool result.`
 
 ### Commands
 
@@ -48,23 +48,24 @@ Operators run the exact prompt and command sequence for `ASD-009` and confirm th
 
 ### Expected
 
-- Step 1: probe exits 0 and reports the discovered tools
-- Step 2: fixture file exists
-- Step 3: research-pinned expectation on `1.26.626.1517`: exactly one tool `repl` with required `title` + `code`
+- Step 1: probe exits 0 and reports the discovered tools.
+- Step 2: fixture file exists.
+- Step 3: recorded on build 2.26.1206.512 on 2026-12-06: four default tools `exec`, `repl`, `browser_profiles` and `memory_search`, with `repl` requiring only `code`. The probe prints a `PASS` line when those four are present and a `NOTE` line naming each one that is missing.
 
 ### Evidence
 
-Fixture path and contents; the explicit drift statement ("matches pinned inventory" or "drift: <details>").
+Fixture path and contents. The explicit drift statement, which reads either `matches recorded inventory` or `drift: <details>`.
 
 ### Pass / Fail
 
 - **Pass**: tools array returned AND fixture saved AND drift explicitly stated.
-- **Fail**: empty tools array (MCP_TOOLS_EMPTY — triage below) or no fixture.
+- **Fail**: empty tools array (MCP_TOOLS_EMPTY, triage below) or no fixture.
 
 ### Failure Triage
 
-1. MCP_TOOLS_EMPTY: confirm the handshake (ASD-008) passed in the same run; if yes, this is version drift severe enough to re-baseline the packet's MCP reference before any invocation.
-2. New tools beyond `repl`: record each name and schema in the fixture; the packet must not invoke them until their contracts are reviewed.
+1. MCP_TOOLS_EMPTY: confirm the handshake (ASD-008) passed in the same run. If it did, treat this as version drift large enough to re-baseline `references/mcp-wiring.md` section 3 before any invocation.
+2. A recorded tool is missing or an extra tool appears: record each name and its schema in the fixture. Do not invoke a tool whose contract has not been reviewed.
+3. The `repl` required inputs differ from `code` alone: record the new schema in the fixture and keep the drift statement. The same rediscovery rule covers the input side.
 
 ---
 
@@ -80,7 +81,10 @@ Fixture path and contents; the explicit drift statement ("matches pinned invento
 
 | File | Role |
 |---|---|
-| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/references/mcp-wiring.md` | Version-pinned inventory and rediscovery mandate |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/references/mcp-wiring.md` | Recorded tool inventory per mode and the rediscovery mandate |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/references/discovery-fixture-2026-12-06.json` | Recorded tools/list inventory for build 2.26.1206.512 |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-2-0-research-2026-12-06.md` | Probe log behind the recorded inventory |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/examples/mcp-handshake-probe.sh` | Stdio probe that captures the fixture and prints the drift verdict |
 
 ---
 

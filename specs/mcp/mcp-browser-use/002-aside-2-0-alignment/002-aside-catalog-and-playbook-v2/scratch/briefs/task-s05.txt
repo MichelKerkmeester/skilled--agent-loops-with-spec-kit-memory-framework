@@ -1,0 +1,17 @@
+TARGET: .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/console-log-capture.md
+
+TASK: Create the target as a new manual testing playbook scenario. Copy the exact structure of
+.skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/tools-list-discovery.md: the same frontmatter keys (title, description, version: 1.0.0.0),
+the same headings in the same order ("## 1. OVERVIEW" with "### Why This Matters", "## 2. SCENARIO CONTRACT"
+with the same bullet labels, "## 3. TEST EXECUTION" with "### Prompt", "### Commands", "### Expected",
+"### Evidence", "### Pass / Fail", "### Failure Triage", then "## 4. SOURCE FILES" with both tables and
+"## 5. SOURCE METADATA" with Group, Playbook ID, Canonical root source and Feature file path).
+Read that model file first. The Prompt text must be identical in section 2 and section 3.
+State in the overview whether a probe recorded this on 2.26.1206.512 or it is "Not yet run on 2.26.1206.512."
+Content:
+Playbook ID ASD-026, title "ASD-026 -- Console log capture", Group DEVTOOLS PARITY. One `aside repl --agent other --title "console capture"` evaluation opens https://example.com, runs `await page.evaluate(() => console.log('ASD-026 sentinel'))`, then prints `JSON.stringify(await page.console.logs())`. Expected: an entry whose `message` is the sentinel, with `level` and `timestamp`. Recorded on 2.26.1206.512 on 2026-12-06 with a different sentinel text. Console lines from a signed-in page can hold personal data, so the scenario uses example.com only. Anchor: references/repl-api.md.
+
+VERIFY (run these and read the output before the status line):
+  rg -c '1\.26\.626\.1517' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/console-log-capture.md     # must print nothing
+  rg -c -- '--session ' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/console-log-capture.md           # must print nothing
+  rg -c '—|;' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/console-log-capture.md                     # em dash or semicolon count. Fix any that sit in prose you wrote. Semicolons inside code are fine.

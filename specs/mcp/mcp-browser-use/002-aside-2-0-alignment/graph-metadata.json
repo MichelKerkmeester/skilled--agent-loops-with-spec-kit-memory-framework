@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "packet_id": "mcp/mcp-browser-use/002-aside-2-0-alignment",
+  "spec_folder": "mcp/mcp-browser-use/002-aside-2-0-alignment",
+  "parent_id": "mcp/mcp-browser-use",
+  "children_ids": [
+    "mcp/mcp-browser-use/002-aside-2-0-alignment/001-aside-mode-v2-refresh",
+    "mcp/mcp-browser-use/002-aside-2-0-alignment/002-aside-catalog-and-playbook-v2",
+    "mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "aside 2 0 alignment phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "002-aside-2-0-alignment operator decisions"
+    ],
+    "key_topics": [
+      "aside",
+      "alignment",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md",
+      "001-aside-mode-v2-refresh/goal.md",
+      "002-aside-catalog-and-playbook-v2/goal.md",
+      "003-hub-routing-aside-first/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Aside",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Skilled",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "No Claude",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Lighthouse",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "DeepSeek",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "its",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Operator Decisions",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Aside",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Documentation Map",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verbatim Operator Answers Each",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Promote Aside Leave",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Aside 2.0 shipped on 2026-12-04 and the installed CLI is 2.26.1206.512",
+    "created_at": "2026-12-06T09:29:47Z",
+    "last_save_at": "2026-12-06T10:25:27.815Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md"
+    ],
+    "source_fingerprint": "sha256:792de3a090da8391545d4374fc536160c2bc9f86492d4637e91d82379eac3247",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "62bd49de707b47f657751218ec3046216b73ef7dca7f0d59e9baed823e8f7e52",
+      "decision-record.md": "fb8ac3e01c869d064e3e46e23ab7c00f24529814e5fce0bb05acf0d0b5b48611"
+    },
+    "last_active_child_id": "mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first",
+    "last_active_at": "2026-12-06T10:24:54.455Z"
+  }
+}

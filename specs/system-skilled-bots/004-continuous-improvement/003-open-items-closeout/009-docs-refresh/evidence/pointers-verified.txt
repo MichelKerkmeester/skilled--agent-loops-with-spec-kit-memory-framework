@@ -1,0 +1,262 @@
+[26] ...the TypeScript runtime through `tsx` with no build step and hands the verb to a library module (`.skilled/bin/bots.cjs:9
+     NOW 9: // A thin CLI over the bots runtime: it parses one verb and one id, refuses a
+[26] ...ugh `tsx` with no build step and hands the verb to a library module (`.skilled/bin/bots.cjs:9`, `.skilled/bin/bots.cjs:786
+     NOW 786: async function loadRuntimeOnce() {
+[42] ...er.ts:2088`) | The `bots` CLI with launchd or systemd jobs, chat channels and the terminal app (`.skilled/bin/bots.cjs:266
+     NOW 266: const VERB_SPECS = {
+[82] ...t leave early to their own function, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:3690
+     NOW 3690: async function main(argv) {
+[82] ...tup`, `bots workflow check`, `bots channel` and `bots intake` leave `main` before the refusals (`.skilled/bin/bots.cjs:3728
+     NOW 3728: if (parsed.verb === 'ui') return uiVerb(parsed);
+[82] ...bots channel` and `bots intake` leave `main` before the refusals (`.skilled/bin/bots.cjs:3728`, `.skilled/bin/bots.cjs:3730
+     NOW 3730: if (parsed.verb === 'setup') return runSetupVerb(argv);
+[82] ...` leave `main` before the refusals (`.skilled/bin/bots.cjs:3728`, `.skilled/bin/bots.cjs:3730`, `.skilled/bin/bots.cjs:3733
+     NOW 3733: if (parsed.verb === 'channel') return runChannelVerb(argv, CHANNEL_TRANSPORTS);
+[82] .../bots.cjs:3733`). The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2397
+     NOW 2397: const setupBar = setupBarRefusal(argv, env);
+[82] ...eads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2397`, `.skilled/bin/bots.cjs:2406
+     NOW 2406: if (!read && isBotChild(env)) { stderr.write('bots: child-write-refused: channel runs no write inside a bot ru
+[82] ... intake, workflow and grants bars are the four checks that run before the arguments are parsed (`.skilled/bin/bots.cjs:3692
+     NOW 3692: const setupBar = setupBarRefusal(argv, process.env);
+[82] ...ars are the four checks that run before the arguments are parsed (`.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:3698
+     NOW 3698: const intakeBar = intakeBarRefusal(argv, process.env);
+[82] ...un before the arguments are parsed (`.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:3698`, `.skilled/bin/bots.cjs:3704
+     NOW 3704: const workflowBar = workflowBarRefusal(argv, process.env);
+[82] ...rsed (`.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:3698`, `.skilled/bin/bots.cjs:3704`, `.skilled/bin/bots.cjs:3710
+     NOW 3710: const grantsBar = grantsBarRefusal(argv, process.env);
+[82] ...` calls it first, and `runChannelVerb` and `runSetupVerb` call it again before their own parse (`.skilled/bin/bots.cjs:2092
+     NOW 2092: function setupBarRefusal(argv, env) {
+[82] ...nelVerb` and `runSetupVerb` call it again before their own parse (`.skilled/bin/bots.cjs:2092`, `.skilled/bin/bots.cjs:3692
+     NOW 3692: const setupBar = setupBarRefusal(argv, process.env);
+[82] ...ll it again before their own parse (`.skilled/bin/bots.cjs:2092`, `.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:2397
+     NOW 2397: const setupBar = setupBarRefusal(argv, env);
+[82] ...arse (`.skilled/bin/bots.cjs:2092`, `.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:2397`, `.skilled/bin/bots.cjs:2460
+     NOW 2460: const setupBar = setupBarRefusal(argv, env);
+[86] ...| `bots run` | Runs one bot now through the runner | Refused | `.skilled/bin/bots.cjs:3824
+     NOW 3824: if (parsed.verb === 'run') {
+[87] ... id `intake:<provider>` act on that job alone, because the job has no bot definition to switch (`.skilled/bin/bots.cjs:3851
+     NOW 3851: const isJobOnly = !rt.installer.isBotId(parsed.id);
+[87] ...one, because the job has no bot definition to switch (`.skilled/bin/bots.cjs:3851`) | Refused | `.skilled/bin/bots.cjs:3877
+     NOW 3877: const kind = parsed.verb === 'disable' || parsed.verb === 'enable' ? 'disabled' : 'paused';
+[87] ...t definition to switch (`.skilled/bin/bots.cjs:3851`) | Refused | `.skilled/bin/bots.cjs:3877`, `.skilled/bin/bots.cjs:3881
+     NOW 3881: if (parsed.verb === 'enable') {
+[88] ...| `bots enqueue` | Queues one run request, or one per bot with a git-hook trigger | Refused | `.skilled/bin/bots.cjs:888
+     NOW 888: function enqueueVerb(rt, parsed, checkoutRoot, resolveEnv) {
+[89] ...| `bots drain` | Claims every queued request once, runs it and routes the outcome | Refused | `.skilled/bin/bots.cjs:925
+     NOW 925: async function drainVerb(rt, checkoutRoot, skilledTree, scheduled, resolveEnv) {
+[90] ...r job, held disabled until `bots enable listen:<channel>` `[built: channel-health]` | Refused | `.skilled/bin/bots.cjs:2876
+     NOW 2876: function scheduleVerb(rt, parsed, checkoutRoot, skilledTree) {
+[90] ...ts enable listen:<channel>` `[built: channel-health]` | Refused | `.skilled/bin/bots.cjs:2876`, `.skilled/bin/bots.cjs:2915
+     NOW 2915: async function schedulePreviewVerb(rt, parsed, checkoutRoot) {
+[91] ...| `bots answer` | Answers a needs-you item and queues the run that continues it | Refused | `.skilled/bin/bots.cjs:969
+     NOW 969: function answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+[92] ...| `bots skill` | `skill propose` drafts a skill from one finished run | Refused | `.skilled/bin/bots.cjs:1054
+     NOW 1054: function skillVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+[93] ...lete and a prune are refused. `--transcript`, `--list` and `--search` are reads and stay open | `.skilled/bin/bots.cjs:1093
+     NOW 1093: async function chatVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+[94] ...ts remember` | Adds, lists or forgets a memory fact | A write is refused. `--list` stays open | `.skilled/bin/bots.cjs:1493
+     NOW 1493: async function rememberVerb(rt, parsed, checkoutRoot, resolveEnv) {
+[95] ... and `channel roster list`. Setup is refused in every form before parsing, `--check` included | `.skilled/bin/bots.cjs:2392
+     NOW 2392: async function runChannelVerb(argv, transports, io = {}) {
+[96] ...` | Sets, lists or forgets a vault secret | `set` and `forget` are refused. `list` stays open | `.skilled/bin/bots.cjs:2670
+     NOW 2670: function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
+[97] ..., deliveries and open items | `--rebuild` and `--unregister` are refused. The reads stay open | `.skilled/bin/bots.cjs:3066
+     NOW 3066: async function statusVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: process.stdout, stderr: process
+[98] ...| `bots inbox` | Lists needs-you items | Open, a read | `.skilled/bin/bots.cjs:2966
+     NOW 2966: async function inboxVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv, io = { stdout: process.stdout, std
+[99] ...| Answers the screen's refresh: the inbox and the named reads from one process | Open, a read | `.skilled/bin/bots.cjs:3032
+     NOW 3032: async function refreshVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+[100] ...ing. `--explain <bot>` prints that bot's rows with their `reason` and `detail` | Open, a read | `.skilled/bin/bots.cjs:3128
+     NOW 3128: async function activityVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: process.stdout, stderr: proce
+[101] ...| `bots routines` | Lists every bot with a routine block | Open, a read | `.skilled/bin/bots.cjs:3334
+     NOW 3334: async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv, io = { stdout: process.stdout, 
+[102] ...heckout's identity unless `--all` | Open for `runs`; `runs show` refused `child-read-refused` | `.skilled/bin/bots.cjs:3181
+     NOW 3181: async function runsVerb(rt, parsed, checkoutRoot, resolveEnv) {
+[104] ...the terminal app | Open. The screen's own writes return through the CLI and are refused there | `.skilled/bin/bots.cjs:3593
+     NOW 3593: async function uiVerb(parsed) {
+[108] ...gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:3806
+     NOW 3806: const resolveEnv = rt.installer.jobEnv({ checkoutRoot, botId: ON_ONE_BOT.has(parsed.verb) ? parsed.id : rt.ins
+[109] ...**The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:786
+     NOW 786: async function loadRuntimeOnce() {
+[109] ...uns`, `routines` and `inbox`, load three modules through `loadLight` instead, four for `inbox` (`.skilled/bin/bots.cjs:820
+     NOW 820: const LIGHT_VERBS = new Map([
+[109] ... load three modules through `loadLight` instead, four for `inbox` (`.skilled/bin/bots.cjs:820`, `.skilled/bin/bots.cjs:830
+     NOW 830: async function loadLight(names) {
+[109] ...nd never the runner. A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:771
+     NOW 771: function runtimeModule(name) {
+[110] ...ted, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:203
+     NOW 203: 'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting dec
+[112] ...ub of the `channel` verb, so with the `intake`, `grants` and `setup` keys the CLI has 24 verbs (`.skilled/bin/bots.cjs:266
+     NOW 266: const VERB_SPECS = {
+[116] ... a first bot, the drain job and a channel | Refused in every form | `[built: first-run-setup]` (`.skilled/bin/bots.cjs:2455
+     NOW 2455: async function runSetupVerb(argv, io = {}) {
+[122] ...ed. `bots grants` is refused in every form, the list included, before the arguments are parsed (`.skilled/bin/bots.cjs:2162
+     NOW 2162: function grantsBarRefusal(argv, env) {
+[122] ...n every form, the list included, before the arguments are parsed (`.skilled/bin/bots.cjs:2162`, `.skilled/bin/bots.cjs:3710
+     NOW 3710: const grantsBar = grantsBarRefusal(argv, process.env);
+[126] ...e two-stage start.** `bots setup` is dispatched before the runtime loads, the way `bots ui` is (`.skilled/bin/bots.cjs:3730
+     NOW 3730: if (parsed.verb === 'setup') return runSetupVerb(argv);
+[126] ...cripts/setup-bootstrap.cjs:372`). Stage two loads the runtime and runs the shared setup engine (`.skilled/bin/bots.cjs:2492
+     NOW 2492: const [firstRun, steps, channelSetup] = await Promise.all([runtimeModule('first-run-setup'), runtimeModule('se
+[163] ...- `.skilled/bin/bots.cjs ──▶ runtime/lib/` through a `tsx` import (`.skilled/bin/bots.cjs:771
+     NOW 771: function runtimeModule(name) {
+[279] ...atch`, `repo-config`, `state-root`, `identity`, `secrets`, `skill-proposal` and `conversation` (`.skilled/bin/bots.cjs:786
+     NOW 786: async function loadRuntimeOnce() {
+[279] ...s load `run-context`, `repo-config` and `installer` in its place, and `inbox` adds `needs-you` (`.skilled/bin/bots.cjs:832
+     NOW 832: const [runner, repoConfig, installer] = await Promise.all([runtimeModule('run-context'), runtimeModule('repo-c
+[279] ...32`). The channel group adds `channel`, `channel-link`, `channel-queue` and `channel-approval` (`.skilled/bin/bots.cjs:1658
+     NOW 1658: const [channel, link, queue, approval] = await Promise.all([runtimeModule('channel'), runtimeModule('channel-l
+[279] ...al` (`.skilled/bin/bots.cjs:1658`). Each transport module loads only when its channel is named (`.skilled/bin/bots.cjs:1861
+     NOW 1861: const mod = await runtimeModule(row.module);
+[279] ...ty`, `definition`, `routine`, `routine-state`, `slot-accounting`, `run-history` and `contract` (`.skilled/bin/bots.cjs:3072
+     NOW 3072: [status, repoConfig, stateRootModule] = await Promise.all([runtimeModule('status'), runtimeModule('repo-config
+[279] ...`routine-state`, `slot-accounting`, `run-history` and `contract` (`.skilled/bin/bots.cjs:3072`, `.skilled/bin/bots.cjs:3189
+     NOW 3189: runtimeModule('run-history'),
+[279] ...ing`, `run-history` and `contract` (`.skilled/bin/bots.cjs:3072`, `.skilled/bin/bots.cjs:3189`, `.skilled/bin/bots.cjs:3345
+     NOW 3345: runtimeModule('definition'),
+[279] ...in/bots.cjs:3345`). `bots schedule preview` adds `definition`, `cron-translator` and `routine` (`.skilled/bin/bots.cjs:2921
+     NOW 2921: runtimeModule('definition'),
+[279] ...e` (`.skilled/bin/bots.cjs:2921`). `bots channel setup` adds `channel-setup` and `setup-steps` (`.skilled/bin/bots.cjs:2304
+     NOW 2304: const [setup, steps] = await Promise.all([runtimeModule('channel-setup'), runtimeModule('setup-steps')]);
+[279] ...up-steps` (`.skilled/bin/bots.cjs:2304`). `bots setup` adds `first-run-setup` beside those two (`.skilled/bin/bots.cjs:2492
+     NOW 2492: const [firstRun, steps, channelSetup] = await Promise.all([runtimeModule('first-run-setup'), runtimeModule('se
+[279] ...s.cjs:2492`). `bots intake listen` adds `event-intake`, and `event-poll-clickup` when it polls (`.skilled/bin/bots.cjs:2613
+     NOW 2613: const intake = await runtimeModule('event-intake');
+[279] ...ten` adds `event-intake`, and `event-poll-clickup` when it polls (`.skilled/bin/bots.cjs:2613`, `.skilled/bin/bots.cjs:2630
+     NOW 2630: const poll = await runtimeModule('event-poll-clickup');
+[279] ...js:2613`, `.skilled/bin/bots.cjs:2630`). The terminal channel adds `run-record` and `delivery` (`.skilled/bin/bots.cjs:1939
+     NOW 1939: const [needsYou, runRecord, delivery] = await Promise.all([
+[317] ...ok leg also claims (`runtime/lib/event-poll-clickup.ts:464`, `runtime/lib/event-intake.ts:695`, `.skilled/bin/bots.cjs:2631
+     NOW 2631: poller = poll.startPollSchedule({
+[423] ...on has no tty, so it can run only the check form and name the command for the operator to type (`.skilled/bin/bots.cjs:2556
+     NOW 2556: if (!tty) {
+[450] ...ueue`):** a request enters `enqueueVerb`, which calls `enqueueFromCheckout` or `enqueueCommit` (`.skilled/bin/bots.cjs:907
+     NOW 907: const result = rt.queue.enqueueFromCheckout(checkoutRoot, {
+[450] ...nqueueVerb`, which calls `enqueueFromCheckout` or `enqueueCommit` (`.skilled/bin/bots.cjs:907`, `.skilled/bin/bots.cjs:891
+     NOW 891: const result = rt.queue.enqueueCommit(checkoutRoot, options['git-commit'], resolveEnv);
+[452] ...st waiting reports the count it left and exits 1, as it does for any request left in the inbox (`.skilled/bin/bots.cjs:962
+     NOW 962: if (remaining > 0) {
+[452] ... returns 0 before the drain module and the runner load, and it still creates the state folders (`.skilled/bin/bots.cjs:945
+     NOW 945: if (rt.queue.listClaimed(folders).length === 0 && rt.queue.listInbox(folders).length === 0) return 0;
+[524] ...**Answer path (`bots answer`):** `answerVerb` calls `answerItem` with the surface `terminal` (`.skilled/bin/bots.cjs:970
+     NOW 970: const result = rt.answer.answerItem({
+[562] ... pinned environment. The CLI accepts `--schedule-index` only when the job's fire marker is set (`.skilled/bin/bots.cjs:3777
+     NOW 3777: if (parsed.verb === 'run' && parsed.options['schedule-index'] !== undefined && process.env[SCHEDULED_FIRE_ENV]
+[587] ...at starts `bots channel listen <channel>`, the same command an operator runs in the foreground (`.skilled/bin/bots.cjs:1904
+     NOW 1904: async function listenVerb(rt, ctx, io) {
+[591] ... beside it, each installed and enabled after one typed yes (`runtime/lib/channel-setup.ts:435`, `.skilled/bin/bots.cjs:2327
+     NOW 2327: jobs: setup.installerJobs({ checkoutRoot, skilledTree: io.skilledTree, stateRoot, identity, env: io.env }),
+[597] ...se launchd watches `requests/inbox/`, and `bots drain` from a shell does the same pass by hand (`.skilled/bin/bots.cjs:925
+     NOW 925: async function drainVerb(rt, checkoutRoot, skilledTree, scheduled, resolveEnv) {
+[597] ...inbox/`, and `bots drain` from a shell does the same pass by hand (`.skilled/bin/bots.cjs:925`, `.skilled/bin/bots.cjs:942
+     NOW 942: const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
+[649] ...ks, and `bots grants list` and `bots grants revoke` manage it (`runtime/lib/state-root.ts:402`, `.skilled/bin/bots.cjs:1005
+     NOW 1005: function grantsVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+[653] ...e/lib/memory.ts:25`, `runtime/lib/memory.ts:199`). `bots remember` appends or forgets an entry (`.skilled/bin/bots.cjs:1493
+     NOW 1493: async function rememberVerb(rt, parsed, checkoutRoot, resolveEnv) {
+[663] ...is one run, and the drain appends exactly one bot message when that run is done or quarantined (`.skilled/bin/bots.cjs:1420
+     NOW 1420: const appended = chat.rt.conversation.appendMessage(conversationPath, message);
+[663] ...arch` reads every conversation of a bot literally. A bot run may search and list, never remove (`.skilled/bin/bots.cjs:1186
+     NOW 1186: function searchVerb(rt, contextValue, checkoutRoot, botId, text, json) {
+[663] ... of a bot literally. A bot run may search and list, never remove (`.skilled/bin/bots.cjs:1186`, `.skilled/bin/bots.cjs:1161
+     NOW 1161: function listVerb(rt, contextValue, checkoutRoot, botId, json) {
+[663] ... may search and list, never remove (`.skilled/bin/bots.cjs:1186`, `.skilled/bin/bots.cjs:1161`, `.skilled/bin/bots.cjs:3749
+     NOW 3749: if (parsed.verb === 'chat' && parsed.options.transcript !== true && parsed.options.list !== true && parsed.opt
+[665] ...t holds a stored value (`runtime/lib/conversation.ts:1164`, `runtime/lib/conversation.ts:1246`, `.skilled/bin/bots.cjs:1219
+     NOW 1219: function renameVerb(chat, title) {
+[665] ... is withheld, the verb says so on stderr and still answers (`runtime/lib/conversation.ts:1212`, `.skilled/bin/bots.cjs:1154
+     NOW 1154: if (secrets.withheld !== null) process.stderr.write(`bots: titles withheld: the secret vault could not be read
+[678] ... it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1920
+     NOW 1920: const lease = channel.acquireListenLease(stateRoot, identity, name);
+[678] ...on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1920`, `.skilled/bin/bots.cjs:1996
+     NOW 1996: const probe = await transport.probe();
+[678] ...ner per channel can hold the lease (`.skilled/bin/bots.cjs:1920`, `.skilled/bin/bots.cjs:1996`, `.skilled/bin/bots.cjs:2047
+     NOW 2047: timer = setInterval(drainOwn, io.tickMs ?? 60_000);
+[698] ...t` reports whether each listener is up, the prompts a chat holds and the actors a chat refused (`.skilled/bin/bots.cjs:1685
+     NOW 1685: const health = channel.readListenerHealth(stateRoot, identity, name);
+[698] ...er is up, the prompts a chat holds and the actors a chat refused (`.skilled/bin/bots.cjs:1685`, `.skilled/bin/bots.cjs:1690
+     NOW 1690: const refusedActors = Object.keys(notApprover).sort().filter((actor) => notApprover[actor].failures > 0);
+[702] ...arguments. It refuses with a named cause when the binary is missing or speaks another contract (`.skilled/bin/bots.cjs:3593
+     NOW 3593: async function uiVerb(parsed) {
+[702] ...amed cause when the binary is missing or speaks another contract (`.skilled/bin/bots.cjs:3593`, `.skilled/bin/bots.cjs:3633
+     NOW 3633: process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --l
+[702] ...missing or speaks another contract (`.skilled/bin/bots.cjs:3593`, `.skilled/bin/bots.cjs:3633`, `.skilled/bin/bots.cjs:3644
+     NOW 3644: process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract 
+[717] ...ui-attestation-timeout` and a failed verify `ui-attestation-failed`, all exit 4 with no bypass (`.skilled/bin/bots.cjs:3562
+     NOW 3562: async function uiDownloadOffer(io) {
+[728] ...ed/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:124`), which `listVerb` answers (`.skilled/bin/bots.cjs:1161
+     NOW 1161: function listVerb(rt, contextValue, checkoutRoot, botId, json) {
+[728] ...nswers (`.skilled/bin/bots.cjs:1161`), and the list is a read that stays open inside a bot run (`.skilled/bin/bots.cjs:3749
+     NOW 3749: if (parsed.verb === 'chat' && parsed.options.transcript !== true && parsed.options.list !== true && parsed.opt
+[736] ...chat `[built: channel-setup]`, and `bots setup` takes a repository from nothing to a first bot (`.skilled/bin/bots.cjs:2455
+     NOW 2455: async function runSetupVerb(argv, io = {}) {
+[762] ...a sub of the `channel` verb, so it adds no verb of its own (`runtime/lib/channel-setup.ts:907`, `.skilled/bin/bots.cjs:2301
+     NOW 2301: async function setupVerb(parsed, context, io) {
+[762] ...nel-setup]`. `bots setup` sets up a repository and calls the channel setup as one of its steps (`.skilled/bin/bots.cjs:2455
+     NOW 2455: async function runSetupVerb(argv, io = {}) {
+[764] ...e function in the CLI prints the exact commands, asks for a typed yes and accepts nothing else (`.skilled/bin/bots.cjs:2197
+     NOW 2197: function confirmChange(commands, io) {
+[764] ...inal app and `brew` installing `rust` belong to the first run and go through the same function (`.skilled/bin/bots.cjs:2486
+     NOW 2486: io: { stdout, stderr, confirm: (commands) => confirmChange(commands, { stdout, stderr, readLine }) },
+[764] ... `rust` belong to the first run and go through the same function (`.skilled/bin/bots.cjs:2486`, `.skilled/bin/bots.cjs:2503
+     NOW 2503: const terminal = setupTerminal({ env, stdout, stderr, readLine });
+[765] ...d exits 4. This is why an AI session can check a setup and name the command, and cannot run it (`.skilled/bin/bots.cjs:2354
+     NOW 2354: const tty = typeof io.tty === 'boolean' ? io.tty : process.stdin.isTTY === true;
+[765] ...ession can check a setup and name the command, and cannot run it (`.skilled/bin/bots.cjs:2354`, `.skilled/bin/bots.cjs:2366
+     NOW 2366: io.stderr.write('bots: setup-needs-tty: nothing changed\n');
+[797] ...perator can scan its code (`runtime/lib/channel-setup.ts:326`) (`runtime/lib/host-tools.ts:36`, `.skilled/bin/bots.cjs:2197
+     NOW 2197: function confirmChange(commands, io) {
+[807] ...d run. `isBotChild` answers yes when the run id is a non-empty string or the child flag is `1` (`.skilled/bin/bots.cjs:359
+     NOW 359: function isBotChild(env) {
+[813] ...| 1. The per-verb checks in `main` | `bots remember` writes | `--list` | `.skilled/bin/bots.cjs:3741
+     NOW 3741: if (writes && isBotChild(process.env)) {
+[814] ...| | `bots chat` sends | `--transcript` | `.skilled/bin/bots.cjs:3749
+     NOW 3749: if (parsed.verb === 'chat' && parsed.options.transcript !== true && parsed.options.list !== true && parsed.opt
+[815] ...| | `bots status --rebuild` and `--unregister` | Plain status, `--json`, `--all` | `.skilled/bin/bots.cjs:3761
+     NOW 3761: if (parsed.verb === 'status' && (parsed.options.unregister !== undefined || parsed.options.rebuild === true) &
+[816] ...ill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule`, `intake` | Nothing | `.skilled/bin/bots.cjs:316
+     NOW 316: const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disable', 'pause', 'resume', 'stop',
+[816] ...e`, `resume`, `enqueue`, `drain`, `schedule`, `intake` | Nothing | `.skilled/bin/bots.cjs:316`, `.skilled/bin/bots.cjs:3767
+     NOW 3767: if (CHILD_REFUSED_VERBS.has(parsed.verb) && isBotChild(process.env)) {
+[817] ...| | `bots secret set` and `bots secret forget` | `secret list` | `.skilled/bin/bots.cjs:3773
+     NOW 3773: if (parsed.verb === 'secret' && parsed.args[0] !== 'list' && isBotChild(process.env)) {
+[818] ...nlink, roster add, roster remove, send, drain, listen | `channel list`, `channel roster list` | `.skilled/bin/bots.cjs:2405
+     NOW 2405: const read = (parsed.args[0] === 'roster' && parsed.args[1] === 'list') || parsed.args[0] === 'list';
+[818] ...ve, send, drain, listen | `channel list`, `channel roster list` | `.skilled/bin/bots.cjs:2405`, `.skilled/bin/bots.cjs:2406
+     NOW 2406: if (!read && isBotChild(env)) { stderr.write('bots: child-write-refused: channel runs no write inside a bot ru
+[819] ...m of `bots setup` and `bots channel setup`, `--check` and a malformed form included | Nothing | `.skilled/bin/bots.cjs:2092
+     NOW 2092: function setupBarRefusal(argv, env) {
+[819] ...annel setup`, `--check` and a malformed form included | Nothing | `.skilled/bin/bots.cjs:2092`, `.skilled/bin/bots.cjs:3692
+     NOW 3692: const setupBar = setupBarRefusal(argv, process.env);
+[819] ...malformed form included | Nothing | `.skilled/bin/bots.cjs:2092`, `.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:2397
+     NOW 2397: const setupBar = setupBarRefusal(argv, env);
+[819] ...ing | `.skilled/bin/bots.cjs:2092`, `.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:2397`, `.skilled/bin/bots.cjs:2460
+     NOW 2460: const setupBar = setupBarRefusal(argv, env);
+[820] ...| The intake bar | Every form of `bots intake` | Nothing | `.skilled/bin/bots.cjs:2146
+     NOW 2146: function intakeBarRefusal(argv, env) {
+[820] ...| The intake bar | Every form of `bots intake` | Nothing | `.skilled/bin/bots.cjs:2146`, `.skilled/bin/bots.cjs:3698
+     NOW 3698: const intakeBar = intakeBarRefusal(argv, process.env);
+[820] ...y form of `bots intake` | Nothing | `.skilled/bin/bots.cjs:2146`, `.skilled/bin/bots.cjs:3698`, `.skilled/bin/bots.cjs:2602
+     NOW 2602: const bar = intakeBarRefusal(argv, env);
+[821] ...| The workflow bar | Every form of `bots workflow approve` | `workflow check` | `.skilled/bin/bots.cjs:2178
+     NOW 2178: function workflowBarRefusal(argv, env) {
+[821] ... bar | Every form of `bots workflow approve` | `workflow check` | `.skilled/bin/bots.cjs:2178`, `.skilled/bin/bots.cjs:3704
+     NOW 3704: const workflowBar = workflowBarRefusal(argv, process.env);
+[822] ...| The grants bar | Every form of `bots grants`, the list included | Nothing | `.skilled/bin/bots.cjs:2162
+     NOW 2162: function grantsBarRefusal(argv, env) {
+[822] ... bar | Every form of `bots grants`, the list included | Nothing | `.skilled/bin/bots.cjs:2162`, `.skilled/bin/bots.cjs:3710
+     NOW 3710: const grantsBar = grantsBarRefusal(argv, process.env);
+[827] ...s as the same OS user as the operator, so a child that clears the markers is not stopped by it (`.skilled/bin/bots.cjs:359
+     NOW 359: function isBotChild(env) {
+[827] ...ed, so a malformed command from a child ends in a usage error before it reaches either of them (`.skilled/bin/bots.cjs:3720
+     NOW 3720: if (parsed.error) return usageExit(parsed.error);
+[833] ...- `bots setup` uses the same pre-parse check (`.skilled/bin/bots.cjs:2460
+     NOW 2460: const setupBar = setupBarRefusal(argv, env);
+[856] ...**Payload contract.** `bots ui` refuses a binary whose contract number differs from the CLI's (`.skilled/bin/bots.cjs:3644
+     NOW 3644: process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract 
+[879] ...| No bot starts, queues, schedules or answers a run of any bot. The CLI refuses a marked child (`.skilled/bin/bots.cjs:3767
+     NOW 3767: if (CHILD_REFUSED_VERBS.has(parsed.verb) && isBotChild(process.env)) {
+[881] ...| 3 | The CLI is thin and the runtime runs through `tsx` with no build step (`.skilled/bin/bots.cjs:9
+     NOW 9: // A thin CLI over the bots runtime: it parses one verb and one id, refuses a
+[890] ...| 12 | Setup is refused in every form inside a bot run, before the arguments are parsed (`.skilled/bin/bots.cjs:2092
+     NOW 2092: function setupBarRefusal(argv, env) {

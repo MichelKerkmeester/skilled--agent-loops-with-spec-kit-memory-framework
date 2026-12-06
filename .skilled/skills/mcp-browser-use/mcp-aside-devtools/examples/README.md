@@ -5,7 +5,7 @@ trigger_phrases:
   - "aside examples"
   - "aside example scripts"
   - "aside workflow scripts"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Aside Devtools - Example Scripts
@@ -18,7 +18,7 @@ version: 1.0.4.0
 
 Each script is a working workflow and an honest capability boundary: it exercises only research-verified commands, verifies artifacts independently of tool responses, and reports UNKNOWN or version-drift states instead of papering over them.
 
-**Prerequisites for all scripts**: macOS, the `aside` CLI installed (`command -v aside`), and, for anything touching the browser, a signed-in Aside account. See [INSTALL-GUIDE.md](../INSTALL-GUIDE.md).
+**Prerequisites for all scripts**: macOS or Linux, on arm64 or x64. The `aside` CLI must be installed (`command -v aside`). Anything that touches the browser also needs a signed-in Aside account. Windows installs from the Aside app. See [INSTALL-GUIDE.md](../INSTALL-GUIDE.md).
 
 ---
 
@@ -30,14 +30,16 @@ Each script is a working workflow and an honest capability boundary: it exercise
 
 ```bash
 ./agent-task-session.sh "Open https://example.com and summarize the page"
-./agent-task-session.sh "Continue: download the report" --session <id>
-./agent-task-session.sh "Check my dashboard" --account <id>
+./agent-task-session.sh "Continue: download the report" --session "$SESSION_ID"
+./agent-task-session.sh "Check my dashboard" --account u0 --agent claude-code
 ```
 
 **What it enforces:**
-- Preflight version fixture + read-only account state (built-in models fail closed when signed out)
-- `--account` only where documented (direct tasks and `exec`), never invented for `repl`/`mcp`
-- Pause states (approval, MFA, CAPTCHA, vault unlock) are reported as human-only boundaries, never retried blindly
+- Preflight version fixture plus read-only account state. Built-in models fail closed when signed out.
+- `--session` is the script's own option. It continues a prior task through `aside session resume <id>`. Aside 2.x has no global `--session` flag.
+- A new task runs `aside exec --agent <id> --title "<task>"`, so the user sees who is calling. `--agent` defaults to `other`.
+- `--account` picks the account for a new task: `u0`, or `u0:<PROFILE_ID>` for one profile.
+- Pause states (approval, MFA, CAPTCHA, vault unlock) are reported as human-only boundaries. They are never retried blindly.
 
 **Exit codes:** `0` task run returned; non-zero passthrough from `aside` with triage guidance.
 
@@ -54,12 +56,13 @@ Each script is a working workflow and an honest capability boundary: it exercise
 
 **What it verifies:**
 - `openTab(url)`, `page.screenshot({ path })` and the file check all run in one `aside repl` evaluation
-- The REPL's `fs` global reads the file back, and the logged JSON must show size > 0 and PNG magic `89504e47`
-- The output must carry no error or `[WARN]` line, because an `aside repl` error still exits 0
+- The REPL's `fs` global reads the file back. The logged JSON must show a size above 0 and PNG magic `89504e47`
+- The call passes `--agent` and `--title`, so the user sees who is using their browser
+- The output must carry no error or `[WARN]` line. On 2.x `aside repl` exits 1 when the code throws. The script still checks the output for older builds
 
-**Honest boundaries:** bound-page result shapes are untested territory; the script gates on the artifact, not the response. A "not bound to a browser profile" error is a binding state, not an auth failure.
+**Honest boundaries:** the script does not choose a browser profile, so it runs on the account's first profile. To pick another, list profiles with `aside host profiles` and pass one as `--profile <id>`. A "not bound to a browser profile" error is a binding state, not an auth failure. The script gates on the artifact, not the response.
 
-**Status on Aside 1.26.626.1517.** The script uses the one-evaluation form from [`manual-testing-playbook/repl-evidence/repl-screenshot-artifact.md`](../manual-testing-playbook/repl-evidence/repl-screenshot-artifact.md) (ASD-007), which passed live. Each separate `aside repl` call starts with `page` null. The REPL redirects a `/tmp` path into its session folder and removes the session files when it exits. So the script writes to `./tmp/` and checks the file with `fs` inside the same evaluation. The REPL removes the PNG when it exits, so the logged JSON line is the evidence to keep. The second argument must stay under `./tmp`. An absolute path or a folder outside `./tmp` is rejected. It has not yet been run as a script against a live Aside.
+**Status.** The script ran against Aside 2.26.1206.512 on 2026-12-06 and printed a `PASS` line for an 84,666-byte PNG. Every step runs in one evaluation, because each separate `aside repl` call starts with `page` unset. A one-shot session closes when the command ends, so the file is read back with the REPL's `fs` in the same evaluation. `ASIDE_AGENT_ID` overrides the agent id. The script rejects a `..` segment and any target folder outside `./tmp`. An absolute path fails that check.
 
 **Exit codes:** `0` artifact verified, `1` any step or verification failed.
 
@@ -67,7 +70,7 @@ Each script is a working workflow and an honest capability boundary: it exercise
 
 ### 2.3 mcp-handshake-probe.sh
 
-**Purpose:** Prove the `aside mcp` stdio transport and refresh the version-pinned tool-inventory fixture.
+**Purpose:** Prove the `aside mcp` stdio transport and refresh the version-pinned tool-inventory fixture. The recorded fixture is [`discovery-fixture-2026-12-06.json`](../references/discovery-fixture-2026-12-06.json).
 
 ```bash
 ./mcp-handshake-probe.sh                 # fixtures → /tmp/aside-mcp-probe
@@ -77,7 +80,7 @@ Each script is a working workflow and an honest capability boundary: it exercise
 **What it does:**
 - Spawns `aside mcp`, sends JSON-RPC `initialize` → `notifications/initialized` → `tools/list`
 - Prints serverInfo, protocol version, and discovered tools (parsed with `jq` when available)
-- Flags drift when the inventory differs from the documented single `repl` tool
+- Flags drift when the inventory differs from the four default tools: `exec`, `repl`, `browser_profiles` and `memory_search`
 - Watchdog-kills the child so no server process leaks
 
 **Exit codes:** `0` handshake succeeded; `1` no initialize response (stderr distinguishes a dead stdio child from an unavailable Aside daemon/browser).
@@ -94,7 +97,7 @@ command -v aside && aside --version 2>&1 && aside --help 2>&1 > /tmp/aside-help-
 
 ### Fixture-first flag usage
 
-The command surface is version-pinned. Capture `aside --help` for the installed version before scripting flags. On 1.26.626.1517 it defines both `-m, --model` (which also accepts `provider/model`) and `-p, --provider`.
+The command surface is version-pinned. Capture `aside --help` for the installed version before scripting flags. This skill's copy of the help output came from `2.26.1206.512`.
 
 ### Artifact-evidence standard
 
@@ -106,7 +109,7 @@ Every artifact needs independent proof: a screenshot is a non-empty PNG-magic fi
 
 | Symptom | Fix |
 |---|---|
-| `aside not found` | Install via the official curl installer (operator-invoked); ensure `~/.local/bin` on PATH |
+| `aside not found` | Install the CLI with the official installer on macOS or Linux (operator-invoked). Keep `~/.local/bin` on PATH. Windows installs from the Aside app |
 | `not bound to a browser profile` | Binding state, not auth: see [`references/troubleshooting.md`](../references/troubleshooting.md) |
 | Probe reports inventory drift | Save the new fixture, rediscover, re-evaluate the workflow before invoking |
 | Task pauses mid-run | Human-only boundary (approval/MFA/CAPTCHA/vault), act in the Aside app, then resume |

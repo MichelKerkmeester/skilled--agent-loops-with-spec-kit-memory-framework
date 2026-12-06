@@ -1,0 +1,6 @@
+ADVISOR use aside session resume                             | mcp-browser-use:0.95->route:mcp-aside-devtools
+ADVISOR open this site and check the form                    | mcp-browser-use:0.9161->route:mcp-aside-devtools
+ADVISOR run a Lighthouse audit on this page                  | mcp-browser-use:0.95->route:mcp-chrome-devtools  sk-code:0.82->defer:
+ADVISOR open this page in the editor and fix the typo        | mcp-browser-use:0.82->defer:  sk-doc:0.82->defer:
+ADVISOR leaving aside memory usage, why is the build slow    | system-spec-kit:0.82
+ADVISOR host the docs on a remote host                       | sk-doc:0.8766->defer:

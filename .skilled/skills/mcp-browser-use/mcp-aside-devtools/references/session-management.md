@@ -1,101 +1,147 @@
 ---
 title: Aside Session Management
-description: Three-layer session model (task continuation, REPL persistence, browser-profile binding), daemon lifecycle, permission modes, and concurrency posture for Aside.
+description: Sessions, persistence, profiles, sub-profiles, hosts, permission modes and concurrency posture for Aside 2.x.
 trigger_phrases:
   - "aside session model"
+  - "aside session resume"
+  - "aside session steer"
   - "aside profile binding"
-  - "aside daemon lifecycle"
   - "aside permission modes"
   - "aside concurrency"
+  - "aside remote host"
 importance_tier: normal
 contextType: reference
-version: 1.0.5.0
+version: 2.0.0.0
 ---
 
 # Aside Session Management
 
-State, permissions, lifecycle, and concurrency reference for Aside operations.
+State, permissions, lifecycle and concurrency reference for Aside operations on 2.x.
 
 ## 1. OVERVIEW
 
 ### Purpose
 
-The state model behind every Aside operation: which layer holds the state, how long it lives, which permissions gate it, and what is safe to run in parallel.
+The state model behind every Aside operation: which layer holds the state, how long it lives, which permissions gate it and what is safe to run in parallel.
 
 ### When to Use
 
-Use this reference to identify the active state layer, permission boundary, and safe concurrency posture before running an Aside operation.
+Use this reference before continuing, steering or stopping a task, before selecting a profile or a host, and before running two Aside operations at once.
 
 ---
 
-## 2. THREE-LAYER SESSION MODEL
+## 2. STATE LAYERS
 
 | Layer | Carrier | Lifetime | Notes |
 |---|---|---|---|
-| Agent-task continuation | `--session <id>` on `aside` / `aside exec` | Account-scoped, persists across CLI invocations | Transcripts live in the task folder; generated files persist; tasks can pause for input/approval/notification and resume |
-| REPL persistence | `aside repl` / the MCP `repl` tool | While the owning process is alive | Persistent JavaScript context (variables survive between evaluations in one process) |
-| Browser-profile binding | Aside browser task/profile | Bound per task | Browser operations require a binding; on 1.26.626.1517 with the app running and signed in, a fresh `aside mcp` process is bound, while earlier versions left it browser-unbound |
+| Agent session | The session id that `aside exec` prints on stderr | Kept by Aside. With save-sessions off, a CLI or MCP session is deleted after 15 minutes idle | Continue with `aside session resume <id>` |
+| REPL session | One `aside repl` process, or the MCP `repl` tool | While the process lives. A one-shot `aside repl "<code>"` closes its session when the command ends | `const` and `let` bindings persist across calls |
+| Browser profile | `--profile <id>`, `--account u0:<PROFILE_ID>` or the MCP `profile_id` argument | Per session. An existing session keeps the profile it started with | The account's first profile is the default |
+| Sub-profile | `subProfiles.create(name)` inside the REPL | About an hour unused, or until the browser restarts | A separate cookie jar for a second account of one site |
+| Host | `--host <device>` or `aside host use <device>` | Until changed | The machine whose Aside app runs the session |
 
-Do not mix the layers: `--session` continues an agent task; it does not select an MCP browser target. The MCP surface exposes no session selector.
-
-**UNKNOWN**: where and how `--session` state is persisted (storage backend) is not publicly documented.
-
----
-
-## 3. TASK MODES AND PERMISSIONS
-
-- Task modes: `Default` (normal browser profile) or `Incognito`.
-- Permission modes: **Read only / Guard (default for new tasks) / Full access**. Full access never exposes saved password values to the agent.
-- Layered rules: agent-level plus session-level overrides with values `Allow` / `Ask` / `Deny`; Deny takes precedence. Permission areas cover sandbox, readable/writable file roots, reads/writes outside roots, and tool/browser/network rules.
-- Password boundary: Aside can sign in via password-manager autofill, but saved password values stay hidden from the agent; Aside checks password-access policy and the target URL before building an autofill payload. MFA, passkeys, CAPTCHA, and vault unlock remain human-only boundaries.
-
-**UNKNOWN**: which permission/task mode `aside mcp` inherits, and whether MCP activity is auditable in the Aside UI, is not published. Apply caller-owned read/action/sensitive policy on top.
-
-Data egress: selected prompts, tool results, snapshots, screenshots, and files may reach hosted model providers: "local-first" is not "never leaves device". Redact sensitive material from every log, transcript, saved capture, report and reply.
+The 15-minute deletion and the Sub-profile lifetime come from Aside's docs and guide. They were not timed here.
 
 ---
 
-## 4. UNATTENDED USE
+## 3. CONTROLLING A SESSION
 
-"Unattended" is best-effort after a signed-in profile and permission policy are prepared, never a guarantee. MFA, CAPTCHA, identity verification, vault unlock, and approvals can pause a task and require the user to resume. Design workflows for **resumable waiting**, not bypasses: detect the pause, report what the task is waiting on, and hand control to the operator.
+```bash
+aside session list
+aside session inspect <id>
+aside session resume <id> "Continue the search"
+aside session steer <id> "Switch to Google Flights"
+aside session queue <id> "Export the final list to CSV"
+aside session stop <id>
+aside session archive <id>
+```
+
+`steer` interrupts the current step. `queue` waits and runs next. Both print a receipt and exit. `aside session list` includes sessions that were never saved to the chat list.
+
+`aside session delete <id> --yes` cannot be undone. Run it only after the user approves that deletion.
+
+`--timeout` stops the CLI from waiting and leaves the session running. Inspect or stop the session before a retry.
+
+### Persistence
+
+Sessions stay off Aside's chat list by default. `aside settings save-sessions enable` puts CLI runs on the list, and it is the user's setting to change. `aside mcp --computer-use` always keeps one task on the list for each server. Session `tmp/` files are purged after seven idle days or when the task is deleted, per Aside's docs.
 
 ---
 
-## 5. DAEMON AND PROCESS LIFECYCLE
+## 4. TASK MODES AND PERMISSIONS
 
-The MCP child fronts a separate local daemon-backed service (idle-survival and daemon-outage fixes appear in the vendor changelog; connection failures preserve stderr and timeout details). A wrapper must distinguish:
-- a **dead stdio child** (process exited; respawn is reasonable), from
-- an **unavailable/incompatible Aside daemon or browser** (respawning the child will not help; escalate).
+- **Incognito.** `--incognito` runs the task in an incognito window and keeps it private. CLI REPL sessions are always incognito.
+- **Permission mode.** `--permission ask` and `--permission guard` are the same mode, Guard, which is the default: the agent reads and writes inside the task folder and approved roots and asks before other folders. `--permission full-access` reads and writes anywhere with no folder prompt. The app also has a Read only mode. Pass `full-access` only when the user asked for it.
+- **Tool rules.** The app layers `Allow`, `Ask` and `Deny` rules on top, and `Deny` wins.
+- **Final actions.** A per-task switch in the app decides whether Aside asks before sending, paying, deleting or submitting. Aside's docs call this model-level guidance, not an enforced control, and its default for new tasks is to skip the confirmation. A caller that needs a confirmation must ask for it in the prompt and check the result.
+- **Passwords.** Aside signs in through Aside Vault autofill. Saved password values stay hidden from the agent. Payment cards always ask. MFA, passkeys, CAPTCHA and vault approvals are human steps.
+- **User-only controls.** The permission mode in the app, the sandbox switch, Computer Use and its allowed apps, Context Awareness and the vault policies. A task cannot change them, and this skill never tries.
 
-The public CLI exposes no `daemon`, `status`, or `stop` command and no MCP session-selection command. Rely only on the supported stdio process lifecycle: spawn `aside mcp`, speak JSON-RPC over stdio, and close the process for cleanup.
+Data leaves the device: prompts, tool results, snapshots, screenshots and files can reach the model provider that answers the task. Redact sensitive material from every log, transcript, saved capture, report and reply.
 
-Observed idle telemetry on `1.26.626.1517`: `discoveryIdleTimeoutMs: 300000` (5 min), `replIdleTimeoutMs: 1800000` (30 min). These are diagnostic observations; their stability across releases is UNKNOWN.
+---
+
+## 5. HOSTS AND REMOTE CONTROL
+
+A session runs on a host, the machine whose Aside app does the work. `local` is this machine.
+
+```bash
+aside host list
+aside host profiles --host <id-or-name>
+aside host use <host>
+aside exec --host <id-or-name> "..."
+```
+
+Remote Control lets a CLI on one machine, for example a Linux host, drive the Aside app on the user's Mac. Per Aside's docs it needs a Pro or Max plan, the setting "Allow remote sessions on this machine" turned on in the app, the app open and `aside login` run on the calling machine. `aside session steer`, `queue` and `delete` reject a non-local host. Saved local profile ids do not apply to a remote host, so pick one from `aside host profiles`. None of this was run here.
 
 ---
 
 ## 6. CONCURRENCY POSTURE
 
-There is no public guarantee for concurrent mutating MCP clients on one profile. Aside routines avoid overlap, and Aside has no documented equivalent of Chrome DevTools' `--isolated=true`.
+Aside 2.0 added Sub-profiles and an Agent Activity view that shows every tab an agent controls. Neither is an isolation guarantee for two writers on one profile.
 
 Default posture:
-- **Single-writer lock keyed by account/profile.**
-- Enable read-only concurrency only after a controlled multi-client test proves isolation.
-- Do not register parallel UTCP manuals (`aside_1`/`aside_2`) — the strategy is an unresolved open question pending that isolation test.
 
-### Working beside the user
+- **One writer per account and profile.** Two agents that change the same site in the same profile can undo each other.
+- Read-only work may run beside a writer.
+- Use a Sub-profile for a second account of one site. Do not use one to run two writers on the same account.
+- Keep one Code Mode manual for the default server. A second parallel manual needs a controlled multi-client test first.
 
-The REPL can drive pages while the user keeps working in the same browser. Measured on `1.26.626.1517` on 2026-11-06:
-- **`openTab(url)` opens a background tab.** The active tab in each of the user's windows was the same before and after, and the new tab reported `active: false`. Its "set it active" message names the REPL's current page, not the browser's.
-- **The page still acts as focused.** Inside that tab `document.visibilityState` is `visible` and `document.hasFocus()` is `true`, so `page.evaluate` and `page.keyboard.press` work there, as a ClickUp editor pass that pressed Delete showed.
-- **Tabs come only from `openTab`.** `chrome.tabs.create` is refused in the REPL because it can change the user's tab or window session.
+### Working Beside the User
 
-So open a tab of your own with `openTab`, work only in it and close it with `closeTab`. Never attach to the user's active tab for a mutating step.
+The REPL can drive pages while the user keeps working in the same browser. Measured on the 1.26 line on 2026-11-06 and not repeated on 2.x:
+
+- **`openTab(url)` opens a background tab.** The active tab in each of the user's windows was the same before and after.
+- **The page still acts as focused.** Inside that tab `document.visibilityState` is `visible` and `document.hasFocus()` is `true`, so `page.evaluate` and `page.keyboard.press` work there.
+- **Tabs come only from `openTab`.** `chrome.tabs.create` is refused in the REPL.
+
+So open a tab of your own with `openTab`, work only in it and close it with `closeTab`. Never attach to the user's active tab for a step that changes something.
 
 ---
 
-## 7. REFERENCES AND RELATED RESOURCES
+## 7. UNATTENDED USE
 
-- [aside-cli-reference.md](./aside-cli-reference.md) — command surface for tasks, REPL, and accounts.
-- [mcp-wiring.md](./mcp-wiring.md) — transport, handshake, binding error, registration posture.
-- [troubleshooting.md](./troubleshooting.md) — recovery flows for daemon, binding, and sign-out states.
-- Primary sources: <https://docs.aside.com/help/tasks>, <https://docs.aside.com/help/security>, <https://docs.aside.com/help/automation>, <https://docs.aside.com/changelog/components.md>.
+Unattended work is best effort. Aside 2.0 announced cloud agents that run without the user's machine, in early access. This skill does not cover them. For local work, MFA, CAPTCHA, identity checks, vault approvals and permission prompts pause a task until the user acts. Design for resumable waiting: detect the pause with `aside session inspect <id>`, report what the task waits on and hand control to the operator.
+
+---
+
+## 8. PROCESS LIFECYCLE
+
+The MCP child talks to a local Aside service. Tell two failures apart:
+
+- a **dead stdio child**, where a respawn is reasonable
+- an **unavailable Aside app or service**, where a respawn does not help and the operator must look
+
+`aside mcp` logs a `startup` and a `shutdown` event as JSON on stderr. Recorded on `2.26.1206.512`: `replIdleTimeoutMs` was 1800000. These are diagnostic observations, not settings.
+
+To clean up, close the stdio process. To stop an agent task, use `aside session stop <id>`.
+
+---
+
+## 9. REFERENCES AND RELATED RESOURCES
+
+- [aside-cli-reference.md](./aside-cli-reference.md): the command surface.
+- [repl-api.md](./repl-api.md): the REPL globals, including `subProfiles`.
+- [mcp-wiring.md](./mcp-wiring.md): server modes and `profile_id`.
+- [troubleshooting.md](./troubleshooting.md): recovery flows.
+- Primary sources: `aside guide`, <https://docs.aside.com/help/security>, <https://docs.aside.com/help/developers>.

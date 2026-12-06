@@ -1,7 +1,7 @@
 ---
 title: "BOT-075 -- Every size from the floor to a wide desktop draws its own frame"
 description: "This scenario proves that 23x8 and 24x7 draw the one line `Too small · Ctrl+D exit` with `Ctrl+D` the only bound key, that 24x8 draws the three bands with a pane of four text rows, that 60x24 draws the list alone while the status bar keeps whole labels by priority, that 100x24 stands the detail pane beside the list, that 132x30 adds the bots pane under the title `Bots 1`, that 140x40 keeps the bots pane and starts the Chat transcript at the top of its pane, that the tab strip takes its four forms as the width shrinks, and that a typed draft survives every resize."
-version: 1.1.0.1
+version: 1.1.1.0
 ---
 
 # BOT-075 -- Every size from the floor to a wide desktop draws its own frame
@@ -235,19 +235,19 @@ Copy the frame at each breakpoint: the one line at 23x8, the three bands at 24x8
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `MIN_COLS` 24, `MIN_ROWS` 8, `CHROME_ROWS` 2, `BODY_MARGIN` 1, `SIDEBAR_FROM` 132, `SIDEBAR_WIDTH` 30, `DETAIL_FROM` 98, the region a 100-column frame leaves, `DETAIL_WIDTH` 47 and `DOCK_FROM_ROWS` 28, at lines 12, 15, 19, 23, 27, 31, 40, 49 and 54 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs` | The branch at line 63 that draws the too-small line and returns before any band |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/too_small.rs` | The one line, drawn on the first row of an area too small for the shell |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs` | `TOO_SMALL` at line 25, `PANE_GAP` at 28, the three bands at 60 and `split_body` at 83 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs` | `inset` at 83, the text rectangle inside a pane's rule, and `geometry` at 108, which splits a list body into a list pane and a detail pane one page column apart |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs` | `too_small` at 455, `body_rows` at 460, `detail_column` at 474 and `sidebar` at 487 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | `on_resize` at 342 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs` | `TOO_SMALL` at line 25, `PANE_GAP` at 28, the three bands at 60 and `split_body` at 84 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs` | `inset` at 83, the text rectangle inside a pane's rule, and `geometry` at 120, which splits a list body into a list pane and a detail pane one page column apart |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs` | `too_small` at 477, `body_rows` at 482, `detail_column` at 496 and `sidebar` at 519 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | `on_resize` at 390 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | `exit_hint_text` at 43 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The too-small row at 524 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs` | `label_priority` at 561 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs` | `label_priority` at 579 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/lists.rs` | The `NoDetailColumn` condition on `d detail` at 104 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs` | `key_line` at 119 and `bar_line` at 186, which keep the whole labels that fit by priority |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | `Form` at 54, `Form::ORDER` at 68 and `row` at 142, the first form that fits |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 50, `TOP_ROWS` 22 at 54 and `from_the_top` at 93 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/sidebar.rs` | The `Bots N` title at 183, `tile` at 133 and `second_line` at 236, the two lines per bot with the shown bot's tile filled |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | `too_small_draws_resize_line_only` at 661 and `ui_09_too_small_keeps_one_ctrl_d` at 2017 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 49, `TOP_ROWS` 22 at 53 and `from_the_top` at 93 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/sidebar.rs` | The `Bots N` title at 183, `tile` at 134 and `second_line` at 326, the two lines per bot with the shown bot's tile filled |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | `too_small_draws_resize_line_only` at 662 and `ui_09_too_small_keeps_one_ctrl_d` at 2026 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden.rs` | `BANDS` at 94 and `small_sizes` at 298, the sweep from 1x1 to 40x10 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/README.md` | Section 15, the three bands, the 24x8 floor, the bots pane and the phone sizes |
 

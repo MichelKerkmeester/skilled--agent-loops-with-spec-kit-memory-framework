@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # WHY: read-only diagnostics for the Aside CLI and MCP surfaces. It changes
-# nothing, installs nothing, never runs `aside --update`, and never prints
+# nothing, installs nothing, never runs `aside update`, and never prints
 # secrets. The MCP probe speaks a minimal JSON-RPC handshake over stdio and
 # then closes the process — the only supported lifecycle control.
 
@@ -16,10 +16,12 @@ err()  { printf '%s✗ %s%s\n' "$_c_red" "$*" "$_c_rst" >&2; }
 
 log "== mcp-aside-devtools doctor (read-only) =="
 
-# Platform: the official installer supports macOS arm64/x64 only.
+# Platform: the official installer supports macOS and Linux, arm64/x64. A
+# Linux host has no local Aside app, so it drives one through a remote host.
 case "$(uname -s)" in
   Darwin) ok "Platform: macOS $(uname -m)" ;;
-  *)      warn "Platform: $(uname -s) (unsupported — Aside installer is macOS-only)" ;;
+  Linux)  ok "Platform: Linux $(uname -m) (drives a remote Aside host: aside login, then aside host use <device>)" ;;
+  *)      warn "Platform: $(uname -s) (unsupported by the Aside CLI installer)" ;;
 esac
 
 # Primary CLI
@@ -27,6 +29,11 @@ log "-- aside CLI --"
 if command -v aside >/dev/null 2>&1; then
   if version="$(aside --version 2>/dev/null)"; then
     ok "aside: $(command -v aside) ($version)"
+    # The command surface changed between major builds, so a 1.x binary does
+    # not match what this skill documents.
+    case "$version" in
+      1.*) warn "Aside CLI $version predates 2.x. This skill documents the 2.x surface. Update is operator-invoked: aside update" ;;
+    esac
   else
     warn "aside: $(command -v aside) (version unavailable)"
   fi
@@ -58,7 +65,7 @@ probe_out="$(mktemp)"; probe_err="$(mktemp)"
 cleanup() { rm -f "$probe_out" "$probe_err"; }
 trap cleanup EXIT
 
-REQ_INIT='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"mcp-aside-devtools-doctor","version":"1.0.0"}}}'
+REQ_INIT='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"mcp-aside-devtools-doctor","version":"2.0.0"}}}'
 REQ_NOTE='{"jsonrpc":"2.0","method":"notifications/initialized"}'
 REQ_LIST='{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 
@@ -90,10 +97,18 @@ fi
 
 if grep -q '"tools"' "$probe_out" 2>/dev/null; then
   ok "tools/list responded"
-  if grep -q '"name":"repl"' "$probe_out" 2>/dev/null || grep -q '"name": "repl"' "$probe_out" 2>/dev/null; then
-    ok "Discovered tool: repl (matches the version-pinned research inventory)"
-  else
-    warn "Tool inventory differs from the documented single 'repl' tool — version drift; save a fresh fixture"
+  # The default server's recorded inventory. A missing name means the
+  # installed build differs from the one the references describe.
+  missing_tools=""
+  for tool in browser_profiles repl memory_search exec; do
+    if grep -Eq "\"name\"[[:space:]]*:[[:space:]]*\"$tool\"" "$probe_out" 2>/dev/null; then
+      ok "Discovered tool: $tool"
+    else
+      missing_tools="$missing_tools $tool"
+    fi
+  done
+  if [ -n "$missing_tools" ]; then
+    warn "Tool inventory differs from the recorded one. Not found:$missing_tools. Save a fresh fixture"
   fi
   info "Inventory is runtime-discovered (listChanged: true) — never hardcode it."
 else
@@ -108,7 +123,7 @@ manual_missing=0
 if [ -f "$UTCP" ]; then
   if grep -q '"name"[[:space:]]*:[[:space:]]*"aside"' "$UTCP" 2>/dev/null; then
     ok "Code Mode 'aside' manual registered in .utcp_config.json"
-    info "Confirm callables via Code Mode discovery before invoking. 2026-07-16 fixture baseline: registry name aside.aside.repl (dotted); TS callable aside.aside_repl(args). See references/discovery-fixture-2026-07-16.json"
+    info "Confirm callables via Code Mode discovery before invoking. Recorded tool inventory: references/discovery-fixture-2026-12-06.json"
   else
     err "No 'aside' manual in .utcp_config.json — expected registered; registration has regressed"
     info "Restore from the snapshot in assets/utcp-aside-manual.md (operator-invoked; doctor never writes)."

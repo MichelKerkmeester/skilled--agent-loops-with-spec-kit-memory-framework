@@ -80,7 +80,7 @@ function manualSteps(channel: ConfiguredChannel): string[] {
   const section: string[] = [];
   for (const line of lines.slice(heading + 1)) {
     if (line.startsWith('## ')) break;
-    if (line.trim() !== '') section.push(line);
+    if (line.trim() !== '') section.push(line.replace(/`([^`]+)`/g, '$1'));
   }
   return section;
 }
@@ -386,6 +386,22 @@ describe('CS-04 the shipped Slack manifest and step sheets', () => {
     const link = world.out.at(sheet.length) ?? '';
     expect(link.startsWith(CREATE_LINK), link).toBe(true);
     expect(decodeURIComponent(link.slice(CREATE_LINK.length))).toBe(readFileSync(MANIFEST, 'utf8'));
+  });
+
+  it('prints a sheet link as the operator types it, without the inline code marks', async () => {
+    // The Telegram sheet wraps the BotFather address in backticks so the markdown render check
+    // passes, and a terminal shows those marks literally unless setup takes them off.
+    expect(readFileSync(resolve(ASSETS, 'telegram.md'), 'utf8')).toContain('`https://t.me/BotFather`');
+    const world = setupWorld('telegram');
+    world.answers.secrets = [];
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'secret:telegram' });
+    const sheet = manualSteps('telegram');
+    const printed = world.out.slice(0, sheet.length);
+    expect(printed[0]).toBe('1. Open BotFather at https://t.me/BotFather and send /newbot.');
+    for (const line of printed) expect(line, line).not.toContain('`');
   });
 });
 

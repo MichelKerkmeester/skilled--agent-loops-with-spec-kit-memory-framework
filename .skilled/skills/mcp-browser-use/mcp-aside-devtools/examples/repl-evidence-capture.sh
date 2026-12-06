@@ -52,7 +52,7 @@ echo "Screenshot:  $shot_path (inside the REPL session folder)"
 echo ""
 
 echo "== openTab, page.screenshot and fs check in one evaluation =="
-output="$(aside repl "await openTab('$URL'); await fs.mkdir('${SESSION_DIR%/}', { recursive: true }); const shotBytes = await page.screenshot({ path: '$shot_path' }); const shotStat = await fs.stat('$shot_path'); const shotHead = (await fs.readFile('$shot_path')).subarray(0, 4).toString('hex'); console.log(JSON.stringify({ dir: pwd, size: shotStat.size, magic: shotHead, returnedBytes: shotBytes ? shotBytes.length : null }))" 2>&1)" || {
+output="$(aside repl --agent "${ASIDE_AGENT_ID:-other}" --title "REPL evidence capture" "await openTab('$URL'); await fs.mkdir('${SESSION_DIR%/}', { recursive: true }); const shotBytes = await page.screenshot({ path: '$shot_path' }); const shotStat = await fs.stat('$shot_path'); const shotHead = (await fs.readFile('$shot_path')).subarray(0, 4).toString('hex'); console.log(JSON.stringify({ dir: pwd, size: shotStat.size, magic: shotHead, returnedBytes: shotBytes ? shotBytes.length : null }))" 2>&1)" || {
   echo "$output"
   echo "FAIL: aside repl exited non-zero" >&2
   exit 1
@@ -60,7 +60,8 @@ output="$(aside repl "await openTab('$URL'); await fs.mkdir('${SESSION_DIR%/}', 
 echo "$output"
 echo ""
 
-# An `aside repl` error still exits 0, so the output itself is the gate.
+# Aside 2.x exits 1 when the code throws. Older builds exited 0 on an error,
+# so the output is checked as well.
 echo "== verify artifact =="
 if printf '%s\n' "$output" | grep -qE '\[WARN\]|Error|not bound to a browser profile'; then
   echo "FAIL: the REPL output carries an error or warning line. A 'not bound to a browser" >&2

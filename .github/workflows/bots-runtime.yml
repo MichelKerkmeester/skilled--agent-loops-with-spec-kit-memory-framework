@@ -237,6 +237,24 @@ jobs:
       - name: Lint with warnings denied
         run: cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings
 
+      # TEMPORARY: the pseudo-terminal target fails and hangs on Linux with no panic text, because
+      # the job is cancelled before cargo prints it. This step runs the target twice under a
+      # time limit so each failure prints its own output. Remove it once the cause is fixed.
+      - name: TEMPORARY print the pseudo-terminal failures on Linux
+        continue-on-error: true
+        timeout-minutes: 14
+        working-directory: .skilled/skills/system-skilled-bots/runtime/bots-tui
+        run: |
+          set +e
+          cargo test --locked --test pty_smoke --no-run
+          for round in 1 2; do
+            echo "=== whole target, round $round"
+            RUST_BACKTRACE=1 timeout -k 5 300 cargo test --locked --test pty_smoke 2>&1 | tail -n 220
+            echo "=== whole target, round $round exit=${PIPESTATUS[0]}"
+            pkill -9 -f pty_smoke; pkill -9 -f bots-ui
+          done
+          true
+
       - name: Run the crate tests
         run: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
 

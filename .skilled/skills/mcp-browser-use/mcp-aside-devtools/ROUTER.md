@@ -6,7 +6,7 @@ trigger_phrases:
   - "mcp-aside-devtools routing"
 importance_tier: normal
 contextType: general
-version: 1.0.2.0
+version: 1.0.3.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -20,7 +20,7 @@ link that points here; this file holds the declaration a reader parses to decide
 
 ## 1. OVERVIEW
 
-A request reaches this skill when the `mcp-browser-use` hub's `mcp-aside-devtools` mode signal selects this packet for a prompt naming Aside, `aside exec` or `aside repl`, the Aside MCP, or an AI browser agent task: a goal-driven multi-step browser job such as booking, filling a form, comparing or signing in and downloading, a deterministic tab, snapshot or screenshot step, or browser work that must be chained with other Code Mode tools. It routes to four flat reference leaves under `references/`: `aside-cli-reference.md` for the command surface, `session-management.md` for the agent-task, REPL and browser-profile layers, `mcp-wiring.md` for the Code Mode path together with the `assets/utcp-aside-manual.md` snapshot, and `troubleshooting.md` for install and error intent. `references/aside-cli-reference.md` is the default reference and the fallback suggestion, and the dated online-research refresh sits outside the map, read only when verifying the current developer surface.
+A request reaches this skill when the `mcp-browser-use` hub's `mcp-aside-devtools` mode signal selects this packet for a prompt naming Aside, `aside exec` or `aside repl`, the Aside MCP, or an AI browser agent task: a goal-driven multi-step browser job such as booking, filling a form, comparing or signing in and downloading, a deterministic tab, snapshot or screenshot step, or browser work that must be chained with other Code Mode tools. It routes to five flat reference leaves under `references/`: `aside-cli-reference.md` for the command surface, `repl-api.md` for the REPL globals and capture calls, `session-management.md` for the agent-task, REPL, browser-profile, Sub-profile and host layers, `mcp-wiring.md` for the Code Mode path together with the `assets/utcp-aside-manual.md` snapshot, and `troubleshooting.md` for install and error intent. `references/aside-cli-reference.md` is the default reference and the fallback suggestion, and the dated online-research refresh sits outside the map, read only when verifying the current developer surface.
 
 The router answers one question: given a request, which skill-local resources load, in what order, and
 what happens when nothing matches. Every path below stays inside this skill folder, and no resource other than `DEFAULT_RESOURCE`
@@ -31,7 +31,9 @@ loads before an intent selects it.
 ## 2. INTENT MODEL
 
 - **`TASK`** fires on aside, agent task, browser agent, natural language, ai browser, aside exec, autonomous, multi-step, sign in and, book and fill the form at weight 4, plus 4 more when the CLI is available. It loads `references/aside-cli-reference.md` then `references/session-management.md`.
-- **`REPL`** fires on repl, deterministic, playwright, snapshot, screenshot, opentab, open tab, javascript, evidence, page.pdf and annotated at weight 4. It loads `references/aside-cli-reference.md` then `references/session-management.md`.
+- **`REPL`** fires on repl, deterministic, playwright, snapshot, screenshot, opentab, open tab, javascript, evidence, page.pdf, annotated, console logs, page.console, network events, site skill and subprofiles at weight 4. It loads `references/repl-api.md`, then `references/aside-cli-reference.md`, then `references/session-management.md`.
+- **`SESSION`** fires on session resume, session inspect, session stop, steer, queue, timed out, remote host, aside host, host profiles, browser profile and sub-profile at weight 4. It loads `references/session-management.md` then `references/aside-cli-reference.md`.
+- **`MEMORY`** fires on aside memory, memory search, aside history, history search, context awareness, memory_search and history_search at weight 4. It loads `references/aside-cli-reference.md` then `references/mcp-wiring.md`.
 - **`MCP`** fires on mcp, code mode, tool chain, stdio, tools/list, call_tool_chain, manual, model context protocol and chained with other tools at weight 4, plus 4 more when Code Mode is configured. It loads `references/mcp-wiring.md`, then `references/session-management.md`, then `assets/utcp-aside-manual.md`.
 - **`INSTALL`** fires on install, setup, set up, not installed, curl, sign in, sign-in, getting started, not found, first time and command -v aside at weight 4. It loads `references/troubleshooting.md`.
 - **`TROUBLESHOOT`** fires on error, failed, troubleshoot, unbound, not bound, daemon, signed out, timeout, hangs, hanging, stuck, crash, broken, not working, won't connect and root cause at weight 4, plus 4 more when the request carries an error. It loads `references/troubleshooting.md` then `references/session-management.md`.
@@ -49,7 +51,7 @@ The routing detail behind the summary above: the loading levels, the resilience 
 
 | Level       | When to Load             | Resources                          |
 | ----------- | ------------------------ | ---------------------------------- |
-| CONDITIONAL | If intent signals match  | REPL/MCP/session/troubleshooting   |
+| CONDITIONAL | If intent signals match  | REPL/session/memory/MCP/troubleshooting |
 | ON_DEMAND   | Only on explicit request | Full diagnostics set               |
 | FALLBACK    | Zero-score routes only   | Core CLI reference suggested (never auto-loaded) |
 
@@ -59,7 +61,7 @@ The authoritative routing logic for scoped loading, weighted intent scoring, and
 
 The shared helper bodies are documented once in [`shared-smart-router.md`](../../system-spec-kit/references/cli/shared-smart-router.md).
 
-- Pattern 1: Simple Intent Routing - TASK/REPL/MCP/INSTALL/TROUBLESHOOT intents select the real flat `references/*.md` resources plus the flat `assets/utcp-aside-manual.md` snapshot. This skill has no keyed `references/<key>/` or `assets/<key>/` resource subdirectories.
+- Pattern 1: Simple Intent Routing - TASK/REPL/SESSION/MEMORY/MCP/INSTALL/TROUBLESHOOT intents select the real flat `references/*.md` resources plus the flat `assets/utcp-aside-manual.md` snapshot. This skill has no keyed `references/<key>/` or `assets/<key>/` resource subdirectories.
 - Pattern 2: Multi-Tier Graceful Fallback - `UNKNOWN_FALLBACK` requests CLI/REPL/MCP disambiguation and SUGGESTS the default CLI reference without loading it (`DEFAULT_RESOURCE_SEMANTICS = "fallback-only"`): a scored route loads exactly its intents' mapped resources, and a zero-score route loads nothing beyond the disambiguation checklist.
 
 ```python
@@ -81,7 +83,9 @@ UNKNOWN_FALLBACK_CHECKLIST = [
 
 INTENT_SIGNALS = {
     "TASK": {"weight": 4, "keywords": ["aside", "agent task", "browser agent", "natural language", "ai browser", "aside exec", "autonomous", "multi-step", "sign in and", "book", "fill the form"]},
-    "REPL": {"weight": 4, "keywords": ["repl", "deterministic", "playwright", "snapshot", "screenshot", "opentab", "open tab", "javascript", "evidence", "page.pdf", "annotated"]},
+    "REPL": {"weight": 4, "keywords": ["repl", "deterministic", "playwright", "snapshot", "screenshot", "opentab", "open tab", "javascript", "evidence", "page.pdf", "annotated", "console logs", "page.console", "network events", "site skill", "subprofiles"]},
+    "SESSION": {"weight": 4, "keywords": ["session resume", "session inspect", "session stop", "steer", "queue", "timed out", "remote host", "aside host", "host profiles", "browser profile", "sub-profile"]},
+    "MEMORY": {"weight": 4, "keywords": ["aside memory", "memory search", "aside history", "history search", "context awareness", "memory_search", "history_search"]},
     "MCP": {"weight": 4, "keywords": ["mcp", "code mode", "tool chain", "stdio", "tools/list", "call_tool_chain", "manual", "model context protocol", "chained with other tools"]},
     "INSTALL": {"weight": 4, "keywords": ["install", "setup", "set up", "not installed", "curl", "sign in", "sign-in", "getting started", "not found", "first time", "command -v aside"]},
     "TROUBLESHOOT": {"weight": 4, "keywords": ["error", "failed", "troubleshoot", "unbound", "not bound", "daemon", "signed out", "timeout", "hangs", "hanging", "stuck", "crash", "broken", "not working", "won't connect", "root cause"]},
@@ -89,7 +93,9 @@ INTENT_SIGNALS = {
 
 RESOURCE_MAP = {
     "TASK": ["references/aside-cli-reference.md", "references/session-management.md"],
-    "REPL": ["references/aside-cli-reference.md", "references/session-management.md"],
+    "REPL": ["references/repl-api.md", "references/aside-cli-reference.md", "references/session-management.md"],
+    "SESSION": ["references/session-management.md", "references/aside-cli-reference.md"],
+    "MEMORY": ["references/aside-cli-reference.md", "references/mcp-wiring.md"],
     "MCP": ["references/mcp-wiring.md", "references/session-management.md", "assets/utcp-aside-manual.md"],
     "INSTALL": ["references/troubleshooting.md"],
     "TROUBLESHOOT": ["references/troubleshooting.md", "references/session-management.md"],
@@ -97,7 +103,7 @@ RESOURCE_MAP = {
 
 LOADING_LEVELS = {
     "ON_DEMAND_KEYWORDS": ["full troubleshooting", "full session guide", "all patterns", "permission model", "daemon health", "everything about aside"],
-    "ON_DEMAND": ["references/troubleshooting.md", "references/session-management.md", "references/mcp-wiring.md"],
+    "ON_DEMAND": ["references/troubleshooting.md", "references/session-management.md", "references/mcp-wiring.md", "references/repl-api.md"],
 }
 
 def _task_text(task) -> str:

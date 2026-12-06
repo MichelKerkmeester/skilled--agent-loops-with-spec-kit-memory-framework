@@ -7,17 +7,17 @@ trigger_phrases:
   - "bots ui terminal captures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.9.0
+version: 1.1.0.0
 ---
 
 # Terminal screen captures
 
-Head: 2a9388c5ad0f7fac43cebe9bb1411d8e4cc9d806
+Head: 744bb64dcea268a4f6c9dfc77b7517477274f8c5
 bots-ui: bots-ui 0.1.0 contract 1
 font: SF Mono Medium 15, line height 1
 window: skipped
 
-This set is the screen-capture after set, the final full set once every crate unit of the terminal build has merged. It retakes all 103 desktop and 16 phone shots on the raised surfaces of the desktop-grade look. No shot was added or removed since the last refresh, because the later units changed how each screen is drawn but added no state of its own.
+This set is the close-out's one full retake, taken after every child of the open items close-out merged. It holds 112 desktop and 16 phone shots, every one taken at the head above from one release binary, so each frame shows the bots column, the aliases, the conversation titles and the panes of the merged screen. Shots 01 to 111 keep the states of the earlier set, and shots 112 and 113 are new. The [contact sheet](./contact-sheet.html) shows every published picture on one page: these 128 frames and the 34 component pictures, 162 images for 162 PNG files.
 
 Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
 
@@ -27,23 +27,25 @@ Shots 97 to 104 cover the input and transcript work: the history search (`Ctrl+R
 
 A picture whose state ends in `-light` (shots 92 and 104) is drawn on Light's own page, a near-white background with dark default text, because the Light theme leaves the page colour to a light terminal. Every other picture is drawn on the dark default page.
 
-Shots 105 to 111 draw the six fixture conversations the scenarios lane seeded, one per conversation and one scrolled up in the markdown one. They were taken later than the rest, at `e84cfbc050c6027f02660a0a2b06a960c989c787`, with the same harness and face. Each serves its conversation as the Chat transcript (`chat-transcript=file:conv-<name>.json`), renamed to the bot the screen opens on, `archive`, because the screen refuses a transcript that names another conversation. Their renderer looks in Arial Unicode last, so the CJK and Arabic of shot 108 draw. Arabic draws in isolated forms from left to right, which says nothing about a real terminal.
+Shots 105 to 111 draw the six fixture conversations the scenarios lane seeded, one per conversation and one scrolled up in the markdown one. They were taken in the same run as the rest. Each serves its conversation as the Chat transcript (`chat-transcript=file:conv-<name>.json`), renamed to the bot the screen opens on, `archive`, because the screen refuses a transcript that names another conversation. Their renderer looks in Arial Unicode last, so the CJK and Arabic of shot 108 draw. Arabic draws in isolated forms from left to right, which says nothing about a real terminal.
+
+Shot 112 serves a status payload that gives two bots an alias, `daily` for `digest` and `night-owl` for `nightly-report`, so the bots column and the Activity rows draw the alias in place of the id. Shot 113 presses `t` on the Chat tab, which opens the rename prompt for the conversation on screen. The loading shots 01, 06 and 11 hold the merged refresh as well as their own read, because the screen's first full read is one inbox call that names the other surfaces.
 
 Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the capture's own tmux buffer, which no client reads.
 
 | Shot | State | Args | Env | Steps | Size | Settle | Emulated | Window |
 |---|---|---|---|---|---|---|---|---|
-| 01 | activity-loading | - | - | `key M-1 ; wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/01-activity-loading.png | - |
+| 01 | activity-loading | - | - | `key M-1 ; wait Bots 4 ; nosettle` | 140x40 | nosettle | desktop/01-activity-loading.png | - |
 | 02 | activity-error | - | - | `key M-1` | 140x40 | settled | desktop/02-activity-error.png | - |
 | 03 | activity-stale | - | - | `key M-1 ; wait Needs you ; scenario activity=fail ; key r ; wait stale` | 140x40 | settled | desktop/03-activity-stale.png | - |
 | 04 | activity-empty | - | - | `key M-1` | 140x40 | settled | desktop/04-activity-empty.png | - |
 | 05 | activity-rows | - | - | `key M-1` | 140x40 | settled | desktop/05-activity-rows.png | - |
-| 06 | inbox-loading | - | - | `key M-2 ; wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/06-inbox-loading.png | - |
+| 06 | inbox-loading | - | - | `key M-2 ; wait Bots 4 ; nosettle` | 140x40 | nosettle | desktop/06-inbox-loading.png | - |
 | 07 | inbox-error | - | - | `key M-2` | 140x40 | settled | desktop/07-inbox-error.png | - |
 | 08 | inbox-stale | - | - | `key M-2 ; wait Ship the release? ; scenario inbox=fail ; key r ; wait stale` | 140x40 | settled | desktop/08-inbox-stale.png | - |
 | 09 | inbox-empty | - | - | `key M-2` | 140x40 | settled | desktop/09-inbox-empty.png | - |
 | 10 | inbox-rows | - | - | `key M-2` | 140x40 | settled | desktop/10-inbox-rows.png | - |
-| 11 | routines-loading | - | - | `key M-3 ; wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/11-routines-loading.png | - |
+| 11 | routines-loading | - | - | `key M-3 ; wait Bots 4 ; nosettle` | 140x40 | nosettle | desktop/11-routines-loading.png | - |
 | 12 | routines-error | - | - | `key M-3` | 140x40 | settled | desktop/12-routines-error.png | - |
 | 13 | routines-stale | - | - | `key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale` | 140x40 | settled | desktop/13-routines-stale.png | - |
 | 14 | routines-empty | - | - | `key M-3` | 140x40 | settled | desktop/14-routines-empty.png | - |
@@ -56,11 +58,11 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 21 | tabs-bar | - | - | `key M-1` | 140x40 | settled | desktop/21-tabs-bar.png | - |
 | 22 | banner | - | - | `key M-1` | 140x40 | settled | desktop/22-banner.png | - |
 | 23 | chat-loading | - | - | `wait Loading the conversation. ; nosettle` | 140x40 | nosettle | desktop/23-chat-loading.png | - |
-| 24 | chat-error | - | - | `-` | 140x40 | settled | desktop/24-chat-error.png | - |
+| 24 | chat-error | - | - | - | 140x40 | settled | desktop/24-chat-error.png | - |
 | 25 | chat-stale | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; scenario chat-transcript=fail ; key r ; wait Messages from the last successful read stay on screen.` | 140x40 | settled | desktop/25-chat-stale.png | - |
 | 26 | chat-empty | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/26-chat-empty.png | - |
 | 27 | chat-rows | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/27-chat-rows.png | - |
-| 28 | chat-no-bots | - | - | `-` | 140x40 | settled | desktop/28-chat-no-bots.png | - |
+| 28 | chat-no-bots | - | - | - | 140x40 | settled | desktop/28-chat-no-bots.png | - |
 | 30 | chat-picker-bots | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot` | 140x40 | settled | desktop/30-chat-picker-bots.png | - |
 | 31 | chat-picker-conversations | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup` | 140x40 | settled | desktop/31-chat-picker-conversations.png | - |
 | 32 | chat-typing | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter` | 140x40 | settled | desktop/32-chat-typing.png | - |
@@ -102,30 +104,30 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 68 | footer-list | - | - | `key M-1` | 140x40 | settled | desktop/68-footer-list.png | - |
 | 69 | footer-overlay | - | - | `key M-2 ; wait Ship the release? ; key Enter` | 140x40 | settled | desktop/69-footer-overlay.png | - |
 | 70 | footer-palette | - | - | `key Escape ; key /` | 140x40 | settled | desktop/70-footer-palette.png | - |
-| 71 | footer-too-small | - | - | `-` | 24x7 | settled | desktop/71-footer-too-small.png | - |
+| 71 | footer-too-small | - | - | - | 24x7 | settled | desktop/71-footer-too-small.png | - |
 | 72 | footer-chat | - | - | `wait Message archive` | 140x40 | settled | desktop/72-footer-chat.png | - |
 | 73 | footer-help | - | - | `key Escape ; key ?` | 140x40 | settled | desktop/73-footer-help.png | - |
 | 74 | narrow | - | - | `key M-1` | 100x30 | settled | desktop/74-narrow.png | - |
 | 75 | wide | - | - | `key M-1` | 140x40 | settled | desktop/75-wide.png | - |
-| 76 | floor-too-small | - | - | `-` | 23x8 | settled | desktop/76-floor-too-small.png | - |
+| 76 | floor-too-small | - | - | - | 23x8 | settled | desktop/76-floor-too-small.png | - |
 | 77 | tight-activity | - | - | `key M-1` | 24x8 | settled | desktop/77-tight-activity.png | - |
 | 78 | tight-inbox | - | - | `key M-2` | 24x8 | settled | desktop/78-tight-inbox.png | - |
 | 79 | tight-routines | - | - | `key M-3` | 24x8 | settled | desktop/79-tight-routines.png | - |
-| 80 | tight-chat | - | - | `-` | 24x8 | settled | desktop/80-tight-chat.png | - |
-| 81 | no-color | - | NO_COLOR=1 | `key M-1` | 140x40 | settled | desktop/81-no-color.png | - |
-| 82 | term-dumb | - | TERM=dumb | `key M-1` | 140x40 | settled | desktop/82-term-dumb.png | - |
-| 83 | ascii-activity | --ascii | - | `key M-1` | 140x40 | settled | desktop/83-ascii-activity.png | - |
-| 84 | ascii-inbox | --ascii | - | `key M-2` | 140x40 | settled | desktop/84-ascii-inbox.png | - |
-| 85 | ascii-routines | --ascii | - | `key M-3` | 140x40 | settled | desktop/85-ascii-routines.png | - |
-| 86 | ascii-chat | --ascii | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/86-ascii-chat.png | - |
-| 87 | ascii-overlay | --ascii | - | `key M-2 ; wait Ship the release? ; key Enter` | 140x40 | settled | desktop/87-ascii-overlay.png | - |
-| 88 | welcome-one-bot | - | - | `-` | 140x40 | settled | desktop/88-welcome-one-bot.png | - |
+| 80 | tight-chat | - | - | - | 24x8 | settled | desktop/80-tight-chat.png | - |
+| 81 | no-color | - | `NO_COLOR=1` | `key M-1` | 140x40 | settled | desktop/81-no-color.png | - |
+| 82 | term-dumb | - | `TERM=dumb` | `key M-1` | 140x40 | settled | desktop/82-term-dumb.png | - |
+| 83 | ascii-activity | `--ascii` | - | `key M-1` | 140x40 | settled | desktop/83-ascii-activity.png | - |
+| 84 | ascii-inbox | `--ascii` | - | `key M-2` | 140x40 | settled | desktop/84-ascii-inbox.png | - |
+| 85 | ascii-routines | `--ascii` | - | `key M-3` | 140x40 | settled | desktop/85-ascii-routines.png | - |
+| 86 | ascii-chat | `--ascii` | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/86-ascii-chat.png | - |
+| 87 | ascii-overlay | `--ascii` | - | `key M-2 ; wait Ship the release? ; key Enter` | 140x40 | settled | desktop/87-ascii-overlay.png | - |
+| 88 | welcome-one-bot | - | - | - | 140x40 | settled | desktop/88-welcome-one-bot.png | - |
 | 89 | chat-held | - | - | `wait not a bot in this repository ; key Escape` | 140x40 | settled | desktop/89-chat-held.png | - |
 | 90 | chat-notice-row | - | - | `wait Message archive ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter` | 140x40 | settled | desktop/90-chat-notice-row.png | - |
 | 91 | chat-start | - | - | `wait Message archive` | 140x40 | settled | desktop/91-chat-start.png | - |
 | 92 | theme-list-light | - | - | `wait Message archive ; key Escape ; key M-t ; wait Theme ; key Down ; key Down` | 140x40 | settled | desktop/92-theme-list-light.png | - |
 | 93 | chat-markdown | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait fn cache_key` | 140x40 | settled | desktop/93-chat-markdown.png | - |
-| 94 | chat-selection | - | SSH_CONNECTION=shot TMUX= | `wait Three merges ; type <Esc>[<0;37;8M ; type <Esc>[<32;60;8M ; type <Esc>[<32;80;8M ; type <Esc>[<0;80;8m` | 140x40 | settled | desktop/94-chat-selection.png | - |
+| 94 | chat-selection | - | `SSH_CONNECTION=shot TMUX=` | `wait Three merges ; type <Esc>[<0;37;6M ; type <Esc>[<32;60;6M ; type <Esc>[<32;80;6M ; type <Esc>[<0;80;6m` | 140x40 | settled | desktop/94-chat-selection.png | - |
 | 95 | chat-jump-to-bottom | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type a ; wait ❯ a ; key Enter ; wait 6 messages ; type b ; wait ❯ b ; key Enter ; wait 8 messages ; type c ; wait ❯ c ; key Enter ; wait 10 messages ; type d ; wait ❯ d ; key Enter ; wait 12 messages ; key Escape ; key PgUp` | 140x40 | settled | desktop/95-chat-jump-to-bottom.png | - |
 | 96 | chat-fields-docked | - | - | `wait Message archive ; key Escape ; key d ; wait Detail` | 140x40 | settled | desktop/96-chat-fields-docked.png | - |
 | 97 | chat-history-search | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; key C-r ; wait history: ; type m ; wait history: m ; type a ; wait history: ma ; type i ; wait history: mai ; type n ; wait history: main` | 140x40 | settled | desktop/97-chat-history-search.png | - |
@@ -135,7 +137,7 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 101 | chat-queued | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter ; wait hello is working ; type t ; wait ❯ t ; type h ; wait ❯ th ; type a ; wait ❯ tha ; type n ; wait ❯ than ; type k ; wait ❯ thank ; type s ; wait ❯ thanks ; key Enter ; nosettle` | 140x40 | nosettle | desktop/101-chat-queued.png | - |
 | 102 | chat-file-list | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert` | 140x40 | settled | desktop/102-chat-file-list.png | - |
 | 103 | chat-file-list-narrowed | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert ; type s ; wait ❯ @s ; type t ; wait ❯ @st ; type a ; wait ❯ @sta ; type t ; wait ❯ @stat` | 140x40 | settled | desktop/103-chat-file-list-narrowed.png | - |
-| 104 | chat-rows-light | --theme light | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/104-chat-rows-light.png | - |
+| 104 | chat-rows-light | `--theme light` | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/104-chat-rows-light.png | - |
 | 105 | chat-fixture-markdown-every-block | - | - | `wait Message archive` | 140x40 | settled | desktop/105-chat-fixture-markdown-every-block.png | - |
 | 106 | chat-fixture-code-languages | - | - | `wait Message archive` | 140x40 | settled | desktop/106-chat-fixture-code-languages.png | - |
 | 107 | chat-fixture-long-wrapped | - | - | `wait Message archive` | 140x40 | settled | desktop/107-chat-fixture-long-wrapped.png | - |
@@ -143,6 +145,8 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 109 | chat-fixture-failed-turn | - | - | `wait Message archive` | 140x40 | settled | desktop/109-chat-fixture-failed-turn.png | - |
 | 110 | chat-fixture-empty-reply | - | - | `wait Message archive` | 140x40 | settled | desktop/110-chat-fixture-empty-reply.png | - |
 | 111 | chat-fixture-markdown-earlier | - | - | `wait archive · 6 messages ; key Escape ; key PPage ; key PPage` | 140x40 | settled | desktop/111-chat-fixture-markdown-earlier.png | - |
+| 112 | activity-aliases | - | - | `wait Message archive ; key M-1` | 140x40 | settled | desktop/112-activity-aliases.png | - |
+| 113 | chat-rename-prompt | - | - | `wait Message archive ; key Escape ; key t` | 140x40 | settled | desktop/113-chat-rename-prompt.png | - |
 
 Phone shots record the same head. They sit at 46x36 in portrait and 92x12 in landscape.
 

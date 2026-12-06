@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 10 bytes, not echoed
+ ❯ |process| tests/race.vitest.ts (4 tests | 1 failed | 3 skipped) 1479ms
+     × leaves a claim it recovered for a retry out of the claims it reports as not redispatched 1478ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/race.vitest.ts > orphaned claims > leaves a claim it recovered for a retry out of the claims it reports as not redispatched
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "rq-1d139fa793c3d4e38b8d09816dbe0f3a.json",
++ ]
+
+ ❯ tests/race.vitest.ts:177:41
+    175|     ]);
+    176|     expect(stubRunCount(world)).toBe(1);
+    177|     expect(report.value.claimedAtStart).toEqual([]);
+       |                                         ^
+    178|     expect(entries(queueOf(world).claimed)).toEqual([]);
+    179|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  15:27:58
+   Duration  2.41s (transform 616ms, setup 0ms, import 788ms, tests 1.48s, environment 0ms)
+

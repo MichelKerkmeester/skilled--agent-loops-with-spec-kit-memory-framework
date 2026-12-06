@@ -1,0 +1,22 @@
+open this site and check the form
+run a Lighthouse audit on this page
+use aside session resume
+call Network.enable through raw cdp
+export a har of this page load
+attach to my own chrome and read the console
+record a performance trace of the checkout page
+aside exec book a table for two
+search my aside memory for the invoice email
+aside history search for the pricing page I saw
+aside host use my laptop
+create an aside sub-profile for the second account
+aside skills list
+leaving aside memory usage, why is the build slow
+set that aside and fix the login bug
+the session history is lost after a restart
+add a memory search endpoint to the api
+write a unit test for the form validator
+host the docs on a remote host
+automate the browser to download the report
+stealth browser scrape without bot detection
+open this site and run a lighthouse audit

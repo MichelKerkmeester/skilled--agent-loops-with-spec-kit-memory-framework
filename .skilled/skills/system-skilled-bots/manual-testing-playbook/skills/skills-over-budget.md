@@ -1,7 +1,7 @@
 ---
 title: "BOT-057 -- Both byte caps refuse before the prompt is built"
 description: "This scenario proves the two byte caps on skill bodies, 16,384 bytes for one body and 20,480 bytes for the list, that neither cap truncates, that the list cap names the skill that crossed the line, that a duplicate name and a name outside the grammar are refused at parse time, and that the checker reports the two budget invariants without a run."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-057 -- Both byte caps refuse before the prompt is built
@@ -125,7 +125,7 @@ rm -rf "$W" && unset -f pbots mkbody mkbot
 
 ### Turn 6 -- the checker reports both invariants
 
-- Expected: `exit=1` and `1` for the `skills-too-large` fixture, with the shipped line `FAIL: skills-too-large: nightly-digest: sk-git is 32668 bytes, over 16384`, then `exit=1` and `1` for the `skills-over-budget` fixture, with the shipped line `FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to 27074 bytes, over 20480`. The checker reads skill bodies from its own tree, four folders above the script, so the two shipped defect fixtures are its input and the world checkout is not.
+- Expected: `exit=1` and `1` for the `skills-too-large` fixture, with the shipped line `FAIL: skills-too-large: nightly-digest: sk-git is <n> bytes, over 16384`, then `exit=1` and `1` for the `skills-over-budget` fixture, with the shipped line `FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to <n> bytes, over 20480`. Each `<n>` is a byte count read from the live skill tree, so it moves with every edit to `sk-git` or `sk-doc` and only its being over the limit is checked. The checker reads skill bodies from its own tree, four folders above the script, so the two shipped defect fixtures are its input and the world checkout is not.
 
 ### Expected
 
@@ -133,7 +133,7 @@ rm -rf "$W" && unset -f pbots mkbody mkbot
 - `skill-too-large` and `exit=4` at 16,385 bytes.
 - `bots: pb-sum refused before dispatch (skills-over-budget): pb-sum-b takes the list to 20481 bytes, over 20480` and `exit=4` at 20,481 bytes.
 - `bots: pb-dup refused before dispatch (definition-malformed): skills-duplicate` and `bots: pb-badname refused before dispatch (definition-malformed): skills-name-invalid`, each with `exit=4`.
-- `exit=1` and `1` from each of the two shipped defect fixtures, with `FAIL: skills-too-large: nightly-digest: sk-git is 32668 bytes, over 16384` and `FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to 27074 bytes, over 20480`.
+- `exit=1` and `1` from each of the two shipped defect fixtures, with `FAIL: skills-too-large: nightly-digest: sk-git is <n> bytes, over 16384` and `FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to <n> bytes, over 20480`.
 
 ### Evidence
 

@@ -1,0 +1,22 @@
+Linux crate job, PR #122 head 8bbea4ee863, job 146101945577, temporary diagnostic step.
+Each of the three tests that failed in the parallel run passed alone; answers_one_item_in_a_pseudo_terminal never returned and the 100 s limit ended it (exit 124).
+
+=== a_report_to_a_screen_that_does_not_follow_loses_no_key
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 1.01s
+=== a_report_to_a_screen_that_does_not_follow_loses_no_key exit=0
+=== dl_02_a_late_reply_is_not_typed
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 1.36s
+=== dl_02_a_late_reply_is_not_typed exit=0
+=== interposer_hands_the_real_terminal_to_the_editor
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 1.61s
+=== interposer_hands_the_real_terminal_to_the_editor exit=0
+=== answers_one_item_in_a_pseudo_terminal
+test answers_one_item_in_a_pseudo_terminal ... === answers_one_item_in_a_pseudo_terminal exit=124
+=== whole target, one thread
+test answers_one_item_in_a_pseudo_terminal ... === whole target exit=124
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test a_report_to_a_screen_that_does_not_follow_loses_no_key ... FAILED
+test dl_02_a_late_reply_is_not_typed ... FAILED
+test interposer_hands_the_real_terminal_to_the_editor ... FAILED
+test a_quiet_minute_starts_few_cli_calls has been running for over 60 seconds
+test answers_one_item_in_a_pseudo_terminal has been running for over 60 seconds

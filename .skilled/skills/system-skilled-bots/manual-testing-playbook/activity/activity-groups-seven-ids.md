@@ -1,7 +1,7 @@
 ---
 title: "BOT-040 -- Activity prints its rows under the seven ids in one fixed order"
 description: "This scenario proves that `bots activity` prints its run and item rows under the seven ids `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring` in that order, leaves out a group with no rows, and that `bots activity --json` prints the same groups with their titles and seven-field rows."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-040 -- Activity prints its rows under the seven ids in one fixed order
@@ -28,7 +28,7 @@ A screen that reorders its groups between runs is a screen the operator has to r
 - Expected execution process: build five bots, drive each into its state, read the plain activity output, read the JSON output, then compare the group order against the seven ids.
 - Expected signals: the plain output carries the groups `needs_you`, `done`, `stopped` and `failed` in that order with no `working`, `scheduled` or `recurring` heading, and the JSON output carries the same four groups with `id`, `title` and `rows`, each row carrying `botId`, `identity`, `state`, `at`, `actor`, `runId` and `schedule`.
 - Desired user-visible outcome: the operator sees one grouped view whose order never changes and whose empty groups are absent.
-- Pass/fail: PASS if the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries seven fields. FAIL if a group is out of order, an empty group appears or a row is missing a field.
+- Pass/fail: PASS if the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries ten fields. FAIL if a group is out of order, an empty group appears or a row is missing a field.
 
 ---
 
@@ -108,9 +108,9 @@ rm -rf "$W" && unset -f pbots
 
 - Expected: `exit=0` and an object whose `groups` array holds four entries in the same order.
 
-### Turn 6 -- every row carries seven fields
+### Turn 6 -- every row carries ten fields
 
-- Expected: four lines, each naming the group id, its title and the row keys `botId,identity,state,at,actor,runId,schedule`.
+- Expected: four lines, each naming the group id, its title and the row keys `botId,identity,state,at,actor,runId,schedule,reason,detail,progress`.
 - Expected: each row's `state` equals its group's `id`.
 
 ### Expected
@@ -126,7 +126,7 @@ The empty activity output, the five state-driving lines with their exits, the pl
 
 ### Pass / Fail
 
-- **Pass**: the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries seven fields.
+- **Pass**: the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries ten fields.
 - **Fail**: a group is out of order, an empty group appears, the JSON order differs or a row is missing a field.
 - **Skip**: only when `node` or `git` is unavailable, or when the `activity` verb is missing from the CLI's verb table, naming the missing verb and phase 001 as the blocker.
 
@@ -159,7 +159,7 @@ The empty activity output, the five state-driving lines with their exits, the pl
 | `.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts` | Writes the rows the verb reads |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The seven ids and their order are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:166]. The JSON shape and the seven row fields are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:167].
+The seven ids and their order are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:166]. The JSON shape and the first seven row fields are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:167].
 
 ---
 

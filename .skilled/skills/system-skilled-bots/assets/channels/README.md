@@ -22,4 +22,4 @@ These files are what `bots channel setup <channel>` prints and uses. The step sh
 
 ## 3. KEEPING THEM TRUE
 
-A sheet's "## Manual steps" section is printed verbatim, so edit it as the operator should read it. Setup finds that section by its heading, so the frontmatter block at the top of each sheet is never printed. A test pins the manifest scopes to the Slack methods the transport calls.
+A sheet's "## Manual steps" section is printed line by line as written, except that setup takes the backticks off each inline code span, so an address wrapped in backticks for the markdown checks reads bare in the terminal. Edit it as the operator should read it. Setup finds that section by its heading, so the frontmatter block at the top of each sheet is never printed. A test pins the manifest scopes to the Slack methods the transport calls.

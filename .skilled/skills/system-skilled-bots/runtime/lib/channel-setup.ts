@@ -981,7 +981,14 @@ export function channelSteps(options: ChannelSetupOptions): SetupStep[] {
 // 5. VERBS
 // ───────────────────────────────────────────────────────────────────
 
-/** The sheet lines of one channel under its `## Manual steps` heading, or null when the sheet is absent. */
+/**
+ * The sheet lines of one channel under its `## Manual steps` heading, as the
+ * operator should read them in a terminal, or null when the sheet is absent.
+ *
+ * A sheet wraps an address or a command in backticks so the markdown render
+ * check accepts it, and a terminal would print those marks literally, so each
+ * inline code span is printed as its bare text.
+ */
 function manualLines(channel: ConfiguredChannel): string[] | null {
   let text: string;
   try {
@@ -996,7 +1003,7 @@ function manualLines(channel: ConfiguredChannel): string[] | null {
   const section: string[] = [];
   for (const line of lines.slice(heading + 1)) {
     if (line.startsWith('## ')) break;
-    if (line.trim() !== '') section.push(line);
+    if (line.trim() !== '') section.push(line.replace(/`([^`]+)`/g, '$1'));
   }
   return section;
 }

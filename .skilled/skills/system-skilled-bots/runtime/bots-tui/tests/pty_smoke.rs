@@ -101,8 +101,17 @@ struct Screen {
 /// The slave is opened by path rather than through `openpty`, because `openpty` needs libutil on
 /// Linux and this crate links nothing extra.
 fn open_pty() -> (RawFd, RawFd) {
+    // `ptsname` answers from one buffer the whole process shares, so two cases opening a terminal
+    // at once could read each other's slave path. One case names its slave at a time.
+    static NAMING: Mutex<()> = Mutex::new(());
+    let _naming = NAMING
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    // Every descriptor here closes on exec. The cases run in parallel and each one starts a
+    // screen, so a descriptor left inheritable would reach the screens of the other cases, and a
+    // slave held there keeps a Linux master open after its own screen has gone.
     // SAFETY: `posix_openpt` takes flags only and returns a descriptor this function owns.
-    let master = unsafe { libc::posix_openpt(libc::O_RDWR | libc::O_NOCTTY) };
+    let master = unsafe { libc::posix_openpt(libc::O_RDWR | libc::O_NOCTTY | libc::O_CLOEXEC) };
     assert!(
         master >= 0,
         "posix_openpt failed: {}",
@@ -144,7 +153,12 @@ fn open_pty() -> (RawFd, RawFd) {
 
     // SAFETY: `slave_path` is a NUL-terminated path and the flags ask for a read-write
     // descriptor that does not become this process's controlling terminal.
-    let slave = unsafe { libc::open(slave_path.as_ptr(), libc::O_RDWR | libc::O_NOCTTY) };
+    let slave = unsafe {
+        libc::open(
+            slave_path.as_ptr(),
+            libc::O_RDWR | libc::O_NOCTTY | libc::O_CLOEXEC,
+        )
+    };
     assert!(
         slave >= 0,
         "opening the pseudo-terminal slave failed: {}",
@@ -184,9 +198,11 @@ fn set_size_to(slave: RawFd, cols: usize, rows: usize) {
 
 /// Duplicates the slave descriptor into a standard stream the child owns.
 fn slave_stdio(slave: RawFd) -> Stdio {
-    // SAFETY: `slave` is an open descriptor for the length of the call and `dup` returns a
+    // The copy closes on exec like the slave itself. The child still gets it, because the
+    // standard library places it on the child's own stream with `dup2`, which clears the flag.
+    // SAFETY: `slave` is an open descriptor for the length of the call and the call returns a
     // fresh descriptor that nothing else owns.
-    let copy = unsafe { libc::dup(slave) };
+    let copy = unsafe { libc::fcntl(slave, libc::F_DUPFD_CLOEXEC, 0) };
     assert!(copy >= 0, "dup of the pseudo-terminal slave failed");
     // SAFETY: `copy` is a fresh descriptor from `dup`, so the `OwnedFd` is its only owner.
     Stdio::from(unsafe { OwnedFd::from_raw_fd(copy) })
@@ -260,8 +276,9 @@ fn write_held_shim(path: &Path, log: &Path) {
 /// The master returns an error once the child is gone, so a failed read ends the thread rather
 /// than the test.
 fn start_reader(master: RawFd, output: Arc<Mutex<Vec<u8>>>) -> std::thread::JoinHandle<()> {
-    // SAFETY: `master` is an open descriptor and `dup` returns a fresh one the thread owns.
-    let copy = unsafe { libc::dup(master) };
+    // SAFETY: `master` is an open descriptor and the call returns a fresh one the thread owns,
+    // closed on exec so no screen started meanwhile inherits it.
+    let copy = unsafe { libc::fcntl(master, libc::F_DUPFD_CLOEXEC, 0) };
     assert!(copy >= 0, "dup of the pseudo-terminal master failed");
     // SAFETY: `copy` is a fresh descriptor from `dup` and the thread is its only owner.
     let mut reader = unsafe { File::from_raw_fd(copy) };
@@ -1215,6 +1232,9 @@ fn answers_one_item_in_a_pseudo_terminal() {
         });
     }
     let child = command.spawn().expect("the screen starts");
+    // The command still owns the three slave handles it gave the child. Left open here, they
+    // keep a Linux master open after the screen exits, so the reader thread never ends.
+    drop(command);
     let mut running = Running { child };
     // SAFETY: `slave` is the parent's own copy and the child holds its own duplicates, so
     // closing it here only lets the master read end when the child exits.
@@ -3401,10 +3421,27 @@ fn dl_02_a_late_reply_is_not_typed() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
-    // Nothing answers the query in the window, so the reply written below is one the start has
-    // already stopped waiting for.
-    let first = wait_screen_from(
+    // The screen is started without waiting for a frame, because the reply has to be written right
+    // after the query, before the slow first reads.
+    let mut session = spawn_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    // The start writes its query before it draws anything, so waiting for it here names the write
+    // the reply is timed from.
+    wait_bytes(
+        &session.output,
+        0,
+        b"\x1b]11;?\x1b\\",
+        Duration::from_secs(15),
+    );
+    // The start reads answers for 200 ms after it writes the query, so half a second after the
+    // query is past that window. The key loop starts when the window ends, so the answer written
+    // here still lands in the first moments of the two seconds the loop drops a late answer.
+    std::thread::sleep(Duration::from_millis(500));
+    press(&mut session.keys, b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\");
+    // The screen opens on Chat, so the case leaves it for Activity the way every other case does,
+    // and a reply typed as keys would have opened something over the composer this wait needs.
+    leave_chat_start(&session.output, &mut session.keys, COLS, ROWS);
+
+    let drawn = wait_screen_from(
         &session.output,
         0,
         COLS,
@@ -3413,26 +3450,20 @@ fn dl_02_a_late_reply_is_not_typed() {
         Duration::from_secs(15),
         |rows| row_holds(rows, TOP_ROW, "Activity") && holds(rows, "Needs you"),
     );
-    // The rule under the top bar draws the active tab's underline heavier than the rest, and no
-    // clock reaches that row, so it is the tab the frame shows read where a terminal without colour
-    // still draws it.
-    let tab = first[TOP_ROW + 1].clone();
-
-    press(&mut session.keys, b"\x1b]11;rgb:1e1e/1e1e/1e1e\x1b\\");
-    std::thread::sleep(Duration::from_millis(500));
-
-    let drawn = screen(&after(&session.output, 0));
-    assert_eq!(drawn[TOP_ROW + 1], tab, "the late reply switched the tab");
     assert!(
         !panel_open(&drawn),
         "the late reply opened a panel. Last screen:\n{}",
         drawn.join("\n")
     );
+    // The rule under the top bar carries the focused pane's title, which names the tab the screen
+    // is on, and no clock reaches that row, so the tab a frame shows is read there where a terminal
+    // without colour still draws it.
+    let tab = drawn[TOP_ROW + 1].clone();
 
     // A key pressed after the reply still reaches the screen, so the rule let go of nothing it
     // could not prove was the terminal's.
     press(&mut session.keys, b"\x1b4");
-    wait_screen_from(
+    let chat = wait_screen_from(
         &session.output,
         0,
         COLS,
@@ -3440,6 +3471,35 @@ fn dl_02_a_late_reply_is_not_typed() {
         "the Chat composer after Alt+4",
         Duration::from_secs(15),
         |rows| holds(rows, "Enter send"),
+    );
+    // The composer keeps its draft, so a reply typed as keys before the first frame would still
+    // stand in it.
+    assert!(
+        !holds(&chat, "rgb:"),
+        "the late reply was typed into the composer. Last screen:\n{}",
+        chat.join("\n")
+    );
+    assert!(
+        chat[TOP_ROW + 1] != tab,
+        "Alt+4 did not move the tab underline"
+    );
+
+    press(&mut session.keys, b"\x1b1");
+    let activity = wait_screen_from(
+        &session.output,
+        0,
+        COLS,
+        ROWS,
+        "the Activity tab after Alt+1",
+        Duration::from_secs(15),
+        |rows| rows[TOP_ROW + 1] != chat[TOP_ROW + 1] && holds(rows, "Needs you"),
+    );
+    // The reply is written before the first frame, so the tab that frame showed is the tab Alt+1
+    // selects again, and a reply typed as keys would have switched the tab before that frame drew.
+    assert_eq!(
+        activity[TOP_ROW + 1],
+        tab,
+        "the late reply switched the tab before the first frame"
     );
 
     drop(quit_and_read(session));

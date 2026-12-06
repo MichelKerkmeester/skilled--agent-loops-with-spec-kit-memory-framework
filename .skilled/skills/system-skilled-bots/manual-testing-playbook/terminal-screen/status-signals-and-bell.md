@@ -1,7 +1,7 @@
 ---
 title: "BOT-070 -- The status bar, the bell and the terminal title"
 description: "This scenario proves that the terminal title reads `bots` on launch and `! 1 waiting - bots` once one item waits on an answer, that a chat send that finishes draws `âœ“ pb-chat done` at the status bar's right end for about five seconds, that a double-click copy draws `Copied <n> characters with <tool>` for about three, that a first `Ctrl+C` draws `Second Ctrl+C quits` for one to two seconds, that a parked ask counts as `2 Inbox (1)` in the tab strip, with no count repeated on the status bar, and raises one `bots: pb-release asks: Ship the release notes now or wait for review?` notification under `--bell`, and that exit puts the old title back."
-version: 1.1.0.1
+version: 1.1.1.0
 ---
 
 # BOT-070 -- The status bar, the bell and the terminal title
@@ -28,7 +28,7 @@ The status bar is the one line every tab shares, so a signal that never draws th
 - Expected execution process: build the binary, open the screen once with `--bell`, send `hello`, double-click a word of the reply, send the ask from a second shell, press `Ctrl+C` once, leave with `Ctrl+D` twice, then read the conversation and the inbox.
 - Expected signals: the title reads `bots` on the launch frame; the status bar's right end reads `âœ“ pb-chat done` for about five seconds after the reply lands, then goes blank while the tab strip keeps `read <age>`; the toast reads `Copied <n> characters with <tool>`, `Copied 4 characters with pbcopy` for the stub's `done`, for about three seconds; the ask prints `bots: answer it with: bots answer <item id> <text>` and exits 5; within one poll the tab strip reads `2 Inbox (1)` and the status bar names no count, the title reads `! 1 waiting - bots` and one notification named `bots: pb-release asks: Ship the release notes now or wait for review?` posts on iTerm2, WezTerm or Ghostty, or the plain bell rings elsewhere; `Esc` then `Ctrl+C` once reads `Second Ctrl+C quits` for one to two seconds; the second `Ctrl+D`, pressed while the hint stands, closes the screen and the old title comes back; the transcript holds the two turns and the inbox holds one open item.
 - Desired user-visible outcome: the operator sees what changed named on one row for exactly as long as it is news, hears it outside the terminal when it needs them, and gets the terminal's own title back on leaving.
-- Pass/fail: PASS if the title, the finished line, the toast, the notice, the tab count, the waiting title, the notification and the exit hint each draw the words named in their turn and hold them for the window named, the ask exits 5, and the old title is back after exit. FAIL if a line is missing or outlasts its window, the notice reads the plural form for one item, the bell rings again on a second read at the same count, the ask exits other than 5, or the screen's title is still on the terminal after it leaves.
+- Pass/fail: PASS if the title, the finished line, the toast, the tab count, the waiting title, the notification and the exit hint each draw the words named in their turn and hold them for the window named, the ask exits 5, and the old title is back after exit. FAIL if a line is missing or outlasts its window, the notice reads the plural form for one item, the bell rings again on a second read at the same count, the ask exits other than 5, or the screen's title is still on the terminal after it leaves.
 
 ---
 
@@ -157,17 +157,16 @@ Copy the launch frame with its title reading `bots`. Copy the status bar with `â
 ### Pass / Fail
 
 - **Pass**: every named line draws in its turn, holds its own window and then gives way, the ask exits 5, the bell answers the new item once and never again for it, and the old title is back after exit.
-- **Fail**: a line is missing, draws the wrong words, or outlasts its window; the notice reads the plural form for one item; the bell rings again at the same count; the ask exits other than 5; or the screen's title survives its own exit.
+- **Fail**: a line is missing, draws the wrong words, or outlasts its window; the bell rings again at the same count; the ask exits other than 5; or the screen's title survives its own exit.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, when the release binary fails to build, or for the external variant when `pi` is missing or not logged in to llmgateway, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage
 
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate table in the 020 terminal UX build spec before running any turn.
 2. The finish line never draws: the send's run never reached a done read. Read the transcript read first; if the reply is there, read `finished_parts` in `status_line.rs` and the five-second window `FINISHED_MS` in `state/status.rs`.
-3. The notice never draws: it hides on the Inbox tab, behind an open panel and beside the bots sidebar from 132 columns. Move back to the Chat tab at 80 columns and read the hide rules at the top of `banner.rs`.
-4. The notice reads `2 need you`: two items are open, so the plural form is the correct draw. Answer or expire one item and read the singular branch for a count of one in `banner.rs`.
-5. The title stays `bots` after the ask: the title is rewritten only when the open count changed, so the inbox read may not have landed yet. Wait one more poll, then read `retitle` in `app.rs`.
-6. No bell and no notification: `--bell` was not on the launch line, or the count never rose through a read while the screen watched. Launch with `"$W/pui" --bell` and send the ask while the screen is open, not before it.
+3. The status bar draws a waiting count or a needs-you notice: the bar's right end holds only the exit hint, a toast, a failure, a flag or a finished run, and the tab strip's `2 Inbox (1)` carries what waits. Read `bar_text` in `status_line.rs`.
+4. The title stays `bots` after the ask: the title is rewritten only when the open count changed, so the inbox read may not have landed yet. Wait one more poll, then read `retitle` in `app.rs`.
+5. No bell and no notification: `--bell` was not on the launch line, or the count never rose through a read while the screen watched. Launch with `"$W/pui" --bell` and send the ask while the screen is open, not before it.
 7. The plain bell rings instead of a notification: the terminal is not on the OSC 9 allow-list, so the bell is the documented fallback. Read the `TERM_PROGRAM` allow-list in `notify_osc.rs` and the `--bell` row of the crate README.
 8. The screen opens on `Too small Â· Ctrl+D exit`: the terminal is under 24 columns or 8 rows. Resize and relaunch.
 9. The ask exits 4 with `bot-unknown`: the `pb-release` bot was not written or not committed. Rerun step 1 and check the two `BOT.md` files before the commit line runs.
@@ -188,8 +187,7 @@ Copy the launch frame with its title reading `bots`. Copy the status bar with `â
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The row's priority: the exit hint, the toast, the failure, the flag, then the finished line or the working count beside the notice |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/banner.rs` | The needs-you notice, its singular verb for one item and the widths it drops the key and itself at |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The row's priority: the exit hint, the toast, the failure, the flag, then the finished line |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs` | The five-second and three-second windows and the open count |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | The two-second window and the exit hint's words |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs` | `title_text`, the title writes on launch and on a count change, and `ring_on_new`, the new-item rule the bell answers |
