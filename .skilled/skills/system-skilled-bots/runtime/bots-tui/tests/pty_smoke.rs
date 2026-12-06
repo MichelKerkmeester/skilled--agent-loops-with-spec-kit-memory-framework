@@ -3566,8 +3566,9 @@ fn dl_03_a_piped_stdout_gets_no_bracket() {
 
 /// A screen left alone for a minute starts no more bots calls than its refresh budget allows: a
 /// quiet poll every ten seconds, after the first at five, each one merged read and the chat's own
-/// read. A refresh that loops on a failed or empty read would start a call on every tick, and this
-/// counts the starts the fake CLI logs so such a storm fails here.
+/// read. The fixture answers every read the same and no key lands in the minute, so the screen
+/// stays at the quiet pace, and a pace back at five seconds fails here as a storm on every tick
+/// does. The count comes from the starts the fake CLI logs.
 #[test]
 fn a_quiet_minute_starts_few_cli_calls() {
     let dir = std::env::temp_dir().join(format!("bots-tui-pty-quiet-{}", std::process::id()));
@@ -3594,17 +3595,16 @@ fn a_quiet_minute_starts_few_cli_calls() {
     let before = calls();
     std::thread::sleep(Duration::from_secs(60));
     let started = calls() - before;
-    // One merged read per poll at the busy five-second pace, plus the start's own status read and
-    // the chat's one title list read, is the most a minute may hold. A refresh that fired on every
-    // quarter-second tick would start some two hundred.
-    let budget = 60 / 5 + 1 + 2;
+    // One merged read per poll at the quiet ten-second pace, one more for a poll on the minute's
+    // first edge and one for the five-second poll the minute may open with, plus the chat's one
+    // title list read and two for start-up reads that land after the count began. A pace back at
+    // five seconds starts at least thirteen, and a refresh on every quarter-second tick some two
+    // hundred.
+    let budget = 60 / 10 + 1 + 1 + 1 + 2;
     let logged = std::fs::read_to_string(&log).unwrap_or_default();
-    assert!(
-        started <= budget,
-        "a quiet minute started {started} bots calls, over the budget of {budget}:\n{}",
-        logged.lines().skip(before).collect::<Vec<_>>().join("\n")
-    );
 
+    // The screen is quit and the folder removed before the count is judged, so a failure leaves
+    // neither behind.
     press(&mut session.keys, b"\x04");
     std::thread::sleep(Duration::from_millis(200));
     press(&mut session.keys, b"\x04");
@@ -3612,4 +3612,10 @@ fn a_quiet_minute_starts_few_cli_calls() {
     stop.store(true, Ordering::SeqCst);
     let _ = answering.join();
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+
+    assert!(
+        started <= budget,
+        "a quiet minute started {started} bots calls, over the budget of {budget}:\n{}",
+        logged.lines().skip(before).collect::<Vec<_>>().join("\n")
+    );
 }

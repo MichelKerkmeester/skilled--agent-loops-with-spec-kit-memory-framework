@@ -182,14 +182,14 @@ pub fn rename_line(text: &str, width: usize) -> String {
 /// The search line drawn above the composer while a search is open: the transcript search's text,
 /// its place among the matches and its keys, or the history search's text and keys.
 pub fn chat_search_line(state: &State) -> Option<String> {
-    // The rename prompt stands where a search line would, on the Chat tab only, with the end of
-    // what was typed kept in view and the two keys that end it.
+    // The rename prompt stands where a search line would, on the Chat tab only, so it takes the
+    // row here. The pane draws that row through `rename_line` at its own width, and this unclipped
+    // form only counts the row.
     if let Some(prompt) = &state.rename {
         if state.active_tab != Tab::Chat {
             return None;
         }
-        let typed = crate::text::tail_within(&crate::text::printable(&prompt.text), 48);
-        return Some(format!("title: {typed}_ · Enter rename · Esc cancel"));
+        return Some(rename_line(&prompt.text, usize::MAX));
     }
     if let Some(search) = &state.transcript_search {
         let found = transcript_matches(state).len();

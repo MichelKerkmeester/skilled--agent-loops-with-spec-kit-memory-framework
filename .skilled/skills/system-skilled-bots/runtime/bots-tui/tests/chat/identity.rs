@@ -870,7 +870,7 @@ fn id_the_welcome_block_names_the_alias() {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 8. REVIEW ROUND ONE
+// 7. RENAME SAFETY AND ALIAS TRUST
 // ───────────────────────────────────────────────────────────────────
 
 /// The screen cell where `text` first draws in the bots column, as (column, row).
@@ -892,7 +892,7 @@ fn column_cell(state: &State, cols: u16, rows: u16, text: &str) -> (u16, u16) {
 /// A click on another bot's line in the bots column while the rename prompt is open does not move
 /// the chat, so the rename `Enter` asks for still names the conversation on screen.
 #[test]
-fn id_r1_a_bots_column_click_never_moves_the_chat_under_an_open_rename() {
+fn id_a_bots_column_click_never_moves_the_chat_under_an_open_rename() {
     let mut state = helper_state(140, 30);
     // The screen opened with `--mouse`, as the bots column takes a click only then.
     state.mouse = true;
@@ -913,7 +913,7 @@ fn id_r1_a_bots_column_click_never_moves_the_chat_under_an_open_rename() {
 /// When the chosen bot or conversation changes by any path while the prompt is open, the prompt
 /// closes, and an `Enter` that meets a prompt for another conversation renames nothing.
 #[test]
-fn id_r1_a_changed_chat_closes_the_rename_and_renames_nothing() {
+fn id_a_changed_chat_closes_the_rename_and_renames_nothing() {
     let mut state = helper_state(80, 24);
     update(&mut state, Msg::Key(Key::Char('t')));
     type_keys(&mut state, "X");
@@ -934,7 +934,7 @@ fn id_r1_a_changed_chat_closes_the_rename_and_renames_nothing() {
 
 /// An alias that is another bot's id is never drawn, because the id wins as the CLI reads it.
 #[test]
-fn id_r1_an_alias_equal_to_another_bots_id_reads_as_the_id() {
+fn id_an_alias_equal_to_another_bots_id_reads_as_the_id() {
     let mut state = support::base(120, 30);
     land(
         &mut state,
@@ -948,7 +948,7 @@ fn id_r1_an_alias_equal_to_another_bots_id_reads_as_the_id() {
 
 /// An alias two bots share names neither of them.
 #[test]
-fn id_r1_an_alias_two_bots_share_reads_as_each_id() {
+fn id_an_alias_two_bots_share_reads_as_each_id() {
     let mut state = support::base(120, 30);
     land(
         &mut state,
@@ -959,17 +959,16 @@ fn id_r1_an_alias_two_bots_share_reads_as_each_id() {
     assert_eq!(bot_name(&state, "digest"), "digest");
     update(&mut state, Msg::Key(Key::Enter));
     update(&mut state, Msg::Key(Key::Char('@')));
-    if let Some(id) = state.file_list.as_ref().map(|list| list.id) {
-        update(&mut state, Msg::FilesListed { id, files: vec![] });
-        type_keys(&mut state, "a");
-        let matches = bots_tui::state::file_list_matches(&state);
-        assert!(!matches.contains(&"@ace".to_string()), "{matches:?}");
-    }
+    let id = state.file_list.as_ref().expect("the list opens").id;
+    update(&mut state, Msg::FilesListed { id, files: vec![] });
+    type_keys(&mut state, "a");
+    let matches = bots_tui::state::file_list_matches(&state);
+    assert!(!matches.contains(&"@ace".to_string()), "{matches:?}");
 }
 
 /// A paste while the rename prompt is open goes into the title as one line.
 #[test]
-fn id_r1_a_paste_fills_the_rename_prompt_as_one_line() {
+fn id_a_paste_fills_the_rename_prompt_as_one_line() {
     let mut state = helper_state(80, 24);
     update(&mut state, Msg::Key(Key::Char('t')));
     update(&mut state, Msg::Paste("Release\r\nnotes\u{7}".to_string()));
@@ -982,7 +981,7 @@ fn id_r1_a_paste_fills_the_rename_prompt_as_one_line() {
 
 /// On a narrow pane the prompt keeps the end of what was typed and its caret in view.
 #[test]
-fn id_r1_a_narrow_prompt_keeps_the_typed_end_in_view() {
+fn id_a_narrow_prompt_keeps_the_typed_end_in_view() {
     let mut state = helper_state(40, 24);
     update(&mut state, Msg::Key(Key::Char('t')));
     type_keys(&mut state, "abcdefghijklmnopqrstuvwxyz0123");
@@ -992,7 +991,7 @@ fn id_r1_a_narrow_prompt_keeps_the_typed_end_in_view() {
 
 /// A long title in the picker is cut before the conversation id, so the id stays readable.
 #[test]
-fn id_r1_the_picker_cuts_a_long_title_before_the_id() {
+fn id_the_picker_cuts_a_long_title_before_the_id() {
     let mut state = helper_state(60, 24);
     let long = "a very long title that goes on and on well past the picker's edge";
     land_list(
@@ -1007,7 +1006,7 @@ fn id_r1_the_picker_cuts_a_long_title_before_the_id() {
 
 /// The picker's own list read shows its failure even when a quiet title read was already out.
 #[test]
-fn id_r1_a_picker_list_read_is_never_quiet() {
+fn id_a_picker_list_read_is_never_quiet() {
     let mut state = helper_state(80, 24);
     state.chat_view.conversations_for = None;
     state.chat_view.listing = true;
@@ -1029,7 +1028,7 @@ fn id_r1_a_picker_list_read_is_never_quiet() {
 
 /// The command menu's confirm line names the bot by its alias with its id.
 #[test]
-fn id_r1_the_confirm_line_names_the_alias_and_the_id() {
+fn id_the_confirm_line_names_the_alias_and_the_id() {
     let mut state = support::base(100, 30);
     land(
         &mut state,
@@ -1059,7 +1058,7 @@ fn id_r1_the_confirm_line_names_the_alias_and_the_id() {
 
 /// The answer panel's grant row names the bot by its alias with its id.
 #[test]
-fn id_r1_the_grant_row_names_the_alias_and_the_id() {
+fn id_the_grant_row_names_the_alias_and_the_id() {
     let mut state = helper_state(100, 30);
     for item in &mut state.inbox.rows {
         if item.bot_id == "hello" {
