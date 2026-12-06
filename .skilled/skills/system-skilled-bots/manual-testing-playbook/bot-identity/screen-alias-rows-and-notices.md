@@ -1,7 +1,7 @@
 ---
 title: "BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id"
 description: "This scenario proves that the Activity row, the Inbox item, the status bar's finished-run line and the Chat ask row draw a bot's alias, and that the Activity and Inbox detail heads read the alias with the id beside it."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-171 -- The Activity, Inbox and status bar rows name a bot by its alias and the detail heads keep the id
@@ -114,7 +114,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 4 -- the Chat ask row (stub variant)
 
-- Action: press `Alt+4`, press `Esc` and wait one second, press `b`, select `asker (pb-ask)`, press `Enter` and copy the rows above the message line.
+- Action: resize the window to 140 columns by 40 rows (`tmux resize-window -x 140 -y 40`), because the ask row draws only beside the bots column in a body of 28 rows or more. Press `Alt+4`, press `Esc` and wait one second, press `b`, select `asker (pb-ask)`, press `Enter` and copy the rows above the message line.
 - Expected: the ask row reads `asker asks: Ship the release now?` followed by its key.
 
 ### Expected
@@ -135,8 +135,9 @@ Copy the status bar line, the Activity list with its detail column, and in the s
 
 ### Failure Triage
 
-1. The Inbox stays empty in the stub variant: the run did not park. Read the record with `"$W/pbots" status --json`.
-2. No finished-run line shows: the run ended before the screen's first read. Run it again with the screen open.
+1. No ask row draws at turn 4: the window is under 40 rows or under 132 columns. Resize to 140 by 40.
+2. The Inbox stays empty in the stub variant: the run did not park. Read the record with `"$W/pbots" status --json`.
+3. No finished-run line shows: the run ended before the screen's first read. Run it again with the screen open.
 
 ---
 
