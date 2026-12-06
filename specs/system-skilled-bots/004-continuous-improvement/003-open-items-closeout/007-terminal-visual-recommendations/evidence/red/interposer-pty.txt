@@ -1,0 +1,32 @@
+# Q164 interposer pty cases against the Q163 build (0fbc151861a plus the new tests)
+# cargo test --locked --test pty_smoke interposer_
+# Red: interposer_puts_a_pseudo_terminal_on_stdin_while_the_screen_follows (descriptor 0 is the real terminal).
+# The resize, split, paste and editor cases pass on the Q163 build too: they guard behaviour the interposer must keep.
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running tests/pty_smoke.rs (target/debug/deps/pty_smoke-9c3da498f2b497f1)
+
+running 5 tests
+test interposer_hands_the_real_terminal_to_the_editor ... ok
+test interposer_puts_a_pseudo_terminal_on_stdin_while_the_screen_follows ... FAILED
+test interposer_passes_a_resize_at_the_new_size ... ok
+test interposer_passes_a_paste_with_escapes_whole ... ok
+test interposer_holds_a_report_cut_after_its_escape ... ok
+
+failures:
+
+---- interposer_puts_a_pseudo_terminal_on_stdin_while_the_screen_follows stdout ----
+
+thread 'interposer_puts_a_pseudo_terminal_on_stdin_while_the_screen_follows' (296052410) panicked at tests/pty_smoke.rs:2484:5:
+assertion `left != right` failed: descriptor 0 is still the real terminal, so no interposer stands in front of crossterm
+  left: "/dev/ttys006"
+ right: "/dev/ttys006"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    interposer_puts_a_pseudo_terminal_on_stdin_while_the_screen_follows
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 2.67s
+
+error: test failed, to rerun pass `--test pty_smoke`

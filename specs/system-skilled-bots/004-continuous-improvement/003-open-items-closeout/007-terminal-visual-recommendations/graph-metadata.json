@@ -42,20 +42,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      "evidence/red/interposer-slow-split-and-unasked.txt",
+      "evidence/red/crossterm-scheme-report-wedge.txt",
+      "tests/README.md",
       "evidence/red-runs.md",
       "evidence/scenario-runs.md",
-      "evidence/red/crossterm-scheme-report-wedge.txt",
+      "evidence/red/interposer-pty.txt",
+      "evidence/red/osc11-upper-case-late-answer.txt",
       "evidence/red/theme-follow.txt",
+      "evidence/q164-final-suite.txt",
+      "evidence/q164-baseline-suite.txt",
       ".skilled/bin/bots.cjs",
       "evidence/red/compact-tile-prefix.txt",
       "evidence/red/more-below-marker.txt",
-      "evidence/red/progress-and-elsewhere-fields.txt",
-      "evidence/red/waiting-count-overflow.txt",
-      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/fold.rs",
-      "evidence/red/activity-fold.txt",
-      "evidence/red/compact-column-and-defined-bots.txt",
-      "evidence/red/walk-skips-rowless-bot.txt",
-      "evidence/red/reasons-and-done-weight.txt"
+      "evidence/red/progress-and-elsewhere-fields.txt"
     ],
     "entities": [
       {
@@ -95,6 +95,24 @@
         "source": "derived"
       },
       {
+        "name": "interposer-slow-split-and-unasked.txt",
+        "kind": "file",
+        "path": "evidence/red/interposer-slow-split-and-unasked.txt",
+        "source": "derived"
+      },
+      {
+        "name": "crossterm-scheme-report-wedge.txt",
+        "kind": "file",
+        "path": "evidence/red/crossterm-scheme-report-wedge.txt",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "tests/README.md",
+        "source": "derived"
+      },
+      {
         "name": "red-runs.md",
         "kind": "doc",
         "path": "evidence/red-runs.md",
@@ -107,15 +125,33 @@
         "source": "derived"
       },
       {
-        "name": "crossterm-scheme-report-wedge.txt",
+        "name": "interposer-pty.txt",
         "kind": "file",
-        "path": "evidence/red/crossterm-scheme-report-wedge.txt",
+        "path": "evidence/red/interposer-pty.txt",
+        "source": "derived"
+      },
+      {
+        "name": "osc11-upper-case-late-answer.txt",
+        "kind": "file",
+        "path": "evidence/red/osc11-upper-case-late-answer.txt",
         "source": "derived"
       },
       {
         "name": "theme-follow.txt",
         "kind": "file",
         "path": "evidence/red/theme-follow.txt",
+        "source": "derived"
+      },
+      {
+        "name": "q164-final-suite.txt",
+        "kind": "file",
+        "path": "evidence/q164-final-suite.txt",
+        "source": "derived"
+      },
+      {
+        "name": "q164-baseline-suite.txt",
+        "kind": "file",
+        "path": "evidence/q164-baseline-suite.txt",
         "source": "derived"
       },
       {
@@ -140,42 +176,6 @@
         "name": "progress-and-elsewhere-fields.txt",
         "kind": "file",
         "path": "evidence/red/progress-and-elsewhere-fields.txt",
-        "source": "derived"
-      },
-      {
-        "name": "waiting-count-overflow.txt",
-        "kind": "file",
-        "path": "evidence/red/waiting-count-overflow.txt",
-        "source": "derived"
-      },
-      {
-        "name": "fold.rs",
-        "kind": "file",
-        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/fold.rs",
-        "source": "derived"
-      },
-      {
-        "name": "activity-fold.txt",
-        "kind": "file",
-        "path": "evidence/red/activity-fold.txt",
-        "source": "derived"
-      },
-      {
-        "name": "compact-column-and-defined-bots.txt",
-        "kind": "file",
-        "path": "evidence/red/compact-column-and-defined-bots.txt",
-        "source": "derived"
-      },
-      {
-        "name": "walk-skips-rowless-bot.txt",
-        "kind": "file",
-        "path": "evidence/red/walk-skips-rowless-bot.txt",
-        "source": "derived"
-      },
-      {
-        "name": "reasons-and-done-weight.txt",
-        "kind": "file",
-        "path": "evidence/red/reasons-and-done-weight.txt",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The screen drew five bands with no edges between its parts, counted one question in three places and lost the bots column on every laptop width below 132 columns",
     "created_at": "2026-12-05T14:20:22Z",
-    "last_save_at": "2026-12-06T05:10:50.945Z",
+    "last_save_at": "2026-12-06T06:10:06.721Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:752886841d8df9bba6e8e1aa70d65eaf027c65f0b59f26396068cd62f1f03022",
+    "source_fingerprint": "sha256:dee9e8f9c73d1db5193d36840c9554c6ca602ba55cb7ae00b2e9d503b829901e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "670d462ec816b941f6e89d302bd404df7fbbe75890232da71a6a9a10229d2032",
+      "spec.md": "efc1a12298a1c1d6d5a2192f0dc9695173dffc13712add4ffaf5c3d30cedcb58",
       "plan.md": "f385f6191f7720b78f1078bb3bc29f919d08a3d24dcd89b81cb17d43e53acd6b",
-      "tasks.md": "f42752013960fd7ca9bd2c6ae78db978d12acea4b27792ab101a220e43e0de89",
-      "implementation-summary.md": "8f42c0e01e64aec3718af92bd728b996eeaa74381945249806890801432a9de9"
+      "tasks.md": "fd8a9481c0789f14c1cea4828b5f1a2868943a060e3b441e38a2ac1e029ebbdf",
+      "implementation-summary.md": "d61917cf6cedccfed18475528f3905cc4099d24783254a9fefe4517a2713b260"
     },
     "last_active_at": null
   }

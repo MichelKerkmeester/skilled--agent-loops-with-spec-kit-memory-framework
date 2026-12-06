@@ -42,9 +42,10 @@
 // screen writes only to the temporary folder; `color_eyre`'s `Report` and
 // `Result` became `EditorError` and `std::result::Result`; `thiserror::Error`
 // became a hand-written `Display` and `Error`; an empty `VISUAL` counts as unset,
-// so `EDITOR` is read after it; and the tests use a static mutex, `assert_eq!`
-// and a scratch folder in place of `serial_test`, `pretty_assertions` and
-// `tempfile`.
+// so `EDITOR` is read after it; the editor's stdin is the real terminal the
+// crate's input interposer saved, rather than the screen's own stdin; and the
+// tests use a static mutex, `assert_eq!` and a scratch folder in place of
+// `serial_test`, `pretty_assertions` and `tempfile`.
 
 //! Opens the chat draft in the operator's own editor: the draft goes to an owner-only temporary
 //! file, `VISUAL` or else `EDITOR` runs on it with the terminal handed over, and the file comes
@@ -222,7 +223,7 @@ pub fn run_editor(seed: &str, editor_cmd: &[String]) -> Result<String, EditorErr
     let status = Command::new(program)
         .args(args)
         .arg(&draft.path)
-        .stdin(Stdio::inherit())
+        .stdin(crate::input::terminal_stdin())
         .stdout(Stdio::inherit())
         .stderr(Stdio::inherit())
         .status()

@@ -117,7 +117,8 @@ test markdown_quotes_tables_and_rules_draw_as_structure ... FAILED
 | `runtime/bots-tui/tests/*`, `design/*.md`, `tests/golden/*.txt` | Create and modify | The red tests, pinned frames, goldens and gallery states |
 | `USER-GUIDE.md`, `ARCHITECTURE.md`, `runtime/bots-tui/README.md` and the crate READMEs, `feature-catalog/terminal-screen/terminal-screen.md` | Modify | The changed behaviour |
 | `runtime/bots-tui/src/{event,terminal}.rs`, `src/components/{header,scroll_marker}.rs`, `src/layout/chat.rs`, `src/state/{messages,palette}.rs` | Modify | The mode-2031 follow, the waiting-elsewhere count, the more-below marker and the stop verb |
-| `runtime/bots-tui/src/input/{mod,parse}.rs`, `THIRD_PARTY_NOTICES.md` | Create and modify | The crate's own terminal reader and crossterm's parser, lifted under MIT with its notice (Q163) |
+| `runtime/bots-tui/src/input/{mod,filter}.rs`, `src/input/parse.rs`, `THIRD_PARTY_NOTICES.md` | Create, modify and delete | The pseudo-terminal interposer in front of crossterm's own reader and its report filter (Q164); the Q163 reader's lifted parser and its notice row removed |
+| `runtime/bots-tui/src/{event,terminal,lib,external_editor}.rs`, `tests/{pty_smoke,interposer,architecture}.rs` | Modify and create | The key loop on crossterm's reader, raw mode on the real terminal, the pause around the editor and a stop, the editor's real stdin, the late-answer rule's upper-case hex, and their tests (Q164, r1 F1) |
 | `manual-testing-playbook/` | Create and modify | BOT-120 to BOT-130, the index, and the wording the runs corrected |
 <!-- /ANCHOR:scope -->
 
@@ -211,7 +212,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - Resolved by Q157: a compact tile draws the shortest unique leading part, two cells at most, with a first letter and digit where two letters cannot tell bots apart.
 - Resolved by Q158: the theme follow is built.
-- Resolved by Q163: the follow reads mode-2031 reports through the crate's own input parser, and the OSC 11 re-probe every three seconds is removed.
+- Resolved by Q163: the follow reads mode-2031 reports, and the OSC 11 re-probe every three seconds is removed.
+- Resolved by Q164: the reports are taken out by a pseudo-terminal interposer physically in front of crossterm's own, unmodified reader, replacing Q163's own reader and its lifted copy of crossterm's parser.
 <!-- /ANCHOR:questions -->
 
 ---

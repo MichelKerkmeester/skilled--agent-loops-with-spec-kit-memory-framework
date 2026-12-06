@@ -18,7 +18,6 @@ use crossterm::event::{
 };
 
 use crate::ids::EpochMs;
-use crate::input::{Input, TtyInput};
 use crate::keys::Key;
 use crate::state::Msg;
 
@@ -162,15 +161,13 @@ impl EventSource for TerminalEvents {
         // A screen whose keys arrive from a pipe or a file has no terminal to hang up, so the watch
         // is asked for only when the keys come from a terminal.
         let watched = crate::terminal::input_is_terminal();
-        // The crate reads the terminal itself, so a colour-scheme report never reaches crossterm's
-        // reader, which would hold it and lose every key after it.
-        let input = match TtyInput::open() {
-            Ok(input) => std::cell::RefCell::new(input),
-            Err(_) => {
-                let _ = tx.send(Msg::InputClosed);
-                return;
-            }
-        };
+        // While the screen follows the terminal's theme the interposer in front of crossterm takes
+        // the colour-scheme reports out of the input, and each one comes here as a message. A
+        // screen without the interposer never sets the sink and never hears a report.
+        let reports = tx.clone();
+        crate::input::set_report_sink(Box::new(move |dark| {
+            let _ = reports.send(Msg::ColorScheme { dark });
+        }));
         pump(
             &tx,
             self.clock.as_ref(),
@@ -178,8 +175,16 @@ impl EventSource for TerminalEvents {
             &self.working,
             self.swallow,
             SWALLOW_LIMIT,
-            |wait| input.borrow_mut().poll(wait),
-            || input.borrow_mut().read(),
+            crossterm::event::poll,
+            || {
+                let event = crossterm::event::read();
+                // crossterm reads the new size from the real terminal, and the pseudo-terminal in
+                // front of it takes the same size, so the two never disagree.
+                if let Ok(Event::Resize(..)) = event {
+                    crate::input::sync_size();
+                }
+                event
+            },
         );
     }
 }
@@ -230,7 +235,7 @@ fn pump(
     mut swallow: Swallow,
     disarm_after: Duration,
     mut poll: impl FnMut(Duration) -> std::io::Result<bool>,
-    mut read: impl FnMut() -> std::io::Result<Input>,
+    mut read: impl FnMut() -> std::io::Result<Event>,
 ) {
     // The tick is measured on the monotonic clock, so a wall clock jump cannot stall it
     // or flood it.
@@ -286,16 +291,11 @@ fn pump(
         }
         match poll(wait) {
             Ok(true) => {
-                let Ok(input) = read() else {
+                let Ok(event) = read() else {
                     let _ = tx.send(closed_message(watched));
                     return;
                 };
-                let sent = match input {
-                    // A report is never a key, so it bypasses the late-answer rule.
-                    Input::Scheme { dark } => tx.send(Msg::ColorScheme { dark }).is_ok(),
-                    Input::Event(event) => admit(tx, event, &mut swallow, &mut candidate),
-                };
-                if !sent {
+                if !admit(tx, event, &mut swallow, &mut candidate) {
                     return;
                 }
                 woke = true;
@@ -484,13 +484,16 @@ fn open_shape(keys: &[KeyEvent]) -> Shape {
 }
 
 /// The character a key event types when no modifier is held. The body of an answer is plain
-/// characters, so a modified key there is never part of it.
+/// characters, so a modified key there is never part of it, with one exception: crossterm reports
+/// an upper-case letter as that letter with Shift, so a terminal that answers in upper-case hex
+/// sends Shift+`E` for its `E`, and that press counts as the plain letter.
 fn plain_char(key: &KeyEvent) -> Option<char> {
-    if matches!(key.kind, KeyEventKind::Release) || !key.modifiers.is_empty() {
+    if matches!(key.kind, KeyEventKind::Release) {
         return None;
     }
-    match key.code {
-        KeyCode::Char(c) => Some(c),
+    match (key.code, key.modifiers) {
+        (KeyCode::Char(c), modifiers) if modifiers.is_empty() => Some(c),
+        (KeyCode::Char(c), KeyModifiers::SHIFT) if c.is_ascii_uppercase() => Some(c),
         _ => None,
     }
 }
@@ -659,7 +662,7 @@ mod tests {
             std::thread::sleep(wait);
             Ok(false)
         };
-        let read = || -> std::io::Result<Input> { Err(std::io::Error::other("no input")) };
+        let read = || -> std::io::Result<Event> { Err(std::io::Error::other("no input")) };
         let idle = std::sync::Arc::new(AtomicBool::new(false));
         let flag = std::sync::Arc::clone(&idle);
         let source = std::thread::spawn(move || {
@@ -706,7 +709,7 @@ mod tests {
             std::thread::sleep(wait);
             Ok(false)
         };
-        let read = || -> std::io::Result<Input> { Err(std::io::Error::other("no input")) };
+        let read = || -> std::io::Result<Event> { Err(std::io::Error::other("no input")) };
         let working = std::sync::Arc::new(AtomicBool::new(true));
         let flag = std::sync::Arc::clone(&working);
         let source = std::thread::spawn(move || {
@@ -761,11 +764,11 @@ mod tests {
             std::thread::sleep(wait);
             Ok(false)
         };
-        let read = || -> std::io::Result<Input> {
-            Ok(Input::Event(Event::Key(KeyEvent::new(
+        let read = || -> std::io::Result<Event> {
+            Ok(Event::Key(KeyEvent::new(
                 KeyCode::Enter,
                 KeyModifiers::NONE,
-            ))))
+            )))
         };
         let working = std::sync::Arc::new(AtomicBool::new(false));
         let flag = std::sync::Arc::clone(&working);
@@ -934,23 +937,9 @@ mod tests {
         disarm_after: Duration,
         events: Vec<Event>,
     ) -> (std::sync::mpsc::Receiver<Msg>, std::thread::JoinHandle<()>) {
-        spawn_inputs(
-            swallow,
-            disarm_after,
-            events.into_iter().map(Input::Event).collect(),
-        )
-    }
-
-    /// Spawns a pump over scripted inputs, events and colour-scheme reports alike, read as
-    /// `spawn_scripted` reads its events.
-    fn spawn_inputs(
-        swallow: Swallow,
-        disarm_after: Duration,
-        inputs: Vec<Input>,
-    ) -> (std::sync::mpsc::Receiver<Msg>, std::thread::JoinHandle<()>) {
         let (tx, rx) = std::sync::mpsc::channel();
-        let queue = std::sync::Mutex::new(std::collections::VecDeque::from(inputs));
-        let read = move || -> std::io::Result<Input> {
+        let queue = std::sync::Mutex::new(std::collections::VecDeque::from(events));
+        let read = move || -> std::io::Result<Event> {
             match queue.lock().unwrap().pop_front() {
                 Some(event) => Ok(event),
                 None => Err(std::io::Error::other("no input")),
@@ -1005,6 +994,53 @@ mod tests {
         assert!(typed(&got).is_empty(), "{got:?}");
     }
 
+    /// A late reply written in upper-case hex is still the terminal's. crossterm reports an
+    /// upper-case letter as that letter with Shift, so the body's `E` arrives as Shift+`E`, and the
+    /// rule must take it as the hex digit it is rather than replay the reply as typed keys.
+    #[test]
+    fn dl_02_a_late_reply_in_upper_case_hex_is_not_typed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let events: Vec<Event> = late_reply("1E1E/FFFF/0a0A")
+            .into_iter()
+            .map(|event| match event {
+                Event::Key(key)
+                    if matches!(key.code, KeyCode::Char(c) if c.is_ascii_uppercase()) =>
+                {
+                    Event::Key(KeyEvent::new(key.code, KeyModifiers::SHIFT))
+                }
+                other => other,
+            })
+            .collect();
+        for swallow in [Swallow::Armed, Swallow::Open] {
+            let events = match swallow {
+                // An open rule starts after the opener and `11;rgb:`, which the window read.
+                Swallow::Open => events[8..].to_vec(),
+                _ => events.clone(),
+            };
+            let (rx, source) = spawn_scripted(swallow, Duration::from_secs(2), events);
+            source.join().unwrap();
+            let got: Vec<Msg> = rx.try_iter().collect();
+            assert!(typed(&got).is_empty(), "{swallow:?}: {got:?}");
+        }
+    }
+
+    /// A Shift letter that is no hex digit still ends the candidate, so the held keys and the letter
+    /// reach the screen as typed.
+    #[test]
+    fn dl_02_a_shift_letter_past_hex_is_replayed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events = late_reply("1e")[..9].to_vec();
+        events.push(press('G', KeyModifiers::SHIFT));
+        let (rx, source) = spawn_scripted(Swallow::Armed, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert_eq!(typed(&got).len(), 10, "{got:?}");
+    }
+
     /// A real Alt+] followed by an ordinary key cannot become a reply, so both keys go out as soon
     /// as the second one settles it, without waiting for the deadline.
     #[test]
@@ -1051,7 +1087,7 @@ mod tests {
             std::thread::sleep(wait);
             Ok(false)
         };
-        let read = || -> std::io::Result<Input> { Ok(Input::Event(press(']', KeyModifiers::ALT))) };
+        let read = || -> std::io::Result<Event> { Ok(press(']', KeyModifiers::ALT)) };
         let idle = std::sync::Arc::new(AtomicBool::new(false));
         let started = Instant::now();
         let source = std::thread::spawn(move || {
@@ -1187,59 +1223,5 @@ mod tests {
             typed(&got),
             vec![Msg::Key(Key::Alt(']')), Msg::Key(Key::Char('1'))]
         );
-    }
-
-    /// A wheel step under capture, the mouse event a scripted input carries.
-    fn wheel() -> Event {
-        use crossterm::event::MouseEvent;
-        Event::Mouse(MouseEvent {
-            kind: MouseEventKind::ScrollDown,
-            column: 3,
-            row: 4,
-            modifiers: KeyModifiers::NONE,
-        })
-    }
-
-    /// Colour-scheme reports become one scheme message each, and the keys, pastes, mouse events
-    /// and resizes around them reach the screen whole and in the order they came, while the
-    /// late-answer rule is armed as well as while it is off.
-    #[test]
-    fn scheme_reports_become_messages_and_keep_input_whole() {
-        let _serial = crate::terminal::TEST_LOCK
-            .lock()
-            .unwrap_or_else(|error| error.into_inner());
-        for swallow in [Swallow::Off, Swallow::Armed] {
-            let inputs = vec![
-                Input::Event(press('j', KeyModifiers::NONE)),
-                Input::Scheme { dark: false },
-                Input::Event(Event::Paste("one".to_string())),
-                Input::Event(wheel()),
-                Input::Scheme { dark: true },
-                Input::Event(Event::Resize(100, 30)),
-                Input::Event(press('k', KeyModifiers::NONE)),
-            ];
-            let (rx, source) = spawn_inputs(swallow, Duration::from_secs(2), inputs);
-            source.join().unwrap();
-            let got: Vec<Msg> = rx
-                .try_iter()
-                .filter(|message| !matches!(message, Msg::Tick { .. } | Msg::InputClosed))
-                .collect();
-            assert_eq!(
-                got,
-                vec![
-                    Msg::Key(Key::Char('j')),
-                    Msg::ColorScheme { dark: false },
-                    Msg::Paste("one".to_string()),
-                    Msg::Wheel { up: false },
-                    Msg::ColorScheme { dark: true },
-                    Msg::Resize {
-                        cols: 100,
-                        rows: 30
-                    },
-                    Msg::Key(Key::Char('k')),
-                ],
-                "{swallow:?}"
-            );
-        }
     }
 }

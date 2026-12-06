@@ -1,0 +1,33 @@
+# Q164 restore cases, red with the real terminal's raw restore and the panic hook's uninstall taken out of src/terminal.rs
+# (crossterm's own restore then lands on the pseudo-terminal and the real terminal stays raw); the file was put back after
+# cargo test --locked --test interposer
+
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- a_panic_restores_the_real_terminal stdout ----
+
+thread 'a_panic_restores_the_real_terminal' (296381218) panicked at tests/interposer.rs:204:5:
+the panic left descriptor 0 off the real terminal or the terminal raw:
+
+running 1 test
+test interposer_child ... [?1049h[?2004h[>1u[?25l[22;0t[?2031hchild-ready fd0=/dev/ttys006 raw=true
+[?2031l[23;0t[?25h[<1u[?2004l[?1049l
+thread '<unnamed>' (296381230) panicked at tests/interposer.rs:177:42:
+the interposer child panics on purpose
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+child-back fd0=/dev/ttys006 cooked=false
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s
+
+
+
+
+failures:
+    a_clean_return_puts_the_real_terminal_back
+    a_panic_restores_the_real_terminal
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `--test interposer`

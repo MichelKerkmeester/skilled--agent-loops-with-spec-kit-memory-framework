@@ -12,11 +12,11 @@ How to run it:
 
 1. Copy the scenario's first bash block into `RUN_TAG-run/block.sh` byte for byte.
 2. Write `RUN_TAG-run/launch.sh` that starts a detached tmux session named `RUN_TAG` with a clean environment: `env -i HOME="$HOME" PATH="$PATH" TERM=xterm-256color LLMGATEWAY_API_KEY="$LLMGATEWAY_API_KEY" VARIANT=VARIANT_HERE tmux -L RUN_TAG-outer new-session -d -s RUN_TAG bash`. Run `bash RUN_TAG-run/launch.sh`. Then type `cd <repository>; source RUN_TAG-run/block.sh` into that session with `tmux -L RUN_TAG-outer send-keys`.
-3. The block defines `T`, `light`, `dark_head`, `dark_tail` and `start`. Do the three turns exactly as the scenario's Turn 1, Turn 2 and Turn 3 say, calling the same tmux commands the block defines, from inside that session. Save `before.txt`, `light.txt`, `dark.txt` and the turn 2 and turn 3 reads into the run folder. Kill the scenario's tmux server after each turn.
+3. The block defines `T`, `light`, `dark_head`, `dark_tail`, `fds` and `start`. Do the three turns exactly as the scenario's Turn 1, Turn 2 and Turn 3 say, calling the same tmux commands the block defines, from inside that session, including `fds 1` and `fds 2` and the resize to 120 columns in turn 1. Save `before.txt`, `light.txt`, `dark.txt`, `wide.txt`, the turn 2 and turn 3 reads and copies of `$W/stdin-1.txt`, `$W/ctty-1.txt`, `$W/stdin-2.txt` and `$W/ctty-2.txt` into the run folder. Kill the scenario's tmux server after each turn.
 4. Run the scenario's last block to remove the world, then kill the `RUN_TAG-outer` server.
 
 Report in your final answer:
 
 - A first line `Verdict: PASS`, `Verdict: FAIL` or `Verdict: SKIP`.
-- For each turn, a table of each expected signal against what you saw, quoting the composer rows, the count of differing lines and the log counts.
+- For each turn, a table of each expected signal against what you saw, quoting the composer rows, the count of differing lines, the four terminal names, the widest row of `wide.txt` and the log counts.
 - Any refusal by the recursion guard, `child-write-refused` or exit 3 is a SKIP with that blocker, never a PASS.

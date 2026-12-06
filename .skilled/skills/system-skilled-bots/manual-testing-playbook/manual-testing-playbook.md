@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.27.0
+version: 1.3.28.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1555,7 +1555,7 @@ Verify the screen follows a light or dark switch of the terminal while keys pass
 #### Scenario Contract
 Prompt: `Make the bots screen follow my terminal when it switches between light and dark.`
 
-Expected signals: turn 1: `light.txt` differs from `before.txt` in its colour sequences one second after the light report, `dark.txt` holds the colour sequences of `before.txt` again, the composer reads `abcdefghi` after the light report and `abcdefghijkl` after the dark one, no row holds `997` or `[?`, and the log holds `ESC[?2031h` and a later `ESC[?2031l`; turn 2 under `--theme dark`: the two reads are identical apart from the `read <age> ago` label and the log holds no `ESC[?2031h`; turn 3 with no report sent: two reads taken five seconds apart are identical apart from that label, and the log holds `ESC]11;?` exactly once.
+Expected signals: turn 1: `stdin.txt` names a terminal other than `ctty.txt`, `light.txt` differs from `before.txt` in its colour sequences one second after the light report, `dark.txt` holds the colour sequences of `before.txt` again, the composer reads `abcdefghi` after the light report and `abcdefghijkl` after the dark one, no row holds `997` or `[?`, the widest row of `wide.txt` is 119 cells after the resize, the pane less the frame's one blank page column, and the log holds `ESC[?2031h` and a later `ESC[?2031l`; turn 2 under `--theme dark`: the two reads are identical apart from the `read <age> ago` label, the log holds no `ESC[?2031h`, `stdin.txt` names a terminal other than `ctty.txt` too and the screen quits on `Ctrl+D`; turn 3 with no report sent: two reads taken five seconds apart are identical apart from that label, and the log holds `ESC]11;?` exactly once.
 
 #### Test Execution
 > **Feature File:** [BOT-129](terminal-screen/theme-follow.md)
@@ -1568,7 +1568,7 @@ Verify the command menu stops a run, a working row says what it is doing, and wa
 #### Scenario Contract
 Prompt: `Stop my slow bot from the screen and show me what it is doing and what waits in my other repositories.`
 
-Expected signals: the Activity tab's working row for `pb-slow` has a second line reading `no output yet` or starting `last ` and ending in `B`, `KB` or `MB`; the tab strip's right end reads `1 waiting elsewhere`; the command menu lists `stop` right after `run` with `bots stop -- pb-slow`; `Enter` draws `confirm  Send bots stop -- pb-slow?`; after `y` the run lands in the Stopped group.
+Expected signals: the Activity tab's working row for `pb-slow` has a second line reading `no output yet` or starting `last ` and ending in `B`, `KB` or `MB`; the tab strip's right end reads `1 waiting elsewhere`; the command menu lists `stop` right after `run` with `bots stop -- pb-slow`; `Enter` draws `confirm  Send bots stop -- pb-slow?`; after `y` the run leaves Working and lands in Failed with the reason `stopped-by-operator`, the runtime's record of an operator stop (BOT-145).
 
 #### Test Execution
 > **Feature File:** [BOT-130](terminal-screen/run-progress-elsewhere-and-stop.md)

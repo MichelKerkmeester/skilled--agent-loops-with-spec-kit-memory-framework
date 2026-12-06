@@ -21,7 +21,7 @@ pub mod event;
 pub mod external_editor;
 /// The names every module shares.
 pub mod ids;
-/// The terminal's input bytes, read by the crate and parsed by crossterm's own parser under MIT.
+/// The pseudo-terminal interposer that takes the colour-scheme reports out before crossterm reads.
 pub mod input;
 /// The key table.
 pub mod keys;
@@ -422,11 +422,24 @@ pub fn run(args: Args) -> i32 {
     // A screen that may ask the terminal for its background also follows its colour-scheme
     // reports, so a switch between light and dark redraws the frame at once. A terminal that never
     // reports keeps the start-up reading.
-    let follow = should_query(
+    let wants_follow = should_query(
         std::io::stdin().is_terminal(),
         std::io::stdout().is_terminal(),
         &args,
     );
+    // A colour-scheme report must never reach crossterm's reader, which would hold it and lose
+    // every key after it, so a pseudo-terminal goes in front of that reader before its first read
+    // and before the guard sets raw mode, which then lands on the pseudo-terminal. It goes in
+    // whenever stdin is a terminal, so even a report the screen never asked for costs no key. A screen that
+    // cannot put it in does not turn the reports on. It is declared before the guard, so it is
+    // uninstalled after the guard has turned every mode off.
+    let interposer = if std::io::stdin().is_terminal() {
+        input::install().ok()
+    } else {
+        None
+    };
+    let follow = wants_follow && interposer.is_some();
+    input::set_following(follow);
     let guard = match terminal::Guard::install_following(
         Arc::new(terminal::CrosstermModes),
         args.mouse,
@@ -454,6 +467,17 @@ pub fn run(args: Args) -> i32 {
     } else {
         (Ground::default(), Swallow::Off)
     };
+    // The copy thread starts only after the query, so the answer the query read off the real
+    // terminal never reaches the pseudo-terminal. A thread that cannot start leaves the key loop
+    // with no input at all, so the screen stops here rather than draw a frame that takes no key.
+    if interposer.is_some() {
+        if let Err(error) = input::start() {
+            drop(guard);
+            drop(interposer);
+            eprintln!("bots-ui: the terminal did not open: {error}");
+            return 1;
+        }
+    }
 
     let mut terminal = match ratatui::Terminal::new(components::pane_frame::LinkRuns::new(
         ratatui::backend::CrosstermBackend::new(std::io::stdout()),
@@ -489,6 +513,7 @@ pub fn run(args: Args) -> i32 {
         std::mem::forget(terminal);
     }
     drop(guard);
+    drop(interposer);
     // The modes are off once the guard is gone, so the conversation lands in the shell's own
     // scrollback, or on the pipe stdout names, as plain lines.
     if let Some(text) = &exit.print {

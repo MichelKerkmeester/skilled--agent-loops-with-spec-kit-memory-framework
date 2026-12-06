@@ -63,7 +63,9 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
     ("data", &["ids", "state", "cli"]),
     ("event", &["ids", "keys", "state", "terminal", "input"]),
     ("input", &[]),
-    ("terminal", &[]),
+    // The guard sets the real terminal's raw mode and pauses the copy thread through the input
+    // interposer, which names no other module, so the direction stays one way.
+    ("terminal", &["input"]),
     (
         "components",
         &[
@@ -1039,4 +1041,34 @@ let glyph = "…";
 
     let signature = look_breaches("components/x.rs", "fn f() -> Style {\n", true);
     assert!(signature.is_empty(), "a return type named {signature:?}");
+}
+
+/// The keys reach the screen through crossterm's own event reader, unmodified. The crate keeps no
+/// copy of crossterm's byte parser, so a crossterm upgrade needs no hand re-sync, and the key loop
+/// reads through `crossterm::event` itself.
+#[test]
+fn keys_go_through_crosstermss_own_reader() {
+    let sources = checked_sources();
+    let copies: Vec<&str> = sources
+        .iter()
+        .filter(|(_, source)| {
+            code_lines(source)
+                .iter()
+                .any(|line| line.contains("fn parse_event(") || line.contains("fn parse_csi("))
+        })
+        .map(|(path, _)| path.as_str())
+        .collect();
+    assert!(
+        copies.is_empty(),
+        "these files hold a copy of crossterm's parser: {copies:?}"
+    );
+    let event = sources
+        .iter()
+        .find(|(path, _)| path == "event.rs")
+        .map(|(_, source)| code_lines(source).join("\n"))
+        .expect("event.rs is read");
+    assert!(
+        event.contains("crossterm::event::poll") && event.contains("crossterm::event::read("),
+        "the key loop does not read through crossterm's own reader"
+    );
 }

@@ -1,405 +1,612 @@
 // ───────────────────────────────────────────────────────────────────
-// MODULE: Terminal Input
+// MODULE: Terminal Input Interposer
 // ───────────────────────────────────────────────────────────────────
 
-//! The terminal's input, read by the crate itself rather than by crossterm's event reader.
+//! A pseudo-terminal in front of crossterm's own event reader, which takes the terminal's
+//! colour-scheme reports out of the input before crossterm sees it.
 //!
-//! The reader takes the bytes from the descriptor crossterm would read and keeps one kind of
-//! sequence for itself: the colour-scheme report a terminal sends under mode 2031 when it switches
-//! between light and dark. Every other byte goes to crossterm's own parser, lifted into `parse.rs`,
-//! so a key, a paste, a mouse report and a resize reach the screen as crossterm would report them.
-//! crossterm 0.29's reader cannot be used for this, because it holds a `CSI ?` sequence ending in
-//! `n` until a later `u` or `c` arrives and every key typed in between is lost.
+//! crossterm 0.29 reads descriptor 0 when it is a terminal and builds its event source on the first
+//! `poll` or `read`, keeping that descriptor. Its parser holds a `CSI ? ... n` sequence until a
+//! later `u` or `c` and loses every key typed in between, so the mode-2031 reports a terminal sends
+//! when it switches between light and dark must never reach it. `install` keeps the real terminal
+//! on a saved descriptor and moves a pseudo-terminal's slave onto descriptor 0 before crossterm's
+//! first read. `start` runs a copy thread that reads the real terminal, takes the two reports out
+//! through [`Filter`] and writes every other byte, unchanged, to the master, where crossterm's
+//! unmodified reader takes it. The editor and every child get the real terminal, the copy thread
+//! pauses while another program owns the terminal, and `uninstall` puts descriptor 0 back.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use std::collections::VecDeque;
 use std::io;
-use std::os::fd::RawFd;
-use std::sync::atomic::{AtomicI32, Ordering};
-use std::sync::Once;
+use std::os::fd::{FromRawFd, OwnedFd, RawFd};
+use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
+use std::sync::mpsc::{Receiver, Sender};
+use std::sync::Mutex;
+use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use crossterm::event::Event;
+mod filter;
 
-mod parse;
-
-use parse::{parse_event, InternalEvent};
+pub use filter::{Filter, DARK_REPORT, ESC_HOLD, LIGHT_REPORT};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// The most bytes one read takes, crossterm's own size, so a read that fills it says more bytes
-/// are waiting exactly where crossterm's reader would say so.
-const TTY_BUFFER_SIZE: usize = 1024;
+/// The most bytes one read of the real terminal takes, crossterm's own read size.
+const READ_SIZE: usize = 1024;
 
-/// The report a terminal sends under mode 2031 when it switches to a dark scheme.
-const DARK_REPORT: &[u8] = b"\x1b[?997;1n";
+/// How long a pause waits for the copy thread to say it stopped reading.
+const PAUSE_LIMIT: Duration = Duration::from_secs(1);
 
-/// The report a terminal sends under mode 2031 when it switches to a light scheme.
-const LIGHT_REPORT: &[u8] = b"\x1b[?997;2n";
+/// The control byte that pauses the copy thread.
+const PAUSE: u8 = b'p';
 
-/// How long the reader waits for the rest of a sequence after a read that ends on a lone escape
-/// byte. A key never writes a lone escape and its rest apart, but a slow link can cut a report
-/// there, and the wait is short enough that the Esc key itself still answers at once.
-const ESCAPE_GRACE: Duration = Duration::from_millis(15);
+/// The control byte that resumes the copy thread.
+const RESUME: u8 = b'r';
 
-/// The write end of the pipe the resize signal handler writes one byte to, or -1 before it exists.
-static WAKE_WRITE: AtomicI32 = AtomicI32::new(-1);
+/// The control byte that ends the copy thread.
+const QUIT: u8 = b'q';
 
-/// The read end of the same pipe, which the reader polls beside the terminal.
-static WAKE_READ: AtomicI32 = AtomicI32::new(-1);
+/// The saved real terminal, or -1 while no interposer is installed.
+static REAL: AtomicI32 = AtomicI32::new(-1);
 
-/// Guards the one-time pipe and handler install.
-static WAKE_INSTALL: Once = Once::new();
+/// Set once the real terminal reached end of file or failed a read, which a hang-up does.
+static CLOSED: AtomicBool = AtomicBool::new(false);
+
+/// The installed interposer's descriptors and its copy thread.
+static STATE: Mutex<Option<Interposer>> = Mutex::new(None);
+
+/// The callback each report goes to, set by the key loop.
+#[allow(clippy::type_complexity)]
+static SINK: Mutex<Option<Box<dyn Fn(bool) + Send>>> = Mutex::new(None);
+
+/// Whether reports go to the callback: on only while the screen follows the theme. A screen that
+/// does not follow never turns the reports on, and one that reaches it anyway is dropped here.
+static FOLLOWING: AtomicBool = AtomicBool::new(false);
+
+/// Reports that arrived before the key loop set its callback, in order.
+static PENDING: Mutex<Vec<bool>> = Mutex::new(Vec::new());
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
 
-/// One thing the terminal sent: an event crossterm would report, or a colour-scheme report.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Input {
-    /// A key, a paste, a mouse report, a focus change or a resize, as crossterm reports it.
-    Event(Event),
-    /// The terminal switched its colour scheme, dark or light.
-    Scheme {
-        /// The scheme is dark.
-        dark: bool,
-    },
+/// What an installed interposer holds.
+struct Interposer {
+    /// The real terminal, the copy thread's source, on a close-on-exec descriptor.
+    real: RawFd,
+    /// The pseudo-terminal master, the copy thread's sink.
+    master: RawFd,
+    /// The real terminal's settings at install, put back when raw mode is turned off.
+    cooked: libc::termios,
+    /// The control pipe's read end, polled by the copy thread.
+    control_read: RawFd,
+    /// The control pipe's write end.
+    control_write: RawFd,
+    /// The copy thread, once started.
+    thread: Option<JoinHandle<()>>,
+    /// The copy thread's answer to a pause.
+    paused: Option<Receiver<()>>,
 }
 
-/// Turns the terminal's bytes into inputs, holding the start of a sequence until it completes.
-#[derive(Debug, Default)]
-pub struct Parser {
-    /// The bytes of the sequence read so far.
-    buffer: Vec<u8>,
-    /// The inputs parsed and not yet taken.
-    ready: VecDeque<Input>,
-}
+/// Uninstalls the interposer when dropped, so every return path of the screen puts descriptor 0
+/// back.
+#[must_use = "dropping the handle uninstalls the interposer at once"]
+pub struct Installed(());
 
-/// The production reader: the terminal's descriptor and the resize pipe, polled together.
-pub struct TtyInput {
-    /// The descriptor the bytes come from.
-    fd: RawFd,
-    /// Whether the reader opened the descriptor itself and closes it on drop.
-    owned: bool,
-    /// The read end of the resize pipe.
-    wake: RawFd,
-    /// The parser the bytes go through.
-    parser: Parser,
-    /// One read's bytes.
-    buffer: Box<[u8; TTY_BUFFER_SIZE]>,
+/// Resumes the copy thread when dropped, after a pause that stopped it.
+#[must_use = "dropping the handle resumes the copy thread at once"]
+pub struct Paused {
+    /// Whether this pause stopped a running copy thread.
+    stopped: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-impl Parser {
-    /// Feeds one read's bytes. `more` says the read filled its buffer, so further bytes are
-    /// waiting and a lone escape at the end is the start of a sequence rather than the Esc key.
-    pub fn advance(&mut self, bytes: &[u8], more: bool) {
-        for (idx, byte) in bytes.iter().enumerate() {
-            let more = idx + 1 < bytes.len() || more;
-            self.buffer.push(*byte);
-            // The reader's own sequence is taken before crossterm's parser sees it whole, and its
-            // first bytes wait in the buffer as any unfinished sequence does.
-            if let Some(dark) = scheme_report(&self.buffer) {
-                self.ready.push_back(Input::Scheme { dark });
-                self.buffer.clear();
-                continue;
-            }
-            match parse_event(&self.buffer, more) {
-                Ok(Some(InternalEvent::Event(event))) => {
-                    self.ready.push_back(Input::Event(event));
-                    self.buffer.clear();
-                }
-                // A terminal answer the screen never asked through this reader is dropped whole.
-                Ok(Some(_)) => self.buffer.clear(),
-                // The sequence is not whole yet, so its bytes are kept for the next one.
-                Ok(None) => {}
-                // A sequence that cannot be parsed is dropped, and the next byte starts afresh.
-                Err(_) => self.buffer.clear(),
-            }
-        }
-    }
-
-    /// Adds an input that did not come from the bytes, such as a resize.
-    pub fn push(&mut self, input: Input) {
-        self.ready.push_back(input);
-    }
-
-    /// Takes the oldest parsed input.
-    pub fn next_input(&mut self) -> Option<Input> {
-        self.ready.pop_front()
-    }
-
-    /// Whether an input is ready to take.
-    pub fn has_input(&self) -> bool {
-        !self.ready.is_empty()
-    }
+/// The state lock, taken even after a panic poisoned it, because the restore must still run.
+fn state() -> std::sync::MutexGuard<'static, Option<Interposer>> {
+    STATE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
-/// The scheme a whole colour-scheme report names: dark or light. Any other bytes name none.
-fn scheme_report(buffer: &[u8]) -> Option<bool> {
-    match buffer {
-        DARK_REPORT => Some(true),
-        LIGHT_REPORT => Some(false),
-        _ => None,
-    }
-}
-
-/// Writes one byte to the resize pipe, so the reader's poll wakes for the new size. It touches no
-/// lock and only calls `write`, which is safe inside a signal handler, and it keeps `errno`.
-extern "C" fn on_resize(_signal: libc::c_int) {
-    let fd = WAKE_WRITE.load(Ordering::SeqCst);
-    if fd < 0 {
-        return;
-    }
-    let saved = io::Error::last_os_error().raw_os_error();
-    let byte = 1u8;
-    // SAFETY: `byte` lives for the call and the count is one, so the write reads one byte.
-    unsafe {
-        libc::write(fd, (&byte as *const u8).cast(), 1);
-    }
-    if let Some(errno) = saved {
-        set_errno(errno);
-    }
-}
-
-/// Puts `errno` back after the handler's write.
-fn set_errno(value: i32) {
-    // SAFETY: each call returns this thread's own `errno` slot, which lives as long as the thread.
-    unsafe {
-        #[cfg(any(target_os = "macos", target_os = "ios", target_os = "freebsd"))]
-        {
-            *libc::__error() = value;
-        }
-        #[cfg(target_os = "linux")]
-        {
-            *libc::__errno_location() = value;
-        }
-    }
-}
-
-/// Makes the resize pipe and installs the handler that writes to it, once per process. Both ends
-/// close on exec, so no child the screen starts holds them.
-fn install_resize_pipe() -> io::Result<RawFd> {
-    WAKE_INSTALL.call_once(|| {
-        let mut ends = [0 as libc::c_int; 2];
-        // SAFETY: `ends` is two live integers, which `pipe` fills with the two descriptors.
-        if unsafe { libc::pipe(ends.as_mut_ptr()) } != 0 {
-            return;
-        }
-        for fd in ends {
-            // SAFETY: each call reads and sets the flags of a descriptor this function just made.
-            unsafe {
-                let flags = libc::fcntl(fd, libc::F_GETFL);
-                libc::fcntl(fd, libc::F_SETFL, flags | libc::O_NONBLOCK);
-                libc::fcntl(fd, libc::F_SETFD, libc::FD_CLOEXEC);
-            }
-        }
-        WAKE_READ.store(ends[0], Ordering::SeqCst);
-        WAKE_WRITE.store(ends[1], Ordering::SeqCst);
-        // SAFETY: `sigaction` is a plain C struct of integers and a handler pointer, so an all-zero
-        // value is a valid start and every field the call reads is set before it.
-        let mut action: libc::sigaction = unsafe { std::mem::zeroed() };
-        action.sa_sigaction = on_resize as usize;
-        // SAFETY: `sa_mask` is a live `sigset_t` inside `action`.
-        unsafe {
-            libc::sigemptyset(&mut action.sa_mask);
-        }
-        // A resize must not cut short a read or a write elsewhere, so the calls it lands in restart.
-        action.sa_flags = libc::SA_RESTART;
-        // SAFETY: `action` outlives the call and names a handler with the C calling convention.
-        unsafe {
-            libc::sigaction(libc::SIGWINCH, &action, std::ptr::null_mut());
-        }
-    });
-    match WAKE_READ.load(Ordering::SeqCst) {
-        -1 => Err(io::Error::other("the resize pipe could not be made")),
-        fd => Ok(fd),
-    }
-}
-
-/// The last OS error, so a caller can tell an interrupted call from a failed one.
+/// The last OS error.
 fn last_error() -> io::Error {
     io::Error::last_os_error()
 }
 
-impl TtyInput {
-    /// Opens the reader on the descriptor crossterm reads: stdin when it is a terminal, the
-    /// controlling terminal otherwise.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error when no terminal can be opened or the resize pipe cannot be made.
-    pub fn open() -> io::Result<TtyInput> {
-        // SAFETY: `isatty` reads the flags of descriptor 0 and touches no memory.
-        let (fd, owned) = if unsafe { libc::isatty(0) } == 1 {
-            (0, false)
-        } else {
-            let path = c"/dev/tty";
-            // SAFETY: `path` is a NUL-terminated string that lives for the call.
-            let fd = unsafe { libc::open(path.as_ptr(), libc::O_RDWR | libc::O_CLOEXEC) };
-            if fd < 0 {
-                return Err(last_error());
-            }
-            (fd, true)
-        };
-        TtyInput::on_fd(fd, owned)
+/// Marks a descriptor close-on-exec, so no child the screen starts holds it.
+fn close_on_exec(fd: RawFd) {
+    // SAFETY: the calls read and set the descriptor flags of an open descriptor and touch no memory.
+    unsafe {
+        let flags = libc::fcntl(fd, libc::F_GETFD);
+        libc::fcntl(fd, libc::F_SETFD, flags | libc::FD_CLOEXEC);
     }
+}
 
-    /// Builds the reader around a descriptor already open, which a test points at a pipe.
-    fn on_fd(fd: RawFd, owned: bool) -> io::Result<TtyInput> {
-        let wake = install_resize_pipe()?;
-        Ok(TtyInput {
-            fd,
-            owned,
-            wake,
-            parser: Parser::default(),
-            buffer: Box::new([0; TTY_BUFFER_SIZE]),
-        })
+/// Makes a descriptor non-blocking.
+fn non_blocking(fd: RawFd) {
+    // SAFETY: the calls read and set the status flags of an open descriptor and touch no memory.
+    unsafe {
+        let flags = libc::fcntl(fd, libc::F_GETFL);
+        libc::fcntl(fd, libc::F_SETFL, flags | libc::O_NONBLOCK);
     }
+}
 
-    /// Waits at most `wait` for an input and reports whether one is ready.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error when the terminal is closed or the poll or the read fails.
-    pub fn poll(&mut self, wait: Duration) -> io::Result<bool> {
-        let deadline = Instant::now() + wait;
-        while !self.parser.has_input() {
-            let left = deadline.saturating_duration_since(Instant::now());
-            // Whole milliseconds, rounded up, so a short wait never turns into a spin.
-            let millis = left.as_micros().div_ceil(1000);
-            let millis = i32::try_from(millis).unwrap_or(i32::MAX);
-            let mut asked = [
-                libc::pollfd {
-                    fd: self.fd,
-                    events: libc::POLLIN,
-                    revents: 0,
-                },
-                libc::pollfd {
-                    fd: self.wake,
-                    events: libc::POLLIN,
-                    revents: 0,
-                },
-            ];
-            // SAFETY: `asked` is two live `pollfd`s and the count says two.
-            let ready = unsafe { libc::poll(asked.as_mut_ptr(), 2, millis) };
-            if ready < 0 {
-                let error = last_error();
-                if error.kind() == io::ErrorKind::Interrupted {
-                    continue;
-                }
-                return Err(error);
-            }
-            if asked[1].revents & libc::POLLIN != 0 {
-                self.take_resize();
-            }
-            let terminal = libc::POLLIN | libc::POLLHUP | libc::POLLERR | libc::POLLNVAL;
-            if asked[0].revents & terminal != 0 {
-                self.read_once()?;
-            }
-            if ready == 0 && left.is_zero() {
-                return Ok(false);
-            }
-            if ready == 0 && Instant::now() >= deadline {
-                return Ok(false);
-            }
-        }
-        Ok(true)
-    }
-
-    /// Takes the next input, waiting for one as long as it takes.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error when the terminal is closed or the poll or the read fails.
-    pub fn read(&mut self) -> io::Result<Input> {
-        loop {
-            if let Some(input) = self.parser.next_input() {
-                return Ok(input);
-            }
-            self.poll(Duration::from_secs(60))?;
-        }
-    }
-
-    /// Empties the resize pipe and queues one resize for the terminal's new size.
-    fn take_resize(&mut self) {
-        let mut sink = [0u8; 64];
-        // SAFETY: `sink` is a live buffer and the count is its own length. The pipe does not block.
-        while unsafe { libc::read(self.wake, sink.as_mut_ptr().cast(), sink.len()) } > 0 {}
-        if let Ok((cols, rows)) = crossterm::terminal::size() {
-            self.parser.push(Input::Event(Event::Resize(cols, rows)));
-        }
-    }
-
-    /// Reads what the terminal has written and feeds it to the parser.
-    fn read_once(&mut self) -> io::Result<()> {
-        loop {
-            // SAFETY: the buffer is live and the count is its own length.
-            let count =
-                unsafe { libc::read(self.fd, self.buffer.as_mut_ptr().cast(), self.buffer.len()) };
-            if count > 0 {
-                let count = self.rest_after_escape(count as usize);
-                self.parser
-                    .advance(&self.buffer[..count], count == TTY_BUFFER_SIZE);
-                return Ok(());
-            }
-            if count == 0 {
-                return Err(io::Error::from(io::ErrorKind::UnexpectedEof));
-            }
-            let error = last_error();
-            match error.kind() {
-                io::ErrorKind::Interrupted => continue,
-                io::ErrorKind::WouldBlock => return Ok(()),
-                _ => return Err(error),
-            }
+/// Closes a descriptor the interposer made.
+fn close(fd: RawFd) {
+    if fd >= 0 {
+        // SAFETY: the interposer made this descriptor and closes it once.
+        unsafe {
+            libc::close(fd);
         }
     }
 }
 
-impl TtyInput {
-    /// Reads on while the bytes so far end on a lone escape byte and more arrive within the grace,
-    /// so a sequence cut after its escape is parsed whole. Returns the bytes now in the buffer.
-    fn rest_after_escape(&mut self, mut filled: usize) -> usize {
-        while filled < TTY_BUFFER_SIZE && self.buffer[filled - 1] == 0x1b {
-            let mut asked = libc::pollfd {
-                fd: self.fd,
+/// Opens a pseudo-terminal pair by path rather than through `openpty`, which needs libutil on
+/// Linux, and returns the master and the slave.
+fn open_pair() -> io::Result<(RawFd, RawFd)> {
+    // SAFETY: `posix_openpt` takes flags only and returns a descriptor this function owns.
+    let master = unsafe { libc::posix_openpt(libc::O_RDWR | libc::O_NOCTTY) };
+    if master < 0 {
+        return Err(last_error());
+    }
+    close_on_exec(master);
+    // SAFETY: `master` is the descriptor `posix_openpt` just returned.
+    if unsafe { libc::grantpt(master) } != 0 || unsafe { libc::unlockpt(master) } != 0 {
+        let error = last_error();
+        close(master);
+        return Err(error);
+    }
+    let mut name = [0 as libc::c_char; 128];
+    // SAFETY: `name` is a live buffer and its length is passed, so the call writes inside it.
+    #[cfg(target_os = "linux")]
+    let named = unsafe { libc::ptsname_r(master, name.as_mut_ptr(), name.len()) } == 0;
+    #[cfg(not(target_os = "linux"))]
+    let named = {
+        // SAFETY: the master is unlocked, so `ptsname` returns a NUL-terminated path that stays
+        // valid until the next call, and it is copied out at once. The one caller outside the
+        // tests holds the state lock, so no second call races it.
+        let path = unsafe { libc::ptsname(master) };
+        if path.is_null() {
+            false
+        } else {
+            // SAFETY: `path` is NUL-terminated and `name` is long enough for a device path.
+            let bytes = unsafe { std::ffi::CStr::from_ptr(path) }.to_bytes_with_nul();
+            if bytes.len() > name.len() {
+                false
+            } else {
+                for (slot, byte) in name.iter_mut().zip(bytes) {
+                    *slot = *byte as libc::c_char;
+                }
+                true
+            }
+        }
+    };
+    if !named {
+        let error = last_error();
+        close(master);
+        return Err(error);
+    }
+    // SAFETY: `name` holds a NUL-terminated device path.
+    let slave = unsafe { libc::open(name.as_ptr(), libc::O_RDWR | libc::O_NOCTTY) };
+    if slave < 0 {
+        let error = last_error();
+        close(master);
+        return Err(error);
+    }
+    close_on_exec(slave);
+    Ok((master, slave))
+}
+
+/// Installs the interposer: the real terminal moves to a saved descriptor and a raw pseudo-terminal
+/// slave of the same size takes descriptor 0. It must run before crossterm's first event read, so
+/// crossterm's reader registers the slave. The copy thread starts later, in `start`.
+///
+/// # Errors
+///
+/// Returns an error when descriptor 0 is no terminal or a pseudo-terminal cannot be made; nothing
+/// is changed then.
+pub fn install() -> io::Result<Installed> {
+    let mut guard = state();
+    if guard.is_some() {
+        return Ok(Installed(()));
+    }
+    // SAFETY: `isatty` reads the flags of descriptor 0 and touches no memory.
+    if unsafe { libc::isatty(0) } != 1 {
+        return Err(io::Error::other("descriptor 0 is no terminal"));
+    }
+    // SAFETY: `termios` is a plain C struct, so zeroed memory is a valid value for `tcgetattr`
+    // to fill.
+    let mut cooked: libc::termios = unsafe { std::mem::zeroed() };
+    // SAFETY: `cooked` is live and the call fills it.
+    if unsafe { libc::tcgetattr(0, &mut cooked) } != 0 {
+        return Err(last_error());
+    }
+    // SAFETY: `winsize` is a plain C struct of integers, so zeroed memory is a valid value.
+    let mut size: libc::winsize = unsafe { std::mem::zeroed() };
+    // SAFETY: `size` is live and `TIOCGWINSZ` fills it.
+    unsafe {
+        libc::ioctl(0, libc::TIOCGWINSZ as _, &mut size);
+    }
+    let (master, slave) = open_pair()?;
+    let mut raw = cooked;
+    // SAFETY: `raw` is a live copy of the real terminal's settings, which `cfmakeraw` edits.
+    unsafe {
+        libc::cfmakeraw(&mut raw);
+    }
+    // SAFETY: `slave` is open, `raw` and `size` are live, and both calls only read them. The slave
+    // stays raw for its whole life, so crossterm's own raw mode saves and restores a raw slave and
+    // no echo ever runs on it.
+    let set = unsafe {
+        libc::tcsetattr(slave, libc::TCSANOW, &raw) == 0
+            && libc::ioctl(slave, libc::TIOCSWINSZ as _, &size) == 0
+    };
+    let mut ends = [0 as libc::c_int; 2];
+    // SAFETY: `ends` is two live integers, which `pipe` fills.
+    let piped = unsafe { libc::pipe(ends.as_mut_ptr()) } == 0;
+    // SAFETY: `fcntl` with `F_DUPFD_CLOEXEC` copies descriptor 0 to a fresh close-on-exec one.
+    let real = unsafe { libc::fcntl(0, libc::F_DUPFD_CLOEXEC, 3) };
+    if !set || !piped || real < 0 {
+        let error = last_error();
+        close(master);
+        close(slave);
+        close(real);
+        if piped {
+            close(ends[0]);
+            close(ends[1]);
+        }
+        return Err(error);
+    }
+    close_on_exec(ends[0]);
+    close_on_exec(ends[1]);
+    // SAFETY: both descriptors are open; `dup2` points descriptor 0 at the slave.
+    if unsafe { libc::dup2(slave, 0) } < 0 {
+        let error = last_error();
+        for fd in [master, slave, real, ends[0], ends[1]] {
+            close(fd);
+        }
+        return Err(error);
+    }
+    close(slave);
+    non_blocking(master);
+    CLOSED.store(false, Ordering::SeqCst);
+    REAL.store(real, Ordering::SeqCst);
+    *guard = Some(Interposer {
+        real,
+        master,
+        cooked,
+        control_read: ends[0],
+        control_write: ends[1],
+        thread: None,
+        paused: None,
+    });
+    Ok(Installed(()))
+}
+
+/// Starts the copy thread. It runs after the start-up background query has read its answer off the
+/// real terminal, so that answer never reaches crossterm.
+///
+/// # Errors
+///
+/// Returns an error when no interposer is installed or the thread cannot be spawned.
+pub fn start() -> io::Result<()> {
+    let mut guard = state();
+    let Some(interposer) = guard.as_mut() else {
+        return Err(io::Error::other("no interposer is installed"));
+    };
+    if interposer.thread.is_some() {
+        return Ok(());
+    }
+    let (said, paused) = std::sync::mpsc::channel();
+    let (real, master, control) = (interposer.real, interposer.master, interposer.control_read);
+    let thread = std::thread::Builder::new()
+        .name("bots-ui-input".to_string())
+        .spawn(move || copy(real, master, control, &said))?;
+    interposer.thread = Some(thread);
+    interposer.paused = Some(paused);
+    Ok(())
+}
+
+/// The real terminal's descriptor while an interposer is installed.
+pub fn real_fd() -> Option<RawFd> {
+    match REAL.load(Ordering::SeqCst) {
+        fd if fd >= 0 => Some(fd),
+        _ => None,
+    }
+}
+
+/// Whether the copy thread saw the real terminal end or fail, which a hang-up does.
+pub fn real_closed() -> bool {
+    CLOSED.load(Ordering::SeqCst)
+}
+
+/// Turns the real terminal's raw mode on or off. crossterm's own raw mode lands on the slave on
+/// descriptor 0, so the real terminal is set here: raw from its saved settings, or those settings
+/// put back. Without an interposer it does nothing.
+///
+/// # Errors
+///
+/// Returns an error when the terminal refuses the settings.
+pub fn set_real_raw(on: bool) -> io::Result<()> {
+    let guard = state();
+    let Some(interposer) = guard.as_ref() else {
+        return Ok(());
+    };
+    let mut settings = interposer.cooked;
+    if on {
+        // SAFETY: `settings` is a live copy, which `cfmakeraw` edits.
+        unsafe {
+            libc::cfmakeraw(&mut settings);
+        }
+    }
+    // SAFETY: the descriptor is open and `settings` is live for the call, which only reads it.
+    if unsafe { libc::tcsetattr(interposer.real, libc::TCSANOW, &settings) } != 0 {
+        return Err(last_error());
+    }
+    Ok(())
+}
+
+/// Copies the real terminal's size onto the pseudo-terminal, so the two never disagree.
+pub fn sync_size() {
+    let guard = state();
+    let Some(interposer) = guard.as_ref() else {
+        return;
+    };
+    // SAFETY: `winsize` is a plain C struct of integers, so zeroed memory is a valid value.
+    let mut size: libc::winsize = unsafe { std::mem::zeroed() };
+    // SAFETY: both descriptors are open and `size` is live; the first call fills it and the second
+    // only reads it.
+    unsafe {
+        if libc::ioctl(interposer.real, libc::TIOCGWINSZ as _, &mut size) == 0 {
+            libc::ioctl(interposer.master, libc::TIOCSWINSZ as _, &size);
+        }
+    }
+}
+
+/// Stops the copy thread reading the real terminal until the handle drops, so a program that owns
+/// the terminal next, an editor or the shell after a stop, gets every byte typed into it. It waits
+/// for the thread to say it stopped. Without a running copy thread it does nothing.
+pub fn pause() -> Paused {
+    let guard = state();
+    let Some(interposer) = guard.as_ref() else {
+        return Paused { stopped: false };
+    };
+    let Some(paused) = interposer.paused.as_ref() else {
+        return Paused { stopped: false };
+    };
+    // A stale answer from an earlier pause is dropped, so this wait reads this pause's answer.
+    while paused.try_recv().is_ok() {}
+    if !write_control(interposer.control_write, PAUSE) {
+        return Paused { stopped: false };
+    }
+    let stopped = paused.recv_timeout(PAUSE_LIMIT).is_ok();
+    Paused { stopped }
+}
+
+impl Drop for Paused {
+    fn drop(&mut self) {
+        if !self.stopped {
+            return;
+        }
+        if let Some(interposer) = state().as_ref() {
+            write_control(interposer.control_write, RESUME);
+        }
+    }
+}
+
+/// Writes one control byte, and reports whether it went.
+fn write_control(fd: RawFd, byte: u8) -> bool {
+    // SAFETY: `byte` lives for the call and the count is one.
+    unsafe { libc::write(fd, (&byte as *const u8).cast(), 1) == 1 }
+}
+
+/// Sets the callback each report goes to, and hands it the reports that came before it.
+pub fn set_report_sink(sink: Box<dyn Fn(bool) + Send>) {
+    let mut slot = SINK.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    let mut pending = PENDING
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    for dark in pending.drain(..) {
+        sink(dark);
+    }
+    *slot = Some(sink);
+}
+
+/// Says whether the screen follows the theme, so reports reach the key loop.
+pub fn set_following(on: bool) {
+    FOLLOWING.store(on, Ordering::SeqCst);
+}
+
+/// Hands one report to the callback, or keeps it until a callback is set. A report that reaches a
+/// screen that does not follow is dropped.
+fn deliver(dark: bool) {
+    if !FOLLOWING.load(Ordering::SeqCst) {
+        return;
+    }
+    let slot = SINK.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    match slot.as_ref() {
+        Some(sink) => sink(dark),
+        None => PENDING
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .push(dark),
+    }
+}
+
+/// The stdin a program that takes the terminal gets: a copy of the real terminal while an
+/// interposer is installed, so the editor never reads the pseudo-terminal, and the screen's own
+/// stdin otherwise.
+pub fn terminal_stdin() -> std::process::Stdio {
+    let Some(real) = real_fd() else {
+        return std::process::Stdio::inherit();
+    };
+    // SAFETY: `fcntl` with `F_DUPFD_CLOEXEC` copies an open descriptor to a fresh one this function
+    // owns. The child's own copy on its descriptor 0 is made by the spawn and is not close-on-exec.
+    let copy = unsafe { libc::fcntl(real, libc::F_DUPFD_CLOEXEC, 3) };
+    if copy < 0 {
+        return std::process::Stdio::inherit();
+    }
+    // SAFETY: `copy` is a fresh descriptor and the `OwnedFd` is its only owner.
+    std::process::Stdio::from(unsafe { OwnedFd::from_raw_fd(copy) })
+}
+
+/// Uninstalls the interposer, at most once: the copy thread ends, the real terminal goes back on
+/// descriptor 0 and the pseudo-terminal closes. The panic hook calls it too, so it never waits on a
+/// lock a panic left held, and it never joins the thread it runs on.
+pub fn uninstall() {
+    let taken = match STATE.try_lock() {
+        Ok(mut guard) => guard.take(),
+        Err(std::sync::TryLockError::Poisoned(poisoned)) => poisoned.into_inner().take(),
+        Err(std::sync::TryLockError::WouldBlock) => return,
+    };
+    let Some(mut interposer) = taken else {
+        return;
+    };
+    if let Some(thread) = interposer.thread.take() {
+        write_control(interposer.control_write, QUIT);
+        if thread.thread().id() != std::thread::current().id() {
+            let _ = thread.join();
+        }
+    }
+    REAL.store(-1, Ordering::SeqCst);
+    // Closing a pseudo-terminal slave waits until its output queue has drained to the master, and
+    // with the copy thread gone nothing reads the master any more, so a byte left there would hold
+    // the close below in the kernel for good. Both queues are emptied first.
+    // SAFETY: descriptor 0 is the open slave; `tcflush` discards its queues and touches no memory,
+    // and `dup2` then points descriptor 0 at the real terminal again.
+    unsafe {
+        libc::tcflush(0, libc::TCIOFLUSH);
+        libc::dup2(interposer.real, 0);
+    }
+    for fd in [
+        interposer.real,
+        interposer.master,
+        interposer.control_read,
+        interposer.control_write,
+    ] {
+        close(fd);
+    }
+}
+
+impl Drop for Installed {
+    fn drop(&mut self) {
+        uninstall();
+    }
+}
+
+/// The copy thread: reads the real terminal, takes the reports out and writes every other byte to
+/// the master, holding a report prefix no longer than its hold. It answers the control pipe at every
+/// turn, so a pause or the end never waits on a read or a full master.
+fn copy(real: RawFd, master: RawFd, control: RawFd, said: &Sender<()>) {
+    let mut filter = Filter::default();
+    let mut out: Vec<u8> = Vec::new();
+    let mut reports: Vec<bool> = Vec::new();
+    let mut buffer = [0u8; READ_SIZE];
+    let mut reading = true;
+    let mut paused = false;
+    let mut held_since: Option<Instant> = None;
+    loop {
+        let wait = match (paused, filter.hold(), held_since) {
+            (false, Some(limit), Some(since)) => {
+                let left = limit.saturating_sub(since.elapsed());
+                i32::try_from(left.as_micros().div_ceil(1000)).unwrap_or(i32::MAX)
+            }
+            _ => -1,
+        };
+        let mut asked = [
+            libc::pollfd {
+                fd: control,
                 events: libc::POLLIN,
                 revents: 0,
-            };
-            let millis = i32::try_from(ESCAPE_GRACE.as_millis()).unwrap_or(i32::MAX);
-            // SAFETY: `asked` is one live `pollfd` and the count says one.
-            if unsafe { libc::poll(&mut asked, 1, millis) } <= 0
-                || asked.revents & libc::POLLIN == 0
-            {
-                break;
+            },
+            libc::pollfd {
+                fd: if reading && !paused { real } else { -1 },
+                events: libc::POLLIN,
+                revents: 0,
+            },
+            libc::pollfd {
+                fd: master,
+                // Whatever the slave writes is read and dropped, so its output queue never fills:
+                // a slave whose queue holds bytes nobody reads cannot be closed.
+                events: libc::POLLIN | if out.is_empty() { 0 } else { libc::POLLOUT },
+                revents: 0,
+            },
+        ];
+        // SAFETY: `asked` is three live `pollfd`s and the count says three. A negative descriptor
+        // is skipped by `poll`.
+        let ready = unsafe { libc::poll(asked.as_mut_ptr(), 3, wait) };
+        if ready < 0 {
+            if last_error().kind() == io::ErrorKind::Interrupted {
+                continue;
             }
-            let rest = &mut self.buffer[filled..];
-            // SAFETY: `rest` is the live tail of the buffer and the count is its own length.
-            let count = unsafe { libc::read(self.fd, rest.as_mut_ptr().cast(), rest.len()) };
-            if count <= 0 {
-                break;
-            }
-            filled += count as usize;
+            return;
         }
-        filled
-    }
-}
-
-impl Drop for TtyInput {
-    fn drop(&mut self) {
-        if self.owned {
-            // SAFETY: the reader opened this descriptor itself and nothing else holds it.
+        if asked[0].revents & libc::POLLIN != 0 {
+            let mut byte = 0u8;
+            // SAFETY: `byte` is live and the count is one.
+            let got = unsafe { libc::read(control, (&mut byte as *mut u8).cast(), 1) };
+            match (got, byte) {
+                (1, PAUSE) => {
+                    // The held bytes were typed before the pause, so they go to the screen.
+                    filter.flush(&mut out);
+                    held_since = None;
+                    paused = true;
+                    let _ = said.send(());
+                }
+                (1, RESUME) => paused = false,
+                (1, QUIT) | (0, _) => return,
+                _ => {}
+            }
+        }
+        let gone = libc::POLLIN | libc::POLLHUP | libc::POLLERR | libc::POLLNVAL;
+        if reading && !paused && asked[1].revents & gone != 0 {
+            // SAFETY: the buffer is live and the count is its own length.
+            let got = unsafe { libc::read(real, buffer.as_mut_ptr().cast(), buffer.len()) };
+            if got > 0 {
+                filter.feed(&buffer[..got as usize], &mut out, &mut reports);
+                for dark in reports.drain(..) {
+                    deliver(dark);
+                }
+            } else if got == 0
+                || !matches!(
+                    last_error().kind(),
+                    io::ErrorKind::Interrupted | io::ErrorKind::WouldBlock
+                )
+            {
+                // A hang-up: the master stays open, so crossterm's reader never spins on a closed
+                // slave, and the screen's own watch sees the record.
+                filter.flush(&mut out);
+                reading = false;
+                CLOSED.store(true, Ordering::SeqCst);
+            }
+        }
+        match (filter.hold(), held_since) {
+            (None, _) => held_since = None,
+            (Some(_), None) => held_since = Some(Instant::now()),
+            (Some(limit), Some(since)) if !paused && since.elapsed() >= limit => {
+                filter.flush(&mut out);
+                held_since = None;
+            }
+            _ => {}
+        }
+        if asked[2].revents & libc::POLLIN != 0 {
+            let mut sink = [0u8; READ_SIZE];
+            // SAFETY: `sink` is live and the count is its own length. The master does not block.
             unsafe {
-                libc::close(self.fd);
+                libc::read(master, sink.as_mut_ptr().cast(), sink.len());
+            }
+        }
+        if !out.is_empty() {
+            // SAFETY: `out` is live and the count is its own length. The master does not block.
+            let wrote = unsafe { libc::write(master, out.as_ptr().cast(), out.len()) };
+            if wrote > 0 {
+                out.drain(..wrote as usize);
             }
         }
     }
@@ -412,167 +619,158 @@ impl Drop for TtyInput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 
-    /// Every input the bytes parse to, fed as one read per slice in `reads`, the last of which says
-    /// no more bytes are waiting.
-    fn parse_reads(reads: &[&[u8]]) -> Vec<Input> {
-        let mut parser = Parser::default();
-        for read in reads {
-            parser.advance(read, false);
+    /// Reports that arrive before the key loop sets its callback are kept and handed to it in
+    /// order, and later reports go to it at once. A report while the screen does not follow is
+    /// dropped.
+    #[test]
+    fn reports_before_the_sink_reach_it_in_order() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        *SINK.lock().unwrap() = None;
+        PENDING.lock().unwrap().clear();
+        set_following(false);
+        deliver(true);
+        set_following(true);
+        deliver(false);
+        deliver(true);
+        let (tx, rx) = std::sync::mpsc::channel();
+        set_report_sink(Box::new(move |dark| {
+            let _ = tx.send(dark);
+        }));
+        deliver(false);
+        assert_eq!(rx.try_iter().collect::<Vec<_>>(), vec![false, true, false]);
+        set_following(false);
+        *SINK.lock().unwrap() = None;
+    }
+
+    /// Without an installed interposer every call is a no-op: no real descriptor, no pause, raw
+    /// mode untouched and the editor inheriting the screen's own stdin.
+    #[test]
+    fn without_an_interposer_nothing_changes() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        assert_eq!(real_fd(), None);
+        assert!(!pause().stopped);
+        assert!(set_real_raw(true).is_ok());
+        sync_size();
+        uninstall();
+        assert!(start().is_err());
+    }
+
+    /// The pseudo-terminal's two ends are close-on-exec, so no child the screen starts holds one.
+    #[test]
+    fn the_pair_is_close_on_exec() {
+        // `ptsname` keeps one buffer per process, so the cases that open a pair run alone.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let (master, slave) = open_pair().expect("a pseudo-terminal opens");
+        for fd in [master, slave] {
+            // SAFETY: `fcntl` reads the descriptor flags of an open descriptor.
+            let flags = unsafe { libc::fcntl(fd, libc::F_GETFD) };
+            assert_ne!(flags & libc::FD_CLOEXEC, 0, "descriptor {fd} is inherited");
+            close(fd);
         }
-        let mut inputs = Vec::new();
-        while let Some(input) = parser.next_input() {
-            inputs.push(input);
+    }
+
+    /// The copy thread takes a report out, passes the keys around it to the master in order, holds
+    /// a lone escape no longer than its hold, pauses without reading and ends on the quit byte.
+    #[test]
+    fn the_copy_thread_filters_holds_pauses_and_ends() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let (master, slave) = open_pair().expect("a pseudo-terminal opens");
+        let mut raw: libc::termios = unsafe { std::mem::zeroed() };
+        // SAFETY: `slave` is open and `raw` is live for both calls.
+        unsafe {
+            libc::tcgetattr(slave, &mut raw);
+            libc::cfmakeraw(&mut raw);
+            libc::tcsetattr(slave, libc::TCSANOW, &raw);
         }
-        inputs
-    }
-
-    /// One plain key press.
-    fn key(c: char) -> Input {
-        Input::Event(Event::Key(KeyEvent::new(
-            KeyCode::Char(c),
-            KeyModifiers::NONE,
-        )))
-    }
-
-    /// A dark report and a light report each turn into one scheme input, and the keys after
-    /// them arrive as typed.
-    #[test]
-    fn a_scheme_report_turns_into_a_scheme_input() {
-        assert_eq!(
-            parse_reads(&[b"\x1b[?997;1n"]),
-            vec![Input::Scheme { dark: true }]
-        );
-        assert_eq!(
-            parse_reads(&[b"\x1b[?997;2nab"]),
-            vec![Input::Scheme { dark: false }, key('a'), key('b')]
-        );
-    }
-
-    /// A report split across reads, at every byte, is still one scheme input.
-    #[test]
-    fn a_report_split_across_reads_is_one_input() {
-        let report: &[u8] = b"\x1b[?997;2n";
-        // A split right after the escape byte is the reader's to settle, as crossterm's own parser
-        // reads a lone escape at the end of a read as the Esc key.
-        for at in 2..report.len() {
-            let (head, tail) = report.split_at(at);
-            assert_eq!(
-                parse_reads(&[head, tail, b"q"]),
-                vec![Input::Scheme { dark: false }, key('q')],
-                "split after {at} bytes"
-            );
+        non_blocking(master);
+        let mut source = [0 as libc::c_int; 2];
+        let mut control = [0 as libc::c_int; 2];
+        // SAFETY: each array is two live integers, which `pipe` fills.
+        unsafe {
+            assert_eq!(libc::pipe(source.as_mut_ptr()), 0);
+            assert_eq!(libc::pipe(control.as_mut_ptr()), 0);
         }
-    }
-
-    /// Keys on both sides of reports, in one read and across reads, all arrive in order, and
-    /// nothing of a report is typed.
-    #[test]
-    fn reports_between_keys_lose_no_key() {
-        assert_eq!(
-            parse_reads(&[b"hi\x1b[?997;1nyo\x1b[?997;2n!"]),
-            vec![
-                key('h'),
-                key('i'),
-                Input::Scheme { dark: true },
-                key('y'),
-                key('o'),
-                Input::Scheme { dark: false },
-                key('!'),
-            ]
-        );
-        assert_eq!(
-            parse_reads(&[b"a\x1b[?99", b"7;1", b"nb"]),
-            vec![key('a'), Input::Scheme { dark: true }, key('b')]
-        );
-    }
-
-    /// An unknown `CSI ?` sequence ends at its final byte and is dropped there, and the keys after
-    /// it arrive. A known report with a value outside dark and light is dropped the same way.
-    #[test]
-    fn an_unknown_private_sequence_eats_no_following_key() {
-        assert_eq!(parse_reads(&[b"\x1b[?5;1zab"]), vec![key('a'), key('b')]);
-        assert_eq!(parse_reads(&[b"\x1b[?997;3nab"]), vec![key('a'), key('b')]);
-        assert_eq!(parse_reads(&[b"\x1b[?10nx"]), vec![key('x')]);
-        assert_eq!(parse_reads(&[b"\x1b[99;9zx"]), vec![key('x')]);
-    }
-
-    /// A bracketed paste, Alt with a key, a lone Esc and an arrow parse as crossterm parses them.
-    #[test]
-    fn paste_alt_and_escape_keys_parse_as_crossterm_parses_them() {
-        assert_eq!(
-            parse_reads(&[b"\x1b[200~y\nline two\x1b[201~"]),
-            vec![Input::Event(Event::Paste("y\nline two".to_string()))]
-        );
-        assert_eq!(
-            parse_reads(&[b"\x1b4"]),
-            vec![Input::Event(Event::Key(KeyEvent::new(
-                KeyCode::Char('4'),
-                KeyModifiers::ALT
-            )))]
-        );
-        assert_eq!(
-            parse_reads(&[b"\x1b"]),
-            vec![Input::Event(Event::Key(KeyEvent::new(
-                KeyCode::Esc,
-                KeyModifiers::NONE
-            )))]
-        );
-        assert_eq!(
-            parse_reads(&[b"\x1b[B"]),
-            vec![Input::Event(Event::Key(KeyEvent::new(
-                KeyCode::Down,
-                KeyModifiers::NONE
-            )))]
-        );
-        assert_eq!(
-            parse_reads(&[b"\x1b]"]),
-            vec![Input::Event(Event::Key(KeyEvent::new(
-                KeyCode::Char(']'),
-                KeyModifiers::ALT
-            )))]
-        );
-    }
-
-    /// A report whose escape byte ends one write and whose rest comes a moment later is still one
-    /// scheme input through the reader, and the key after it arrives as typed.
-    #[test]
-    fn a_report_split_after_its_escape_reaches_the_reader_whole() {
-        let mut ends = [0 as libc::c_int; 2];
-        // SAFETY: `ends` is two live integers, which `pipe` fills.
-        assert_eq!(unsafe { libc::pipe(ends.as_mut_ptr()) }, 0);
-        let [read_end, write_end] = ends;
-        let write = |bytes: &[u8]| {
+        let write = |fd: RawFd, bytes: &[u8]| {
             // SAFETY: `bytes` lives for the call and the count is its own length.
-            let wrote = unsafe { libc::write(write_end, bytes.as_ptr().cast(), bytes.len()) };
+            let wrote = unsafe { libc::write(fd, bytes.as_ptr().cast(), bytes.len()) };
             assert_eq!(wrote, bytes.len() as isize);
         };
-        let mut reader = TtyInput::on_fd(read_end, true).expect("the reader opens on the pipe");
-        write(b"\x1b");
-        let writer = std::thread::spawn(move || {
-            std::thread::sleep(Duration::from_millis(3));
-            // SAFETY: the bytes live for the call and the count is their own length.
-            unsafe { libc::write(write_end, b"[?997;2nq".as_ptr().cast(), 9) };
-            write_end
-        });
-        let mut inputs = Vec::new();
-        while inputs.len() < 2 {
-            assert!(reader.poll(Duration::from_secs(2)).expect("the poll works"));
-            inputs.push(reader.read().expect("the read works"));
-        }
-        let write_end = writer.join().expect("the writer ends");
-        // SAFETY: the test made this descriptor and nothing else holds it.
-        unsafe { libc::close(write_end) };
-        assert_eq!(inputs, vec![Input::Scheme { dark: false }, key('q')]);
-    }
+        let read_slave = |want: usize, limit: Duration| -> Vec<u8> {
+            let mut got = Vec::new();
+            let started = Instant::now();
+            while got.len() < want && started.elapsed() < limit {
+                let mut chunk = [0u8; 64];
+                let mut asked = libc::pollfd {
+                    fd: slave,
+                    events: libc::POLLIN,
+                    revents: 0,
+                };
+                // SAFETY: one live `pollfd`, and a live buffer whose length is passed.
+                unsafe {
+                    if libc::poll(&mut asked, 1, 50) > 0 {
+                        let n = libc::read(slave, chunk.as_mut_ptr().cast(), chunk.len());
+                        if n > 0 {
+                            got.extend_from_slice(&chunk[..n as usize]);
+                        }
+                    }
+                }
+            }
+            got
+        };
+        *SINK.lock().unwrap() = None;
+        PENDING.lock().unwrap().clear();
+        let (tx, rx) = std::sync::mpsc::channel();
+        set_report_sink(Box::new(move |dark| {
+            let _ = tx.send(dark);
+        }));
+        set_following(true);
+        let (said, paused) = std::sync::mpsc::channel();
+        let (src, ctl) = (source[0], control[0]);
+        let thread = std::thread::spawn(move || copy(src, master, ctl, &said));
 
-    /// A paste that holds a report's bytes is the operator's text, so it stays one paste.
-    #[test]
-    fn a_report_inside_a_paste_stays_pasted_text() {
-        assert_eq!(
-            parse_reads(&[b"\x1b[200~a\x1b[?997;1nb\x1b[201~"]),
-            vec![Input::Event(Event::Paste("a\x1b[?997;1nb".to_string()))]
+        write(source[1], b"ab\x1b[?997;2ncd");
+        assert_eq!(read_slave(4, Duration::from_secs(2)), b"abcd");
+        assert_eq!(rx.recv_timeout(Duration::from_secs(2)), Ok(false));
+
+        let started = Instant::now();
+        write(source[1], b"\x1b");
+        assert_eq!(read_slave(1, Duration::from_secs(2)), b"\x1b");
+        assert!(
+            started.elapsed() >= ESC_HOLD,
+            "the lone escape was not held"
         );
+
+        write(source[1], b"\x1b[?99");
+        std::thread::sleep(Duration::from_millis(120));
+        write(source[1], b"7;1nq");
+        assert_eq!(read_slave(1, Duration::from_secs(2)), b"q");
+        assert_eq!(rx.recv_timeout(Duration::from_secs(2)), Ok(true));
+
+        write(control[1], &[PAUSE]);
+        assert_eq!(paused.recv_timeout(Duration::from_secs(2)), Ok(()));
+        write(source[1], b"zz");
+        assert!(
+            read_slave(1, Duration::from_millis(200)).is_empty(),
+            "the paused thread read a byte"
+        );
+        write(control[1], &[RESUME]);
+        assert_eq!(read_slave(2, Duration::from_secs(2)), b"zz");
+
+        write(control[1], &[QUIT]);
+        thread.join().expect("the copy thread ends");
+        for fd in [master, slave, source[0], source[1], control[0], control[1]] {
+            close(fd);
+        }
+        set_following(false);
+        *SINK.lock().unwrap() = None;
     }
 }

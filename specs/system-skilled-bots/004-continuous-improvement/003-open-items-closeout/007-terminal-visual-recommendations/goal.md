@@ -8,10 +8,10 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations"
-    last_updated_at: "2026-12-06T06:20:00Z"
+    last_updated_at: "2026-12-06T07:30:00Z"
     last_updated_by: "closeout-007-crate"
-    recent_action: "Built Q163: mode-2031 follow through the crate's own parser, BOT-129 rerun on both executors"
-    next_safe_action: "Coordinator runs the r2 review of the Q163 change"
+    recent_action: "Built the Q164 input interposer"
+    next_safe_action: "Coordinator runs the r2 review of the Q164 change"
     blockers: []
     key_files: []
     session_dedup:
@@ -56,7 +56,7 @@ Frozen choices. Changing one is an amendment.
 
 - [x] `cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml`, run through `suite-lock.sh`, ends with every target `ok` and 0 failed.
 - [x] `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings` in the bots-tui crate both exit 0.
-- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-skilled-bots/manual-testing-playbook` prints `PASS` with `scenarios=109` and `violations=0`.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-skilled-bots/manual-testing-playbook` prints `PASS` with `scenarios=137` and `violations=0`.
 - [x] `evidence/scenario-runs.md` holds, for each of BOT-120 to BOT-130, a latest stub row and a latest external row that read PASS, or SKIP with a named blocker.
 - [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <this child> --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
@@ -78,13 +78,14 @@ and findings belong here.
 | Step 2: fold, compact column, every defined bot | Done | `775d76dc1a2`; `evidence/screens/step-2/` |
 | Step 3: reasons, fresh weight, no motion, markdown blocks | Done | `6045d0e01d4`; `evidence/screens/step-3/`; suite 1122 passed |
 | Scenario runs | In Progress | `evidence/scenario-runs.md` |
-| Q163: mode-2031 follow through the crate's own parser, r1 F5 and F6 | Done | `evidence/red/scheme-report-*.txt`, `scheme-reports-guard.txt`, `waiting-count-overflow.txt` |
+| Q163: mode-2031 follow through the crate's own parser, r1 F5 and F6 | Done, reader replaced by Q164 | `evidence/red/scheme-report-*.txt`, `scheme-reports-guard.txt`, `waiting-count-overflow.txt` |
+| Q164: pseudo-terminal interposer in front of crossterm, r1 F1 | Done | `evidence/red/interposer-*.txt`, `osc11-upper-case-late-answer.txt` |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| 3.6 theme follow | Built under Q158 as an OSC 11 re-probe, then replaced under Q163: mode-2031 reports read through the crate's own input parser, with crossterm's parser lifted under MIT for every other byte. |
+| 3.6 theme follow | Built under Q158 as an OSC 11 re-probe, replaced under Q163 by mode-2031 reports read through the crate's own reader with a lifted copy of crossterm's parser, and replaced again under Q164 by a pseudo-terminal interposer in front of crossterm's own, unmodified reader. |
 | BOT-066 and BOT-076 external runs | Those scenarios define no external variant, so they record SKIP with that blocker. |
 | Suite count | 1122 against 1123 at `a727f995f8c`: 27 tests added, 28 removed with the retired frame, banner and status row. |
 <!-- /ANCHOR:log -->

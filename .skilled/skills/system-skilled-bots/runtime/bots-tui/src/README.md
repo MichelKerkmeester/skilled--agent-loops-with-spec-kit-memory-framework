@@ -59,7 +59,7 @@ src/
 ├── clipboard.rs    # where a copy goes: the clipboard tool, the tmux buffer or OSC 52
 ├── data.rs         # the read worker, the chat worker and the thread guard
 ├── event.rs        # the key loop's events, the clock and the signal message
-├── input/          # the crate's own terminal reader and crossterm's parser, lifted under MIT
+├── input/          # the pseudo-terminal interposer in front of crossterm's own reader
 ├── ids.rs          # the names every module shares: the ids, the clock, the tabs and the surfaces
 ├── keys/           # the key table, its contexts and the footer labels
 ├── lib.rs          # the argument parser, the version line and the run entry
@@ -94,7 +94,7 @@ src/
 | `clipboard.rs` | Where a copy goes, chosen from the environment: `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, the tmux paste buffer inside tmux, and OSC 52 over SSH, plus the toast each copy leaves. | `Clipboard`, `Clipboard::plan`, `Clipboard::from_env`, `Clipboard::run_tools`, `Tool`, `Copied`, `osc52`, `toast_text` |
 | `selection.rs` | The in-app text selection: the cells a drag, a double-click or a triple-click covers in the body, and the text they hold in the drawn frame. | `Selection`, `Selection::covers`, `Selection::text`, `frame`, `word_at`, `line_at`, `url_at` |
 | `data.rs` | The worker thread that runs every read, the merged refresh and the two writes, and the chat worker that runs each send. | `Job`, `Job::FetchRefresh`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
-| `input/` | The terminal's input bytes, read by the crate: the mode-2031 colour-scheme reports it keeps and crossterm's own parser for every other byte. | `Input`, `Parser`, `TtyInput` |
+| `input/` | The pseudo-terminal interposer: the real terminal on a saved descriptor, a slave on descriptor 0 for crossterm's own reader, and a copy thread whose filter takes the mode-2031 colour-scheme reports out and passes every other byte unchanged. It pauses around the editor and a stop and restores descriptor 0 on every way out. | `install`, `start`, `pause`, `uninstall`, `terminal_stdin`, `Filter` |
 | `event.rs` | The terminal events and the clock. | `EventSource`, `Clock`, `SystemClock`, `TerminalEvents`, `ScriptedEvents`, `map_key`, `map_event`, `signal_message` |
 | `terminal.rs` | The terminal guard, the signal handling and the suspend. | `Mode`, `Modes`, `CrosstermModes`, `Guard`, `suspend`, `install_signal_handler`, `take_signal`, `input_is_terminal`, `hung_up` |
 | `text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms. | `printable`, `strip_hidden`, `clip`, `pad`, `count`, `tail`, `head_within`, `tail_within`, `age::span`, `age::age_label`, `age::stale_label`, `age::instant`, `age::age`, `age::clock`, `age::short_date`, `age::when` |

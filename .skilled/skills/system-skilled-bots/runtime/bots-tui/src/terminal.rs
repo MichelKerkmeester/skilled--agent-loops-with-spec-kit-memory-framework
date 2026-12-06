@@ -167,8 +167,17 @@ fn write_sync_bracket(
 impl Modes for CrosstermModes {
     fn set(&self, mode: Mode, on: bool) -> std::io::Result<()> {
         match (mode, on) {
-            (Mode::Raw, true) => crossterm::terminal::enable_raw_mode(),
-            (Mode::Raw, false) => crossterm::terminal::disable_raw_mode(),
+            // crossterm sets raw mode on descriptor 0, which is the interposer's pseudo-terminal
+            // while the screen follows the theme, so the real terminal behind it is set too.
+            (Mode::Raw, true) => {
+                crossterm::terminal::enable_raw_mode()?;
+                crate::input::set_real_raw(true)
+            }
+            (Mode::Raw, false) => {
+                let slave = crossterm::terminal::disable_raw_mode();
+                let real = crate::input::set_real_raw(false);
+                slave.and(real)
+            }
             (Mode::AlternateScreen, true) => {
                 crossterm::execute!(std::io::stdout(), crossterm::terminal::EnterAlternateScreen)
             }
@@ -361,6 +370,9 @@ impl Guard {
             let previous = std::panic::take_hook();
             std::panic::set_hook(Box::new(move |info| {
                 restore_active();
+                // The modes are off, so the real terminal goes back on descriptor 0 before the
+                // previous hook prints on it.
+                crate::input::uninstall();
                 // The previous hook runs after the restore, so the backtrace prints on a usable
                 // terminal.
                 previous(info);
@@ -445,6 +457,8 @@ pub fn suspend() -> bool {
     if orphaned {
         return false;
     }
+    // The interposer's copy thread stops reading first, so no byte typed at the shell is taken.
+    let paused = crate::input::pause();
     leave_all(modes.as_ref());
     // SAFETY: a group id of 0 names this process's own group, which installs no handler for a
     // stop signal, so the default action stops every member until the shell continues it.
@@ -452,6 +466,7 @@ pub fn suspend() -> bool {
         libc::kill(0, libc::SIGTSTP);
     }
     enter_all(modes.as_ref());
+    drop(paused);
     true
 }
 
@@ -467,9 +482,12 @@ pub fn run_outside<T>(f: impl FnOnce() -> T) -> T {
         drop(active);
         return f();
     };
+    // The interposer's copy thread stops reading first, so every byte typed reaches the program.
+    let paused = crate::input::pause();
     leave_all(modes.as_ref());
     let out = f();
     enter_all(modes.as_ref());
+    drop(paused);
     out
 }
 
@@ -561,8 +579,13 @@ pub fn input_is_terminal() -> bool {
 /// hang-up, so the screen has to notice it from its own watch instead of waiting for that read to
 /// return.
 pub fn hung_up() -> bool {
+    // Behind the interposer descriptor 0 is a pseudo-terminal that never hangs up, so the real
+    // terminal is asked, and the copy thread's record of its end counts too.
+    if crate::input::real_closed() {
+        return true;
+    }
     let mut polled = libc::pollfd {
-        fd: 0,
+        fd: crate::input::real_fd().unwrap_or(0),
         events: libc::POLLHUP,
         revents: 0,
     };
@@ -730,12 +753,14 @@ fn write_bg_query() {
 /// key pressed in the first moments of a start arrives here, and a start that acted on it would
 /// take a key the operator meant for the screen.
 pub fn query_background(window: Duration) -> BgReply {
+    // The answer is read off the real terminal, which sits behind the interposer once it is in.
+    let fd = crate::input::real_fd().unwrap_or(0);
     write_bg_query();
     read_window(
         window,
         |wait| {
             let mut asked = libc::pollfd {
-                fd: 0,
+                fd,
                 events: libc::POLLIN,
                 revents: 0,
             };
@@ -746,7 +771,7 @@ pub fn query_background(window: Duration) -> BgReply {
         |buffer| {
             // SAFETY: `buffer` is a live slice and the count is its own length, so the read writes
             // no further than the end of that slice.
-            unsafe { libc::read(0, buffer.as_mut_ptr().cast(), buffer.len()) }
+            unsafe { libc::read(fd, buffer.as_mut_ptr().cast(), buffer.len()) }
         },
     )
 }

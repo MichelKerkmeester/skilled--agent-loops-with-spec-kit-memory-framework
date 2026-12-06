@@ -1417,6 +1417,24 @@ fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
+/// A screen that follows the theme, with the interposer in front of crossterm, stops on Ctrl+Z
+/// and hands the terminal to the shell, which reads the `fg` typed at its prompt, and after the
+/// continue the keys reach the screen through the interposer again.
+#[test]
+fn interposer_ctrl_z_stops_and_continues_a_following_screen() {
+    let dir = case_dir("interposer-suspend");
+    let repo = dir.join("repo");
+    let tree = dir.join("tree");
+    let line = format!(
+        "BOTS_NO_BG_QUERY=0 COLORTERM= NO_COLOR= '{}' --repo '{}' --skilled-tree '{}'\n",
+        env!("CARGO_BIN_EXE_bots-ui"),
+        repo.display(),
+        tree.display(),
+    );
+    suspend_the_job_and_continue_it(&dir, &line, true);
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
 /// Proves a terminal that never answers a cursor position request still gets the whole frame back
 /// after a continue, because the repaint asks the terminal nothing.
 #[test]
@@ -2416,6 +2434,315 @@ fn scheme_reports_retheme_the_frame_and_lose_no_key() {
         on < off,
         "the reports are turned off after they are turned on"
     );
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// The path of the terminal a running process has as its controlling terminal, read with `ps`.
+fn controlling_tty(pid: u32) -> String {
+    let out = Command::new("ps")
+        .args(["-o", "tty=", "-p", &pid.to_string()])
+        .output()
+        .expect("ps runs");
+    let name = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    assert!(!name.is_empty(), "ps named no terminal for {pid}");
+    format!("/dev/{name}")
+}
+
+/// The path a running process's descriptor 0 names, read with `lsof`.
+fn stdin_path(pid: u32) -> String {
+    let out = Command::new("lsof")
+        .args(["-a", "-p", &pid.to_string(), "-d", "0", "-Fn"])
+        .output()
+        .expect("lsof runs");
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .find_map(|line| line.strip_prefix('n'))
+        .unwrap_or_default()
+        .to_string()
+}
+
+/// Moves a following screen to the Chat composer on the `hello` bot and waits for it.
+fn open_hello_composer(session: &mut Screen) {
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+}
+
+/// A fresh temp folder for one case.
+fn case_dir(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-{name}-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    dir
+}
+
+/// The screen reads its keys through a pseudo-terminal in front of crossterm: its descriptor 0 is a
+/// terminal other than the one it runs on, which stays its controlling terminal, whether or not it
+/// follows the terminal's theme.
+#[test]
+fn interposer_puts_a_pseudo_terminal_on_stdin() {
+    let dir = case_dir("interposer-stdin");
+    let session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    let pid = session.running.child.id();
+    let real = controlling_tty(pid);
+    let stdin = stdin_path(pid);
+    assert!(
+        stdin.starts_with("/dev/tty") || stdin.starts_with("/dev/pts/"),
+        "descriptor 0 is no terminal: {stdin:?}"
+    );
+    assert_ne!(
+        stdin, real,
+        "descriptor 0 is still the real terminal, so no interposer stands in front of crossterm"
+    );
+    drop(quit_and_read(session));
+
+    let plain = start_screen_env(&dir, COLS, ROWS, &[], &[], write_shim);
+    wait_screen(&plain.output, "need you", Duration::from_secs(15));
+    let pid = plain.running.child.id();
+    let stdin = stdin_path(pid);
+    assert!(
+        !stdin.is_empty() && stdin != controlling_tty(pid),
+        "a screen that does not follow reads the real terminal directly: {stdin:?}"
+    );
+    drop(quit_and_read(plain));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A report whose escape byte arrives alone, a few milliseconds before its rest, is still one
+/// report: the frame re-themes and nothing of it is typed, and a lone Esc pressed on its own still
+/// leaves the composer.
+#[test]
+fn interposer_holds_a_report_cut_after_its_escape() {
+    let dir = case_dir("interposer-split");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    open_hello_composer(&mut session);
+    let dark_colours = colour_sgr(&after(&session.output, 0));
+    let from = written(&session.output);
+    press(&mut session.keys, b"\x1b");
+    std::thread::sleep(Duration::from_millis(3));
+    press(&mut session.keys, b"[?997;2nxy");
+    let rows = wait_screen(&session.output, "\u{276f} xy", Duration::from_secs(10));
+    assert!(
+        !rows
+            .iter()
+            .any(|row| row.contains("997") || row.contains("[?")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    let light_colours = colour_sgr(&after(&session.output, from));
+    assert!(
+        light_colours
+            .iter()
+            .any(|colour| !dark_colours.contains(colour)),
+        "the light report drew no colour the dark frame had not drawn"
+    );
+    press(&mut session.keys, b"\x1b");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A report cut after `ESC [ ? 9 9` whose rest comes a tenth of a second later, as a slow link or a
+/// terminal multiplexer can deliver it, is still one report: the frame re-themes and the keys after
+/// it land as typed.
+#[test]
+fn interposer_holds_a_report_split_for_a_tenth_of_a_second() {
+    let dir = case_dir("interposer-slow-split");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    open_hello_composer(&mut session);
+    let dark_colours = colour_sgr(&after(&session.output, 0));
+    let from = written(&session.output);
+    press(&mut session.keys, b"\x1b[?99");
+    std::thread::sleep(Duration::from_millis(100));
+    press(&mut session.keys, b"7;2njk");
+    let rows = wait_screen(&session.output, "\u{276f} jk", Duration::from_secs(10));
+    assert!(
+        !rows
+            .iter()
+            .any(|row| row.contains("997") || row.contains("[?")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    let light_colours = colour_sgr(&after(&session.output, from));
+    assert!(
+        light_colours
+            .iter()
+            .any(|colour| !dark_colours.contains(colour)),
+        "the light report drew no colour the dark frame had not drawn"
+    );
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A screen that does not follow the theme never turns the reports on, but a report that reaches it
+/// anyway costs no key: the keys after it land as typed and the screen still quits on `Ctrl+D`.
+#[test]
+fn a_report_to_a_screen_that_does_not_follow_loses_no_key() {
+    let dir = case_dir("interposer-unasked");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &[], write_shim);
+    open_hello_composer(&mut session);
+    press(&mut session.keys, b"\x1b[?997;2nab");
+    let rows = wait_screen(&session.output, "\u{276f} ab", Duration::from_secs(10));
+    assert!(
+        !rows.iter().any(|row| row.contains("997")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A bracketed paste whose text holds escape sequences, a report among them, reaches the screen as
+/// one paste: the frame keeps its colours, the paste's plain text lands in the draft and the key
+/// typed after it lands too.
+#[test]
+fn interposer_passes_a_paste_with_escapes_whole() {
+    let dir = case_dir("interposer-paste");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    open_hello_composer(&mut session);
+    let from = written(&session.output);
+    press(
+        &mut session.keys,
+        b"\x1b[200~one\x1b[?997;2ntwo\x1b[Bthree\x1b[201~z",
+    );
+    let rows = wait_screen(&session.output, "three", Duration::from_secs(10));
+    let draft = rows
+        .iter()
+        .find(|row| row.contains("three"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(
+        draft.contains("one") && draft.contains("two") && draft.contains("z"),
+        "the paste or the key after it did not land whole: {draft:?}"
+    );
+    let colours = colour_sgr(&after(&session.output, from));
+    let dark_colours = colour_sgr(&after(&session.output, 0)[..from]);
+    assert!(
+        colours.iter().all(|colour| dark_colours.contains(colour)),
+        "a report inside a paste re-themed the frame"
+    );
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// `Ctrl+G` on a following screen hands the real terminal to the editor as its stdin: the editor
+/// reads every byte typed while it runs from descriptor 0, holds no descriptor of any other
+/// terminal, and once it is gone the screen takes keys again with none lost.
+#[test]
+fn interposer_hands_the_real_terminal_to_the_editor() {
+    let dir = case_dir("interposer-editor");
+    let tmp = dir.join("tmp");
+    std::fs::create_dir_all(&tmp).expect("the temp folder is created");
+    let ttys = dir.join("ttys.txt");
+    let stdin = dir.join("stdin.txt");
+    let editor = dir.join("edit.sh");
+    std::fs::write(
+        &editor,
+        format!(
+            "#!/bin/sh\ntty > '{}'\nfor n in $(ls /dev/fd); do if [ -t \"$n\" ]; then eval \"tty <&$n\" >> '{}'; fi; done\nprintf 'editor-reads\\n'\nIFS= read -r line\nprintf '\\n%s\\n' \"$line\" >> \"$1\"\n",
+            stdin.display(),
+            ttys.display()
+        ),
+    )
+    .expect("the editor script is written");
+    let status = Command::new("chmod")
+        .arg("755")
+        .arg(&editor)
+        .status()
+        .expect("chmod runs");
+    assert!(status.success());
+    let editor_path = editor.to_string_lossy().into_owned();
+    let tmp_path = tmp.to_string_lossy().into_owned();
+    let mut envs = query_envs().to_vec();
+    envs.extend([
+        ("TMPDIR", tmp_path.as_str()),
+        ("EDITOR", editor_path.as_str()),
+        ("VISUAL", ""),
+    ]);
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &envs, write_shim);
+    open_hello_composer(&mut session);
+    let real = controlling_tty(session.running.child.id());
+    let interposed = stdin_path(session.running.child.id());
+    assert_ne!(
+        interposed, real,
+        "the screen reads the real terminal directly"
+    );
+    press(&mut session.keys, b"draft");
+    wait_screen(&session.output, "\u{276f} draft", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+
+    let before = written(&session.output);
+    press(&mut session.keys, b"\x07");
+    wait_bytes(
+        &session.output,
+        before,
+        b"editor-reads",
+        Duration::from_secs(15),
+    );
+    press(&mut session.keys, b"typed in the editor\r");
+    wait_draft_rows(
+        &session.output,
+        "draft",
+        "typed in the editor",
+        Duration::from_secs(15),
+    );
+    // The editor reads the real terminal on its stdin. The suite opens its own pseudo-terminals
+    // without close-on-exec, so a screen and its editor may inherit the ends of cases running
+    // beside this one, but never the interposer's own slave.
+    let read_from = std::fs::read_to_string(&stdin).expect("the editor named its stdin");
+    assert_eq!(
+        read_from.trim(),
+        real,
+        "the editor's stdin is not the real terminal"
+    );
+    let listed = std::fs::read_to_string(&ttys).expect("the editor listed its terminals");
+    assert!(
+        !listed.lines().any(|line| line.trim() == interposed),
+        "the editor holds the interposer's pseudo-terminal {interposed}: {listed}"
+    );
+    press(&mut session.keys, b"xyz");
+    wait_screen(&session.output, "xyz", Duration::from_secs(10));
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A resize of the real terminal reaches a following screen as a resize to the new size: the frame
+/// is drawn again at 100 by 30, with its status bar on the new last row.
+#[test]
+fn interposer_passes_a_resize_at_the_new_size() {
+    let dir = case_dir("interposer-resize");
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    let rows = wait_screen(&session.output, "need you", Duration::from_secs(15));
+    let bar = rows[ROWS - 1].trim().to_string();
+    assert!(!bar.is_empty(), "the 80 by 24 frame drew no status bar");
+    let word = bar
+        .split_whitespace()
+        .next()
+        .expect("the bar holds a word")
+        .to_string();
+    let from = written(&session.output);
+    use std::os::fd::AsRawFd as _;
+    set_size_to(session.keys.as_raw_fd(), 100, 30);
+    wait_screen_from(
+        &session.output,
+        from,
+        100,
+        30,
+        "the status bar on row 30 after the resize",
+        Duration::from_secs(10),
+        |drawn| drawn[29].contains(&word),
+    );
+    press(&mut session.keys, b"\x1b4");
+    drop(quit_and_read(session));
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 

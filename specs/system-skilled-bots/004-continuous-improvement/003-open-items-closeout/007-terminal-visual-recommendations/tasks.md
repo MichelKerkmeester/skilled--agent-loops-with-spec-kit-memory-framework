@@ -63,6 +63,9 @@ contextType: "general"
 - [x] T028 Sum the waiting-elsewhere counts without overflow (`C/src/components/header.rs`). Verify: `waiting_counts_past_the_largest_stop_there` failed first (`evidence/red/waiting-count-overflow.txt`) and passes.
 - [x] T029 Rerun BOT-129 on both executors after its Q163 rewrite (`evidence/scenario-runs.md`). Verify: a stub row and an external row for BOT-129 under the Q163 heading, both PASS.
 - [x] T030 Capture the Q163 frames (`evidence/screens/q163/`). Verify: `index.md` names the three PNGs and their fills.
+- [x] T031 Replace the Q163 reader with the Q164 interposer (`C/src/input/{mod,filter}.rs`, `C/src/{event,terminal,lib,external_editor}.rs`), and remove `C/src/input/parse.rs` and its notice row. Verify: `interposer_puts_a_pseudo_terminal_on_stdin` and `keys_go_through_crosstermss_own_reader` failed first against the Q163 build (`evidence/red/interposer-pty.txt`, `interposer-architecture.txt`), the restore cases failed with the real terminal's restore taken out (`interposer-restore.txt`), and all pass with the filter, copy-thread, split, paste, editor, resize and Ctrl+Z cases. The BOT-129 stub run then found a report split for 100 ms and a report to a screen that does not follow both wedged crossterm; `interposer_holds_a_report_split_for_a_tenth_of_a_second` and `a_report_to_a_screen_that_does_not_follow_loses_no_key` failed first (`evidence/red/interposer-slow-split-and-unasked.txt`) and pass. The copy thread drains the master and the restore flushes the slave before closing it; `bytes_written_to_stdin_do_not_hold_the_restore` passes.
+- [x] T032 Accept upper-case hex in a late start-up OSC 11 answer (`C/src/event.rs`, r1 F1). Verify: `dl_02_a_late_reply_in_upper_case_hex_is_not_typed` failed first (`evidence/red/osc11-upper-case-late-answer.txt`) and passes.
+- [x] T033 Rerun BOT-129 and BOT-130 on both executors after Q164 (`evidence/scenario-runs.md`). Verify: a stub and an external row for each under the Q164 heading, PASS or SKIP with a named blocker, BOT-130's runtime-field signals run.
 - [x] T026 Author BOT-127 to BOT-130, capture `evidence/screens/step-4/`. Verify: the validator prints `scenarios=109` and `violations=0`; commits `b524a2edafb` and `551a56adb71`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -71,7 +74,7 @@ contextType: "general"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T016 Run the whole crate suite through `suite-lock.sh`. Verify: 1122 passed, 0 failed, 1 ignored at `6045d0e01d4`, 1134 passed, 0 failed, 1 ignored with the step 4 code of `b524a2edafb`, and 1173 passed, 0 failed, 1 ignored with the Q163 code of `f7e222f807d`, against the baseline 1123; `git diff a727f995f8c 6045d0e01d4` adds 27 tests and removes 28 with the retired frame, banner and status row.
+- [x] T016 Run the whole crate suite through `suite-lock.sh`. Verify: 1122 passed, 0 failed, 1 ignored at `6045d0e01d4`, 1134 passed, 0 failed, 1 ignored with the step 4 code of `b524a2edafb`, 1173 passed, 0 failed, 1 ignored with the Q163 code of `f7e222f807d`, and 1160 passed, 0 failed, 1 ignored with the Q164 code (`evidence/q164-final-suite.txt`, against 1173 at `0fbc151861a`), against the baseline 1123; `git diff a727f995f8c 6045d0e01d4` adds 27 tests and removes 28 with the retired frame, banner and status row.
 - [x] T017 Run `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings`. Verify: both exit 0 with no warning printed.
 - [x] T018 Capture real frames per step (`evidence/screens/step-1/`, `step-2/`, `step-3/`, `step-4/`). Verify: each folder holds an `index.md` and the PNGs it names.
 - [x] T019 Run every new or changed scenario twice through `pi-worker.sh` (`evidence/scenario-runs.md`). Verify: the file holds a stub row and an external row per scenario.

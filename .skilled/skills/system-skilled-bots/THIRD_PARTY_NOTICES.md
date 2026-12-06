@@ -297,7 +297,7 @@ Copyright (c) 2023-2025 The Ratatui Developers
 
 What was lifted is the editor resolve and run: the `EditorError` cases, `resolve_editor_command` with `VISUAL` read before `EDITOR`, and `run_editor`, which writes the seed to a `.md` file, runs the command with its arguments and the file, and reads the file back after a successful exit, with three of the source's tests.
 
-What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. The source's `tokio`, `tempfile`, `thiserror`, `color_eyre`, `shlex`, `which`, `dunce`, `dirs` and `codex_protocol` uses were replaced, so the file imports only `std` and `libc` and the crate's manifest is unchanged. `tokio::process::Command` became `std::process::Command`, run and waited for on the calling thread. `tempfile::Builder` became a file made with `create_new` and mode `0600` in the system temporary folder, named `bots-ui-draft-<pid>-<n>.md` and removed on every return path, and a sweep was added that removes the drafts a crashed screen left. `shlex::split` became an in-file split on whitespace that keeps single-quoted and double-quoted parts whole. The Windows branches, `which::which`, the sandbox-policy editor directory and its `codex_protocol` types were dropped. `color_eyre`'s `Report` and `Result` became the error enum and `std::result::Result`, and `thiserror::Error` became a hand-written `Display` and `Error`. An empty `VISUAL` counts as unset. The tests use the standard `assert_eq!`, a static mutex and a scratch folder in place of `pretty_assertions`, `serial_test` and `tempfile`, and four tests of the crate's own were added. The code that suspends the screen around the editor, in `src/app.rs`, `src/terminal.rs` and `src/event.rs`, was written fresh for this crate.
+What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. The source's `tokio`, `tempfile`, `thiserror`, `color_eyre`, `shlex`, `which`, `dunce`, `dirs` and `codex_protocol` uses were replaced, so the file imports only `std` and `libc` and the crate's manifest is unchanged. `tokio::process::Command` became `std::process::Command`, run and waited for on the calling thread. `tempfile::Builder` became a file made with `create_new` and mode `0600` in the system temporary folder, named `bots-ui-draft-<pid>-<n>.md` and removed on every return path, and a sweep was added that removes the drafts a crashed screen left. `shlex::split` became an in-file split on whitespace that keeps single-quoted and double-quoted parts whole. The Windows branches, `which::which`, the sandbox-policy editor directory and its `codex_protocol` types were dropped. `color_eyre`'s `Report` and `Result` became the error enum and `std::result::Result`, and `thiserror::Error` became a hand-written `Display` and `Error`. An empty `VISUAL` counts as unset. The editor's stdin is the real terminal the crate's input interposer saved, rather than the screen's own stdin. The tests use the standard `assert_eq!`, a static mutex and a scratch folder in place of `pretty_assertions`, `serial_test` and `tempfile`, and four tests of the crate's own were added. The code that suspends the screen around the editor, in `src/app.rs`, `src/terminal.rs` and `src/event.rs`, was written fresh for this crate.
 
 The licence is Apache-2.0 (Apache License, Version 2.0), Copyright 2025 OpenAI. The full licence text is the copy in the 008-vault section above, and it applies to this section unchanged. The project's `NOTICE` file reads, verbatim:
 
@@ -308,40 +308,6 @@ Copyright 2025 OpenAI
 This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
 Copyright (c) 2016-2022 Florian Dehau
 Copyright (c) 2023-2025 The Ratatui Developers
-```
-
-## Terminal input parser
-
-`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/input/parse.rs` lifts the byte parser from crossterm, by Timon and the crossterm contributors, at `src/event/sys/unix/parse.rs` of crossterm 0.29.0 as published on crates.io. The loop in `src/input/mod.rs` that feeds it one byte at a time follows the `Parser` of `src/event/source/unix/mio.rs` in the same release.
-
-What was lifted is `parse_event` and every function it calls, from the escape and control bytes through the CSI keys, the kitty keyboard protocol, the three mouse encodings, bracketed paste and UTF-8, with the source's tests.
-
-What changed: a licence header, a statement of changes and the crate's section banners were added. The imports name `crossterm::event`, the internal event type is declared in the file, the raw-mode check reads crossterm's public `is_raw_mode_enabled` and the `bracketed-paste` feature gates were dropped. The parse error is built with `io::Error::other`, the file is laid out by the crate's rustfmt, and two comments drop the upstream issue number they cited. One behaviour changed: a `CSI ?` sequence ends at its final byte, where the source held every one but `u` and `c` open and lost the keys after it. The reader that feeds the parser, the mode-2031 report matcher ahead of it, the resize pipe and the short wait after a read that ends on a lone escape byte were written fresh for this crate.
-
-The licence is MIT. The full text follows, copied verbatim from the source project's `LICENSE` file.
-
-```text
-MIT License
-
-Copyright (c) 2019 Timon
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 ```
 
 ## Orca
