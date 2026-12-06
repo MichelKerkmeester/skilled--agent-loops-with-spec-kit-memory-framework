@@ -1,0 +1,15 @@
+     × names each rule an attack trips, once, with its severity 3ms
+     × reads a fake role tag, a hidden step and a piped download 0ms
+     × writes the warnings onto the request and keeps a clean request free of the key 1ms
+     × never refuses a flagged request: it runs, and its run record carries the warnings 1355ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |process| tests/injection-scan.vitest.ts > scanInboundText > names each rule an attack trips, once, with its severity
+AssertionError: expected [] to deeply equal [ { …(2) }, { …(2) } ]
+ FAIL  |process| tests/injection-scan.vitest.ts > scanInboundText > reads a fake role tag, a hidden step and a piped download
+AssertionError: expected [] to deeply equal [ 'fake-role-tag' ]
+ FAIL  |process| tests/injection-scan.vitest.ts > the scan at enqueue > writes the warnings onto the request and keeps a clean request free of the key
+AssertionError: expected undefined to deeply equal [ { …(2) }, { …(2) } ]
+ FAIL  |process| tests/injection-scan.vitest.ts > the scan at enqueue > never refuses a flagged request: it runs, and its run record carries the warnings
+AssertionError: expected undefined to deeply equal [ { …(2) }, …(1) ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)

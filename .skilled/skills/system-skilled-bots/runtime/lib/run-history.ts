@@ -18,6 +18,7 @@ import { readRunRecord } from './run-record.js';
 import { isSafeSegment } from './state-root.js';
 import { identityKeys, readRecords } from './status-index.js';
 
+import type { InjectionWarning } from './injection-scan.js';
 import type { DeliveryEntry, RunRecord } from './run-record.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -130,6 +131,8 @@ export interface RunDetail {
   worktree: { path: string; branch: string | null; keptReason: string | null; diffStat: string | null } | null;
   /** The run's final answer, from the copy the post-run scan redacted and checked again; null when there is none. */
   answer: string | null;
+  /** The injection rules the queued request's text tripped, audit only. Absent when it tripped none. */
+  injectionWarnings?: InjectionWarning[];
 }
 
 /** The record of one run, looked up by its id in one identity, or across every identity when none is named; null when none holds it. */
@@ -164,6 +167,7 @@ export function runDetail(record: RunRecord, answer: string | null, diffStat: st
     runFolder: record.evidence.runFolder,
     worktree: kept ? { path: record.evidence.worktreePath as string, branch: record.evidence.branch, keptReason: tree?.keptReason ?? null, diffStat } : null,
     answer,
+    ...(record.request.injectionWarnings !== undefined && record.request.injectionWarnings.length > 0 ? { injectionWarnings: record.request.injectionWarnings } : {}),
   };
 }
 
@@ -178,6 +182,9 @@ export function formatRunDetail(detail: RunDetail): string[] {
     `exit ${detail.exit.reason}${detail.exit.class !== null ? ` class ${detail.exit.class}` : ''}${detail.exit.refusal !== null ? ` refused ${detail.exit.refusal}` : ''}${detail.exit.detail !== null ? `: ${detail.exit.detail}` : ''}`,
     `duration ${duration} cost ${cost}${detail.noUpdate ? ' no update' : ''}`,
   ];
+  if (detail.injectionWarnings !== undefined) {
+    lines.push(`warning request text tripped ${detail.injectionWarnings.map((warning) => `${warning.rule} (${warning.severity})`).join(', ')}; nothing was refused`);
+  }
   for (const entry of detail.delivery) lines.push(`delivery ${entry.channel} ${entry.target} ${entry.state}${entry.evidence !== null ? ` ${entry.evidence}` : ''}`);
   if (detail.worktree !== null) {
     lines.push(`worktree ${detail.worktree.path} branch ${detail.worktree.branch ?? '-'} kept ${detail.worktree.keptReason ?? '-'}${detail.worktree.diffStat !== null ? `: ${detail.worktree.diffStat}` : ''}`);

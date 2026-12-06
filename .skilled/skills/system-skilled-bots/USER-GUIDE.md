@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.57.0
+version: 1.2.58.0
 ---
 
 # Skilled Bots User Guide
@@ -858,7 +858,7 @@ The seven fields are the dispatch instant, the repository, the bot, the run, the
 
 A record that did not read is named on stderr rather than dropped: `bots: <file> did not read and was left out`. A history with no run prints `bots: no runs recorded` then `A run appears here once a bot has run.` `bots runs` is a read, so it stays open inside a bot run.
 
-`bots runs show <run-id>` prints what one run did, one fact per line, then its answer. It finds runs of this checkout's repository only; `--all` looks in every repository under the state root. A bot run is refused it, `child-read-refused`, because it prints answers:
+`bots runs show <run-id>` prints what one run did, one fact per line, then its answer. A run whose queued request text tripped the injection scan prints one more line after the duration, such as `warning request text tripped override-instructions (high), role-hijack (medium); nothing was refused`, and `--json` carries the same list as `injectionWarnings`. The scan reads every queued request's text, from a chat, a webhook or `bots enqueue`, for an attempt to redirect the bot: overriding its instructions, asking for its prompt or secrets, a fake role tag, a piped download, a role change or hiding something from you. It refuses nothing, because the roster and the signature check decide who may send. The request file and the run record carry the same `injectionWarnings` list, so a warning stays on record. It finds runs of this checkout's repository only; `--all` looks in every repository under the state root. A bot run is refused it, `child-read-refused`, because it prints answers:
 
 ```text
 run <run-id>
@@ -958,6 +958,8 @@ Then the four `bots:` lines:
 - `bots: check: ok` is the install check. The status word is `ok` or `needs-reinstall`, and a problem adds its reasons in one bracket pair joined with `, `. The reasons are `runner-missing`, `executor-missing`, `runner-retargeted`, `kind-changed`, `pin-changed`, `record-missing`, `identity-changed` and `state-root-changed`.
 
 A reinstall of a bot that was already enabled prints `bots: enabled and loaded` or `bots: enabled and not loaded` in place of the held line.
+
+**On Linux.** The same verbs install the same schedule as systemd user units, through `systemctl --user` and never root. The step table keeps its names: `lint` reads the job file the CLI rendered, `move` writes it under `~/.config/skilled-bots/jobs`, and `bootstrap` renders it into units under `~/.config/systemd/user` and runs `systemctl --user enable --now` on the trigger. A cron bot becomes a oneshot service and a timer with one `OnCalendar=` line per fire and `Persistent=true`, so a fire missed while the machine was off runs once at the next boot. The drain job becomes a path unit on the inbox, and a listener, daemon, tunnel or intake job a service systemd restarts. A held label writes no unit at all, so a first install leaves nothing for systemd to start, and its `bootstrap` row reads `5` with `held disabled: <label>`. `bots disable` stops the trigger and removes the units, and `bots enable` writes them again. The user manager runs timers only while you are logged in, unless `loginctl enable-linger <you>` keeps it running.
 
 ### 5.2 Let it fire
 
@@ -1151,7 +1153,9 @@ bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --rel
 
 The refusal exits 4 and starts nothing. The offer is skipped inside a bot run, with no terminal and with no `cargo` on `PATH`, so a script or a bot child sees that line and exit 4. A typed `yes` runs the build and then starts the screen, so the verb exits with the screen's own code.
 
-Once the build has written the binary, `bots ui` finds it, checks that it speaks the same payload contract and hands over the terminal you ran the command from.
+On macOS, `bots ui --download` installs the prebuilt screen instead of building it. It names the manifest and the binary it will download, the check and the place, asks one typed yes and installs the binary only when its SHA-256 matches the release manifest for your Mac and the release speaks the CLI's contract. A mismatch prints `bots: ui-checksum-mismatch` or `bots: ui-contract-mismatch`, installs nothing and exits 4. `INSTALL-GUIDE.md` section 3.7 shows the whole exchange and every refusal.
+
+Once the build or the download has written the binary, `bots ui` finds it, checks that it speaks the same payload contract and hands over the terminal you ran the command from.
 
 ### 6.2 What you see
 

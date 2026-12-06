@@ -1,0 +1,5 @@
+     × keeps every payload on its frozen shape while PAYLOAD_CONTRACT stays the same 3ms
+     × names every key the runtime prints that a crate sample still lacks, and nothing else 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)

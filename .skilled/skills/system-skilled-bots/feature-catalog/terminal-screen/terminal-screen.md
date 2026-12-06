@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.17.0
+version: 1.0.18.0
 ---
 
 # Terminal screen
@@ -24,6 +24,10 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 ### The verb and the binary
 
 `bots ui` resolves the screen binary at `.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui` inside the skilled tree and refuses before it touches the terminal when the crate folder or the binary is missing. The two refusals are `ui-unavailable` and `ui-not-built`, each exit 4 and each naming the `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` command that fixes it and the four reads that show the same data meanwhile: `bots status`, `bots activity`, `bots inbox` and `bots routines`. At a terminal and outside a bot run, `ui-not-built` is first an offer: the verb prints `cargo build --release --locked --manifest-path <crate>/Cargo.toml` and runs it only after a typed `yes`, and a declined or failed build ends with the refusal as before. A third refusal, `ui-contract-mismatch`, fires when `bots-ui --version` reports a payload contract other than `PAYLOAD_CONTRACT`, the number the CLI reads, so a screen built against another contract never starts.
+
+On macOS, `bots ui --download` installs the prebuilt binary instead of building it. It names the manifest and the binary it will download, the check and the place, asks one typed `yes` and installs the binary from the release tagged `bots-ui-contract-<n>` only when the release manifest holds a valid SHA-256 for the machine, the bytes match it and the release speaks the CLI's contract. A refusal prints `ui-checksum-mismatch`, `ui-release-target-missing`, `ui-contract-mismatch`, `ui-download-failed`, `ui-download-declined` or `ui-download-needs-terminal`, installs nothing and exits 4. `BOTS_UI_RELEASE_URL` names a mirror or a folder holding the same files. The `Bots UI Release` workflow builds both macOS targets, writes the manifest and verifies each asset with the same call, and publishes only when a maintainer starts it with `publish` set. The typed yes waits out a terminal whose input is non-blocking, so a yes typed at a real terminal is read rather than failing with `EAGAIN`.
+
+The chat transcript, the conversation list and the inbox with grants are held to a frozen shape per payload contract by `payload-contract.vitest.ts`, which prints them from a real CLI: a shape change fails until the shape file is updated, and a crate sample that holds a key the runtime no longer prints fails at once.
 
 The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set, adds `--ascii` when the operator runs `bots ui --ascii`, adds `--bell` when the operator runs `bots ui --bell` and passes `--theme <name>` when the operator runs `bots ui --theme <name>`, refusing a name other than `system`, `dark`, `light` or `mono`. The binary also reads `NO_COLOR` and `TERM` itself, so it draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and it takes `--bell` to post one notification, or ring the bell, for each waiting item no earlier notice named, naming its bot and question, and `--bell-failed` to post one for each failed run as well. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
 
@@ -70,6 +74,8 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 
 | File | Layer | Role |
 |---|---|---|
+| `.skilled/skills/system-skilled-bots/scripts/bots-ui-release.cjs` | Script | The release manifest, its verify call and the verified download `bots ui --download` runs |
+| `.github/workflows/bots-ui-release.yml` | CI | Builds the two macOS binaries, writes and verifies the manifest, and publishes only when started with `publish` |
 | `.skilled/bin/bots.cjs` | Script | The `ui` verb: binary resolution, the three refusals and the exit code passthrough |
 | `.skilled/skills/system-skilled-bots/runtime/lib/contract.ts` | Shared | `PAYLOAD_CONTRACT`, the number the `ui` verb compares against the binary's `--version` line |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs` | Shared | The argument parser, the version line and the run entry |
@@ -93,6 +99,9 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Vitest | The `ui` verb: the argv it passes, the three refusals and the exit code passthrough |
+| `.skilled/skills/system-skilled-bots/runtime/tests/ui-release.vitest.ts` | Vitest | The release manifest, each verify refusal, a verified download from a release folder and the typed yes of `bots ui --download` with its refusals |
+| `.skilled/skills/system-skilled-bots/runtime/tests/payload-contract.vitest.ts` | Vitest | The chat transcript, conversation list and inbox with grants held to their frozen shapes and to the crate's samples |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/ui-download-verified-release.md` | Manual playbook | A typed yes installs a verified release binary, and a tampered binary is refused with nothing installed |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/render_keys.rs` | Integration | Every bound key drawn in its frame at both widths and the shell bands, with the header's listener flag |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs` | Integration | The pane bodies, their five states and the frames they must match |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/answer_flow.rs` | Integration | The answer path from the fake CLI's argv log: the two scopes, the in-flight lock, the refusals and the quit |

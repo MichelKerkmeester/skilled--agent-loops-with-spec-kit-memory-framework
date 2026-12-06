@@ -3,7 +3,8 @@
 // ───────────────────────────────────────────────────────────────────
 //
 // The one module that writes a job file into ~/Library/LaunchAgents or calls
-// launchctl. A schedule is the moment an unattended agent gains a trigger, so
+// launchctl. On Linux the same seam is answered by systemd user units, so a
+// job file there is a property list beside the units it renders to. A schedule is the moment an unattended agent gains a trigger, so
 // every install reruns a preflight (runner, switches, identity, checker,
 // posture) and refuses before it writes anything, and every write goes
 // through one transaction: render to a private temp file, lint it, boot out
@@ -87,6 +88,7 @@ import {
   writeStateFile,
 } from './state-root.js';
 import { readSwitch } from './switches.js';
+import { runSystemctl, systemdSeams } from './systemd-seams.js';
 
 import type { Translation } from './cron-translator.js';
 import type { BotDefinition } from './definition.js';
@@ -480,9 +482,16 @@ export function accountHome(): string {
   }
 }
 
-/** The real host: the account's agents folder, the GUI domain, `/bin/launchctl` and `/usr/bin/plutil`. */
-export function defaultSeams(): InstallerSeams {
+/**
+ * The real host. On macOS: the account's agents folder, the GUI domain, `/bin/launchctl` and
+ * `/usr/bin/plutil`. On Linux the same seam answers through systemd user units, so every
+ * transaction below stays one piece of code on both systems.
+ */
+export function defaultSeams(platform: NodeJS.Platform = process.platform): InstallerSeams {
   const home = accountHome();
+  if (platform === 'linux') {
+    return { ...systemdSeams({ accountHome: home, configHome: join(home, '.config'), systemctl: runSystemctl }), checker: runChecker };
+  }
   const uid = typeof process.getuid === 'function' ? process.getuid() : 0;
   return {
     agentsDir: join(home, 'Library', 'LaunchAgents'),

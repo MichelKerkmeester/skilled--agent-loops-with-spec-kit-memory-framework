@@ -1,67 +1,67 @@
 ---
 title: "Implementation Plan: Phase 8: other-recommendations"
-description: "[2-3 sentences: what this implements and the technical approach]"
+description: "Builds Fable section 4 items in the bots runtime: three new runtime modules, two scripts, two workflows and the CLI download, each red first, documented and run as a playbook scenario on the stub and on pi."
 trigger_phrases:
   - "other recommendations plan"
-importance_tier: "normal"
-contextType: "general"
+importance_tier: "important"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: plan-core | v2.4 -->
 # Implementation Plan: Phase 8: other-recommendations
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 2 -->
 
 ---
 
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
-<!-- FILL: Fill the stack row and write three sentences: what changes, where, and how you will prove it. GOOD: Change one bash script. Add one `--keep <n>` option. Prove it with an archive count. WEAK: This plan describes the implementation. -->
 
 ### Technical Context
 
 | Aspect | Value |
 |--------|-------|
-| **Language/Stack** | [YOUR_VALUE_HERE: e.g., TypeScript, Python 3.11] |
-| **Framework** | [YOUR_VALUE_HERE: e.g., React, FastAPI] |
-| **Storage** | [YOUR_VALUE_HERE: e.g., PostgreSQL, None] |
-| **Testing** | [YOUR_VALUE_HERE: e.g., Jest, pytest] |
+| **Language/Stack** | TypeScript runtime under Node 22 with `tsx`, CommonJS CLI and scripts, GitHub Actions YAML |
+| **Framework** | None; the bots runtime library and `.skilled/bin/bots.cjs` |
+| **Storage** | Request and run record JSON files under the identity's state root; systemd unit files under the account's `~/.config/systemd/user` |
+| **Testing** | vitest in `runtime/tests`, golden unit files, playbook scenarios run by `pi-worker.sh` workers |
 
 ### Overview
-[2-3 sentences: what this implements and the technical approach]
+Each item lands as one module or script with its own vitest suite, written red first and kept in `evidence/red/`. Linux schedules reuse the installer's one transaction by giving it systemd seams, so holds, read-back and removal behave as on macOS. The release path is built and dry-run locally, and its publish step waits for the operator.
 <!-- /ANCHOR:summary -->
 
 ---
 
 <!-- ANCHOR:quality-gates -->
 ## 2. QUALITY GATES
-<!-- FILL: Turn each gate into a check a command can answer. Keep the boxes unticked until they pass. GOOD: `ls scripts/rotate-logs.sh` prints the path and `ls logs/archive | wc -l` prints 10 before the task starts. WEAK: The team agrees the plan is ready. -->
 
 ### Definition of Ready
-- [ ] Problem statement clear and scope documented
-- [ ] Success criteria measurable
-- [ ] Dependencies identified
+- [x] `git grep` on base `35d301b310c` finds none of `injectionWarnings`, `systemctl`, `bots-ui-manifest` or `capability-report` in the runtime, scripts or workflows (spec Measured Behavior)
+- [x] Each item's finding is confirmed against the code before its test is written
+- [x] The crate boundary and the publish hold are named (D1, D2 in `goal.md`)
 
 ### Definition of Done
-- [ ] All acceptance criteria met
-- [ ] [YOUR_VALUE_HERE: The test command and the output it must print]
-- [ ] Docs updated (spec/plan/tasks)
+- [x] All acceptance criteria met, except the review row and the first-publish row
+- [x] `npm test` in the runtime passes above the 1842 baseline and `npm run typecheck` exits 0, both under `suite-lock.sh`
+- [x] Docs updated (spec, plan, tasks, guides, catalog, playbook)
 <!-- /ANCHOR:quality-gates -->
 
 ---
 
 <!-- ANCHOR:architecture -->
 ## 3. ARCHITECTURE
-<!-- FILL: Name the pattern in three words, then list the one component that changes. Name what fails today without each component you add, or drop it. GOOD: Single script branch. The component is `scripts/rotate-logs.sh`. WEAK: Standard architecture. -->
 
 ### Pattern
-[YOUR_VALUE_HERE: MVC | MVVM | Clean Architecture | Serverless | Monolith | Other]
+Seams behind one transaction.
 
 ### Key Components
-- **[YOUR_VALUE_HERE: Component 1]**: [YOUR_VALUE_HERE: Purpose]
-- **[YOUR_VALUE_HERE: Component 2]**: [YOUR_VALUE_HERE: Purpose]
+- **`runtime/lib/injection-scan.ts`**: six rules over request text. Without it, a hijack attempt leaves no trace.
+- **`runtime/lib/systemd-render.ts` and `systemd-seams.ts`**: turn the installer's job document into systemd units and answer the launchctl verbs through `systemctl --user`. Without them, a Linux install stops at lint.
+- **`scripts/bots-ui-release.cjs` and `bots ui --download`**: write and verify the release manifest, and install a verified binary. Without them, the screen needs cargo.
+- **`scripts/capability-report.cjs`**: joins the catalog tables to vitest and cargo results. Without it, nothing tells a tested feature from an untested one.
+- **`tests/payload-contract.vitest.ts`**: freezes three payload shapes per contract. Without it, a runtime change can break the screen with both suites green.
 
 ### Data Flow
-[YOUR_VALUE_HERE: Brief description of how data moves through the system]
+Request text is scanned when the request is built; the warning list rides the request file, the drain's run request and the run record, and `runs show` reads it from the record. The installer renders one job document; on macOS it is a property list for launchd, and on Linux the seams read the same document and write the matching units.
 <!-- /ANCHOR:architecture -->
 
 
@@ -69,37 +69,61 @@ contextType: "general"
 
 <!-- ANCHOR:phases -->
 ## 4. IMPLEMENTATION PHASES
-<!-- FILL: Point to `tasks.md` and name the three phases in one line. GOOD: Setup reads `scripts/rotate-logs.sh` and counts the archives. Implementation adds `--keep` to `scripts/rotate-logs.sh`. Verification runs `scripts/rotate-logs.sh --keep 3` and counts 3. WEAK: See tasks. -->
 
-Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state.
+Follow the ordered tasks in `tasks.md`. Setup confirms each finding and records the base. Implementation builds each item red first. Verification runs the gate and the eight scenario runs.
 <!-- /ANCHOR:phases -->
 
 ---
 
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
-<!-- FILL: Name the one command you will run and the output it must print. GOOD: `ls logs/archive | wc -l` prints 3 after `--keep 3` and 10 after a plain run. WEAK: Test it manually. -->
 
-N/A — record any testing beyond the verification tasks in `tasks.md` here.
+`npx vitest run tests/injection-scan.vitest.ts tests/systemd-backend.vitest.ts tests/ui-release.vitest.ts tests/capability-report.vitest.ts tests/payload-contract.vitest.ts` must pass after each recorded red; the full `npm test` must pass above 1842. BOT-180 to BOT-183 each need a PASS on the stub and on pi.
 <!-- /ANCHOR:testing -->
 
 ---
 
 <!-- ANCHOR:dependencies -->
 ## 6. DEPENDENCIES
-<!-- FILL: List each tool the change needs, or write `None`. GOOD: `bash` and `awk`. No new package. WEAK: Usual dependencies. -->
 
-N/A — record dependencies beyond the components named in the architecture here.
+No new package. `systemctl` and `systemd-analyze` on the Linux CI runner only; `/usr/bin/expect` for the typed-yes proof; `gh` in the release workflow.
 <!-- /ANCHOR:dependencies -->
 
 ---
 
 <!-- ANCHOR:rollback -->
 ## 7. ROLLBACK PLAN
-<!-- FILL: Name the trigger and the one command that reverts the change. GOOD: Trigger: `--keep 3` removes an archive newer than the three kept. Revert the one commit. WEAK: Roll back if needed. -->
 
-N/A — record rollback steps beyond reverting the scoped change here.
+Trigger: a regression in the runtime suite or a scheduled job that misbehaves. Revert this lane's one commit. If the operator has published a release, `gh release delete bots-ui-contract-<n> --cleanup-tag --yes` removes it, and `bots ui --download` then refuses with `ui-download-failed`.
 <!-- /ANCHOR:rollback -->
 
 ---
 
+
+<!-- ANCHOR:affected-surfaces -->
+## FIX ADDENDUM: AFFECTED SURFACES
+
+| Surface | Current Role | Action | Verification |
+|---------|--------------|--------|--------------|
+| `runtime/lib/installer.ts` `defaultSeams` | Picks the scheduler seams | update: Linux gets systemd seams | `tests/systemd-backend.vitest.ts`, BOT-181 |
+| `request-record.ts`, `request-drain.ts`, `runner.ts`, `run-record.ts`, `run-history.ts` | Carry a request into a run and read it back | update: `injectionWarnings` passes through and is validated | `tests/injection-scan.vitest.ts`, BOT-180 |
+| `.skilled/bin/bots.cjs` `readTerminalLine` | Reads every typed yes | update: waits out `EAGAIN` | `evidence/red/4.3-typed-yes-eagain-red.txt`, BOT-182 |
+| `runtime/bots-tui` payload readers | Read the payloads | not a consumer of the new fields; crate sample lag named for the coordinator | `tests/fixtures/payload-shapes.json` `fixtureLag` |
+<!-- /ANCHOR:affected-surfaces -->
+
+
+<!-- ANCHOR:phase-deps -->
+## L2: PHASE DEPENDENCIES
+
+```
+Setup ──► Implementation ──► Verification
+```
+
+| Phase | Depends On | Blocks |
+|-------|------------|--------|
+| Setup | The base commit `35d301b310c` | Implementation |
+| Implementation | Each item's confirmed finding | Verification |
+| Verification | Every item green | The commit and the handoff |
+<!-- /ANCHOR:phase-deps -->
+
+---

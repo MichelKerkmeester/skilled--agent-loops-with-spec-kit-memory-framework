@@ -15,11 +15,13 @@ import { createRequire } from 'node:module';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { ALL_ACTION_KINDS } from './action-kind.js';
+import { isInjectionWarningList } from './injection-scan.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
 import { ensureIdentityState, isSafeSegment, recordFile, writeGenerationStamp } from './state-root.js';
 
 import type { ActionKind } from './action-kind.js';
 import type { Budget } from './definition.js';
+import type { InjectionWarning } from './injection-scan.js';
 import type { Isolation, Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -136,6 +138,8 @@ export interface RequestJoin {
   eventKey?: string | null;
   /** The interrupted run a recovery run re-ran its request for, null when the evidence named none; absent on every other run. */
   recoveryOf?: string | null;
+  /** The injection rules the queued request's text tripped at enqueue, audit only. Absent when it tripped none and on every unqueued run. */
+  injectionWarnings?: InjectionWarning[];
 }
 
 /** When a run was scheduled and dispatched, how late it was and which slots it skipped or held. */
@@ -376,6 +380,7 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
   const record = raw as unknown as RunRecord;
   if (!isOptionalNameList((record.posture as unknown as Record<string, unknown>).secretsUsed)) return { ok: false, reason: 'record-field-invalid', detail: 'posture.secretsUsed' };
   if (!isOptionalSkillList((record.posture as unknown as Record<string, unknown>).skills)) return { ok: false, reason: 'record-field-invalid', detail: 'posture.skills' };
+  if (!isInjectionWarningList((record.request as unknown as Record<string, unknown>).injectionWarnings)) return { ok: false, reason: 'record-field-invalid', detail: 'request.injectionWarnings' };
 
   if (typeof record.identity.runId !== 'string' || record.identity.runId === '') {
     return { ok: false, reason: 'record-field-missing', detail: 'identity.runId' };

@@ -7,18 +7,18 @@ importance_tier: "important"
 contextType: "planning"
 _memory:
   continuity:
-    packet_pointer: "scaffold/008-other-recommendations"
-    last_updated_at: "2026-12-05T14:20:24Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations"
+    last_updated_at: "2026-12-06T07:30:00Z"
+    last_updated_by: "008-runtime-lane"
+    recent_action: "Built 4.1, 4.3, 4.4, 4.6, 4.8 and 4.9 and ran BOT-180 to BOT-183"
+    next_safe_action: "Coordinator review, then the operator decides the first release publish"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "[SESSION-ID]"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 90
     open_questions: []
     answered_questions: []
 ---
@@ -32,9 +32,8 @@ _memory:
 
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
-<!-- FILL: Write one sentence: what the packet is for, not how. GOOD: Keep only the newest n archives on request. WEAK: Improve the script. -->
 
-**Objective:** [One sentence. What this packet is for. Not how, not progress.]
+**Objective:** Close Fable's section 4 items in the bots runtime lane: hold every screen payload to its contract, ship the screen without cargo, report which features have passing tests, record hijack attempts in request text, and run schedules on Linux.
 
 ### Decisions
 
@@ -42,27 +41,30 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | [The decision, stated so a reader can tell whether work honors it] |
+| D1 | No install, no release publish, no push and no merge in this lane; the first real publish waits for the operator's yes |
+| D2 | No file under `runtime/bots-tui` is edited; the crate halves of 4.1 and 4.7 are named for the coordinator |
+| D3 | The injection scan is audit only and refuses nothing |
+| D4 | Tests never call the real `launchctl` or `systemctl`; the systemd backend is proved by golden units, a stand-in `systemctl` and a Linux CI job |
+| D5 | 4.5 is child 009's and 4.2 is confirmed, not rebuilt |
 
 <!-- /ANCHOR:directive -->
 
 ---
 
-
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
-<!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
 
-- [ ] [A check whose answer is an exit code, a count, or a named artifact]
-- [ ] [Another]
-- [ ] [Another]
+- [x] `npm test` and `npm run typecheck` in `.skilled/skills/system-skilled-bots/runtime`, run through `suite-lock.sh`, both exit 0.
+- [x] `evidence/scenario-runs.md` in this phase holds a PASS stub row and a PASS external row for each of BOT-180 to BOT-183.
+- [x] The playbook validator run with `--package system-skilled-bots` prints `violations=0`.
+- [x] `evidence/release-dry-run.txt` shows a verified install and a `ui-checksum-mismatch` refusal with nothing installed.
+- [ ] `validate.sh` on this phase with `--strict` prints `RESULT: PASSED`, and every row of its `acceptance-criteria.md` reads Met except the review row and the first-publish row.
 <!-- /ANCHOR:completion -->
 
 ---
 
 <!-- ANCHOR:log -->
 ## 4. LOG
-<!-- FILL: Record each step with its command output. Keep this table current. GOOD: T001 Done. `ls logs/archive | wc -l` printed 3. WEAK: Progress is good. -->
 
 Everything below is VOLATILE. It is not part of the directive, it is not copied
 into the objective, and it is expected to grow. Progress, evidence, deviations
@@ -72,11 +74,17 @@ and findings belong here.
 
 | Item | State | Evidence |
 |------|-------|----------|
-| [Item] | [Pending/In Progress/Done] | [Command output, file:line, or artifact] |
+| 4.1, 4.3, 4.4, 4.6, 4.8, 4.9 | Done | Red runs in `evidence/red/`, the new suites green |
+| 4.2 | Confirmed | `tests/queue-property.vitest.ts` passes in the gate |
+| Scenario runs | Done | `evidence/scenario-runs.md`, 8 PASS after one body fix |
+| First release publish | Held | Waits for the operator (D1) |
+| Linux CI row AC-003 | Held | `bots-systemd` has not run, since nothing is pushed; `validate.sh --strict` printed `RESULT: PASSED` |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| [What diverged from the directive] | [Why, and what was done instead] |
+| Typed-yes reader | `readTerminalLine` now waits out `EAGAIN`, which also fixes the build offer's yes |
+| 4.1 crate sample | `chat-list.json` in the crate lags the runtime by three fields, named in `payload-shapes.json` |
+| External scenario bodies | The first external runs of BOT-181 to BOT-183 parked on a decision because the body gave the model nothing to answer |
 <!-- /ANCHOR:log -->

@@ -1,0 +1,50 @@
+$ bots-ui --version
+bots-ui 0.1.0 contract 1
+runtime contract: 1
+contract check: equal
+$ manifest
+wrote /private/tmp/claude-501/s/163054770548/scratchpad/008/release-dry/dist/bots-ui-manifest.json for aarch64-apple-darwin
+exit=0
+{
+  "schema": 1,
+  "name": "bots-ui",
+  "version": "0.1.0",
+  "contract": 1,
+  "commit": "35d301b310c",
+  "assets": {
+    "aarch64-apple-darwin": {
+      "file": "bots-ui-aarch64-apple-darwin",
+      "size": 2591392,
+      "sha256": "81cc0b68d5747f17533fa0f1c7ee6cc0b595e78e89b2092304a94c20d2d51d88"
+    }
+  }
+}
+$ verify
+verified bots-ui 0.1.0 aarch64-apple-darwin sha256 81cc0b68d5747f17533fa0f1c7ee6cc0b595e78e89b2092304a94c20d2d51d88
+exit=0
+$ printf yes | script -q /dev/null bots ui --download (BOTS_UI_RELEASE_URL=dist, throwaway skilled tree)
+^Dyes
+  download /private/tmp/claude-501/s/163054770548/scratchpad/008/release-dry/dist/bots-ui-manifest.json and /private/tmp/claude-501/s/163054770548/scratchpad/008/release-dry/dist/bots-ui-aarch64-apple-darwin
+  check its SHA-256 against the manifest and its contract against 1
+  install it at /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4bqSuNzKM8/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+Type yes to run them: bots: ui-download-declined: nothing downloaded
+exit=
+ls: /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4bqSuNzKM8/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui: No such file or directory
+(eval):12: no such file or directory: /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4bqSuNzKM8/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+$ tampered asset
+Type yes to run them: bots: ui-download-declined: nothing downloaded
+ls: /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.a6ybcmWEco/.skilled/skills/system-skilled-bots/runtime/bots-tui/target: No such file or directory
+$ expect: spawn bots ui --download, send yes at the prompt (after the reader fix)
+spawn node .skilled/bin/bots.cjs ui --download --skilled-tree /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dukovOOHTk
+  download /private/tmp/claude-501/s/163054770548/scratchpad/008/release-dry/dist/bots-ui-manifest.json and /private/tmp/claude-501/s/163054770548/scratchpad/008/release-dry/dist/bots-ui-aarch64-apple-darwin
+  check its SHA-256 against the manifest and its contract against 1
+  install it at /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dukovOOHTk/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+Type yes to run them: yes
+bots: bots-ui 0.1.0 (contract 1, aarch64-apple-darwin) verified sha256 81cc0b68d5747f17533fa0f1c7ee6cc0b595e78e89b2092304a94c20d2d51d88, installed at /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dukovOOHTk/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+exit=0
+$ installed binary --version
+bots-ui 0.1.0 contract 1
+$ tampered asset
+bots: ui-checksum-mismatch: aarch64-apple-darwin hashes to 2171d33fbaa8bb54c89f8833bf17820a1949dd92ebb6dd5943378081f3b9ad99, the manifest says 81cc0b68d5747f17533fa0f1c7ee6cc0b595e78e89b2092304a94c20d2d51d88; nothing installed
+exit=4
+ls: /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.SSPsUYpqHx/.skilled/skills/system-skilled-bots/runtime/bots-tui/target: No such file or directory

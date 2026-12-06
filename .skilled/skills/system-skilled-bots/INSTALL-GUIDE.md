@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.8.0
+version: 1.1.9.0
 ---
 
 # Skilled Bots Install Guide
@@ -59,7 +59,7 @@ By the end you have a `bots` command that runs a bot, one bot that has run and a
 | One executor CLI on `PATH` | `runtime.kind` is one of `cli-codex`, `cli-claude-code`, `cli-opencode`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness` or `cli-mistral-vibe`. Only `cli-codex`, `cli-cursor` and `cli-deepseek-harness` can write, and the others need `sandbox: read-only`. `native` is refused | Every run |
 | Rust | 1.92 or newer, the crate's `rust-version` | The terminal screen only |
 | Homebrew | Optional. `bots setup` and `bots channel setup` install a host tool only through `brew install <formula>`, and only after a typed yes. The three formulas are `signal-cli`, `cloudflared` and `rust`. With no brew the step prints `install <tool> from <page>, then run this again` | The Signal and WhatsApp channels and the screen build |
-| macOS | Schedules use launchd only. On another host the install stops at its lint step before any `launchctl` call, prints `bots: install-step-failed: lint exited null: nothing changed` and exits 1 | Schedules only |
+| macOS, or Linux with a systemd user manager | On macOS a schedule is a launchd job. On Linux the same install writes systemd user units: a service and a timer with `Persistent=true` for a cron bot, a path unit on the inbox for the drain job and a restarting service for a kept-alive job, all under `~/.config/systemd/user`, through `systemctl --user` and never root. The job document stays a property list under `~/.config/skilled-bots/jobs`. Desktop delivery still needs macOS | Schedules only |
 | `signal-cli`, `cloudflared` and an HTTPS tunnel | Only for Signal and WhatsApp. Signal reads a local `signal-cli` daemon on loopback. WhatsApp binds `127.0.0.1:8787` and the `tunnel:whatsapp` job runs `cloudflared` as the public side: the named `skilled-bots` tunnel by default, or a quick tunnel on request. The intake binds `127.0.0.1:47800` by default, and `bots schedule install intake:<provider>` keeps it running | The Signal and WhatsApp channels and the intake |
 
 Check the two tools every install needs:
@@ -315,6 +315,18 @@ Before the build, a tree with no crate folder prints `bots: ui-unavailable: no .
 
 At a terminal, with `cargo` on `PATH` and outside a bot run, `bots ui` offers the build first. It prints `  cargo build --release --locked --manifest-path <manifest>` and `Type yes to run them: `, and a typed yes runs the build and opens the screen.
 
+On macOS you can skip the build: `bots ui --download` installs the prebuilt screen from the release tagged `bots-ui-contract-1`, one release per payload contract, which the repository's `Bots UI Release` workflow publishes. Until that release exists the verb prints `bots: ui-download-failed` and the build stays the path. It prints what it will do and asks one typed yes:
+
+```text
+  download <release>/bots-ui-manifest.json and <release>/bots-ui-aarch64-apple-darwin
+  check its SHA-256 against the manifest and its contract against 1
+  install it at <path>/bots-tui/target/release/bots-ui
+Type yes to run them: yes
+bots: bots-ui 0.1.0 (contract 1, aarch64-apple-darwin) verified sha256 <hex>, installed at <path>
+```
+
+The binary lands only when the manifest holds a valid SHA-256 for your Mac, the bytes match it and the release speaks the CLI's contract. Otherwise it prints `bots: ui-checksum-mismatch`, `bots: ui-release-target-missing`, `bots: ui-contract-mismatch` or `bots: ui-download-failed`, installs nothing and exits 4. A no prints `bots: ui-download-declined: nothing downloaded`. Without a terminal or inside a bot run it prints `bots: ui-download-needs-terminal` and downloads nothing. On Linux there is no prebuilt binary, so build it with cargo. `BOTS_UI_RELEASE_URL` names a mirror or a folder that holds the same files.
+
 **Check:** the version line ends `contract 1`, the payload contract the CLI speaks. A different number prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` and exits 4, so run the build again.
 
 ### 3.8 Set up a messaging channel in one command (optional)
@@ -367,7 +379,7 @@ Documented, not run here. A channel setup needs a bot token, a phone or a hosted
 
 Three more parts are optional, and USER-GUIDE.md holds the steps for each.
 
-- A launchd schedule that fires a bot without you is [USER-GUIDE.md section 5](./USER-GUIDE.md), which covers `bots schedule install`.
+- A schedule that fires a bot without you is [USER-GUIDE.md section 5](./USER-GUIDE.md), which covers `bots schedule install`. It is a launchd job on macOS and a systemd user timer on Linux, installed the same way. On Linux the user manager runs a timer only while you are logged in, unless `loginctl enable-linger <you>` keeps it running, and a timer missed while the machine was off fires once at the next boot.
 - A chat client that answers a needs-you item from the chat where it was asked is [USER-GUIDE.md section 7](./USER-GUIDE.md), which covers `bots channel setup <channel>`.
 - The vault secret a channel reads is [USER-GUIDE.md section 9](./USER-GUIDE.md), which covers `bots secret set`.
 
@@ -648,7 +660,11 @@ Each row names the line you see, what produced it and the one thing that clears 
 |---|---|---|
 | `bots: ui-unavailable` | The Skilled tree you pointed at holds no `.skilled/skills/system-skilled-bots/runtime/bots-tui`, so there is no screen to build. The screen ships only in a source checkout. The line ends `Meanwhile bots status, bots activity, bots inbox and bots routines show the same data` | Run `bots ui --skilled-tree <path>` naming a source checkout |
 | `bots: ui-not-built` | The crate is there and the binary is not, so nothing has been built yet. The line ends with the same fallback sentence | Run `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
-| `bots: ui-contract-mismatch` | The binary speaks a payload contract the CLI does not, so the two cannot talk | Run `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` again |
+| `bots: ui-contract-mismatch` | The binary speaks a payload contract the CLI does not, so the two cannot talk. From `bots ui --download` it means the release was built for another contract, and nothing was installed | Run `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` again |
+| `bots: ui-checksum-mismatch` | The downloaded binary does not hash to the SHA-256 the release manifest names for your Mac, so it was not installed | Run `bots ui --download` again. If it repeats, build with cargo and report the release |
+| `bots: ui-release-target-missing` | No prebuilt screen exists for this machine: the release carries macOS binaries only | Build it with `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
+| `bots: ui-download-failed` | The manifest or the binary did not download, for example because no release exists yet for this contract | Build it with cargo, or set `BOTS_UI_RELEASE_URL` to a mirror |
+| `install-step-failed` on Linux with `systemctl` in the detail | The user manager refused a step, often because no systemd user session is running for this account | Log in with a session that starts `systemd --user`, or run `loginctl enable-linger <you>`, then install again |
 | `bots: identity-unknown` | The repository has no `identity` in `bots/config.json`, and neither `GITHUB_REPOSITORY` nor an origin remote gives one | Add `"identity": "owner/name"` to `bots/config.json` |
 | `isolation-undeclared` | A `BOT.md` declares no `isolation` and the config declares no `defaultIsolation`. The checker prints `FAIL: isolation-undeclared` and a run refuses it as `posture-refused` | Add `"defaultIsolation": "shared"` to `bots/config.json` |
 | `bots: <id> refused before dispatch (definition-unapproved)` | No approval is recorded for the definition, so an unattended run may not use it | Run `bots enable <id>` |

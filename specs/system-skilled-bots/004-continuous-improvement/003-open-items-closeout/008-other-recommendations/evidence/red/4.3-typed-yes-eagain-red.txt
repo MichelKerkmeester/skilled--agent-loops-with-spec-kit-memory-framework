@@ -1,0 +1,4 @@
+$ expect: spawn bots ui --download, send yes at the prompt (before the reader fix)
+Type yes to run them: yes
+bots: EAGAIN: resource temporarily unavailable, read
+exit=1
