@@ -1,7 +1,7 @@
 ---
 title: "BOT-082 -- Several chat turns, the history walk and the clear that keeps its line"
 description: "This scenario proves that three sends stack six messages under a climbing title and push the oldest line under the earlier marker, that Up in the empty composer recalls `three` then `two` and Down returns to `three`, that an edited recall sends as the new turn `three again`, that Ctrl+U clears a typed draft and the history keeps it as its newest line for Up to bring back, that a Ctrl+J draft of two lines sends as one turn with its line feeds kept, and that the read after exit counts ten messages with the two-line text stored whole."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-082 -- Several chat turns, the history walk and the clear that keeps its line
@@ -166,7 +166,7 @@ The welcome block stands between the title and the composer row, so the block ab
 
 ### Turn 5 -- a two-line draft sends as one turn with its line feeds kept
 
-- Action: press `Ctrl+U` once to empty the recalled line, then type `first line`, press `Ctrl+J`, type `second line`, and press `Enter`. Wait for the reply.
+- Action: press `Ctrl+U` once to empty the recalled line, then type `first line`, press `Ctrl+J`, type `second line`, and press `Enter`. Wait for the reply, then press `Esc` to leave typing and press `PgUp` twice.
 - Expected: the second `Ctrl+U` empties the composer without growing the history, because a line equal to the newest one is not kept twice. `Ctrl+J` inserts a line feed at the caret, so the composer draws the draft as two rows, the first after the prompt and the second hanging two columns in:
 
 ```text
@@ -193,7 +193,9 @@ The welcome block stands between the title and the composer row, so the block ab
   pb-chat · now
 ```
 
-- Expected: the marker counts the six messages the window gave up and names the newest operator line among them, `three`, after `PgUp`, and the window at rest draws no message without its mark. The top of the conversation stands two `PgUp` presses away: the first press leaves the marker counting the one message still above the window, `  ↑ 1 earlier message · PgUp · one`, and the second brings the conversation's first line, `❯ one`, into the window. The window is two rows short of full here, so two empty rows stand above the marker, between the pane's top rule and the first row of the window.
+- Expected: the marker counts the six messages the window gave up and names the newest operator line among them, `three`, after `PgUp`, and the window at rest draws no message without its mark. The window is two rows short of full here, so two empty rows stand above the marker, between the pane's top rule and the first row of the window.
+
+- Expected: `Esc` leaves typing and keeps the empty draft, so the composer's prompt row reads `❯ Enter to type` and the pane's title stays `pb-chat · one · 10 messages`. `PgUp` pages the transcript only at rest, so the top of the conversation stands two presses away: the first press leaves the marker counting the one message still above the window, `  ↑ 1 earlier message · PgUp · one`, and draws the reply to `one` above `❯ two`, and the second brings the conversation's first line, `❯ one`, into the window with no earlier marker above it.
 
 ### Turn 6 -- the screen is left and the conversation is counted
 
