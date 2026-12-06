@@ -122,6 +122,7 @@ import type { ExecutorKind } from '../../../system-deep-loop/runtime/lib/deep-lo
 import type { AgentsFile, BotDefinition, Delivery } from './definition.js';
 import type { DeliverySenders } from './delivery.js';
 import type { CommandBuilder, DispatchOutcome, KnownSecrets, SessionPhase, WorkingPlace } from './dispatch.js';
+import type { InjectionWarning } from './injection-scan.js';
 import type { RunChild } from './run-control.js';
 import type { BotWorktree } from './isolation.js';
 import type { MemoryType } from './memory.js';
@@ -202,6 +203,8 @@ export type RunRequest =
        * for it, or null when the evidence named no run.
        */
       recoveryOf?: string | null;
+      /** The injection rules the request text tripped at enqueue, written on the record. Absent when it tripped none. */
+      injectionWarnings?: InjectionWarning[];
     }
   | {
       kind: 'resume';
@@ -312,6 +315,8 @@ export interface RecordSeed {
   recoveryOf?: string | null;
   /** The queued request's event key. Absent in a lease side file written before runs carried it. */
   eventKey?: string | null;
+  /** The injection rules the queued request tripped. Absent when it tripped none. */
+  injectionWarnings?: InjectionWarning[];
   source: string;
   dispatchedAt: string;
   declared: BotDefinition['budget'];
@@ -451,6 +456,7 @@ function buildRecord(
       resumedItemId: seed.resumedItemId,
       eventKey: seed.eventKey ?? null,
       ...(seed.recoveryOf !== undefined ? { recoveryOf: seed.recoveryOf } : {}),
+      ...(seed.injectionWarnings !== undefined ? { injectionWarnings: seed.injectionWarnings } : {}),
       ...(seed.grant ? { grant: seed.grant } : {}),
     },
     dispatch: {
@@ -1191,6 +1197,7 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     firedSlot: request.kind === 'queued' ? request.firedSlot : null,
     eventKey: request.kind === 'queued' ? request.eventKey ?? null : null,
     ...(request.kind === 'queued' && request.recoveryOf !== undefined ? { recoveryOf: request.recoveryOf } : {}),
+    ...(request.kind === 'queued' && request.injectionWarnings !== undefined ? { injectionWarnings: request.injectionWarnings } : {}),
     source: request.kind === 'queued' ? request.source : request.kind === 'scheduled' ? SCHEDULE_SOURCE : request.kind,
     dispatchedAt: new Date().toISOString(),
     declared: definition?.budget ?? { maxIterations: 0, maxDurationMinutes: 0, timeoutSeconds: 0 },

@@ -13,33 +13,54 @@
     "trigger_phrases": [
       "other recommendations",
       "phase 8 other recommendations",
+      "systemd user timers",
+      "bots ui download",
+      "capability report",
+      "injection warnings",
       "other recommendations plan",
       "other recommendations tasks",
-      "other recommendations goal",
-      "other recommendations implementation summary"
+      "other recommendations acceptance",
+      "bots ui release publish hold",
+      "systemd backend acceptance",
+      "other recommendations goal"
     ],
     "key_topics": [
       "recommendations",
       "phase",
-      "plan",
-      "tasks",
-      "goal",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken",
-      "missing",
-      "inefficient",
-      "sentences"
+      "systemd",
+      "user",
+      "timers",
+      "bots",
+      "download",
+      "capability",
+      "report",
+      "injection",
+      "warnings",
+      "plan"
     ],
-    "importance_tier": "normal",
-    "status": "draft",
+    "importance_tier": "important",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      ".github/workflows/bots-ui-release.yml",
+      ".github/workflows/bots-runtime.yml",
+      "evidence/release-dry-run.txt",
+      "evidence/scenario-runs.md",
+      "evidence/r2/ui-release-red.txt",
+      "evidence/r2/gates.txt",
+      "evidence/r1/systemd-render-red.txt",
+      "evidence/r1/ui-release-red.txt",
+      "evidence/r1/gates.txt",
+      ".skilled/skills/system-skilled-bots/runtime/lib/injection-scan.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/systemd-seams.ts",
+      "evidence/red/4.3-typed-yes-eagain-red.txt"
     ],
     "entities": [
       {
@@ -61,6 +82,12 @@
         "source": "derived"
       },
       {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
@@ -73,13 +100,85 @@
         "source": "derived"
       },
       {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "bots-ui-release.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-ui-release.yml",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "release-dry-run.txt",
+        "kind": "file",
+        "path": "evidence/release-dry-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "ui-release-red.txt",
+        "kind": "file",
+        "path": "evidence/r2/ui-release-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "gates.txt",
+        "kind": "file",
+        "path": "evidence/r2/gates.txt",
+        "source": "derived"
+      },
+      {
+        "name": "systemd-render-red.txt",
+        "kind": "file",
+        "path": "evidence/r1/systemd-render-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "injection-scan.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/injection-scan.ts",
+        "source": "derived"
+      },
+      {
+        "name": "systemd-render.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts",
+        "source": "derived"
+      },
+      {
+        "name": "systemd-seams.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/systemd-seams.ts",
+        "source": "derived"
+      },
+      {
+        "name": "4.3-typed-yes-eagain-red.txt",
+        "kind": "file",
+        "path": "evidence/red/4.3-typed-yes-eagain-red.txt",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -107,105 +206,28 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Clean Architecture",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "CI kept four screen payloads equal to their source and left the chat transcript, the conversation list and the inbox with grants unchecked, so a runtime change could break the screen with both suites green",
     "created_at": "2026-12-05T14:20:23Z",
-    "last_save_at": "2026-12-05T14:20:27.264Z",
+    "last_save_at": "2026-12-06T08:14:18.011Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9fea1b04dfd319ba246051aedb66eea978f0609ee027a2bec0e9fba500f64d74",
+    "source_fingerprint": "sha256:35933334e64c8d7183f3cdec1c3c22daadf2d87128bf7ede9dfc364c52fd9e6d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "45edc2aa655f94339d76ae7268974f68c28e471fc5a7fac229f34c5a8991d6af",
-      "plan.md": "e12db5ee689eac5c14ff0156091c0674d3822dfdc4c81a2f55a6c8feeac52e0a",
-      "tasks.md": "a3645215099e8766762b7b206383257437f49e49fc4a898a1664c794912330b9",
-      "implementation-summary.md": "2d71fc4caa8f11a3375d4f2496354b34bc933c05943bb91ff6feef02700e13eb"
+      "spec.md": "d8fea9198e7f9789cb60c4e40b8f67814394e6bc682f139c5b335f2f8f5311eb",
+      "plan.md": "252affeb7841215b697625fad96095d6f080dac5811757dda139a27328baa130",
+      "tasks.md": "461c5aae668494577a7c3f704e410a8884d1252cf1d86689f8aeac55a427cf65",
+      "implementation-summary.md": "e1cc3cd9f4caab4692fece26870a89b3a077ebf2bee891e35633db6055cfa5c6"
     },
     "last_active_at": null
   }

@@ -1,0 +1,10 @@
+# Rendered by skilled bots from com.skilled.bots.acme-tool.drain.plist. Change it with bots schedule install, never by hand.
+[Unit]
+Description=skilled bots queue com.skilled.bots.acme-tool.drain
+
+[Path]
+DirectoryNotEmpty=/home/ada/.local/state/skilled-bots/acme-tool/requests/inbox
+Unit=com.skilled.bots.acme-tool.drain.service
+
+[Install]
+WantedBy=paths.target

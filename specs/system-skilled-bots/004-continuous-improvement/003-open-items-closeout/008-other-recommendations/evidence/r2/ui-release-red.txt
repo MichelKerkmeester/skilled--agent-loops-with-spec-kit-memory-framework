@@ -1,0 +1,74 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/ui-release.vitest.ts (15 tests | 3 failed) 5652ms
+     × asks gh attestation verify with the repo and the release workflow, and passes only on its exit 0 136ms
+     × refuses a gh that does not answer in time, installs nothing and leaves no private copy 5417ms
+     × asks one typed yes naming the download, the check and the place, then installs the verified binary 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > the build attestation check > asks gh attestation verify with the repo and the release workflow, and passes only on its exit 0
+AssertionError: expected 'attestation verify /private/var/folde…' to be 'attestation verify /private/var/folde…' // Object.is equality
+
+- Expected
++ Received
+
+- attestation verify /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-attest-uJ3zzW/bots-ui --repo acme/skilled --signer-workflow acme/skilled/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main
++ attestation verify /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-attest-uJ3zzW/bots-ui --repo acme/skilled --signer-workflow acme/skilled/.github/workflows/bots-ui-release.yml
+
+
+ ❯ tests/ui-release.vitest.ts:148:47
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > the build attestation check > refuses a gh that does not answer in time, installs nothing and leaves no private copy
+AssertionError: expected { ok: true, value: { …(3) } } to match object { ok: false, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "ui-attestation-timeout",
++   "ok": true,
+  }
+
+ ❯ tests/ui-release.vitest.ts:162:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > bots ui --download > asks one typed yes naming the download, the check and the place, then installs the verified binary
+AssertionError: expected '  download /private/var/folders/3c/zf…' to contain '--source-ref refs/heads/main'
+
+- Expected
++ Received
+
+- --source-ref refs/heads/main
++   download /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-release-IHls49/bots-ui-manifest.json and /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-release-IHls49/bots-ui-aarch64-apple-darwin
++   check its SHA-256 against the manifest and its contract against 1
++   check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml
++   install it at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-crate-QklB8o/target/release/bots-ui
++ bots: bots-ui 0.1.0 (contract 1, aarch64-apple-darwin) verified sha256 fa0cce8ab923e5f9befab6c4772a21ac3c46c2f1eb5b9bb7ec913c321b8fa0cb, installed at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-crate-QklB8o/target/release/bots-ui
++
+
+ ❯ tests/ui-release.vitest.ts:268:30
+    266|     expect(run.out.join('')).toContain(`check its SHA-256 against the …
+    267|     expect(run.out.join('')).toContain('check its build attestation wi…
+    268|     expect(run.out.join('')).toContain('--source-ref refs/heads/main');
+       |                              ^
+    269|     expect(run.out.join('')).toMatch(/bots: bots-ui 0\.1\.0 \(contract…
+    270|     expect(existsSync(bin)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  09:05:34
+   Duration  5.78s (transform 45ms, setup 0ms, import 61ms, tests 5.65s, environment 0ms)
+
+exit=1

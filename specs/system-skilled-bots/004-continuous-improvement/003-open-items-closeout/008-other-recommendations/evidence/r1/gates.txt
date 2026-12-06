@@ -1,0 +1,7 @@
+ Test Files  101 passed (101)
+      Tests  1882 passed (1882)
+   Duration  441.76s (transform 7.52s, setup 0ms, import 17.53s, tests 2618.03s, environment 4ms)
+npm test exit=0
+
+typecheck exit=0
+after a behaviour-neutral variable rename in bots-ui-release.cjs: npx vitest run tests/ui-release.vitest.ts -> 14 passed

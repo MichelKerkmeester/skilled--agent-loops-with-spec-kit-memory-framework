@@ -113,7 +113,7 @@ Every open item of the parity work ends built and tested, or recorded as decline
 | 5 | 005-logic-recommendations/ | Items 1.5 to 1.13 of `fable-review.md`, including the until-continuation (Q142) | Complete |
 | 6 | 006-terminal-ux-recommendations/ | Items 2.1 to 2.8 | Complete |
 | 7 | 007-terminal-visual-recommendations/ | Items 3.1 to 3.6; 3.4 from 107 columns and 3.5 as mocked (Q147); the six Q148 polish changes (Q149) and a design-led redesign at the ceiling of a terminal UI, approved on mockups first (Q150) | Complete |
-| 8 | 008-other-recommendations/ | Items 4.1 to 4.4 and 4.6 to 4.9, including the release binaries and systemd timers (Q142) | Pending |
+| 8 | 008-other-recommendations/ | Items 4.1 to 4.4 and 4.6 to 4.9, including the release binaries and systemd timers (Q142) | In Progress |
 | 9 | 009-docs-refresh/ | Item 4.5, the Activity frame, the chat flow, the "Do not adopt" record, the final screenshot refresh | Pending |
 | 10 | 010-final-gate-and-merge/ | Full gate, the merge into `main`, worktree removal | Pending |
 | 11 | 011-bot-identity-and-sessions/ | Session titles with rename (Q160), a unique `alias` per bot shown everywhere and addressable as `@alias` (Q161), an optional per-bot `AGENTS.md` before every run and chat (Q162). Built after 005 and 007, before 009 (Q159) | Pending |

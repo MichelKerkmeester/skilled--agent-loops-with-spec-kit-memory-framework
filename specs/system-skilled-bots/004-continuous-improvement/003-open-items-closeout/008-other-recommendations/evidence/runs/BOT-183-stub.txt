@@ -1,0 +1,26 @@
+LAUNCH: tmux new-session -d -s bp-capability-report-rows-stub env -i HOME=$HOME PATH=$PATH TERM=xterm-256color LLMGATEWAY_API_KEY=<redacted> bash --noprofile --norc -c \"cd /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime && VARIANT=stub bash /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/evidence/runs/BOT-183-stub.sh\"
+ENV:
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+SHLVL=1
+TERM=xterm-256color
+_=/usr/bin/env
+---
+variant: stub
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Ce961eGahp
+vitest: exit=0
+report: exit=1
+definition/bot-definition-contract          not run  automated 0/1  manual 1
+foundations/capability-report               pass     automated 1/1  manual 1
+requests/request-queue                      pass     automated 5/5  manual 1
+terminal-screen/terminal-screen             fail     automated 1/10  manual 1
+features 36: pass 2, fail 1, not run 33
+no results: 36 not run of 36
+no results: exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-cap run 20261206T071432Z-fbe72360 completed
+run: exit=0
+SCENARIO-DONE exit=0

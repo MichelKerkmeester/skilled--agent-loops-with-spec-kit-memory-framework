@@ -1,7 +1,7 @@
 ---
 title: "BOT-083 -- Switching bots in the chat gives each bot its own conversation"
 description: "This scenario proves that `Esc` then `b` opens the bot picker over the chosen bot with the rows `❯ pb-chat` and `  pb-two` under the note `  The bot you pick is the default bot of its own conversation.`, that `Enter` on `pb-two` draws `pb-two · 0 messages` on the pane's rule with its own empty block and `❯   Message pb-two`, that choosing `pb-chat` again brings its `❯ hi one` turns back under `pb-chat · 2 messages`, that `Esc` and `Ctrl+C` in the picker keep the bot chosen before, that a typed draft crosses the switch, and that a line beginning `@pb-two` sent to `pb-chat` appends its two turns to `pb-chat`'s conversation under `pb-two`."
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # BOT-083 -- Switching bots in the chat gives each bot its own conversation
@@ -253,7 +253,7 @@ pb-two · 2 messages
 - Action: with the draft cleared and `pb-two` chosen, press `b`, press `Up` once to `pb-chat`, press `Enter`, press `Enter` to take the keys, type `@pb-two hi there`, then press `Enter`.
 - Expected: in the screen `@` is an ordinary printable character with no key row of its own, and the operator's own turn draws as it was typed, never as markdown, so the draft and the turn both read `@pb-two hi there` (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:243`, `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:43`).
 - Expected: the routing happens at the send, in the CLI and not in the pane. The pane runs `bots chat pb-chat --message "@pb-two hi there"`, whose conversation is `pb-chat`, and the address parser splits the leading token, refuses a name with no `BOT.md` as `bot-unknown` and a bare `@pb-two` as `address-without-message`, and returns `pb-two` as the bot the message routes to while the address stays in the stored text (`.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:535`).
-- Expected: so the human line is appended to `pb-chat`'s conversation file with `"botId": "pb-two"`, `pb-two`'s run answers it, and the reply is appended to that same file with `"botId": "pb-two"`. The bot recorded as the last one chatted with is `pb-chat`, the conversation's own bot and not the addressed one (`.skilled/bin/bots.cjs:1357`).
+- Expected: so the human line is appended to `pb-chat`'s conversation file with `"botId": "pb-two"`, `pb-two`'s run answers it, and the reply is appended to that same file with `"botId": "pb-two"`. The bot recorded as the last one chatted with is `pb-chat`, the conversation's own bot and not the addressed one (`.skilled/bin/bots.cjs:1359`).
 - Expected: the title counts four and both new facts lines name `pb-two` while the title still names `pb-chat`, which is what tells the operator where the line went.
 
 ```text

@@ -190,6 +190,8 @@ const USAGE = [
   '  ui [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme <system|dark|light|mono>]',
   '                 open the terminal screen; the binary is built from .skilled/skills/system-skilled-bots/runtime/bots-tui',
   '                 with cargo build --release --locked, NO_COLOR draws it without colour',
+  '  ui --download   download the prebuilt macOS screen after a typed yes, install it only when its',
+  '                 SHA-256 matches the release manifest and its contract matches this CLI\'s',
   '                 and --ascii draws plain ASCII glyphs',
   '                 --bell rings the terminal bell when more items wait',
   '                 --bell-failed also rings it once for each failed run',
@@ -208,7 +210,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'download', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 // The themes the terminal screen's --theme takes, mirroring ThemeName::parse in the crate.
 const UI_THEMES = ['system', 'dark', 'light', 'mono'];
@@ -285,7 +287,7 @@ const VERB_SPECS = {
   routines: { ids: 0, options: ['json'] },
   runs: { ids: 2, options: ['json', 'all'] },
   workflow: { ids: 1, options: ['json'] },
-  ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'theme'] },
+  ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'theme', 'download'] },
   setup: { ids: 0, options: ['check', 'remove', 'json'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
@@ -2202,12 +2204,24 @@ function confirmChange(commands, io) {
 // One typed line, read a byte at a time so the read stops at the answer instead of swallowing the
 // bytes of whatever the operator types next. Echo stays on, because this line is an answer the
 // operator should see and never a stored value.
+// Reading process.stdin.isTTY opens a tty stream, which turns fd 0 non-blocking, so a read before
+// the operator types throws EAGAIN; the read then waits 50 ms and tries again.
 function readTerminalLine() {
   const fs = require('node:fs');
   const bytes = [];
   const one = Buffer.alloc(1);
+  const pause = new Int32Array(new SharedArrayBuffer(4));
   for (;;) {
-    const read = fs.readSync(0, one, 0, 1, null);
+    let read;
+    try {
+      read = fs.readSync(0, one, 0, 1, null);
+    } catch (error) {
+      if (error && error.code === 'EAGAIN') {
+        Atomics.wait(pause, 0, 0, 50);
+        continue;
+      }
+      throw error;
+    }
     if (read === 0 || one[0] === 0x0a) break;
     bytes.push(one[0]);
   }
@@ -3524,6 +3538,54 @@ function uiBuildOffer(io) {
   return status === 0 && require('node:fs').existsSync(io.bin);
 }
 
+// Where a release of the prebuilt screen lives: one tag per payload contract, so a download can
+// never fetch a binary built for another contract. BOTS_UI_RELEASE_URL names a mirror or, for a
+// test, a folder on disk.
+const UI_RELEASE_REPO = 'MichelKerkmeester/skilled-agent-harness_spec-driven-loops';
+const UI_RELEASE_BASE = `https://github.com/${UI_RELEASE_REPO}/releases/download`;
+// Only a binary this workflow built and attested from the main branch is installed.
+const UI_RELEASE_SIGNER = `${UI_RELEASE_REPO}/.github/workflows/bots-ui-release.yml`;
+const UI_RELEASE_REF = 'refs/heads/main';
+
+/**
+ * Download the prebuilt screen after one typed yes, at a terminal only.
+ *
+ * The release script fetches the manifest and this machine's binary, and installs the binary at
+ * the path the verb starts only when the release speaks this CLI's contract, its SHA-256 matches
+ * the manifest, which catches corruption, and gh attestation verify ties it to a build of the
+ * release workflow, which the manifest alone cannot. A no, a missing terminal, a bot run, a
+ * machine no release carries, a missing gh or a failed attestation installs nothing.
+ *
+ * @param {Object} io - The binary path, the env, the tty flag, the machine, the contract, the release base, the streams, the reader and, for tests, the attestation check or the gh path
+ * @returns {Promise<number>} 0 once the verified binary is in place, 4 on any refusal
+ */
+async function uiDownloadOffer(io) {
+  const release = require(path.join(__dirname, '..', 'skills', 'system-skilled-bots', 'scripts', 'bots-ui-release.cjs'));
+  const refuse = (reason, detail) => {
+    io.stderr.write(`bots: ${reason}: ${detail}\n`);
+    return 4;
+  };
+  if (isBotChild(io.env)) return refuse('ui-download-needs-terminal', 'a bot run cannot answer the typed yes; nothing downloaded');
+  if (io.tty !== true) return refuse('ui-download-needs-terminal', 'run bots ui --download at a terminal, where you can type yes; nothing downloaded');
+  const target = release.releaseTarget(io.platform, io.arch);
+  if (target === null) return refuse('ui-release-target-missing', `no prebuilt screen for ${io.platform} ${io.arch}; build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml`);
+  const base = io.base;
+  const commands = [
+    `download ${base}/${release.MANIFEST_NAME} and ${base}/${release.assetName(target)}`,
+    `check its SHA-256 against the manifest and its contract against ${io.contract}`,
+    `check its build attestation with gh attestation verify --repo ${UI_RELEASE_REPO} --signer-workflow ${UI_RELEASE_SIGNER} --source-ref ${UI_RELEASE_REF}`,
+    `install it at ${io.bin}`,
+  ];
+  if (!confirmChange(commands, { stdout: io.stdout, stderr: io.stderr, readLine: io.readLine ?? readTerminalLine })) {
+    return refuse('ui-download-declined', 'nothing downloaded');
+  }
+  const attest = typeof io.attest === 'function' ? io.attest : release.ghAttestationVerifier({ repo: UI_RELEASE_REPO, signerWorkflow: UI_RELEASE_SIGNER, sourceRef: UI_RELEASE_REF, gh: io.gh });
+  const done = await release.downloadAndVerify({ base, target, contract: io.contract, dest: io.bin, attest });
+  if (!done.ok) return refuse(done.reason, `${done.detail}; nothing installed`);
+  io.stdout.write(`bots: bots-ui ${done.value.version} (contract ${io.contract}, ${target}) verified sha256 ${done.value.sha256}, installed at ${done.value.path}\n`);
+  return 0;
+}
+
 // The screen is a separate binary, so this verb resolves it, refuses when it is
 // missing or speaks another payload contract, and only then hands over the
 // terminal. It never loads the runtime: a screen that cannot start must not
@@ -3544,6 +3606,20 @@ async function uiVerb(parsed) {
       return 4;
     }
     bin = path.join(crateDir, 'target', 'release', 'bots-ui');
+    if (parsed.options.download === true) {
+      const releaseBase = process.env.BOTS_UI_RELEASE_URL;
+      return uiDownloadOffer({
+        bin,
+        env: process.env,
+        tty: process.stdin.isTTY === true,
+        platform: process.platform,
+        arch: process.arch,
+        contract: await readPayloadContract(),
+        base: typeof releaseBase === 'string' && releaseBase !== '' ? releaseBase : `${UI_RELEASE_BASE}/bots-ui-contract-${await readPayloadContract()}`,
+        stdout: process.stdout,
+        stderr: process.stderr,
+      });
+    }
     if (!fs.existsSync(bin)) {
       const built = uiBuildOffer({
         bin,
@@ -3554,7 +3630,7 @@ async function uiVerb(parsed) {
         stderr: process.stderr,
       });
       if (!built) {
-        process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
+        process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, or on macOS download the checked release with bots ui --download. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
         return 4;
       }
     }
@@ -3886,4 +3962,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };
+module.exports = { parseArgs, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, uiDownloadOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };

@@ -1,0 +1,7 @@
+suite-lock: waited 325s
+ Test Files  101 passed (101)
+      Tests  1873 passed (1873)
+   Duration  439.63s (transform 5.16s, setup 0ms, import 15.35s, tests 2611.29s, environment 4ms)
+npm test exit=0
+
+typecheck exit=0

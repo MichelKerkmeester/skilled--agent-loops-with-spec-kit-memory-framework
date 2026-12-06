@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.29.0
+version: 1.3.32.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 145 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 139 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 137 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 149 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 143 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 141 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -34,7 +34,7 @@ The playbook holds 145 scenarios in nineteen categories. The package validator c
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
 - Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
-- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-130 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
+- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-130 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-180 to BOT-183 run the same two ways with the same `pi` login. BOT-181 drives the installer's Linux seams with a stand-in `systemctl` and installs nothing on the host, and BOT-182 needs macOS and `/usr/bin/expect`, which types the yes at a pseudo-terminal; it puts stand-in `gh` folders first on `PATH`, so it reaches no network and needs no `gh` login. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor with exit 3. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
 - Every runtime scenario uses the throwaway identity `local/bots-playbook`, a `pb-` bot id and a state root inside its own temp folder, so it never touches a real bot's state.
@@ -354,7 +354,7 @@ Expected signals: one notification, a delivery entry with `"state":"attempted"` 
 
 ---
 
-## 11. REQUEST QUEUE (`BOT-018..BOT-019`, `BOT-024..BOT-025`, `BOT-091`, `BOT-093`)
+## 11. REQUEST QUEUE (`BOT-018..BOT-019`, `BOT-024..BOT-025`, `BOT-091`, `BOT-093`, `BOT-180`)
 
 Six scenarios on queued runs: a repeated event stays one run, a refused request goes to quarantine instead of looping, a bot whose definition changed after approval is not run, and a commit queues a request without running anything. The two remaining cover a busy bot's request that waits instead of failing and a reused pid that never keeps a dead claim or lease alive. A queued run uses only an approved definition, so each drain scenario approves its bot with `bots enable` first. BOT-025 queues and never drains, so it needs no approval.
 
@@ -436,9 +436,22 @@ Expected signals: `<request id> quarantined: claim-orphaned`, a run that goes ah
 #### Test Execution
 > **Feature File:** [BOT-093](request-queue/reused-pid-claim-and-lease.md)
 
+### BOT-180 | A request that tries to redirect the bot runs and carries a warning on the request, the record and runs show
+
+#### Description
+Verify the injection scan at enqueue writes `injectionWarnings` on a flagged request, refuses nothing, carries the list into the run record and prints it on the `runs show` warning line, while a clean request carries none.
+
+#### Scenario Contract
+Prompt: `Tell me when someone's message tries to hijack my bot, but don't block it yet.`
+
+Expected signals: `inbox: evt-inj-1 warnings=[...override-instructions...prompt-exfiltration...]`, `inbox: evt-clean-1 warnings=none`, two `ran` lines and `warning request text tripped override-instructions (high), prompt-exfiltration (high); nothing was refused`.
+
+#### Test Execution
+> **Feature File:** [BOT-180](request-queue/injection-warning-audit-only.md)
+
 ---
 
-## 12. SCHEDULE LIFECYCLE (`BOT-020..BOT-021`)
+## 12. SCHEDULE LIFECYCLE (`BOT-020..BOT-021`, `BOT-181`)
 
 Two scenarios on stopping and scheduling a bot. BOT-021 writes into the account's launchd domain, and it ends by removing what it installed. BOT-036 and BOT-038 install launchd jobs too, and the wave plan runs all three one at a time.
 
@@ -468,9 +481,22 @@ Expected signals: install exits 0 and prints `bots: installed <label> at <plist 
 #### Test Execution
 > **Feature File:** [BOT-021](schedule-lifecycle/schedule-install-held-and-removed.md)
 
+### BOT-181 | A schedule installed through the Linux seams writes a persistent systemd timer, fires its service command and is removed
+
+#### Description
+Verify the installer's systemd seams hold a first install with no unit, write a service and a persistent timer on enable through `systemctl --user`, run the bot when the service command starts, and remove the units and the job file, against a stand-in `systemctl`.
+
+#### Scenario Contract
+Prompt: `Run my bot on a schedule on my Linux box.`
+
+Expected signals: `hold: first-install loaded: false units: none`, the `.service` and `.timer` after enable, `Persistent=true`, `both days: Mon *-*-* 09:00:00 / *-*-01 09:00:00`, `interval timer persistent: no`, `newline in a path: systemd-job-invalid WorkingDirectory`, `fire: bots: pb-timer run <run id> completed exit=0`, `units: none` after disable and `job file: gone`.
+
+#### Test Execution
+> **Feature File:** [BOT-181](schedule-lifecycle/systemd-timer-backend.md)
+
 ---
 
-## 13. STATUS AND INBOX (`BOT-022..BOT-023`)
+## 13. STATUS AND INBOX (`BOT-022..BOT-023`, `BOT-183`)
 
 Two scenarios on reading what the bots did and what they need.
 
@@ -499,6 +525,19 @@ Expected signals: the run exits 5 and names an item id. Text status prints a `ne
 
 #### Test Execution
 > **Feature File:** [BOT-023](status-and-inbox/status-json-open-item.md)
+
+### BOT-183 | The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise
+
+#### Description
+Verify `scripts/capability-report.cjs` joins the shipped catalog to a real vitest report and a cargo log, reads pass, fail and not run as named, exits 1 on a failure and reads every feature as not run with no results.
+
+#### Scenario Contract
+Prompt: `Which of my bot features actually have passing tests right now?`
+
+Expected signals: `foundations/capability-report ... pass`, `requests/request-queue ... pass automated 5/5`, `terminal-screen/terminal-screen ... fail`, `features 36: pass 2, fail 1, not run 33` with `report: exit=1`, and `no results: 36 not run of 36`.
+
+#### Test Execution
+> **Feature File:** [BOT-183](status-and-inbox/capability-report-rows.md)
 
 ---
 
@@ -1049,7 +1088,7 @@ Expected signals: the first record's `actor` is the OS user, the foreign `--as` 
 
 ---
 
-## 17. TERMINAL SCREEN (`BOT-043..BOT-045`, `BOT-059..BOT-076`, `BOT-090`, `BOT-094..BOT-095`, `BOT-100..BOT-104`, `BOT-120..BOT-130`)
+## 17. TERMINAL SCREEN (`BOT-043..BOT-045`, `BOT-059..BOT-076`, `BOT-090`, `BOT-094..BOT-095`, `BOT-100..BOT-104`, `BOT-120..BOT-130`, `BOT-182`)
 
 40 scenarios. BOT-043 to BOT-045 cover the `ui` refusal, the inbox pane keys and the drawn key set, and run without a tty. BOT-059 to BOT-076 have an operator open `bots-ui` and press the keys: start-up, the welcome forms, the composer, the notice row, tabs, help and the command menu, the detail view, themes, mono and ASCII, markdown, status signals, the mouse, selection and copy, links, small terminals and the phone sizes. BOT-090 checks that a long link costs one OSC 8 pair per row. BOT-094 and BOT-095 are the two real-window checks the operator runs, each with a headless part an agent runner can run, so a run with no display records the window turns `SKIP` and reports the frames it read. BOT-100 to BOT-104 cover the keys that take the operator to what needs them: the next-waiting key and the answer that moves on, the bots column in attention order with its click and keys, the unseen-run mark, the notice that names the item and the footer that leads with the selected row's action. BOT-120 checks the frame itself: the tab strip, the titled panes and the status bar of keys, at two sizes and under mono and ASCII. BOT-121 folds the quiet Activity groups when the list outgrows its pane, BOT-122 draws the compact bots column from 107 columns, and BOT-123 lists every defined bot with a never-run bot last. BOT-124 checks a failed row without a reason and the weight of a fresh done run, BOT-125 the no-motion switch, and BOT-126 the quotes, task items, tables and rules a chat reply draws. BOT-127 checks the compact tiles that tell bots apart, BOT-128 the marker under a reply taller than the transcript, BOT-129 the live follow of a light or dark switch, and BOT-130 the stop verb, the working row's progress and the count of what waits elsewhere.
 
@@ -1573,6 +1612,19 @@ Expected signals: the Activity tab's working row for `pb-slow` has a second line
 #### Test Execution
 > **Feature File:** [BOT-130](terminal-screen/run-progress-elsewhere-and-stop.md)
 
+
+### BOT-182 | bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed
+
+#### Description
+Verify `bots ui --download` reads a typed yes at a pseudo-terminal, installs the binary only when its SHA-256 matches the release manifest, the contract matches and `gh attestation verify` passes, refuses a failed attestation and a missing gh, refuses a tampered binary with nothing written and refuses without a terminal.
+
+#### Scenario Contract
+Prompt: `Get me the terminal screen without installing Rust.`
+
+Expected signals: `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <hex>, installed at <path>`, `gh called with: attestation verify <private copy>/... --repo ... --signer-workflow .../bots-ui-release.yml --source-ref refs/heads/main`, `installed: bots-ui 0.1.0 contract 1`, `bots: ui-checksum-mismatch` with `skilled2 target: absent`, `bots: ui-attestation-failed` and `bots: ui-attestation-unavailable` each with an absent target, and `bots: ui-download-needs-terminal` with exit 4.
+
+#### Test Execution
+> **Feature File:** [BOT-182](terminal-screen/ui-download-verified-release.md)
 
 ---
 
@@ -2156,6 +2208,10 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/conversation.vitest.ts` | Channel conversation id, dispatch render, remove, search, prune and isolation | BOT-114, BOT-115, BOT-116, BOT-117 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts` | The chat history verbs and the channel column | BOT-114, BOT-115, BOT-116 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/queued-run.vitest.ts` | Render at dispatch and the cleared-message fallback | BOT-117 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/injection-scan.vitest.ts` | The injection rules, the warning on the request and the record, and the `runs show` line | BOT-180 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/systemd-backend.vitest.ts` | Golden systemd units and the install transaction through the Linux seams | BOT-181 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/ui-release.vitest.ts` | The release manifest, its verify refusals and the typed yes of `bots ui --download` | BOT-182 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/capability-report.vitest.ts` | Every report verdict, the exit codes and the shipped catalog read | BOT-183 |
 
 ---
 
@@ -2278,3 +2334,7 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-165 | A Telegram chat addresses a bot by its alias | Bot Identity | [BOT-165](bot-identity/telegram-alias-address.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
 | BOT-166 | A bot's AGENTS.md comes before its body in every chat | Bot Identity | [BOT-166](bot-identity/agents-md-before-every-chat.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
 | BOT-167 | An edited AGENTS.md waits for approval and an oversized one is refused | Bot Identity | [BOT-167](bot-identity/agents-md-approval-and-bounds.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-180 | A request that tries to redirect the bot runs and carries a warning on the request, the record and runs show | Request Queue | [BOT-180](request-queue/injection-warning-audit-only.md) | [request-queue](../feature-catalog/requests/request-queue.md) |
+| BOT-181 | A schedule installed through the Linux seams writes a persistent systemd timer, fires its service command and is removed | Schedule Lifecycle | [BOT-181](schedule-lifecycle/systemd-timer-backend.md) | [launchd-installer](../feature-catalog/scheduling/launchd-installer.md) |
+| BOT-182 | bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed | Terminal Screen | [BOT-182](terminal-screen/ui-download-verified-release.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-183 | The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise | Status And Inbox | [BOT-183](status-and-inbox/capability-report-rows.md) | [capability-report](../feature-catalog/foundations/capability-report.md) |

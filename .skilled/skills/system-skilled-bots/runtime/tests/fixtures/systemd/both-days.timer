@@ -1,0 +1,12 @@
+# Rendered by skilled bots from com.skilled.bots.acme-tool.digest.0.plist. Change it with bots schedule install, never by hand.
+[Unit]
+Description=skilled bots schedule com.skilled.bots.acme-tool.digest.0
+
+[Timer]
+OnCalendar=Mon *-*-* 09:00:00
+OnCalendar=*-*-01 09:00:00
+Persistent=true
+Unit=com.skilled.bots.acme-tool.digest.0.service
+
+[Install]
+WantedBy=timers.target

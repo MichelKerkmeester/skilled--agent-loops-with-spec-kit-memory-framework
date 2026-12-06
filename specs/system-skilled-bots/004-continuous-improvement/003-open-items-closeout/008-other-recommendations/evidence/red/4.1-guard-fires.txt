@@ -1,0 +1,4 @@
+$ frozen chat-list shape lacks $.conversations[].titleSource, PAYLOAD_CONTRACT still 1
+     × keeps every payload on its frozen shape while PAYLOAD_CONTRACT stays the same 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)

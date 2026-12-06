@@ -1,0 +1,15 @@
+# Rendered by skilled bots from com.skilled.bots.acme-tool.digest.0.plist. Change it with bots schedule install, never by hand.
+[Unit]
+Description=skilled bots job com.skilled.bots.acme-tool.digest.0
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ada/repo
+Environment="XDG_STATE_HOME=/home/ada/.local/state"
+Environment="SKILLED_BOTS_STATE_ROOT=/home/ada/.local/state/skilled-bots"
+Environment="SKILLED_BOTS_IDENTITY=acme/tool"
+Environment="SKILLED_BOTS_OPERATOR=ada"
+Environment="SKILLED_BOTS_SCHEDULED_FIRE=1"
+ExecStart="/usr/bin/node" "/home/ada/skilled/.skilled/bin/bots.cjs" "run" "digest" "--schedule-index" "0" "--repo" "/home/ada/repo" "--skilled-tree" "/home/ada/skilled"
+StandardOutput=append:/home/ada/.local/state/skilled-bots/acme-tool/logs/job.log
+StandardError=append:/home/ada/.local/state/skilled-bots/acme-tool/logs/job.log

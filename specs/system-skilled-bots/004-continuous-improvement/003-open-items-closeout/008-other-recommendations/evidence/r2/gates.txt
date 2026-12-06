@@ -1,0 +1,6 @@
+ Test Files  101 passed (101)
+      Tests  1883 passed (1883)
+   Duration  424.61s (transform 6.57s, setup 0ms, import 15.54s, tests 2504.05s, environment 4ms)
+npm test exit=0
+
+typecheck exit=0

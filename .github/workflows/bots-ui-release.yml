@@ -1,0 +1,148 @@
+name: Bots UI Release
+
+# The terminal screen is a Rust binary, so a host without cargo could not run it.
+# The build job compiles the two macOS binaries, writes a manifest with each
+# one's SHA-256 and the payload contract they speak, and checks every asset with
+# the same verify call `bots ui --download` makes. It holds a read-only token.
+# It runs only when a maintainer starts it. A start with publish left false is a
+# dry run: the files are kept as a workflow artifact and nothing is released.
+# A start with publish true also runs the publish job, the only one with write,
+# id-token and attestation permissions: it records a GitHub build attestation
+# per binary, which `bots ui --download` checks with gh attestation verify
+# against this workflow, and uploads the files to the release tagged
+# bots-ui-contract-<n>, one tag per contract.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Upload the checked binaries and manifest to the bots-ui-contract-<n> release'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and check the prebuilt screen
+    if: vars.SKILLED_CI != 'off'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      contract: ${{ steps.meta.outputs.contract }}
+      version: ${{ steps.meta.outputs.version }}
+    env:
+      CRATE: .skilled/skills/system-skilled-bots/runtime/bots-tui
+      RELEASE_SCRIPT: .skilled/skills/system-skilled-bots/scripts/bots-ui-release.cjs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Install the pinned Rust toolchain with both macOS targets
+        uses: dtolnay/rust-toolchain@3334128f4a3bea6d0d6718ee50ff473f7f275e31 # dtolnay/rust-toolchain@1.92.0
+        with:
+          toolchain: 1.92.0
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+
+      - name: Build both release binaries
+        run: |
+          set -euo pipefail
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cargo build --release --locked --target "$target" --manifest-path "$CRATE/Cargo.toml"
+          done
+
+      # The binary reports its contract in its first --version line. A binary that speaks another
+      # contract than the runtime's PAYLOAD_CONTRACT must never reach a release.
+      - name: Read the version and the contract, and check them against the runtime
+        id: meta
+        run: |
+          set -euo pipefail
+          line="$("$CRATE/target/aarch64-apple-darwin/release/bots-ui" --version | head -n 1)"
+          contract="${line##* contract }"
+          version="$(echo "$line" | awk '{print $2}')"
+          runtime="$(sed -n 's/^export const PAYLOAD_CONTRACT = \([0-9][0-9]*\);$/\1/p' .skilled/skills/system-skilled-bots/runtime/lib/contract.ts)"
+          echo "binary: $line, runtime contract: $runtime"
+          test -n "$contract" && test "$contract" = "$runtime"
+          echo "contract=$contract" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Write the manifest and verify every asset against it
+        env:
+          CONTRACT: ${{ steps.meta.outputs.contract }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cp "$CRATE/target/$target/release/bots-ui" "dist/bots-ui-$target"
+          done
+          node "$RELEASE_SCRIPT" manifest --version "$VERSION" --contract "$CONTRACT" --commit "$COMMIT" --out dist \
+            "aarch64-apple-darwin=dist/bots-ui-aarch64-apple-darwin" "x86_64-apple-darwin=dist/bots-ui-x86_64-apple-darwin"
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            node "$RELEASE_SCRIPT" verify --manifest dist/bots-ui-manifest.json --asset "dist/bots-ui-$target" --target "$target" --contract "$CONTRACT"
+          done
+          cat dist/bots-ui-manifest.json
+
+      - name: Keep the checked files as a workflow artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bots-ui-release
+          path: dist/
+          retention-days: 14
+
+  publish:
+    name: Attest and publish to the contract's release
+    needs: build
+    if: inputs.publish && vars.SKILLED_CI != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The only job that can write: the release upload, the OIDC token the attestation
+    # is signed with, and the attestation store.
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Fetch the checked files from the build job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bots-ui-release
+          path: dist
+
+      # One provenance attestation per binary, signed by this workflow. bots ui --download
+      # refuses a binary that gh attestation verify does not tie to it.
+      - name: Attest each binary's build
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/bots-ui-aarch64-apple-darwin
+            dist/bots-ui-x86_64-apple-darwin
+
+      # Rollback: delete the bots-ui-contract-<n> release and its tag (gh release delete
+      # bots-ui-contract-<n> --cleanup-tag --yes); bots ui --download then refuses with
+      # ui-download-failed and building with cargo stays the path.
+      - name: Publish to the contract's release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: bots-ui-contract-${{ needs.build.outputs.contract }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --prerelease --target "$GITHUB_SHA" \
+              --title "bots-ui $VERSION (payload contract ${TAG##*-})" \
+              --notes "Prebuilt terminal screen for macOS. Install it with bots ui --download, which checks each binary's SHA-256 against bots-ui-manifest.json and its build attestation with gh attestation verify."
+          fi

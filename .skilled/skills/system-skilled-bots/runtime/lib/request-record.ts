@@ -16,14 +16,18 @@
 // for which event a start takes. The seen marker names the request, its source
 // and when it was enqueued, so a prune can tell a source that signs a timestamp
 // from one that does not. A request that must wait carries a not-before time,
-// the earliest instant a pass may run it.
+// the earliest instant a pass may run it. The request text is scanned here
+// for an attempt to redirect the bot, and the rules it trips ride on the
+// record as warnings that refuse nothing.
 
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
 
+import { isInjectionWarningList, scanInboundText } from './injection-scan.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
 import { isSafeSegment } from './state-root.js';
 
+import type { InjectionWarning } from './injection-scan.js';
 import type { Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -81,6 +85,8 @@ export interface QueuedRequest {
    * when each recovery of this request was queued, so a day holds at most two. Absent on any other request.
    */
   recovery?: { runId: string | null; at: string[] } | null;
+  /** The injection rules the request text tripped at enqueue, audit only. Absent when it tripped none. */
+  injectionWarnings?: InjectionWarning[];
 }
 
 /** The fields a caller gives to build one request. */
@@ -121,6 +127,7 @@ const RECORD_KEYS = [
   'waitCause',
   'conversationId',
   'recovery',
+  'injectionWarnings',
 ] as const;
 
 /** A lower-case word, so `<source>:<event id>` always splits at its first colon. */
@@ -248,6 +255,7 @@ export function buildRequest(input: RequestInput): Result<QueuedRequest> {
     : deriveIdempotencyKey({ source: input.source, eventId: input.eventId ?? null, key: input.key ?? null });
   if (!key.ok) return key;
 
+  const warnings = scanInboundText(input.prompt ?? '');
   const record: QueuedRequest = {
     schemaVersion: 1,
     id: requestIdFor(input.workflowId, key.value),
@@ -263,6 +271,7 @@ export function buildRequest(input: RequestInput): Result<QueuedRequest> {
     delivery: input.delivery ?? null,
     attempts: 0,
     ...(input.conversationId !== undefined && input.conversationId !== null ? { conversationId: input.conversationId } : {}),
+    ...(warnings.length > 0 ? { injectionWarnings: warnings } : {}),
   };
   return validateRequest(record);
 }
@@ -324,6 +333,7 @@ export function validateRequest(raw: unknown): Result<QueuedRequest> {
   if (raw.waitCause !== undefined && raw.waitCause !== null && (typeof raw.waitCause !== 'string' || !SOURCE_PATTERN.test(raw.waitCause))) {
     return { ok: false, reason: 'request-field-invalid', detail: 'waitCause' };
   }
+  if (!isInjectionWarningList(raw.injectionWarnings)) return { ok: false, reason: 'request-field-invalid', detail: 'injectionWarnings' };
   if (raw.id !== requestIdFor(raw.workflowId, raw.idempotencyKey)) return { ok: false, reason: 'request-id-mismatch' };
   return { ok: true, value: raw as unknown as QueuedRequest };
 }
