@@ -1,0 +1,220 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-048-stub/block.sh (tmux -L bp-BOT-048-stub, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-048-stub,34456,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27/state/memory/shared.md (1 of 60 entries, 95 of 3600 bytes)
+exit=0
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27/state/local%2Fbots-playbook/memory/pb-ask.md (1 of 60 entries, 100 of 3600 bytes)
+exit=0
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27/state/memory/shared.md (1 of 60 entries, 95 of 3600 bytes)
+	35451882	general	2026-12-06	michelkerkmeester	bots remember	The release notes ship on Friday.
+exit=0
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27/state/local%2Fbots-playbook/memory/pb-ask.md (1 of 60 entries, 100 of 3600 bytes)
+	29ec9327	feedback	2026-12-06	michelkerkmeester	bots remember	Prefer short paragraphs in the notes.
+exit=0
+{"version":1,"botId":null,"path":"/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27/state/memory/shared.md","entries":[{"index":1,"id":"35451882","type":"general","date":"2026-12-06","actor":"michelkerkmeester","source":"bots remember","text":"The release notes ship on Friday."}],"entryCount":1,"byteCount":95,"skippedLines":0}
+exit=0
+keys: version,botId,path,entries,entryCount,byteCount,skippedLines
+entryCount: 1 byteCount: 95 skippedLines: 0
+first id: 35451882
+id: 35451882
+bots: entry 35451882 forgotten from /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27/state/memory/shared.md (0 of 60 entries, 0 of 3600 bytes)
+exit=0
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.NCuoI4cx27/state/memory/shared.md (0 of 60 entries, 0 of 3600 bytes, 1 line skipped)
+exit=0
+bots: --forget takes an entry id
+usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
+
+verbs:
+  run <id> [--schedule-index <n>] [--as <name>]
+                 run one bot now, in the shared checkout or, for a worktree
+                 bot, in its own worktree; only the installed schedule passes
+                 --schedule-index, so the run records the slot it fired for
+  disable <id>   stop every run of a bot until enabled, and its installed schedule
+  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
+  pause <id>     hold a bot's runs after the lease until resumed
+  resume <id>    lift a pause (not the resume of a parked run)
+  inbox [--json] [--all]
+  inbox --json --with <status,activity,routines>
+                 list open and expired needs-you items, each with the kind of
+                 action it approves, the rung that made the bot ask and the
+                 scope granted; --all adds the answered ones, --json prints one document
+  enqueue <id> --source <name> (--event-id <id> | --key <key>)
+                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
+                 queue one run request; an event sent twice is a duplicate
+  enqueue --git-commit <sha>
+                 queue one request per bot with a git-hook trigger, when
+                 bots/config.json sets gitHookTrigger (the post-commit hook)
+  drain [--scheduled]
+                 claim every queued request once, run it, and route the outcome;
+                 --scheduled backs off after a setup fault (the drain job uses it)
+  schedule install <id> [--full-access] [--port <n>] [--team <id>]
+                 install a cron bot's schedule, held disabled until bots enable;
+                 the id drain installs this repository's queue-drain job
+                 the id listen:<channel> a kept-alive listener for that channel
+                 and the id intake:<provider> a kept-alive webhook listener
+                 that binds --port, from 1024 to 65535, else the port its last install
+                 recorded, else 47800; a port another installed intake holds is refused
+                 --team names the ClickUp team intake:clickup polls on a bot's poll start, kept on reinstall
+                 --full-access lets a definition's danger-full-access sandbox run
+                 and needs a tty
+  schedule uninstall <id>
+                 remove a schedule and sweep this repository's orphaned ones
+  schedule preview <id>
+                 print a cron bot's next five fire times in the local zone; writes nothing
+  answer <item-id> <text> [--as <name>] [--scope once|deny|always] [--expires <hours>]
+                 answer a needs-you item and queue the run that continues it, or
+                 confirm or reject a memory or skill proposal, or dismiss a failure
+                 notice; --as records who answered
+                 and needs a tty unless it is you; --scope records what the
+                 answer grants, once or deny, and a NO with no --scope records
+                 deny; --scope always approves the item once and lets its bot
+                 act on that kind of action without asking for --expires hours,
+                 1 to 24, which it needs; conversation is refused grant-scope-unsupported
+  grants list [--json]
+                 list each live standing grant with its bot, kind and expiry
+  grants revoke <grant-id>
+                 end one standing grant now, so its bot asks again; both grant
+                 verbs are refused inside a bot run
+  skill propose <run-id> [--name <skill-name>]
+                 write a draft SKILL.md and a proposal.json from one finished run
+                 into the state root and raise one review item to answer with
+                 confirm or reject; --name defaults to the run's bot id, and a
+                 confirm installs the draft as .skilled/skills/<name>/SKILL.md
+  chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]
+                 talk to a bot: each message is one run, and its reply is the next
+                 line of the conversation file. With neither option it opens a loop
+                 that /exit or /quit leaves. --message - reads the text from stdin,
+                 and a message that starts with @<bot-id> or @<alias> goes to that bot
+  chat <id> --rename <title> [--conversation <name>]
+                 give one conversation the title its list shows; without one a
+                 conversation is called by its first message. A reset, a delete or
+                 a prune drops the title with the conversation
+  chat <id> --search <text> [--json]
+                 print every stored message of the bot's conversations that holds
+                 the text, literal and ignoring case, newest first
+  chat <id> (--reset | --delete) [--conversation <name>]
+                 remove one conversation's file; memory is never touched
+  chat <id> --prune --older-than <days>
+                 remove every conversation of the bot whose newest message is older
+                 than the given whole number of days; nothing expires on its own.
+                 --reset, --delete and --prune are refused inside a bot run
+  remember <fact> [--bot <id>] [--type <type>] [--as <name>]
+                 add one fact to the shared memory file, or with --bot to that
+                 bot's own; --type is user, general, feedback or reference
+  remember --list [--bot <id>] [--json]
+                 list the facts with their ids; --json prints one document
+  remember --forget <entry-id> [--bot <id>]
+                 remove the fact whose id --list printed
+  channel link <channel> [--secret <name>] [--as <name>]
+                 print a one-time code that a chat sends back to link itself to
+                 you, or with --as to a roster member, which needs a tty unless
+                 it is you; the channel is telegram, slack, signal or whatsapp and
+                 --secret names the vault secret it reads, the channel name by default
+  channel unlink <channel>
+                 switch a channel off and remove its linked chats
+  channel roster add <name> [--role owner|member]
+  channel roster remove <name>
+  channel roster list
+                 the only way to write operators.json, who may answer from a chat;
+                 --role defaults to member and an owner add replaces the owner
+  channel list [--json]
+                 each configured channel with its linked chats, queued sends and listener,
+                 then one held line per chat holding a prompt and one notApprover line
+                 per actor a chat refused; --json prints one document
+  channel send <channel> <conversation> <text>
+                 queue one test message to a linked chat and send it now
+  channel drain
+                 send every due queued message once; exits 1 when one failed or may
+                 have landed, and never resends a message that may have landed
+  channel listen <channel>
+                 run one transport until stopped: telegram, slack, signal, whatsapp or terminal
+  channel setup <channel> [--check [--json]] [--remove] [--secret <name>] [--as <name>]
+                 [--tunnel quick|named|own] [--hostname <host>]
+                 take a channel from nothing to a linked chat: store its secrets, start its jobs
+                 and link this terminal's operator, asking a typed yes before any install;
+                 --check reports each step and changes nothing, --remove undoes what setup did
+  setup [--check [--json]] [--remove]
+                 set this repository up for bots in one guided run: the runtime
+                 dependencies, the state root, bots/config.json, a first bot from
+                 a recipe and the drain job, then the screen and channel offers,
+                 each host change after a typed yes; --check reports each step
+                 and changes nothing, --remove undoes what setup did
+  intake listen <provider> [--port <n>] [--secret <name>] [--team <id>]
+                 run one webhook listener on 127.0.0.1 until stopped, for clickup, github
+                 or linear; --port defaults to 47800 and --secret names the vault secret
+                 that signs each event, <provider>-webhook by default
+                 --team, for clickup only, polls that team on the slots of each bot's poll start
+  secret set <name> [--store keychain|file]
+                 store one secret in the vault, read from a prompt with echo off,
+                 or one piped line, and never from an argument; --store picks
+                 the keychain or a 0600 file, the keychain by default when the host has one
+  secret list    print each stored name, its store and when it was set, never a value
+  secret forget <name>
+                 remove a secret from the vault and from both stores
+  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
+                 show every installed bot, its last run and delivery, and open
+                 needs-you items, from the status index; --rebuild rebuilds the
+                 index from run records, --unregister hides an identity's rows
+                 and deletes nothing, --all shows hidden identities too
+  activity [--json] [--explain <bot>]
+                 what every bot is doing, grouped: needs you, working, scheduled,
+                 done, stopped, failed and recurring, and --json prints one document;
+                 --explain prints one bot's rows with why each is where it is
+  stop <bot>     end the bot's run in flight: its child's process group is ended and
+                 the record says stopped-by-operator; exits 4 when nothing runs
+  routines [--json]
+                 every bot with a routine block: its start, what it does, its
+                 outcome, the switch it reads as and its failure streak
+  runs [--json]
+                 every run record newest first: when it was dispatched, the
+                 repository, bot, run, exit, duration and cost, read-only
+  runs show <run-id> [--json] [--all]
+                 what one run did: its exit, delivery, kept worktree and answer, read-only;
+                 a run of this repository unless --all, and refused inside a bot run
+  workflow check [--json]
+                 check the workflow files under bots/ with the definition checker,
+                 read-only, and print only their lines; --json prints one document
+  workflow approve <workflow-id> [--json]
+                 approve one workflow file by its sha256 under the state root, so the
+                 drain follows its chain until the file changes; refused inside a bot run
+  ui [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme <system|dark|light|mono>]
+                 open the terminal screen; the binary is built from .skilled/skills/system-skilled-bots/runtime/bots-tui
+                 with cargo build --release --locked, NO_COLOR draws it without colour
+  ui --download   download the prebuilt macOS screen after a typed yes, install it only when its
+                 SHA-256 matches the release manifest and its contract matches this CLI's
+                 and --ascii draws plain ASCII glyphs
+                 --bell rings the terminal bell when more items wait
+                 --bell-failed also rings it once for each failed run
+                 the mouse is captured, so the wheel scrolls and a click acts as its key;
+                 --no-mouse leaves the mouse to the terminal (--mouse is still accepted)
+                 --no-motion draws no animation, as BOTS_NO_MOTION=1 does
+                 --theme opens in that theme, system by default; NO_COLOR still wins
+
+exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
+
+approvals: a bot asks before an action in this order, and the first answer wins:
+  1. a kind of action: pay, credentials, delete, send, share or post
+  2. a rule, 3. auto-review, 4. extra vigilant
+rungs 2 to 4 are not implemented, because no store supplies them.
+exit=2
+bots: memory-entry-unknown: 0000beef
+exit=2
+       0
+SCENARIO-DONE exit=0

@@ -1,7 +1,7 @@
 ---
 title: "BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps"
-description: "This scenario proves that one chat send answered with a long markdown document draws its heading, nested bullets, ordered items, task items and fenced code as structure rather than as markers, that the window ends on the reply's newest row, that `Up` and `PgUp` scroll it while `↑ 1 earlier message · PgUp` and `↓ Jump to bottom · End` name the two ends and `End` returns, and that a narrower terminal rewraps the reply with the bullet hangs kept."
-version: 1.0.3.0
+description: "This scenario proves that one chat send answered with a long markdown document draws its heading, nested bullets, ordered items, task ticks and fenced code as structure rather than as markers, that the 120-column window ends on the reply's newest row, that a reply taller than the window shows from its start and names the lines it hides on its last row, that `Up` and `PgUp` scroll it while `↑ 1 earlier message · PgUp · how is the rollout tracked?` and `↓ Jump to bottom · End` name the two ends and `End` returns it, and that a narrower terminal rewraps the reply with the bullet hangs kept."
+version: 1.0.4.0
 ---
 
 # BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps
@@ -12,23 +12,23 @@ This document is the execution contract for `BOT-079`. It names the keys, the ro
 
 ## 1. OVERVIEW
 
-The operator builds the release binary, makes a throwaway world holding one chat bot, and writes the stand-in executor's answer from the crate's `markdown-every-block` fixture, so the next send is answered with that file's second bot message: `### Worker Queue Rollout`, one paragraph, three bullets with one nested under the first, three ordered items, a three-item task list and one fenced `bash` block. The operator opens the screen at 120 columns by 44 rows, types `how is the rollout tracked?` and presses `Enter`. The reply lands and draws as structure: the heading without its hashes, the sheet's `◦` in place of every bullet and task marker, the ordered rows keeping their own numbers, and the fenced line as one code row with no fence of its own. The operator resizes the terminal to 80 columns by 24 rows, scrolls with `Up` and `PgUp` until the jump marker stands over the composer, returns with `End`, and resizes once more to 60 columns by 24 rows, where the reply rewraps and every wrapped row hangs under the item it belongs to.
+The operator builds the release binary, makes a throwaway world holding one chat bot, and writes the stand-in executor's answer from the crate's `markdown-every-block` fixture, so the next send is answered with that file's second bot message: `### Worker Queue Rollout`, one paragraph, three bullets with one nested under the first, three ordered items, a three-item task list and one fenced `bash` block. The operator opens the screen at 120 columns by 44 rows, types `how is the rollout tracked?` and presses `Enter`. The reply lands and draws as structure: the heading without its hashes, the sheet's `◦` in place of every bullet, its `✓` and `○` in place of the task boxes, the ordered rows keeping their own numbers, and the fenced line as one code row with no fence of its own. The operator resizes the terminal to 80 columns by 24 rows, where the reply is taller than the window, so the pane draws it from its first row and gives the last row to the count of the lines it hides; scrolls with `Up` and `PgUp` until the jump marker stands over the composer; returns with `End` to that same window; and resizes once more to 60 columns by 24 rows, where the reply rewraps and every wrapped row hangs under the item it belongs to.
 
 ### Why This Matters
 
-A reply that arrives with its `###`, `-` and backticks still in the cells cannot be read at the pace it was written, and a reply that arrives as one long row makes the operator do the wrapping. Markdown drawn as structure is the difference between an answer an operator can scan for the one row they need and one they have to decode, and the wrap is what keeps that structure at the width the operator actually has. The two end markers are the only way to tell which end of a long answer is on screen: without `↑ 1 earlier message · PgUp` and `↓ Jump to bottom · End` the window looks complete while it hides a turn, and `End` is the one key that says the newest row is back. A bullet whose continuation falls to the pane's left edge comes apart on the screen at exactly the width where structure matters most.
+A reply that arrives with its `###`, `-` and backticks still in the cells cannot be read at the pace it was written, and a reply that arrives as one long row makes the operator do the wrapping. Markdown drawn as structure is the difference between an answer an operator can scan for the one row they need and one they have to decode, and the wrap is what keeps that structure at the width the operator actually has. The two end markers are the only way to tell which end of a long answer is on screen: without the `↑ 1 earlier message · PgUp` and `↓ Jump to bottom · End` labels the window looks complete while it hides a turn, `↓ N more lines · Ctrl+O read all` is the one row that says a reply runs on past the window, and `End` is the one key that puts the window back at its bottom. A bullet whose continuation falls to the pane's left edge comes apart on the screen at exactly the width where structure matters most.
 
 ---
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove a long markdown reply draws as headings, nested bullets, ordered items, task items and code, that its window ends on the newest row, that `Up`, `PgUp` and `End` scroll and return it with both markers, and that a narrower terminal rewraps it with the hangs kept.
+- Objective: Prove a long markdown reply draws as headings, nested bullets, ordered items, task ticks and code, that its window ends on the newest row at 120 columns by 44 rows and names the lines it hides at 80 columns by 24 rows, that `Up`, `PgUp` and `End` scroll and return it with the end markers, and that a narrower terminal rewraps it with the hangs kept.
 - Real user request: `Ask my bot how the rollout is tracked, then let me read its long answer scrolled and rewrapped.`
 - Prompt: `Ask my bot how the rollout is tracked, then let me read its long answer scrolled and rewrapped.`
 - Expected execution process: build the binary, make the world with one chat bot, write the fixture's second bot message into the stand-in's reply file, open the screen at 120 columns by 44 rows, type `how is the rollout tracked?` and press `Enter`, read the landed reply, resize to 80 columns by 24 rows, scroll with `Up` and `PgUp`, return with `End`, resize to 60 columns by 24 rows, leave with `Ctrl+D` twice, then read the transcript as JSON.
-- Expected signals: the pane's title on its top rule, `pb-chat · 0 messages · working`, with the working line `⠋ pb-chat is working… 0s` under it; the operator's turn `❯ how is the rollout tracked?` with `  <account> → pb-chat · now` under it; the reply's heading `• Worker Queue Rollout` with no hash, its bullets on `◦` with the nested one two cells further in, its ordered rows `  1.`, `  2.` and `  3.`, its task rows `◦ [x]` and `◦ [ ]`, the code row `  node scripts/queue/drain.js --tenant canary --dry-run`, and the reply's facts line `  pb-chat · now` as the newest row; `  ↑ 1 earlier message · PgUp` on the window's first row and `  ↓ Jump to bottom · End` on its last once scrolled, and no jump marker after `End`; the wrapped rows `  owns its own gate:`, `      every hour` and `    WORKER_QUEUE_V2` at 60 columns; `exit=0` and a transcript of two messages whose roles are `human` then `bot`.
-- Desired user-visible outcome: the operator reads a long answer as the document it was written as, knows when the window hides a turn, gets back to the newest row with one key, and keeps the structure when the terminal narrows.
-- Pass/fail: PASS if the reply draws its blocks as structure with the newest row last, both end markers stand while the window is scrolled and the jump marker leaves after `End`, the reply rewraps with every hang kept at 60 columns, and the read after exit holds two messages in order. FAIL if a marker character reaches a row, a continuation loses its hang, the newest row is not drawn when the reply lands, a marker is missing or names another end, `End` leaves the window scrolled, or the read holds another count or order.
+- Expected signals: the pane's title on its top rule, `pb-chat · 0 messages · working`, with the working line `⠋ pb-chat is working… 0s` under it; the landed title `pb-chat · how is the rollout tracked? · 2 messages`; the operator's turn `❯ how is the rollout tracked?` with `  <account> → pb-chat · now` under it; the reply's heading `• Worker Queue Rollout` with no hash, its bullets on `◦` with the nested one two cells further in, its ordered rows `  1.`, `  2.` and `  3.`, its task rows `  ✓ Shadow mode enabled in staging` and `  ○ Production canary tenants selected`, the code row `  node scripts/queue/drain.js --tenant canary --dry-run`, and the reply's facts line `  pb-chat · now` as the newest row at 120 columns by 44 rows; no notice row above the composer's rule, with `✓ pb-chat done` on the status bar's right end; the 80-column window's first row `  ↑ 1 earlier message · PgUp · how is the rollout tracked?`, its last row `  ↓ 11 more lines · Ctrl+O read all` at rest and `  ↓ Jump to bottom · End` while scrolled, and the below marker back after `End`; the 80-column status bar `Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit`; the wrapped rows `  owns its own gate:`, `      every hour` and `    WORKER_QUEUE_V2` at 60 columns; `exit=0` and a transcript of two messages whose roles are `human` then `bot`.
+- Desired user-visible outcome: the operator reads a long answer as the document it was written as, knows when the window hides a turn and when it hides rows below, gets back to the window's bottom with one key, reads a reply taller than the window whole with one more, and keeps the structure when the terminal narrows.
+- Pass/fail: PASS if the reply draws its blocks as structure with the newest row last at 120 columns by 44 rows, both end markers stand while the window is scrolled, the below marker names the lines a taller reply hides, the jump marker leaves after `End` and the window stands pinned at its bottom, the reply rewraps with every hang kept at 60 columns, and the read after exit holds two messages in order. FAIL if a marker character reaches a row, a task box keeps its `[x]` or `[ ]`, a continuation loses its hang, the newest row is not drawn when the reply lands at 120 columns by 44 rows, a marker is missing or names another end, the below marker is missing or miscounts, `End` leaves the window scrolled, a notice row appears for the send's audit line, or the read holds another count or order.
 
 ---
 
@@ -42,11 +42,11 @@ A reply that arrives with its `###`, `-` and backticks still in the cells cannot
 
 > **Executor stand-in.** `pui` and `pbots` put `$W/bin` and the shipped test executor first on `PATH`, so `runtime: {kind: cli-codex}` resolves to the script the world writes at `$W/bin/codex`, which prints `$W/reply.md` and never calls a model. Every send is answered with the whole fixture reply, so the answer is the same on every run and no turn waits on a model.
 
-> **The size matters.** Open the screen at 120 columns by 44 rows: the whole exchange is 28 transcript rows and a shorter body would hide its first rows behind the earlier marker. Resize to 80 columns by 24 rows for the scroll turns, because the window needs to be shorter than the transcript for a scroll to have anywhere to go, and then to 60 columns by 24 rows for the wrap turn, because the reply's widest row is 68 cells and the 72-cell text column at 80 columns still holds it.
+> **The size matters.** Open the screen at 120 columns by 44 rows: the whole exchange is 28 transcript rows and a shorter body would hide its first rows behind the earlier marker. Resize to 80 columns by 24 rows for the scroll turns, because the window needs to be shorter than the transcript for a scroll to have anywhere to go, and at that height the reply is also taller than the window, so it draws from its first row with `  ↓ 11 more lines · Ctrl+O read all` on the last. Then resize to 60 columns by 24 rows for the wrap turn, because the reply's widest row is 68 cells and the 72-cell text column at 80 columns still holds it.
 
 > **A send is fast.** The stand-in answers in well under a second, so the working line is drawn for a frame at most and a slow eye may never catch it. The reply, the markers, the wrap and the read are the pass; the working line is read from the frame that catches it.
 
-> **The send's own audit line.** A send that exits 0 still writes the executor audit line, because the child's stdout is not echoed, and the screen draws it as a notice row above the composer's top rule: `✗ [executor-audit] child stdout 818 bytes, not echoed · Enter send again`, where 818 is this reply's own byte count. Record the row this run draws. It reports an audit and not a refusal, so it changes no message and no count, and `Enter` there sends nothing because the draft is empty.
+> **The send's audit line stays off the row.** A send that exits 0 still writes the executor audit line to its own stderr, because the child's stdout is not echoed: `[executor-audit] child stdout 818 bytes, not echoed`, where 818 is this reply's own byte count. The screen drops that line before it reads the stderr, because it is a diagnostic of a send that went through, so no notice row stands above the composer's top rule and the status bar's right end reads `✓ pb-chat done` for the five seconds after the reply lands. A notice row here would be the failure: it would put an audit line in the failure ink.
 
 ### Commands
 
@@ -98,7 +98,7 @@ pb-chat · 0 messages · working
 ⠋ pb-chat is working… 0s
 ```
 
-- Expected: when the reply lands, the pane's title reads `pb-chat · 2 messages` and the operator's turn draws first, on `❯`, with its sender line two columns in. The reply opens on `•`, and its heading draws without the `###` it was written with.
+- Expected: when the reply lands, the pane's title reads `pb-chat · how is the rollout tracked? · 2 messages` and the operator's turn draws first, on `❯`, with its sender line two columns in. The title's middle field is the conversation's own title, which `bots` gives an untitled conversation from its first human line, so it names the question just asked. The reply opens on `•`, and its heading draws without the `###` it was written with.
 
 ```text
 ❯ how is the rollout tracked?
@@ -115,7 +115,15 @@ pb-chat · 0 messages · working
 
 - Expected: `<account>` is the operator's own account name, the name `bots` records in the message's `by` key, so the line reads the login of whoever ran the screen and not a fixed word. The age reads `now` because a turn under a minute old never counts seconds.
 - Expected: the inline code `WORKER_QUEUE_V2` draws in the code look with no backticks around it, and the nested bullet's `◦` stands two cells further in than its parent's, its text under the parent's text.
-- Expected: the ordered rows keep their own `1.`, `2.` and `3.` after the turn's two-cell lead, and the task rows keep their `[x]` and `[ ]` as text after the `◦`. The fenced block draws one code row per line of the block, with no fence row of its own and no `bash` tag.
+- Expected: the ordered rows keep their own `1.`, `2.` and `3.` after the turn's two-cell lead, and each task row draws the sheet's `✓` for a checked box and its `○` for an empty one in the mark's own cell, so no `[x]`, no `[ ]` and no `◦` reaches a task row.
+
+```text
+  ✓ Shadow mode enabled in staging
+  ✓ Latency report reviewed by the platform team
+  ○ Production canary tenants selected
+```
+
+- Expected: the fenced block draws one code row per line of the block, with no fence row of its own and no `bash` tag.
 
 ```text
   The drain command the runbook ships is the one to use:
@@ -125,32 +133,37 @@ pb-chat · 0 messages · working
 ```
 
 - Expected: the reply's facts line `  pb-chat · now` is the transcript's newest row, and the body starts at its top at this size, so the window ends where the conversation ends rather than on a blank row. No row of this reply is wider than the 100-cell text column at 120 columns, so nothing wraps here; Turn 5 proves the wrap at a narrower width.
-- Expected: the notice row above the composer's top rule carries the send's audit line, `✗ [executor-audit] child stdout 818 bytes, not echoed · Enter send again`, and the composer's own row reads `❯   Message pb-chat` again because the draft was sent.
+- Expected: no notice row stands above the composer's top rule, because the send's only stderr line is the executor audit note and the screen drops it, the composer's own row reads `❯   Message pb-chat` again because the draft was sent, and the status bar's right end reads `✓ pb-chat done` for five seconds after the reply lands.
 
 ### Turn 2 -- the terminal narrows to 80 columns and the window names the turn it hides
 
 - Keys: resize the terminal window to 80 columns by 24 rows. No key is pressed.
-- Expected: the transcript window is now shorter than the conversation, so the window draws the reply from its first row and names the one turn it leaves above it. The marker counts turns rather than rows, so one hidden turn reads `1 earlier message`.
+- Expected: the transcript window is now shorter than the conversation, so the window draws the reply from its first row and names the one turn it leaves above it. The marker counts turns rather than rows, so one hidden turn reads `1 earlier message`, and it names the newest operator line among the turns it hides, so the row ends ` · how is the rollout tracked?`.
 - Expected: the marker takes the window's first row with a blank row under it, and the reply's own rows keep their shapes, because its widest row is 68 cells and the text column at this width is 72.
-- Expected: no jump marker stands yet, because the window is at its bottom and the scroll is zero. The reply's later rows are outside a window this short, so the rows on screen are its opening rows.
+- Expected: no jump marker stands yet, because the window is at its bottom and the scroll is zero. The reply is taller than the window, so the pane draws it from its first row and gives the window's last row to the below marker, `  ↓ 11 more lines · Ctrl+O read all`, which counts the reply's own rows the window hides; the rows above that marker are its opening rows.
 
 ```text
-  ↑ 1 earlier message · PgUp
+  ↑ 1 earlier message · PgUp · how is the rollout tracked?
 
 • Worker Queue Rollout
 
   The rollout runs in three passes, and each pass owns its own gate:
 ```
 
+```text
+  2. Promote two canary tenants and confirm job latency
+  ↓ 11 more lines · Ctrl+O read all
+```
+
 ### Turn 3 -- Up and PgUp scroll the window and add the jump marker
 
 - Keys: press `Esc`, then `Up` twice, then `PgUp`.
-- Expected: `Esc` leaves the composer, so the status bar names `Alt+1..4 tabs` first in place of `Enter send`, then `↑↓ scroll`, `Enter type`, `/ commands`, `? help`, `b bot` and `t title`, since no draft is waiting to be sent.
+- Expected: `Esc` leaves the composer, so the status bar reads `Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit` with the tight two-space gap, since no draft is waiting to be sent. `t title` is the whole label that gives way at 80 cells, because the bar keeps whole labels by priority and the exit key outranks it.
 - Expected: each `Up` moves the window one display line and `PgUp` moves it one window, and the jump marker takes the window's last row with a blank row above it, because the marker is the button that returns to the newest row and it says so.
 - Expected: the reply's rows above the marker do not move, because the window anchors on a turn's first row and this one reply is longer than the window. The scroll is read from the two markers and from the window's own rows ending where they end, not from new text arriving.
 
 ```text
-  ↑ 1 earlier message · PgUp
+  ↑ 1 earlier message · PgUp · how is the rollout tracked?
 ```
 
 - Expected: the jump marker stands on the window's last row, and its count of newer messages is zero, so it drops the count and names the key alone.
@@ -159,17 +172,22 @@ pb-chat · 0 messages · working
   ↓ Jump to bottom · End
 ```
 
-### Turn 4 -- End returns to the newest row
+### Turn 4 -- End returns the window to its bottom
 
 - Keys: press `End`.
-- Expected: the jump marker leaves the window, because the window is back at its bottom, and the reply's rows run on under the earlier marker again.
+- Expected: the jump marker leaves the window, because `End` puts the scroll back to zero, and the window stands where it stood before the scroll: the earlier marker, then the reply from its first row, with the below marker back on the last row because the reply is still taller than the window.
 
 ```text
-  ↑ 1 earlier message · PgUp
+  ↑ 1 earlier message · PgUp · how is the rollout tracked?
 
 • Worker Queue Rollout
 
   The rollout runs in three passes, and each pass owns its own gate:
+```
+
+```text
+  2. Promote two canary tenants and confirm job latency
+  ↓ 11 more lines · Ctrl+O read all
 ```
 
 - Expected: the key acts on the transcript and not on the draft, because the composer was left in Turn 3. A press of `End` while the composer holds the keys ends the draft line first, and jumps only when the caret already stands at the line's end.
@@ -198,22 +216,22 @@ pb-chat · 0 messages · working
 
 ### Expected
 
-- The pane's title on its top rule, `pb-chat · 0 messages · working`, with the working line `⠋ pb-chat is working… 0s` under it for the frames the send is out.
-- The operator's turn `❯ how is the rollout tracked?` with the sender line `  <account> → pb-chat · now`, then the reply opening on `•` under the heading `• Worker Queue Rollout`, with the bullets on `◦`, the nested bullet two cells further in, the ordered rows keeping their own numbers and the task rows keeping `[x]` and `[ ]`.
-- The code row `  node scripts/queue/drain.js --tenant canary --dry-run` with no fence row and no language tag, and the reply's facts line `  pb-chat · now` as the newest row of the transcript.
-- The notice row's state recorded, whether it stands empty or shows the executor audit line with `Enter send again`, and the status bar naming `Enter type` once the composer is left.
-- `  ↑ 1 earlier message · PgUp` on the window's first row and `  ↓ Jump to bottom · End` on its last once scrolled, with the jump marker gone after `End`.
+- The pane's title on its top rule, `pb-chat · 0 messages · working`, with the working line `⠋ pb-chat is working… 0s` under it for the frames the send is out, then `pb-chat · how is the rollout tracked? · 2 messages` once the reply lands.
+- The operator's turn `❯ how is the rollout tracked?` with the sender line `  <account> → pb-chat · now`, then the reply opening on `•` under the heading `• Worker Queue Rollout`, with the bullets on `◦`, the nested bullet two cells further in, the ordered rows keeping their own numbers and the task rows drawn as `✓` and `○` with no `[x]` or `[ ]` in a cell.
+- The code row `  node scripts/queue/drain.js --tenant canary --dry-run` with no fence row and no language tag, and the reply's facts line `  pb-chat · now` as the newest row of the transcript at 120 columns by 44 rows.
+- No notice row above the composer's top rule, with `✓ pb-chat done` on the status bar's right end for its five seconds, and the 80-column status bar `Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit` once the composer is left.
+- `  ↑ 1 earlier message · PgUp · how is the rollout tracked?` on the 80-column window's first row, `  ↓ 11 more lines · Ctrl+O read all` on its last at rest, and `  ↓ Jump to bottom · End` there once scrolled, with the jump marker gone after `End` and the below marker back.
 - The wrapped rows `  owns its own gate:` two cells in, `      every hour` six cells in and `    WORKER_QUEUE_V2` four cells in, at 60 columns.
 - `exit=0` and one transcript object holding two messages whose roles are `human` then `bot`.
 
 ### Evidence
 
-Copy the frame with the pane's title on its top rule and the working line under it. Copy the landed frame with the operator's turn, its sender line, the heading, the nested bullet and the ordered rows. Copy the frame with the code row, the reply's facts line and the notice row, and note the byte count the audit line names. Copy the frame at 80 columns by 24 rows with the earlier marker, the frame after the scroll keys with the jump marker, and the frame after `End` where it is gone. Copy the frames at 60 columns by 24 rows with the wrapped paragraph, the wrapped nested bullet and the wrapped top-level bullet, and name the column each continuation starts in. Copy the whole transcript object with `exit=0` and note the account name in the human message's `"by"` against the sender line.
+Copy the frame with the pane's title on its top rule and the working line under it. Copy the landed frame with the operator's turn, its sender line, the heading, the nested bullet, the ordered rows and the task ticks. Copy the frame with the code row, the reply's facts line and the empty notice row, and note the 818 bytes the send's own stderr names and the status bar's `✓ pb-chat done`. Copy the frame at 80 columns by 24 rows with the earlier marker and the below marker, the frame after the scroll keys with the jump marker, and the frame after `End` where it is gone and the below marker is back. Copy the frames at 60 columns by 24 rows with the wrapped paragraph, the wrapped nested bullet and the wrapped top-level bullet, and name the column each continuation starts in. Copy the whole transcript object with `exit=0` and note the account name in the human message's `"by"` against the sender line.
 
 ### Pass / Fail
 
-- **Pass**: the reply draws its heading, bullets, ordered items, task items and code as structure with the newest row last, the earlier marker names the one hidden turn with `PgUp`, the jump marker names `Jump to bottom` and `End` while the window is scrolled and leaves after `End`, the reply rewraps at 60 columns with every hang kept, and the read after exit prints `exit=0` with two messages whose roles are `human` then `bot`.
-- **Fail**: a `###`, a `-`, an `*` or a backtick reaches a cell, a bullet's continuation starts at the pane's left edge, the newest row is not drawn when the reply lands, either marker is missing or names another end, `End` leaves the window scrolled, or the read holds another count, another order or another role.
+- **Pass**: the reply draws its heading, bullets, ordered items, task ticks and code as structure with the newest row last at 120 columns by 44 rows, the task rows carry `✓` and `○` with no brackets, the earlier marker names the one hidden turn with `PgUp` and the question it answers, the below marker names the lines a reply taller than the window hides, the jump marker names `Jump to bottom` and `End` while the window is scrolled and leaves after `End`, the reply rewraps at 60 columns with every hang kept, and the read after exit prints `exit=0` with two messages whose roles are `human` then `bot`.
+- **Fail**: a `###`, a `-`, an `*` or a backtick reaches a cell, a task box keeps its `[x]` or `[ ]`, a bullet's continuation starts at the pane's left edge, the newest row is not drawn when the reply lands at 120 columns by 44 rows, either marker is missing or names another end, the below marker is missing or miscounts, `End` leaves the window scrolled, a notice row appears for the send's audit line, or the read holds another count, another order or another role.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage
@@ -222,8 +240,8 @@ Copy the frame with the pane's title on its top rule and the working line under 
 2. `bots: bot-unknown: pb-chat`: the checkout does not define the bot the config read names. Read `$W/checkout/bots/pb-chat/BOT.md` and the `exit=` of the enable step.
 3. The reply lands with its `###` and `-` still in the cells: the pane drew the turn's text rather than its render. Read the `md` field of the row's `TextLine` and the branch of the reply line that takes it.
 4. The reply opens on `?` instead of `•`: the stored role word is not `bot`, so the pane draws a role this build does not know. Read the bot message's `"role"` in the JSON read.
-5. No reply lands at all: the send was refused, or the stand-in exited without printing. Read the notice row, then `$W/reply.md`, then the world's `world: <path>` line to confirm the file the stand-in prints.
-6. The earlier marker is missing at 80 columns by 24 rows: the window fits the whole conversation at that height, so the transcript is not longer than its window. Confirm the terminal is 24 rows, not a taller size the resize did not apply.
+5. No reply lands at all: the send was refused, or the stand-in exited without printing. Read the status bar's right end, the composer's own row and the send's `exit=`, then `$W/reply.md`, then the world's `world: <path>` line to confirm the file the stand-in prints.
+6. The earlier marker is missing at 80 columns by 24 rows: the window fits the whole conversation at that height, so the transcript is not longer than its window. The below marker is missing for the same reason: a window that holds the whole reply draws neither. Confirm the terminal is 24 rows, not a taller size the resize did not apply.
 7. `Up` does not scroll the transcript: the composer still holds the keys, so the key walked the draft's history. Press `Esc` first, then `Up`.
 8. `End` only moves the caret: the composer was focused again, and `End` ends the draft line before it jumps. Leave the composer with `Esc`, then press `End`.
 9. Nothing wraps at 60 columns: the terminal kept its width. Read the terminal's own width and the pane's text column, which is two cells narrower than the pane and never wider than 100.
@@ -245,15 +263,15 @@ Copy the frame with the pane's title on its top rule and the working line under 
 | File | Role |
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The operator's turn, the reply line and the facts line under each, with the mark and the hang |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | The role each mark draws in, and the sheet's list glyph that replaces every bullet and task marker |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs` | The role each mark draws in, the sheet's list glyph that replaces every bullet, and the `✓` and `○` that replace a task box |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs` | The parse of every block kind, and the wrap that keeps an item's hang under it |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line a send in flight draws with its spinner and elapsed time |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier and newer markers, their counts and the `Jump to bottom`, `End` and `PgUp` words |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs` | The earlier, newer and below markers, their counts and the `Jump to bottom`, `End`, `PgUp` and `Ctrl+O read all` words |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | The order the pane's title, the transcript window, the notice row and the composer draw in |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs` | The text column, the transcript lines and the scrolled window the pane draws |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/conversations/markdown-every-block.json` | The conversation whose second bot message is the reply the stand-in prints |
 
-The reply's mark and the two-column hang are drawn at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:43` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:151`, and the facts line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73`. The list glyph is taken at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs:29`, and the wrap that keeps the hang is `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:387`. The text column and its wrap are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:312` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:335`, the transcript lines at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:381`, and the window with its two markers at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454`. The markers themselves are built at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:26` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:53`, and the working line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs:29`.
+The reply's mark and the two-column hang are drawn at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:43` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:151`, and the facts line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:73`. The list glyph is taken at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs:29`, the task marks at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/markdown.rs:55`, and the wrap that keeps the hang is `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs:387`. The text column and its wrap are `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:312` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:335`, the transcript lines at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:381`, and the window with its end markers at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:454`. The markers themselves are built at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:26` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:53`, the below marker at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:96` with the window's own count of the lines it hides at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:544`, and the working line at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs:29`.
 
 ---
 

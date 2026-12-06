@@ -1,0 +1,318 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-045-stub/block.sh (tmux -L bp-BOT-045-stub, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-045-stub,77979,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6i3PvBFIgd
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.28s
+     Running tests/render_keys.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/render_keys-f8fa24a0e15f01ce)
+
+running 126 tests
+test io_25_drill_on_a_done_row_does_nothing ... ok
+test io_12_no_bot_lists_no_verb ... ok
+test io_12_esc_on_the_confirm_line_goes_back_and_sends_nothing ... ok
+test io_25_drill_from_a_routine_clears_the_activity_filter ... ok
+test io_25_drill_on_a_needs_you_row_opens_its_inbox_item ... ok
+test io_12_confirm_y_sends_like_a_second_enter ... ok
+test io_12_a_confirm_line_that_does_not_fit_sends_nothing ... ok
+test header_draws_stale_age ... ok
+test header_keeps_the_count_on_error ... ok
+test header_draws_bot_count ... ok
+test chat_tab_carries_the_active_mark ... ok
+test io_12_read_commands_act_at_once ... ok
+test io_12_pause_on_a_routine_waits_for_confirm_then_sends_pause ... ok
+test io_12_a_long_confirm_line_wraps_in_the_full_panel ... ok
+test footer_names_alt_1_4_brackets_help_ctrl_d ... ok
+test io_13_header_flags_each_down_listener ... ok
+test chat_footer_draws_the_four_lines ... ok
+test io_25_drill_on_a_routine_selects_its_last_run ... ok
+test io_25_drill_under_an_inbox_filter_opens_its_own_item ... ok
+test io_25_drill_with_two_open_items_opens_the_oldest ... ok
+test io_25_refresh_reads_the_visible_tab_now ... ok
+test palette_enter_runs_the_selected_action ... ok
+test palette_esc_closes ... ok
+test palette_filters_as_the_operator_types ... ok
+test shell_snapshot_120x40 ... ok
+test shell_snapshot_80x24 ... ok
+test status_row_draws_first_stderr_line ... ok
+test status_row_is_blank_without_error ... ok
+test status_row_strips_control_characters ... ok
+test tx_03_a_second_d_closes_the_detail ... ok
+test tx_03_d_does_nothing_where_the_column_already_draws ... ok
+test palette_lists_every_binding ... ok
+test tx_03_d_opens_on_inbox_and_routines_and_needs_a_selected_row ... ok
+test tx_03_d_opens_the_detail_at_80_and_esc_returns_to_the_same_row ... ok
+test tx_03_help_lists_the_detail_key_only_below_the_column ... ok
+test tx_03_d_opens_the_whole_page_over_a_docked_body ... ok
+test tx_03_the_detail_closes_its_context_when_its_row_is_gone ... ok
+test too_small_draws_resize_line_only ... ok
+test tx_07_the_exit_hint_stands_a_second_while_a_send_is_out ... ok
+test tx_09_every_key_row_has_a_description ... ok
+test tx_09_one_row_per_key_grouped_and_wrapped_when_narrow ... ok
+test tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them ... ok
+test tx_09_help_on_chat_describes_ctrl_j ... ok
+test tx_14_multi_key_labels_and_the_menu_keys_are_not_listed ... ok
+test tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft ... ok
+test tx_14_r_refresh_from_the_menu_runs_as_the_key_does ... ok
+test tx_14_the_menu_lists_no_exit_key ... ok
+test tx_14_routines_enter_open_drills_and_a_verb_still_confirms ... ok
+test tx_20_a_key_label_bolds_the_word_the_filter_starts ... ok
+test tx_14_ctrl_p_on_inbox_lists_the_inbox_keys_and_enter_open_opens_the_prompt ... ok
+test tx_20_an_inside_match_bolds_its_letters_and_no_filter_bolds_none ... ok
+test tx_24_esc_with_no_drill_does_nothing ... ok
+test tx_24_esc_selects_the_row_the_drill_left ... ok
+test tx_24_the_detail_closes_before_the_drill_returns ... ok
+test tx_25_print_is_a_chat_menu_command_that_arms_plain_text ... ok
+test tx_25_print_keeps_a_tab_and_masks_other_controls ... ok
+test tx_24_a_drill_to_the_inbox_returns_after_the_prompt_closes ... ok
+test tx_24_the_bot_command_after_a_drill_drops_the_origin ... ok
+test tx_24_enter_on_routines_opens_activity_and_esc_returns_to_the_same_row ... ok
+test tx_24_the_crumb_never_costs_the_bar_its_labels_or_right_hand_text ... ok
+test tx_24_a_tab_key_after_the_drill_drops_the_origin ... ok
+test tx_26_a_click_on_a_routine_selects_it_and_nothing_else_does ... ok
+test tx_24_the_crumb_draws_wide_and_narrow ... ok
+test tx_20_the_filter_pa_bolds_the_p_and_a_of_pause ... ok
+test tx_26_a_click_on_an_inbox_row_selects_it_and_nothing_else_does ... ok
+test tx_26_a_click_on_the_tab_bar_selects_the_tab ... ok
+test tx_26_a_first_read_with_no_bot_or_a_failure_ends_the_early_typing ... ok
+test tx_26_a_click_on_a_picker_row_picks_that_bot ... ok
+test tx_26_a_click_on_an_activity_row_selects_it_and_nothing_else_does ... ok
+test tx_26_a_click_on_a_theme_row_keeps_it ... ok
+test tx_03_on_a_short_body_a_panel_docks_above_the_chat_input ... ok
+test tx_26_keys_typed_before_the_first_read_land_in_the_draft ... ok
+test tx_26_a_click_sets_the_anchor_and_a_first_run_selects_nothing ... ok
+test tx_26_question_mark_and_slash_first_open_help_and_the_menu_before_the_read ... ok
+test tx_26_a_click_on_an_ask_choice_takes_the_key_path ... ok
+test tx_26_the_screen_starts_on_chat_with_the_composer_focused ... ok
+test tx_26_a_click_on_the_docked_detail_selects_nothing ... ok
+test tx_26_only_this_checkouts_bots_draw_and_chat ... ok
+test tx_26_a_click_on_a_menu_entry_runs_it_through_its_confirm_line ... ok
+test tx_26_the_held_composer_footer_offers_no_enter_type ... ok
+test tx_26_the_wheel_rests_under_an_open_detail ... ok
+test tx_26_the_wheel_moves_the_list_and_scrolls_help ... ok
+test tx_26_the_wheel_and_the_click_do_nothing_without_the_flag ... ok
+test tx_26_the_wheel_under_a_prompt_leaves_the_list_alone ... ok
+test tx_26_the_wheel_walks_the_menu_and_stops_at_the_confirm_line ... ok
+test tx_26_a_row_click_under_a_filter_selects_the_drawn_row ... ok
+test tx_26_the_typing_footer_is_one_line_and_question_mark_opens_help_on_an_empty_draft ... ok
+test tx_26_the_fields_panel_closes_from_its_footer_hint ... ok
+test tx_26_a_chat_failure_draws_on_the_notice_row ... ok
+test tx_26_a_click_on_a_welcome_key_line_runs_its_key ... ok
+test tx_26_help_names_the_mouse_only_under_the_flag ... ok
+test ui_07_a_short_panel_gives_the_confirm_line_the_whole_view ... ok
+test ui_02_help_lists_the_menu_and_esc_closes ... ok
+test ui_02_help_scrolls_when_it_does_not_fit ... ok
+test every_bound_label_is_drawn ... ok
+test tx_26_a_row_click_does_nothing_under_a_menu_prompt_detail_or_theme_list ... ok
+test ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it ... ok
+test tx_26_a_composer_click_places_the_caret ... ok
+test tx_26_a_click_on_a_footer_hint_runs_its_key ... ok
+test tx_26_the_welcome_block_draws_each_form ... ok
+test ui_07_slash_is_text_inside_the_menu ... ok
+test ui_09_ctrl_c_on_activity_draws_the_short_hint ... ok
+test ui_07_slash_on_routines_pauses_only_after_a_second_enter ... ok
+test ui_08_the_palette_lists_what_runs_here_and_names_a_miss ... ok
+test tx_09_the_help_scroll_ends_on_the_drawn_last_page ... ok
+test ui_09_the_hint_clears_on_the_second_tick_and_on_another_key ... ok
+test ui_09_the_short_form_fits_a_narrow_row ... ok
+test ui_09_too_small_keeps_one_ctrl_d ... ok
+test ui_09_one_ctrl_d_over_a_draft_draws_the_hint_and_a_second_quits ... ok
+test ui_17_an_arrow_arms_the_first_row ... ok
+test ui_17_an_empty_filter_arms_the_top_row ... ok
+test ui_17_an_inside_word_match_arms_no_row_and_enter_sends_nothing ... ok
+test ui_17_word_start_matches_rank_first ... ok
+test ui_26_j_in_a_chat_draft_is_text ... ok
+test ui_26_j_in_an_open_menu_is_text ... ok
+test ui_27_too_small_binds_no_ctrl_l ... ok
+test ui_27_ctrl_l_in_a_draft_changes_no_state ... ok
+test ui_24_ctrl_d_exit_survives_a_narrow_footer ... ok
+test ui_32_ctrl_z_changes_no_state ... ok
+test ui_26_j_on_routines_moves_down_and_k_moves_up ... ok
+test ui_23_the_palette_blanks_the_body_beside_it ... ok
+test vr_05_footer_keeps_every_label_in_one_muted_weight ... ok
+test ui_29_the_status_row_names_the_working_count_and_the_read_age ... ok
+test ui_23_the_palette_fills_the_body_and_counts_the_position ... ok
+test tx_09_help_still_scrolls_to_its_last_row ... ok
+test tx_26_a_click_keeps_the_drawn_window_so_a_second_click_selects_the_same_row ... ok
+
+test result: ok. 126 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.74s
+
+exit=0
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.34s
+     Running tests/panes.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/panes-f0429eac747875a7)
+
+running 143 tests
+test budget::two_thousand_rows_draw_under_16ms ... ignored, a timing check the operator runs locally, so a loaded runner cannot fail the gate
+test activity::activity_scrolls_the_heading_off_the_top ... ok
+test column::a_click_on_a_compact_tile_shows_its_bot ... ok
+test activity::activity_body_reads_the_counts_over_its_rows ... ok
+test clip::clip_never_splits_a_wide_cell ... ok
+test column::below_107_columns_no_column_draws ... ok
+test activity::activity_groups_draw_in_payload_order ... ok
+test column::a_compact_tile_reads_the_shortest_unique_leading_part ... ok
+test activity::down_moves_the_mark_and_the_detail ... ok
+test column::every_defined_bot_is_listed_and_a_new_one_stands_last ... ok
+test activity::activity_blank_rows_follow_the_blocks_that_fit ... ok
+test column::from_107_columns_the_compact_column_draws ... ok
+test chat::chat_body_draws_the_first_message ... ok
+test activity::the_dock_counts_the_text_rows_inside_the_rules ... ok
+test dl_12::dl_12_a_live_theme_switch_flips_the_pairs ... ok
+test dl_12::dl_12_theme_flag_overrides_the_query ... ok
+test filter::io_25_filter_on_routines_moves_only_over_shown_rows ... ok
+test dl_12::dl_12_theme_dark_on_a_light_reply_keeps_dark ... ok
+test dl_12::dl_12_no_color_beats_theme_for_surfaces ... ok
+test dl_11::dl_11_other_schemes_mono_and_ascii_write_none ... ok
+test filter::io_25_filter_that_matches_nothing_says_so ... ok
+test first_run::io_30_a_repository_with_a_bot_never_draws_it ... ok
+test filter::io_25_filter_on_activity_draws_only_matching_bot_ids ... ok
+test filter::io_25_filter_alone_clears_it ... ok
+test first_run::fs_09_the_first_run_page_names_bots_setup ... ok
+test dl_11::dl_11_an_http_url_carries_an_osc8_pair ... ok
+test first_run::io_30_a_repository_with_no_bot_draws_the_check_page ... ok
+test dl_17::dl_17_welcome_block_stands_on_the_raised_pair ... ok
+test first_run::io_30_the_index_line_says_built_when_it_is ... ok
+test dl_05::dl_05_active_tab_run_stands_on_the_page ... ok
+test first_run::io_30_no_status_read_draws_no_check_page ... ok
+test first_run::io_30_the_check_page_is_ascii_under_the_flag ... ok
+test dl_16::dl_16_the_transcript_stands_on_the_page ... ok
+test fold::a_list_that_fits_draws_every_group_open ... ok
+test fold::a_click_on_a_folded_heading_opens_it ... ok
+test dl_07::dl_07_detail_is_raised_and_the_list_is_not ... ok
+test inbox::inbox_groups_draw_below_their_caption_in_order ... ok
+test fold::a_selected_heading_opens_its_group ... ok
+test fold::ascii_folds_draw_plus_and_minus ... ok
+test inbox::a_one_row_list_above_a_panel_draws_the_question_line ... ok
+test fold::the_quiet_groups_draw_folded ... ok
+test inbox::expired_item_draws_dimmed_without_answer_key ... ok
+test ground::a_silent_start_follows_a_report_too ... ok
+test dl_04::dl_04_top_bar_row_carries_the_chrome_fill ... ok
+test ground::a_theme_named_at_start_ignores_a_scheme_report ... ok
+test ground::a_scheme_report_redraws_the_frame_for_its_side ... ok
+test inbox::unknown_state_draws_dimmed_without_answer_key ... ok
+test dl_15::dl_15_composer_stands_on_the_raised_pair ... ok
+test inbox::answered_row_draws_its_outcome_word ... ok
+test inbox::inbox_rows_match_the_frame ... ok
+test routines::routines_empty_line_says_what_a_routine_is ... ok
+test io_11_event_start_draws_no_next_fire ... ok
+test markers::scheduled_recurring_and_unknown_carry_their_own_glyph ... ok
+test io_32_f113_a_one_row_body_draws_no_pane_title ... ok
+test io_11_routines_tab_draws_next_fire_and_last_run ... ok
+test markers::panes_draw_the_ascii_markers ... ok
+test routines::two_routines_at_92x12_draw_one_whole_routine_and_the_next_started ... ok
+test reorder::selection_survives_reorder ... ok
+test snapshot::activity_empty_120x40 ... ok
+test routines::routine_row_draws_bot_id_sentence_and_state ... ok
+test sanitize::control_characters_never_reach_the_buffer ... ok
+test dl_09::dl_09_needs_you_and_failed_glyphs_sit_on_a_chip ... ok
+test snapshot::activity_empty_80x24 ... ok
+test snapshot::activity_error_80x24 ... ok
+test dl_10::dl_10_open_ask_is_filled_with_no_border ... ok
+test snapshot::activity_error_120x40 ... ok
+test snapshot::activity_loading_80x24 ... ok
+test snapshot::activity_rows_80x24 ... ok
+test snapshot::corrections_name_only_real_frames ... ok
+test snapshot::activity_loading_120x40 ... ok
+test snapshot::activity_rows_120x40 ... ok
+test snapshot::inbox_error_80x24 ... ok
+test snapshot::activity_stale_80x24 ... ok
+test snapshot::inbox_loading_120x40 ... ok
+test snapshot::inbox_empty_120x40 ... ok
+test snapshot::inbox_error_120x40 ... ok
+test io_32_f114_every_byte_under_ascii_is_below_0x80 ... ok
+test dl_06::dl_06_open_panel_rectangle_is_raised ... ok
+test snapshot::inbox_stale_80x24 ... ok
+test snapshot::inbox_stale_120x40 ... ok
+test snapshot::activity_stale_120x40 ... ok
+test snapshot::inbox_empty_80x24 ... ok
+test snapshot::header_status_failed_80x24 ... ok
+test snapshot::inbox_loading_80x24 ... ok
+test snapshot::inbox_rows_80x24 ... ok
+test snapshot::header_status_failed_120x40 ... ok
+test snapshot::inbox_rows_120x40 ... ok
+test snapshot::routines_error_80x24 ... ok
+test snapshot::routines_empty_80x24 ... ok
+test snapshot::palette_filtered_80x24 ... ok
+test snapshot::routines_error_120x40 ... ok
+test snapshot::routines_empty_120x40 ... ok
+test snapshot::palette_filtered_120x40 ... ok
+test snapshot::routines_loading_80x24 ... ok
+test snapshot::routines_loading_120x40 ... ok
+test snapshot::routines_rows_80x24 ... ok
+test tx_08_a_failed_run_draws_its_mark_in_the_failed_role ... ok
+test snapshot::routines_stale_80x24 ... ok
+test states::error_keeps_rows_and_sets_stale ... ok
+test snapshot::routines_rows_120x40 ... ok
+test tx_07_two_frames_a_quarter_second_apart_show_different_marks ... ok
+test io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24 ... ok
+test snapshot::routines_stale_120x40 ... ok
+test tx_17_ctrl_d_twice_in_the_list_quits ... ok
+test tx_17_dark_lifts_its_quiet_inks_at_16_and_256_colours ... ok
+test states::loading_draws_a_named_line ... ok
+test tx_17_light_takes_blue_for_accent_and_working_and_magenta_for_stale ... ok
+test tx_08_a_failure_holds_the_line_for_its_five_seconds ... ok
+test tx_08_a_failure_leads_the_line_when_a_done_run_reads_first ... ok
+test tx_08_runs_that_finish_together_name_the_first_and_count_the_rest ... ok
+test tx_17_the_open_list_takes_its_rows_from_the_pane ... ok
+test tx_17_the_theme_flag_takes_four_values_and_defaults_to_system ... ok
+test tx_08_a_finished_run_is_named_for_five_seconds ... ok
+test tx_17_a_switch_while_a_reply_is_sending_keeps_the_working_line ... ok
+test vr_02_bands_give_the_body_every_row_the_chrome_leaves ... ok
+test tx_17_no_color_beats_theme ... ok
+test tx_17_alt_t_previews_each_theme_and_esc_restores ... ok
+test ui_25_the_composer_sits_between_two_rules_titled_with_the_bot ... ok
+test ui_25_the_rules_start_at_a_body_of_nine_rows ... ok
+test vr_06_selected_row_reads_by_its_mark_not_reverse_video ... ok
+test tx_17_term_dumb_and_a_pipe_beat_the_theme_and_the_list ... ok
+test vr_07_detail_is_text_with_no_border ... ok
+test vr_04_the_strip_gives_the_age_of_an_old_activity_read ... ok
+test vr_04_the_activity_title_holds_the_counts_the_bar_drops ... ok
+test vr_08_first_run_names_the_next_command ... ok
+test tx_17_the_mono_theme_draws_no_colour ... ok
+test tx_17_light_draws_no_dark_gray_and_takes_its_own_quiet_ink ... ok
+test vr_07_detail_sits_beside_the_list_from_100_columns ... ok
+test vr_08_empty_panes_start_where_the_first_row_would ... ok
+test vr_07_times_read_as_an_age_and_a_local_date ... ok
+test wide::vr_15_a_turn_redraws_the_whole_frame ... ok
+test wide::detail_draws_as_a_text_column_at_120 ... ok
+test wide::vr_14_sidebar_draws_from_132_columns_and_takes_no_key ... ok
+test wide::vr_15_landscape_draws_every_screen_without_a_cut_key ... ok
+test wide::vr_14_sidebar_line_follows_the_first_rule_that_applies ... ok
+test vr_03_top_bar_marks_the_active_tab_with_glyphs_alone ... ok
+test wide::vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows ... ok
+test vr_10_panels_dock_to_the_bottom_and_fit_their_content ... ok
+test vr_10_ascii_draws_a_stand_in_for_every_new_glyph ... ok
+test wide::vr_14_sidebar_never_claims_work_from_an_old_read ... ok
+test states::every_state_frame_matches ... ok
+test dl_08::dl_08_selected_row_is_banded_edge_to_edge ... ok
+test budget::two_thousand_rows_visit_at_most_the_body_height ... ok
+
+test result: ok. 142 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+exit=0
+exit=0
+exit=0
+85:        label: "n deny",
+100:        label: "y approve once",
+exit=0
+24:    (Tab::Activity, "Activity"),
+25:    (Tab::Inbox, "Inbox"),
+26:    (Tab::Routines, "Routines"),
+27:    (Tab::Chat, "Chat"),
+exit=0
+SCENARIO-DONE exit=0

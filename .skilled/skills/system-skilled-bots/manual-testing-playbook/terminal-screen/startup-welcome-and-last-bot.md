@@ -1,7 +1,7 @@
 ---
 title: "BOT-060 -- The welcome block, the first run page and the bot last chatted with"
 description: "This scenario proves that a repository with no bot greets the Chat tab with `No bots in this repository yet.` and a list tab with the first run check page titled `Your AI teammate`, that a first visit with two enabled bots chooses one silently and keeps the picker closed, and that after a chat with the other bot the screen opens on the bot last chatted with."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-060 -- The welcome block, the first run page and the bot last chatted with
@@ -114,7 +114,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 7 -- the screen reopens on the bot last chatted with
 
-- Expected: the screen opens on Chat with no picker and, once the transcript read lands, the pane title `pb-two · 2 messages` sits on the chat pane's top rule, the transcript draws the conversation `❯ hi` and `• stub done`, and the composer hint names `Message pb-two`. No welcome block draws, because the conversation holds turns. The chosen bot is `pb-two`, the one the send recorded as the last chatted with.
+- Expected: the screen opens on Chat with no picker, and the composer takes the keys at start-up, so its one row reads `❯   Message pb-two` and the status bar names `Enter send` and `Esc leave`. Once the transcript read lands, the transcript draws the conversation `❯ hi` and `• stub done`, and the pane title on the chat pane's top rule names `pb-two` and `2 messages`, gaining the conversation's own title as `pb-two · hi · 2 messages` when the conversation list read lands, because the list read names the title a conversation takes from its first message. No welcome block draws, because the conversation holds turns. The chosen bot is `pb-two`, the one the send recorded as the last chatted with.
 - Expected: `Ctrl+D` twice leaves.
 
 ### Turn 8 -- the CLI reads the conversation the screen wrote

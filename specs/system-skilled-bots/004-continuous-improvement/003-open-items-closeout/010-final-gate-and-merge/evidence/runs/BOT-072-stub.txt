@@ -1,0 +1,1894 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-072-stub new-session -d -x 90 -y 30 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-072-stub/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-072-stub/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-072-stub/cleanup.sh
+=== CAPTURE: t0 wait 25s for build and screen (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 5s ago
+ ╭─ pb-ask · Ask a question. · 2 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · now                                                   │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · now                                                                       │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯   Message pb-ask                                                                   │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2a Esc then b: picker open (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 0s ago
+ ╭─ choose a bot ───────────────────────────────────────────────────────────────────────╮
+ │ ❯ pb-ask                                                                             │
+ │   pb-chat                                                                            │
+ │                                                                                      │
+ │   The bot you pick is the default bot of its own conversation.                       │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2b click pb-chat row in picker (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 7s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3a click 'type + Enter' welcome line (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 0s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                  │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3b Esc: composer at rest (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 1s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4 click composer row at rest (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 1s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4b click composer text cell col8 row28 (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 1s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4c click composer row 27 col8 ('Enter to type') (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 5s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                  │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5a typed hi (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 3s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ hi                                                                                 │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5b click the i cell on the draft row (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 4s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ hi                                                                                 │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5c typed X after the click (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 1s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ hXi                                                                                │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5d Esc: composer at rest, draft held (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 1s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6a click the ? welcome key line (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 2s ago
+ ╭──────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat              │
+ │↑↓ scroll               Scroll the text one row up or down                            │
+ │Enter type              Start typing a message to the bot                             │
+ │/ commands              Open the command menu for the tab you are on                  │
+ │? help                  Open this list of keys for the tab you are on                 │
+ │b bot                   Choose which bot the chat talks to                            │
+ │t title                 Rename the conversation on screen                             │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits       │
+ │[ ] cycle               Go to the previous or the next tab                            │
+ │Ctrl+P commands         Open the command menu for the tab you are on                  │
+ │r refresh               Read the tab's data again now                                 │
+ │PgUp/PgDn page          Move up or down one page                                      │
+ │Ctrl+F search           Search the transcript, then n and N to step                   │
+ │Ctrl+O transcript       Read the whole transcript full screen                         │
+ │Home End jump           Jump to the first or the newest message                       │
+ │Ctrl+C exit             Press twice to leave the screen                               │
+ │Ctrl+L redraw           Clear the terminal and draw the whole screen again            │
+ │Alt+T theme             Pick a theme from a list that previews each one               │
+ │Alt+H highlight         Turn code colouring in replies off or back on                 │
+ │d detail                Open the conversation's fields in a panel under the transcript│
+ │Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back            │
+ │Alt+N next waiting      Open the next question waiting on you                         │
+ │Alt+J/K bots            Show the next or the previous bot in the column               │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6b Esc: help closed, welcome back (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 2s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7a click the Esc / welcome key line (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 4s ago
+   ❯ Enter to type
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                       1 of 21
+
+  /
+
+  ❯ run                bots run -- pb-chat
+    stop               bots stop -- pb-chat
+    pause              bots pause -- pb-chat
+    resume             bots resume -- pb-chat
+    enable             bots enable -- pb-chat
+    disable            bots disable -- pb-chat
+    print              write this conversation to the shell on exit
+    bot                go to pb-chat on the Chat tab
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+F search      Search the transcript, then n and N to step
+    Ctrl+O transcript  Read the whole transcript full screen
+    Enter type         Start typing a message to the bot
+    b bot              Choose which bot the chat talks to
+    t title            Rename the conversation on screen
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Alt+H highlight    Turn code colouring in replies off or back on
+    d detail           Open the conversation's fields in a panel under the transcript
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7b Esc: menu closed (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 3s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn8 click the word Inbox on the Alt+1 2 3 welcome line (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 3s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │ ❯ ● Ship the release notes now or wait for review?                            3m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn9a click the group heading Waiting for you 1 (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 2s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │ ❯ ● Ship the release notes now or wait for review?                            3m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn9b click a blank row under the bot line (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 4s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │ ❯ ● Ship the release notes now or wait for review?                            3m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn10a pressed / : menu open in Inbox (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 3s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │   ● Ship the release notes now or wait for review?                            3m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                       1 of 15
+
+  /
+
+  ❯ run                bots run -- pb-ask
+    stop               bots stop -- pb-ask
+    pause              bots pause -- pb-ask
+    resume             bots resume -- pb-ask
+    enable             bots enable -- pb-ask
+    disable            bots disable -- pb-ask
+    bot                go to pb-ask on the Chat tab
+    filter             rows whose bot id contains <text>
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+    Enter open         Open the selected row
+    d detail           Open the selected row's detail over the list
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn10b click the item question line with the menu open (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 3s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │   ● Ship the release notes now or wait for review?                            3m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                       1 of 15
+
+  /
+
+  ❯ run                bots run -- pb-ask
+    stop               bots stop -- pb-ask
+    pause              bots pause -- pb-ask
+    resume             bots resume -- pb-ask
+    enable             bots enable -- pb-ask
+    disable            bots disable -- pb-ask
+    bot                go to pb-ask on the Chat tab
+    filter             rows whose bot id contains <text>
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+    Enter open         Open the selected row
+    d detail           Open the selected row's detail over the list
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn10c Esc: menu closed, item row still marked (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 0s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │ ❯ ● Ship the release notes now or wait for review?                            3m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn11 click the item question line: row selected (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 1s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │ ❯ ● Ship the release notes now or wait for review?                            4m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn12a Enter: answer panel opens (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 3s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │   ● Ship the release notes now or wait for review?                            4m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Question  pb-ask · 4m ago
+
+  Ship the release notes now or wait for review?
+
+    1. ship now
+    2. wait for review
+    3. Deny
+    4. Type an answer…
+
+  post · asks because of its kind
+
+ ↑↓ move   1-9 pick   t type   n deny   Esc close   Enter pick   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn12b click the wait for review row (window 0) ===
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                        read 0s ago
+ ╭─ Inbox · 1 needs you ────────────────────────────────────────────────────────────────╮
+ │ Waiting for you 1                                                                    │
+ │   ● Ship the release notes now or wait for review?                            4m ago │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Question  pb-ask · 4m ago
+
+  Ship the release notes now or wait for review?
+
+    1. ship now
+  ❯ 2. wait for review
+    3. Deny
+    4. Type an answer…
+
+  post · asks because of its kind
+
+  sending…  keys locked
+
+ Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn12c after the answer landed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 3s ago
+ ╭─ Inbox · 1 closed ───────────────────────────────────────────────────────────────────╮
+ │ Closed 1                                                                             │
+ │ ❯   Ship the release notes now or wait for review?                          answered │
+ │     pb-ask                                                                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn13 click the 4 Chat tab label (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 3s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn14a pressed / : menu open on Chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 2s ago
+   ❯ Enter to type
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                       1 of 21
+
+  /
+
+  ❯ run                bots run -- pb-chat
+    stop               bots stop -- pb-chat
+    pause              bots pause -- pb-chat
+    resume             bots resume -- pb-chat
+    enable             bots enable -- pb-chat
+    disable            bots disable -- pb-chat
+    print              write this conversation to the shell on exit
+    bot                go to pb-chat on the Chat tab
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+F search      Search the transcript, then n and N to step
+    Ctrl+O transcript  Read the whole transcript full screen
+    Enter type         Start typing a message to the bot
+    b bot              Choose which bot the chat talks to
+    t title            Rename the conversation on screen
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Alt+H highlight    Turn code colouring in replies off or back on
+    d detail           Open the conversation's fields in a panel under the transcript
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn14b click the pause entry (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 2s ago
+ ╭──────────────────────────────────────────────────────────────────────────────────────╮
+ │Commands                                                                       3 of 21│
+ │                                                                                      │
+ │/                                                                                     │
+ │                                                                                      │
+ │  run                bots run -- pb-chat                                              │
+ │  stop               bots stop -- pb-chat                                             │
+ │❯ pause              bots pause -- pb-chat                                            │
+ │  resume             bots resume -- pb-chat                                           │
+ │  enable             bots enable -- pb-chat                                           │
+ │  disable            bots disable -- pb-chat                                          │
+ │  print              write this conversation to the shell on exit                     │
+ │  bot                go to pb-chat on the Chat tab                                    │
+ │  ? help             Open this list of keys for the tab you are on                    │
+ │  r refresh          Read the tab's data again now                                    │
+ │  Ctrl+F search      Search the transcript, then n and N to step                      │
+ │  Ctrl+O transcript  Read the whole transcript full screen                            │
+ │  Enter type         Start typing a message to the bot                                │
+ │  b bot              Choose which bot the chat talks to                               │
+ │  t title            Rename the conversation on screen                                │
+ │  Ctrl+L redraw      Clear the terminal and draw the whole screen again               │
+ │  Alt+T theme        Pick a theme from a list that previews each one                  │
+ │                                                                                      │
+ │confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.               │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter confirm   Esc back   Ctrl+C close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn14c full pane after the pause click (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 2s ago
+ ╭──────────────────────────────────────────────────────────────────────────────────────╮
+ │Commands                                                                       3 of 21│
+ │                                                                                      │
+ │/                                                                                     │
+ │                                                                                      │
+ │  run                bots run -- pb-chat                                              │
+ │  stop               bots stop -- pb-chat                                             │
+ │❯ pause              bots pause -- pb-chat                                            │
+ │  resume             bots resume -- pb-chat                                           │
+ │  enable             bots enable -- pb-chat                                           │
+ │  disable            bots disable -- pb-chat                                          │
+ │  print              write this conversation to the shell on exit                     │
+ │  bot                go to pb-chat on the Chat tab                                    │
+ │  ? help             Open this list of keys for the tab you are on                    │
+ │  r refresh          Read the tab's data again now                                    │
+ │  Ctrl+F search      Search the transcript, then n and N to step                      │
+ │  Ctrl+O transcript  Read the whole transcript full screen                            │
+ │  Enter type         Start typing a message to the bot                                │
+ │  b bot              Choose which bot the chat talks to                               │
+ │  t title            Rename the conversation on screen                                │
+ │  Ctrl+L redraw      Clear the terminal and draw the whole screen again               │
+ │  Alt+T theme        Pick a theme from a list that previews each one                  │
+ │                                                                                      │
+ │confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.               │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter confirm   Esc back   Ctrl+C close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn14d first Esc: confirm line closed, list back (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 2s ago
+   ❯ Enter to type
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                       3 of 21
+
+  /
+
+    run                bots run -- pb-chat
+    stop               bots stop -- pb-chat
+  ❯ pause              bots pause -- pb-chat
+    resume             bots resume -- pb-chat
+    enable             bots enable -- pb-chat
+    disable            bots disable -- pb-chat
+    print              write this conversation to the shell on exit
+    bot                go to pb-chat on the Chat tab
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+F search      Search the transcript, then n and N to step
+    Ctrl+O transcript  Read the whole transcript full screen
+    Enter type         Start typing a message to the bot
+    b bot              Choose which bot the chat talks to
+    t title            Rename the conversation on screen
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Alt+H highlight    Turn code colouring in replies off or back on
+    d detail           Open the conversation's fields in a panel under the transcript
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn14e second Esc: menu closed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 4s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn15a pressed / : menu open, status bar hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 3s ago
+   ❯ Enter to type
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                       1 of 21
+
+  /
+
+  ❯ run                bots run -- pb-chat
+    stop               bots stop -- pb-chat
+    pause              bots pause -- pb-chat
+    resume             bots resume -- pb-chat
+    enable             bots enable -- pb-chat
+    disable            bots disable -- pb-chat
+    print              write this conversation to the shell on exit
+    bot                go to pb-chat on the Chat tab
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+F search      Search the transcript, then n and N to step
+    Ctrl+O transcript  Read the whole transcript full screen
+    Enter type         Start typing a message to the bot
+    b bot              Choose which bot the chat talks to
+    t title            Rename the conversation on screen
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Alt+H highlight    Turn code colouring in replies off or back on
+    d detail           Open the conversation's fields in a panel under the transcript
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn15b click the Esc close status bar hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 4s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn16a Alt+T: theme list (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 0s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Theme
+  ❯ System
+    Dark
+    Light
+    Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn16b click the Dark theme row (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 3s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn16c Alt+T again: mark on Dark (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 5s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Theme
+    System
+  ❯ Dark
+    Light
+    Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn16d Esc: theme list closed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 0s ago
+ ╭─ pb-chat · 0 messages ───────────────────────────────────────────────────────────────╮
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                pb-chat · 2 bots ready                                │
+ │                                      No run yet                                      │
+ │                                                                                      │
+ │                        type + Enter   send to pb-chat                                │
+ │                        Alt+1 2 3      Activity Inbox Routines                        │
+ │                        ?              every key                                      │
+ │                        Esc /          command menu                                   │
+ │                        click          any tab, row, button                           │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ───────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn17a pressed b: picker open (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 1s ago
+ ╭─ choose a bot ───────────────────────────────────────────────────────────────────────╮
+ │   pb-ask                                                                             │
+ │ ❯ pb-chat                                                                            │
+ │                                                                                      │
+ │   The bot you pick is the default bot of its own conversation.                       │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn17b click pb-ask row in picker (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 2s ago
+ ╭─ pb-ask · Ask a question. · 2 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 5m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 5m ago                                                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn17c resized to 90x11: transcript marker at the top (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 5s ago
+ ╭─ pb-ask · Ask a question. · 2 messages ──────────────────────────────────────────────╮
+ │   ↑ 1 earlier message · PgUp · Ask a question.                                       │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 5m ago                                                                    │
+ │                                                                                      │
+ │ ❯ Enter to type                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn17d click the earlier-message marker (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 3s ago
+ ╭─ pb-ask · Ask a question. · 2 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 6m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   ↓ Jump to bottom · End                                                             │
+ │                                                                                      │
+ │ ❯ Enter to type                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn17e click the jump-to-bottom marker (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 3s ago
+ ╭─ pb-ask · Ask a question. · 2 messages ──────────────────────────────────────────────╮
+ │   ↑ 1 earlier message · PgUp · Ask a question.                                       │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 6m ago                                                                    │
+ │                                                                                      │
+ │ ❯ Enter to type                                                                      │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18a resized back to 90x30 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 3s ago
+ ╭─ pb-ask · Ask a question. · 2 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 6m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 6m ago                                                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18b Enter focuses the composer, held draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 5s ago
+ ╭─ pb-ask · Ask a question. · 2 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 6m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 6m ago                                                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ hXi                                                                                │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18c Enter sends hXi: awaiting-resume-hold failure and notice row (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 2s ago
+ ╭─ pb-ask · Ask a question. · 3 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 6m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 6m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your me… · Enter send again  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ hXi                                                                                │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18d 4s later: failure line check (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 1s ago
+ ╭─ pb-ask · Ask a question. · 3 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 6m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 6m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your me… · Enter send again  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ hXi                                                                                │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18e C-u clears the retained draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 9s ago
+ ╭─ pb-ask · Ask a question. · 3 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 7m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 7m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ bots: pb-ask is finishing an answered question first; your message waits and runs a… │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯   Message pb-ask                                                                   │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18f typed again (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 1s ago
+ ╭─ pb-ask · Ask a question. · 3 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 7m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 7m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your me… · Enter send again  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ again                                                                              │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18g click the Enter send again notice key (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 0s ago
+ ╭─ pb-ask · Ask a question. · 3 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 7m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 7m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your me… · Enter send again  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ again                                                                              │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18h second click on the notice key at col 74 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 4s ago
+ ╭─ pb-ask · Ask a question. · 5 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 7m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 7m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · 1m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your me… · Enter send again  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ again                                                                              │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18i full pane after the notice key click (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 2s ago
+ ╭─ pb-ask · Ask a question. · 5 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 7m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 7m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · 1m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your me… · Enter send again  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ again                                                                              │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18j C-u: draft empty, notice label still there (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 4s ago
+ ╭─ pb-ask · Ask a question. · 5 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 8m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 8m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · 1m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ bots: pb-ask is finishing an answered question first; your message waits and runs a… │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯   Message pb-ask                                                                   │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18k click the notice row with an empty draft: nothing sent (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 4s ago
+ ╭─ pb-ask · Ask a question. · 5 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 8m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 8m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · 1m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · 1m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ bots: pb-ask is finishing an answered question first; your message waits and runs a… │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯   Message pb-ask                                                                   │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn18l Esc: composer at rest (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 1s ago
+ ╭─ pb-ask · Ask a question. · 5 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 8m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 8m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · 2m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · 1m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your message … · Enter type  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  t title  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn19a first Ctrl+D: status bar hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                            read 1s ago
+ ╭─ pb-ask · Ask a question. · 5 messages ──────────────────────────────────────────────╮
+ │ ❯ Ask a question.                                                                    │
+ │   michelkerkmeester → pb-ask · 8m ago                                                │
+ │                                                                                      │
+ │ ● needs you: Ship the release notes now or wait for review? (item                    │
+ │   20261206T133904Z-284ff55a)                                                         │
+ │   pb-ask · 8m ago                                                                    │
+ │                                                                                      │
+ │ ❯ hXi                                                                                │
+ │   michelkerkmeester → pb-ask · 2m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · 1m ago · no reply yet                                 │
+ │                                                                                      │
+ │ ❯ again                                                                              │
+ │   michelkerkmeester → pb-ask · now · no reply yet                                    │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │                                                                                      │
+ │ ✗ bots: pb-ask is finishing an answered question first; your message … · Enter type  │
+ │ ────────────────────────────────────────────────────────────────────────── pb-ask ── │
+ │ ❯ Enter to type                                                                      │
+ │ ──────────────────────────────────────────────────────────────────────────────────── │
+ ╰──────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  ? help  b bot  Ctrl+D exit     Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn19b second Ctrl+D: screen left (window 0) ===
+      "at": "2026-12-06T13:45:28.983Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T134620Z-ba482d5b",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "again",
+      "at": "2026-12-06T13:46:20.806Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T134647Z-871b4b44",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "again",
+      "at": "2026-12-06T13:46:47.850Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    }
+  ]
+}
+exit=0
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate' && ech
+o ENV: && env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/' && echo --- && sou
+rce '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/
+.state/vibe-runs/010-runs/work/bp-BOT-072-stub/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr
+/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/
+local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com
+.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:
+/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications
+/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/mi
+chelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelker
+kmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/b
+in:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volt
+a/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/b
+in:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:
+/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profile
+s/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode
+/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-072-stub,93195,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.16s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.lOCWKDYHjx
+exit=0
+exit=0
+· pb-ask · working…
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261206T133904Z-
+284ff55a)
+bots: answer it with: bots answer 20261206T133904Z-284ff55a <text>
+exit=5
+screen exit=0
+{
+  "version": 1,
+  "items": []
+}
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-ask",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T133904Z-a4a50c3b",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "Ask a question.",
+      "at": "2026-12-06T13:39:04.479Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T133904Z-284ff55a",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "bot",
+      "text": "needs you: Ship the release notes now or wait for review? (item 20261206T13
+3904Z-284ff55a)",
+      "at": "2026-12-06T13:39:05.562Z",
+      "runId": "20261206T133904Z-284ff55a",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T134528Z-8fbe004b",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "hXi",
+      "at": "2026-12-06T13:45:28.983Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T134620Z-ba482d5b",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "again",
+      "at": "2026-12-06T13:46:20.806Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T134647Z-871b4b44",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "again",
+      "at": "2026-12-06T13:46:47.850Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    }
+  ]
+}
+exit=0
+bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.sk
+illed/skills/.state/vibe-runs/010-runs/work/bp-BOT-072-stub/cleanup.sh'; echo CLEANUP-DONE
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE
