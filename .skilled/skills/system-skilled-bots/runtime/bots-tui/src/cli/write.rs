@@ -310,6 +310,20 @@ pub(super) fn without_progress(stderr: &str) -> String {
         .join("\n")
 }
 
+/// The first stderr line the bots CLI wrote itself, which is the only one a warning may carry.
+///
+/// A send drains a run, and the run's executor writes stderr of its own that the CLI echoes onto
+/// the same stream. That chatter reports on a run that went through and reads like a warning, so
+/// the line a notice draws is picked by its prefix: every line the CLI speaks starts with
+/// `bots: `, while the executor speaks for itself.
+pub(super) fn cli_line(stderr: &str) -> Option<String> {
+    stderr
+        .lines()
+        .map(str::trim)
+        .find(|line| line.starts_with("bots: "))
+        .map(str::to_string)
+}
+
 /// Runs one chat send to the bot's own conversation and waits for it with no deadline, because a bot run lasts as long as its own bound.
 ///
 /// # Errors
@@ -326,9 +340,10 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
 /// The child leads its own process group, so a signal to the screen's group does not stop the
 /// run. Its stdout is null, because the reply is read from the transcript. The draft goes to its
 /// stdin as one line. Its stderr goes to a temporary file that is read after it exits and then
-/// removed, so no pipe reader has to outlive the screen. A child that exits 6 saved the line and
-/// queued it behind a bot busy with another run, so its first stderr line comes back as the
-/// notice rather than a composed exit line.
+/// removed, so no pipe reader has to outlive the screen. The executor's own stderr is echoed onto
+/// that same file, so the line the warning carries is the CLI's own first line and never one a
+/// child wrote. A child that exits 6 saved the line and queued it behind a bot busy with another
+/// run, so that line comes back as the notice rather than a composed exit line.
 ///
 /// # Errors
 ///
@@ -388,24 +403,29 @@ pub fn chat_send_in(
         .unwrap_or_default();
     let _ = std::fs::remove_file(&stderr_path);
     let stderr = without_progress(&stderr);
+    let cli = cli_line(&stderr);
+    let first = first_line(&stderr);
 
     match code {
         2 | 4 => Err(ChatError {
             kind: FailKind::Exit(code),
-            line: match first_line(&stderr) {
+            line: match cli.or(first) {
                 Some(line) => line,
                 None => format!("bots-ui: chat --message exited {code}"),
             },
         }),
         // A send that exits 6 saved its line and queued it behind a bot busy with another run, so
         // the CLI's own sentence is the notice the row draws and the exit line is never composed.
-        0 | 5 | 6 => Ok(ChatOk {
-            code,
-            warning: first_line(&stderr),
-        }),
+        0 | 5 | 6 => Ok(ChatOk { code, warning: cli }),
+        // Any other code composes its exit line from the same line, so the executor chatter that
+        // stands before the CLI's own never becomes the failure.
         _ => Ok(ChatOk {
             code,
-            warning: Some(exit_line("chat --message", code, &stderr)),
+            warning: Some(exit_line(
+                "chat --message",
+                code,
+                cli.or(first).as_deref().unwrap_or_default(),
+            )),
         }),
     }
 }

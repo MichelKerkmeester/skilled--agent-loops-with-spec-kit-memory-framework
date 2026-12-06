@@ -39,6 +39,10 @@
 #   chat-slow         chat --message sleeps two seconds then answers
 #   chat-park         chat --message appends a needs-you reply and exits 5
 #   chat-fail         chat --message appends a failed reply and exits 1
+#   chat-child-stderr  chat --message answers 0 after the executor's own stderr lines
+#   chat-child-stderr-then-cli  the same lines, then one the CLI writes itself
+#   chat-child-stderr-then-fail  the same lines and a CLI line, then exit 1
+#   chat-child-stderr-only-fail  the same lines alone, then exit 1
 #
 # Any other scenario name answers normally.
 
@@ -403,12 +407,26 @@ if [ "$VERB" = "chat" ]; then
 
     CHAT_REPLY="fixture reply"
     CHAT_EXIT=0
+    CHAT_STDERR=""
     case "$SCENARIO" in
       chat-park)
         CHAT_REPLY="needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)"
         CHAT_EXIT=5
         ;;
       chat-fail)
+        CHAT_REPLY="failed: executor exited 1"
+        CHAT_EXIT=1
+        CHAT_STDERR='bots: executor exited 1'
+        ;;
+      chat-child-stderr-then-cli)
+        CHAT_STDERR='bots: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY'
+        ;;
+      chat-child-stderr-then-fail)
+        CHAT_REPLY="failed: executor exited 1"
+        CHAT_EXIT=1
+        CHAT_STDERR='bots: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY'
+        ;;
+      chat-child-stderr-only-fail)
         CHAT_REPLY="failed: executor exited 1"
         CHAT_EXIT=1
         ;;
@@ -425,8 +443,16 @@ if [ "$VERB" = "chat" ]; then
       printf '{"schemaVersion":1,"id":"msg-fixture-b%s","conversationId":"%s","botId":"%s","role":"bot","text":"%s","at":"2026-11-25T21:14:05.000Z","runId":"20261125T211404Z-0f1e2d3c","by":"bot"}\n' "$CHAT_N" "$CHAT_BOT" "$CHAT_BOT" "$CHAT_REPLY" >> "$CHAT_STATE"
     fi
 
-    if [ "$CHAT_EXIT" = "1" ]; then
-      printf 'bots: executor exited 1\n' >&2
+    # A run's executor writes its own stderr, which the real CLI echoes onto the stream after its
+    # progress line, so these scenarios stand those lines where a send puts them.
+    case "$SCENARIO" in
+      chat-child-stderr*)
+        printf "Warning: No project session found with id 'x'; creating a new session with that id.\n" >&2
+        printf 'Warning: No models match pattern "a/b"\n' >&2
+        ;;
+    esac
+    if [ -n "$CHAT_STDERR" ]; then
+      printf '%s\n' "$CHAT_STDERR" >&2
     fi
     if [ "$SCENARIO" = "chat-slow" ] && [ -n "$LOG" ]; then
       printf 'fixture-chat-done\n' >> "$LOG"

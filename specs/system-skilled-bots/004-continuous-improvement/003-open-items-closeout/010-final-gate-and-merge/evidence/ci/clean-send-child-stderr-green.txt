@@ -1,0 +1,21 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib -- chat_send
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/bots_tui-3fe2326a1898cc03)
+
+running 11 tests
+test cli::tests::chat_send_writes_the_draft_on_stdin ... ok
+test cli::tests::chat_send_ignores_the_executor_s_own_stderr ... ok
+test cli::tests::chat_send_failure_warning_has_no_progress_line ... ok
+test cli::tests::chat_send_leaves_no_stderr_file ... ok
+test cli::tests::chat_send_names_the_cli_line_after_executor_chatter ... ok
+test cli::tests::chat_send_drops_the_progress_line ... ok
+test cli::tests::chat_send_failure_names_the_cli_line_after_executor_chatter ... ok
+test app::tests::tx_07_a_chat_send_sets_the_working_flag_and_its_reply_clears_it ... ok
+test cli::tests::chat_send_routes_each_code ... ok
+test cli::tests::chat_send_outlives_the_read_deadline ... ok
+test app::tests::chat_send_does_not_hold_the_quit ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 575 filtered out; finished in 2.12s
+
+exit: 0
+
