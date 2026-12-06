@@ -1,5 +1,5 @@
 {
-  "manifestHash": "8205558460a53f1a4e0379eb610c37f3c092936b0357f319b01a84a2665a05ce",
+  "manifestHash": "c14181c3e0b11a76b874d7d09c66d015c7191149734b20ebee4c296307360e6f",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -14017,6 +14017,9 @@
     "aside doctor": [
       "aside doctor"
     ],
+    "aside doctor process leak": [
+      "aside doctor process leak"
+    ],
     "aside dom inspection": [
       "aside dom inspection"
     ],
@@ -14040,6 +14043,9 @@
     ],
     "aside exec options": [
       "aside exec options"
+    ],
+    "aside fallback renderer linux": [
+      "aside fallback renderer linux"
     ],
     "aside feature catalog": [
       "aside feature catalog"
@@ -14283,6 +14289,9 @@
     ],
     "aside sub profile": [
       "aside sub-profile"
+    ],
+    "aside sub profile scenario": [
+      "aside sub-profile scenario"
     ],
     "aside sub profiles": [
       "aside sub-profiles"
@@ -15982,6 +15991,9 @@
     "bdg har export": [
       "bdg har export"
     ],
+    "bdg invalid url exit 80": [
+      "bdg invalid url exit 80"
+    ],
     "bdg js": [
       "bdg js"
     ],
@@ -16608,6 +16620,9 @@
     ],
     "bladebro code mode": [
       "bladebro code mode"
+    ],
+    "bladebro code mode await": [
+      "bladebro code mode await"
     ],
     "bladebro code mode manual": [
       "bladebro code mode manual"
@@ -18182,6 +18197,9 @@
     ],
     "browser hub aside first": [
       "browser hub aside first"
+    ],
+    "browser hub benchmark index": [
+      "browser hub benchmark index"
     ],
     "browser hub changelog topology": [
       "browser hub changelog topology"
@@ -22224,6 +22242,9 @@
     ],
     "chrome devtools routing section": [
       "chrome devtools routing section"
+    ],
+    "chrome devtools sandbox guidance": [
+      "chrome devtools sandbox guidance"
     ],
     "chrome devtools utcp config": [
       "chrome devtools utcp config"
@@ -27394,6 +27415,9 @@
     "clickup cli": [
       "clickup cli"
     ],
+    "clickup code mode await": [
+      "clickup code mode await"
+    ],
     "clickup columns": [
       "clickup columns"
     ],
@@ -29568,6 +29592,9 @@
     ],
     "code mode tool naming convention": [
       "code mode tool naming convention"
+    ],
+    "code mode top level await": [
+      "code mode top-level await"
     ],
     "code mode utcp architecture": [
       "code mode utcp architecture"
@@ -32011,6 +32038,9 @@
     ],
     "compiled routing lock recovery": [
       "compiled routing lock recovery"
+    ],
+    "compiled routing nine hubs": [
+      "compiled routing nine hubs"
     ],
     "compiled routing publish tasks": [
       "compiled routing publish tasks"
@@ -54797,6 +54827,9 @@
     "figma ds cli example scripts": [
       "figma-ds-cli example scripts"
     ],
+    "figma ds cli npm versions": [
+      "figma-ds-cli npm versions"
+    ],
     "figma ds cli tool surface": [
       "figma-ds-cli tool surface"
     ],
@@ -57500,6 +57533,9 @@
     ],
     "front proxy utf8 frame corruption": [
       "front proxy utf8 frame corruption"
+    ],
+    "frontend browser evidence scenario": [
+      "frontend browser evidence scenario"
     ],
     "frontend completion browser evidence rule": [
       "frontend completion browser evidence rule"
@@ -64790,6 +64826,9 @@
     ],
     "hub only routing hit": [
       "hub-only routing hit"
+    ],
+    "hub playbook prompt form": [
+      "hub playbook prompt form"
     ],
     "hub readme template": [
       "hub readme template"
@@ -72675,6 +72714,9 @@
     "markdown frontmatter": [
       "markdown frontmatter"
     ],
+    "markdown link checker state folders": [
+      "markdown link checker state folders"
+    ],
     "markdown link integrity": [
       "markdown link integrity"
     ],
@@ -72879,6 +72921,9 @@
     "mcp aside devtools 2 0 0 0": [
       "mcp-aside-devtools 2.0.0.0"
     ],
+    "mcp aside devtools 2 0 1 0": [
+      "mcp-aside-devtools 2.0.1.0"
+    ],
     "mcp aside devtools benchmark reports": [
       "mcp-aside-devtools benchmark reports"
     ],
@@ -72948,6 +72993,9 @@
     "mcp aside devtools v2 0 0 0": [
       "mcp-aside-devtools v2.0.0.0"
     ],
+    "mcp aside devtools v2 0 1 0": [
+      "mcp-aside-devtools v2.0.1.0"
+    ],
     "mcp aside devtools workflow mode": [
       "mcp-aside-devtools workflow mode"
     ],
@@ -72975,6 +73023,9 @@
     "mcp bladebro 1 2 1 0": [
       "mcp-bladebro 1.2.1.0"
     ],
+    "mcp bladebro 1 2 2 0": [
+      "mcp-bladebro 1.2.2.0"
+    ],
     "mcp bladebro benchmark reports": [
       "mcp-bladebro benchmark reports"
     ],
@@ -72995,6 +73046,9 @@
     ],
     "mcp bladebro v1 2 1 0": [
       "mcp-bladebro v1.2.1.0"
+    ],
+    "mcp bladebro v1 2 2 0": [
+      "mcp-bladebro v1.2.2.0"
     ],
     "mcp browser use": [
       "mcp-browser-use"
@@ -73022,6 +73076,9 @@
     ],
     "mcp browser use 1 2 0 0": [
       "mcp-browser-use 1.2.0.0"
+    ],
+    "mcp browser use 1 2 1 0": [
+      "mcp-browser-use 1.2.1.0"
     ],
     "mcp browser use advisor routing": [
       "mcp-browser-use advisor routing"
@@ -73082,6 +73139,9 @@
     ],
     "mcp browser use v1 2 0 0": [
       "mcp-browser-use v1.2.0.0"
+    ],
+    "mcp browser use v1 2 1 0": [
+      "mcp-browser-use v1.2.1.0"
     ],
     "mcp child restart needed": [
       "mcp child restart needed"
@@ -73163,6 +73223,9 @@
     ],
     "mcp chrome devtools 1 0 28 0": [
       "mcp-chrome-devtools 1.0.28.0"
+    ],
+    "mcp chrome devtools 1 0 29 0": [
+      "mcp-chrome-devtools 1.0.29.0"
     ],
     "mcp chrome devtools 1 0 7 0": [
       "mcp-chrome-devtools 1.0.7.0"
@@ -73272,6 +73335,9 @@
     "mcp chrome devtools v1 0 28 0": [
       "mcp-chrome-devtools v1.0.28.0"
     ],
+    "mcp chrome devtools v1 0 29 0": [
+      "mcp-chrome-devtools v1.0.29.0"
+    ],
     "mcp chrome devtools v1 0 7 0": [
       "mcp-chrome-devtools v1.0.7.0"
     ],
@@ -73370,6 +73436,9 @@
     ],
     "mcp click up 1 2 24 0": [
       "mcp-click-up 1.2.24.0"
+    ],
+    "mcp click up 1 2 25 0": [
+      "mcp-click-up 1.2.25.0"
     ],
     "mcp click up 1 2 3 0": [
       "mcp-click-up 1.2.3.0"
@@ -73491,6 +73560,9 @@
     "mcp click up v1 2 24 0": [
       "mcp-click-up v1.2.24.0"
     ],
+    "mcp click up v1 2 25 0": [
+      "mcp-click-up v1.2.25.0"
+    ],
     "mcp click up v1 2 3 0": [
       "mcp-click-up v1.2.3.0"
     ],
@@ -73601,6 +73673,9 @@
     ],
     "mcp code mode 1 0 2 0": [
       "mcp-code-mode 1.0.2.0"
+    ],
+    "mcp code mode 1 0 20 0": [
+      "mcp-code-mode 1.0.20.0"
     ],
     "mcp code mode 1 0 3 0": [
       "mcp-code-mode 1.0.3.0"
@@ -73721,6 +73796,9 @@
     ],
     "mcp code mode v1 0 2 0": [
       "mcp-code-mode v1.0.2.0"
+    ],
+    "mcp code mode v1 0 20 0": [
+      "mcp-code-mode v1.0.20.0"
     ],
     "mcp code mode v1 0 3 0": [
       "mcp-code-mode v1.0.3.0"
@@ -74024,6 +74102,9 @@
     "mcp figma 1 2 4 0": [
       "mcp-figma 1.2.4.0"
     ],
+    "mcp figma 1 2 5 0": [
+      "mcp-figma 1.2.5.0"
+    ],
     "mcp figma browser hub pointer": [
       "mcp-figma browser hub pointer"
     ],
@@ -74098,6 +74179,9 @@
     ],
     "mcp figma v1 2 4 0": [
       "mcp-figma v1.2.4.0"
+    ],
+    "mcp figma v1 2 5 0": [
+      "mcp-figma v1.2.5.0"
     ],
     "mcp front proxy": [
       "mcp front proxy"
@@ -74219,6 +74303,9 @@
     "mcp mobbin 1 1 8 0": [
       "mcp-mobbin 1.1.8.0"
     ],
+    "mcp mobbin 1 1 9 0": [
+      "mcp-mobbin 1.1.9.0"
+    ],
     "mcp mobbin browser hub pointer": [
       "mcp-mobbin browser hub pointer"
     ],
@@ -74275,6 +74362,9 @@
     ],
     "mcp mobbin v1 1 8 0": [
       "mcp-mobbin v1.1.8.0"
+    ],
+    "mcp mobbin v1 1 9 0": [
+      "mcp-mobbin v1.1.9.0"
     ],
     "mcp mutation regex blind": [
       "mcp mutation regex blind"
@@ -74597,6 +74687,9 @@
     "mcp refero 1 1 1 0": [
       "mcp-refero 1.1.1.0"
     ],
+    "mcp refero 1 1 10 0": [
+      "mcp-refero 1.1.10.0"
+    ],
     "mcp refero 1 1 2 0": [
       "mcp-refero 1.1.2.0"
     ],
@@ -74650,6 +74743,9 @@
     ],
     "mcp refero v1 1 1 0": [
       "mcp-refero v1.1.1.0"
+    ],
+    "mcp refero v1 1 10 0": [
+      "mcp-refero v1.1.10.0"
     ],
     "mcp refero v1 1 2 0": [
       "mcp-refero v1.1.2.0"
@@ -79268,6 +79364,9 @@
     ],
     "mobbin tool surface": [
       "mobbin tool surface"
+    ],
+    "mobbin tool surface router line": [
+      "mobbin tool surface router line"
     ],
     "mobbin tools": [
       "mobbin tools"
@@ -84670,6 +84769,9 @@
     ],
     "order status flow": [
       "order status flow"
+    ],
+    "ordinary verb lexical anchor": [
+      "ordinary verb lexical anchor"
     ],
     "org chart layout": [
       "org chart layout"
@@ -95948,6 +96050,9 @@
     "private skill link trusted root": [
       "private skill link trusted root"
     ],
+    "private skill rarity count": [
+      "private skill rarity count"
+    ],
     "private skill restore decision": [
       "private skill restore decision"
     ],
@@ -100488,6 +100593,9 @@
     ],
     "refero code mode": [
       "refero code mode"
+    ],
+    "refero code mode await": [
+      "refero code mode await"
     ],
     "refero code mode example": [
       "refero code mode example"
@@ -108805,6 +108913,9 @@
     "router promotion checklist": [
       "router promotion checklist"
     ],
+    "router reach allowlist entries": [
+      "router reach allowlist entries"
+    ],
     "router reach check scores the shipped fleet": [
       "router reach check scores the shipped fleet"
     ],
@@ -116156,6 +116267,9 @@
     "sk code 3 12 7 0": [
       "sk-code 3.12.7.0"
     ],
+    "sk code 3 12 8 0": [
+      "sk-code 3.12.8.0"
+    ],
     "sk code 3 2 0 0": [
       "sk-code 3.2.0.0"
     ],
@@ -116799,6 +116913,9 @@
     "sk code frontend 1 2 0 0": [
       "sk-code-frontend 1.2.0.0"
     ],
+    "sk code frontend 1 2 1 0": [
+      "sk-code-frontend 1.2.1.0"
+    ],
     "sk code frontend browser hub": [
       "sk-code-frontend browser hub"
     ],
@@ -116840,6 +116957,9 @@
     ],
     "sk code frontend v1 2 0 0": [
       "sk-code-frontend v1.2.0.0"
+    ],
+    "sk code frontend v1 2 1 0": [
+      "sk-code-frontend v1.2.1.0"
     ],
     "sk code frontend value references": [
       "sk-code-frontend value references"
@@ -118453,6 +118573,9 @@
     ],
     "sk code v3 12 7 0": [
       "sk-code v3.12.7.0"
+    ],
+    "sk code v3 12 8 0": [
+      "sk-code v3.12.8.0"
     ],
     "sk code v3 2 0 0": [
       "sk-code v3.2.0.0"
@@ -120139,6 +120262,9 @@
     "sk create skill 1 16 1 0": [
       "sk-create-skill 1.16.1.0"
     ],
+    "sk create skill 1 16 2 0": [
+      "sk-create-skill 1.16.2.0"
+    ],
     "sk create skill 1 2 0 0": [
       "sk-create-skill 1.2.0.0"
     ],
@@ -120288,6 +120414,9 @@
     ],
     "sk create skill v1 16 1 0": [
       "sk-create-skill v1.16.1.0"
+    ],
+    "sk create skill v1 16 2 0": [
+      "sk-create-skill v1.16.2.0"
     ],
     "sk create skill v1 2 0 0": [
       "sk-create-skill v1.2.0.0"
@@ -133451,6 +133580,9 @@
     "system skilled advisor 2 1 0 0": [
       "system-skilled-advisor 2.1.0.0"
     ],
+    "system skilled advisor 2 1 1 0": [
+      "system-skilled-advisor 2.1.1.0"
+    ],
     "system skilled advisor cli trusted": [
       "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
     ],
@@ -133486,6 +133618,9 @@
     ],
     "system skilled advisor v2 1 0 0": [
       "system-skilled-advisor v2.1.0.0"
+    ],
+    "system skilled advisor v2 1 1 0": [
+      "system-skilled-advisor v2.1.1.0"
     ],
     "system skilled bots": [
       "system-skilled-bots"
@@ -134071,6 +134206,9 @@
     ],
     "system spec kit 2 17 0 0": [
       "system-spec-kit 2.17.0.0"
+    ],
+    "system spec kit 2 17 1 0": [
+      "system-spec-kit 2.17.1.0"
     ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
@@ -134749,6 +134887,9 @@
     ],
     "system spec kit v2 17 0 0": [
       "system-spec-kit v2.17.0.0"
+    ],
+    "system spec kit v2 17 1 0": [
+      "system-spec-kit v2.17.1.0"
     ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"

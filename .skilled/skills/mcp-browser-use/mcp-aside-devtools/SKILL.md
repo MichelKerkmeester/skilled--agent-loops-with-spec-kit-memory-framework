@@ -2,7 +2,7 @@
 name: mcp-aside-devtools
 description: "Aside AI-browser orchestrator: routes between agent tasks, the REPL, read-only memory and history, and Aside MCP via Code Mode."
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, mcp__code_mode__call_tool_chain]
-version: 2.0.0.0
+version: 2.0.1.0
 ---
 
 # Aside Browser Orchestrator - CLI + MCP Integration

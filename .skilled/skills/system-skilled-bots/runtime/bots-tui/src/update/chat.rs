@@ -94,6 +94,10 @@ pub(super) fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effe
 
 /// Scrolls the transcript so the match the search stands on is in view, a line above the window's
 /// end so the turn's facts line shows under it.
+///
+/// The scroll may come to rest among the lines the window at rest leaves under a turn too tall for
+/// it, which no key and no read may do: the reader asked for that line by name, so it is drawn
+/// rather than left under the marker that names it.
 pub(super) fn transcript_search_jump(state: &mut State) {
     let Some(at) = state.transcript_search.as_ref().map(|search| search.at) else {
         return;
@@ -106,7 +110,6 @@ pub(super) fn transcript_search_jump(state: &mut State) {
         .saturating_sub(line + 1)
         .saturating_sub(1)
         .min(chat_max_scroll(state));
-    off_rest_lines(state);
 }
 
 /// Moves the transcript's scroll one line, up or down.
@@ -159,9 +162,13 @@ pub(super) fn scroll_page(state: &mut State, up: bool) {
     };
 }
 
-/// Lifts the transcript's scroll off the lines under the window at rest, where a search hit or a
-/// read that keeps the reader's place would leave it. The window at rest and the scrolled window
-/// over it are the only views of the transcript a key or a read may leave standing.
+/// Lifts the transcript's scroll off the lines under the window at rest, to the scrolled window
+/// just over them.
+///
+/// Those lines are the ones the marker under a turn too tall for the window names, and the
+/// whole-transcript viewer owns them, so a read that keeps the reader's place, and the scroll the
+/// search puts back on `Esc`, never come to rest among them. The search's own jump is the one
+/// scroll that stays on them, because that line is the one the reader asked for.
 pub(super) fn off_rest_lines(state: &mut State) {
     let steps = chat_scroll(state);
     if state.chat_view.scroll_from_bottom == 0 || state.chat_view.scroll_from_bottom > steps.base {

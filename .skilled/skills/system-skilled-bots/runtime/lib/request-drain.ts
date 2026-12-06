@@ -111,7 +111,7 @@ export interface DrainReport {
   lines: DrainLine[];
   /**
    * Entries already in the claimed folder when the pass began: in flight elsewhere, or left by a crash. A claim the
-   * pass puts back for another attempt is left out, because that pass dispatches it again.
+   * pass puts back for another attempt is left out, because it is in the inbox again and waits there for its retry time.
    */
   claimedAtStart: string[];
   /** Entries in the watched folder when the pass ended. */
@@ -601,7 +601,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
 
   const claimedAtStart = listClaimed(folders);
   const lines: DrainLine[] = [];
-  // A claim put back for another attempt is dispatched by this same pass, so it is no longer one that stays in flight.
+  // A claim put back for another attempt is in the inbox again, where this pass or a later one runs it once its retry
+  // time has come, so it is no longer one that stays in flight.
   const putBack = new Set<string>();
   // A claim whose drain died is quarantined rather than re-run when any run of it may have started, because that drain
   // may already have dispatched it. With no such evidence it was never dispatched, so it goes back with one more attempt.

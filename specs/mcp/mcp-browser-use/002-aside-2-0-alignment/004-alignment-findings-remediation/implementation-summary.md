@@ -8,9 +8,9 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation"
-    last_updated_at: "2026-12-06T18:42:21Z"
+    last_updated_at: "2026-12-06T20:29:54Z"
     last_updated_by: "generate-context"
-    recent_action: "Left private local skills out of the rarity count"
+    recent_action: "Added a changelog entry for each of the 14 touched skills"
     next_safe_action: "Review packet 004, which is complete and merged"
     packet_purpose: "Purpose: Every finding the reports raised is fixed in worktree 659 with a check that shows it, and the ones left as written are named with their evidence."
     blockers: []
@@ -20,14 +20,14 @@ _memory:
       - ".skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json"
       - ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md"
     session_dedup:
-      fingerprint: "sha256:7fa45822c349fab8b8ec4673c426114467119997def7973e0f4500d464b26607"
+      fingerprint: "sha256:ea937b625da418cab4a45b3f012e09343eefcaddbccb8c27549d74b2df2fae41"
       session_id: "scaffold-004-alignment-findings-remediation"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "fe19fb52-da03-457d-9f96-87479fee65cd"
-      workspace: "/Users/michelkerkmeester/worktrees/public/660-editor-tie-local-skills"
-      savedAt: "2026-12-06T18:42:21Z"
+      workspace: "/Users/michelkerkmeester/MEGA/Development/Skilled"
+      savedAt: "2026-12-06T20:29:54Z"
       locatorKind: "transcript_path"
       version: 1
     completion_pct: 100
@@ -113,6 +113,7 @@ The second pass started from the failing check each time. The new anchor case fa
 |----------|-----|
 | The report tool applied the literal fixes and the judgment fixes were written by hand | The operator's answer was "Tool for literal, me for judgment", and a literal edit can name a file and a line while a judgment call needs the installed build. |
 | The four page-opening phrases were restored, not narrowed | The narrowing made `open this site and check the form` defer and did not remove the editor tie, so the original wording came back and the three files are unchanged in the final state. |
+| Each touched skill and mode got its own changelog entry | The fix commits had edited only the global release entry. A skill's `SKILL.md` version is anchored to its newest changelog entry, so 14 entries were added and each version raised by one patch step. |
 | A private skill is scored but not counted | The rarity limit is a quarter of the skills. A linked-in `local-*` skill lists none of the shared words, so counting it only raised the limit. It still passes on its own words, which the same test checks. |
 | The editor prompt tie was fixed in the shared scorer and not in the hub | The hub declares no "open this page" phrase. The lift came from the anchor test, which counted `open` as the hub's own word because no other skill lists it. `copy`, `take`, `put`, `load` and `move` lifted other skills the same way, so the fix names ordinary verbs once instead of special-casing the browser hub. |
 | Two of the three outranked phrases got a phrase anchor and `review target` an allowlist entry | `audit the docs` and a question about what a skill needs belong to `sk-doc` alone. `review target` is a term both the review loop and the code skill's review use, so the bare phrase reads as either. |
@@ -143,6 +144,7 @@ The second pass started from the failing check each time. The new anchor case fa
 | `ci-router-vocabulary-reach.cjs` without `--hub` | `checked=9 hub(s), wrong-hub=0, outranked=0, no-reach=0, allowed=9`, `RESULT: PASSED` |
 | `npm --prefix .skilled/skills/system-spec-kit/runtime/cli run check` | Exit 0, `Source/dist alignment check passed` |
 | `record-playbook-run.cjs` for ASD-028 and ASD-030 | `2 PASS, verdict PASS` |
+| `check_changelog_shape.py` on the 14 skill changelog entries | `SUMMARY files=14 pass=14 fail=0` |
 | Alignment battery on the second-pass commit `8e7f1c8493a` | `pass=75 fail=0 cannot_run=0 not_applicable=5` |
 | Alignment battery over both commits of the branch | `pass=169 fail=0 cannot_run=1 not_applicable=2` |
 | 22-prompt replay through `compiled-route.cjs` | Byte-identical to `003-hub-routing-aside-first/scratch/replays/replay.out`, and `open this site and check the form` still routes to `mcp-aside-devtools` |
