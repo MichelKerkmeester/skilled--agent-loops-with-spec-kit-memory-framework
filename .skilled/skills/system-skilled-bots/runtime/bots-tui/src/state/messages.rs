@@ -222,7 +222,8 @@ pub struct AnswerError {
     pub line: String,
 }
 
-/// A chat send that exited 0, 1 or 5, so a message was appended and the transcript is read again.
+/// A chat send that exited 0, 1, 5 or 6, so a message was appended and the transcript is read again.
+/// Exit 6 saved the line behind a bot busy with another run, so it waits there instead of running.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ChatOk {
     /// The send's exit code.

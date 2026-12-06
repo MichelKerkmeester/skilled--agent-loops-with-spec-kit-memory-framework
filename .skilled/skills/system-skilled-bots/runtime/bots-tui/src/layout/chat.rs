@@ -143,7 +143,9 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
     }
     let line = state.last_error.as_ref()?;
     match line.source {
-        Source::ChatSend if is_notice(line) => Some((line, None)),
+        // A line that waits behind a busy bot and a removal notice report no failure, so the row
+        // draws no mark and no key beside them.
+        Source::ChatSend | Source::ChatWaiting if is_notice(line) => Some((line, None)),
         // A focused composer offers the resend key only while its draft holds a line for `Enter`
         // to send. At rest the key focuses the composer, which is still a step the reader can take.
         Source::ChatSend

@@ -18,6 +18,7 @@ mod support;
 use bots_tui::components::pane_frame::Composer;
 use bots_tui::ids::{BotId, Surface, Tab};
 use bots_tui::keys::Key;
+use bots_tui::layout::chat::chat_notice;
 use bots_tui::layout::frame::body_rect;
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::screens;
@@ -3177,6 +3178,102 @@ fn tx_06_up_recalls_history_and_the_queued_line_stays_as_typed() {
             text: "as typed".to_string(),
         }),
         "{effects:?}"
+    );
+}
+
+/// A send that exits 6 saved its line and queued it behind a bot busy with another run: the line
+/// stays out of the draft, the line queued behind it goes out, the transcript is read again, and
+/// the notice row carries the CLI's own sentence with no failed mark and no resend key in either
+/// composer mode. A waiting line is no run that ended, so nothing is announced as finished or
+/// failed. The sentence says nothing about waiting, so the exit code alone is what marks the line.
+#[test]
+fn tx_06_a_send_that_waits_for_a_busy_bot_is_not_put_back() {
+    let waiting = "bots: hello is busy; the line is held for it";
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    let effects = reply(&mut state, 6, Some(waiting));
+    assert_eq!(
+        state.chat_view.draft, "",
+        "the saved line is back in the draft"
+    );
+    assert_eq!(queued_text(&state), None);
+    assert!(
+        effects.contains(&Effect::ChatSend {
+            bot: support::hello(),
+            text: "later".to_string(),
+        }),
+        "the line queued behind it goes out: {effects:?}"
+    );
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Chat,
+                ..
+            }
+        )),
+        "the saved line is read back: {effects:?}"
+    );
+    assert!(
+        state.announced.is_none() && state.finished.is_none(),
+        "a waiting line names a run that ended: {:?} {:?}",
+        state.announced,
+        state.finished
+    );
+    for mode in [ChatMode::Typing, ChatMode::Main] {
+        state.chat_view.mode = mode;
+        let (line, key) = chat_notice(&state).expect("the notice row holds the waiting line");
+        assert_eq!(line.text, waiting, "{mode:?}");
+        assert_eq!(
+            key, None,
+            "{mode:?}: the row draws its failed mark only beside a key, so a plain line has neither"
+        );
+        let frame = draw_frame(&state, 80, 24);
+        let notice = frame
+            .iter()
+            .position(|line| line.contains("the line is held for it"))
+            .unwrap_or_else(|| panic!("{mode:?} draws no notice row:\n{}", frame.join("\n")));
+        assert!(
+            !frame[notice].contains("send again") && !frame[notice].contains("Enter type"),
+            "{mode:?}: {}",
+            frame[notice]
+        );
+        assert!(
+            frame[notice]
+                .trim_start_matches([' ', '│'])
+                .starts_with("bots: hello is busy"),
+            "{mode:?}: the row draws no mark before the line: {}",
+            frame[notice]
+        );
+    }
+}
+
+/// The next send that lands clean clears the waiting notice, so the row never keeps a sentence
+/// about a line that has since run.
+#[test]
+fn tx_06_a_send_that_lands_clean_clears_the_waiting_notice() {
+    let waiting = "bots: hello is busy; the line is held for it";
+    let mut state = hello_sent();
+    reply(&mut state, 6, Some(waiting));
+    let (line, key) = chat_notice(&state).expect("the waiting notice is drawn");
+    assert_eq!(line.text, waiting);
+    assert_eq!(key, None);
+
+    type_text(&mut state, "again");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: support::hello(),
+            text: "again".to_string(),
+        }],
+        "the next line goes out"
+    );
+    reply(&mut state, 0, None);
+    assert_eq!(
+        state.last_error, None,
+        "the waiting notice outlived the line that ran"
     );
 }
 

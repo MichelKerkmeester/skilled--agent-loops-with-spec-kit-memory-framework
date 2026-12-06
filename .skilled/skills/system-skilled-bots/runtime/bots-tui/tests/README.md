@@ -67,7 +67,7 @@ tests/
 
 `pty_smoke` opens a pseudo-terminal with `posix_openpt`, sets it to 80x24 with `TIOCSWINSZ` and starts `CARGO_BIN_EXE_bots-ui` with the slave as its controlling terminal, or without that session for the hang-up case whose closed terminal sends no signal. It writes a shim at `<tree>/.skilled/bin/bots.cjs` that hands every call to the fake CLI, presses `]`, `Enter` and `y`, then checks the log holds one `answer --scope once` line before pressing `Ctrl+D` and checking exit code 0.
 
-The redesign tests that each target root holds, one line each:
+The redesign tests that each target root holds, and the send-outcome tests the library holds, one line each:
 
 | Target | Test | What it proves |
 |---|---|---|
@@ -90,10 +90,13 @@ The redesign tests that each target root holds, one line each:
 | `chat` | `vr_09_folded_ask_draws_from_28_body_rows` | The folded ask stands above the composer's top rule beside the sidebar from 28 body rows, and a narrower body hands the same sentence to the status row. |
 | `chat` | `vr_09_transcript_starts_at_the_top_on_a_desktop` | A desktop transcript that fits reads from the top, two rows under the caption, while a narrow or short body keeps its newest turn above the composer and a filled desktop window keeps that same bottom edge. |
 | `chat` | `vr_09_a_desktop_window_that_cannot_hold_the_conversation_ends_on_its_last_row` | A desktop window that cannot hold the whole conversation ends on the newest turn's facts line, with its empty rows above its lines, and a scrolled window spends that last row on the jump marker. |
+| `chat` | `tx_06_a_send_that_waits_for_a_busy_bot_is_not_put_back` | A send that exits 6 saved its line behind a busy bot, so the draft stays empty, the line queued behind it goes out, the transcript is read again, and the notice row holds the CLI's sentence with no failed mark and no resend key in either composer mode, marked by the exit code alone though the sentence never says it waits. |
+| `chat` | `tx_06_a_send_that_lands_clean_clears_the_waiting_notice` | The next send that lands with no warning takes the waiting notice off the row, so no line about a held message outlives the send that ran. |
 | `answer_flow` | `vr_10_approve_waits_until_the_ask_is_shown` | The `y` key approves only while the last line of the question is in view, and the status row reads `read the ask first` until then. |
 | `answer_flow` | `vr_10_a_refused_panel_never_approves_an_ask_out_of_view` | After a refusal, across phone and desktop widths, short heights and every page step, `y` approves only while the drawn view holds the last line of the question. |
 | `render_keys` | `vr_05_footer_keeps_every_label_in_one_muted_weight` | Both footer lines draw in the one muted weight, so no label reads lighter or heavier than its neighbour. |
 | `pty_smoke` | `vr_16_phone_rail_bytes_reach_every_action` | Every byte the phone app's key rail sends reaches its action on a real pseudo-terminal at the phone's 46x36 size, one press at a time. |
+| `lib` | `tx_06_a_waiting_send_lands_with_the_cli_sentence` | An exit 6 lands as a saved send whose notice is the CLI's own first stderr line rather than a composed exit line. |
 
 The six redesign checks that live in `panes/wide.rs` are listed in [`panes/README.md`](panes/README.md).
 
