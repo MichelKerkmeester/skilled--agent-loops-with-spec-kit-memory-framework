@@ -1,6 +1,6 @@
 {
   "skill": "mcp-browser-use",
-  "version": "1.1.5.0",
+  "version": "1.2.0.0",
   "resourceContractVersion": 1,
   "description": "Declarative mode registry: the single source of truth for the discriminator (workflowMode, packetKind, backendKind) and the advisorRouting projection for mcp-browser-use. The hub reads this file to resolve a mode. The advisor routes the single identity mcp-browser-use and the hub picks the mode. Every mode routes by hub membership (routingClass metadata), so no mode carries an advisor map entry.",
   "discriminator": {
@@ -15,39 +15,6 @@
     "command": "The bound slash command for the mode. No mode has a dedicated command, so command is null on every entry."
   },
   "modes": [
-    {
-      "workflowMode": "mcp-chrome-devtools",
-      "packetKind": "workflow",
-      "backendKind": "cli-plus-mcp",
-      "toolSurface": {
-        "allowed": [
-          "Read",
-          "Write",
-          "Edit",
-          "Bash",
-          "Glob",
-          "Grep",
-          "mcp__code_mode__call_tool_chain"
-        ],
-        "forbidden": [],
-        "mutatesWorkspace": true,
-        "bashAllowlist": []
-      },
-      "packet": "mcp-chrome-devtools",
-      "packetSkillName": "mcp-chrome-devtools",
-      "grandfatheredFolderMismatch": false,
-      "command": null,
-      "aliases": [
-        "chrome devtools",
-        "browser debug",
-        "lighthouse audit",
-        "bdg",
-        "cdp"
-      ],
-      "advisorRouting": {
-        "routingClass": "metadata"
-      }
-    },
     {
       "workflowMode": "mcp-aside-devtools",
       "packetKind": "workflow",
@@ -80,7 +47,14 @@
         "aside account",
         "capture repl evidence",
         "repl evidence capture",
-        "deterministic signed-in proof"
+        "deterministic signed-in proof",
+        "aside exec",
+        "aside session resume",
+        "aside memory search",
+        "aside history search",
+        "aside host use",
+        "aside skills list",
+        "aside sub-profile"
       ],
       "advisorRouting": {
         "routingClass": "metadata"
@@ -114,6 +88,39 @@
         "bladebro mcp",
         "stealth browser",
         "bladebro rb"
+      ],
+      "advisorRouting": {
+        "routingClass": "metadata"
+      }
+    },
+    {
+      "workflowMode": "mcp-chrome-devtools",
+      "packetKind": "workflow",
+      "backendKind": "cli-plus-mcp",
+      "toolSurface": {
+        "allowed": [
+          "Read",
+          "Write",
+          "Edit",
+          "Bash",
+          "Glob",
+          "Grep",
+          "mcp__code_mode__call_tool_chain"
+        ],
+        "forbidden": [],
+        "mutatesWorkspace": true,
+        "bashAllowlist": []
+      },
+      "packet": "mcp-chrome-devtools",
+      "packetSkillName": "mcp-chrome-devtools",
+      "grandfatheredFolderMismatch": false,
+      "command": null,
+      "aliases": [
+        "chrome devtools",
+        "browser debug",
+        "lighthouse audit",
+        "bdg",
+        "cdp"
       ],
       "advisorRouting": {
         "routingClass": "metadata"

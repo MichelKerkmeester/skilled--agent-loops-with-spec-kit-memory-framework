@@ -1,22 +1,22 @@
 ---
 title: "ASD-018 -- Console + network event capture"
-description: "This scenario validates Chrome-DevTools Console/Network parity for `ASD-018` through Playwright page.on() listeners in the aside REPL, with the exact repl code, the honest HAR-assembly gap, and a SKIP-valid path when no bound session exists."
-version: 1.0.2.0
+description: "This scenario validates Chrome-DevTools Console/Network parity for `ASD-018` in the aside REPL on 2.26.1206.512. The console listener is unsupported. `page.console.logs()` returns the lines. The request and response listeners deliver events. It carries the exact repl code, the honest HAR-assembly gap and a SKIP-valid path when no bound session exists."
+version: 1.0.3.0
 ---
 
 # ASD-018 -- Console + network event capture
 
-This document captures the realistic user-testing contract, current behavior, execution flow, source anchors, and metadata for `ASD-018`.
+This document holds the user-testing contract, current behavior, execution flow, source anchors and metadata for `ASD-018`.
 
 ---
 
 ## 1. OVERVIEW
 
-This scenario is the documented, API-grounded successor to the guarded probes ASD-012 (console) and ASD-013 (network). The discovery fixture proves `page` is a Playwright `Page`, so `page.on('console'|'request'|'response'|'requestfinished', …)` are the real capture paths. This scenario runs them against a bound tab and records the result shape. On Aside 1.26.626.1517 that inference did not hold: `page.on('console')`, `page.on('request')` and `page.on('response')` each throw an error that says the event is not supported, lists the supported page events (close, crash, dialog, domcontentloaded, download, filechooser, frameattached, framedetached, framenavigated, load, popup) and points to `page.console.logs()`. Each listener is therefore registered inside its own guard, and the per-event outcome is the evidence. The `page.console.logs()` pointer is recorded as the error's suggestion; its return shape is not yet evidenced.
+The discovery fixture proves `page` is a Playwright `Page`, so `page.on()` looks like the natural capture path. On 2.26.1206.512 that holds for network and not for console. `page.on('console')` throws `page event "console" is not supported. Read page.console.logs() instead.` and lists the supported page events. `page.console.logs()` returns the console lines as entries with `level`, `message` and `timestamp`. `page.on('request')` and `page.on('response')` do register, and a navigation after them delivers events. Those outcomes were recorded on 2.26.1206.512 on 2026-12-06. On the 1.26 line all three listeners threw. This scenario therefore keeps each listener in its own `try`/`catch`, reads console lines through `page.console.logs()`, and records the per-event outcome as the evidence. This scenario has not been run as a scripted pass on 2.26.1206.512.
 
 ### Why This Matters
 
-Console and network capture are the top parity requests off `bdg console --list` and `bdg network har`. The `page.on` listener pattern is not supported for these events on Aside 1.26.626.1517, and two more honesty lines hold: live execution needs a bound authorized session (SKIP-valid otherwise), and there is **no native HAR export**; a network path would assemble a HAR-equivalent from events, never a HAR file.
+Console and network capture are the top parity requests off `bdg console --list` and `bdg network har`. On 2.26.1206.512 console capture needs `page.console.logs()`, because the console listener is unsupported. Network capture works through the `request` and `response` listeners. Two honesty lines hold: live execution needs a bound authorized session (SKIP-valid otherwise), and there is **no native HAR export**. A network path assembles a HAR-equivalent from events and never writes a HAR file.
 
 ---
 
@@ -24,13 +24,13 @@ Console and network capture are the top parity requests off `bdg console --list`
 
 Operators run the exact prompt and command sequence for `ASD-018` and confirm the expected signals without contradictory evidence.
 
-- Objective: On a tab opened in the same evaluation, try to register console + request/response listeners, each inside its own guard, trigger a navigation, and log the per-event registration outcome plus any captured events, with no dedicated-tool or HAR-export parity claim.
+- Objective: Open a tab in the same evaluation. Try the console, request and response listeners each inside its own guard. Read the console lines with `page.console.logs()`. Then trigger a navigation and log the per-event registration outcome plus any captured events. No dedicated-tool or HAR-export parity claim is part of this scenario.
 - Real user request: `"Show me the console messages and network requests for this page."`
-- Prompt: `Capture console and network events through the aside REPL with page.on listeners on a bound tab, and report the shape honestly.`
-- Expected execution process: one REPL evaluation; tab opened first, since a separate `aside repl` call starts with `page` null; listeners attempted BEFORE the navigation; outcomes and arrays printed with `console.log`.
-- Expected signals: a parseable `listeners` map with one entry per event; for a registered event, its array parses (console includes the sentinel, network has request and response phases); for an unsupported event, the verbatim error naming the supported events.
-- Desired user-visible outcome: The captured console/network shapes, redacted, with an explicit "Playwright event capture; HAR-equivalent assembled by caller" note.
-- Pass/fail: PASS when the output parses and every event's outcome is reported honestly, registered or unsupported; SKIP (valid) with the blocker "no bound Aside session available"; FAIL if a listener is left unguarded, the output does not parse, or the verdict claims a native console tool or HAR export.
+- Prompt: `Capture console lines and network events through the aside REPL on a bound tab, and report each capture path honestly.`
+- Expected execution process: one REPL evaluation. The tab is opened first, because a separate `aside repl` call starts with `page` null. Each listener is attempted before the navigation. The outcome map and the captured arrays are printed with `console.log`.
+- Expected signals: a parseable `listeners` map with one entry per event. `console` reports `UNSUPPORTED` with the recorded message. `request` and `response` report `registered`. Their array holds request and response phases. Each recorded response carries status 200. `consoleLines` holds at least the sentinel entry with `level`, `message` and `timestamp`.
+- Desired user-visible outcome: The captured console and network shapes, redacted, with an explicit "Playwright event capture, HAR-equivalent assembled by the caller" note.
+- Pass/fail: PASS when three signals hold. The output parses. Every event's outcome is reported honestly as registered or unsupported. The console lines come from `page.console.logs()`. SKIP (valid) with the blocker "no bound session available". FAIL on any of these. A listener is left unguarded. The output does not parse. The verdict claims a native console tool or a HAR export.
 
 ---
 
@@ -38,34 +38,35 @@ Operators run the exact prompt and command sequence for `ASD-018` and confirm th
 
 ### Prompt
 
-- Prompt: `Capture console and network events through the aside REPL with page.on listeners on a bound tab, and report the shape honestly.`
+- Prompt: `Capture console lines and network events through the aside REPL on a bound tab, and report each capture path honestly.`
 
 ### Commands
 
 1. Precondition: ASD-006 passed, so `openTab()` works on this profile. If no bound session is available, SKIP with that blocker.
-2. `bash:` open the tab, try each listener inside its own guard, navigate, log the outcomes and captured events:
-   `aside repl "await openTab('https://example.com'); const cmsg = []; const net = []; const listeners = {}; const handlers = { console: m => cmsg.push({ type: m.type(), text: m.text() }), request: r => net.push({ phase: 'req', url: r.url(), method: r.method() }), response: r => net.push({ phase: 'res', url: r.url(), status: r.status() }) }; for (const ev of Object.keys(handlers)) { try { page.on(ev, handlers[ev]); listeners[ev] = 'registered'; } catch (e) { listeners[ev] = 'UNSUPPORTED: ' + e.message; } } await page.evaluate(() => console.log('ASD-018 sentinel')); await page.goto('https://example.com/'); console.log(JSON.stringify({ listeners, cmsg: cmsg.slice(0, 20), net: net.slice(0, 20) }))" 2>&1`
+2. `bash:` open the tab, try each listener inside its own guard, navigate, then log the outcomes, the console lines and the network events:
+   `aside repl --agent other --title "ASD-018 console and network capture" "await openTab('https://example.com'); const listeners = {}; const net = []; try { page.on('console', () => {}); listeners.console = 'registered'; } catch (e) { listeners.console = 'UNSUPPORTED: ' + e.message; } try { page.on('request', r => net.push({ phase: 'req', url: r.url(), method: r.method() })); listeners.request = 'registered'; } catch (e) { listeners.request = 'UNSUPPORTED: ' + e.message; } try { page.on('response', r => net.push({ phase: 'res', url: r.url(), status: r.status() })); listeners.response = 'registered'; } catch (e) { listeners.response = 'UNSUPPORTED: ' + e.message; } await page.goto('https://example.com/'); await page.evaluate(() => console.log('ASD-018 sentinel')); const consoleLines = (await page.console.logs()).map(l => ({ level: l.level, message: l.message, timestamp: l.timestamp })); console.log(JSON.stringify({ listeners, consoleLines: consoleLines.slice(0, 20), net: net.slice(0, 20) }))" 2>&1`
 
 ### Expected
 
-- Output parses to `{ listeners, cmsg, net }` and carries no error line. On Aside 1.26.626.1517 each `listeners` entry is `UNSUPPORTED:` followed by the error that lists the supported page events, and both arrays are empty. If a later version registers an event, its array holds the sentinel (console) or request and response phases (network). Redact bodies/headers before saving.
-- Exit 0 alone is not a pass signal, because an `aside repl` error still exits 0.
+- Output parses to `{ listeners, consoleLines, net }` and carries no error line. Recorded on 2.26.1206.512 on 2026-12-06 in one REPL run: `page.on('console')` reported UNSUPPORTED with the recorded message, `page.on('request')` and `page.on('response')` registered, one `page.goto` produced two requests and two responses with status 200, and `page.console.logs()` returned one entry with `level`, `message` and `timestamp`.
+- A different request count is not a failure. Check that each array parses and that every event's outcome is reported honestly. If a later build registers the console event, `listeners.console` reads `registered` and `consoleLines` still carries the lines. Redact bodies and headers before saving.
+- Exit 0 alone is not a pass signal. Read the printed output. `aside repl` exits 1 when the code throws.
 
 ### Evidence
 
-The full REPL transcript and the parsed shapes (redacted). On success, save the result shape as an installed-version fixture (this is the first live capture fixture the packet has for these events).
+The full REPL transcript and the parsed shapes (redacted). Save the result shape as an installed-version fixture when this scenario is run live. Record the build from `aside --version` with it. Do not copy cookie, memory or history values into the report.
 
 ### Pass / Fail
 
-- **Pass**: the output parses AND every event is reported as registered, with its array matching, or as unsupported, with the verbatim error.
-- **Skip**: no bound session — documented blocker.
-- **Fail**: listener left unguarded, unparseable output against a bound tab, or a verdict claiming `bdg console --list`/HAR-export parity.
+- **Pass**: the output parses. Every registered event has its array matching. Every unsupported event carries the verbatim error. The console lines come from `page.console.logs()`.
+- **Skip**: no bound session. That is a documented blocker.
+- **Fail**: any one of these. A listener is left unguarded. The output does not parse against a bound tab. The console lines are read through `page.on('console')`. The verdict claims `bdg console --list` or HAR-export parity.
 
 ### Failure Triage
 
-1. Empty arrays for a registered event: listeners must be registered before the navigation; confirm order and retry once.
-2. `page` is null or a binding error: the tab was not opened in the same evaluation, or the profile is unbound; cross-reference ASD-006/ASD-010.
-3. The error points to `page.console.logs()`: record the pointer only; its output shape is not part of this verdict.
+1. Empty `net` array for a registered event: listeners must be registered before the navigation. Confirm the order and retry once.
+2. `page` is null or a binding error: the tab was not opened in the same evaluation, or the profile is unbound. List profiles with `aside host profiles` and pass one with `--profile <id>`. Cross-reference ASD-006 and ASD-010.
+3. Empty `consoleLines`: call `page.console.logs()` after the page's `console.log` and inside the same evaluation. A one-shot `aside repl` session closes when the command ends.
 
 ---
 
@@ -81,9 +82,11 @@ The full REPL transcript and the parsed shapes (redacted). On success, save the 
 
 | File | Role |
 |---|---|
-| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/console-and-network-capture.md` | Capability leaf with the repl code + HAR gap |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/feature-catalog/devtools-parity/console-and-network-capture.md` | Capability leaf with the repl code and the HAR gap |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/references/repl-api.md` | Console and network capture calls with what was recorded on this build |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/references/aside-2-0-research-2026-12-06.md` | Section 3 records the REPL capture probe on 2.26.1206.512 |
 | `.skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/console-probe.md` | ASD-012 guarded probe this scenario supersedes |
-| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/network-probe.md` | ASD-013 guarded probe; HAR gap stays honest |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/probes-and-gaps/network-probe.md` | ASD-013 guarded probe, with the HAR gap |
 
 ---
 

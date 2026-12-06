@@ -3,10 +3,13 @@
     {
       "leaves": [
         "assets/utcp-aside-manual.md",
+        "references/aside-2-0-research-2026-12-06.md",
         "references/aside-cli-reference.md",
         "references/aside-online-research-2026-07-17.md",
         "references/discovery-fixture-2026-07-16.json",
+        "references/discovery-fixture-2026-12-06.json",
         "references/mcp-wiring.md",
+        "references/repl-api.md",
         "references/session-management.md",
         "references/troubleshooting.md"
       ],

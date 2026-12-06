@@ -1,0 +1,30 @@
+TARGET: .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md
+
+TASK: Update the target, the root page of the manual testing playbook, so it matches the scenario files beside it. Read the target in full first.
+The scenario files under .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/<category>/ are already updated and are the source of truth for each scenario. Do not edit them.
+For the root page you MAY change the `version:` line: set it to 1.1.0.0. Keep the other frontmatter keys, every heading number and the heading order.
+
+1. For every existing scenario block (ASD-001 to ASD-021 and any other block in the root), open its linked feature file and rewrite the block's "Description", "Prompt summary" and "Expected signals" text so they agree with that file. Keep the block structure: "### ASD-NNN | <title>", "#### Description", "#### Scenario Contract", "#### Test Execution" and the "> **Feature File:**" link line.
+2. ASD-010 is now titled "Profile binding" everywhere in the root (the block heading and the cross-reference index). Its file path stays mcp-transport/unbound-profile-error.md.
+3. Add five new scenario blocks, with the same block structure, each built from its feature file:
+   - ASD-022 "Session inspect and stop", agent-task/session-inspect-stop.md, in the AGENT TASK section after ASD-005.
+   - ASD-023 "JSON result shape", agent-task/json-result-shape.md, in the AGENT TASK section after ASD-022.
+   - ASD-024 "Four-tool default inventory", mcp-transport/four-tool-inventory.md, in the MCP TRANSPORT section after ASD-011.
+   - ASD-025 "Memory-mode discovery", mcp-transport/memory-mode-discovery.md, in the MCP TRANSPORT section after ASD-024.
+   - ASD-026 "Console log capture", devtools-parity/console-log-capture.md, in the DEVTOOLS PARITY section after ASD-021.
+4. Fix every sentence "This category covers N scenario summaries" so N equals the number of blocks in that section after your edit (AGENT TASK 4, MCP TRANSPORT 6, DEVTOOLS PARITY 7).
+5. Add the five new scenarios to the wave list in section 6 and to the cross-reference index in section 15, under their category, in the existing line format.
+6. Rewrite the stale statements in the intro and in sections 1 to 6 with the FACTS THAT CHANGED:
+   - The Epistemic Ground Rules: the default inventory is four tools on 2.26.1206.512. Console lines come from `page.console.logs()`. `page.on('console')` throws. The request and response listeners deliver events. `page.context` is undefined. No native HAR export and no Lighthouse audit. The probes ASD-012 and ASD-013 record each listener's own outcome.
+   - Never run the installer, `aside update` or `aside --update` inside a scenario.
+   - Global preconditions: the host is macOS or Linux on arm64 or x64. A Linux host drives an Aside app through a remote host. `aside --version` prints a 2.x build.
+   - Section 4, REPL process rules: say "on Aside 2.x". Each `aside repl "<code>"` call starts with `page` unset. A one-shot call closes its session when the command ends. Only `console.log` output is printed. Capture files go under `./artifacts/` in the session folder, which `pwd` prints, and file checks run with the `fs` global inside the same evaluation. `aside repl` exits 1 when the code throws, and exit 0 alone is still not a pass signal. The `/tmp` redirect warning and the `escapes the session directory` message were seen on the 1.26 line and are not yet run on 2.26.1206.512. Remove the stdin multi-evaluation recipe only if no reference file supports it. Otherwise keep it.
+   - Section 4, Code Mode calls: `aside.aside_repl({ code, agent, title })`. Registry names are `aside.aside.exec`, `aside.aside.repl`, `aside.aside.browser_profiles` and `aside.aside.memory_search`. The fixture is `references/discovery-fixture-2026-12-06.json`.
+   - MCP requests: `tools/call(repl)`, `tools/call(exec)`, `tools/call(browser_profiles)`.
+7. Do not write that any scenario passed on 2.x. Do not add an em dash or a semicolon in prose you write. Replace an em dash in a sentence you rewrite with a full stop or a comma.
+
+VERIFY (run these and read the output before the status line):
+  rg -c '1\.26\.626\.1517' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md     # must print nothing
+  rg -c -- '--session ' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md           # must print nothing
+  rg -c 'ASD-022|ASD-023|ASD-024|ASD-025|ASD-026' .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md   # must print 5 or more
+  node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook   # must print scenarios=34 and violations=0. Fix what it reports in the target only.

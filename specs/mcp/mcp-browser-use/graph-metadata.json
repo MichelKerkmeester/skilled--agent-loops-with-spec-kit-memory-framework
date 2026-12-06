@@ -4,7 +4,8 @@
   "spec_folder": "mcp/mcp-browser-use",
   "parent_id": "mcp",
   "children_ids": [
-    "mcp/mcp-browser-use/001-mcp-browser-use-hub"
+    "mcp/mcp-browser-use/001-mcp-browser-use-hub",
+    "mcp/mcp-browser-use/002-aside-2-0-alignment"
   ],
   "manual": {
     "depends_on": [],

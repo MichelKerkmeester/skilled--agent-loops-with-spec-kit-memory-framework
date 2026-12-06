@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7674,
-    "ok": 21539,
+    "missing-frontmatter": 7680,
+    "ok": 21569,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30843,
+  "documentsScanned": 30879,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "bab9e32a79fcd76e5c1719c3b060158a199da88bbfb8c3047fb8899be32365e4",
+  "manifestHash": "d47b3940ddbfc03dd5df56f303f989eee1b9e2bfa897d40633ad0d968ccc15b6",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48098,
+      "ok": 48159,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -8549,6 +8549,12 @@
     {
       "category": "missing-frontmatter",
       "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/generic-browser-work-aside.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
       "path": ".skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/holdout-agentic-browser.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
@@ -8669,7 +8675,19 @@
     {
       "category": "missing-frontmatter",
       "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/json-result-shape.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
       "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-continuation.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/agent-task/session-inspect-stop.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -8688,6 +8706,12 @@
       "category": "missing-frontmatter",
       "line": 2,
       "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/cli-lifecycle/install-version.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/devtools-parity/console-log-capture.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -8789,7 +8813,19 @@
     {
       "category": "missing-frontmatter",
       "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/four-tool-inventory.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
       "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/mcp-handshake.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/mcp-transport/memory-mode-discovery.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -62159,6 +62195,18 @@
     },
     {
       "path": "specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/review/lineages",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/001-aside-mode-v2-refresh/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/002-aside-catalog-and-playbook-v2/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first/scratch",
       "reason": "excluded directory"
     },
     {

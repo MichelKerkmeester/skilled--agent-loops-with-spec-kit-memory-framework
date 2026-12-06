@@ -1,61 +1,63 @@
 ---
 title: "Screenshots, Element Captures, and PDF"
-description: "Chrome-DevTools visual-capture parity through the aside repl: page.screenshot (fullPage/clip/path), locator.screenshot for a single element, and page.pdf, each verified independently by artifact bytes rather than tool response."
+description: "Chrome-DevTools visual-capture parity through the aside repl: page.screenshot and page.pdf as recorded on build 2.26.1206.512, the artifact bytes as the only proof, the option parity that is not yet run and annotatedScreenshot as the Aside-native visual check."
 trigger_phrases:
   - "aside screenshot"
   - "aside full page screenshot"
   - "aside element screenshot"
   - "aside pdf"
-last_updated: "2026-11-24"
-version: 1.0.3.0
+last_updated: "2026-12-06"
+version: 1.0.4.0
 ---
 
 # Screenshots, Element Captures, and PDF (DevTools parity)
 
 ## 1. OVERVIEW
 
-Chrome DevTools' capture-screenshot / capture-full-size / capture-node commands map onto three fixture-confirmed repl calls: `page.screenshot(options?)`, `locator.screenshot(options?)`, and `page.pdf(options?)`. The discovery fixture ([`../../references/discovery-fixture-2026-07-16.json`](../../references/discovery-fixture-2026-07-16.json)) lists all three with their option sets. This overlaps the existing evidence lane ([`../repl/repl-evidence-capture.md`](../repl/repl-evidence-capture.md)) but pins the DevTools-parity option surface (`fullPage`, `clip`, element capture, PDF format) explicitly.
+Chrome DevTools' capture-screenshot, capture-full-size and capture-node commands cover a page image, a full-page image and a single-element image. `aside repl` exposes two page-level calls, `page.screenshot(options?)` and `page.pdf(options?)`, plus `annotatedScreenshot(page)` for an image with ref ids drawn on it. Recorded on 2.26.1206.512 on 2026-12-06: `page.screenshot({ path: './artifacts/probe.png' })` wrote 84,637 bytes that start with the PNG signature, and `page.pdf({ path: './artifacts/p.pdf' })` wrote a file that starts with `%PDF`. Section 5 of [`../../references/repl-api.md`](../../references/repl-api.md) is the current record. Section 3 of [`../../references/aside-2-0-research-2026-12-06.md`](../../references/aside-2-0-research-2026-12-06.md) lists the probes that were run.
 
-Capability class: MUTATING (writes artifacts to operator-directed paths). The honesty rule is unchanged: an artifact is proven by its bytes — a PNG is a non-empty file whose first four bytes are `89 50 4e 47`; a PDF starts with `%PDF`. A successful tool response never substitutes for the file check.
+No per-element capture call is recorded on 2.26.1206.512. `annotatedScreenshot(page)` exists on the build as a function and was not called there. So the element-capture part of this page is a gap rather than a recorded capability. Not yet run on 2.26.1206.512.
+
+Capability class: MUTATING (writes artifacts to operator-directed paths). The honesty rule is unchanged. An artifact is proven by its bytes. A PNG is a non-empty file whose first four bytes are `89 50 4e 47`. A PDF starts with `%PDF`. A successful tool response never substitutes for the file check.
 
 ---
 
 ## 2. HOW IT WORKS
 
-Fixture-documented options: `page.screenshot` supports `path`, `fullPage`, `clip`, `type`, `quality`, `timeout`; `locator.screenshot` supports `path`, `type`, `quality`, `timeout`, `margin` (default 8, default `type` `webp`); `page.pdf` supports Playwright PDF options (`path`, `format`, `width`, `height`, `margin`, `pageRanges`, `preferCSSPageSize`, `printBackground`). The fixture directs user-visible PDFs to `./artifacts/`.
+Write files under `./artifacts/` in the session folder, which `pwd` prints. A one-shot `aside repl "<code>"` closes its session when the command ends, so a written file is checked inside the same command. A shell check afterwards finds nothing. Pass `--agent other --title "<short task name>"` on the call so the user sees who is using their browser. Run the block below from a file with `aside repl --agent other --title "capture evidence" --file capture.js`.
 
-On 1.26.626.1517 the REPL confines file writes to its session folder, exposed as `pwd`. A `/tmp` screenshot path is redirected there with a `[WARN]` line, and `page.pdf` refuses a `/tmp` path as escaping the session directory. The session files are gone once the REPL exits, so a shell check afterwards finds nothing. The examples below write to `./artifacts/` and read each file back with the `fs` global in the same evaluation (ASD-017). Delete the files in a `finally` block, since a signed-in page can leak into them (SKILL.md ALWAYS rule 6).
+The calls in this block use the recorded path-only form. The byte check is the point of the block, not the tool response:
 
 ```js
 await openTab('https://example.com');
 await fs.mkdir('./artifacts', { recursive: true });
 try {
-  // Full-page PNG (DevTools "capture full size screenshot" analog)
-  await page.screenshot({ path: './artifacts/full.png', fullPage: true, type: 'png' });
+  // DevTools "capture screenshot" analog, in the recorded path-only form
+  await page.screenshot({ path: './artifacts/page.png' });
 
-  // Clipped region (DevTools "capture area screenshot" analog)
-  await page.screenshot({ path: './artifacts/hero.png', clip: { x: 0, y: 0, width: 1200, height: 400 } });
+  // Print to PDF, the Playwright print path, with no native DevTools equivalent
+  await page.pdf({ path: './artifacts/page.pdf' });
 
-  // Single element (DevTools "capture node screenshot" analog)
-  await page.locator('main').screenshot({ path: './artifacts/main.webp' });
-
-  // Print to PDF (no native DevTools equivalent; Playwright print path)
-  await page.pdf({ path: './artifacts/page.pdf', format: 'A4', printBackground: true });
-
-  const png = await fs.readFile('./artifacts/full.png');
+  const png = await fs.readFile('./artifacts/page.png');
   const pdf = await fs.readFile('./artifacts/page.pdf');
   console.log(JSON.stringify({
     png: { size: png.length, magic: png.subarray(0, 4).toString('hex') },
     pdf: { size: pdf.length, head: pdf.subarray(0, 4).toString('latin1') }
   }));
 } finally {
-  for (const f of ['full.png', 'hero.png', 'main.webp', 'page.pdf']) {
+  for (const f of ['page.png', 'page.pdf']) {
     await fs.rm('./artifacts/' + f, { force: true });
   }
 }
 ```
 
-Verify every capture inside the same evaluation: size > 0 and magic bytes (`89504e47` for PNG, `%PDF` for PDF). Keep a single writer per profile; redact sensitive on-screen content from shared artifacts. `annotatedScreenshot(page)` is the extra Aside-native path (PNG with visible ref-ID labels) with no direct DevTools analog.
+Delete the files in a `finally` block, because either one can show a signed-in page. Verify every capture inside the same evaluation: size above zero, `89504e47` for a PNG and `%PDF` for a PDF. Keep a single writer per account and profile, as section 6 of [`../../references/session-management.md`](../../references/session-management.md) explains. Redact sensitive on-screen content from any artifact you share.
+
+The recorded run passed only `path` to each call. It passed no `fullPage`, no `clip`, no PDF `format` and no `type`. Those option names came from the 1.26 line's discovery fixture and are not part of the 2.26 record. Read `aside guide repl` and confirm each name before relying on it. The DevTools option parity for `fullPage`, `clip`, element capture and PDF `format` is unproven. Not yet run on 2.26.1206.512.
+
+On the 1.26 line the REPL confined file writes to its session folder, which `pwd` prints. A `/tmp` screenshot path was redirected there with a `[WARN]` line. `page.pdf` refused a `/tmp` path as escaping the session directory. That behavior is not in the 2.26 record. Not yet run on 2.26.1206.512. Keep both paths relative to `./artifacts/` on any build.
+
+`annotatedScreenshot(page)` is the Aside-native visual check. It draws ref ids on the image, so it pairs with a snapshot, and it has no direct DevTools analog. Not yet run on 2.26.1206.512.
 
 ---
 
@@ -65,15 +67,17 @@ Verify every capture inside the same evaluation: size > 0 and magic bytes (`8950
 
 | File | Layer | Role |
 |---|---|---|
-| `references/discovery-fixture-2026-07-16.json` | Fixture | Documents `page.screenshot`/`locator.screenshot`/`page.pdf` option sets |
-| `examples/repl-evidence-capture.sh` | Example | Open, screenshot and PNG-magic check in one `aside repl` evaluation, the ASD-007 form. It has not yet been run as a script against a live Aside. |
+| `references/discovery-fixture-2026-07-16.json` | Fixture | Capture option lists from the 1.26 line, kept as history and not as a 2.x contract |
+| `examples/repl-evidence-capture.sh` | Example | Open, screenshot and PNG-magic check in one `aside repl` evaluation, with the CLI form and `--agent`/`--title`. It ran on 2.26.1206.512 on 2026-12-06 and printed a PASS line for an 84,666-byte PNG |
+| `references/repl-api.md` | Reference | Section 5 holds the recorded screenshot and PDF writes. Section 3 marks each capture call as recorded, present or documented |
+| `references/aside-2-0-research-2026-12-06.md` | Research record | Section 3 lists the capture probes that were run on 2.26.1206.512 |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `manual-testing-playbook/devtools-parity/screenshot-pdf-capture.md` | Manual playbook | ASD-017 fullPage screenshot + PDF with independent byte verification |
-| `manual-testing-playbook/repl-evidence/repl-screenshot-artifact.md` | Manual playbook | ASD-007 baseline screenshot artifact verification |
+| `manual-testing-playbook/devtools-parity/screenshot-pdf-capture.md` | Manual playbook | A page-level PNG and a PDF in one evaluation, each checked by its own bytes |
+| `manual-testing-playbook/repl-evidence/repl-screenshot-artifact.md` | Manual playbook | Baseline screenshot artifact verification in the REPL evidence lane |
 
 ---
 
@@ -84,5 +88,6 @@ Verify every capture inside the same evaluation: size > 0 and magic bytes (`8950
 - Feature file path: `devtools-parity/screenshots-and-pdf.md`
 
 Related references:
-- [repl-evidence-capture.md](../repl/repl-evidence-capture.md) is the core evidence lane; this file pins the DevTools option parity
+- [repl-evidence-capture.md](../repl/repl-evidence-capture.md) is the core evidence lane. This file covers the visual-capture calls.
+- [repl-api.md](../../references/repl-api.md) section 5 records the screenshot and PDF writes and the magic-byte rule.
 - [performance-timing.md](performance-timing.md) covers the non-visual measurement parity

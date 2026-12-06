@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first",
+  "spec_folder": "mcp/mcp-browser-use/002-aside-2-0-alignment/003-hub-routing-aside-first",
+  "parent_id": "mcp/mcp-browser-use/002-aside-2-0-alignment",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "hub routing aside first",
+      "phase 3 hub routing aside first",
+      "hub routing aside first plan",
+      "hub routing aside first tasks",
+      "hub routing aside first acceptance criteria",
+      "hub routing aside first goal",
+      "hub routing aside first implementation summary"
+    ],
+    "key_topics": [
+      "hub",
+      "routing",
+      "aside",
+      "first",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/mcp-browser-use/mcp-aside-devtools/ROUTER.md",
+      ".skilled/skills/mcp-browser-use/SKILL.md",
+      ".skilled/skills/mcp-browser-use/mode-registry.json",
+      ".skilled/skills/mcp-browser-use/hub-router.json",
+      ".skilled/skills/mcp-browser-use/ROUTER.md",
+      ".skilled/skills/mcp-browser-use/README.md",
+      ".skilled/skills/mcp-browser-use/graph-metadata.json",
+      ".skilled/skills/mcp-browser-use/leaf-manifest.json",
+      ".skilled/skills/mcp-code-mode/README.md",
+      ".skilled/skills/mcp-browser-use/changelog/v1.2.0.0.md",
+      ".skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/generic-browser-work-aside.md",
+      "scratch/replays/baseline-main.out",
+      "scratch/replays/prompts.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": "manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "mode-registry.json",
+        "kind": "config",
+        "path": ".skilled/skills/mcp-browser-use/mode-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".skilled/skills/mcp-browser-use/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/mcp-browser-use/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "leaf-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/mcp-browser-use/leaf-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "v1.2.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/changelog/v1.2.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "generic-browser-work-aside.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/manual-testing-playbook/hub-routing/generic-browser-work-aside.md",
+        "source": "derived"
+      },
+      {
+        "name": "baseline-main.out",
+        "kind": "file",
+        "path": "scratch/replays/baseline-main.out",
+        "source": "derived"
+      },
+      {
+        "name": "prompts.txt",
+        "kind": "file",
+        "path": "scratch/replays/prompts.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The mcp-browser-use hub ranks Chrome DevTools before Aside and Aside before Bladebro, and its capability table says console and network capture are not offered by Aside",
+    "created_at": "2026-12-06T09:29:50Z",
+    "last_save_at": "2026-12-06T10:24:54.431Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:6b6e2fe754ad64556ef547fd70a1b982f3d1fd313ad5b2d3b04608734c2ad543",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b59b7efb06c909ac2f3b6f2b8d73e3edc6bf0a9ca89990a567d3f7301e0a2523",
+      "plan.md": "b92072b6896fa5fdd80eeb2990c26f21799508d36d61fe7d64006bd27ecfda18",
+      "tasks.md": "0d5247387c23011d7dc5ea416a180a14f7617455d37c1e44b6ce62d0c356f67f",
+      "implementation-summary.md": "cb933383ee71a564f8f5fc9d3c0a20a9175b1ddf891ca72a9f3ba55e57ff2606"
+    },
+    "last_active_at": null
+  }
+}

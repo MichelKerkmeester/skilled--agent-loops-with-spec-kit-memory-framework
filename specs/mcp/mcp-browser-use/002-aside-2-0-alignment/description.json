@@ -1,0 +1,23 @@
+{
+  "specFolder": "mcp/mcp-browser-use/002-aside-2-0-alignment",
+  "description": "Bring the mcp-aside-devtools mode and the mcp-browser-use hub routing up to Aside 2.0",
+  "keywords": [
+    "bring",
+    "mcp-aside-devtools",
+    "mode",
+    "mcp-browser-use",
+    "hub",
+    "routing",
+    "aside"
+  ],
+  "lastUpdated": "2026-12-06T09:29:47.992Z",
+  "specId": "002",
+  "folderSlug": "aside-2-0-alignment",
+  "parentChain": [
+    "mcp",
+    "mcp-browser-use"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

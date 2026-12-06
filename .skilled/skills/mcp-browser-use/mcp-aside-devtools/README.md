@@ -7,7 +7,7 @@ trigger_phrases:
   - "aside cli"
   - "aside mcp"
   - "browser agent task"
-version: 1.1.11.0
+version: 2.0.0.0
 ---
 
 # mcp-aside-devtools
@@ -24,12 +24,12 @@ version: 1.1.11.0
 |---|---|
 | **Use it for** | Browser goals an agent can finish and deterministic browser steps that leave checkable evidence |
 | **Invoke with** | "aside", "aside browser", "AI browser automation", "aside cli", "aside mcp" or the `mcp-browser-use` hub's mode signal |
-| **Works on** | macOS arm64 and x64 only. The official installer rejects Linux and Windows |
+| **Works on** | macOS and Linux, on arm64 and x64. The CLI installer covers both. Windows installs from the Aside app |
 | **Produces** | Task answers, REPL results, screenshots, PDFs and snapshots, plus refreshed MCP inventory fixtures |
 
 ### What It Does
 
-This skill turns browser work into an agent-run goal or a deterministic step you can check. The `aside` CLI is the surface you run. `aside "<task>"` and `aside exec` hand a goal to the browser agent under a signed-in account. `aside repl "<JavaScript>"` runs Playwright steps in a persistent context. `aside mcp` starts a local stdio server that Code Mode reaches through the registered `aside` manual. On version `1.26.626.1517` that server exposed one `repl` tool with `title` and `code` inputs.
+This skill turns browser work into an agent-run goal or a deterministic step you can check. The `aside` CLI is the surface you run. `aside "<task>"` and `aside exec` hand a goal to the browser agent under a signed-in account. `aside repl "<JavaScript>"` runs Playwright steps in a persistent context. `aside mcp` starts a local stdio server that Code Mode reaches through the registered `aside` manual. On build `2.26.1206.512` that server exposed four tools: `exec`, `repl`, `browser_profiles` and `memory_search`.
 
 The skill routes between these lanes and keeps the account and permission boundaries the product requires. The MCP transport belongs to `mcp-code-mode`. Chrome CDP debugging and HAR export stay with `mcp-chrome-devtools`. Application code that the browser only verifies belongs to `sk-code`.
 
@@ -43,14 +43,16 @@ Browser work arrives in two shapes. A goal such as sign in and download wants an
 |---|---|
 | **Agent task lane** | multi-step goals under a signed-in account, with approval gates and human-only identity checks |
 | **Deterministic REPL lane** | Playwright JavaScript in a persistent context, with `openTab`, `snapshot`, `page.screenshot` and `page.pdf` helpers |
-| **MCP composition path** | one `repl` tool over local stdio for chaining browser work with other Code Mode tools |
-| **DevTools parity** | DOM query, screenshot and PDF, performance timing and navigation through the `page` API. Console and network capture are gaps on 1.26.626.1517, because `page.on` rejects those events. No native HAR export |
+| **Session control** | `aside session list`, `inspect <id>`, `resume <id>`, `steer`, `queue`, `stop`, `archive` and `delete <id>` on a session that is still running or saved |
+| **Read-only memory and history** | `aside memory search`, `list`, `show` and `path`, plus `aside history search` and `read`. Both groups are read-only, and history returns results only while Context Awareness is on |
+| **MCP composition path** | four tools over local stdio (`exec`, `repl`, `browser_profiles`, `memory_search`) for chaining browser work with other Code Mode tools |
+| **DevTools parity** | DOM read through `snapshot(page)`, screenshot and PDF through the `page` API, and navigation through `openTab(url)`. Console lines come from `page.console.logs()`, because `page.on('console')` throws. Network events arrive through `page.on('request')` and `page.on('response')`. There is no native HAR export |
 
 ---
 
 ## 2. QUICK START
 
-**Step 1: Install the CLI.** The installer is macOS only and operator-invoked. The wrapper checks the official installer against a pinned sha256 before it runs it.
+**Step 1: Install the CLI.** The installer covers macOS and Linux, on arm64 and x64, and it is operator-invoked. Windows installs from the Aside app. The wrapper checks the official installer against a pinned sha256 before it runs it.
 
 ```bash
 bash scripts/install.sh
@@ -66,24 +68,25 @@ aside --version 2>&1
 aside account status 2>&1
 ```
 
-Expect a binary path and a version string. The account command prints a signed-in account line that names its profiles. The CLI and MCP observations in this skill are pinned to version `1.26.626.1517`.
+Expect a binary path and a version string. The account command prints a signed-in account line that names its profiles. The CLI and MCP observations in this skill were recorded on build `2.26.1206.512`.
 
 **Step 3: Run a lane.**
 
 ```bash
-aside "Open https://example.com and summarize the page"
-aside repl "await openTab('https://example.com')"
+aside --agent other --title "Summarize a page" "Open https://example.com and summarize the page"
+aside repl --agent other --title "Open example.com" "await openTab('https://example.com')"
 ```
 
-The task lane prints the agent's answer. The REPL lane returns without an error and opens a background tab in Aside.
+The task lane prints the agent's answer. The REPL lane returns without an error and opens a tab in Aside.
 
 **Step 4: Use the MCP path with Code Mode.**
 
-Discovery lists the registry name `aside.aside.repl`. The TypeScript callable inside `call_tool_chain` is `aside.aside_repl(args)`. Rediscover per session because `tools.listChanged` is true.
+Discovery lists four registry names: `aside.aside.exec`, `aside.aside.repl`, `aside.aside.browser_profiles` and `aside.aside.memory_search`. The TypeScript callable inside `call_tool_chain` is `aside.aside_repl(args)`. Rediscover per session because `tools.listChanged` is true.
 
 ```typescript
 call_tool_chain({ code: `
   const result = aside.aside_repl({
+    agent: "other",
     title: "Open example.com",
     code: "await openTab('https://example.com'); console.log(await snapshot(page));"
   });
@@ -91,7 +94,7 @@ call_tool_chain({ code: `
 ` })
 ```
 
-The call returns `{ success, result, logs }`. `result` holds the object your code returned and `logs` holds each `console.log` line. A discovered inventory that differs from one `repl` tool means version drift, so run discovery again before you rely on the call.
+The call returns `{ success, result, logs }`. `result` holds the object your code returned and `logs` holds each `console.log` line. A discovered inventory that differs from these four tools means version drift, so run discovery again before you rely on the call.
 
 ---
 
@@ -113,7 +116,7 @@ Browser work enters through the `mcp-browser-use` hub mode signal. A weighted in
            ┬───────────────────────────┼───────────────────────────┬
            │                           │                           │
            ▼                           ▼                           ▼
-│ aside task lane      │    │ aside repl lane      │    │ Aside MCP repl via   │
+│ aside task lane      │    │ aside repl lane      │    │ Aside MCP tools via  │
 │                      │    │                      │    │ Code Mode            │
 └──────────┬───────────┘    └──────────┬───────────┘    └──────────┬───────────┘
            │                           │                           │
@@ -129,17 +132,19 @@ The skill prefers the CLI. A goal with approvals or sign-in routes to the agent-
 
 ### The CLI Lanes
 
-The agent-task lane covers `aside "<task>"`, `aside exec`, `--session <id>` continuation and `--account <id>` selection. It handles navigation, DOM inspection, screenshots, downloads and password-manager sign-in. MFA, CAPTCHA, vault unlock and approvals stay human-only.
+The agent-task lane covers `aside "<task>"`, `aside exec`, `aside session resume <id>` continuation and `--account <id>` selection. The task runs in its own session inside Aside, with Aside's site skills and memory. Sign-in goes through Aside Vault autofill, and saved password values stay hidden from the agent. MFA, passkeys, CAPTCHA, vault approvals and permission prompts pause the task until the user acts.
 
-The REPL lane keeps a persistent JavaScript context with Playwright APIs and helpers such as `openTab(url)`, `snapshot(page)`, `page.screenshot(options)` and `page.pdf(options)`. Discovery lists the helper surface but does not exercise the calls, so check each artifact on disk.
+The REPL lane keeps a persistent JavaScript context with Playwright APIs and helpers such as `openTab(url)`, `snapshot(page)`, `page.screenshot(options)` and `page.pdf(options)`. Read [`references/repl-api.md`](./references/repl-api.md) for the globals, the reading order and what was recorded on this build. Check each artifact on disk, because a one-shot `aside repl "<code>"` closes its session when the command ends.
 
 ### The MCP Path
 
-`aside mcp` is a client-spawned local stdio process with no credential field. It inherits the signed-in CLI context. The live handshake on `1.26.626.1517` reported protocol `2024-11-05` with `tools.listChanged: true`. `tools/list` returned one `repl` tool with a 120-second call timeout. On `1.26.626.1517` with the Aside app running and signed in, a fresh process is bound and lists tabs. Earlier versions left it browser-unbound until a task or profile binding existed. That error is a binding state, not an auth failure.
+`aside mcp` is a client-spawned local stdio process with no credential field. It inherits the signed-in CLI context. The handshake recorded on `2.26.1206.512` reported protocol `2024-11-05` with `tools.listChanged: true`. `tools/list` returned four tools: `exec`, `repl`, `browser_profiles` and `memory_search`. The `repl` tool needs only `code`, and a call times out after 120 seconds.
+
+A server process uses the account's first browser profile. To pick another, call `browser_profiles` and pass a returned `profileId` as `profile_id` to `repl` or to a new `exec` session. The message `This task is not bound to a browser profile.` means the binding failed, and it is not an auth failure. Check that the Aside app is running and signed in, list the profiles, pass one explicitly and stop if it persists.
 
 ### Working Beside the User
 
-`openTab(url)` opens a background tab. The user's active tab stays where it was. The page inside the new tab still reports `document.visibilityState` as `visible` and `document.hasFocus()` as `true`, so `page.evaluate` and `page.keyboard.press` work there. Open your own tab for a mutating step and close it with `closeTab(tab)`.
+`openTab(url)` opens a background tab, and the user's active tab stays where it was. The page inside the new tab still reports `document.visibilityState` as `visible` and `document.hasFocus()` as `true`, so `page.evaluate` and `page.keyboard.press` work there. That behavior was measured on the 1.26 line and not repeated on 2.x. Open your own tab for a mutating step and close it with `closeTab(tab)`.
 
 ---
 
@@ -166,11 +171,11 @@ Reach for `mcp-chrome-devtools` for CDP debugging or HAR export. Reach for a cro
 | What you see | Why | Fix |
 |---|---|---|
 | `command not found: aside` | CLI absent or `~/.local/bin` not on PATH | Run the official installer as an operator. Add `~/.local/bin` to PATH |
-| The installer refuses to run | Host is not macOS | macOS arm64 or x64 only. No workaround |
-| `This task is not bound to a browser profile.` | MCP process with no task or profile binding (seen on earlier versions; a fresh process is bound on `1.26.626.1517` with the app running and signed in) | Not an auth error. The binding procedure is undocumented, so report the error verbatim and escalate |
+| The installer refuses to run | Host is not macOS or Linux | macOS and Linux, on arm64 and x64. Windows installs from the Aside app |
+| `This task is not bound to a browser profile.` | The server process has no browser profile. It is a binding failure and not an auth failure | Check that the Aside app is running and signed in, then call `browser_profiles` and pass a returned `profileId` as `profile_id`. Escalate if it persists |
 | Built-in models fail after sign-out | The built-in tier fails closed when signed out | Run `aside account use <id>` or sign in again. BYO API-key providers keep working |
-| A task pauses mid-run | MFA, CAPTCHA, identity check, vault unlock or an approval gate | Act in Aside, then resume the task |
-| `tools/list` differs from one `repl` tool | Version drift under `listChanged: true` | Run discovery again, save a new fixture and re-check the workflow |
+| A task pauses mid-run | MFA, CAPTCHA, identity check, vault approval or an approval gate | Act in Aside, then continue with `aside session resume <id> "<prompt>"` |
+| `tools/list` differs from `exec`, `repl`, `browser_profiles` and `memory_search` | Version drift under `listChanged: true` | Run discovery again, save a new fixture and re-check the workflow |
 
 ---
 
@@ -178,19 +183,19 @@ Reach for `mcp-chrome-devtools` for CDP debugging or HAR export. Reach for a cro
 
 ### When should I use the agent-task lane instead of the REPL?
 
-Use `aside "<prompt>"` when the outcome matters more than the steps, such as multi-site work, approvals, autofill sign-in or session continuation. Use `aside repl` when the steps are the deliverable: repeatable evidence you can check.
+Use `aside "<prompt>"` when the outcome matters more than the steps, such as multi-site work, approvals or autofill sign-in. Continue an earlier task with `aside session resume <id> "<prompt>"`. Use `aside repl` when the steps are the deliverable, such as repeatable evidence you can check.
 
 ### Is the MCP path usable today?
 
-Yes. `aside mcp` speaks stdio and the `aside` manual is registered in `.utcp_config.json`. Discovery lists one tool, registry name `aside.aside.repl`, called in TypeScript as `aside.aside_repl(args)`. Rediscover per session because `tools.listChanged` is true. Browser work still needs a profile binding.
+Yes. `aside mcp` speaks stdio and the `aside` manual is registered in `.utcp_config.json`. The default server exposes four tools: `exec`, `repl`, `browser_profiles` and `memory_search`. Discovery lists them as `aside.aside.exec`, `aside.aside.repl`, `aside.aside.browser_profiles` and `aside.aside.memory_search`. Inside `call_tool_chain` the callable is `aside.aside_repl(args)`, and the other three follow the same underscore form. Confirm each with `tool_info()` before its first use. Rediscover per session because `tools.listChanged` is true. To choose a profile, call `browser_profiles` and pass a returned `profileId` as `profile_id`.
 
 ### Does Aside capture console logs or network traffic?
 
-Not on Aside 1.26.626.1517. The live runs showed that `page.on('console', ...)`, `page.on('request', ...)` and `page.on('response', ...)` each throw. The error points to `page.console.logs()`, which has not been run yet. There is no dedicated capture tool and no native HAR export. What works is `page.evaluate(...)`, which reads page state such as page-visible cookie names and storage keys.
+Yes for console lines and network events, and no for a native HAR export. Recorded on `2.26.1206.512`: `page.console.logs()` returned console lines as objects with `level`, `message` and `timestamp`. `page.on('console', ...)` throws, and the error lists the events that are supported. `page.on('request', ...)` and `page.on('response', ...)` deliver events, and a recorded `page.goto` after both listeners were registered produced two requests and two responses. Register the listeners before the navigation they should see. A script can collect request and response records into its own JSON file, but that file is assembled by the script and it is not a HAR that Aside produced. Page state such as page-visible cookie names and storage keys comes from `page.evaluate(...)`, because `page.context` is undefined.
 
 ### Can I run parallel Aside sessions?
 
-Not with any documented isolation. Aside has no isolation flag. Keep one manual and one writer per account and profile. The multi-client isolation test that would settle the question has not run.
+Not with any documented isolation. Keep one manual and one writer per account and profile, so two agents do not undo each other in one profile. Read-only work may run beside a writer. Use a Sub-profile for a second account of one site, and never to run two writers on the same account. The multi-client isolation test that would settle the question has not run.
 
 ---
 
@@ -215,9 +220,11 @@ Not with any documented isolation. Aside has no isolation flag. Keep one manual 
 | [`INSTALL-GUIDE.md`](./INSTALL-GUIDE.md) | Install, sign-in, permission tiers and MCP wiring |
 | [`references/aside-cli-reference.md`](./references/aside-cli-reference.md) | Command surface, options and boundary rules |
 | [`references/mcp-wiring.md`](./references/mcp-wiring.md) | Transport, handshake, discovery and registration |
+| [`references/repl-api.md`](./references/repl-api.md) | REPL globals, reading order, capture calls and what was recorded |
 | [`references/session-management.md`](./references/session-management.md) | Session layers, permissions and concurrency |
 | [`references/troubleshooting.md`](./references/troubleshooting.md) | Error taxonomy and recovery |
-| [`references/discovery-fixture-2026-07-16.json`](./references/discovery-fixture-2026-07-16.json) | Recorded discovery output that pins the one-tool inventory |
+| [`references/discovery-fixture-2026-12-06.json`](./references/discovery-fixture-2026-12-06.json) | Recorded discovery output that pins the four-tool inventory |
+| [`references/discovery-fixture-2026-07-16.json`](./references/discovery-fixture-2026-07-16.json) | Earlier recorded discovery output, kept for comparison |
 | [`assets/utcp-aside-manual.md`](./assets/utcp-aside-manual.md) | Registered `aside` manual snapshot |
 | [`examples/README.md`](./examples/README.md) | Runnable lane scripts and their exit codes |
 | [`scripts/doctor.sh`](./scripts/doctor.sh) | Read-only diagnostics |

@@ -143,13 +143,13 @@
       "expectedAction": "route",
       "expectedSelectionKind": "orderedBundle",
       "expectedModes": [
-        "mcp-chrome-devtools",
-        "mcp-bladebro"
+        "mcp-bladebro",
+        "mcp-chrome-devtools"
       ],
       "gold": {
         "expectedIntents": [
-          "mcp-chrome-devtools",
-          "mcp-bladebro"
+          "mcp-bladebro",
+          "mcp-chrome-devtools"
         ],
         "expectedResources": []
       }
@@ -160,15 +160,15 @@
       "expectedAction": "route",
       "expectedSelectionKind": "orderedBundle",
       "expectedModes": [
-        "mcp-chrome-devtools",
         "mcp-aside-devtools",
-        "mcp-bladebro"
+        "mcp-bladebro",
+        "mcp-chrome-devtools"
       ],
       "gold": {
         "expectedIntents": [
-          "mcp-chrome-devtools",
           "mcp-aside-devtools",
-          "mcp-bladebro"
+          "mcp-bladebro",
+          "mcp-chrome-devtools"
         ],
         "expectedResources": []
       }
@@ -179,13 +179,13 @@
       "expectedAction": "route",
       "expectedSelectionKind": "orderedBundle",
       "expectedModes": [
-        "mcp-chrome-devtools",
-        "mcp-bladebro"
+        "mcp-bladebro",
+        "mcp-chrome-devtools"
       ],
       "gold": {
         "expectedIntents": [
-          "mcp-chrome-devtools",
-          "mcp-bladebro"
+          "mcp-bladebro",
+          "mcp-chrome-devtools"
         ],
         "expectedResources": []
       }
@@ -206,8 +206,68 @@
       }
     },
     {
-      "id": "generic-browser-automation-defer",
+      "id": "generic-browser-automation-aside",
       "prompt": "browser automation for this site",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "mcp-aside-devtools"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "mcp-aside-devtools"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "generic-open-site-aside",
+      "prompt": "open this site and check the form",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "mcp-aside-devtools"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "mcp-aside-devtools"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "aside-session-resume",
+      "prompt": "use aside session resume",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "mcp-aside-devtools"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "mcp-aside-devtools"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "aside-memory-search",
+      "prompt": "search my aside memory for the invoice email",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "mcp-aside-devtools"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "mcp-aside-devtools"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "aside-english-prose-defer",
+      "prompt": "leaving aside memory usage, why is the build slow",
       "expectedAction": "defer",
       "expectedReason": "no-match",
       "gold": {

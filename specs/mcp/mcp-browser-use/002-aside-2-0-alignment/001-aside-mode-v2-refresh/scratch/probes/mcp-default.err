@@ -1,0 +1,2 @@
+{"event":"startup","source":"aside-mcp","pid":56293,"ppid":56292,"timestamp":"2026-12-06T09:30:02.022Z","replIdleTimeoutMs":1800000,"orphanCheckIntervalMs":30000,"accountFlag":null}
+{"event":"shutdown","source":"aside-mcp","pid":56293,"ppid":56292,"timestamp":"2026-12-06T09:30:07.094Z","reason":"stdin-end","exitCode":0}

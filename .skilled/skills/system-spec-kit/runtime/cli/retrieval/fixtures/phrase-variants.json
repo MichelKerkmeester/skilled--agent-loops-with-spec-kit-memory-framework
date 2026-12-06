@@ -1,5 +1,5 @@
 {
-  "manifestHash": "bab9e32a79fcd76e5c1719c3b060158a199da88bbfb8c3047fb8899be32365e4",
+  "manifestHash": "d47b3940ddbfc03dd5df56f303f989eee1b9e2bfa897d40633ad0d968ccc15b6",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -430,6 +430,9 @@
     ],
     "002 020 cooperative heavy phases changelog": [
       "002/020 cooperative heavy phases changelog"
+    ],
+    "002 aside 2 0 alignment operator decisions": [
+      "002-aside-2-0-alignment operator decisions"
     ],
     "002 audit changelog index": [
       "002-audit changelog index"
@@ -13885,6 +13888,18 @@
     "aside": [
       "aside"
     ],
+    "aside 2 0 alignment phase parent spec": [
+      "aside 2 0 alignment phase parent spec"
+    ],
+    "aside 2 0 changes": [
+      "aside 2.0 changes"
+    ],
+    "aside 2 0 mode refresh": [
+      "aside 2.0 mode refresh"
+    ],
+    "aside 2 0 research": [
+      "aside 2.0 research"
+    ],
     "aside account selection": [
       "aside account selection"
     ],
@@ -13893,6 +13908,9 @@
     ],
     "aside ai browser": [
       "aside ai browser"
+    ],
+    "aside aside browser skill": [
+      "aside aside-browser skill"
     ],
     "aside attach browser tab": [
       "aside attach browser tab"
@@ -13903,14 +13921,38 @@
     "aside binary": [
       "aside binary"
     ],
+    "aside bladebro chrome devtools": [
+      "aside bladebro chrome devtools"
+    ],
     "aside browser": [
       "aside browser"
+    ],
+    "aside browser profiles": [
+      "aside browser_profiles"
     ],
     "aside browser task": [
       "aside browser task"
     ],
     "aside capabilities": [
       "aside capabilities"
+    ],
+    "aside catalog and playbook v2": [
+      "aside catalog and playbook v2"
+    ],
+    "aside catalog and playbook v2 acceptance criteria": [
+      "aside catalog and playbook v2 acceptance criteria"
+    ],
+    "aside catalog and playbook v2 goal": [
+      "aside catalog and playbook v2 goal"
+    ],
+    "aside catalog and playbook v2 implementation summary": [
+      "aside catalog and playbook v2 implementation summary"
+    ],
+    "aside catalog and playbook v2 plan": [
+      "aside catalog and playbook v2 plan"
+    ],
+    "aside catalog and playbook v2 tasks": [
+      "aside catalog and playbook v2 tasks"
     ],
     "aside changelog": [
       "aside changelog"
@@ -13939,6 +13981,9 @@
     "aside console capture": [
       "aside console capture"
     ],
+    "aside console logs": [
+      "aside console logs"
+    ],
     "aside console network cookie gaps": [
       "aside console network cookie gaps"
     ],
@@ -13950,9 +13995,6 @@
     ],
     "aside curl installer": [
       "aside curl installer"
-    ],
-    "aside daemon lifecycle": [
-      "aside daemon lifecycle"
     ],
     "aside deterministic browser": [
       "aside deterministic browser"
@@ -14008,6 +14050,15 @@
     "aside har": [
       "aside har"
     ],
+    "aside history search": [
+      "aside history search"
+    ],
+    "aside host list": [
+      "aside host list"
+    ],
+    "aside host use": [
+      "aside host use"
+    ],
     "aside install script": [
       "aside install script"
     ],
@@ -14019,6 +14070,9 @@
     ],
     "aside localstorage": [
       "aside localStorage"
+    ],
+    "aside login": [
+      "aside login"
     ],
     "aside manual snippet": [
       "aside manual snippet"
@@ -14035,8 +14089,35 @@
     "aside mcp manual": [
       "aside mcp manual"
     ],
+    "aside mcp memory": [
+      "aside mcp memory"
+    ],
     "aside mcp server": [
       "aside mcp server"
+    ],
+    "aside memory list": [
+      "aside memory list"
+    ],
+    "aside memory search": [
+      "aside memory search"
+    ],
+    "aside mode v2 refresh": [
+      "aside mode v2 refresh"
+    ],
+    "aside mode v2 refresh acceptance criteria": [
+      "aside mode v2 refresh acceptance criteria"
+    ],
+    "aside mode v2 refresh goal": [
+      "aside mode v2 refresh goal"
+    ],
+    "aside mode v2 refresh implementation summary": [
+      "aside mode v2 refresh implementation summary"
+    ],
+    "aside mode v2 refresh plan": [
+      "aside mode v2 refresh plan"
+    ],
+    "aside mode v2 refresh tasks": [
+      "aside mode v2 refresh tasks"
     ],
     "aside moved to browser hub": [
       "aside moved to browser hub"
@@ -14095,8 +14176,23 @@
     "aside redaction rule": [
       "aside redaction rule"
     ],
+    "aside remote control": [
+      "aside remote control"
+    ],
+    "aside remote control offline": [
+      "aside remote control offline"
+    ],
+    "aside remote host": [
+      "aside remote host"
+    ],
     "aside repl": [
       "aside repl"
+    ],
+    "aside repl api": [
+      "aside repl api"
+    ],
+    "aside repl artifacts": [
+      "aside repl artifacts"
     ],
     "aside repl tool": [
       "aside repl tool"
@@ -14116,14 +14212,35 @@
     "aside scripts": [
       "aside scripts"
     ],
+    "aside second account": [
+      "aside second account"
+    ],
+    "aside separate cookie jar": [
+      "aside separate cookie jar"
+    ],
+    "aside session commands": [
+      "aside session commands"
+    ],
     "aside session continuation": [
       "aside session continuation"
     ],
-    "aside session flag": [
-      "aside session flag"
+    "aside session control": [
+      "aside session control"
+    ],
+    "aside session list": [
+      "aside session list"
     ],
     "aside session model": [
       "aside session model"
+    ],
+    "aside session resume": [
+      "aside session resume"
+    ],
+    "aside session steer": [
+      "aside session steer"
+    ],
+    "aside session stop": [
+      "aside session stop"
     ],
     "aside sessionstorage": [
       "aside sessionStorage"
@@ -14137,8 +14254,29 @@
     "aside signed out": [
       "aside signed out"
     ],
+    "aside site skills": [
+      "aside site skills"
+    ],
+    "aside skills install": [
+      "aside skills install"
+    ],
+    "aside skills list": [
+      "aside skills list"
+    ],
+    "aside skills show": [
+      "aside skills show"
+    ],
     "aside snapshot": [
       "aside snapshot"
+    ],
+    "aside sub profile": [
+      "aside sub-profile"
+    ],
+    "aside sub profiles": [
+      "aside sub-profiles"
+    ],
+    "aside timed out session": [
+      "aside timed out session"
     ],
     "aside tools list": [
       "aside tools list"
@@ -14157,6 +14295,9 @@
     ],
     "aside utcp manual": [
       "aside utcp manual"
+    ],
+    "aside v2 probe results": [
+      "aside v2 probe results"
     ],
     "aside web vitals": [
       "aside web vitals"
@@ -18023,6 +18164,9 @@
     ],
     "browser hub alignment fixes": [
       "browser hub alignment fixes"
+    ],
+    "browser hub aside first": [
+      "browser hub aside first"
     ],
     "browser hub changelog topology": [
       "browser hub changelog topology"
@@ -22020,9 +22164,6 @@
     ],
     "chrome devtools 2 manual": [
       "chrome_devtools_2 manual"
-    ],
-    "chrome devtools aside bladebro": [
-      "chrome devtools aside bladebro"
     ],
     "chrome devtools autoconnect": [
       "chrome devtools autoconnect"
@@ -64764,6 +64905,24 @@
     "hub routing and validation tasks": [
       "hub routing and validation tasks"
     ],
+    "hub routing aside first": [
+      "hub routing aside first"
+    ],
+    "hub routing aside first acceptance criteria": [
+      "hub routing aside first acceptance criteria"
+    ],
+    "hub routing aside first goal": [
+      "hub routing aside first goal"
+    ],
+    "hub routing aside first implementation summary": [
+      "hub routing aside first implementation summary"
+    ],
+    "hub routing aside first plan": [
+      "hub routing aside first plan"
+    ],
+    "hub routing aside first tasks": [
+      "hub routing aside first tasks"
+    ],
     "hub routing benchmark": [
       "hub routing benchmark"
     ],
@@ -72690,6 +72849,9 @@
     "mcp aside devtools 1 1 9 0": [
       "mcp-aside-devtools 1.1.9.0"
     ],
+    "mcp aside devtools 2 0 0 0": [
+      "mcp-aside-devtools 2.0.0.0"
+    ],
     "mcp aside devtools benchmark reports": [
       "mcp-aside-devtools benchmark reports"
     ],
@@ -72755,6 +72917,9 @@
     ],
     "mcp aside devtools v1 1 9 0": [
       "mcp-aside-devtools v1.1.9.0"
+    ],
+    "mcp aside devtools v2 0 0 0": [
+      "mcp-aside-devtools v2.0.0.0"
     ],
     "mcp aside devtools workflow mode": [
       "mcp-aside-devtools workflow mode"
@@ -72828,6 +72993,9 @@
     "mcp browser use 1 1 5 0": [
       "mcp-browser-use 1.1.5.0"
     ],
+    "mcp browser use 1 2 0 0": [
+      "mcp-browser-use 1.2.0.0"
+    ],
     "mcp browser use advisor routing": [
       "mcp-browser-use advisor routing"
     ],
@@ -72884,6 +73052,9 @@
     ],
     "mcp browser use v1 1 5 0": [
       "mcp-browser-use v1.1.5.0"
+    ],
+    "mcp browser use v1 2 0 0": [
+      "mcp-browser-use v1.2.0.0"
     ],
     "mcp child restart needed": [
       "mcp child restart needed"
@@ -87818,6 +87989,9 @@
     "phase 1 activity and actor": [
       "phase 1 activity and actor"
     ],
+    "phase 1 aside mode v2 refresh": [
+      "phase 1 aside mode v2 refresh"
+    ],
     "phase 1 broken references": [
       "phase 1 broken references"
     ],
@@ -89006,6 +89180,9 @@
     "phase 2 architecture and contracts": [
       "phase 2 architecture and contracts"
     ],
+    "phase 2 aside catalog and playbook v2": [
+      "phase 2 aside catalog and playbook v2"
+    ],
     "phase 2 authoring hubs": [
       "phase 2 authoring hubs"
     ],
@@ -89791,6 +89968,9 @@
     ],
     "phase 3 hub reports destination": [
       "phase 3 hub reports destination"
+    ],
+    "phase 3 hub routing aside first": [
+      "phase 3 hub routing aside first"
     ],
     "phase 3 hub surface precedence": [
       "phase 3 hub surface precedence"
@@ -131076,6 +131256,9 @@
     ],
     "subprocess env whitelist": [
       "subprocess env whitelist"
+    ],
+    "subprofiles create": [
+      "subProfiles.create"
     ],
     "subscriber based mutation hooks": [
       "subscriber based mutation hooks"

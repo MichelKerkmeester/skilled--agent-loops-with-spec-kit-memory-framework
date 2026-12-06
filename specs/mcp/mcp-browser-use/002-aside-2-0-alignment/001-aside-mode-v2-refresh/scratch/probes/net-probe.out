@@ -1,0 +1,19 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → Example Domain (https://example.com/)
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+{
+ "console_error": "page event \"console\" is not supported. Read page.console.logs() instead. Supported events: close, crash, dialog, domcontentloaded, download, filechooser, frameattached, framedetached, framenavigated, load, popup, request, requestfailed, requestfinished, response.",
+ "requests": [
+  "GET https://example.com/?probe=1",
+  "GET https://example.com/s.js"
+ ],
+ "responses": [
+  "200 https://example.com/?probe=1",
+  "200 https://example.com/s.js"
+ ],
+ "cookie_names": [],
+ "perf": [
+  411
+ ],
+ "pdf_magic": "%PDF"
+}

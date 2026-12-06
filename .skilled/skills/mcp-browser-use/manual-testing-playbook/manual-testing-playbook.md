@@ -1,7 +1,7 @@
 ---
 title: "mcp-browser-use: Manual Testing Playbook"
 description: "Operator index for mcp-browser-use hub routing across its three browser modes, two blind holdouts and the defer contract."
-version: 1.1.5.0
+version: 1.2.0.0
 ---
 
 # mcp-browser-use: Manual Testing Playbook
@@ -11,13 +11,13 @@ version: 1.1.5.0
 <!-- MANUAL_PLAYBOOK_RESULT_PERSISTENCE_CONTRACT -->
 > **COMPLETION**: A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome and reason are recorded into `.skilled/skills/mcp-browser-use/benchmark/reports/<dated-run-label>/`. A run never edits this corpus.
 
-This is the hub-level operator index for three modes: `mcp-chrome-devtools`, `mcp-aside-devtools` and `mcp-bladebro`. It checks which mode the hub picks for a request. Each mode packet owns its own behavior checks in its own playbook.
+This is the hub-level operator index for three modes: `mcp-aside-devtools`, `mcp-bladebro` and `mcp-chrome-devtools`. It checks which mode the hub picks for a request. Each mode packet owns its own behavior checks in its own playbook.
 
 ---
 
 ## 1. OVERVIEW
 
-The playbook holds 7 routing scenarios in one category. Five came over from the `mcp-tooling` hub when the browser modes moved here: two primary routes, the defer contract and two blind holdouts. Two are new: a Bladebro request and a Lighthouse request that must land on `mcp-chrome-devtools`. The frontmatter of each scenario is routing gold, so the admission check replays every prompt through the compiled router.
+The playbook holds 8 routing scenarios in one category. Five came over from the `mcp-tooling` hub when the browser modes moved here: two primary routes, the defer contract and two blind holdouts. Two were new at the move: a Bladebro request and a Lighthouse request that must land on `mcp-chrome-devtools`. One was added in v1.2.0.0: a generic browser request that must land on `mcp-aside-devtools`. The frontmatter of each scenario is routing gold, so the admission check replays every prompt through the compiled router.
 
 ### Realistic Test Model
 
@@ -65,13 +65,13 @@ A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome and r
 
 ## 6. SUB-AGENT ORCHESTRATION AND WAVE PLANNING
 
-- All 7 scenarios are read-only and parallel-safe. Run them in one wave, then run the admission check.
+- All 8 scenarios are read-only and parallel-safe. Run them in one wave, then run the admission check.
 
 ---
 
 ## 7. HUB ROUTING
 
-Seven scenarios: four primary routes, the defer contract and two blind holdouts.
+Eight scenarios: five primary routes, the defer contract and two blind holdouts.
 
 ### MT-001 | Browser debugging request routes to mcp-chrome-devtools
 
@@ -98,6 +98,19 @@ Expected signals: the router prints `action: "route"` with one target whose `wor
 
 #### Test Execution
 > **Feature File:** [MT-007](hub-routing/aside-browser-automation.md)
+
+### MT-014 | Generic browser request routes to mcp-aside-devtools
+
+#### Description
+Route a generic browser request that names no tool to mcp-aside-devtools.
+
+#### Scenario Contract
+Prompt summary: Open this site and check the form on the signup page for me.
+
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `mcp-aside-devtools` under `skillId: "mcp-browser-use"`
+
+#### Test Execution
+> **Feature File:** [MT-014](hub-routing/generic-browser-work-aside.md)
 
 ### MT-012 | Bladebro stealth request routes to mcp-bladebro
 

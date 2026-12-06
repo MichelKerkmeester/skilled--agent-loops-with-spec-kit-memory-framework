@@ -29,8 +29,9 @@ USAGE:
     install.sh [--force] [-h|--help]
 
 WHAT THIS SCRIPT DOES:
-    1. Gates on macOS (Darwin) arm64/x64 — the official installer rejects
-       Linux and Windows, so this wrapper fails fast on those platforms.
+    1. Gates on macOS and Linux, arm64/x64. The official installer rejects
+       every other platform, so this wrapper fails fast there. Windows
+       installs from the Aside app under Settings > Developers.
     2. No-ops when an `aside` binary is already on PATH (use --force to
        run the installer anyway).
     3. Downloads the official installer (https://releases.aside.com/install.sh)
@@ -44,7 +45,9 @@ WHAT THIS SCRIPT DOES:
 NOTES:
     - Sign-in is not scripted: built-in models require an Aside account
       sign-in completed through the Aside app.
-    - This wrapper never runs `aside --update`.
+    - This wrapper never runs `aside update` or `aside --update`.
+    - On Linux the CLI drives an Aside app on another machine. Sign in with
+      `aside login`, then pick the machine with `aside host use <device>`.
 EOF
 }
 
@@ -59,15 +62,15 @@ done
 
 log "== mcp-aside-devtools installer =="
 
-# Platform gate: the official installer supports macOS arm64/x64 only.
+# Platform gate: the official installer supports macOS and Linux, arm64/x64.
 os="$(uname -s)"
 arch="$(uname -m)"
-if [ "$os" != "Darwin" ]; then
-  err "Unsupported platform: $os. The Aside installer supports macOS only."
-  exit 1
-fi
+case "$os" in
+  Darwin|Linux) ;;
+  *) err "Unsupported platform: $os. The Aside installer supports macOS and Linux only."; exit 1 ;;
+esac
 case "$arch" in
-  arm64|aarch64|x86_64) ok "Platform: macOS $arch" ;;
+  arm64|aarch64|x86_64) ok "Platform: $os $arch" ;;
   *) err "Unsupported architecture: $arch (supported: arm64/aarch64, x86_64)"; exit 1 ;;
 esac
 
@@ -88,7 +91,15 @@ if [ -n "${ASIDE_CLI_BASE_URL:-}" ]; then
 fi
 
 command -v curl >/dev/null 2>&1 || { err "curl not found — required to fetch the installer"; exit 1; }
-command -v shasum >/dev/null 2>&1 || { err "shasum not found — required to check the installer digest"; exit 1; }
+# macOS ships shasum. A minimal Linux image often has only sha256sum.
+if command -v shasum >/dev/null 2>&1; then
+  sha256_cmd=(shasum -a 256)
+elif command -v sha256sum >/dev/null 2>&1; then
+  sha256_cmd=(sha256sum)
+else
+  err "Neither shasum nor sha256sum found. One is required to check the installer digest."
+  exit 1
+fi
 
 log "-- Fetching official installer --"
 installer_dir="$(mktemp -d)"
@@ -99,7 +110,7 @@ if ! curl -fsSL "$INSTALLER_URL" -o "$installer"; then
   exit 1
 fi
 
-actual_sha256="$(shasum -a 256 "$installer" | awk '{print $1}')"
+actual_sha256="$("${sha256_cmd[@]}" "$installer" | awk '{print $1}')"
 if [ "$actual_sha256" != "$INSTALLER_SHA256" ]; then
   err "Installer digest mismatch: expected $INSTALLER_SHA256, got $actual_sha256"
   info "Aside changed its installer. Read the new script before bumping INSTALLER_SHA256 in this wrapper."
