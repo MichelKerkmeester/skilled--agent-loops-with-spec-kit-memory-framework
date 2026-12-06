@@ -203,7 +203,7 @@
     ],
     "causal_summary": "The two alignment reports raised 80 findings over the browser hub, the Aside mode and the docs that describe them",
     "created_at": "2026-12-06T16:42:23Z",
-    "last_save_at": "2026-12-06T18:01:46.775Z",
+    "last_save_at": "2026-12-06T18:05:17.573Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,14 +214,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:941cc2f220c97a1490f0544d0455d79970741ebdad16149fe470eab72bbe2999",
+    "source_fingerprint": "sha256:85d46033b07e505753c390194d75b6c6f58e837f1aa4a2a44919eb5fd3723c78",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "cdd3a4ae3a6249a44bac854e26c3084a3e4c38d564642370f683ffab621692e9",
       "plan.md": "9ed215b8bb054fa367bc8a7cf0da4055df6adb398d78c6b1da6eb6ceb4c95209",
       "tasks.md": "f9013c57e0eb2dbb28934fa9ae68a52df6ed3e7c7cd6efd3e6fc7614e6ee3ba6",
       "decision-record.md": "ed941f7a3cdb79e007c1a67a80e613fb0a5f0fd867460e624cf6185e7de7d967",
-      "implementation-summary.md": "47335a1e3f23fafdd34fa0e7a7ab41e9259ce19c37898cea4e0826b6c9de7bca"
+      "implementation-summary.md": "9f0aba5b11c9618ca3b714d7bc0e4f61e050728c3229ed22206249e7650c3861"
     },
     "last_active_at": null
   }

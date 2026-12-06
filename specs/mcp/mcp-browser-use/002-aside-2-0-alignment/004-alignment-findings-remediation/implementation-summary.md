@@ -8,7 +8,7 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation"
-    last_updated_at: "2026-12-06T18:01:46Z"
+    last_updated_at: "2026-12-06T18:05:17Z"
     last_updated_by: "generate-context"
     recent_action: "Closed the five open items and reran every gate"
     next_safe_action: "Confirm with the operator whether to merge worktree 659 into main and push"
@@ -20,14 +20,14 @@ _memory:
       - ".skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json"
       - ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md"
     session_dedup:
-      fingerprint: "sha256:fe7bc14e2c92add376a8f005e0ee5e0521decf676474ab2684c62bda90bc5c90"
+      fingerprint: "sha256:1cf8d19168a72a3872c8d1665cb2f96a8635b8caa42edc3723b54dbbf65203ec"
       session_id: "scaffold-004-alignment-findings-remediation"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "fe19fb52-da03-457d-9f96-87479fee65cd"
       workspace: "/Users/michelkerkmeester/worktrees/public/659-aside-alignment-fixes"
-      savedAt: "2026-12-06T18:01:46Z"
+      savedAt: "2026-12-06T18:05:17Z"
       locatorKind: "transcript_path"
       version: 1
     completion_pct: 100
@@ -139,6 +139,8 @@ The second pass started from the failing check each time. The new anchor case fa
 | `ci-router-vocabulary-reach.cjs` without `--hub` | `checked=9 hub(s), wrong-hub=0, outranked=0, no-reach=0, allowed=9`, `RESULT: PASSED` |
 | `npm --prefix .skilled/skills/system-spec-kit/runtime/cli run check` | Exit 0, `Source/dist alignment check passed` |
 | `record-playbook-run.cjs` for ASD-028 and ASD-030 | `2 PASS, verdict PASS` |
+| Alignment battery on the second-pass commit `8e7f1c8493a` | `pass=75 fail=0 cannot_run=0 not_applicable=5` |
+| Alignment battery over both commits of the branch | `pass=169 fail=0 cannot_run=1 not_applicable=2` |
 | 22-prompt replay through `compiled-route.cjs` | Byte-identical to `003-hub-routing-aside-first/scratch/replays/replay.out`, and `open this site and check the form` still routes to `mcp-aside-devtools` |
 | Release coverage and env tokens | `missing=0` and `unlisted=0` |
 | `validate.sh --strict` on this folder | `RESULT: PASSED` with 0 errors |
@@ -153,8 +155,9 @@ The second pass started from the failing check each time. The new anchor case fa
 
 1. **Nothing is merged or pushed.** Both passes sit on branch `worktrees/659-aside-alignment-fixes`, and the operator has not answered the merge question. The vendored Product Owner and Barter copies trail until then.
 2. **A history search with results is not yet run.** Context Awareness is off on this machine, so `aside history search` exits 1. Turning it on is the user's choice. Until a run with it on, treat the result shape of a history search as unknown.
-3. **The ordinary-verb set is a fixed list of 21 words.** A new ordinary verb that only one skill lists can lift that skill again. Add the word to `ORDINARY_VERBS` in `lexical.ts` when a prompt shows it.
-4. **`audit the docs folder script for bugs` now ranks `sk-doc` first.** The new anchor takes 1.0 from `sk-code` on any prompt holding `audit the docs`. Both skills still pass the threshold on that prompt, so name the script or the language when the code skill is the one wanted.
+3. **One battery row still cannot start.** Over both commits the battery reports `cannot_run=1` for `S1-package-check` on `system-spec-kit/runtime/cli`, because the row asks for a `node_modules` folder there. The check it wraps was run by hand and exited 0. Making the row itself run takes an `npm install` in that folder, which waits for the operator's yes.
+4. **The ordinary-verb set is a fixed list of 21 words.** A new ordinary verb that only one skill lists can lift that skill again. Add the word to `ORDINARY_VERBS` in `lexical.ts` when a prompt shows it.
+5. **`audit the docs folder script for bugs` now ranks `sk-doc` first.** The new anchor takes 1.0 from `sk-code` on any prompt holding `audit the docs`. Both skills still pass the threshold on that prompt, so name the script or the language when the code skill is the one wanted.
 <!-- /ANCHOR:limitations -->
 
 ---
