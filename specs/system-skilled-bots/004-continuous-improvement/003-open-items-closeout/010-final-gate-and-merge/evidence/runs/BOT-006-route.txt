@@ -1,0 +1,85 @@
+PROMPT: answer the bot's open question with yes
+--- stage one: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.5
+[
+  {
+    "skill": "system-skilled-bots",
+    "kind": "skill",
+    "confidence": 0.8641,
+    "uncertainty": 0.2,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.608237,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-skilled-bots",
+      "liveScore": 0.608237,
+      "shadowScore": 0.566864,
+      "delta": -0.041373,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "command-bots-run",
+    "kind": "command",
+    "confidence": 0.821,
+    "uncertainty": 0.16,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.532,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "command-bots-run",
+      "liveScore": 0.532,
+      "shadowScore": 0.5,
+      "delta": -0.032,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "cli-classifier",
+    "kind": "skill",
+    "confidence": 0.5871,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.118667,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "cli-classifier",
+      "liveScore": 0.118667,
+      "shadowScore": 0.105556,
+      "delta": -0.013111,
+      "dominantShadowLane": "lexical"
+    }
+  },
+  {
+    "skill": "system-spec-kit",
+    "kind": "skill",
+    "confidence": 0.5614,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.07316,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-spec-kit",
+      "liveScore": 0.07316,
+      "shadowScore": 0.0764,
+      "delta": 0.00324,
+      "dominantShadowLane": "lexical"
+    }
+  }
+]
+exit=0
+--- scenario command: node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "answer the bot's open question with yes"
+{"hubId":"system-skilled-bots","action":"route","selectionKind":"single","targets":[{"backendKind":"bots-cli","packetId":"skilled-bot-execution","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"skilled-bot-execution"}],"effectivePolicyHash":"2b53492ee1ccad4a38ba05b3f721f5b879dba9d1550f70ed238d39e6bdd885d9","generation":1}
+exit=0
+SCENARIO-DONE

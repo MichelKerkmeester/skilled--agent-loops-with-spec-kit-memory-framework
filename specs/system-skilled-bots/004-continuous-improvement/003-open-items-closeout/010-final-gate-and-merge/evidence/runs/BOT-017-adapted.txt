@@ -1,0 +1,34 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-017-adapted/block.sh (tmux -L bp-BOT-017-adapted, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-017-adapted,36007,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+pi: /Users/michelkerkmeester/.pi/agent/bin/pi
+1
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.bdFQSiOY5K
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.bdFQSiOY5K/pibin/pi
+[executor-audit] child stdout 837 bytes, not echoed
+Warning: No project session found with id '5e06e1ab-6df5-4839-9c6c-d1d04d1efb1a'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-notice run 20261206T111333Z-c0a8cc6c is waiting on a decision: item 20261206T111333Z-c0a8cc6c. See bots inbox.
+exit=5
+20261206T111333Z-c0a8cc6c | pb-notice | awaiting-decision | operator | [{"channel":"desktop","target":"desktop","state":"attempted","evidence":"osascript exit 0","itemId":"20261206T111333Z-c0a8cc6c"}] | null | null
+index built 2026-12-06T11:14:08.989Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.bdFQSiOY5K/state/index/status.sqlite)
+held	local/bots-playbook	pb-notice	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.bdFQSiOY5K/checkout	last 20261206T111333Z-c0a8cc6c awaiting-decision	delivery desktop:attempted	held by 20261206T111333Z-c0a8cc6c	branch main	duration 0.6m
+needs-you	local/bots-playbook	pb-notice	item 20261206T111333Z-c0a8cc6c	run 20261206T111333Z-c0a8cc6c	expires 2026-12-13T11:14:07.817Z	see bots inbox
+exit=0
+SCENARIO-DONE exit=0

@@ -1,7 +1,7 @@
 ---
 title: "BOT-035 -- A routine block renders on the routines verb and its conflicts are refused"
 description: "This scenario proves that `bots routines` and `bots routines --json` list every bot carrying a routine block with its what, its parsed start, its does, its until and its switch, and that a routine beside a trigger and a tell beside a delivery target are each refused by name."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-035 -- A routine block renders on the routines verb and its conflicts are refused
@@ -114,7 +114,7 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 7 -- the state file is where the list reads
 
-- Expected: no path printed, because no run has recorded an outcome for `pb-digest`, and the list reads a missing file as every field null.
+- Expected: no `pb-digest.json` is printed, because no run has recorded an outcome for `pb-digest`, and the list reads a missing file as every field null. The two refused bots print one path each, ending in `pb-both.json` and `pb-tell.json` under the state root's `routines` folder, because a refusal that carries a failure class (`definition-malformed` is class `author`) records its last run.
 
 ### Expected
 

@@ -7,7 +7,7 @@ importance_tier: "important"
 contextType: "planning"
 _memory:
   continuity:
-    packet_pointer: "scaffold/010-final-gate-and-merge"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge"
     last_updated_at: "2026-12-06T11:06:31Z"
     last_updated_by: "scaffold"
     recent_action: "Authored the durable directive"

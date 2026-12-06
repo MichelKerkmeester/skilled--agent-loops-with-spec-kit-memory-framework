@@ -1,0 +1,105 @@
+PROMPT: run the bot nightly-digest now
+--- stage one: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.5
+[
+  {
+    "skill": "system-skilled-bots",
+    "kind": "skill",
+    "confidence": 0.95,
+    "uncertainty": 0.12,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.81082,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-skilled-bots",
+      "liveScore": 0.81082,
+      "shadowScore": 0.747163,
+      "delta": -0.063657,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "command-bots-run",
+    "kind": "command",
+    "confidence": 0.8368,
+    "uncertainty": 0.2,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.56,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "command-bots-run",
+      "liveScore": 0.56,
+      "shadowScore": 0.525,
+      "delta": -0.035,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "mcp-browser-use",
+    "kind": "skill",
+    "confidence": 0.82,
+    "uncertainty": 0.22,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "confidenceFloored": true,
+    "score": 0.159338,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "mcp-browser-use",
+      "liveScore": 0.159338,
+      "shadowScore": 0.15475,
+      "delta": -0.004588,
+      "dominantShadowLane": "lexical"
+    }
+  },
+  {
+    "skill": "mcp-code-mode",
+    "kind": "skill",
+    "confidence": 0.5812,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.108172,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "mcp-code-mode",
+      "liveScore": 0.108172,
+      "shadowScore": 0.114362,
+      "delta": 0.00619,
+      "dominantShadowLane": "lexical"
+    }
+  },
+  {
+    "skill": "system-spec-kit",
+    "kind": "skill",
+    "confidence": 0.5401,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.035588,
+    "dominant_lane": "graph_causal",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-spec-kit",
+      "liveScore": 0.035588,
+      "shadowScore": 0.05475,
+      "delta": 0.019162,
+      "dominantShadowLane": "graph_causal"
+    }
+  }
+]
+exit=0
+--- scenario command: node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "run the bot nightly-digest now"
+{"hubId":"system-skilled-bots","action":"route","selectionKind":"single","targets":[{"backendKind":"bots-cli","packetId":"skilled-bot-execution","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"skilled-bot-execution"}],"effectivePolicyHash":"2b53492ee1ccad4a38ba05b3f721f5b879dba9d1550f70ed238d39e6bdd885d9","generation":1}
+exit=0
+SCENARIO-DONE

@@ -7,7 +7,7 @@ importance_tier: "normal"
 contextType: "general"
 _memory:
   continuity:
-    packet_pointer: "scaffold/010-final-gate-and-merge"
+    packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge"
     last_updated_at: "2026-12-05T14:20:25Z"
     last_updated_by: "template-author"
     recent_action: "Initialize continuity block"
