@@ -6,7 +6,7 @@
     "phase",
     "alignment-findings-remediation"
   ],
-  "lastUpdated": "2026-12-06T18:42:21.269Z",
+  "lastUpdated": "2026-12-06T20:29:54.187Z",
   "specId": "004",
   "folderSlug": "alignment-findings-remediation",
   "parentChain": [
@@ -14,12 +14,13 @@
     "mcp-browser-use",
     "002-aside-2-0-alignment"
   ],
-  "memorySequence": 5,
+  "memorySequence": 6,
   "memoryNameHistory": [
     "06-12-26_18-02__fixed-the-findings-of-the-two-alignment-reports.md",
     "06-12-26_18-41__the-80-alignment-findings-are-fixed-and-committed.md",
     "06-12-26_19-01__closed-the-five-items-the-first-pass-left-open-in.md",
     "06-12-26_19-05__closed-the-five-items-the-first-pass-left-open-in.md",
-    "06-12-26_19-42__closed-the-five-items-the-first-pass-left-open-in.md"
+    "06-12-26_19-42__closed-the-five-items-the-first-pass-left-open-in.md",
+    "06-12-26_21-29__closed-the-five-items-the-first-pass-left-open-in.md"
   ]
 }
