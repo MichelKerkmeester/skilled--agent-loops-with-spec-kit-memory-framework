@@ -7,7 +7,7 @@ trigger_phrases:
   - "subProfiles.create"
   - "aside second account"
   - "aside separate cookie jar"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Sub-profiles
@@ -20,9 +20,9 @@ The `subProfiles` object carries four calls. `subProfiles.create(name)` makes a 
 
 The capability class is MUTATING on the browser side. `subProfiles.create` adds a cookie jar that the browser keeps. A sign-in inside it changes what the browser holds. `subProfiles.list()` on its own is READ-ONLY.
 
-Evidence is one observation. The capture probe recorded on 2.26.1206.512 on 2026-12-06 saw `subProfiles` as an object of that type. No method was called. The call names, the lifetime, the sign-in step and the 403 rule were read from Aside's guide and docs. None of them was timed or exercised. Not yet run on 2.26.1206.512.
+Evidence is two observations on 2.26.1206.512 on 2026-12-06. The capture probe saw `subProfiles` as an object of that type. Scenario ASD-028 then ran `subProfiles.create`, `openTab` with `subProfile`, `subProfiles.list()` and `subProfiles.remove` in one evaluation on example.com. It exited 0, the list named the Sub-profile, the page URL was `https://example.com/` and the remove left nothing behind. `subProfiles.note`, a sign-in, the lifetime and the 403 rule were read from Aside's guide and docs and are not yet run on 2.26.1206.512.
 
-The `aside repl` form in section 2 was read from help and not run in that exact form.
+The `aside repl --file` form in section 2 was read from help and not run in that exact form. ASD-028 passed the code inline.
 
 ---
 

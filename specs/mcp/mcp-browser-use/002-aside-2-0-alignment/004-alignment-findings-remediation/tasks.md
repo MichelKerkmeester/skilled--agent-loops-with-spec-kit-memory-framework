@@ -80,6 +80,12 @@ contextType: "general"
 - [x] T027 Run the advisor suite (`.skilled/skills/system-skilled-advisor/runtime/tests/`). Verify: `npx vitest run` under `runtime` reports 195 files with 3569 passed and 4 skipped. Evidence: it printed `195 files, 3569 passed, 4 skipped`.
 - [x] T028 Replay the 22 prompts through the compiled front door (`003-hub-routing-aside-first/scratch/replays/prompts.txt`). Verify: the output diffs against `003-hub-routing-aside-first/scratch/replays/replay.out` with no output. Evidence: the 22 lines are identical, and `open this site and check the form` still prints `route:mcp-aside-devtools`.
 - [x] T029 Validate this folder and then the parent (`specs/mcp/mcp-browser-use/002-aside-2-0-alignment/`). Verify: `validate.sh --strict` on this folder prints RESULT: PASSED and `validate.sh --recursive --strict` on the parent prints RESULT: PASSED for the parent and all four children. Evidence: the strict run on this folder printed `RESULT: PASSED` with 0 errors, and the recursive run printed `RESULT: PASSED` on every line.
+- [x] T030 Stop an ordinary verb from naming the one skill that lists it (`.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts`, `tests/scorer/lexical-anchor-naming.vitest.ts`). Verify: `npx vitest run tests/scorer/lexical-anchor-naming.vitest.ts` reports 5 passed, and the advisor returns no skill for `open file`. Evidence: the new case failed before the change with `expected [ 'mcp-browser-use' ] to deeply equal []` and 5 of 5 pass after it. `open this page in the editor and fix the typo` now returns `sk-doc` alone at 0.82, and `open this site and check the form` returns the browser hub at 0.916.
+- [x] T031 Hand the two doc-hub phrases back to `sk-doc` and record `review target` (`.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts`, `tests/scorer/route-gates.vitest.ts`, `.skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json`). Verify: `ci-router-vocabulary-reach.cjs` without `--hub` prints RESULT: PASSED. Evidence: it printed `checked=9 hub(s), wrong-hub=0, outranked=0, no-reach=0, allowed=9` and `RESULT: PASSED`, where the run before printed `outranked=3` and `RESULT: FAILED`.
+- [x] T032 Reword the six `await` triage lines (five files under `H/mcp-chrome-devtools/manual-testing-playbook/mcp-parallel-instances/`, `.skilled/skills/mcp-browser-use/mcp-bladebro/manual-testing-playbook/mcp-lane/mcp-tools-and-code-mode.md`). Verify: a search for `still uses .await` and `tool calls are synchronous` under the browser hub, outside `benchmark/reports/`, prints nothing. Evidence: it printed nothing, and each line now names a server older than `@utcp/code-mode` 1.2.12.
+- [x] T033 Run ASD-028 and ASD-030 on 2.26.1206.512 and record both (`A/manual-testing-playbook/`, `A/feature-catalog/repl/sub-profiles.md`, `A/feature-catalog/memory/memory-and-history.md`, `A/benchmark/reports/`). Verify: `record-playbook-run.cjs` prints the verdict and `validate-playbook-package.cjs --package A/manual-testing-playbook` prints `violations=0`. Evidence: ASD-028 exited 0 with `{"listed":true,"url":"https://example.com/","removed":true}`. ASD-030 gave a memory count of 5 with exit 0, and the history search exited 1 because Context Awareness is off. The recorder printed `2 PASS, verdict PASS` and the package printed `scenarios=38 ... violations=0 warnings=0`.
+- [x] T034 Run the spec-kit CLI package check (`.skilled/skills/system-spec-kit/runtime/cli/`). Verify: `npm --prefix .skilled/skills/system-spec-kit/runtime/cli run check` exits 0. Evidence: exit 0, with `Source/dist alignment check passed` and `AST handler cycle check passed`. The folder needs no `node_modules` of its own, because the tools resolve from the parent package.
+- [x] T035 Rerun the full gate set from the final state (`.skilled/skills/system-skilled-advisor/runtime/tests/`, `H`). Verify: the advisor suite, the hub gates, the four playbook packages, the link checker and the 22-prompt replay all pass. Evidence: `195 files, 3573 passed, 4 skipped`, `OK: parent-skill-check`, `missing=0, orphans=0`, `8 pass, 0 drift`, `all 69 served copies match their authored files`, `violations=0` four times, `7962 files, 16308 links checked, 0 broken` and a replay with no diff.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -139,7 +145,7 @@ contextType: "general"
 <!-- FILL: Write one check per file rule. A command must answer it. GOOD: CHK-010 [P0] `bash -n scripts/rotate-logs.sh` exits 0. WEAK: Code is clean. -->
 
 - [x] CHK-010 [P0] The parent-skill checker reports the hub as conforming Evidence: `parent-skill-check.cjs H` printed `OK: parent-skill-check — all hard invariants passed, 0 warnings`.
-- [x] CHK-011 [P0] The link checker reports no broken link Evidence: `check-markdown-links.cjs` printed `7960 files, 16307 links checked, 0 broken`.
+- [x] CHK-011 [P0] The link checker reports no broken link Evidence: `check-markdown-links.cjs` printed `7962 files, 16308 links checked, 0 broken`.
 - [x] CHK-012 [P1] Every declared router intent has a signal Evidence: `generate-router-intent-signals.cjs --check` printed `missing=0, orphans=0` and `RESULT: PASSED`.
 - [x] CHK-013 [P1] Every served copy matches its authored file Evidence: `compiled-route-sync.cjs --check` printed `all 69 served copies match their authored files`.
 <!-- /ANCHOR:code-quality -->
@@ -151,9 +157,10 @@ contextType: "general"
 <!-- FILL: Write one check per acceptance criterion. GOOD: CHK-020 [P0] `--keep 3` leaves 3 archives. WEAK: Tests pass. -->
 
 - [x] CHK-020 [P0] All acceptance criteria met Evidence: every row in `acceptance-criteria.md` is Met.
-- [x] CHK-021 [P0] The advisor suite passes Evidence: `195 files, 3569 passed, 4 skipped`.
+- [x] CHK-021 [P0] The advisor suite passes Evidence: `195 files, 3573 passed, 4 skipped`, which is the 3569 of the first pass plus the four new cases.
 - [x] CHK-022 [P1] The four playbook packages pass Evidence: `violations=0` on hub, Aside, Chrome DevTools and Bladebro.
 - [x] CHK-023 [P1] The routing replay is unchanged Evidence: the 22-prompt diff printed nothing.
+- [x] CHK-024 [P1] The fleet-wide reach check passes Evidence: `ci-router-vocabulary-reach.cjs` without `--hub` printed `outranked=0` and `RESULT: PASSED`.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -168,7 +175,7 @@ contextType: "general"
 - [x] CHK-FIX-004 [P0] Security/path/parser/redaction fixes include adversarial table tests for delimiter, joined-input, outside-root, no-op, and fallback cases. Evidence: the three new scorer cases include the ordinary-word negatives `sets aside memory` and `set aside history`.
 - [x] CHK-FIX-005 [P1] Matrix axes and row count are listed before completion is claimed. Evidence: `spec.md` names 36 and 44 findings by severity and 83 changed paths.
 - [x] CHK-FIX-006 [P1] Hostile env/global-state variant executed when tests or code read process-wide state. Evidence: the doctor stub test ran the probe with a stub `aside` binary and counted the leftover processes.
-- [x] CHK-FIX-007 [P1] Evidence is pinned to a fix SHA or explicit diff range, not a moving branch-relative range. Evidence: the change-range report is pinned to `e43288f51d2..e46037c9361`, and the fixes sit uncommitted in worktree 659.
+- [x] CHK-FIX-007 [P1] Evidence is pinned to a fix SHA or explicit diff range, not a moving branch-relative range. Evidence: the change-range report is pinned to `e43288f51d2..e46037c9361`, and the first pass is commit `94755b2ef55` in worktree 659.
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -212,7 +219,7 @@ contextType: "general"
 | Category | Total | Verified |
 |----------|-------|----------|
 | P0 Items | 12 | 12/12 |
-| P1 Items | 13 | 13/13 |
+| P1 Items | 14 | 14/14 |
 | P2 Items | 1 | 1/1 |
 
 **Verification Date**: 2026-12-06

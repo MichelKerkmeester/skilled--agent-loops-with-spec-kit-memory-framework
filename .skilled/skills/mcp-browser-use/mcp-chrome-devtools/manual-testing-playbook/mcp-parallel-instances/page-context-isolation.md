@@ -1,7 +1,7 @@
 ---
 title: "BDG-018 -- Page-context isolation cross-instance"
 description: "This scenario validates cookie/storage isolation between `chrome_devtools_1` and `chrome_devtools_2` for `BDG-018`. It focuses on confirming a cookie set in instance 1 does not appear in instance 2."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BDG-018 -- Page-context isolation cross-instance
@@ -75,7 +75,7 @@ Capture the Code Mode script, returned object, and explicit boolean values for b
 
 ### Failure Triage
 
-1. If the call fails with `await is only valid in async functions`: the script still uses `await`; drop it, since Code Mode tool calls are synchronous.
+1. If the call fails with `await is only valid in async functions`: the Code Mode server is a build older than `@utcp/code-mode` 1.2.12, which accepts a top-level `await`. Drop the `await`, since a tool call returns its result directly, or update the server.
 2. If `in2 === true`: ISOLATION BROKEN. Confirm `chrome_devtools_2` is configured with a distinct user-data-dir / profile path in `.utcp_config.json`, since both instances cannot share the same Chrome profile directory. Cross-reference CM-014 (Chrome via CM) for the canonical separated-profile config.
 3. If `in1 === false` despite a clean set: cookies set via `document.cookie` may not persist across the round-trip if the page is `about:blank` or has a `data:` scheme; confirm the navigation to `https://example.com` actually completed by adding a `console.log(location.href)` eval before the cookie set; cross-reference BDG-009 for the eval contract.
 

@@ -1,7 +1,7 @@
 ---
 title: "BB-005 -- MCP tools and a Code Mode call"
 description: "This scenario validates the Bladebro MCP lane for `BB-005`. It focuses on the five tools over stdio, their Code Mode names and one live synchronous call."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BB-005 -- MCP tools and a Code Mode call
@@ -63,7 +63,7 @@ The tools/list line, the Code Mode discovery lines and the call result.
 
 ### Failure Triage
 
-1. If the call fails with `await is only valid in async functions`, drop the `await` and return the call directly.
+1. If the call fails with `await is only valid in async functions`, the Code Mode server is a build older than `@utcp/code-mode` 1.2.12, which accepts a top-level `await`. Drop the `await` and return the call directly, or update the server.
 2. If Code Mode does not register the manual, check the `bladebro` entry in `.utcp_config.json`.
 
 ---

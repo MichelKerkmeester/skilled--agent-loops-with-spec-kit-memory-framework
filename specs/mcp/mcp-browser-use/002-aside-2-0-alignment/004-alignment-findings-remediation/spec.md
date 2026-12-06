@@ -90,11 +90,11 @@ PASS package=mcp-browser-use/mcp-aside-devtools tier=FAIL_CLOSED scenarios=38 ca
 - Write four playbook scenarios ASD-027 to ASD-030 and wire them into the root playbook.
 - Correct the Chrome DevTools, Bladebro, Figma, Mobbin, Refero, ClickUp and Code Mode pages the doc report names.
 - Refresh the compiled-route manifest for `mcp-tooling` and rerun the routing gates and the 22-prompt replay.
+- Close the five items the first pass left open, on the operator's instruction "Fix open": the editor prompt tie in the shared scorer, the three phrases the fleet-wide reach check reported, the six `await` triage lines, the two scenarios that were never run and the spec-kit CLI package check.
 
 ### Out of Scope
-- The shared scorer tie that lifts the editor prompt to 0.82 - it predates the Aside commit and lives in the shared scorer, so the packet records it instead of changing it.
-- Six conditional playbook triage lines that still name the old `await` error - they fire only on a condition no run hit, so they stay as written.
-- A commit, a merge and a push - the operator has not been asked.
+- A merge and a push - the operator was offered both and has not answered.
+- A history search with Context Awareness on - turning it on is the user's choice and is never done by a task.
 - Live runs on a second Aside build - only 2.26.1206.512 sits on this machine.
 
 ### Files to Change
@@ -111,6 +111,8 @@ PASS package=mcp-browser-use/mcp-aside-devtools tier=FAIL_CLOSED scenarios=38 ca
 | `.skilled/bin/lib/compiled-routing/` and `specs/sk-doc/z_archive/` (2 files) | Modify | The `mcp-tooling` manifest and its authored copy |
 | `README.md`, `.skilled/changelog/skilled/v4.3.0.0.md`, `.env.example` | Modify | The hub summary, the release entry and the Aside agent variable |
 | `specs/mcp/mcp-browser-use/002-aside-2-0-alignment/` parent files | Modify | The phase map row and the handoff row for phase 4 |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/` (2 files) and `tests/scorer/` (2 files) | Modify | The ordinary-verb rule in the anchor test, two phrase anchors and their cases |
+| `.skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark/reports/` (1 run folder and the index) | Create/Modify | The recorded run of ASD-028 and ASD-030 |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -139,6 +141,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-008 | The Chrome DevTools docs carry the live results: sandbox guidance without `CHROME_FLAGS`, the cookie isolation objective and the invalid URL scenario on `bdg "fake url"` with exit 80. |
 | REQ-009 | The `mcp-tooling` compiled-route manifest is refreshed and copied to its authored copy, and `compiled-route-sync.cjs --check` reports all 69 served copies match. |
 | REQ-010 | A replay of the 22 prompts from the final state matches `003-hub-routing-aside-first/scratch/replays/replay.out` line for line. |
+| REQ-011 | An ordinary verb that only one skill lists does not name that skill, so `open file` and `open this page in the editor and fix the typo` no longer pass the browser hub, and `open this site and check the form` still does. |
+| REQ-012 | `ci-router-vocabulary-reach.cjs` run without `--hub` prints RESULT: PASSED: `audit the docs` and `which json files does a skill need` reach `sk-doc`, and `review target` is recorded in the allowlist with its reason. |
+| REQ-013 | The six playbook triage lines say the `await` error appears only on a Code Mode server older than `@utcp/code-mode` 1.2.12. |
+| REQ-014 | ASD-028 and ASD-030 are run on 2.26.1206.512 and the result is recorded in each scenario file, the root playbook, the matching catalog page and a run folder under `benchmark/reports/`, with no returned memory or history value in any of them. |
+| REQ-015 | `npm --prefix .skilled/skills/system-spec-kit/runtime/cli run check` exits 0 in the worktree. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -220,7 +227,7 @@ N/A: no running service.
 ## 10. OPEN QUESTIONS
 <!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- Should the worktree commit, merge and push? The operator has not been asked, so nothing is committed.
+- Should the worktree merge into `main` and push? The operator was offered it and has not answered, so nothing is merged or pushed.
 <!-- /ANCHOR:questions -->
 
 ---

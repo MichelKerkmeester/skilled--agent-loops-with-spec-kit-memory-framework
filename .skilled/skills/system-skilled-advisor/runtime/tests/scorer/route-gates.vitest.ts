@@ -207,3 +207,20 @@ describe('read-only question about git history', () => {
     }
   });
 });
+
+describe('phrases the doc hub declares and the code skill would otherwise tie', () => {
+  const projection = createFixtureProjection([skill('sk-code'), skill('sk-doc')]);
+  const explicitScore = (prompt: string, id: string): number => (
+    scoreExplicitLane(prompt, projection).find((match) => match.skillId === id)?.score ?? 0
+  );
+
+  it('ranks the doc hub above the code skill on a docs audit and a skill-contents question', () => {
+    for (const prompt of ['audit the docs', 'which json files does a skill need']) {
+      expect(explicitScore(prompt, 'sk-doc')).toBeGreaterThan(explicitScore(prompt, 'sk-code'));
+    }
+  });
+
+  it('leaves an audit of anything else with the code skill', () => {
+    expect(explicitScore('audit the parser', 'sk-code')).toBeGreaterThan(explicitScore('audit the parser', 'sk-doc'));
+  });
+});

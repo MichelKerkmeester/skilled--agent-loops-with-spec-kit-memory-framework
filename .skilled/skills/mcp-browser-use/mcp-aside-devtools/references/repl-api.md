@@ -10,7 +10,7 @@ trigger_phrases:
   - "aside site skills"
 importance_tier: normal
 contextType: reference
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Aside REPL API
@@ -70,7 +70,7 @@ Run a script from a file with `aside repl --file script.js`, or pipe it on stdin
 | `page.console.logs()` | Console lines the page printed | recorded |
 | `page.on('request' \| 'response', fn)` | Network events | recorded |
 | `page.setViewportSize({ width, height })` | Desktop or mobile layout | documented |
-| `subProfiles` | Separate cookie jars for several accounts of one site | present |
+| `subProfiles` | Separate cookie jars for several accounts of one site | recorded for `create`, `list` and `remove` |
 | `fetch(url)` | Cookie-bearing HTTP for safe same-origin GET or HEAD | present |
 | `fs`, `path`, `Buffer`, `sleep`, `display`, `pwd` | File and utility helpers | recorded for `fs` and `pwd` |
 
@@ -157,7 +157,7 @@ A Sub-profile is a separate cookie jar inside the user's browser profile. Use on
 
 A new Sub-profile starts signed out. Open the site's home page first and sign in through its own login link. It expires after about an hour unused or when the browser restarts. Bookmarks and saved passwords stay shared with the profile.
 
-When a site answers Access Denied or 403 inside a Sub-profile, stop retrying and tell the user. Creating more Sub-profiles does not help. None of the `subProfiles` calls were run here.
+When a site answers Access Denied or 403 inside a Sub-profile, stop retrying and tell the user. Creating more Sub-profiles does not help. `subProfiles.create`, `subProfiles.list()`, `subProfiles.remove` and `openTab` with `subProfile` ran on example.com on build `2.26.1206.512`. `subProfiles.note` and a sign-in inside a Sub-profile were not run.
 
 ---
 

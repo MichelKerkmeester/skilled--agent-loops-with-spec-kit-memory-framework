@@ -1,7 +1,7 @@
 ---
 title: "ASD-028 -- Sub-profile for a second account"
 description: "This scenario validates the Sub-profile calls for `ASD-028` in one aside REPL evaluation: create a Sub-profile, open example.com inside it, list it and remove it again."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # ASD-028 -- Sub-profile for a second account
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario creates a Sub-profile with `subProfiles.create(name)`, opens `https://example.com` in it with `openTab(url, { subProfile: name })`, lists it and removes it, all in one `aside repl` evaluation. The `subProfiles` global exists on 2.26.1206.512. None of its calls were run, so every step here is not yet run on 2.26.1206.512.
+This scenario creates a Sub-profile with `subProfiles.create(name)`, opens `https://example.com` in it with `openTab(url, { subProfile: name })`, lists it and removes it, all in one `aside repl` evaluation. On 2.26.1206.512 the evaluation exited 0 and printed `{"listed":true,"url":"https://example.com/","removed":true}`, and a second evaluation found no tab and no `asd028` left. `subProfiles.note` was not run.
 
 ### Why This Matters
 
@@ -51,8 +51,9 @@ Operators run the exact prompt and command sequence for `ASD-028` and confirm th
 
 - Step 2 prints one JSON object with `listed`, `url` and `removed`.
 - `listed` and `removed` are both `true` and `url` matches `/example\.com/`.
+- The open step prints `Opened a new tab and set it active` with the page title and `in Sub-profile "asd028"` before the JSON line.
 - The return shape of `subProfiles.list()` is not recorded for 2.26.1206.512, so the check reads its JSON text for the name.
-- A CLI REPL session is always incognito. How a Sub-profile behaves there was not tested, so a throw at the create is a finding to record and not a retry case.
+- The create, the open, the list and the remove all ran in a CLI REPL session on 2.26.1206.512. A throw at the create on another build is a finding to record and not a retry case.
 
 ### Evidence
 
@@ -66,7 +67,7 @@ The REPL transcript and the printed JSON. Record the three fields and the exit c
 ### Failure Triage
 
 1. `subProfiles is not defined`: the build is older than 2.x. That is CLI_OUTDATED.
-2. A throw at `subProfiles.create`: record the error text. This call is not yet run on 2.26.1206.512, so the text is the finding.
+2. A throw at `subProfiles.create`: record the error text. The call ran clean on 2.26.1206.512, so on another build the text is the finding.
 3. `removed: false`: run `aside repl "await subProfiles.remove('asd028')"` once, then report the leftover.
 4. Access Denied or 403 inside the Sub-profile is SUBPROFILE_BLOCKED. Stop retrying and tell the user.
 5. `This task is not bound to a browser profile.` is a binding failure. It is not an auth failure.

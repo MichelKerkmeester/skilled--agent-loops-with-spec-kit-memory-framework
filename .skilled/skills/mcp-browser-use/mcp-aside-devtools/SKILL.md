@@ -237,7 +237,7 @@ Status labels: `recorded` ran on the build named in `references/aside-cli-refere
 | Performance timing | `page.evaluate(performance.getEntriesByType(...))` | not yet run |
 | Lighthouse audit | External tooling required | **gap** |
 | Navigate + multi-tab | `openTab` / `attachBrowserTab` / `page.goto` / `tabs` | recorded for `openTab` and `page.goto` |
-| Several accounts of one site | `subProfiles.create(name)`, `openTab(url, { subProfile })` | documented |
+| Several accounts of one site | `subProfiles.create(name)`, `openTab(url, { subProfile })` | recorded on example.com. A sign-in inside a Sub-profile is documented |
 | Parallel isolated instances | One manual, one writer | **gap: no isolation** |
 | Raw CDP passthrough | Playwright API only | **gap: no CDP** |
 

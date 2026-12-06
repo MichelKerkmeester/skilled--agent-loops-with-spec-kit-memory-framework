@@ -105,17 +105,32 @@ function sharingSkillCounts(projection: AdvisorProjection): Map<string, number> 
   return counts;
 }
 
+// Verbs that open a request in any domain. A skill that happens to be the only
+// one listing "open" or "copy" is not named by them: "open file" asks an editor
+// and "copy the file" a shell. Verbs that carry a domain ("click", "push",
+// "fetch") are left out, because a prompt holding one does point at its skill.
+const ORDINARY_VERBS: ReadonlySet<string> = new Set([
+  'bring', 'call', 'choose', 'clear', 'copy', 'cut', 'drop', 'find', 'keep',
+  'load', 'look', 'make', 'move', 'open', 'put', 'read', 'select', 'set',
+  'show', 'take', 'turn',
+]);
+
 // A lexical score names a skill for the confidence floor only when the prompt
 // holds one of the skill's words that few skills list. Synonyms widen recall for
 // ranking, and "run", "check" or "mode" sit in many skills' metadata, so a prompt
-// carrying only those names none of them. Command entries are left out of the
-// count, because each one repeats its owner's words.
+// carrying only those names none of them. An ordinary verb names none either,
+// however few skills list it. Command entries are left out of the count, because
+// each one repeats its owner's words.
 export function promptHoldsDistinctiveWord(prompt: string, skill: ProjectedSkill, projection: AdvisorProjection): boolean {
   const counts = sharingSkillCounts(projection);
   const skillCount = projection.skills.filter((entry) => entry.kind === 'skill').length;
   const maxSharing = Math.max(1, Math.floor(skillCount * SCORING_CALIBRATION.confidence.lexicalAnchorMaxSkillShare));
   const vocabulary = lexicalVocabulary(skill);
-  return tokenizePrompt(prompt).some((token) => vocabulary.has(token) && (counts.get(token) ?? 0) <= maxSharing);
+  return tokenizePrompt(prompt).some((token) => (
+    vocabulary.has(token)
+    && !ORDINARY_VERBS.has(token)
+    && (counts.get(token) ?? 0) <= maxSharing
+  ));
 }
 
 export function scoreLexicalLane(prompt: string, projection: AdvisorProjection): LaneMatch[] {

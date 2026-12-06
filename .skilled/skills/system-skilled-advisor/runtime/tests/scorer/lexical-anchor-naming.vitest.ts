@@ -121,4 +121,19 @@ describe('lexical anchor naming', () => {
     const result = score('/create:skill-parent deploy-hub with three modes');
     expect(hasPassingId(result, 'sk-doc')).toBe(true);
   });
+
+  // "open" sits in one hub's phrases ("open this site", "open devtools"), so by
+  // count alone it is that hub's word. It is also how a request to an editor or
+  // a file manager begins, and such a request names no browser.
+  it('does not treat an ordinary verb only one skill lists as naming that skill', () => {
+    expect(passingIds(score('open file'))).toEqual([]);
+    expect(passingIds(score('copy the file'))).toEqual([]);
+    const editor = score('open this page in the editor and fix the typo');
+    expect(hasPassingId(editor, 'mcp-browser-use')).toBe(false);
+  });
+
+  it('still lifts the hub when the ordinary verb opens a phrase the hub declares', () => {
+    const result = score('open this site and check the form');
+    expect(hasPassingId(result, 'mcp-browser-use')).toBe(true);
+  });
 });

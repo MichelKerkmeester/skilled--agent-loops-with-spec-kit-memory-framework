@@ -1,7 +1,7 @@
 ---
 title: "MCP Aside Devtools: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, review/orchestration guidance, execution expectations, and per-feature validation files for the mcp-aside-devtools skill."
-version: 1.1.1.0
+version: 1.1.2.0
 ---
 
 # MCP Aside Devtools: Manual Testing Playbook
@@ -177,9 +177,9 @@ Expected signals: Step 1: `aside --version` prints a 2.x build. Step 2: `aside s
 Verify `aside memory search` and `aside history search` answer from the CLI, read-only, while only the result counts reach the evidence.
 
 #### Scenario Contract
-Prompt summary: Search my Aside memory and browsing history for the invoice portal and report how many results came back. Verify both commands exit 0 and print a count, and that no returned value reaches the transcript. Return a concise user-facing pass/fail verdict with the main reason.
+Prompt summary: Search my Aside memory and browsing history for the invoice portal and report how many results came back. Verify the memory search exits 0 with a count, the history search exits 0 with a count or exits 1 with the Context Awareness error, and that no returned value reaches the transcript. Return a concise user-facing pass/fail verdict with the main reason.
 
-Expected signals: Step 1: `aside --version` prints a 2.x build. Step 2: the memory search piped into a counter prints a number from 0 to 5. Step 3: the history search piped into a line counter prints a number, and 0 is expected while Context Awareness is off. Neither command is yet run on 2.26.1206.512.
+Expected signals: Step 1: `aside --version` prints a 2.x build. Step 2: the memory search piped into a counter prints a number from 0 to 5. Step 3: the history search piped into a line counter prints a number. While Context Awareness is off it prints 0, exits 1 and names Context Awareness on stderr. On 2.26.1206.512 with Context Awareness off, the memory count was 5 with exit 0 and the history search exited 1 with that error. A history search with Context Awareness on is not yet run.
 
 #### Test Execution
 > **Feature File:** [ASD-030](cli-lifecycle/memory-history-search.md)
@@ -295,7 +295,7 @@ Verify one `aside repl` evaluation creates a Sub-profile, opens example.com insi
 #### Scenario Contract
 Prompt summary: Create an Aside Sub-profile, open example.com in it and remove it again. Verify the printed JSON reports `listed: true`, an example.com `url` and `removed: true`. Return a concise user-facing pass/fail verdict with the main reason.
 
-Expected signals: Step 1: `aside guide repl` runs once. Step 2: one `aside repl --agent other --title "sub-profile check"` evaluation prints JSON with `listed`, `url` and `removed`. The `subProfiles` global exists on 2.26.1206.512 and none of its calls is yet run on that build, so a throw at the create is a finding to record.
+Expected signals: Step 1: `aside guide repl` runs once. Step 2: one `aside repl --agent other --title "sub-profile check"` evaluation prints JSON with `listed`, `url` and `removed`. On 2.26.1206.512 the evaluation gave exit 0, `listed: true`, `url` `https://example.com/` and `removed: true`, with nothing left behind. A throw at the create on another build is a finding to record.
 
 #### Test Execution
 > **Feature File:** [ASD-028](repl-evidence/sub-profile-second-account.md)

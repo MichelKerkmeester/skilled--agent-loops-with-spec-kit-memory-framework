@@ -44,13 +44,16 @@
       "implementation-summary.md",
       ".skilled/changelog/skilled/v4.3.0.0.md",
       "specs/mcp/mcp-browser-use/002-aside-2-0-alignment/spec.md",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts",
       ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts",
       ".skilled/skills/mcp-browser-use/hub-router.json",
       ".skilled/skills/system-spec-kit/runtime/cli/check-markdown-links.cjs",
       ".skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-tooling/manifest.json",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json",
       "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/mcp-tooling/manifest.json",
-      ".skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json"
+      ".skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+      ".skilled/skills/mcp-browser-use/mcp-bladebro/manual-testing-playbook/mcp-lane/mcp-tools-and-code-mode.md"
     ],
     "entities": [
       {
@@ -96,6 +99,12 @@
         "source": "derived"
       },
       {
+        "name": "lexical.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts",
+        "source": "derived"
+      },
+      {
         "name": "fusion.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts",
@@ -129,6 +138,18 @@
         "name": "skill-graph.json",
         "kind": "config",
         "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json",
+        "source": "derived"
+      },
+      {
+        "name": "explicit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "mcp-tools-and-code-mode.md",
+        "kind": "doc",
+        "path": ".skilled/skills/mcp-browser-use/mcp-bladebro/manual-testing-playbook/mcp-lane/mcp-tools-and-code-mode.md",
         "source": "derived"
       },
       {
@@ -178,29 +199,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview Every",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Report",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The two alignment reports raised 80 findings over the browser hub, the Aside mode and the docs that describe them",
     "created_at": "2026-12-06T16:42:23Z",
-    "last_save_at": "2026-12-06T17:33:13.399Z",
+    "last_save_at": "2026-12-06T18:01:46.775Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,14 +214,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5af7155d5d34245cb17e3ad281bdefd3ad3e0e1f2ea401f418bc4c4c5df004cb",
+    "source_fingerprint": "sha256:941cc2f220c97a1490f0544d0455d79970741ebdad16149fe470eab72bbe2999",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b66ac95180c2ea761a5fb8c66e5319b2b1200dd392cc5ebf5d2ecc3b4c68a383",
+      "spec.md": "cdd3a4ae3a6249a44bac854e26c3084a3e4c38d564642370f683ffab621692e9",
       "plan.md": "9ed215b8bb054fa367bc8a7cf0da4055df6adb398d78c6b1da6eb6ceb4c95209",
-      "tasks.md": "8801734aed128e60e093df8bb8c930e41f0b030f48e1a1cf24e7d3dddf5af577",
+      "tasks.md": "f9013c57e0eb2dbb28934fa9ae68a52df6ed3e7c7cd6efd3e6fc7614e6ee3ba6",
       "decision-record.md": "ed941f7a3cdb79e007c1a67a80e613fb0a5f0fd867460e624cf6185e7de7d967",
-      "implementation-summary.md": "0b3c348f25346f9ef590179f457ff2f2cec251cd32e008efbf68a01d7b0d45ac"
+      "implementation-summary.md": "47335a1e3f23fafdd34fa0e7a7ab41e9259ce19c37898cea4e0826b6c9de7bca"
     },
     "last_active_at": null
   }

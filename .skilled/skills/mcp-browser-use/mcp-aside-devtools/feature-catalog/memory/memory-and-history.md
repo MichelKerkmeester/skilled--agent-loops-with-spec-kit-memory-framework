@@ -6,7 +6,7 @@ trigger_phrases:
   - "aside memory list"
   - "aside history search"
   - "aside mcp memory"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Memory and history
@@ -31,7 +31,7 @@ Run `aside --version 2>&1` and `aside --help 2>&1` first, because the command su
 
 Read memory before asking the user. `aside memory search "<query>" --json` is the form this skill uses when a task needs the user's own context. `aside memory list` lists what is stored. `aside memory show <path>` reads the entry at a given path. `aside memory path` reports the memory path.
 
-History covers what the user saw or did. `aside history search [query...]` takes an optional query. `aside history read <id...>` reads entries by id. Both return results only while Context Awareness is on in the Aside app.
+History covers what the user saw or did. `aside history search [query...]` takes an optional query. `aside history read <id...>` reads entries by id. Both return results only while Context Awareness is on in the Aside app. While it is off, `aside history search` exits 1 and says so on stderr.
 
 The default `aside mcp` server lists four tools. `exec` requires `prompt`. `repl` requires only `code`. `browser_profiles` requires nothing. `memory_search` requires `queries` and takes `max_results`. That inventory was recorded on 2.26.1206.512 on 2026-12-06 by a stdio `initialize` and `tools/list`.
 
@@ -52,7 +52,7 @@ The registered `aside` manual starts the default mode, so it carries memory sear
 
 Boundary rules. `aside memory` and `aside history` are read-only, so no lane writes a memory file. Keep returned values out of files in the repository and out of reports. Record the command, the result shape and the count instead of the values.
 
-Evidence. These commands were read from help and not run, to keep the user's memory out of the record. The `tools/list` inventory of both servers was recorded on 2.26.1206.512 on 2026-12-06. No memory search and no history read was run on 2.26.1206.512. An actual result payload is Not yet run on 2.26.1206.512.
+Evidence. The `tools/list` inventory of both servers was recorded on 2.26.1206.512 on 2026-12-06. Scenario ASD-030 ran one `aside memory search --json` and one `aside history search` on that build the same day, with every result piped into a counter. The memory search exited 0 and returned an array of 5 items, each with the keys `chunkId`, `date`, `excerpt`, `headings`, `line`, `lineEnd`, `path`, `relevance`, `score` and `title`. Context Awareness was off, so the history search exited 1 with no output and the stderr line `Error: Context Awareness is disabled — stored history is not readable.` A history search with Context Awareness on, `aside history read`, `aside memory list` and `aside memory show` are Not yet run on 2.26.1206.512.
 
 ---
 
