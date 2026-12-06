@@ -1,7 +1,7 @@
 ---
 title: "BOT-040 -- Activity prints its rows under the seven ids in one fixed order"
-description: "This scenario proves that `bots activity` prints its run and item rows under the seven ids `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring` in that order, leaves out a group with no rows, and that `bots activity --json` prints the same groups with their titles and seven-field rows."
-version: 1.0.3.0
+description: "This scenario proves that `bots activity` prints its run and item rows under the seven ids `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring` in that order, leaves out a group with no rows, and that `bots activity --json` prints the same groups with their titles and their ten-field rows."
+version: 1.0.3.1
 ---
 
 # BOT-040 -- Activity prints its rows under the seven ids in one fixed order
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-040`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator builds five bots that reach five different states: one parks a question, one completes, one fails, one is paused and one carries a routine. The activity verb prints four groups in the fixed order and leaves out the three with no rows. The JSON verb prints the same groups with their titles and their seven-field rows.
+The operator builds five bots that reach five different states: one parks a question, one completes, one fails, one is paused and one carries a routine. The activity verb prints four groups in the fixed order and leaves out the three with no rows. The JSON verb prints the same groups with their titles and their ten-field rows.
 
 ### Why This Matters
 
@@ -26,7 +26,7 @@ A screen that reorders its groups between runs is a screen the operator has to r
 - Real user request: `Show me everything my bots are doing, grouped, and in the same order every time.`
 - Prompt: `Show me everything my bots are doing, grouped, and in the same order every time.`
 - Expected execution process: build five bots, drive each into its state, read the plain activity output, read the JSON output, then compare the group order against the seven ids.
-- Expected signals: the plain output carries the groups `needs_you`, `done`, `stopped` and `failed` in that order with no `working`, `scheduled` or `recurring` heading, and the JSON output carries the same four groups with `id`, `title` and `rows`, each row carrying `botId`, `identity`, `state`, `at`, `actor`, `runId` and `schedule`.
+- Expected signals: the plain output carries the groups `needs_you`, `done`, `stopped` and `failed` in that order with no `working`, `scheduled` or `recurring` heading, and the JSON output carries the same four groups with `id`, `title` and `rows`, each row carrying `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`.
 - Desired user-visible outcome: the operator sees one grouped view whose order never changes and whose empty groups are absent.
 - Pass/fail: PASS if the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries ten fields. FAIL if a group is out of order, an empty group appears or a row is missing a field.
 
@@ -118,7 +118,7 @@ rm -rf "$W" && unset -f pbots
 - `bots: no activity` on an empty state.
 - Four groups in the order `needs_you`, `done`, `stopped`, `failed`.
 - The same four groups in the JSON, in the same order.
-- Seven keys on every row, with `state` equal to the group id.
+- Ten keys on every row, `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`, with `state` equal to the group id.
 
 ### Evidence
 
@@ -136,7 +136,7 @@ The empty activity output, the five state-driving lines with their exits, the pl
 2. An empty group prints: the renderer does not skip empty groups. Read the group loop.
 3. `failed` prints before `stopped`: the order is read from a map rather than the fixed list. Read the seven-id constant.
 4. A row's `state` differs from its group: the row is filed under the wrong group. Read the state mapping.
-5. A row carries six keys: `actor` is missing from the status index summary. Read the index write and the row reader.
+5. A row carries nine keys: `actor` is missing from the status index summary. Read the index write and the row reader.
 6. The JSON order differs from the plain order: the two renderers sort separately. Read both and make them read one list.
 
 ---

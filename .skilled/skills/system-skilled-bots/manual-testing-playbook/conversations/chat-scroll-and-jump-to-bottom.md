@@ -1,7 +1,7 @@
 ---
 title: "BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns"
 description: "This scenario proves that a forty-message conversation opens on its newest turn under an `↑ N earlier messages · PgUp` marker, that `Esc` and `PgUp` scroll the window off the bottom and draw `↓ M newer messages · Jump to bottom · End` on its last row, that a reply landing while the window is scrolled leaves the rows in view where they are and still offers the jump, that `End` returns the window to the newest reply and puts the marker away, and that the wheel scrolls the transcript one line per notch."
-version: 1.0.3.0
+version: 1.0.3.1
 ---
 
 # BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns
@@ -18,7 +18,7 @@ The operator presses `Esc` to leave the composer and `PgUp` twice. Each press mo
 
 The operator presses `Enter`, types `ping` and presses `Enter`. The send goes out, and because the window is still scrolled the working line stands at the transcript's end rather than in view, so the title on the pane's rule is where the send is read: the count rises to `41 messages` and the working word follows it, cut to `work…` because the conversation's own title takes the room. `Esc` and `PgUp` move the window further up, and the stand-in executor answers after five seconds. When the reply lands the window keeps the lines it shows, and the jump marker still offers `Jump to bottom`.
 
-The operator presses `End`. The jump marker goes because the scroll is zero, the reply's own facts line is the newest row of the turns in view, and the earlier marker counts thirty-eight turns rather than the thirty-seven it counted at the start, because the two messages that landed are short ones and the window takes whole turns up from its last row, so the same rows now reach one turn further back. A wheel notch up then scrolls the transcript one line and brings the jump marker back without a count, because that scroll hid only the newest turn's facts line; a notch down puts it away again.
+The operator presses `End`. The jump marker goes because the scroll is zero, the window ends on the reply's own facts line with the five rows the whole-turn cut leaves standing above the earlier marker, and the earlier marker counts thirty-eight turns rather than the thirty-seven it counted at the start, because the two messages that landed are short ones and the window takes whole turns up from its last row, so the same rows now reach one turn further back. A wheel notch up then scrolls the transcript one line and brings the jump marker back without a count, because that scroll hid only the newest turn's facts line; a notch down puts it away again.
 
 ### Why This Matters
 
@@ -32,9 +32,9 @@ A conversation that outgrows its window is the ordinary case for a chat a team h
 - Real user request: `Scroll back through this long conversation, show me a reply landing without my window jumping, and get me back to the newest line in one key.`
 - Prompt: `Scroll back through this long conversation, show me a reply landing without my window jumping, and get me back to the newest line in one key.`
 - Expected execution process: build the release binary, make the world with one chat bot, seed the crate's forty-message fixture into the world's state root and write a stand-in executor that answers after five seconds, open the screen at 100 columns by 30 rows, press `Esc` and `PgUp` twice, read both markers, press `Enter`, type `ping`, press `Enter`, press `Esc` and `PgUp` while the send is out, read the window after the reply lands, press `End`, roll the wheel one notch up and one notch down, leave with `Ctrl+D` twice, then read the transcript.
-- Expected signals: the pane's title `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages`, naming the bot, the conversation's own title and the count; `  ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…` on the window's first row with a blank row under it, the count and then the newest operator line above the window; `  ↓ M newer messages · Jump to bottom · End` on its last row with a blank row above it once the window is scrolled; the same title counting `41 messages` with the working word cut to `work…` at the rule's end while the send is out, then counting `42 messages` once both messages land; the same rows in view across the landing; the newest rows `❯ ping`, `  <account> → pb-chat · 1m ago`, `• new reply while you read` and `  pb-chat · 1m ago` after `End`, with no notice row above the composer; the earlier marker back at `  ↑ 38 earlier messages · PgUp` after `End`; `  ↓ Jump to bottom · End` with no count after one wheel notch; `exit=0` and a transcript of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`.
+- Expected signals: the pane's title `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages`, naming the bot, the conversation's own title and the count; `  ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…` on the window's first row with a blank row under it, the count and then the newest operator line above the window; `  ↓ M newer messages · Jump to bottom · End` on its last row with a blank row above it once the window is scrolled; the same title counting `41 messages` with the working word cut to `work…` at the rule's end while the send is out, then counting `42 messages` once both messages land; the same rows in view across the landing; the newest rows `❯ ping`, `  <account> → pb-chat · 1m ago`, `• new reply while you read` and `  pb-chat · 1m ago` ending the window after `End`, with the five rows the cut leaves standing above the earlier marker and no notice row above the composer; the earlier marker back at `  ↑ 38 earlier messages · PgUp` after `End`; `  ↓ Jump to bottom · End` with no count after one wheel notch; `exit=0` and a transcript of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`.
 - Desired user-visible outcome: the operator reads a long conversation without losing their place, can tell what the window hides at either end, gets back to the newest line with one key, and finds the same one-line scroll on the wheel.
-- Pass/fail: PASS if the window opens on the newest turn under the earlier marker, `PgUp` scrolls it off the bottom and draws the jump marker with its count, a reply landing while it is scrolled leaves the rows in view where they are and keeps the jump marker, `End` returns the window to the newest reply and puts the marker away, the wheel scrolls one line and offers the jump without a count, and the transcript read holds 42 messages in order. FAIL if the window opens anywhere but the newest turn, either marker is missing or names the other end, the window jumps to the reply when it lands, `End` leaves the window scrolled, a wheel notch moves more than one line, or the transcript read holds another count or order.
+- Pass/fail: PASS if the window opens on the newest turn under the earlier marker, `PgUp` scrolls it off the bottom and draws the jump marker with its count, a reply landing while it is scrolled leaves the rows in view where they are and keeps the jump marker, `End` returns the window to the newest reply, ends it on that reply's own facts line with the air above the earlier marker, and puts the marker away, the wheel scrolls one line and offers the jump without a count, and the transcript read holds 42 messages in order. FAIL if the window opens anywhere but the newest turn, either marker is missing or names the other end, the window jumps to the reply when it lands, `End` leaves the window scrolled, the window ends on a blank row rather than the newest facts line, a wheel notch moves more than one line, or the transcript read holds another count or order.
 
 ---
 
@@ -50,7 +50,7 @@ A conversation that outgrows its window is the ordinary case for a chat a team h
 
 > **Executor stand-in.** The scenario writes its own executor at `$W/bin/codex`, ahead of the shipped stub on PATH, because the shipped stub answers at once and this scenario needs a send that stays out long enough to scroll away from. The stand-in answers `--version`, reads the prompt from stdin and discards it, waits five seconds and prints `$W/reply.md`, so no model is called.
 
-> **The size matters.** Open the screen at 100 columns by 30 rows and keep it there. The pane's text is 26 rows, because a pane keeps the terminal's rows less the tab strip, the status bar and its own two rules. The framed composer takes three of those rows and a blank row sets the transcript off from it, so the transcript window is 22 rows against a conversation of far more, which is what puts a marker at each end. A shorter window gives fewer rows and a different count in the earlier marker, and a window of two rows or fewer gives its rows to messages alone and draws no marker. The wheel needs the mouse captured, which the default launch does.
+> **The size matters.** Open the screen at 100 columns by 30 rows and keep it there. The pane's text is 26 rows, because a pane keeps the terminal's rows less the tab strip, the status bar and its own two rules. The framed composer takes three of those rows and a blank row sets the transcript off from it, so the transcript window is 22 rows against a conversation of far more, which is what puts a marker at each end. A conversation short enough to fit that window whole is the one shape that reads from the top with its air under its lines. A shorter window gives fewer rows and a different count in the earlier marker, and a window of two rows or fewer gives its rows to messages alone and draws no marker. The wheel needs the mouse captured, which the default launch does.
 
 > **The title names the conversation.** The pane's rule carries the bot, the conversation's own title and the count, as `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages`. The title is the CLI's automatic one: the first human message of the file, cut at a word under sixty characters and ended with `…`, so it comes from the seed's first line and no model call decides it. A caption longer than the pane's rule is cut to the rule with `…`, which is why the working word draws as `work…` in Turn 3.
 
@@ -130,7 +130,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the window is shorter than the conversation, so it opens on the newest turns and names what it hides: its first row reads `  ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…`, and the row under it is blank. The count is the turns entirely above the window rather than the rows they take, so it is a count of messages, and the words after the second separator are the newest operator line among those cut turns, clipped to the row. The count follows the window: it is 37 here, because the marker's row and the blank under it leave twenty of the window's twenty-two rows for whole turns, and the next turn above would not fit in what is left. A shorter terminal opens on an earlier turn and counts more.
 - Expected: the two newest turns are the last rows of the window: the operator's line `❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.` on the prompt mark, its facts line two columns in, then a blank row, then the reply opening on `•` with its continuation rows hanging two columns in. The turn above them is the bot's long `• My recommendations.` answer, so the three turns in view and the thirty-seven the marker counts make up the conversation's forty.
 - Expected: the facts line under a seeded turn names the sender the file records, so it reads `  ada → pb-chat · 4d ago`: the block dates every seeded message four days back, so the age formatter's unit for each of them is `4d` and the row reads the sender, the separator and that age, two columns in under the turn's mark.
-- Expected: the reply's own facts line `  pb-chat · 4d ago` is the transcript's newest row, and at this size the whole turns the window takes fill it exactly, so that row stands on the window's last row, above the one blank row that sets the transcript off from the composer's top rule. The window takes whole turns up from its last row, so its air stands under the last turn whenever the next turn above is too tall for the rows left, and Turn 4 draws that shape.
+- Expected: the reply's own facts line `  pb-chat · 4d ago` is the transcript's newest row, and at this size the whole turns the window takes fill it exactly, so that row stands on the window's last row, above the one blank row that sets the transcript off from the composer's top rule. The window takes whole turns up from its last row, so the rows a cut leaves over stand above its lines whenever the next turn above is too tall for the rows left, and Turn 4 draws that shape.
 - Expected: the composer's one row reads `❯   Message pb-chat`, because the screen opened on the Chat tab and the composer took the keys, and no `Jump to bottom` row stands anywhere, because the scroll is zero.
 
 ### Turn 2 -- Esc and two PgUp scroll the window off the bottom and draw the jump marker
@@ -182,6 +182,23 @@ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 41 
 - Action: press `End`, or click the jump marker with the mouse, which does the same.
 
 ```text
+
+
+
+
+
+  ↑ 38 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…
+
+❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.
+  ada → pb-chat · 4d ago
+
+• Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget
+  number, the rollback rehearsal verdict, and the known-issues publication state, each marked
+  true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing
+  standing between us and a quiet freeze, and it closes tonight unless the reviewer raises
+  the conflict-copy edge case again.
+  pb-chat · 4d ago
+
 ❯ ping
   <account> → pb-chat · 1m ago
 
@@ -189,11 +206,11 @@ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 41 
   pb-chat · 1m ago
 ```
 
-- Expected: the jump marker leaves, because the scroll is zero again: the newest message is where the jump goes, and this turn lands it. The reply's own facts line is the last row the window's turns fill, and the five rows the turns leave of the window's twenty-two stand blank under it, because at 100 columns by 30 rows the transcript reads from its top and its air stands under the last turn.
+- Expected: the jump marker leaves, because the scroll is zero again: the newest message is where the jump goes, and this turn lands it. The window ends on the reply's own facts line, the five rows the whole-turn cut leaves of the window's twenty-two standing above the earlier marker, because at 100 columns by 30 rows a transcript that cannot hold its conversation keeps its air above its lines.
 - Expected: `<account>` is the operator's own account name, the name the send records in the message's `by` key, so the line reads the login that ran the screen and not a fixed word. The age is the formatter's own for a turn a minute or more old, so both facts lines read `1m ago`; a run that reaches this turn inside the minute draws `now` there instead, because a turn under a minute old never counts seconds.
 - Expected: the marker is a button as well as a label, so a click anywhere on it lands here too: it sets the scroll to zero exactly as `End` does, which is the path a mouse-first operator uses.
 - Expected: the reply's row is the one the send landed, `• new reply while you read`, with its own facts line under it, and the two rows above are the operator's `❯ ping` turn, so the window shows the newest exchange whole.
-- Expected: the window's first row is the earlier marker again, `  ↑ 38 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…`, the same operator line it named at open. It counts thirty-eight rather than the thirty-seven of Turn 1, because the two messages that landed are short ones: the window takes whole turns up from its last row, so the same rows now reach one turn further back, and the count is the conversation's forty-two less the four turns in view.
+- Expected: the earlier marker stands over the turns again, `  ↑ 38 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…`, the same operator line it named at open, five rows down from the window's top because the air stands above it. It counts thirty-eight rather than the thirty-seven of Turn 1, because the two messages that landed are short ones: the window takes whole turns up from its last row, so the same rows now reach one turn further back, and the count is the conversation's forty-two less the four turns in view.
 - Expected: the follow is proven by the state it leaves, not by a new message: the scroll is zero, so the window carries the newest line and the next message to land will draw in view rather than below the window.
 - Expected: the composer is still at rest, `❯ Enter to type`, because `End` acts on the transcript and not on a draft.
 
@@ -207,7 +224,7 @@ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 41 
   ↓ Jump to bottom · End
 ```
 
-- Expected: one notch moves the window one display line, so the reply's text row stays and its facts line goes under the window's edge; the jump marker takes the last row with a blank row above it.
+- Expected: one notch moves the window one display line, so the reply's text row stays and its facts line goes under the window's edge, and the jump marker takes the last row with a blank row above it. The rows the cut leaves stand above the earlier marker at the window's top, so nothing stands between the jump marker and the blank row that sets the transcript off from the composer's top rule.
 - Expected: the marker names no count here, `  ↓ Jump to bottom · End`, because its count is the turns below the window and this scroll hid only the newest turn's own facts line rather than a whole turn. A notch further up takes that turn under the window and the marker reads `1 newer message`, and a few more notches take `ping` too, so the count climbs each time a whole turn passes below the window.
 - Expected: the wheel acts on the open tab rather than on the cell under the pointer, and it scrolls the transcript even while a draft is typed.
 
@@ -215,10 +232,10 @@ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 41 
 
 ```text
 • new reply while you read
-  pb-chat · 1m ago
+  pb-chat · <age>
 ```
 
-- Expected: the notch down puts the facts line back and the jump marker goes, because the window is at its bottom and a window at its bottom offers no jump.
+- Expected: the notch down puts the facts line back and the jump marker goes, because the window is at its bottom and a window at its bottom offers no jump. `<age>` is the formatter's own for the reply: `now` under a minute, then its unit, so a run that reaches this turn a minute or more after the reply reads `1m ago` and a slower one reads `2m ago` or more.
 - Expected: the pane's title still reads `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 42 messages`, the earlier marker still names the turns above the window, and nothing was sent, because a wheel step is not `Enter`.
 - Expected: press `Ctrl+D` once to read the exit hint `Second Ctrl+D quits`, then press `Ctrl+D` again inside its two second window to leave the screen for the shell read in the block.
 
@@ -226,22 +243,22 @@ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 41 
 
 - The pane's title `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages` at open, naming the bot, the conversation's own title and the count, with `  ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo…` on the window's first row and the two newest turns under a blank row, every seeded facts line reading `4d ago`.
 - `Esc` leaving the composer for `❯ Enter to type`, and two `PgUp` presses moving the window a whole window each, lowering the earlier count.
-- `  ↓ M newer messages · Jump to bottom · End` on the window's last row with a blank row above it once the window is scrolled, and no jump row at the bottom.
+- `  ↓ M newer messages · Jump to bottom · End` on the window's last row with a blank row above it once the window is scrolled, and no jump row while the window sits at its bottom.
 - The same title counting `41 messages` with the working word cut to `work…` at its end while the send is out, then counting `42 messages` with no working word once both messages land, and no notice row above the composer at any point.
 - The same turns in view across the landing, with the jump marker still standing and its count grown by the turns that landed below.
-- `End` putting the jump marker away with the reply's own facts line as the newest row, and leaving the earlier marker counting `38` turns, the conversation's forty-two less the four turns in view.
+- `End` putting the jump marker away with the reply's own facts line ending the window and the five rows the cut leaves standing above the earlier marker, and leaving that marker counting `38` turns, the conversation's forty-two less the four turns in view.
 - The rows `❯ ping`, `  <account> → pb-chat · 1m ago`, `• new reply while you read` and `  pb-chat · 1m ago` as the newest exchange.
 - `  ↓ Jump to bottom · End` with no count after one wheel notch up, and no marker after one notch down.
 - `exit=0` and a transcript read of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`, with the file's own line count reading 42.
 
 ### Evidence
 
-Copy the whole frame at six decisive moments: at open, where the title names the conversation and counts forty and the earlier marker counts the turns above the window; after the two `PgUp` presses, where the earlier count has fallen and the jump marker stands on the last row under a blank; while the send is out, where the title counts forty-one with the working word cut to `work…` and the window is still off the bottom; after the reply lands, where the same turns stand in view and the jump marker's count has grown; after `End`, where the newest exchange is whole, the air stands under its facts line and no jump row stands; and after one wheel notch up, where the jump marker names `Jump to bottom` and `End` with no count. Keep the build's `exit=0`, the seed line, the transcript read with its count and its last two messages, and the file's line count. Note the earlier count from Turn 1 next to the one from Turn 4, and the four turns in view against the forty-two the conversation holds, so the count can be checked as the turns above the window. Note the account name in the last human message's `"by"` against the sender line it drew.
+Copy the whole frame at six decisive moments: at open, where the title names the conversation and counts forty and the earlier marker counts the turns above the window; after the two `PgUp` presses, where the earlier count has fallen and the jump marker stands on the last row under a blank; while the send is out, where the title counts forty-one with the working word cut to `work…` and the window is still off the bottom; after the reply lands, where the same turns stand in view and the jump marker's count has grown; after `End`, where the newest exchange is whole, the window ends on its facts line with the rows the cut leaves standing above the earlier marker and no jump row stands; and after one wheel notch up, where the jump marker names `Jump to bottom` and `End` with no count on the window's last row. Keep the build's `exit=0`, the seed line, the transcript read with its count and its last two messages, and the file's line count. Note the earlier count from Turn 1 next to the one from Turn 4, and the four turns in view against the forty-two the conversation holds, so the count can be checked as the turns above the window. Note the account name in the last human message's `"by"` against the sender line it drew.
 
 ### Pass / Fail
 
-- **Pass**: the window opens on the newest turn under the earlier marker, `PgUp` scrolls it off the bottom and draws the jump marker with its count, a reply landing while it is scrolled leaves the rows in view where they are and keeps the jump marker, `End` returns the window to the newest reply and puts the jump marker away, the wheel scrolls one line and offers the jump without a count, and the transcript read prints `exit=0` with 42 messages in order.
-- **Fail**: the window opens anywhere but the newest turn, either marker is missing or names the other end, the window jumps to the reply when it lands, `End` leaves the window scrolled, a wheel notch moves more than one line or moves nothing, a marker counts rows rather than turns, or the transcript read holds another count or order.
+- **Pass**: the window opens on the newest turn under the earlier marker, `PgUp` scrolls it off the bottom and draws the jump marker with its count, a reply landing while it is scrolled leaves the rows in view where they are and keeps the jump marker, `End` returns the window to the newest reply, ends it on that reply's own facts line with the air above the earlier marker, and puts the jump marker away, the wheel scrolls one line and offers the jump without a count, and the transcript read prints `exit=0` with 42 messages in order.
+- **Fail**: the window opens anywhere but the newest turn, either marker is missing or names the other end, the window jumps to the reply when it lands, `End` leaves the window scrolled, the window ends on a blank row rather than the reply's own facts line, a wheel notch moves more than one line or moves nothing, a marker counts rows rather than turns, or the transcript read holds another count or order.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage

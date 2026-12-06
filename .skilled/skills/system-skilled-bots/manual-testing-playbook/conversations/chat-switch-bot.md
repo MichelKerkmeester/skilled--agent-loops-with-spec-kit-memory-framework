@@ -1,7 +1,7 @@
 ---
 title: "BOT-083 -- Switching bots in the chat gives each bot its own conversation"
 description: "This scenario proves that `Esc` then `b` opens the bot picker over the chosen bot with the rows `❯ pb-chat` and `  pb-two` under the note `  The bot you pick is the default bot of its own conversation.`, that `Enter` on `pb-two` draws `pb-two · 0 messages` on the pane's rule with its own empty block and `❯   Message pb-two`, that choosing `pb-chat` again brings its `❯ hi one` turns back under `pb-chat · hi one · 2 messages`, that `Esc` and `Ctrl+C` in the picker keep the bot chosen before, that a typed draft crosses the switch, and that a line beginning `@pb-two` sent to `pb-chat` appends its two turns to `pb-chat`'s conversation under `pb-two`."
-version: 1.0.9.0
+version: 1.0.9.1
 ---
 
 # BOT-083 -- Switching bots in the chat gives each bot its own conversation
@@ -127,7 +127,7 @@ pb-chat · hi one · 2 messages
 - Expected: `<account>` is the operator's own account name, the name `bots` records in the message's `by` key, so the line reads the login of whoever ran the screen and not a fixed word. The age reads `now` because a turn under a minute old never counts seconds (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:61`).
 - Expected: the turns stand on the page with no band or raised sheet behind them, so the operator's row ends at its last character and no pad cell closes it (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:135`).
 - Expected: if a read lands while the send is still out, the operator's turn may draw alone with `· no reply yet` after its age until the reply lands (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:89`). Record which of the two the run draws.
-- Expected: watch the notice row, the row directly above the composer's top rule. `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning, so the row may read `✗ [executor-audit] child stdout 10 bytes, not echoed · Enter send again` after a send that appended both messages. That line is the executor audit's own note, written by the audited spawn and not by the pane (`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1860`). Record which state the run draws. The row reports an audit line and not a refusal, so it leaves the two messages and the count as they are.
+- Expected: no notice row stands after a send that exits 0, because the screen drops the executor's audit note before it reads the send's first stderr line as that send's warning (`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs:301`). The row directly above the composer's top rule is therefore absent, with no `✗` mark and no `Enter send again` on the pane, and the two messages and the count stand as the turn above gives them.
 
 ### Turn 3 -- Esc then b opens the picker over the bot already chosen
 
@@ -292,7 +292,7 @@ pb-chat · hi one · 4 messages
 
 ### Evidence
 
-Copy the open frame with its pane title and composer row, the picker frame with both rows and the note, the `pb-two` empty frame before and after its read, the `hi one` turns on both sides of the switch with their facts lines and ages, the two close-key frames, the draft frame after the switch, and the addressed turns with their `pb-two` facts lines. Note the notice row's state after the first send, and note whether the working line named `pb-chat` or `pb-two` during the addressed send. Copy both transcript objects whole with their exits, and note the account name the sender lines carry against the `"by"` of the human entries.
+Copy the open frame with its pane title and composer row, the picker frame with both rows and the note, the `pb-two` empty frame before and after its read, the `hi one` turns on both sides of the switch with their facts lines and ages, the two close-key frames, the draft frame after the switch, and the addressed turns with their `pb-two` facts lines. Note that no notice row stands after the first send, and note whether the working line named `pb-chat` or `pb-two` during the addressed send. Copy both transcript objects whole with their exits, and note the account name the sender lines carry against the `"by"` of the human entries.
 
 ### Pass / Fail
 
@@ -313,8 +313,7 @@ Copy the open frame with its pane title and composer row, the picker frame with 
 9. `bots: bot-unknown: pb-two` on the notice row: the checkout holds no `BOT.md` under `$W/checkout/bots/pb-two`, or the enable step failed. Read the two `exit=` lines and the folder before the code.
 10. The draft is empty after the switch: something cleared it between `Esc` and the pick. Read the `Close` arm and `choose_chat_bot`, which hold no draft write, before calling it a screen fault.
 11. `Esc` in the picker changed the bot: the picker's close arm was not the one taken. Read the picking arm of the chat action and the key table's picking rows.
-12. The notice row reads `✗ [executor-audit] child stdout 10 bytes, not echoed · Enter send again` after a send that appended both messages: the send's own stderr line became its warning and the pane drew it as a failure. Do not press `Enter` to send again, because the messages are already there and the empty draft sends nothing. Report the row against the notice's warning path.
-13. The pane's title carries the conversation's own title, so it reads `pb-chat · hi one · 2 messages` rather than `pb-chat · 2 messages`: the list read gives a conversation the title its first human line gave it, and the pane draws that title between the bot and the count. A conversation with no human line yet draws the bot and the count alone, which is why the open and `pb-two`'s empty frame read without a middle field.
+12. The pane's title carries the conversation's own title, so it reads `pb-chat · hi one · 2 messages` rather than `pb-chat · 2 messages`: the list read gives a conversation the title its first human line gave it, and the pane draws that title between the bot and the count. A conversation with no human line yet draws the bot and the count alone, which is why the open and `pb-two`'s empty frame read without a middle field.
 
 ---
 

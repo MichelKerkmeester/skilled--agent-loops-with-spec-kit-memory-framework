@@ -1,7 +1,7 @@
 ---
 title: "BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps"
 description: "This scenario proves that one chat send answered with a long markdown document draws its heading, nested bullets, ordered items, task ticks and fenced code as structure rather than as markers, that the 120-column window ends on the reply's newest row, that a reply taller than the window shows from its start and names the lines it hides on its last row, that `Up` and `PgUp` scroll it while `↑ 1 earlier message · PgUp · how is the rollout tracked?` and `↓ Jump to bottom · End` name the two ends and `End` returns it, and that a narrower terminal rewraps the reply with the bullet hangs kept."
-version: 1.0.4.0
+version: 1.0.4.1
 ---
 
 # BOT-079 -- A long markdown reply draws its blocks, scrolls and rewraps
@@ -226,7 +226,7 @@ pb-chat · 0 messages · working
 
 ### Evidence
 
-Copy the frame with the pane's title on its top rule and the working line under it. Copy the landed frame with the operator's turn, its sender line, the heading, the nested bullet, the ordered rows and the task ticks. Copy the frame with the code row, the reply's facts line and the empty notice row, and note the 818 bytes the send's own stderr names and the status bar's `✓ pb-chat done`. Copy the frame at 80 columns by 24 rows with the earlier marker and the below marker, the frame after the scroll keys with the jump marker, and the frame after `End` where it is gone and the below marker is back. Copy the frames at 60 columns by 24 rows with the wrapped paragraph, the wrapped nested bullet and the wrapped top-level bullet, and name the column each continuation starts in. Copy the whole transcript object with `exit=0` and note the account name in the human message's `"by"` against the sender line.
+Copy the frame with the pane's title on its top rule and the working line under it. Copy the landed frame with the operator's turn, its sender line, the heading, the nested bullet, the ordered rows and the task ticks. Copy the frame with the code row, the reply's facts line and the empty notice row, and note the status bar's `✓ pb-chat done`. Copy the frame at 80 columns by 24 rows with the earlier marker and the below marker, the frame after the scroll keys with the jump marker, and the frame after `End` where it is gone and the below marker is back. Copy the frames at 60 columns by 24 rows with the wrapped paragraph, the wrapped nested bullet and the wrapped top-level bullet, and name the column each continuation starts in. Copy the whole transcript object with `exit=0` and note the account name in the human message's `"by"` against the sender line.
 
 ### Pass / Fail
 

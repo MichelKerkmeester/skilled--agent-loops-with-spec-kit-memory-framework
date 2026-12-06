@@ -1,7 +1,7 @@
 ---
 title: "BOT-101 -- The bots column puts the bot that needs you first, and a click or Alt+J and Alt+K switch bots"
 description: "This scenario proves that the bots column draws a bot with a waiting question above a bot whose name sorts first, that `Alt+J` and `Alt+K` step through the column in that order on the Chat tab, wrapping, and that a click on a bot line in the column switches the conversation to that bot."
-version: 1.0.0.1
+version: 1.0.0.2
 ---
 
 # BOT-101 -- The bots column puts the bot that needs you first, and a click or Alt+J and Alt+K switch bots
@@ -84,8 +84,8 @@ if [ "$VARIANT" = external ]; then WENV="SKILLED_BOTS_STATE_ROOT=$W/state"; else
 printf '#!/bin/sh\nexec env %s "%s" "%s" "$@" --repo "%s"\n' "$WENV" "$NODE" "$BOTS_CLI" "$W/checkout" > "$W/pbots" && chmod +x "$W/pbots"
 printf '#!/bin/sh\nexec env %s TERM="${TERM:-xterm-256color}" "%s" --repo "%s" --skilled-tree "%s" "$@"\n' "$WENV" "$UI" "$W/checkout" "$REPO_ROOT" > "$W/pui" && chmod +x "$W/pui"
 for b in pb-alpha pb-zed; do "$W/pbots" enable "$b" >/dev/null 2>&1; done
-# 2. Run pb-alpha once, because the column lists only the bots a run or an install has given a
-#    status row, then park one question from pb-zed, so it waits on an answer.
+# 2. Run pb-alpha once so its row has a result to show, then park one question from pb-zed so it
+#    waits on an answer.
 "$W/pbots" run pb-alpha; echo "exit=$?"
 "$W/pbots" run pb-zed; echo "exit=$?"
 # 3. Open the screen at 140 columns by 40 rows. Do the turns below, then press Ctrl+D twice.

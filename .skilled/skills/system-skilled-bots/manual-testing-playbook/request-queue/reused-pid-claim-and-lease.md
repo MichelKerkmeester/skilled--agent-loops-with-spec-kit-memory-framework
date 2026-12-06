@@ -1,7 +1,7 @@
 ---
 title: "BOT-093 -- A reused pid leaves an orphaned claim and a stale lease recoverable"
 description: "This scenario validates the request queue for `BOT-093`. It focuses on a claim and a lease whose pid now belongs to a later process reading as orphaned and reclaimable instead of live."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-093 -- A reused pid leaves an orphaned claim and a stale lease recoverable
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-A drain that claims a request writes an owner sidecar beside it in `requests/claimed/` as `<request>.json.owner.json`, and a run holds a lease file under `<state root>/<identity>/leases/<digest>.lock`. Both records name a pid and the start time of the process behind it. A pid that a later process now holds fails the start token comparison, so an orphaned claim is quarantined and a stale lease is reclaimed. A record with no token keeps the pid rule, so a live pid still reads as the owner. Before this change only the pid was compared, so after a reboot a reused pid kept an orphaned claim live and a dead run's lease held its bot.
+A drain that claims a request writes an owner sidecar beside it in `requests/claimed/` as `<request>.json.owner.json`, and a run holds a lease file under `<state root>/<identity>/leases/<digest>.lock`. Both records name a pid and the start time of the process behind it. A pid that a later process now holds fails the start token comparison, so an orphaned claim whose dispatched run left its side file is quarantined and a stale lease is reclaimed. A record with no token keeps the pid rule, so a live pid still reads as the owner. Before this change only the pid was compared, so after a reboot a reused pid kept an orphaned claim live and a dead run's lease held its bot.
 
 ### Why This Matters
 
@@ -27,10 +27,10 @@ Operators run the exact prompt and command sequence for `BOT-093` and confirm th
 - Objective: Prove a claim whose pid belongs to a later process is quarantined as `claim-orphaned` and a lease in that same state is reclaimed by the next run.
 - Real user request: `My request is stuck in the claimed folder and my bot says its lease is held. Show me a reused pid is recovered.`
 - Prompt: `My request is stuck in the claimed folder and my bot says its lease is held. Show me a reused pid is recovered.`
-- Expected execution process: build the world, approve the bot, claim a request by hand beside a live stand-in process, drain once, read the quarantine folder, copy a real lease, forge its pid and its token, run, forge the same lease again with no token, run, then remove the world.
+- Expected execution process: build the world, approve the bot, claim a request by hand beside a live stand-in process and write the lease side file its dead run left, drain once, read the quarantine folder, copy a real lease, forge its pid and its token, run, forge the same lease again with no token, run, then remove the world.
 - Expected signals: the drain prints stderr `bots: <request id>.json was already claimed when this pass began; it is not redispatched` and stdout `<request id> quarantined: claim-orphaned`, with `exit=0`. The forged-token run prints `bots: pb-reuse run <run id> completed` with `exit=0`. The control run prints `bots: pb-reuse refused before dispatch (lease-held): held by pid <pid>` with `exit=4`.
 - Desired user-visible outcome: the operator sees both records whose pid moved on come back to life with no manual cleanup.
-- Pass/fail: PASS if the claim is quarantined as `claim-orphaned`, the forged-token run completes with exit 0 and the no-token control is refused `lease-held` naming the live pid. FAIL if the claim stays in the claimed folder, the forged-token run is refused `lease-held` or the control run is not refused.
+- Pass/fail: PASS if the claim is quarantined as `claim-orphaned`, the forged-token run completes with exit 0 and the no-token control is refused `lease-held` naming the live pid. FAIL if the claim stays in the claimed folder or goes back to the inbox, the forged-token run is refused `lease-held` or the control run is not refused.
 
 ---
 
@@ -47,6 +47,8 @@ Operators run the exact prompt and command sequence for `BOT-093` and confirm th
 > **Claim owner sidecar.** A drain that claims a request writes `<request>.json.owner.json` beside it in `requests/claimed/`, as `{"pid": <pid>, "claimedAt": <iso>, "startToken": <start time>}`. The start token is the process start time as `ps -o lstart= -p <pid>` prints it, read with `LC_ALL=C` and `TZ=UTC`, so the same process gives the same token in any shell.
 
 > **Lease record.** A run's lease file under `<state root>/<identity>/leases/<digest>.lock` holds `owner_pid`, `owner_start_token`, `ttl_ms` and `last_heartbeat_iso` beside the keys that name the bot. `ttl_ms` is the fixed lease lifetime the runner sets from its heartbeat, ten minutes (600,000), which the run refreshes every 15 seconds while it works, so it does not depend on the bot's bound. The copy in step 6 keeps that value when it is written back.
+
+> **Dispatch evidence.** A claim whose owner pid moved on is quarantined only when the drain also finds evidence that a run of it started: a side file `leases/<bot>.lock.run.json` whose `seed.requestId` names the request, or a run record of it. With none the request goes back to the inbox with one more attempt instead. A run that reached its lease left just such a side file, so step 4 writes the one its claiming drain would have left.
 
 ### Commands
 
@@ -75,6 +77,9 @@ sleep 600 & LIVE=$!
 pbots enqueue pb-reuse --source webhook --event-id evt-reuse; echo "exit=$?"
 Q=$(ls -d "$W"/state/*/requests); N=$(ls "$Q/inbox"); mv "$Q/inbox/$N" "$Q/claimed/$N"
 printf '{"pid": %s, "claimedAt": "%s", "startToken": "Thu Jan 1 00:00:00 1970"}\n' "$LIVE" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$Q/claimed/$N.owner.json"
+# The claiming drain had dispatched its run before it died, so a lease side file names the request.
+LD=$(ls -d "$W"/state/*/leases); mkdir -p "$LD"
+printf '{"acquireNonce": "pb-reuse", "seed": {"requestId": "%s", "botId": "pb-reuse", "runId": "r-reuse"}}\n' "${N%.json}" > "$LD/pb-reuse.lock.run.json"
 # 5. Drain once. The claim reads as orphaned, so it leaves for quarantine instead of running.
 pbots drain; echo "exit=$?"
 ls "$Q/quarantine"
@@ -124,6 +129,9 @@ sleep 600 & LIVE=$!
 pbots enqueue pb-reuse --source webhook --event-id evt-reuse; echo "exit=$?"
 Q=$(ls -d "$W"/state/*/requests); N=$(ls "$Q/inbox"); mv "$Q/inbox/$N" "$Q/claimed/$N"
 printf '{"pid": %s, "claimedAt": "%s", "startToken": "Thu Jan 1 00:00:00 1970"}\n' "$LIVE" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$Q/claimed/$N.owner.json"
+# The claiming drain had dispatched its run before it died, so a lease side file names the request.
+LD=$(ls -d "$W"/state/*/leases); mkdir -p "$LD"
+printf '{"acquireNonce": "pb-reuse", "seed": {"requestId": "%s", "botId": "pb-reuse", "runId": "r-reuse"}}\n' "${N%.json}" > "$LD/pb-reuse.lock.run.json"
 # 6. Drain once and read the quarantine folder.
 pbots drain; echo "exit=$?"
 ls "$Q/quarantine"
@@ -147,7 +155,7 @@ kill "$LIVE"; rm -rf "$W" && unset -f pbots
 - Enable: a line starting `bots: warning: no installed schedule found for pb-reuse`, then `bots: pb-reuse no longer disabled` and `exit=0`. The bot has no schedule, so the warning is expected.
 - Enqueue: `bots: enqueued <request id>` with `exit=0`. The request is moved into the claimed folder by hand, which is what a drain that died after claiming would leave behind.
 - The drain prints stderr `bots: <request id>.json was already claimed when this pass began; it is not redispatched`, then stdout `<request id> quarantined: claim-orphaned`, with `exit=0`. The inbox is empty, so no request is left for the next pass.
-- `ls "$Q/quarantine"` lists `<request id>.json` and `<request id>.json.reason.json`. The reason record holds `"reason": "claim-orphaned"` and `"detail": "pid <live pid>"`. The owner sidecar left with the quarantine step.
+- `ls "$Q/quarantine"` lists `<request id>.json` and `<request id>.json.reason.json`. The reason record holds `"reason": "claim-orphaned"` and `"detail": "pid <live pid>; lease side file pb-reuse.lock.run.json"`. The owner sidecar left with the quarantine step.
 - `run1.log` holds a completed line, and the copy at `$W/lease.json` holds an `owner_start_token` from the run that made it.
 - The forged-token run prints `bots: pb-reuse run <run id> completed` with `exit=0`, because the lease reads as stale and the run reclaims it.
 - The no-token control prints `bots: pb-reuse refused before dispatch (lease-held): held by pid <live pid>` with `exit=4`, because a record with no token keeps the pid rule and that pid is alive.
@@ -160,7 +168,7 @@ The enable lines, the enqueue line, the drain stderr and stdout lines with their
 ### Pass / Fail
 
 - **Pass**: the drain quarantines the claim as `claim-orphaned`, the forged-token run completes with exit 0 and the control run is refused `lease-held` naming the live pid.
-- **Fail**: the claim stays in `claimed/`, the forged-token run is refused `lease-held` or the control run is not refused.
+- **Fail**: the claim stays in `claimed/` or goes back to the inbox, the forged-token run is refused `lease-held` or the control run is not refused.
 - **Skip**: only when node or git is unavailable, the repository path itself contains an executor word, or in the external variant when `pi` is not on `PATH`, when `pi auth check --provider llmgateway` does not print `ready` or when `pi --list-models glm-5.3-flash` lists no `llmgateway` row, naming the blocker. A run refused with exit 3 hit the recursion guard, which is a skip with the guard named as the blocker.
 
 ### Failure Triage
@@ -170,6 +178,7 @@ The enable lines, the enqueue line, the drain stderr and stdout lines with their
 3. The forged-token run refused `lease-held`: the lease kept a token that matches the live process, or its heartbeat is too fresh to expire. Read `isStaleLoopLock` and the lease write in `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts`, which records the owner start token at acquire time.
 4. The control run completing instead of refusing: the stand-in was not alive when the control ran, so the pid rule read its owner as gone. Check `kill -0 "$LIVE"` before the control step.
 5. Exit 3: the recursion guard fired. Check the shell ancestry and the temp path.
+6. A claim put back as `retry` with `exit=1` instead of quarantined: `dispatchEvidence` in `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` found no evidence that a run of it started. Check the side file's name ends `.lock.run.json`, its `seed.requestId` is the request id, and it sits in the leases folder of the identity the drain read.
 
 ---
 

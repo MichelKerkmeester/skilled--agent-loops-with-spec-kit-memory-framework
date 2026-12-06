@@ -1,10 +1,10 @@
 ---
-title: "BOT-124 -- A failed row degrades to one line without a reason, and a fresh done run draws heavier"
-description: "This scenario proves that a failed row from a runtime that names no reason keeps its one line, and that a done run the operator has not looked at draws its glyph and bot name bold until the bot is shown."
-version: 1.0.2.0
+title: "BOT-124 -- A failed row names its reason and class, and a fresh done run draws heavier"
+description: "This scenario proves that a failed row draws the reason and class its run recorded on one quiet line under its name, and that a done run the operator has not looked at draws its glyph and bot name bold until the bot is shown."
+version: 1.0.2.1
 ---
 
-# BOT-124 -- A failed row degrades to one line without a reason, and a fresh done run draws heavier
+# BOT-124 -- A failed row names its reason and class, and a fresh done run draws heavier
 
 This document is the execution contract for `BOT-124`. It names the world, the sizes and what the screen must show, and it gives one bash block an operator runs from a plain terminal.
 
@@ -99,7 +99,7 @@ rm -rf "$W" && unset -f bot
 - Expected: the Failed group holds `✗ pb-fail` with its age, and the one line under it reads `crash · class environment`, the reason and the class its own run line printed.
 - Expected: that second line draws in the same dim ink as the age at the row's right end, with no bold sequence before `crash` or before `class environment`.
 - Expected: the row takes exactly those two lines, so the line after the reason is blank or the next group's heading, never a third indented line.
-- Expected: on the external variant, the line under `✗ pb-fail` reads `<reason> · class <class>` with the reason and class its own `failed:` line printed, `timeout · class environment` when the model does not answer inside the bot's 4-second budget. A model that completed instead of failing leaves no Failed group, and the turn is recorded SKIP with that note.
+- Expected: on the external variant, the line under `✗ pb-fail` reads `<reason> · <detail>` when the run recorded a detail and `<reason> · class <class>` otherwise, both as its own `failed:` line printed, `timeout · class environment` when the model does not answer inside the bot's 4-second budget. A model that completed instead of failing leaves no Failed group, and the turn is recorded SKIP with that note.
 
 ### Turn 2 -- a new done run draws heavier
 

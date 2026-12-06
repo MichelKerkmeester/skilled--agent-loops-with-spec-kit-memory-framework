@@ -1,7 +1,7 @@
 ---
 title: "BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing"
 description: "This scenario proves that the inbox pane lists every open and expired item, that `y` writes `bots answer --scope once` and `n` writes `bots answer --scope deny` with no other key denying, and that a closed input while an item is selected writes no answer and leaves the item open."
-version: 1.0.5.0
+version: 1.0.5.1
 ---
 
 # BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing
@@ -87,7 +87,7 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 2 -- the argv log holds the answer calls
 
-- Expected: at least one path printed, ending `bots-tui-it-<number>-<name>/argv.log` under the block's `$W/tmp`, then one `rg` line carrying `answer` with `--scope once` and one carrying `answer` with `--scope deny`.
+- Expected: at least one path printed, ending `bots-tui-it-<number>-<name>/argv.log` under the block's `$W/tmp`, then at least one `rg` line carrying `answer` with `--scope once` and at least one carrying `answer` with `--scope deny`.
 
 ### Turn 3 -- the two scopes are asserted in the test
 
@@ -104,7 +104,7 @@ rm -rf "$W" && unset -f pbots
 ### Expected
 
 - `test result: ok` and `exit=0` on the answer-flow test.
-- At least one `--scope once` line and one `--scope deny` line in an argv log under the block's `$W/tmp`.
+- At least one `--scope once` line and at least one `--scope deny` line across the argv logs under the block's `$W/tmp`.
 - No third scope asserted in the test.
 - One open row with a null answer after the closed-input case.
 

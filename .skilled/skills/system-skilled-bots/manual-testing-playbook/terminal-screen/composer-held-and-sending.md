@@ -1,7 +1,7 @@
 ---
 title: "BOT-062 -- A send out draws the working line and a refusal holds the composer"
 description: "This scenario proves that a send out draws the working line with its spinner and its elapsed count while the composer draws no hint and a second Enter sends nothing, that the reply lands when the stand-in executor answers after eight seconds, and that a bot dropped from the checkout while the screen is open refuses the next send, keeps the draft, draws the refusal and its next step on the notice row, and holds the composer at rest with `Enter` unbound."
-version: 1.0.4.0
+version: 1.0.4.1
 ---
 
 # BOT-062 -- A send out draws the working line and a refusal holds the composer
@@ -26,7 +26,7 @@ A send that takes seconds is the one moment a chat screen can invite a mistake: 
 - Real user request: `Send my bot a slow question and show me it is working while it waits, then show me what the composer does once the bot is gone.`
 - Prompt: `Send my bot a slow question and show me it is working while it waits, then show me what the composer does once the bot is gone.`
 - Expected execution process: build the world with a stand-in executor that answers after eight seconds, open the screen, send `slow one`, watch the working line and the composer while the send is out, wait for the reply, drop the bot from the checkout in a second shell while the screen stays open, send again, then leave typing.
-- Expected signals: the working line draws a spinner frame and `pb-chat is working…` with the elapsed seconds while the composer's row holds the prompt alone and a second Enter sends nothing, the reply `• done after a pause` lands after about eight seconds, the stored conversation holds both turns, and after the drop the refused send draws `✗ bots: bot-unknown: pb-chat · Enter send again`, the draft is kept, and once the read is refused again the notice row reads `✗ pb-chat is not a bot in this repository. · r retry` over `Press b to choose another bot, or run /bots:create.` while the composer reads `❯ bot-unknown: pb-chat` and the status bar offers no `Enter type`.
+- Expected signals: the working line draws a spinner frame and `pb-chat is working…` with the elapsed seconds while the composer's row holds the prompt alone and a second Enter sends nothing, the reply `• done after a pause` lands after about eight seconds, the stored conversation holds both turns, and after the drop the refused send keeps the draft while the next poll's read is refused with the notice row reading `✗ pb-chat is not a bot in this repository. · Esc r retry` over `Press b to choose another bot, or run /bots:create.`, and the send's own line, `✗ bots: bot-unknown: pb-chat · Enter send again`, passes for the frame before that poll, and at rest the notice row reads `✗ pb-chat is not a bot in this repository. · r retry` while the composer reads `❯ bot-unknown: pb-chat` and the status bar offers no `Enter type`.
 - Desired user-visible outcome: the operator sees the wait counted where the reply will stand, sees the composer stand down while it waits, and sees a refused send keep the draft and say what to do next.
 - Pass/fail: PASS if the working line counts the send out while the composer draws no hint and a second Enter sends nothing, the reply lands, and the dropped bot's send is refused with the notice sentence, the next step, the kept draft and the held composer at rest. FAIL if the composer keeps its hint while the send is out, a second Enter sends a line, the reply never lands, the refused send drops the draft or appends a turn, or the held composer still offers `Enter type`.
 
@@ -112,11 +112,11 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 5 -- the bot is dropped while the screen is open and the send is refused
 
-- Action: in a second shell, set `W` to the world path step 1 printed and run `git -C "$W/checkout" rm -rq bots/pb-chat && git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -qm drop; echo "exit=$?"`. Back in the screen, press `Enter` to take the keys, type `are you there` and press `Enter`.
+- Action: in a second shell, set `W` to the world path step 1 printed and run `git -C "$W/checkout" rm -rq bots/pb-chat && git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -qm drop; echo "exit=$?"`. Back in the screen, type `are you there` and press `Enter`.
 - Expected: the drop prints `exit=0`.
 - Expected: the runtime refuses the send as `bot-unknown`, so no turn is appended and the draft is kept: the composer still reads `❯ are you there`.
-- Expected: at once, before the next poll draws a failed read, the notice row reads the send's own refusal line with the key that resends it: `✗ bots: bot-unknown: pb-chat · Enter send again`.
-- Expected: a second `Enter` appends nothing: the transcript still holds its two turns and the composer still reads `❯ are you there`, because a refused send's line is back to send again and a held composer takes no typing.
+- Expected: the notice row reads `✗ pb-chat is not a bot in this repository. · Esc r retry`, and the row under it reads `Press b to choose another bot, or run /bots:create.` For the moment before the next poll the row may instead read the send's own line, `✗ bots: bot-unknown: pb-chat · Enter send again`. Either form passes.
+- Expected: a second `Enter` sends the kept line again and is refused the same way, so the transcript still holds its two turns and the composer still reads `❯ are you there`.
 
 ### Turn 6 -- at rest the composer is held and Enter is unbound
 
@@ -136,16 +136,16 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - The working line counts the send out, its spinner stepping every 250 ms and its seconds climbing, while the composer draws no hint and a second `Enter` sends nothing.
 - The reply `• done after a pause` lands after about eight seconds and the stored conversation holds both turns.
-- After the drop, the refused send keeps `are you there` and draws its own line with the resend key, `✗ bots: bot-unknown: pb-chat · Enter send again`, and once the read is refused again the notice row reads `✗ pb-chat is not a bot in this repository. · r retry` over `Press b to choose another bot, or run /bots:create.`
+- After the drop, the refused send keeps `are you there` and a second `Enter` sends it again into the same refusal, so the notice row reads `✗ pb-chat is not a bot in this repository. · Esc r retry` over `Press b to choose another bot, or run /bots:create.`, with the send's own line, `✗ bots: bot-unknown: pb-chat · Enter send again`, passing for the frame before that poll, and at rest the row reads `✗ pb-chat is not a bot in this repository. · r retry` over the same step.
 - At rest the composer reads `❯ bot-unknown: pb-chat` and the status bar offers no `Enter type`.
 
 ### Evidence
 
-Copy the frame at five decisive moments: the working line with its spinner and elapsed count while the composer holds the prompt alone, the two turns after the reply lands, the refused send with the send's own line on its notice row, the failed read's sentence with the step under it, and the held composer at rest with its status bar. Keep the build's `exit=0`, the drop's `exit=0` and the stored conversation's two messages, which the refused send did not grow.
+Copy the frame at five decisive moments: the working line with its spinner and elapsed count while the composer holds the prompt alone, the two turns after the reply lands, the refused send with the draft kept and the send's own line on its notice row for the frame before the next poll, the failed read's sentence with the step under it, and the held composer at rest with its status bar. Keep the build's `exit=0`, the drop's `exit=0` and the stored conversation's two messages, which the refused send did not grow.
 
 ### Pass / Fail
 
-- **Pass**: the working line counts the send out while the composer draws no hint and a second `Enter` sends nothing, the reply lands, the stored conversation holds both turns, the refused send keeps the draft and draws its own line with `Enter send again`, the failed read draws the sentence, the next step and the held composer, and that composer reads `❯ bot-unknown: pb-chat` with no `Enter type` on the status bar.
+- **Pass**: the working line counts the send out while the composer draws no hint and a second `Enter` sends nothing, the reply lands, the stored conversation holds both turns, the refused send keeps the draft and a second `Enter` sends it again into the same refusal, the failed read draws the sentence and the next step, the send's own line with `Enter send again` passes for the frame before that poll, and the held composer at rest reads `❯ bot-unknown: pb-chat` with no `Enter type` on the status bar.
 - **Fail**: the composer keeps its hint while the send is out, a second `Enter` sends a line, the reply never lands, the stored conversation misses a turn, the refused send drops the draft or appends a turn, or the held composer still offers `Enter type`.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 

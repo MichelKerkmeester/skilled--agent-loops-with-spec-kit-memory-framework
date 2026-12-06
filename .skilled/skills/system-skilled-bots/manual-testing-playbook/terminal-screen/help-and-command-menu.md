@@ -1,7 +1,7 @@
 ---
 title: "BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed"
 description: "This scenario proves that `?` outside typing opens a key panel whose rows are the bound keys of the Chat tab and, after `Alt+1`, of the Activity tab, that PgDn pages it and `?`, Esc or Ctrl+C closes it, that `/` and Ctrl+P open a `Commands` panel with a filter line, an entry count, arrow moves and a filter that narrows the list, that a verb entry draws its confirm line and Esc cancels it without running the verb, and that Ctrl+C draws `Second Ctrl+C quits` before a second press leaves."
-version: 1.0.3.0
+version: 1.0.3.1
 ---
 
 # BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed
@@ -116,7 +116,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 5 -- `/` opens the command menu with its title, count, filter line and entries
 
 - Expected: `Esc` closes the panel and `Alt+4` returns to the Chat tab, then `/` opens the command menu under one rule: the title row ` Commands` at the panel's first column with `1 of 21` at its last column, a blank row, the filter line ` /`, a blank row, then the entries.
-- Expected: the first entry is marked and selected, ` ❯ run            bots run -- pb-chat`, and the five verbs after it read `stop` with `bots stop -- pb-chat`, `pause` with `bots pause -- pb-chat`, `resume` with `bots resume -- pb-chat`, `enable` with `bots enable -- pb-chat` and `disable` with `bots disable -- pb-chat`, then `print` with `write this conversation to the shell on exit`.
+- Expected: the menu lists six verbs, the first marked and selected, ` ❯ run                bots run -- pb-chat`, then `stop` with `bots stop -- pb-chat`, `pause` with `bots pause -- pb-chat`, `resume` with `bots resume -- pb-chat`, `enable` with `bots enable -- pb-chat` and `disable` with `bots disable -- pb-chat`, and after them `print` carries `write this conversation to the shell on exit`.
 - Expected: the command entry for the bot follows, `bot` with `go to pb-chat on the Chat tab`, because the chosen bot is one of the checkout's bots.
 - Expected: the key entries follow in the key table's order, each name padded into the sheet's name column and its description beside it: `? help` with `Open this list of keys for the tab you are on`, `r refresh` with `Read the tab's data again now`, `Ctrl+F search` with `Search the transcript, then n and N to step`, `Ctrl+O transcript` with `Read the whole transcript full screen`, `Enter type` with `Start typing a message to the bot`, `b bot` with `Choose which bot the chat talks to`, `t title` with `Rename the conversation on screen`, `Ctrl+L redraw` with `Clear the terminal and draw the whole screen again`, `Alt+T theme` with `Pick a theme from a list that previews each one`, `Alt+H highlight` with `Turn code colouring in replies off or back on`, `d detail` with `Open the conversation's fields in a panel under the transcript` `Ctrl+Z suspend` with `Suspend the screen to the shell, fg brings it back` and `Alt+N next waiting` with `Open the next question waiting on you`.
 - Expected: those twenty-one rows are the whole list, which is the count the title names. A label whose keys run more than one action, such as `Alt+1..4 tabs` or `↑↓ scroll`, is no entry, because one Enter cannot press four tabs or two directions at once.
