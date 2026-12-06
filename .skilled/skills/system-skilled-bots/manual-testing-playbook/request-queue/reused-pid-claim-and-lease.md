@@ -1,7 +1,7 @@
 ---
 title: "BOT-093 -- A reused pid leaves an orphaned claim and a stale lease recoverable"
 description: "This scenario validates the request queue for `BOT-093`. It focuses on a claim and a lease whose pid now belongs to a later process reading as orphaned and reclaimable instead of live."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-093 -- A reused pid leaves an orphaned claim and a stale lease recoverable
@@ -46,7 +46,7 @@ Operators run the exact prompt and command sequence for `BOT-093` and confirm th
 
 > **Claim owner sidecar.** A drain that claims a request writes `<request>.json.owner.json` beside it in `requests/claimed/`, as `{"pid": <pid>, "claimedAt": <iso>, "startToken": <start time>}`. The start token is the process start time as `ps -o lstart= -p <pid>` prints it, read with `LC_ALL=C` and `TZ=UTC`, so the same process gives the same token in any shell.
 
-> **Lease record.** A run's lease file under `<state root>/<identity>/leases/<digest>.lock` holds `owner_pid`, `owner_start_token`, `ttl_ms` and `last_heartbeat_iso` beside the keys that name the bot. `ttl_ms` is the lifetime the run computed from its bound, 900 seconds plus a precheck allowance and a margin, so 1,022,000 for a bot on the default budgets. The copy in step 6 keeps that value when it is written back.
+> **Lease record.** A run's lease file under `<state root>/<identity>/leases/<digest>.lock` holds `owner_pid`, `owner_start_token`, `ttl_ms` and `last_heartbeat_iso` beside the keys that name the bot. `ttl_ms` is the fixed lease lifetime the runner sets from its heartbeat, ten minutes (600,000), which the run refreshes every 15 seconds while it works, so it does not depend on the bot's bound. The copy in step 6 keeps that value when it is written back.
 
 ### Commands
 

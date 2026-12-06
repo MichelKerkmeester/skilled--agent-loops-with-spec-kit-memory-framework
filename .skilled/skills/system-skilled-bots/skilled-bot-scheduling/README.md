@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-scheduling"
 description: "Schedule mode of system-skilled-bots: install or remove a cron bot's launchd schedule, and enable, disable, pause or resume a bot."
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # skilled-bot-scheduling
@@ -31,7 +31,8 @@ Each verb takes `--repo <path>` for the consumer checkout. `bots schedule instal
 
 ```text
 bots schedule preview <id> --repo <path>
-bots schedule install <id> --repo <path> [--full-access] [--port <n>]
+bots schedule install <id> --repo <path> [--full-access]
+bots schedule install intake:<provider> --repo <path> [--port <n>]
 bots enable <id> --repo <path>
 bots disable <id> --repo <path>
 bots pause <id> --repo <path>

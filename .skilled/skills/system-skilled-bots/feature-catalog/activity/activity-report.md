@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots activity"
   - "what every bot is doing"
   - "activity groups"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Activity report (bots activity)
@@ -45,7 +45,7 @@ A parked run draws no row of its own, because its open item draws the `needs_you
 
 ### The row
 
-Every row carries the same seven fields whatever its group: `botId`, `identity`, `state`, `at`, `actor`, `runId` and `schedule`. `state` always equals the id of the group the row sits in. `at` is the instant the row is about, which is the dispatch time of a run, the creation time of an item, the enqueue time of a request or the next fire of a schedule. `schedule` is set only on a schedule row and holds the phrase for its start, such as `every 6h`, `daily 09:00` or `weekdays 09:00`, and is null when the expression cannot be phrased.
+Every row carries the same ten fields whatever its group: `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`. `state` always equals the id of the group the row sits in. `at` is the instant the row is about, which is the dispatch time of a run, the creation time of an item, the enqueue time of a request or the next fire of a schedule. `schedule` is set only on a schedule row and holds the phrase for its start, such as `every 6h`, `daily 09:00` or `weekdays 09:00`, and is null when the expression cannot be phrased. `reason` says why the row is where it is in the runtime's own words, such as a failed run's refusal cause or `no-update` for a quiet completed run, `detail` adds what the reason alone does not say, and `progress` holds a live run's output size, last output time and last event, read from its log and never its text. Each is null where it does not apply.
 
 Rows inside a group are ordered by `at` first, then by identity, bot id and run id, so the order never depends on the order the sources were gathered in. `scheduled` and `recurring` read oldest first, because the next fire is what a reader acts on. The other five read newest first.
 
@@ -57,7 +57,7 @@ A name is one leading letter or digit, then up to 63 more of letters, digits, do
 
 ### The two forms
 
-The text form prints one heading line per group, then one tab-separated line per row. A null actor or run id prints `-`, and the `schedule` field prints only when it is set. `bots activity --json` prints one document with a `version` of `1` and a `groups` array, each group carrying its `id`, its `title` and its `rows`.
+The text form prints one heading line per group, then one tab-separated line per row. A null actor or run id prints `-`, and `schedule`, `reason` and `detail` print only when they are set. `bots activity --explain <bot>` prints that bot's rows as sentences that say why each is where it is, and `bots: no activity for <bot>` when it has none. `bots activity --json` prints one document with a `version` of `1` and a `groups` array, each group carrying its `id`, its `title` and its `rows`.
 
 The read refreshes the status index on the way, so a run that ended after the last build shows at once and no rebuild is needed. A read deletes nothing.
 
@@ -71,7 +71,7 @@ The read refreshes the status index on the way, so a run that ended after the la
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/bin/bots.cjs` | Script | The `activity` verb, its `--json` flag and the empty read |
+| `.skilled/bin/bots.cjs` | Script | The `activity` verb, its `--json` and `--explain <bot>` options and the empty read |
 | `.skilled/skills/system-skilled-bots/runtime/lib/activity.ts` | Shared | The seven groups, the row shape, the grouping rules and the text form |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Shared | Gathers the index snapshot, the live leases, the queued requests and the next fires |
 | `.skilled/skills/system-skilled-bots/runtime/lib/actor.ts` | Shared | The name pattern and the three sources a name resolves from |

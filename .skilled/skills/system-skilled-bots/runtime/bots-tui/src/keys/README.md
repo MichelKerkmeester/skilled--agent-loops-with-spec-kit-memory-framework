@@ -115,7 +115,7 @@ keys/
 | Row order | The order inside a table is the precedence inside one context, so a row is written beside the rows of its own file and the order of the tables carries the rest. |
 | Test code | `tests.rs` is declared under `#[cfg(test)]`, so `tests/architecture.rs` reads it as test code and never as a source of rows. |
 
-`state/context.rs` builds both halves of a press: `context_stack` returns the contexts the screen stands in and `cond` returns the facts a row reads. `update/mod.rs` calls `resolve` with those two. `components/footer_keys.rs` reads `rows`, `row_holds` and `label_priority` and `components/banner.rs` reads `rows`. `state/help.rs` reads `rows`, `row_holds`, `description_in` and the mouse labels. `state/palette.rs` reads `rows`, `row_holds`, `resolve` and `description_in` to describe the keys its menu offers.
+`state/context.rs` builds both halves of a press: `context_stack` returns the contexts the screen stands in and `cond` returns the facts a row reads. `update/mod.rs` calls `resolve` with those two. `components/footer_keys.rs` reads `rows`, `row_holds` and `label_priority`, and `components/detail_block.rs` reads `inbox_key` to name the Inbox key. `state/help.rs` reads `rows`, `row_holds`, `description_in` and the mouse labels. `state/palette.rs` reads `rows`, `row_holds`, `resolve` and `description_in` to describe the keys its menu offers.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-067 -- Themes and the theme list"
 description: "This scenario proves that each of the four `--theme` values opens the screen in its own inks, that `--theme neon` is refused with `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line at exit 2, and that the `Theme` list draws `System`, `Dark`, `Light` and `Mono` with the cursor `❯` on the theme the screen opened in, previews each theme on the whole screen as `Down` moves, puts the opening theme back on `Esc`, keeps `Light` on `Enter`, and offers `Mono` alone while colour is off."
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # BOT-067 -- Themes and the theme list
@@ -121,7 +121,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: run `pui --theme neon` from the shell, with no turn inside the screen.
 - Expected: the first stderr line reads `bots-ui: unknown theme: neon (system, dark, light or mono)`, so the refusal quotes the value the operator typed and names the four values the flag takes.
-- Expected: the second stderr line reads `usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--no-mouse] [--theme system|dark|light|mono] | --version`.
+- Expected: the second stderr line reads `usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme system|dark|light|mono] | --version`.
 - Expected: the process exits 2, so the block prints `exit=2`. The refusal happens while argv is parsed, before the terminal is opened, so the shell comes back with the terminal untouched and no screen is drawn.
 
 ### Turn 5 -- `Esc` then `Alt+T` opens the Theme list

@@ -60,11 +60,11 @@ bots-tui/
 |   +-- layout/              # the bands, the rectangles and the measured rows
 |   +-- components/          # the visual parts of the screen, one part per file
 |   `-- screens/             # what stands where and the order the frame draws in
-`-- tests/                   # one integration test target per top-level .rs file: answer_flow, architecture, chat, cli_client, end_to_end, gallery, golden, panes, pty_smoke and render_keys
+`-- tests/                   # one integration test target per top-level .rs file: answer_flow, architecture, chat, cli_client, conversations, end_to_end, gallery, golden, interposer, notices, panes, pty_smoke and render_keys
     +-- answer_flow/         # the modules of the target with the same name, loaded by that target's .rs file
     +-- chat/                # the modules of the target with the same name, loaded by that target's .rs file
     +-- gallery/             # the five entry modules the gallery target loads: chat, frame, lists, panels and states
-    +-- golden/              # the three whole-cell golden files: lists.txt, chat.txt and panels.txt
+    +-- golden/              # the five whole-cell golden files: chat.txt, keys.txt, lists.txt, panels.txt and tiers.txt
     +-- panes/               # the modules of the target with the same name, loaded by that target's .rs file
     +-- common/              # helpers the targets share through mod common
     `-- fixtures/            # the bots file, a fake bots CLI the answer_flow, chat, cli_client, end_to_end and pty_smoke targets run instead of the real one
@@ -136,7 +136,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--bell` | When a read lists a waiting item no earlier notice named, posts one desktop notification naming its bot and the first words of its question, `bots: <bot> asks: <question>`, with `(+<n> more)` when one read brings several. An item rings once however many reads list it, and an item answered and another raised between two reads still rings for the new one. iTerm2, WezTerm and Ghostty get OSC 9 and Kitty, found by `TERM=xterm-kitty` or `KITTY_WINDOW_ID`, gets OSC 99. Inside tmux the OSC 9 form is wrapped for tmux and followed by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and any other terminal gets the plain bell. A stdout that is not a terminal only ever gets the bell. Off by default. |
 | `--bell-failed` | Turns `--bell` on and also posts `bots: <bot> run failed` once for each run that fails while the screen is open, sharing one notice with the failure notice the same run files. The runs that had failed before the first status read post nothing. Off by default. |
 | `--no-mouse` | Leaves the mouse to the terminal. The screen captures it by default, so the wheel scrolls and a click acts, except under `TERM=dumb`, a piped stdout or an input that is not a terminal. `--mouse` is still accepted and changes nothing. While it holds the mouse the screen selects text itself: a drag, a double-click (word, path or link) or a triple-click (line) selects, the release copies through `pbcopy`, `wl-copy`, `xclip` or `xsel`, the tmux buffer inside tmux (loaded with `-w`, so tmux 3.2 and later pass it to the terminal's clipboard) and OSC 52 over SSH outside tmux, a transcript copy joining wrapped lines back as the message reads, `Ctrl+Shift+C` copies again and `Cmd`-click (`Ctrl`-click off macOS) opens an `http` or `https` link. The terminal's own selection still works past the capture: `Fn`-drag in macOS Terminal, `Option`-drag in iTerm2, `Shift`-drag elsewhere. `--no-mouse` gives the terminal back its copy-on-select. |
-| `--no-motion` | Holds the working mark still: the spinner draws the working glyph `◑` (`o` under ASCII) and the loop stays on its one-second tick while a chat send is out, so a slow link or a screen reader gets no redraw per step. `BOTS_NO_MOTION=1` does the same, and `bots ui` passes the variable through; `bots ui` does not forward the flag yet. |
+| `--no-motion` | Holds the working mark still: the spinner draws the working glyph `◑` (`o` under ASCII) and the loop stays on its one-second tick while a chat send is out, so a slow link or a screen reader gets no redraw per step. `BOTS_NO_MOTION=1` does the same, and `bots ui` passes the variable through; `bots ui` forwards the flag. |
 | `--theme <system\|dark\|light\|mono>` | Opens the screen in one of four themes, `system` by default. `dark` lifts the quiet text for a dark background, `light` darkens it and gives the operator's band a light pair, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` still draw without colour whatever the theme. Any other value is refused. `--theme dark` and `--theme light` also override the start-up background query. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
@@ -258,7 +258,7 @@ A conversation reads by its title. The pane's title reads `<bot> · <title> · <
 
 The send runs on a chat worker thread of its own, in its own process group with stdout closed, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the transcript again. A send that exits 2 or 4 appended nothing, so the line goes back into the draft and its first stderr line shows in the status row. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
-The command menu's five verbs call `bots <verb> --repo <checkout> -- <bot>`. The four flag verbs, `pause`, `resume`, `enable` and `disable`, run on the read worker under a 30-second bound. `run` takes a thread of its own and waits with no deadline, because a bot run lasts as long as its own bound.
+The command menu's six verbs call `bots <verb> --repo <checkout> -- <bot>`. The five flag verbs, `stop`, `pause`, `resume`, `enable` and `disable`, run on the read worker under a 30-second bound. `run` takes a thread of its own and waits with no deadline, because a bot run lasts as long as its own bound.
 
 ---
 
@@ -336,8 +336,8 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/external_editor.rs` | The `Ctrl+G` editor run on an owner-only draft file and the start sweep of drafts a crashed screen left, an adapted port under Apache-2.0 |
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
 | `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border, column widths and the four surface pairs, `look.rs` the types, the resolver and `Look::on`, which scopes a part to one surface, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
-| `src/layout/` | The five bands, a pane's geometry, the answer panel's rows and the palette's fit |
-| `src/components/` | The 30 visual parts of the screen, one part per file |
+| `src/layout/` | The three bands, a pane's geometry, the answer panel's rows and the palette's fit |
+| `src/components/` | The 34 visual parts of the screen, one part per file |
 | `src/screens/` | The band split, the draw order, the ASCII pass and the four pane screens |
 
 ---

@@ -1,5 +1,5 @@
 {
-  "manifestHash": "d47b3940ddbfc03dd5df56f303f989eee1b9e2bfa897d40633ad0d968ccc15b6",
+  "manifestHash": "9cfd921974c1de38421c8c01d26e1bb45fb0381f91ad63fd221b535d3a9759c3",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -20633,6 +20633,9 @@
     ],
     "channel setup plan": [
       "channel setup plan"
+    ],
+    "channel setup sheet backticks": [
+      "channel setup sheet backticks"
     ],
     "channel setup tasks": [
       "channel setup tasks"
@@ -45753,6 +45756,9 @@
     "diverse packet selection": [
       "diverse packet selection"
     ],
+    "do not adopt record": [
+      "do not adopt record"
+    ],
     "do not cite": [
       "do not cite"
     ],
@@ -46263,8 +46269,11 @@
     "docs refresh": [
       "docs refresh"
     ],
-    "docs refresh goal": [
-      "docs refresh goal"
+    "docs refresh acceptance": [
+      "docs refresh acceptance"
+    ],
+    "docs refresh decision record": [
+      "docs refresh decision record"
     ],
     "docs refresh implementation summary": [
       "docs refresh implementation summary"
@@ -53224,6 +53233,9 @@
     ],
     "fable mode tasks": [
       "fable mode tasks"
+    ],
+    "fable review declined patterns": [
+      "fable review declined patterns"
     ],
     "fable review remediation": [
       "fable review remediation"
@@ -112339,6 +112351,12 @@
     ],
     "screenshot decisions": [
       "screenshot decisions"
+    ],
+    "screenshot refresh": [
+      "screenshot refresh"
+    ],
+    "screenshot refresh criteria": [
+      "screenshot refresh criteria"
     ],
     "screenshot without puppeteer": [
       "screenshot without puppeteer"

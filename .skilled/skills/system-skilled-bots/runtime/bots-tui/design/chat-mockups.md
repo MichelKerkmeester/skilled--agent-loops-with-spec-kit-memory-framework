@@ -33,9 +33,9 @@ The bands are the screen's seven, unchanged: header, tab bar, rule, body, banner
 
 A body under 6 rows keeps the bare `[<bot>] > ` row with no rules.
 
-At 120 columns the body splits as the screen's does: 72 columns on the left, a `│` rule and 47 columns of detail on the right. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:33] The transcript and the composer live in the left 72 columns. The detail column draws facts about the conversation and its newest bot message, because the transcript has no selected row.
+The Chat body never splits: the transcript and the composer take the whole pane at every width, and only a list body draws a detail pane beside it. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs:120-127] The facts about the conversation and its newest bot message are a panel the `d` key docks under the transcript, because the transcript has no selected row.
 
-The banner, the status row and the footer do not move. The banner still counts open items, because a parked chat message is an inbox item like any other.
+The status row and the footer do not move. The status bar still counts open items, because a parked chat message is an inbox item like any other.
 
 Trailing blanks are trimmed, as in the screen's mockups. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:39] Each frame is exactly 24 or 40 lines and its longest line is exactly its width, because the rule row is drawn full width.
 
@@ -1084,7 +1084,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 | Colour | As in the screen: meaning is in the glyph and the label, so a Mono frame is the same frame with every colour reset. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:2002] |
 | The cursor in the composer | Drawn as `> ` before the draft, as the screen draws free text. The real cursor sits after the last character. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:2004] |
 | A scrolled transcript | `↑` and `↓` move the window one line and `PgUp` and `PgDn` one window in the `main` context. A new message moves the window back to the bottom only when it was already at the bottom, so reading an older message is never interrupted |
-| The palette over the Chat tab | The screen's palette frame, unchanged, because the palette is reached from `main` only. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:1907] |
+| The palette over the Chat tab | The screen's palette frame, unchanged, because the palette is reached from `main` only. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:1830] |
 | A send refused before anything was appended | It draws frame C4 with the refusal's first stderr line in the status row, the draft kept and no new message. `key-map-delta.md` section 4 has the rule |
 | Quitting while a send is out | The screen exits at once and draws nothing more. The run goes on and its reply lands in the file, as `pane-contract.md` section 5 says, and the next open draws C6, C7 or C8 |
 | The too-small screen | The screen's own frame, unchanged |
@@ -1096,8 +1096,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 | What the frame follows | Pointer |
 |------------------------|---------|
 | The seven bands and their rows | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:21-39] |
-| The 72 and 47 column split | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:33] |
-| The placeholder these frames replace | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:311-386] |
+| The placeholder these frames replace | The Chat placeholder frame of the first screen design, which these frames replaced, so the screen design no longer holds it |
 | The five pane states and the stale title | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/component-inventory.md:45-61] |
 | A transcript and a composer in one split body | [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:20-40] |
 | A one-line draft with a history | [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/composer.rs:45-53] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/composer.rs:157-196] |

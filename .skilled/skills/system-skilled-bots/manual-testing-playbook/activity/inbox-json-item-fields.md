@@ -1,7 +1,7 @@
 ---
 title: "BOT-041 -- The JSON inbox carries eleven fields and hides an answered item until all is asked"
 description: "This scenario proves that `bots inbox --json` prints each open and expired item with its eleven fields, that an answered item is absent until `--all` is passed, and that an item whose expiry has passed reads `expired`."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-041 -- The JSON inbox carries eleven fields and hides an answered item until all is asked
@@ -153,7 +153,7 @@ The park line with its exit, both JSON reads with their exits, the printed key l
 
 | File | Role |
 |---|---|
-| `.skilled/bin/bots.cjs` | Owns the inbox verb and its two flags |
+| `.skilled/bin/bots.cjs` | Owns the inbox verb, its `--json` and `--all` flags and its `--with` refresh form |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Owns the item shape and the derived state |
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Writes the answer the `--all` view prints |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |

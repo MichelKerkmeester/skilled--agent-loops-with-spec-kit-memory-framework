@@ -1,5 +1,5 @@
 {
-  "corpusHash": "196a8112bf65f3b74fe195bd6a5e51544706cce1bc7dc5fe81d0dc65c0098d7a",
+  "corpusHash": "0ea65f9e3ed24efe135703f4f0bbdcf66ce079d222474074860a751fdfcf1a13",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30879,
+  "includedPathCount": 30888,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8627,6 +8627,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-untrusted-title.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/telegram-alias-address.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/channels/queue-unknown-not-retried.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/channels/setup-sheet-prints-plain.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/at-bot-routing.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/channel-link-and-reply.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/channel-non-approver.md",
@@ -21925,6 +21926,14 @@
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/plan.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/decision-record.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run1-report.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run2-report.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run3-report.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run4-report.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run5-report.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/scenario-runs.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/goal.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/implementation-summary.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/plan.md",
@@ -30911,7 +30920,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "d47b3940ddbfc03dd5df56f303f989eee1b9e2bfa897d40633ad0d968ccc15b6",
+  "manifestHash": "9cfd921974c1de38421c8c01d26e1bb45fb0381f91ad63fd221b535d3a9759c3",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

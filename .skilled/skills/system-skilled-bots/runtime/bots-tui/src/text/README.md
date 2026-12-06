@@ -18,7 +18,7 @@ version: 1.0.0.0
 
 The folder holds no style. It names no colour, no weight, no border and no glyph, and it imports no style module. `clip` takes the ellipsis as an argument, so the caller decides the mark the cut leaves. The only name it takes from the screen state is the `EpochMs` type, a count of milliseconds, and it reads no `State` value.
 
-`mod.rs` holds the sanitizers, the cut, the pad, the count and the helpers that keep a line inside a width. `age.rs` holds the formatters that turn a duration or a timestamp into the words a row draws. `markdown.rs` reads a reply's markdown into display lines at a width, and `highlight.rs` splits a line of a fenced block into the kinds of code it holds. Both name meanings only, so the components pick the look.
+`mod.rs` holds the sanitizers, the cut, the pad, the count and the helpers that keep a line inside a width. `age.rs` holds the formatters that turn a duration or a timestamp into the words a row draws. `draft.rs` wraps the composer's draft into rows, maps its caret to a row and column and back, and stands a long paste in as a chip. `markdown.rs` reads a reply's markdown into display lines at a width, and `highlight.rs` splits a line of a fenced block into the kinds of code it holds. Both name meanings only, so the components pick the look.
 
 ---
 
@@ -28,6 +28,7 @@ The folder holds no style. It names no colour, no weight, no border and no glyph
 text/
 ├── mod.rs        # the sanitizers, the cut, the pad, the count and the width helpers
 ├── age.rs        # the duration units, the age and stale labels, the instant and clock forms
+├── draft.rs      # the draft's rows, its caret, its line edges and its paste chips
 ├── markdown.rs   # the markdown subset a reply draws: the marks of each run and the wrap at a width
 ├── highlight.rs  # the fence tag's language and the kinds of code one block line splits into
 └── README.md
@@ -54,6 +55,8 @@ text/
 | `age.rs` | `instant` | A timestamp with its fraction dropped and a `Z` at the end. `?` when the text does not parse. |
 | `age.rs` | `age` | The age of a timestamp from `now`. `?` when the text does not parse. |
 | `age.rs` | `clock` | The UTC hour and minute of a timestamp as `HH:MM`. `?` when the text does not parse. |
+| `draft.rs` | `wrap_draft`, `draft_caret`, `draft_index_at` | The draft's rows at a width with no row starting on a space, the caret's row and column, and the character index a row and column point at. |
+| `draft.rs` | `PASTE_CHIP_LINES`, `expand_pastes`, `chip_spans` | The line count above which a paste lands as a chip, the draft with every chip replaced by its paste, and the spans the chips cover. |
 | `markdown.rs` | `render` | A reply's markdown as display lines no wider than a width, each run marked as plain, bold, italic, code, heading, list mark or block. A marker with no partner stays as its character. |
 | `highlight.rs` | `lang`, `tokens` | The language a fence tag names, and the runs one line of code splits into, which join back into the line. |
 
