@@ -210,7 +210,7 @@
     ],
     "causal_summary": "CI kept four screen payloads equal to their source and left the chat transcript, the conversation list and the inbox with grants unchecked, so a runtime change could break the screen with both suites green",
     "created_at": "2026-12-05T14:20:23Z",
-    "last_save_at": "2026-12-06T08:14:18.011Z",
+    "last_save_at": "2026-12-06T09:33:05.036Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:35933334e64c8d7183f3cdec1c3c22daadf2d87128bf7ede9dfc364c52fd9e6d",
+    "source_fingerprint": "sha256:8a59ef8466cda5f0297402c7673c44ca4e62e2f1b288486ad31b97777fd47a81",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "d8fea9198e7f9789cb60c4e40b8f67814394e6bc682f139c5b335f2f8f5311eb",
       "plan.md": "252affeb7841215b697625fad96095d6f080dac5811757dda139a27328baa130",
-      "tasks.md": "461c5aae668494577a7c3f704e410a8884d1252cf1d86689f8aeac55a427cf65",
-      "implementation-summary.md": "e1cc3cd9f4caab4692fece26870a89b3a077ebf2bee891e35633db6055cfa5c6"
+      "tasks.md": "2b9bea562e1ef59d70509637ef74d2d8de17b4d461c15f98d6aab1064fc3e839",
+      "implementation-summary.md": "5d715928dda02b512b3e10e7a80d47f34f129cb26ee1df1af9f91460b9251517"
     },
     "last_active_at": null
   }

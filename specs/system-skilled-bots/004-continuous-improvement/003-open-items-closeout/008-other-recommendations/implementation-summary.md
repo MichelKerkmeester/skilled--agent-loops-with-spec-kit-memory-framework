@@ -118,7 +118,7 @@ Each item was confirmed against the code, then its test was written and run red 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The systemd units have not run on a real systemd host.** The goldens, the stand-in `systemctl` and BOT-181 prove the files and the calls. The `bots-systemd` CI job, which runs `systemd-analyze calendar` and `--user verify`, closes AC-003 on the coordinator's draft PR CI run (Q168).
+1. **The systemd units have been parsed by real systemd, not started by it.** The goldens, the stand-in `systemctl` and BOT-181 prove the files and the calls, and the `bots-systemd` CI job passed on draft PR #122 with `systemd-analyze calendar` and `--user verify` (AC-003, Q168). No timer has fired on a real Linux host.
 2. **No release exists yet.** `bots ui --download` refuses with `ui-download-failed` until child 010 runs the first publish after the main merge (Q166). A download also needs `gh` signed in, since the attestation is fetched from GitHub.
 3. **The x86_64 binary was not built locally.** That needs a rustup target install, which this lane may not do; the workflow builds it on macos-latest.
 4. **`BOTS_UI_BIN` skips `--download`.** With that test seam set, `bots ui --download` starts the named binary and downloads nothing. The review counted it as minor, and it is left as is.

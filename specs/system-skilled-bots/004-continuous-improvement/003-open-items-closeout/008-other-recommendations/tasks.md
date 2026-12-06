@@ -129,7 +129,7 @@ A task blocked on the operator (the first release publish) is recorded as held w
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met except the review row and the first-publish row. Open: AC-003 closes on the coordinator's draft PR CI run (Q168) and AC-006 on child 010's publish from `main` (Q166).
+- [ ] CHK-020 [P0] All acceptance criteria met except the review row and the first-publish row. AC-003 closed on the draft PR's `bots-systemd` job (Q168). Open: AC-006 closes on child 010's publish from `main` (Q166).
 - [x] CHK-021 [P0] Manual testing complete: eight PASS rows in `evidence/scenario-runs.md`.
 - [x] CHK-022 [P1] Edge cases tested: empty request text, a missing release target, no results in the report.
 - [x] CHK-023 [P1] Error scenarios validated: a tampered binary, no terminal, a held label, a malformed `injectionWarnings` list.

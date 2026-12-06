@@ -81,7 +81,7 @@ and findings belong here.
 | First release publish | Held | Q166 said yes; it runs in child 010 after the main merge |
 | Review r2 (PASS 0/0/3) | Done | `--source-ref refs/heads/main`, a 60-second gh timeout and the program-word-only ExecStart rewrite in CI; reds in `evidence/r2/` |
 | Review r1 (REVISE 0/1/7) | Done | All eight findings fixed with reds in `evidence/r1/`; BOT-181 and BOT-182 rerun PASS on stub and pi |
-| Linux CI row AC-003 | Held | Q168: closes on the coordinator's draft PR CI run after this child merges |
+| Linux CI row AC-003 | Done | Q168: the `bots-systemd` job passed on draft PR #122 at `d01cffff07f`, https://github.com/MichelKerkmeester/skilled_harness-for-spec-driven-loops/actions/runs/47629740487/job/146019285567 |
 
 ### Deviations and findings
 
