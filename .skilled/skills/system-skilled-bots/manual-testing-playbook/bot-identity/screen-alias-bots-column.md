@@ -1,7 +1,7 @@
 ---
 title: "BOT-170 -- The bots column and its compact tiles name a bot by its alias"
 description: "This scenario proves that the terminal screen's full bots column draws each bot by its alias, that the compact column's tiles are the shortest unique part of the alias, and that a bot with no alias keeps its id."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-170 -- The bots column and its compact tiles name a bot by its alias
@@ -26,7 +26,7 @@ The bots column is where an operator finds a bot at a glance. If it drew the id 
 - Real user request: `Show my bots by the nicknames I gave them in the bots column.`
 - Prompt: `Show my bots by the nicknames I gave them in the bots column.`
 - Expected execution process: build the world, open the screen at 140 columns, read the column, resize to 120 columns, read the tiles, exit, remove the world.
-- Expected signals: full column lines naming `helper`, `hal` and `pb-plain`, and compact tiles `HE`, `HA` and `P`.
+- Expected signals: a welcome block reading `helper · 3 bots ready` and `send to helper`, full column lines naming `helper`, `hal` and `pb-plain`, and compact tiles `HE`, `HA` and `P`.
 - Desired user-visible outcome: the operator reads each bot by the name they chose, in both column forms.
 - Pass/fail: PASS if both column forms name the aliases and the bot with none by its id. FAIL if any line or tile is built from `pb-chat` or `pb-hal`.
 
@@ -94,9 +94,14 @@ cd "$W/checkout" && "$W/pui"
 cd / && rm -rf "$W" && unset -f bot
 ```
 
+### Turn 0 -- the welcome block names the alias
+
+- Action: open the screen at 140 columns by 30 rows. It opens on the Chat tab on `pb-chat`, whose conversation is empty, so a welcome block stands in the transcript space. Copy it.
+- Expected: its heading reads `helper · 3 bots ready` and its first key line reads `type + Enter   send to helper`; neither names `pb-chat`.
+
 ### Turn 1 -- the full column names the aliases
 
-- Action: open the screen at 140 columns by 30 rows, press `Alt+1`, wait for the first read and copy the bots column at the left of the body.
+- Action: press `Alt+1`, wait for the first read and copy the bots column at the left of the body.
 - Expected: three bot lines whose names read `helper`, `hal` and `pb-plain`; no line reads `pb-chat` or `pb-hal`.
 
 ### Turn 2 -- the compact tiles come from the aliases
@@ -106,17 +111,18 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Expected
 
+- The welcome block reads `helper · 3 bots ready` and `send to helper`.
 - The full column names `helper`, `hal` and `pb-plain`.
 - The compact tiles read `HE`, `HA` and `P`.
 
 ### Evidence
 
-Copy the column at both widths. Name the variant, and for the external variant say that no run was dispatched, since the bots never run.
+Copy the welcome block and the column at both widths. Name the variant, and for the external variant say that no run was dispatched, since the bots never run.
 
 ### Pass / Fail
 
 - **Pass**: every expected line above holds in the variant run.
-- **Fail**: a line or tile is built from an id that has an alias, two tiles read the same, or a glyph falls outside the column.
+- **Fail**: the welcome block, a line or a tile is built from an id that has an alias, two tiles read the same, or a glyph falls outside the column.
 - **Skip**: no interactive terminal or tmux, `cargo` missing or the release build failing, the CLI refusing with `child-write-refused` or exit 3 because the run sits inside an AI session, or for the external variant `pi` missing, not logged in or the model never answering, naming the blocker
 
 ### Failure Triage
@@ -140,6 +146,7 @@ Copy the column at both widths. Name the variant, and for the external variant s
 | File | Role |
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/identity.rs` | `bot_alias`, `bot_name`, `bot_name_with_id`, `conversation_title` and `shown_title` |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | The welcome block's heading and send line |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/sidebar.rs` | `first_line` and `compact_lines` draw the shown name and its tile |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat/identity.rs` | The crate tests for the alias, the title and the rename |
 

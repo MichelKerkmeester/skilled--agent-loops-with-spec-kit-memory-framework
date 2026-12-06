@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.31.0
+version: 1.3.32.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -2108,7 +2108,7 @@ Verify the full bots column names each bot by its alias and the compact tiles ar
 #### Scenario Contract
 Prompt: `Show my bots by the nicknames I gave them in the bots column.`
 
-Expected signals: full column lines `helper`, `hal` and `pb-plain`, and compact tiles `HE`, `HA` and `P`.
+Expected signals: a welcome block reading `helper · 3 bots ready` and `send to helper`, full column lines `helper`, `hal` and `pb-plain`, and compact tiles `HE`, `HA` and `P`.
 
 #### Test Execution
 > **Feature File:** [BOT-170](bot-identity/screen-alias-bots-column.md)
