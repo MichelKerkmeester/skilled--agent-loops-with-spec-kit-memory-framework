@@ -60,14 +60,19 @@ import {
   checkPromptBudget,
   collectAllKnownSecrets,
   commonEnv,
+  DISPATCH_KILL_GRACE_MS,
   dispatchHeadless,
   finalAnswerText,
   findSecretLiteral,
   MIN_SECRET_LENGTH,
   parseDecisionMarker,
+  harnessSessionArgs,
+  harnessSessionHeld,
+  parseNoUpdateMarker,
   parseRememberMarker,
   READ_ONLY_UNCONFINED,
   runsOutsideCheckout,
+  sessionIdFor,
   VIBE_RUN_UNFINISHED,
   WORKING_PLACE_BRANCH_CLAUSE,
   WORKING_PLACE_FOLDER_MARKER,
@@ -83,11 +88,13 @@ import { SCHEDULED_FIRE_ENV } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { enqueueRequest } from './request-queue.js';
+import { buildRequest } from './request-record.js';
 import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledger.js';
 import { EXIT_CODES, REFUSAL_CAUSES, resolveBotContext } from './run-context.js';
 import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
 import { cronExpressions } from './routine.js';
-import { AWAITING_DECISION, readRunRecord, RESULT_EVENT_UNRECORDED, writeRunRecord } from './run-record.js';
+import { AWAITING_DECISION, POSTCHECK_FAILED, PROVIDER_UNAVAILABLE, readRunRecord, RESULT_EVENT_UNRECORDED, STALLED, STOPPED_BY_OPERATOR, streakExempt, writeRunRecord } from './run-record.js';
+import { readStopRequest, settleRunChild, stopFile } from './run-control.js';
 import { createSecretMatcher } from './secret-matcher.js';
 import { resolveSecret, secretEnvKey } from './secrets.js';
 import { loadSkills, renderSkillsPrompt, resolveSkillPins } from './skills.js';
@@ -114,13 +121,14 @@ import { readSwitch, setSwitch } from './switches.js';
 import type { ExecutorKind } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 import type { BotDefinition, Delivery } from './definition.js';
 import type { DeliverySenders } from './delivery.js';
-import type { CommandBuilder, DispatchOutcome, KnownSecrets, WorkingPlace } from './dispatch.js';
+import type { CommandBuilder, DispatchOutcome, KnownSecrets, SessionPhase, WorkingPlace } from './dispatch.js';
+import type { RunChild } from './run-control.js';
 import type { BotWorktree } from './isolation.js';
 import type { MemoryType } from './memory.js';
 import type { NeedsYouItem } from './needs-you.js';
 import type { RepoConfig, Result } from './repo-config.js';
 import type { BotContext, RefusalCause } from './run-context.js';
-import type { EvidenceLocations, FailureClass, HeldSlot, HonoredPosture, PostRunCause, RequestGrant, RunRecord, SkippedSlotSummary, UntilObservation, WorktreeEvidence } from './run-record.js';
+import type { EvidenceLocations, FailureClass, HarnessSession, HeldSlot, HonoredPosture, PostRunCause, RequestGrant, RunRecord, SkippedSlotSummary, UntilObservation, WorktreeEvidence } from './run-record.js';
 import type { LoadedSkill } from './skills.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -142,6 +150,7 @@ const STOP = lifecycleTaxonomy.STOP_REASONS;
 // only reads loads them without the runner. They stay exported here for the callers that already
 // read them from the runner.
 export { EXIT_CODES, REFUSAL_CAUSES, resolveBotContext };
+export { POSTCHECK_FAILED };
 export type { BotContext, RefusalCause };
 
 /** The text a precheck prints to signal a silent refusal. */
@@ -162,6 +171,10 @@ const LEASE_HEARTBEAT_TTL_MS = 10 * 60_000;
 const LEASE_HEARTBEAT_INTERVAL_MS = 15_000;
 const MINUTE_MS = 60_000;
 const WORKFLOW = 'system-skilled-bots';
+/** Failed exits whose record keeps the dispatch's detail, because the reason alone does not say what happened. */
+const DETAILED_EXITS: ReadonlySet<string> = new Set([PROVIDER_UNAVAILABLE, STOPPED_BY_OPERATOR, STALLED]);
+/** How often a run's control timer reads its stop request and its output log. */
+const CONTROL_POLL_MS = 1_000;
 
 /**
  * A manual run, a run drained from the request queue, the run that resumes
@@ -184,6 +197,11 @@ export type RunRequest =
       conversationId?: string | null;
       /** The idempotency key of the queued request, written on the record so a run names the event that started it. */
       eventKey?: string | null;
+      /**
+       * Present only when the request is run again as a recovery: the run a dead drain had started
+       * for it, or null when the evidence named no run.
+       */
+      recoveryOf?: string | null;
     }
   | {
       kind: 'resume';
@@ -200,6 +218,19 @@ export type RunRequest =
 
 /** The dispatch source a scheduled fire records. */
 export const SCHEDULE_SOURCE = 'schedule';
+
+/** The source of a request a routine queues to continue an unmet until, keyed `continue:<first run>:<count>:<previous run>`. */
+export const CONTINUE_SOURCE = 'continue';
+
+/** The series a continuation request belongs to, read from its key, or null for any other key. */
+function parseContinueKey(key: string | null | undefined): { root: string; count: number; previous: string } | null {
+  if (typeof key !== 'string') return null;
+  const parts = key.split(':');
+  if (parts.length !== 4 || parts[0] !== CONTINUE_SOURCE) return null;
+  const count = Number(parts[2]);
+  if (!Number.isInteger(count) || count < 1 || !isSafeSegment(parts[1] as string) || !isSafeSegment(parts[3] as string)) return null;
+  return { root: parts[1] as string, count, previous: parts[3] as string };
+}
 
 /** The variable a bot with `cursor: true` reads the cursor its last completed run printed from. Absent when no completed run printed one. */
 export const CURSOR_ENV = 'SKILLED_BOT_CURSOR';
@@ -230,6 +261,8 @@ export interface RunBotInput {
   precheckTimeoutMs?: number;
   /** How often the run refreshes its lease; only tests shorten it. */
   leaseHeartbeatMs?: number;
+  /** How often the run reads its stop request and its output log; only tests shorten it. */
+  controlPollMs?: number;
   /** Replaces sk-git's worktree numbering script; only tests point it at a stub. */
   namingScript?: string;
   /** Replaces the real delivery channel senders; tests always pass stubs. */
@@ -254,6 +287,8 @@ export interface LeaseSideFile {
   ownerPid: number;
   acquireNonce: string | null;
   seed: RecordSeed;
+  /** The executor child once it is spawned, so a later process can tell whether it still works after this run died. */
+  child?: RunChild;
 }
 
 /** The fields a run's record is built from. */
@@ -273,6 +308,8 @@ export interface RecordSeed {
   grant?: RequestGrant | null;
   /** Absent in a lease side file written before queued runs carried a slot. */
   firedSlot?: string | null;
+  /** The interrupted run of a recovery, null when unknown; absent on any other run. */
+  recoveryOf?: string | null;
   /** The queued request's event key. Absent in a lease side file written before runs carried it. */
   eventKey?: string | null;
   source: string;
@@ -288,6 +325,10 @@ export interface RecordSeed {
   failureStreak?: number | null;
   /** What a scheduled fire stood for; absent for every other run. */
   slot?: SlotFields | null;
+  /** True once a completed run's answer printed the no-update marker. */
+  noUpdate?: boolean;
+  /** The harness session the child runs in, for a kind that names one. */
+  harnessSession?: HarnessSession | null;
 }
 
 /** The slot fields a scheduled fire writes into its record. */
@@ -409,6 +450,7 @@ function buildRecord(
       firedSlot: seed.firedSlot ?? null,
       resumedItemId: seed.resumedItemId,
       eventKey: seed.eventKey ?? null,
+      ...(seed.recoveryOf !== undefined ? { recoveryOf: seed.recoveryOf } : {}),
       ...(seed.grant ? { grant: seed.grant } : {}),
     },
     dispatch: {
@@ -433,13 +475,15 @@ function buildRecord(
     posture: seed.posture,
     exit,
     evidence: seed.evidence,
-    delivery: resolveDeliveryEntries(seed.delivery ?? null, exit, seed.replyTarget ?? null, seed.failureStreak ?? null),
+    delivery: resolveDeliveryEntries(seed.delivery ?? null, exit, seed.replyTarget ?? null, seed.failureStreak ?? null, seed.noUpdate === true, seed.requestId !== null && seed.requestId !== undefined),
     actor: seed.actor ?? null,
     answeredBy: seed.answeredBy ?? null,
     until: extra.until ?? null,
     postRunCauses: extra.postRunCauses ?? [],
     // No workflow starts a run yet, so every record writes it as null.
     workflow: null,
+    ...(seed.noUpdate === true ? { noUpdate: true } : {}),
+    ...(seed.harnessSession !== undefined && seed.harnessSession !== null ? { harnessSession: seed.harnessSession } : {}),
   };
 }
 
@@ -824,6 +868,35 @@ function scanAnswer(known: KnownSecrets, answer: string): { text: string; names:
   return redactText(answer, forms, createSecretMatcher(forms.map((form) => form.value)));
 }
 
+/**
+ * The final answer of a recorded run, read back from its run folder for a reader such as
+ * `bots runs show`. The stdout log is the copy the post-run scan already redacted, and the
+ * decoded answer is checked again against every stored value, as the run itself checked it,
+ * because decoding a JSON stream can turn an escaped value back into the stored one.
+ *
+ * @returns The answer text, or null when the run left no output or the secret store does not read.
+ */
+export function readRunAnswer(stateRoot: string, record: RunRecord, env: NodeJS.ProcessEnv): string | null {
+  if (record.exit.reason !== (STOP.converged as string) && record.exit.reason !== AWAITING_DECISION) return null;
+  let output: string;
+  try {
+    output = readFileSync(join(record.evidence.runFolder, 'stdout.log'), 'utf8');
+  } catch {
+    return null;
+  }
+  const kind = record.posture.executorKind as ExecutorKind;
+  let decoded: string | null;
+  try {
+    decoded = finalAnswerText(kind, output);
+  } catch {
+    decoded = output;
+  }
+  if (decoded === null) return null;
+  const known = collectAllKnownSecrets(env, record.identity.repositoryPath, stateRoot, record.identity.repository);
+  if (!known.ok) return null;
+  return scanAnswer(known.value, decoded).text;
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 6. RUN
 // ───────────────────────────────────────────────────────────────────
@@ -978,6 +1051,42 @@ function placeWorkingLine(prompt: string, place: WorkingPlace): Result<string> {
   return { ok: true, value: lines.join('\n') };
 }
 
+/**
+ * The harness session of an interrupted run a recovery reopens. A record that names its session
+ * gives it when the kind and folder match. A run killed before its record was written has none,
+ * and its session id is the one derived from its run id, the same id it was started under.
+ */
+function recoveredHarnessSession(context: BotContext, interruptedRunId: string, kind: string, workDir: string): { kind: string; id: string; folder: string } | null {
+  if (!isSafeSegment(interruptedRunId)) return null;
+  const read = readRunRecord(context.stateRoot, context.identity, interruptedRunId);
+  if (!read.ok) return { kind, id: sessionIdFor(interruptedRunId), folder: workDir };
+  const session = read.value.record.harnessSession;
+  if (session === undefined) return null;
+  return { kind: session.kind, id: session.id, folder: read.value.record.evidence.worktreePath ?? read.value.record.identity.repositoryPath };
+}
+
+/**
+ * The continuation series a run belongs to: the key of the queued continuation it was, or, for
+ * the resume of a parked run, the series that parked run belonged to, or a series rooted at the
+ * parked run when it was the first of one. A resume therefore never starts a fresh count.
+ */
+function continuationSeries(context: BotContext, request: RunRequest, resumeItem: NeedsYouItem | null): { root: string; count: number } | null {
+  if (request.kind === 'queued') return request.source === CONTINUE_SOURCE ? parseContinueKey(request.eventKey) : null;
+  if (request.kind !== 'resume' || resumeItem === null) return null;
+  const parked = readRunRecord(context.stateRoot, context.identity, resumeItem.runId);
+  if (!parked.ok) return null;
+  return parseContinueKey(parked.value.record.request.eventKey) ?? { root: resumeItem.runId, count: 0 };
+}
+
+/** The harness session a parked run's child ran in and the folder it worked in, or null when its record names none. */
+function parkedHarnessSession(context: BotContext, parkedRunId: string): { kind: string; id: string; folder: string } | null {
+  const parked = readRunRecord(context.stateRoot, context.identity, parkedRunId);
+  if (!parked.ok) return null;
+  const session = parked.value.record.harnessSession;
+  if (session === undefined) return null;
+  return { kind: session.kind, id: session.id, folder: parked.value.record.evidence.worktreePath ?? parked.value.record.identity.repositoryPath };
+}
+
 function loadResumeItem(context: BotContext, botId: string, itemId: string): Result<NeedsYouItem> {
   if (!isSafeSegment(itemId)) return { ok: false, reason: 'item-id-invalid' };
   const item = readNeedsYouItem(context.stateRoot, context.identity, itemId);
@@ -1081,6 +1190,7 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     resumedItemId: request.kind === 'resume' ? request.itemId : null,
     firedSlot: request.kind === 'queued' ? request.firedSlot : null,
     eventKey: request.kind === 'queued' ? request.eventKey ?? null : null,
+    ...(request.kind === 'queued' && request.recoveryOf !== undefined ? { recoveryOf: request.recoveryOf } : {}),
     source: request.kind === 'queued' ? request.source : request.kind === 'scheduled' ? SCHEDULE_SOURCE : request.kind,
     dispatchedAt: new Date().toISOString(),
     declared: definition?.budget ?? { maxIterations: 0, maxDurationMinutes: 0, timeoutSeconds: 0 },
@@ -1241,6 +1351,17 @@ async function runSeeded(
       null,
     );
   }
+  // A continuation goes on from the run it names. A newer run of the bot since then has already
+  // gone on from there, so the continuation is refused rather than repeat that work. Run ids sort
+  // by their start, and only a newer one counts: the run that queued this continuation records
+  // itself after queueing it, so a drain may read an older last run here.
+  const series = request.kind === 'queued' && request.source === CONTINUE_SOURCE ? parseContinueKey(request.eventKey) : null;
+  if (series !== null) {
+    const last = readRoutineState(context.stateRoot, context.identity, input.botId).state.lastRunId;
+    if (last !== null && last > series.previous) {
+      return refusalRecord(context.stateRoot, seed, 'continuation-superseded', `run ${last} is newer than run ${series.previous}`, null, null);
+    }
+  }
   // An answered question holds the bot's other unattended runs until its resume has run, so the
   // resume finds the lease free and no newer question in its way. A manual run is the operator's own.
   if (request.kind === 'scheduled' || request.kind === 'queued') {
@@ -1270,6 +1391,13 @@ async function runSeeded(
   // short and a run that dies without releasing it frees its bot within minutes
   // even when its pid is reused.
   const ttlMs = LEASE_HEARTBEAT_TTL_MS;
+  // A run that died can leave its executor child working in a group of its own, with nobody to end
+  // it. Its bot stays busy until that child is gone, or until the deadline its run would have
+  // enforced, when the child is ended the way a timeout ends it.
+  const leftover = await settleRunChild(`${lease}.run.json`);
+  if (leftover.state === 'working' && leftover.child !== null) {
+    return refusalRecord(context.stateRoot, seed, 'lease-held', `held by pid ${leftover.child.pid}, the child of a run that died`, null, null);
+  }
   const acquired = acquireLoopLock(lease, {
     ownerPid: process.pid,
     ...(ownStartToken() !== null ? { ownerStartToken: ownStartToken() as string } : {}),
@@ -1540,6 +1668,7 @@ async function runSeeded(
         memoryBlocks: memory.map(({ block }) => block),
         skillBlocks: renderSkillsPrompt(context.skilledTree, loadedSkills),
         requestPrompt,
+        recovery: request.kind === 'queued' && request.recoveryOf !== undefined ? { runId: request.recoveryOf } : null,
         conversation: conversationRequest,
       });
       if (!built.ok) {
@@ -1569,12 +1698,67 @@ async function runSeeded(
       treeOriginal = treeCopy.value.treeOriginal;
     }
 
+    // A kind that can name its harness session runs in one of its own, and a resumed run reopens the
+    // session its parked run left, in the same folder, while the harness still holds it. Anything
+    // else starts cold, which is the resumed prompt alone.
+    let session: { id: string; phase: SessionPhase } | undefined;
+    if (harnessSessionArgs(kind, runId, 'start') !== null) {
+      const recovering = request.kind === 'queued' ? request.recoveryOf ?? null : null;
+      // A recovery reopens the session of the run it recovers, so the child sees what that run had done.
+      const parkedSession = resumeItem !== null
+        ? parkedHarnessSession(context, resumeItem.runId)
+        : recovering !== null ? recoveredHarnessSession(context, recovering, kind, workDir) : null;
+      const reopen = parkedSession !== null
+        && parkedSession.kind === kind
+        && parkedSession.folder === workDir
+        && harnessSessionHeld(kind, parkedSession.id, env);
+      session = reopen ? { id: parkedSession.id, phase: 'resume' } : { id: sessionIdFor(runId), phase: 'start' };
+      seed.harnessSession = { kind, id: session.id, resumed: reopen };
+    }
+
     mkdirSync(evidence.receiptDir as string, { recursive: true, mode: STATE_DIR_MODE });
     seed.dispatchedAt = new Date().toISOString();
     observe(seed, 'dispatching', 'running', { model: posture.value.posture.model, sandbox: posture.value.posture.sandbox });
+    // The control timer reads two things while the child works: a stop request an operator wrote
+    // beside the lease for this run, and, for a bot that declares a stall bound, how long the
+    // child has written nothing, neither to its output log nor to stderr. Either ends the child's group through the abort signal,
+    // and the run is recorded under its own reason rather than as the crash the kill would read as.
+    const control = new AbortController();
+    let ended: { reason: string; class: FailureClass; detail: string } | null = null;
+    const asked = readStopRequest(lease, runId);
+    if (asked !== null) ended = { reason: STOPPED_BY_OPERATOR, class: 'operator', detail: `by ${asked.by}` };
+    const stallMs = definition.stallMinutes === null ? null : definition.stallMinutes * minuteMs;
+    const stdoutLog = join(runFolderPath, 'stdout.log');
+    let lastSize = -1;
+    let lastGrowth = Date.now();
+    const controlTimer = setInterval(() => {
+      if (ended !== null) return;
+      const stop = readStopRequest(lease, runId);
+      if (stop !== null) {
+        ended = { reason: STOPPED_BY_OPERATOR, class: 'operator', detail: `by ${stop.by}` };
+        control.abort();
+        return;
+      }
+      if (stallMs === null) return;
+      let size = 0;
+      try {
+        size = statSync(stdoutLog).size;
+      } catch {
+        size = 0;
+      }
+      if (size !== lastSize) {
+        lastSize = size;
+        lastGrowth = Date.now();
+      } else if (Date.now() - lastGrowth >= stallMs) {
+        ended = { reason: STALLED, class: 'environment', detail: `no output for ${Math.round((Date.now() - lastGrowth) / 1000)} s` };
+        control.abort();
+      }
+    }, input.controlPollMs ?? CONTROL_POLL_MS);
+    controlTimer.unref();
     let outcome: DispatchOutcome;
     try {
-      outcome = await dispatchHeadless({
+      // A stop that landed before the child started ends the run here, with no child.
+      outcome = ended !== null ? { clean: false, reason: null, detail: null, class: null, runnerExit: 0, stdout: '', stderr: '', elapsedMs: 0, dispatched: false } : await dispatchHeadless({
         executor: posture.value.executor,
         prompt,
         cwd: workDir,
@@ -1588,10 +1772,37 @@ async function runSeeded(
         extraEnv: { UTCP_CONFIG_FILE: utcp.value.path, ...secretEnv, ...cursorEnv },
         ...(input.buildCommand !== undefined ? { buildCommand: input.buildCommand } : {}),
         ...(input.guard !== undefined ? { guard: input.guard } : {}),
+        ...(session !== undefined ? { session } : {}),
+        abortSignal: control.signal,
+        // A child that reports on stderr is working even while its stdout log stands still.
+        onActivity: () => {
+          lastGrowth = Date.now();
+        },
+        // The child outlives this process if it dies, so the side file names it for the drain that comes next.
+        // The child is named before its start token is read, because that read runs `ps` and can
+        // take seconds: a run that dies inside it has still left the child where a drain looks. A
+        // child with no token is judged by its group alone, which only a live group passes.
+        onSpawn: (pid) => {
+          const deadline = new Date(Date.now() + boundSeconds * 1000 + DISPATCH_KILL_GRACE_MS).toISOString();
+          const record = (startToken: string | null): void => {
+            const child: RunChild = { pid, pgid: pid, startToken, deadline };
+            try {
+              writeStateAtomic(sidePath, { ownerPid: process.pid, acquireNonce: nonce, seed, child } satisfies LeaseSideFile);
+            } catch {
+              // A side file that cannot be rewritten keeps its last form, and the run goes on.
+            }
+          };
+          record(null);
+          const startToken = processStartToken(pid);
+          if (startToken !== null) record(startToken);
+        },
       });
     } finally {
+      clearInterval(controlTimer);
       if (tree !== null && treeOriginal !== undefined) restoreTreeUtcpConfig(tree.path, treeOriginal);
     }
+    const why = ended as { reason: string; class: FailureClass; detail: string } | null;
+    if (why !== null) outcome = { ...outcome, clean: false, reason: why.reason, class: why.class, detail: why.detail };
 
     // The builder resolved the agent a read-only OpenCode child would run and found a
     // write action left open, so no child was started: a refusal, not a failed run.
@@ -1613,6 +1824,8 @@ async function runSeeded(
     // and so does a Vibe run whose own record says it did not finish.
     const stopped = outcome.reason === 'timeout'
       || outcome.reason === 'maxDurationReached'
+      || outcome.reason === STOPPED_BY_OPERATOR
+      || outcome.reason === STALLED
       || outcome.reason === VIBE_RUN_UNFINISHED
       || outcome.runnerExit !== 0;
     const decoded = outcome.dispatched && !stopped ? finalAnswerText(kind, outcome.stdout) : null;
@@ -1735,9 +1948,23 @@ async function runSeeded(
     } else if (outcome.clean) {
       exit = { reason: STOP.converged as string, class: null, needsYouItemId: null, refusal: null };
       result = { kind: 'completed', runId, recordPath: null, answer };
+      // A run that says it succeeded is checked by the bot's own postcheck, in the folder it worked in, with
+      // the precheck's environment and bound. Only the exit code counts. A failed check is the bot's failure
+      // and counts toward the streak; the work it did stays on disk, so its request is never run again.
+      if (definition.postcheck !== null) {
+        const checked = await runPrecheck(definition.postcheck, workDir, env, input.precheckTimeoutMs ?? PRECHECK_TIMEOUT_MS);
+        const passed = checked === null || checked.cause === 'precheck-silent';
+        if (!passed) {
+          exit = { reason: POSTCHECK_FAILED, class: 'author', needsYouItemId: null, refusal: null, detail: checked.detail };
+          result = { kind: 'failed', reason: POSTCHECK_FAILED, class: 'author', runId, recordPath: null, recursionGuard: false };
+        }
+        observe(seed, 'postcheck', passed ? 'passed' : 'failed', passed ? {} : { detail: checked.detail });
+      }
+      // A completed run that found nothing worth telling keeps quiet to its targets, and its record says so.
+      if (result.kind === 'completed' && answer !== null && parseNoUpdateMarker(answer)) seed.noUpdate = true;
     } else {
       const reason = outcome.reason ?? 'error';
-      exit = { reason, class: outcome.class, needsYouItemId: null, refusal: null };
+      exit = { reason, class: outcome.class, needsYouItemId: null, refusal: null, ...(DETAILED_EXITS.has(reason) && outcome.detail !== null ? { detail: outcome.detail } : {}) };
       result = { kind: 'failed', reason, class: outcome.class, runId, recordPath: null, recursionGuard: outcome.runnerExit === EXIT_CODES.recursionGuard };
     }
 
@@ -1857,10 +2084,30 @@ async function runSeeded(
         setSwitch(context.stateRoot, context.identity, input.botId, 'completed');
       }
       observe(seed, 'until-check', met ? 'met' : 'not-met', checked !== null && !met ? { detail: checked.detail } : {});
+      // An unmet until with a continue count queues the next run of its series now rather than at the next
+      // slot. The key names the series and the count, so a series is queued at most once per count.
+      const continues = definition.routine?.continues ?? null;
+      if (!met && continues !== null) {
+        const current = continuationSeries(context, request, resumeItem);
+        const next = { root: current?.root ?? runId, count: (current?.count ?? 0) + 1 };
+        if (next.count <= continues) {
+          const built = buildRequest({
+            workflowId: input.botId,
+            source: CONTINUE_SOURCE,
+            key: `${CONTINUE_SOURCE}:${next.root}:${next.count}:${runId}`,
+            origin: `run:${runId}`,
+            target: { identity: context.identity, path: context.checkoutRoot },
+          });
+          const sent = built.ok ? enqueueRequest(context.stateRoot, built.value) : built;
+          observe(seed, 'until-continue', sent.ok ? 'queued' : 'refused', sent.ok ? { request: sent.value.requestId, count: next.count } : { reason: sent.reason });
+        }
+      }
     }
     // The streak is read only for a failed run, so a fire that completes or is refused never lists the records.
     let failureCount = 0;
-    if (result.kind === 'failed') {
+    // An operator's stop, a stall and a queued run's provider outage are not the bot's failure, so none counts or tells anyone about a streak.
+    const counted = result.kind === 'failed' && !streakExempt(result.reason, request.kind === 'queued' || request.kind === 'resume');
+    if (counted) {
       failureCount = failureStreak(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold) + 1;
       // A first notice that never went out leaves the streak untold, so this failure tells its targets again.
       const told = failureCount > 1 && streakWasTold(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold);
@@ -1884,7 +2131,7 @@ async function runSeeded(
     );
     // The streak counts this run, so the rule is read after its record is written. A refused
     // evaluation leaves the bot running, which is the side a later failed run repairs.
-    if (result.kind === 'failed') {
+    if (counted) {
       const fatigue = evaluateFatigue({
         stateRoot: context.stateRoot,
         identity: context.identity,
@@ -1925,6 +2172,12 @@ async function runSeeded(
     return closeThrownRun(context.stateRoot, seed, nonce, error);
   } finally {
     if (heartbeat !== null) clearInterval(heartbeat);
+    try {
+      // A stop request names one run, so this run's own is removed with it and no later run reads it.
+      if (readStopRequest(lease, runId) !== null) rmSync(stopFile(lease), { force: true });
+    } catch {
+      // A stop file left behind names a run that has ended, so no later run reads it as its own.
+    }
     try {
       rmSync(sidePath, { force: true });
     } catch {

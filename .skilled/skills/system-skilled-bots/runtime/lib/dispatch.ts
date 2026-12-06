@@ -14,6 +14,7 @@
 // hits its bound ends with every process its CLI started, and the runner's
 // lease heartbeat keeps landing while the child works.
 
+import { createHash } from 'node:crypto';
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -27,6 +28,7 @@ import {
 } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 
 import { ANSWER_SOURCE } from './request-record.js';
+import { PROVIDER_UNAVAILABLE } from './run-record.js';
 import { createSecretMatcher } from './secret-matcher.js';
 import { knownSecretValues } from './secrets.js';
 
@@ -54,6 +56,12 @@ export const OPTION_MARKER = '[OPTION] ';
 
 /** The line a child prints to propose one fact for its memory, naming the fact's type first. */
 export const REMEMBER_MARKER = '[REMEMBER] ';
+
+/** The line a child prints when it looked and found nothing worth telling, so its targets hear nothing. */
+export const NO_UPDATE_MARKER = '[NO-UPDATE]';
+
+/** The evidence word on the no-send entry of a run that printed the no-update marker. */
+export const NO_UPDATE_EVIDENCE = 'no-update';
 
 /** The failure of a Vibe child that exited 0 while its export record says it did not finish. */
 export const VIBE_RUN_UNFINISHED = 'vibe-run-unfinished';
@@ -160,6 +168,72 @@ export interface DispatchInput {
   buildCommand?: CommandBuilder;
   /** Replaces the process-ancestry and lockfile reads of the recursion guard. */
   guard?: { ancestryCmdlines?: string[]; statePaths?: string[] };
+  /** The harness session the child runs in: a new one under this id, or the one an earlier run left. Absent for a kind with no session flag. */
+  session?: { id: string; phase: SessionPhase };
+  /** Ends the child early; the caller names why. */
+  abortSignal?: AbortSignal;
+  /** Called whenever the child writes to stderr, so a stall watch counts that as work. */
+  onActivity?: () => void;
+  /** Called with the child's pid once it is spawned; the child leads its own process group. */
+  onSpawn?: (pid: number) => void;
+}
+
+/** Whether a run starts a harness session of its own or reopens the one an earlier run left. */
+export type SessionPhase = 'start' | 'resume';
+
+/**
+ * The executor kinds that let the caller name the harness session on the command line, so a run
+ * that parked a question can be resumed in the session that still holds its work. Pi creates the
+ * session under the id when none exists and reopens it when one does, so one flag serves both.
+ * Claude takes a new id on start and the same id on resume. Every other kind starts cold.
+ */
+const SESSION_FLAGS: Partial<Record<ExecutorKind, { start: string; resume: string; place: 'before-prompt' | 'end' }>> = {
+  'cli-pi': { start: '--session-id', resume: '--session-id', place: 'before-prompt' },
+  'cli-claude-code': { start: '--session-id', resume: '--resume', place: 'end' },
+};
+
+/** The session id a run's child gets: a version 4 shaped UUID made from the run id, so it is the same every time it is asked for. */
+export function sessionIdFor(runId: string): string {
+  const hex = createHash('sha256').update(`skilled-bot-session:${runId}`).digest('hex');
+  const variant = ((parseInt(hex.slice(16, 17), 16) & 0x3) | 0x8).toString(16);
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
+/** The arguments that start or reopen a harness session, or null for a kind that cannot name one. */
+export function harnessSessionArgs(kind: string, id: string, phase: SessionPhase): string[] | null {
+  const flags = SESSION_FLAGS[kind as ExecutorKind];
+  if (flags === undefined) return null;
+  return [phase === 'start' ? flags.start : flags.resume, id];
+}
+
+/**
+ * Whether the harness still holds a session it could reopen. Pi makes a missing session under its
+ * id, so a resume never fails there. Claude keeps a transcript per session under the user's
+ * projects folder, and a resume of one it no longer has would fail the run, so the runner falls
+ * back to a cold prompt unless the transcript is there.
+ */
+export function harnessSessionHeld(kind: string, id: string, env: NodeJS.ProcessEnv): boolean {
+  if (kind === 'cli-pi') return true;
+  if (kind !== 'cli-claude-code') return false;
+  const home = env.HOME;
+  if (home === undefined || home === '') return false;
+  const projects = join(home, '.claude', 'projects');
+  let folders: string[];
+  try {
+    folders = readdirSync(projects);
+  } catch {
+    return false;
+  }
+  return folders.some((folder) => existsSync(join(projects, folder, `${id}.jsonl`)));
+}
+
+/** A built command with the session arguments in the place its kind reads them. */
+function withSessionArgs(kind: string, built: BuiltCommand, session: { id: string; phase: SessionPhase }): BuiltCommand {
+  const flags = SESSION_FLAGS[kind as ExecutorKind];
+  const extra = harnessSessionArgs(kind, session.id, session.phase);
+  if (flags === undefined || extra === null) return built;
+  if (flags.place === 'end' || built.args.length === 0) return { ...built, args: [...built.args, ...extra] };
+  return { ...built, args: [...built.args.slice(0, -1), ...extra, built.args.at(-1) as string] };
 }
 
 const requireCjs = createRequire(import.meta.url);
@@ -464,6 +538,17 @@ export function checkPromptBudget(prompt: string, block = 'resume', conversation
 }
 
 /**
+ * The fixed line a recovery run reads: what it recovers and that it checks before it acts. A null
+ * run id means the evidence that the request had started named no run, and the line says so.
+ */
+export function recoveryLine(interruptedRunId: string | null): string {
+  const which = interruptedRunId === null
+    ? 'an earlier run of the same request, whose run id is unknown, which a dead drain had started'
+    : `run ${interruptedRunId}, which a dead drain had started for the same request`;
+  return `This run recovers ${which} and which may have done part of the work. Before you change anything, check what that run already did, such as files written, commits, messages sent or tickets opened, and do not repeat an action that already happened. Then finish what is left.`;
+}
+
+/**
  * The prompt one bot run is dispatched with. The exemption and the decision
  * rule sit in the prompt as well as the environment, because a child that
  * stops to ask and exits 0 would otherwise read as a clean run.
@@ -502,6 +587,8 @@ export function buildBotPrompt(input: {
   requestSource?: string | null;
   /** True for a request that carries a conversation block, which is the only prompt the budget may cut. */
   conversation?: boolean;
+  /** Set for a recovery run: the interrupted run, or null when it is unknown, so the prompt tells it to check what already happened. */
+  recovery?: { runId: string | null } | null;
 }): Result<string> {
   const blocks: Array<{ name: string; lines: string[] }> = [
     {
@@ -535,6 +622,13 @@ export function buildBotPrompt(input: {
       lines: [
         `If you reach a decision only a person can make, print one line that starts with ${DECISION_MARKER.trim()} followed by the question, then optionally one ${OPTION_MARKER.trim()} line per choice, and stop. Do not guess.`,
       ],
+    },
+    {
+      name: 'recovery',
+      lines:
+        input.recovery !== undefined && input.recovery !== null
+          ? ['', recoveryLine(input.recovery.runId)]
+          : [],
     },
     { name: 'body', lines: ['', input.body] },
     {
@@ -705,6 +799,15 @@ export function parseRememberMarker(output: string): RememberSignal {
   return { kind: 'remember', type: rest.slice(0, split), fact: rest.slice(split).trim() };
 }
 
+/**
+ * Whether a child's final answer says it found nothing worth telling: a line that starts
+ * with the no-update marker. The text after the marker is the child's note and stays in
+ * the answer, so the next run's reader can compare against it.
+ */
+export function parseNoUpdateMarker(output: string): boolean {
+  return output.split(/\r?\n/).some((line) => line.startsWith(NO_UPDATE_MARKER));
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 5. DISPATCH
 // ───────────────────────────────────────────────────────────────────
@@ -735,19 +838,28 @@ export const lineageCommandBuilder: CommandBuilder = ({ executor, prompt, env, c
   };
 };
 
-function readFailureRows(stateLogPath: string): Array<{ reason: string }> {
+/** One failure row the audited runner wrote: its reason and, when it matched one, the provider outage marker. */
+interface FailureRow {
+  reason: string;
+  matchedMarker: string | null;
+}
+
+function readFailureRows(stateLogPath: string): FailureRow[] {
   let text: string;
   try {
     text = readFileSync(stateLogPath, 'utf8');
   } catch {
     return [];
   }
-  const rows: Array<{ reason: string }> = [];
+  const rows: FailureRow[] = [];
   for (const line of text.split('\n')) {
     if (line.trim() === '') continue;
     try {
-      const row = JSON.parse(line) as { event?: unknown; reason?: unknown };
-      if (row.event === 'dispatch_failure' && typeof row.reason === 'string') rows.push({ reason: row.reason });
+      const row = JSON.parse(line) as { event?: unknown; reason?: unknown; executorUnavailable?: unknown; matchedMarker?: unknown };
+      if (row.event === 'dispatch_failure' && typeof row.reason === 'string') {
+        const marked = row.executorUnavailable === true && typeof row.matchedMarker === 'string' && row.matchedMarker !== '';
+        rows.push({ reason: row.reason, matchedMarker: marked ? row.matchedMarker as string : null });
+      }
     } catch {
       // A torn line is not a failure row.
     }
@@ -861,6 +973,8 @@ async function dispatchInLineage(input: DispatchInput, lineageDir: string | null
     };
   }
 
+  if (input.session !== undefined) built = withSessionArgs(input.executor.kind, built, input.session);
+
   // The caller's keys travel with the kind's own, and the gate is told which ones the caller named.
   const dispatchEnv = { ...(built.env ?? {}), ...(input.extraEnv ?? {}) };
   const callerKeys = Object.keys(input.extraEnv ?? {});
@@ -893,6 +1007,9 @@ async function dispatchInLineage(input: DispatchInput, lineageDir: string | null
       stderr = text;
     },
     timeoutGraceMs: DISPATCH_KILL_GRACE_MS,
+    ...(input.abortSignal !== undefined ? { abortSignal: input.abortSignal } : {}),
+    ...(input.onActivity !== undefined ? { onStderrActivity: input.onActivity } : {}),
+    ...(input.onSpawn !== undefined ? { onSpawn: input.onSpawn } : {}),
   });
   const elapsedMs = Date.now() - started;
 
@@ -911,6 +1028,11 @@ async function dispatchInLineage(input: DispatchInput, lineageDir: string | null
       }
     }
     return { clean: true, reason: null, detail: null, class: null, runnerExit, stdout, stderr, elapsedMs, dispatched: true };
+  }
+  // A provider outage, a rate limit or an empty quota is the provider's fault, not the bot's, so it
+  // keeps its own reason and the marker the runner matched. A timeout keeps its own class first.
+  if (last.reason !== 'timeout' && last.matchedMarker !== null) {
+    return { clean: false, reason: PROVIDER_UNAVAILABLE, detail: last.matchedMarker, class: 'environment', runnerExit, stdout, stderr, elapsedMs, dispatched: true };
   }
   if (last.reason === 'timeout') {
     return input.boundIsBudget

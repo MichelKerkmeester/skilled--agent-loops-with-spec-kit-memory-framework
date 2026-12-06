@@ -14,6 +14,8 @@ trigger: {kind: manual}
 #   does: act
 #   until: the report is filed
 #   until_check: test -f reports/nightly.md
+#   continue: 3
+# continue, from 1 to 10, queues that many follow-on runs while until_check is not met. It needs until_check.
 # An event start may stand in place of the cron start: a source, the event types it takes and one field
 # that must equal a value. clickup is the one source, and any other is refused by name. It renders no schedule, the queue feeds it.
 #     - {kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}
@@ -46,6 +48,15 @@ skills: []
 # Command run first. A non-zero exit or [SILENT] output skips the run. Default: none.
 # A workflow step in bots/<workflow-id>.workflow.yaml that names this bot names this same precheck, or the checker fails the step.
 precheck: null
+# Command run in the working folder after a clean run. A non-zero exit records the run as postcheck-failed. Default: none.
+# postcheck: npm test
+# Minutes without output after which a run is ended as stalled. Output is the child's stdout or stderr, and a stall
+# stays out of the failure streak. cli-pi, cli-cursor, cli-devin and cli-mistral-vibe write nothing until they end,
+# so the key is refused for them. Default: none.
+# stall_minutes: 30
+# Default: false. true runs a request again when the drain that started its run died, at most twice a day, and tells
+# the run it recovers the interrupted one so it checks what already happened before it acts.
+# recovery: true
 # Spec folder bound before dispatch. Default: none.
 spec_folder: null
 version: 1.0.0.0

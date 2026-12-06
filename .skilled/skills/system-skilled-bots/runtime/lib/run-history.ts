@@ -14,9 +14,11 @@
 // unknown cost stays null the whole way through, because a cost that was
 // never measured must not read as a free run.
 
+import { readRunRecord } from './run-record.js';
+import { isSafeSegment } from './state-root.js';
 import { identityKeys, readRecords } from './status-index.js';
 
-import type { RunRecord } from './run-record.js';
+import type { DeliveryEntry, RunRecord } from './run-record.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES
@@ -105,4 +107,83 @@ export function formatRunLine(entry: RunHistoryEntry): string {
   const duration = entry.durationMinutes === null ? 'duration -' : `duration ${Number(entry.durationMinutes.toFixed(1))}m`;
   const cost = entry.costUsd === null ? 'cost -' : `cost $${Number(entry.costUsd.toFixed(4))}`;
   return [entry.dispatchedAt, entry.identity, entry.botId, entry.runId, entry.exitReason, duration, cost].join('\t');
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. ONE RUN
+// ───────────────────────────────────────────────────────────────────
+
+/** What one run did, as `bots runs show` prints it. */
+export interface RunDetail {
+  identity: string;
+  botId: string;
+  runId: string;
+  source: string;
+  dispatchedAt: string;
+  exit: { reason: string; class: string | null; detail: string | null; refusal: string | null };
+  durationMinutes: number | null;
+  costUsd: number | null;
+  noUpdate: boolean;
+  delivery: DeliveryEntry[];
+  runFolder: string;
+  /** A tree the run kept, with its branch and what changed in it; null when the run kept none. */
+  worktree: { path: string; branch: string | null; keptReason: string | null; diffStat: string | null } | null;
+  /** The run's final answer, from the copy the post-run scan redacted and checked again; null when there is none. */
+  answer: string | null;
+}
+
+/** The record of one run, looked up by its id in one identity, or across every identity when none is named; null when none holds it. */
+export function findRunRecord(stateRoot: string, runId: string, identity: string | null = null): RunRecord | null {
+  if (!isSafeSegment(runId)) return null;
+  if (identity !== null) {
+    const read = readRunRecord(stateRoot, identity, runId);
+    return read.ok ? read.value.record : null;
+  }
+  for (const key of identityKeys(stateRoot)) {
+    const read = readRunRecord(stateRoot, decodeURIComponent(key), runId);
+    if (read.ok) return read.value.record;
+  }
+  return null;
+}
+
+/** The detail of one run from its record, the answer and the diff stat a caller read. */
+export function runDetail(record: RunRecord, answer: string | null, diffStat: string | null): RunDetail {
+  const tree = record.evidence.worktree;
+  const kept = tree !== undefined && tree !== null && tree.disposition === 'kept' && record.evidence.worktreePath !== null;
+  return {
+    identity: record.identity.repository,
+    botId: record.identity.botId,
+    runId: record.identity.runId,
+    source: record.dispatch.source,
+    dispatchedAt: record.dispatch.dispatchedAt,
+    exit: { reason: record.exit.reason, class: record.exit.class, detail: record.exit.detail ?? null, refusal: record.exit.refusal?.cause ?? null },
+    durationMinutes: record.budget.measured.elapsedMinutes,
+    costUsd: record.budget.measured.costUsd,
+    noUpdate: record.noUpdate === true,
+    delivery: record.delivery,
+    runFolder: record.evidence.runFolder,
+    worktree: kept ? { path: record.evidence.worktreePath as string, branch: record.evidence.branch, keptReason: tree?.keptReason ?? null, diffStat } : null,
+    answer,
+  };
+}
+
+/** The detail as terminal lines: one fact per line, then the answer under its own heading. */
+export function formatRunDetail(detail: RunDetail): string[] {
+  const duration = detail.durationMinutes === null ? '-' : `${Number(detail.durationMinutes.toFixed(1))}m`;
+  const cost = detail.costUsd === null ? '-' : `$${Number(detail.costUsd.toFixed(4))}`;
+  const lines = [
+    `run ${detail.runId}`,
+    `bot ${detail.botId} (${detail.identity})`,
+    `dispatched ${detail.dispatchedAt} from ${detail.source}`,
+    `exit ${detail.exit.reason}${detail.exit.class !== null ? ` class ${detail.exit.class}` : ''}${detail.exit.refusal !== null ? ` refused ${detail.exit.refusal}` : ''}${detail.exit.detail !== null ? `: ${detail.exit.detail}` : ''}`,
+    `duration ${duration} cost ${cost}${detail.noUpdate ? ' no update' : ''}`,
+  ];
+  for (const entry of detail.delivery) lines.push(`delivery ${entry.channel} ${entry.target} ${entry.state}${entry.evidence !== null ? ` ${entry.evidence}` : ''}`);
+  if (detail.worktree !== null) {
+    lines.push(`worktree ${detail.worktree.path} branch ${detail.worktree.branch ?? '-'} kept ${detail.worktree.keptReason ?? '-'}${detail.worktree.diffStat !== null ? `: ${detail.worktree.diffStat}` : ''}`);
+  }
+  lines.push(`run folder ${detail.runFolder}`);
+  lines.push(detail.answer === null ? 'answer: none' : 'answer:');
+  if (detail.answer !== null) lines.push(...detail.answer.split(/\r?\n/));
+  return lines;
 }

@@ -301,6 +301,19 @@ type RunAuditedExecutorCommandInput = {
   // the stream, so a caller that keeps it names the path; without one the runner uses a
   // temporary file it removes once the stream has been read.
   stdoutLogPath?: string;
+  // Ends a running child early, read only by the asynchronous runner. When it fires, the
+  // child's group gets SIGTERM and, after the grace, SIGKILL, the same way a timeout ends it,
+  // and the run is recorded by how the child exited. The caller knows why it aborted, so it
+  // names the reason itself.
+  abortSignal?: AbortSignal;
+  // Called on every stderr chunk the child writes, read only by the asynchronous runner. Stderr
+  // is otherwise held whole until the child settles, so a caller that watches for a silent child
+  // learns from this that one writing only to stderr is still working.
+  onStderrActivity?: () => void;
+  // Called once with the child's pid as soon as the asynchronous runner has spawned it. The child
+  // leads its own process group, so a caller that may die before the child can record the pid and
+  // let a later process tell whether that group still works.
+  onSpawn?: (pid: number) => void;
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -1832,6 +1845,15 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
     // Capture the real child pid before any handler runs; on spawn failure it may
     // be undefined, in which case the COMPLETION records a null pid (no child).
     const childPid = typeof child.pid === 'number' ? child.pid : null;
+    if (childPid !== null && input.onSpawn !== undefined) {
+      // A throw here would reject the run with the child already detached and no exit or timeout
+      // handler attached, so nobody would wait for or end it. The caller's note is best effort.
+      try {
+        input.onSpawn(childPid);
+      } catch (error: unknown) {
+        process.stderr.write(`[executor-audit] spawn callback failed: ${error instanceof Error ? error.message : String(error)}\n`);
+      }
+    }
 
     const writeCompletionOnce = (status: number | null, signal: NodeJS.Signals | null): void => {
       if (completionWritten || !receiptCtx) {
@@ -1981,6 +2003,23 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       }, graceMs);
     }, timeoutMs);
 
+    // An abort ends the group the way a timeout does, without marking the run timed out.
+    let aborted = false;
+    const onAbort = (): void => {
+      if (aborted || settled) return;
+      aborted = true;
+      killProcessGroup(child.pid, 'SIGTERM');
+      if (graceTimer === undefined) {
+        graceTimer = setTimeout(() => {
+          killProcessGroup(child.pid, 'SIGKILL');
+        }, graceMs);
+      }
+    };
+    if (input.abortSignal !== undefined) {
+      if (input.abortSignal.aborted) onAbort();
+      else input.abortSignal.addEventListener('abort', onAbort, { once: true });
+    }
+
     // A child that exits without reading its whole prompt closes the pipe under the write,
     // and the EPIPE that follows would end this process. The child's exit status already
     // says how the run ended, so the write error itself is dropped.
@@ -1993,6 +2032,7 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
     // The cap bounds what this process holds for a chatty child, the same cap the
     // blocking runner gives the stream it captures.
     child.stderr?.on('data', (chunk: Buffer) => {
+      input.onStderrActivity?.();
       if (stderrBytes >= 10 * 1024 * 1024) {
         return;
       }
@@ -2023,6 +2063,7 @@ export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecut
       }
       settled = true;
       clearTimeout(timeoutTimer);
+      input.abortSignal?.removeEventListener('abort', onAbort);
       // A timed-out leader can die on SIGTERM while a child of its own ignores it, so the
       // grace timer is left to send the group its SIGKILL. It keeps this process alive until
       // it fires, so a caller with nothing left to do still ends that child before it exits.

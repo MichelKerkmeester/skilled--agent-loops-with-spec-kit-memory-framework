@@ -91,12 +91,18 @@ export interface BotDefinition {
   memory: boolean;
   /** Whether a cron bot is handed the value of the last `[CURSOR] <value>` line its last completed run printed. Absent reads as false. */
   cursor: boolean;
+  /** Whether a request whose drain died after its run had started is run again as a recovery, at most twice a day. Absent reads as false. */
+  recovery: boolean;
   /** The skill folders whose SKILL.md this bot's prompt carries, in list order. Absent reads as none. */
   skills: string[];
   delivery: Delivery;
   posture: Posture;
   /** Command whose non-zero exit or `[SILENT]` output skips the run. */
   precheck: string | null;
+  /** Command run in the working folder after a completed run, whose non-zero exit turns the run into a failure. */
+  postcheck: string | null;
+  /** Minutes a run's child may write nothing to its output before the run is ended as stalled. Null means no watchdog. */
+  stallMinutes: number | null;
   /** Spec folder bound before dispatch. */
   specFolder: string | null;
   body: string;
@@ -113,6 +119,9 @@ export const DEFAULT_BUDGET: Readonly<Budget> = Object.freeze({
 });
 
 /** The runtime block a definition gets when it declares none. */
+/** Executor kinds whose child writes nothing on stdout or stderr until it ends, so `stall_minutes` cannot judge them. */
+export const STALL_UNJUDGED_KINDS: ReadonlySet<string> = new Set(['native', 'cli-pi', 'cli-cursor', 'cli-devin', 'cli-mistral-vibe']);
+
 export const DEFAULT_RUNTIME: Readonly<RuntimeBlock> = Object.freeze({ kind: 'native' });
 
 /** Bot ids are label-safe: lowercase letters, digits and hyphens, no dots. */
@@ -136,6 +145,7 @@ const FRONTMATTER_KEYS = new Set([
   'enabled',
   'memory',
   'cursor',
+  'recovery',
   'delivery',
   'isolation',
   'sandbox',
@@ -143,6 +153,8 @@ const FRONTMATTER_KEYS = new Set([
   'apps',
   'skills',
   'precheck',
+  'postcheck',
+  'stall_minutes',
   'spec_folder',
   // The document edition sk-doc stamps on every authored asset, the template
   // included. It describes the file, not the bot, so it is checked and dropped.
@@ -373,6 +385,9 @@ export function parseDefinition(text: string): Result<BotDefinition> {
   if (raw.memory !== undefined && typeof raw.memory !== 'boolean') {
     return { ok: false, reason: 'memory-invalid', detail: 'expected true or false' };
   }
+  if (raw.recovery !== undefined && typeof raw.recovery !== 'boolean') {
+    return { ok: false, reason: 'recovery-invalid', detail: 'expected true or false' };
+  }
   if (raw.cursor !== undefined && typeof raw.cursor !== 'boolean') {
     return { ok: false, reason: 'cursor-invalid', detail: 'expected true or false' };
   }
@@ -385,7 +400,7 @@ export function parseDefinition(text: string): Result<BotDefinition> {
   }
 
   const strings: Record<string, string | null> = {};
-  for (const key of ['sandbox', 'secrets', 'precheck', 'spec_folder']) {
+  for (const key of ['sandbox', 'secrets', 'precheck', 'postcheck', 'spec_folder']) {
     const value = optionalString(raw, key);
     if (!value.ok) return value;
     strings[key] = value.value;
@@ -403,6 +418,16 @@ export function parseDefinition(text: string): Result<BotDefinition> {
   const apps = parseApps(raw.apps);
   if (!apps.ok) return apps;
 
+  const stall = raw.stall_minutes;
+  if (stall !== undefined && stall !== null && (typeof stall !== 'number' || !Number.isInteger(stall) || stall <= 0)) {
+    return { ok: false, reason: 'stall_minutes-invalid', detail: 'expected a positive integer' };
+  }
+  // The watchdog judges a child by what it writes while it works. These kinds print their answer
+  // only when they end and report nothing on stderr meanwhile, so a working run would read as stalled.
+  if (typeof stall === 'number' && STALL_UNJUDGED_KINDS.has(runtime.value.kind)) {
+    return { ok: false, reason: 'stall_minutes-unsupported', detail: `${runtime.value.kind} writes nothing until it ends, so a stall cannot be told from work` };
+  }
+
   // The list is shape only here: whether a name resolves is the runner's and the checker's to say.
   const skills = parseSkillList(raw.skills);
   if (!skills.ok) return skills;
@@ -418,6 +443,7 @@ export function parseDefinition(text: string): Result<BotDefinition> {
       enabled: raw.enabled === undefined ? true : raw.enabled,
       memory: raw.memory ?? true,
       cursor: raw.cursor === true,
+      recovery: raw.recovery === true,
       skills: skills.value,
       delivery: resolvedDelivery,
       posture: {
@@ -427,6 +453,8 @@ export function parseDefinition(text: string): Result<BotDefinition> {
         apps: apps.value,
       },
       precheck: strings.precheck ?? null,
+      postcheck: strings.postcheck ?? null,
+      stallMinutes: typeof stall === 'number' ? stall : null,
       specFolder: strings.spec_folder ?? null,
       body,
     },

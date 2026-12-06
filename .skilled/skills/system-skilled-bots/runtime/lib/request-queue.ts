@@ -34,6 +34,7 @@ import { definitionPath, readDefinition } from './definition.js';
 import { identityGuard } from './identity.js';
 import { readRepoConfig } from './repo-config.js';
 import { buildRequest, COMMIT_SOURCE, eventDigest, parseSeenMarker, seenMarkerText, validateRequest } from './request-record.js';
+import { PROVIDER_UNAVAILABLE } from './run-record.js';
 import { ensureIdentityState, identityStatePaths, isSafeSegment, userStateRoot } from './state-root.js';
 
 import type { RepoConfig, Result } from './repo-config.js';
@@ -65,6 +66,15 @@ export const WAIT_AGE_BOUND_MS = 6 * 60 * 60_000;
 
 /** The quarantine reason of a request that waited past the age bound. */
 export const WAIT_BOUND_REASON = 'wait-bound';
+
+export { PROVIDER_UNAVAILABLE };
+
+/**
+ * The shortest wait a request gets after a provider outage. A provider that
+ * refused for a rate limit or a quota rarely recovers within the busy-bot
+ * delays, so a second try a minute later only burns another dispatch.
+ */
+export const PROVIDER_WAIT_MIN_MS = 10 * 60_000;
 
 /** The quarantine reason of a file in the watched folder that is not a request. */
 export const MALFORMED_REQUEST_REASON = 'malformed-request';
@@ -521,6 +531,16 @@ export function claimRequest(folders: QueueFolders, name: string): Result<string
   return claimed;
 }
 
+/** When the owner sidecar of a claim says it was claimed, or null when there is none to read. */
+export function claimOwnerTime(folders: QueueFolders, name: string): string | null {
+  try {
+    const owner = JSON.parse(readFileSync(ownerFile(folders, name), 'utf8')) as { claimedAt?: unknown };
+    return typeof owner.claimedAt === 'string' ? owner.claimedAt : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Why a claimed request has no live owner, or null when its drain is still
  * running. A claim whose owner pid is gone, or now belongs to a process that
@@ -607,14 +627,16 @@ export function waitedPastBound(request: Pick<QueuedRequest, 'enqueuedAt'>, now:
 
 /**
  * Return a failed request to the watched folder with one more attempt
- * counted and a not-before time a growing delay away. The new version
+ * counted, unless the caller counts it elsewhere, and a not-before time a
+ * growing delay away. The new version
  * replaces the claimed file through `tmp/`, then one rename puts it back,
  * so it is never in two folders at once.
  */
-export function retryRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date()): Result<string> {
+export function retryRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date(), countAttempt = true): Result<string> {
   const claimed = join(folders.claimed, name);
+  const attempts = countAttempt ? request.attempts + 1 : request.attempts;
   try {
-    writeThroughTmp(folders, claimed, { ...request, attempts: request.attempts + 1, notBefore: new Date(now.getTime() + retryDelayMs(request.attempts)).toISOString() } satisfies QueuedRequest);
+    writeThroughTmp(folders, claimed, { ...request, attempts, notBefore: new Date(now.getTime() + retryDelayMs(request.attempts)).toISOString() } satisfies QueuedRequest);
   } catch (error: unknown) {
     return { ok: false, reason: 'queue-move-failed', detail: errorCode(error) };
   }
@@ -624,14 +646,21 @@ export function retryRequest(folders: QueueFolders, name: string, request: Queue
 }
 
 /**
- * Return a request whose bot was busy to the watched folder with a
- * not-before time and no attempt counted. The request writes one deferral,
- * so each later wait is longer.
+ * Return a request whose bot was busy, or whose provider was down, to the
+ * watched folder with a not-before time and no attempt counted. The request
+ * writes one deferral, so each later wait is longer, and the cause it waits on,
+ * so a reader can say why. A provider wait is never shorter than its floor.
  */
-export function deferRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date()): Result<string> {
+export function deferRequest(folders: QueueFolders, name: string, request: QueuedRequest, now: Date = new Date(), wait: { cause?: string; minDelayMs?: number } = {}): Result<string> {
   const claimed = join(folders.claimed, name);
+  const delay = Math.max(retryDelayMs(request.deferrals ?? 0), wait.minDelayMs ?? 0);
   try {
-    writeThroughTmp(folders, claimed, { ...request, deferrals: (request.deferrals ?? 0) + 1, notBefore: new Date(now.getTime() + retryDelayMs(request.deferrals ?? 0)).toISOString() } satisfies QueuedRequest);
+    writeThroughTmp(folders, claimed, {
+      ...request,
+      deferrals: (request.deferrals ?? 0) + 1,
+      notBefore: new Date(now.getTime() + delay).toISOString(),
+      ...(wait.cause !== undefined ? { waitCause: wait.cause } : {}),
+    } satisfies QueuedRequest);
   } catch (error: unknown) {
     return { ok: false, reason: 'queue-move-failed', detail: errorCode(error) };
   }

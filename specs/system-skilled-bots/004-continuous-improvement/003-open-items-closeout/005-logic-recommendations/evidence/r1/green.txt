@@ -1,0 +1,52 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+[executor-audit] child stdout 5 bytes, not echoed
+[executor-audit] child stdout 4 bytes, not echoed
+working 0
+working 1
+working 2
+working 3
+working 4
+working 5
+working 6
+working 7
+working 8
+working 9
+working 10
+working 11
+working 12
+working 13
+working 14
+working 15
+working 16
+working 17
+working 18
+working 19
+working 20
+working 21
+working 22
+working 23
+working 24
+working 25
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 41 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+[executor-audit] child stdout 7 bytes, not echoed
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  23:25:30
+   Duration  13.84s (transform 507ms, setup 0ms, import 695ms, tests 16.77s, environment 0ms)
+
+EXIT 0

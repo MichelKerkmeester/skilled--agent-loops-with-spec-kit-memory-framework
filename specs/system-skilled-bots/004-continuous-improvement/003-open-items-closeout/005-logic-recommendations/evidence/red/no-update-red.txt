@@ -1,0 +1,67 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 58 bytes, not echoed
+[executor-audit] child stdout 15 bytes, not echoed
+ ❯ |process| tests/no-update.vitest.ts (5 tests | 3 failed) 1888ms
+     × reads the marker only at the start of a line 1ms
+     × completes the run, marks its record and tells no declared target 976ms
+     × names the quiet outcome on its activity row 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/no-update.vitest.ts > a no-update outcome after dispatch > reads the marker only at the start of a line
+TypeError: parseNoUpdateMarker is not a function
+ ❯ tests/no-update.vitest.ts:44:12
+     42| describe('a no-update outcome after dispatch', () => {
+     43|   it('reads the marker only at the start of a line', () => {
+     44|     expect(parseNoUpdateMarker('Checked the feed.\n[NO-UPDATE] nothing…
+       |            ^
+     45|     expect(parseNoUpdateMarker('[NO-UPDATE]')).toBe(true);
+     46|     expect(parseNoUpdateMarker('I would print [NO-UPDATE] if nothing c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |process| tests/no-update.vitest.ts > a no-update outcome after dispatch > completes the run, marks its record and tells no declared target
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/no-update.vitest.ts:59:40
+     57|     const read = readRunRecord(world.stateRoot, IDENTITY, outcome.runI…
+     58|     if (!read.ok) throw new Error(read.reason);
+     59|     expect(read.value.record.noUpdate).toBe(true);
+       |                                        ^
+     60|     expect(read.value.record.delivery).toEqual([{ channel: 'local-only…
+     61|     expect(messages).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |process| tests/no-update.vitest.ts > a no-update outcome after dispatch > names the quiet outcome on its activity row
+AssertionError: expected { botId: 'feed-watch', …(6) } to match object { state: 'done', reason: 'no-update' }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "reason": "no-update",
+    "state": "done",
+  }
+
+ ❯ tests/no-update.vitest.ts:87:40
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  21:09:19
+   Duration  2.34s (transform 284ms, setup 0ms, import 394ms, tests 1.89s, environment 0ms)
+
+EXIT 1

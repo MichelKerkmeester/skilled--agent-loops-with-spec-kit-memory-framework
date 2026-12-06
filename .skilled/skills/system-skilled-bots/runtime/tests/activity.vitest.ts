@@ -55,7 +55,20 @@ const NOW = new Date('2026-11-25T21:14:04.000Z');
 const IDENTITY = 'acme/tool';
 
 /** The keys every row carries, whatever group it lands in. */
-const ROW_KEYS = ['actor', 'at', 'botId', 'identity', 'runId', 'schedule', 'state'];
+const ROW_KEYS = ['actor', 'at', 'botId', 'detail', 'identity', 'progress', 'reason', 'runId', 'schedule', 'state'];
+
+/** The fields a row gained after the design payload froze: why a row is where it is, and a live run's progress. */
+const WHY_KEYS = ['reason', 'detail', 'progress'] as const;
+
+/** A payload without the later fields, so it compares with the frozen design payload. */
+function withoutWhy(payload: ActivityPayload): unknown {
+  return { ...payload, groups: payload.groups.map((group) => ({ ...group, rows: group.rows.map((row) => Object.fromEntries(Object.entries(row).filter(([key]) => !(WHY_KEYS as readonly string[]).includes(key)))) })) };
+}
+
+/** One row as the tests below write it, with the later fields at their quiet values. */
+function quiet<T extends object>(row: T): T & { reason: null; detail: null; progress: null } {
+  return { ...row, reason: null, detail: null, progress: null };
+}
 
 // ───────────────────────────────────────────────────────────────────
 // 1. FIXTURE READING
@@ -487,10 +500,10 @@ describe('bots activity', () => {
     const expected = readJson<ActivityPayload>(ACTIVITY_PAYLOAD);
 
     const withDescribe = activityOrThrow({ stateRoot: data.stateRoot, now: data.clock, describe: data.describe });
-    expect(withDescribe).toEqual(expected);
+    expect(withoutWhy(withDescribe)).toEqual(expected);
 
     const withoutDescribe = activityOrThrow({ stateRoot: data.stateRoot, now: data.clock });
-    expect(withoutDescribe).toEqual(expected);
+    expect(withoutWhy(withoutDescribe)).toEqual(expected);
   });
 
   it('refresh on read', () => {
@@ -573,7 +586,7 @@ describe('bots activity', () => {
     const writtenItem = writeNeedsYouItem(itemState, item);
     if (!writtenItem.ok) throw new Error(`item: ${writtenItem.reason} ${writtenItem.detail ?? ''}`);
     expect(groupOf(activityOf(itemState, describeStub), 'needs_you').rows).toEqual([
-      { botId: 'hello', identity: IDENTITY, state: 'needs_you', at: '2026-11-25T21:12:04.000Z', actor: null, runId: 'run-1', schedule: null },
+      quiet({ botId: 'hello', identity: IDENTITY, state: 'needs_you', at: '2026-11-25T21:12:04.000Z', actor: null, runId: 'run-1', schedule: null }),
     ]);
 
     // b. A completed record draws a done row.
@@ -581,14 +594,14 @@ describe('bots activity', () => {
     const writtenRun = writeRunRecord(runState, recordFor({ botId: 'hello', runId: 'run-1', dispatchedAt: '2026-11-25T21:02:04.000Z', actor: 'ada' }));
     if (!writtenRun.ok) throw new Error(`run: ${writtenRun.reason} ${writtenRun.detail ?? ''}`);
     expect(groupOf(activityOf(runState, describeStub), 'done').rows).toEqual([
-      { botId: 'hello', identity: IDENTITY, state: 'done', at: '2026-11-25T21:02:04.000Z', actor: 'ada', runId: 'run-1', schedule: null },
+      quiet({ botId: 'hello', identity: IDENTITY, state: 'done', at: '2026-11-25T21:02:04.000Z', actor: 'ada', runId: 'run-1', schedule: null }),
     ]);
 
     // c. A live lease draws a working row with the seed's actor.
     const liveState = tempDir('bots-state-');
     writeLease(liveState, IDENTITY, { botId: 'nightly-report', runId: 'run-live', dispatchedAt: '2026-11-25T21:13:40.000Z', ownerPid: process.pid, actor: 'ada' });
     expect(groupOf(activityOf(liveState, describeStub), 'working').rows).toEqual([
-      { botId: 'nightly-report', identity: IDENTITY, state: 'working', at: '2026-11-25T21:13:40.000Z', actor: 'ada', runId: 'run-live', schedule: null },
+      quiet({ botId: 'nightly-report', identity: IDENTITY, state: 'working', at: '2026-11-25T21:13:40.000Z', actor: 'ada', runId: 'run-live', schedule: null }),
     ]);
 
     // d. A lease whose owner is gone draws no row, and neither does one whose run is recorded.
@@ -612,7 +625,7 @@ describe('bots activity', () => {
     const inbox = identityStatePaths(inboxState, requestIdentity).requests.inbox;
     mkdirSync(inbox, { recursive: true });
     writeFileSync(join(inbox, requestName), JSON.stringify(queued.request));
-    expect(groupOf(activityOf(inboxState, describeStub), 'scheduled').rows).toEqual([queued.expectRow.row]);
+    expect(groupOf(activityOf(inboxState, describeStub), 'scheduled').rows).toEqual([quiet(queued.expectRow.row)]);
 
     const claimedState = tempDir('bots-state-');
     const claimed = identityStatePaths(claimedState, requestIdentity).requests.claimed;
@@ -625,10 +638,10 @@ describe('bots activity', () => {
     writeInstall(unheldState, IDENTITY, { botId: 'digest', agent: 'bot', schedule: { expression: '15 */6 * * *', scheduleIndex: 0 }, hold: null, operator: 'ada', fullAccess: false });
     const unheld = activityOf(unheldState, describeStub);
     expect(groupOf(unheld, 'scheduled').rows).toEqual([
-      { botId: 'digest', identity: IDENTITY, state: 'scheduled', at: '2026-11-26T00:15:00.000Z', actor: 'ada', runId: null, schedule: 'stub' },
+      quiet({ botId: 'digest', identity: IDENTITY, state: 'scheduled', at: '2026-11-26T00:15:00.000Z', actor: 'ada', runId: null, schedule: 'stub' }),
     ]);
     expect(groupOf(unheld, 'recurring').rows).toEqual([
-      { botId: 'digest', identity: IDENTITY, state: 'recurring', at: '2026-11-26T00:15:00.000Z', actor: 'ada', runId: null, schedule: 'stub' },
+      quiet({ botId: 'digest', identity: IDENTITY, state: 'recurring', at: '2026-11-26T00:15:00.000Z', actor: 'ada', runId: null, schedule: 'stub' }),
     ]);
 
     // g. A held schedule draws neither.

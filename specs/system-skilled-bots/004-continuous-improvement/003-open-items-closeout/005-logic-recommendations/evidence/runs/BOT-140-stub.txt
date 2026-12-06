@@ -1,0 +1,55 @@
+LAUNCH: tmux new-session -d -s bp-provider-outage-waits-stub env -i HOME=$HOME PATH=$PATH TERM=xterm-256color LLMGATEWAY_API_KEY=<redacted> bash --noprofile --norc -c \"cd /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime && VARIANT=stub bash /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/005-logic-recommendations/evidence/runs/BOT-140-stub.sh\"
+ENV:
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+SHLVL=1
+TERM=xterm-256color
+_=/usr/bin/env
+---
+variant: stub
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9u0WqqcN3F
+bots: warning: no installed schedule found for pb-outage; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-outage no longer disabled
+exit=0
+bots: enqueued rq-59975f869de25a0ae7f17ab4627d0c3b
+exit=0
+2026-12-05T20:44:20Z
+[executor-audit] child stdout 10 bytes, not echoed
+usage limit reached for this account
+rq-59975f869de25a0ae7f17ab4627d0c3b deferred
+bots: 1 request(s) remain in the watched folder for the next pass
+exit=1
+{
+  "schemaVersion": 1,
+  "id": "rq-59975f869de25a0ae7f17ab4627d0c3b",
+  "kind": "run",
+  "workflowId": "pb-outage",
+  "prompt": "",
+  "source": "webhook",
+  "origin": null,
+  "enqueuedAt": "2026-12-05T20:44:20.784Z",
+  "target": {
+    "identity": "local/bots-playbook",
+    "path": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9u0WqqcN3F/checkout"
+  },
+  "firedSlot": null,
+  "idempotencyKey": "webhook:evt-outage",
+  "delivery": null,
+  "attempts": 0,
+  "deferrals": 1,
+  "notBefore": "2026-12-05T20:54:21.504Z",
+  "waitCause": "provider-unavailable"
+}
+20261205T204420Z-ffe9d762 | pb-outage | 2026-12-05T20:44:21.065Z | provider-unavailable | environment | usage limit | noUpdate=false | session=null
+pb-outage scheduled 2026-12-05T20:44:20.784Z run -: provider-unavailable (waits until 2026-12-05T20:54:21.504Z)
+pb-outage failed 2026-12-05T20:44:21.065Z run 20261205T204420Z-ffe9d762: provider-unavailable (usage limit)
+exit=0
+· pb-outage · working…
+[executor-audit] child stdout 10 bytes, not echoed
+usage limit reached for this account
+bots: pb-outage's model provider is not answering; your message waits and runs when it is back
+chat: exit=4
+SCENARIO-DONE exit=0

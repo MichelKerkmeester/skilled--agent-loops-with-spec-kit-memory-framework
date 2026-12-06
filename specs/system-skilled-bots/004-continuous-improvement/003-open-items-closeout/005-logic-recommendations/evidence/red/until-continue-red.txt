@@ -1,0 +1,76 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 18 bytes, not echoed
+ ❯ |process| tests/until-continue.vitest.ts (5 tests | 4 failed) 2433ms
+     × parses the continue count and refuses one outside 1 to 10 or without an until check 4ms
+     × queues one continuation keyed by the series after an unmet check, and stops at the count 505ms
+     × queues nothing when the check is met 370ms
+     × refuses a continuation once a newer run of the bot has started 638ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/until-continue.vitest.ts > continue an unmet until without waiting for the next slot > parses the continue count and refuses one outside 1 to 10 or without an until check
+Error: unknown-key
+ ❯ tests/until-continue.vitest.ts:58:27
+     56|   it('parses the continue count and refuses one outside 1 to 10 or wit…
+     57|     const parsed = parseDefinition(continuingBot('tidy', 'exit 1'));
+     58|     if (!parsed.ok) throw new Error(parsed.reason);
+       |                           ^
+     59|     expect(parsed.value.routine?.continues).toBe(2);
+     60|     expect(parseDefinition(continuingBot('tidy', 'exit 1', ['  continu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |process| tests/until-continue.vitest.ts > continue an unmet until without waiting for the next slot > queues one continuation keyed by the series after an unmet check, and stops at the count
+AssertionError: expected 'refused' to be 'completed' // Object.is equality
+
+Expected: "completed"
+Received: "refused"
+
+ ❯ tests/until-continue.vitest.ts:69:24
+     67|     approveBots(world);
+     68|     const first = await runBot(world.input('tidy', { buildCommand: ans…
+     69|     expect(first.kind).toBe('completed');
+       |                        ^
+     70|     if (first.runId === null) throw new Error('no run id');
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |process| tests/until-continue.vitest.ts > continue an unmet until without waiting for the next slot > queues nothing when the check is met
+AssertionError: expected 'refused' to be 'completed' // Object.is equality
+
+Expected: "completed"
+Received: "refused"
+
+ ❯ tests/until-continue.vitest.ts:93:24
+     91|     writeBot(world, 'tidy', continuingBot('tidy', 'exit 0'));
+     92|     const first = await runBot(world.input('tidy', { buildCommand: ans…
+     93|     expect(first.kind).toBe('completed');
+       |                        ^
+     94|     expect(inbox(world)).toEqual([]);
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |process| tests/until-continue.vitest.ts > continue an unmet until without waiting for the next slot > refuses a continuation once a newer run of the bot has started
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ runContinuation tests/until-continue.vitest.ts:51:51
+     49|   return runBot(world.input(botId, {
+     50|     buildCommand: answers,
+     51|     request: { kind: 'queued', requestId: request.id, source: request.…
+       |                                                   ^
+     52|   }));
+     53| }
+ ❯ tests/until-continue.vitest.ts:112:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  21:24:58
+   Duration  2.88s (transform 291ms, setup 0ms, import 390ms, tests 2.43s, environment 0ms)
+
+EXIT 1

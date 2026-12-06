@@ -13,8 +13,12 @@
 // already ran (its result event went unrecorded) or an author error, which are
 // quarantined at once: a run is never dispatched twice. A busy bot (a held
 // lease or an answered question waiting for its resume) sends the request back
-// with a not-before time and no attempt counted until an age bound, and a pass
-// skips a request that is not yet due. A pass handles only
+// with a not-before time and no attempt counted until an age bound, and so does
+// a run the model provider refused, which waits at least ten minutes; a pass
+// skips a request that is not yet due. A claim whose drain died goes back to
+// the inbox only when nothing shows it was dispatched, and to quarantine when a
+// lease side file or a run record names it. With lanes configured, bots that
+// cannot collide run side by side, one request at a time per bot. A pass handles only
 // what was in the folder when it started, so a request retried in this pass
 // waits for the next one. Only a setup fault (no identity, no usable run
 // folder, no executor on PATH) stops the pass, with the claimed request put
@@ -36,9 +40,13 @@
 // environment from the installer's `jobEnv` as `resolveEnv`, so it drains the
 // inbox the job watches.
 
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { CHAIN_SOURCE, chainKey, chainStartStep, parseChainKey, planChain, readChainProgress, readWorkflowWithDigest, withChainLock, workflowFilePath, workflowsStartedBy, writeChainProgress } from './chain.js';
 import {
   atRetryBound,
+  claimOwnerTime,
   claimRequest,
   deferRequest,
   enqueueRequest,
@@ -50,6 +58,8 @@ import {
   notDueYet,
   requestConversation,
   orphanedClaimDetail,
+  PROVIDER_UNAVAILABLE,
+  PROVIDER_WAIT_MIN_MS,
   queueFolders,
   quarantineRequest,
   readClaimed,
@@ -63,13 +73,15 @@ import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, failedText, n
 import { identityKey } from './identity.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { buildRequest } from './request-record.js';
-import { RESULT_EVENT_UNRECORDED, setRunWorkflow } from './run-record.js';
+import { POSTCHECK_FAILED, RESULT_EVENT_UNRECORDED, setRunWorkflow, STOPPED_BY_OPERATOR } from './run-record.js';
+import { settleRunChild, sideFilesNaming } from './run-control.js';
 import { resolveBotContext, runBot as defaultRunBot } from './runner.js';
-import { readWorkflowApproval } from './state-root.js';
+import { definitionPath, readDefinition, resolveIsolation } from './definition.js';
+import { identityStatePaths, isSafeSegment, readWorkflowApproval } from './state-root.js';
 
 import type { ChainLink, ChainProgress, WorkflowRead } from './chain.js';
 import type { ConversationMessage } from './conversation.js';
-import type { Result } from './repo-config.js';
+import type { RepoConfig, Result } from './repo-config.js';
 import type { QueuedRequest } from './request-record.js';
 import type { RunBotInput, RunOutcome } from './runner.js';
 
@@ -124,6 +136,8 @@ export interface DrainInput {
   approvedWorkflowDigest?: (workflowId: string) => string | null;
   /** The clock the pass reads for due times, deferrals and the age bound. Defaults to the wall clock. Tests pin it. */
   clock?: () => Date;
+  /** How many bots the pass runs side by side. Absent means the checkout's `drainLanes`, else one. */
+  lanes?: number;
 }
 
 /** The quarantine reason of a request the runner refused because an open question holds its bot. */
@@ -133,10 +147,28 @@ export const HELD_REASON = 'held-needs-you';
 export const TARGET_MISMATCH_REASON = 'target-mismatch';
 
 /**
- * The quarantine reason of a claimed request whose drain is gone. It is never
- * re-run, because the dead drain may already have dispatched it.
+ * The reason a claimed request whose drain is gone carries. One with any
+ * evidence of a run is quarantined and never re-run, because the dead drain
+ * may already have dispatched it. One with none goes back to the inbox.
  */
 export const ORPHANED_CLAIM_REASON = 'claim-orphaned';
+
+/** The line reason of an orphan held in its claim because the child its dead run started still works. */
+export const CHILD_RUNNING_REASON = 'claim-child-running';
+
+/** The line reason of an orphan that had started and goes back to the queue as a recovery. */
+export const RECOVERED_CLAIM_REASON = 'claim-recovered';
+
+/** How many recoveries one request may have within RECOVERY_WINDOW_MS. */
+const RECOVERY_LIMIT = 2;
+const RECOVERY_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** Whether a bot's definition opts in to recovery; a definition that does not read does not. */
+function botRecovers(checkoutRoot: string, botId: string): boolean {
+  if (!isSafeSegment(botId)) return false;
+  const definition = readDefinition(definitionPath(checkoutRoot, botId));
+  return definition.ok && definition.value.recovery === true;
+}
 
 /** Refusals that would hit every request alike, so the pass stops instead of quarantining. */
 const ENVIRONMENT_CAUSES = new Set(['identity-unknown', 'run-folder-refused']);
@@ -151,11 +183,13 @@ const TRANSIENT_CAUSES = new Set(['lease-held', 'awaiting-resume-hold']);
 
 /**
  * Failures a second dispatch cannot mend. A run whose result event went unrecorded already
- * ran, and its work is on disk, so dispatching it again would do that work twice. An empty
+ * ran, and its work is on disk, so dispatching it again would do that work twice. So did a run
+ * whose postcheck failed: it finished and its work stays for the operator to look at. A run an
+ * operator stopped was ended on purpose, so it is not started again behind their back. An empty
  * decision marker is the definition's own error and repeats on every attempt. Both are
  * quarantined at once under their own reason, so they stay visible.
  */
-const NO_RETRY_FAILURES = new Set([RESULT_EVENT_UNRECORDED, 'decision-marker-empty']);
+const NO_RETRY_FAILURES = new Set([RESULT_EVENT_UNRECORDED, 'decision-marker-empty', POSTCHECK_FAILED, STOPPED_BY_OPERATOR]);
 
 /**
  * A setup fault, not the request's: the executor is not on the PATH the runs get, which is
@@ -169,7 +203,7 @@ const ENVIRONMENT_FAILURES = new Set(['executor-unavailable']);
 type Route =
   | { kind: 'done' }
   | { kind: 'retry' }
-  | { kind: 'defer'; cause: string }
+  | { kind: 'defer'; cause: string; minDelayMs?: number }
   | { kind: 'quarantine'; reason: string; detail: string | null }
   | { kind: 'stop'; detail: string };
 
@@ -187,6 +221,8 @@ export function routeOutcome(outcome: RunOutcome): Route {
     case 'awaiting-decision':
       return { kind: 'done' };
     case 'failed':
+      // A provider outage is not the request's failure: it waits long, with no attempt counted.
+      if (outcome.reason === PROVIDER_UNAVAILABLE) return { kind: 'defer', cause: PROVIDER_UNAVAILABLE, minDelayMs: PROVIDER_WAIT_MIN_MS };
       if (ENVIRONMENT_FAILURES.has(outcome.reason)) return { kind: 'stop', detail: outcome.reason };
       if (NO_RETRY_FAILURES.has(outcome.reason)) return { kind: 'quarantine', reason: outcome.reason, detail: null };
       return { kind: 'retry' };
@@ -318,6 +354,126 @@ function promptAtDispatch(stateRoot: string, identity: string, request: QueuedRe
   return block === null ? { prompt: request.prompt, replyAllowed: false, messageId } : { prompt: block, replyAllowed: true, messageId };
 }
 
+/**
+ * What says a run of a request may have started, or null when nothing does. A run writes its
+ * lease side file, which names its request, before it starts any child, and every run of a
+ * request leaves a record that names it, a run closed by a later lease reclaim included. So a
+ * request with neither was never dispatched. Run ids sort by their start time, so only records
+ * of runs that started after the claim, less a minute of clock slack, are read.
+ */
+export function dispatchEvidence(stateRoot: string, identity: string, requestId: string, claimedAt: string | null): { text: string; runId: string | null } | null {
+  const paths = identityStatePaths(stateRoot, identity);
+  let leases: string[] = [];
+  try {
+    leases = readdirSync(paths.leases).filter((name) => name.endsWith('.run.json'));
+  } catch {
+    leases = [];
+  }
+  for (const name of leases) {
+    try {
+      const side = JSON.parse(readFileSync(join(paths.leases, name), 'utf8')) as { seed?: { requestId?: unknown; runId?: unknown } };
+      if (side.seed?.requestId === requestId) {
+        const runId = typeof side.seed.runId === 'string' && isSafeSegment(side.seed.runId) ? side.seed.runId : null;
+        return { text: `lease side file ${name}`, runId };
+      }
+    } catch {
+      // A side file that does not read may still be a run of this request, so it counts.
+      return { text: `unreadable lease side file ${name}`, runId: null };
+    }
+  }
+  const since = claimedAt === null || Number.isNaN(Date.parse(claimedAt)) ? '' : runIdStamp(new Date(Date.parse(claimedAt) - 60_000));
+  let records: string[] = [];
+  try {
+    records = readdirSync(paths.records).filter((name) => name.endsWith('.json') && name >= since);
+  } catch {
+    records = [];
+  }
+  for (const name of records) {
+    try {
+      const record = JSON.parse(readFileSync(join(paths.records, name), 'utf8')) as { request?: { requestId?: unknown } };
+      if (record.request?.requestId === requestId) return { text: `run record ${name.replace(/\.json$/, '')}`, runId: name.replace(/\.json$/, '') };
+    } catch {
+      // A torn record is no evidence of this request.
+    }
+  }
+  return null;
+}
+
+/** The time stamp a run id starts with, so run ids compare with an instant as text. */
+function runIdStamp(at: Date): string {
+  return at.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+}
+
+/** The lane every bot that writes the shared checkout runs in, one request at a time. */
+const SHARED_LANE = 'shared';
+
+/**
+ * The lane one inbox entry runs in. A bot that works in a worktree of its own or under a
+ * read-only sandbox does not edit the shared checkout's tracked files, so it gets a lane of its
+ * own and may run beside other bots. A bot worktree still links the shared paths, such as
+ * node_modules and dist, so two lanes may write those at once. Every other bot, and an entry
+ * whose bot or definition does not read, runs in the shared lane, one request at a time, as a
+ * serial pass would run it.
+ */
+function laneOf(checkoutRoot: string, config: RepoConfig, inbox: string, name: string): string {
+  let botId: unknown;
+  try {
+    botId = (JSON.parse(readFileSync(join(inbox, name), 'utf8')) as { workflowId?: unknown }).workflowId;
+  } catch {
+    return SHARED_LANE;
+  }
+  if (typeof botId !== 'string' || !isSafeSegment(botId)) return SHARED_LANE;
+  const definition = readDefinition(definitionPath(checkoutRoot, botId));
+  if (!definition.ok) return SHARED_LANE;
+  const isolation = resolveIsolation(definition.value, config);
+  const own = (isolation.ok && isolation.value === 'worktree') || definition.value.posture.sandbox === 'read-only';
+  return own ? `bot:${botId}` : SHARED_LANE;
+}
+
+/**
+ * Run the listing through the handler. With one lane every entry runs in listing order, as a
+ * serial pass. With more, the entries are grouped into lanes in listing order, each lane runs its
+ * entries one after another, and at most `lanes` lanes run at once. The first handler that ends
+ * the pass stops every lane from starting another entry; the runs already going finish first.
+ *
+ * @returns The result that ended the pass, or null when every entry was handled.
+ */
+async function runInLanes<T>(
+  listed: readonly string[],
+  lanes: number,
+  laneFor: (name: string) => string,
+  handle: (name: string) => Promise<T | null>,
+): Promise<T | null> {
+  if (lanes <= 1) {
+    for (const name of listed) {
+      const stop = await handle(name);
+      if (stop !== null) return stop;
+    }
+    return null;
+  }
+  const grouped = new Map<string, string[]>();
+  for (const name of listed) {
+    const lane = laneFor(name);
+    grouped.set(lane, [...(grouped.get(lane) ?? []), name]);
+  }
+  const waiting = [...grouped.values()];
+  let stopped: T | null = null;
+  const worker = async (): Promise<void> => {
+    for (let lane = waiting.shift(); lane !== undefined && stopped === null; lane = waiting.shift()) {
+      for (const name of lane) {
+        if (stopped !== null) return;
+        const stop = await handle(name);
+        if (stop !== null) {
+          stopped = stop;
+          return;
+        }
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(lanes, waiting.length) }, () => worker()));
+  return stopped;
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 3. CHAIN
 // ───────────────────────────────────────────────────────────────────
@@ -442,12 +598,59 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
 
   const claimedAtStart = listClaimed(folders);
   const lines: DrainLine[] = [];
-  // A claim whose drain died is quarantined rather than re-run, because that drain may already have dispatched it.
+  // A claim whose drain died is quarantined rather than re-run when any run of it may have started, because that drain
+  // may already have dispatched it. With no such evidence it was never dispatched, so it goes back with one more attempt.
   for (const name of claimedAtStart) {
     const detail = orphanedClaimDetail(folders, name);
     if (detail === null) continue;
     const requestId = name.replace(/\.json$/, '');
-    const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, detail, now());
+    // A dead run's executor child may still work in a group of its own. While it does, running the
+    // request again would run it twice, so the claim stays put; past its deadline it is ended first.
+    let childWorking = false;
+    for (const sidePath of sideFilesNaming(stateRoot, identity, requestId)) {
+      const settled = await settleRunChild(sidePath, now());
+      if (settled.state === 'working' || settled.state === 'owned') childWorking = true;
+    }
+    if (childWorking) {
+      lines.push({ requestId, outcome: 'deferred', reason: CHILD_RUNNING_REASON, runId: null, run: null, reply: null });
+      continue;
+    }
+    const evidence = dispatchEvidence(stateRoot, identity, requestId, claimOwnerTime(folders, name));
+    if (evidence === null) {
+      const parsed = readClaimed(folders, name);
+      if (parsed.ok && !atRetryBound(parsed.value)) {
+        const back = retryRequest(folders, name, parsed.value, now());
+        if (!back.ok && back.reason === 'request-vanished') continue;
+        if (!back.ok) return back;
+        lines.push({ requestId, outcome: 'retry', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
+        continue;
+      }
+    }
+    // A bot that opted in to recovery gets an orphan that had started run again, at most twice a day,
+    // and its run is told it recovers the interrupted one so it checks what already happened.
+    let recoveredTwice = false;
+    if (evidence !== null) {
+      const parsed = readClaimed(folders, name);
+      // Recoveries are counted by their own stamps, not by attempts, so the day's cap is what bounds them.
+      if (parsed.ok && botRecovers(input.checkoutRoot, parsed.value.workflowId)) {
+        const at = now();
+        const recent = (parsed.value.recovery?.at ?? []).filter((stamp) => at.getTime() - Date.parse(stamp) < RECOVERY_WINDOW_MS);
+        if (recent.length < RECOVERY_LIMIT) {
+          // Evidence that names no run, such as a side file that does not read, leaves the run unknown.
+          const runId = evidence.runId ?? parsed.value.recovery?.runId ?? null;
+          const back = retryRequest(folders, name, { ...parsed.value, recovery: { runId, at: [...recent, at.toISOString()] } }, at, false);
+          if (!back.ok && back.reason === 'request-vanished') continue;
+          if (!back.ok) return back;
+          lines.push({ requestId, outcome: 'retry', reason: RECOVERED_CLAIM_REASON, runId: null, run: null, reply: null });
+          continue;
+        }
+        recoveredTwice = true;
+      }
+    }
+    const why = evidence === null
+      ? `${detail}; never dispatched, no attempt left`
+      : `${detail}; ${evidence.text}${recoveredTwice ? `; recovered twice in the last day` : ''}`;
+    const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, why, now());
     // A pass that started beside this one quarantined the orphan first and reports it itself.
     if (!moved.ok && moved.reason === 'request-vanished') continue;
     if (!moved.ok) return moved;
@@ -465,14 +668,15 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
   // conversation is read with the listing, so an entry another drain claims mid-pass still names the conversation it holds.
   const listed = listInboxInSendOrder(folders, messagePosition(stateRoot, identity));
   const conversations = new Map(listed.map((name) => [name, requestConversation(folders.inbox, name)]));
-  for (const name of listed) {
-    if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) continue;
+  /** Handle one entry of the listing. Null lets the pass go on; a result ends the pass with it. */
+  const handle = async (name: string): Promise<Result<DrainReport> | null> => {
+    if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) return null;
     const conversationId = conversations.get(name) ?? null;
-    if (conversationId !== null && held.has(conversationId)) continue;
+    if (conversationId !== null && held.has(conversationId)) return null;
     // A request that waits for its not-before time stays where it is, and reports no line.
     if (notDueYet(folders, name, now())) {
       if (conversationId !== null) held.add(conversationId);
-      continue;
+      return null;
     }
     const claimed = claimRequest(folders, name);
     if (!claimed.ok) {
@@ -480,7 +684,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         // Another drain runs this line now, so the later lines of its conversation wait for the next pass.
         if (conversationId !== null) held.add(conversationId);
         lines.push({ requestId: name.replace(/\.json$/, ''), outcome: 'lost-claim', reason: null, runId: null, run: null, reply: null });
-        continue;
+        return null;
       }
       return claimed;
     }
@@ -490,14 +694,14 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
       const moved = quarantineRequest(folders, name, null, MALFORMED_REQUEST_REASON, parsed.reason, now());
       if (!moved.ok) return moved;
       lines.push({ requestId: name.replace(/\.json$/, ''), outcome: 'quarantined', reason: MALFORMED_REQUEST_REASON, runId: null, run: null, reply: null });
-      continue;
+      return null;
     }
     const request = parsed.value;
     if (identityKey(request.target.identity) !== identityKey(identity)) {
       const moved = quarantineRequest(folders, name, request.id, TARGET_MISMATCH_REASON, request.target.identity, now());
       if (!moved.ok) return moved;
       lines.push({ requestId: request.id, outcome: 'quarantined', reason: TARGET_MISMATCH_REASON, runId: null, run: null, reply: null });
-      continue;
+      return null;
     }
 
     const dispatch = promptAtDispatch(stateRoot, identity, request);
@@ -512,7 +716,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         // The runner writes the request join in the run's one record. The drain only sets the workflow group of a run it queued for a chain.
         request: request.kind === 'resume'
           ? { kind: 'resume', requestId: request.id, itemId: request.idempotencyKey, conversationId: request.conversationId ?? null, delivery: request.delivery ?? null, askedMessageId: dispatch.messageId }
-          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: dispatch.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey },
+          : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: dispatch.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey, ...(request.recovery !== undefined && request.recovery !== null ? { recoveryOf: request.recovery.runId } : {}) },
         ...input.runOptions,
       });
     } catch {
@@ -574,7 +778,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         break;
       }
       case 'defer': {
-        const moved = deferRequest(folders, name, request, now());
+        const moved = deferRequest(folders, name, request, now(), { cause: route.cause, ...(route.minDelayMs !== undefined ? { minDelayMs: route.minDelayMs } : {}) });
         if (!moved.ok) return moved;
         if (request.conversationId !== undefined && request.conversationId !== null) held.add(request.conversationId);
         lines.push({ requestId: request.id, outcome: 'deferred', reason: route.cause, runId, run: outcome, reply: null });
@@ -587,6 +791,10 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         break;
       }
     }
-  }
+    return null;
+  };
+
+  const stopped = await runInLanes(listed, input.lanes ?? context.value.config.drainLanes ?? 1, (name) => laneOf(input.checkoutRoot, context.value.config, folders.inbox, name), handle);
+  if (stopped !== null) return stopped;
   return { ok: true, value: { lines, claimedAtStart, remaining: listInbox(folders).length } };
 }

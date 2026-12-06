@@ -7,7 +7,7 @@
 // drain pass with the recursion guard's host reads pinned empty. Everything
 // stays inside the world's temp folders.
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
@@ -30,6 +30,17 @@ export function queueOf(world: BotWorld) {
 /** The entries of a folder, the way `ls -A` lists them; a missing folder lists nothing. */
 export function entries(folder: string): string[] {
   return existsSync(folder) ? readdirSync(folder).sort() : [];
+}
+
+/**
+ * Leave the lease side file a run writes before it starts any child, naming the request, so a
+ * drain that finds the request's claim orphaned reads it as possibly dispatched. The owner pid
+ * is the given one, usually a process that has exited.
+ */
+export function plantDispatchEvidence(world: BotWorld, requestId: string, ownerPid: number, name = 'manual-ok.lock'): void {
+  const leases = identityStatePaths(world.stateRoot, IDENTITY).leases;
+  mkdirSync(leases, { recursive: true });
+  writeFileSync(join(leases, `${name}.run.json`), JSON.stringify({ ownerPid, acquireNonce: null, seed: { requestId, runId: newRunId(), botId: 'manual-ok' } }));
 }
 
 /** Every run record of a world. */

@@ -65,6 +65,8 @@ export interface RepoConfig {
   worktreeSharedPaths?: string[];
   /** The primary Skilled checkout used when no --skilled-tree flag is passed. */
   skilledTree?: string;
+  /** How many bots one drain pass runs side by side, 1 to 8. Absent means one, the serial pass. */
+  drainLanes?: number;
 }
 
 /** The shape of sk-code's repository-identity.cjs, imported and never copied. */
@@ -115,7 +117,11 @@ const TOP_LEVEL_KEYS = new Set([
   'fatigueThreshold',
   'worktreeSharedPaths',
   'skilledTree',
+  'drainLanes',
 ]);
+
+/** The most bots one drain pass may run side by side. */
+export const DRAIN_LANES_MAX = 8;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. HELPERS
@@ -240,6 +246,12 @@ export function parseRepoConfig(raw: unknown): Result<RepoConfig> {
       return invalid('worktreeSharedPaths', 'expected a list of non-empty strings');
     }
     config.worktreeSharedPaths = [...paths] as string[];
+  }
+
+  if ('drainLanes' in raw) {
+    const lanes = raw.drainLanes;
+    if (!isPositiveInteger(lanes) || lanes > DRAIN_LANES_MAX) return invalid('drainLanes', `expected an integer from 1 to ${DRAIN_LANES_MAX}`);
+    config.drainLanes = lanes;
   }
 
   if ('skilledTree' in raw) {

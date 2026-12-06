@@ -17,7 +17,7 @@ import { classifyAction, clipAction } from './action-kind.js';
 import { decideApproval } from './approval-ladder.js';
 import { LOCAL_ONLY } from './definition.js';
 import { listNeedsYouItems, needsYouExpiry, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
-import { AWAITING_DECISION, readRunRecord } from './run-record.js';
+import { AWAITING_DECISION, readRunRecord, streakExempt } from './run-record.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE } from './state-root.js';
 import { readSwitch, setSwitch } from './switches.js';
 
@@ -337,6 +337,8 @@ function streakRunsByBot(stateRoot: string, identity: string, botIds: readonly s
     const list: RunRecord[] = [];
     for (const record of records) {
       if (cutoff !== null && Date.parse(record.dispatch.dispatchedAt) <= cutoff) break;
+      // An operator's stop, a stall and a queued run's provider outage say nothing about the bot, so the count passes over them.
+      if (streakExempt(record.exit.reason, record.request.requestId !== null)) continue;
       if (isFailedRun(record)) {
         list.push(record);
         if (list.length >= threshold) break;
@@ -386,9 +388,10 @@ export function streakWasTold(stateRoot: string, identity: string, botId: string
  * The count is derived every time and never stored, because a stored count
  * would be a second truth beside the records. A refusal whose class is null
  * (precheck-silent, lease-held, paused, disabled) is skipped and the count
- * continues, so a stop between two failures leaves both counted. Any other
- * record stops the count, and so does a run dispatched at or before the
- * instant the operator last enabled the bot.
+ * continues, so a stop between two failures leaves both counted. So is a
+ * provider outage or an operator's stop. Any other record stops the count,
+ * and so does a run dispatched at or before the instant the operator last
+ * enabled the bot.
  *
  * @returns The count, at most the threshold.
  */

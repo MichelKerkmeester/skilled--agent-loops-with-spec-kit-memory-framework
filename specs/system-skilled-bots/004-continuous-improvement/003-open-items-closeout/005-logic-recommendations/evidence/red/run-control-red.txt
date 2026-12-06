@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/run-control.vitest.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/run-control.vitest.ts [ tests/run-control.vitest.ts ]
+Error: Cannot find module '../lib/run-control.js' imported from /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime/tests/run-control.vitest.ts
+ ❯ tests/run-control.vitest.ts:17:1
+     15| import { enqueueFromCheckout, readQuarantineReasons } from '../lib/req…
+     16| import { failureStreak } from '../lib/routine-state.js';
+     17| import { readStopRequest, requestStop, STALLED, STOPPED_BY_OPERATOR } …
+       | ^
+     18| import { runBot } from '../lib/runner.js';
+     19| import { readRunRecord } from '../lib/run-record.js';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  21:19:43
+   Duration  184ms (transform 80ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+EXIT 1

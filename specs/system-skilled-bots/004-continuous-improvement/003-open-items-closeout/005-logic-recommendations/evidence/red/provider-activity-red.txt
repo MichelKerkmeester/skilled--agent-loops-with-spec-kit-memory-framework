@@ -1,0 +1,38 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/provider-wait.vitest.ts (7 tests | 1 failed | 6 skipped) 498ms
+     × names the provider wait on the queued request's activity row 497ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/provider-wait.vitest.ts > a provider outage waits instead of failing > names the provider wait on the queued request's activity row
+AssertionError: expected { botId: 'manual-ok', …(9) } to match object { botId: 'manual-ok', …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "botId": "manual-ok",
+-   "reason": "provider-unavailable",
++   "reason": null,
+  }
+
+ ❯ tests/provider-wait.vitest.ts:112:32
+    110|     if (!payload.ok) throw new Error(payload.reason);
+    111|     const scheduled = payload.value.groups.find((group) => group.id ==…
+    112|     expect(scheduled?.rows[0]).toMatchObject({ botId: 'manual-ok', rea…
+       |                                ^
+    113|     expect(scheduled?.rows[0]?.detail).toMatch(/^waits until /);
+    114|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  21:12:44
+   Duration  983ms (transform 320ms, setup 0ms, import 430ms, tests 498ms, environment 0ms)
+
+EXIT 1

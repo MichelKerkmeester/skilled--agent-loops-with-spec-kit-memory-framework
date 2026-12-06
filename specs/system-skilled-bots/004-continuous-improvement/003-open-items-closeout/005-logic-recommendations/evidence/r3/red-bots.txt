@@ -1,0 +1,99 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 4 bytes, not echoed
+ ❯ |process| tests/side-file-before-token.vitest.ts (1 test | 1 failed) 1747ms
+     × is named in the lease side file before its start token is read 1746ms
+ ❯ |process| tests/leftover-child.vitest.ts (3 tests | 3 failed) 4143ms
+     × shows in the activity read as a leftover child that holds the bot 758ms
+     × is ended by bots stop, which says so 895ms
+     × is never reported ended while its group outlives SIGKILL 2489ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/leftover-child.vitest.ts > a dead run's child that still works > shows in the activity read as a leftover child that holds the bot
+AssertionError: expected [] to match object [ { botId: 'manual-ok', …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "botId": "manual-ok",
+-     "reason": "leftover-child",
+-     "runId": "20261206T043659Z-d6b87869",
+-   },
+- ]
++ []
+
+ ❯ tests/leftover-child.vitest.ts:88:18
+     86|     if (!payload.ok) throw new Error(payload.reason);
+     87|     const rows = payload.value.groups.find((group) => group.id === 'wo…
+     88|     expect(rows).toMatchObject([{ botId: 'manual-ok', runId, reason: '…
+       |                  ^
+     89|     expect(rows[0]?.detail).toContain(`pid ${pid}`);
+     90|     expect(rows[0]?.detail).toContain('bots stop manual-ok');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |process| tests/leftover-child.vitest.ts > a dead run's child that still works > is ended by bots stop, which says so
+AssertionError: bots: no-live-run: manual-ok has no run in flight
+: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/leftover-child.vitest.ts:98:38
+     96|     const { runId } = deadRunWithChild(world, 'manual-ok', pid, later(…
+     97|     const stop = runCli(world, ['stop', 'manual-ok']);
+     98|     expect(stop.status, stop.stderr).toBe(0);
+       |                                      ^
+     99|     expect(stop.stdout).toContain(`bots: manual-ok leftover child pid …
+    100|     expect(groupAlive(pid)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |process| tests/leftover-child.vitest.ts > a dead run's child that still works > is never reported ended while its group outlives SIGKILL
+AssertionError: expected 'ended' to be 'working' // Object.is equality
+
+Expected: "working"
+Received: "ended"
+
+ ❯ tests/leftover-child.vitest.ts:117:27
+    115|     const settled = await settleRunChild(sidePath, new Date(), 100);
+    116|     expect(groupAlive(pid)).toBe(true);
+    117|     expect(settled.state).toBe('working');
+       |                           ^
+    118|   }, 30_000);
+    119| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |process| tests/side-file-before-token.vitest.ts > the child a run spawns > is named in the lease side file before its start token is read
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/side-file-before-token.vitest.ts:53:37
+     51|     const childReads = seenAtTokenRead.filter((read) => read.pid !== p…
+     52|     expect(childReads.length).toBeGreaterThanOrEqual(1);
+     53|     expect(childReads[0]?.recorded).toBe(true);
+       |                                     ^
+     54|   }, 30_000);
+     55| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed (4)
+   Start at  05:36:58
+   Duration  4.66s (transform 602ms, setup 0ms, import 861ms, tests 5.89s, environment 0ms)
+

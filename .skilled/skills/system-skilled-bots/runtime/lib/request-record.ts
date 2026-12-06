@@ -72,8 +72,15 @@ export interface QueuedRequest {
   notBefore?: string | null;
   /** How many times a busy bot sent the request back without counting an attempt. Absent means none. */
   deferrals?: number;
+  /** Why the request waits, set when it was sent back without an attempt: a busy bot or a provider outage. Absent when it never waited. */
+  waitCause?: string | null;
   /** The conversation a chat message or its resumed answer belongs to. Absent or null on a request from no conversation. */
   conversationId?: string | null;
+  /**
+   * Set when the request goes back to the queue as a recovery: the run its dead drain had started, and
+   * when each recovery of this request was queued, so a day holds at most two. Absent on any other request.
+   */
+  recovery?: { runId: string | null; at: string[] } | null;
 }
 
 /** The fields a caller gives to build one request. */
@@ -111,7 +118,9 @@ const RECORD_KEYS = [
   'attempts',
   'notBefore',
   'deferrals',
+  'waitCause',
   'conversationId',
+  'recovery',
 ] as const;
 
 /** A lower-case word, so `<source>:<event id>` always splits at its first colon. */
@@ -304,6 +313,16 @@ export function validateRequest(raw: unknown): Result<QueuedRequest> {
   }
   if (raw.deferrals !== undefined && (typeof raw.deferrals !== 'number' || !Number.isInteger(raw.deferrals) || raw.deferrals < 0)) {
     return { ok: false, reason: 'request-field-invalid', detail: 'deferrals' };
+  }
+  if (raw.recovery !== undefined && raw.recovery !== null) {
+    const recovery = raw.recovery as { runId?: unknown; at?: unknown };
+    const at = recovery.at;
+    if (typeof recovery !== 'object' || (recovery.runId !== null && (typeof recovery.runId !== 'string' || !isSafeSegment(recovery.runId))) || !Array.isArray(at) || at.length > 8 || !at.every((item) => typeof item === 'string' && !Number.isNaN(Date.parse(item)))) {
+      return { ok: false, reason: 'request-field-invalid', detail: 'recovery' };
+    }
+  }
+  if (raw.waitCause !== undefined && raw.waitCause !== null && (typeof raw.waitCause !== 'string' || !SOURCE_PATTERN.test(raw.waitCause))) {
+    return { ok: false, reason: 'request-field-invalid', detail: 'waitCause' };
   }
   if (raw.id !== requestIdFor(raw.workflowId, raw.idempotencyKey)) return { ok: false, reason: 'request-id-mismatch' };
   return { ok: true, value: raw as unknown as QueuedRequest };

@@ -138,6 +138,29 @@ describe('bots ui', () => {
     expect(argv).not.toContain('--ascii');
   });
 
+  it('passes --bell-failed when asked, and only then', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--bell', '--bell-failed'], {
+      BOTS_UI_BIN: bin,
+    });
+    expect(run.status).toBe(7);
+    const argv = recordedArgv(bin);
+    expect(argv).toContain('--bell-failed');
+    const plain = stubBinary();
+    runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--bell'], { BOTS_UI_BIN: plain });
+    expect(recordedArgv(plain)).not.toContain('--bell-failed');
+  });
+
+  it('passes --no-motion when asked, and only then', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--no-motion'], { BOTS_UI_BIN: bin });
+    expect(run.status, run.stderr).toBe(7);
+    expect(recordedArgv(bin)).toContain('--no-motion');
+    const plain = stubBinary();
+    runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-')], { BOTS_UI_BIN: plain });
+    expect(recordedArgv(plain)).not.toContain('--no-motion');
+  });
+
   it('passes --no-mouse only when asked, and takes --mouse as the default it already is', () => {
     const bin = stubBinary();
     const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--no-mouse'], {
