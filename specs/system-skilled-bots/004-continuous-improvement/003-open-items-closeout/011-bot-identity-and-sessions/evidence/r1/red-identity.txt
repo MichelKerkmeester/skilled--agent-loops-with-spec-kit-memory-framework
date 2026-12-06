@@ -1,0 +1,112 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/bot-identity.vitest.ts (20 tests | 5 failed | 15 skipped) 1406ms
+     × the chat opening line checks the title against every stored value, as the list does 351ms
+     × a folder at AGENTS.md is refused as unreadable and never makes the approval throw 426ms
+     × a long title is cut on a character boundary, never inside a surrogate pair 1ms
+     × a title drops bidi overrides and zero-width characters but keeps an emoji sequence 1ms
+     × list and search with an unreadable vault still answer, every title withheld 628ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title and identity edge cases > the chat opening line checks the title against every stored value, as the list does
+AssertionError: expected 'bots: chat manual-ok · conversation m…' not to contain 'planted-secret-6633'
+
+- Expected
++ Received
+
+- planted-secret-6633
++ bots: chat manual-ok · conversation manual-ok "log in with planted-secret-6633 please" · 1 messages · /help lists the commands
++
+
+ ❯ tests/bot-identity.vitest.ts:351:22
+    349|     const messages = conversationModule.readConversation(fileOf(world,…
+    350|     const line = chatOpeningLine(chat, 'manual-ok', messages, world.en…
+    351|     expect(line).not.toContain('planted-secret-6633');
+       |                      ^
+    352|     expect(line).toBe('bots: chat manual-ok · conversation manual-ok ·…
+    353|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title and identity edge cases > a folder at AGENTS.md is refused as unreadable and never makes the approval throw
+AssertionError: expected [Function] to not throw an error but 'Error: EISDIR: illegal operation on a…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: EISDIR: illegal operation on a directory, read"
+
+ ❯ tests/bot-identity.vitest.ts:362:91
+    360|     mkdirSync(join(world.checkoutRoot, 'bots', 'manual-ok', 'AGENTS.md…
+    361|     let drift: ReturnType<typeof checkApproval> = null;
+    362|     expect(() => { drift = checkApproval({ ...base, definitionDigest: …
+       |                                                                                           ^
+    363|     expect(drift).toMatchObject({ cause: 'definition-drifted' });
+    364|     expect(() => approveDefinition({ ...base, definitionDigest: digest…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title and identity edge cases > a long title is cut on a character boundary, never inside a surrogate pair
+AssertionError: expected 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…' not to match /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?…/
+
+- Expected:
+/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
+
++ Received:
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx�…"
+
+ ❯ tests/bot-identity.vitest.ts:371:23
+    369|     const at = new Date('2026-12-01T10:00:00Z');
+    370|     const title = autoTitle([humanMessage({ id: 'a', conversationId: '…
+    371|     expect(title).not.toMatch(LONE_SURROGATE);
+       |                       ^
+    372|     expect(title.endsWith('…')).toBe(true);
+    373|     expect([...title].length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title and identity edge cases > a title drops bidi overrides and zero-width characters but keeps an emoji sequence
+AssertionError: expected 'abc\u202edcba ​x \u2066y\u2069 \u200e…' to be 'abcdcba x y z end 👩\u200d💻' // Object.is equality
+
+Expected: "abcdcba x y z end 👩‍💻"
+Received: "abc‮dcba ​x ⁦y⁩ ‎z‏ end 👩‍💻"
+
+ ❯ tests/bot-identity.vitest.ts:379:118
+    377|     const at = new Date('2026-12-01T10:00:00Z');
+    378|     const text = 'abc\u202Edcba \u200Bx \u2066y\u2069 \u200Ez\u200F \u…
+    379|     expect(autoTitle([humanMessage({ id: 'a', conversationId: 'c', bot…
+       |                                                                                                                      ^
+    380|     const world = botWorld();
+    381|     seed(world, 'manual-ok', 'manual-ok', ['hello']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title and identity edge cases > list and search with an unreadable vault still answer, every title withheld
+AssertionError: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/bot-identity.vitest.ts:395:27
+    393|
+    394|     const listed = cli(world, ['chat', 'manual-ok', '--list', '--json'…
+    395|     expect(listed.status).toBe(0);
+       |                           ^
+    396|     expect(listed.stderr).toMatch(/^bots: titles withheld: the secret …
+    397|     const document = JSON.parse(listed.stdout) as { conversations: Arr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 15 skipped (20)
+   Start at  07:02:59
+   Duration  1.91s (transform 325ms, setup 0ms, import 443ms, tests 1.41s, environment 0ms)
+
+exit=1

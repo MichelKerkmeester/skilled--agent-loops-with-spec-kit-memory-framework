@@ -35,7 +35,7 @@ import { answerFromChat, removePromptEntry } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { chatTarget, enqueueChannel, failDeliveredEntry, listQueueEntries, replyKey, writeSentRecord } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, recordLastInbound, redactToken, REPLIES, RUN_RECEIPT_REPLY, whatsappWindow, writeSeenRecord } from './channel.js';
-import { botDefined, channelConversationId, CHAT_SOURCE, cleanMessageText, removeConversation, resetCommand, RESET_REPLY, storeChannelMessage } from './conversation.js';
+import { addressedBot, channelConversationId, CHAT_SOURCE, cleanMessageText, removeConversation, RESET_REPLY, resetCommand, storeChannelMessage } from './conversation.js';
 import { WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -503,10 +503,12 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
           const removed = removeConversation(options.stateRoot, options.identity, conversationId.value);
           if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
           replyText = RESET_REPLY;
-        } else if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
+        } else if (!addressed || token === '' || addressedBot(options.checkoutRoot, token) === null || rest.trim() === '') {
           // The reply names neither the address tried nor the bots this host runs.
           replyText = BOT_UNKNOWN_REPLY;
         } else {
+          // The address names the bot by its id or its alias, and the run is queued under the id either way.
+          const targetBot = addressedBot(options.checkoutRoot, token) ?? token;
           // The message is stored first, with its address kept, so the drain renders it as the last line of this chat's conversation.
           const stored = storeChannelMessage({
             checkoutRoot: options.checkoutRoot,
@@ -531,7 +533,7 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
               options.checkoutRoot,
               {
                 kind: 'run',
-                workflowId: token,
+                workflowId: targetBot,
                 source: CHAT_SOURCE,
                 eventId: stored.value.message.id,
                 prompt: stored.value.block,

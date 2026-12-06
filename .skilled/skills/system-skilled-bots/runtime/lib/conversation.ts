@@ -8,13 +8,16 @@
 // feeds and drops every other control character, so a pasted stack trace
 // stays one message and a terminal escape never reaches a pane. Nothing here
 // rewrites a line that was already appended, because the file is the record
-// of what was said and a rewrite would be a second version of it.
+// of what was said and a rewrite would be a second version of it. A title
+// is kept apart from that record: it is derived from the first human message
+// on every read, and only an operator's rename writes a small file beside the
+// conversation file.
 
 import { createHash } from 'node:crypto';
 import { appendFileSync, closeSync, constants as fsConstants, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, unlinkSync, writeSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { BOT_ID_PATTERN, readDefinition } from './definition.js';
+import { BOT_ID_PATTERN, readAgentsFile, readDefinition } from './definition.js';
 import { buildBotPrompt, collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { escapeReservedTags } from './memory.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE, writeStateFile } from './state-root.js';
@@ -526,6 +529,50 @@ export function listBots(checkoutRoot: string): string[] {
 }
 
 /**
+ * Every authored bot's alias, by bot id, for the bots whose BOT.md parses and
+ * carries one. A definition that does not parse names no alias, because its
+ * runs refuse anyway.
+ */
+export function botAliases(checkoutRoot: string): Map<string, string> {
+  const aliases = new Map<string, string>();
+  for (const botId of listBots(checkoutRoot)) {
+    const definition = readDefinition(join(checkoutRoot, 'bots', botId, 'BOT.md'));
+    if (definition.ok && definition.value.alias !== null) aliases.set(botId, definition.value.alias);
+  }
+  return aliases;
+}
+
+/**
+ * The bot an address names. An id wins first, so an alias can never take the
+ * address of a bot id. An alias two bots share is refused rather than guessed,
+ * because the checker that refuses the clash may not have run.
+ *
+ * @returns The bot id, or `bot-unknown` or `alias-ambiguous` naming the token.
+ */
+export function resolveBotAddress(checkoutRoot: string, token: string): Result<string> {
+  if (botDefined(checkoutRoot, token)) return { ok: true, value: token };
+  if (!BOT_ID_PATTERN.test(token)) return { ok: false, reason: 'bot-unknown', detail: token };
+  const matches = [...botAliases(checkoutRoot)].filter(([, alias]) => alias === token).map(([botId]) => botId);
+  if (matches.length > 1) return { ok: false, reason: 'alias-ambiguous', detail: token };
+  const match = matches[0];
+  if (match === undefined) return { ok: false, reason: 'bot-unknown', detail: token };
+  return { ok: true, value: match };
+}
+
+/** The bot id an address token names, or null when it names none, for a caller that only needs the id. */
+export function addressedBot(checkoutRoot: string, token: string): string | null {
+  const resolved = resolveBotAddress(checkoutRoot, token);
+  return resolved.ok ? resolved.value : null;
+}
+
+/** The name a person reads for a bot: its alias when its BOT.md carries one, else its id. */
+export function botDisplayName(checkoutRoot: string, botId: string): string {
+  if (!botDefined(checkoutRoot, botId)) return botId;
+  const definition = readDefinition(join(checkoutRoot, 'bots', botId, 'BOT.md'));
+  return definition.ok && definition.value.alias !== null ? definition.value.alias : botId;
+}
+
+/**
  * Split an address off the front of a message. Only the first token can
  * address. An address routes one message and never changes the default bot.
  * The address stays in the stored text, so the bot reads who was addressed.
@@ -535,16 +582,20 @@ export function listBots(checkoutRoot: string): string[] {
 export function parseAddress(
   text: string,
   defaultBot: string,
-  botExists: (botId: string) => boolean,
+  botExists: (token: string) => boolean | Result<string>,
 ): Result<{ botId: string; addressed: boolean }> {
   if (text.trim() === '') return { ok: false, reason: 'message-empty' };
   const lead = text.replace(/^\s+/, '');
   if (lead.startsWith('@') && lead.length > 1 && !/\s/.test(lead[1] as string)) {
     const token = lead.slice(1).split(/\s/)[0] as string;
     const rest = lead.slice(1 + token.length);
-    if (!BOT_ID_PATTERN.test(token) || !botExists(token)) return { ok: false, reason: 'bot-unknown', detail: token };
+    if (!BOT_ID_PATTERN.test(token)) return { ok: false, reason: 'bot-unknown', detail: token };
+    // A resolver names the bot an alias stands for; a plain predicate only says the token is a bot id.
+    const found = botExists(token);
+    const resolved: Result<string> = typeof found === 'boolean' ? (found ? { ok: true, value: token } : { ok: false, reason: 'bot-unknown', detail: token }) : found;
+    if (!resolved.ok) return resolved;
     if (rest.trim() === '') return { ok: false, reason: 'address-without-message', detail: `@${token}` };
-    return { ok: true, value: { botId: token, addressed: true } };
+    return { ok: true, value: { botId: resolved.value, addressed: true } };
   }
   return { ok: true, value: { botId: defaultBot, addressed: false } };
 }
@@ -714,7 +765,7 @@ export function prepareHumanMessage(input: {
   const path = conversationFile(input.stateRoot, input.identity, input.conversationId);
   if (!path.ok) return path;
   const text = cleanMessageText(input.text);
-  const address = parseAddress(text, input.defaultBot, (botId) => botDefined(input.checkoutRoot, botId));
+  const address = parseAddress(text, input.defaultBot, (token) => resolveBotAddress(input.checkoutRoot, token));
   if (!address.ok) return address;
   const secret = checkMessageSecret(text, input.known);
   if (!secret.ok) return secret;
@@ -734,11 +785,14 @@ export function prepareHumanMessage(input: {
   const definition = readDefinition(join(input.checkoutRoot, 'bots', botId, 'BOT.md'));
   if (definition.ok) {
     // The request prompt is always a conversation block, so the budget may cut it from its oldest message rather than refuse the message.
+    // The bot's AGENTS.md is in the budget too, so a send that fits here fits at dispatch. A file that does not read is the run's refusal, after the append.
+    const agents = readAgentsFile(input.checkoutRoot, botId);
     const composed = buildBotPrompt({
       body: definition.value.body,
       specFolder: definition.value.specFolder,
       requestPrompt: block,
       conversation: true,
+      agents: agents.ok ? agents.value : null,
     });
     if (!composed.ok) return composed;
   }
@@ -842,10 +896,16 @@ export function storeChannelMessage(input: {
 // 11. LIST
 // ───────────────────────────────────────────────────────────────────
 
-/** One conversation in a bot's list, its name and the time of its newest message. */
+/** Where a shown title came from: the operator's rename or the first human message. */
+export type TitleSource = 'operator' | 'auto';
+
+/** One conversation in a bot's list: its name, the time of its newest message and its title. */
 export interface ConversationSummary {
   conversationId: string;
   lastMessageAt: string;
+  /** The title a person reads, null when neither a rename nor a first human message gives one. */
+  title: string | null;
+  titleSource: TitleSource | null;
 }
 
 /**
@@ -854,7 +914,7 @@ export interface ConversationSummary {
  * bot's list is the files that hold one of its messages rather than a folder
  * of its own. A list is a read that creates nothing.
  */
-export function listConversations(stateRoot: string, identity: string, botId: string): ConversationSummary[] {
+export function listConversations(stateRoot: string, identity: string, botId: string, known: KnownSecrets | null = new Map()): ConversationSummary[] {
   const folder = identityStatePaths(stateRoot, identity).conversations;
   let names: string[];
   try {
@@ -874,7 +934,8 @@ export function listConversations(stateRoot: string, identity: string, botId: st
     if (!messages.some((message) => message.botId === botId)) continue;
     // The file is in append order, which is not always time order, so the newest message is the latest by time.
     const newest = messages.reduce((latest, message) => (Date.parse(message.at) > Date.parse(latest.at) ? message : latest));
-    summaries.push({ conversationId, lastMessageAt: newest.at });
+    const shown = conversationTitle(stateRoot, identity, conversationId, messages, known);
+    summaries.push({ conversationId, lastMessageAt: newest.at, title: shown.title, titleSource: shown.source });
   }
 
   summaries.sort((left, right) => {
@@ -932,7 +993,7 @@ function clearKeptBlocks(stateRoot: string, identity: string, conversationId: st
 /**
  * Remove one conversation's file and clear the blocks its finished requests
  * kept, so a person who clears a chat gets its text gone from the bots state
- * rather than hidden. Run records and the platform's own copy stay. Memory is
+ * rather than hidden. An operator's title file beside it goes too. Run records and the platform's own copy stay. Memory is
  * a file of its own and is never touched here. Only the one file the id names
  * is removed, and a link at that path is removed as a link, never followed.
  *
@@ -951,6 +1012,16 @@ export function removeConversation(stateRoot: string, identity: string, conversa
     if (code !== 'ENOENT') return { ok: false, reason: 'conversation-remove-failed', detail: code ?? 'unknown' };
     removed = false;
   }
+  // An operator's title goes with its conversation, so a reset chat is named again by its next first message.
+  const title = titleFile(stateRoot, identity, conversationId);
+  if (title.ok) {
+    try {
+      unlinkSync(title.value);
+    } catch (error: unknown) {
+      const code = (error as NodeJS.ErrnoException | null)?.code;
+      if (code !== 'ENOENT') return { ok: false, reason: 'conversation-remove-failed', detail: code ?? 'title' };
+    }
+  }
   try {
     clearKeptBlocks(stateRoot, identity, conversationId);
   } catch (error: unknown) {
@@ -962,6 +1033,8 @@ export function removeConversation(stateRoot: string, identity: string, conversa
 /** One stored message a search matched, with the conversation it sits in. */
 export interface SearchHit {
   conversationId: string;
+  /** The conversation's shown title, the one its list entry carries. */
+  title: string | null;
   message: ConversationMessage;
 }
 
@@ -971,15 +1044,15 @@ export interface SearchHit {
  * `.*` finds only that text. It reads the stored text, never a rendered
  * block, and it creates nothing.
  */
-export function searchConversations(stateRoot: string, identity: string, botId: string, needle: string): SearchHit[] {
+export function searchConversations(stateRoot: string, identity: string, botId: string, needle: string, known: KnownSecrets | null = new Map()): SearchHit[] {
   const wanted = needle.toLowerCase();
   if (wanted === '') return [];
   const folder = identityStatePaths(stateRoot, identity).conversations;
   const hits: SearchHit[] = [];
-  for (const summary of listConversations(stateRoot, identity, botId)) {
+  for (const summary of listConversations(stateRoot, identity, botId, known)) {
     const messages = readConversation(join(folder, `${summary.conversationId}.jsonl`)).messages;
     for (const message of messages) {
-      if (message.text.toLowerCase().includes(wanted)) hits.push({ conversationId: summary.conversationId, message });
+      if (message.text.toLowerCase().includes(wanted)) hits.push({ conversationId: summary.conversationId, title: summary.title, message });
     }
   }
   hits.sort((left, right) => Date.parse(right.message.at) - Date.parse(left.message.at));
@@ -1004,4 +1077,202 @@ export function pruneConversations(stateRoot: string, identity: string, botId: s
     if (gone.value) removed.push(summary.conversationId);
   }
   return { ok: true, value: removed };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 13. TITLES
+// ───────────────────────────────────────────────────────────────────
+
+/** The most characters an automatic title holds, the ellipsis included. */
+export const TITLE_MAX_CHARS = 60;
+
+/** The most characters an operator's title may hold. */
+export const RENAME_MAX_CHARS = 80;
+
+/**
+ * The most UTF-16 code units each title may hold, four per character, so a
+ * character carrying a long run of combining marks cannot stretch a title
+ * past one line.
+ */
+export const TITLE_MAX_UNITS = 4 * TITLE_MAX_CHARS;
+export const RENAME_MAX_UNITS = 4 * RENAME_MAX_CHARS;
+
+/** The earliest character an automatic title may be cut at a space, so a long first word still leaves a title. */
+const TITLE_MIN_CUT = 30;
+
+/** An operator's title as stored beside its conversation. */
+export interface StoredTitle {
+  version: 1;
+  title: string;
+  renamedAt: string;
+  by: string;
+}
+
+/**
+ * Format characters a title drops: bidi overrides and isolates, direction
+ * marks, zero-width spaces and the byte-order mark, which could reorder or
+ * hide text in a one-line label shown beside ids. The zero-width joiner and
+ * non-joiner stay, because emoji sequences and some scripts need them.
+ */
+const TITLE_FORMAT_CHARS = /(?![\u200C\u200D])\p{Cf}/gu;
+
+/** One line of text with every control and format character dropped and every run of white space one space. */
+function flatTitle(text: string): string {
+  return cleanMessageText(text).replace(TITLE_FORMAT_CHARS, '').replace(/\s+/g, ' ').trim();
+}
+
+/** The user-perceived characters of a text, so a cut never splits a surrogate pair or an emoji sequence. */
+function graphemes(text: string): string[] {
+  return Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (part) => part.segment);
+}
+
+/**
+ * The longest prefix of `parts` within both `count` characters and `units`
+ * UTF-16 code units. One character can carry thousands of combining marks, so
+ * the count alone does not bound the length; a character too long to fit
+ * whole keeps the code points that fit, which never splits a surrogate pair.
+ */
+function within(parts: readonly string[], count: number, units: number): string[] {
+  const kept: string[] = [];
+  let used = 0;
+  for (const part of parts) {
+    if (kept.length === count) break;
+    if (used + part.length > units) {
+      let rest = '';
+      for (const point of part) {
+        if (used + rest.length + point.length > units) break;
+        rest += point;
+      }
+      if (rest !== '') kept.push(rest);
+      break;
+    }
+    kept.push(part);
+    used += part.length;
+  }
+  return kept;
+}
+
+/**
+ * The automatic title of a conversation: its first human message with a
+ * leading address dropped and its white space collapsed, cut at a word under
+ * the cap. It is a pure function of the file, so no model call and no second
+ * record decide it. The whole message is scanned, not only the cut, and a
+ * message that holds a stored value or a token prefix gives no title.
+ *
+ * @returns The title, or null when there is no human message, nothing is left or the message holds a secret.
+ */
+export function autoTitle(messages: readonly ConversationMessage[], known: KnownSecrets): string | null {
+  const first = messages.find((message) => message.role === 'human');
+  if (first === undefined) return null;
+  // The cleaned text is scanned too, because dropping a zero-width space or a soft hyphen can join a
+  // stored value that the raw text held in pieces.
+  const cleaned = flatTitle(first.text);
+  if (findSecretLiteral(first.text, known) !== null || findSecretLiteral(cleaned, known) !== null) return null;
+  const flat = cleaned.replace(/^@[^\s]+\s*/, '');
+  if (flat === '') return null;
+  const parts = graphemes(flat);
+  if (parts.length <= TITLE_MAX_CHARS && flat.length <= TITLE_MAX_UNITS) return flat;
+  const room = within(parts, TITLE_MAX_CHARS, TITLE_MAX_UNITS - 1);
+  const space = room.lastIndexOf(' ');
+  const cut = space >= TITLE_MIN_CUT ? room.slice(0, space) : within(parts, TITLE_MAX_CHARS - 1, TITLE_MAX_UNITS - 1);
+  return `${cut.join('').trimEnd()}…`;
+}
+
+/**
+ * The file an operator's title of one conversation lives in, beside the
+ * conversation file. It ends `.title.json`, so a listing that reads only
+ * `.jsonl` names never takes it for a conversation.
+ *
+ * @returns The path, or `conversation-id-invalid`.
+ */
+export function titleFile(stateRoot: string, identity: string, conversationId: string): Result<string> {
+  if (!isSafeSegment(conversationId)) return { ok: false, reason: 'conversation-id-invalid', detail: conversationId };
+  return { ok: true, value: join(identityStatePaths(stateRoot, identity).conversations, `${conversationId}.title.json`) };
+}
+
+/** An operator's title of one conversation, or null when none was set or the file does not read as one. */
+export function readTitle(stateRoot: string, identity: string, conversationId: string): StoredTitle | null {
+  const path = titleFile(stateRoot, identity, conversationId);
+  if (!path.ok) return null;
+  try {
+    if (!lstatSync(path.value).isFile()) return null;
+    const raw: unknown = JSON.parse(readFileSync(path.value, 'utf8'));
+    if (!isPlainObject(raw) || raw.version !== 1 || typeof raw.title !== 'string' || flatTitle(raw.title) === '') return null;
+    return { version: 1, title: within(graphemes(flatTitle(raw.title)), RENAME_MAX_CHARS, RENAME_MAX_UNITS).join(''), renamedAt: String(raw.renamedAt ?? ''), by: String(raw.by ?? '') };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The values a shown title is checked against: every known value and every
+ * vault value. When the vault cannot be read, `known` is null and `withheld`
+ * names why, because a title that could not be checked is never shown.
+ */
+export function titleSecrets(env: NodeJS.ProcessEnv, checkoutRoot: string | null, stateRoot: string, identity: string): { known: KnownSecrets | null; withheld: string | null } {
+  const known = collectAllKnownSecrets(env, checkoutRoot, stateRoot, identity);
+  if (known.ok) return { known: known.value, withheld: null };
+  return { known: null, withheld: known.detail === undefined ? known.reason : `${known.reason}: ${known.detail}` };
+}
+
+/**
+ * The title a person reads for one conversation: the operator's when one is
+ * set, else the automatic one. A null `known` means the secrets could not be
+ * read, so no title is shown.
+ */
+export function conversationTitle(
+  stateRoot: string,
+  identity: string,
+  conversationId: string,
+  messages: readonly ConversationMessage[],
+  known: KnownSecrets | null,
+): { title: string | null; source: TitleSource | null } {
+  if (known === null) return { title: null, source: null };
+  const stored = readTitle(stateRoot, identity, conversationId);
+  // An operator's title was checked when it was written; a value stored since then hides it.
+  if (stored !== null) return findSecretLiteral(stored.title, known) === null ? { title: stored.title, source: 'operator' } : { title: null, source: null };
+  const derived = autoTitle(messages, known);
+  return derived === null ? { title: null, source: null } : { title: derived, source: 'auto' };
+}
+
+/**
+ * Give one conversation the operator's title. The title is cleaned like a
+ * message and flattened to one line. A conversation with no file is refused,
+ * so a rename never leaves a title with no conversation, and the
+ * conversation file itself is never touched.
+ *
+ * @returns The stored title, or `title-empty`, `title-too-long`, `title-secret`, `conversation-missing` or `conversation-id-invalid`.
+ */
+export function renameConversation(input: {
+  stateRoot: string;
+  identity: string;
+  conversationId: string;
+  title: string;
+  by: string;
+  known: KnownSecrets;
+  now?: Date;
+}): Result<string> {
+  const path = conversationFile(input.stateRoot, input.identity, input.conversationId);
+  if (!path.ok) return path;
+  const title = flatTitle(input.title);
+  if (title === '') return { ok: false, reason: 'title-empty' };
+  const length = graphemes(title).length;
+  if (length > RENAME_MAX_CHARS) return { ok: false, reason: 'title-too-long', detail: `${length} of ${RENAME_MAX_CHARS} characters` };
+  if (title.length > RENAME_MAX_UNITS) return { ok: false, reason: 'title-too-long', detail: `${title.length} of ${RENAME_MAX_UNITS} code units` };
+  const match = findSecretLiteral(input.title, input.known) ?? findSecretLiteral(title, input.known);
+  if (match !== null) return { ok: false, reason: 'title-secret', detail: `title holds a literal of ${match.kind} ${match.name}` };
+  try {
+    if (!lstatSync(path.value).isFile()) return { ok: false, reason: 'conversation-missing', detail: input.conversationId };
+  } catch {
+    return { ok: false, reason: 'conversation-missing', detail: input.conversationId };
+  }
+  const file = titleFile(input.stateRoot, input.identity, input.conversationId);
+  if (!file.ok) return file;
+  const stored: StoredTitle = { version: 1, title, renamedAt: (input.now ?? new Date()).toISOString(), by: input.by };
+  try {
+    writeStateFile(file.value, stored);
+  } catch (error: unknown) {
+    return { ok: false, reason: 'state-write-failed', detail: error instanceof Error ? error.message : String(error) };
+  }
+  return { ok: true, value: title };
 }

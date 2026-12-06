@@ -10,7 +10,9 @@
 // identity resolver, the executor bounds, the cron translator, the routine
 // floor, the label grammar, the worktree shared-path resolver, the
 // delivery channel list, the apps resolver, the skills loader, the workflow
-// file reader and the declared chain planner.
+// file reader, the declared chain planner, the AGENTS.md reader and the
+// secret detector. It also checks across definitions what one file cannot:
+// ids and aliases unique, and no alias equal to an id.
 // It restates no field rule, so it cannot pass a file the runtime would
 // refuse. Workflow files, `bots/<workflow-id>.workflow.yaml`, are checked
 // the same way and print under `workflow.<reason>`, and a `workflow-chain`
@@ -122,7 +124,7 @@ async function loadRuntime() {
   const loader = register({ namespace: 'bot-check' });
   const lib = (name) => loader.import(join(RUNTIME_DIR, 'lib', `${name}.ts`), __filename);
   try {
-    const [definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot] = await Promise.all([
+    const [definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot, dispatch] = await Promise.all([
       lib('definition'),
       lib('repo-config'),
       lib('identity'),
@@ -138,8 +140,9 @@ async function loadRuntime() {
       lib('workflow'),
       lib('chain'),
       lib('state-root'),
+      lib('dispatch'),
     ]);
-    return { definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot };
+    return { definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot, dispatch };
   } finally {
     await loader.unregister();
   }
@@ -275,6 +278,8 @@ async function runCheck(checkoutRoot, options = {}) {
   }
 
   const seen = new Map();
+  // Every parsed alias, checked once every id is known, because an alias must equal no id in the checkout.
+  const aliases = [];
   for (const path of definitions) {
     const shown = relative(root, path);
     const folder = relative(botsDir, path).split(/[\\/]/)[0];
@@ -296,6 +301,19 @@ async function runCheck(checkoutRoot, options = {}) {
       fail('reserved-id', `${shown}: id ${bot.id} is reserved for the repository's own agent`);
     }
     if (folder !== bot.id) fail('folder-id-mismatch', `${shown}: folder ${folder} differs from id ${bot.id}`);
+    if (bot.alias !== null) aliases.push({ shown, id: bot.id, alias: bot.alias });
+
+    // The runner's own reader, so a file the runner would refuse fails here first. The checker reads no
+    // vault, so its secret scan is the token prefixes; the runner adds every stored value.
+    const agents = runtime.definition.readAgentsFile(root, folder);
+    if (!agents.ok) {
+      fail(agents.reason, agents.detail);
+    } else if (agents.value !== null) {
+      const match = runtime.dispatch.findSecretLiteral(agents.value.text, new Map());
+      const bytes = statSync(join(botsDir, folder, runtime.definition.AGENTS_FILE)).size;
+      if (match !== null) fail('agents-md-secret', `${agents.value.path} holds a literal of ${match.kind} ${match.name}`);
+      else pass('agents-md', `${agents.value.path} ${bytes} bytes within ${runtime.definition.AGENTS_MD_MAX_BYTES}`);
+    }
 
     const bounds = runtime.definition.checkExecutorBounds(bot);
     if (bounds.ok) pass('executor-bounds', `${shown}: runtime ${bot.runtime.kind} within the executor's bounds`);
@@ -375,6 +393,21 @@ async function runCheck(checkoutRoot, options = {}) {
           else fail(`label.${built.reason}`, describe(shown, built));
         }
       }
+    }
+  }
+
+  // An alias answers `@<alias>` beside every id, so it must be unique and equal no id, reserved ones included.
+  const aliasOwners = new Map();
+  for (const { shown, id, alias } of aliases) {
+    if (alias === id) {
+      fail('alias-id-clash', `${shown}: alias ${alias} is the bot's own id`);
+    } else if (seen.has(alias) || runtime.label.RESERVED_BOT_IDS.includes(alias)) {
+      fail('alias-id-clash', `${shown}: alias ${alias} is the id of another bot`);
+    } else if (aliasOwners.has(alias)) {
+      fail('duplicate-alias', `${shown} reuses alias ${alias} from ${aliasOwners.get(alias)}`);
+    } else {
+      aliasOwners.set(alias, shown);
+      pass('alias', `${shown}: ${alias}`);
     }
   }
 

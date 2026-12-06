@@ -1,0 +1,284 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/bot-identity.vitest.ts (15 tests | 15 failed) 8095ms
+     × derives the title from the first human message, address dropped, space collapsed 2ms
+     × cuts a long first message at a word under the cap and never keeps a secret 0ms
+     × lists the automatic title, then the renamed one, and a reset removes the title file 452ms
+     × refuses an empty, long or secret title and a conversation that does not exist 310ms
+     × bots chat --rename renames, and --list, --search and --transcript show the title 1529ms
+     × a reset drops the renamed title and the next first message names the conversation again 1339ms
+     × parses an alias with the id grammar and refuses any other 3ms
+     × resolves an id first, then an alias, and refuses an alias two bots share 277ms
+     × @alias in bots chat routes to the bot, the reply and notice show the alias, and the record keeps the id 875ms
+     × the checker fails a duplicate alias and an alias that equals an id 188ms
+     × the status payload carries the alias on a bot row and on the checkout scope 430ms
+     × puts the file before the body and after the memory, and adds nothing without one 0ms
+     × reads a regular file only, under the cap 0ms
+     × a chat run gets the file ahead of the body, and a file added after approval drifts an unattended run 1486ms
+     × a file over the cap or holding a secret refuses the run, and the checker reports both 1201ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > session titles > derives the title from the first human message, address dropped, space collapsed
+TypeError: autoTitle is not a function
+ ❯ tests/bot-identity.vitest.ts:78:12
+     76|       humanMessage({ id: 'b', conversationId: 'c', botId: 'b', text: '…
+     77|     ];
+     78|     expect(autoTitle(messages, NO_SECRETS)).toBe('plan the release not…
+       |            ^
+     79|     expect(autoTitle([], NO_SECRETS)).toBeNull();
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > session titles > cuts a long first message at a word under the cap and never keeps a secret
+TypeError: autoTitle is not a function
+ ❯ tests/bot-identity.vitest.ts:84:19
+     82|   it('cuts a long first message at a word under the cap and never keep…
+     83|     const long = `${'word '.repeat(30)}end`;
+     84|     const title = autoTitle([humanMessage({ id: 'a', conversationId: '…
+       |                   ^
+     85|     expect(title).not.toBeNull();
+     86|     expect((title as string).length).toBeLessThanOrEqual(TITLE_MAX_CHA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > session titles > lists the automatic title, then the renamed one, and a reset removes the title file
+AssertionError: expected [ { …(2) } ] to deeply equal [ { …(4) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "conversationId": "manual-ok",
+      "lastMessageAt": "2026-12-01T10:00:01.000Z",
+-     "title": "tidy the notes folder please",
+-     "titleSource": "auto",
+    },
+  ]
+
+ ❯ tests/bot-identity.vitest.ts:98:83
+     96|     const world = botWorld();
+     97|     seed(world, 'manual-ok', 'manual-ok', ['tidy the notes folder plea…
+     98|     expect(listConversations(world.stateRoot, IDENTITY, 'manual-ok', N…
+       |                                                                                   ^
+     99|       { conversationId: 'manual-ok', lastMessageAt: '2026-12-01T10:00:…
+    100|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > session titles > refuses an empty, long or secret title and a conversation that does not exist
+TypeError: renameConversation is not a function
+ ❯ tests/bot-identity.vitest.ts:119:12
+    117|     seed(world, 'manual-ok', 'manual-ok', ['hello']);
+    118|     const base = { stateRoot: world.stateRoot, identity: IDENTITY, con…
+    119|     expect(renameConversation({ ...base, title: '   ' })).toMatchObjec…
+       |            ^
+    120|     expect(renameConversation({ ...base, title: 'x'.repeat(81) })).toM…
+    121|     expect(renameConversation({ ...base, title: 'login planted-secret-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > session titles > bots chat --rename renames, and --list, --search and --transcript show the title
+AssertionError: expected 'manual-ok  cli  2026-12-06T05:22:31Z\n' to match /^manual-ok {2}cli {2}\S+Z {2}Plan the…/
+
+- Expected:
+/^manual-ok {2}cli {2}\S+Z {2}Plan the release notes for Friday\n$/
+
++ Received:
+"manual-ok  cli  2026-12-06T05:22:31Z
+"
+
+ ❯ tests/bot-identity.vitest.ts:135:27
+    133|     const before = cli(world, ['chat', 'manual-ok', '--list']);
+    134|     expect(before.status).toBe(0);
+    135|     expect(before.stdout).toMatch(/^manual-ok {2}cli {2}\S+Z {2}Plan t…
+       |                           ^
+    136|
+    137|     const renamed = cli(world, ['chat', 'manual-ok', '--rename', 'Rele…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > session titles > a reset drops the renamed title and the next first message names the conversation again
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/bot-identity.vitest.ts:160:79
+    158|     approveBots(world);
+    159|     expect(cli(world, ['chat', 'manual-ok', '--message', 'first topic'…
+    160|     expect(cli(world, ['chat', 'manual-ok', '--rename', 'Kept name']).…
+       |                                                                               ^
+    161|     expect(cli(world, ['chat', 'manual-ok', '--reset']).status).toBe(0…
+    162|     expect(cli(world, ['chat', 'manual-ok', '--message', 'second topic…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > alias > parses an alias with the id grammar and refuses any other
+AssertionError: expected false to be 'ada' // Object.is equality
+
+- Expected:
+"ada"
+
++ Received:
+false
+
+ ❯ tests/bot-identity.vitest.ts:171:37
+    169|     const head = '---\nid: pb-one\ntrigger: {kind: manual}\nisolation:…
+    170|     const ok = parseDefinition(`${head}alias: ada\n---\nWork.\n`);
+    171|     expect(ok.ok && ok.value.alias).toBe('ada');
+       |                                     ^
+    172|     const none = parseDefinition(`${head}---\nWork.\n`);
+    173|     expect(none.ok && none.value.alias).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > alias > resolves an id first, then an alias, and refuses an alias two bots share
+TypeError: resolveBotAddress is not a function
+ ❯ tests/bot-identity.vitest.ts:184:12
+    182|     const world = botWorld();
+    183|     writeBot(world, 'pb-other', '---\nid: pb-other\ntrigger: {kind: ma…
+    184|     expect(resolveBotAddress(world.checkoutRoot, 'manual-ok')).toEqual…
+       |            ^
+    185|     expect(resolveBotAddress(world.checkoutRoot, 'ada')).toEqual({ ok:…
+    186|     expect(resolveBotAddress(world.checkoutRoot, 'nobody')).toMatchObj…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > alias > @alias in bots chat routes to the bot, the reply and notice show the alias, and the record keeps the id
+AssertionError: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/bot-identity.vitest.ts:198:25
+    196|     approveBots(world);
+    197|     const sent = cli(world, ['chat', 'manual-ok', '--message', '@ada h…
+    198|     expect(sent.status).toBe(0);
+       |                         ^
+    199|     expect(sent.stdout).toBe('ada › stub done\n');
+    200|     expect(sent.stderr).toContain('· ada · working…');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > alias > the checker fails a duplicate alias and an alias that equals an id
+AssertionError: expected 'PASS: config: bots/config.json reads …' to match /^FAIL: duplicate-alias: bots\/…/pb-two\
+
+- Expected:
+/^FAIL: duplicate-alias: bots\/pb-two\/BOT\.md reuses alias ada from bots\/pb-one\/BOT\.md$/m
+
++ Received:
+"PASS: config: bots/config.json reads cleanly
+PASS: identity: local/tool (from config)
+PASS: definition: bots/nightly-digest/BOT.md parses as nightly-digest
+PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-digest/BOT.md: shared
+PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/nightly-digest/BOT.md: \"0 9 * * *\" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: \"0 9 * * *\" fires at most every 15 minutes
+PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
+FAIL: definition.unknown-key: bots/pb-one/BOT.md: unknown-key (alias)
+FAIL: definition.unknown-key: bots/pb-two/BOT.md: unknown-key (alias)
+"
+
+ ❯ tests/bot-identity.vitest.ts:220:24
+    218|     const run = spawnSync(process.execPath, [CHECKER, dup], { env: iso…
+    219|     expect(run.status).toBe(1);
+    220|     expect(run.stdout).toMatch(/^FAIL: duplicate-alias: bots\/pb-two\/…
+       |                        ^
+    221|
+    222|     const clash = tempRepo();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > alias > the status payload carries the alias on a bot row and on the checkout scope
+AssertionError: expected undefined to deeply equal { 'pb-other': 'ada' }
+
+- Expected:
+{
+  "pb-other": "ada",
+}
+
++ Received:
+undefined
+
+ ❯ tests/bot-identity.vitest.ts:242:27
+    240|     commitAll(world.checkoutRoot);
+    241|     const scope = checkoutScope(world.checkoutRoot, world.env, world.s…
+    242|     expect(scope.aliases).toEqual({ 'pb-other': 'ada' });
+       |                           ^
+    243|     approveBots(world);
+    244|     expect(cli(world, ['run', 'pb-other']).status).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > AGENTS.md > puts the file before the body and after the memory, and adds nothing without one
+AssertionError: expected -1 to be greater than 251
+ ❯ tests/bot-identity.vitest.ts:260:20
+    258|     if (!built.ok || !without.ok) throw new Error('prompt refused');
+    259|     const header = built.value.indexOf('--- Bot personality and standi…
+    260|     expect(header).toBeGreaterThan(built.value.indexOf('</memory>'));
+       |                    ^
+    261|     expect(built.value.indexOf('BE-TERSE')).toBeGreaterThan(header);
+    262|     expect(built.value.indexOf('THE-TASK')).toBeGreaterThan(built.valu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > AGENTS.md > reads a regular file only, under the cap
+TypeError: readAgentsFile is not a function
+ ❯ tests/bot-identity.vitest.ts:269:12
+    267|     const repo = tempDir();
+    268|     mkdirSync(join(repo, 'bots', 'pb'), { recursive: true });
+    269|     expect(readAgentsFile(repo, 'pb')).toEqual({ ok: true, value: null…
+       |            ^
+    270|     writeFileSync(join(repo, 'bots', 'pb', 'AGENTS.md'), '  \n');
+    271|     expect(readAgentsFile(repo, 'pb')).toEqual({ ok: true, value: null…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > AGENTS.md > a chat run gets the file ahead of the body, and a file added after approval drifts an unattended run
+AssertionError: expected -1 to be greater than -1
+ ❯ tests/bot-identity.vitest.ts:292:43
+    290|     const runId = records(world)[0]?.identity.runId as string;
+    291|     const prompt = stubReceipt(world, runId)?.prompt ?? '';
+    292|     expect(prompt.indexOf('PERSONA-91x')).toBeGreaterThan(-1);
+       |                                           ^
+    293|     expect(prompt.indexOf('PERSONA-91x')).toBeLessThan(prompt.indexOf(…
+    294|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > AGENTS.md > a file over the cap or holding a secret refuses the run, and the checker reports both
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/bot-identity.vitest.ts:308:24
+    306|     writeFileSync(join(world.checkoutRoot, 'bots', 'manual-ok', 'AGENT…
+    307|     const big = cli(world, ['run', 'manual-ok']);
+    308|     expect(big.status).toBe(4);
+       |                        ^
+    309|     expect(big.stderr).toContain('agents-md-too-large');
+    310|     writeFileSync(join(world.checkoutRoot, 'bots', 'manual-ok', 'AGENT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed (15)
+   Start at  06:22:29
+   Duration  8.59s (transform 316ms, setup 0ms, import 433ms, tests 8.09s, environment 0ms)
+

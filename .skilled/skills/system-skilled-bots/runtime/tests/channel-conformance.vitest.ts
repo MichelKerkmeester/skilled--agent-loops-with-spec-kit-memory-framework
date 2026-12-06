@@ -291,7 +291,7 @@ describe('IO-02 every chat transport asks the roster gate before it queues a run
       const source = readFileSync(resolve(import.meta.dirname, '..', 'lib', `channel-${name}.ts`), 'utf8');
       const gate = source.indexOf('mayStartFromChat(options.stateRoot, options.identity, actor)');
       const enqueue = source.indexOf('enqueueFromCheckout(\n');
-      const address = source.indexOf('botDefined(');
+      const address = source.indexOf('addressedBot(');
       expect(gate, name).toBeGreaterThan(-1);
       expect(address, name).toBeGreaterThan(gate);
       expect(enqueue, name).toBeGreaterThan(gate);

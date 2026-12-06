@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+description: "Chat sessions now carry titles you can rename, a bot can carry a unique alias it is shown and addressed by, and a per-bot AGENTS.md shapes every run and chat. This is the runtime half; it names the payload fields and the rename verb the crate half draws."
 trigger_phrases:
   - "bot identity and sessions implementation summary"
 importance_tier: "normal"
@@ -8,99 +8,169 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions"
-    last_updated_at: "2026-12-05T23:08:41Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialize continuity block"
-    next_safe_action: "Replace template defaults on first save"
+    last_updated_at: "2026-12-06T07:30:00Z"
+    last_updated_by: "runtime-half"
+    recent_action: "Runtime half built, scenarios run on stub and pi, gate run"
+    next_safe_action: "Crate half draws the fields named in the payload contract"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-011-bot-identity-and-sessions"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 80
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary
 
-<!-- SPECKIT_LEVEL: 1 -->
+<!-- SPECKIT_LEVEL: 3 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 
 ---
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-bot-identity-and-sessions |
-| **Completed** | 2026-12-05 |
-| **Level** | 1 |
+| **Completed** | In progress: the runtime half on 2026-12-06, the crate half pending |
+| **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
 ---
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+Your chat sessions now read by what they were about: `bots chat <bot> --list` shows each conversation's first message as its title, and `--rename` gives it the name you choose. A bot can carry an `alias` you address it by and read in every reply, and a `bots/<id>/AGENTS.md` beside its `BOT.md` sets its personality for every run and chat.
 
 ### Phase 11: bot-identity-and-sessions
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+A title costs nothing to keep: it is worked out from the first human message each time a conversation is read, cut at a word to 60 characters, and dropped when that message holds a stored secret. Only your rename writes anything, a small file beside the conversation that a reset, delete or prune removes with it. The conversation file itself never changes for a title.
+
+An alias is a second name with the id's characters. An id always wins when an address is read, so an alias can never take another bot's messages, and the checker refuses one two bots share or one equal to an id. Records, memory and approvals stay keyed by the id, so changing an alias orphans nothing.
+
+`AGENTS.md` sits just before the body in every freshly composed prompt, after the memory, so the task stays last and closest to the model. It is capped at 8,192 bytes, passes the body's secret check, and is covered by the definition approval: if a run edits it, the next unattended run refuses `definition-drifted` until you approve the change.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `runtime/lib/conversation.ts` | Modified | Titles (`autoTitle`, `readTitle`, `conversationTitle`, `renameConversation`), title on list and search, title removed with its conversation; `resolveBotAddress`, `addressedBot`, `botAliases`, `botDisplayName` |
+| `runtime/lib/definition.ts` | Modified | The `alias` key (`alias-invalid`), `readAgentsFile` with `AGENTS_MD_MAX_BYTES` |
+| `runtime/lib/dispatch.ts` | Modified | `agentsHeader` and the `agents` block before the body in `buildBotPrompt` |
+| `runtime/lib/runner.ts` | Modified | Reads `AGENTS.md`, refuses on its reasons, scans it for secrets, passes it to the prompt |
+| `runtime/lib/run-context.ts` | Modified | `agents-md-too-large` and `agents-md-unreadable`, class `author` |
+| `runtime/lib/approval.ts` | Modified | `agentsDigest` written on approval and compared on every unattended run |
+| `runtime/lib/status.ts` | Modified | `alias` on bot rows, `aliases` on the checkout scope |
+| `runtime/lib/channel-{telegram,slack,signal,whatsapp}.ts` | Modified | `@<alias>` resolved to the id after the roster gate, then stored and queued under the id |
+| `runtime/lib/channel-terminal.ts` | Modified | The reply shows the alias |
+| `.skilled/bin/bots.cjs` | Modified | `--rename`, title column, search label, list JSON fields, positional alias, alias in the reply head, notices, loop prompt and banner |
+| `scripts/bot-check.cjs` | Modified | `duplicate-alias`, `alias-id-clash`, `PASS: alias`, the `agents-md` findings |
+| `runtime/tests/bot-identity.vitest.ts` | Created | 15 tests: titles, rename, alias, checker, status, `AGENTS.md` |
+| `runtime/tests/channel-transports.vitest.ts` | Modified | `@<alias>` on all four network transports |
+| `runtime/tests/{status,conversation,cli-chat,definition,channel-conformance}.vitest.ts` | Modified | Brought to the new fields; the conformance test reads `addressedBot(` after the roster gate |
+| `USER-GUIDE.md`, `ARCHITECTURE.md`, `runtime/lib/README.md` | Modified | Titles, rename, alias, `AGENTS.md`, the key list now 21 |
+| `feature-catalog/conversations/bot-identity-and-titles.md` | Created | The catalog entry, with the root entry and two related entries updated |
+| `skilled-bot-creation/references/bot-definition.md`, `skilled-bot-creation/README.md`, `assets/bot-template.txt` | Modified | The `alias` key and the `AGENTS.md` file |
+| `manual-testing-playbook/bot-identity/*.md` (8) and the root playbook | Created / Modified | BOT-160 to BOT-167 |
+
+All paths above are under `.skilled/skills/system-skilled-bots/` except `.skilled/bin/bots.cjs`.
+
+### Payload Contract For The Crate Half
+
+Every change is additive: the crate's serde structs ignore unknown fields, so no crate fixture changes for the runtime half, and the transcript is unchanged.
+
+| Surface | Exact shape |
+|---------|-------------|
+| `bots chat <bot> --list --json` | `{"version": 1, "botId": string, "alias": string \| null, "conversations": [{"conversationId": string, "lastMessageAt": string, "title": string \| null, "titleSource": "operator" \| "auto" \| null}]}` |
+| `bots chat <bot> --search <text> --json` | `{"version": 1, "botId": string, "query": string, "hits": [{"conversationId": string, "title": string \| null, "message": <message record>}]}`; only `title` on each hit is new |
+| `bots status --json` bot row | gains `"alias": string \| null` |
+| `bots status --json` checkout scope | gains `"aliases": {"<botId>": "<alias>"}`, only bots that carry one |
+| `bots chat <bot> --transcript --json` | unchanged: `{"version", "conversationId", "messages"}`, pinned by the contract golden |
+| Text list line | `<conversationId>  <channel>  <lastMessageAt>  <title>`; the title column is absent when the title is null |
+| Rename too long | `title-too-long` with detail `<n> of 80 characters` or `<n> of 320 code units` |
+| Text search line | `<conversationId> [<title>]  <at>  <role>  <excerpt>`; ` [<title>]` is absent when the title is null |
+| Withheld titles | When the vault cannot be read, `--list` and `--search` exit 0 with every `title` and `titleSource` null and print `bots: titles withheld: the secret vault could not be read (<reason>)` on stderr |
+
+The rename verb is `bots chat --rename <title> [--conversation <id>] --repo <checkout> -- <bot>`. It prints `renamed <id>: <title>` and exits 0. An empty title exits 2 with usage; `title-too-long` (over 80 characters), `title-secret` and `conversation-missing` print `bots: <reason>: <detail>` and exit 4. A rename is refused inside a bot run. Without `--conversation` it renames the bot's own CLI conversation, named after the bot id. `<bot>` may be an alias.
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The four ADRs came first and were checked against the code. Each behaviour then got a test that failed (`evidence/red/bot-identity-red.txt`, 15 failed; `evidence/red/channel-alias-red.txt`, 4 failed) before its change made it pass. The first full suite run caught one more case: a conformance test pins that each network transport reads the address only after the roster gate, and the alias lookup had moved ahead of it, so it now runs after the gate through `addressedBot`. BOT-160 to BOT-167 were then run by `pi-worker.sh` DeepSeek workers, eight at a time, on the stub and on pi GLM 5.3 Flash. Three first runs were judged against scenario text that was wrong, and each was fixed and run again (`evidence/scenario-runs.md`). The gate ran under `suite-lock.sh` (`evidence/gates.txt`).
+
+### Review r1
+
+Review r1 returned REVISE with one P1 and six P2. Each behaviour fix got a test that failed first (`evidence/r1/red-identity.txt`, 5 failed) and passes after (`evidence/r1/green-identity.txt`, 20 passed).
+
+- **P1-1:** the chat loop's opening line derived its title with an empty secret map, so a first message holding a value stored later showed in the banner. The line is now built by `chatOpeningLine`, which checks the title through `titleSecrets`, the same values the list uses.
+- **P2-1:** a folder, link or unreadable `AGENTS.md` made the approval throw `EISDIR`. `agentsDigest` now records such a path as `unreadable`, so drift still fires and the run refuses `agents-md-unreadable`.
+- **P2-2:** title cuts and the rename length now count user-perceived characters (`Intl.Segmenter`), so a cut never splits a surrogate pair or an emoji sequence.
+- **P2-3:** titles drop format characters (`\p{Cf}`: bidi overrides and isolates, direction marks, zero-width space, byte-order mark) but keep the zero-width joiner and non-joiner. The stored message is unchanged.
+- **P2-4:** `--list` and `--search` no longer refuse when the vault cannot be read. They answer with every title withheld and print `bots: titles withheld: the secret vault could not be read (<reason>)` on stderr.
+- **P2-5:** `bot-definition.md` now says the runtime never writes `AGENTS.md` but a run with write access could, which is why the approval covers it. The ARCHITECTURE pointers on the title and alias lines point at the declarations, and the `conversation.ts` declaration pointers my alias functions shifted were moved with them.
+- **P2-6:** a behavioural test on all four network transports: an actor the roster does not name sends `@<alias>`, nothing is queued and the chat hears the roster reply. Disabling the Telegram gate makes it fail (`evidence/r1/roster-alias-mutation.txt`).
+
+BOT-162 now also checks the chat loop's opening line, through `script` so the loop has a terminal, and a list with a broken vault. BOT-162 and BOT-167 were rerun on the stub and on pi; all four runs PASS.
+
+### Review r2
+
+Review r2 passed with three P2 findings and one optional hardening, all done, each behaviour red first (`evidence/r2/red-titles.txt`, 3 failed) and green after (`evidence/r2/green-titles.txt`, 23 passed).
+
+- **N1:** a title and a rename are scanned both as typed and with format characters dropped, so a stored value split by a zero-width space or a soft hyphen can no longer reassemble in a title.
+- **N2:** a derived title holds at most 240 UTF-16 code units and a rename at most 320 (`TITLE_MAX_UNITS`, `RENAME_MAX_UNITS`), beside the character counts. A character too long to fit keeps the code points that fit, so a cut still never splits a surrogate pair. A stored title reads back within 320.
+- **N3:** the chat loop's comment is back above `chatLoop`, and `chatOpeningLine` has its own.
+- **Hardening:** an operator title is checked again each time it is shown and hidden once it holds a value stored since the rename.
+
+No behaviour BOT-162 checks changed, so no scenario was rerun.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| A title is derived on read and only a rename writes a file (ADR-001) | Nothing to migrate, the conversation stays append-only, and a title can never go stale against its first message |
+| The transcript envelope keeps its keys (ADR-001) | A closed packet's contract golden pins them; the list carries the title instead |
+| An id always wins over an alias, and records stay keyed by the id (ADR-002) | An alias can never take another bot's messages, and renaming one orphans no history |
+| The key set is 21, not the "17 to 18" the brief named (ADR-002) | The code already held 20 keys; the docs' 17 was stale, so every list now matches the code |
+| `AGENTS.md` sits after the memory and just before the body, inside the definition approval (ADR-003) | The task stays last, and a run that edits its own personality is held until the operator approves it |
+| Memory gets no new work (ADR-004) | Each bot already reads its own memory file and the shared one |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Red before green | `evidence/red/bot-identity-red.txt` 15 failed, `evidence/red/channel-alias-red.txt` 4 failed; both green after |
+| Bots `npm test` under `suite-lock.sh` | 96 files, 1830 passed, exit 0 (baseline 95 files, 1811 passed; +1 file, +19 tests); after review r1: 96 files, 1839 passed, exit 0 (+9 tests); after review r2: 96 files, 1842 passed, exit 0 (+3 tests) |
+| `npm run typecheck` | Exit 0 |
+| Playbook validator | `scenarios=134 categories=19 operator=128 violations=0` (baseline 126/0) |
+| Scenario runs | 16 final rows PASS on stub and pi, 0 FAIL, 0 SKIP (`evidence/scenario-runs.md`), BOT-162 and BOT-167 by their review r1 runs |
+| `cargo test --locked` | Not run: no crate file or fixture changed in this half |
+| `validate.sh --strict` | Errors 0, Warnings 0, `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **A channel chat cannot rename its own conversation from the chat.** Rename it from the CLI with `bots chat <bot> --rename <title> --conversation <channel conversation id>`, which `--list` prints.
+2. **The alias checker findings are not in the checker's hard-invariant list.** Decided by the coordinator after review r1: they stay out, with no one-defect fixtures, because they already fail the check by name.
+3. **An `AGENTS.md` added after the approval holds every unattended run** until `bots enable`, an install or a hand run approves it. That is the intent, and the refusal names the file.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

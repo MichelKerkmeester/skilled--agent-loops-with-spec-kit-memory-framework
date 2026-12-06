@@ -374,15 +374,16 @@ describe('IO-33 chat --list', () => {
     expect(JSON.parse(run.stdout)).toEqual({
       version: 1,
       botId: 'manual-ok',
+      alias: null,
       conversations: [
-        { conversationId: 'standup', lastMessageAt: '2026-11-25T21:10:00.000Z' },
-        { conversationId: 'manual-ok', lastMessageAt: '2026-11-25T21:04:00.000Z' },
+        { conversationId: 'standup', lastMessageAt: '2026-11-25T21:10:00.000Z', title: 'standup notes', titleSource: 'auto' },
+        { conversationId: 'manual-ok', lastMessageAt: '2026-11-25T21:04:00.000Z', title: 'hello', titleSource: 'auto' },
       ],
     });
 
     const text = chat(world, ['chat', 'manual-ok', '--list']);
     expect(text.status).toBe(0);
-    expect(text.stdout).toBe('standup  cli  2026-11-25T21:10:00Z\nmanual-ok  cli  2026-11-25T21:04:00Z\n');
+    expect(text.stdout).toBe('standup  cli  2026-11-25T21:10:00Z  standup notes\nmanual-ok  cli  2026-11-25T21:04:00Z  hello\n');
   }, 120_000);
 
   it('a bot with no conversation prints an empty array and creates nothing', () => {
@@ -394,7 +395,7 @@ describe('IO-33 chat --list', () => {
 
     const listed = chat(world, ['chat', 'manual-ok', '--list', '--json']);
     expect(listed.status).toBe(0);
-    expect(JSON.parse(listed.stdout)).toEqual({ version: 1, botId: 'manual-ok', conversations: [] });
+    expect(JSON.parse(listed.stdout)).toEqual({ version: 1, botId: 'manual-ok', alias: null, conversations: [] });
     expect(readdirSync(world.stateRoot, { recursive: true }).map(String).sort()).toEqual(before);
   }, 120_000);
 
@@ -473,11 +474,11 @@ describe('chat history verbs', () => {
 
     const listed = chat(world, ['chat', 'manual-ok', '--list']);
     expect(listed.status).toBe(0);
-    expect(listed.stdout).toBe(`standup  cli  2026-12-05T11:01:00Z\n${telegram.value}  telegram  2026-12-05T10:00:00Z\n`);
+    expect(listed.stdout).toBe(`standup  cli  2026-12-05T11:01:00Z  the deploy went fine\n${telegram.value}  telegram  2026-12-05T10:00:00Z  Deploy the docs at noon\n`);
 
     const found = chat(world, ['chat', 'manual-ok', '--search', 'DEPLOY']);
     expect(found.status).toBe(0);
-    expect(found.stdout).toBe(`standup  2026-12-05T11:00:00Z  human  the deploy went fine\n${telegram.value}  2026-12-05T10:00:00Z  human  @manual-ok Deploy the docs at noon\n`);
+    expect(found.stdout).toBe(`standup [the deploy went fine]  2026-12-05T11:00:00Z  human  the deploy went fine\n${telegram.value} [Deploy the docs at noon]  2026-12-05T10:00:00Z  human  @manual-ok Deploy the docs at noon\n`);
     const literal = chat(world, ['chat', 'manual-ok', '--search', '.*', '--json']);
     expect(literal.status).toBe(0);
     const document = JSON.parse(literal.stdout) as { version: number; query: string; hits: Array<{ conversationId: string; message: { id: string } }> };

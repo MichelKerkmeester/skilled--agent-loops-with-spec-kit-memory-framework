@@ -94,7 +94,11 @@ const USAGE = [
   '                 talk to a bot: each message is one run, and its reply is the next',
   '                 line of the conversation file. With neither option it opens a loop',
   '                 that /exit or /quit leaves. --message - reads the text from stdin,',
-  '                 and a message that starts with @<bot-id> goes to that bot',
+  '                 and a message that starts with @<bot-id> or @<alias> goes to that bot',
+  '  chat <id> --rename <title> [--conversation <name>]',
+  '                 give one conversation the title its list shows; without one a',
+  '                 conversation is called by its first message. A reset, a delete or',
+  '                 a prune drops the title with the conversation',
   '  chat <id> --search <text> [--json]',
   '                 print every stored message of the bot\'s conversations that holds',
   '                 the text, literal and ignoring case, newest first',
@@ -268,7 +272,7 @@ const VERB_SPECS = {
   drain: { ids: 0, options: ['scheduled'] },
   answer: { ids: 2, options: ['as', 'scope', 'expires'] },
   grants: { ids: 2, options: ['json'] },
-  chat: { ids: 1, options: ['message', 'transcript', 'list', 'conversation', 'json', 'reset', 'delete', 'prune', 'older-than', 'search'] },
+  chat: { ids: 1, options: ['message', 'transcript', 'list', 'conversation', 'json', 'reset', 'delete', 'prune', 'older-than', 'search', 'rename'] },
   remember: { ids: 1, options: REMEMBER_OPTIONS },
   channel: { ids: 0, options: ['role', 'secret', 'as', 'json', 'check', 'remove', 'tunnel', 'hostname'] },
   intake: { ids: 2, options: ['port', 'secret', 'team'] },
@@ -286,7 +290,7 @@ const VERB_SPECS = {
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume', 'stop']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'search', 'older-than', 'tunnel', 'hostname', 'with', 'theme', 'explain', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'search', 'rename', 'older-than', 'tunnel', 'hostname', 'with', 'theme', 'explain', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -450,7 +454,7 @@ function checkChat(ids, options) {
   if (ids.length === 0) return 'chat needs a bot id';
   if (ids.length > 1) return `unexpected argument: ${ids[1]}`;
   // A search or a remove is a call of its own, so a mistyped call never both sends and removes.
-  const own = ['reset', 'delete', 'prune', 'search'].filter((name) => options[name] !== undefined);
+  const own = ['reset', 'delete', 'prune', 'search', 'rename'].filter((name) => options[name] !== undefined);
   const sends = ['message', 'transcript', 'list'].filter((name) => options[name] !== undefined);
   if (own.length > 1 || (own.length === 1 && sends.length > 0)) {
     return `chat takes one of ${[...own, ...sends].map((name) => `--${name}`).join(', ')}, not several`;
@@ -463,6 +467,7 @@ function checkChat(ids, options) {
     if (!/^[1-9][0-9]{0,5}$/.test(options['older-than'])) return '--older-than takes a whole number of days, 1 or more';
     if (options.conversation !== undefined) return 'chat --prune takes no --conversation';
   }
+  if (options.rename !== undefined && options.rename.trim() === '') return 'chat --rename needs a title';
   if (options.search !== undefined) {
     if (options.search.trim() === '') return 'chat --search needs some text';
     if (options.conversation !== undefined) return 'chat --search takes no --conversation';
@@ -1084,28 +1089,32 @@ function printMessageLine(stream, head, text) {
 // One message is one run. The message is appended first and then exactly that request is drained, so the
 // reply printed here answers this message and never another conversation's.
 async function chatVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
-  const conversationId = parsed.options.conversation ?? parsed.id;
-  if (!rt.stateRoot.isSafeSegment(conversationId)) return usageExit('--conversation takes a safe name');
+  if (parsed.options.conversation !== undefined && !rt.stateRoot.isSafeSegment(parsed.options.conversation)) return usageExit('--conversation takes a safe name');
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
     writeRefusal(process.stderr, rt, context, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   // The positional bot is checked before the loop starts or a message is read, and printed with its control characters dropped.
-  if (!rt.conversation.botDefined(checkoutRoot, parsed.id)) {
-    writeRefusal(process.stderr, rt, { reason: 'bot-unknown', detail: rt.conversation.cleanMessageText(parsed.id) }, parsed.options.json === true);
+  // It may be an alias, which stands for its bot's id everywhere after this, the default conversation included.
+  const resolved = rt.conversation.resolveBotAddress(checkoutRoot, parsed.id);
+  if (!resolved.ok) {
+    writeRefusal(process.stderr, rt, { reason: resolved.reason, detail: rt.conversation.cleanMessageText(parsed.id) }, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
+  const botId = resolved.value;
+  const conversationId = parsed.options.conversation ?? botId;
   // The list names no conversation, so it runs before one is resolved and reads the folder itself.
-  if (parsed.options.list === true) return listVerb(rt, context.value, parsed.id, parsed.options.json === true);
-  if (parsed.options.search !== undefined) return searchVerb(rt, context.value, parsed.id, parsed.options.search, parsed.options.json === true);
-  if (parsed.options.prune === true) return pruneVerb(rt, context.value, parsed.id, Number(parsed.options['older-than']));
+  if (parsed.options.list === true) return listVerb(rt, context.value, checkoutRoot, botId, parsed.options.json === true);
+  if (parsed.options.search !== undefined) return searchVerb(rt, context.value, checkoutRoot, botId, parsed.options.search, parsed.options.json === true);
+  if (parsed.options.prune === true) return pruneVerb(rt, context.value, botId, Number(parsed.options['older-than']));
   const { stateRoot, identity } = context.value;
   const file = rt.conversation.conversationFile(stateRoot, identity, conversationId);
   if (!file.ok) return usageExit('--conversation takes a safe name');
-  const chat = { rt, checkoutRoot, skilledTree, resolveEnv, stateRoot, identity, conversationId, defaultBot: parsed.id, path: file.value };
+  const chat = { rt, checkoutRoot, skilledTree, resolveEnv, stateRoot, identity, conversationId, defaultBot: botId, path: file.value };
   if (parsed.options.transcript === true) return transcriptVerb(chat, parsed.options.json === true);
   if (parsed.options.reset === true || parsed.options.delete === true) return removeVerb(chat);
+  if (parsed.options.rename !== undefined) return renameVerb(chat, parsed.options.rename);
   if (parsed.options.message !== undefined) {
     const text = parsed.options.message === '-' ? readStdinText() : parsed.options.message;
     return sendMessage(chat, text, false);
@@ -1136,13 +1145,24 @@ function transcriptVerb(chat, json) {
   return 0;
 }
 
+// The values a listed title is checked against. A vault that cannot be read withholds every title
+// rather than refusing the read, so the list still answers and never shows a title it could not check.
+function titleSecretsFor(rt, checkoutRoot, contextValue) {
+  const secrets = rt.conversation.titleSecrets(process.env, checkoutRoot, contextValue.stateRoot, contextValue.identity);
+  if (secrets.withheld !== null) process.stderr.write(`bots: titles withheld: the secret vault could not be read (${secrets.withheld})\n`);
+  return secrets;
+}
+
 // The list is a read: it names the conversations that hold one of the bot's messages and creates
 // nothing, so a missing folder prints an empty list rather than making one. The time is printed to
 // the second, the way the transcript prints it.
-function listVerb(rt, contextValue, botId, json) {
-  const conversations = rt.conversation.listConversations(contextValue.stateRoot, contextValue.identity, botId);
+function listVerb(rt, contextValue, checkoutRoot, botId, json) {
+  // A title comes from what was typed, so it is scanned against every stored value and never shows one.
+  const secrets = titleSecretsFor(rt, checkoutRoot, contextValue);
+  const conversations = rt.conversation.listConversations(contextValue.stateRoot, contextValue.identity, botId, secrets.known);
   if (json) {
-    process.stdout.write(`${JSON.stringify({ version: 1, botId, conversations }, null, 2)}\n`);
+    const alias = rt.conversation.botAliases(checkoutRoot).get(botId) ?? null;
+    process.stdout.write(`${JSON.stringify({ version: 1, botId, alias, conversations }, null, 2)}\n`);
     return 0;
   }
   // The channel column is read from the id's shape and the ids its messages carry, so a name a person typed is never
@@ -1151,7 +1171,9 @@ function listVerb(rt, contextValue, botId, json) {
     const at = conversation.lastMessageAt.replace(/\.\d+Z$/, 'Z');
     const file = rt.conversation.conversationFile(contextValue.stateRoot, contextValue.identity, conversation.conversationId);
     const messages = file.ok ? rt.conversation.readConversation(file.value).messages : [];
-    process.stdout.write(`${conversation.conversationId}  ${rt.conversation.conversationChannel(conversation.conversationId, messages)}  ${at}\n`);
+    // The title is the last column, because it is the one that may hold spaces.
+    const title = conversation.title !== null ? `  ${conversation.title}` : '';
+    process.stdout.write(`${conversation.conversationId}  ${rt.conversation.conversationChannel(conversation.conversationId, messages)}  ${at}${title}\n`);
   }
   return 0;
 }
@@ -1159,8 +1181,9 @@ function listVerb(rt, contextValue, botId, json) {
 // The search is a read over the stored text of every conversation that holds one of the bot's
 // messages: literal, ignoring case, newest first. A long message prints its first 160 characters on
 // one line, so a hit is one line however the message was typed.
-function searchVerb(rt, contextValue, botId, text, json) {
-  const hits = rt.conversation.searchConversations(contextValue.stateRoot, contextValue.identity, botId, text);
+function searchVerb(rt, contextValue, checkoutRoot, botId, text, json) {
+  const secrets = titleSecretsFor(rt, checkoutRoot, contextValue);
+  const hits = rt.conversation.searchConversations(contextValue.stateRoot, contextValue.identity, botId, text, secrets.known);
   if (json) {
     process.stdout.write(`${JSON.stringify({ version: 1, botId, query: text, hits }, null, 2)}\n`);
     return 0;
@@ -1169,7 +1192,8 @@ function searchVerb(rt, contextValue, botId, text, json) {
     const at = hit.message.at.replace(/\.\d+Z$/, 'Z');
     const flat = hit.message.text.replace(/\s+/g, ' ').trim();
     const excerpt = flat.length > 160 ? `${flat.slice(0, 159)}…` : flat;
-    process.stdout.write(`${hit.conversationId}  ${at}  ${hit.message.role}  ${excerpt}\n`);
+    const title = hit.title !== null ? ` [${hit.title}]` : '';
+    process.stdout.write(`${hit.conversationId}${title}  ${at}  ${hit.message.role}  ${excerpt}\n`);
   }
   return 0;
 }
@@ -1188,6 +1212,26 @@ function removeVerb(chat) {
   return 0;
 }
 
+// A rename writes the small title file beside the conversation and never the conversation itself, so the
+// record of what was said stays as it was. A title that holds a stored value is refused naming the key.
+function renameVerb(chat, title) {
+  const known = chat.rt.dispatch.collectAllKnownSecrets(process.env, chat.checkoutRoot, chat.stateRoot, chat.identity);
+  if (!known.ok) {
+    process.stderr.write(`${describeRefusal(known)}\n`);
+    return chat.rt.runner.EXIT_CODES.refused;
+  }
+  const actor = chat.rt.actor.resolveActor({ env: process.env, scheduled: false });
+  const by = actor.ok && actor.value !== null ? actor.value : 'unknown';
+  const renamed = chat.rt.conversation.renameConversation({ stateRoot: chat.stateRoot, identity: chat.identity, conversationId: chat.conversationId, title, by, known: known.value });
+  if (!renamed.ok) {
+    if (renamed.reason === 'title-empty') return usageExit('chat --rename needs a title');
+    process.stderr.write(`${describeRefusal(renamed)}\n`);
+    return chat.rt.runner.EXIT_CODES.refused;
+  }
+  process.stdout.write(`renamed ${chat.conversationId}: ${renamed.value}\n`);
+  return 0;
+}
+
 // Retention is a call an operator or a routine makes: one line per conversation removed.
 function pruneVerb(rt, contextValue, botId, days) {
   const pruned = rt.conversation.pruneConversations(contextValue.stateRoot, contextValue.identity, botId, days);
@@ -1199,6 +1243,16 @@ function pruneVerb(rt, contextValue, botId, days) {
   return 0;
 }
 
+// The line a chat at a terminal opens with: the bot, the conversation, its title and how many
+// messages it holds. The title is checked against every stored value, as the list checks it, and
+// left out when the vault cannot be read.
+function chatOpeningLine(chat, shown, messages, env) {
+  const secrets = chat.rt.conversation.titleSecrets(env, chat.checkoutRoot, chat.stateRoot, chat.identity);
+  const title = chat.rt.conversation.conversationTitle(chat.stateRoot, chat.identity, chat.conversationId, messages, secrets.known).title;
+  const named = title !== null ? ` "${title}"` : '';
+  return `bots: chat ${shown} · conversation ${chat.conversationId}${named} · ${messages.length} messages · /help lists the commands\n`;
+}
+
 // The loop keeps one conversation open at a terminal: readline holds the history and completes the
 // commands and the bot addresses, and every line is classified before it is dispatched, so a command
 // never reaches a run. Its exit is 0 however its runs ended, because each run's outcome is already a
@@ -1206,7 +1260,10 @@ function pruneVerb(rt, contextValue, botId, days) {
 async function chatLoop(chat) {
   const readline = require('node:readline');
   const tty = process.stdin.isTTY === true;
-  const bots = chat.rt.conversation.listBots(chat.checkoutRoot);
+  // An alias addresses its bot as the id does, so both complete.
+  const aliases = chat.rt.conversation.botAliases(chat.checkoutRoot);
+  const bots = [...chat.rt.conversation.listBots(chat.checkoutRoot), ...aliases.values()].sort();
+  const shown = aliases.get(chat.defaultBot) ?? chat.defaultBot;
   const commands = ['/exit', '/quit', '/help'];
   // The completer sees the whole line, so a command completes only while the line is still that
   // command and an address completes only until the first space.
@@ -1219,10 +1276,10 @@ async function chatLoop(chat) {
   // The opening line and the prompt are drawn only for a person at a terminal, so a piped session
   // holds the messages and nothing else.
   if (tty) {
-    const count = chat.rt.conversation.readConversation(chat.path).messages.length;
-    process.stderr.write(`bots: chat ${chat.defaultBot} · conversation ${chat.conversationId} · ${count} messages · /help lists the commands\n`);
+    const messages = chat.rt.conversation.readConversation(chat.path).messages;
+    process.stderr.write(chatOpeningLine(chat, shown, messages, process.env));
   }
-  const rl = readline.createInterface({ input: process.stdin, output: tty ? process.stdout : undefined, terminal: tty, historySize: 1000, completer, prompt: `[${chat.defaultBot}] > ` });
+  const rl = readline.createInterface({ input: process.stdin, output: tty ? process.stdout : undefined, terminal: tty, historySize: 1000, completer, prompt: `[${shown}] > ` });
   // Bracketed paste is on only at a terminal, so a pasted block arrives as one draft instead of one
   // line per Enter, and it is turned off in a finally so a failed run never leaves it on.
   if (tty) process.stdout.write('\x1b[?2004h');
@@ -1271,7 +1328,7 @@ async function chatLoop(chat) {
         const help = [
           '/exit or /quit leaves, and so do Ctrl+D and Ctrl+C at an empty prompt',
           '/help prints this list',
-          'a line that starts with @<bot-id> sends that one message to that bot',
+          'a line that starts with @<bot-id> or @<alias> sends that one message to that bot',
           'a line that starts with / is a command, so send such a message with --message',
         ];
         for (const line of help) process.stderr.write(`bots: ${line}\n`);
@@ -1385,7 +1442,9 @@ async function sendMessage(chat, rawText, inLoop) {
     process.stderr.write(`bots: ${requestId} duplicate\n`);
     return chat.rt.runner.EXIT_CODES.runFailure;
   }
-  process.stderr.write(`· ${botId} · working…\n`);
+  // A person reads the bot by its alias when it has one, while every record keeps the id.
+  const shownBot = chat.rt.conversation.botDisplayName(chat.checkoutRoot, botId);
+  process.stderr.write(`· ${shownBot} · working…\n`);
   const drained = await chat.rt.drain.drainQueue({
     checkoutRoot: chat.checkoutRoot,
     skilledTree: chat.skilledTree,
@@ -1408,10 +1467,10 @@ async function sendMessage(chat, rawText, inLoop) {
   }
   // A deferred message was not run now and was not lost: it waits in the queue and the drain runs it later.
   if (line.outcome === 'deferred') {
-    process.stderr.write(`bots: ${deferredNotice(botId, line.reason)}\n`);
+    process.stderr.write(`bots: ${deferredNotice(shownBot, line.reason)}\n`);
     return chat.rt.runner.EXIT_CODES.refused;
   }
-  if (line.reply !== null) printMessageLine(process.stdout, `${line.reply.botId} › `, line.reply.text);
+  if (line.reply !== null) printMessageLine(process.stdout, `${chat.rt.conversation.botDisplayName(chat.checkoutRoot, line.reply.botId)} › `, line.reply.text);
   if (line.outcome === 'ran' && line.run !== null) {
     if (line.run.kind === 'completed') return chat.rt.runner.EXIT_CODES.completed;
     if (line.run.kind === 'awaiting-decision') {
@@ -3827,4 +3886,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };
+module.exports = { parseArgs, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };

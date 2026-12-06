@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.26.0
+version: 1.3.28.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 110 scenarios in seventeen categories. The package validator counts 6 routing-gold scenarios and 104 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 102 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 134 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 128 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 126 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -34,7 +34,7 @@ The playbook holds 110 scenarios in seventeen categories. The package validator 
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
 - Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
-- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095 and BOT-100 to BOT-105 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090 and BOT-100 to BOT-105 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
+- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095 and BOT-100 to BOT-105 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090 and BOT-100 to BOT-105 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor with exit 3. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
 - Every runtime scenario uses the throwaway identity `local/bots-playbook`, a `pb-` bot id and a state root inside its own temp folder, so it never touches a real bot's state.
@@ -1849,7 +1849,115 @@ Expected signals: a `working` row with `reason leftover-child`, a second run ref
 #### Test Execution
 > **Feature File:** [BOT-155](run-control/leftover-child-shown-and-stopped.md)
 
-## 25. AUTOMATED TEST CROSS-REFERENCE
+## 25. BOT IDENTITY (`BOT-160..BOT-167`)
+
+Eight scenarios on who a bot is and what its sessions are called: a conversation named by its first message and renamed by the operator, the title that goes with a reset or a delete, the cut and the secret scan on a title, an alias that addresses a bot and is shown in its replies, the checker's alias uniqueness and the alias in the status payload, an alias addressed from a Telegram chat, the per-bot `AGENTS.md` before the body in every chat, and the approval and size bound that guard it. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and every chat-facing one carries a scripted test conversation.
+
+### BOT-160 | A conversation is named by its first message and renamed by the operator
+
+#### Description
+Verify a new conversation lists its first message as its title, that `bots chat <id> --rename <title>` replaces it in the list, its JSON and a search, and that renaming a conversation that does not exist is refused.
+
+#### Scenario Contract
+Prompt: `Name my chat sessions so I can tell them apart, and let me rename one.`
+
+Expected signals: a list line ending `  Plan the release notes for Friday`, `renamed pb-chat: Release notes`, a list line ending `  Release notes`, `json: title=Release notes source=operator`, a search line starting `pb-chat [Release notes]` and `missing: exit=4`.
+
+#### Test Execution
+> **Feature File:** [BOT-160](bot-identity/chat-title-and-rename.md)
+
+### BOT-161 | A reset or a delete drops the title with its conversation
+
+#### Description
+Verify `--reset` and `--delete` remove a renamed conversation's title file with it, and the next first message names a reset conversation again.
+
+#### Scenario Contract
+Prompt: `When I clear a chat, drop its old name too.`
+
+Expected signals: `removed pb-chat`, no `pb-chat` file left, a list line ending `  second topic`, `removed standup` and no `standup` file left.
+
+#### Test Execution
+> **Feature File:** [BOT-161](bot-identity/chat-title-goes-with-its-conversation.md)
+
+### BOT-162 | A long first message is cut to a short title and a secret never becomes one
+
+#### Description
+Verify a long first message lists as a title of at most 60 characters ending in an ellipsis, a first message holding a stored value shows no title in the list or the chat loop's opening line, a rename holding it is refused `title-secret`, and a list with an unreadable vault answers with titles withheld.
+
+#### Scenario Contract
+Prompt: `Keep my session names short and never show a secret in one.`
+
+Expected signals: a title ending `…` of at most 60 characters, `pb-secret title=none`, and `title-secret` with exit 4 naming the key only.
+
+#### Test Execution
+> **Feature File:** [BOT-162](bot-identity/chat-title-cut-and-secret-free.md)
+
+### BOT-163 | An alias addresses a bot like its id and is shown in its replies
+
+#### Description
+Verify `@<alias>` and `bots chat <alias>` reach the bot that carries the alias, the reply and notice show the alias, the records keep the id, and an unknown alias is refused.
+
+#### Scenario Contract
+Prompt: `Let me call my bot by a nickname and address it that way.`
+
+Expected signals: `ada › ` replies with `· ada · working…`, `bots: bot-unknown: nobody` with exit 4, records naming `pb-other`, and `list: botId=pb-other alias=ada conversations=pb-other,pb-chat`.
+
+#### Test Execution
+> **Feature File:** [BOT-163](bot-identity/alias-address-and-display.md)
+
+### BOT-164 | The checker refuses a shared alias and an alias that is an id, and status carries the alias
+
+#### Description
+Verify the checker fails `duplicate-alias` and `alias-id-clash`, passes a unique alias, and that `bots status --json` carries the alias on the bot row and in `checkout.aliases`.
+
+#### Scenario Contract
+Prompt: `Stop me from giving two bots the same nickname.`
+
+Expected signals: `FAIL: duplicate-alias` and `FAIL: alias-id-clash` with exit 1, `PASS: alias` with exit 0, and `status: row=ada scope={"pb-two":"ada"}`.
+
+#### Test Execution
+> **Feature File:** [BOT-164](bot-identity/alias-uniqueness-and-status.md)
+
+### BOT-165 | A Telegram chat addresses a bot by its alias
+
+#### Description
+Verify a Telegram line addressed `@<alias>` through the transport's own inbound path is stored and queued under the bot id and answered by the drain.
+
+#### Scenario Contract
+Prompt: `Let me message my bot by its nickname from Telegram.`
+
+Expected signals: `requests=1` on the send, `ran` with exit 0 on the drain, and `stored: human=pb-chat bot=pb-chat count=2`.
+
+#### Test Execution
+> **Feature File:** [BOT-165](bot-identity/telegram-alias-address.md)
+
+### BOT-166 | A bot's AGENTS.md comes before its body in every chat
+
+#### Description
+Verify `bots/<id>/AGENTS.md` reaches every chat run's prompt ahead of the body, the checker reports it, and a real model follows it in each reply.
+
+#### Scenario Contract
+Prompt: `Give my bot a personality file it always follows.`
+
+Expected signals: `PASS: agents-md`, two sends with exit 0, and `prompts with persona before body: 2 of 2` or `replies ending AHOY: 2 of 2`.
+
+#### Test Execution
+> **Feature File:** [BOT-166](bot-identity/agents-md-before-every-chat.md)
+
+### BOT-167 | An edited AGENTS.md waits for approval and an oversized one is refused
+
+#### Description
+Verify an `AGENTS.md` changed after the enable makes the next chat fail `definition-drifted` until `bots enable`, and a file over 8,192 bytes refuses a run and fails the checker.
+
+#### Scenario Contract
+Prompt: `Make sure nothing can change my bot's personality behind my back.`
+
+Expected signals: `pb-chat › failed: definition-drifted` with exit 1, a reply with exit 0 after the enable, `agents-md-too-large` with exit 4 on the run and `check: exit=1`.
+
+#### Test Execution
+> **Feature File:** [BOT-167](bot-identity/agents-md-approval-and-bounds.md)
+
+## 26. AUTOMATED TEST CROSS-REFERENCE
 
 The runtime's vitest suite covers the same behavior with stubbed hosts. These scenarios add the real terminal, the real launchd domain and the real desktop.
 
@@ -1871,6 +1979,7 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 | `.skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh` | The post-commit enqueue leg through the real hook | BOT-025 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/conversation.vitest.ts` | Chat transcripts and the at-bot address | BOT-026, BOT-027 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts` | The chat verb and its transcript | BOT-026 |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/bot-identity.vitest.ts` | Session titles, the rename, the alias and the per-bot AGENTS.md | BOT-160 to BOT-164, BOT-166, BOT-167 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts` | The approval rung and the answer scope | BOT-028, BOT-029 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/action-kind.vitest.ts` | The action kind on the item and the inbox line | BOT-030 |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts` | Routine blocks, cron slots, until and the floor | BOT-035, BOT-036, BOT-037, BOT-038 |
@@ -1907,7 +2016,7 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 
 ---
 
-## 26. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 27. FEATURE CATALOG CROSS-REFERENCE INDEX
 
 The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](../feature-catalog/feature-catalog.md). Each scenario maps to the catalog entry it exercises most directly, and every row names that entry. Five catalog entries have no dedicated scenario: repository config and identity, state layout, cron translation, missed-slot accounting and the run record and result ledger. The runtime vitest suite covers them in `identity.vitest.ts`, `repo-config.vitest.ts`, `state-root.vitest.ts`, `cron-translator.vitest.ts`, `slot-accounting.vitest.ts`, `run-record.vitest.ts` and `result-ledger.vitest.ts`.
 
@@ -2007,3 +2116,11 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-153 | A chat message to a busy bot says it waits instead of ending with no reply | Run Control | [BOT-153](run-control/chat-to-busy-bot-waits.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-154 | A bot that opts in runs an interrupted request again as a recovery that checks what already happened | Run Control | [BOT-154](run-control/opt-in-orphan-recovery.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
 | BOT-155 | A dead run's child that still works shows in bots activity and bots stop ends it | Run Control | [BOT-155](run-control/leftover-child-shown-and-stopped.md) | [run-control-and-recovery](../feature-catalog/runs/run-control-and-recovery.md) |
+| BOT-160 | A conversation is named by its first message and renamed by the operator | Bot Identity | [BOT-160](bot-identity/chat-title-and-rename.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-161 | A reset or a delete drops the title with its conversation | Bot Identity | [BOT-161](bot-identity/chat-title-goes-with-its-conversation.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-162 | A long first message is cut to a short title and a secret never becomes one | Bot Identity | [BOT-162](bot-identity/chat-title-cut-and-secret-free.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-163 | An alias addresses a bot like its id and is shown in its replies | Bot Identity | [BOT-163](bot-identity/alias-address-and-display.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-164 | The checker refuses a shared alias and an alias that is an id, and status carries the alias | Bot Identity | [BOT-164](bot-identity/alias-uniqueness-and-status.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-165 | A Telegram chat addresses a bot by its alias | Bot Identity | [BOT-165](bot-identity/telegram-alias-address.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-166 | A bot's AGENTS.md comes before its body in every chat | Bot Identity | [BOT-166](bot-identity/agents-md-before-every-chat.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |
+| BOT-167 | An edited AGENTS.md waits for approval and an oversized one is refused | Bot Identity | [BOT-167](bot-identity/agents-md-approval-and-bounds.md) | [bot-identity-and-titles](../feature-catalog/conversations/bot-identity-and-titles.md) |

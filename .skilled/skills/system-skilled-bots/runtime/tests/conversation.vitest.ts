@@ -532,8 +532,8 @@ describe('IO-33 conversation list', () => {
     ).toBe(true);
 
     expect(listConversations(stateRoot, 'acme/tool', 'hello')).toEqual([
-      { conversationId: 'beta', lastMessageAt: '2026-11-25T22:00:00.000Z' },
-      { conversationId: 'alpha', lastMessageAt: '2026-11-25T21:05:00.000Z' },
+      { conversationId: 'beta', lastMessageAt: '2026-11-25T22:00:00.000Z', title: 'hi', titleSource: 'auto' },
+      { conversationId: 'alpha', lastMessageAt: '2026-11-25T21:05:00.000Z', title: 'hi', titleSource: 'auto' },
     ]);
   });
 
@@ -564,8 +564,8 @@ describe('IO-33 conversation list', () => {
     ).toBe(true);
 
     expect(listConversations(stateRoot, 'acme/tool', 'hello')).toEqual([
-      { conversationId: 'alpha', lastMessageAt: '2026-11-25T22:00:00.000Z' },
-      { conversationId: 'beta', lastMessageAt: '2026-11-25T21:00:00.000Z' },
+      { conversationId: 'alpha', lastMessageAt: '2026-11-25T22:00:00.000Z', title: null, titleSource: null },
+      { conversationId: 'beta', lastMessageAt: '2026-11-25T21:00:00.000Z', title: null, titleSource: null },
     ]);
   });
 

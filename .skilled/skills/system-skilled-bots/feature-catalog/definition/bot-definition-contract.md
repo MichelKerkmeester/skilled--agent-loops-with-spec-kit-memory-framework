@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot definition fields"
   - "bot template"
   - "/bots:create"
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # BOT.md definition contract (/bots:create)
@@ -23,7 +23,7 @@ A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields an
 
 ### Fields
 
-The frontmatter accepts `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and the document `version`, which is checked and dropped because it describes the file and not the bot. An unknown key is refused. A bot id is label-safe: lowercase letters, digits and hyphens, starting with a letter or digit. The body must not be empty, because it is the prompt the executor receives. `apps` lists the connector servers a run may reach by name from the checkout's `.utcp_config.json`. Absent means none, and a name the config does not hold is refused. `memory` is a boolean that defaults to true, and false keeps the shared memory file and the bot's own out of its prompt. `skills` names skill folders whose `SKILL.md` the prompt carries whole in list order. Absent means none, a name outside the bot id grammar is refused `skills-name-invalid` and a repeated name is refused `skills-duplicate`. Each body is at most 16384 bytes and the list at most 20480, or the run is refused.
+The frontmatter accepts `id`, `alias`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `cursor`, `recovery`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `postcheck`, `stall_minutes`, `spec_folder` and the document `version`, which is checked and dropped because it describes the file and not the bot. An unknown key is refused. `alias` is an optional nickname with the id's characters, at most 32, that the checker holds unique in the checkout and distinct from every id. A bot id is label-safe: lowercase letters, digits and hyphens, starting with a letter or digit. The body must not be empty, because it is the prompt the executor receives. `apps` lists the connector servers a run may reach by name from the checkout's `.utcp_config.json`. Absent means none, and a name the config does not hold is refused. `memory` is a boolean that defaults to true, and false keeps the shared memory file and the bot's own out of its prompt. `skills` names skill folders whose `SKILL.md` the prompt carries whole in list order. Absent means none, a name outside the bot id grammar is refused `skills-name-invalid` and a repeated name is refused `skills-duplicate`. Each body is at most 16384 bytes and the list at most 20480, or the run is refused.
 
 ### Triggers And Runtime
 

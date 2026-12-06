@@ -21,7 +21,7 @@ import { createInterface } from 'node:readline';
 import { answerItem } from './answer.js';
 import { choicesFor, countNotApprover, parseReply } from './channel-approval.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, REPLIES } from './channel.js';
-import { appendMessage, CHAT_SOURCE, cleanMessageText, listBots, prepareHumanMessage } from './conversation.js';
+import { appendMessage, botDisplayName, CHAT_SOURCE, cleanMessageText, listBots, prepareHumanMessage } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 
 import type { Interface as ReadlineInterface } from 'node:readline';
@@ -199,9 +199,10 @@ export function createTerminalTransport(options: TerminalTransportOptions): Term
     options.output.write(`${text}\n`);
   };
 
+  // The head names the bot by its alias when it has one, the name a person addressed it by.
   const printReply = (botId: string, text: string): void => {
     const [first, ...rest] = text.split('\n');
-    print(`${botId} › ${first}`);
+    print(`${botDisplayName(options.checkoutRoot, botId)} › ${first}`);
     for (const line of rest) print(`    ${line}`);
   };
 

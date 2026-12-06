@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-creation"
 description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template or a recipe. /doctor:bots runs the definition check."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # skilled-bot-creation
@@ -35,7 +35,7 @@ A consumer repository holds only its `bots/` folder. The create mode writes insi
   <id>/BOT.md        one bot: YAML frontmatter and the standing instructions in the body
 ```
 
-The id is lowercase letters, digits and hyphens. The template at `../assets/bot-template.txt` names every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. Run folders and control state never live in the consumer checkout, so a create request never touches them.
+The id is lowercase letters, digits and hyphens. The template at `../assets/bot-template.txt` names every field and its default: `id`, `alias`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `cursor`, `recovery`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `postcheck`, `stall_minutes`, `spec_folder` and `version`. An optional `bots/<id>/AGENTS.md` beside the `BOT.md` holds the bot's personality and standing rules. Run folders and control state never live in the consumer checkout, so a create request never touches them.
 
 ---
 

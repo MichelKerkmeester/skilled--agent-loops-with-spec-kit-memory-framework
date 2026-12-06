@@ -4349,3 +4349,32 @@ describe('channel history: which conversation a reply lands in', () => {
     expect(queuedTexts(world)).toContain(RESET_REPLY);
   }, 120_000);
 });
+
+describe('channel chats: an alias addresses the bot as its id does', () => {
+  for (const channel of NETWORK_CHANNELS) {
+    it(`${channel}: @<alias> stores and queues the message under the bot id`, async () => {
+      const world = botWorld();
+      const chat = await chatDriver(world, channel);
+      writeBot(world, 'digest', bot('digest', null).replace('isolation: shared\n', 'isolation: shared\nalias: dee\n'));
+      await chat.send('@dee ALIAS-MSG-1 hello');
+      expect(chatRequests(world).map((request) => request.workflowId)).toEqual(['digest']);
+      const stored = storedMessages(world, chat.conversationId());
+      expect(stored).toHaveLength(1);
+      expect(stored[0]).toMatchObject({ botId: 'digest', text: '@dee ALIAS-MSG-1 hello' });
+      await chat.close();
+    }, 120_000);
+
+    it(`${channel}: an actor the roster does not name sends @<alias> and nothing is queued`, async () => {
+      const world = botWorld();
+      const chat = await chatDriver(world, channel, 'mallory');
+      writeBot(world, 'digest', bot('digest', null).replace('isolation: shared\n', 'isolation: shared\nalias: dee\n'));
+      // The owner add replaces the owner, so the chat stays linked to mallory while the roster no longer names mallory.
+      const added = rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner');
+      if (!added.ok) throw new Error(added.reason);
+      await chat.send('@dee ROSTER-ALIAS-1 hello');
+      expect(chatRequests(world)).toHaveLength(0);
+      expect(queuedTexts(world)).toContain(REPLIES.M24({ actor: 'mallory' }));
+      await chat.close();
+    }, 120_000);
+  }
+});
