@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.63.0
+version: 1.2.64.0
 ---
 
 # Skilled Bots User Guide
@@ -571,7 +571,7 @@ FAIL: definition.cursor-invalid: bots/digest/BOT.md: cursor-invalid (expected tr
 
 ### 3.9 Start from a recipe
 
-Six recipes ship with the runtime, each a complete `BOT.md` with its parameters:
+Six recipes ship with the runtime, each a complete bot definition in `bot.txt` with its parameters in `recipe.json`:
 
 | Recipe | Starts | What it is for |
 |---|---|---|
@@ -2832,7 +2832,7 @@ It prints `bots: setup removed` and exits 0. When the record holds no first-run 
 - [INSTALL-GUIDE.md](./INSTALL-GUIDE.md) sets the runtime up, builds the terminal screen and checks the install.
 - [README.md](./README.md) is the folder's front door and names the four modes.
 - [assets/bot-template.txt](./assets/bot-template.txt) is the `BOT.md` template with every key and its default.
-- [assets/recipes/README.md](./assets/recipes/README.md) is the recipe gallery: six recipes, each with its `BOT.md` and its `recipe.json`, and the `/bots:create --recipe <name>` route that copies one.
+- [assets/recipes/README.md](./assets/recipes/README.md) is the recipe gallery: six recipes, each with its `bot.txt` definition and its `recipe.json`, and the `/bots:create --recipe <name>` route that copies one.
 - [skilled-bot-creation/references/bot-definition.md](./skilled-bot-creation/references/bot-definition.md) is every field a `BOT.md` may carry and what the runtime does with it.
 - [skilled-bot-creation/SKILL.md](./skilled-bot-creation/SKILL.md) writes or edits a `BOT.md` from that template.
 - [skilled-bot-execution/SKILL.md](./skilled-bot-execution/SKILL.md) starts a run, queues or drains a request and answers a needs-you item.

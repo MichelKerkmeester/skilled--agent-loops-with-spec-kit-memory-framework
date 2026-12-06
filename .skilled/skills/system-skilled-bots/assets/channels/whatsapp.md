@@ -1,18 +1,30 @@
+---
+title: "WhatsApp channel setup"
+description: "The steps only the operator can do for a WhatsApp channel, what bots channel setup whatsapp does, its vault names and how remove undoes it."
+trigger_phrases:
+  - "whatsapp channel setup"
+  - "bots channel setup whatsapp"
+  - "whatsapp webhook tunnel"
+importance_tier: "normal"
+contextType: "reference"
+version: 1.0.0.0
+---
+
 # WhatsApp channel setup
 
 This is the sheet `bots channel setup whatsapp` prints, and it lists the steps only the operator can do. Setup does the rest after a typed yes.
 
 ## Manual steps
 
-1. Create a Meta developer account, a business portfolio and an app with the WhatsApp product, see https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+1. Create a Meta developer account, a business portfolio and an app with the WhatsApp product, see `https://developers.facebook.com/docs/whatsapp/cloud-api/get-started`
 2. Copy the access token, the app secret and the phone number id. Setup asks for each with echo off.
-3. For a named tunnel run cloudflared tunnel login, cloudflared tunnel create skilled-bots and cloudflared tunnel route dns skilled-bots <hostname>, add an ingress rule that sends <hostname> to http://127.0.0.1:8787 in ~/.cloudflared/config.yml, then pass --hostname <hostname>. See https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/
-4. In the WhatsApp Configuration panel enter the callback URL and the verify token setup prints, then subscribe the messages field. See https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks
+3. For a named tunnel run cloudflared tunnel login, cloudflared tunnel create skilled-bots and cloudflared tunnel route dns skilled-bots <hostname>, add an ingress rule that sends <hostname> to `http://127.0.0.1:8787` in ~/.cloudflared/config.yml, then pass --hostname <hostname>. See `https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/`
+4. In the WhatsApp Configuration panel enter the callback URL and the verify token setup prints, then subscribe the messages field. See `https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks`
 5. When setup prints a link code, send the code to the business number from WhatsApp.
 
 ## What setup does
 
-- Installs cloudflared with brew after a typed yes. With no brew it prints https://formulae.brew.sh/formula/cloudflared and stops as manual.
+- Installs cloudflared with brew after a typed yes. With no brew it prints `https://formulae.brew.sh/formula/cloudflared` and stops as manual.
 - Generates 32 random bytes as hex, stores them as the verify token and shows that value once on the terminal, because the Meta panel needs it.
 - Prompts the access token, the app secret and the phone number id, each with echo off, and stores each in the vault.
 - Installs the `listen:whatsapp` and `tunnel:whatsapp` jobs and prints the callback URL.

@@ -1,5 +1,5 @@
 {
-  "manifestHash": "64e7f104efd3d4d2e4d97f499045e2f6568676d9911bdbeee1346747a5615ce2",
+  "manifestHash": "bab9e32a79fcd76e5c1719c3b060158a199da88bbfb8c3047fb8899be32365e4",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17218,6 +17218,9 @@
     "bot worktree": [
       "bot worktree"
     ],
+    "botfather token": [
+      "botfather token"
+    ],
     "both advisor output paths": [
       "both advisor output paths"
     ],
@@ -17247,6 +17250,18 @@
     ],
     "bots channel roster": [
       "bots channel roster"
+    ],
+    "bots channel setup signal": [
+      "bots channel setup signal"
+    ],
+    "bots channel setup slack": [
+      "bots channel setup slack"
+    ],
+    "bots channel setup telegram": [
+      "bots channel setup telegram"
+    ],
+    "bots channel setup whatsapp": [
+      "bots channel setup whatsapp"
     ],
     "bots chat": [
       "bots chat"
@@ -17545,6 +17560,9 @@
     "bots ui component library design": [
       "bots ui component library design"
     ],
+    "bots ui component pictures": [
+      "bots ui component pictures"
+    ],
     "bots ui components": [
       "bots ui components"
     ],
@@ -17642,6 +17660,9 @@
     ],
     "bots ui tabs": [
       "bots ui tabs"
+    ],
+    "bots ui terminal captures": [
+      "bots ui terminal captures"
     ],
     "bots ui terminal screen": [
       "bots-ui terminal screen"
@@ -115427,6 +115448,9 @@
     "sign the seven contract decisions the research surfaced": [
       "sign the seven contract decisions the research surfaced"
     ],
+    "signal channel setup": [
+      "signal channel setup"
+    ],
     "signal cli daemon": [
       "signal-cli daemon"
     ],
@@ -115435,6 +115459,9 @@
     ],
     "signal cli daemon transport": [
       "signal cli daemon transport"
+    ],
+    "signal cli link": [
+      "signal-cli link"
     ],
     "signal free sandbox teardown": [
       "signal-free sandbox teardown"
@@ -125732,8 +125759,14 @@
     "sla task breakdown": [
       "sla task breakdown"
     ],
+    "slack app tokens": [
+      "slack app tokens"
+    ],
     "slack block kit mockup": [
       "slack block kit mockup"
+    ],
+    "slack channel setup": [
+      "slack channel setup"
     ],
     "slack socket mode": [
       "slack socket mode"
@@ -134951,6 +134984,9 @@
     "telegram bot channel": [
       "telegram bot channel"
     ],
+    "telegram channel setup": [
+      "telegram channel setup"
+    ],
     "telegram inline keyboard mockup": [
       "telegram inline keyboard mockup"
     ],
@@ -143627,11 +143663,17 @@
     "what was built": [
       "what was built"
     ],
+    "whatsapp channel setup": [
+      "whatsapp channel setup"
+    ],
     "whatsapp cloud api webhook": [
       "whatsapp cloud api webhook"
     ],
     "whatsapp webhook channel": [
       "whatsapp webhook channel"
+    ],
+    "whatsapp webhook tunnel": [
+      "whatsapp webhook tunnel"
     ],
     "whatsapp wire notes": [
       "whatsapp wire notes"

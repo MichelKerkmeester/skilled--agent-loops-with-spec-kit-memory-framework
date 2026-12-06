@@ -1,6 +1,6 @@
 ---
 title: "skilled-bot-creation"
-description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template or a recipe. /doctor:bots runs the definition check."
+description: "Create mode of system-skilled-bots: write or edit a BOT.md from the template or a recipe. /doctor:bots runs the definition check."
 version: 1.0.7.0
 ---
 

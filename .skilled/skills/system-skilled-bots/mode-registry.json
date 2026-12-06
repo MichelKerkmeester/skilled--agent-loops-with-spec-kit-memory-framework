@@ -33,7 +33,7 @@
       "packetSkillName": "skilled-bot-creation",
       "grandfatheredFolderMismatch": false,
       "command": "/bots:create",
-      "aliases": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "apps a bot may reach", "make a workflow", "build a workflow", "create a workflow", "make a loop", "build a loop", "bot recipe", "a bot from a recipe", "make a bot that triggers when"],
+      "aliases": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "bot recipe", "a bot from a recipe", "make a bot that triggers when"],
       "advisorRouting": {
         "routingClass": "metadata",
         "packetSkillName": "skilled-bot-creation"

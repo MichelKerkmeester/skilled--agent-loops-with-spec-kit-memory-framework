@@ -1,0 +1,3 @@
+$ bash .skilled/skills/system-skilled-advisor/runtime/scripts/check-skill-doc-frontmatter.sh . --coverage
+PASS mode=coverage scope=all-skills docs=94 carrying-detailed-block=94 violations=0
+exit=0

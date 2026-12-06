@@ -35,6 +35,10 @@ const { dirname, isAbsolute, join, relative, resolve } = require('node:path');
 const RECIPES_DIR = resolve(__dirname, '..', 'assets', 'recipes');
 const CHECKER = join(__dirname, 'bot-check.cjs');
 const RECIPE_FILE = 'recipe.json';
+// A recipe keeps its definition as plain text: its {{token}} placeholders are not
+// valid YAML until they are filled, and a markdown file under assets/ is read as
+// a skill doc by the doc checks. The filled copy is installed as BOT.md.
+const RECIPE_DEFINITION_FILE = 'bot.txt';
 const DEFINITION_FILE = 'BOT.md';
 const RECIPE_KEYS = Object.freeze(['name', 'version', 'summary', 'parameters', 'defaults', 'samples', 'commands']);
 const PARAMETER_KEYS = Object.freeze(['name', 'prompt', 'required']);
@@ -94,14 +98,14 @@ function tokensIn(text) {
  */
 function loadRecipe(recipesDir, name) {
   const folder = join(recipesDir, name);
-  const missing = [DEFINITION_FILE, RECIPE_FILE].filter((file) => !existsSync(join(folder, file)));
+  const missing = [RECIPE_DEFINITION_FILE, RECIPE_FILE].filter((file) => !existsSync(join(folder, file)));
   if (missing.length > 0) return refuse('recipe-files-missing', missing.join(', '));
 
   let text;
   try {
-    text = readFileSync(join(folder, DEFINITION_FILE), 'utf8');
+    text = readFileSync(join(folder, RECIPE_DEFINITION_FILE), 'utf8');
   } catch (error) {
-    return refuse('recipe-files-missing', `${DEFINITION_FILE} is not readable`);
+    return refuse('recipe-files-missing', `${RECIPE_DEFINITION_FILE} is not readable`);
   }
 
   let recipe;
@@ -195,7 +199,7 @@ function loadRecipe(recipesDir, name) {
 /**
  * Fill one recipe's tokens with a value per parameter.
  *
- * @param {object} recipe - A recipe from loadRecipe, carrying its BOT.md text.
+ * @param {object} recipe - A recipe from loadRecipe, carrying its definition text.
  * @param {Record<string, string>} values - A value per parameter name.
  * @returns {{ok: true, value: {botId: string, text: string, commands: string[]}} | {ok: false, reason: string, detail: string}}
  */

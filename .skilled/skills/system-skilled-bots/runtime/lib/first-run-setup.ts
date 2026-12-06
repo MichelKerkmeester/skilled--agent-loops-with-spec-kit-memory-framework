@@ -105,7 +105,7 @@ export interface ChannelSeams {
   check(options: ChannelSetupOptions): ReturnType<typeof checkChannel>;
 }
 
-/** One gallery recipe as its loader returns it, with the BOT.md text its tokens fill. */
+/** One gallery recipe as its loader returns it, with the definition text its tokens fill. */
 export interface Recipe {
   /** The recipe folder name, which its recipe.json repeats. */
   name: string;
@@ -121,7 +121,7 @@ export interface Recipe {
   samples: Record<string, string>;
   /** The operator commands the recipe prints once its bot is written. */
   commands: string[];
-  /** The recipe's BOT.md text, with its tokens still unfilled. */
+  /** The recipe's definition text, with its tokens still unfilled. */
   text: string;
 }
 

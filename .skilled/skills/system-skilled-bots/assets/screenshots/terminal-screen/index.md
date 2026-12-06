@@ -4,6 +4,7 @@ description: "The current captures of the bots-ui terminal screen, with the head
 trigger_phrases:
   - "terminal screen captures"
   - "bots ui screenshots"
+  - "bots ui terminal captures"
 importance_tier: "normal"
 contextType: "reference"
 version: 1.0.9.0

@@ -1,0 +1,25 @@
+$ node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-hub-vocabulary-source.cjs
+checked=9 hub(s), drift=0
+RESULT: PASSED
+exit=0
+
+Other registry drift job commands on the final tree:
+RESULT: PASSED
+parent .opencode/skills/cli-classifier exit=0
+parent .opencode/skills/cli-external-orchestration exit=0
+parent .opencode/skills/mcp-browser-use exit=0
+parent .opencode/skills/mcp-tooling exit=0
+parent .opencode/skills/sk-code exit=0
+parent .opencode/skills/sk-design exit=0
+parent .opencode/skills/sk-doc exit=0
+parent .opencode/skills/system-deep-loop exit=0
+parent .opencode/skills/system-skilled-bots exit=0
+OK: parent-skill-check -- all hard invariants passed, 0 warnings
+ci-skill-root-metadata exit=0
+ci-leaf-manifest-freshness exit=0
+ci-skill-derived-freshness exit=0
+compiler exit=0
+RESULT: PASSED
+freshness exit=0
+guard exit=0
+admission exit=0

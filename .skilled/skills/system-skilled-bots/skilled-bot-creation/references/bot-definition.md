@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.20.0
+version: 1.0.21.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -84,11 +84,11 @@ The checker only reads. It prints one `PASS|FAIL|WARN|INFO: <id>: <message>` lin
 
 ## 5. START FROM A RECIPE
 
-A recipe is a folder under the hub's `assets/recipes/` holding a `BOT.md` and a `recipe.json`. The `BOT.md` is a complete bot definition whose values may hold parameter tokens, and `recipe.json` says what those tokens are.
+A recipe is a folder under the hub's `assets/recipes/` holding a `bot.txt` and a `recipe.json`. The `bot.txt` is a complete bot definition, kept as plain text because its tokens are not valid YAML until they are filled, whose values may hold parameter tokens, and `recipe.json` says what those tokens are.
 
 `recipe.json` lists its parameters as `{name, prompt, required}`, with `bot_id` always first and required. `defaults` holds a value for every parameter whose `required` is false, `samples` holds a value for every parameter so the gate can fill them all, and `commands` lists the operator commands to print.
 
-The `BOT.md` writes each value as a `{{name}}` token and carries an origin comment as its first frontmatter line. `/bots:create <id> --recipe <name>` copies the file into `bots/<id>/BOT.md`, fills each token and keeps the origin comment, so the new bot is a copy and never points at the recipe.
+The `bot.txt` writes each value as a `{{name}}` token and carries an origin comment as its first frontmatter line. `/bots:create <id> --recipe <name>` copies the file into `bots/<id>/BOT.md`, fills each token and keeps the origin comment, so the new bot is a copy and never points at the recipe.
 
 The route then prints the recipe's commands, such as `bots secret set github-token` and `bots schedule install <id>` for the `commit-reviewer` recipe, and runs none of them. `/doctor:bots` checks the new file as it checks any other.
 

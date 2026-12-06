@@ -1,5 +1,5 @@
 {
-  "corpusHash": "f616377f94be503ac4537b48d60ecf731be8a0e1acff88e2bed6756246b8994e",
+  "corpusHash": "d06613c8709690e5209a34420115de56428c52f23172d5de8fc7d77a4619dff4",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30839,
+  "includedPathCount": 30843,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8532,7 +8532,7 @@
     ".skilled/skills/system-skilled-bots/README.md",
     ".skilled/skills/system-skilled-bots/ROUTER.md",
     ".skilled/skills/system-skilled-bots/SKILL.md",
-    ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+    ".skilled/skills/system-skilled-bots/THIRD-PARTY-NOTICES.md",
     ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
     ".skilled/skills/system-skilled-bots/assets/channels/README.md",
     ".skilled/skills/system-skilled-bots/assets/channels/signal.md",
@@ -8540,12 +8540,6 @@
     ".skilled/skills/system-skilled-bots/assets/channels/telegram.md",
     ".skilled/skills/system-skilled-bots/assets/channels/whatsapp.md",
     ".skilled/skills/system-skilled-bots/assets/recipes/README.md",
-    ".skilled/skills/system-skilled-bots/assets/recipes/artifact-hand-off/BOT.md",
-    ".skilled/skills/system-skilled-bots/assets/recipes/ci-queue-worker/BOT.md",
-    ".skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/BOT.md",
-    ".skilled/skills/system-skilled-bots/assets/recipes/commit-reviewer/BOT.md",
-    ".skilled/skills/system-skilled-bots/assets/recipes/nightly-report/BOT.md",
-    ".skilled/skills/system-skilled-bots/assets/recipes/review-then-fix/BOT.md",
     ".skilled/skills/system-skilled-bots/assets/screenshots/components/index.md",
     ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md",
     ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/mobile/README.md",
@@ -8606,6 +8600,16 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/chat-title-and-rename.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/chat-title-cut-and-secret-free.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/chat-title-goes-with-its-conversation.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-alias-bots-column.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-alias-rows-and-notices.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-alias-test-conversation.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-at-alias-completion.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-chat-alias-and-title.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-picker-conversation-titles.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-rename-key.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-rename-refusals.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-title-test-conversation.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/screen-untrusted-title.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/bot-identity/telegram-alias-address.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/channels/queue-unknown-not-retried.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/at-bot-routing.md",
@@ -30871,7 +30875,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "64e7f104efd3d4d2e4d97f499045e2f6568676d9911bdbeee1346747a5615ce2",
+  "manifestHash": "bab9e32a79fcd76e5c1719c3b060158a199da88bbfb8c3047fb8899be32365e4",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

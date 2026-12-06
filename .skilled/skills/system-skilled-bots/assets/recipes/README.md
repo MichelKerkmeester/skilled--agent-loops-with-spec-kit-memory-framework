@@ -5,7 +5,7 @@ trigger_phrases:
   - "recipe gallery"
   - "bot recipes"
   - "bots create --recipe"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # system-skilled-bots / assets / recipes
@@ -14,7 +14,7 @@ version: 1.0.2.0
 
 ## 1. OVERVIEW
 
-A recipe is one folder under this one holding exactly two files: `BOT.md`, a complete bot definition, and `recipe.json`, the parameters that fill it. Every recipe here runs on today's runtime. None of them needs a new key, a new verb or a new runtime module, so a bot made from one starts on the same runner as a hand-written bot.
+A recipe is one folder under this one holding exactly two files: `bot.txt`, a complete bot definition, and `recipe.json`, the parameters that fill it. The definition is kept as plain text, not markdown, because its `{{token}}` placeholders are not valid YAML until they are filled; the filled copy is installed as `BOT.md`. Every recipe here runs on today's runtime. None of them needs a new key, a new verb or a new runtime module, so a bot made from one starts on the same runner as a hand-written bot.
 
 A recipe is copied when a bot is created. The copy replaces every `{{token}}` with its value, so no `BOT.md` in a repository points back at a recipe, and a later change to a recipe never reaches a bot already made from it.
 
@@ -47,13 +47,13 @@ Each cron expression is that recipe's default. A create run that supplies its ow
 
 `defaults` holds one string value for each parameter whose `required` is false, and no other key. `samples` holds one string value for every parameter, and it is what the gate fills. `commands` is the array of operator commands the create route prints at the end, and the route never runs one of them.
 
-`BOT.md` is a complete bot definition whose values may hold parameter tokens written `{{parameter_name}}`. The first line inside its frontmatter, directly under the opening `---`, is the origin comment:
+`bot.txt` is a complete bot definition whose values may hold parameter tokens written `{{parameter_name}}`. The first line inside its frontmatter, directly under the opening `---`, is the origin comment:
 
 ```text
 # Origin: recipe <recipe-name> 1.0.0.0 from the system-skilled-bots recipe gallery. This file is a copy made when the bot was created, so a later change to the recipe never reaches it.
 ```
 
-Every `{{token}}` in `BOT.md` or in `commands` names a declared parameter, and every declared parameter appears in one of the two at least once. A placeholder the operator fills by hand in a printed command is written in angle brackets, such as `<item-id>`, never in double braces. `recipe.json` is written with two-space indentation and a final newline.
+Every `{{token}}` in `bot.txt` or in `commands` names a declared parameter, and every declared parameter appears in one of the two at least once. A placeholder the operator fills by hand in a printed command is written in angle brackets, such as `<item-id>`, never in double braces. `recipe.json` is written with two-space indentation and a final newline.
 
 ---
 
@@ -63,7 +63,7 @@ Every `{{token}}` in `BOT.md` or in `commands` names a declared parameter, and e
 /bots:create <bot-id> --recipe <name>
 ```
 
-The route copies the recipe's `BOT.md` to `bots/<bot-id>/BOT.md` and fills each parameter. `:confirm` asks with the parameter's prompt. `:auto` takes its default. The copy keeps the origin comment, so the new file still says which recipe it came from. The route ends by printing the recipe's operator commands and runs none of them.
+The route copies the recipe's `bot.txt` to `bots/<bot-id>/BOT.md` and fills each parameter. `:confirm` asks with the parameter's prompt. `:auto` takes its default. The copy keeps the origin comment, so the new file still says which recipe it came from. The route ends by printing the recipe's operator commands and runs none of them.
 
 A script can make the same copy without the command:
 
@@ -88,7 +88,7 @@ The gate fills every recipe with its `samples` in a temp checkout and runs the d
 ## 6. ADD A RECIPE
 
 1. Make the folder `assets/recipes/<recipe-name>/`.
-2. Write `BOT.md` with the origin comment as its first frontmatter line and a `{{name}}` token for each parameter.
+2. Write `bot.txt` with the origin comment as its first frontmatter line and a `{{name}}` token for each parameter.
 3. Write `recipe.json` with the seven keys, the parameters, the defaults, the samples and the operator commands.
 4. Run the gate and fix what it names.
 
