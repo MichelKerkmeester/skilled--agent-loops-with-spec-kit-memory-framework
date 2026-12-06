@@ -1,7 +1,7 @@
 ---
 title: "BOT-094 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids"
 description: "This scenario proves that the desktop-grade look holds in a real terminal window: at 140 columns by 40 rows the tab strip and the status bar on the chrome fill, the active tab's accent chip and the selection band the shown bot stands on and the one the selected row stands on each read as distinct from the page while the composer and the chat turns stand on the page, that a 24-bit background fill draws as a grey block, that the four tabs switched ten times and a chat scroll draw no torn frame and no `?2026` text, that 46x36 still docks the detail and 92x12 still draws the bare composer, and that the same three frames are read headless in a private tmux server with the pane title `pb-chat · hello · 2 messages` on the chat pane's top rule at 140x40 and 46x36 and the composer row `Message pb-chat` at 92x12."
-version: 1.0.3.2
+version: 1.0.4.0
 ---
 
 # BOT-094 -- The desktop-grade look reads in a real terminal window at the desktop size and both phone grids
@@ -56,7 +56,7 @@ The waiver that left this check to the operator is why this is a scenario and no
 
 ### Commands
 
-Run from the repository root in a POSIX shell. One block, three steps: the block builds the binary once, makes the world and sends the line, opens the screen for the operator's turns, then reads the three frames in a private tmux server. The second block removes the world.
+Run from the repository root in a POSIX shell. One block, three steps: the block builds the binary once, makes the world and sends the line, opens the screen for the operator's turns, then reads the three frames in a private tmux server. The second block removes the world. The headless step waits for the pane's rule to name the conversation rather than sleeping a fixed beat, because that title comes from the conversation list read the pane makes on its own, so a slow read costs a wait and never a false fail.
 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot. EXECUTOR picks the bot's
@@ -109,11 +109,21 @@ pui
 # 3. The same three frames with no window, in a private tmux server on no user config.
 plook() { tmux -L pb-look -f /dev/null "$@"; }
 LOOK_CMD="env $WORLD_ENV TERM=xterm-256color '$UI' --repo '$W/checkout' --skilled-tree '$REPO_ROOT'"
+# The rule names the conversation only once the list read the pane makes on its own has landed, so
+# each title grep waits for it, up to twenty seconds, and prints the count and grep's own exit.
+plook_title() {
+  COUNT=0; CODE=1
+  for _ in $(seq 1 40); do
+    COUNT=$(plook capture-pane -p -t look | grep -c 'pb-chat · hello · 2 messages'); CODE=$?
+    [ "$CODE" -eq 0 ] && break
+    sleep 0.5
+  done
+  printf '%s\nexit=%s\n' "$COUNT" "$CODE"
+}
 plook new-session -d -s look -x 140 -y 40 "$LOOK_CMD"; echo "exit=$?"
-sleep 4
-plook capture-pane -p -t look | grep -c 'pb-chat · hello · 2 messages'; echo "exit=$?"
+plook_title
 plook resize-window -t look -x 46 -y 36; sleep 2
-plook capture-pane -p -t look | grep -c 'pb-chat · hello · 2 messages'; echo "exit=$?"
+plook_title
 plook resize-window -t look -x 92 -y 12; sleep 2
 plook capture-pane -p -t look | grep -c 'Message pb-chat'; echo "exit=$?"
 plook send-keys -t look C-d; sleep 1; plook send-keys -t look C-d; sleep 2
@@ -122,14 +132,14 @@ plook kill-server 2>/dev/null; echo "exit=$?"
 
 ```bash
 # Last. Remove the throwaway world.
-rm -rf "$W" && unset -f penv pbots pui plook
+rm -rf "$W" && unset -f penv pbots pui plook plook_title
 ```
 
 ### Turn 1 -- 140 columns by 40 rows draw the raised surfaces
 
 - Action: open a new Terminal window, size it to 140 columns by 40 rows, run `tput cols` and `tput lines` in it, then run `pui`.
 - Expected: `140` and then `40`. A window one column or one row away draws the neighbouring frame, so the size is read from the shell and not from the window.
-- Expected: the screen opens on the Chat tab with the pane title `pb-chat · hello · 2 messages` on the chat pane's top rule: the bot, then the conversation's own title `hello` taken from its first human line, then the count of the two turns. Blank text rows stand under the rule, and the two turns sit at the foot of the transcript above the composer: `❯ hello` with its muted facts line under it, then the bot's reply, which reads `• stub done` under `EXECUTOR=stub` and is a non-empty model reply after the `•` under `EXECUTOR=pi`, with its own facts line under it. The composer stands on the page between its two rules: the top rule ends `pb-chat ──`, the row inside reads `❯   Message pb-chat`, and nothing fills the row behind it.
+- Expected: the screen opens on the Chat tab with the pane title `pb-chat · hello · 2 messages` on the chat pane's top rule: the bot, then the conversation's own title `hello` taken from its first human line, then the count of the two turns. The two turns start on the transcript's first row under the rule, because 140 columns and 40 rows are over the 80 columns and the 22 body rows that start a transcript at the top of its pane: `❯ hello` on that first row with its muted facts line under it, then the bot's reply, which reads `• stub done` under `EXECUTOR=stub` and is a non-empty model reply after the `•` under `EXECUTOR=pi`, with its own facts line under it, and the blank text rows stand under the turns above the composer. The composer stands on the page between its two rules: the top rule ends `pb-chat ──`, the row inside reads `❯   Message pb-chat`, and nothing fills the row behind it.
 - Action: press `Alt+1`.
 - Expected: the bot the panes show stands on the selection band in the sidebar, its tile filled and reading `P  pb-chat`, with no state mark after the name because a bot at rest carries none, and its second line under it reads `Run ended` and the age of that run; a tier that holds no band behind the tile, such as the 16-colour one or mono, reads the same row as `[P] pb-chat`. The list's selected row stands on the selection band too, with the `❯` mark at its left. The detail column stands beside the list on the page rather than as a sheet, and its own top rule names the bot alone, `pb-chat`, because nothing of that bot waits on an answer and no run of it is at work, while the state the row carries stands on the first text rows under the rule as the facts `done · <age> · <time>` and then `by <account>`. Because 140 columns is over the 132 the sidebar starts at and over the 100 the detail column needs, all three panes are on screen at once.
 - Expected: judge every fill against the page on this display, beside the published desktop frame D13 and the published chat frame D04. Those frames were drawn under an emulated terminal and their fills are the computed values, so this turn is the only place the observed fill is graded. The fills here are the tab strip and the status bar on the chrome fill, the active tab's solid accent chip, and the selection band the shown bot stands on and the one the list's selected row stands on. The composer, both chat turns and the detail column carry no fill and stand on the page. Record for each whether it reads as distinct from the page or disappears into it.
@@ -152,7 +162,7 @@ rm -rf "$W" && unset -f penv pbots pui plook
 ### Turn 4 -- the two phone sizes still draw in a real window
 
 - Action: resize the window to 46 columns by 36 rows, press `Alt+1`, read the bottom of the pane, then press `Alt+4` and read the composer.
-- Expected: at 46x36 the pane's last six rows are the dock under one rule: the selected row's four detail lines and the blank row that keeps the status bar off the last of them, so the selected row's facts stay inside the bottom of the frame. The Chat pane keeps the pane title `pb-chat · hello · 2 messages` on its top rule above a framed composer whose row reads `❯   Message pb-chat`.
+- Expected: at 46x36 the pane's last six rows are the dock under one rule: the selected row's four detail lines and the blank row that keeps the status bar off the last of them, so the selected row's facts stay inside the bottom of the frame. The Chat pane keeps the pane title `pb-chat · hello · 2 messages` on its top rule above a framed composer whose row reads `❯   Message pb-chat`, and its two turns stand at the foot of the transcript directly above the composer's rule, because 46 columns is under the 80 that start a transcript at the top of its pane.
 - Action: resize the window to 92 columns by 12 rows and stay on the Chat tab.
 - Expected: at 92x12 the pane holds eight text rows, its title `pb-chat · hello · 2 messages` still stands on the top rule, and the composer is one bare row with no rule above or below it, reading `❯   Message pb-chat`, with the bot's reply still in view above it (`• stub done` under stub, the model's reply under pi) and no dock anywhere.
 - Expected: both frames are the frames the phone sizes scenario names for those sizes. This turn is the same constants read in a window of the operator's own terminal rather than under an emulator, so a frame that differs here is a finding about this terminal and one more place the constants have to hold.
@@ -166,7 +176,7 @@ rm -rf "$W" && unset -f penv pbots pui plook
 ### Expected
 
 - The block prints `exit=0` for the build, for the enable, for the send and for the session step 3 opens. The send's reply is `pb-chat › stub done` under `EXECUTOR=stub` and a non-empty model reply under `EXECUTOR=pi`, judged by its text and not by the exit alone.
-- Step 3 then prints three counts, each followed by `exit=0`: the pane title `pb-chat · hello · 2 messages` on the chat pane's top rule at 140x40, the same title after the resize to 46x36 and the composer row `Message pb-chat` after the resize to 92x12. A count of `0` with `exit=1` is the one shape a fail takes there.
+- Step 3 then prints three counts, each followed by `exit=0`: the pane title `pb-chat · hello · 2 messages` on the chat pane's top rule at 140x40, the same title after the resize to 46x36 and the composer row `Message pb-chat` after the resize to 92x12. Each title count is read after a wait of up to twenty seconds, so it grades the frame on the rule and never how fast the conversation list read landed. A count of `0` with `exit=1` is the one shape a fail takes there, and after the twenty seconds it means the rule never named the conversation at all.
 - The kill line prints `exit=1` when the screen had already quit and its server ended with it, and `exit=0` when the server was still up and the kill ended it. The screen quits on the second `Ctrl+D`, so `1` is the expected end of step 3.
 - In the window at 140x40 every fill reads as distinct from the page: the tab strip and the status bar on the chrome fill, the active tab's accent chip, and the selection band the shown bot stands on and the one the selected row stands on, while the composer, the chat turns and the detail column stand on the page.
 - The 24-bit probe draws a grey block and the terminal's two variables print beside it.
@@ -196,7 +206,7 @@ Copy the three panes step 3 captured, each under the count and the `exit=` its g
 8. A fill cannot be told from the page: read turn 2's probe first, because a remapped or dropped fill is a terminal fact and not a frame fact. If the probe draws its block, run the screen once with `pui --theme dark` to pin the polarity against a light host theme, and record what changed.
 9. A stray `?2026h` or `?2026l` shows, or a frame tears on a tab switch: the terminal does not honour synchronized output mode 2026. Read the `TERM_PROGRAM` turn 2 printed and add that terminal to an exclusion in the crate's terminal guard at `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs`, so the bracket is written only where the terminal honours it. That is the mitigation the waiver names, and it is a code change with its own review rather than a repair inside this run.
 10. The dock draws at 92x12, or the composer keeps its rules there: the window is on another size or the pane is on another tab. Read `tput cols` and `tput lines` again and read the phone sizes scenario's two frames.
-11. A headless grep prints `0`: the pane never drew its title or the composer row. Run step 3 again with the kill line taken out, read the pane by hand with `tmux -L pb-look capture-pane -p -t look`, and look at the right end of the tab strip: a `status failed` or `stale <age>` flag there means the world's CLI never answered, which points at `node` on the path the block pins.
+11. A headless grep prints `0`: the pane never drew its title or the composer row. Run step 3 again with the kill line taken out, read the pane by hand with `tmux -L pb-look capture-pane -p -t look`, and look at the right end of the tab strip: a `status failed` or `stale <age>` flag there means the world's CLI never answered, which points at `node` on the path the block pins. A rule that reads `pb-chat · 2 messages` with the turns drawn is the caption before its conversation list read lands, or after that read failed, and the pane asks for the list once per new message: read `pbots chat pb-chat --list --json` and its exit, because the title comes from that read and never from the transcript.
 12. `duplicate session: look`: a private server from an earlier run is still up. Run `tmux -L pb-look kill-server` and run step 3 again.
 13. The kill line prints `exit=0` after two `Ctrl+D` presses: the screen was still up, so the two presses did not land inside the two second window or the second one never arrived. Send them again with a pause between, and read the frame before killing the server, because a screen that never left also never wrote its last frame.
 

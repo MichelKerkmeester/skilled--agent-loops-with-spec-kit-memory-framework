@@ -1,7 +1,7 @@
 ---
 title: "BOT-082 -- Several chat turns, the history walk and the clear that keeps its line"
 description: "This scenario proves that three sends stack six messages under a climbing title and push the oldest line under the earlier marker, that Up in the empty composer recalls `three` then `two` and Down returns to `three`, that an edited recall sends as the new turn `three again`, that Ctrl+U clears a typed draft and the history keeps it as its newest line for Up to bring back, that a Ctrl+J draft of two lines sends as one turn with its line feeds kept, and that the read after exit counts ten messages with the two-line text stored whole."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-082 -- Several chat turns, the history walk and the clear that keeps its line
@@ -193,7 +193,7 @@ The welcome block stands between the title and the composer row, so the block ab
   pb-chat · now
 ```
 
-- Expected: the marker counts the six messages the window gave up and names the newest operator line among them, `three`, after `PgUp`, so the top of the conversation stays one `PgUp` away, and no message is drawn without its mark. The window is two rows short of full here, so two empty rows stand above the marker, between the pane's top rule and the first row of the window.
+- Expected: the marker counts the six messages the window gave up and names the newest operator line among them, `three`, after `PgUp`, and the window at rest draws no message without its mark. The top of the conversation stands two `PgUp` presses away: the first press leaves the marker counting the one message still above the window, `  ↑ 1 earlier message · PgUp · one`, and the second brings the conversation's first line, `❯ one`, into the window. The window is two rows short of full here, so two empty rows stand above the marker, between the pane's top rule and the first row of the window.
 
 ### Turn 6 -- the screen is left and the conversation is counted
 
@@ -228,7 +228,7 @@ bot "stub done"
 
 ### Evidence
 
-Copy the first landed frame with the pane's title and the composer row. Copy the frame after the third reply with the pane's title `pb-chat · one · 6 messages` and the earlier marker. Copy the composer row at each step of the walk and after the edit, and the frame after the edited send with the pane's title `pb-chat · one · 8 messages`. Copy the composer before and after `Ctrl+U` and after the `Up` that brings the line back, the two-row composer, and the frame after the two-line send with the pane's title `pb-chat · one · 10 messages` and the marker. Copy the status bar with the exit hint, the whole transcript object with `exit=0`, and the count line with the ten role and text lines.
+Copy the first landed frame with the pane's title and the composer row. Copy the frame after the third reply with the pane's title `pb-chat · one · 6 messages` and the earlier marker. Copy the composer row at each step of the walk and after the edit, and the frame after the edited send with the pane's title `pb-chat · one · 8 messages`. Copy the composer before and after `Ctrl+U` and after the `Up` that brings the line back, the two-row composer, and the frame after the two-line send with the pane's title `pb-chat · one · 10 messages` and the marker, then the frames the first and the second `PgUp` press draw after it. Copy the status bar with the exit hint, the whole transcript object with `exit=0`, and the count line with the ten role and text lines.
 
 ### Pass / Fail
 

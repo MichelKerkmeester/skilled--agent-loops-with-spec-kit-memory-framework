@@ -1,7 +1,7 @@
 ---
 title: "BOT-086 -- The conversation fixtures render their transcript rows as built"
 description: "This scenario proves that each conversation transcript the crate ships as a fixture, seeded one JSON message per line into the world's own state root, draws the rows the built screen draws: markdown as structure with no marker reaching a cell, fenced code coloured per tag with Alt+H putting the colour away, long paragraphs wrapped between words, CJK and emoji holding two cells with no drift in the rows below, the failed, parked and redacted turns on their own marks with the fields panel naming the redacted secret, and a reply with nothing to say drawing its mark and `(empty reply)` over the blank rows its own text keeps."
-version: 1.0.2.3
+version: 1.0.2.5
 ---
 
 # BOT-086 -- The conversation fixtures render their transcript rows as built
@@ -30,7 +30,7 @@ The fixtures are the crate's own long, realistic conversations, written so that 
 - Expected execution process: build the binary, make the world with one chat bot, define the seed function, then for each of the six fixtures seed the world, open the screen at 100 columns by 50 rows, read the rows, leave with `Ctrl+D` twice, and read the transcript as JSON after the last one.
 - Expected signals: the pane titles `pb-chat · give me the sprint 47 wrap-up before the retro · 6 messages`, `pb-chat · Morning! I picked up the webhook ingest ticket. Can you… · 12 messages`, `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages`, `pb-chat · did the nightly build for the payments service finish? · 12 messages` and `pb-chat · how did the release branch hold up overnight? · 6 messages`, and the wide fixture's rule `pb-chat · おはようございます。今日はリリース判定の日なので、まず朝会のメモを共有します 🇯🇵 …` with its count cut at 100 columns; headings drawn without their hashes, bullets on the sheet's `◦`, task rows on the sheet's `✓` and `○`, the blockquote behind its `▎` bar, the table as aligned columns over a rule and the `---` as a rule; the seven code tags each coloured by its kind with no fence row and no language tag on screen, and `Alt+H` taking the colour off and back on with every character unchanged; the long paragraphs breaking only between words; CJK, the flag, the family emoji, the keycaps and the skin tone each two cells wide with the rows below undrifted and the no-space line broken at forty-six characters a row; `✗ failed: executor exited 1`, `● needs you: Deploy to staging now? (item 20261130T101500Z-1a2b3c4d)` and the fields panel rows `title         did the nightly build for the payments service finish?` and `redacted      deploy-token`; `• (empty reply)` for both replies with nothing to say and the blank rows kept under the whitespace reply; `exit=0` and a transcript of six messages from the last read.
 - Desired user-visible outcome: the operator sees each fixture read from its file and drawn as the built screen draws it, and can compare any row against the fixture's own text.
-- Pass/fail: PASS if each pane title that fits the rule counts its messages, the wide fixture's rule carries the start of its title, and the rows its turn names draw as named. FAIL if a `#`, a bullet `-` or `*`, a backtick, a fence row, a `[x]` or `[ ]`, a table `|` or a `>` reaches a cell, a wrap cuts a word, a wide row shifts the rows under it, a mark draws on the wrong state, the fields panel names another secret or another title, a pane title counts another number, or the read holds another count.
+- Pass/fail: PASS if each pane title that fits the rule counts its messages, the wide fixture's rule carries the start of its title, the rows its turn names draw as named, and each scrolled window fills its 42 rows, under the earlier marker its block names or, where the window stands at the top of its conversation, on two blank rows with the first turn on the third. FAIL if a `#`, a bullet `-` or `*`, a backtick, a fence row, a `[x]` or `[ ]`, a table `|` or a `>` reaches a cell, a wrap cuts a word, a wide row shifts the rows under it, a mark draws on the wrong state, a scrolled window draws fewer than its 42 rows or moves other than one row per notch, the fields panel names another secret or another title, a pane title counts another number, or the read holds another count.
 
 ---
 
@@ -102,6 +102,8 @@ rm -rf "$W" && unset -f penv pbots pui
 
 The rows below quote the transcript rows as the screen draws them at 100 columns by 50 rows. Every drawn row pads its text out to the pane's text width, which is what keeps the pane's right rule in its column. The blocks drop that padding along with the pane's rule column and the blank column inside it at each side, and they drop the pane's empty rows wherever they stand. A conversation that cannot fit its window keeps those empty rows above its lines, so its last line, the newest turn's facts line or the `↓ N newer messages` marker, stands on the transcript's last row, the row above the blank one over the composer. Only a conversation that fits its window whole keeps its empty rows under its lines and ends where its text does. Rows the turn does not read stand between the quoted rows where the blocks show a gap.
 
+A window the operator scrolls, which the `PgUp` presses below show, fills all 42 of its rows and is cut by line rather than at the start of a turn: the earlier marker takes the first row, one blank row follows it, the conversation's own lines fill the rest, and the blank row over the `↓ N newer messages · Jump to bottom · End` marker closes the window. A window that stands at the top of its conversation draws no earlier marker: its first row and the row under it are blank and the conversation opens on the third. The cut can land inside a turn, so a scrolled window's first conversation row can be the middle of a message with no mark in front of it. The `↑` count names the messages whose facts line stands above the window's first line, and the `↓` count names the messages whose first line still stands below it.
+
 ### Turn 1 -- the markdown fixture draws every block kind as structure
 
 - Keys: run `seed markdown-every-block.json`, run `pui`, wait for the two reads, read the rows the window opens on, press `Esc` and then `PgUp` once (the window stops at the top of the conversation), read the rows there, then press `Ctrl+D` twice.
@@ -129,9 +131,11 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
 ```
 
 - Expected: the table draws as aligned columns under its header, `Percentile  Legacy worker  Queue v2`, over a `─` rule of 35 cells, with `|` in no cell; the `---` the reply typed draws as one rule across the 92-cell text column; the reply's paragraph breaks only between words, and the facts line under the reply is the transcript's newest row.
-- Expected: after `Esc` and one `PgUp`, the window stands at the top of the conversation and the first four turns draw, the fourth cut above its `bash` block, with the `  ↓ 2 newer messages · Jump to bottom · End` marker closing the pane. The heading rows draw without the hashes they were written with: `Sprint 47 Digest` on the reply's own mark, `Highlights` two cells in, `Worker Queue Rollout` on the later reply's mark, three levels and no `#` anywhere.
+- Expected: after `Esc` and one `PgUp`, the window stands at the top of the conversation, where nothing is above it, so no earlier marker draws: its first row and the row under it are blank and the first turn opens on the third row. The window fills all 42 rows and is cut by line, so the first four turns draw and the fourth is cut inside its checklist after `○ Production canary tenants selected`, which leaves the drain command it closes with and its fenced `bash` block below the window, with two blank rows and the `  ↓ 2 newer messages · Jump to bottom · End` marker closing the pane. The heading rows draw without the hashes they were written with: `Sprint 47 Digest` on the reply's own mark, `Highlights` two cells in, `Worker Queue Rollout` on the later reply's mark, three levels and no `#` anywhere.
 
 ```text
+
+
 ❯ @pb-chat give me the sprint 47 wrap-up before the retro
   ada → pb-chat · 6d ago
 
@@ -169,8 +173,6 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
   ✓ Shadow mode enabled in staging
   ✓ Latency report reviewed by the platform team
   ○ Production canary tenants selected
-
-  The drain command the runbook ships is the one to use:
 
 
   ↓ 2 newer messages · Jump to bottom · End
@@ -231,10 +233,18 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
 ```
 
 - Expected: with the colouring off, every run of every block on screen takes the one block look and every character stays where it was; with it back on, the inks return. The text never changes.
-- Expected: after one `PgUp`, the marker names the four above and the `typescript`, `yaml` and `bash` blocks draw. The curl line is 253 cells, so it wraps hard between characters into three rows of the 92-cell measure; this window cuts after its second row, `  =checkout-session-4471&window=PT30S&traceparent=00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa`, and the `  ↓ 4 newer messages · Jump to bottom · End` marker closes the pane. Each row keeps its own kind of code across the break.
+- Expected: after one `PgUp`, the earlier marker names the three above and the `typescript`, `yaml` and `bash` blocks draw. The cut lands on the blank line the python reply keeps before its code block, so the two blank rows under the marker are the window's own row and that line, and the reply's `def`, `delay` and `return` rows open the conversation with no turn mark in front of them. The curl line is 253 cells, so it wraps hard between characters into three rows of the 92-cell measure. This window cuts after its second row, `  =checkout-session-4471&window=PT30S&traceparent=00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa`, and the `  ↓ 4 newer messages · Jump to bottom · End` marker closes the pane. Each row keeps its own kind of code across the break.
 
 ```text
-  ↑ 4 earlier messages · PgUp · The scheduler job is Python though.
+  ↑ 3 earlier messages · PgUp · The scheduler job is Python though.
+
+
+  def backoff_delay(attempt: int, base_ms: int = 250, ceiling_ms: int = 30_000) -> float:
+      delay = min(base_ms * (1 << min(attempt, 7)), ceiling_ms)
+      return delay + random.uniform(0, delay / 4)
+
+  The jitter term keeps the pollers from waking up in lockstep.
+  pb-chat · 6d ago
 
 ❯ Frontend side, the delivery chart keeps crashing whenever an event arrives malformed.
   What does the guard in the dashboard client look like?
@@ -270,9 +280,11 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
   ↓ 4 newer messages · Jump to bottom · End
 ```
 
-- Expected: after the second `PgUp`, the `rust` and `python` blocks draw at the top of the conversation. The rust block draws its keywords, its string-free body and its numbers each in their own ink, and the python block does the same for its def line.
+- Expected: after the second `PgUp`, the window stands at the top of the conversation, where nothing is above it, so no earlier marker draws and its first two rows are blank. The `rust` and `python` blocks draw whole. The rust block draws its keywords, its string-free body and its numbers each in their own ink, and the python block does the same for its def line. The cut lands inside the third reply, so its opening line draws and the guard it introduces stands below the window, with `  ↓ 6 newer messages · Jump to bottom · End` closing the pane.
 
 ```text
+
+
 ❯ Morning! I picked up the webhook ingest ticket.
   Can you show me the retry helper the Rust ingest service uses? I want the new worker to
   match it.
@@ -312,7 +324,7 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
 
 • The dashboard narrows the payload before the chart ever touches it.
 
-  export function isWebhookEvent(value: unknown): value is WebhookEvent {
+  ↓ 6 newer messages · Jump to bottom · End
 ```
 
 - Expected: the code rows keep the indent they came with inside the reply's two-cell hang, and no block draws a row for its fence or a cell for its tag. Every code line stays one row when it fits the 92-cell text column and wraps hard between characters when it does not, never dropping a character.
@@ -417,9 +429,11 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
 ```
 
 - Expected: the reply's last row reads `  時までにマージできます 🚀`, the rocket ending that row two cells wide with nothing after it; a wide cell never splits across two rows. The Arabic turn above draws its characters one cell each in the order they are stored.
-- Expected: after `Esc` and one `PgUp`, the window stands at the top of the conversation under the `  ↓ 2 newer messages · Jump to bottom · End` marker, and the first three exchanges draw down to the long no-space line's first row. The flag, the ZWJ family emoji, the keycaps and the skin tone each draw two cells, and the family emoji holds its row beside `整理しました` with no break.
+- Expected: after `Esc` and one `PgUp`, the window stands at the top of the conversation, where nothing is above it, so no earlier marker draws and its first two rows are blank. The first two exchanges draw whole, and the third reply is cut after its opening paragraph, so its long no-space line stands below the window and `  ↓ 2 newer messages · Jump to bottom · End` closes the pane. The flag, the ZWJ family emoji, the keycaps and the skin tone each draw two cells, and the family emoji holds its row beside `整理しました` with no break.
 
 ```text
+
+
 ❯ おはようございます。今日はリリース判定の日なので、まず朝会のメモを共有します 🇯🇵
   어제 머지된 PR 은 세 개였고, 스테이징 확인까지 끝난 것은 두 개입니다.
   残りはダッシュボードの描画崩れだけで、QA からは今日中に直してほしいと言われています。
@@ -458,8 +472,6 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
 
 • レイアウトは方向に依存しない作りなので、右から左の文章でも崩れません。確認用に、空白を含まな
   い長い行を貼っておきます。
-
-  本日確認した範囲では日本語と中国語と韓国語が混在した長い文章が空白なしで続いても折り返し位置
 
   ↓ 2 newer messages · Jump to bottom · End
 ```
@@ -568,18 +580,19 @@ The rows below quote the transcript rows as the screen draws them at 100 columns
 - The code fixture draws the `rust`, `python`, `typescript`, `yaml`, `bash`, `json` and `diff` blocks each in their own colouring, the untagged log block in the one block look, no fence row and no tag on screen, code lines kept at their indent and wrapped hard between characters at the 92-cell measure, and `Alt+H` taking the colour off and back on with the text unchanged.
 - The long fixture breaks its paragraphs only between words, every continuation row two cells in, with the `  ↑ 35 earlier messages · PgUp` marker over the five messages it shows.
 - The wide fixture draws CJK, the flag, the family emoji, the keycaps and the skin tone two cells wide, the family emoji unbroken beside its text, the long no-space line broken at forty-six CJK characters a row with no drift in the rows below, and the rocket ending its reply's last row.
+- Each scrolled window fills all 42 rows and is cut by line, so a row can be the middle of a turn with no mark in front of it. The markdown, wide and second code frames stand at the top of their conversations, so each opens on two blank rows with its first turn on the third, the code fixture's first `PgUp` frame opens on `↑ 3`, and the four close on `↓ 2`, `↓ 4`, `↓ 6` and `↓ 2` newer messages.
 - The failed fixture draws `✗ failed: executor exited 1`, `● needs you: Deploy to staging now? (item 20261130T101500Z-1a2b3c4d)` and the redacted reply as text, with no earlier marker because all twelve messages fit the window, and the fields panel naming `title         did the nightly build for the payments service finish?`, `messages      12`, `run           20261130T101805Z-f27b8d41` and `redacted      deploy-token`.
 - The empty fixture draws `• (empty reply)` for the empty reply and again for the whitespace reply, with the whitespace reply's two blank rows kept between its mark and its facts line.
 - The transcript read after the last screen prints `exit=0` and six messages: the three human questions and the three bot replies of the empty-reply fixture, with the empty text and the whitespace text stored unchanged.
 
 ### Evidence
 
-Copy the frame each turn names: the markdown fixture's open rows and its top-of-conversation rows after one `PgUp`; the code fixture's open rows, its `Alt+H` state twice, and its rows after each of the two `PgUp` presses; the long fixture's open rows with its pane title; the wide fixture's open rows, its title row, and its rows after one `PgUp`; the failed fixture's open rows and the fields panel with its `title` and `redacted      deploy-token` rows in it; the empty fixture's open rows with both `• (empty reply)` rows. Note the ages and the earlier counts this run draws, and copy the whole transcript object with `exit=0` from step 8.
+Copy the frame each turn names: the markdown fixture's open rows and its top-of-conversation rows after one `PgUp`; the code fixture's open rows, its `Alt+H` state twice, and its rows after each of the two `PgUp` presses; the long fixture's open rows with its pane title; the wide fixture's open rows, its title row, and its rows after one `PgUp`; the failed fixture's open rows and the fields panel with its `title` and `redacted      deploy-token` rows in it; the empty fixture's open rows with both `• (empty reply)` rows. Note the ages and the earlier counts this run draws, and copy the whole transcript object with `exit=0` from step 8. On every scrolled frame, copy each marker row and the rows beside it, with the two blank first rows of any frame that stands at the top of its conversation, then press `Up` once and confirm the text moves up exactly one row and the window still fills all 42 rows.
 
 ### Pass / Fail
 
-- **Pass**: every pane title that fits the rule names its conversation and counts its messages, the wide fixture's rule carries the start of its title with the rule cells closing after it, every row each turn names draws as named, the `Alt+H` toggle changes no character, the fields panel names `redacted      deploy-token` and the conversation's title, and the read prints `exit=0` with the six messages of the last seeded fixture.
-- **Fail**: a `#`, a bullet `-` or `*`, a backtick, a fence row, a `[x]` or `[ ]`, a table `|` or a `>` stands in a cell where the sheet draws its own mark, a wrap cuts a word or a wide cell, a row below a wide row drifts, a mark draws on the wrong state, the fields panel names another secret, another title or another count, a pane title counts another number, or the read holds another count or order.
+- **Pass**: every pane title that fits the rule names its conversation and counts its messages, the wide fixture's rule carries the start of its title with the rule cells closing after it, every row each turn names draws as named, the `Alt+H` toggle changes no character, the fields panel names `redacted      deploy-token` and the conversation's title, each scrolled window fills all 42 rows, under the earlier marker its block names or, where the window stands at the top of its conversation, on two blank rows with the first turn on the third, one `Up` moves its text up one row, and the read prints `exit=0` with the six messages of the last seeded fixture.
+- **Fail**: a `#`, a bullet `-` or `*`, a backtick, a fence row, a `[x]` or `[ ]`, a table `|` or a `>` stands in a cell where the sheet draws its own mark, a wrap cuts a word or a wide cell, a row below a wide row drifts, a mark draws on the wrong state, a scrolled window draws fewer than its 42 rows, puts a turn's mark on a row that does not open the turn, or moves its text by more or less than one row per notch, the fields panel names another secret, another title or another count, a pane title counts another number, or the read holds another count or order.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage
@@ -590,7 +603,7 @@ Copy the frame each turn names: the markdown fixture's open rows and its top-of-
 4. A `#`, a bullet `-` or `*`, a backtick or a `[x]` reaches a cell: the pane drew the turn's text rather than its render. Read the `md` field of the row's `TextLine` and the branch of the reply line that takes it.
 5. A paragraph row cuts a word or a wide cell: the wrap broke at the column instead of the last space. Read the wrap that walks glyphs and the text column it walks at.
 6. The rows under a wide row start at another column: the width table gave a character the wrong cells. Read the width the pane measures and the row the hang pads.
-7. The earlier count differs from the turn's number: the window is another height than 42 rows. Read the terminal's own size, then the composer rows and the blank row above them that the pane spends.
+7. The earlier count differs from the turn's number: the window is another height than 42 rows, or it stands at another scroll step than the one the block names. Read the terminal's own size, then the composer rows and the blank row above them that the pane spends, then press `End` and the turn's `PgUp` presses again to reach the step the block quotes.
 8. The fields panel shows no `redacted` row: the newest bot message is not the redacted one, so another fixture is still seeded. Run the seed for `failed-turn.json` again, then reopen the screen.
 9. The sender line names another account: the pane draws the `by` key the file holds. Read the seeded line's `"by"` in `pb-chat.jsonl` before reading the pane.
 10. The wide fixture's rule draws no count: the conversation's title fills the rule at 100 columns, which is designed. Widen the terminal, or read the count on the five fixtures whose titles fit.

@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.36.1
+version: 1.3.36.2
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1295,7 +1295,7 @@ Verify the wheel moves one step at a time and the terminal keeps its own selecti
 #### Scenario Contract
 Prompt: `Let me scroll my chat and my lists with the wheel, one line at a time, and tell me how I still select and copy text with my terminal.`
 
-Expected signals: the transcript's bottom row naming `Jump to bottom` and `End` once it is scrolled, and its top row naming the count with `earlier messages` and `PgUp` once the newest turns are behind it; the draft still in the composer after the wheel; the focus mark `❯` walking the two `pb-chat` rows under the `Done 2` heading; the help panel's `Mouse` section with `wheel scroll` and the one native-select row this terminal uses; the `Commands` title's position and the focus mark `❯` moving one entry per notch; a terminal-rendered selection with no `Copied` line; and no `Mouse` section under `--no-mouse` or `TERM=dumb`.
+Expected signals: the transcript's bottom row naming `Jump to bottom` and `End` once it is scrolled, its top row naming the messages above the cut with `earlier messages` and `PgUp`, and every row between the two markers holding a line of the conversation; the draft still in the composer after the wheel; the focus mark `❯` walking the two `pb-chat` rows under the `Done 2` heading; the help panel's `Mouse` section with `wheel scroll` and the one native-select row this terminal uses; the `Commands` title's position and the focus mark `❯` moving one entry per notch; a terminal-rendered selection with no `Copied` line; and no `Mouse` section under `--no-mouse` or `TERM=dumb`.
 
 #### Test Execution
 > **Feature File:** [BOT-071](terminal-screen/mouse-capture-and-wheel.md)
