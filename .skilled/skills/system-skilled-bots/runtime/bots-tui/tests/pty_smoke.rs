@@ -1215,6 +1215,9 @@ fn answers_one_item_in_a_pseudo_terminal() {
         });
     }
     let child = command.spawn().expect("the screen starts");
+    // The command still owns the three slave handles it gave the child. Left open here, they
+    // keep a Linux master open after the screen exits, so the reader thread never ends.
+    drop(command);
     let mut running = Running { child };
     // SAFETY: `slave` is the parent's own copy and the child holds its own duplicates, so
     // closing it here only lets the master read end when the child exits.

@@ -238,8 +238,8 @@ jobs:
         run: cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings
 
       # TEMPORARY: the pseudo-terminal target fails and hangs on Linux with no panic text, because
-      # the job is cancelled before cargo prints it. This step runs the failing tests one at a time
-      # under a time limit so each prints its own output. Remove it once the cause is fixed.
+      # the job is cancelled before cargo prints it. This step runs the target twice under a
+      # time limit so each failure prints its own output. Remove it once the cause is fixed.
       - name: TEMPORARY print the pseudo-terminal failures on Linux
         continue-on-error: true
         timeout-minutes: 14
@@ -247,16 +247,12 @@ jobs:
         run: |
           set +e
           cargo test --locked --test pty_smoke --no-run
-          for name in a_report_to_a_screen_that_does_not_follow_loses_no_key dl_02_a_late_reply_is_not_typed interposer_hands_the_real_terminal_to_the_editor answers_one_item_in_a_pseudo_terminal; do
-            echo "=== $name"
-            RUST_BACKTRACE=1 timeout -k 5 100 cargo test --locked --test pty_smoke -- --exact "$name" --test-threads=1 --nocapture 2>&1 | tail -n 120
-            echo "=== $name exit=${PIPESTATUS[0]}"
+          for round in 1 2; do
+            echo "=== whole target, round $round"
+            RUST_BACKTRACE=1 timeout -k 5 300 cargo test --locked --test pty_smoke 2>&1 | tail -n 220
+            echo "=== whole target, round $round exit=${PIPESTATUS[0]}"
             pkill -9 -f pty_smoke; pkill -9 -f bots-ui
           done
-          echo "=== whole target, one thread"
-          timeout -k 5 420 cargo test --locked --test pty_smoke -- --test-threads=1 2>&1 | tail -n 160
-          echo "=== whole target exit=${PIPESTATUS[0]}"
-          pkill -9 -f pty_smoke; pkill -9 -f bots-ui
           true
 
       - name: Run the crate tests
