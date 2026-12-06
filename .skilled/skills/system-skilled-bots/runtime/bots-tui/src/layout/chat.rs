@@ -538,6 +538,97 @@ fn scrolled_window(lines: &[ChatLine], rows: usize, scroll: usize) -> Vec<ChatLi
     window
 }
 
+/// The display lines a window at rest draws over a transcript, and whether the marker rows stand
+/// above them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct RestWindow {
+    /// The first display line the window draws.
+    start: usize,
+    /// The line past the last one it draws, the transcript's length in the common case.
+    end: usize,
+    /// Whether the marker for the messages above stands over its lines.
+    marker: bool,
+}
+
+/// How a window of more than three rows cuts the transcript's tail at rest.
+///
+/// A window at rest draws the transcript's end. Under a last turn taller than the window it draws
+/// that turn from its own start instead and stops short, so the lines under it keep the marker that
+/// names them. A window whose cut would drop only status lines draws its last lines with no marker
+/// at all, since nothing of the conversation is left above it.
+fn rest_window(lines: &[ChatLine], rows: usize) -> RestWindow {
+    let len = lines.len();
+    let tail = RestWindow {
+        start: len.saturating_sub(rows),
+        end: len,
+        marker: false,
+    };
+    // A transcript that fits its window, and a window of three rows or fewer, draw no marker and
+    // stop nowhere short of the end.
+    if rows <= 3 || len <= rows {
+        return RestWindow {
+            start: 0,
+            end: len,
+            marker: false,
+        };
+    }
+    let turns: Vec<usize> = lines
+        .iter()
+        .enumerate()
+        .filter(|(_, line)| matches!(line, ChatLine::Text(TextLine { first: true, .. })))
+        .map(|(index, _)| index)
+        .collect();
+    // The oldest turn whose lines all fit under the marker rows opens the window.
+    if let Some(at) = turns.iter().copied().find(|at| 2 + (len - at) <= rows) {
+        return RestWindow {
+            start: at,
+            end: len,
+            marker: true,
+        };
+    }
+    if turns.last().is_some_and(|at| {
+        len - rows <= *at
+            && !lines[at + rows - 2..len]
+                .iter()
+                .any(|line| matches!(line, ChatLine::Text(_) | ChatLine::Meta(_)))
+    }) {
+        return tail;
+    }
+    if let Some(at) = turns.last().copied() {
+        return RestWindow {
+            start: at,
+            end: at + rows - 3,
+            marker: true,
+        };
+    }
+    tail
+}
+
+/// The lines the transcript window draws at rest, top first.
+fn rest_lines(lines: &[ChatLine], rows: usize) -> Vec<ChatLine> {
+    let rest = rest_window(lines, rows);
+    let mut window = Vec::new();
+    if rest.marker {
+        let above = lines[..rest.start]
+            .iter()
+            .filter(|line| matches!(line, ChatLine::Meta(_)))
+            .count();
+        // A first turn taller than the window fills it from its own start, so nothing stands above
+        // that window and its first row is a blank rather than a count of nothing.
+        window.push(earlier_row(above, rest.start > 0));
+        window.push(ChatLine::Blank);
+    }
+    window.extend(lines[rest.start..rest.end].iter().cloned());
+    if rest.end < lines.len() {
+        let hidden = lines[rest.end..]
+            .iter()
+            .filter(|line| matches!(line, ChatLine::Text(_)))
+            .count();
+        window.push(ChatLine::Below(hidden));
+    }
+    window
+}
+
 /// The lines the transcript window draws, top first, never more than its rows.
 ///
 /// Scroll counts display lines up from the bottom. While the window is scrolled and taller than
@@ -560,84 +651,44 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         .chat_view
         .scroll_from_bottom
         .min(scroll_limit(rows, len));
-    if scroll > 0 && rows > 3 {
-        return scrolled_window(&lines, rows, scroll);
+    if rows > 3 {
+        return if scroll > 0 {
+            scrolled_window(&lines, rows, scroll)
+        } else {
+            rest_lines(&lines, rows)
+        };
     }
+    // A window of three rows or fewer keeps the whole-turn cut and the scroll step it always had,
+    // so its few rows stay with the conversation rather than with markers.
     let marker = chat_marker_rows(rows);
     let tail = if scroll > 0 { marker } else { 0 };
     let room = rows - tail;
     let mut end = len - scroll;
-    if len > rows && (room <= 3 || scroll > 0) {
+    if len > rows {
         let keeps = |line: &ChatLine| {
             matches!(
                 line,
                 ChatLine::Text(_) | ChatLine::Meta(_) | ChatLine::Working | ChatLine::StaleNote
             )
         };
-        let first = lines.iter().position(keeps);
-        if let Some(first) = first {
+        if let Some(first) = lines.iter().position(keeps) {
             end = lines[..end]
                 .iter()
                 .rposition(keeps)
                 .map_or(first + 1, |at| at + 1);
         }
     }
-    let turns: Vec<usize> = lines
-        .iter()
-        .enumerate()
-        .filter(|(_, line)| matches!(line, ChatLine::Text(TextLine { first: true, .. })))
-        .map(|(index, _)| index)
-        .collect();
-    let before: Vec<usize> = turns.iter().copied().filter(|at| *at < end).collect();
-    let dropped = |at: usize| before.iter().filter(|turn| **turn < at).count();
-    let (mut window, stop) = if room <= 3 && len > rows {
-        (lines[end.saturating_sub(room)..end].to_vec(), end)
-    } else if end <= room {
-        (lines[..end].to_vec(), end)
-    } else if let Some(at) = before.iter().copied().find(|at| 2 + (end - at) <= room) {
-        let mut window = vec![earlier_row(dropped(at), at > 0), ChatLine::Blank];
-        window.extend(lines[at..end].iter().cloned());
-        (window, end)
-    } else if before
-        .last()
-        .copied()
-        .filter(|at| {
-            end - room <= *at
-                && !lines[at + room - 2..end]
-                    .iter()
-                    .any(|line| matches!(line, ChatLine::Text(_) | ChatLine::Meta(_)))
-        })
-        .is_some()
-    {
-        (lines[end - room..end].to_vec(), end)
-    } else if let Some(at) = before.last().copied() {
-        // A first turn taller than the window fills it from its own start, so nothing stands above
-        // that window and its first row is a blank rather than a count of nothing.
-        let mut window = vec![earlier_row(dropped(at), at > 0), ChatLine::Blank];
-        // A turn too tall for the window shows from its start, so its last row says how much of
-        // it is below and the key that reads it whole, unless the newer marker already stands
-        // there.
-        let below = if tail == 0 && room > 3 { 1 } else { 0 };
-        let stop = at + room - 2 - below;
-        window.extend(lines[at..stop].iter().cloned());
-        if below > 0 {
-            let hidden = lines[stop..end]
-                .iter()
-                .filter(|line| matches!(line, ChatLine::Text(_)))
-                .count();
-            window.push(ChatLine::Below(hidden));
-        }
-        (window, stop)
-    } else {
-        (lines[end - room..end].to_vec(), end)
-    };
-    let newer = turns.iter().filter(|at| **at >= stop).count();
+    let mut window = lines[end.saturating_sub(room)..end].to_vec();
     // The marker is the jump-to-bottom button, so it stands whenever the window is scrolled, also
     // when the scroll hides only the lines under the newest message and it has no message to count.
     if tail > 0 {
         if tail > 1 {
             window.push(ChatLine::Blank);
         }
+        let newer = lines[end..]
+            .iter()
+            .filter(|line| matches!(line, ChatLine::Text(TextLine { first: true, .. })))
+            .count();
         window.push(ChatLine::Newer(newer));
     }
     window
@@ -649,4 +700,55 @@ pub fn chat_max_scroll(state: &State) -> usize {
     let rows = chat_window_rows(state);
     let len = chat_lines(state, chat_width(state)).len();
     scroll_limit(rows, len)
+}
+
+/// The transcript window's scroll steps at one size, shared by the window the pane draws and the
+/// keys and the wheel that move it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ChatScroll {
+    /// The display lines under the window at rest. They are the ones the marker under a turn too
+    /// tall for the window names, and the whole-transcript viewer owns them, so the scroll never
+    /// comes to rest among them.
+    pub base: usize,
+    /// The scroll one line up from the window at rest makes.
+    pub line: usize,
+    /// The scroll one page up from the window at rest makes, its first line still drawn.
+    pub from_rest: usize,
+    /// The scroll one page up from a scrolled window makes, its last line still drawn.
+    pub page: usize,
+}
+
+/// The transcript window's scroll steps at the state's size.
+///
+/// The scroll counts display lines up from the transcript's last line, while the window at rest
+/// stops short of that end under a turn too tall for it. The steps therefore count from the line
+/// that window really ends on, and a page keeps one line of the text in view, so the line the
+/// window drew before the key is the last one it draws after: no line of the conversation is a
+/// page away from the ones drawn.
+pub fn chat_scroll(state: &State) -> ChatScroll {
+    let rows = chat_window_rows(state);
+    let lines = chat_lines(state, chat_width(state));
+    let len = lines.len();
+    let rest = rest_window(&lines, rows);
+    let most = scroll_limit(rows, len);
+    let base = len.saturating_sub(rest.end);
+    // A window of three rows or fewer takes no notice of a line its whole-turn cut leaves, so it
+    // keeps the page it always had.
+    let page = if rows > 3 {
+        chat_scrolled_room(rows).0.saturating_sub(1).max(1)
+    } else {
+        rows
+    };
+    let line = (base + 1).min(most);
+    ChatScroll {
+        base,
+        line,
+        from_rest: if rows > 3 {
+            // The first line the window at rest drew is the last one the page from rest draws.
+            len.saturating_sub(rest.start + 1).min(most).max(line)
+        } else {
+            page.min(most)
+        },
+        page,
+    }
 }

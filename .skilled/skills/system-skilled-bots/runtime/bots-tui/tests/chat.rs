@@ -1922,6 +1922,236 @@ fn tx_26_every_wheel_notch_moves_the_transcript_one_line() {
     );
 }
 
+/// The place one frame's conversation lines take in the whole transcript, so two frames are read as
+/// the lines they draw. A frame draws a run of whole lines, so a run that stands twice, or that
+/// stands nowhere, is a frame the case cannot read.
+fn run_at(all: &[ChatLine], rows: &[ChatLine]) -> usize {
+    assert!(
+        !rows.is_empty() && rows.len() <= all.len(),
+        "a frame of {} lines over {}",
+        rows.len(),
+        all.len()
+    );
+    let found: Vec<usize> = (0..=all.len() - rows.len())
+        .filter(|at| all[*at..*at + rows.len()] == rows[..])
+        .collect();
+    assert_eq!(
+        found.len(),
+        1,
+        "the frame's {} lines stand at {found:?} of the transcript: {rows:?}",
+        rows.len()
+    );
+    found[0]
+}
+
+/// The transcript lines a window at rest draws, as a range of `chat_lines`, with the marker rows
+/// above them and the marker row under a turn too tall for the window left out.
+///
+/// A window at rest opens either on its earlier marker and the blank under it, on the two blanks of
+/// a first turn taller than the window, or on a line of the conversation itself. It never opens on
+/// a blank of the conversation, since the transcript opens on a line of its first message.
+fn rest_run(all: &[ChatLine], window: &[ChatLine]) -> std::ops::Range<usize> {
+    let head = match window {
+        [ChatLine::Earlier(_), ChatLine::Blank, ..]
+        | [ChatLine::EarlierLines, ChatLine::Blank, ..]
+        | [ChatLine::Blank, ChatLine::Blank, ..] => 2,
+        _ => 0,
+    };
+    let tail = if matches!(window.last(), Some(ChatLine::Below(_))) {
+        window.len() - 1
+    } else {
+        window.len()
+    };
+    assert!(head <= tail, "the window draws no line: {window:?}");
+    let rows = &window[head..tail];
+    let at = run_at(all, rows);
+    at..at + rows.len()
+}
+
+/// Every line of the transcript is drawn on some frame of the walk, and each frame shares one line
+/// with the one before it, so no line of the conversation is only a page away from what is drawn.
+fn assert_no_line_undrawn(all: &[ChatLine], frames: &[std::ops::Range<usize>], walk: &str) {
+    let missed: Vec<usize> = (0..all.len())
+        .filter(|at| !frames.iter().any(|frame| frame.contains(at)))
+        .collect();
+    assert!(
+        missed.is_empty(),
+        "the {walk} walk draws no line {missed:?}: {frames:?}"
+    );
+}
+
+/// A page up or down leaves no line of the conversation undrawn: each page ends on the first line
+/// the window drew before the key, so the reader walks the transcript a window at a time and never
+/// steps over a line.
+///
+/// The page from the window at rest ends on the line that window opened on, since the window at
+/// rest keeps the rows its whole-turn cut leaves rather than filling every row it has. The last
+/// page stops at the top of the transcript and draws the lines left over.
+#[test]
+fn tx_26_page_up_and_down_leave_no_line_undrawn() {
+    let mut state = chat_at_rest(100, 30, turns_at_four_heights());
+    let width = bots_tui::layout::chat::chat_width(&state);
+    let rows = bots_tui::layout::chat::chat_window_rows(&state);
+    let most = bots_tui::layout::chat::chat_max_scroll(&state);
+    let all = bots_tui::layout::chat::chat_lines(&state, width);
+    assert!(rows > 6, "the window holds {rows} transcript rows");
+    assert!(most > 8, "the conversation pages only {most} lines");
+
+    let rest = rest_run(
+        &all,
+        &bots_tui::layout::chat::chat_window(&state, width, rows),
+    );
+    let mut scrolls = vec![0usize];
+    let mut frames = vec![rest.clone()];
+    for _ in 0..64 {
+        let before = state.chat_view.scroll_from_bottom;
+        update(&mut state, Msg::Key(Key::PageUp));
+        if state.chat_view.scroll_from_bottom == before {
+            break;
+        }
+        let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+        let lines = rows_between_the_markers(&window);
+        let at = run_at(&all, &lines);
+        frames.push(at..at + lines.len());
+        scrolls.push(state.chat_view.scroll_from_bottom);
+    }
+    assert!(frames.len() > 2, "the page keys draw {frames:?}");
+    assert_eq!(
+        scrolls.last().copied(),
+        Some(most),
+        "the page up walk stops at the top: {scrolls:?}"
+    );
+    for (at, pair) in frames.windows(2).enumerate() {
+        assert!(
+            pair[1].end > pair[0].start,
+            "the page at scroll {} skips over the line {} the window drew before it: {frames:?}",
+            scrolls[at + 1],
+            pair[0].start
+        );
+        if scrolls[at + 1] != most {
+            assert_eq!(
+                pair[1].end,
+                pair[0].start + 1,
+                "the page at scroll {} shares no single line with the window before it: {frames:?}",
+                scrolls[at + 1]
+            );
+        }
+    }
+    assert_no_line_undrawn(&all, &frames, "page up");
+
+    // The same walk back down draws the same lines one page at a time and stops at the window at
+    // rest, which takes its own cut.
+    let mut down = vec![frames.last().expect("a page up draws a frame").clone()];
+    for _ in 0..64 {
+        if state.chat_view.scroll_from_bottom == 0 {
+            break;
+        }
+        update(&mut state, Msg::Key(Key::PageDown));
+        if state.chat_view.scroll_from_bottom == 0 {
+            down.push(rest.clone());
+            break;
+        }
+        let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+        let lines = rows_between_the_markers(&window);
+        let at = run_at(&all, &lines);
+        down.push(at..at + lines.len());
+    }
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "the page down walk stops at rest"
+    );
+    assert_eq!(
+        down.last(),
+        Some(&rest),
+        "the page down walk ends on the window at rest: {down:?}"
+    );
+    for pair in down.windows(2) {
+        if pair[1] == rest {
+            continue;
+        }
+        assert_eq!(
+            pair[1].start,
+            pair[0].end - 1,
+            "the page down from {} draws {} above the line it leaves: {down:?}",
+            pair[0].end,
+            pair[1].start
+        );
+    }
+    assert_no_line_undrawn(&all, &down, "page down");
+}
+
+/// One Up on a reply taller than the window stays on the lines in view. The window at rest shows
+/// that reply from its start and names the lines under it, so the first Up opens the scrolled
+/// window over the same lines rather than on the ones the marker said were hidden, and one Down
+/// draws the window at rest again.
+#[test]
+fn tx_26_the_first_up_on_a_tall_reply_stays_on_the_lines_in_view() {
+    let mut reply = String::from("# Handoff notes\n");
+    for at in 1..=40 {
+        reply.push_str(&format!("- line {at:02} of the runbook\n"));
+    }
+    let mut state = chat_at_rest(
+        80,
+        24,
+        Transcript {
+            version: 1,
+            conversation_id: support::HELLO.to_string(),
+            messages: vec![
+                message(Role::Human, "write the handoff notes", "ada"),
+                message(Role::Bot, &reply, "bot"),
+            ],
+        },
+    );
+    let width = bots_tui::layout::chat::chat_width(&state);
+    let rows = bots_tui::layout::chat::chat_window_rows(&state);
+    let all = bots_tui::layout::chat::chat_lines(&state, width);
+    let before = bots_tui::layout::chat::chat_window(&state, width, rows);
+    let rest = rest_run(&all, &before);
+    assert!(
+        matches!(before.last(), Some(ChatLine::Below(_))),
+        "the window at rest ends on the marker under a tall turn: {before:?}"
+    );
+    assert!(rest.end < all.len(), "the reply hides lines below it");
+    let base = all.len() - rest.end;
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("more lines") && drawn.contains("Ctrl+O"),
+        "the window at rest names the lines under it:\n{drawn}"
+    );
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom,
+        base + 1,
+        "one Up from rest opens the scrolled window over the at-rest one"
+    );
+    let window = bots_tui::layout::chat::chat_window(&state, width, rows);
+    let lines = rows_between_the_markers(&window);
+    let at = run_at(&all, &lines);
+    let frame = at..at + lines.len();
+    assert!(
+        frame.start == rest.start || frame.start + 1 == rest.start,
+        "one Up throws the window from the line {} to the line {}: {frame:?} of {rest:?}",
+        rest.start,
+        frame.start
+    );
+    assert!(
+        frame.end <= rest.end,
+        "one Up draws the lines the window at rest left under it: {frame:?} of {rest:?}"
+    );
+
+    update(&mut state, Msg::Key(Key::Down));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "one Down takes the scroll back to rest"
+    );
+    assert_eq!(
+        bots_tui::layout::chat::chat_window(&state, width, rows),
+        before,
+        "one Down draws the window at rest again"
+    );
+}
+
 /// A scrolled window never says that zero messages are above it. At the top of the conversation
 /// nothing is above the window at all, so its first row stands blank and no page up is offered,
 /// and a cut that leaves only lines of the first message above it names those lines and no count.

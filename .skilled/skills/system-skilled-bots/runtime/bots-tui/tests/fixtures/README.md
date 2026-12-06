@@ -83,6 +83,10 @@ An `inbox` read that carries `--with` answers the refresh document instead of th
 | `chat-slow` | `chat --message` sleeps two seconds, then answers. |
 | `chat-park` | `chat --message` appends a needs-you reply and exits 5. |
 | `chat-fail` | `chat --message` appends a failed reply and exits 1. |
+| `chat-child-stderr` | `chat --message` answers 0 after two `Warning:` lines an executor writes. |
+| `chat-child-stderr-then-cli` | The same two lines, then a `bots: warning:` line the CLI writes itself, and answer 0. |
+| `chat-child-stderr-then-fail` | The same two lines and the same CLI line, then append a failed reply and exit 1. |
+| `chat-child-stderr-only-fail` | The same two lines alone, then append a failed reply and exit 1. |
 
 `fail-VERB` and `refuse-REASON` match by prefix, so `fail-status` and `refuse-not-approved` are the forms a test passes.
 
@@ -106,7 +110,7 @@ An `inbox` read that carries `--with` answers the refresh document instead of th
 
 The `empty` scenario answers the read verbs before `ok_answer` runs, from a payload written inline rather than read from a file. The `warn` scenario answers `inbox` from `payloads/inbox.json` plus one stderr line.
 
-`chat --message` exits 0 on a plain reply, 5 on `chat-park`, 1 on `chat-fail`, 4 on `chat-refuse-REASON` and 2 on `chat-usage`. The reply text is `fixture reply` unless the scenario sets another.
+`chat --message` exits 0 on a plain reply, 5 on `chat-park`, 1 on `chat-fail`, 4 on `chat-refuse-REASON` and 2 on `chat-usage`. The reply text is `fixture reply` unless the scenario sets another. The `chat-child-stderr` scenarios stand an executor's own stderr after the progress line, where a real send echoes it, so a test reads a warning stream that holds both speakers.
 
 ---
 

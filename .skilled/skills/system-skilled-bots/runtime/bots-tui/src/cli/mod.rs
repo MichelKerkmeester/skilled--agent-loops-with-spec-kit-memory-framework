@@ -699,6 +699,68 @@ mod tests {
         assert!(!warning.contains("working…"), "{warning}");
     }
 
+    /// The executor writes stderr of its own, which the CLI echoes onto the stream a send's warning
+    /// is read from. Those lines report on a run that went through, so a clean send carries no
+    /// warning at all.
+    #[test]
+    fn chat_send_ignores_the_executor_s_own_stderr() {
+        let dir = test_dir("chat-send-ignores-the-executor-s-own-stderr");
+        let program = test_program(&dir.join("calls.log"), "chat-child-stderr");
+        let bot = BotId("hello".to_string());
+        let outcome = chat_send(&program, &bot, "ship it").expect("the fixture answers");
+        assert_eq!(outcome.code, 0);
+        assert_eq!(outcome.warning, None);
+    }
+
+    /// The CLI's own line stands after the executor's chatter, so the warning is that line and
+    /// never one of the chatter lines before it.
+    #[test]
+    fn chat_send_names_the_cli_line_after_executor_chatter() {
+        let dir = test_dir("chat-send-names-the-cli-line-after-executor-chatter");
+        let program = test_program(&dir.join("calls.log"), "chat-child-stderr-then-cli");
+        let bot = BotId("hello".to_string());
+        let outcome = chat_send(&program, &bot, "ship it").expect("the fixture answers");
+        assert_eq!(outcome.code, 0);
+        assert_eq!(
+            outcome.warning,
+            Some(
+                "bots: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY"
+                    .to_string()
+            )
+        );
+    }
+
+    /// A failed send reads the same stream, so its exit line names the CLI's own line when there is
+    /// one, and the first line of any kind when the CLI wrote none.
+    #[test]
+    fn chat_send_failure_names_the_cli_line_after_executor_chatter() {
+        let bot = BotId("hello".to_string());
+
+        let dir = test_dir("chat-send-failure-names-the-cli-line");
+        let program = test_program(&dir.join("calls.log"), "chat-child-stderr-then-fail");
+        let outcome = chat_send(&program, &bot, "ship it").expect("exit 1 appended a reply");
+        assert_eq!(outcome.code, 1);
+        assert_eq!(
+            outcome.warning,
+            Some(
+                "bots: chat --message exited 1: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY"
+                    .to_string()
+            )
+        );
+
+        let dir = test_dir("chat-send-failure-falls-back-to-the-first-line");
+        let program = test_program(&dir.join("calls.log"), "chat-child-stderr-only-fail");
+        let outcome = chat_send(&program, &bot, "ship it").expect("exit 1 appended a reply");
+        assert_eq!(outcome.code, 1);
+        assert_eq!(
+            outcome.warning,
+            Some(
+                "bots: chat --message exited 1: Warning: No project session found with id 'x'; creating a new session with that id."
+                    .to_string()
+            )
+        );
+    }
+
     #[test]
     fn chat_send_outlives_the_read_deadline() {
         let dir = test_dir("chat-send-outlives-the-read-deadline");

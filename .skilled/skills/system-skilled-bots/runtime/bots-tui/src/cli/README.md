@@ -48,7 +48,7 @@ cli/
 | `child.rs` | `Stop`, `ReadOutput`, `CHAT_SEND_COUNT`, `command`, `poll_step`, `wait_for`, `wait_with`, `read_output` |
 | `parse.rs` | `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `check_version_for`, `no_payload_for`, `exit_line`, `first_line`, `refusal_name`, `run_helper` |
 | `read.rs` | `RefreshDocument`, `RefreshPart`, `read`, `read_refresh`, `chat_transcript`, `chat_transcript_in`, `chat_list` |
-| `write.rs` | `answer`, `send_verb`, `send_verb_unbounded`, `rename`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `without_progress` |
+| `write.rs` | `answer`, `send_verb`, `send_verb_unbounded`, `rename`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `without_progress`, `cli_line` |
 
 `mod.rs` holds no call of its own. It declares the five modules and re-exports the calls, and it re-exports `check_version_for`, `exit_line` and `no_payload_for` to the crate so a sibling module can compose the same line.
 
@@ -88,9 +88,9 @@ Each argv builder starts from `leading`, adds the verb and its flags, passes `--
 
 `answer_detached` and `send_verb_detached` start a write with no pipes and never wait for it, so a write still completes when its overlay has closed and the quit path is not held open.
 
-`chat_send` and `chat_send_in` carry their own shape. The child leads its own process group, so a signal to the screen's group does not stop the run. Its stdout is null because the reply is read from the transcript, and the draft goes to its stdin as one line before stdin closes. Its stderr goes to a temporary file, unique across processes and calls, that is read once the child exits and then removed, so no pipe reader has to outlive the screen. Exit 2 and exit 4 are the usage and refusal codes and become errors. Exit 5 means the run parked and appended a reply. Exit 6 means the line was saved and queued behind a bot busy with another run, so the CLI's own first stderr line comes back as the notice. Any other code returns its exit line as a warning.
+`chat_send` and `chat_send_in` carry their own shape. The child leads its own process group, so a signal to the screen's group does not stop the run. Its stdout is null because the reply is read from the transcript, and the draft goes to its stdin as one line before stdin closes. Its stderr goes to a temporary file, unique across processes and calls, that is read once the child exits and then removed, so no pipe reader has to outlive the screen. Exit 2 and exit 4 are the usage and refusal codes and become errors. Exit 5 means the run parked and appended a reply. Exit 6 means the line was saved and queued behind a bot busy with another run, so the CLI's own first stderr line comes back as the notice. Any other code returns its exit line as a warning. A run drains an executor whose own stderr the CLI echoes onto the same stream, so every one of those lines is taken from `cli_line` first and never from the executor's chatter.
 
-`without_progress` drops the progress line the send prints before its reply and the executor's audit note, so neither becomes the warning the screen draws in the failure ink. The audit note is a diagnostic of a send that went through.
+`without_progress` drops the progress line the send prints before its reply and the executor's audit note, so neither becomes the warning the screen draws in the failure ink. The audit note is a diagnostic of a send that went through. `cli_line` then picks the first line the bots CLI wrote itself, which every one of its lines marks with a `bots: ` prefix, so the executor's own warnings on that stream never reach the notice row. A send whose CLI wrote no line at all falls back to the first line of any kind.
 
 ---
 
