@@ -3563,3 +3563,53 @@ fn dl_03_a_piped_stdout_gets_no_bracket() {
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
+
+/// A screen left alone for a minute starts no more bots calls than its refresh budget allows: a
+/// quiet poll every ten seconds, after the first at five, each one merged read and the chat's own
+/// read. A refresh that loops on a failed or empty read would start a call on every tick, and this
+/// counts the starts the fake CLI logs so such a storm fails here.
+#[test]
+fn a_quiet_minute_starts_few_cli_calls() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-quiet-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen(&dir);
+    let stop = Arc::new(AtomicBool::new(false));
+    let answering = answer_cursor_requests(
+        &session.output,
+        &session.keys,
+        &stop,
+        Duration::from_secs(120),
+    );
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    let log = dir.join("argv.log");
+    let calls = || {
+        std::fs::read_to_string(&log)
+            .map(|text| text.lines().count())
+            .unwrap_or(0)
+    };
+    let before = calls();
+    std::thread::sleep(Duration::from_secs(60));
+    let started = calls() - before;
+    // One merged read per poll at the busy five-second pace, plus the start's own status read and
+    // the chat's one title list read, is the most a minute may hold. A refresh that fired on every
+    // quarter-second tick would start some two hundred.
+    let budget = 60 / 5 + 1 + 2;
+    let logged = std::fs::read_to_string(&log).unwrap_or_default();
+    assert!(
+        started <= budget,
+        "a quiet minute started {started} bots calls, over the budget of {budget}:\n{}",
+        logged.lines().skip(before).collect::<Vec<_>>().join("\n")
+    );
+
+    press(&mut session.keys, b"\x04");
+    std::thread::sleep(Duration::from_millis(200));
+    press(&mut session.keys, b"\x04");
+    let _ = session.reader.join();
+    stop.store(true, Ordering::SeqCst);
+    let _ = answering.join();
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
