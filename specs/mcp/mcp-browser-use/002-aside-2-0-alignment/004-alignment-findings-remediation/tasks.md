@@ -86,6 +86,7 @@ contextType: "general"
 - [x] T033 Run ASD-028 and ASD-030 on 2.26.1206.512 and record both (`A/manual-testing-playbook/`, `A/feature-catalog/repl/sub-profiles.md`, `A/feature-catalog/memory/memory-and-history.md`, `A/benchmark/reports/`). Verify: `record-playbook-run.cjs` prints the verdict and `validate-playbook-package.cjs --package A/manual-testing-playbook` prints `violations=0`. Evidence: ASD-028 exited 0 with `{"listed":true,"url":"https://example.com/","removed":true}`. ASD-030 gave a memory count of 5 with exit 0, and the history search exited 1 because Context Awareness is off. The recorder printed `2 PASS, verdict PASS` and the package printed `scenarios=38 ... violations=0 warnings=0`.
 - [x] T034 Run the spec-kit CLI package check (`.skilled/skills/system-spec-kit/runtime/cli/`). Verify: `npm --prefix .skilled/skills/system-spec-kit/runtime/cli run check` exits 0. Evidence: exit 0, with `Source/dist alignment check passed` and `AST handler cycle check passed`. The folder needs no `node_modules` of its own, because the tools resolve from the parent package.
 - [x] T035 Rerun the full gate set from the final state (`.skilled/skills/system-skilled-advisor/runtime/tests/`, `H`). Verify: the advisor suite, the hub gates, the four playbook packages, the link checker and the 22-prompt replay all pass. Evidence: `195 files, 3573 passed, 4 skipped`, `OK: parent-skill-check`, `missing=0, orphans=0`, `8 pass, 0 drift`, `all 69 served copies match their authored files`, `violations=0` four times, `7962 files, 16308 links checked, 0 broken` and a replay with no diff.
+- [x] T036 Leave a privately linked skill out of the rarity count (`.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts`, `tests/scorer/lexical-anchor-naming.vitest.ts`). Verify: `npx vitest run tests/scorer/lexical-anchor-naming.vitest.ts` reports 6 passed, and the 16-skill fleet of the primary checkout returns `sk-doc` alone for the editor prompt. Evidence: the new case failed first with `expected true to be false`, and 6 of 6 pass after the change. Scored against the primary checkout with its `local-webflow` skill, the prompt returned `sk-doc=0.82` alone, `open the page in my editor` returned nothing and `debug the webflow page animation` still returned `local-webflow`. The full suite printed `195 files, 3574 passed, 4 skipped`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -157,7 +158,7 @@ contextType: "general"
 <!-- FILL: Write one check per acceptance criterion. GOOD: CHK-020 [P0] `--keep 3` leaves 3 archives. WEAK: Tests pass. -->
 
 - [x] CHK-020 [P0] All acceptance criteria met Evidence: every row in `acceptance-criteria.md` is Met.
-- [x] CHK-021 [P0] The advisor suite passes Evidence: `195 files, 3573 passed, 4 skipped`, which is the 3569 of the first pass plus the four new cases.
+- [x] CHK-021 [P0] The advisor suite passes Evidence: `195 files, 3574 passed, 4 skipped`, which is the 3569 of the first pass plus the five new cases.
 - [x] CHK-022 [P1] The four playbook packages pass Evidence: `violations=0` on hub, Aside, Chrome DevTools and Bladebro.
 - [x] CHK-023 [P1] The routing replay is unchanged Evidence: the 22-prompt diff printed nothing.
 - [x] CHK-024 [P1] The fleet-wide reach check passes Evidence: `ci-router-vocabulary-reach.cjs` without `--hub` printed `outranked=0` and `RESULT: PASSED`.

@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "mcp/mcp-browser-use/002-aside-2-0-alignment/004-alignment-findings-remediation"
-    last_updated_at: "2026-12-06T18:05:17Z"
+    last_updated_at: "2026-12-06T18:42:21Z"
     last_updated_by: "generate-context"
-    recent_action: "Closed the five open items and reran every gate"
-    next_safe_action: "Confirm with the operator whether to merge worktree 659 into main and push"
+    recent_action: "Left private local skills out of the rarity count"
+    next_safe_action: "Review packet 004, which is complete and merged"
     packet_purpose: "Purpose: Every finding the reports raised is fixed in worktree 659 with a check that shows it, and the ones left as written are named with their evidence."
     blockers: []
     key_files:
@@ -20,14 +20,14 @@ _memory:
       - ".skilled/skills/sk-doc/sk-create-skill/scripts/router-reach-allowlist.json"
       - ".skilled/skills/mcp-browser-use/mcp-aside-devtools/manual-testing-playbook/manual-testing-playbook.md"
     session_dedup:
-      fingerprint: "sha256:1cf8d19168a72a3872c8d1665cb2f96a8635b8caa42edc3723b54dbbf65203ec"
+      fingerprint: "sha256:7fa45822c349fab8b8ec4673c426114467119997def7973e0f4500d464b26607"
       session_id: "scaffold-004-alignment-findings-remediation"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "fe19fb52-da03-457d-9f96-87479fee65cd"
-      workspace: "/Users/michelkerkmeester/worktrees/public/659-aside-alignment-fixes"
-      savedAt: "2026-12-06T18:05:17Z"
+      workspace: "/Users/michelkerkmeester/worktrees/public/660-editor-tie-local-skills"
+      savedAt: "2026-12-06T18:42:21Z"
       locatorKind: "transcript_path"
       version: 1
     completion_pct: 100
@@ -69,6 +69,8 @@ The Aside mode carries 31 of the 83 changed paths. Its scripts start `aside mcp`
 
 A second pass closed the five items the first one left open. A request that only opens a file or a page in an editor no longer reaches the browser hub, because an ordinary verb such as `open` or `copy` no longer names the one skill that happens to list it. The fleet-wide reach check passes, the six `await` triage lines name the old server build as the cause, and ASD-028 and ASD-030 have a recorded run.
 
+A probe in the primary checkout after the merge showed the editor prompt still tied there. That checkout links in one private skill, which raised the rarity limit from three skills to four and let `page` name the browser hub. Private `local-*` skills are now left out of that count, so every checkout scores the shared skills the same way.
+
 ### Files Changed
 
 All paths below are relative to the repository root. The count is every path `git -c core.fsmonitor=false status --short` lists.
@@ -98,7 +100,7 @@ All paths below are relative to the repository root. The count is every path `gi
 
 Both reports and their fix plans were copied into `scratch/`, then `apply-fixes.cjs --root <worktree>` applied the literal edits. The judgment fixes were written by hand, area by area, and the gates ran in this order from the final state: `skill-graph-freshness.cjs --strict`, `parent-skill-check.cjs` with the hub path, `generate-router-intent-signals.cjs --check`, `ci-router-vocabulary-reach.cjs --hub mcp-browser-use`, `compiled-route-admission.cjs` for both changed hubs, `compiled-route-sync.cjs --check`, the four playbook packages, `check-markdown-links.cjs`, the advisor suite, the release-coverage and env-token checks, and last the 22-prompt replay. The replay diffed clean against `003-hub-routing-aside-first/scratch/replays/replay.out`. That pass is commit `94755b2ef55`.
 
-The second pass started from the failing check each time. The new anchor case failed with `expected [ 'mcp-browser-use' ] to deeply equal []` before the scorer change, and the reach check printed `outranked=3` before the two anchors and the allowlist entry. Both scenarios ran against the installed Aside app, with every memory and history result piped into a counter. Then the advisor was rebuilt and the whole gate set ran again from the final state. Nothing is merged or pushed.
+The second pass started from the failing check each time. The new anchor case failed with `expected [ 'mcp-browser-use' ] to deeply equal []` before the scorer change, and the reach check printed `outranked=3` before the two anchors and the allowlist entry. Both scenarios ran against the installed Aside app, with every memory and history result piped into a counter. Then the advisor was rebuilt and the whole gate set ran again from the final state. The operator answered the merge question with yes, so `main` was fast-forwarded and pushed, and the private-skill change followed from worktree 660.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -111,6 +113,7 @@ The second pass started from the failing check each time. The new anchor case fa
 |----------|-----|
 | The report tool applied the literal fixes and the judgment fixes were written by hand | The operator's answer was "Tool for literal, me for judgment", and a literal edit can name a file and a line while a judgment call needs the installed build. |
 | The four page-opening phrases were restored, not narrowed | The narrowing made `open this site and check the form` defer and did not remove the editor tie, so the original wording came back and the three files are unchanged in the final state. |
+| A private skill is scored but not counted | The rarity limit is a quarter of the skills. A linked-in `local-*` skill lists none of the shared words, so counting it only raised the limit. It still passes on its own words, which the same test checks. |
 | The editor prompt tie was fixed in the shared scorer and not in the hub | The hub declares no "open this page" phrase. The lift came from the anchor test, which counted `open` as the hub's own word because no other skill lists it. `copy`, `take`, `put`, `load` and `move` lifted other skills the same way, so the fix names ordinary verbs once instead of special-casing the browser hub. |
 | Two of the three outranked phrases got a phrase anchor and `review target` an allowlist entry | `audit the docs` and a question about what a skill needs belong to `sk-doc` alone. `review target` is a term both the review loop and the code skill's review use, so the bare phrase reads as either. |
 | ASD-030 is recorded as PASS with the history search exiting 1 | Context Awareness is off on this machine, and the command answers that with exit 1 and a named error. The scenario had guessed exit 0 with no rows, so its expected result was corrected to what the build does. |
@@ -135,7 +138,8 @@ The second pass started from the failing check each time. The new anchor case fa
 | `compiled-route-sync.cjs --check` | `all 9 hubs resolve`, `all 69 served copies match their authored files` |
 | Four `validate-playbook-package.cjs` runs | Hub `scenarios=8`, Aside `scenarios=38`, Chrome DevTools `scenarios=30`, Bladebro `scenarios=15`, `violations=0 warnings=0` on each |
 | `check-markdown-links.cjs` | `7962 files, 16308 links checked, 0 broken` |
-| Advisor vitest suite | `195 files, 3573 passed, 4 skipped`, up from 3569 by the four new cases |
+| Advisor vitest suite | `195 files, 3574 passed, 4 skipped`, up from 3569 by the five new cases |
+| Editor prompt scored against the primary checkout's 16 skills | `sk-doc=0.82` alone, where the run before the last change returned the browser hub at 0.82 as well |
 | `ci-router-vocabulary-reach.cjs` without `--hub` | `checked=9 hub(s), wrong-hub=0, outranked=0, no-reach=0, allowed=9`, `RESULT: PASSED` |
 | `npm --prefix .skilled/skills/system-spec-kit/runtime/cli run check` | Exit 0, `Source/dist alignment check passed` |
 | `record-playbook-run.cjs` for ASD-028 and ASD-030 | `2 PASS, verdict PASS` |
@@ -153,11 +157,12 @@ The second pass started from the failing check each time. The new anchor case fa
 ## Known Limitations
 <!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **Nothing is merged or pushed.** Both passes sit on branch `worktrees/659-aside-alignment-fixes`, and the operator has not answered the merge question. The vendored Product Owner and Barter copies trail until then.
+1. **The vendored copies carry no scorer.** Both passes are on `main` as `bc1718dd1cb`, pushed on the operator's yes, and the Product Owner repository and its workspace copy were synced to them. The advisor is not vendored there, so the scorer changes reach only this repository.
 2. **A history search with results is not yet run.** Context Awareness is off on this machine, so `aside history search` exits 1. Turning it on is the user's choice. Until a run with it on, treat the result shape of a history search as unknown.
 3. **One battery row still cannot start.** Over both commits the battery reports `cannot_run=1` for `S1-package-check` on `system-spec-kit/runtime/cli`, because the row asks for a `node_modules` folder there. The check it wraps was run by hand and exited 0. Making the row itself run takes an `npm install` in that folder, which waits for the operator's yes.
-4. **The ordinary-verb set is a fixed list of 21 words.** A new ordinary verb that only one skill lists can lift that skill again. Add the word to `ORDINARY_VERBS` in `lexical.ts` when a prompt shows it.
-5. **`audit the docs folder script for bugs` now ranks `sk-doc` first.** The new anchor takes 1.0 from `sk-code` on any prompt holding `audit the docs`. Both skills still pass the threshold on that prompt, so name the script or the language when the code skill is the one wanted.
+4. **The rarity limit still moves with the shared fleet.** It is a quarter of the shared skills, rounded down. A sixteenth shared skill raises it to four, and `page` would name the browser hub again. The case in `lexical-anchor-naming.vitest.ts` fails when that happens.
+5. **The ordinary-verb set is a fixed list of 21 words.** A new ordinary verb that only one skill lists can lift that skill again. Add the word to `ORDINARY_VERBS` in `lexical.ts` when a prompt shows it.
+6. **`audit the docs folder script for bugs` now ranks `sk-doc` first.** The new anchor takes 1.0 from `sk-code` on any prompt holding `audit the docs`. Both skills still pass the threshold on that prompt, so name the script or the language when the code skill is the one wanted.
 <!-- /ANCHOR:limitations -->
 
 ---

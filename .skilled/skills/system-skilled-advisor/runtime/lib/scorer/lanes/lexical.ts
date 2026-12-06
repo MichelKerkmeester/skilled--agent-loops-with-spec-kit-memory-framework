@@ -97,12 +97,19 @@ function sharingSkillCounts(projection: AdvisorProjection): Map<string, number> 
   const cached = sharingSkillsByProjection.get(projection);
   if (cached) return cached;
   const counts = new Map<string, number>();
-  for (const skill of projection.skills) {
-    if (skill.kind !== 'skill') continue;
+  for (const skill of sharedSkills(projection)) {
     for (const token of lexicalVocabulary(skill)) counts.set(token, (counts.get(token) ?? 0) + 1);
   }
   sharingSkillsByProjection.set(projection, counts);
   return counts;
+}
+
+// The skills every checkout carries. A privately linked skill ("local-*") is
+// scored like any other, but it is left out of the rarity count: it lists none
+// of the shared skills' words, so counting it would only raise the limit and
+// make a word rare in one checkout that is common in the next.
+function sharedSkills(projection: AdvisorProjection): ProjectedSkill[] {
+  return projection.skills.filter((skill) => skill.kind === 'skill' && !skill.id.startsWith('local-'));
 }
 
 // Verbs that open a request in any domain. A skill that happens to be the only
@@ -120,10 +127,10 @@ const ORDINARY_VERBS: ReadonlySet<string> = new Set([
 // ranking, and "run", "check" or "mode" sit in many skills' metadata, so a prompt
 // carrying only those names none of them. An ordinary verb names none either,
 // however few skills list it. Command entries are left out of the count, because
-// each one repeats its owner's words.
+// each one repeats its owner's words, and so are privately linked skills.
 export function promptHoldsDistinctiveWord(prompt: string, skill: ProjectedSkill, projection: AdvisorProjection): boolean {
   const counts = sharingSkillCounts(projection);
-  const skillCount = projection.skills.filter((entry) => entry.kind === 'skill').length;
+  const skillCount = sharedSkills(projection).length;
   const maxSharing = Math.max(1, Math.floor(skillCount * SCORING_CALIBRATION.confidence.lexicalAnchorMaxSkillShare));
   const vocabulary = lexicalVocabulary(skill);
   return tokenizePrompt(prompt).some((token) => (

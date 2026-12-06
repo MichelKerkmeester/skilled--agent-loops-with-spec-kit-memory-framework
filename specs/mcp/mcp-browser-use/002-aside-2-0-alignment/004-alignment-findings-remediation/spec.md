@@ -93,7 +93,7 @@ PASS package=mcp-browser-use/mcp-aside-devtools tier=FAIL_CLOSED scenarios=38 ca
 - Close the five items the first pass left open, on the operator's instruction "Fix open": the editor prompt tie in the shared scorer, the three phrases the fleet-wide reach check reported, the six `await` triage lines, the two scenarios that were never run and the spec-kit CLI package check.
 
 ### Out of Scope
-- A merge and a push - the operator was offered both and has not answered.
+- An `npm install` under `system-spec-kit/runtime/cli` to make one battery row start - the operator chose to skip it.
 - A history search with Context Awareness on - turning it on is the user's choice and is never done by a task.
 - Live runs on a second Aside build - only 2.26.1206.512 sits on this machine.
 
@@ -146,6 +146,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-013 | The six playbook triage lines say the `await` error appears only on a Code Mode server older than `@utcp/code-mode` 1.2.12. |
 | REQ-014 | ASD-028 and ASD-030 are run on 2.26.1206.512 and the result is recorded in each scenario file, the root playbook, the matching catalog page and a run folder under `benchmark/reports/`, with no returned memory or history value in any of them. |
 | REQ-015 | `npm --prefix .skilled/skills/system-spec-kit/runtime/cli run check` exits 0 in the worktree. |
+| REQ-016 | A privately linked `local-*` skill is left out of the rarity count, so a checkout that links one in scores `open this page in the editor and fix the typo` the same as a clean checkout: the browser hub does not pass. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -227,7 +228,7 @@ N/A: no running service.
 ## 10. OPEN QUESTIONS
 <!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- Should the worktree merge into `main` and push? The operator was offered it and has not answered, so nothing is merged or pushed.
+- None. The operator answered the merge question with yes, and `main` carries the work.
 <!-- /ANCHOR:questions -->
 
 ---

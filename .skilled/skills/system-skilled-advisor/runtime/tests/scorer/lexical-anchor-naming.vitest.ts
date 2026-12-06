@@ -79,6 +79,22 @@ function hasPassingId(result: AdvisorScoringResult, skill: string): boolean {
   ));
 }
 
+const LOCAL_SKILL: AdvisorProjection['skills'][number] = {
+  id: 'local-fixture',
+  kind: 'skill',
+  family: 'system',
+  category: 'test',
+  name: 'local-fixture',
+  description: '',
+  keywords: ['zebrafish aquarium'],
+  domains: [],
+  intentSignals: [],
+  derivedTriggers: [],
+  derivedKeywords: [],
+  sourcePath: '.skilled/skills/local-fixture/graph-metadata.json',
+  lifecycleStatus: 'active',
+};
+
 describe('lexical anchor naming', () => {
   beforeAll(async () => {
     freezeEvalEnvironment();
@@ -130,6 +146,29 @@ describe('lexical anchor naming', () => {
     expect(passingIds(score('copy the file'))).toEqual([]);
     const editor = score('open this page in the editor and fix the typo');
     expect(hasPassingId(editor, 'mcp-browser-use')).toBe(false);
+  });
+
+  // A checkout can link in a private skill beside the shared ones. It lists
+  // none of the shared words, so counting it would only raise the limit and let
+  // a word a quarter of the shared skills list ("page") name one of them.
+  it('does not let a privately linked skill loosen the rarity test for the shared skills', () => {
+    const withLocal: AdvisorProjection = {
+      ...projection,
+      skills: [...projection.skills, LOCAL_SKILL],
+    };
+    const editor = scoreAdvisorPrompt('open this page in the editor and fix the typo', {
+      workspaceRoot,
+      projection: withLocal,
+      includeAllCandidates: true,
+    });
+    expect(hasPassingId(editor, 'mcp-browser-use')).toBe(false);
+
+    const own = scoreAdvisorPrompt('fix the zebrafish aquarium', {
+      workspaceRoot,
+      projection: withLocal,
+      includeAllCandidates: true,
+    });
+    expect(hasPassingId(own, LOCAL_SKILL.id)).toBe(true);
   });
 
   it('still lifts the hub when the ordinary verb opens a phrase the hub declares', () => {
