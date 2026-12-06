@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.9.0
+version: 1.1.10.0
 ---
 
 # Skilled Bots Install Guide
@@ -59,7 +59,7 @@ By the end you have a `bots` command that runs a bot, one bot that has run and a
 | One executor CLI on `PATH` | `runtime.kind` is one of `cli-codex`, `cli-claude-code`, `cli-opencode`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness` or `cli-mistral-vibe`. Only `cli-codex`, `cli-cursor` and `cli-deepseek-harness` can write, and the others need `sandbox: read-only`. `native` is refused | Every run |
 | Rust | 1.92 or newer, the crate's `rust-version` | The terminal screen only |
 | Homebrew | Optional. `bots setup` and `bots channel setup` install a host tool only through `brew install <formula>`, and only after a typed yes. The three formulas are `signal-cli`, `cloudflared` and `rust`. With no brew the step prints `install <tool> from <page>, then run this again` | The Signal and WhatsApp channels and the screen build |
-| macOS, or Linux with a systemd user manager | On macOS a schedule is a launchd job. On Linux the same install writes systemd user units: a service and a timer with `Persistent=true` for a cron bot, a path unit on the inbox for the drain job and a restarting service for a kept-alive job, all under `~/.config/systemd/user`, through `systemctl --user` and never root. The job document stays a property list under `~/.config/skilled-bots/jobs`. Desktop delivery still needs macOS | Schedules only |
+| macOS, or Linux with a systemd user manager | On macOS a schedule is a launchd job. On Linux the same install writes systemd user units: a service and a timer for a cron bot (with `Persistent=true`, so a fire missed while the machine was off runs once at the next boot), a path unit on the inbox for the drain job and a restarting service for a kept-alive job, all under `~/.config/systemd/user`, through `systemctl --user` and never root. The job document stays a property list under `~/.config/skilled-bots/jobs`. Desktop delivery still needs macOS | Schedules only |
 | `signal-cli`, `cloudflared` and an HTTPS tunnel | Only for Signal and WhatsApp. Signal reads a local `signal-cli` daemon on loopback. WhatsApp binds `127.0.0.1:8787` and the `tunnel:whatsapp` job runs `cloudflared` as the public side: the named `skilled-bots` tunnel by default, or a quick tunnel on request. The intake binds `127.0.0.1:47800` by default, and `bots schedule install intake:<provider>` keeps it running | The Signal and WhatsApp channels and the intake |
 
 Check the two tools every install needs:
@@ -320,12 +320,21 @@ On macOS you can skip the build: `bots ui --download` installs the prebuilt scre
 ```text
   download <release>/bots-ui-manifest.json and <release>/bots-ui-aarch64-apple-darwin
   check its SHA-256 against the manifest and its contract against 1
+  check its build attestation with gh attestation verify --repo <repo> --signer-workflow <repo>/.github/workflows/bots-ui-release.yml
   install it at <path>/bots-tui/target/release/bots-ui
 Type yes to run them: yes
 bots: bots-ui 0.1.0 (contract 1, aarch64-apple-darwin) verified sha256 <hex>, installed at <path>
 ```
 
-The binary lands only when the manifest holds a valid SHA-256 for your Mac, the bytes match it and the release speaks the CLI's contract. Otherwise it prints `bots: ui-checksum-mismatch`, `bots: ui-release-target-missing`, `bots: ui-contract-mismatch` or `bots: ui-download-failed`, installs nothing and exits 4. A no prints `bots: ui-download-declined: nothing downloaded`. Without a terminal or inside a bot run it prints `bots: ui-download-needs-terminal` and downloads nothing. On Linux there is no prebuilt binary, so build it with cargo. `BOTS_UI_RELEASE_URL` names a mirror or a folder that holds the same files.
+The download needs the GitHub CLI, `gh`, on `PATH` and signed in (`gh auth login`). The binary lands only when three checks pass, and each guards against one thing:
+
+| Check | Guards against | Does not guard against |
+|---|---|---|
+| The release's payload contract equals the CLI's | A release built for another contract | Anything about who built it |
+| The binary's SHA-256 equals the release manifest's | A corrupted download, or one asset swapped on its own | A compromised release: the manifest comes from the same release, so whoever can replace the binary can replace the manifest |
+| `gh attestation verify` ties the binary to this repository's `Bots UI Release` workflow | A binary that workflow did not build, including a whole release replaced by someone with write access | A compromise of the workflow's own source |
+
+The attestation is checked on a private copy that is neither executable nor at the install path, so a binary that fails it is never installed or made runnable. Otherwise it prints `bots: ui-checksum-mismatch`, `bots: ui-release-target-missing`, `bots: ui-contract-mismatch`, `bots: ui-attestation-unavailable` (no `gh`), `bots: ui-attestation-failed`, `bots: ui-download-insecure` (a redirect away from https), `bots: ui-install-failed` (a disk error, with no staged file left) or `bots: ui-download-failed`, installs nothing and exits 4. There is no flag that skips a check. A no prints `bots: ui-download-declined: nothing downloaded`. Without a terminal or inside a bot run it prints `bots: ui-download-needs-terminal` and downloads nothing. On Linux there is no prebuilt binary, so build it with cargo. `BOTS_UI_RELEASE_URL` names a mirror or a folder that holds the same files.
 
 **Check:** the version line ends `contract 1`, the payload contract the CLI speaks. A different number prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` and exits 4, so run the build again.
 
@@ -379,7 +388,16 @@ Documented, not run here. A channel setup needs a bot token, a phone or a hosted
 
 Three more parts are optional, and USER-GUIDE.md holds the steps for each.
 
-- A schedule that fires a bot without you is [USER-GUIDE.md section 5](./USER-GUIDE.md), which covers `bots schedule install`. It is a launchd job on macOS and a systemd user timer on Linux, installed the same way. On Linux the user manager runs a timer only while you are logged in, unless `loginctl enable-linger <you>` keeps it running, and a timer missed while the machine was off fires once at the next boot.
+- A schedule that fires a bot without you is [USER-GUIDE.md section 5](./USER-GUIDE.md), which covers `bots schedule install`. It is a launchd job on macOS and a systemd user timer on Linux, installed the same way. On Linux the user manager runs a timer only while you are logged in, and a calendar timer missed while the machine was off fires once at the next boot (an interval timer counts its interval again from boot instead).
+
+  **Operator step on Linux:** for schedules that fire while you are logged out, keep your user manager running once, as yourself:
+
+  ```bash
+  loginctl enable-linger "$USER"
+  loginctl show-user "$USER" --property=Linger
+  ```
+
+  The second line prints `Linger=yes`. Skip it and a schedule fires only while you have a session open. `loginctl disable-linger "$USER"` undoes it.
 - A chat client that answers a needs-you item from the chat where it was asked is [USER-GUIDE.md section 7](./USER-GUIDE.md), which covers `bots channel setup <channel>`.
 - The vault secret a channel reads is [USER-GUIDE.md section 9](./USER-GUIDE.md), which covers `bots secret set`.
 
@@ -664,6 +682,10 @@ Each row names the line you see, what produced it and the one thing that clears 
 | `bots: ui-checksum-mismatch` | The downloaded binary does not hash to the SHA-256 the release manifest names for your Mac, so it was not installed | Run `bots ui --download` again. If it repeats, build with cargo and report the release |
 | `bots: ui-release-target-missing` | No prebuilt screen exists for this machine: the release carries macOS binaries only | Build it with `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml` |
 | `bots: ui-download-failed` | The manifest or the binary did not download, for example because no release exists yet for this contract | Build it with cargo, or set `BOTS_UI_RELEASE_URL` to a mirror |
+| `bots: ui-attestation-unavailable` | `gh` is not on `PATH`, so the build attestation cannot be checked, and nothing was installed | Install the GitHub CLI and run `gh auth login`, then `bots ui --download` again, or build with cargo |
+| `bots: ui-attestation-failed` | `gh attestation verify` did not tie the binary to the `Bots UI Release` workflow of this repository, or `gh` is not signed in. The line ends with what gh said | Run `gh auth status`. If you are signed in and it repeats, do not install that release: build with cargo and report it |
+| `bots: ui-download-insecure` | A download was redirected to an address that is not https | Check `BOTS_UI_RELEASE_URL`; a release on GitHub never does this |
+| `bots: ui-install-failed` | The verified binary could not be written or renamed into place, for example on a read-only tree or a full disk. No staged file is left | Free space or fix the folder's permissions, then run it again |
 | `install-step-failed` on Linux with `systemctl` in the detail | The user manager refused a step, often because no systemd user session is running for this account | Log in with a session that starts `systemd --user`, or run `loginctl enable-linger <you>`, then install again |
 | `bots: identity-unknown` | The repository has no `identity` in `bots/config.json`, and neither `GITHUB_REPOSITORY` nor an origin remote gives one | Add `"identity": "owner/name"` to `bots/config.json` |
 | `isolation-undeclared` | A `BOT.md` declares no `isolation` and the config declares no `defaultIsolation`. The checker prints `FAIL: isolation-undeclared` and a run refuses it as `posture-refused` | Add `"defaultIsolation": "shared"` to `bots/config.json` |

@@ -46,6 +46,7 @@ Frozen choices. Changing one is an amendment.
 | D3 | The injection scan is audit only and refuses nothing |
 | D4 | Tests never call the real `launchctl` or `systemctl`; the systemd backend is proved by golden units, a stand-in `systemctl` and a Linux CI job |
 | D5 | 4.5 is child 009's and 4.2 is confirmed, not rebuilt |
+| D6 | A download installs nothing that `gh attestation verify` does not tie to the release workflow; a missing gh refuses and no flag skips it |
 
 <!-- /ANCHOR:directive -->
 
@@ -77,8 +78,9 @@ and findings belong here.
 | 4.1, 4.3, 4.4, 4.6, 4.8, 4.9 | Done | Red runs in `evidence/red/`, the new suites green |
 | 4.2 | Confirmed | `tests/queue-property.vitest.ts` passes in the gate |
 | Scenario runs | Done | `evidence/scenario-runs.md`, 8 PASS after one body fix |
-| First release publish | Held | Waits for the operator (D1) |
-| Linux CI row AC-003 | Held | `bots-systemd` has not run, since nothing is pushed; `validate.sh --strict` printed `RESULT: PASSED` |
+| First release publish | Held | Q166 said yes; it runs in child 010 after the main merge |
+| Review r1 (REVISE 0/1/7) | Done | All eight findings fixed with reds in `evidence/r1/`; BOT-181 and BOT-182 rerun PASS on stub and pi |
+| Linux CI row AC-003 | Held | Q168: closes on the coordinator's draft PR CI run after this child merges |
 
 ### Deviations and findings
 
@@ -86,5 +88,6 @@ and findings belong here.
 |------|------|
 | Typed-yes reader | `readTerminalLine` now waits out `EAGAIN`, which also fixes the build offer's yes |
 | 4.1 crate sample | `chat-list.json` in the crate lags the runtime by three fields, named in `payload-shapes.json` |
+| Attestation staging | gh verifies a file, so the bytes are written once to a private 0600 copy in a fresh temp folder, never at the install path and never executable, before the verify |
 | External scenario bodies | The first external runs of BOT-181 to BOT-183 parked on a decision because the body gave the model nothing to answer |
 <!-- /ANCHOR:log -->

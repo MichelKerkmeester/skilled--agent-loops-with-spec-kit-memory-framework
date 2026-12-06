@@ -45,11 +45,11 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-A message that tells your bot to ignore its instructions now leaves a warning on the request, the run record and `bots runs show`, and the bot still answers. A Linux host now runs your bot schedules as systemd user timers. A host without cargo can install the terminal screen from a release whose checksum it checks first.
+A message that tells your bot to ignore its instructions now leaves a warning on the request, the run record and `bots runs show`, and the bot still answers. A Linux host now runs your bot schedules as systemd user timers. A host without cargo can install the terminal screen from a release, once its contract, its checksum and its build attestation check out.
 
 ### Phase 8: other-recommendations
 
-You get four new behaviours and two guards. The injection scan reads request text when the request is built and refuses nothing, so you can see how often it fires before anything blocks. Schedules on Linux go through the same install transaction as on macOS: a first install is held with no unit written, `bots schedule enable` writes a service and a persistent timer, and uninstall removes them. `bots ui --download` names what it will fetch, check and install, waits for your typed `yes`, and installs a binary only when its SHA-256 matches the release manifest. `scripts/capability-report.cjs` tells you, per catalog feature, whether its listed tests passed, failed or did not run. The payload contract test catches a change to the chat transcript, the conversation list or the inbox that would break the screen while both suites stay green. `ARCHITECTURE.md` now places the project on the five harness axes.
+You get four new behaviours and two guards. The injection scan reads request text when the request is built and refuses nothing, so you can see how often it fires before anything blocks. Schedules on Linux go through the same install transaction as on macOS: a first install is held with no unit written, `bots schedule enable` writes a service and a persistent timer, and uninstall removes them. `bots ui --download` names what it will fetch, check and install, and waits for your typed `yes`. It installs a binary only when three checks pass. The SHA-256 against the release manifest catches a corrupted or lone swapped file. `gh attestation verify` ties the binary to the release workflow, which catches a release someone replaced. It runs on a private copy that is not executable, so a binary that fails is never installed. `scripts/capability-report.cjs` tells you, per catalog feature, whether its listed tests passed, failed or did not run. The payload contract test catches a change to the chat transcript, the conversation list or the inbox that would break the screen while both suites stay green. `ARCHITECTURE.md` now places the project on the five harness axes.
 
 ### Files Changed
 
@@ -61,8 +61,8 @@ You get four new behaviours and two guards. The injection scan reads request tex
 | `runtime/lib/installer.ts` | Modified | `defaultSeams` picks the systemd seams on Linux |
 | `.skilled/bin/bots.cjs` | Modified | `ui --download`, and the typed-yes reader waits out `EAGAIN` |
 | `scripts/bots-ui-release.cjs`, `scripts/capability-report.cjs` | Created | Release manifest and verify path; capability report |
-| `.github/workflows/bots-ui-release.yml` | Created | Builds both darwin binaries and the manifest; publishes only with `publish: true` |
-| `.github/workflows/bots-runtime.yml` | Modified | `bots-systemd` job on ubuntu-latest |
+| `.github/workflows/bots-ui-release.yml` | Created | A read-only build job for both darwin binaries and the manifest; a publish job, only with `publish: true`, alone holding write, id-token and attestation permissions, that attests each binary and uploads |
+| `.github/workflows/bots-runtime.yml` | Modified | `bots-systemd` job on ubuntu-latest: the suite, `systemd-analyze calendar` and `systemd-analyze --user verify` on the goldens |
 | `runtime/tests/{injection-scan,systemd-backend,ui-release,capability-report,payload-contract}.vitest.ts` and fixtures | Created | Suites, golden units and frozen payload shapes |
 | INSTALL-GUIDE, USER-GUIDE, ARCHITECTURE, feature catalog, three READMEs | Modified | Each behaviour named where an operator reads it |
 | Playbook BOT-180 to BOT-183 and the index | Created, Modified | One scenario per behaviour |
@@ -86,7 +86,9 @@ Each item was confirmed against the code, then its test was written and run red 
 | The injection scan is audit only | A refusal on false alarms would block real requests before anyone knows the rate |
 | Systemd behind the existing seams, not a second installer | Holds, read-back and removal stay one transaction on both platforms |
 | A held systemd label writes no unit | launchd loads nothing for a disabled label, and an uninstall must leave nothing behind |
-| Checksum manifest, no attestation | It is the pattern the review named; attestation is offered to the operator as a question |
+| Checksum plus build attestation | The manifest shares the release's trust, so it catches corruption only; ruling Q167 added the attestation, verified before the binary is installed or made executable |
+| A cron line restricting both day fields renders two `OnCalendar=` lines | cron and launchd fire on either day; one systemd line would need both |
+| `Persistent=true` on calendar timers only | systemd ignores it on an interval timer, and launchd does not catch up after power-off at all, so the docs say so rather than claim parity |
 | The typed-yes reader fix lands in the shared reader | The build offer had the same `EAGAIN` failure at a real terminal |
 <!-- /ANCHOR:decisions -->
 
@@ -100,7 +102,10 @@ Each item was confirmed against the code, then its test was written and run red 
 | New suites | PASS: injection-scan 6, systemd-backend 10, ui-release 8, capability-report 4, payload-contract 3 |
 | Scenario runs | PASS: BOT-180 to BOT-183 on the stub and on pi; three first external runs FAILED on a body defect and passed after the fix |
 | Playbook validator | PASS: `scenarios=138 ... violations=0 warnings=0` |
-| Runtime `npm test` and typecheck | PASS: 101 files, 1873 passed (baseline 96 files, 1842), exit 0; typecheck exit 0 |
+| Review r1 reds | `evidence/r1/systemd-render-red.txt` (4 failed, the P1 renders `Mon *-*-01 09:00:00`), `evidence/r1/ui-release-red.txt` (7 failed, a raw `EACCES` escaping) |
+| Review r1 reruns | PASS: BOT-181 and BOT-182 on the stub and on pi |
+| r1 runtime `npm test` and typecheck | PASS: 101 files, 1882 passed (baseline 101 files, 1873), exit 0; typecheck exit 0 (`evidence/r1/gates.txt`) |
+| Runtime `npm test` and typecheck (first round) | PASS: 101 files, 1873 passed (baseline 96 files, 1842), exit 0; typecheck exit 0 |
 | `validate.sh --strict` | PASS: `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->
 
@@ -109,10 +114,19 @@ Each item was confirmed against the code, then its test was written and run red 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The systemd units have not run on a real systemd host.** The goldens, the stand-in `systemctl` and the scenario prove the files and the calls; the `bots-systemd` CI job proves the calendars once the branch is pushed.
-2. **No release exists yet.** `bots ui --download` refuses with `ui-download-failed` until the operator publishes the first release.
+1. **The systemd units have not run on a real systemd host.** The goldens, the stand-in `systemctl` and BOT-181 prove the files and the calls. The `bots-systemd` CI job, which runs `systemd-analyze calendar` and `--user verify`, closes AC-003 on the coordinator's draft PR CI run (Q168).
+2. **No release exists yet.** `bots ui --download` refuses with `ui-download-failed` until child 010 runs the first publish after the main merge (Q166). A download also needs `gh` signed in, since the attestation is fetched from GitHub.
 3. **The x86_64 binary was not built locally.** That needs a rustup target install, which this lane may not do; the workflow builds it on macos-latest.
-4. **The crate halves are open.** The crate's `chat-list.json` sample lacks three fields, and the 4.7 PTY test is for the crate lane.
+4. **`BOTS_UI_BIN` skips `--download`.** With that test seam set, `bots ui --download` starts the named binary and downloads nothing. The review counted it as minor, and it is left as is.
+
+### Crate-side hand-off
+
+These need files under `runtime/bots-tui/`, which this lane does not edit. The coordinator schedules them after the crate half of child 011.
+
+1. **4.7 quiet-minute PTY test.** Add a test in `runtime/bots-tui/tests/` that starts the screen in a PTY with the fake CLI, leaves it idle for one minute and asserts the count of child CLI starts stays within the refresh budget, so a busy-loop refresh fails a test.
+2. **4.1 `chat-list.json` sample.** Add `alias` at the top level and `title` and `titleSource` on each item of `conversations` in `runtime/bots-tui/tests/fixtures/payloads/chat-list.json`, matching `bots chat --list --json`.
+3. **4.1 `fixtureLag`.** Once item 2 lands, empty the `fixtureLag` entry for `chat-list.json` in `runtime/tests/fixtures/payload-shapes.json`, so the payload contract test holds the sample to the full shape.
+4. **4.1 fixtures README.** In `runtime/bots-tui/tests/fixtures/payloads/README.md`, add the CI column naming which suite checks each sample, and either give `inbox.grant.json` a reader or keep its "no reader yet" note.
 <!-- /ANCHOR:limitations -->
 
 ---

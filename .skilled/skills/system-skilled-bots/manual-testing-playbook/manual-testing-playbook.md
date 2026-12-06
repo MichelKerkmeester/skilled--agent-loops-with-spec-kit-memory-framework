@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.29.0
+version: 1.3.30.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -34,7 +34,7 @@ The playbook holds 134 scenarios in nineteen categories. The package validator c
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
 - Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
-- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095 and BOT-100 to BOT-105 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090 and BOT-100 to BOT-105 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-180 to BOT-183 run the same two ways with the same `pi` login. BOT-181 drives the installer's Linux seams with a stand-in `systemctl` and installs nothing on the host, and BOT-182 needs macOS and `/usr/bin/expect`, which types the yes at a pseudo-terminal. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
+- BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095 and BOT-100 to BOT-105 need the same and an interactive terminal, because an operator presses the keys and reads the screen; a turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090 and BOT-100 to BOT-105 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login; BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-180 to BOT-183 run the same two ways with the same `pi` login. BOT-181 drives the installer's Linux seams with a stand-in `systemctl` and installs nothing on the host, and BOT-182 needs macOS and `/usr/bin/expect`, which types the yes at a pseudo-terminal; it puts stand-in `gh` folders first on `PATH`, so it reaches no network and needs no `gh` login. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor with exit 3. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
 - Every runtime scenario uses the throwaway identity `local/bots-playbook`, a `pb-` bot id and a state root inside its own temp folder, so it never touches a real bot's state.
@@ -489,7 +489,7 @@ Verify the installer's systemd seams hold a first install with no unit, write a 
 #### Scenario Contract
 Prompt: `Run my bot on a schedule on my Linux box.`
 
-Expected signals: `hold: first-install loaded: false units: none`, the `.service` and `.timer` after enable, `Persistent=true`, `fire: bots: pb-timer run <run id> completed exit=0`, `units: none` after disable and `job file: gone`.
+Expected signals: `hold: first-install loaded: false units: none`, the `.service` and `.timer` after enable, `Persistent=true`, `both days: Mon *-*-* 09:00:00 / *-*-01 09:00:00`, `interval timer persistent: no`, `newline in a path: systemd-job-invalid WorkingDirectory`, `fire: bots: pb-timer run <run id> completed exit=0`, `units: none` after disable and `job file: gone`.
 
 #### Test Execution
 > **Feature File:** [BOT-181](schedule-lifecycle/systemd-timer-backend.md)
@@ -1473,12 +1473,12 @@ Expected signals: the park prints `exit=5`; `Enter answer ·` leads line 1 on Ac
 ### BOT-182 | bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed
 
 #### Description
-Verify `bots ui --download` reads a typed yes at a pseudo-terminal, installs the binary only when its SHA-256 matches the release manifest and the contract matches, refuses a tampered binary with nothing written and refuses without a terminal.
+Verify `bots ui --download` reads a typed yes at a pseudo-terminal, installs the binary only when its SHA-256 matches the release manifest, the contract matches and `gh attestation verify` passes, refuses a failed attestation and a missing gh, refuses a tampered binary with nothing written and refuses without a terminal.
 
 #### Scenario Contract
 Prompt: `Get me the terminal screen without installing Rust.`
 
-Expected signals: `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <hex>, installed at <path>`, `installed: bots-ui 0.1.0 contract 1`, `bots: ui-checksum-mismatch` with `tampered target: absent` and `bots: ui-download-needs-terminal` with exit 4.
+Expected signals: `bots: bots-ui 0.1.0 (contract 1, <target>) verified sha256 <hex>, installed at <path>`, `gh called with: attestation verify <private copy>/... --repo ... --signer-workflow .../bots-ui-release.yml`, `installed: bots-ui 0.1.0 contract 1`, `bots: ui-checksum-mismatch` with `skilled2 target: absent`, `bots: ui-attestation-failed` and `bots: ui-attestation-unavailable` each with an absent target, and `bots: ui-download-needs-terminal` with exit 4.
 
 #### Test Execution
 > **Feature File:** [BOT-182](terminal-screen/ui-download-verified-release.md)

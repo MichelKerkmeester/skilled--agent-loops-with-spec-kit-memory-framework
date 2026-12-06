@@ -171,6 +171,35 @@ jobs:
             systemd-analyze calendar "$spec"
           done
 
+      # verify parses every directive the way the user manager would. Each trigger is checked
+      # beside the service it starts, named by its label as the installer names it, and each
+      # ExecStart becomes /bin/true, because the golden paths name a machine that is not this one.
+      - name: Verify every golden unit with the systemd user manager's parser
+        run: |
+          set -euo pipefail
+          golden=.skilled/skills/system-skilled-bots/runtime/tests/fixtures/systemd
+          label() { sed -n '1s/^# Rendered by skilled bots from \(.*\)\.plist\..*/\1/p' "$1"; }
+          service_for() {
+            for candidate in "$golden"/*.service; do
+              [ "$(label "$candidate")" = "$1" ] && { echo "$candidate"; return 0; }
+            done
+            return 1
+          }
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          for unit in "$golden"/*.timer "$golden"/*.path "$golden"/*.service; do
+            name="$(label "$unit")"
+            test -n "$name"
+            dir="$(mktemp -d)"
+            service="$(service_for "$name")"
+            sed 's|^ExecStart=.*|ExecStart=/bin/true|' "$service" > "$dir/$name.service"
+            case "$unit" in
+              *.service) ;;
+              *) cp "$unit" "$dir/$name.${unit##*.}" ;;
+            esac
+            echo "verify $(basename "$unit") as $name"
+            systemd-analyze --user verify --man=no "$dir"/*
+          done
+
   bots-tui:
     name: Bots terminal screen crate
     if: vars.SKILLED_CI != 'off' && vars.SKILLED_CI_TESTS != 'off'

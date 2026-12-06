@@ -63,6 +63,12 @@ contextType: "implementation"
 - [x] T014 Eight scenario runs by `pi-worker.sh` workers. Verify: `$C/evidence/scenario-runs.md` holds a PASS stub and PASS external row per scenario.
 - [x] T015 Runtime gate under `suite-lock.sh`. Verify: `npm test` passes above 1842 and `npm run typecheck` exits 0. `evidence/gates.txt`: 101 files, 1873 passed, exit 0; typecheck exit 0.
 - [x] T016 `validate.sh $C --strict`. Verify: prints `RESULT: PASSED`, observed with `Errors: 0  Warnings: 0`.
+- [x] T017 Review r1 renderer fixes: either-day calendars, control-character refusal, no `Persistent=` on an interval timer (`$RT/lib/systemd-render.ts`, `tests/fixtures/systemd/{interval,both-days}.timer`). Verify: `npx vitest run tests/systemd-backend.vitest.ts` prints 13 passed after `evidence/r1/systemd-render-red.txt`.
+- [x] T018 Review r1 download fixes: build attestation through `gh attestation verify` on a private non-executable copy, `ui-install-failed` with no staged file, `ui-download-insecure` (`scripts/bots-ui-release.cjs`, `.skilled/bin/bots.cjs`). Verify: `npx vitest run tests/ui-release.vitest.ts` prints 14 passed after `evidence/r1/ui-release-red.txt`.
+- [x] T019 Review r1 workflows: a read-only build job and a publish job alone holding write, id-token and attestation permissions with `actions/attest-build-provenance` pinned by SHA; `systemd-analyze --user verify` on the goldens. Verify: both workflows parse with `yaml`, and `evidence/r1/ci-verify-dry-run.txt` ends `step exit=0`.
+- [x] T020 Review r1 docs: what each download check guards against, Linux linger as an operator step, `Persistent=` on calendar timers only. Verify: the catalog validator passes and INSTALL-GUIDE section 3.7 holds the three-row check table.
+- [x] T021 Rerun BOT-181 and BOT-182 on stub and pi. Verify: `evidence/scenario-runs.md` holds four PASS r1 rows.
+- [x] T022 r1 gate under `suite-lock.sh`. Verify: `npm test` passes above 1873 and typecheck exits 0; `validate.sh --strict` prints `RESULT: PASSED`. `evidence/r1/gates.txt`: 101 files, 1882 passed, exit 0; typecheck exit 0.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -121,7 +127,7 @@ A task blocked on the operator (the first release publish) is recorded as held w
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met except the review row and the first-publish row. Open: AC-003 waits on the first CI run after a push.
+- [ ] CHK-020 [P0] All acceptance criteria met except the review row and the first-publish row. Open: AC-003 waits on the coordinator's draft PR CI run (Q168), AC-006 on child 010's publish (Q166), AC-012 on the re-review.
 - [x] CHK-021 [P0] Manual testing complete: eight PASS rows in `evidence/scenario-runs.md`.
 - [x] CHK-022 [P1] Edge cases tested: empty request text, a missing release target, no results in the report.
 - [x] CHK-023 [P1] Error scenarios validated: a tampered binary, no terminal, a held label, a malformed `injectionWarnings` list.

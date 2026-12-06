@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.58.0
+version: 1.2.59.0
 ---
 
 # Skilled Bots User Guide
@@ -959,7 +959,7 @@ Then the four `bots:` lines:
 
 A reinstall of a bot that was already enabled prints `bots: enabled and loaded` or `bots: enabled and not loaded` in place of the held line.
 
-**On Linux.** The same verbs install the same schedule as systemd user units, through `systemctl --user` and never root. The step table keeps its names: `lint` reads the job file the CLI rendered, `move` writes it under `~/.config/skilled-bots/jobs`, and `bootstrap` renders it into units under `~/.config/systemd/user` and runs `systemctl --user enable --now` on the trigger. A cron bot becomes a oneshot service and a timer with one `OnCalendar=` line per fire and `Persistent=true`, so a fire missed while the machine was off runs once at the next boot. The drain job becomes a path unit on the inbox, and a listener, daemon, tunnel or intake job a service systemd restarts. A held label writes no unit at all, so a first install leaves nothing for systemd to start, and its `bootstrap` row reads `5` with `held disabled: <label>`. `bots disable` stops the trigger and removes the units, and `bots enable` writes them again. The user manager runs timers only while you are logged in, unless `loginctl enable-linger <you>` keeps it running.
+**On Linux.** The same verbs install the same schedule as systemd user units, through `systemctl --user` and never root. The step table keeps its names: `lint` reads the job file the CLI rendered, `move` writes it under `~/.config/skilled-bots/jobs`, and `bootstrap` renders it into units under `~/.config/systemd/user` and runs `systemctl --user enable --now` on the trigger. A cron bot becomes a oneshot service and a timer with one `OnCalendar=` line per fire, two when a cron line restricts both the date and the weekday, since cron fires on either. The timer carries `Persistent=true`, so a fire missed while the machine was off runs once at the next boot; launchd on macOS catches up only a fire missed while the Mac slept. The drain job becomes a path unit on the inbox, and a listener, daemon, tunnel or intake job a service systemd restarts. A held label writes no unit at all, so a first install leaves nothing for systemd to start, and its `bootstrap` row reads `5` with `held disabled: <label>`. `bots disable` stops the trigger and removes the units, and `bots enable` writes them again. The user manager runs timers only while you are logged in, unless you run `loginctl enable-linger "$USER"` once, the operator step in `INSTALL-GUIDE.md` section 3.9.
 
 ### 5.2 Let it fire
 
@@ -1153,7 +1153,7 @@ bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --rel
 
 The refusal exits 4 and starts nothing. The offer is skipped inside a bot run, with no terminal and with no `cargo` on `PATH`, so a script or a bot child sees that line and exit 4. A typed `yes` runs the build and then starts the screen, so the verb exits with the screen's own code.
 
-On macOS, `bots ui --download` installs the prebuilt screen instead of building it. It names the manifest and the binary it will download, the check and the place, asks one typed yes and installs the binary only when its SHA-256 matches the release manifest for your Mac and the release speaks the CLI's contract. A mismatch prints `bots: ui-checksum-mismatch` or `bots: ui-contract-mismatch`, installs nothing and exits 4. `INSTALL-GUIDE.md` section 3.7 shows the whole exchange and every refusal.
+On macOS, `bots ui --download` installs the prebuilt screen instead of building it. It names the manifest and the binary it will download, the check and the place, asks one typed yes and installs the binary only when the release speaks the CLI's contract, its SHA-256 matches the release manifest, which catches a corrupted or lone swapped file, and `gh attestation verify` ties it to the repository's release workflow, which is what catches a replaced release. It needs `gh` on `PATH`, signed in. A failed check prints its refusal, such as `bots: ui-checksum-mismatch` or `bots: ui-attestation-failed`, installs nothing and exits 4. `INSTALL-GUIDE.md` section 3.7 shows the whole exchange and every refusal.
 
 Once the build or the download has written the binary, `bots ui` finds it, checks that it speaks the same payload contract and hands over the terminal you ran the command from.
 

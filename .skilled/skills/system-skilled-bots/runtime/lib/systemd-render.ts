@@ -6,9 +6,12 @@
 // The installer still renders one job document, the property list, and
 // reads it back to prove what it installed, so this module turns that one
 // document into units rather than keeping a second renderer that could drift
-// from it. A calendar or interval job becomes a oneshot service and a timer
-// with Persistent=true, so a fire missed while the machine was off runs once
-// on the next boot. The drain job's watched folder becomes a path unit, and
+// from it. A calendar or interval job becomes a oneshot service and a timer.
+// A calendar timer carries Persistent=true, so a fire missed while the machine
+// was off runs once at the next boot; launchd catches up only a fire missed
+// while the Mac slept, so this is a deliberate difference, not parity. systemd
+// ignores Persistent= on an interval timer, so an interval timer has none and
+// simply counts its interval again from boot. The drain job's watched folder becomes a path unit, and
 // a kept-alive job becomes a service that systemd restarts. It also reads the
 // property list the plist renderer writes, the subset with dict, array,
 // string, integer and the two booleans, since Linux has no plutil.
@@ -163,16 +166,25 @@ function pad(value: number): string {
 }
 
 /**
- * The OnCalendar expression of one launchd calendar entry. An absent key
+ * The OnCalendar expressions of one launchd calendar entry. An absent key
  * matches every value, as in launchd, and weekday 0 and 7 are both Sunday.
+ * launchd fires an entry holding both Day and Weekday when either matches,
+ * as cron does, but one OnCalendar line holding both needs both, so such an
+ * entry becomes two lines: one by weekday, one by date.
  */
-export function systemdOnCalendar(entry: CalendarEntry): string {
-  const day = entry.Weekday === undefined ? '' : `${WEEKDAYS[entry.Weekday] ?? '*'} `;
+export function systemdOnCalendar(entry: CalendarEntry): string[] {
   const month = entry.Month === undefined ? '*' : pad(entry.Month);
-  const date = entry.Day === undefined ? '*' : pad(entry.Day);
   const hour = entry.Hour === undefined ? '*' : pad(entry.Hour);
   const minute = entry.Minute === undefined ? '*' : pad(entry.Minute);
-  return `${day}*-${month}-${date} ${hour}:${minute}:00`;
+  const line = (weekday: number | undefined, day: number | undefined): string =>
+    `${weekday === undefined ? '' : `${WEEKDAYS[weekday] ?? '*'} `}*-${month}-${day === undefined ? '*' : pad(day)} ${hour}:${minute}:00`;
+  if (entry.Weekday !== undefined && entry.Day !== undefined) return [line(entry.Weekday, undefined), line(undefined, entry.Day)];
+  return [line(entry.Weekday, entry.Day)];
+}
+
+/** A control character would end a unit line early and start a directive of its own. */
+function hasControl(text: string): boolean {
+  return /[\u0000-\u001f\u007f]/.test(text);
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -197,7 +209,11 @@ export function renderSystemdUnits(job: Record<string, unknown>): Result<Systemd
   const label = job.Label;
   if (typeof label !== 'string' || !UNIT_NAME_PATTERN.test(label)) return invalid('Label');
   const argv = stringList(job.ProgramArguments);
-  if (argv === null) return invalid('ProgramArguments');
+  if (argv === null || argv.some(hasControl)) return invalid('ProgramArguments');
+  for (const key of ['WorkingDirectory', 'StandardOutPath', 'StandardErrorPath']) {
+    const value = job[key];
+    if (typeof value === 'string' && hasControl(value)) return invalid(key);
+  }
   const keptAlive = job.KeepAlive === true;
   const interval = job.StartInterval;
   const calendar = job.StartCalendarInterval;
@@ -211,7 +227,7 @@ export function renderSystemdUnits(job: Record<string, unknown>): Result<Systemd
   if (environment !== undefined) {
     if (environment === null || typeof environment !== 'object' || Array.isArray(environment)) return invalid('EnvironmentVariables');
     for (const [name, value] of Object.entries(environment as Record<string, unknown>)) {
-      if (typeof value !== 'string' || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) return invalid('EnvironmentVariables');
+      if (typeof value !== 'string' || hasControl(value) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) return invalid('EnvironmentVariables');
       service.push(environmentLine(name, value));
     }
   }
@@ -238,17 +254,23 @@ export function renderSystemdUnits(job: Record<string, unknown>): Result<Systemd
     } else {
       const entries = Array.isArray(calendar) ? calendar : [calendar];
       if (entries.length === 0) return invalid('StartCalendarInterval');
+      const seen = new Set<string>();
       for (const entry of entries) {
         if (entry === null || typeof entry !== 'object') return invalid('StartCalendarInterval');
-        lines.push(`OnCalendar=${systemdOnCalendar(entry as CalendarEntry)}`);
+        for (const expression of systemdOnCalendar(entry as CalendarEntry)) {
+          if (seen.has(expression)) continue;
+          seen.add(expression);
+          lines.push(`OnCalendar=${expression}`);
+        }
       }
+      lines.push('Persistent=true');
     }
-    lines.push('Persistent=true', `Unit=${label}.service`, '', '[Install]', 'WantedBy=timers.target');
+    lines.push(`Unit=${label}.service`, '', '[Install]', 'WantedBy=timers.target');
     timer = `${lines.join('\n')}\n`;
     trigger = `${label}.timer`;
   } else if (queues !== undefined) {
     const folders = stringList(queues);
-    if (folders === null) return invalid('QueueDirectories');
+    if (folders === null || folders.some(hasControl)) return invalid('QueueDirectories');
     const lines = [header(label), '[Unit]', `Description=skilled bots queue ${escapeSpecifiers(label)}`, '', '[Path]'];
     for (const folder of folders) lines.push(`DirectoryNotEmpty=${escapeSpecifiers(folder)}`);
     lines.push(`Unit=${label}.service`, '', '[Install]', 'WantedBy=paths.target');

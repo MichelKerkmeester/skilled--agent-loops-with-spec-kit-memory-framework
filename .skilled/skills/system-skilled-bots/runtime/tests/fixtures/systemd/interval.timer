@@ -5,7 +5,6 @@ Description=skilled bots schedule com.skilled.bots.acme-tool.digest.0
 [Timer]
 OnActiveSec=900s
 OnUnitActiveSec=900s
-Persistent=true
 Unit=com.skilled.bots.acme-tool.digest.0.service
 
 [Install]

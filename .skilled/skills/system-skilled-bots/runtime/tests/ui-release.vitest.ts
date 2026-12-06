@@ -10,7 +10,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
@@ -30,8 +30,14 @@ interface Release {
   assetName(target: string): string;
   buildManifest(input: { version: string; contract: number; commit: string; files: Array<{ target: string; path: string }> }): Record<string, unknown>;
   verifyAsset(input: { manifest: unknown; target: string; bytes: Buffer; contract: number }): { ok: true; value: { sha256: string; version: string } } | { ok: false; reason: string; detail?: string };
-  downloadAndVerify(input: { base: string; target: string; contract: number; dest: string }): Promise<{ ok: true; value: { sha256: string; version: string; path: string } } | { ok: false; reason: string; detail?: string }>;
+  downloadAndVerify(input: { base: string; target: string; contract: number; dest: string; attest?: Attest; fetch?: unknown }): Promise<{ ok: true; value: { sha256: string; version: string; path: string } } | { ok: false; reason: string; detail?: string }>;
+  ghAttestationVerifier(input: { repo: string; signerWorkflow: string; gh?: string }): Attest;
 }
+
+type Attest = (file: string) => { ok: true } | { ok: false; reason: string; detail?: string };
+
+/** A stand-in for gh attestation verify that passes, since no test may reach GitHub. */
+const attestOk: Attest = () => ({ ok: true });
 
 const release = createRequire(import.meta.url)(RELEASE_SCRIPT) as Release;
 const { uiDownloadOffer } = createRequire(import.meta.url)(BOTS_CLI) as {
@@ -87,7 +93,7 @@ describe('the release manifest', () => {
   it('downloads from a release folder, verifies and installs an executable binary, and writes nothing on a refusal', async () => {
     const { dir } = releaseFolder();
     const dest = join(tempDir('bots-ui-dest-'), 'target', 'release', 'bots-ui');
-    const done = await release.downloadAndVerify({ base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest });
+    const done = await release.downloadAndVerify({ attest: attestOk, base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest });
     expect(done).toMatchObject({ ok: true, value: { version: '0.1.0', path: dest } });
     expect(statSync(dest).mode & 0o111).not.toBe(0);
 
@@ -118,6 +124,102 @@ describe('the release manifest', () => {
   });
 });
 
+const REPO = 'acme/skilled';
+const SIGNER = 'acme/skilled/.github/workflows/bots-ui-release.yml';
+
+/** A stand-in gh that records its arguments and exits with the given status. */
+function fakeGh(status: number): { gh: string; log: string } {
+  const dir = tempDir('bots-fake-gh-');
+  const log = join(dir, 'calls.txt');
+  const gh = join(dir, 'gh');
+  writeFileSync(gh, `#!/bin/sh\nprintf '%s\\n' "$*" >> "${log}"\n[ ${status} -eq 0 ] || echo "no attestation matched" >&2\nexit ${status}\n`);
+  chmodSync(gh, 0o755);
+  return { gh, log };
+}
+
+describe('the build attestation check', () => {
+  it('asks gh attestation verify with the repo and the release workflow, and passes only on its exit 0', () => {
+    const file = join(tempDir('bots-attest-'), 'bots-ui');
+    writeFileSync(file, 'binary');
+    const passing = fakeGh(0);
+    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, gh: passing.gh })(file)).toEqual({ ok: true });
+    expect(readFileSync(passing.log, 'utf8')).toBe(`attestation verify ${file} --repo ${REPO} --signer-workflow ${SIGNER}\n`);
+    const failing = fakeGh(1);
+    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, gh: failing.gh })(file)).toMatchObject({ ok: false, reason: 'ui-attestation-failed', detail: expect.stringContaining('no attestation matched') });
+    expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow: SIGNER, gh: join(tempDir('bots-no-gh-'), 'gh') })(file)).toMatchObject({ ok: false, reason: 'ui-attestation-unavailable' });
+  });
+
+  it('verifies a staged copy that is neither the installed path nor executable, before anything is installed', async () => {
+    const { dir, bytes } = releaseFolder();
+    const dest = join(tempDir('bots-ui-dest-'), 'bots-ui');
+    let seen: { path: string; mode: number; bytes: string; destExists: boolean } | null = null;
+    const done = await release.downloadAndVerify({
+      base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest,
+      attest: (file) => {
+        seen = { path: file, mode: statSync(file).mode & 0o777, bytes: readFileSync(file, 'utf8'), destExists: existsSync(dest) };
+        return { ok: true };
+      },
+    });
+    expect(done.ok).toBe(true);
+    expect(seen).not.toBeNull();
+    expect(seen!.path).not.toBe(dest);
+    expect(seen!.mode & 0o111).toBe(0);
+    expect(seen!.bytes).toBe(bytes.toString());
+    expect(seen!.destExists).toBe(false);
+    expect(existsSync(seen!.path)).toBe(false);
+  });
+
+  it('installs nothing when the attestation fails or no verifier is given, and has no way around it', async () => {
+    const { dir } = releaseFolder();
+    const dest = join(tempDir('bots-ui-dest-'), 'bots-ui');
+    let staged = '';
+    const failed = await release.downloadAndVerify({ base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest, attest: (file) => { staged = file; return { ok: false, reason: 'ui-attestation-failed', detail: 'no attestation matched' }; } });
+    expect(failed).toMatchObject({ ok: false, reason: 'ui-attestation-failed' });
+    expect(existsSync(dest)).toBe(false);
+    expect(existsSync(staged)).toBe(false);
+    expect(await release.downloadAndVerify({ base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest })).toMatchObject({ ok: false, reason: 'ui-attestation-unavailable' });
+    expect(existsSync(dest)).toBe(false);
+  });
+});
+
+describe('download failures', () => {
+  it('refuses a disk error with ui-install-failed and leaves no staged file', async () => {
+    const { dir } = releaseFolder();
+    const locked = tempDir('bots-ui-locked-');
+    chmodSync(locked, 0o500);
+    try {
+      const done = await release.downloadAndVerify({ attest: attestOk, base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest: join(locked, 'bots-ui') });
+      expect(done).toMatchObject({ ok: false, reason: 'ui-install-failed' });
+    } finally {
+      chmodSync(locked, 0o700);
+    }
+    expect(readdirSync(locked)).toEqual([]);
+    // A rename onto a folder that holds a file fails after the staged copy is written.
+    const parent = tempDir('bots-ui-busy-');
+    mkdirSync(join(parent, 'bots-ui'));
+    writeFileSync(join(parent, 'bots-ui', 'keep'), 'x');
+    const renamed = await release.downloadAndVerify({ attest: attestOk, base: dir, target: TARGET, contract: PAYLOAD_CONTRACT, dest: join(parent, 'bots-ui') });
+    expect(renamed).toMatchObject({ ok: false, reason: 'ui-install-failed' });
+    expect(readdirSync(parent)).toEqual(['bots-ui']);
+  });
+
+  it('refuses a release whose download was redirected away from https', async () => {
+    const { dir, bytes } = releaseFolder();
+    const files: Record<string, Buffer> = { 'bots-ui-manifest.json': readFileSync(join(dir, 'bots-ui-manifest.json')), [`bots-ui-${TARGET}`]: bytes };
+    const fetched = (finalUrl: (name: string) => string) => async (url: string) => {
+      const name = url.slice(url.lastIndexOf('/') + 1);
+      const body = files[name] as Buffer;
+      return { ok: true, status: 200, url: finalUrl(name), arrayBuffer: async () => body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) };
+    };
+    const dest = join(tempDir('bots-ui-dest-'), 'bots-ui');
+    const insecure = await release.downloadAndVerify({ attest: attestOk, base: 'https://example.invalid/rel', target: TARGET, contract: PAYLOAD_CONTRACT, dest, fetch: fetched((name) => `http://mirror.invalid/${name}`) });
+    expect(insecure).toMatchObject({ ok: false, reason: 'ui-download-insecure' });
+    expect(existsSync(dest)).toBe(false);
+    const secure = await release.downloadAndVerify({ attest: attestOk, base: 'https://example.invalid/rel', target: TARGET, contract: PAYLOAD_CONTRACT, dest, fetch: fetched((name) => `https://objects.example.invalid/${name}`) });
+    expect(secure.ok).toBe(true);
+  });
+});
+
 describe('bots ui --download', () => {
   function io(extra: Record<string, unknown>) {
     const out: string[] = [];
@@ -131,6 +233,7 @@ describe('bots ui --download', () => {
         platform: 'darwin',
         arch: 'arm64',
         contract: PAYLOAD_CONTRACT,
+        attest: attestOk,
         stdout: { write: (text: string) => out.push(text) },
         stderr: { write: (text: string) => err.push(text) },
         ...extra,
@@ -145,6 +248,7 @@ describe('bots ui --download', () => {
     expect(await uiDownloadOffer(run.io)).toBe(0);
     expect(run.out.join('')).toContain(`download ${dir}/bots-ui-manifest.json and ${dir}/bots-ui-aarch64-apple-darwin`);
     expect(run.out.join('')).toContain(`check its SHA-256 against the manifest and its contract against ${PAYLOAD_CONTRACT}`);
+    expect(run.out.join('')).toContain('check its build attestation with gh attestation verify');
     expect(run.out.join('')).toMatch(/bots: bots-ui 0\.1\.0 \(contract 1, aarch64-apple-darwin\) verified sha256 [0-9a-f]{64}, installed at /);
     expect(existsSync(bin)).toBe(true);
   });
@@ -163,6 +267,15 @@ describe('bots ui --download', () => {
     const linux = io({ bin, base: dir, platform: 'linux', arch: 'x64', readLine: () => 'yes' });
     expect(await uiDownloadOffer(linux.io)).toBe(4);
     expect(linux.err.join('')).toContain('bots: ui-release-target-missing');
+    expect(existsSync(bin)).toBe(false);
+  });
+
+  it('refuses with ui-attestation-unavailable when gh is missing, and installs nothing', async () => {
+    const { dir } = releaseFolder();
+    const bin = join(tempDir('bots-ui-crate-'), 'bots-ui');
+    const run = io({ bin, base: dir, attest: undefined, gh: join(tempDir('bots-no-gh-'), 'gh'), readLine: () => 'yes' });
+    expect(await uiDownloadOffer(run.io)).toBe(4);
+    expect(run.err.join('')).toContain('bots: ui-attestation-unavailable');
     expect(existsSync(bin)).toBe(false);
   });
 

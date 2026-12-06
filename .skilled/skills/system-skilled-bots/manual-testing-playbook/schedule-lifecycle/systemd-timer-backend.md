@@ -1,7 +1,7 @@
 ---
 title: "BOT-181 -- A schedule installed through the Linux seams writes a persistent systemd timer, fires its service command and is removed"
 description: "This scenario proves that the installer's systemd seams hold a first install with no unit written, write a service and a timer with Persistent=true on enable through systemctl --user, run the bot when the service's command is started as systemd would start it, and remove the units on disable and the job file on uninstall, all against a fake systemctl so nothing reaches the host."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-181 -- A schedule installed through the Linux seams writes a persistent systemd timer, fires its service command and is removed
@@ -116,6 +116,15 @@ say('enable', installer.enableSchedule(input));
 console.log(`units: ${units()}`);
 const timer = readFileSync(`${unitDir}/${label}.timer`, 'utf8');
 console.log(`timer: ${timer.split('\n').filter((line) => /^(OnCalendar|Persistent|Unit)=/.test(line)).join(' / ')}`);
+// Three rendering rules the bot above does not exercise: cron's either-day rule, an interval timer, a control character.
+const { translateCron } = await import(`${RT}/lib/cron-translator.ts`);
+const { systemdOnCalendar, renderSystemdUnits } = await import(`${RT}/lib/systemd-render.ts`);
+const both = translateCron('0 9 1 * 1');
+console.log(`both days: ${both.ok && both.value.kind === 'calendar' ? both.value.entries.flatMap(systemdOnCalendar).join(' / ') : 'not a calendar'}`);
+const every = renderSystemdUnits({ Label: 'com.skilled.bots.x.y.0', ProgramArguments: ['/bin/true'], StartInterval: 900 });
+console.log(`interval timer persistent: ${every.ok && /Persistent=/.test(every.value.timer ?? '') ? 'yes' : 'no'}`);
+const broken = renderSystemdUnits({ Label: 'com.skilled.bots.x.y.0', ProgramArguments: ['/bin/true'], StartInterval: 900, WorkingDirectory: '/srv/repo\n[Service]' });
+console.log(`newline in a path: ${broken.ok ? 'rendered' : `${broken.reason} ${broken.detail}`}`);
 // Start the service's command with the service's environment, as systemd would at a fire.
 const service = readFileSync(`${unitDir}/${label}.service`, 'utf8').split('\n');
 const unquote = (word: string) => word.replace(/\\(["\\])/g, '$1').replace(/%%/g, '%').replace(/\$\$/g, '$');
@@ -146,6 +155,9 @@ rm -rf "$W"
 - `install: ok` then `hold: first-install loaded: false units: none`.
 - `enable: ok` then `units: com.skilled.bots.local_2fbots-playbook.pb-timer.0.service,com.skilled.bots.local_2fbots-playbook.pb-timer.0.timer`, the identity `local/bots-playbook` encoded as the label grammar writes it.
 - `timer: OnCalendar=*-*-* *:00:00 / OnCalendar=*-*-* *:15:00 / OnCalendar=*-*-* *:30:00 / OnCalendar=*-*-* *:45:00 / Persistent=true / Unit=<label>.service`.
+- `both days: Mon *-*-* 09:00:00 / *-*-01 09:00:00`: cron `0 9 1 * 1` fires on the 1st or on a Monday, so it renders as two lines, not one that needs both.
+- `interval timer persistent: no`, since systemd ignores `Persistent=` on an interval timer.
+- `newline in a path: systemd-job-invalid WorkingDirectory`.
 - `fire: bots: pb-timer run <run id> completed exit=0`.
 - `disable: ok` then `units: none`, and `uninstall: ok` then `job file: gone`, and `drive: exit=0`.
 - The `systemctl calls:` list holds `--user daemon-reload`, `--user enable --now <label>.timer`, `--user is-enabled --quiet <label>.timer` and `--user disable --now <label>.timer`, and then `0` with `non-user calls: exit=1`.
@@ -158,7 +170,7 @@ The install, enable, disable and uninstall lines, the units before and after, th
 ### Pass / Fail
 
 - **Pass**: every step reads `ok`, the held install writes no unit, the timer carries four calendars and `Persistent=true`, the fire completes and every recorded call starts with `--user`.
-- **Fail**: a step refuses, a unit exists after a held install or after disable, the timer lacks `Persistent=true`, the fire does not complete, or a call lacks `--user`.
+- **Fail**: `both days` prints one line holding both `Mon` and `01`, the interval timer carries `Persistent=`, a newline renders, a step refuses, a unit exists after a held install or after disable, the timer lacks `Persistent=true`, the fire does not complete, or a call lacks `--user`.
 - **Skip**: only when `node` or `git` is missing, or for `VARIANT=external` when `pi` is not on `PATH` or lists no `llmgateway` row for `glm-5.3-flash`, or when the recursion guard refuses the fired run, naming the blocker.
 
 ### Failure Triage

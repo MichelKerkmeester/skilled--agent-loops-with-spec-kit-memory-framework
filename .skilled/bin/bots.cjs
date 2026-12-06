@@ -3541,17 +3541,21 @@ function uiBuildOffer(io) {
 // Where a release of the prebuilt screen lives: one tag per payload contract, so a download can
 // never fetch a binary built for another contract. BOTS_UI_RELEASE_URL names a mirror or, for a
 // test, a folder on disk.
-const UI_RELEASE_BASE = 'https://github.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops/releases/download';
+const UI_RELEASE_REPO = 'MichelKerkmeester/skilled-agent-harness_spec-driven-loops';
+const UI_RELEASE_BASE = `https://github.com/${UI_RELEASE_REPO}/releases/download`;
+// Only a binary this workflow built and attested is installed.
+const UI_RELEASE_SIGNER = `${UI_RELEASE_REPO}/.github/workflows/bots-ui-release.yml`;
 
 /**
  * Download the prebuilt screen after one typed yes, at a terminal only.
  *
  * The release script fetches the manifest and this machine's binary, and installs the binary at
- * the path the verb starts only when its SHA-256 matches the manifest and the release speaks this
- * CLI's contract. A no, a missing terminal, a bot run or a machine no release carries downloads
- * nothing.
+ * the path the verb starts only when the release speaks this CLI's contract, its SHA-256 matches
+ * the manifest, which catches corruption, and gh attestation verify ties it to a build of the
+ * release workflow, which the manifest alone cannot. A no, a missing terminal, a bot run, a
+ * machine no release carries, a missing gh or a failed attestation installs nothing.
  *
- * @param {Object} io - The binary path, the env, the tty flag, the machine, the contract, the release base, the streams and the reader
+ * @param {Object} io - The binary path, the env, the tty flag, the machine, the contract, the release base, the streams, the reader and, for tests, the attestation check or the gh path
  * @returns {Promise<number>} 0 once the verified binary is in place, 4 on any refusal
  */
 async function uiDownloadOffer(io) {
@@ -3568,12 +3572,14 @@ async function uiDownloadOffer(io) {
   const commands = [
     `download ${base}/${release.MANIFEST_NAME} and ${base}/${release.assetName(target)}`,
     `check its SHA-256 against the manifest and its contract against ${io.contract}`,
+    `check its build attestation with gh attestation verify --repo ${UI_RELEASE_REPO} --signer-workflow ${UI_RELEASE_SIGNER}`,
     `install it at ${io.bin}`,
   ];
   if (!confirmChange(commands, { stdout: io.stdout, stderr: io.stderr, readLine: io.readLine ?? readTerminalLine })) {
     return refuse('ui-download-declined', 'nothing downloaded');
   }
-  const done = await release.downloadAndVerify({ base, target, contract: io.contract, dest: io.bin });
+  const attest = typeof io.attest === 'function' ? io.attest : release.ghAttestationVerifier({ repo: UI_RELEASE_REPO, signerWorkflow: UI_RELEASE_SIGNER, gh: io.gh });
+  const done = await release.downloadAndVerify({ base, target, contract: io.contract, dest: io.bin, attest });
   if (!done.ok) return refuse(done.reason, `${done.detail}; nothing installed`);
   io.stdout.write(`bots: bots-ui ${done.value.version} (contract ${io.contract}, ${target}) verified sha256 ${done.value.sha256}, installed at ${done.value.path}\n`);
   return 0;

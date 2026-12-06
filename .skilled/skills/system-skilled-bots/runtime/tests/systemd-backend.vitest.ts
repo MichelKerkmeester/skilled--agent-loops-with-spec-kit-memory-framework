@@ -13,6 +13,7 @@ import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { translateCron } from '../lib/cron-translator.js';
 import { defaultSeams, disableSchedule, enableSchedule, installSchedule, uninstallSchedule } from '../lib/installer.js';
 import { renderBotPlist, renderDrainPlist, renderListenPlist } from '../lib/plist-render.js';
 import { parsePlistXml, renderSystemdUnits, systemdOnCalendar } from '../lib/systemd-render.js';
@@ -89,10 +90,49 @@ describe('systemd unit rendering', () => {
   });
 
   it('maps every launchd calendar key, with Sunday as 0 or 7 and an absent key as every value', () => {
-    expect(systemdOnCalendar({ Minute: 5 })).toBe('*-*-* *:05:00');
-    expect(systemdOnCalendar({ Weekday: 0, Hour: 7, Minute: 0 })).toBe('Sun *-*-* 07:00:00');
-    expect(systemdOnCalendar({ Weekday: 7, Hour: 7, Minute: 0 })).toBe('Sun *-*-* 07:00:00');
-    expect(systemdOnCalendar({ Month: 12, Day: 24, Hour: 18, Minute: 30 })).toBe('*-12-24 18:30:00');
+    expect(systemdOnCalendar({ Minute: 5 })).toEqual(['*-*-* *:05:00']);
+    expect(systemdOnCalendar({ Weekday: 0, Hour: 7, Minute: 0 })).toEqual(['Sun *-*-* 07:00:00']);
+    expect(systemdOnCalendar({ Weekday: 7, Hour: 7, Minute: 0 })).toEqual(['Sun *-*-* 07:00:00']);
+    expect(systemdOnCalendar({ Month: 12, Day: 24, Hour: 18, Minute: 30 })).toEqual(['*-12-24 18:30:00']);
+  });
+
+  // cron and launchd fire when either day field matches once both are restricted, and one
+  // OnCalendar line with both would need both, so each such entry becomes two lines.
+  it('fires on either day field when a cron schedule restricts both, as cron and launchd do', () => {
+    const calendars = (expression: string): string[] => {
+      const translated = must(translateCron(expression));
+      if (translated.kind !== 'calendar') throw new Error(`not a calendar: ${expression}`);
+      const plist = must(renderBotPlist({ ...FIXED, label: LABEL, botId: 'digest', scheduleIndex: 0, translation: translated }));
+      const timer = must(renderSystemdUnits(must(parsePlistXml(plist)))).timer ?? '';
+      return timer.split('\n').filter((line) => line.startsWith('OnCalendar=')).map((line) => line.slice('OnCalendar='.length));
+    };
+    expect(calendars('0 9 1 * 1')).toEqual(['Mon *-*-* 09:00:00', '*-*-01 09:00:00']);
+    const both = must(translateCron('0 9 1 * 1'));
+    if (both.kind !== 'calendar') throw new Error('not a calendar');
+    const bothPlist = must(renderBotPlist({ ...FIXED, label: LABEL, botId: 'digest', scheduleIndex: 0, translation: both }));
+    expect(must(renderSystemdUnits(must(parsePlistXml(bothPlist)))).timer).toBe(golden('both-days.timer'));
+    expect(calendars('0 0 13 * 5')).toEqual(['Fri *-*-* 00:00:00', '*-*-13 00:00:00']);
+    expect(calendars('30 6 1,15 * 1')).toEqual(['Mon *-*-* 06:30:00', '*-*-01 06:30:00', '*-*-15 06:30:00']);
+    expect(calendars('0 9 1 6 1')).toEqual(['Mon *-06-* 09:00:00', '*-06-01 09:00:00']);
+    expect(calendars('0 9 * * 1')).toEqual(['Mon *-*-* 09:00:00']);
+    expect(calendars('0 9 1 * *')).toEqual(['*-*-01 09:00:00']);
+  });
+
+  it('keeps Persistent=true for a calendar timer only, since systemd ignores it on an interval timer', () => {
+    const plist = must(renderBotPlist({ ...FIXED, label: LABEL, botId: 'digest', scheduleIndex: 0, translation: { kind: 'interval', startInterval: 900 } }));
+    expect(must(renderSystemdUnits(must(parsePlistXml(plist)))).timer).not.toContain('Persistent=');
+    expect(golden('bot.timer')).toContain('Persistent=true');
+  });
+
+  it('refuses a control character in any value it would write into a unit', () => {
+    const base = { Label: LABEL, ProgramArguments: ['/usr/bin/node', 'run'], StartInterval: 60 };
+    expect(renderSystemdUnits({ ...base, WorkingDirectory: '/home/ada/repo\n[Service]' })).toMatchObject({ ok: false, reason: 'systemd-job-invalid', detail: 'WorkingDirectory' });
+    expect(renderSystemdUnits({ ...base, ProgramArguments: ['/usr/bin/node', 'x\nExecStartPre=/bin/evil'] })).toMatchObject({ ok: false, reason: 'systemd-job-invalid', detail: 'ProgramArguments' });
+    expect(renderSystemdUnits({ ...base, EnvironmentVariables: { HOME: '/home/ada\r' } })).toMatchObject({ ok: false, reason: 'systemd-job-invalid', detail: 'EnvironmentVariables' });
+    expect(renderSystemdUnits({ ...base, StandardOutPath: '/tmp/log\u0000' })).toMatchObject({ ok: false, reason: 'systemd-job-invalid', detail: 'StandardOutPath' });
+    expect(renderSystemdUnits({ ...base, StandardErrorPath: '/tmp/log\u007f' })).toMatchObject({ ok: false, reason: 'systemd-job-invalid', detail: 'StandardErrorPath' });
+    expect(renderSystemdUnits({ Label: LABEL, ProgramArguments: ['/bin/true'], QueueDirectories: ['/home/ada/inbox\tx'] })).toMatchObject({ ok: false, reason: 'systemd-job-invalid', detail: 'QueueDirectories' });
+    expect(renderSystemdUnits({ ...base, WorkingDirectory: '/home/ada/plain repo' }).ok).toBe(true);
   });
 
   it('quotes an argument and a value systemd would otherwise split or expand', () => {

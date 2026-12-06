@@ -8,19 +8,29 @@
 // build it. The release workflow builds the macOS binaries and writes one
 // manifest beside them: the version, the payload contract the binaries speak
 // and a SHA-256 per target. `bots ui --download` reads the same manifest
-// through this file and installs a binary only when the manifest holds a
-// valid checksum for this machine's target, the bytes match it and the
-// contract matches the CLI's, so a swapped asset or a stale release never
-// lands. The workflow checks each asset with the same verify call before it
-// publishes. This file needs nothing but Node, because the ui verb never
-// loads the runtime.
+// through this file and installs a binary only when three checks pass.
+//
+// - The contract check keeps out a release built for another payload contract.
+// - The SHA-256 check catches a corrupted download or one asset swapped on its
+//   own. It cannot catch a compromised release: the manifest comes from the
+//   same release, so whoever can replace the binary can replace the manifest.
+// - The build attestation, checked with `gh attestation verify` against this
+//   repository and its release workflow, is what ties the bytes to a build
+//   that workflow ran. A binary it does not verify is never installed or made
+//   executable, and a missing gh is a refusal, not a skip.
+//
+// The workflow checks each asset with the same verify call before it
+// publishes. This file needs nothing but Node and gh, because the ui verb
+// never loads the runtime.
 //
 // Usage:
 //   node bots-ui-release.cjs manifest --version <v> --contract <n> --commit <sha> --out <dir> <target>=<file>...
 //   node bots-ui-release.cjs verify --manifest <file> --asset <file> --target <target> --contract <n>
 
+const { spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 
 // ───────────────────────────────────────────────────────────────────
@@ -103,10 +113,17 @@ function verifyAsset(input) {
 // 3. DOWNLOAD
 // ───────────────────────────────────────────────────────────────────
 
+/** A read that ended somewhere other than https, which would let the manifest arrive in clear text. */
+class InsecureRedirect extends Error {}
+
 /** Read one release file from an https base or from a folder on disk, which a mirror or a test uses. */
 async function readRelease(base, name, fetchImpl) {
   if (/^https:\/\//.test(base)) {
-    const response = await (fetchImpl || fetch)(`${base.replace(/\/+$/, '')}/${name}`, { redirect: 'follow' });
+    const requested = `${base.replace(/\/+$/, '')}/${name}`;
+    const response = await (fetchImpl || fetch)(requested, { redirect: 'follow' });
+    // fetch follows a redirect from https to http without a word, so the address it ended on is checked.
+    const landed = typeof response.url === 'string' && response.url !== '' ? response.url : requested;
+    if (new URL(landed).protocol !== 'https:') throw new InsecureRedirect(`${name} was redirected to ${landed}, which is not https`);
     if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
     return Buffer.from(await response.arrayBuffer());
   }
@@ -114,10 +131,48 @@ async function readRelease(base, name, fetchImpl) {
   return fs.readFileSync(path.join(base, name));
 }
 
+function message(error) {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function readFailure(what, error) {
+  if (error instanceof InsecureRedirect) return refuse('ui-download-insecure', error.message);
+  return refuse('ui-download-failed', `${what} did not read: ${message(error)}`);
+}
+
 /**
- * Download the manifest and this target's binary, verify both and install the binary at dest.
- * The bytes land under a temp name beside dest and are renamed only once verified, so a
- * refusal leaves dest as it was.
+ * The attestation check `bots ui --download` makes: gh attestation verify on the file, scoped to
+ * the repository and signed by its release workflow. A missing gh refuses as unavailable and a
+ * failed verify refuses as failed; neither has a way around it.
+ */
+function ghAttestationVerifier(input) {
+  return (file) => {
+    const run = spawnSync(input.gh || 'gh', ['attestation', 'verify', file, '--repo', input.repo, '--signer-workflow', input.signerWorkflow], { encoding: 'utf8' });
+    if (run.error) {
+      if (run.error.code === 'ENOENT') return refuse('ui-attestation-unavailable', 'gh is not on PATH, so the build attestation cannot be checked; install the GitHub CLI and sign in with gh auth login');
+      return refuse('ui-attestation-unavailable', `gh did not run: ${message(run.error)}`);
+    }
+    if (run.status !== 0) {
+      const said = `${run.stderr || ''}${run.stdout || ''}`.trim().split('\n').filter(Boolean).pop() || `exit ${run.status}`;
+      return refuse('ui-attestation-failed', `gh attestation verify did not verify the binary against ${input.signerWorkflow}: ${said}`);
+    }
+    return { ok: true };
+  };
+}
+
+function removeQuietly(target) {
+  try {
+    fs.rmSync(target, { recursive: true, force: true });
+  } catch {
+    // Best effort: the refusal already names the failure.
+  }
+}
+
+/**
+ * Download the manifest and this target's binary, check the contract and the SHA-256, check the
+ * build attestation on a private copy that is not executable and not at dest, and only then
+ * install the binary at dest. The bytes land under a temp name beside dest and are renamed once
+ * every check passed, so a refusal leaves dest as it was and a disk error leaves no staged file.
  */
 async function downloadAndVerify(input) {
   if (!TARGET_PATTERN.test(input.target)) return refuse('ui-release-target-missing', `no release target named ${input.target}`);
@@ -126,22 +181,46 @@ async function downloadAndVerify(input) {
   try {
     manifest = JSON.parse(String(await readRelease(input.base, MANIFEST_NAME, input.fetch)));
   } catch (error) {
-    return refuse('ui-download-failed', `the manifest did not read: ${error instanceof Error ? error.message : String(error)}`);
+    return readFailure('the manifest', error);
   }
   const shape = verifyAsset({ manifest, target: input.target, bytes: Buffer.alloc(0), contract: input.contract });
   if (!shape.ok && shape.reason !== 'ui-checksum-mismatch') return shape;
   try {
     bytes = await readRelease(input.base, assetName(input.target), input.fetch);
   } catch (error) {
-    return refuse('ui-download-failed', `the binary did not read: ${error instanceof Error ? error.message : String(error)}`);
+    return readFailure('the binary', error);
   }
   const checked = verifyAsset({ manifest, target: input.target, bytes, contract: input.contract });
   if (!checked.ok) return checked;
-  fs.mkdirSync(path.dirname(input.dest), { recursive: true });
+  if (typeof input.attest !== 'function') return refuse('ui-attestation-unavailable', 'no attestation check was given, so nothing is installed');
+
+  // gh verifies a file, so the bytes go to a private folder, owner-read only, never at dest.
+  let privateDir;
+  try {
+    privateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bots-ui-verify-'));
+    fs.writeFileSync(path.join(privateDir, assetName(input.target)), bytes, { mode: 0o600 });
+  } catch (error) {
+    if (privateDir) removeQuietly(privateDir);
+    return refuse('ui-install-failed', `the binary could not be staged for its attestation check: ${message(error)}`);
+  }
+  let attested;
+  try {
+    attested = input.attest(path.join(privateDir, assetName(input.target)));
+  } finally {
+    removeQuietly(privateDir);
+  }
+  if (!attested || attested.ok !== true) return attested && attested.reason ? attested : refuse('ui-attestation-failed', 'the attestation check did not pass');
+
   const staged = `${input.dest}.download-${process.pid}`;
-  fs.writeFileSync(staged, bytes, { mode: 0o755 });
-  fs.chmodSync(staged, 0o755);
-  fs.renameSync(staged, input.dest);
+  try {
+    fs.mkdirSync(path.dirname(input.dest), { recursive: true });
+    fs.writeFileSync(staged, bytes, { mode: 0o755 });
+    fs.chmodSync(staged, 0o755);
+    fs.renameSync(staged, input.dest);
+  } catch (error) {
+    removeQuietly(staged);
+    return refuse('ui-install-failed', `the verified binary could not be installed at ${input.dest}: ${message(error)}`);
+  }
   return { ok: true, value: { ...checked.value, path: input.dest } };
 }
 
@@ -201,6 +280,6 @@ function main(argv) {
   return 2;
 }
 
-module.exports = { MANIFEST_NAME, MANIFEST_SCHEMA, releaseTarget, assetName, buildManifest, verifyAsset, downloadAndVerify };
+module.exports = { MANIFEST_NAME, MANIFEST_SCHEMA, releaseTarget, assetName, buildManifest, verifyAsset, downloadAndVerify, ghAttestationVerifier };
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

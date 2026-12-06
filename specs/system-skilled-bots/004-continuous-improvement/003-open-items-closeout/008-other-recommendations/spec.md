@@ -31,7 +31,7 @@ contextType: "implementation"
 | **Phase** | 8 of 10 |
 | **Predecessor** | 007-terminal-visual-recommendations |
 | **Successor** | 009-docs-refresh |
-| **Handoff Criteria** | `validate.sh <child> --strict` prints `RESULT: PASSED`, every acceptance row but the review row and the publish row is Met, and `evidence/scenario-runs.md` holds a stub and an external row per new scenario |
+| **Handoff Criteria** | `validate.sh <child> --strict` prints `RESULT: PASSED`, every acceptance row is Met except the review row, the publish row (child 010, Q166) and the Linux CI row (the coordinator's draft PR, Q168), and `evidence/scenario-runs.md` holds a stub and an external row per new scenario |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -46,6 +46,7 @@ This is **Phase 8** of the open items close-out: the section 4 "Other" items of 
 **Dependencies**:
 - Child 003's `queue-property.vitest.ts` and the `fast-check` devDependency (4.2), already on the base.
 - Operator ruling Q142: 4.3 and 4.8 are built, and the first release publish waits for a yes (D6).
+- Operator rulings Q166 to Q168: the first publish is a yes, run in child 010 after the main merge; the release carries a build attestation that `bots ui --download` checks; the Linux CI row closes on a draft PR's CI run.
 
 **Deliverables**:
 - 4.1 a payload contract test, 4.3 the release workflow, manifest, verify path and `bots ui --download`, 4.4 the capability report, 4.6 the audit-only injection scan, 4.8 systemd user units behind the installer seam with a Linux CI job, and 4.9 the five-axes row.
@@ -84,7 +85,7 @@ $ git grep -n 'no reader yet' 35d301b310c -- .skilled/skills/system-skilled-bots
 
 ### In Scope
 - Hold the chat transcript, the conversation list and the inbox with grants to a frozen shape per payload contract and to the crate's samples (4.1).
-- Build the macOS release workflow, its checksum manifest and verify step, and `bots ui --download` behind one typed yes, stopping before the first publish (4.3).
+- Build the macOS release workflow, its checksum manifest and verify step, a build attestation per binary, and `bots ui --download` behind one typed yes, which checks the contract, the checksum and the attestation, stopping before the first publish (4.3, Q167).
 - Add a capability report that joins the catalog's test listings to vitest and cargo results (4.4).
 - Scan request text at enqueue and record warnings on the request, the record and `runs show`, refusing nothing (4.6).
 - Answer the installer's seam with systemd user units on Linux, golden-tested, with a Linux CI job (4.8), and place the project on the five harness axes (4.9).
@@ -92,7 +93,7 @@ $ git grep -n 'no reader yet' 35d301b310c -- .skilled/skills/system-skilled-bots
 ### Out of Scope
 - Item 4.5, the document corrections - child 009 owns it.
 - The crate halves of 4.1 and 4.7 - the crate lane is busy, so they are named for the coordinator.
-- The first real release publish - D6 and Q142 hold it for the operator's yes.
+- The first real release publish - Q166 runs it in child 010 after the main merge.
 - The "Do not adopt" rows of `fable-review.md` section 4: a self-updater, a Homebrew tap, a session-long approval, an own sandbox, a rollout trace and lifts from AGPL, GPL, BUSL or unlicensed trees - each keeps the reason the review gives.
 
 ### Files to Change
@@ -122,8 +123,8 @@ REQ ids run in one sequence across the P0 and P1 tables.
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
 | REQ-001 | 4.6: a request whose text trips a rule carries `injectionWarnings` on the request, the run record and `runs show`, and still runs | `npx vitest run tests/injection-scan.vitest.ts` passes after a recorded red, and BOT-180 passes on stub and pi |
-| REQ-002 | 4.8: on Linux the installer's seam installs systemd user units with `Persistent=true`, holds a first install with no unit and never calls root | `npx vitest run tests/systemd-backend.vitest.ts` passes after a recorded red, and BOT-181 passes on stub and pi |
-| REQ-003 | 4.3: `bots ui --download` installs a binary only when its SHA-256 matches the manifest for the machine and the contract matches, after one typed yes | `npx vitest run tests/ui-release.vitest.ts` passes after a recorded red, the local dry run installs a verified binary and refuses a tampered one, and BOT-182 passes |
+| REQ-002 | 4.8: on Linux the installer's seam installs systemd user units, holds a first install with no unit, never calls root, fires a schedule that restricts both day fields on either, as cron and launchd do, and refuses a control character before writing a unit | `npx vitest run tests/systemd-backend.vitest.ts` passes after the recorded reds, and BOT-181 passes on stub and pi |
+| REQ-003 | 4.3: `bots ui --download` installs a binary only after one typed yes and three checks: the contract, the SHA-256 against the manifest, and `gh attestation verify` against the release workflow on a private non-executable copy; gh missing or a failed verify refuses with exit 4 and no bypass | `npx vitest run tests/ui-release.vitest.ts` passes after the recorded reds, and BOT-182 passes on stub and pi |
 | REQ-004 | No install, release publish or push happens in this lane | `bots-ui-release.yml` publishes only on `workflow_dispatch` with `publish: true`, and the final message asks the operator |
 
 ### P1 - Required (complete OR user-approved deferral)
@@ -155,7 +156,7 @@ REQ ids run in one sequence across the P0 and P1 tables.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | A systemd host to prove the units on | Med | Golden units on every platform, a fake `systemctl` in tests and BOT-181, and the `bots-systemd` CI job with `systemd-analyze calendar` on Linux |
-| Risk | A published release asset swapped after the fact | High | The install checks each binary's SHA-256 against the manifest and the contract before the rename; the first publish waits for the operator |
+| Risk | A release replaced by someone with write access | High | The SHA-256 manifest comes from the same release, so it catches corruption or one swapped asset only. The build attestation, checked with `gh attestation verify --signer-workflow` before the binary is installed or made executable, is what catches a replaced release. The publish job alone holds write, id-token and attestation permissions |
 | Risk | The injection scan raises false alarms on real traffic | Low | Audit only: nothing is refused until the rate is measured |
 | Risk | A payload sample in the crate lags the runtime | Med | The lag is named exactly in `payload-shapes.json`, and the crate update is listed for the coordinator |
 <!-- /ANCHOR:risks -->
@@ -171,7 +172,7 @@ REQ ids run in one sequence across the P0 and P1 tables.
 - **NFR-P02**: `bots ui --download` loads no runtime module; it needs only Node.
 
 ### Security
-- **NFR-S01**: A downloaded binary is installed only after its SHA-256 matches the manifest for the machine and the release contract matches, and a refusal writes nothing.
+- **NFR-S01**: A downloaded binary is installed only after the contract, its SHA-256 and its build attestation pass; a refusal, a disk error or a redirect away from https writes nothing and leaves no staged file.
 - **NFR-S02**: Every systemd call is `systemctl --user`, and unit paths come from the account's home, never the shell's XDG variables.
 
 ### Reliability
@@ -183,7 +184,7 @@ REQ ids run in one sequence across the P0 and P1 tables.
 
 - Empty input: an empty request text trips no rule and the request carries no `injectionWarnings` key; a catalog run with no results reads every feature `not run` and exits 0.
 - Maximum input: a release manifest with no entry for the machine refuses `ui-release-target-missing`; a drain inbox that keeps a waiting request makes the systemd drain service sleep out its 60-second throttle before the path unit fires again.
-- Failure path: a tampered binary exits 4 with `ui-checksum-mismatch` and nothing installed; a typed yes read before input arrives waits out `EAGAIN` instead of failing.
+- Failure path: a tampered binary exits 4 with `ui-checksum-mismatch`, a failed attestation with `ui-attestation-failed` and a missing gh with `ui-attestation-unavailable`, each with nothing installed; a typed yes read before input arrives waits out `EAGAIN` instead of failing; a newline in a unit value refuses `systemd-job-invalid`.
 <!-- /ANCHOR:edge-cases -->
 
 <!-- ANCHOR:complexity -->
@@ -200,8 +201,8 @@ REQ ids run in one sequence across the P0 and P1 tables.
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
 
-- May the first real release publish run (`Bots UI Release` with `publish: true`)? Held for the operator under D6 and Q142.
-- Should the release also carry a GitHub artifact attestation, checked with `gh attestation verify`? Not built: the manifest checksum is the Herdr pattern Fable named.
+- The first real release publish: answered yes by Q166, run in child 010 after the main merge.
+- The build attestation: built by Q167; `gh attestation verify` against the release workflow is required for a download.
 <!-- /ANCHOR:questions -->
 
 ---
