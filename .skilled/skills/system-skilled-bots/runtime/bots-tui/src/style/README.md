@@ -133,7 +133,7 @@ A part names the plane and never a colour. `Look::on(surface)` returns the look 
 
 A surface draws only where the terminal can hold a background: at 256 colours and at truecolor, never at the 16-colour tier, under Mono or in an `--ascii` frame. Where it does not draw, the frame keeps the style it had.
 
-A terminal can report either background at start, so both pair sets ship with the sheet, one for each polarity. The start asks for it with an OSC 11 query and waits up to 200 ms for the answer before the first frame. A reply whose luminance is 0.18 or above picks the light pairs, a page below that picks the dark ones and silence picks dark. A reply that misses the window is swallowed rather than typed into the screen. A terminal that answered is asked again every three seconds, and each answer redraws the frame for the polarity it names. `BOTS_NO_BG_QUERY=1` skips the query, and `--theme dark` or `--theme light` overrides what the terminal reported.
+A terminal can report either background at start, so both pair sets ship with the sheet, one for each polarity. The start asks for it with an OSC 11 query and waits up to 200 ms for the answer before the first frame. A reply whose luminance is 0.18 or above picks the light pairs, a page below that picks the dark ones and silence picks dark. A reply that misses the window is swallowed rather than typed into the screen. Under the same conditions the screen turns on the terminal's mode-2031 colour-scheme reports, and each report redraws the frame for the polarity it names, keeping the start-up page where it lies on that side. `BOTS_NO_BG_QUERY=1` skips the query, and `--theme dark` or `--theme light` overrides what the terminal reported.
 
 ### 3.4 Tiers, backgrounds and Mono
 

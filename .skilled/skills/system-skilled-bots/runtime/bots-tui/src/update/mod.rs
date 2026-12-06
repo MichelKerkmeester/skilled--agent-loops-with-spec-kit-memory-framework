@@ -247,11 +247,11 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
             on_resize(state, cols, rows);
             Vec::new()
         }
-        // A theme named at start is the operator's choice, so a reported background changes
-        // nothing under it.
-        Msg::Background { page } => {
+        // A theme named at start is the operator's choice, so a reported scheme changes nothing
+        // under it.
+        Msg::ColorScheme { dark } => {
             if state.launch_theme == crate::style::look::ThemeName::System {
-                state.live_page = Some(page);
+                state.live_dark = Some(dark);
             }
             Vec::new()
         }

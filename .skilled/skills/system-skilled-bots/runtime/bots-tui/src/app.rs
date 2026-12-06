@@ -20,7 +20,6 @@ use ratatui::Terminal;
 use crate::cli::Program;
 use crate::data::{ChatWorker, ThreadGuard, Worker};
 use crate::event::EventSource;
-use crate::ids::EpochMs;
 use crate::ids::ItemId;
 use crate::keys::Key;
 use crate::notify_osc::OscBackend;
@@ -72,12 +71,7 @@ pub struct App<'t, B: Backend> {
     last_click: Option<(Instant, u16, u16, u8)>,
     /// The synchronized-output bracket each frame is drawn inside, absent on a test terminal.
     bracket: Option<crate::terminal::Bracket>,
-    /// When the next live background probe is due, on the screen's clock.
-    next_probe: EpochMs,
 }
-
-/// How often a screen that follows the terminal's background asks for it again.
-const GROUND_PROBE_MS: EpochMs = 3_000;
 
 /// What a start asked the bell for: a notice for each new waiting item under `--bell`, and one
 /// for each failed run as well under `--bell-failed`.
@@ -166,7 +160,6 @@ impl<'t, B: Backend> App<'t, B> {
                 "xdg-open".to_string()
             }],
             bracket: None,
-            next_probe: 0,
         }
     }
 
@@ -292,11 +285,7 @@ impl<'t, B: Backend> App<'t, B> {
 
     /// Reduces one message, hands off its effects and reports a quit.
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
-        let ticked = matches!(msg, Msg::Tick { .. });
         let effects = crate::update::update(&mut self.state, msg);
-        if ticked {
-            self.probe_ground();
-        }
         // The event source ticks faster only while the working mark moves, so the flag follows
         // every message that can start or end a send.
         // A still screen draws no steps, so it never asks for them.
@@ -635,23 +624,6 @@ impl<'t, B: Backend> App<'t, B> {
     ///
     /// The count is compared with the one the title already names, so the start write of `bots`
     /// is not repeated by a first read that finds nothing open.
-    /// Asks the terminal for its background once the probe is due, on a screen that follows it.
-    ///
-    /// The key loop is told before the question goes out, so the answer, which crossterm reports as
-    /// key presses, is recognised and never typed. The write goes between frames on the loop's own
-    /// thread, so it never lands inside a frame's escapes.
-    fn probe_ground(&mut self) {
-        if !self.opts.follow_ground || self.state.now < self.next_probe {
-            return;
-        }
-        self.next_probe = self.state.now + GROUND_PROBE_MS;
-        crate::event::probe_sent();
-        let _ = self
-            .out
-            .write_all(crate::terminal::BG_PROBE)
-            .and_then(|()| self.out.flush());
-    }
-
     fn retitle(&mut self) {
         let Some(after) = self.state.open_count else {
             return;

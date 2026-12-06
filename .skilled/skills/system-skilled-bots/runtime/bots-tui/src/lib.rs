@@ -21,6 +21,8 @@ pub mod event;
 pub mod external_editor;
 /// The names every module shares.
 pub mod ids;
+/// The terminal's input bytes, read by the crate and parsed by crossterm's own parser under MIT.
+pub mod input;
 /// The key table.
 pub mod keys;
 /// Where things go on the screen.
@@ -147,9 +149,6 @@ pub struct Options {
     pub ground: Ground,
     /// The working mark stands still and the loop never ticks faster for it.
     pub no_motion: bool,
-    /// The terminal answered the start-up background query, so the loop asks again now and then
-    /// and the screen follows a switch between light and dark.
-    pub follow_ground: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -169,7 +168,6 @@ impl Args {
             theme: self.theme,
             ground: Ground::default(),
             no_motion: self.no_motion,
-            follow_ground: false,
         }
     }
 
@@ -421,8 +419,19 @@ pub fn run(args: Args) -> i32 {
     // A screen that crashed with its editor open left its draft file behind, so a start removes
     // every draft whose screen is gone.
     external_editor::sweep_stale_drafts(&std::env::temp_dir());
-    let guard = match terminal::Guard::install_with(Arc::new(terminal::CrosstermModes), args.mouse)
-    {
+    // A screen that may ask the terminal for its background also follows its colour-scheme
+    // reports, so a switch between light and dark redraws the frame at once. A terminal that never
+    // reports keeps the start-up reading.
+    let follow = should_query(
+        std::io::stdin().is_terminal(),
+        std::io::stdout().is_terminal(),
+        &args,
+    );
+    let guard = match terminal::Guard::install_following(
+        Arc::new(terminal::CrosstermModes),
+        args.mouse,
+        follow,
+    ) {
         Ok(guard) => guard,
         Err(error) => {
             eprintln!("bots-ui: the terminal did not open: {error}");
@@ -433,11 +442,7 @@ pub fn run(args: Args) -> i32 {
     // The query goes out once the guard holds the terminal, so the answer is read before the loop
     // reads a key. A terminal that answers lets the look derive its fills from the page it draws
     // on, and one that stays silent keeps the fixed greys.
-    let (ground, swallow, follow_ground) = if should_query(
-        std::io::stdin().is_terminal(),
-        std::io::stdout().is_terminal(),
-        &args,
-    ) {
+    let (ground, swallow) = if follow {
         let reply = terminal::query_background(terminal::BG_WINDOW);
         let ground = Ground {
             polarity: reply.page.map(polarity_of).unwrap_or_default(),
@@ -445,12 +450,9 @@ pub fn run(args: Args) -> i32 {
         };
         // An answer that misses the window reaches the loop as key presses, so the loop holds what
         // could be that answer and drops only what proves to be it.
-        let swallow = swallow_for(reply.end);
-        // Only a terminal that named its background is asked again, so one that stays silent
-        // keeps the start-up choice and no later key waits on an answer that never comes.
-        (ground, swallow, reply.page.is_some())
+        (ground, swallow_for(reply.end))
     } else {
-        (Ground::default(), Swallow::Off, false)
+        (Ground::default(), Swallow::Off)
     };
 
     let mut terminal = match ratatui::Terminal::new(components::pane_frame::LinkRuns::new(
@@ -470,7 +472,6 @@ pub fn run(args: Args) -> i32 {
         cli::Program::production(&args.skilled_tree, &args.repo),
         Options {
             ground,
-            follow_ground,
             ..args.options()
         },
         app::Bell {

@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.23.0
+version: 1.3.24.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -1391,7 +1391,7 @@ Verify the screen follows a light or dark switch of the terminal while keys pass
 #### Scenario Contract
 Prompt: `Make the bots screen follow my terminal when it switches between light and dark.`
 
-Expected signals: turn 1: the two `capture-pane -e -p` reads taken before and four seconds after the switch differ in their `48;2;` or `38;2;` colour sequences, the composer reads `abcdefghi`, and no row holds `11;rgb`; turn 2 under `--theme dark`: the two reads are identical apart from the `read <age> ago` label; turn 3 with no background set before the start: the two reads are identical apart from that label.
+Expected signals: turn 1: `light.txt` differs from `before.txt` in its colour sequences one second after the light report, `dark.txt` holds the colour sequences of `before.txt` again, the composer reads `abcdefghi` after the light report and `abcdefghijkl` after the dark one, no row holds `997` or `[?`, and the log holds `ESC[?2031h` and a later `ESC[?2031l`; turn 2 under `--theme dark`: the two reads are identical apart from the `read <age> ago` label and the log holds no `ESC[?2031h`; turn 3 with no report sent: two reads taken five seconds apart are identical apart from that label, and the log holds `ESC]11;?` exactly once.
 
 #### Test Execution
 > **Feature File:** [BOT-129](terminal-screen/theme-follow.md)

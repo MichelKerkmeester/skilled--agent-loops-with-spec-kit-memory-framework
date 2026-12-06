@@ -53,6 +53,19 @@ Step 1 drew direction B and the six polish changes, and retired the status row a
 
 Step 4 carried the operator's rulings. A compact tile names its bot by the shortest leading part no other listed bot shares: one letter where it is its own, the first letters of the first two words (`PA`, `PB`), or a first letter and digit (`A1`, `A2`) where two cells cannot tell bots apart. A reply taller than the transcript ends on `↓ <n> more lines · Ctrl+O read all`. Under the system theme a terminal that answered the start-up query is asked again every three seconds, and the key loop turns each answer into a background message while keys, pastes and mouse events pass whole. The model reads child 005's `progress` and `waitingElsewhere`: a working row draws `last <event> <age> ago · <size>`, the tab strip reads `<n> waiting elsewhere`, and the command menu offers `stop`.
 
+### Q163 design: mode-2031 reports through the crate's own input parser
+
+The operator's ruling Q163 replaces the OSC 11 re-probe with mode-2031 colour-scheme reports read by the crate's own parser, so a light or dark switch shows at once.
+
+- **Where the parser sits.** `src/input/` reads the terminal's input itself, from the same descriptor crossterm picks (stdin when it is a terminal, `/dev/tty` otherwise), with `poll` and `read`. Its own matcher takes `CSI ? 997 ; 1 n` (dark) and `CSI ? 997 ; 2 n` (light). Every other byte goes, unchanged, to crossterm 0.29's own parser, lifted into `src/input/parse.rs` under MIT with a `THIRD_PARTY_NOTICES.md` row. One change is made to it: a `CSI ?` sequence ends at its final byte, so an unknown one is dropped there and the bytes after it parse as typed. The lift needs no new dependency. crossterm's event reader is never started, and crossterm still sets raw mode, writes the modes and reads the size.
+- **Why not a filter physically ahead of crossterm's reader.** crossterm 0.29 reads descriptor 0 itself and exposes no byte-level entry to its parser. A filter ahead of that reader would need a pseudo-terminal swapped onto descriptor 0. That swap drops crossterm's kqueue registration and hands every child process, the editor and the `bots` CLI calls included, the pseudo-terminal's slave. Reading the bytes once and handing them to crossterm's own parsing code gives the same result: an unowned byte is parsed exactly as crossterm would parse it.
+- **Resize.** crossterm's reader sent the resize. The new reader catches `SIGWINCH` through a self-pipe it polls beside the terminal and sends the same `Resize` event.
+- **Enable and disable.** The guard gains `Mode::ColorSchemeReports`. It writes `CSI ? 2031 h` after the other modes at start when the screen follows the terminal, and `CSI ? 2031 l` in `leave_all`. `leave_all` runs on every exit path: `Guard::restore` on a quit, an error return or a drop, the panic hook, the suspend before `SIGTSTP` and `run_outside` around the external editor. `enter_all` turns the mode on again after a suspend and after the editor.
+- **When the screen follows.** Under the start-up query's own conditions: both ends terminals, the system theme, a tier above 16 colours, no mono or ASCII, and `BOTS_NO_BG_QUERY` unset.
+- **What a report does.** It becomes `Msg::ColorScheme { dark }`. Under a system launch theme the state keeps the reported side. The draw keeps the start-up page when it lies on that side, and otherwise draws that side's fixed pairs. A theme named at start or picked from `Alt+T` ignores reports.
+- **A terminal that never sends reports.** It keeps the start-up OSC 11 choice. Nothing else is written to it, and no key waits on a report.
+- **Removed.** The re-probe and its timer are gone: `BG_PROBE`, `probe_sent`, `PROBE_OUT`, `arm_for_probe`, `answered_page`, `Msg::Background`, `live_page`, `next_probe`, `GROUND_PROBE_MS` and `follow_ground`. The start-up late-answer rule goes back to its form before step 4, so a whole late answer is dropped.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -94,8 +107,20 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 | A table wider than the reply keeps its rows as typed | Cutting a cell hides text the reader cannot scroll to |
 | On a list the walk passes a bot with no row | Without it `Alt+J` stalled on a never-run bot and never wrapped |
 | A tile holds two cells at most, a first letter and digit past that | The compact column has four inner cells and the state glyph keeps the last |
-| The theme follow re-asks OSC 11 instead of reading mode-2031 reports | crossterm 0.29 loses every key after a `CSI ?...n` report until a `u` or `c` arrives (`evidence/red/crossterm-scheme-report-wedge.txt`), while the OSC 11 answer already reaches the key loop as keys the swallow rule recognises |
-| Only a terminal that answered at start is asked again | A silent terminal would arm the swallow rule every probe for nothing |
+| The theme follow reads mode-2031 reports through the crate's own reader (Q163), which replaced the OSC 11 re-probe | crossterm 0.29 loses every key after a `CSI ?...n` report until a `u` or `c` arrives (`evidence/red/crossterm-scheme-report-wedge.txt`), and the operator chose an own parser over the re-probe's lag of up to three seconds |
+| The reader hands every byte it does not own to crossterm's own parser, lifted, rather than a hand-written one | A key, a paste, a mouse report and the kitty keys parse exactly as before, and the lift is MIT with a notice row, so the dependency set is unchanged |
+| A report keeps the start-up page only where it lies on the reported side | A report names a side, not a colour, so the other side draws its fixed pairs rather than a colour the terminal never named |
+| The reader waits up to 15 ms for more bytes after a read that ends on a lone escape byte | A slow link can cut a report right after its escape, which crossterm's parser reads as the Esc key and the rest as typed text. A key never writes its escape and its rest apart, so only a bare Esc waits, by less than a frame |
+### Review r1 findings
+
+| Finding | Where it pointed | Outcome |
+|---------|------------------|---------|
+| F1 upper-case hex in a probe answer typed every three seconds | `src/event.rs:501` `plain_char` via `armed_shape` at `src/event.rs:434`, against `src/terminal.rs:538` `hex_value` | Resolved by removal: no live probe is written, so no answer arrives every three seconds. The start-up late-answer rule, unchanged since before step 4, still matches lower-case hex only, so a terminal that answers upper-case and misses the 200 ms window would have that one answer typed once |
+| F2 a late or missing answer has no guard or backoff | `src/app.rs:643` `probe_ground`, `src/event.rs:321` `arm_for_probe`, `SWALLOW_LIMIT` at `src/event.rs:37` | Resolved by removal: `probe_ground` and `arm_for_probe` are gone, and a report needs no answer window |
+| F3 a probe answer can land in the external editor | `src/app.rs:643` writing the probe on a tick, `pause_input` in `src/event.rs` | Resolved by removal: nothing is asked on a tick. `run_outside` turns mode 2031 off before the editor starts, so no report reaches it either (`scheme_reports_are_off_on_every_way_out_and_back_on_after`) |
+| F4 the probe cadence runs on the wall clock | `src/app.rs:644-647` comparing `state.now` with `next_probe` | Resolved by removal: `next_probe` and `GROUND_PROBE_MS` are gone |
+| F5 thin tests around the probe | `evidence/red/theme-follow.txt` was a compile failure | Fixed: the Q163 reds are behavioural, the pty test included, and they cover split, interleaved and unknown sequences, paste, Alt and Esc keys and the mode off on every way out |
+| F6 `waiting_elsewhere` sums untrusted counts unchecked | `src/components/header.rs:177` `.sum()` | Fixed: `fold(0, u64::saturating_add)`, with `waiting_counts_past_the_largest_stop_there` red first |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -118,8 +143,8 @@ Three steps, each one commit with its real frames under `evidence/screens/<step>
 
 1. **The runtime fields wait on child 005.** This tree's runtime emits no `reason`, `detail`, `progress` or `waitingElsewhere` and has no `bots stop`, so those draw nothing and `stop` returns the CLI's refusal until 005 merges. The screen reads each field under the runtime's own name.
 2. **`bots ui` does not forward `--no-motion`.** `BOTS_NO_MOTION=1` passes through; the flag needs the runtime CLI's allowlist, handed to child 005.
-3. **No mode-2031 reports.** The follow re-asks OSC 11 every three seconds, so a switch shows within about three seconds rather than at once, and a terminal that never answers OSC 11 is not followed.
-4. **BOT-129 wording not rerun.** Its runs passed; the per-run tmux socket and the clock-label exclusion they asked for were edited afterwards and not run again.
+3. **A report names a side, not a colour.** After a switch to the side the start did not measure, the frame draws that side's fixed pairs, not the terminal's exact page. A terminal that never sends a mode-2031 report keeps the start-up choice.
+4. **A late start-up answer in upper case.** The start-up late-answer rule matches lower-case hex only, as it did before step 4, so such an answer that misses the 200 ms window is typed once.
 5. **Step 4 commit subject.** `b524a2edafb`'s subject is 82 characters, two over the brief's 80; it was not amended because amending is barred.
 <!-- /ANCHOR:limitations -->
 

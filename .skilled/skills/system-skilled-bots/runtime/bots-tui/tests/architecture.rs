@@ -61,7 +61,8 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
     ),
     ("cli", &["ids", "model", "state", "lib"]),
     ("data", &["ids", "state", "cli"]),
-    ("event", &["ids", "keys", "state", "terminal"]),
+    ("event", &["ids", "keys", "state", "terminal", "input"]),
+    ("input", &[]),
     ("terminal", &[]),
     (
         "components",
@@ -108,6 +109,7 @@ const RATATUI_TABLE: &[(&str, Option<&str>)] = &[
     ("cli", None),
     ("data", None),
     ("event", None),
+    ("input", None),
     ("terminal", None),
 ];
 

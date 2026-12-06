@@ -244,9 +244,9 @@ pub struct State {
     pub theme: Option<ThemeName>,
     /// The theme `--theme` opened the screen in, which the theme list opens on until one is picked.
     pub launch_theme: ThemeName,
-    /// The background the terminal last reported while the screen runs, absent until a live probe
-    /// is answered, so the start-up reading stands until then.
-    pub live_page: Option<(u8, u8, u8)>,
+    /// Whether the colour scheme the terminal last reported while the screen runs is dark, absent
+    /// until a report arrives, so the start-up reading stands until then.
+    pub live_dark: Option<bool>,
     /// Colour is off whatever the theme, by `NO_COLOR`, `TERM=dumb`, a piped stdout or `--mono`,
     /// so the theme list offers Mono alone.
     pub colour_off: bool,
@@ -355,7 +355,7 @@ impl Default for State {
             file_lists_opened: 0,
             theme: None,
             launch_theme: ThemeName::System,
-            live_page: None,
+            live_dark: None,
             colour_off: false,
             themes: None,
             filters: Default::default(),

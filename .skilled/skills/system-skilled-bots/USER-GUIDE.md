@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.49.0
+version: 1.2.50.0
 ---
 
 # Skilled Bots User Guide
@@ -1386,7 +1386,7 @@ bots ui --ascii
 bots ui --theme light
 ```
 
-`dark` lifts the quiet text for a dark background, `light` darkens it and gives your own turn a light band, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. Under `system`, a terminal that answered the start-up background query is asked again every three seconds, so the screen follows a switch between light and dark within a few seconds of it. A terminal that did not answer keeps the start-up choice, and a theme named with `--theme` is never changed by what the terminal reports. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
+`dark` lifts the quiet text for a dark background, `light` darkens it and gives your own turn a light band, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. Under `system` the screen turns on the terminal's colour-scheme reports, mode 2031, and redraws for a switch between light and dark the moment the terminal reports it, while every key typed around the switch lands as typed. A terminal that never sends such a report keeps the start-up choice, and a theme named with `--theme`, or `dark`, `light` or `mono` picked with `Alt+T`, is never changed by what the terminal reports. The reports are turned off again on exit, around `Ctrl+G`'s editor and across `Ctrl+Z`. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
 
 The screen takes the mouse by default. `--no-mouse` leaves it to the terminal:
 

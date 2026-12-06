@@ -21,7 +21,7 @@ WINDOW_BLOCKED=0
 FAILED_SHOTS=0
 
 usage() {
-  printf 'usage: bash capture.sh --set step-1|step-2|step-3|step-4 [--only <nn>] [--no-window]\n' >&2
+  printf 'usage: bash capture.sh --set step-1|step-2|step-3|step-4|q163 [--only <nn>] [--no-window]\n' >&2
   exit 2
 }
 
@@ -354,6 +354,13 @@ run_shot() {
         ;;
       'background '*)
         tmux -L "$SOCK" set-option -p -t shot window-style "bg=${step#background }" || failed=1
+        ;;
+      # A mode-2031 colour-scheme report, written to the screen as a terminal sends it.
+      'report light')
+        tmux -L "$SOCK" send-keys -t shot -H 1b 5b 3f 39 39 37 3b 32 6e || failed=1
+        ;;
+      'report dark')
+        tmux -L "$SOCK" send-keys -t shot -H 1b 5b 3f 39 39 37 3b 31 6e || failed=1
         ;;
       'pause '*)
         sleep "${step#pause }" || failed=1

@@ -78,12 +78,13 @@ and findings belong here.
 | Step 2: fold, compact column, every defined bot | Done | `775d76dc1a2`; `evidence/screens/step-2/` |
 | Step 3: reasons, fresh weight, no motion, markdown blocks | Done | `6045d0e01d4`; `evidence/screens/step-3/`; suite 1122 passed |
 | Scenario runs | In Progress | `evidence/scenario-runs.md` |
+| Q163: mode-2031 follow through the crate's own parser, r1 F5 and F6 | Done | `evidence/red/scheme-report-*.txt`, `scheme-reports-guard.txt`, `waiting-count-overflow.txt` |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| 3.6 theme follow | Not built: it needs mode-2031 reports through crossterm's input; the DA1 end marker was already in place. |
+| 3.6 theme follow | Built under Q158 as an OSC 11 re-probe, then replaced under Q163: mode-2031 reports read through the crate's own input parser, with crossterm's parser lifted under MIT for every other byte. |
 | BOT-066 and BOT-076 external runs | Those scenarios define no external variant, so they record SKIP with that blocker. |
 | Suite count | 1122 against 1123 at `a727f995f8c`: 27 tests added, 28 removed with the retired frame, banner and status row. |
 <!-- /ANCHOR:log -->

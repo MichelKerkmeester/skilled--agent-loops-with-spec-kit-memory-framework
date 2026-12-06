@@ -85,10 +85,10 @@ pub enum Msg {
         /// The terminal's rows.
         rows: u16,
     },
-    /// The background colour the terminal reported in answer to a live probe.
-    Background {
-        /// The background as three channels.
-        page: (u8, u8, u8),
+    /// The terminal switched its colour scheme, reported under mode 2031.
+    ColorScheme {
+        /// The scheme is dark.
+        dark: bool,
     },
     /// The time.
     Tick {

@@ -2354,6 +2354,71 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
+/// A terminal that reports its colour scheme under mode 2031 gets the mode turned on at start and
+/// off at exit. A light report written together with keys, and a dark report split across two
+/// writes, each redraw the frame, and every key typed around them lands in the draft as typed,
+/// with no byte of a report typed into it.
+#[test]
+fn scheme_reports_retheme_the_frame_and_lose_no_key() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-scheme-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+    let dark_colours = colour_sgr(&after(&session.output, 0));
+
+    let light_from = written(&session.output);
+    press(&mut session.keys, b"\x1b[?997;2nab");
+    wait_screen(&session.output, "\u{276f} ab", Duration::from_secs(10));
+    press(&mut session.keys, b"\x1b[?99");
+    std::thread::sleep(Duration::from_millis(30));
+    press(&mut session.keys, b"7;1n");
+    press(&mut session.keys, b"cd");
+    let rows = wait_screen(&session.output, "\u{276f} abcd", Duration::from_secs(10));
+    assert!(
+        !rows
+            .iter()
+            .any(|row| row.contains("997") || row.contains("[?")),
+        "a report was typed into the screen:\n{}",
+        rows.join("\n")
+    );
+    let light_colours = colour_sgr(&after(&session.output, light_from));
+    assert!(
+        light_colours
+            .iter()
+            .any(|colour| !dark_colours.contains(colour)),
+        "the light report drew no colour the dark frame had not drawn"
+    );
+
+    let bytes = quit_and_read(session);
+    let on = find(&bytes, b"\x1b[?2031h").unwrap_or_else(|| {
+        panic!(
+            "the screen never turned scheme reports on. Captured bytes:\n{}",
+            String::from_utf8_lossy(&bytes)
+        )
+    });
+    let off = bytes
+        .windows(8)
+        .rposition(|window| window == b"\x1b[?2031l")
+        .expect("the screen turned scheme reports off at exit");
+    assert!(
+        on < off,
+        "the reports are turned off after they are turned on"
+    );
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
 /// A terminal without bracketed paste sends a paste as a run of keys in one write. The loop takes
 /// the run as one paste, so its carriage return adds a line to the draft and sends nothing.
 #[test]

@@ -1,0 +1,3 @@
+01	follow-dark-100x30	100	30	-	-	-	no	abc	ground #1e1e1e ; wait Message archive ; key Enter ; type abc
+02	follow-light-100x30	100	30	-	-	-	no	abcdefghi	ground #1e1e1e ; wait Message archive ; key Enter ; type abc ; report light ; type def ; paste ghi ; pause 1
+03	follow-dark-again-100x30	100	30	-	-	-	no	abcdefghijkl	ground #1e1e1e ; wait Message archive ; key Enter ; type abc ; report light ; type def ; paste ghi ; pause 1 ; report dark ; type jkl ; pause 1

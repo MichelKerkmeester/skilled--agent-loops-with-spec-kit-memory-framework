@@ -310,6 +310,40 @@ Copyright (c) 2016-2022 Florian Dehau
 Copyright (c) 2023-2025 The Ratatui Developers
 ```
 
+## Terminal input parser
+
+`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/input/parse.rs` lifts the byte parser from crossterm, by Timon and the crossterm contributors, at `src/event/sys/unix/parse.rs` of crossterm 0.29.0 as published on crates.io. The loop in `src/input/mod.rs` that feeds it one byte at a time follows the `Parser` of `src/event/source/unix/mio.rs` in the same release.
+
+What was lifted is `parse_event` and every function it calls, from the escape and control bytes through the CSI keys, the kitty keyboard protocol, the three mouse encodings, bracketed paste and UTF-8, with the source's tests.
+
+What changed: a licence header, a statement of changes and the crate's section banners were added. The imports name `crossterm::event`, the internal event type is declared in the file, the raw-mode check reads crossterm's public `is_raw_mode_enabled` and the `bracketed-paste` feature gates were dropped. The parse error is built with `io::Error::other`, the file is laid out by the crate's rustfmt, and two comments drop the upstream issue number they cited. One behaviour changed: a `CSI ?` sequence ends at its final byte, where the source held every one but `u` and `c` open and lost the keys after it. The reader that feeds the parser, the mode-2031 report matcher ahead of it, the resize pipe and the short wait after a read that ends on a lone escape byte were written fresh for this crate.
+
+The licence is MIT. The full text follows, copied verbatim from the source project's `LICENSE` file.
+
+```text
+MIT License
+
+Copyright (c) 2019 Timon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Orca
 
 `.skilled/skills/system-skilled-bots/runtime/bots-tui` takes its look from Orca, by Lovecast Inc., read at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe`. The file names below are names in that project.

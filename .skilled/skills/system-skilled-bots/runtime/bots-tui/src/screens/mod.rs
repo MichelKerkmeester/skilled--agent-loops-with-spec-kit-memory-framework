@@ -55,12 +55,20 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
         return;
     }
     let mut theme = Theme::new(opts);
-    // A background the terminal reported while the screen runs replaces the start-up reading, so
-    // a terminal that switches between light and dark is followed.
-    if let Some(page) = state.live_page {
+    // A scheme the terminal reported while the screen runs picks the side the frame draws on, so a
+    // switch between light and dark is followed at once. The start-up page stays where it lies on
+    // that side, and the side's fixed pairs stand in where it does not.
+    if let Some(dark) = state.live_dark {
+        let polarity = match dark {
+            true => crate::style::look::Polarity::Dark,
+            false => crate::style::look::Polarity::Light,
+        };
         theme.ground = crate::style::look::Ground {
-            polarity: crate::style::look::polarity_of(page),
-            page: Some(page),
+            polarity,
+            page: theme
+                .ground
+                .page
+                .filter(|page| crate::style::look::polarity_of(*page) == polarity),
         };
     }
     // A theme picked from the list replaces the one the screen opened with, and a forced mono

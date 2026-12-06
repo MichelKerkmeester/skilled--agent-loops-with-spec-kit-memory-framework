@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.47.0
+version: 1.0.48.0
 ---
 
 # Bots Terminal Screen
@@ -421,7 +421,7 @@ The pairs draw only at 256 colours and at 24-bit. A 16-colour frame, a mono fram
 
 At start the screen asks the terminal for its background colour with an OSC 11 query and waits up to 200 ms for the reply before it draws the first frame. It asks only when stdin and stdout are both a terminal, the look is not mono and the tier is 256 colours or truecolor, and it never asks under `--ascii`.
 
-A reply of luminance 0.18 or above picks the light pairs, and a reply below it or silence picks the dark pairs. A reply that lands after the window is swallowed. `BOTS_NO_BG_QUERY=1` skips the query and its wait, and with no `--theme` named the fixed dark pairs stand. `--theme dark` and `--theme light` name the polarity and skip the query too.
+A reply of luminance 0.18 or above picks the light pairs, and a reply below it or silence picks the dark pairs. A reply that lands after the window is swallowed. Under the same conditions the screen turns on mode 2031, so a terminal that reports its colour scheme redraws the frame for a light or dark switch at once, and a terminal that never reports keeps the start-up choice. `BOTS_NO_BG_QUERY=1` skips the query and its wait, and with no `--theme` named the fixed dark pairs stand. `--theme dark` and `--theme light` name the polarity and skip the query too.
 
 ### Links in the Frame
 

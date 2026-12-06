@@ -180,7 +180,7 @@ pub fn waiting_elsewhere(state: &State) -> u64 {
             .waiting_elsewhere
             .iter()
             .map(|other| other.waiting)
-            .sum()
+            .fold(0, u64::saturating_add)
     })
 }
 
@@ -350,6 +350,28 @@ mod tests {
         assert!(bar(&state, 120).0.contains("3 waiting elsewhere"));
         state.status.rows.stale = true;
         assert!(right_text(&state).0.starts_with("stale"));
+    }
+
+    /// Counts whose sum passes the largest count a payload can hold stop at that largest count
+    /// rather than overflowing, so a malformed payload never takes the screen down.
+    #[test]
+    fn waiting_counts_past_the_largest_stop_there() {
+        use crate::model::{CheckoutScope, WaitingElsewhere};
+        let mut state = mockup(Tab::Activity);
+        state.status.rows.checkout = Some(CheckoutScope {
+            waiting_elsewhere: vec![
+                WaitingElsewhere {
+                    identity: "other/one".to_string(),
+                    waiting: u64::MAX,
+                },
+                WaitingElsewhere {
+                    identity: "other/two".to_string(),
+                    waiting: 2,
+                },
+            ],
+            ..CheckoutScope::default()
+        });
+        assert_eq!(waiting_elsewhere(&state), u64::MAX);
     }
 
     /// The bar's one row at a width and the warning it could not hold.

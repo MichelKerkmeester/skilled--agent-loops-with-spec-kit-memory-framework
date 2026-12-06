@@ -1,0 +1,20 @@
+$ cargo test --locked --lib components::header::tests::waiting_counts_past_the_largest_stop_there
+
+running 1 test
+test components::header::tests::waiting_counts_past_the_largest_stop_there ... FAILED
+
+failures:
+
+---- components::header::tests::waiting_counts_past_the_largest_stop_there stdout ----
+
+thread 'components::header::tests::waiting_counts_past_the_largest_stop_there' (294274611) panicked at /rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/iter/traits/accum.rs:204:1:
+attempt to add with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    components::header::tests::waiting_counts_past_the_largest_stop_there
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

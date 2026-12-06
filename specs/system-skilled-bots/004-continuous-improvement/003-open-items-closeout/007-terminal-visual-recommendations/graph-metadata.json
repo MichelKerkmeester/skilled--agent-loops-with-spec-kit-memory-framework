@@ -45,17 +45,17 @@
       "evidence/red-runs.md",
       "evidence/scenario-runs.md",
       "evidence/red/crossterm-scheme-report-wedge.txt",
+      "evidence/red/theme-follow.txt",
       ".skilled/bin/bots.cjs",
       "evidence/red/compact-tile-prefix.txt",
       "evidence/red/more-below-marker.txt",
       "evidence/red/progress-and-elsewhere-fields.txt",
-      "evidence/red/theme-follow.txt",
+      "evidence/red/waiting-count-overflow.txt",
       ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/fold.rs",
       "evidence/red/activity-fold.txt",
       "evidence/red/compact-column-and-defined-bots.txt",
       "evidence/red/walk-skips-rowless-bot.txt",
-      "evidence/red/reasons-and-done-weight.txt",
-      "evidence/red/no-motion.txt"
+      "evidence/red/reasons-and-done-weight.txt"
     ],
     "entities": [
       {
@@ -113,6 +113,12 @@
         "source": "derived"
       },
       {
+        "name": "theme-follow.txt",
+        "kind": "file",
+        "path": "evidence/red/theme-follow.txt",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
@@ -137,9 +143,9 @@
         "source": "derived"
       },
       {
-        "name": "theme-follow.txt",
+        "name": "waiting-count-overflow.txt",
         "kind": "file",
-        "path": "evidence/red/theme-follow.txt",
+        "path": "evidence/red/waiting-count-overflow.txt",
         "source": "derived"
       },
       {
@@ -173,12 +179,6 @@
         "source": "derived"
       },
       {
-        "name": "no-motion.txt",
-        "kind": "file",
-        "path": "evidence/red/no-motion.txt",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The screen drew five bands with no edges between its parts, counted one question in three places and lost the bots column on every laptop width below 132 columns",
     "created_at": "2026-12-05T14:20:22Z",
-    "last_save_at": "2026-12-05T23:55:13.834Z",
+    "last_save_at": "2026-12-06T04:57:45.447Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1b01df7610d036779cd34e22913c24dd35674475ca8ddfa3e6f2ff87afc19120",
+    "source_fingerprint": "sha256:6bf1ec6f40b3ebe1e7ca34f442fa6d2fd73ed98b65e463e243c74bb0560e445d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "dcf2a8ee0acd768ce815bcacda67d9e37978238dc2c29f860cdec2cb5a39f2cb",
+      "spec.md": "670d462ec816b941f6e89d302bd404df7fbbe75890232da71a6a9a10229d2032",
       "plan.md": "f385f6191f7720b78f1078bb3bc29f919d08a3d24dcd89b81cb17d43e53acd6b",
-      "tasks.md": "6bc9428d7c6c64741766a2144dd7d285110a315c821d0ecbdc2c128646c67198",
-      "implementation-summary.md": "ae77be1b27910eb12b0822ba4c879219bd96136a27c4e4d7eea71fed824884a4"
+      "tasks.md": "039c05bb8a9b8bd28f2b69b45f52b4d4904919ac41a045c874144b01cce3c4e9",
+      "implementation-summary.md": "25415ff970227981f3f69b988ea1f814c0c9393952588a2469fded3aad74aeb7"
     },
     "last_active_at": null
   }

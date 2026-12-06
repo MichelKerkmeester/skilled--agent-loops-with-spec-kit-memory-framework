@@ -32,6 +32,9 @@ static STDOUT_TERMINAL: OnceLock<bool> = OnceLock::new();
 /// Whether the installed guard captures the mouse, so every leave turns capture off and a return
 /// from a suspend turns it on again. Without `--mouse` it stays false and capture is never on.
 static MOUSE: AtomicBool = AtomicBool::new(false);
+/// Whether the installed guard turned colour-scheme reports on, so every leave turns them off and
+/// a return turns them on again. Off unless the screen follows the terminal's theme.
+static SCHEME: AtomicBool = AtomicBool::new(false);
 /// Whether a frame's bracket is open, so a leave that interrupts a draw closes it first and a clean
 /// leave writes no stray close.
 static SYNC_OPEN: AtomicBool = AtomicBool::new(false);
@@ -48,6 +51,12 @@ pub const BG_WINDOW: Duration = Duration::from_millis(200);
 
 /// The escape that opens a background colour reply, which is the one the query asks for.
 const BG_REPLY_PREFIX: &[u8] = b"\x1b]11;rgb:";
+
+/// The sequence that turns the terminal's colour-scheme reports, mode 2031, on.
+pub const SCHEME_REPORTS_ON: &[u8] = b"\x1b[?2031h";
+
+/// The sequence that turns the terminal's colour-scheme reports off.
+pub const SCHEME_REPORTS_OFF: &[u8] = b"\x1b[?2031l";
 
 /// The escape that opens a primary device attributes reply, which closes what a start will hear.
 const DA_REPLY_PREFIX: &[u8] = b"\x1b[?";
@@ -77,6 +86,9 @@ pub enum Mode {
     /// Synchronized output, opened before a frame is drawn and closed after it, so the terminal
     /// shows the frame whole rather than half painted.
     SyncUpdate,
+    /// Colour-scheme reports, mode 2031, so the terminal says when it switches between light and
+    /// dark. On only while the screen follows the terminal's theme.
+    ColorSchemeReports,
 }
 
 /// The terminal mode calls the guard makes.
@@ -208,6 +220,16 @@ impl Modes for CrosstermModes {
             (Mode::SyncUpdate, false) => {
                 write_sync_bracket(&mut std::io::stdout(), on, stdout_is_terminal())
             }
+            // crossterm has no command for mode 2031, so the two sequences are written raw.
+            (Mode::ColorSchemeReports, on) => {
+                let mut out = std::io::stdout();
+                out.write_all(if on {
+                    SCHEME_REPORTS_ON
+                } else {
+                    SCHEME_REPORTS_OFF
+                })?;
+                out.flush()
+            }
         }
     }
 }
@@ -220,7 +242,12 @@ fn leave_all(modes: &dyn Modes) {
     if SYNC_OPEN.swap(false, Ordering::SeqCst) {
         let _ = modes.set(Mode::SyncUpdate, false);
     }
-    // Capture is the last mode on, so it is the first one off, and only when it was turned on.
+    // The reports are the last mode on, so they are the first one off, and only when they were
+    // turned on, so no report reaches a shell or an editor that would type it.
+    if SCHEME.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::ColorSchemeReports, false);
+    }
+    // Capture is on after the rest, so it goes off before them, and only when it was turned on.
     if MOUSE.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::MouseCapture, false);
     }
@@ -268,7 +295,22 @@ impl Guard {
     ///
     /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
     pub fn install_with(modes: Arc<dyn Modes>, mouse: bool) -> std::io::Result<Guard> {
+        Guard::install_following(modes, mouse, false)
+    }
+
+    /// Turns the modes on as `install_with` does, and colour-scheme reports last when `scheme` is
+    /// set, and returns the guard that turns them all off.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
+    pub fn install_following(
+        modes: Arc<dyn Modes>,
+        mouse: bool,
+        scheme: bool,
+    ) -> std::io::Result<Guard> {
         MOUSE.store(false, Ordering::SeqCst);
+        SCHEME.store(false, Ordering::SeqCst);
         SYNC_OPEN.store(false, Ordering::SeqCst);
         for mode in [
             Mode::Raw,
@@ -288,6 +330,15 @@ impl Guard {
             if let Err(error) = modes.set(Mode::MouseCapture, true) {
                 leave_all(modes.as_ref());
                 MOUSE.store(false, Ordering::SeqCst);
+                return Err(error);
+            }
+        }
+        if scheme {
+            SCHEME.store(true, Ordering::SeqCst);
+            if let Err(error) = modes.set(Mode::ColorSchemeReports, true) {
+                leave_all(modes.as_ref());
+                MOUSE.store(false, Ordering::SeqCst);
+                SCHEME.store(false, Ordering::SeqCst);
                 return Err(error);
             }
         }
@@ -329,6 +380,7 @@ impl Guard {
         if !self.restored.swap(true, Ordering::SeqCst) {
             leave_all(self.modes.as_ref());
             MOUSE.store(false, Ordering::SeqCst);
+            SCHEME.store(false, Ordering::SeqCst);
         }
 
         let mut active = match ACTIVE.lock() {
@@ -421,7 +473,8 @@ pub fn run_outside<T>(f: impl FnOnce() -> T) -> T {
     out
 }
 
-/// Turns every mode on again after a stop, capture last and only when the guard turned it on.
+/// Turns every mode on again after a stop, capture and then the scheme reports last, each only
+/// when the guard turned it on.
 ///
 /// The shell may have changed the modes while the screen was stopped, so every mode is set again
 /// in the order the guard installs them, and one failure cannot skip the rest.
@@ -438,6 +491,9 @@ fn enter_all(modes: &dyn Modes) {
     }
     if MOUSE.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::MouseCapture, true);
+    }
+    if SCHEME.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::ColorSchemeReports, true);
     }
 }
 
@@ -650,11 +706,6 @@ pub fn scan_bg_window(bytes: &[u8]) -> BgReply {
     };
     BgReply { page, end }
 }
-
-/// The live probe: the background query alone, which the screen's loop writes between frames. The
-/// key loop recognises its answer among the keys crossterm reports, so no read window is needed and
-/// no key is dropped.
-pub const BG_PROBE: &[u8] = b"\x1b]11;?\x1b\\";
 
 /// Writes the start-up query in full, giving up at the first error so a terminal that refuses the
 /// write costs no wait.
@@ -1006,6 +1057,65 @@ mod tests {
             assert_eq!(back, installed, "mouse {mouse}");
             drop(guard);
         }
+    }
+
+    /// Under the follow the guard turns scheme reports on after the other modes and off before
+    /// them on a quit, around the editor, across a stop and on a panic, and turns them on again
+    /// once the screen has the terminal back. Without the follow it never names them.
+    #[test]
+    fn scheme_reports_are_off_on_every_way_out_and_back_on_after() {
+        let _serial = serial();
+        let reports = |entries: &[(Mode, bool)]| -> Vec<bool> {
+            entries
+                .iter()
+                .filter(|(mode, _)| *mode == Mode::ColorSchemeReports)
+                .map(|(_, on)| *on)
+                .collect()
+        };
+        clear_active();
+        let modes = Arc::new(RecordingModes::new(None));
+        let dyn_modes: Arc<dyn Modes> = modes.clone();
+        let guard = Guard::install_following(dyn_modes, false, true).unwrap();
+        assert_eq!(
+            modes.entries().last(),
+            Some(&(Mode::ColorSchemeReports, true)),
+            "the reports go on last"
+        );
+        run_outside(|| ());
+        assert_eq!(reports(&modes.entries()), vec![true, false, true]);
+        leave_all(modes.as_ref());
+        assert_eq!(
+            modes.entries()[modes.entries().len() - 7],
+            (Mode::ColorSchemeReports, false),
+            "the reports go off before the other modes"
+        );
+        enter_all(modes.as_ref());
+        assert_eq!(
+            reports(&modes.entries()),
+            vec![true, false, true, false, true]
+        );
+        let result = std::panic::catch_unwind(|| panic!("guard test panic"));
+        assert!(result.is_err());
+        assert_eq!(reports(&modes.entries()).last(), Some(&false));
+        drop(guard);
+        assert_eq!(
+            reports(&modes.entries()),
+            vec![true, false, true, false, true, false]
+        );
+
+        clear_active();
+        let quit = Arc::new(RecordingModes::new(None));
+        let dyn_quit: Arc<dyn Modes> = quit.clone();
+        drop(Guard::install_following(dyn_quit, true, true).unwrap());
+        assert_eq!(reports(&quit.entries()), vec![true, false]);
+
+        clear_active();
+        let plain = Arc::new(RecordingModes::new(None));
+        let dyn_plain: Arc<dyn Modes> = plain.clone();
+        let guard = Guard::install_following(dyn_plain, false, false).unwrap();
+        run_outside(|| ());
+        drop(guard);
+        assert!(reports(&plain.entries()).is_empty());
     }
 
     #[test]

@@ -58,7 +58,8 @@ src/
 ├── cli/            # runs the bots verbs and the helper tools as child processes
 ├── clipboard.rs    # where a copy goes: the clipboard tool, the tmux buffer or OSC 52
 ├── data.rs         # the read worker, the chat worker and the thread guard
-├── event.rs        # crossterm events, the clock and the signal message
+├── event.rs        # the key loop's events, the clock and the signal message
+├── input/          # the crate's own terminal reader and crossterm's parser, lifted under MIT
 ├── ids.rs          # the names every module shares: the ids, the clock, the tabs and the surfaces
 ├── keys/           # the key table, its contexts and the footer labels
 ├── lib.rs          # the argument parser, the version line and the run entry
@@ -93,6 +94,7 @@ src/
 | `clipboard.rs` | Where a copy goes, chosen from the environment: `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, the tmux paste buffer inside tmux, and OSC 52 over SSH, plus the toast each copy leaves. | `Clipboard`, `Clipboard::plan`, `Clipboard::from_env`, `Clipboard::run_tools`, `Tool`, `Copied`, `osc52`, `toast_text` |
 | `selection.rs` | The in-app text selection: the cells a drag, a double-click or a triple-click covers in the body, and the text they hold in the drawn frame. | `Selection`, `Selection::covers`, `Selection::text`, `frame`, `word_at`, `line_at`, `url_at` |
 | `data.rs` | The worker thread that runs every read, the merged refresh and the two writes, and the chat worker that runs each send. | `Job`, `Job::FetchRefresh`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
+| `input/` | The terminal's input bytes, read by the crate: the mode-2031 colour-scheme reports it keeps and crossterm's own parser for every other byte. | `Input`, `Parser`, `TtyInput` |
 | `event.rs` | The terminal events and the clock. | `EventSource`, `Clock`, `SystemClock`, `TerminalEvents`, `ScriptedEvents`, `map_key`, `map_event`, `signal_message` |
 | `terminal.rs` | The terminal guard, the signal handling and the suspend. | `Mode`, `Modes`, `CrosstermModes`, `Guard`, `suspend`, `install_signal_handler`, `take_signal`, `input_is_terminal`, `hung_up` |
 | `text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms. | `printable`, `strip_hidden`, `clip`, `pad`, `count`, `tail`, `head_within`, `tail_within`, `age::span`, `age::age_label`, `age::stale_label`, `age::instant`, `age::age`, `age::clock`, `age::short_date`, `age::when` |
@@ -113,7 +115,7 @@ src/
 |---|---|
 | Child processes | Only `cli/` builds a `Command` and spawns a child. `data.rs` asks it for a call and never starts one itself. |
 | Terminal modes | Only `terminal.rs` turns raw mode, the alternate screen, bracketed paste and the hidden cursor on and off, and only it installs the signal handler. |
-| Terminal events | Only `event.rs` polls and reads crossterm events and reads the terminal size. |
+| Terminal events | Only `input/` reads the terminal's input bytes and the size after a resize, and only `event.rs` runs the key loop over what it reads. |
 | Key table | Only `keys/` defines a `Row`. `update/` resolves a press through `keys::resolve`, `state/palette.rs` asks the same call which action a menu entry runs, and `components/footer_keys.rs` and `components/banner.rs` read the table for their labels. |
 | Payload shapes | Only `model.rs` derives `Deserialize` for a payload struct. `ids.rs` derives it on the `ItemId` and `BotId` newtypes those payloads carry. |
 | Drawing | Only `screens/` decides what draws and in what order. `app.rs` owns the `Terminal` and calls `screens::draw` once per frame, and a component draws only into the area a screen hands it. |
