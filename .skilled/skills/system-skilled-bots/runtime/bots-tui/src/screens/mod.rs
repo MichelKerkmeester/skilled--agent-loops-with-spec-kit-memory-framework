@@ -20,6 +20,7 @@ pub mod routines;
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use ratatui::buffer::CellDiffOption;
 use ratatui::layout::Rect;
 use ratatui::text::Line;
 use ratatui::widgets::{Clear, Paragraph};
@@ -87,6 +88,8 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     if theme.ascii {
         ascii_pass(frame, area);
     }
+    // A wide glyph covers the column after it, and that column has to stay out of the diff.
+    skip_covered_columns(frame, area);
 }
 
 /// Patches every transcript cell that draws the transcript search's text, case aside, with the
@@ -366,6 +369,38 @@ fn ascii_pass(frame: &mut Frame, area: Rect) {
                     break;
                 }
                 buffer[(next, y)].set_symbol(" ");
+            }
+        }
+    }
+}
+
+/// Keeps the blank column a wide glyph covers out of the frame's diff.
+///
+/// A wide glyph draws two columns, and the buffer resets the column it covers to a blank, which
+/// the diff can then hand the terminal as a cell of its own. A keycap takes that path, and the
+/// terminal has already carried its cursor past both columns by the time the blank arrives, so
+/// the blank and the cell after it land one column to the right and take the character the row
+/// holds there. Leaving the covered column out of the diff keeps the cursor on the glyph, and
+/// the next cell then sits far enough right for the backend to move the cursor onto it.
+///
+/// The mark is a diff directive only, so a frame keeps every symbol it draws and no row redraws
+/// in full.
+fn skip_covered_columns(frame: &mut Frame, area: Rect) {
+    let buffer = frame.buffer_mut();
+    for y in area.y..area.bottom() {
+        for x in area.x..area.right() {
+            if buffer[(x, y)].symbol().is_ascii() {
+                continue;
+            }
+            let symbol = buffer[(x, y)].symbol().to_string();
+            let covered = UnicodeWidthStr::width(symbol.as_str());
+            for step in 1..covered {
+                let next = x.saturating_add(u16::try_from(step).unwrap_or(u16::MAX));
+                // A drawn symbol there is not a covered column, so it stays in the diff.
+                if next >= area.right() || buffer[(next, y)].symbol() != " " {
+                    break;
+                }
+                buffer[(next, y)].set_diff_option(CellDiffOption::Skip);
             }
         }
     }
