@@ -200,7 +200,7 @@
     ],
     "causal_summary": "No message a person reads in a chat was designed",
     "created_at": "2026-11-26T00:00:16Z",
-    "last_save_at": "2026-12-03T16:04:50.620Z",
+    "last_save_at": "2026-12-06T10:16:41.038Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,13 +211,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6cd30ef3fef8b6f6cf432d56fe4dc7ae8d9bbd3b239441bbcc3f82651c153aea",
+    "source_fingerprint": "sha256:8d3a0547ed693ec62486dffcddbd2e554c2cc37cdffcf626bb65cba00d79607b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "40c8a7c5cb322fbbbb256eee0d9af2eea02bd83f5843d233aad18b321881df56",
       "plan.md": "e033908cb973f441e9cfea0ce4bdd0888b1c6569f88ee40dc764205a02babf4d",
       "tasks.md": "356bc12d6b032eb38dd234ad41724c93f5980e020c20cab7a1f55d165445fc26",
-      "implementation-summary.md": "d2cf52067b423534f1aca387aeafde4d67e77a760af075f6c064c5d85fdc5eae"
+      "implementation-summary.md": "92f7fd951eea39b0b09ba565be34396dcade54030760664fd2c03efe9b32ada7"
     },
     "last_active_at": null
   }
