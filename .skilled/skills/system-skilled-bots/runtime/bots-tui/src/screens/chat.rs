@@ -24,9 +24,9 @@ use crate::components::working_line;
 use crate::ids::{BotId, Tab};
 use crate::layout::chat::{
     chat_ask_item, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows, chat_draft_width,
-    chat_file_list_rows, chat_held_step, chat_notice, chat_search_line, chat_transcript_rows,
-    chat_window, chat_window_rows, file_list_window, rename_line, viewer_lines, viewer_max,
-    viewer_rows, viewer_width, ChatLine,
+    chat_file_list_rows, chat_held_step, chat_max_scroll, chat_notice, chat_search_line,
+    chat_transcript_rows, chat_window, chat_window_rows, file_list_window, rename_line,
+    viewer_lines, viewer_max, viewer_rows, viewer_width, ChatLine,
 };
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
@@ -126,11 +126,26 @@ fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Lin
     .into()
 }
 
+/// The empty rows above the transcript's lines, out of the rows its window draws in and the lines
+/// the window holds.
+///
+/// A transcript that reads from the top and fits its window whole starts on the window's first row,
+/// so its air stands under its lines and the page ends where its text does. One that cannot fit,
+/// because the window dropped whole turns or the reader scrolled it, keeps the air above its lines
+/// instead, so its last line stands on the window's last row. A body that keeps its newest turn
+/// above the composer keeps the air above the lines at every length.
+fn transcript_pad(state: &State, rows: usize, drawn: usize) -> usize {
+    if from_the_top(state) && chat_max_scroll(state) == 0 {
+        return 0;
+    }
+    rows.saturating_sub(drawn)
+}
+
 /// The transcript's lines, filled out to the rows its window draws in.
 ///
-/// A body that starts at the top leaves the empty rows under the last turn, and one that starts at
-/// the bottom keeps them above the newest turn, so the anchor decides where the air stands while
-/// the composer stays where the body puts it either way.
+/// The air stands under the lines of a transcript that fits its window whole and reads from the
+/// top, and above them once the window cannot hold the whole conversation, so the anchor decides
+/// where the air stands while the composer stays where the body puts it either way.
 fn transcript_lines(
     state: &State,
     look: &Look,
@@ -140,16 +155,13 @@ fn transcript_lines(
 ) -> Vec<Line<'static>> {
     let window = chat_window(state, width, rows);
     // The transcript reads plain on the page: no exchange stands on a sheet of its own.
-    let mut lines: Vec<Line<'static>> = window
+    let lines: Vec<Line<'static>> = window
         .iter()
         .map(|line| chat_line(state, look, line, bot, width))
         .collect();
-    if from_the_top(state) {
-        lines.resize(rows, Line::from(""));
-        return lines;
-    }
-    let mut padded = vec![Line::from(""); rows.saturating_sub(lines.len())];
+    let mut padded = vec![Line::from(""); transcript_pad(state, rows, lines.len())];
     padded.extend(lines);
+    padded.resize(rows, Line::from(""));
     padded
 }
 
@@ -197,11 +209,7 @@ pub fn marker_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) 
     let width = geometry(area, kind).width;
     let rows = chat_window_rows(state);
     let window = chat_window(state, width, rows);
-    let pad = if from_the_top(state) {
-        0
-    } else {
-        rows.saturating_sub(window.len())
-    };
+    let pad = transcript_pad(state, rows, window.len());
     let mut keys: Vec<Option<bool>> = vec![None; body.lines.len()];
     for (at, line) in window.iter().enumerate() {
         let end = match line {
@@ -533,11 +541,7 @@ pub fn transcript_rows(
     let width = geometry(area, kind).width;
     let rows = chat_window_rows(state);
     let window = chat_window(state, width, rows);
-    let pad = if from_the_top(state) {
-        0
-    } else {
-        rows.saturating_sub(window.len())
-    };
+    let pad = transcript_pad(state, rows, window.len());
     let from = list.x.saturating_add(2);
     window
         .iter()

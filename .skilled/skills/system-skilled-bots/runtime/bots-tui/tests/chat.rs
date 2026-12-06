@@ -429,6 +429,80 @@ fn vr_09_transcript_starts_at_the_top_on_a_desktop() {
     );
 }
 
+/// A conversation of turns at four different heights, so a desktop window that cannot hold it
+/// drops whole turns and its last cut lands short of the rows it has to draw in.
+fn turns_of_different_heights() -> Transcript {
+    let messages = vec![
+        message(Role::Human, "what changed on main since yesterday?", "ada"),
+        message(
+            Role::Bot,
+            "Three merges: the lint fix, the changelog and the CI cache bump.",
+            "bot",
+        ),
+        message(
+            Role::Human,
+            "did the cache bump land\nbefore the changelog?\nI want the release note\nin the right order.\nand the digest names the\nlint fix first either way",
+            "ada",
+        ),
+        message(Role::Bot, "It landed first.", "bot"),
+        message(
+            Role::Human,
+            "then tag 1.4.0 tonight,\nand leave 1.3.9 alone\nuntil the digest runs.\nNo hurry on the notes:\nthe release can wait\na day if it must,\nand the changelog can\nfollow it tomorrow.",
+            "ada",
+        ),
+        message(Role::Bot, "Noted.", "bot"),
+    ];
+    Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages,
+    }
+}
+
+/// A desktop window that cannot hold the whole conversation ends on the newest turn, not on a blank
+/// row: the rows its last whole-turn cut left over stand above its lines. A window scrolled up
+/// spends its last row on the marker that jumps back down, and a conversation that fits whole
+/// keeps its empty rows under its lines. The turns here stand at four heights, so the cut lands
+/// short of the rows the window has and a case that read the last turn drawn would miss the air.
+#[test]
+fn vr_09_a_desktop_window_that_cannot_hold_the_conversation_ends_on_its_last_row() {
+    let state = chat_state_at(100, 30, turns_of_different_heights());
+    let drawn = draw_frame(&state, 100, 30);
+    assert!(
+        drawn.iter().any(|row| row.contains("3 earlier messages")),
+        "the window holds the whole conversation, so its cut leaves no air: {drawn:#?}"
+    );
+    let rule = top_rule_row(&drawn);
+    // The pane keeps one blank row between the transcript's lines and the composer's rule.
+    assert_eq!(
+        pane_row(&state, &drawn, rule - 1).trim(),
+        "",
+        "the row above the composer's rule is not the pane's blank: {drawn:#?}"
+    );
+    assert_eq!(
+        pane_row(&state, &drawn, rule - 2).trim(),
+        format!("{} \u{b7} now", support::HELLO),
+        "the newest facts line is not the transcript's last row: {drawn:#?}"
+    );
+
+    let mut scrolled = chat_state_at(100, 30, turns_of_different_heights());
+    update(&mut scrolled, Msg::Key(Key::Up));
+    assert!(
+        scrolled.chat_view.scroll_from_bottom > 0,
+        "the window did not scroll"
+    );
+    let drawn = draw_frame(&scrolled, 100, 30);
+    let rule = top_rule_row(&drawn);
+    assert!(
+        drawn.iter().any(|row| row.contains("Jump to bottom")),
+        "the scrolled window draws no jump marker: {drawn:#?}"
+    );
+    assert!(
+        pane_row(&scrolled, &drawn, rule - 2).contains("Jump to bottom"),
+        "the jump marker is not the transcript's last row: {drawn:#?}"
+    );
+}
+
 /// A status payload listing one bot row per id, in the order given.
 fn status_listing(bots: &[&str]) -> StatusPayload {
     StatusPayload {
