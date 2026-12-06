@@ -69,7 +69,8 @@ pub(crate) use context::{detail_open, selected_row};
 pub use help::{help_groups, help_key_rows, help_lines, help_title, Help};
 
 pub use identity::{
-    bot_alias, bot_name, bot_name_with_id, conversation_title, shown_title, RenamePrompt,
+    bot_alias, bot_name, bot_name_with_id, conversation_title, rebuild_aliases, shown_title,
+    trusted_aliases, RenamePrompt,
 };
 
 pub use messages::{
@@ -208,6 +209,9 @@ pub struct State {
     pub active_tab: Tab,
     /// The `status --json` payload, read by the header.
     pub status: Remote<StatusPayload>,
+    /// The aliases the screen may draw, by bot id, worked out from the status rows each time a
+    /// read leaves them final, so a drawn name is one lookup.
+    pub aliases: std::collections::BTreeMap<String, String>,
     /// The `activity --json` payload, read by the activity pane.
     pub activity: Remote<Vec<ActivityGroup>>,
     /// The `inbox --json` payload, read by the inbox pane and the overlay.
@@ -343,6 +347,7 @@ impl Default for State {
             size: Default::default(),
             active_tab: Default::default(),
             status: Default::default(),
+            aliases: Default::default(),
             activity: Default::default(),
             inbox: Default::default(),
             routines: Default::default(),

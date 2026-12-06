@@ -966,6 +966,30 @@ fn id_an_alias_two_bots_share_reads_as_each_id() {
     assert!(!matches.contains(&"@ace".to_string()), "{matches:?}");
 }
 
+/// The trusted aliases are worked out once when a read lands, not again for every drawn name, so a
+/// name read between two landings comes from what the last landing found.
+#[test]
+fn id_the_trusted_aliases_are_built_when_a_read_lands() {
+    let mut state = helper_state(120, 30);
+    assert_eq!(bot_name(&state, "hello"), "helper");
+    for row in &mut state.status.rows.rows {
+        if row.bot_id == "hello" {
+            row.alias = Some("other".to_string());
+        }
+    }
+    assert_eq!(
+        bot_name(&state, "hello"),
+        "helper",
+        "a drawn name worked the aliases out again"
+    );
+    land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(aliased_status(&[("hello", "other")])),
+    );
+    assert_eq!(bot_name(&state, "hello"), "other");
+}
+
 /// A paste while the rename prompt is open goes into the title as one line.
 #[test]
 fn id_a_paste_fills_the_rename_prompt_as_one_line() {

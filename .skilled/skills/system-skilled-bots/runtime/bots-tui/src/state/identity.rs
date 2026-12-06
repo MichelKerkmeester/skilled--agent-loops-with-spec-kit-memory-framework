@@ -9,7 +9,10 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::collections::BTreeMap;
+
 use crate::ids::BotId;
+use crate::model::StatusPayload;
 
 use super::State;
 
@@ -51,56 +54,59 @@ fn alias_ok(alias: &str) -> bool {
         && chars.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
-/// The alias a status read declares for a bot: its own row's alias, else the checkout's alias map.
-fn declared_alias(state: &State, bot: &str) -> Option<String> {
-    let rows = &state.status.rows;
-    let from_row = rows
-        .rows
-        .iter()
-        .find(|row| row.kind == "bot" && row.bot_id == bot)
-        .and_then(|row| row.alias.clone());
-    let from_scope = || {
-        rows.checkout
-            .as_ref()
-            .and_then(|scope| scope.aliases.get(bot).cloned())
-    };
-    from_row.or_else(from_scope)
-}
-
-/// Every bot id the last status read names, from its bot rows and its checkout's alias map.
-fn listed_ids(state: &State) -> Vec<String> {
-    let rows = &state.status.rows;
-    let mut ids: Vec<String> = rows
-        .rows
-        .iter()
-        .filter(|row| row.kind == "bot")
-        .map(|row| row.bot_id.clone())
-        .collect();
-    if let Some(scope) = rows.checkout.as_ref() {
-        ids.extend(scope.aliases.keys().cloned());
+/// The aliases the status payload declares, by bot id: each bot's first row's alias, else the
+/// checkout's alias map. Every bot id the payload names, from its bot rows and its alias map, is a
+/// key, with no alias for a bot that declares none.
+fn declared_aliases(status: &StatusPayload) -> BTreeMap<String, Option<String>> {
+    let mut declared: BTreeMap<String, Option<String>> = BTreeMap::new();
+    for row in status.rows.iter().filter(|row| row.kind == "bot") {
+        declared
+            .entry(row.bot_id.clone())
+            .or_insert_with(|| row.alias.clone());
     }
-    ids.sort();
-    ids.dedup();
-    ids
+    if let Some(scope) = status.checkout.as_ref() {
+        for (bot, alias) in &scope.aliases {
+            let entry = declared.entry(bot.clone()).or_insert(None);
+            if entry.is_none() {
+                *entry = Some(alias.clone());
+            }
+        }
+    }
+    declared
 }
 
-/// The alias the last status read gives a bot, absent when it names none the runtime could have
-/// written, or one that is a listed bot's id or that another listed bot carries too.
+/// The aliases the screen may draw, by bot id, worked out from one status payload: an alias the
+/// runtime could have written, that is no listed bot's id and that no other listed bot declares.
 ///
 /// Only the checker refuses a clash, and it may not have run, so the screen applies the CLI's
 /// own rule: an id always wins, and a shared alias names no one, so a drawn name always leads to
 /// the bot it is drawn for.
-pub fn bot_alias(state: &State, bot: &str) -> Option<String> {
-    let alias = declared_alias(state, bot).filter(|alias| alias_ok(alias))?;
-    let ids = listed_ids(state);
-    if ids.contains(&alias) {
-        return None;
+pub fn trusted_aliases(status: &StatusPayload) -> BTreeMap<String, String> {
+    let declared = declared_aliases(status);
+    let mut carriers: BTreeMap<&str, usize> = BTreeMap::new();
+    for alias in declared.values().flatten() {
+        *carriers.entry(alias.as_str()).or_default() += 1;
     }
-    let carriers = ids
+    declared
         .iter()
-        .filter(|id| declared_alias(state, id).as_deref() == Some(alias.as_str()))
-        .count();
-    (carriers <= 1).then_some(alias)
+        .filter_map(|(bot, alias)| {
+            let alias = alias.as_ref().filter(|alias| alias_ok(alias))?;
+            let trusted = !declared.contains_key(alias) && carriers.get(alias.as_str()) == Some(&1);
+            trusted.then(|| (bot.clone(), alias.clone()))
+        })
+        .collect()
+}
+
+/// Works the trusted aliases out again from the status rows as they stand. Every read that can
+/// change the listed bots calls it once its rows are final, so a drawn name never reads a stale map.
+pub fn rebuild_aliases(state: &mut State) {
+    state.aliases = trusted_aliases(&state.status.rows);
+}
+
+/// The alias the last status read gives a bot, absent when it names none the screen may draw.
+/// It reads the map `rebuild_aliases` keeps, so a drawn name costs one lookup.
+pub fn bot_alias(state: &State, bot: &str) -> Option<String> {
+    state.aliases.get(bot).cloned()
 }
 
 /// The name the screen draws for a bot: its alias when it has one, its id otherwise.
