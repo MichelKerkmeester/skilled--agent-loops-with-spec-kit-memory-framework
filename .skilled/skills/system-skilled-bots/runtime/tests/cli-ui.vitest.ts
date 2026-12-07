@@ -6,6 +6,7 @@
 // hands that binary and what it refuses before starting one, without a cargo build.
 
 import { spawnSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -524,7 +525,7 @@ describe('FS-07 bots ui offers the cargo build at a tty and only after a typed y
 
 /** The window launch and the parser, loaded from the CLI so a test hands in its own spawn. */
 const { uiOpenWindow, parseArgs } = createRequire(import.meta.url)(BOTS_CLI) as {
-  uiOpenWindow(io: Record<string, unknown>): number | null;
+  uiOpenWindow(io: Record<string, unknown>): Promise<number | null>;
   parseArgs(argv: string[]): { error?: string; options?: Record<string, unknown> };
 };
 
@@ -555,32 +556,91 @@ describe('bots ui opens its own window', () => {
     expect(run.status).toBe(7);
   });
 
-  it('spawns the window detached with no shell, the marker in its env, and exits 0', () => {
+  /** A spawned child that starts, or fails to, and for a launcher exits with `code`. */
+  function fakeChild(outcome: { error?: Error; code?: number; stderr?: string }) {
+    const child = new EventEmitter() as EventEmitter & { unref(): void; unrefs: number; stderr: EventEmitter };
+    child.unrefs = 0;
+    child.unref = () => {
+      child.unrefs += 1;
+    };
+    child.stderr = new EventEmitter();
+    setImmediate(() => {
+      if (outcome.error !== undefined) {
+        child.emit('error', outcome.error);
+        return;
+      }
+      child.emit('spawn');
+      if (outcome.stderr !== undefined) child.stderr.emit('data', Buffer.from(outcome.stderr));
+      if (outcome.code !== undefined) child.emit('exit', outcome.code, null);
+    });
+    return child;
+  }
+
+  function stderrSink() {
+    return { text: '', write(chunk: string) { this.text += chunk; return true; } };
+  }
+
+  it('spawns the window detached with no shell, the marker in its env, and exits 0', async () => {
     const calls: Array<{ program: string; args: string[]; options: Record<string, unknown> }> = [];
-    let unrefs = 0;
+    const child = fakeChild({});
     const spawn = (program: string, args: string[], options: Record<string, unknown>) => {
       calls.push({ program, args, options });
-      return { on: () => undefined, unref: () => (unrefs += 1) };
+      return child;
     };
-    const stderr = { text: '', write(chunk: string) { this.text += chunk; } };
-    const status = uiOpenWindow({
-      plan: { kind: 'window', terminal: 'ghostty', argv: ['/usr/bin/open', '-na', '/Applications/Ghostty.app'] },
+    const status = await uiOpenWindow({
+      plan: { kind: 'window', terminal: 'kitty', launcher: false, argv: ['/Applications/kitty.app/Contents/MacOS/kitty', '-o', 'x'] },
       env: { PATH: '/bin' },
       spawn,
-      stderr,
+      stderr: stderrSink(),
     });
     expect(status).toBe(0);
     expect(calls).toHaveLength(1);
-    expect(calls[0]?.program).toBe('/usr/bin/open');
-    expect(calls[0]?.args).toEqual(['-na', '/Applications/Ghostty.app']);
-    expect(calls[0]?.options).toMatchObject({ detached: true, stdio: 'ignore', env: { PATH: '/bin', BOTS_UI_WINDOW: '1' } });
+    expect(calls[0]?.program).toBe('/Applications/kitty.app/Contents/MacOS/kitty');
+    expect(calls[0]?.args).toEqual(['-o', 'x']);
+    expect(calls[0]?.options).toMatchObject({ detached: true, env: { PATH: '/bin', BOTS_UI_WINDOW: '1' } });
     expect(calls[0]?.options.shell).toBeUndefined();
-    expect(unrefs).toBe(1);
+    expect(child.unrefs).toBe(1);
   });
 
-  it('exits 2 naming the terminals found when the named one is not installed', () => {
-    const stderr = { text: '', write(chunk: string) { this.text += chunk; } };
-    const status = uiOpenWindow({
+  it('waits for a launcher to exit 0 before it says the window opened', async () => {
+    const stderr = stderrSink();
+    const status = await uiOpenWindow({
+      plan: { kind: 'window', terminal: 'ghostty', launcher: true, argv: ['/usr/bin/open', '-na', '/Applications/Ghostty.app'] },
+      env: {},
+      spawn: () => fakeChild({ code: 0 }),
+      stderr,
+    });
+    expect(status).toBe(0);
+    expect(stderr.text).toBe('');
+  });
+
+  it('exits 1 naming the launcher when it exits non-zero, so nothing claims a window opened', async () => {
+    const stderr = stderrSink();
+    const status = await uiOpenWindow({
+      plan: { kind: 'window', terminal: 'terminal', launcher: true, argv: ['/usr/bin/osascript', '-e', 'script'] },
+      env: {},
+      spawn: () => fakeChild({ code: 1, stderr: 'execution error: Not authorized to send Apple events to Terminal. (-1743)\n' }),
+      stderr,
+    });
+    expect(status).toBe(1);
+    expect(stderr.text).toBe('bots: ui-window-failed: terminal did not open a window: /usr/bin/osascript exited 1: execution error: Not authorized to send Apple events to Terminal. (-1743)\n');
+  });
+
+  it('exits 1 when the terminal program cannot start', async () => {
+    const stderr = stderrSink();
+    const status = await uiOpenWindow({
+      plan: { kind: 'window', terminal: 'kitty', launcher: false, argv: ['/Applications/kitty.app/Contents/MacOS/kitty'] },
+      env: {},
+      spawn: () => fakeChild({ error: Object.assign(new Error('spawn /Applications/kitty.app/Contents/MacOS/kitty ENOENT'), { code: 'ENOENT' }) }),
+      stderr,
+    });
+    expect(status).toBe(1);
+    expect(stderr.text).toBe('bots: ui-window-failed: kitty did not start: spawn /Applications/kitty.app/Contents/MacOS/kitty ENOENT\n');
+  });
+
+  it('exits 2 naming the terminals found when the named one is not installed', async () => {
+    const stderr = stderrSink();
+    const status = await uiOpenWindow({
       plan: { kind: 'not-installed', terminal: 'kitty', found: ['ghostty', 'terminal'] },
       env: {},
       spawn: () => {
@@ -592,7 +652,7 @@ describe('bots ui opens its own window', () => {
     expect(stderr.text).toBe('bots: ui-terminal-missing: kitty is not installed; found ghostty, terminal\n');
   });
 
-  it('hands an in-place plan back to the caller', () => {
-    expect(uiOpenWindow({ plan: { kind: 'in-place', reason: 'no TTY' }, env: {}, spawn: () => undefined, stderr: { write: () => true } })).toBeNull();
+  it('hands an in-place plan back to the caller', async () => {
+    expect(await uiOpenWindow({ plan: { kind: 'in-place', reason: 'no TTY' }, env: {}, spawn: () => undefined, stderr: { write: () => true } })).toBeNull();
   });
 });

@@ -846,6 +846,26 @@ pub fn on_chat_sent(
     state.chat_view.send_step = None;
     let here = state.chat_view.bot.as_ref() == Some(&bot)
         && state.chat_view.conversation.as_ref() == conversation.as_ref();
+    // A stop that reached the CLI before it saved the line ends the send with nothing sent: the
+    // CLI refuses the send, or the signal ends it while it starts and it reports no code. The
+    // line is in no conversation, so it goes back into the input, as the operator's own stop.
+    let unsent = stopped
+        && match &outcome {
+            Err(_) => true,
+            Ok(ok) => ok.code == -1,
+        };
+    if unsent {
+        let note = restore_queued_text(state);
+        restore_failed_text(state, &bot, conversation.as_ref(), text);
+        state.last_error = Some(StatusLine {
+            source: Source::ChatSend,
+            text: "stopped before it was sent".to_string(),
+        });
+        if let Some(note) = note {
+            add_send_note(state, note);
+        }
+        return Vec::new();
+    }
     match outcome {
         // The operator ended this run, so nothing about it is a failure to fix: the line stays
         // sent, the transcript shows the stopped turn, and a line queued behind it goes back to
@@ -1785,6 +1805,43 @@ mod on_chat_action {
                 .any(|effect| matches!(effect, Effect::Fetch { bot: Some(_), .. })),
             "{effects:?}"
         );
+    }
+
+    /// A stop that reaches the CLI before it saved the line ends the send with nothing sent, by
+    /// its refusal or by the signal itself. The line goes back into the input to send again, as
+    /// the operator's own stop and not as a failed turn.
+    #[test]
+    fn a_send_stopped_before_its_line_was_saved_puts_the_line_back() {
+        let outcomes = [
+            Err(ChatError {
+                kind: FailKind::Exit(4),
+                line: "bots: chat-stopped-before-sent: nothing was sent".to_string(),
+            }),
+            Ok(ChatOk {
+                code: -1,
+                warning: None,
+            }),
+        ];
+        for outcome in outcomes {
+            let mut state = state_on_chat();
+            send_out(&mut state, "hi");
+            update(&mut state, Msg::Key(Key::Esc));
+
+            on_chat_sent(
+                &mut state,
+                BotId("hello".to_string()),
+                None,
+                "hi".to_string(),
+                outcome,
+            );
+            assert_eq!(state.chat_view.draft, "hi");
+            assert_eq!(state.chat_view.failed, None);
+            assert!(!state.chat_view.stopping);
+            assert_eq!(
+                state.last_error.as_ref().map(|line| line.text.as_str()),
+                Some("stopped before it was sent")
+            );
+        }
     }
 
     /// A progress message names the step the send's run is at, for the send that is out only.

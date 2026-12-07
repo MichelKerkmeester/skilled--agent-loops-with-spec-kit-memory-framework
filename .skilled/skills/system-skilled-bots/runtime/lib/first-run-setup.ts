@@ -98,9 +98,10 @@ export const FONT_NO = 'operator said no to the font install';
 /** The detail the font step records on a host without brew, so the check stops counting it. */
 export const FONT_NONE = 'no font and no brew';
 
-// A JetBrains Mono Nerd Font file under both the current and the older Nerd Fonts names, and never
-// plain JetBrains Mono, whose faces carry none of the icons.
-const NERD_FONT_FILE = /^JetBrains ?Mono.*Nerd ?Font.*\.(ttf|otf)$/i;
+// A face of the family the window asks for, JetBrainsMono NF, as the brew cask installs it. The
+// NL, Mono and Propo variants and the older Complete files are other families, and plain
+// JetBrains Mono carries none of the icons, so none of them counts.
+const NERD_FONT_FILE = /^JetBrainsMonoNerdFont-[A-Za-z]+\.(ttf|otf)$/;
 
 /** The detail of a drain job that is installed and not enabled. */
 export const DRAIN_HELD = 'installed, not enabled';

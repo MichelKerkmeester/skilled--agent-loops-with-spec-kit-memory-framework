@@ -1416,8 +1416,16 @@ function sendStep(word) {
 // another run of the bot. A SIGTERM asks that run to stop and lets the drain finish recording it,
 // so the send leaves only once the run is over, with no child left behind. A step line is written
 // when the run's last event maps to a new step, at most once a second.
+// A stop for one chat --message send can come while the CLI still loads, before the line is saved.
+// The default SIGTERM would end the CLI there with the line neither saved nor refused, so main
+// catches it from the start and the send ends with nothing sent, or hands it to the send's watch.
+const earlyChatStop = { asked: false };
+function onEarlyChatStop() {
+  earlyChatStop.asked = true;
+}
+
 function watchSend(control, chat, botId, shownBot, by) {
-  let stopAsked = false;
+  let stopAsked = earlyChatStop.asked;
   let stoppedRunId = null;
   let step = 'working';
   let writtenAt = Date.now();
@@ -1442,6 +1450,7 @@ function watchSend(control, chat, botId, shownBot, by) {
     tick();
   };
   process.on('SIGTERM', onTerm);
+  process.removeListener('SIGTERM', onEarlyChatStop);
   const timer = setInterval(tick, SEND_WATCH_MS);
   return {
     end() {
@@ -1492,6 +1501,13 @@ async function sendMessage(chat, rawText, inLoop) {
     return chat.rt.runner.EXIT_CODES.refused;
   }
   const { path: conversationPath, message, block, botId } = prepared.value;
+  // The runtime loads with the event loop held, so a stop sent meanwhile is handled only on the
+  // loop's next turn; one turn here lets it land before the line is saved.
+  await new Promise((resolve) => setImmediate(resolve));
+  if (earlyChatStop.asked) {
+    process.stderr.write('bots: chat-stopped-before-sent: the stop came before the line was saved; nothing was sent\n');
+    return chat.rt.runner.EXIT_CODES.refused;
+  }
   const appended = chat.rt.conversation.appendMessage(conversationPath, message);
   if (!appended.ok) {
     process.stderr.write(`${describeRefusal(appended)}\n`);
@@ -3678,13 +3694,17 @@ async function uiDownloadOffer(io) {
  * Carry out the window plan the runtime's ui-window module made.
  *
  * A window opens as a detached child with no shell, so this process can exit while the screen
- * stays up, and the marker in its env keeps the bots ui inside the window in place. A named
- * terminal that is not installed is a usage error that names the ones found.
+ * stays up, and the marker in its env keeps the bots ui inside the window in place. Nothing says
+ * a window opened until the child has started, and for a launcher until it has exited 0, because
+ * a launcher that macOS refuses, such as osascript without the Automation permission, exits
+ * non-zero with no window. A named terminal that is not installed is a usage error that names
+ * the ones found.
  *
  * @param {Object} io - The plan, the env the window inherits, the spawn and the error stream
- * @returns {number|null} The exit code once a window opened or was refused, null to run in place
+ * @returns {Promise<number|null>} 0 once a window opened, 1 when it did not, 2 for a missing
+ *   terminal, null to run in place
  */
-function uiOpenWindow(io) {
+async function uiOpenWindow(io) {
   const { plan } = io;
   if (plan.kind === 'in-place') return null;
   if (plan.kind === 'not-installed') {
@@ -3694,9 +3714,30 @@ function uiOpenWindow(io) {
   }
   const child = io.spawn(plan.argv[0], plan.argv.slice(1), {
     detached: true,
-    stdio: 'ignore',
+    stdio: ['ignore', 'ignore', plan.launcher ? 'pipe' : 'ignore'],
     env: { ...io.env, BOTS_UI_WINDOW: '1' },
   });
+  let said = '';
+  if (plan.launcher) child.stderr.on('data', (chunk) => { said += chunk.toString(); });
+  // The exit is listened for before the start is awaited, so a launcher that exits at once is
+  // not missed.
+  const exited = new Promise((resolve) => child.once('exit', (exitCode) => resolve(exitCode)));
+  const started = await new Promise((resolve) => {
+    child.once('error', (error) => resolve(error));
+    child.once('spawn', () => resolve(null));
+  });
+  if (started !== null) {
+    io.stderr.write(`bots: ui-window-failed: ${plan.terminal} did not start: ${started.message}\n`);
+    return 1;
+  }
+  if (plan.launcher) {
+    const code = await exited;
+    if (code !== 0) {
+      const reason = said.trim().split('\n')[0];
+      io.stderr.write(`bots: ui-window-failed: ${plan.terminal} did not open a window: ${plan.argv[0]} exited ${code}${reason === '' ? '' : `: ${reason}`}\n`);
+      return 1;
+    }
+  }
   child.unref();
   return 0;
 }
@@ -3783,7 +3824,7 @@ async function uiVerb(parsed) {
       exists: (target) => fs.existsSync(target),
       inner: [process.execPath, __filename, 'ui', '--repo', checkoutRoot, '--skilled-tree', skilledTree, ...chosen],
     });
-    const opened = uiOpenWindow({ plan, env: process.env, spawn: require('node:child_process').spawn, stderr: process.stderr });
+    const opened = await uiOpenWindow({ plan, env: process.env, spawn: require('node:child_process').spawn, stderr: process.stderr });
     if (opened !== null) {
       if (opened === 0) process.stdout.write(`bots: opened the screen in a new ${plan.terminal} window\n`);
       return opened;
@@ -3889,6 +3930,7 @@ async function main(argv) {
     process.stderr.write('bots: child-write-refused: chat runs no write inside a bot run\n');
     return 2;
   }
+  if (parsed.verb === 'chat' && typeof parsed.options.message === 'string') process.on('SIGTERM', onEarlyChatStop);
   // One run's detail prints a bot's answer, which may come from another repository's bot, so a bot
   // run may list runs but never open one.
   if (parsed.verb === 'runs' && parsed.args[0] === 'show' && isBotChild(process.env)) {

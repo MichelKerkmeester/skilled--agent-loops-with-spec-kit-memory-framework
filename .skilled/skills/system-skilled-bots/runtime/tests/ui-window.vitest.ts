@@ -41,6 +41,7 @@ describe('planWindow picks the first installed terminal', () => {
     expect(plan).toEqual({
       kind: 'window',
       terminal: 'ghostty',
+      launcher: true,
       argv: [
         '/usr/bin/open',
         '-na',
@@ -69,6 +70,7 @@ describe('planWindow picks the first installed terminal', () => {
     expect(plan).toEqual({
       kind: 'window',
       terminal: 'wezterm',
+      launcher: false,
       argv: [
         `${WEZTERM}/Contents/MacOS/wezterm`,
         '--config',
@@ -87,6 +89,7 @@ describe('planWindow picks the first installed terminal', () => {
     expect(plan).toEqual({
       kind: 'window',
       terminal: 'kitty',
+      launcher: false,
       argv: [`${KITTY}/Contents/MacOS/kitty`, '-o', `font_family=family="${FONT_FAMILY}"`, ...INNER, ...TAIL],
     });
   });
@@ -96,6 +99,7 @@ describe('planWindow picks the first installed terminal', () => {
     expect(plan.kind).toBe('window');
     if (plan.kind !== 'window') return;
     expect(plan.terminal).toBe('terminal');
+    expect(plan.launcher).toBe(true);
     const [osascript, flag, script, ...rest] = plan.argv;
     expect(osascript).toBe('/usr/bin/osascript');
     expect(flag).toBe('-e');
@@ -103,6 +107,30 @@ describe('planWindow picks the first installed terminal', () => {
     expect(script).toContain('do script commandLine');
     expect(script).toContain('set font name of newTab to fontName');
     expect(rest).toEqual([FONT_POSTSCRIPT_NAME, 'env', `${WINDOW_MARKER}=1`, 'PATH=/usr/local/bin:/usr/bin:/bin', ...INNER, ...TAIL]);
+  });
+
+  it('carries the state root and the look settings into a Launch Services window, never the terminal it left', () => {
+    const env = {
+      PATH: '/bin',
+      HOME,
+      SKILLED_BOTS_STATE_ROOT: '/tmp/state',
+      XDG_STATE_HOME: '/tmp/xdg',
+      NO_COLOR: '1',
+      BOTS_NO_MOTION: '1',
+      EDITOR: 'vim',
+      TERM_PROGRAM: 'Apple_Terminal',
+      SECRET_TOKEN: 'never',
+    };
+    const carried = ['PATH=/bin', 'SKILLED_BOTS_STATE_ROOT=/tmp/state', 'XDG_STATE_HOME=/tmp/xdg', 'NO_COLOR=1', 'BOTS_NO_MOTION=1', 'EDITOR=vim'];
+    const ghostty = planWindow(request([GHOSTTY], { env }));
+    expect(ghostty.kind === 'window' && ghostty.argv.slice(3, 3 + 2 * (carried.length + 1))).toEqual(
+      [`${WINDOW_MARKER}=1`, ...carried].flatMap((word) => ['--env', word]),
+    );
+    const terminal = planWindow(request([TERMINAL], { env }));
+    expect(terminal.kind === 'window' && terminal.argv.slice(4, 6 + carried.length)).toEqual(['env', `${WINDOW_MARKER}=1`, ...carried]);
+    for (const plan of [ghostty, terminal]) {
+      expect(plan.kind === 'window' && plan.argv.some((word) => word.includes('TERM_PROGRAM') || word.includes('SECRET_TOKEN'))).toBe(false);
+    }
   });
 
   it('leaves PATH out when the caller has none', () => {

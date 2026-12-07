@@ -7,7 +7,7 @@
 // the paste.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -623,3 +623,24 @@ describe('bots chat stop and progress', () => {
   }, 120_000);
 });
 
+
+describe('bots chat stopped before the line is saved', () => {
+  it('ends the send with nothing sent and exit 4 when the stop comes while the CLI loads', () => {
+    const world = botWorld();
+    approveBots(world);
+    // The preload's timer sends the stop on the event loop's first turn. The runtime loads with
+    // the loop held, so the stop is pending through the load, where the default SIGTERM would
+    // have killed the CLI with the line neither saved nor refused.
+    const preload = join(world.checkoutRoot, '..', 'stop-at-start.cjs');
+    writeFileSync(preload, "setTimeout(() => process.kill(process.pid, 'SIGTERM'), 0);\n");
+    const run = spawnSync(process.execPath, ['--require', preload, BOTS_CLI, 'chat', 'manual-ok', '--message', 'hello', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+      cwd: world.checkoutRoot, env: world.env, encoding: 'utf8', timeout: 90_000,
+    });
+    expect(run.signal).toBeNull();
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain('bots: chat-stopped-before-sent: the stop came before the line was saved; nothing was sent');
+    const file = fileOf(world, 'manual-ok');
+    expect(existsSync(file) ? readConversation(file).messages : []).toEqual([]);
+    expect(stubRunCount(world)).toBe(0);
+  });
+});

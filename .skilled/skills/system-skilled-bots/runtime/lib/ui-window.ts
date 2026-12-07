@@ -27,6 +27,13 @@ export const TERMINAL_CHOICES: readonly string[] = [...TERMINALS, 'here'];
 /** Set in the window's env, so the `bots ui` inside it runs in place instead of opening another. */
 export const WINDOW_MARKER = 'BOTS_UI_WINDOW';
 
+/**
+ * The variables a Launch Services window takes from the caller: PATH, because the screen runs
+ * `node` and the executor CLIs by name, then the state root and the screen's own settings. The
+ * terminal's identity, TERM and the like, comes from the new window and is never carried.
+ */
+const CARRIED_ENV = ['PATH', 'SKILLED_BOTS_STATE_ROOT', 'XDG_STATE_HOME', 'NO_COLOR', 'BOTS_NO_MOTION', 'BOTS_NO_BG_QUERY', 'EDITOR', 'VISUAL'] as const;
+
 /** The font family Ghostty, WezTerm and kitty resolve. */
 export const FONT_FAMILY = 'JetBrainsMono NF';
 
@@ -46,10 +53,15 @@ export interface WindowRequest {
   inner: string[];
 }
 
-/** In place, a window with the argv that opens it, or a named terminal that is not installed. */
+/**
+ * In place, a window with the argv that opens it, or a named terminal that is not installed.
+ *
+ * A `launcher` argv asks macOS for the window and exits with whether it could, so its exit code
+ * says if a window opened. Any other argv is the terminal itself, which runs as long as its window.
+ */
 export type WindowPlan =
   | { kind: 'in-place'; reason: string }
-  | { kind: 'window'; terminal: TerminalName; argv: string[] }
+  | { kind: 'window'; terminal: TerminalName; launcher: boolean; argv: string[] }
   | { kind: 'not-installed'; terminal: TerminalName; found: TerminalName[] };
 
 // The app bundle each terminal installs as. Terminal.app ships with macOS, the
@@ -117,13 +129,13 @@ function appPath(request: WindowRequest, terminal: TerminalName): string | null 
  * The argv that opens one terminal's window running the inner command.
  *
  * Ghostty and Terminal.app start through Launch Services and take none of the
- * caller's env, so the marker and PATH go in through `open --env` and `env`.
- * WezTerm and kitty start as children, so the spawn env carries both. PATH
- * travels because the screen runs `node` and the executor CLIs by name.
+ * caller's env, so the marker and the carried variables go in through
+ * `open --env` and `env`. WezTerm and kitty start as children, so the spawn
+ * env carries them.
  */
-function windowArgv(terminal: TerminalName, app: string, command: string[], path: string | undefined): string[] {
+function windowArgv(terminal: TerminalName, app: string, command: string[], env: NodeJS.ProcessEnv): string[] {
   const marker = `${WINDOW_MARKER}=1`;
-  const pathWords = isSet(path) ? [`PATH=${path as string}`] : [];
+  const carriedWords = CARRIED_ENV.filter((name) => isSet(env[name])).map((name) => `${name}=${env[name] as string}`);
   switch (terminal) {
     case 'ghostty':
       return [
@@ -132,7 +144,7 @@ function windowArgv(terminal: TerminalName, app: string, command: string[], path
         app,
         '--env',
         marker,
-        ...pathWords.flatMap((word) => ['--env', word]),
+        ...carriedWords.flatMap((word) => ['--env', word]),
         '--args',
         `--font-family=${FONT_FAMILY}`,
         // Each window is its own Ghostty instance, which on macOS would stay running once the
@@ -154,7 +166,7 @@ function windowArgv(terminal: TerminalName, app: string, command: string[], path
     case 'kitty':
       return [join(app, 'Contents', 'MacOS', 'kitty'), '-o', `font_family=family="${FONT_FAMILY}"`, ...command];
     case 'terminal':
-      return ['/usr/bin/osascript', '-e', TERMINAL_APP_SCRIPT, FONT_POSTSCRIPT_NAME, 'env', marker, ...pathWords, ...command];
+      return ['/usr/bin/osascript', '-e', TERMINAL_APP_SCRIPT, FONT_POSTSCRIPT_NAME, 'env', marker, ...carriedWords, ...command];
   }
 }
 
@@ -185,5 +197,10 @@ export function planWindow(request: WindowRequest): WindowPlan {
   if (chosen === undefined) return { kind: 'in-place', reason: 'no terminal found' };
   const app = appPath(request, chosen);
   if (app === null) return { kind: 'not-installed', terminal: chosen, found };
-  return { kind: 'window', terminal: chosen, argv: windowArgv(chosen, app, command, request.env.PATH) };
+  return {
+    kind: 'window',
+    terminal: chosen,
+    launcher: chosen === 'ghostty' || chosen === 'terminal',
+    argv: windowArgv(chosen, app, command, request.env),
+  };
 }

@@ -1954,13 +1954,28 @@ describe('the font row finds JetBrainsMono Nerd Font and offers its install afte
   });
 
   it('passes when a Nerd Font file is in either folder', async () => {
-    for (const name of ['JetBrainsMonoNerdFont-Regular.ttf', 'JetBrains Mono Regular Nerd Font Complete.ttf']) {
+    for (const name of ['JetBrainsMonoNerdFont-Regular.ttf', 'JetBrainsMonoNerdFont-Bold.otf']) {
       const run = world({
         checkoutRoot: readyRepo('{kind: manual}'),
         fonts: { platform: 'darwin', folders: [tempDir('bots-empty-'), fontFolder(name)] },
       });
       expect(await fontStep(run).check()).toEqual({ state: 'done', detail: null });
     }
+  });
+
+  it('warns for a face whose family is not the JetBrainsMono NF the window asks for', async () => {
+    const names = [
+      'JetBrainsMono-Regular.ttf',
+      'JetBrainsMonoNLNerdFont-Regular.ttf',
+      'JetBrainsMonoNerdFontMono-Regular.ttf',
+      'JetBrainsMonoNerdFontPropo-Regular.ttf',
+      'JetBrains Mono Regular Nerd Font Complete.ttf',
+    ];
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      fonts: { platform: 'darwin', folders: [fontFolder(...names)] },
+    });
+    expect((await fontStep(run).check()).state).toBe('missing');
   });
 
   it('warns with the brew command when only plain JetBrains Mono is there', async () => {
