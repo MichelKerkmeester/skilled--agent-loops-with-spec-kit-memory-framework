@@ -1,7 +1,7 @@
 ---
 title: "BOT-154 -- A bot that opts in runs an interrupted request again as a recovery that checks what already happened"
 description: "This scenario validates run control and recovery for `BOT-154`. It focuses on `recovery: true` turning an orphan that had started into a re-queued recovery run whose prompt names the interrupted run, at most twice a day."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-154 -- A bot that opts in runs an interrupted request again as a recovery that checks what already happened
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-An orphaned claim that had started dispatching goes to quarantine, because running it again could repeat work. A bot whose BOT.md says `recovery: true` gets such an orphan run again instead: the drain line says `retry` with the reason `claim-recovered`, the request goes back with `recovery: {runId, at}` naming the interrupted run, and the run that follows carries a prompt line `This run recovers run <run id>` that tells it to check what that run already did before it acts. Its record keeps `request.recoveryOf`. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it. A recovery does not spend one of the request's attempts, so the cap is two recoveries per request within 24 hours, and the third orphan in that window is quarantined with `recovered twice in the last day`. A run writes its executor child's pid, start token, process group and deadline into its lease side file, and while that group still works no drain recovers, retries or quarantines the request and no new run takes the bot's lease; past the deadline the dead run would have enforced, the group is ended the way a timeout ends it. Without the key the old quarantine holds.
+An orphaned claim that had started dispatching goes to quarantine, because running it again could repeat work. A bot whose BOT.md says `recovery: true` gets such an orphan run again instead: the drain line reads `<request id> retry` (its `claim-recovered` reason stays on the drain result and is not printed), the request goes back with `recovery: {runId, at}` naming the interrupted run, and the run that follows carries a prompt line `This run recovers run <run id>` that tells it to check what that run already did before it acts. Its record keeps `request.recoveryOf`. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it. A recovery does not spend one of the request's attempts, so the cap is two recoveries per request within 24 hours, and the third orphan in that window is quarantined with `recovered twice in the last day`. A run writes its executor child's pid, start token, process group and deadline into its lease side file, and while that group still works no drain recovers, retries or quarantines the request and no new run takes the bot's lease; past the deadline the dead run would have enforced, the group is ended the way a timeout ends it. Without the key the old quarantine holds.
 
 ### Why This Matters
 
