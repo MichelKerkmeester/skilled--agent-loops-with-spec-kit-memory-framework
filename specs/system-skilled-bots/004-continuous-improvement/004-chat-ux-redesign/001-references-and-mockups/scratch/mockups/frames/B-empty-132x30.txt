@@ -1,0 +1,32 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+                                 hello · what changed on main since yesterday?
+   Bots 4
+
+    H  hello ●        11d ago
+       ● Ship the release?
+
+    D  digest ●       11d ago
+       ● Which channel?
+
+    N  nightly-report ◑   now                                                󰚩  hello
+       ◑ Working
+                                                       No messages yet. Type below and press Enter to send.
+    A  archive                                              Try  what changed on main since yesterday?
+       Run ended 11d ago
+
+
+
+
+
+
+
+
+                                 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+                                   Message hello                                                                         󰚩 hello
+                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+                                   Enter  send   Ctrl+J  new line   /  commands   Esc  leave
+
+
+  Alt+1..4  tabs    ↑↓  scroll    b  bot    t  title    ?  help    Ctrl+D  exit
+cursor 35 24 1
+

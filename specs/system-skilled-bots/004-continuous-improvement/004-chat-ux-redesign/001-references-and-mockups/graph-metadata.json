@@ -41,7 +41,11 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "scratch/references/index.md",
+      "scratch/mockups/render.py",
+      "scratch/mockups/frames.py",
+      "scratch/mockups/index.md"
     ],
     "entities": [
       {
@@ -81,6 +85,24 @@
         "source": "derived"
       },
       {
+        "name": "index.md",
+        "kind": "doc",
+        "path": "scratch/references/index.md",
+        "source": "derived"
+      },
+      {
+        "name": "render.py",
+        "kind": "file",
+        "path": "scratch/mockups/render.py",
+        "source": "derived"
+      },
+      {
+        "name": "frames.py",
+        "kind": "file",
+        "path": "scratch/mockups/frames.py",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -105,13 +127,13 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
+        "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Parent Spec",
+        "name": "Handoff Criteria",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -169,29 +191,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Acceptance Criteria",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
-      },
-      {
-        "name": "The Then",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
-      },
-      {
-        "name": "Given Claude Code",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The operator wants the bots chat closer to Claude Code and Warp (Q182) and in JetBrains Mono Nerd Font (Q184), but no reference frames of those apps and no drawn direction exist yet",
     "created_at": "2026-12-07T10:56:59Z",
-    "last_save_at": "2026-12-07T11:01:31.303Z",
+    "last_save_at": "2026-12-07T11:42:04.275Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,13 +206,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e9bbea276c54c0837665c9660874f5d715c076c35068c138dafd4ad3b63d234d",
+    "source_fingerprint": "sha256:7de44a7273428bc5d6519e57f0d8a6b72ee655a169b27dca87b2a3b25ac10b13",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8aed4ed27a13e7d32a7c1b2211c52a3e2c9ec694cda9d2f547ee368412de62c7",
+      "spec.md": "e573b71b16da9be1c09af46410debf2b373040fa8d430c01fb8873eee3b9b0dd",
       "plan.md": "6a267f5a490928e2842d319aed06b27273e2b6934dca6a45a0283ad5a01ed25d",
-      "tasks.md": "2352fa7938dc77f7e9ad691894585feaadcef8a1908a02cdabccbf8cfd1d2b85",
-      "implementation-summary.md": "a35fdd03ae51d51dad1ff352ed88164c2663380225b43ff5555357bd5791ee77"
+      "tasks.md": "a2c7e5b27ec55b04566b163d34efc9d27a0218510eccbe5d5f19f5d3e0b3b55a",
+      "implementation-summary.md": "82c5768e57c73bc38a0dcbfe9be99dfa711743d5d03bb0a4c51937781718d512"
     },
     "last_active_at": null
   }

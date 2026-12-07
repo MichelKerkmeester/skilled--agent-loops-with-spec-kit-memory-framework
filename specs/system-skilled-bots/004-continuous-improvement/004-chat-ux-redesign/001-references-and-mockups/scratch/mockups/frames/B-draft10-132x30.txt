@@ -1,0 +1,32 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+                                 hello · what changed on main since yesterday?
+   Bots 4
+                                                                                                          ↑ 2 lines above · PgUp
+    H  hello ●        11d ago      󰚩 hello                                                                          replied in 4s
+       ● Ship the release?           Three merges landed on main since yesterday:
+
+    D  digest ●       11d ago        • the lint fix in ci/lint.yml
+       ● Which channel?              • the changelog for v4.0.3
+                                     • the CI cache bump, which cut the cold build from 9 to 6 minutes
+    N  nightly-report ◑   now    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+       ◑ Working
+                                 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+    A  archive                      @digest summarize the open review threads                                                now
+       Run ended 11d ago
+                                   ⠹ digest is working 12s · reading 2 review threads                                    Esc stop
+                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+                                 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+                                   4. the oldest comment still without a reply                                           󰚩 hello
+                                   5. anything marked as a blocker by a reviewer                                        ↑ 4 more
+
+                                   Keep it to one line per thread, newest first.
+                                   Skip the threads that are already resolved.
+                                   Thanks!
+                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+                                   Enter  send   Ctrl+J  new line   /  commands   Esc  leave
+
+
+  Alt+1..4  tabs    ↑↓  scroll    b  bot    t  title    ?  help    Ctrl+D  exit
+cursor 42 24 1
+

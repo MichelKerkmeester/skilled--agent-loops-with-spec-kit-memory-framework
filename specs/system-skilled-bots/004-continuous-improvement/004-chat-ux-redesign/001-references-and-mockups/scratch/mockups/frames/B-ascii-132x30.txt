@@ -1,0 +1,32 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+                                 hello - what changed on main since yesterday?
+   Bots 4
+
+    H  hello *        11d ago
+       * Ship the release?
+
+    D  digest *       11d ago      > what changed on main since yesterday?                                                11d ago
+       * Which channel?
+                                   @ hello                                                                          replied in 4s
+    N  nightly-report ~   now        Three merges landed on main since yesterday:
+       ~ Working
+                                     * the lint fix in ci/lint.yml
+    A  archive                       * the changelog for v4.0.3
+       Run ended 11d ago             * the CI cache bump, which cut the cold build from 9 to 6 minutes
+
+
+
+                                   > @digest summarize the open review threads                                                now
+
+                                   / digest is working 12s - reading 2 review threads                                    Esc stop
+
+
+
+                                   and which of those threads block the release?                                         @ hello
+
+                                  [Enter] send  [Ctrl+J] new line  [/] commands  [Esc] leave
+
+
+ Alt+1..4 tabs   ^v scroll   b bot   t title   ? help   Ctrl+D exit
+cursor 80 24 1
+

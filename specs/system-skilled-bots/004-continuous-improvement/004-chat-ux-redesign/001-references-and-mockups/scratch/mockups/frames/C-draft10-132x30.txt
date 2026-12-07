@@ -1,0 +1,32 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+                               │
+ Bots 4                        │ hello · what changed on main since yesterday?
+                               │
+   H  hello ●        11d ago   │ ▎ what changed on main since yesterday?
+      ● Ship the release?      │   ada → hello · 11d ago
+                               │
+   D  digest ●       11d ago   │ ● Three merges landed on main since yesterday:
+      ● Which channel?         │
+                               │   • the lint fix in ci/lint.yml
+   N  nightly-report ◑   now   │   • the changelog for v4.0.3
+      ◑ Working                │   • the CI cache bump, which cut the cold build from 9 to 6 minutes
+                               │   ✻ hello · replied in 4s · 11d ago
+   A  archive                  │
+      Run ended 11d ago        │ ▎ @digest summarize the open review threads
+                               │   ada → digest · now
+                               │
+                               │ ⠹ digest is working… (12s · reading 2 review threads · Esc to stop)
+                               │
+                               │ ╭─ 󰚩 hello ──────────────────────────────────────────────────────────────────── ↑ 4 more lines ─╮
+                               │ │ ❯ 4. the oldest comment still without a reply                                                 │
+                               │ │   5. anything marked as a blocker by a reviewer                                               │
+                               │ │                                                                                               │
+                               │ │   Keep it to one line per thread, newest first.                                               │
+                               │ │   Skip the threads that are already resolved.                                                 │
+                               │ │   Thanks!                                                                                     │
+                               │ ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
+                               │   main  ·  3 messages  ·  Enter send  Ctrl+J new line  / commands            ● 2 waiting on you
+                               │
+ Alt+1..4 tabs   ↑↓ scroll   b bot   t title   ? help   Ctrl+D exit
+cursor 44 25 1
+

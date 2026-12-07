@@ -1,0 +1,26 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+
+  hello · what changed on main since yesterday?
+
+    ada → hello · 11d ago                              ↑ 1 line above · PgUp
+
+  ● Three merges landed on main since yesterday:
+
+    • the lint fix in ci/lint.yml
+    • the changelog for v4.0.3
+    • the CI cache bump, which cut the cold build from 9 to 6 minutes
+    ✻ hello · replied in 4s · 11d ago
+
+  ▎ @digest summarize the open review threads
+    ada → digest · now
+
+  ⠹ digest is working… (12s · reading 2 review threads · Esc to stop)
+
+  ╭─ 󰚩 hello ────────────────────────────────────────────────────────────────╮
+  │ ❯ and which of those threads block the release?                          │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+    main  ·  3 messages                                   ● 2 waiting on you
+
+ Alt+1..4 tabs   ↑↓ scroll   b bot   Ctrl+D exit
+cursor 51 19 1
+

@@ -1,0 +1,32 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+                                 hello · what changed on main since yesterday?
+   Bots 4
+                                     15. feat(channels): a Slack channel route                           ↑ 20 lines above · PgUp
+    H  hello ●        11d ago        16. test: the answer flow end to end
+       ● Ship the release?           17. fix(routines): a paused routine stays paused
+                                     18. docs: the doctor bots command
+    D  digest ●       11d ago        19. chore: rebuild the trigger index
+       ● Which channel?              20. fix(tui): the bell under tmux
+                                     21. feat(chat): the conversation picker
+    N  nightly-report ◑   now        22. docs: the recipes index
+       ◑ Working                     23. fix(cli): the activity read when the index is locked
+                                     24. ci: shellcheck the hooks
+    A  archive                       25. feat(ui): the tab counts
+       Run ended 11d ago             26. fix(chat): wrap long words
+                                     27. docs: the bots changelog
+                                     28. test: the pty smoke at 100 columns
+                                     29. fix(status): the stale marker after a failed read
+                                     30. feat(chat): Ctrl+G opens the editor
+
+                                     Thirty merges in all. The release branch takes the first twelve.
+                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+                                 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+                                   Message hello                                                                         󰚩 hello
+                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+                                   Enter  send   Ctrl+J  new line   /  commands   Esc  leave
+
+
+  Alt+1..4  tabs    ↑↓  scroll    b  bot    t  title    ?  help    Ctrl+D  exit
+cursor 35 24 1
+

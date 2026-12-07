@@ -1,0 +1,32 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+                               │
+ Bots 4                        │ hello · what changed on main since yesterday?
+                               │
+   H  hello ●        11d ago   │   15. feat(channels): a Slack channel route                             ↑ 19 lines above · PgUp
+      ● Ship the release?      │   16. test: the answer flow end to end
+                               │   17. fix(routines): a paused routine stays paused
+   D  digest ●       11d ago   │   18. docs: the doctor bots command
+      ● Which channel?         │   19. chore: rebuild the trigger index
+                               │   20. fix(tui): the bell under tmux
+   N  nightly-report ◑   now   │   21. feat(chat): the conversation picker
+      ◑ Working                │   22. docs: the recipes index
+                               │   23. fix(cli): the activity read when the index is locked
+   A  archive                  │   24. ci: shellcheck the hooks
+      Run ended 11d ago        │   25. feat(ui): the tab counts
+                               │   26. fix(chat): wrap long words
+                               │   27. docs: the bots changelog
+                               │   28. test: the pty smoke at 100 columns
+                               │   29. fix(status): the stale marker after a failed read
+                               │   30. feat(chat): Ctrl+G opens the editor
+                               │
+                               │   Thirty merges in all. The release branch takes the first twelve.
+                               │   ✻ hello · replied in 9s · now
+                               │
+                               │ ╭─ 󰚩 hello ─────────────────────────────────────────────────────────────────────────────────────╮
+                               │ │ ❯ Message hello                                                                               │
+                               │ ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
+                               │   main  ·  3 messages  ·  Enter send  Ctrl+J new line  / commands            ● 2 waiting on you
+                               │
+ Alt+1..4 tabs   ↑↓ scroll   b bot   t title   ? help   Ctrl+D exit
+cursor 37 25 1
+

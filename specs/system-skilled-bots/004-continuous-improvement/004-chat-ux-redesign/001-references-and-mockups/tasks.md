@@ -33,9 +33,9 @@ contextType: "general"
 ## Phase 1: Setup
 <!-- FILL: Replace the sample tasks with the real setup steps. Each task names a file and a verify command. GOOD: T001 Confirm `logs/archive/` holds 10 archives. Verify: `ls logs/archive | wc -l` prints 10. WEAK: T001 Set up the project. -->
 
-- [ ] T001 Capture Claude Code in a tmux pane: the empty input, a typed draft, the `/` menu, a working spinner and a finished reply (`scratch/references/claude-code/`). Verify: `ls scratch/references/claude-code/*.ans | wc -l` prints at least 5.
-- [ ] T002 [P] Read Warp's clone for the input block, the transcript blocks and the status line, and list each pattern with its file and licence (`scratch/references/index.md`). Verify: `rg -c '^\| ' scratch/references/index.md` prints at least 6.
-- [ ] T003 [P] Capture today's bots chat at 132x30 and 80x24 from the release binary on the stub (`scratch/references/today/`). Verify: `ls scratch/references/today/*.ans | wc -l` prints at least 4.
+- [x] T001 Capture Claude Code in a tmux pane: the empty input, a typed draft, the `/` menu, a working spinner and a finished reply (`scratch/references/claude-code/`). Verify: `ls scratch/references/claude-code/*.ans | wc -l` prints at least 5. Evidence: 8 captures in `scratch/references/claude-code/`.
+- [x] T002 [P] Read Warp's clone for the input block, the transcript blocks and the status line, and list each pattern with its file and licence (`scratch/references/index.md`). Verify: `rg -c '^\| ' scratch/references/index.md` prints at least 6. Evidence: `rg -c '^\| ' scratch/references/index.md` printed 31.
+- [x] T003 [P] Capture today's bots chat at 132x30 and 80x24 from the release binary on the stub (`scratch/references/today/`). Verify: `ls scratch/references/today/*.ans | wc -l` prints at least 4. Evidence: 8 frames in `scratch/references/today/`, drawn by bots-ui 0.1.0 at `d124e9cb6bc`.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -44,10 +44,10 @@ contextType: "general"
 ## Phase 2: Implementation
 <!-- FILL: Write one implementation task per file change. Add a `Verify:` line with the command and its expected output. GOOD: T002 Add the `--keep <n>` branch. Verify: `--keep 3` leaves 3 archives. WEAK: T002 Implement the feature. -->
 
-- [ ] T004 Copy the 009 renderer and point its fallback font at JetBrainsMono Nerd Font (`scratch/mockups/render.py`). Verify: rendering today's 132x30 capture writes one PNG.
-- [ ] T005 Draw two or three directions for the input box, transcript, working line and typing at 132x30 and 80x24 (`scratch/mockups/frames/`). Verify: `ls scratch/mockups/*.png | wc -l` prints at least 6.
-- [ ] T006 Draw each direction's edge frames: empty chat, a ten-line draft, a reply taller than the window, a failed send and the ASCII fallback (`scratch/mockups/frames/`). Verify: each direction has five edge PNGs.
-- [ ] T007 Write the index comparing each direction with its references and its row cost (`scratch/mockups/index.md`). Verify: `rg -c '^## ' scratch/mockups/index.md` prints at least 3.
+- [x] T004 Copy the 009 renderer and point its fallback font at JetBrainsMono Nerd Font (`scratch/mockups/render.py`). Verify: rendering today's 132x30 capture writes one PNG. Evidence: `render.py` drew today's 132x30 frame to one 2358x1200 PNG.
+- [x] T005 Draw two or three directions for the input box, transcript, working line and typing at 132x30 and 80x24 (`scratch/mockups/frames/`). Verify: `ls scratch/mockups/*.png | wc -l` prints at least 6. Evidence: `ls scratch/mockups/*.png | wc -l` printed 7.
+- [x] T006 Draw each direction's edge frames: empty chat, a ten-line draft, a reply taller than the window, a failed send and the ASCII fallback (`scratch/mockups/frames/`). Verify: each direction has five edge PNGs. Evidence: each of A, B and C has 5 edge PNGs in `scratch/mockups/frames/`.
+- [x] T007 Write the index comparing each direction with its references and its row cost (`scratch/mockups/index.md`). Verify: `rg -c '^## ' scratch/mockups/index.md` prints at least 3. Evidence: `rg -c '^## ' scratch/mockups/index.md` printed 5.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -56,8 +56,8 @@ contextType: "general"
 ## Phase 3: Verification
 <!-- FILL: Write one verification task per requirement. Each one runs a command. GOOD: T003 Run both invocations. Verify: `ls logs/archive | wc -l` prints 3 and 10. WEAK: T003 Test everything. -->
 
-- [ ] T008 Send the pictures to the operator and ask for a pick, including the own-window terminal (Terminal.app is the only one installed). Verify: the parent decision record holds the answer word for word.
-- [ ] T009 Validate this phase (`validate.sh --strict`). Verify: `RESULT: PASSED`.
+- [x] T008 Send the pictures to the operator and ask for a pick, including the own-window terminal (Terminal.app is the only one installed). Verify: the parent decision record holds the answer word for word. Evidence: Q186 in the parent `decision-record.md`, with the answers word for word.
+- [x] T009 Validate this phase (`validate.sh --strict`). Verify: `RESULT: PASSED`. Evidence: `validate.sh --strict` printed `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -66,9 +66,9 @@ contextType: "general"
 ## Completion Criteria
 <!-- FILL: Keep the three completion lines and add the one artifact that proves the phase is done. GOOD: `--keep 3` leaves 3 archives and the suite passes. WEAK: Work is complete. -->
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed: the operator picked a direction
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed: the operator picked direction C (Q186)
 <!-- /ANCHOR:completion -->
 
 ---
@@ -153,7 +153,7 @@ contextType: "general"
 ## Security
 <!-- FILL: Write one check per security surface. Write `N/A` with a reason when none applies. GOOD: CHK-030 [P0] `scripts/rotate-logs.sh` reads no credential. WEAK: Security is fine. -->
 
-- [ ] CHK-030 [P0] No capture holds a key, token or account name: `rg -i 'key|token|@' scratch/references` finds none in cell text.
+- [x] CHK-030 [P0] No capture holds a key, token or account name: `rg -i 'key|token|@' scratch/references` finds none in cell text. Evidence: the Claude Code captures match nothing. In today's frames the only matches are the stub's `@digest` mention, the footer's "every key" and a reply's "the cache key.", none of them a credential.
 <!-- /ANCHOR:security -->
 
 ---
@@ -185,7 +185,7 @@ contextType: "general"
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 1 | 0/1 |
+| P0 Items | 1 | 1/1 |
 | P1 Items | [Y] | [ ]/[Y] |
 | P2 Items | [Z] | [ ]/[Z] |
 

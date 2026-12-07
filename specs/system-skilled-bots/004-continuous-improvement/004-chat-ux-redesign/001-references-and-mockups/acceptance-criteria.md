@@ -39,7 +39,7 @@ _memory:
 
 **Packet:** system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups
 **Level:** [2/3/3+]
-**Status:** In Progress
+**Status:** Complete
 **Date:** 2026-12-07
 <!-- /ANCHOR:metadata -->
 
@@ -53,9 +53,9 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the references, When the mockups are drawn, Then `ls scratch/mockups/*.png \| wc -l` prints at least 6, today plus two directions at 132x30 and 80x24 in JetBrains Mono Nerd Font | Pending | Unmet | - |
-| AC-002 | REQ-002 | Given Claude Code and Warp, When their patterns are listed, Then `scratch/references/index.md` names each with its source and licence and copies no value | Pending | Unmet | - |
-| AC-003 | REQ-003 | Given the pictures, When the operator is asked, Then the parent `decision-record.md` holds the pick word for word | Pending | Unmet | - |
+| AC-001 | REQ-001 | Given the references, When the mockups are drawn, Then `ls scratch/mockups/*.png \| wc -l` prints at least 6, today plus two directions at 132x30 and 80x24 in JetBrains Mono Nerd Font | `ls scratch/mockups/*.png \| wc -l` printed 7: today and three directions at both sizes, drawn by `render.py` in JetBrainsMono NF, compared in `scratch/mockups/index.md:29` | Met | - |
+| AC-002 | REQ-002 | Given Claude Code and Warp, When their patterns are listed, Then `scratch/references/index.md` names each with its source and licence and copies no value | `scratch/references/index.md` lists 6 Claude Code and 14 Warp patterns, each with file, lines and licence, all marked pattern only, from `scratch/references/index.md:5` and `scratch/references/index.md:31` | Met | - |
+| AC-003 | REQ-003 | Given the pictures, When the operator is asked, Then the parent `decision-record.md` holds the pick word for word | Q186 row and its verbatim appendix entry in `../decision-record.md:44` | Met | - |
 
 ### Status values
 
@@ -81,7 +81,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 ## 3. CLOSURE STATEMENT
 <!-- FILL: Write Yes or No and one sentence. Name a criterion by its id only when it blocks closure. Never write a count of criteria or an id range, because every added row makes it wrong. GOOD: No. AC-002 is unmet. WEAK: All eight criteria AC-001 to AC-008 are met. -->
 
-**Closeable:** No
+**Closeable:** Yes
 
-The operator has not picked a direction yet.
+The operator picked direction C and the terminal design, recorded as Q186.
 <!-- /ANCHOR:closure -->
