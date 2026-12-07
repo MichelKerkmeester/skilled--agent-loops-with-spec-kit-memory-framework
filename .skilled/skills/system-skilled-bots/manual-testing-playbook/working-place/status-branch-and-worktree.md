@@ -1,7 +1,7 @@
 ---
 title: "BOT-047 -- Status prints the branch and the worktree the last run recorded"
 description: "This scenario proves that `bots status` prints `branch <name>` for a run that recorded a branch and `worktree <path>` for a run that recorded a tree, that `bots status --json` carries `lastRun.branch` and `lastRun.worktreePath` as a string or null, and that a row whose last run recorded neither prints neither."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-047 -- Status prints the branch and the worktree the last run recorded
@@ -80,7 +80,7 @@ pbots status --json | "$NODE" -e 'let s="";process.stdin.on("data",d=>s+=d).on("
 # 7. Turn 5: the row whose run was refused carries neither part.
 pbots status | grep 'pb-idle'
 # 8. Turn 6: the status index still opens at its schema version.
-"$NODE" -e 'const {DatabaseSync}=require("node:sqlite");const db=new DatabaseSync(process.argv[1],{readOnly:true});for(const r of db.prepare("SELECT key, value FROM meta").all())console.log(r.key+"="+r.value)' "$W/state/index/status.sqlite"
+"$NODE" -e 'const {DatabaseSync}=require("node:sqlite");const db=new DatabaseSync(process.argv[1],{readOnly:true});for(const r of db.prepare("SELECT key, value FROM meta WHERE key = ?").all("schemaVersion"))console.log(r.key+"="+r.value)' "$W/state/index/status.sqlite"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots
 ```
