@@ -22,10 +22,14 @@ import {
   CHANNEL_NO,
   CONFIG_FILE,
   DRAIN_HELD,
+  FONT_INSTALL,
+  FONT_NO,
+  FONT_NONE,
   checkFirstRun,
   checkoutFile,
   configTreeFor,
   firstRunIdentity,
+  firstRunSteps,
   firstRunSettled,
   gitHookBots,
   listBotIds,
@@ -102,6 +106,7 @@ function world(input: {
   configTree?: string | null;
   checker?: CheckerSeam;
   pathDirs?: string[];
+  fonts?: FirstRunOptions['fonts'];
 }): World {
   const stateRoot = input.stateRoot ?? tempDir('bots-state-');
   const resolved = firstRunIdentity({ checkoutRoot: input.checkoutRoot, env: isolatedEnv() });
@@ -170,6 +175,9 @@ function world(input: {
       },
     },
     checker: input.checker ?? (() => ({ exitCode: 0, lines: ['PASS: fake: checked'] })),
+    // The font row reads the host's platform and font folders, so a world pins a host off macOS,
+    // where the row is settled and asks nothing, unless a case hands in its own.
+    fonts: input.fonts ?? { platform: 'linux', folders: [] },
   };
 
   const world: World = {
@@ -1922,5 +1930,115 @@ describe('FS-10 containment keeps every write and delete inside the checkout', (
     for (const rel of ['../victim.txt', 'bots/../../x/BOT.md', 'bots/Bad Id/BOT.md', 'bots/config.json.bak']) {
       expect(checkoutFile(checkout, rel)).toMatchObject({ ok: false, reason: 'path-outside' });
     }
+  });
+});
+
+describe('the font row finds JetBrainsMono Nerd Font and offers its install after a yes', () => {
+  /** A font folder holding the named files. */
+  function fontFolder(...names: string[]): string {
+    const folder = tempDir('bots-fonts-');
+    for (const name of names) writeFileSync(join(folder, name), '');
+    return folder;
+  }
+
+  function fontStep(run: World) {
+    const step = firstRunSteps(run.options).find((candidate) => candidate.id === 'font');
+    if (step === undefined) throw new Error('no font step');
+    return step;
+  }
+
+  it('comes right after the screen row', () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}') });
+    const ids = firstRunSteps(run.options).map((step) => step.id);
+    expect(ids.indexOf('font')).toBe(ids.indexOf('screen') + 1);
+  });
+
+  it('passes when a Nerd Font file is in either folder', async () => {
+    for (const name of ['JetBrainsMonoNerdFont-Regular.ttf', 'JetBrains Mono Regular Nerd Font Complete.ttf']) {
+      const run = world({
+        checkoutRoot: readyRepo('{kind: manual}'),
+        fonts: { platform: 'darwin', folders: [tempDir('bots-empty-'), fontFolder(name)] },
+      });
+      expect(await fontStep(run).check()).toEqual({ state: 'done', detail: null });
+    }
+  });
+
+  it('warns with the brew command when only plain JetBrains Mono is there', async () => {
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      pathDirs: [binWith('brew')],
+      fonts: { platform: 'darwin', folders: [fontFolder('JetBrainsMono-Regular.ttf'), join(tempDir('bots-gone-'), 'absent')] },
+    });
+    expect(await fontStep(run).check()).toEqual({ state: 'missing', detail: FONT_INSTALL });
+    expect(fontStep(run).commands()).toEqual([FONT_INSTALL]);
+  });
+
+  it('reads unavailable off macOS, which keeps nothing open', async () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}') });
+    const check = await fontStep(run).check();
+    expect(check.state).toBe('unavailable');
+    expect(firstRunSettled(check.state)).toBe(true);
+    expect(fontStep(run).commands()).toEqual([]);
+  });
+
+  it('a yes runs the cask install', async () => {
+    const bin = binWith('brew');
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes'],
+      pathDirs: [bin],
+      fonts: { platform: 'darwin', folders: [fontFolder()] },
+    });
+    expect(await fontStep(run).apply()).toEqual({ state: 'done', detail: null, undo: null });
+    expect(run.confirms).toEqual([[FONT_INSTALL]]);
+    expect(run.runs).toEqual([[join(bin, 'brew'), 'install', '--cask', 'font-jetbrains-mono-nerd-font']]);
+  });
+
+  it.each(['no', '', 'y'])('the answer %j installs nothing and records the step skipped', async (answer) => {
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: [answer],
+      pathDirs: [binWith('brew')],
+      fonts: { platform: 'darwin', folders: [fontFolder()] },
+    });
+    expect(await fontStep(run).apply()).toEqual({ state: 'skipped', detail: FONT_NO });
+    expect(run.runs).toEqual([]);
+  });
+
+  it('without brew prints the manual line and installs nothing', async () => {
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      fonts: { platform: 'darwin', folders: [fontFolder()] },
+    });
+    expect(fontStep(run).commands()).toEqual([]);
+    expect(await fontStep(run).apply()).toEqual({ state: 'skipped', detail: FONT_NONE });
+    expect(run.confirms).toEqual([]);
+    expect(run.runs).toEqual([]);
+    expect(run.lines.join('\n')).toContain('font-jetbrains-mono-nerd-font');
+  });
+
+  it('a recorded no keeps the check settled', async () => {
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      fonts: { platform: 'darwin', folders: [fontFolder()] },
+    });
+    const recorded = updateSetupScope(run.options.stateRoot, run.options.identity, FIRST_RUN_SCOPE, () => ({
+      startedAt: '2026-12-01T10:00:00.000Z',
+      updatedAt: '2026-12-01T10:00:00.000Z',
+      steps: { font: { state: 'skipped', by: 'setup', at: '2026-12-01T10:00:00.000Z', detail: FONT_NO, undo: null } },
+    }));
+    expect(recorded.ok).toBe(true);
+    expect(await fontStep(run).check()).toEqual({ state: 'skipped', detail: FONT_NO });
+  });
+
+  it('a failed install reads failed with its exit', async () => {
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes'],
+      pathDirs: [binWith('brew')],
+      fonts: { platform: 'darwin', folders: [fontFolder()] },
+    });
+    run.options.host.run = () => ({ status: 1, stdout: '', stderr: 'boom' });
+    expect(await fontStep(run).apply()).toEqual({ state: 'failed', detail: `${FONT_INSTALL} exited 1` });
   });
 });

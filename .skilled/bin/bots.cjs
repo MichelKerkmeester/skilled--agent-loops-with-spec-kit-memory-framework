@@ -188,6 +188,7 @@ const USAGE = [
   '                 approve one workflow file by its sha256 under the state root, so the',
   '                 drain follows its chain until the file changes; refused inside a bot run',
   '  ui [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme <system|dark|light|mono>]',
+  '     [--nerd-font] [--terminal <ghostty|wezterm|kitty|terminal|here>]',
   '                 open the terminal screen; the binary is built from .skilled/skills/system-skilled-bots/runtime/bots-tui',
   '                 with cargo build --release --locked, NO_COLOR draws it without colour',
   '  ui --download   download the prebuilt macOS screen after a typed yes, install it only when its',
@@ -199,6 +200,10 @@ const USAGE = [
   '                 --no-mouse leaves the mouse to the terminal (--mouse is still accepted)',
   '                 --no-motion draws no animation, as BOTS_NO_MOTION=1 does',
   '                 --theme opens in that theme, system by default; NO_COLOR still wins',
+  '                 on macOS at a desktop terminal it opens a new window of the first installed of',
+  '                 Ghostty, WezTerm, kitty and Terminal.app in JetBrainsMono Nerd Font with its icons;',
+  '                 --terminal names one, here runs in this terminal as over SSH, in tmux or screen,',
+  '                 without a TTY and off macOS; --nerd-font draws the icons in this terminal',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision, 6 chat message saved and waiting for a free bot',
   '',
@@ -210,10 +215,13 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'download', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'download', 'list', 'transcript', 'check', 'remove', 'reset', 'delete', 'prune', 'nerd-font']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 // The themes the terminal screen's --theme takes, mirroring ThemeName::parse in the crate.
 const UI_THEMES = ['system', 'dark', 'light', 'mono'];
+// The values --terminal takes, mirroring TERMINAL_CHOICES in the runtime's ui-window module. The list
+// is repeated here because these refusals run before the runtime loads.
+const UI_TERMINALS = ['ghostty', 'wezterm', 'kitty', 'terminal', 'here'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
 // module. The pattern is repeated here because these refusals run before the runtime loads.
@@ -287,12 +295,12 @@ const VERB_SPECS = {
   routines: { ids: 0, options: ['json'] },
   runs: { ids: 2, options: ['json', 'all'] },
   workflow: { ids: 1, options: ['json'] },
-  ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'theme', 'download'] },
+  ui: { ids: 0, options: ['ascii', 'bell', 'bell-failed', 'mouse', 'no-mouse', 'no-motion', 'theme', 'download', 'nerd-font', 'terminal'] },
   setup: { ids: 0, options: ['check', 'remove', 'json'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume', 'stop']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'search', 'rename', 'older-than', 'tunnel', 'hostname', 'with', 'theme', 'explain', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'search', 'rename', 'older-than', 'tunnel', 'hostname', 'with', 'theme', 'terminal', 'explain', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -649,6 +657,9 @@ function parseArgs(argv) {
   if (misplaced) return { error: `${verb} takes no --${misplaced}` };
   if (options.theme !== undefined && !UI_THEMES.includes(options.theme)) {
     return { error: `--theme takes ${UI_THEMES.join(', ')}` };
+  }
+  if (options.terminal !== undefined && !UI_TERMINALS.includes(options.terminal)) {
+    return { error: `--terminal takes ${UI_TERMINALS.join(', ')}` };
   }
   if (verb === 'enqueue') {
     const problem = checkEnqueue(options, ids);
@@ -3663,10 +3674,38 @@ async function uiDownloadOffer(io) {
   return 0;
 }
 
+/**
+ * Carry out the window plan the runtime's ui-window module made.
+ *
+ * A window opens as a detached child with no shell, so this process can exit while the screen
+ * stays up, and the marker in its env keeps the bots ui inside the window in place. A named
+ * terminal that is not installed is a usage error that names the ones found.
+ *
+ * @param {Object} io - The plan, the env the window inherits, the spawn and the error stream
+ * @returns {number|null} The exit code once a window opened or was refused, null to run in place
+ */
+function uiOpenWindow(io) {
+  const { plan } = io;
+  if (plan.kind === 'in-place') return null;
+  if (plan.kind === 'not-installed') {
+    const found = plan.found.length === 0 ? 'no terminal' : plan.found.join(', ');
+    io.stderr.write(`bots: ui-terminal-missing: ${plan.terminal} is not installed; found ${found}\n`);
+    return 2;
+  }
+  const child = io.spawn(plan.argv[0], plan.argv.slice(1), {
+    detached: true,
+    stdio: 'ignore',
+    env: { ...io.env, BOTS_UI_WINDOW: '1' },
+  });
+  child.unref();
+  return 0;
+}
+
 // The screen is a separate binary, so this verb resolves it, refuses when it is
 // missing or speaks another payload contract, and only then hands over the
 // terminal. It never loads the runtime: a screen that cannot start must not
-// depend on the modules a run needs.
+// depend on the modules a run needs. The one runtime module it reads, the window
+// pick, needs only Node's own modules.
 async function uiVerb(parsed) {
   const fs = require('node:fs');
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
@@ -3721,19 +3760,42 @@ async function uiVerb(parsed) {
     process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract ${contract}. Rebuild it with cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml\n`);
     return 4;
   }
+  // The flags this command line chose, which a window's own bots ui is given again.
+  const chosen = [];
+  if (parsed.options.ascii === true) chosen.push('--ascii');
+  if (parsed.options.bell === true) chosen.push('--bell');
+  if (parsed.options['bell-failed'] === true) chosen.push('--bell-failed');
+  // The screen captures the mouse by default, so only the way out travels; `--mouse` is the
+  // default already and is accepted for the scripts that still pass it.
+  if (parsed.options['no-mouse'] === true) chosen.push('--no-mouse');
+  if (parsed.options['no-motion'] === true) chosen.push('--no-motion');
+  if (typeof parsed.options.theme === 'string') chosen.push('--theme', parsed.options.theme);
+  if (parsed.options.terminal !== 'here') {
+    registerLoader();
+    const { planWindow } = await runtimeModule('ui-window');
+    const plan = planWindow({
+      platform: process.platform,
+      env: process.env,
+      stdinTty: process.stdin.isTTY === true,
+      stdoutTty: process.stdout.isTTY === true,
+      terminal: parsed.options.terminal,
+      home: require('node:os').homedir(),
+      exists: (target) => fs.existsSync(target),
+      inner: [process.execPath, __filename, 'ui', '--repo', checkoutRoot, '--skilled-tree', skilledTree, ...chosen],
+    });
+    const opened = uiOpenWindow({ plan, env: process.env, spawn: require('node:child_process').spawn, stderr: process.stderr });
+    if (opened !== null) {
+      if (opened === 0) process.stdout.write(`bots: opened the screen in a new ${plan.terminal} window\n`);
+      return opened;
+    }
+  }
   // The binary reads NO_COLOR and TERM itself as well, and the flags carry the
   // choices made on this command line.
   const args = ['--repo', checkoutRoot, '--skilled-tree', skilledTree];
   const noColor = process.env.NO_COLOR;
   if (typeof noColor === 'string' && noColor !== '') args.push('--mono');
-  if (parsed.options.ascii === true) args.push('--ascii');
-  if (parsed.options.bell === true) args.push('--bell');
-  if (parsed.options['bell-failed'] === true) args.push('--bell-failed');
-  // The screen captures the mouse by default, so only the way out travels; `--mouse` is the
-  // default already and is accepted for the scripts that still pass it.
-  if (parsed.options['no-mouse'] === true) args.push('--no-mouse');
-  if (parsed.options['no-motion'] === true) args.push('--no-motion');
-  if (typeof parsed.options.theme === 'string') args.push('--theme', parsed.options.theme);
+  args.push(...chosen);
+  if (parsed.options['nerd-font'] === true) args.push('--nerd-font');
   const run = spawnSync(bin, args, { stdio: 'inherit' });
   if (run.error) {
     process.stderr.write(`bots: ui did not start: ${run.error.message}\n`);
@@ -4039,4 +4101,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, uiDownloadOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };
+module.exports = { parseArgs, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, uiDownloadOffer, uiOpenWindow, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };

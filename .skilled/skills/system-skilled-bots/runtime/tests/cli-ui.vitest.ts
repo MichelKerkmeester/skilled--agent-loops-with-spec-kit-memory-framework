@@ -521,3 +521,78 @@ describe('FS-07 bots ui offers the cargo build at a tty and only after a typed y
     }
   });
 });
+
+/** The window launch and the parser, loaded from the CLI so a test hands in its own spawn. */
+const { uiOpenWindow, parseArgs } = createRequire(import.meta.url)(BOTS_CLI) as {
+  uiOpenWindow(io: Record<string, unknown>): number | null;
+  parseArgs(argv: string[]): { error?: string; options?: Record<string, unknown> };
+};
+
+describe('bots ui opens its own window', () => {
+  it('takes --terminal with a known terminal or here, and refuses any other', () => {
+    for (const name of ['ghostty', 'wezterm', 'kitty', 'terminal', 'here']) {
+      expect(parseArgs(['ui', '--terminal', name]).options?.terminal).toBe(name);
+    }
+    expect(parseArgs(['ui', '--terminal', 'xterm']).error).toBe('--terminal takes ghostty, wezterm, kitty, terminal, here');
+    expect(parseArgs(['ui', '--nerd-font']).options?.['nerd-font']).toBe(true);
+  });
+
+  it('passes --nerd-font through in place, and only when asked', () => {
+    const bin = stubBinary();
+    const args = ['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--terminal', 'here'];
+    runUi(args, { BOTS_UI_BIN: bin });
+    expect(recordedArgv(bin)).not.toContain('--nerd-font');
+    const run = runUi([...args, '--nerd-font'], { BOTS_UI_BIN: bin });
+    expect(run.status).toBe(7);
+    expect(recordedArgv(bin)).toContain('--nerd-font');
+  });
+
+  it('runs in place without a TTY even when a terminal is named', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--terminal', 'kitty'], {
+      BOTS_UI_BIN: bin,
+    });
+    expect(run.status).toBe(7);
+  });
+
+  it('spawns the window detached with no shell, the marker in its env, and exits 0', () => {
+    const calls: Array<{ program: string; args: string[]; options: Record<string, unknown> }> = [];
+    let unrefs = 0;
+    const spawn = (program: string, args: string[], options: Record<string, unknown>) => {
+      calls.push({ program, args, options });
+      return { on: () => undefined, unref: () => (unrefs += 1) };
+    };
+    const stderr = { text: '', write(chunk: string) { this.text += chunk; } };
+    const status = uiOpenWindow({
+      plan: { kind: 'window', terminal: 'ghostty', argv: ['/usr/bin/open', '-na', '/Applications/Ghostty.app'] },
+      env: { PATH: '/bin' },
+      spawn,
+      stderr,
+    });
+    expect(status).toBe(0);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.program).toBe('/usr/bin/open');
+    expect(calls[0]?.args).toEqual(['-na', '/Applications/Ghostty.app']);
+    expect(calls[0]?.options).toMatchObject({ detached: true, stdio: 'ignore', env: { PATH: '/bin', BOTS_UI_WINDOW: '1' } });
+    expect(calls[0]?.options.shell).toBeUndefined();
+    expect(unrefs).toBe(1);
+  });
+
+  it('exits 2 naming the terminals found when the named one is not installed', () => {
+    const stderr = { text: '', write(chunk: string) { this.text += chunk; } };
+    const status = uiOpenWindow({
+      plan: { kind: 'not-installed', terminal: 'kitty', found: ['ghostty', 'terminal'] },
+      env: {},
+      spawn: () => {
+        throw new Error('no spawn expected');
+      },
+      stderr,
+    });
+    expect(status).toBe(2);
+    expect(stderr.text).toBe('bots: ui-terminal-missing: kitty is not installed; found ghostty, terminal\n');
+  });
+
+  it('hands an in-place plan back to the caller', () => {
+    expect(uiOpenWindow({ plan: { kind: 'in-place', reason: 'no TTY' }, env: {}, spawn: () => undefined, stderr: { write: () => true } })).toBeNull();
+  });
+});

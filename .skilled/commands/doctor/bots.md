@@ -70,6 +70,7 @@ The argument failure wording, the setup dashboard, the check report, result temp
 The bound workflow YAML runs `bot-check.cjs` once on the repository, shows every finding line as printed with its invariant id, and maps the exit status to a result: 0 passes, 1 names the failed invariants, 2 means the audit could not finish.
 Lines whose invariant id is `workflow`, `workflow-steps`, `workflow-chain` or starts with `workflow.` report the declared workflow files beside the bot folders, and the presentation contract shows them in their own block beside the bot findings.
 After the checker, the workflow runs `node .skilled/bin/bots.cjs setup --check --json --repo "{root}"` once and shows each setup step with its state and the next command. That leg reads local state only, never runs setup and never changes the status, and it names `node .skilled/bin/bots.cjs setup` when a step is left.
+The `font` row passes when a JetBrainsMono Nerd Font file sits in `~/Library/Fonts` or `/Library/Fonts`, the font `bots ui` opens its own window in. Without one it reads missing with `brew install --cask font-jetbrains-mono-nerd-font` as its next step, which `bots setup` runs only after a typed yes, and off macOS it reads unavailable.
 `:auto` executes autonomously.
 `:confirm` stops once, before the checker runs.
 The route writes nothing.

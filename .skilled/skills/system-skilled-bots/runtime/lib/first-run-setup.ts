@@ -24,6 +24,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { createRequire } from 'node:module';
+import { homedir } from 'node:os';
 import { basename, dirname, join, resolve, sep } from 'node:path';
 
 import { checkChannel, setupChannel } from './channel-setup.js';
@@ -87,6 +88,19 @@ export const CARGO_NONE = 'no cargo and no brew';
 
 /** The reason the screen step records when the operator said no to the build. */
 export const SCREEN_NO = 'operator said no to the build';
+
+/** The command that installs the font the screen's window opens in. */
+export const FONT_INSTALL = 'brew install --cask font-jetbrains-mono-nerd-font';
+
+/** The detail the font step records when the operator said no to its install, so the check stops counting it. */
+export const FONT_NO = 'operator said no to the font install';
+
+/** The detail the font step records on a host without brew, so the check stops counting it. */
+export const FONT_NONE = 'no font and no brew';
+
+// A JetBrains Mono Nerd Font file under both the current and the older Nerd Fonts names, and never
+// plain JetBrains Mono, whose faces carry none of the icons.
+const NERD_FONT_FILE = /^JetBrains ?Mono.*Nerd ?Font.*\.(ttf|otf)$/i;
 
 /** The detail of a drain job that is installed and not enabled. */
 export const DRAIN_HELD = 'installed, not enabled';
@@ -197,6 +211,8 @@ export interface FirstRunOptions {
   secretStore?: SecretBackend;
   /** Where the secret store reads its environment and its platform from. */
   secretOptions?: SecretStoreOptions;
+  /** The platform and the font folders the font step reads, so a test hands in a fake folder. */
+  fonts?: { platform: NodeJS.Platform; folders: string[] };
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -981,6 +997,68 @@ function screenStep(options: FirstRunOptions): SetupStep {
   };
 }
 
+/** The file names in one font folder, empty when the folder is absent. */
+function fontFiles(folder: string): string[] {
+  try {
+    return readdirSync(folder);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT' || code === 'ENOTDIR') return [];
+    throw error;
+  }
+}
+
+/**
+ * JetBrainsMono Nerd Font, the font the screen's own window opens in.
+ *
+ * The window opens only on macOS, so the step reads the two macOS font
+ * folders and is unavailable elsewhere. The install is a brew cask after a
+ * typed yes. A declined install or a host without brew records the step
+ * skipped, so the check stops counting it, and the screen still draws its
+ * plain marks without the font. The font stays on the machine after
+ * --remove, because other apps may use it, so the install records no undo.
+ */
+function fontStep(options: FirstRunOptions): SetupStep {
+  const fonts = (): { platform: NodeJS.Platform; folders: string[] } =>
+    options.fonts ?? {
+      platform: process.platform,
+      folders: [join(options.host.env.HOME ?? homedir(), 'Library', 'Fonts'), '/Library/Fonts'],
+    };
+  const installed = (): boolean => fonts().folders.some((folder) => fontFiles(folder).some((name) => NERD_FONT_FILE.test(name)));
+  const unavailable = 'the font is read from the macOS font folders only';
+
+  return {
+    id: 'font',
+    commands: () => {
+      if (fonts().platform !== 'darwin' || installed()) return [];
+      return findOnPath('brew', options.host.env) === null ? [] : [FONT_INSTALL];
+    },
+    check: async () => {
+      if (fonts().platform !== 'darwin') return { state: 'unavailable', detail: unavailable };
+      if (installed()) return { state: 'done', detail: null };
+      const entry = recordedStep(options, 'font');
+      if (entry?.state === 'skipped' && (entry.detail === FONT_NO || entry.detail === FONT_NONE)) {
+        return { state: 'skipped', detail: entry.detail };
+      }
+      return { state: 'missing', detail: FONT_INSTALL };
+    },
+    apply: async () => {
+      if (fonts().platform !== 'darwin') return { state: 'skipped', detail: unavailable };
+      if (installed()) return { state: 'done', detail: null, undo: null };
+
+      const brew = findOnPath('brew', options.host.env);
+      if (brew === null) {
+        options.io.out('bots: install JetBrainsMono Nerd Font from https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font, then run this again');
+        return { state: 'skipped', detail: FONT_NONE };
+      }
+      if (!(await options.io.confirm([FONT_INSTALL]))) return { state: 'skipped', detail: FONT_NO };
+      const run = options.host.run([brew, 'install', '--cask', 'font-jetbrains-mono-nerd-font']);
+      if (run.status !== 0) return { state: 'failed', detail: `${FONT_INSTALL} exited ${String(run.status)}` };
+      return { state: 'done', detail: null, undo: null };
+    },
+  };
+}
+
 /**
  * One chat channel, offered once and handed to the channel's own command.
  *
@@ -1059,6 +1137,7 @@ export function firstRunSteps(options: FirstRunOptions): SetupStep[] {
     commitTriggerStep(options),
     cargoToolStep(options),
     screenStep(options),
+    fontStep(options),
     ...CONFIGURED_CHANNELS.map((channel) => channelStep(options, channel)),
   ];
 }
