@@ -202,7 +202,7 @@
     ],
     "causal_summary": "A terminal app cannot pick its font, so `bots ui` draws in whatever font its terminal uses and the Nerd Font icons cannot be relied on",
     "created_at": "2026-12-07T15:20:43Z",
-    "last_save_at": "2026-12-07T18:46:39.709Z",
+    "last_save_at": "2026-12-07T19:12:36.744Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,13 +213,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9747b059b986dadcbdc73568466da88aca032195ecdb4c117f922e62e1106f5c",
+    "source_fingerprint": "sha256:7285b610bcafc177f383c54866e069f41a370c1a660280bae071d11bfbaf7d89",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "046befe5b49f4d891843f20e446bb4ca4e5d90607943756bb04539517d3ea5a7",
       "plan.md": "6cac6e73fc0e7f823b6f7a7841107afaaafb6e7a5ba235879b690be9b9c4d453",
-      "tasks.md": "396dc1b3c0ad6d75fc9c3fa3f26c8b43f6f77daf9b3d96e8712b1a6dd64dc23d",
-      "implementation-summary.md": "7e9bc359f601d7363965498022d06e5943ac80bb954020cc4b61a507a707225d"
+      "tasks.md": "18de2373c734517af370a75a772eaebcc95467dbbf0980865ac36008d86f10e2",
+      "implementation-summary.md": "82c4f013ead049f4ff8b39edeb8a7119de7026f75e796c3ec2ab8e29d014a3fd"
     },
     "last_active_at": null
   }

@@ -57,7 +57,7 @@ On macOS at a desktop terminal, `bots ui` now opens the screen in a new window o
 | File | Action | Purpose |
 |------|--------|---------|
 | `runtime/lib/ui-window.ts` | Create | `planWindow`: the in-place rules, the pick and each terminal's argv |
-| `.skilled/bin/bots.cjs` | Modify | `--terminal` and `--nerd-font` on `ui`, `uiOpenWindow` spawns the window detached with no shell, the usage text |
+| `.skilled/bin/bots.cjs` | Modify | `--terminal` and `--nerd-font` on `ui`; `uiOpenWindow` spawns the window detached with no shell and waits for it to start, and for a launcher to exit 0; the usage text |
 | `runtime/lib/first-run-setup.ts` | Modify | `fontStep` and its place in `firstRunSteps` |
 | `runtime/tests/ui-window.vitest.ts` | Create | The pick order, each argv and every in-place case |
 | `runtime/tests/cli-ui.vitest.ts`, `first-run-setup.vitest.ts`, `cli-setup.vitest.ts` | Modify | The flag, the launch, the refusal and the font row |
@@ -84,7 +84,8 @@ Each part got its failing test first: the pick and the argv rows, the in-place c
 | The font row lives in `first-run-setup.ts`, not `setup-steps.ts` as the plan named | `setup-steps.ts` holds the step engine and the record. Every setup row, `screen` and `tool:cargo` among them, is built in `firstRunSteps` in `first-run-setup.ts`, so the row sits beside them. Recorded as an amendment in `spec.md` |
 | The in-place rules come before a named terminal | A window nobody can see is never wanted, so `--terminal kitty` inside tmux still runs in place |
 | The font install records no undo | Other apps use the font, so `--remove` leaves it |
-| The window carries the caller's PATH | The screen runs `node` and the executor CLIs by name, and launchd's PATH holds neither |
+| The window carries the caller's PATH and a named list of settings | The screen runs `node` and the executor CLIs by name, and launchd's PATH holds neither; the state root and the look settings would otherwise differ from the caller's. Credentials are never put on an argv |
+| A window is reported opened only once it started | The review found `bots ui` claimed a window on a refused launcher; `open` and `osascript` exit with whether macOS opened it |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -97,6 +98,7 @@ Each part got its failing test first: the pick and the argv rows, the in-place c
 | `npm test && npm run typecheck`, clean env in detached tmux | 102 files, 1926 passed of 1926, exit 0 (1889 at the start, +37) |
 | `node .skilled/bin/bots.cjs setup --check --json \| jq -e '.steps[] \| select(.id=="font")'` on this Mac | `"state": "done"`, exit 0 |
 | `quality-gate.cjs --files` on the seven changed code files | `NO_BLOCKER_FOUND`, exit 0 |
+| Review of the build's code | Two P1 and three P2 fixed with tests, the rest open as P2: `../scratch/review.md` |
 | `sync-runtime-mirrors.cjs --check` | `PASS: 271 mirrors across 10 trees are in sync` |
 | Playbook validator | `PASS … scenarios=165 … violations=0` |
 | BOT-188 and BOT-189 on cli-pi `llmgateway/deepseek-v4.1-flash-1017` | Both PASS, `.skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md`; model read from the pi session record |
@@ -110,5 +112,6 @@ Each part got its failing test first: the pick and the argv rows, the in-place c
 
 1. **The on-screen look waits for the operator.** Ghostty carries `com.apple.quarantine`, so its first launch shows the Gatekeeper prompt and the command inside does not start until someone clicks Open. After that, `bots ui` from Terminal.app should show the screen in the font, and the operator confirms it (SC-001).
 2. **WezTerm and kitty argv are inferred.** Each part is in their docs, but neither is installed here, so neither was opened.
-3. **`NO_COLOR` does not reach a window.** The window's env is Launch Services', so `NO_COLOR` set in the calling shell is not seen there; `--theme mono` is passed through.
+3. **Only named variables reach a Ghostty or Terminal.app window.** PATH, the state root, `XDG_STATE_HOME`, `NO_COLOR`, `BOTS_NO_MOTION`, `BOTS_NO_BG_QUERY`, `EDITOR` and `VISUAL` are carried. A credential an executor CLI reads only from the environment is not, so such a CLI needs its key in its own config or the shell profile the window loads.
+4. **`--nerd-font` goes to every window**, as REQ-001 asks. Terminal.app has no symbol fallback, so without the font it draws the icons as boxes until the setup row's install runs.
 <!-- /ANCHOR:limitations -->

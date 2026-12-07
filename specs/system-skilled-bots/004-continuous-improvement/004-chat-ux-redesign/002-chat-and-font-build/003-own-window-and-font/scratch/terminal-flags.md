@@ -21,7 +21,8 @@ Notes:
 
 - Ghostty gets `--quit-after-last-window-closed=true` after the font. Ghostty's bundled reference, `Contents/Resources/ghostty/doc/ghostty.5.md`, entry `quit-after-last-window-closed`: "This defaults to `false` on macOS". Every `open -na` starts a new instance, so without the flag each closed screen left an idle Ghostty running, which the live run below showed.
 - The same reference, entry `font-family`: "Setting any of these as CLI arguments will automatically clear the values set in configuration files", so a user's own configured font does not stay ahead of `JetBrainsMono NF`.
-- `PATH` travels beside the marker, as `open --env PATH=…` for Ghostty and an `env PATH=…` word for Terminal.app, because both start through Launch Services with launchd's short PATH and the screen runs `node` and the executor CLIs by name. WezTerm and kitty start as children of `bots ui` and inherit it.
+- `PATH` travels beside the marker, as `open --env PATH=…` for Ghostty and an `env PATH=…` word for Terminal.app, because both start through Launch Services with launchd's short PATH and the screen runs `node` and the executor CLIs by name. The state root (`SKILLED_BOTS_STATE_ROOT`, `XDG_STATE_HOME`) and the screen's settings (`NO_COLOR`, `BOTS_NO_MOTION`, `BOTS_NO_BG_QUERY`, `EDITOR`, `VISUAL`) travel the same way when set. WezTerm and kitty start as children of `bots ui` and inherit them.
+- `open` and `osascript` exit with whether macOS opened the window, so `bots ui` waits for that exit before it says the window opened.
 - Ghostty is opened by its found bundle path (`open -na /Applications/Ghostty.app`), where the probe used the bare name; `open -a` takes either.
 
 ## Live run of `bots ui` on this Mac, 2026-12-07

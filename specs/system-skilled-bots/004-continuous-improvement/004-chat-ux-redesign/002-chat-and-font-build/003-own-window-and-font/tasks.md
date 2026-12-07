@@ -120,7 +120,7 @@ contextType: "general"
 
 - [x] CHK-020 [P0] All acceptance criteria met Evidence: `acceptance-criteria.md` 9 of 9 Met.
 - [ ] CHK-021 [P0] Manual testing complete. Open: BOT-188 and BOT-189 passed on cli-pi, and the operator's look at the window (T010) waits on the Gatekeeper prompt.
-- [x] CHK-022 [P1] Edge cases tested Evidence: empty SSH or tmux variables, a named terminal inside tmux, the older Nerd Font file name.
+- [x] CHK-022 [P1] Edge cases tested Evidence: empty SSH or tmux variables, a named terminal inside tmux, and the NL, Mono, Propo and Complete files that are other families.
 - [x] CHK-023 [P1] Error scenarios validated Evidence: unknown `--terminal`, missing terminal, a declined install, no brew, a failed install.
 <!-- /ANCHOR:testing -->
 

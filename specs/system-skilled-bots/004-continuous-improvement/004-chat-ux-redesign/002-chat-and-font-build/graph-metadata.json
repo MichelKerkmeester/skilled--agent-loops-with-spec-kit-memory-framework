@@ -44,7 +44,8 @@
       ".skilled/bin/bots.cjs",
       "001-claude-code-look/goal.md",
       "002-stop-and-progress/goal.md",
-      "003-own-window-and-font/goal.md"
+      "003-own-window-and-font/goal.md",
+      "scratch/review.md"
     ],
     "entities": [
       {
@@ -63,6 +64,12 @@
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "scratch/review.md",
         "source": "derived"
       },
       {
@@ -114,13 +121,13 @@
         "source": "derived"
       },
       {
-        "name": "1. DURABLE DIRECTIVE",
-        "kind": "heading",
+        "name": "tests",
+        "kind": "key_phrase",
         "path": "goal.md",
         "source": "derived"
       },
       {
-        "name": "Decisions",
+        "name": "1. DURABLE DIRECTIVE",
         "kind": "heading",
         "path": "goal.md",
         "source": "derived"
@@ -128,14 +135,14 @@
     ],
     "causal_summary": "The operator picked direction C and Claude Code's colours (Q186, Q187) and ruled on its scope (Q188), but the bots screen still draws today's boxed chat in the sheet's own inks",
     "created_at": "2026-12-07T10:57:00Z",
-    "last_save_at": "2026-12-07T18:48:33.966Z",
+    "last_save_at": "2026-12-07T19:21:56.651Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:5344097413e357bcaa4474c7a756ea8fad6d35272a90515af7fe52f988d59f29",
+    "source_fingerprint": "sha256:80c8b4e6c5466e72b4b3d88c4973109ad560aa3cb797eacb35427526986feb59",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "d294a0b33a3367e77b8a26270d751ee741bede83c9042e087964978c635a10da"
