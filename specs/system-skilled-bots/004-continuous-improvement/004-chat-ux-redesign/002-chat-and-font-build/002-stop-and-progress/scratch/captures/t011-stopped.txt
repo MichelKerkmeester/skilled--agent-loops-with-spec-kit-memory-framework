@@ -1,0 +1,30 @@
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+   pb-stop · hello stop · 2 messages · working
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   ▎ hello stop
+     michelkerkmeester → pb-stop · now
+
+   ⊘ stopped by you
+     pb-stop · now
+
+   ⠧ pb-stop · stopping… 17s
+
+   ╭─ pb-stop ──────────────────────────────────────────────────────────────────────────────────╮
+   │ ❯                                                                                          │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+     main  ·  2 messages  ·  Enter queue  Ctrl+J new line  Esc stop
+
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit              ✗ pb-stop failed

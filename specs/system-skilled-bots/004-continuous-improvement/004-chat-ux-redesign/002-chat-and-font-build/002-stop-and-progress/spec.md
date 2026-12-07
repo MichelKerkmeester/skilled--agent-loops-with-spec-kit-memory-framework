@@ -103,6 +103,9 @@ $ grep -n 'working…' .skilled/bin/bots.cjs
 | `bots-tui/src/keys/chat.rs` | Modify | Esc stops a pending send, else leaves |
 | `bots-tui/src/components/working_line.rs`, `turn.rs` | Modify | The step text and the stopped turn |
 | `manual-testing-playbook/` | Create | Scenarios for the stop and the progress text |
+| `bots-tui/src/state/messages.rs`, `keys/mod.rs`, `update/mod.rs`, `app.rs`, `cli/mod.rs` | Modify | The progress message, the stop effect and action, their routing and the watched send's export, which the change needs to compile (followed from the rows above) |
+| `bots-tui/src/components/chat_status.rs` | Modify | The input hint names `Esc stop` while a send is out (followed from the Esc row) |
+| `bots-tui/tests/`, `src/keys/tests.rs`, `design/chat-mockups.md` | Modify | The fake CLI's step, stoppable and unstoppable sends, the tests and goldens that pin the working line and the Esc keys, and the chat frames rewritten for them (followed from the rows above) |
 <!-- /ANCHOR:scope -->
 
 ---

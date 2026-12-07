@@ -47,7 +47,11 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/bin/bots.cjs",
-      ".skilled/skills/system-skilled-bots/runtime/lib/run-control.ts"
+      "scratch/bot-186-verdict.md",
+      "scratch/bot-187-verdict.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/run-control.ts",
+      "scratch/baseline.txt",
+      "scratch/event-words.md"
     ],
     "entities": [
       {
@@ -93,9 +97,33 @@
         "source": "derived"
       },
       {
+        "name": "bot-186-verdict.md",
+        "kind": "doc",
+        "path": "scratch/bot-186-verdict.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-187-verdict.md",
+        "kind": "doc",
+        "path": "scratch/bot-187-verdict.md",
+        "source": "derived"
+      },
+      {
         "name": "run-control.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-control.ts",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.txt",
+        "kind": "file",
+        "path": "scratch/baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "event-words.md",
+        "kind": "doc",
+        "path": "scratch/event-words.md",
         "source": "derived"
       },
       {
@@ -169,36 +197,12 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "A chat send waits on its child with no deadline and no way out, and Esc while typing only leaves the input",
     "created_at": "2026-12-07T15:20:42Z",
-    "last_save_at": "2026-12-07T15:30:36.639Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-07T18:00:52.709Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -208,13 +212,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4edf95b854d9be2a384692c1c2468f5fe7ce403045146e99432e54943be286b9",
+    "source_fingerprint": "sha256:042bb506ecd594d46b1f1cddd9dd2182b6e079bae39c58442c23279d9d49651a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "51cf2d9b20e44f86efa83bad38b24d49b181f9fb7778cec9adcb40c2d4a3c48a",
+      "spec.md": "f7ffc8d151250932e556d75b5aa42bb656394d4517e4bce817bec93844482693",
       "plan.md": "d0f0a0494947df00c5719567d0d3780536976f9bd8847f58e72d4c193a3446bc",
-      "tasks.md": "bee9ddaa1c2431711ffccce3b919ef5e8084629ce876e8da8d713f9b8cd9e465",
-      "implementation-summary.md": "8d32668facdbd1ce80d52bcfd1d010524faa680555f61bab41a057b6d747a14e"
+      "tasks.md": "28ddfd254286cbc4b755b673d12ce814ab9c8762b2f1eaed0ac0c95a3c3ffc20",
+      "implementation-summary.md": "096a497987b86250b31fef3081e0880311236be5ffd47359fdde51a74d35f5cd"
     },
     "last_active_at": null
   }

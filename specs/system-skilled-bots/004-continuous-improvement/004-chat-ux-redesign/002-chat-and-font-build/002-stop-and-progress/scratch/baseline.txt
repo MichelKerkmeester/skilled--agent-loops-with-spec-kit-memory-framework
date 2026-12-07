@@ -1,0 +1,28 @@
+Baseline test counts at the phase's start commit e878cc348d2, recorded 2026-12-07.
+
+Crate (bots-tui), cargo test --locked
+  1248 passed, 0 failed. Taken from the gate at 1f4d9886cd8, whose crate code e878cc348d2 carries unchanged
+  (e878cc348d2 changed only playbook and spec files).
+
+Runtime, npm test and npm run typecheck in a clean env (env -i HOME PATH TERM LANG, detached tmux)
+  Run on an archive copy of e878cc348d2 with every package's node_modules symlinked from worktree 661.
+  Test Files 2 failed | 99 passed (101)
+  Tests      5 failed | 1881 passed (1886)
+  NPM_EXIT=1, TC_EXIT=0
+
+  The five failures are all Mistral Vibe runner tests:
+    tests/isolation.vitest.ts  hands a Vibe child the parked tree as its checkout, and a second question keeps that same tree
+    tests/isolation.vitest.ts  refuses a Vibe resume whose parked prompt names another checkout, and leaves the parked tree kept
+    tests/runner.vitest.ts     parks a read-only Mistral Vibe run from a private lineage folder, with only the read tools enabled
+    tests/runner.vitest.ts     fails a Mistral Vibe run that exits 0 while its export record says it did not finish
+    tests/runner.vitest.ts     completes a read-only Mistral Vibe run whose home holds a read-only folder tree, and removes the lineage folder
+  All five pass in the worktree itself (the T010 run below), so they are read as a fault of the archive
+  copy's environment, not of the code. That is inferred: the archive run was not repeated to find which
+  path the Vibe tests read.
+
+  Usable baseline: 1886 runtime tests in total at e878cc348d2.
+
+After the phase's code (T010, same clean env, in the worktree)
+  Runtime: Test Files 101 passed (101), Tests 1889 passed (1889), NPM_EXIT=0, TC_EXIT=0.
+           1886 + 3 tests added by T003 to T005 = 1889.
+  Crate:   1260 passed, 0 failed (1248 + 12). clippy --all-targets -D warnings exit 0, fmt --check exit 0.

@@ -1,0 +1,30 @@
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+   pb-other · 0 messages
+
+
+
+
+
+
+
+                                      pb-other · 2 bots ready
+                                             No run yet
+
+                               type + Enter   send to pb-other
+                               Alt+1 2 3      Activity Inbox Routines
+                               ?              every key
+                               Esc /          command menu
+                               click          any tab, row, button
+
+
+
+
+
+
+
+   ╭─ pb-other ─────────────────────────────────────────────────────────────────────────────────╮
+   │ ❯   Message pb-other                                                                       │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+     main  ·  0 messages  ·  Enter send  Ctrl+J new line  Esc leave
+
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit

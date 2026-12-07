@@ -1,0 +1,30 @@
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+   pb-stop · hello stop · 1 message · working
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   ▎ hello stop
+     michelkerkmeester → pb-stop · now
+
+   ⠇ pb-stop · writing… 12s · Esc to stop
+
+   ╭─ pb-stop ──────────────────────────────────────────────────────────────────────────────────╮
+   │ ❯                                                                                          │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+     main  ·  1 message  ·  Enter queue  Ctrl+J new line  Esc stop
+
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit

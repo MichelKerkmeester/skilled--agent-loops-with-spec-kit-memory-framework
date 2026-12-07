@@ -128,7 +128,7 @@
     ],
     "causal_summary": "The operator picked direction C and Claude Code's colours (Q186, Q187) and ruled on its scope (Q188), but the bots screen still draws today's boxed chat in the sheet's own inks",
     "created_at": "2026-12-07T10:57:00Z",
-    "last_save_at": "2026-12-07T15:30:36.355Z",
+    "last_save_at": "2026-12-07T17:23:35.467Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -140,6 +140,7 @@
     "source_doc_hashes": {
       "spec.md": "d294a0b33a3367e77b8a26270d751ee741bede83c9042e087964978c635a10da"
     },
-    "last_active_at": null
+    "last_active_at": "2026-12-07T17:23:35.467Z",
+    "last_active_child_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress"
   }
 }

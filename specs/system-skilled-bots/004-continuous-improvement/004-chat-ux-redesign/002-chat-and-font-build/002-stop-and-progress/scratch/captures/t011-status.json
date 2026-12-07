@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "indexPath": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.g9ZXVxMaNT/state/index/status.sqlite",
+  "builtAt": "2026-12-07T17:48:20.590Z",
+  "updatedAt": "2026-12-07T17:48:40.545Z",
+  "stale": false,
+  "staleIdentities": [],
+  "rows": [
+    {
+      "kind": "bot",
+      "identity": "local/bots-playbook",
+      "botId": "pb-stop",
+      "alias": null,
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.g9ZXVxMaNT/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261207T174825Z-23b22fa7",
+        "dispatchedAt": "2026-12-07T17:48:25.662Z",
+        "exitReason": "stopped-by-operator",
+        "exitClass": "operator",
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "local-only",
+            "state": "not-attempted"
+          }
+        ],
+        "branch": "main",
+        "worktreePath": null,
+        "durationMinutes": 0.201
+      }
+    }
+  ],
+  "duplicateRoots": [],
+  "notes": [],
+  "listeners": [],
+  "quarantined": [
+    {
+      "identity": "local/bots-playbook",
+      "reason": "stopped-by-operator",
+      "count": 1,
+      "requestIds": [
+        "rq-c40685cb90aa2cf6307c4865b7bd2397"
+      ]
+    }
+  ],
+  "checkout": {
+    "identity": "local/bots-playbook",
+    "bots": [
+      "pb-other",
+      "pb-stop"
+    ],
+    "lastBot": "pb-stop",
+    "aliases": {},
+    "waitingElsewhere": []
+  }
+}

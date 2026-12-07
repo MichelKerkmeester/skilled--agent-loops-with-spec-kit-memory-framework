@@ -1,0 +1,30 @@
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+   choose a bot
+   ❯ pb-other
+     pb-stop
+
+     The bot you pick is the default bot of its own conversation.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit

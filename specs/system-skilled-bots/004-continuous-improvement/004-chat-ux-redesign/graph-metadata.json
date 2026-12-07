@@ -165,7 +165,7 @@
     ],
     "causal_summary": "The bots chat still reads like a log, not like the agent apps the operator uses every day",
     "created_at": "2026-12-07T10:56:57Z",
-    "last_save_at": "2026-12-07T15:30:36.398Z",
+    "last_save_at": "2026-12-07T17:23:35.467Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -179,6 +179,7 @@
       "spec.md": "e18322f9850aed49eb3d6845ac232e6a06b7d4e208000129344255d05d2ffe9a",
       "decision-record.md": "285832fce17f741b6eea8e0c17040583af94e4515d470685c80f3cf6ea610d54"
     },
-    "last_active_at": null
+    "last_active_at": "2026-12-07T17:23:35.467Z",
+    "last_active_child_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build"
   }
 }
