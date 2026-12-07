@@ -49,5 +49,11 @@ const events = [
   { type: 'assistant', session_id: sessionId, parent_tool_use_id: null, message: { content: [{ type: 'text', text: finalText }] } },
   { type: 'result', subtype: 'success', is_error: false, session_id: sessionId, result: finalText, total_cost_usd: 0 },
 ];
-for (const event of events) process.stdout.write(`${JSON.stringify(event)}\n`);
+// STUB:event-gap=<seconds> holds that long after each event, so a reader sees one event at a time.
+const gap = Number(directive('event-gap') ?? 0);
+const cell = new Int32Array(new SharedArrayBuffer(4));
+for (const event of events) {
+  process.stdout.write(`${JSON.stringify(event)}\n`);
+  if (gap > 0) Atomics.wait(cell, 0, 0, gap * 1000);
+}
 process.exit(0);

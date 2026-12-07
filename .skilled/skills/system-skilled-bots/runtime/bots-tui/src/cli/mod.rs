@@ -38,8 +38,8 @@ pub use parse::{
 };
 pub use read::{chat_list, chat_transcript, chat_transcript_in, read, read_refresh};
 pub use write::{
-    answer, answer_detached, chat_send, chat_send_in, rename, send_verb, send_verb_detached,
-    send_verb_unbounded,
+    answer, answer_detached, chat_send, chat_send_in, chat_send_watched, rename, send_verb,
+    send_verb_detached, send_verb_unbounded,
 };
 
 use parse::{check_version_for, exit_line, no_payload_for};
@@ -86,6 +86,7 @@ mod tests {
     use super::child::{poll_step, wait_with, Stop};
     use super::write::{without_progress, LAST_CHAT_STDERR};
     use super::*;
+    use std::sync::atomic::Ordering;
     use std::time::Instant;
 
     /// The expected argv, so a comparison reads as the command line it names.
@@ -665,6 +666,127 @@ mod tests {
 
         let with_failure = without_progress("· hello · working…\nbots: x\n");
         assert_eq!(first_line(&with_failure), Some("bots: x".to_string()));
+    }
+
+    /// A watched send hands each new step its stderr names to the caller while the child runs, in
+    /// order and once each, so the working line can follow the run.
+    #[test]
+    fn a_watched_send_reports_each_new_step() {
+        let dir = test_dir("a-watched-send-reports-each-new-step");
+        let program = test_program(&dir.join("calls.log"), "chat-steps");
+        let bot = BotId("hello".to_string());
+        let stop = AtomicBool::new(false);
+        let mut steps: Vec<String> = Vec::new();
+        let outcome = chat_send_watched(
+            &program,
+            &bot,
+            None,
+            "hi",
+            &stop,
+            Duration::from_secs(5),
+            &mut |step: &str| steps.push(step.to_string()),
+        )
+        .expect("the fixture answers");
+        assert_eq!(outcome.code, 0);
+        assert_eq!(outcome.warning, None);
+        assert_eq!(
+            steps,
+            vec!["working", "starting", "using a tool", "finishing"]
+        );
+    }
+
+    /// A stop flag sends the child SIGTERM, and a child that ends its run on it exits on its own
+    /// with the run recorded as stopped, well before the grace runs out.
+    #[test]
+    fn a_stop_flag_ends_a_send_that_honours_sigterm() {
+        let dir = test_dir("a-stop-flag-ends-a-send-that-honours-sigterm");
+        let log = dir.join("calls.log");
+        let program = test_program(&log, "chat-stoppable");
+        let bot = BotId("hello".to_string());
+        let stop = AtomicBool::new(false);
+        let started = Instant::now();
+        let outcome = chat_send_watched(
+            &program,
+            &bot,
+            None,
+            "hi",
+            &stop,
+            Duration::from_secs(20),
+            &mut |_step: &str| stop.store(true, Ordering::Relaxed),
+        )
+        .expect("a stopped send still appended its reply");
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "{:?}",
+            started.elapsed()
+        );
+        assert_eq!(outcome.code, 1);
+        assert_eq!(
+            outcome.warning.as_deref(),
+            Some("bots: chat --message exited 1: hello run 20261125T211404Z-0f1e2d3c stopped")
+        );
+        let calls = std::fs::read_to_string(&log).expect("the fixture logs its call");
+        assert!(
+            calls.lines().any(|line| line == "fixture-chat-stopped 1"),
+            "{calls}"
+        );
+    }
+
+    /// A child that ignores SIGTERM is killed with its whole group once the grace runs out, so
+    /// nothing the send started outlives it.
+    #[test]
+    fn a_send_that_ignores_sigterm_is_killed_after_the_grace() {
+        let dir = test_dir("a-send-that-ignores-sigterm-is-killed-after-the-grace");
+        let log = dir.join("calls.log");
+        let program = test_program(&log, "chat-unstoppable");
+        let bot = BotId("hello".to_string());
+        let stop = AtomicBool::new(false);
+        let started = Instant::now();
+        let outcome = chat_send_watched(
+            &program,
+            &bot,
+            None,
+            "hi",
+            &stop,
+            Duration::from_millis(300),
+            &mut |_step: &str| stop.store(true, Ordering::Relaxed),
+        )
+        .expect("a killed send is still a send that ran");
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "{:?}",
+            started.elapsed()
+        );
+        assert_eq!(outcome.code, -1);
+
+        let calls = std::fs::read_to_string(&log).expect("the fixture logs its call");
+        let group: i32 = calls
+            .lines()
+            .find_map(|line| line.strip_prefix("fixture-chat-pgid "))
+            .and_then(|rest| rest.split(' ').next())
+            .and_then(|pgid| pgid.parse().ok())
+            .expect("the fixture logs its process group");
+        let deadline = Instant::now() + Duration::from_secs(5);
+        loop {
+            // SAFETY: signal 0 only asks whether any process of the group is left.
+            let alive = unsafe { libc::kill(-group, 0) } == 0;
+            if !alive {
+                break;
+            }
+            assert!(
+                Instant::now() < deadline,
+                "the send's group outlived the kill"
+            );
+            std::thread::sleep(Duration::from_millis(50));
+        }
+    }
+
+    /// Every step line the send writes while its run works is the screen's to draw, so three of
+    /// them and a warning leave the warning alone.
+    #[test]
+    fn every_step_line_is_dropped_and_a_warning_stays() {
+        let stderr = "· hello · working…\n· hello · starting…\n· hello · using a tool…\nbots: x\n";
+        assert_eq!(without_progress(stderr), "bots: x");
     }
 
     /// The executor's audit note on stderr is a diagnostic of a send that went through, so it is

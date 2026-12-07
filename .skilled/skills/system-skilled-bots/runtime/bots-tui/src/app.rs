@@ -349,7 +349,7 @@ impl<'t, B: Backend> App<'t, B> {
                         worker.submit(&effect);
                     }
                 }
-                Effect::ChatSend { .. } | Effect::ChatSendTo { .. } => {
+                Effect::ChatSend { .. } | Effect::ChatSendTo { .. } | Effect::ChatStop => {
                     if let Some(chat) = &self.chat {
                         chat.submit(&effect);
                     }

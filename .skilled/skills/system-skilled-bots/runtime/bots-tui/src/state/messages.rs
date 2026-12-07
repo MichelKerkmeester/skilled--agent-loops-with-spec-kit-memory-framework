@@ -131,6 +131,13 @@ pub enum Msg {
         /// The reply or the composed failure.
         outcome: Result<AnswerOk, AnswerError>,
     },
+    /// The step the chat send's run has reached, read from the send's progress line.
+    ChatProgress {
+        /// The bot the send was addressed to.
+        bot: BotId,
+        /// The step the line names, such as `using a tool`.
+        step: String,
+    },
     /// The chat send's reply.
     ChatSent {
         /// The bot the send was addressed to.
@@ -311,6 +318,8 @@ pub enum Effect {
         /// The trimmed draft.
         text: String,
     },
+    /// Stop the chat send that is out, through the chat worker.
+    ChatStop,
     /// One chat send to a named conversation, run on the chat worker.
     ChatSendTo {
         /// The bot the conversation belongs to.

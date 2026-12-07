@@ -6,7 +6,7 @@
 // transcript, the parked and resumed forms, the duplicate send, the secret and
 // the paste.
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -16,10 +16,12 @@ import { appendMessage, channelConversationId, CHAT_SOURCE, CONVERSATION_LABEL, 
 import { botMemoryFile } from '../lib/memory.js';
 import { readNeedsYouItem } from '../lib/needs-you.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
+import { liveRunFiles } from '../lib/run-control.js';
+import { readRunRecord, STOPPED_BY_OPERATOR } from '../lib/run-record.js';
 import { setSecret } from '../lib/secrets.js';
 import { ensureIdentityState, identityStatePaths, writeStandingGrant } from '../lib/state-root.js';
 import { drain, records } from './queue-support.js';
-import { approveBots, botWorld, BOTS_CLI, commitAll, IDENTITY, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
+import { approveBots, botWorld, BOTS_CLI, commitAll, IDENTITY, stubReceipt, stubRunCount, waitFor, writeBot } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT } from './support.js';
 
 import type { ConversationMessage } from '../lib/conversation.js';
@@ -579,3 +581,45 @@ describe('chat history verbs', () => {
     expect(existsSync(fileOf(world, 'new-talk'))).toBe(true);
   }, 120_000);
 });
+
+describe('bots chat stop and progress', () => {
+  it('a SIGTERM ends the run the send started, waits for it, says so and exits non-zero', async () => {
+    const world = botWorld();
+    approveBots(world);
+    const send = spawn(process.execPath, [BOTS_CLI, 'chat', 'slow', '--message', 'hello', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+      cwd: world.checkoutRoot, env: world.env, stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stderr = '';
+    send.stderr.on('data', (chunk: Buffer) => { stderr += chunk.toString('utf8'); });
+    const exited = new Promise<number | null>((done) => { send.on('exit', (code) => done(code)); });
+    await waitFor(() => liveRunFiles(world.stateRoot, IDENTITY, 'slow').length === 1, 60_000);
+    const run = liveRunFiles(world.stateRoot, IDENTITY, 'slow')[0];
+    if (run === undefined) throw new Error('no live run');
+    await waitFor(() => stubReceipt(world, run.runId) !== null, 60_000);
+    const receipt = stubReceipt(world, run.runId);
+    if (receipt === null) throw new Error('the stub left no receipt');
+    send.kill('SIGTERM');
+    const code = await exited;
+    expect(code).not.toBe(0);
+    expect(code).not.toBeNull();
+    expect(stderr).toContain(`bots: slow run ${run.runId} stopped`);
+    expect(() => process.kill(receipt.pid, 0)).toThrow();
+    const read = readRunRecord(world.stateRoot, IDENTITY, run.runId);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.record.exit.reason).toBe(STOPPED_BY_OPERATOR);
+    expect(liveRunFiles(world.stateRoot, IDENTITY, 'slow')).toHaveLength(0);
+  }, 120_000);
+
+  it('writes one step line per new event type of its run, built from the type and never the text', () => {
+    const world = botWorld();
+    writeBot(world, 'paced', '---\nid: paced\ntrigger: {kind: manual}\nruntime: {kind: cli-claude-code}\nisolation: shared\nsandbox: read-only\n---\nAnswer the chat.\nSTUB:event-gap=1.5\n');
+    commitAll(world.checkoutRoot);
+    approveBots(world);
+    const sent = chat(world, ['chat', 'paced', '--message', 'hello']);
+    expect(sent.status).toBe(0);
+    const steps = sent.stderr.split('\n').filter((line) => line.startsWith('· paced · '));
+    expect(steps).toEqual(['· paced · working…', '· paced · starting…', '· paced · writing…', '· paced · finishing…']);
+    expect(sent.stderr).not.toContain('Looked at the task');
+  }, 120_000);
+});
+

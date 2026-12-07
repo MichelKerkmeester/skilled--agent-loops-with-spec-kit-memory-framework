@@ -48,8 +48,9 @@ use crate::text::draft::{byte_at, draft_byte, line_end};
 use self::answers::{on_answered, on_verb_sent};
 use self::chat::{
     chat_first_choice, chat_on_paste, early_draft, file_list_key, history_search_key,
-    list_owed_conversations, on_chat_action, on_chat_sent, on_conversations_listed, on_renamed,
-    open_rename, rename_key, rename_paste, transcript_search_key, viewer_key,
+    list_owed_conversations, on_chat_action, on_chat_progress, on_chat_sent,
+    on_conversations_listed, on_renamed, open_rename, rename_key, rename_paste,
+    transcript_search_key, viewer_key,
 };
 use self::lists::{
     clamp_scroll, on_drill_action, on_list_action, open_next_waiting, show_bot, show_bot_step,
@@ -350,6 +351,10 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::VerbSent { verb, bot, outcome } => {
             mark_touched(state);
             on_verb_sent(state, verb, bot, outcome)
+        }
+        Msg::ChatProgress { bot, step } => {
+            on_chat_progress(state, bot, step);
+            Vec::new()
         }
         Msg::ChatSent {
             bot,
@@ -978,6 +983,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::DeleteChar
         | Action::SendText
         | Action::QueueText
+        | Action::StopSend
         | Action::BackslashNewLine => {
             if chat {
                 on_chat_action(state, action)

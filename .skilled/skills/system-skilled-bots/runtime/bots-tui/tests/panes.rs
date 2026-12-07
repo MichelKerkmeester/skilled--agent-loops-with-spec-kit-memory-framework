@@ -1646,7 +1646,7 @@ fn vr_10_ascii_draws_a_stand_in_for_every_new_glyph() {
 fn working_mark(drawn: &[String]) -> char {
     let row = drawn
         .iter()
-        .find(|row| row.contains("hello is working"))
+        .find(|row| row.contains("hello \u{b7} working"))
         .unwrap_or_else(|| panic!("no row draws the working line: {drawn:#?}"));
     in_pane(row)
         .chars()

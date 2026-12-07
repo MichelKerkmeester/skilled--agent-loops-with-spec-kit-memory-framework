@@ -414,14 +414,14 @@ Each section names the state, then draws it at 80x24 and at 120x40.
    ▎ is the release ready?
      ada → hello · 2m ago
 
-   ⠦ hello is working… 3s
+   ⠦ hello · working… 3s · Esc to stop
 
    ╭─ hello ────────────────────────────────────────────────────────────────╮
    │ ❯                                                                      │
    ╰────────────────────────────────────────────────────────────────────────╯
      5 messages                                            ● 2 waiting on you
 
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 ```
 
 **120x40**
@@ -459,14 +459,14 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │   ▎ is the release ready?
       │     ada → hello · 2m ago
       │
-      │   ⠦ hello is working… 3s
+      │   ⠦ hello · working… 3s · Esc to stop
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯                                                                                                       │
       │   ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-      │     5 messages  ·  Enter queue  Ctrl+J new line  Esc leave                                 ● 2 waiting on you
+      │     5 messages  ·  Enter queue  Ctrl+J new line  Esc stop                                  ● 2 waiting on you
       │
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 ```
 
 ### Chat, reply arrived

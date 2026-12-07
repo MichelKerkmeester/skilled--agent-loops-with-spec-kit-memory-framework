@@ -2383,14 +2383,14 @@ cursor 14,35
    ▎ is the release ready?
      ada → hello · 2m ago
 
-   ⠦ hello is working… 3s
+   ⠦ hello · working… 3s · Esc to stop
 
    ╭─ hello ────────────────────────────────────────────────────────────────╮
    │ ❯                                                                      │
    ╰────────────────────────────────────────────────────────────────────────╯
      5 messages                                            ● 2 waiting on you
 
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -2412,7 +2412,7 @@ style 11:3-19 fg=Reset bg=Reset mod=DIM
 style 13:3-4 fg=LightBlue bg=Reset mod=NONE
 style 14:3-24 fg=Reset bg=Reset mod=DIM
 style 16:3-4 fg=LightBlue bg=Reset mod=NONE
-style 16:5-24 fg=Reset bg=Reset mod=DIM
+style 16:5-37 fg=Reset bg=Reset mod=DIM
 style 18:3-4 fg=LightBlue bg=Reset mod=NONE
 style 18:5-11 fg=LightBlue bg=Reset mod=BOLD
 style 18:12-76 fg=LightBlue bg=Reset mod=NONE
@@ -2427,11 +2427,11 @@ style 23:6-11 fg=Reset bg=Reset mod=DIM
 style 23:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 23:21-29 fg=Reset bg=Reset mod=DIM
 style 23:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 23:36-41 fg=Reset bg=Reset mod=DIM
-style 23:45-45 fg=LightBlue bg=Reset mod=BOLD
-style 23:46-55 fg=Reset bg=Reset mod=DIM
-style 23:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 23:65-69 fg=Reset bg=Reset mod=DIM
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === Chat, sending 120x40 color
@@ -2467,14 +2467,14 @@ cursor 7,19
       │   ▎ is the release ready?
       │     ada → hello · 2m ago
       │
-      │   ⠦ hello is working… 3s
+      │   ⠦ hello · working… 3s · Esc to stop
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯                                                                                                       │
       │   ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-      │     5 messages  ·  Enter queue  Ctrl+J new line  Esc leave                                 ● 2 waiting on you
+      │     5 messages  ·  Enter queue  Ctrl+J new line  Esc stop                                  ● 2 waiting on you
       │
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -2533,7 +2533,7 @@ style 30:10-31 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
 style 32:10-11 fg=LightBlue bg=Reset mod=NONE
-style 32:12-31 fg=Reset bg=Reset mod=DIM
+style 32:12-44 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -2546,7 +2546,7 @@ style 35:115-116 fg=LightBlue bg=Reset mod=NONE
 style 36:6-6 fg=Reset bg=Reset mod=DIM
 style 36:10-116 fg=LightBlue bg=Reset mod=NONE
 style 37:6-6 fg=Reset bg=Reset mod=DIM
-style 37:10-65 fg=Reset bg=Reset mod=DIM
+style 37:10-64 fg=Reset bg=Reset mod=DIM
 style 37:99-116 fg=Yellow bg=Reset mod=BOLD
 style 38:6-6 fg=Reset bg=Reset mod=DIM
 style 39:1-5 fg=LightBlue bg=Reset mod=BOLD
@@ -2554,22 +2554,22 @@ style 39:6-11 fg=Reset bg=Reset mod=DIM
 style 39:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 39:21-29 fg=Reset bg=Reset mod=DIM
 style 39:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 39:36-41 fg=Reset bg=Reset mod=DIM
-style 39:45-45 fg=LightBlue bg=Reset mod=BOLD
-style 39:46-55 fg=Reset bg=Reset mod=DIM
-style 39:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 39:65-69 fg=Reset bg=Reset mod=DIM
+style 39:36-40 fg=Reset bg=Reset mod=DIM
+style 39:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 39:45-54 fg=Reset bg=Reset mod=DIM
+style 39:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 39:64-68 fg=Reset bg=Reset mod=DIM
 cursor 14,35
 
 === Chat, sending 24x8 color
  1  2 (2)  3  4 Chat
    hello · 5 message…
 
-   ⠦ hello is workin…
+   ⠦ hello · working…
 
    ❯
 
- Esc leave  Ctrl+D exit
+ Esc stop  Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=BOLD
 style 0:5-8 fg=Yellow bg=Reset mod=BOLD
@@ -2582,9 +2582,9 @@ style 3:3-4 fg=LightBlue bg=Reset mod=NONE
 style 3:5-20 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=LightBlue bg=Reset mod=BOLD
 style 7:1-3 fg=LightBlue bg=Reset mod=BOLD
-style 7:4-9 fg=Reset bg=Reset mod=DIM
-style 7:12-17 fg=LightBlue bg=Reset mod=BOLD
-style 7:18-22 fg=Reset bg=Reset mod=DIM
+style 7:4-8 fg=Reset bg=Reset mod=DIM
+style 7:11-16 fg=LightBlue bg=Reset mod=BOLD
+style 7:17-21 fg=Reset bg=Reset mod=DIM
 cursor 5,5
 
 === Chat, sending 80x24 mono
@@ -2604,14 +2604,14 @@ cursor 5,5
    ▎ is the release ready?
      ada → hello · 2m ago
 
-   ⠦ hello is working… 3s
+   ⠦ hello · working… 3s · Esc to stop
 
    ╭─ hello ────────────────────────────────────────────────────────────────╮
    │ ❯                                                                      │
    ╰────────────────────────────────────────────────────────────────────────╯
      5 messages                                            ● 2 waiting on you
 
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -2630,7 +2630,7 @@ style 5:3-19 fg=Reset bg=Reset mod=DIM
 style 8:3-25 fg=Reset bg=Reset mod=DIM
 style 11:3-19 fg=Reset bg=Reset mod=DIM
 style 14:3-24 fg=Reset bg=Reset mod=DIM
-style 16:5-24 fg=Reset bg=Reset mod=DIM
+style 16:5-37 fg=Reset bg=Reset mod=DIM
 style 18:5-11 fg=Reset bg=Reset mod=BOLD
 style 19:5-5 fg=Reset bg=Reset mod=BOLD
 style 21:3-14 fg=Reset bg=Reset mod=DIM
@@ -2640,11 +2640,11 @@ style 23:6-11 fg=Reset bg=Reset mod=DIM
 style 23:15-20 fg=Reset bg=Reset mod=BOLD
 style 23:21-29 fg=Reset bg=Reset mod=DIM
 style 23:33-35 fg=Reset bg=Reset mod=BOLD
-style 23:36-41 fg=Reset bg=Reset mod=DIM
-style 23:45-45 fg=Reset bg=Reset mod=BOLD
-style 23:46-55 fg=Reset bg=Reset mod=DIM
-style 23:59-64 fg=Reset bg=Reset mod=BOLD
-style 23:65-69 fg=Reset bg=Reset mod=DIM
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=Reset bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=Reset bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === Chat, sending 80x24 ascii
@@ -2664,14 +2664,14 @@ cursor 7,19
    | is the release ready?
      ada > hello - 2m ago
 
-   | hello is working... 3s
+   | hello - working... 3s - Esc to stop
 
    +- hello ----------------------------------------------------------------+
    | >                                                                      |
    +------------------------------------------------------------------------+
      5 messages                                            ! 2 waiting on you
 
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -2693,7 +2693,7 @@ style 11:3-19 fg=Reset bg=Reset mod=DIM
 style 13:3-4 fg=LightBlue bg=Reset mod=NONE
 style 14:3-24 fg=Reset bg=Reset mod=DIM
 style 16:3-4 fg=LightBlue bg=Reset mod=NONE
-style 16:5-26 fg=Reset bg=Reset mod=DIM
+style 16:5-39 fg=Reset bg=Reset mod=DIM
 style 18:3-4 fg=LightBlue bg=Reset mod=NONE
 style 18:5-11 fg=LightBlue bg=Reset mod=BOLD
 style 18:12-76 fg=LightBlue bg=Reset mod=NONE
@@ -2708,11 +2708,11 @@ style 23:6-11 fg=Reset bg=Reset mod=DIM
 style 23:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 23:21-29 fg=Reset bg=Reset mod=DIM
 style 23:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 23:36-41 fg=Reset bg=Reset mod=DIM
-style 23:45-45 fg=LightBlue bg=Reset mod=BOLD
-style 23:46-55 fg=Reset bg=Reset mod=DIM
-style 23:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 23:65-69 fg=Reset bg=Reset mod=DIM
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === Chat, sending 120x40 mono
@@ -2748,14 +2748,14 @@ cursor 7,19
       │   ▎ is the release ready?
       │     ada → hello · 2m ago
       │
-      │   ⠦ hello is working… 3s
+      │   ⠦ hello · working… 3s · Esc to stop
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯                                                                                                       │
       │   ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-      │     5 messages  ·  Enter queue  Ctrl+J new line  Esc leave                                 ● 2 waiting on you
+      │     5 messages  ·  Enter queue  Ctrl+J new line  Esc stop                                  ● 2 waiting on you
       │
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -2808,7 +2808,7 @@ style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 30:10-31 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
-style 32:12-31 fg=Reset bg=Reset mod=DIM
+style 32:12-44 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -2816,7 +2816,7 @@ style 35:6-6 fg=Reset bg=Reset mod=DIM
 style 35:12-12 fg=Reset bg=Reset mod=BOLD
 style 36:6-6 fg=Reset bg=Reset mod=DIM
 style 37:6-6 fg=Reset bg=Reset mod=DIM
-style 37:10-65 fg=Reset bg=Reset mod=DIM
+style 37:10-64 fg=Reset bg=Reset mod=DIM
 style 37:99-116 fg=Reset bg=Reset mod=BOLD
 style 38:6-6 fg=Reset bg=Reset mod=DIM
 style 39:1-5 fg=Reset bg=Reset mod=BOLD
@@ -2824,11 +2824,11 @@ style 39:6-11 fg=Reset bg=Reset mod=DIM
 style 39:15-20 fg=Reset bg=Reset mod=BOLD
 style 39:21-29 fg=Reset bg=Reset mod=DIM
 style 39:33-35 fg=Reset bg=Reset mod=BOLD
-style 39:36-41 fg=Reset bg=Reset mod=DIM
-style 39:45-45 fg=Reset bg=Reset mod=BOLD
-style 39:46-55 fg=Reset bg=Reset mod=DIM
-style 39:59-64 fg=Reset bg=Reset mod=BOLD
-style 39:65-69 fg=Reset bg=Reset mod=DIM
+style 39:36-40 fg=Reset bg=Reset mod=DIM
+style 39:44-44 fg=Reset bg=Reset mod=BOLD
+style 39:45-54 fg=Reset bg=Reset mod=DIM
+style 39:58-63 fg=Reset bg=Reset mod=BOLD
+style 39:64-68 fg=Reset bg=Reset mod=DIM
 cursor 14,35
 
 === Chat, sending 120x40 ascii
@@ -2864,14 +2864,14 @@ cursor 14,35
       |   | is the release ready?
       |     ada > hello - 2m ago
       |
-      |   | hello is working... 3s
+      |   | hello - working... 3s - Esc to stop
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | >                                                                                                       |
       |   +---------------------------------------------------------------------------------------------------------+
-      |     5 messages  -  Enter queue  Ctrl+J new line  Esc leave                                 ! 2 waiting on you
+      |     5 messages  -  Enter queue  Ctrl+J new line  Esc stop                                  ! 2 waiting on you
       |
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -2930,7 +2930,7 @@ style 30:10-31 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
 style 32:10-11 fg=LightBlue bg=Reset mod=NONE
-style 32:12-33 fg=Reset bg=Reset mod=DIM
+style 32:12-46 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -2943,7 +2943,7 @@ style 35:115-116 fg=LightBlue bg=Reset mod=NONE
 style 36:6-6 fg=Reset bg=Reset mod=DIM
 style 36:10-116 fg=LightBlue bg=Reset mod=NONE
 style 37:6-6 fg=Reset bg=Reset mod=DIM
-style 37:10-65 fg=Reset bg=Reset mod=DIM
+style 37:10-64 fg=Reset bg=Reset mod=DIM
 style 37:99-116 fg=Yellow bg=Reset mod=BOLD
 style 38:6-6 fg=Reset bg=Reset mod=DIM
 style 39:1-5 fg=LightBlue bg=Reset mod=BOLD
@@ -2951,11 +2951,11 @@ style 39:6-11 fg=Reset bg=Reset mod=DIM
 style 39:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 39:21-29 fg=Reset bg=Reset mod=DIM
 style 39:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 39:36-41 fg=Reset bg=Reset mod=DIM
-style 39:45-45 fg=LightBlue bg=Reset mod=BOLD
-style 39:46-55 fg=Reset bg=Reset mod=DIM
-style 39:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 39:65-69 fg=Reset bg=Reset mod=DIM
+style 39:36-40 fg=Reset bg=Reset mod=DIM
+style 39:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 39:45-54 fg=Reset bg=Reset mod=DIM
+style 39:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 39:64-68 fg=Reset bg=Reset mod=DIM
 cursor 14,35
 
 === Chat, reply arrived 80x24 color
@@ -7891,14 +7891,14 @@ cursor 8,19
    ● Two threads wait on you: the release notes and the cache key.
      digest · 9m ago
 
-   ⠦ digest is working… 0s
+   ⠦ digest · working… 0s · Esc to stop
 
    ╭─ hello ────────────────────────────────────────────────────────────────╮
    │ ❯                                                                      │
    ╰────────────────────────────────────────────────────────────────────────╯
      4 messages                                            ● 2 waiting on you
 
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7919,7 +7919,7 @@ style 10:3-4 fg=LightBlue bg=Reset mod=NONE
 style 11:3-25 fg=Reset bg=Reset mod=DIM
 style 14:3-19 fg=Reset bg=Reset mod=DIM
 style 16:3-4 fg=LightBlue bg=Reset mod=NONE
-style 16:5-25 fg=Reset bg=Reset mod=DIM
+style 16:5-38 fg=Reset bg=Reset mod=DIM
 style 18:3-4 fg=LightBlue bg=Reset mod=NONE
 style 18:5-11 fg=LightBlue bg=Reset mod=BOLD
 style 18:12-76 fg=LightBlue bg=Reset mod=NONE
@@ -7934,11 +7934,145 @@ style 23:6-11 fg=Reset bg=Reset mod=DIM
 style 23:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 23:21-29 fg=Reset bg=Reset mod=DIM
 style 23:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 23:36-41 fg=Reset bg=Reset mod=DIM
-style 23:45-45 fg=LightBlue bg=Reset mod=BOLD
-style 23:46-55 fg=Reset bg=Reset mod=DIM
-style 23:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 23:65-69 fg=Reset bg=Reset mod=DIM
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
+cursor 7,19
+
+=== chat: a send at the tool step 80x24 color
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+   hello · 4 messages · working
+
+
+   ▎ what changed on main since yesterday?
+     ada → hello · 11m ago
+
+   ● Three merges: the lint fix, the changelog and the CI cache bump.
+     hello · 10m ago
+
+   ▎ @digest summarize the open review threads
+     ada → digest · 9m ago
+
+   ● Two threads wait on you: the release notes and the cache key.
+     digest · 9m ago
+
+   ⠦ digest · using a tool… 14s · Esc to stop
+
+   ╭─ hello ────────────────────────────────────────────────────────────────╮
+   │ ❯                                                                      │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     4 messages                                            ● 2 waiting on you
+
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:28-31 fg=Yellow bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:47-47 fg=Reset bg=Reset mod=BOLD | REVERSED
+style 0:48-48 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
+style 0:49-54 fg=Reset bg=Reset mod=BOLD | REVERSED
+style 0:68-78 fg=Reset bg=Reset mod=DIM
+style 1:3-30 fg=LightBlue bg=Reset mod=BOLD
+style 4:3-4 fg=LightBlue bg=Reset mod=NONE
+style 5:3-25 fg=Reset bg=Reset mod=DIM
+style 8:3-19 fg=Reset bg=Reset mod=DIM
+style 10:3-4 fg=LightBlue bg=Reset mod=NONE
+style 11:3-25 fg=Reset bg=Reset mod=DIM
+style 14:3-19 fg=Reset bg=Reset mod=DIM
+style 16:3-4 fg=LightBlue bg=Reset mod=NONE
+style 16:5-44 fg=Reset bg=Reset mod=DIM
+style 18:3-4 fg=LightBlue bg=Reset mod=NONE
+style 18:5-11 fg=LightBlue bg=Reset mod=BOLD
+style 18:12-76 fg=LightBlue bg=Reset mod=NONE
+style 19:3-4 fg=LightBlue bg=Reset mod=NONE
+style 19:5-5 fg=LightBlue bg=Reset mod=BOLD
+style 19:75-76 fg=LightBlue bg=Reset mod=NONE
+style 20:3-76 fg=LightBlue bg=Reset mod=NONE
+style 21:3-14 fg=Reset bg=Reset mod=DIM
+style 21:59-76 fg=Yellow bg=Reset mod=BOLD
+style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
+style 23:6-11 fg=Reset bg=Reset mod=DIM
+style 23:15-20 fg=LightBlue bg=Reset mod=BOLD
+style 23:21-29 fg=Reset bg=Reset mod=DIM
+style 23:33-35 fg=LightBlue bg=Reset mod=BOLD
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
+cursor 7,19
+
+=== chat: a run stopped by you 80x24 color
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+   hello · 4 messages
+
+
+
+
+   ▎ what changed on main since yesterday?
+     ada → hello · 11m ago
+
+   ● Three merges: the lint fix, the changelog and the CI cache bump.
+     hello · 10m ago
+
+   ▎ @digest summarize the open review threads
+     ada → digest · 9m ago
+
+   ⊘ stopped by you
+     digest · 9m ago
+
+   ╭─ hello ────────────────────────────────────────────────────────────────╮
+   │ ❯   Message hello                                                      │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     4 messages                                            ● 2 waiting on you
+
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:28-31 fg=Yellow bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:47-47 fg=Reset bg=Reset mod=BOLD | REVERSED
+style 0:48-48 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
+style 0:49-54 fg=Reset bg=Reset mod=BOLD | REVERSED
+style 0:68-78 fg=Reset bg=Reset mod=DIM
+style 1:3-20 fg=LightBlue bg=Reset mod=BOLD
+style 6:3-4 fg=LightBlue bg=Reset mod=NONE
+style 7:3-25 fg=Reset bg=Reset mod=DIM
+style 10:3-19 fg=Reset bg=Reset mod=DIM
+style 12:3-4 fg=LightBlue bg=Reset mod=NONE
+style 13:3-25 fg=Reset bg=Reset mod=DIM
+style 15:3-18 fg=Reset bg=Reset mod=DIM
+style 16:3-19 fg=Reset bg=Reset mod=DIM
+style 18:3-4 fg=LightBlue bg=Reset mod=NONE
+style 18:5-11 fg=LightBlue bg=Reset mod=BOLD
+style 18:12-76 fg=LightBlue bg=Reset mod=NONE
+style 19:3-4 fg=LightBlue bg=Reset mod=NONE
+style 19:5-5 fg=LightBlue bg=Reset mod=BOLD
+style 19:6-21 fg=Reset bg=Reset mod=DIM
+style 19:75-76 fg=LightBlue bg=Reset mod=NONE
+style 20:3-76 fg=LightBlue bg=Reset mod=NONE
+style 21:3-14 fg=Reset bg=Reset mod=DIM
+style 21:59-76 fg=Yellow bg=Reset mod=BOLD
+style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
+style 23:6-10 fg=Reset bg=Reset mod=DIM
+style 23:14-19 fg=LightBlue bg=Reset mod=BOLD
+style 23:20-28 fg=Reset bg=Reset mod=DIM
+style 23:32-34 fg=LightBlue bg=Reset mod=BOLD
+style 23:35-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === chat: the picker on twelve bots 80x16 color
@@ -9427,14 +9561,14 @@ cursor 12,19
    + Two threads wait on you: the release notes and the cache key.
      digest - 9m ago
 
-   | digest is working... 3s
+   | digest - working... 3s - Esc to stop
 
    +- hello ----------------------------------------------------------------+
    | >                                                                      |
    +------------------------------------------------------------------------+
      4 messages                                            ! 2 waiting on you
 
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9455,7 +9589,7 @@ style 10:3-4 fg=LightBlue bg=Reset mod=NONE
 style 11:3-25 fg=Reset bg=Reset mod=DIM
 style 14:3-19 fg=Reset bg=Reset mod=DIM
 style 16:3-4 fg=LightBlue bg=Reset mod=NONE
-style 16:5-27 fg=Reset bg=Reset mod=DIM
+style 16:5-40 fg=Reset bg=Reset mod=DIM
 style 18:3-4 fg=LightBlue bg=Reset mod=NONE
 style 18:5-11 fg=LightBlue bg=Reset mod=BOLD
 style 18:12-76 fg=LightBlue bg=Reset mod=NONE
@@ -9470,11 +9604,11 @@ style 23:6-11 fg=Reset bg=Reset mod=DIM
 style 23:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 23:21-29 fg=Reset bg=Reset mod=DIM
 style 23:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 23:36-41 fg=Reset bg=Reset mod=DIM
-style 23:45-45 fg=LightBlue bg=Reset mod=BOLD
-style 23:46-55 fg=Reset bg=Reset mod=DIM
-style 23:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 23:65-69 fg=Reset bg=Reset mod=DIM
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === chat: the main chat at the mockup size 132x30 color
@@ -9500,14 +9634,14 @@ cursor 7,19
                               │   ▎ is the release ready?
                               │     ada → hello · 2m ago
                               │
-                              │   ⠦ hello is working… 3s
+                              │   ⠦ hello · working… 3s · Esc to stop
                               │
                               │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────╮
                               │   │ ❯ and which of those threads block the release?                                             │
                               │   ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
-                              │     main  ·  5 messages  ·  Enter queue  Ctrl+J new line  Esc leave            ● 2 waiting on you
+                              │     main  ·  5 messages  ·  Enter queue  Ctrl+J new line  Esc stop             ● 2 waiting on you
                               │
- Enter queue   Ctrl+J new line   Esc leave   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9565,7 +9699,7 @@ style 20:34-55 fg=Reset bg=Reset mod=DIM
 style 21:30-30 fg=Reset bg=Reset mod=DIM
 style 22:30-30 fg=Reset bg=Reset mod=DIM
 style 22:34-35 fg=LightBlue bg=Reset mod=NONE
-style 22:36-55 fg=Reset bg=Reset mod=DIM
+style 22:36-68 fg=Reset bg=Reset mod=DIM
 style 23:30-30 fg=Reset bg=Reset mod=DIM
 style 24:30-30 fg=Reset bg=Reset mod=DIM
 style 24:34-35 fg=LightBlue bg=Reset mod=NONE
@@ -9578,7 +9712,7 @@ style 25:127-128 fg=LightBlue bg=Reset mod=NONE
 style 26:30-30 fg=Reset bg=Reset mod=DIM
 style 26:34-128 fg=LightBlue bg=Reset mod=NONE
 style 27:30-30 fg=Reset bg=Reset mod=DIM
-style 27:34-98 fg=Reset bg=Reset mod=DIM
+style 27:34-97 fg=Reset bg=Reset mod=DIM
 style 27:111-128 fg=Yellow bg=Reset mod=BOLD
 style 28:30-30 fg=Reset bg=Reset mod=DIM
 style 29:1-5 fg=LightBlue bg=Reset mod=BOLD
@@ -9586,9 +9720,9 @@ style 29:6-11 fg=Reset bg=Reset mod=DIM
 style 29:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 29:21-29 fg=Reset bg=Reset mod=DIM
 style 29:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 29:36-41 fg=Reset bg=Reset mod=DIM
-style 29:45-50 fg=LightBlue bg=Reset mod=BOLD
-style 29:51-55 fg=Reset bg=Reset mod=DIM
+style 29:36-40 fg=Reset bg=Reset mod=DIM
+style 29:44-49 fg=LightBlue bg=Reset mod=BOLD
+style 29:50-54 fg=Reset bg=Reset mod=DIM
 cursor 83,25
 
 === chat: the main chat at the mockup size 80x24 color
@@ -9608,14 +9742,14 @@ cursor 83,25
    ▎ is the release ready?
      ada → hello · 2m ago
 
-   ⠦ hello is working… 3s
+   ⠦ hello · working… 3s · Esc to stop
 
    ╭─ hello ────────────────────────────────────────────────────────────────╮
    │ ❯ and which of those threads block the release?                        │
    ╰────────────────────────────────────────────────────────────────────────╯
      main  ·  5 messages                                   ● 2 waiting on you
 
- Enter queue   Ctrl+J new line   Esc leave   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9637,7 +9771,7 @@ style 11:3-19 fg=Reset bg=Reset mod=DIM
 style 13:3-4 fg=LightBlue bg=Reset mod=NONE
 style 14:3-24 fg=Reset bg=Reset mod=DIM
 style 16:3-4 fg=LightBlue bg=Reset mod=NONE
-style 16:5-24 fg=Reset bg=Reset mod=DIM
+style 16:5-37 fg=Reset bg=Reset mod=DIM
 style 18:3-4 fg=LightBlue bg=Reset mod=NONE
 style 18:5-11 fg=LightBlue bg=Reset mod=BOLD
 style 18:12-76 fg=LightBlue bg=Reset mod=NONE
@@ -9652,9 +9786,9 @@ style 23:6-11 fg=Reset bg=Reset mod=DIM
 style 23:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 23:21-29 fg=Reset bg=Reset mod=DIM
 style 23:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 23:36-41 fg=Reset bg=Reset mod=DIM
-style 23:45-50 fg=LightBlue bg=Reset mod=BOLD
-style 23:51-55 fg=Reset bg=Reset mod=DIM
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-49 fg=LightBlue bg=Reset mod=BOLD
+style 23:50-54 fg=Reset bg=Reset mod=DIM
 cursor 52,19
 
 === chat: the main chat at the mockup size 132x30 ascii
@@ -9680,14 +9814,14 @@ cursor 52,19
                               |   | is the release ready?
                               |     ada > hello - 2m ago
                               |
-                              |   | hello is working... 3s
+                              |   | hello - working... 3s - Esc to stop
                               |
                               |   +- hello -------------------------------------------------------------------------------------+
                               |   | > and which of those threads block the release?                                             |
                               |   +---------------------------------------------------------------------------------------------+
-                              |     main  -  5 messages  -  Enter queue  Ctrl+J new line  Esc leave            ! 2 waiting on you
+                              |     main  -  5 messages  -  Enter queue  Ctrl+J new line  Esc stop             ! 2 waiting on you
                               |
- Enter queue   Ctrl+J new line   Esc leave   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9745,7 +9879,7 @@ style 20:34-55 fg=Reset bg=Reset mod=DIM
 style 21:30-30 fg=Reset bg=Reset mod=DIM
 style 22:30-30 fg=Reset bg=Reset mod=DIM
 style 22:34-35 fg=LightBlue bg=Reset mod=NONE
-style 22:36-57 fg=Reset bg=Reset mod=DIM
+style 22:36-70 fg=Reset bg=Reset mod=DIM
 style 23:30-30 fg=Reset bg=Reset mod=DIM
 style 24:30-30 fg=Reset bg=Reset mod=DIM
 style 24:34-35 fg=LightBlue bg=Reset mod=NONE
@@ -9758,7 +9892,7 @@ style 25:127-128 fg=LightBlue bg=Reset mod=NONE
 style 26:30-30 fg=Reset bg=Reset mod=DIM
 style 26:34-128 fg=LightBlue bg=Reset mod=NONE
 style 27:30-30 fg=Reset bg=Reset mod=DIM
-style 27:34-98 fg=Reset bg=Reset mod=DIM
+style 27:34-97 fg=Reset bg=Reset mod=DIM
 style 27:111-128 fg=Yellow bg=Reset mod=BOLD
 style 28:30-30 fg=Reset bg=Reset mod=DIM
 style 29:1-5 fg=LightBlue bg=Reset mod=BOLD
@@ -9766,9 +9900,9 @@ style 29:6-11 fg=Reset bg=Reset mod=DIM
 style 29:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 29:21-29 fg=Reset bg=Reset mod=DIM
 style 29:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 29:36-41 fg=Reset bg=Reset mod=DIM
-style 29:45-50 fg=LightBlue bg=Reset mod=BOLD
-style 29:51-55 fg=Reset bg=Reset mod=DIM
+style 29:36-40 fg=Reset bg=Reset mod=DIM
+style 29:44-49 fg=LightBlue bg=Reset mod=BOLD
+style 29:50-54 fg=Reset bg=Reset mod=DIM
 cursor 83,25
 
 === chat: a refused send at the mockup size 132x30 color

@@ -583,8 +583,9 @@ fn io_06_f106_a_send_stays_with_its_bot_when_the_operator_picks_another() {
         }]
     );
 
-    // The picker's own key sits in the main context, so Esc leaves typing before it opens.
-    update(&mut state, Msg::Key(Key::Esc));
+    // The picker's own key sits in the main context, so typing is left before it opens. Esc
+    // would stop the send that is out, so Ctrl+C leaves instead.
+    update(&mut state, Msg::Key(Key::Ctrl('c')));
     update(&mut state, Msg::Key(Key::Char('b')));
     assert_eq!(state.chat_view.mode, ChatMode::Picking);
     update(&mut state, Msg::Key(Key::Up));
@@ -4021,7 +4022,8 @@ fn tx_06_a_click_on_the_queued_line_focuses_the_composer_and_the_notice_keeps_it
     state.mouse = true;
     type_text(&mut state, "waiting");
     update(&mut state, Msg::Key(Key::Enter));
-    update(&mut state, Msg::Key(Key::Esc));
+    // Esc would stop the send that is out, so Ctrl+C leaves the input.
+    update(&mut state, Msg::Key(Key::Ctrl('c')));
     assert_eq!(state.chat_view.mode, ChatMode::Main);
     let frame = draw_frame(&state, 80, 24);
     let row = frame
@@ -4039,7 +4041,7 @@ fn tx_06_a_click_on_the_queued_line_focuses_the_composer_and_the_notice_keeps_it
     assert_eq!(queued_text(&state).as_deref(), Some("waiting"));
     update(&mut state, Msg::Release);
 
-    update(&mut state, Msg::Key(Key::Esc));
+    update(&mut state, Msg::Key(Key::Ctrl('c')));
     state.last_error = Some(StatusLine {
         source: Source::ChatSend,
         text: "bots: chat --message exited 2: refused".to_string(),

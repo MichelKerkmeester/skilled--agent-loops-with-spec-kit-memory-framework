@@ -23,13 +23,17 @@ use crate::text::printable;
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// The working line: the working mark, the bot it went to and the time since the send.
+/// The working line: the working mark, the bot it went to, the step its run reached, the time
+/// since the send and the key that stops it.
 ///
 /// The line stands where the reply will, so its mark takes the working ink and every word after
 /// it is muted, which keeps the line quieter than a reply it has not written yet. The mark steps
 /// through the spinner frames on the screen's clock, so a reader sees the bot is still working.
+/// The step is `working` until the send reports one, and `stopping` once the operator asked for
+/// a stop, when the key is dropped because a second Esc does nothing.
 pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let name = state
         .chat
         .rows
@@ -42,6 +46,17 @@ pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'stat
         .chat_view
         .sending_to_chosen()
         .map_or(0, |sending| state.now - sending.started_at);
+    let stopping = state.chat_view.stopping;
+    let step = if stopping {
+        "stopping"
+    } else {
+        state.chat_view.send_step.as_deref().unwrap_or("working")
+    };
+    let key = if stopping {
+        String::new()
+    } else {
+        format!(" {separator} Esc to stop")
+    };
     clip_spans(
         vec![
             Span::styled(
@@ -50,8 +65,9 @@ pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'stat
             ),
             Span::styled(
                 format!(
-                    "{} is working{ellipsis} {}",
+                    "{} {separator} {}{ellipsis} {}{key}",
                     printable(&name),
+                    printable(step),
                     elapsed_label(elapsed)
                 ),
                 look.role(|roles| roles.hint),
@@ -123,9 +139,36 @@ mod tests {
         assert_eq!(line.spans[0].style, look.role(|roles| roles.mark_working));
         assert_eq!(
             line.spans[1].content.as_ref(),
-            "hello is working\u{2026} 3s"
+            "hello \u{b7} working\u{2026} 3s \u{b7} Esc to stop"
         );
         assert_eq!(line.spans[1].style, look.role(|roles| roles.hint));
+    }
+
+    /// The step the send last reported stands where `working` stood, beside the seconds.
+    #[test]
+    fn the_working_line_names_the_step_the_run_reached() {
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let mut state = state();
+        state.chat_view.send_step = Some("using a tool".to_string());
+        let line = line(&state, &look, &BotId("hello".to_string()), 80);
+        assert_eq!(
+            line.spans[1].content.as_ref(),
+            "hello \u{b7} using a tool\u{2026} 3s \u{b7} Esc to stop"
+        );
+    }
+
+    /// While a stop runs the line says so and offers no second stop, since Esc then does nothing.
+    #[test]
+    fn a_stopping_send_says_so_and_offers_no_stop() {
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let mut state = state();
+        state.chat_view.send_step = Some("using a tool".to_string());
+        state.chat_view.stopping = true;
+        let line = line(&state, &look, &BotId("hello".to_string()), 80);
+        assert_eq!(
+            line.spans[1].content.as_ref(),
+            "hello \u{b7} stopping\u{2026} 3s"
+        );
     }
 
     /// A width too narrow for the line cuts it, so the mark and the start of the words stay on
@@ -146,7 +189,7 @@ mod tests {
             .collect();
         assert_eq!(
             drawn,
-            format!("{} hello is \u{2026}", look.spinner(state().now))
+            format!("{} hello \u{b7} w\u{2026}", look.spinner(state().now))
         );
     }
 

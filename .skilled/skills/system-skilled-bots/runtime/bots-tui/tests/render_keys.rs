@@ -502,7 +502,7 @@ fn chat_footer_draws_the_four_lines() {
         (
             ChatMode::Typing,
             Some("hi"),
-            " Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit",
+            " Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit",
         ),
         (
             ChatMode::Picking,

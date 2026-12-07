@@ -13,13 +13,13 @@ use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
 use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use crate::ids::{BotId, ItemId};
 use crate::state::{AnswerError, AnswerOk, ChatError, ChatOk, FailKind, Scope, Verb};
 
 use super::argv::{rerun_command, Program};
-use super::child::{command, wait_for, Stop, CHAT_SEND_COUNT};
+use super::child::{command, kill_tree, terminate, wait_for, Stop, CHAT_SEND_COUNT};
 use super::{exit_line, first_line, refusal_name};
 
 // ───────────────────────────────────────────────────────────────────
@@ -293,9 +293,19 @@ thread_local! {
         const { std::cell::RefCell::new(None) };
 }
 
-/// The stderr a chat send leaves once the progress line it prints before the drain is dropped.
+/// The step a send's progress line names, from `· <bot> · <step>…`, or none for any other line.
 ///
-/// The screen draws that line itself, so reading it back would put the progress text in the
+/// The send writes one such line before its run and one each time the run reaches a new step, and
+/// the step comes from the run's event type, never from its output text.
+pub(super) fn progress_step(line: &str) -> Option<&str> {
+    let rest = line.trim().strip_prefix("· ")?.strip_suffix('…')?;
+    let (_, step) = rest.split_once(" · ")?;
+    (!step.is_empty()).then_some(step)
+}
+
+/// The stderr a chat send leaves once its progress lines are dropped.
+///
+/// The screen draws the step itself, so reading the lines back would put the progress text in the
 /// status row. The executor's audit note is dropped too: it says how much child output the run
 /// kept back, which is a diagnostic of a send that went through and never a failure to show.
 pub(super) fn without_progress(stderr: &str) -> String {
@@ -303,8 +313,7 @@ pub(super) fn without_progress(stderr: &str) -> String {
         .lines()
         .filter(|line| {
             let line = line.trim();
-            let progress = line.starts_with("· ") && line.ends_with(" · working…");
-            !(progress || line.starts_with("[executor-audit]"))
+            progress_step(line).is_none() && !line.starts_with("[executor-audit]")
         })
         .collect::<Vec<&str>>()
         .join("\n")
@@ -355,6 +364,37 @@ pub fn chat_send_in(
     conversation: Option<&str>,
     text: &str,
 ) -> Result<ChatOk, ChatError> {
+    let never = AtomicBool::new(false);
+    chat_send_watched(
+        program,
+        bot,
+        conversation,
+        text,
+        &never,
+        Duration::ZERO,
+        &mut |_step: &str| {},
+    )
+}
+
+/// Runs one chat send as `chat_send_in` does, watching it while it runs.
+///
+/// The wait polls, so each new step the send's progress lines name reaches `on_step` while the
+/// run works. Setting `stop` sends SIGTERM to the child alone, and the CLI then ends its own run
+/// and records the stop. A child still running `grace` after that signal is killed with its
+/// whole group, so a send that ignores the stop never outlives it.
+///
+/// # Errors
+///
+/// The same as `chat_send_in`.
+pub fn chat_send_watched(
+    program: &Program,
+    bot: &BotId,
+    conversation: Option<&str>,
+    text: &str,
+    stop: &AtomicBool,
+    grace: Duration,
+    on_step: &mut dyn FnMut(&str),
+) -> Result<ChatOk, ChatError> {
     let stderr_path = chat_stderr_path();
     let file = std::fs::OpenOptions::new()
         .write(true)
@@ -392,11 +432,7 @@ pub fn chat_send_in(
         let _ = stdin.write_all(format!("{text}\n").as_bytes());
     }
 
-    // A wait that fails leaves the exit unknown, so it is reported as the no-code exit.
-    let code = match child.wait() {
-        Ok(status) => status.code().unwrap_or(-1),
-        Err(_) => -1,
-    };
+    let code = watch_send(&mut child, &stderr_path, stop, grace, on_step);
 
     let stderr = std::fs::read(&stderr_path)
         .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
@@ -428,4 +464,63 @@ pub fn chat_send_in(
             )),
         }),
     }
+}
+
+/// How long a watched send sleeps before it looks at its child and its stderr file again.
+const SEND_POLL: Duration = Duration::from_millis(100);
+
+/// Waits for one chat send's child, reporting its steps and acting on the stop flag.
+///
+/// Returns the child's exit code, -1 when a signal ended it or the wait failed.
+fn watch_send(
+    child: &mut std::process::Child,
+    stderr_path: &std::path::Path,
+    stop: &AtomicBool,
+    grace: Duration,
+    on_step: &mut dyn FnMut(&str),
+) -> i32 {
+    let mut shown: Option<String> = None;
+    let mut signalled: Option<Instant> = None;
+    let mut killed = false;
+    loop {
+        match child.try_wait() {
+            Ok(Some(status)) => return status.code().unwrap_or(-1),
+            Ok(None) => {}
+            Err(_) => {
+                // A wait that fails leaves the exit unknown, so the group is ended and the send
+                // is reported as the no-code exit rather than leaked.
+                kill_tree(child);
+                return -1;
+            }
+        }
+        if let Some(step) = last_step(stderr_path) {
+            if shown.as_deref() != Some(step.as_str()) {
+                on_step(&step);
+                shown = Some(step);
+            }
+        }
+        match signalled {
+            None if stop.load(Ordering::Relaxed) => {
+                terminate(child);
+                signalled = Some(Instant::now());
+            }
+            Some(at) if !killed && at.elapsed() >= grace => {
+                kill_tree(child);
+                killed = true;
+            }
+            _ => {}
+        }
+        std::thread::sleep(SEND_POLL);
+    }
+}
+
+/// The step the last progress line in a send's stderr file names, or none before the first.
+fn last_step(stderr_path: &std::path::Path) -> Option<String> {
+    let bytes = std::fs::read(stderr_path).ok()?;
+    let stderr = String::from_utf8_lossy(&bytes);
+    stderr
+        .lines()
+        .rev()
+        .find_map(progress_step)
+        .map(str::to_string)
 }

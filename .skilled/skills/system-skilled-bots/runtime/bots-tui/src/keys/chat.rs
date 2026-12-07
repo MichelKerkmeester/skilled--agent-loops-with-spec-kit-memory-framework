@@ -155,7 +155,16 @@ pub const CHAT_ROWS: &[Row] = &[
     Row {
         context: Context::Chat,
         key: KeyMatch::Exact(Key::Esc),
-        when: &[When::Typing],
+        when: &[When::Typing, When::Sending],
+        action: Action::StopSend,
+        label: "Esc stop",
+        description: "Stop the send that is out and end its run",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[When::Typing, When::NotSending],
         action: Action::Close,
         label: "Esc leave",
         description: "Stop typing and keep the draft",

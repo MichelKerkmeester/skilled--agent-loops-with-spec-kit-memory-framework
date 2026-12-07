@@ -123,7 +123,7 @@ pub(super) fn wait_with(
 /// The child leads its own process group, so the group kill reaches a
 /// grandchild that still holds the pipes open. Without it the readers would
 /// stay blocked until that grandchild exited on its own.
-fn kill_tree(child: &mut Child) {
+pub(super) fn kill_tree(child: &mut Child) {
     let group = child.id() as i32;
     // SAFETY: the child leads the process group it was spawned into, so the
     // negated id names that group and nothing else.
@@ -132,6 +132,17 @@ fn kill_tree(child: &mut Child) {
     }
     let _ = child.kill();
     let _ = child.wait();
+}
+
+/// Asks one child to end on its own, with SIGTERM to that child alone.
+///
+/// The child is the bots CLI, which ends the run it started and records the stop before it
+/// leaves, so its executor gets no signal from here and is never cut off mid-record.
+pub(super) fn terminate(child: &Child) {
+    // SAFETY: the id is the live child this process spawned and has not reaped yet.
+    unsafe {
+        libc::kill(child.id() as i32, libc::SIGTERM);
+    }
 }
 
 /// Spawns one read, waits for it under the read deadline and drains both pipes.

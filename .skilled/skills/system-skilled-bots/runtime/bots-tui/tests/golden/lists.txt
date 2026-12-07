@@ -25096,7 +25096,7 @@ style 23:46-50 fg=Reset bg=Reset mod=DIM
    ╰────────────────────────────────────────────────────────────────────────╯
      0 messages
 
- Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+ Enter queue   Ctrl+J new line   Esc stop   ? every key   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -25129,11 +25129,11 @@ style 23:6-11 fg=Reset bg=Reset mod=DIM
 style 23:15-20 fg=LightBlue bg=Reset mod=BOLD
 style 23:21-29 fg=Reset bg=Reset mod=DIM
 style 23:33-35 fg=LightBlue bg=Reset mod=BOLD
-style 23:36-41 fg=Reset bg=Reset mod=DIM
-style 23:45-45 fg=LightBlue bg=Reset mod=BOLD
-style 23:46-55 fg=Reset bg=Reset mod=DIM
-style 23:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 23:65-69 fg=Reset bg=Reset mod=DIM
+style 23:36-40 fg=Reset bg=Reset mod=DIM
+style 23:44-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-54 fg=Reset bg=Reset mod=DIM
+style 23:58-63 fg=LightBlue bg=Reset mod=BOLD
+style 23:64-68 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === keys: the prompt with no choice 80x24 color

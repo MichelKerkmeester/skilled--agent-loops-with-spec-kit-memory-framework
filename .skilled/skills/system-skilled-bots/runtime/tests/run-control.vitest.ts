@@ -10,11 +10,15 @@
 // The activity read gives a live run a progress field from its output log,
 // with no text of the output itself.
 
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { enqueueFromCheckout, readQuarantineReasons } from '../lib/request-queue.js';
 import { failureStreak } from '../lib/routine-state.js';
-import { readStopRequest, requestStop, STALLED, STOPPED_BY_OPERATOR } from '../lib/run-control.js';
+import { readStopRequest, requestStop, STALLED, stopFile, STOPPED_BY_OPERATOR } from '../lib/run-control.js';
+import { identityStatePaths } from '../lib/state-root.js';
 import { runBot } from '../lib/runner.js';
 import { readRunRecord } from '../lib/run-record.js';
 import { activityReport } from '../lib/status.js';
@@ -63,6 +67,23 @@ describe('bots stop and the stall watchdog', () => {
     expect(read.value.record.exit).toMatchObject({ reason: STOPPED_BY_OPERATOR, class: 'operator', detail: 'by ada' });
     expect(failureStreak(world.stateRoot, IDENTITY, 'manual-ok')).toBe(0);
   }, 60_000);
+
+  it('stops only the named run when a bot has two live runs', () => {
+    const world = botWorld();
+    const leases = identityStatePaths(world.stateRoot, IDENTITY).leases;
+    mkdirSync(leases, { recursive: true });
+    // Two leases of one bot, each owned by this live process, stand in for two runs in flight.
+    for (const runId of ['run-a', 'run-b']) {
+      const lease = join(leases, `manual-ok-${runId}.lock`);
+      writeFileSync(lease, '{}');
+      writeFileSync(`${lease}.run.json`, JSON.stringify({ ownerPid: process.pid, seed: { botId: 'manual-ok', runId } }));
+    }
+    const asked = requestStop({ stateRoot: world.stateRoot, identity: IDENTITY, botId: 'manual-ok', by: 'ada', runId: 'run-b' });
+    expect(asked).toEqual({ ok: true, value: { runIds: ['run-b'] } });
+    expect(readStopRequest(join(leases, 'manual-ok-run-b.lock'), 'run-b')).toMatchObject({ runId: 'run-b', by: 'ada' });
+    expect(existsSync(stopFile(join(leases, 'manual-ok-run-a.lock')))).toBe(false);
+    expect(requestStop({ stateRoot: world.stateRoot, identity: IDENTITY, botId: 'manual-ok', by: 'ada', runId: 'run-c' })).toMatchObject({ ok: false, reason: 'no-live-run' });
+  });
 
   it('reads a stop request only for the run it names', () => {
     const world = botWorld();

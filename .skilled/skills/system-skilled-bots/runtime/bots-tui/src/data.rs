@@ -13,6 +13,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::Arc;
 use std::thread::JoinHandle;
+use std::time::Duration;
 
 use crate::cli::{self, Program};
 use crate::ids::{BotId, ItemId, Surface};
@@ -101,6 +102,7 @@ pub struct ChatJob {
 /// The thread that runs chat sends, so a bot run that lasts minutes never holds a read.
 pub struct ChatWorker {
     jobs: Option<Sender<ChatJob>>,
+    stop: Arc<AtomicBool>,
     handle: Option<JoinHandle<()>>,
 }
 
@@ -164,7 +166,7 @@ impl Worker {
                 verb: *verb,
                 bot: bot.clone(),
             },
-            Effect::ChatSend { .. } => return,
+            Effect::ChatSend { .. } | Effect::ChatStop => return,
             Effect::FetchConversation {
                 bot,
                 conversation,
@@ -450,19 +452,27 @@ impl ChatWorker {
     /// read worker does.
     pub fn spawn(program: Program, tx: Sender<Msg>) -> ChatWorker {
         let (jobs, queue) = mpsc::channel::<ChatJob>();
+        let stop = Arc::new(AtomicBool::new(false));
+        let flag = Arc::clone(&stop);
         let handle = std::thread::Builder::new()
             .name("bots-ui-chat".to_string())
-            .spawn(move || run_chat(program, queue, tx))
+            .spawn(move || run_chat(program, queue, tx, &flag))
             .ok();
         ChatWorker {
             jobs: Some(jobs),
+            stop,
             handle,
         }
     }
 
-    /// Hands one chat send to the chat worker, and ignores every other effect.
+    /// Hands one chat send to the chat worker, or asks the send in flight to stop, and ignores
+    /// every other effect.
     pub fn submit(&self, effect: &Effect) {
         let job = match effect {
+            Effect::ChatStop => {
+                self.stop.store(true, Ordering::Relaxed);
+                return;
+            }
             Effect::ChatSend { bot, text } => ChatJob {
                 bot: bot.clone(),
                 conversation: None,
@@ -494,11 +504,33 @@ impl ChatWorker {
     }
 }
 
+/// How long a stopped send's CLI has to end its run and record the stop before the screen kills
+/// its group. The run's control timer looks for the stop once a second, and its executor then has
+/// five seconds after SIGTERM, so this leaves room for both and the record.
+const CHAT_STOP_GRACE: Duration = Duration::from_secs(10);
+
 /// The chat worker thread's whole life: one send at a time until the job channel closes.
-fn run_chat(program: Program, jobs: Receiver<ChatJob>, tx: Sender<Msg>) {
+///
+/// Each send starts with the stop flag down, so a stop asked for an earlier send never ends the
+/// next one.
+fn run_chat(program: Program, jobs: Receiver<ChatJob>, tx: Sender<Msg>, stop: &AtomicBool) {
     let _guard = ThreadGuard::new(tx.clone(), "chat");
     while let Ok(job) = jobs.recv() {
-        let outcome = cli::chat_send_in(&program, &job.bot, job.conversation.as_deref(), &job.text);
+        stop.store(false, Ordering::Relaxed);
+        let outcome = cli::chat_send_watched(
+            &program,
+            &job.bot,
+            job.conversation.as_deref(),
+            &job.text,
+            stop,
+            CHAT_STOP_GRACE,
+            &mut |step: &str| {
+                let _ = tx.send(Msg::ChatProgress {
+                    bot: job.bot.clone(),
+                    step: step.to_string(),
+                });
+            },
+        );
         let _ = tx.send(Msg::ChatSent {
             bot: job.bot,
             conversation: job.conversation,
@@ -673,6 +705,16 @@ mod tests {
     fn next(rx: &Receiver<Msg>) -> Msg {
         rx.recv_timeout(Duration::from_secs(15))
             .expect("the worker replies")
+    }
+
+    /// The next reply that is not a step report, since a send may report its step before it ends.
+    fn next_reply(rx: &Receiver<Msg>) -> Msg {
+        loop {
+            let msg = next(rx);
+            if !matches!(msg, Msg::ChatProgress { .. }) {
+                return msg;
+            }
+        }
     }
 
     #[test]
@@ -989,7 +1031,7 @@ mod tests {
         });
 
         assert_eq!(
-            next(&rx),
+            next_reply(&rx),
             Msg::ChatSent {
                 bot: BotId("hello".to_string()),
                 conversation: None,
@@ -1019,12 +1061,43 @@ mod tests {
             text: "hi".to_string(),
         });
 
-        match next(&rx) {
+        match next_reply(&rx) {
             Msg::ChatSent { conversation, .. } => assert_eq!(
                 conversation.as_deref(),
                 Some("side"),
                 "the send result lost the conversation it was written in"
             ),
+            other => panic!("expected a chat result, got {other:?}"),
+        }
+        worker.shutdown();
+    }
+
+    /// A send reports its step while it runs, and a stop handed to the worker ends that send,
+    /// which replies with the exit of a run the operator stopped.
+    #[test]
+    fn chat_stop_ends_the_send_after_its_step_arrives() {
+        let dir = test_dir("chat-stop-ends-the-send-after-its-step-arrives");
+        let program = test_program(&dir.join("argv.log"), "chat-stoppable");
+        let (tx, rx) = mpsc::channel::<Msg>();
+        let worker = ChatWorker::spawn(program, tx);
+
+        worker.submit(&Effect::ChatSend {
+            bot: BotId("hello".to_string()),
+            text: "hi".to_string(),
+        });
+        assert_eq!(
+            next(&rx),
+            Msg::ChatProgress {
+                bot: BotId("hello".to_string()),
+                step: "working".to_string(),
+            }
+        );
+        worker.submit(&Effect::ChatStop);
+
+        match next(&rx) {
+            Msg::ChatSent { outcome, .. } => {
+                assert_eq!(outcome.expect("a stopped send still appended").code, 1)
+            }
             other => panic!("expected a chat result, got {other:?}"),
         }
         worker.shutdown();

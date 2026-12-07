@@ -114,6 +114,10 @@ pub struct ChatView {
     pub scroll_from_bottom: usize,
     /// The send in flight, absent when none is out.
     pub sending: Option<ChatSending>,
+    /// The operator asked the send in flight to stop and it has not returned yet.
+    pub stopping: bool,
+    /// The step the send in flight last reported, absent before its first.
+    pub send_step: Option<String>,
     /// The line queued behind the send in flight, absent when none is held.
     pub queued: Option<ChatQueued>,
     /// The last send the CLI refused in the shown conversation, drawn as a failed turn until a

@@ -34,7 +34,7 @@ pub const STATUS_KEYS_FROM: u16 = 90;
 fn input_keys(state: &State) -> &'static str {
     if state.chat_view.mode == ChatMode::Typing {
         if state.chat_view.sending.is_some() {
-            "Enter queue  Ctrl+J new line  Esc leave"
+            "Enter queue  Ctrl+J new line  Esc stop"
         } else {
             "Enter send  Ctrl+J new line  Esc leave"
         }

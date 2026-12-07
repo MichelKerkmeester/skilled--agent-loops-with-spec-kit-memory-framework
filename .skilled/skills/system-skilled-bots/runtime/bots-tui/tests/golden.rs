@@ -1703,6 +1703,33 @@ fn chat_picking(cols: u16, rows: u16) -> State {
     state
 }
 
+/// A send in flight fourteen seconds in, whose run reached the tool step, so the working line names
+/// the step beside the seconds and the stop key.
+fn chat_sending_at_a_step(cols: u16, rows: u16) -> State {
+    let mut state = chat_sending_empty_draft(cols, rows);
+    if let Some(sending) = state.chat_view.sending.as_mut() {
+        sending.started_at = state.now - 14_000;
+    }
+    state.chat_view.send_step = Some("using a tool".to_string());
+    state
+}
+
+/// The transcript with its last reply the one a run the operator stopped appends, which draws as
+/// stopped by you behind the stopped mark rather than as a failure.
+fn chat_stopped_by_you(cols: u16, rows: u16) -> State {
+    let mut state = chat_empty_draft(cols, rows);
+    if let Some(last) = state
+        .chat
+        .rows
+        .messages
+        .iter_mut()
+        .rfind(|message| message.role == Role::Bot)
+    {
+        last.text = "failed: stopped-by-operator".to_string();
+    }
+    state
+}
+
 /// The same tab with a line in flight, where the footer drops the send key until the send lands.
 fn chat_sending(cols: u16, rows: u16) -> State {
     let mut state = chat_typing(cols, rows);
@@ -2762,6 +2789,12 @@ fn chat_state_entries() -> Vec<Entry> {
             NARROW,
             chat_sending_empty_draft,
         ),
+        state_entry(
+            "chat: a send at the tool step",
+            NARROW,
+            chat_sending_at_a_step,
+        ),
+        state_entry("chat: a run stopped by you", NARROW, chat_stopped_by_you),
         state_entry(
             "chat: the picker on twelve bots",
             PICKER_SIZES,

@@ -422,6 +422,8 @@ pub enum Action {
     SendText,
     /// Hold the typed line until the send that is out returns, then send it.
     QueueText,
+    /// Stop the chat send that is out, ending its run.
+    StopSend,
     /// Open the chat draft in the operator's editor.
     OpenEditor,
     /// Type `@` and open the file list that narrows as the operator types.

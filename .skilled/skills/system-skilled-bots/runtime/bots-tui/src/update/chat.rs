@@ -725,6 +725,14 @@ pub(super) fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.mode = ChatMode::Main;
                 Vec::new()
             }
+            Action::StopSend => {
+                // One stop per send: a second Esc while it runs would only signal the CLI again.
+                if state.chat_view.sending.is_none() || state.chat_view.stopping {
+                    return Vec::new();
+                }
+                state.chat_view.stopping = true;
+                vec![Effect::ChatStop]
+            }
             _ => Vec::new(),
         },
         ChatMode::Picking => {
@@ -796,6 +804,19 @@ pub(super) fn removed_notice(count: usize) -> String {
     }
 }
 
+/// Keeps the step the send in flight reached, for the working line. A step for a bot no send is
+/// out to belongs to a send that already returned, so it is dropped.
+pub fn on_chat_progress(state: &mut State, bot: BotId, step: String) {
+    let ours = state
+        .chat_view
+        .sending
+        .as_ref()
+        .is_some_and(|sending| sending.bot == bot);
+    if ours {
+        state.chat_view.send_step = Some(step);
+    }
+}
+
 /// Ends the send in flight: a send that appended re-reads the transcript, a refused one puts its draft back.
 ///
 /// The notice a send drew for the hidden characters it removed outlives that send's own reply, so
@@ -819,10 +840,40 @@ pub fn on_chat_sent(
         .as_ref()
         .filter(|sending| sending.bot == bot)
         .map(|sending| sending.started_at);
+    let stopped = state.chat_view.stopping;
     state.chat_view.sending = None;
+    state.chat_view.stopping = false;
+    state.chat_view.send_step = None;
     let here = state.chat_view.bot.as_ref() == Some(&bot)
         && state.chat_view.conversation.as_ref() == conversation.as_ref();
     match outcome {
+        // The operator ended this run, so nothing about it is a failure to fix: the line stays
+        // sent, the transcript shows the stopped turn, and a line queued behind it goes back to
+        // the input rather than out, since the operator just stopped the bot.
+        Ok(ok) if stopped && ok.code != 0 => {
+            state.announced = Some(crate::state::Announced {
+                bot: bot.0.clone(),
+                since,
+                run: None,
+            });
+            super::reads::note_finished(
+                state,
+                crate::state::Finished {
+                    bot: bot.0.clone(),
+                    state: RunState::Stopped,
+                    more: 0,
+                    until: state.now + crate::state::FINISHED_MS,
+                },
+            );
+            if let Some(note) = restore_queued_text(state) {
+                add_send_note(state, note);
+            }
+            if state.chat_view.bot.as_ref() == Some(&bot) {
+                issue_chat_fetch(state).into_iter().collect()
+            } else {
+                Vec::new()
+            }
+        }
         Ok(ok) => {
             // The send reached the conversation file, so the transcript now holds the line and the
             // failed turn of an earlier refusal there has nothing left to say.
@@ -999,6 +1050,8 @@ pub(super) fn start_chat_send(
         removed,
         started_at: state.now,
     });
+    state.chat_view.stopping = false;
+    state.chat_view.send_step = None;
     match conversation {
         Some(conversation) => vec![Effect::ChatSendTo {
             bot,
@@ -1652,6 +1705,110 @@ mod on_chat_action {
                 text: "hi".to_string(),
             }]
         );
+    }
+
+    /// Types `text` and sends it to hello's own conversation, leaving the send out.
+    fn send_out(state: &mut State, text: &str) {
+        update(state, Msg::Key(Key::Enter));
+        for c in text.chars() {
+            update(state, Msg::Key(Key::Char(c)));
+        }
+        assert_eq!(update(state, Msg::Key(Key::Enter)).len(), 1);
+        assert!(state.chat_view.sending.is_some());
+    }
+
+    /// Esc while a send is out asks the chat worker to stop it and keeps the input open. A second
+    /// Esc while that stop runs changes nothing, so it can neither leave nor stop twice.
+    #[test]
+    fn esc_stops_a_pending_send_and_a_second_esc_does_nothing() {
+        let mut state = state_on_chat();
+        send_out(&mut state, "hi");
+
+        let effects = update(&mut state, Msg::Key(Key::Esc));
+        assert_eq!(effects, vec![Effect::ChatStop]);
+        assert!(state.chat_view.stopping);
+        assert_eq!(state.chat_view.mode, ChatMode::Typing);
+
+        let effects = update(&mut state, Msg::Key(Key::Esc));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(state.chat_view.stopping);
+        assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    }
+
+    /// With no send out, Esc leaves the input as it always has and asks for no stop.
+    #[test]
+    fn esc_leaves_when_no_send_is_out() {
+        let mut state = state_on_chat();
+        update(&mut state, Msg::Key(Key::Enter));
+        let effects = update(&mut state, Msg::Key(Key::Esc));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert_eq!(state.chat_view.mode, ChatMode::Main);
+        assert!(!state.chat_view.stopping);
+    }
+
+    /// A send the operator stopped ends as the operator asked: its text does not come back into
+    /// the input, no failure line is drawn, and the transcript is read again for the stopped turn.
+    #[test]
+    fn a_stopped_send_restores_no_text_and_draws_no_failure() {
+        let mut state = state_on_chat();
+        send_out(&mut state, "hi");
+        update(&mut state, Msg::Key(Key::Esc));
+        update(
+            &mut state,
+            Msg::ChatProgress {
+                bot: BotId("hello".to_string()),
+                step: "using a tool".to_string(),
+            },
+        );
+
+        let effects = on_chat_sent(
+            &mut state,
+            BotId("hello".to_string()),
+            None,
+            "hi".to_string(),
+            Ok(ChatOk {
+                code: 1,
+                warning: Some(
+                    "bots: chat --message exited 1: hello run 20261125T211404Z-0f1e2d3c stopped"
+                        .to_string(),
+                ),
+            }),
+        );
+        assert_eq!(state.chat_view.draft, "");
+        assert_eq!(state.last_error, None);
+        assert_eq!(state.chat_view.failed, None);
+        assert!(!state.chat_view.stopping);
+        assert_eq!(state.chat_view.send_step, None);
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Fetch { bot: Some(_), .. })),
+            "{effects:?}"
+        );
+    }
+
+    /// A progress message names the step the send's run is at, for the send that is out only.
+    #[test]
+    fn a_progress_message_sets_the_step_of_the_send_out() {
+        let mut state = state_on_chat();
+        update(
+            &mut state,
+            Msg::ChatProgress {
+                bot: BotId("hello".to_string()),
+                step: "writing".to_string(),
+            },
+        );
+        assert_eq!(state.chat_view.send_step, None, "no send was out");
+
+        send_out(&mut state, "hi");
+        update(
+            &mut state,
+            Msg::ChatProgress {
+                bot: BotId("hello".to_string()),
+                step: "using a tool".to_string(),
+            },
+        );
+        assert_eq!(state.chat_view.send_step.as_deref(), Some("using a tool"));
     }
 
     /// Refuses the send of `text` to hello's own conversation with the CLI's `reason`.

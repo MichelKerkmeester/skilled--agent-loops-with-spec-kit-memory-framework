@@ -132,13 +132,15 @@ export function stopFile(leasePath: string): string {
 }
 
 /**
- * Ask every live run of one bot to end. Each run reads the request on its
- * next control tick, ends its child's process group and records the stop.
+ * Ask the live runs of one bot to end: every one, or only the run a caller
+ * names, so a chat send can end the run it started and leave the bot's other
+ * runs alone. Each run reads the request on its next control tick, ends its
+ * child's process group and records the stop.
  *
- * @returns The run ids asked to stop, or `no-live-run` when the bot has none.
+ * @returns The run ids asked to stop, or `no-live-run` when none matches.
  */
-export function requestStop(input: { stateRoot: string; identity: string; botId: string; by: string; now?: Date }): Result<{ runIds: string[] }> {
-  const live = liveRunFiles(input.stateRoot, input.identity, input.botId);
+export function requestStop(input: { stateRoot: string; identity: string; botId: string; by: string; runId?: string; now?: Date }): Result<{ runIds: string[] }> {
+  const live = liveRunFiles(input.stateRoot, input.identity, input.botId).filter((run) => input.runId === undefined || run.runId === input.runId);
   if (live.length === 0) return { ok: false, reason: 'no-live-run', detail: input.botId };
   const at = (input.now ?? new Date()).toISOString();
   for (const run of live) {

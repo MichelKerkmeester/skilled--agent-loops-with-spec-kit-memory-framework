@@ -1377,6 +1377,70 @@ function deferredNotice(botId, cause) {
 // The append is the commit point, so every refusal runs before it and a refused message leaves no line and
 // starts no run. From the append on, a failure still leaves the human message in the file, which the
 // transcript reports as unanswered rather than dispatching it a second time.
+// The step a run's last event word stands for. Each word is the type a log format writes, never
+// text the run produced, because that text has not been scanned for secrets yet. A word the map
+// lacks, and a plain-text log with no event at all, read as working.
+const SEND_STEPS = new Map([
+  ['system', 'starting'],
+  ['assistant', 'writing'],
+  ['text', 'writing'],
+  ['user', 'using a tool'],
+  ['tool', 'using a tool'],
+  ['tool_use', 'using a tool'],
+  ['tool_result', 'using a tool'],
+  ['result', 'finishing'],
+  ['final', 'finishing'],
+]);
+
+// How often the send looks at its run, and how far apart two step lines may be at the least.
+const SEND_WATCH_MS = 200;
+const SEND_STEP_GAP_MS = 1000;
+
+function sendStep(word) {
+  return (word !== null && SEND_STEPS.get(word)) || 'working';
+}
+
+// Watches the run this send started while the drain runs it. The run is found by its lease, which
+// names this process as its owner, so a stop and a step line reach this send's run and never
+// another run of the bot. A SIGTERM asks that run to stop and lets the drain finish recording it,
+// so the send leaves only once the run is over, with no child left behind. A step line is written
+// when the run's last event maps to a new step, at most once a second.
+function watchSend(control, chat, botId, shownBot, by) {
+  let stopAsked = false;
+  let stoppedRunId = null;
+  let step = 'working';
+  let writtenAt = Date.now();
+  const tick = () => {
+    const run = control.liveRunFiles(chat.stateRoot, chat.identity, botId).find((entry) => entry.ownerPid === process.pid);
+    if (run === undefined) return;
+    if (stopAsked) {
+      if (stoppedRunId !== null) return;
+      const asked = control.requestStop({ stateRoot: chat.stateRoot, identity: chat.identity, botId, by, runId: run.runId });
+      if (asked.ok) stoppedRunId = run.runId;
+      return;
+    }
+    const progress = control.readRunProgress(run.runFolder);
+    const next = sendStep(progress === null ? null : progress.lastEvent);
+    if (next === step || Date.now() - writtenAt < SEND_STEP_GAP_MS) return;
+    step = next;
+    writtenAt = Date.now();
+    process.stderr.write(`· ${shownBot} · ${next}…\n`);
+  };
+  const onTerm = () => {
+    stopAsked = true;
+    tick();
+  };
+  process.on('SIGTERM', onTerm);
+  const timer = setInterval(tick, SEND_WATCH_MS);
+  return {
+    end() {
+      clearInterval(timer);
+      process.removeListener('SIGTERM', onTerm);
+    },
+    stoppedRunId: () => stoppedRunId,
+  };
+}
+
 async function sendMessage(chat, rawText, inLoop) {
   const known = chat.rt.dispatch.collectAllKnownSecrets(process.env, chat.checkoutRoot, chat.stateRoot, chat.identity);
   if (!known.ok) {
@@ -1447,13 +1511,26 @@ async function sendMessage(chat, rawText, inLoop) {
   // A person reads the bot by its alias when it has one, while every record keeps the id.
   const shownBot = chat.rt.conversation.botDisplayName(chat.checkoutRoot, botId);
   process.stderr.write(`· ${shownBot} · working…\n`);
-  const drained = await chat.rt.drain.drainQueue({
-    checkoutRoot: chat.checkoutRoot,
-    skilledTree: chat.skilledTree,
-    env: process.env,
-    resolveEnv: chat.resolveEnv,
-    requestIds: [requestId],
-  });
+  const control = await runtimeModule('run-control');
+  const watch = watchSend(control, chat, botId, shownBot, by);
+  let drained;
+  try {
+    drained = await chat.rt.drain.drainQueue({
+      checkoutRoot: chat.checkoutRoot,
+      skilledTree: chat.skilledTree,
+      env: process.env,
+      resolveEnv: chat.resolveEnv,
+      requestIds: [requestId],
+    });
+  } finally {
+    watch.end();
+  }
+  // A stopped run is over by now, so its line says how it ended, and no reply is printed for it.
+  const stoppedRunId = watch.stoppedRunId();
+  if (stoppedRunId !== null) {
+    process.stderr.write(`${control.stopOutcomeLine(chat.stateRoot, chat.identity, botId, stoppedRunId)}\n`);
+    return chat.rt.runner.EXIT_CODES.runFailure;
+  }
   if (!drained.ok) {
     process.stderr.write(`${describeRefusal(drained)}\n`);
     return chat.rt.runner.EXIT_CODES.runFailure;

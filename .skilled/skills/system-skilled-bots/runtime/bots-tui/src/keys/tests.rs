@@ -876,7 +876,7 @@ fn shell_split_sits_before_the_main_quit_keys() {
 /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
 #[test]
 fn chat_rows_keep_their_count() {
-    assert_eq!(CHAT_ROWS.len(), 58);
+    assert_eq!(CHAT_ROWS.len(), 59);
     assert_eq!(
         CHAT_ROWS
             .iter()
@@ -889,7 +889,7 @@ fn chat_rows_keep_their_count() {
             .iter()
             .filter(|row| row.context == Context::Chat)
             .count(),
-        47
+        48
     );
     let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
     let shell: Vec<&'static str> = SHELL_ROWS

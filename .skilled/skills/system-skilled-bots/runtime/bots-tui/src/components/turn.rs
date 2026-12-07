@@ -170,6 +170,16 @@ fn reply_line(
 ) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let body = look.role(|roles| roles.turn_text);
+    // A run the operator stopped says who stopped it, in the muted ink, rather than the reason
+    // word its record keeps.
+    if text.first && is_stopped(message) {
+        let mut spans = mark_spans(message, look, body);
+        spans.push(Span::styled(
+            "stopped by you",
+            look.role(|roles| roles.row_meta),
+        ));
+        return clip_spans(spans, width, ellipsis);
+    }
     // A reply with no text says so in the muted ink, so its mark never stands alone on the row.
     if text.first && message.text.trim().is_empty() {
         let mut spans = mark_spans(message, look, body);
@@ -210,10 +220,15 @@ fn mark_spans(message: &Message, look: &Look, body: Style) -> Vec<Span<'static>>
     }
 }
 
+/// The reply the runtime appends for a run the operator stopped.
+fn is_stopped(message: &Message) -> bool {
+    message.role == Role::Bot && message.text.trim() == "failed: stopped-by-operator"
+}
+
 /// The mark a reply opens on and the ink it draws in: the reply bullet for a plain reply, the
-/// failed mark for a text that begins `failed: `, standing on its chip where the look draws one,
-/// the needs-you mark for one that begins `needs you: ` and a question mark for a role this build
-/// does not know.
+/// stopped mark for a run the operator stopped, the failed mark for any other text that begins
+/// `failed: `, standing on its chip where the look draws one, the needs-you mark for one that
+/// begins `needs you: ` and a question mark for a role this build does not know.
 fn reply_mark(message: &Message, look: &Look) -> (&'static str, Style) {
     let body = look.role(|roles| roles.turn_text);
     if matches!(message.role, Role::Unknown(_)) {
@@ -221,6 +236,10 @@ fn reply_mark(message: &Message, look: &Look) -> (&'static str, Style) {
     }
     if message.text.starts_with("needs you: ") {
         let state = RunState::NeedsYou;
+        return (marker(&state, look), state_color(look, &state));
+    }
+    if is_stopped(message) {
+        let state = RunState::Stopped;
         return (marker(&state, look), state_color(look, &state));
     }
     if message.text.starts_with("failed: ") {
@@ -426,6 +445,41 @@ mod tests {
                 .collect();
             assert_eq!(lead, mark, "for {words:?}");
             assert_eq!(line.spans[0].style, style, "for {words:?}");
+        }
+    }
+
+    /// A run the operator stopped is no failure: its reply opens on the stopped mark in the
+    /// stopped ink, never the failed one, and says who stopped it in place of the stop reason.
+    #[test]
+    fn a_stopped_reply_reads_stopped_by_you_and_is_not_red() {
+        let state = state(vec![message(
+            Role::Bot,
+            "failed: stopped-by-operator",
+            WEEK_AGO,
+        )]);
+        for tier in [Tier::Rgb, Tier::C256, Tier::C16] {
+            let look = Look::new(&SHEET, tier, false, false);
+            let line = text_line(&state, &look, &text(&state, 0, 80), 80);
+            let drawn: String = line
+                .spans
+                .iter()
+                .map(|span| span.content.as_ref())
+                .collect();
+            assert_eq!(
+                drawn,
+                format!("{} stopped by you", marker(&RunState::Stopped, &look)),
+                "{tier:?}"
+            );
+            assert_eq!(
+                line.spans[0].style,
+                state_color(&look, &RunState::Stopped),
+                "{tier:?}"
+            );
+            assert_ne!(
+                line.spans[0].style,
+                state_color(&look, &RunState::Failed),
+                "{tier:?}"
+            );
         }
     }
 

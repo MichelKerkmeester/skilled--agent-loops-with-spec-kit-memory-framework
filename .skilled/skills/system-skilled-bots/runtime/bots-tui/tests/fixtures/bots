@@ -43,6 +43,9 @@
 #   chat-child-stderr-then-cli  the same lines, then one the CLI writes itself
 #   chat-child-stderr-then-fail  the same lines and a CLI line, then exit 1
 #   chat-child-stderr-only-fail  the same lines alone, then exit 1
+#   chat-steps        chat --message writes three more step lines, a beat apart, then answers
+#   chat-stoppable    chat --message waits; on SIGTERM it records a stopped reply and exits 1
+#   chat-unstoppable  chat --message ignores SIGTERM and sleeps half a minute
 #
 # Any other scenario name answers normally.
 
@@ -405,6 +408,35 @@ if [ "$VERB" = "chat" ]; then
     # usage exit prints no progress line.
     printf '· %s · working…\n' "$CHAT_BOT" >&2
 
+    # Each step line stands where the real verb writes one as its run reaches a new event type.
+    # A stoppable send ends the way the real verb does on SIGTERM: its run is recorded as
+    # stopped by the operator and it exits 1. An unstoppable one ignores the signal, and the
+    # sleep it starts inherits that, so only a kill of the group ends it.
+    CHAT_STOPPED=""
+    case "$SCENARIO" in
+      chat-steps)
+        sleep 0.3
+        for CHAT_STEP in starting "using a tool" finishing; do
+          printf '· %s · %s…\n' "$CHAT_BOT" "$CHAT_STEP" >&2
+          sleep 0.3
+        done
+        ;;
+      chat-stoppable)
+        trap 'CHAT_STOPPED=1' TERM
+        sleep 30 &
+        CHAT_SLEEP=$!
+        wait "$CHAT_SLEEP"
+        kill "$CHAT_SLEEP" 2>/dev/null
+        if [ -n "$LOG" ]; then
+          printf 'fixture-chat-stopped %s\n' "${CHAT_STOPPED:-no}" >> "$LOG"
+        fi
+        ;;
+      chat-unstoppable)
+        trap '' TERM
+        sleep 30
+        ;;
+    esac
+
     CHAT_REPLY="fixture reply"
     CHAT_EXIT=0
     CHAT_STDERR=""
@@ -431,6 +463,11 @@ if [ "$VERB" = "chat" ]; then
         CHAT_EXIT=1
         ;;
     esac
+    if [ -n "$CHAT_STOPPED" ]; then
+      CHAT_REPLY="failed: stopped-by-operator"
+      CHAT_EXIT=1
+      CHAT_STDERR="bots: $CHAT_BOT run 20261125T211404Z-0f1e2d3c stopped"
+    fi
 
     if [ -n "$CHAT_STATE" ]; then
       CHAT_N=0

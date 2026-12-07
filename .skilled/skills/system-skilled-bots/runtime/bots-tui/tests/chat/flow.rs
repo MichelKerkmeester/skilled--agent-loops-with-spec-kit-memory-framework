@@ -256,7 +256,7 @@ fn keys_sending_lines() {
     let two = footer_keys::key_line(&state, FooterLine::Two, 80);
     assert_eq!(
         one,
-        "Enter queue · Ctrl+J new line · Esc leave · ? every key"
+        "Enter queue · Ctrl+J new line · Esc stop · ? every key"
     );
     assert_eq!(two, "Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
