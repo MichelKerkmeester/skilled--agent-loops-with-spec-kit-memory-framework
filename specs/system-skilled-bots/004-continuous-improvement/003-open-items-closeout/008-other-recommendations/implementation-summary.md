@@ -11,14 +11,14 @@ _memory:
     last_updated_at: "2026-12-06T07:40:00Z"
     last_updated_by: "008-runtime-lane"
     recent_action: "Built six section 4 items and ran BOT-180 to BOT-183 on stub and pi"
-    next_safe_action: "Coordinator review; operator decides the first release publish"
+    next_safe_action: "Dispatch Bots UI Release from main only on a new operator yes"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-008-other-recommendations"
       parent_session_id: null
-    completion_pct: 85
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 008-other-recommendations |
-| **Completed** | In progress, 2026-12-06: built and verified, review and the first publish open |
+| **Completed** | 2026-12-07; the first release publish is waived (ADR-001) |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -119,7 +119,7 @@ Each item was confirmed against the code, then its test was written and run red 
 ## Known Limitations
 
 1. **The systemd units have been parsed by real systemd, not started by it.** The goldens, the stand-in `systemctl` and BOT-181 prove the files and the calls, and the `bots-systemd` CI job passed on draft PR #122 with `systemd-analyze calendar` and `--user verify` (AC-003, Q168). No timer has fired on a real Linux host.
-2. **No release exists yet.** `bots ui --download` refuses with `ui-download-failed` until child 010 runs the first publish after the main merge (Q166). A download also needs `gh` signed in, since the attestation is fetched from GitHub.
+2. **No release exists.** The operator merged into `main` without the release and waived the first publish (Q178, Q183, ADR-001), so `bots ui --download` refuses with `ui-download-failed` until someone dispatches `Bots UI Release` from `main` with `publish: true`. A download also needs `gh` signed in, since the attestation is fetched from GitHub.
 3. **The x86_64 binary was not built locally.** That needs a rustup target install, which this lane may not do; the workflow builds it on macos-latest.
 4. **`BOTS_UI_BIN` skips `--download`.** With that test seam set, `bots ui --download` starts the named binary and downloads nothing. The review counted it as minor, and it is left as is.
 

@@ -56,7 +56,7 @@ contextType: "general"
 
 - [x] T008 Write the run record (`E/scenario-runs.md`). Verify: `rg -c '^\| BOT-[0-9]{3} \|' E/scenario-runs.md` prints 160.
 - [x] T009 Check the key is redacted (`E`). Verify: `rg -c 'LLMGATEWAY_API_KEY=[^<]' E` prints nothing.
-- [ ] T010 [B] Whole gate, push and merge (coordinator). Verify: the parent goal's criteria 1 to 6.
+- [x] T010 Whole gate, push and merge (coordinator). Verify: the parent goal's criteria 1 to 6. The gate matched the baseline on `a2e0ce9a44e`, pull request 122 merged into `main` as `1fe2078f7e8` with all 50 checks green, and worktrees 638 to 657 are removed (Q183).
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -64,9 +64,9 @@ contextType: "general"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed: `E/scenario-runs.md` holds 160 rows and no `| FAIL |` row
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed: `E/scenario-runs.md` holds 160 rows and no `| FAIL |` row
 <!-- /ANCHOR:completion -->
 
 ---

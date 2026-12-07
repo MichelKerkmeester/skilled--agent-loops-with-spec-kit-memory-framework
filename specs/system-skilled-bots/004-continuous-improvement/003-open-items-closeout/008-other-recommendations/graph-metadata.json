@@ -39,13 +39,14 @@
       "plan"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       ".skilled/bin/bots.cjs",
       ".github/workflows/bots-ui-release.yml",
@@ -59,8 +60,7 @@
       "evidence/r1/gates.txt",
       "evidence/crate-quiet-minute-red.txt",
       "evidence/red/fixture-lag-red.txt",
-      ".skilled/skills/system-skilled-bots/runtime/lib/injection-scan.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/injection-scan.ts"
     ],
     "entities": [
       {
@@ -91,6 +91,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -166,19 +172,7 @@
         "source": "derived"
       },
       {
-        "name": "systemd-render.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "CI kept four screen payloads equal to their source and left the chat transcript, the conversation list and the inbox with grants unchecked, so a runtime change could break the screen with both suites green",
     "created_at": "2026-12-05T14:20:23Z",
-    "last_save_at": "2026-12-06T17:25:34.495Z",
+    "last_save_at": "2026-12-07T09:31:27.753Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,15 +219,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4364b222092e46675743376dcaa1bb4da22052aede094b024628663565bc93c7",
+    "source_fingerprint": "sha256:160a5b7aacdbf611083962ba52df52d468b63812710a5b831310069a60bd47df",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d8fea9198e7f9789cb60c4e40b8f67814394e6bc682f139c5b335f2f8f5311eb",
+      "spec.md": "dafc284f5cbe5402c1ad37bbc1bc8535e7ba470522cd38eb56823d937552009e",
       "plan.md": "252affeb7841215b697625fad96095d6f080dac5811757dda139a27328baa130",
-      "tasks.md": "1a1eb1cc011c95e54e205875c171d1ca633f320651db2a3fae07baba5fbc80c9",
-      "implementation-summary.md": "2f8c5f9eb6357a43934d66f0f73f51310a38aa0f269e8506956aaece4f66d482"
+      "tasks.md": "9a2b7e86ab7a71b2b615e3ac65ebc05beb75aff900e81b4379c92ebc05734622",
+      "decision-record.md": "c290af69682d6d1ac5979af05dc01535c2242f9a0a697917f01877d2685a1d7b",
+      "implementation-summary.md": "268d9b75486663fa3320e4721550a8da84b5cc6c990208b7f8cdefc63d09dba4"
     },
     "last_active_at": null
   }

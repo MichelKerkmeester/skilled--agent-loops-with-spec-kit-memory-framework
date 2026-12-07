@@ -59,7 +59,7 @@ Frozen choices. Changing one is an amendment.
 - [x] `evidence/scenario-runs.md` in this phase holds a PASS stub row and a PASS external row for each of BOT-180 to BOT-183.
 - [x] The playbook validator run with `--package system-skilled-bots` prints `violations=0`.
 - [x] `evidence/release-dry-run.txt` shows a verified install and a `ui-checksum-mismatch` refusal with nothing installed.
-- [ ] `validate.sh` on this phase with `--strict` prints `RESULT: PASSED`, and every row of its `acceptance-criteria.md` reads Met except the review row and the first-publish row.
+- [x] `validate.sh` on this phase with `--strict` prints `RESULT: PASSED`, and every row of its `acceptance-criteria.md` reads Met except the review row and the first-publish row.
 <!-- /ANCHOR:completion -->
 
 ---

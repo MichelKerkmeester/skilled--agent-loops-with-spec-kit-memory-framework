@@ -40,9 +40,9 @@ A background driver walks a run list built from the playbook validator's own fil
 - [x] The proof batch of six runs across four shapes returns a verdict for each.
 
 ### Definition of Done
-- [ ] `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160.
-- [ ] `rg -c 'LLMGATEWAY_API_KEY=[^<]' evidence` prints nothing.
-- [ ] Every FAIL is reported to the coordinator with its class, log and reproduction.
+- [x] `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160.
+- [x] `rg -c 'LLMGATEWAY_API_KEY=[^<]' evidence` prints nothing.
+- [x] Every FAIL is reported to the coordinator with its class, log and reproduction.
 <!-- /ANCHOR:quality-gates -->
 
 ---

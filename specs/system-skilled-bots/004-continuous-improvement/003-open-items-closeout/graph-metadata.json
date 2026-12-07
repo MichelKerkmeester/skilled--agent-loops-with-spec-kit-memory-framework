@@ -121,12 +121,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -146,6 +140,12 @@
       },
       {
         "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Every",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -219,7 +219,7 @@
     ],
     "causal_summary": "The OpenBot parity epic closed on `85c4b1a0100` with all six of its goal criteria passing, and it still left work open",
     "created_at": "2026-12-05T14:20:09Z",
-    "last_save_at": "2026-12-07T07:50:45.623Z",
+    "last_save_at": "2026-12-07T09:32:28.801Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -227,11 +227,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:f7d04ac6db0149bdb00c776a41ed8bf1ba823a643f9067d912acf737b687fe95",
+    "source_fingerprint": "sha256:476a6a8c7fff04e80565eb1dce5b33ce6e1c284832b0206d4000a5d213bd5ec9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4ea8b4473a01e5ef4e3ce44ac345986f5e8baf6c235ac8a202dcc3828ce60ec3",
-      "decision-record.md": "cd97d30c7b5af88f1b2fb96e2ab29daa1887e22614353e2a110c89aa6ac04092"
+      "spec.md": "7dec4c73feb927e47ab4aeaf58877fb78026ab5bc54f696d79a7760c7c5c113a",
+      "decision-record.md": "4bc6853326d6f0ef9fdd727a1fd83777d5648f971ede64fa6d3ffc4b184ff648"
     },
     "last_active_at": null
   }
