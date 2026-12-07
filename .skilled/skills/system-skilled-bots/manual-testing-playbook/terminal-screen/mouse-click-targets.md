@@ -1,7 +1,7 @@
 ---
 title: "BOT-072 -- Every mouse click target answers where the pointer names it"
 description: "This scenario proves that a left click runs the target the pointer names: a status bar key hint runs its key, a menu entry runs as Enter does and a verb opens its confirm line, a theme row walks the cursor and keeps the theme, a picker row picks its bot, each welcome key line runs its key's action, a composer cell focuses at rest and places the caret while typing, a send that waits draws its notice with no failed mark and no key, so a click on that row sends nothing, a refused send draws its notice with the failed mark and its key, so a click on that key sends the kept line again, the transcript markers jump to the ends they name, a tab's label selects the tab, an Inbox row selects its item, an answer panel row answers as Enter would and closes the item, and a group heading, a blank row and a row click with a panel open name nothing."
-version: 1.0.3.6
+version: 1.0.4.0
 ---
 
 # BOT-072 -- Every mouse click target answers where the pointer names it
@@ -48,7 +48,7 @@ The notice row and the markers are the cases where a click lands on a row of tex
 
 > **The mouse is captured.** A click acts only while the screen holds the mouse, which it does by default; a launch with `--no-mouse`, `TERM=dumb` or a piped stdout leaves every click here dead.
 
-> **The sizes matter.** Open the terminal at 90 columns by 30 rows before the first turn: at 90 columns neither the bots sidebar nor a detail pane draws, so the pane keeps one column, and 30 rows leave 26 text rows in the pane for the welcome block, the panels and the composer's rules. Turn 17 resizes to 90 columns by 11 rows, where the transcript outgrows its window, and turn 18 resizes back, because the notice row stands above the composer's top rule only on a tall pane.
+> **The sizes matter.** Open the terminal at 90 columns by 30 rows before the first turn: at 90 columns neither the bots sidebar nor a detail pane draws, so the pane keeps one column, and 30 rows leave 26 text rows in the pane for the welcome block, the panels and the composer's frame. Turn 17 resizes to 90 columns by 11 rows, where the transcript outgrows its window, and turn 18 resizes back, because the notice row stands above the composer's frame only on a tall pane.
 
 ### Commands
 

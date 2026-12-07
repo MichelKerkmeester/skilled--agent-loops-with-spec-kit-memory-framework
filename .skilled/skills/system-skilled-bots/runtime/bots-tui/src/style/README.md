@@ -16,9 +16,9 @@ version: 1.0.0.1
 
 `style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
 
-The sheet has seven parts: 21 inks, 57 roles, 29 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border, two column widths and the two sets of surface pairs. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. A surface pair is a fill and the inks chosen against it, and one set serves a dark page and the other a light one. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+The sheet has seven parts: 21 inks, 60 roles, 31 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border, two column widths and the two sets of surface pairs. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it, and two glyphs, `bot` and `branch`, are Nerd Font icons alone. A surface pair is a fill and the inks chosen against it, and one set serves a dark page and the other a light one. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
 
-There are three sheets. `SHEET` is the system theme, the sheet as written. `DARK` lifts the quiet inks `dim` and `stopped` for a dark background and takes a light blue for the accent and the tab's fill, and `LIGHT` darkens the two quiet inks, takes blue for the accent, the working mark and the tab's fill, magenta for a stale reading and white for the ink on that fill. Each one starts from `SHEET` and changes only those inks, so every role, glyph, width and surface pair is shared. `sheet_for` in `sheet.rs` picks the sheet a `ThemeName` from `look.rs` draws with, and Mono draws `SHEET` with every colour dropped.
+There are three sheets. `SHEET` is the sheet as written, chosen for a dark page: a soft grey (145) for the quiet inks, a pale blue (153) for the accent and the working mark, lavender (189) for the picked bot's tile, salmon (174) for what waits on you and a grey chip (59) behind the active tab. `DARK` is `SHEET` unchanged. `LIGHT` starts from `SHEET` and changes only the inks a light page needs darker: a mid grey for the quiet inks, blue for the accent and the working mark, a deep salmon for what waits on you, magenta for a stale reading, a deeper lavender for the tile and a light grey chip with near-black ink on it. Every role, glyph, width and surface pair is shared. `sheet_for` in `sheet.rs` picks the sheet a `ThemeName` from `look.rs` draws with. The system theme follows the page the terminal reported, `LIGHT` on a light page and `SHEET` on a dark one or on silence, and Mono draws `SHEET` with every colour dropped.
 
 The sheet is a `const`, so no file is read at run time. There is no parse of a value and no start-up error, and a bad value fails the build at the line that holds it. `Theme::look()` returns the one look a frame draws with. The tier it draws at is read once at start: `COLORTERM` naming `truecolor` or `24bit` gives the 24-bit values, a `TERM` holding `256color` gives the indexed ones and every other terminal gets the 16 words. The start also asks the terminal for its background with an OSC 11 query, so the look can take the light pairs or the dark ones (section 3.3).
 
@@ -30,7 +30,7 @@ Every change starts in `sheet.rs`, which holds one line per entry. Change the va
 
 ### 2.1 A colour
 
-1. Find the ink under `colors` in `src/style/sheet.rs`. The line `dim: tiers(DEFAULT, idx(244), hex("#808080")),` becomes `dim: tiers(DEFAULT, idx(244), hex("#a8a8a8")),`.
+1. Find the ink under `colors` in `src/style/sheet.rs`. The line `dim: tiers(DEFAULT, idx(145), hex("#afafaf")),` becomes `dim: tiers(DEFAULT, idx(145), hex("#a8a8a8")),`.
 2. Every role drawn in `Dim` follows, because a role names an ink and never a value. `tab`, `pane_rule`, `divider`, `row_closed`, `row_meta`, `tile`, `composer_rule`, `hint`, `footer`, `panel_sending`, `md_bullet` and `code_comment` read `Dim` today.
 
 See the result in every component:
@@ -39,7 +39,7 @@ See the result in every component:
 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The run prints all 34 components in all 155 states with colour, and writes the same frames under the target folder so two runs can be compared.
+The run prints all 35 components in all 159 states with colour, and writes the same frames under the target folder so two runs can be compared.
 
 ### 2.2 A weight
 
@@ -127,7 +127,7 @@ The 16-colour weights exist because a colour alone cannot carry a meaning at tha
 
 ### 3.3 Surfaces
 
-A surface is a plane a part draws on. There are four: the frame's chrome, which is the tab strip and the status bar, a raised docked panel, a row or run of cells the operator picked out and an open ask. Every pane stands on the page inside its rule. The sheet holds a surface pair for chrome, raised and selection, a fill and the inks chosen against it, because a fill changes what every ink over it can hold. The ask draws through the chrome pair, so a question keeps the frame's own colours rather than inventing a fourth fill.
+A surface is a plane a part draws on. There are four: the frame's chrome, a raised docked panel, a row or run of cells the operator picked out and an open ask. No part paints the chrome fill any more. The tab strip and the status bar draw on the page, and the active tab's chip is their only fill. Every list pane stands on the page inside its rule, and the chat pane stands open on the page with no rule. The sheet holds a surface pair for chrome, raised and selection, a fill and the inks chosen against it, because a fill changes what every ink over it can hold. The ask draws through the chrome pair, so a question keeps the frame's own colours rather than inventing a fourth fill.
 
 A part names the plane and never a colour. `Look::on(surface)` returns the look scoped to that plane, and a role drawn under it takes the pair's fill behind it and the pair's ink for every ink that carries a meaning, so a state keeps its contrast on any fill. The inks that are the sheet's own art, such as a tile's letter or a code span, keep their sheet ink, and a role that names its own background keeps it. A later `on` replaces an earlier one, so the innermost plane a part is drawn on decides the fill under it.
 
@@ -139,7 +139,7 @@ A terminal can report either background at start, so both pair sets ship with th
 
 `Look::role(|roles| roles.tab_active)` takes the tier's value out of the ink, then adds `weights` at every tier and `weights16` at the 16-colour tier. `Tier` has three values: `C16`, `C256` and `Rgb`.
 
-A part that needs a background asks the look for it rather than testing the tier. `Look::filled(role)` is true while the background a role names draws at this tier and `Look::banded(role)` while that background survives an ASCII frame, so a bot's initial keeps its sky blue and the active tab keeps its chip where the terminal has them. Both are false under Mono. `banded` is false in an ASCII frame as well. The operator's turn names no background, so the prompt mark in front of it is what names the turn at every tier.
+A part that needs a background asks the look for it rather than testing the tier. `Look::filled(role)` is true while the background a role names draws at this tier and `Look::banded(role)` while that background survives an ASCII frame, so a bot's initial keeps its lavender and the active tab keeps its chip where the terminal has them. Both are false under Mono. `banded` is false in an ASCII frame as well. The operator's turn names no background, so the accent bar `▎` in front of each of its lines is what names the turn at every tier.
 
 Mono is a rule and not a table. Under `--mono`, which the binary also sets when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, the style is built again with both weight sets and no colour and no background. This happens after the sheet is resolved, so no value in the sheet can put a colour back.
 
@@ -147,7 +147,7 @@ Mono is a rule and not a table. Under `--mono`, which the binary also sets when 
 
 `look.glyph(|glyphs| glyphs.focus_mark)` returns the glyph, or its `stand_in` under `--ascii`.
 
-A glyph is exactly one cell. A stand-in is one ASCII character, and `ellipsis` is the one stand-in of three characters, because `clip` measures the ellipsis to decide where it cuts. That measurement is why the three dots stay three.
+A glyph is exactly one cell. A Nerd Font icon draws only under `--nerd-font`, and without the flag or in an `--ascii` frame it draws nothing. A stand-in is one ASCII character, and `ellipsis` is the one stand-in of three characters, because `clip` measures the ellipsis to decide where it cuts. That measurement is why the three dots stay three.
 
 The per-site choices are not the last word. `ascii::ascii_symbol` is the last pass of an ASCII frame and maps every symbol still at or above 0x80, so a payload or a border cannot put one on the screen. Each fallback is itself ASCII, so one pass is enough.
 
@@ -197,9 +197,9 @@ A sentence, a label and a key label stay in the file that holds them. A glyph in
 | `PROMPT_MAX_ROWS` | 17 | The rows a prompt covered at its tallest. |
 | `PROMPT_LABEL` | 9 | The columns a prompt field's key took. |
 | `ROUTINE_LINES` | 4 | The display lines one routine takes. |
-| `COMPOSER_FRAMED_ROWS` | 9 | The pane's text rows from which the composer draws its two rules. |
+| `COMPOSER_FRAMED_ROWS` | 9 | The pane's text rows from which the composer draws its rounded frame and the status line under it. |
 | `CHAT_ASK_ROWS` | 28 | The body rows from which the chat pane folds its bot's open ask above the composer. |
-| `COMPOSER_MAX_ROWS` | 5 | The rows the composer grows to at most. |
+| `COMPOSER_MAX_ROWS` | 6 | The rows the composer grows to at most. |
 | `HELP_CELL` | 24 | The columns one help label holds. |
 | `HELP_DESCRIPTION_MIN` | 16 | The fewest columns a key's description keeps beside its cell before it moves under the key. |
 

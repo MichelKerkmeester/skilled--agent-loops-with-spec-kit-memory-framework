@@ -7,17 +7,17 @@ trigger_phrases:
   - "bots ui terminal captures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.1.0.0
+version: 1.2.0.0
 ---
 
 # Terminal screen captures
 
-Head: 744bb64dcea268a4f6c9dfc77b7517477274f8c5
+Head: ee7b61a69a7907975d7db5b3942695ffc45f3664
 bots-ui: bots-ui 0.1.0 contract 1
-font: SF Mono Medium 15, line height 1
+font: JetBrainsMono Nerd Font 15, line height 1.33, the fallbacks Menlo, Apple Symbols and Arial Unicode
 window: skipped
 
-This set is the close-out's one full retake, taken after every child of the open items close-out merged. It holds 112 desktop and 16 phone shots, every one taken at the head above from one release binary, so each frame shows the bots column, the aliases, the conversation titles and the panes of the merged screen. Shots 01 to 111 keep the states of the earlier set, and shots 112 and 113 are new. The [contact sheet](./contact-sheet.html) shows every published picture on one page: these 128 frames and the 34 component pictures, 162 images for 162 PNG files.
+This set retakes every frame after the chat redesign: the open transcript, the framed input with the bot's name on its top edge, the status line under it, the bots column behind one rule and the tab strip on the page. It holds 112 desktop and 16 phone shots, every one taken at the head above from one release binary. Every shot starts the screen with `--nerd-font`, so the bot icon on the input frame and the other icons draw. The flag is added by the harness, so the Args column leaves it out. The frames are drawn in JetBrainsMono Nerd Font, which holds those icons, and a glyph the face lacks falls back to Menlo, Apple Symbols and then Arial Unicode. The [contact sheet](./contact-sheet.html) shows every published picture on one page: these 128 frames and the 35 component pictures, 163 images for 163 PNG files.
 
 Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
 
@@ -127,14 +127,14 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 91 | chat-start | - | - | `wait Message archive` | 140x40 | settled | desktop/91-chat-start.png | - |
 | 92 | theme-list-light | - | - | `wait Message archive ; key Escape ; key M-t ; wait Theme ; key Down ; key Down` | 140x40 | settled | desktop/92-theme-list-light.png | - |
 | 93 | chat-markdown | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait fn cache_key` | 140x40 | settled | desktop/93-chat-markdown.png | - |
-| 94 | chat-selection | - | `SSH_CONNECTION=shot TMUX=` | `wait Three merges ; type <Esc>[<0;37;6M ; type <Esc>[<32;60;6M ; type <Esc>[<32;80;6M ; type <Esc>[<0;80;6m` | 140x40 | settled | desktop/94-chat-selection.png | - |
+| 94 | chat-selection | - | `SSH_CONNECTION=shot TMUX=` | `wait Three merges ; type <Esc>[<0;37;26M ; type <Esc>[<32;60;26M ; type <Esc>[<32;80;26M ; type <Esc>[<0;80;26m` | 140x40 | settled | desktop/94-chat-selection.png | - |
 | 95 | chat-jump-to-bottom | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type a ; wait ❯ a ; key Enter ; wait 6 messages ; type b ; wait ❯ b ; key Enter ; wait 8 messages ; type c ; wait ❯ c ; key Enter ; wait 10 messages ; type d ; wait ❯ d ; key Enter ; wait 12 messages ; key Escape ; key PgUp` | 140x40 | settled | desktop/95-chat-jump-to-bottom.png | - |
 | 96 | chat-fields-docked | - | - | `wait Message archive ; key Escape ; key d ; wait Detail` | 140x40 | settled | desktop/96-chat-fields-docked.png | - |
 | 97 | chat-history-search | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; key C-r ; wait history: ; type m ; wait history: m ; type a ; wait history: ma ; type i ; wait history: mai ; type n ; wait history: main` | 140x40 | settled | desktop/97-chat-history-search.png | - |
 | 98 | chat-transcript-search | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; key C-f ; wait search: ; type m ; wait search: m ; type a ; wait search: ma ; type i ; wait search: mai ; type n ; wait search: main ; key Enter` | 140x40 | settled | desktop/98-chat-transcript-search.png | - |
 | 99 | chat-transcript-viewer | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; key C-o` | 140x40 | settled | desktop/99-chat-transcript-viewer.png | - |
 | 100 | chat-sticky-header | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type a ; wait ❯ a ; key Enter ; wait 6 messages ; type b ; wait ❯ b ; key Enter ; wait 8 messages ; key Escape ; key Up ; key Up ; key Up ; key Up` | 140x24 | settled | desktop/100-chat-sticky-header.png | - |
-| 101 | chat-queued | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter ; wait hello is working ; type t ; wait ❯ t ; type h ; wait ❯ th ; type a ; wait ❯ tha ; type n ; wait ❯ than ; type k ; wait ❯ thank ; type s ; wait ❯ thanks ; key Enter ; nosettle` | 140x40 | nosettle | desktop/101-chat-queued.png | - |
+| 101 | chat-queued | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter ; wait hello · working ; type t ; wait ❯ t ; type h ; wait ❯ th ; type a ; wait ❯ tha ; type n ; wait ❯ than ; type k ; wait ❯ thank ; type s ; wait ❯ thanks ; key Enter ; nosettle` | 140x40 | nosettle | desktop/101-chat-queued.png | - |
 | 102 | chat-file-list | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert` | 140x40 | settled | desktop/102-chat-file-list.png | - |
 | 103 | chat-file-list-narrowed | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; wait Enter send ; type @ ; wait Enter insert ; type s ; wait ❯ @s ; type t ; wait ❯ @st ; type a ; wait ❯ @sta ; type t ; wait ❯ @stat` | 140x40 | settled | desktop/103-chat-file-list-narrowed.png | - |
 | 104 | chat-rows-light | `--theme light` | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/104-chat-rows-light.png | - |

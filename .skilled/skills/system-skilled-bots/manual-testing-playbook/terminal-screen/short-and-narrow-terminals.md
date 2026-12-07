@@ -1,7 +1,7 @@
 ---
 title: "BOT-075 -- Every size from the floor to a wide desktop draws its own frame"
 description: "This scenario proves that 23x8 and 24x7 draw the one line `Too small · Ctrl+D exit` with `Ctrl+D` the only bound key, that 24x8 draws the three bands with a pane of four text rows, that 60x24 draws the list alone while the status bar keeps whole labels by priority, that 100x24 stands the detail pane beside the list, that 132x30 adds the bots pane under the title `Bots 1`, that 140x40 keeps the bots pane and starts the Chat transcript at the top of its pane, that the tab strip takes its four forms as the width shrinks, and that a typed draft survives every resize."
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 # BOT-075 -- Every size from the floor to a wide desktop draws its own frame
@@ -26,7 +26,7 @@ Every one of these sizes is a real window: a tmux pane beside an editor, a phone
 - Real user request: `Show me what my screen does when I shrink and grow the terminal, and that what I typed is still there afterwards.`
 - Prompt: `Show me what my screen does when I shrink and grow the terminal, and that what I typed is still there afterwards.`
 - Expected execution process: build the binary, open the screen, then resize through 23x8, 24x7, 24x8, 100x24, 60x24, 100x24, 132x30, 140x40 and down again, sending one message on the Chat tab, then leave with `Ctrl+D` twice and read the conversation as JSON.
-- Expected signals: `Too small · Ctrl+D exit` alone at 23x8 and at 24x7; the three bands with a pane of four text rows at 24x8; the list alone at 60x24 with the status bar drawing whole labels only; the detail pane beside the list at 100x24 with `d` drawing nothing; the bots pane under the title `Bots 1` at 132x30, with `pb-chat` inside it, no state mark after a bot at rest and no `▌` mark and no `┬` tee anywhere; the pane title `pb-chat · resize check · 2 messages` on the chat pane's top rule with the turns from the top of the pane at 140x40 and the turns above the composer at 60x24; the tab strip in its full, right-hand-free, compact and compact bare forms at 140, 55, 40 and 24 columns, with the age of the screen's read at its right end while the form has room for it; `❯ draft survives` in the composer after the resize round trip; `Second Ctrl+D quits and drops the unsent draft to pb-chat` at the right end of the status bar on the first `Ctrl+D`; the transcript read printing the sent line and `stub done` with `exit=0`.
+- Expected signals: `Too small · Ctrl+D exit` alone at 23x8 and at 24x7; the three bands with a pane of four text rows at 24x8; the list alone at 60x24 with the status bar drawing whole labels only; the detail pane beside the list at 100x24 with `d` drawing nothing; the bots pane under the title `Bots 1` at 132x30, with `pb-chat` inside it, no state mark after a bot at rest and no `▌` mark and no `┬` tee anywhere; the caption `pb-chat · resize check · 2 messages` on the chat pane's first row with the turns from the top of the pane at 140x40 and the turns above the composer at 60x24; the tab strip in its full, right-hand-free, compact and compact bare forms at 140, 55, 40 and 24 columns, with the age of the screen's read at its right end while the form has room for it; `❯ draft survives` in the composer after the resize round trip; `Second Ctrl+D quits and drops the unsent draft to pb-chat` at the right end of the status bar on the first `Ctrl+D`; the transcript read printing the sent line and `stub done` with `exit=0`.
 - Desired user-visible outcome: the operator shrinks and grows the window through every breakpoint and sees the frame give way exactly where the size table says it does, with the message they typed still in the composer at the end.
 - Pass/fail: PASS if every turn draws the line, the form and the column named for its size, `d` opens the detail page below 100 columns and does nothing at 100, the status bar cuts no label in half, and the draft is still in the composer after the round trip. FAIL if a size draws another size's frame, the status bar cuts a label in half, the bots pane or the detail pane draws at a width that does not allow it, the tab strip takes a form out of order, the draft is lost by a resize, or the transcript read holds no reply.
 
@@ -116,10 +116,10 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: resize to 24 columns by 8 rows and read the frame from its first row to its last.
 - Expected: three bands draw: the tab strip on the first row, the body under it and the status bar on the last row, with no rule row under the strip and no second footer line, because the shell draws two chrome rows around a body of six.
-- Expected: the body holds one pane inside a thin rounded rule, and that rule takes a row above and a row below the pane's text, so the pane has 4 text rows, which is what 24x8 gives once the strip, the status bar and the pane's two rules are taken.
+- Expected: the body holds the chat pane open on the page with no rule drawn, and the pane keeps the row a rule would take above and below its text, so the pane has 4 text rows, which is what 24x8 gives once the strip, the status bar and those two rows are taken.
 - Expected: the screen opens on the Chat tab, so once the first status read has landed, which the pane's title `pb-chat · 0 mes…` shows, the strip takes its compact bare form ` 1  2  3  4 Chat`: every tab keeps its digit, only the active tab keeps its label, the brand is gone, and the age of the read has no room beside them, so the right end of the row is blank.
-- Expected: the composer's one bare row reads `❯   Message pb-ch…`, the hint cut with the pane's own ellipsis because 24 columns leave 18 cells inside the pane's rule and the hint needs 19, and the bot's name stays whole on the pane's title above it, so the floor still names the bot the send will go to; the composer draws no rule above or below it, because the two-rule composer needs 9 text rows and this pane has 4.
-- Expected: the pane's title sits on its top rule and not on the body's first row, so a title too long for 24 columns is cut with the pane's own ellipsis.
+- Expected: the composer's one bare row reads `❯   Message pb-ch…`, the hint cut with the pane's own ellipsis because 24 columns leave 18 text cells in the pane and the hint needs 19, and the bot's name stays whole on the pane's caption above it, so the floor still names the bot the send will go to; the composer draws no frame around it, because the framed composer needs 9 text rows and this pane has 4.
+- Expected: the pane's caption sits on the pane's first row, where a rule's title would stand, so a title too long for 24 columns is cut with the pane's own ellipsis.
 
 ### Turn 4 -- one send puts a row in Activity and a turn in the transcript
 
@@ -147,16 +147,16 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 7 -- 132 columns by 30 rows adds the bots pane
 
 - Action: resize to 132 columns by 30 rows and read the frame's left side and the pane that carries the bots.
-- Expected: the bots pane draws at the body's left edge inside its own thin rounded rule, its title on the top rule reads `Bots 1`, and its first text row opens with that bot's tile and then `pb-chat` with no state mark after the name, because a bot at rest carries none, and its second line under it reads `Run ended` and the age of that run, as `Run ended 1m ago`.
-- Expected: the bots pane takes the frame's columns 1 to 30 with its rule included, one blank column follows it, and the list pane's rule starts at column 32, so no `│` divider and no `┬` tee draws anywhere on the frame.
+- Expected: the bots column draws at the body's left edge open on the page with no box, behind one thin rule at its right edge, its caption on its first row reads `Bots 1`, and its first text row opens with that bot's tile and then `pb-chat` with no state mark after the name, because a bot at rest carries none, and its second line under it reads `Run ended` and the age of that run, as `Run ended 1m ago`.
+- Expected: the bots column takes the frame's columns 1 to 30 with its thin `│` rule at column 30, one blank column follows it, and the list pane's rule starts at column 32, so no `┬` tee draws anywhere on the frame.
 - Expected: the bot the main pane draws stands on the selection band, and no `▌` mark sits in front of its name.
 - Expected: the list pane keeps its fixed 48 columns of text with the detail pane beside it, so 132 columns draws the bots pane, the list and the detail at once.
 
 ### Turn 8 -- 140 columns by 40 rows keeps the bots pane and starts the transcript at the top
 
-- Action: resize to 140 columns by 40 rows, press `Alt+4` for the Chat tab, and read the pane from the rule that carries its title down, then resize to 60 columns by 24 rows and read it again.
+- Action: resize to 140 columns by 40 rows, press `Alt+4` for the Chat tab, and read the pane from the row that carries its caption down, then resize to 60 columns by 24 rows and read it again.
 - Expected: the bots pane still draws at this width, so 140 columns keeps every part 132 columns gave.
-- Expected: the pane's title on its top rule reads `pb-chat · resize check · 2 messages`, and the transcript starts on the pane's first text row, directly under that rule: the operator's turn opens on `❯` and reads `resize check`, its facts line sits under it, then a blank row and the reply marked `•` with `stub done`.
+- Expected: the pane's caption on its first row reads `pb-chat · resize check · 2 messages`, and the transcript starts on the pane's first text row under that caption: the operator's turn stands behind the accent bar `▎` and reads `resize check`, its facts line sits under it, then a blank row and the reply marked `●` with `stub done`.
 - Expected: the rows between the last turn and the composer are empty, because 140 columns is over the 80 the top form needs and the pane's 36 text rows are over the 22 it needs.
 - Expected: at 60 columns by 24 rows the same turns draw at the bottom of the pane just above the composer, with the empty rows above them, because 60 columns is under the 80 that form needs.
 
@@ -174,7 +174,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Action: resize back to 140 columns by 40 rows, press `Alt+4` for the Chat tab, press `Enter` if the composer reads `❯ Enter to type`, type `draft survives`, then resize to 100 by 24, to 60 by 24, to 24 by 8, to 23 by 8, and back to 140 by 40.
 - Expected: every frame with room for the composer keeps the draft, so the composer's row reads `❯ draft survives` at 100 by 24 and at 60 by 24.
 - Expected: at 24 by 8 the shell still draws and keeps the draft in its one bare row, and at 23 by 8 the frame is the one too-small line, so the draft is out of sight and never lost.
-- Expected: back at 140 columns by 40 rows the composer draws `❯ draft survives` again and the pane's title on its top rule still reads `pb-chat · resize check · 2 messages`, so no resize sent, cleared or re-read the draft.
+- Expected: back at 140 columns by 40 rows the composer draws `❯ draft survives` again and the pane's caption still reads `pb-chat · resize check · 2 messages`, so no resize sent, cleared or re-read the draft.
 
 ### Turn 11 -- the exit hint names the unsent draft and the second press leaves
 
@@ -189,8 +189,8 @@ rm -rf "$W" && unset -f penv pbots pui
 - Three bands at 24x8 with a pane of four text rows, the tab strip in its compact bare form and the composer in one bare row.
 - The list alone at 60x24 under the title `Activity · 2 rows`, with the status bar drawing whole labels only and the detail page after `d` naming `d/Esc close` with `Ctrl+D exit` after it.
 - The detail pane beside the list at 100x24 with `d` drawing nothing, and `d` opening the detail page over the body at 60x24.
-- `Bots 1` on the bots pane's top rule with `pb-chat` inside it, one blank column after the pane and the list pane's rule at column 32, with no `│` divider, no `┬` tee and no `▌` mark anywhere on the frame.
-- The pane title `pb-chat · resize check · 2 messages` on the chat pane's top rule, with the turns from the top at 140x40 and above the composer at 60x24.
+- `Bots 1` on the bots column's first row with `pb-chat` under it, the column's thin `│` rule at column 30, one blank column after it and the list pane's rule at column 32, with no `┬` tee and no `▌` mark anywhere on the frame.
+- The caption `pb-chat · resize check · 2 messages` on the chat pane's first row, with the turns from the top at 140x40 and above the composer at 60x24.
 - The tab strip in its full, right-hand-free, compact and compact bare forms at 140, 55, 40 and 24 columns, with `read 0s ago` at its right end while the form has room and no `·` between the status bar's key pairs.
 - `❯ draft survives` in the composer after every resize, the long exit hint naming the draft at the right end of the status bar, and the transcript read holding the send and its reply with `exit=0`.
 

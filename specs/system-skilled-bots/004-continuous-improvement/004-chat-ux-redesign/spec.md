@@ -108,8 +108,8 @@ Summary across phases; each child's plan.md holds the detail.
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
 | 1 | 001-references-and-mockups/ | Capture Claude Code and study Warp; mock up the chat, input, working line and typing in JetBrains Mono NF; the operator picks | Complete |
-| 2 | 002-chat-and-font-build/ | Build the chosen look and logic, the font default, the own window and the setup check, tests red first, as three phases: the look, stop and progress, the window and font | In Progress |
-| 3 | 003-docs-pictures-and-merge/ | Scenario runs, docs, pictures in the new font, gate and the merge into `main` | Pending |
+| 2 | 002-chat-and-font-build/ | Build the chosen look and logic, the font default, the own window and the setup check, tests red first, as three phases: the look, stop and progress, the window and font | Complete |
+| 3 | 003-docs-pictures-and-merge/ | Scenario runs, docs, pictures in the new font, gate and the merge into `main` | Complete |
 
 ### Phase Transition Rules
 

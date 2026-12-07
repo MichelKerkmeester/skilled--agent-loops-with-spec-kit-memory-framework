@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with the status bar naming `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -42,7 +42,7 @@ The tab bar is the screen's map, so a tab key that lands on the wrong pane stran
 
 > **One stub executor.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it print the decision marker, and each `STUB:option=` adds one choice, so the parked item is the same every run.
 
-> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn, so the status bar holds every label named below and the composer keeps its two rules.
+> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn, so the status bar holds every label named below and the composer keeps its rounded frame.
 
 > **If Alt does not reach the terminal.** A terminal that swallows `Alt`, such as macOS Terminal without Option as Meta, never delivers the tab keys. `[` and `]` are the fallback pair for that case: the same cycle, one tab per press, wrapping the same way. Use them wherever a turn below presses an `Alt` digit.
 

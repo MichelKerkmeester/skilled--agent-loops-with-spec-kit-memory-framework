@@ -3,6 +3,7 @@
   "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge",
   "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge",
   "parent_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
+  "status_review_required": true,
   "children_ids": [],
   "manual": {
     "depends_on": [],
@@ -13,6 +14,7 @@
     "trigger_phrases": [
       "docs pictures and merge",
       "phase 4 docs pictures and merge",
+      "chat redesign docs alignment",
       "docs pictures and merge plan",
       "docs pictures and merge tasks",
       "docs pictures and merge acceptance criteria",
@@ -24,24 +26,29 @@
       "pictures",
       "merge",
       "phase",
+      "chat",
+      "redesign",
+      "alignment",
       "plan",
       "tasks",
       "acceptance",
       "criteria",
-      "goal",
-      "implementation",
-      "summary",
-      "yourvaluehere"
+      "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/README.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/composer-editing-and-stash.md"
     ],
     "entities": [
       {
@@ -81,13 +88,25 @@
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/README.md",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "real-window-look.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
+        "source": "derived"
+      },
+      {
+        "name": "composer-editing-and-stash.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/composer-editing-and-stash.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -117,6 +136,12 @@
         "source": "derived"
       },
       {
+        "name": "Nerd Font",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -129,7 +154,13 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Overview Five",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Docs",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -141,13 +172,7 @@
         "source": "derived"
       },
       {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Current Role",
+        "name": "Data Flow The",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -169,29 +194,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Impact",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The build changed the screen but left its docs behind",
     "created_at": "2026-12-07T10:57:02Z",
-    "last_save_at": "2026-12-07T10:57:20.971Z",
+    "last_save_at": "2026-12-07T20:00:48.296Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,13 +209,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:38416d59febc65dcfe9aab7fc4586813d5b4d05214d4c25171445997a4738a93",
+    "source_fingerprint": "sha256:50c15b8030b930b98de14fb579a17f9ce5cdd776716c755dd4400589f2a05102",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9626e8f61ba757f89bfbfc3477ad7d96323d0eac4746c4b7c9a2eded8df4cc0b",
-      "plan.md": "df5540a431cf3d6c6e2272f4ac7d453777f4486bf366546ddf6f84606828ea09",
-      "tasks.md": "be8f290158de817800cd1cf17fc05e7abfd13f8b32c7faabfca7d01d1a8968e6",
-      "implementation-summary.md": "ab4eaf335b4e10b976febb32eb473541d0e9ca86f8e0aa5dc24ff1eca2d35472"
+      "spec.md": "13c346ae193505a5313dff8924bac5f8e0c1827dc5112025374db268550d3f45",
+      "plan.md": "7ecc33d596b6d728397946da5bf76ea6ea573f82f4e92bcbfc5f5d5c2420e8f5",
+      "tasks.md": "257cc150a768f58c3699ed451952d711859cc400e20422992d5ac308c050c0a9",
+      "implementation-summary.md": "f79559776d02cbefb5487363900c9e2f94666f0c70ded279fe808c56d2a317cd"
     },
     "last_active_at": null
   }

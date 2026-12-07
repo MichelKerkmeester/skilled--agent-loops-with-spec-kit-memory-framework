@@ -1,7 +1,7 @@
 ---
 title: "BOT-063 -- The notice row above the composer names a failed send and a failed read"
 description: "This scenario proves that a chat send which appends a failed turn draws its exit line and `Enter send again` on the notice row above the composer, that the failed send keeps its line in the draft so `Enter` sends it again, that a send whose only stderr line is the executor's audit note clears the row instead of drawing it, and that a failed conversation read draws the row with `r retry`, or `Esc r retry` while typing, until the file is readable again."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-063 -- The notice row above the composer names a failed send and a failed read
@@ -46,7 +46,7 @@ A row that named a failure without the key would leave the operator to guess whi
 
 > **No live state.** The world holds one chat bot of its own under a throwaway folder, with its own state root and account home, so nothing here touches the operator's own bots.
 
-> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn. The notice row draws only while the composer draws its two rules, which needs a body of at least `COMPOSER_FRAMED_ROWS` rows, and a wider window fits more of a failure's line before the `…`.
+> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn. The notice row draws only while the composer draws its rounded frame, which needs a body of at least `COMPOSER_FRAMED_ROWS` rows, and a wider window fits more of a failure's line before the `…`.
 
 ### Commands
 
@@ -115,7 +115,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the read fails, and the notice row reads `✗ bots: chat --transcript --json exited 1: ` then the runtime's own error naming the file it could not open, then ` · r retry`. The row clips the sentence with `…` before the key label where the whole line does not fit, which a full path usually makes happen.
 - Expected: the label is `r retry`, because the chat is at rest and `r` reaches the refresh key there.
 - Expected: the transcript keeps every turn it held, because a failed read records its line and leaves the rows alone.
-- Expected: the status bar does not repeat the failure, because the row above the composer carries it. On a body too short for the composer's rules the same line moves to the status bar, so the failure is never lost.
+- Expected: the status bar does not repeat the failure, because the row above the composer carries it. On a body too short for the composer's frame the same line moves to the status bar, so the failure is never lost.
 
 ### Turn 5 -- the same failure names two keys while the composer is typing
 
