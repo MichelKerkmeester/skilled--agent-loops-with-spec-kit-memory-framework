@@ -1,0 +1,8 @@
+40	chat-empty	132	30	chat-transcript=chat-empty	-	-	no	send to hello	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter
+41	chat-rows	132	30	-	-	-	no	what changed on main since yesterday?	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter
+42	chat-typing	132	30	-	-	-	no	Enter send   Ctrl+J new line   Esc leave	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter
+43	chat-loading	132	30	chat-transcript=slow	-	-	no	Loading the conversation.	wait Loading the conversation. ; nosettle
+44	chat-empty	80	24	chat-transcript=chat-empty	-	-	no	send to hello	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter
+45	chat-rows	80	24	-	-	-	no	what changed on main since yesterday?	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter
+46	chat-typing	80	24	-	-	-	no	Enter send   Ctrl+J new line   Esc leave	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter
+47	chat-loading	80	24	chat-transcript=slow	-	-	no	Loading the conversation.	wait Loading the conversation. ; nosettle

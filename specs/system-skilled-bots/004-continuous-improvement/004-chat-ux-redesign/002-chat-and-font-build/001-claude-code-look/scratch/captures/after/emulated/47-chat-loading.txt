@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+   archive
+
+
+
+
+                             archive · 4 bots ready
+                           Loading the conversation.
+
+                     type + Enter   send to archive
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
+                     click          any tab, row, button
+
+
+
+
+   ╭─ archive ──────────────────────────────────────────────────────────────╮
+   │ ❯   Message archive                                                    │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     0 messages
+
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+cursor 7 19 1

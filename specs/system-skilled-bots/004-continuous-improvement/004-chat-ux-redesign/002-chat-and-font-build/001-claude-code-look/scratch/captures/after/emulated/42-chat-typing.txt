@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+   Bots 4                     │   hello · what changed on main since yesterday? · 4 messages
+    H  hello ●        11d ago │
+       ● Ship the release?    │
+                              │
+    D  digest ●       11d ago │
+       ● Which channel?       │
+                              │
+    N  nightly-report ◑   now │
+       ◑ Working              │
+                              │
+    A  archive                │
+       Run ended 11d ago      │   ▎ what changed on main since yesterday?
+                              │     ada → hello · 11d ago
+                              │
+                              │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+                              │     hello · 11d ago
+                              │
+                              │   ▎ @digest summarize the open review threads
+                              │     ada → digest · 11d ago
+                              │
+                              │   ● Two threads wait on you: the release notes and the cache key.
+                              │     digest · 11d ago
+                              │
+                              │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────╮
+                              │   │ ❯   Message hello                                                                           │
+                              │   ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                              │     4 messages  ·  Enter send  Ctrl+J new line  Esc leave                      ● 2 waiting on you
+                              │
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+cursor 38 25 1

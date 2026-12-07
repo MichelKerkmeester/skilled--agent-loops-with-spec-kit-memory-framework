@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                      read 0s ago
+   Bots 4                     │   archive
+    H  hello                  │
+       Run ended 11d ago      │
+                              │
+    N  nightly-report ✗       │
+       ✗ Run failed 11d ago   │
+                              │
+    D  digest                 │
+       Run ended 11d ago      │                                       archive · 4 bots ready
+                              │                                      Loading the conversation.
+    A  archive                │
+       Run ended 11d ago      │                               type + Enter   send to archive
+                              │                               Alt+1 2 3      Activity Inbox Routines
+                              │                               ?              every key
+                              │                               Esc /          command menu
+                              │                               click          any tab, row, button
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │   ╭─ archive ───────────────────────────────────────────────────────────────────────────────────╮
+                              │   │ ❯   Message archive                                                                         │
+                              │   ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                              │     0 messages  ·  Enter send  Ctrl+J new line  Esc leave
+                              │
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+cursor 38 25 1

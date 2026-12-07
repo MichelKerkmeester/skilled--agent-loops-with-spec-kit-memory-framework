@@ -1,0 +1,14 @@
+Baseline of the bots-tui crate at the phase start commit 164d7c60536.
+
+Measured 2026-12-07 from a git archive of that commit (.skilled/skills/system-skilled-bots and
+.skilled/bin) in a scratch folder with its own target directory:
+  cargo test --locked --no-fail-fast   exit 0, passed 1224, failed 0
+
+Counts through the phase, each from the same command on the commit named:
+  164d7c60536  1224 passed  (phase start)
+  5410f26f5b3  1226 passed  (palette, as its commit message records)
+  21db36c29b2  1248 passed  (layout and fills)
+  1f4d9886cd8  1248 passed  (tab strip and key row on the page, one test rewritten in place)
+
+The five golden files at the phase start: tests/golden/chat.txt, lists.txt, panels.txt, tiers.txt
+and keys.txt, as git show 164d7c60536:<path> prints them.

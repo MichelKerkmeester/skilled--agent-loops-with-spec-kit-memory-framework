@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+   hello · what changed on main since yesterday? · 0 messages
+
+
+
+
+                              hello · 4 bots ready
+                            ✓ Last run ended 11d ago
+
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
+                     click          any tab, row, button
+
+
+
+
+   ╭─ hello ────────────────────────────────────────────────────────────────╮
+   │ ❯ Enter to type                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     0 messages                                            ● 2 waiting on you
+
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+cursor 61 1 0

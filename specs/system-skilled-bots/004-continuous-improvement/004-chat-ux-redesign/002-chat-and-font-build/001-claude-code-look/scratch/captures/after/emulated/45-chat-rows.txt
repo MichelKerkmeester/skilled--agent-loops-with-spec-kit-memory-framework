@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+   hello · what changed on main since yesterday? · 4 messages
+
+
+
+
+   ▎ what changed on main since yesterday?
+     ada → hello · 11d ago
+
+   ● Three merges: the lint fix, the changelog and the CI cache bump.
+     hello · 11d ago
+
+   ▎ @digest summarize the open review threads
+     ada → digest · 11d ago
+
+   ● Two threads wait on you: the release notes and the cache key.
+     digest · 11d ago
+
+   ╭─ hello ────────────────────────────────────────────────────────────────╮
+   │ ❯ Enter to type                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     4 messages                                            ● 2 waiting on you
+
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+cursor 61 1 0

@@ -1,0 +1,8 @@
+40	chat-empty	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	132x30	settled	emulated/40-chat-empty.png	-
+41	chat-rows	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	132x30	settled	emulated/41-chat-rows.png	-
+42	chat-typing	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter	132x30	settled	emulated/42-chat-typing.png	-
+43	chat-loading	-	-	wait Loading the conversation. ; nosettle	132x30	nosettle	emulated/43-chat-loading.png	-
+44	chat-empty	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	80x24	settled	emulated/44-chat-empty.png	-
+45	chat-rows	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter	80x24	settled	emulated/45-chat-rows.png	-
+46	chat-typing	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter	80x24	settled	emulated/46-chat-typing.png	-
+47	chat-loading	-	-	wait Loading the conversation. ; nosettle	80x24	nosettle	emulated/47-chat-loading.png	-

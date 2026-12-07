@@ -38,14 +38,18 @@
       "packet"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "scratch/captures/compare-132x30.png",
+      "scratch/baseline.txt",
+      "scratch/role-map.md",
+      "scratch/bot-185-verdict.md"
     ],
     "entities": [
       {
@@ -82,6 +86,30 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "compare-132x30.png",
+        "kind": "file",
+        "path": "scratch/captures/compare-132x30.png",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.txt",
+        "kind": "file",
+        "path": "scratch/baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "role-map.md",
+        "kind": "doc",
+        "path": "scratch/role-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-185-verdict.md",
+        "kind": "doc",
+        "path": "scratch/bot-185-verdict.md",
         "source": "derived"
       },
       {
@@ -167,35 +195,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Acceptance Criteria",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
-      },
-      {
-        "name": "The Verification",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
-      },
-      {
-        "name": "No Nothing",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The bots screen draws its chat inside a box, its input between two quiet rules capped at five rows, and every role in the sheet's own blue, grey and orange inks",
     "created_at": "2026-12-07T15:20:41Z",
-    "last_save_at": "2026-12-07T16:59:52.671Z",
+    "last_save_at": "2026-12-07T17:13:23.505Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4773956dc44a20cb49e7e9f993a455a6f9127742fd11987c32bdb63cbaddd951",
+    "source_fingerprint": "sha256:611fb2970e4bf3c890a03d91066a331bc7833330279ecfe19d7722b752562273",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3ea5e964438f94d497400bf4f542f4a8f7d5f4b16125709b5e74d80462af6784",
+      "spec.md": "cb98ff3e879f56d7ae36cf0afd67d52d42078cc21c05c827685b86e8447a7515",
       "plan.md": "6185417ccc050adc85110d459a9940d7204b44033a3983d75b635ba8a07fef51",
-      "tasks.md": "262a30b62442d1726cc3050f1a7300670238d0411cec1449bf1a1e35dbc94114",
-      "implementation-summary.md": "c031eaa93671b4d55ded43004fee1499b2e2cb6bde3669c7dcbc774ba2347a72"
+      "tasks.md": "1f5856bb2f845861372c8a795a770c4524778c7102bfff1b95ac311b9d13a0e5",
+      "implementation-summary.md": "647dc839bfaccc2e72e33755c768d9412251f86391a53312e5ef5675e8b7667f"
     },
     "last_active_at": null
   }
