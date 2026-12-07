@@ -193,7 +193,7 @@
     ],
     "causal_summary": "Each child ran only the scenarios it added or changed, so no single record shows that every one of the playbook's 160 scenarios holds on the merged head",
     "created_at": "2026-12-05T14:20:25Z",
-    "last_save_at": "2026-12-06T23:34:22.850Z",
+    "last_save_at": "2026-12-07T01:04:42.238Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +203,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:84206bed7bc01476d6ffb9c2708c8e1cf83860f5382f2f349b64c58c220098c7",
+    "source_fingerprint": "sha256:f351ef040462ab2b8bd26c74593f64f51cdcdaa10b8e31fce614737956f117ab",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7cdcd3c6faafbfe14a8c841f3a21af99c7e773ed3b7a2a15a7594d98614658f9",
       "plan.md": "7bc543155d08629a3d7b900d8bb53466d1921f18f0ea633a6744fa4b8ca3ac2f",
       "tasks.md": "a83effc4c50d21604f5fd62c795b4808fc147468ac421cbf4d56edf694ff13f9",
-      "implementation-summary.md": "50cfa044ff3b94d555215b37732c7782e8b2661e9ab7e8f35d115d720a3e7de8"
+      "implementation-summary.md": "40af469a46c00914311115b2abcfa3d035afddaa42da12e889463871baf35fe0"
     },
     "last_active_at": null
   }
