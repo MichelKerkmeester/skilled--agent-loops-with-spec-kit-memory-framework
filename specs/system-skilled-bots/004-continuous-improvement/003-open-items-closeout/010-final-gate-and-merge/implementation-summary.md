@@ -11,14 +11,14 @@ _memory:
     last_updated_at: "2026-12-06T23:45:00Z"
     last_updated_by: "coordinator"
     recent_action: "Wrote the run record: 160 rows, all PASS"
-    next_safe_action: "Coordinator: final gate, merge into main, worktree removal"
+    next_safe_action: "None: merged into main and worktrees removed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-010-final-gate-and-merge"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 010-final-gate-and-merge |
-| **Completed** | In progress, 2026-12-06 |
+| **Completed** | 2026-12-07 |
 | **Level** | 1 |
 <!-- /ANCHOR:metadata -->
 
@@ -128,7 +128,9 @@ Every merge ran the whole gate first: `npm 1886/101`, `tc 0`, `cargo 16`, `playb
 | `wc -l < S/plan.tsv` | 297 lines: 150 stub, 76 external, 63 adapted, 8 route, across 160 scenario ids |
 | Stub runs | Every scenario's last stub run passes. The 59 screen scenarios last ran on the binary that holds all eight fixes |
 | Live runs | Every planned external and adapted variant ends on PASS or on not applicable. Seven scenarios carry a not applicable variant, where a live model cannot produce a line only the stub prints. Scenario texts a live model exposed were corrected and rerun: BOT-084, 087, 088, 101, 128 and 164 |
-| Whole gate before each merge | `npm 1886/101`, `tc 0`, `cargo 16`, `playbook 160/0`, `closeout 12/12`, as the build ledger records it. Not rerun here |
+| Whole gate before each merge | `npm 1886/101`, `tc 0`, `cargo 16`, `playbook 160/0`, `closeout 12/12`, as the build ledger records it. The last gate, on the merge `a2e0ce9a44e`, printed `Tests 1886 passed (1886)` in 101 files, `tc=0`, `cargo=0 ok=16`, `scenarios=160 ... violations=0`, and the parent with all eleven children `RESULT: PASSED` |
+| Merge into `main` | Pull request 122 on head `a2e0ce9a44e`: 50 checks pass and 2 skip after one rerun of the advisor job, merged as `1fe2078f7e8`; `git merge-base --is-ancestor origin/system-skilled-bots origin/main` exits 0 |
+| Worktree removal | Worktrees 638 to 657, each merged into `main` with no tracked change, removed with sk-git's cleanup block; 648 forced for its 7 untracked files, and 639 and 643 finished by hand after a read-only plugin cache folder refused the delete. `git worktree list` holds none of them |
 | `node S/make-record.cjs` | `wrote 160 rows, 441 superseded, 0 open`. `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160, the same pattern with `\| PASS \|` prints 160, and `rg -c '\| FAIL \|'` prints nothing |
 | `rg -c 'LLMGATEWAY_API_KEY=[^<]' evidence` | prints nothing, exit 1 |
 | `validate.sh --strict` on this folder | `RESULT: PASSED` |
@@ -140,7 +142,7 @@ Every merge ran the whole gate first: `npm 1886/101`, `tc 0`, `cargo 16`, `playb
 ## Known Limitations
 <!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **Unexplained CI reds.** Four sorts of red passed on a rerun with no change. The spec-kit test `tests/upgrade-legacy-core-a.vitest.ts` went red in `CLI vitest project (2)` twice and is also red on main. A doctor test went red. Four 30 second timeouts landed in the advisor suite on `4d24e07c7b3`, three in `advisor-validate` and one in `python-ts-parity`. Cause: UNKNOWN for each. What would settle it is the same jobs on a known-good main commit.
+1. **Unexplained CI reds.** Four sorts of red passed on a rerun with no change. The spec-kit test `tests/upgrade-legacy-core-a.vitest.ts` went red in `CLI vitest project (2)` twice and is also red on main. A doctor test went red. Four 30 second timeouts landed in the advisor suite on `4d24e07c7b3`, three in `advisor-validate` and one in `python-ts-parity`, and the same four again on `a2e0ce9a44e`, whose change touched no advisor file. `tests/upgrade-legacy-containment.vitest.ts` went red once on `78a8f29014f` and passes locally 18 of 18. Cause: UNKNOWN for each. What would settle it is the same jobs on a known-good main commit.
 2. **A load-sensitive timing test.** `data::tests::child_past_timeout_is_killed` measured 2.019 s against a 1.9 s bound in a gate run while five live scenario runs loaded the machine. The rerun passed. Cause: load, inferred, not proven. Rerun the test on an idle machine to confirm.
 3. **A search hit under a tall reply can be moved off by a read.** When a chat read lands while the search rests on a line under the window at rest, the read lifts the scroll to the window over those lines, and `n` steps back onto the hit. In a window of exactly four rows the jump cannot draw such a hit at all, because that window holds one line. Neither case has a test. Read the hit in the `Ctrl+O` viewer when it happens.
 4. **The keycap fix is proven on one terminal family.** Fault 5's test replays the byte stream the crate writes. A terminal that draws a keycap one column wide was not checked.

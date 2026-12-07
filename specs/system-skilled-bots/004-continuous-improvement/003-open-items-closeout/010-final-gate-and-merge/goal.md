@@ -59,7 +59,7 @@ Frozen choices. Changing one is an amendment.
 - [x] `rg -c '^\| BOT-[0-9]{3} \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints the same number as the validator's `scenarios=` (160).
 - [x] `rg -c '\| FAIL \|' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md` prints nothing once the owning lanes have fixed what the run found.
 - [x] `rg -c 'LLMGATEWAY_API_KEY=[^<]' specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge --strict` prints `RESULT: PASSED`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -80,7 +80,7 @@ and findings belong here.
 | Scenario list from the validator walk | Done | 160 ids, equal to `scenarios=160` |
 | Full playbook run | Done | `evidence/scenario-runs.md`: 160 rows, all PASS, no FAIL row |
 | Product faults found by the run and its reviews | Fixed | eight, see implementation-summary.md |
-| Whole gate, push, merge | Pending | Coordinator steps |
+| Whole gate, push, merge | Done | Gate on `a2e0ce9a44e` at the baseline, pull request 122 merged as `1fe2078f7e8`, worktrees 638 to 657 removed (Q183) |
 
 ### Deviations and findings
 
