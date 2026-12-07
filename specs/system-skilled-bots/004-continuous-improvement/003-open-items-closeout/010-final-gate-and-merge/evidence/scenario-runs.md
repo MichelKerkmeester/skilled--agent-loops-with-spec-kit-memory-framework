@@ -15,7 +15,7 @@
 | BOT-009 | `author-and-check-bot.md` | PASS | stub: PASS, `runs/BOT-009-stub.txt`, 11 of 11 evidence lines found in the log |
 | BOT-010 | `checker-reports-defects.md` | PASS | stub: PASS, `runs/BOT-010-stub.txt`, 12 of 12 evidence lines found in the log<br>adapted: PASS, `runs/BOT-010-adapted.txt`, 9 of 9 evidence lines found in the log |
 | BOT-011 | `native-runtime-refused.md` | PASS | stub: PASS, `runs/BOT-011-stub.txt`, 6 of 6 evidence lines found in the log |
-| BOT-012 | `manual-run-completes.md` | PASS | stub: PASS, `runs/BOT-012-stub.txt`, 5 of 5 evidence lines found in the log<br>adapted: PASS, `runs/BOT-012-adapted.txt`, 9 of 9 evidence lines found in the log |
+| BOT-012 | `manual-run-completes.md` | PASS | stub: PASS, `runs/BOT-012-stub-r9.txt`, 7 of 7 evidence lines found in the log<br>adapted: PASS, `runs/BOT-012-adapted-r9.txt`, 10 of 10 evidence lines found in the log |
 | BOT-013 | `manual-run-timeout.md` | PASS | stub: PASS, `runs/BOT-013-stub-r7.txt`, 7 of 7 evidence lines found in the log<br>adapted: PASS, `runs/BOT-013-adapted-r7.txt`, 10 of 10 evidence lines found in the log |
 | BOT-014 | `needs-you-park-and-hold.md` | PASS | stub: PASS, `runs/BOT-014-stub.txt`, 8 of 8 evidence lines found in the log<br>adapted: PASS, `runs/BOT-014-adapted.txt`, 11 of 11 evidence lines found in the log |
 | BOT-015 | `answer-resumes-parked-run.md` | PASS | stub: PASS, `runs/BOT-015-stub.txt`, 12 of 12 evidence lines found in the log<br>adapted: PASS, `runs/BOT-015-adapted.txt`, 13 of 13 evidence lines found in the log |
@@ -34,8 +34,8 @@
 | BOT-028 | `park-answer-scope-once.md` | PASS | stub: PASS, `runs/BOT-028-stub-r3.txt`, 13 of 13 evidence lines found in the log<br>adapted: PASS, `runs/BOT-028-adapted.txt`, 12 of 12 evidence lines found in the log |
 | BOT-029 | `scope-deny-and-unsupported.md` | PASS | stub: PASS, `runs/BOT-029-stub-r3.txt`, 16 of 16 evidence lines found in the log<br>adapted: PASS, `runs/BOT-029-adapted.txt`, 16 of 16 evidence lines found in the log |
 | BOT-030 | `grants-on-the-item.md` | PASS | stub: PASS, `runs/BOT-030-stub-r3.txt`, 21 of 21 evidence lines found in the log<br>adapted: PASS, `runs/BOT-030-adapted.txt`, 19 of 19 evidence lines found in the log |
-| BOT-031 | `memory-proposal-confirm.md` | PASS | stub: PASS, `runs/BOT-031-stub-r3.txt`, 16 of 16 evidence lines found in the log<br>adapted: not applicable (The scenario steers its [REMEMBER] proposals through a scripted stand-in at $W/bin/codex, which the adapted run replaces with the live model; the live model parked run 1 (exit=5), so the completed and proposal lines are executor-dependent. Held: both runs dispatched to the model, inbox exit=0, remember exit=0 twice, run 2 completed converged with exit=0.), `runs/BOT-031-adapted.txt`, 8 of 8 evidence lines found in the log |
-| BOT-032 | `skill-proposal-review.md` | PASS | stub: PASS, `runs/BOT-032-stub-r3.txt`, 21 of 21 evidence lines found in the log<br>adapted: PASS, `runs/BOT-032-adapted.txt`, 17 of 17 evidence lines found in the log |
+| BOT-031 | `memory-proposal-confirm.md` | PASS | stub: PASS, `runs/BOT-031-stub-r11.txt`, 15 of 15 evidence lines found in the log<br>adapted: not applicable, `runs/BOT-031-adapted-r11.txt`, 14 of 14 evidence lines found in the log |
+| BOT-032 | `skill-proposal-review.md` | PASS | stub: PASS, `runs/BOT-032-stub-r11.txt`, 15 of 15 evidence lines found in the log<br>adapted: PASS, `runs/BOT-032-adapted-r11.txt`, 17 of 17 evidence lines found in the log |
 | BOT-033 | `channel-link-and-reply.md` | PASS | stub: PASS, `runs/BOT-033-stub-r3.txt`, 13 of 13 evidence lines found in the log<br>adapted: PASS, `runs/BOT-033-adapted.txt`, 13 of 13 evidence lines found in the log |
 | BOT-034 | `channel-non-approver.md` | PASS | stub: PASS, `runs/BOT-034-stub-r3.txt`, 12 of 12 evidence lines found in the log<br>adapted: PASS, `runs/BOT-034-adapted.txt`, 11 of 11 evidence lines found in the log |
 | BOT-035 | `routine-block-renders.md` | PASS | stub: PASS, `runs/BOT-035-stub-r2.txt`, 13 of 13 evidence lines found in the log<br>adapted: PASS, `runs/BOT-035-adapted.txt`, 18 of 18 evidence lines found in the log |
@@ -47,10 +47,10 @@
 | BOT-041 | `inbox-json-item-fields.md` | PASS | stub: PASS, `runs/BOT-041-stub-r2.txt`, 9 of 9 evidence lines found in the log<br>adapted: PASS, `runs/BOT-041-adapted.txt`, 7 of 7 evidence lines found in the log |
 | BOT-042 | `actor-on-answer-and-record.md` | PASS | stub: PASS, `runs/BOT-042-stub-r5.txt`, 13 of 13 evidence lines found in the log<br>adapted: PASS, `runs/BOT-042-adapted.txt`, 13 of 14 evidence lines found in the log |
 | BOT-043 | `screen-refuses-without-binary.md` | PASS | stub: PASS, `runs/BOT-043-stub-r3.txt`, 5 of 5 evidence lines found in the log |
-| BOT-044 | `inbox-pane-answers.md` | PASS | stub: PASS, `runs/BOT-044-stub-r3.txt`, 11 of 11 evidence lines found in the log<br>adapted: PASS, `runs/BOT-044-adapted.txt`, 13 of 13 evidence lines found in the log |
+| BOT-044 | `inbox-pane-answers.md` | PASS | stub: PASS, `runs/BOT-044-stub-r9.txt`, 12 of 12 evidence lines found in the log<br>adapted: PASS, `runs/BOT-044-adapted-r9.txt`, 12 of 12 evidence lines found in the log |
 | BOT-045 | `banner-and-overlay.md` | PASS | stub: PASS, `runs/BOT-045-stub-r3.txt`, 11 of 11 evidence lines found in the log |
 | BOT-046 | `working-place-line.md` | PASS | stub: PASS, `runs/BOT-046-stub.txt`, 13 of 13 evidence lines found in the log<br>adapted: PASS, `runs/BOT-046-adapted.txt`, 10 of 10 evidence lines found in the log |
-| BOT-047 | `status-branch-and-worktree.md` | PASS | stub: PASS, `runs/BOT-047-stub.txt`, 11 of 11 evidence lines found in the log<br>adapted: PASS, `runs/BOT-047-adapted.txt`, 15 of 15 evidence lines found in the log |
+| BOT-047 | `status-branch-and-worktree.md` | PASS | stub: PASS, `runs/BOT-047-stub-r11.txt`, 11 of 11 evidence lines found in the log<br>adapted: PASS, `runs/BOT-047-adapted-r11.txt`, 11 of 11 evidence lines found in the log |
 | BOT-048 | `remember-appends-and-lists.md` | PASS | stub: PASS, `runs/BOT-048-stub.txt`, 13 of 13 evidence lines found in the log |
 | BOT-049 | `memory-block-injected.md` | PASS | stub: PASS, `runs/BOT-049-stub.txt`, 11 of 11 evidence lines found in the log<br>adapted: PASS, `runs/BOT-049-adapted.txt`, 10 of 10 evidence lines found in the log |
 | BOT-050 | `memory-bound-refuses.md` | PASS | stub: PASS, `runs/BOT-050-stub.txt`, 11 of 11 evidence lines found in the log |
@@ -91,7 +91,7 @@
 | BOT-085 | `chat-scroll-and-jump-to-bottom.md` | PASS | stub: PASS, `runs/BOT-085-stub-r8.txt`, 20 of 22 evidence lines found in the log<br>adapted: PASS, `runs/BOT-085-adapted-r8.txt`, 20 of 26 evidence lines found in the log |
 | BOT-086 | `chat-fixture-transcripts-render.md` | PASS | stub: PASS, `runs/BOT-086-stub-fin.txt`, 20 of 28 evidence lines found in the log<br>adapted: PASS, `runs/BOT-086-adapted.txt`, 43 of 53 evidence lines found in the log |
 | BOT-087 | `live-bot-first-conversation.md` | PASS | external: PASS, `runs/BOT-087-external-r2.txt`, 21 of 27 evidence lines found in the log |
-| BOT-088 | `live-bot-multi-turn-markdown.md` | PASS | external: PASS, `runs/BOT-088-external-r4.txt`, 26 of 35 evidence lines found in the log |
+| BOT-088 | `live-bot-multi-turn-markdown.md` | PASS | external: PASS, `runs/BOT-088-external-r11.txt`, 18 of 20 evidence lines found in the log |
 | BOT-089 | `chat-failed-line-stays-with-its-conversation.md` | PASS | stub: PASS, `runs/BOT-089-stub-fin.txt`, 15 of 21 evidence lines found in the log<br>external: PASS, `runs/BOT-089-external.txt`, 13 of 15 evidence lines found in the log |
 | BOT-090 | `link-bytes-per-row.md` | PASS | stub: PASS, `runs/BOT-090-stub-fin.txt`, 10 of 13 evidence lines found in the log<br>external: PASS, `runs/BOT-090-external.txt`, 8 of 11 evidence lines found in the log |
 | BOT-091 | `busy-bot-request-waits.md` | PASS | stub: PASS, `runs/BOT-091-stub.txt`, 12 of 12 evidence lines found in the log<br>external: PASS, `runs/BOT-091-external.txt`, 14 of 14 evidence lines found in the log |
@@ -116,7 +116,7 @@
 | BOT-117 | `queued-message-sees-reply-ahead.md` | PASS | stub: PASS, `runs/BOT-117-stub-r3.txt`, 17 of 17 evidence lines found in the log<br>external: PASS, `runs/BOT-117-external.txt`, 17 of 17 evidence lines found in the log |
 | BOT-120 | `crisp-panes.md` | PASS | stub: PASS, `runs/BOT-120-stub-fin.txt`, 14 of 20 evidence lines found in the log<br>external: PASS, `runs/BOT-120-external.txt`, 15 of 19 evidence lines found in the log |
 | BOT-121 | `activity-fold.md` | PASS | stub: PASS, `runs/BOT-121-stub-fin.txt`, 27 of 34 evidence lines found in the log<br>external: PASS, `runs/BOT-121-external.txt`, 13 of 20 evidence lines found in the log |
-| BOT-122 | `compact-bots-column.md` | PASS | stub: PASS, `runs/BOT-122-stub-fin.txt`, 15 of 23 evidence lines found in the log<br>external: PASS, `runs/BOT-122-external.txt`, 16 of 26 evidence lines found in the log |
+| BOT-122 | `compact-bots-column.md` | PASS | stub: PASS, `runs/BOT-122-stub-r10.txt`, 18 of 26 evidence lines found in the log<br>external: PASS, `runs/BOT-122-external-r10.txt`, 16 of 22 evidence lines found in the log |
 | BOT-123 | `every-defined-bot.md` | PASS | stub: PASS, `runs/BOT-123-stub-fin.txt`, 14 of 24 evidence lines found in the log<br>external: PASS, `runs/BOT-123-external.txt`, 15 of 23 evidence lines found in the log |
 | BOT-124 | `failed-reason-and-fresh-done.md` | PASS | stub: PASS, `runs/BOT-124-stub-fin.txt`, 11 of 20 evidence lines found in the log<br>external: PASS, `runs/BOT-124-external.txt`, 12 of 26 evidence lines found in the log |
 | BOT-125 | `no-motion.md` | PASS | stub: PASS, `runs/BOT-125-stub-fin.txt`, 7 of 13 evidence lines found in the log<br>external: PASS, `runs/BOT-125-external.txt`, 5 of 10 evidence lines found in the log |
@@ -128,7 +128,7 @@
 | BOT-140 | `provider-outage-waits.md` | PASS | stub: PASS, `runs/BOT-140-stub-r2.txt`, 14 of 14 evidence lines found in the log<br>external: PASS, `runs/BOT-140-external.txt`, 9 of 9 evidence lines found in the log |
 | BOT-141 | `postcheck-decides-the-run.md` | PASS | stub: PASS, `runs/BOT-141-stub.txt`, 9 of 9 evidence lines found in the log<br>external: PASS, `runs/BOT-141-external.txt`, 9 of 9 evidence lines found in the log |
 | BOT-142 | `no-update-run-sends-nothing.md` | PASS | stub: PASS, `runs/BOT-142-stub.txt`, 11 of 11 evidence lines found in the log<br>external: PASS, `runs/BOT-142-external.txt`, 10 of 10 evidence lines found in the log |
-| BOT-143 | `orphaned-claim-triage.md` | PASS | stub: PASS, `runs/BOT-143-stub-r3.txt`, 17 of 17 evidence lines found in the log<br>external: PASS, `runs/BOT-143-external.txt`, 15 of 15 evidence lines found in the log |
+| BOT-143 | `orphaned-claim-triage.md` | PASS | stub: PASS, `runs/BOT-143-stub-r11.txt`, 17 of 17 evidence lines found in the log<br>external: PASS, `runs/BOT-143-external-r11.txt`, 13 of 13 evidence lines found in the log |
 | BOT-144 | `answered-run-reopens-its-session.md` | PASS | stub: PASS, `runs/BOT-144-stub.txt`, 10 of 10 evidence lines found in the log<br>external: PASS, `runs/BOT-144-external.txt`, 10 of 10 evidence lines found in the log |
 | BOT-145 | `stop-ends-a-live-run.md` | PASS | stub: PASS, `runs/BOT-145-stub.txt`, 7 of 7 evidence lines found in the log<br>external: PASS, `runs/BOT-145-external.txt`, 7 of 7 evidence lines found in the log |
 | BOT-146 | `drain-lanes-run-bots-side-by-side.md` | PASS | stub: PASS, `runs/BOT-146-stub.txt`, 11 of 11 evidence lines found in the log<br>external: PASS, `runs/BOT-146-external.txt`, 15 of 15 evidence lines found in the log |
@@ -139,7 +139,7 @@
 | BOT-151 | `status-counts-items-elsewhere.md` | PASS | stub: PASS, `runs/BOT-151-stub.txt`, 8 of 8 evidence lines found in the log<br>external: PASS, `runs/BOT-151-external.txt`, 8 of 8 evidence lines found in the log |
 | BOT-152 | `ui-bell-failed-passthrough.md` | PASS | stub: PASS, `runs/BOT-152-stub.txt`, 5 of 5 evidence lines found in the log<br>external: PASS, `runs/BOT-152-external.txt`, 5 of 5 evidence lines found in the log |
 | BOT-153 | `chat-to-busy-bot-waits.md` | PASS | stub: PASS, `runs/BOT-153-stub-r3.txt`, 8 of 8 evidence lines found in the log<br>external: PASS, `runs/BOT-153-external.txt`, 10 of 10 evidence lines found in the log |
-| BOT-154 | `opt-in-orphan-recovery.md` | PASS | stub: PASS, `runs/BOT-154-stub.txt`, 17 of 17 evidence lines found in the log<br>external: PASS, `runs/BOT-154-external.txt`, 15 of 15 evidence lines found in the log |
+| BOT-154 | `opt-in-orphan-recovery.md` | PASS | stub: PASS, `runs/BOT-154-stub-r10.txt`, 16 of 16 evidence lines found in the log<br>external: PASS, `runs/BOT-154-external-r10.txt`, 15 of 15 evidence lines found in the log |
 | BOT-155 | `leftover-child-shown-and-stopped.md` | PASS | stub: PASS, `runs/BOT-155-stub.txt`, 14 of 14 evidence lines found in the log<br>external: PASS, `runs/BOT-155-external.txt`, 16 of 16 evidence lines found in the log |
 | BOT-160 | `chat-title-and-rename.md` | PASS | stub: PASS, `runs/BOT-160-stub.txt`, 20 of 20 evidence lines found in the log<br>external: PASS, `runs/BOT-160-external.txt`, 19 of 19 evidence lines found in the log |
 | BOT-161 | `chat-title-goes-with-its-conversation.md` | PASS | stub: PASS, `runs/BOT-161-stub.txt`, 17 of 17 evidence lines found in the log<br>external: PASS, `runs/BOT-161-external.txt`, 17 of 17 evidence lines found in the log |
@@ -154,7 +154,7 @@
 | BOT-172 | `screen-chat-alias-and-title.md` | PASS | stub: PASS, `runs/BOT-172-stub-fin.txt`, 14 of 18 evidence lines found in the log<br>external: PASS, `runs/BOT-172-external.txt`, 14 of 19 evidence lines found in the log |
 | BOT-173 | `screen-picker-conversation-titles.md` | PASS | stub: PASS, `runs/BOT-173-stub-fin.txt`, 17 of 26 evidence lines found in the log<br>external: PASS, `runs/BOT-173-external.txt`, 13 of 20 evidence lines found in the log |
 | BOT-174 | `screen-untrusted-title.md` | PASS | stub: PASS, `runs/BOT-174-stub-fin.txt`, 8 of 15 evidence lines found in the log<br>external: PASS, `runs/BOT-174-external.txt`, 0 of 2 evidence lines found in the log |
-| BOT-175 | `screen-rename-key.md` | PASS | stub: PASS, `runs/BOT-175-stub-fin.txt`, 0 of 16 evidence lines found in the log<br>external: PASS, `runs/BOT-175-external.txt`, 14 of 24 evidence lines found in the log |
+| BOT-175 | `screen-rename-key.md` | PASS | stub: PASS, `runs/BOT-175-stub-r10.txt`, 15 of 21 evidence lines found in the log<br>external: PASS, `runs/BOT-175-external-r10.txt`, 16 of 18 evidence lines found in the log |
 | BOT-176 | `screen-rename-refusals.md` | PASS | stub: PASS, `runs/BOT-176-stub-fin.txt`, 15 of 20 evidence lines found in the log<br>external: PASS, `runs/BOT-176-external.txt`, 17 of 23 evidence lines found in the log |
 | BOT-177 | `screen-at-alias-completion.md` | PASS | stub: PASS, `runs/BOT-177-stub-fin.txt`, 13 of 20 evidence lines found in the log<br>external: PASS, `runs/BOT-177-external.txt`, 22 of 30 evidence lines found in the log |
 | BOT-178 | `screen-alias-test-conversation.md` | PASS | stub: PASS, `runs/BOT-178-stub-fin.txt`, 18 of 23 evidence lines found in the log<br>external: PASS, `runs/BOT-178-external.txt`, 17 of 25 evidence lines found in the log |
@@ -171,7 +171,9 @@ Earlier runs of a variant that a later run replaced. None of them counts above.
 
 | Run | Outcome | Why it was replaced | Log |
 |---|---|---|---|
+| run BOT-012 stub | PASS | replaced by a later run of the same variant | `BOT-012-stub.txt` |
 | run BOT-012 adapted-first-run | skipped | replaced by a later run of the same variant | `BOT-012-adapted-first-run.txt` |
+| run BOT-012 adapted | PASS | replaced by a later run of the same variant | `BOT-012-adapted.txt` |
 | run BOT-013 stub | PASS | replaced by a later run of the same variant | `BOT-013-stub.txt` |
 | run BOT-013 adapted | PASS | replaced by a later run of the same variant | `BOT-013-adapted.txt` |
 | run BOT-020 adapted | failed | replaced by a later run of the same variant | `BOT-020-adapted.txt` |
@@ -181,7 +183,11 @@ Earlier runs of a variant that a later run replaced. None of them counts above.
 | run BOT-029 stub | PASS | replaced by a later run of the same variant | `BOT-029-stub.txt` |
 | run BOT-030 stub | PASS | replaced by a later run of the same variant | `BOT-030-stub.txt` |
 | run BOT-031 stub | PASS | replaced by a later run of the same variant | `BOT-031-stub.txt` |
+| run BOT-031 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-031-stub-r3.txt` |
+| run BOT-031 adapted | not applicable | The scenario steers its [REMEMBER] proposals through a scripted stand-in at $W/bin/codex, which the adapted run replaces with the live model; the live model parked run 1 (exit=5), so the completed and proposal lines are executor-dependent. Held: both runs dispatched to the model, inbox exit=0, remember exit=0 twice, run 2 completed converged with exit=0. | `BOT-031-adapted.txt` |
 | run BOT-032 stub | PASS | replaced by a later run of the same variant | `BOT-032-stub.txt` |
+| run BOT-032 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-032-stub-r3.txt` |
+| run BOT-032 adapted | PASS | replaced by a later run of the same variant | `BOT-032-adapted.txt` |
 | run BOT-033 stub | PASS | replaced by a later run of the same variant | `BOT-033-stub.txt` |
 | run BOT-034 stub | PASS | replaced by a later run of the same variant | `BOT-034-stub.txt` |
 | run BOT-035 stub | failed | replaced by a later run of the same variant | `BOT-035-stub.txt` |
@@ -195,8 +201,12 @@ Earlier runs of a variant that a later run replaced. None of them counts above.
 | run BOT-043 stub | failed | replaced by a later run of the same variant | `BOT-043-stub.txt` |
 | run BOT-043 stub-r2 | PASS | replaced by a later run of the same variant | `BOT-043-stub-r2.txt` |
 | run BOT-044 stub | failed | replaced by a later run of the same variant | `BOT-044-stub.txt` |
+| run BOT-044 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-044-stub-r3.txt` |
 | run BOT-044 adapted | failed | replaced by a later run of the same variant | `BOT-044-adapted.txt` |
+| run BOT-044 adapted | PASS | replaced by a later run of the same variant | `BOT-044-adapted.txt` |
 | run BOT-045 stub | PASS | replaced by a later run of the same variant | `BOT-045-stub.txt` |
+| run BOT-047 stub | PASS | replaced by a later run of the same variant | `BOT-047-stub.txt` |
+| run BOT-047 adapted | PASS | replaced by a later run of the same variant | `BOT-047-adapted.txt` |
 | run BOT-055 stub | PASS | replaced by a later run of the same variant | `BOT-055-stub.txt` |
 | run BOT-055 adapted | PASS | replaced by a later run of the same variant | `BOT-055-adapted.txt` |
 | run BOT-057 stub | failed | replaced by a later run of the same variant | `BOT-057-stub.txt` |
@@ -293,6 +303,7 @@ Earlier runs of a variant that a later run replaced. None of them counts above.
 | run BOT-087 external | failed | replaced by a later run of the same variant | `BOT-087-external.txt` |
 | run BOT-088 external-r2 | failed | replaced by a later run of the same variant | `BOT-088-external-r2.txt` |
 | run BOT-088 external-r3 | failed | replaced by a later run of the same variant | `BOT-088-external-r3.txt` |
+| run BOT-088 external-r4 | PASS | replaced by a later run of the same variant | `BOT-088-external-r4.txt` |
 | run BOT-089 stub | PASS | replaced by a later run of the same variant | `BOT-089-stub.txt` |
 | run BOT-089 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-089-stub-r3.txt` |
 | run BOT-090 stub | PASS | replaced by a later run of the same variant | `BOT-090-stub.txt` |
@@ -339,6 +350,8 @@ Earlier runs of a variant that a later run replaced. None of them counts above.
 | run BOT-121 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-121-stub-r3.txt` |
 | run BOT-122 stub | PASS | replaced by a later run of the same variant | `BOT-122-stub.txt` |
 | run BOT-122 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-122-stub-r3.txt` |
+| run BOT-122 stub-fin | PASS | replaced by a later run of the same variant | `BOT-122-stub-fin.txt` |
+| run BOT-122 external | PASS | replaced by a later run of the same variant | `BOT-122-external.txt` |
 | run BOT-123 stub | PASS | replaced by a later run of the same variant | `BOT-123-stub.txt` |
 | run BOT-123 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-123-stub-r3.txt` |
 | run BOT-124 stub | failed | replaced by a later run of the same variant | `BOT-124-stub.txt` |
@@ -358,8 +371,12 @@ Earlier runs of a variant that a later run replaced. None of them counts above.
 | run BOT-130 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-130-stub-r3.txt` |
 | run BOT-140 stub | PASS | replaced by a later run of the same variant | `BOT-140-stub.txt` |
 | run BOT-143 stub | PASS | replaced by a later run of the same variant | `BOT-143-stub.txt` |
+| run BOT-143 stub-r3 | PASS | replaced by a later run of the same variant | `BOT-143-stub-r3.txt` |
+| run BOT-143 external | PASS | replaced by a later run of the same variant | `BOT-143-external.txt` |
 | run BOT-147 stub | PASS | replaced by a later run of the same variant | `BOT-147-stub.txt` |
 | run BOT-153 stub | PASS | replaced by a later run of the same variant | `BOT-153-stub.txt` |
+| run BOT-154 stub | PASS | replaced by a later run of the same variant | `BOT-154-stub.txt` |
+| run BOT-154 external | PASS | replaced by a later run of the same variant | `BOT-154-external.txt` |
 | run BOT-164 external | failed | replaced by a later run of the same variant | `BOT-164-external.txt` |
 | run BOT-170 stub | PASS | replaced by a later run of the same variant | `BOT-170-stub.txt` |
 | run BOT-171 stub | PASS | replaced by a later run of the same variant | `BOT-171-stub.txt` |
@@ -367,6 +384,8 @@ Earlier runs of a variant that a later run replaced. None of them counts above.
 | run BOT-173 stub | PASS | replaced by a later run of the same variant | `BOT-173-stub.txt` |
 | run BOT-174 stub | PASS | replaced by a later run of the same variant | `BOT-174-stub.txt` |
 | run BOT-175 stub | PASS | replaced by a later run of the same variant | `BOT-175-stub.txt` |
+| run BOT-175 stub-fin | PASS | replaced by a later run of the same variant | `BOT-175-stub-fin.txt` |
+| run BOT-175 external | PASS | replaced by a later run of the same variant | `BOT-175-external.txt` |
 | run BOT-176 stub | PASS | replaced by a later run of the same variant | `BOT-176-stub.txt` |
 | run BOT-177 stub | PASS | replaced by a later run of the same variant | `BOT-177-stub.txt` |
 | run BOT-178 stub | PASS | replaced by a later run of the same variant | `BOT-178-stub.txt` |

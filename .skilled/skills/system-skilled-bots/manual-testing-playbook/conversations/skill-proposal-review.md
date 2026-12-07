@@ -1,7 +1,7 @@
 ---
 title: "BOT-032 -- A skill proposal writes a draft and a review item, and a stale target is refused"
 description: "This scenario proves that `bots skill propose <run-id>` writes a draft and a `proposal.json` with six keys, writes one `skill-proposal` item under the `skill-proposals` sentinel, refuses a run id with no record, and refuses `proposal-stale` when the target changed after the proposal was read."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-032 -- A skill proposal writes a draft and a review item, and a stale target is refused
@@ -144,7 +144,7 @@ The run line with its exit, the propose line with its exit, the file listing, th
 1. `bots: unknown verb: skill`: phase 009 has not landed. Read the verb table in `.skilled/bin/bots.cjs`.
 2. No `proposal.json`: the writer is missing. Read the propose branch in `skill-proposal.ts`.
 3. `revisionRead` reads a digest rather than `null`: the target existed when it should not. Check that the world's skilled tree holds no `.skilled/skills/pb-notes` before turn 6.
-4. The item's `botId` reads `pb-ask`: the sentinel is not applied. Read the `skill-proposals` constant in `needs-you.ts`.
+4. The item's `botId` reads `pb-ask`: the sentinel is not applied. Read the `SKILL_PROPOSALS_BOT_ID` constant in `label.ts`, which `skill-proposal.ts` stamps on the item.
 5. The answer exits 0: the pin is checked after the write. Read the claim step in `specs/system-skilled-bots/003-openbot-parity-build/contracts/answer-seam.md` section 3.
 6. The hand edit is gone: the answer wrote the draft over the target. Read the settle step and confirm it writes only on a matching digest.
 
@@ -165,7 +165,7 @@ The run line with its exit, the propose line with its exit, the file listing, th
 |---|---|
 | `.skilled/bin/bots.cjs` | Owns the skill verb and the answer verb |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts` | Writes the draft and the proposal file, and checks the pin |
-| `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes the review item and its sentinel |
+| `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes the review item that `skill-proposal.ts` builds with its sentinel |
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Runs the claim and settle steps |
 
 The propose rule and the six keys are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md:164]. The review item rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md:165]. The stale refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md:166].

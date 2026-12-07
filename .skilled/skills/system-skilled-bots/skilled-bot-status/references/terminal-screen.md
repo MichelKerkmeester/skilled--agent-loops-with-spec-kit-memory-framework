@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.55.5
+version: 1.0.56.0
 ---
 
 # Bots Terminal Screen
@@ -765,7 +765,7 @@ When the inbox and at least one other surface are due, the refresh issues one `i
 
 The chat pane reads a fifth payload, `bots chat --transcript --json --repo <repo> -- <bot>`, on the read worker under the same 10-second deadline. Its three keys are `version`, `conversationId` and `messages`, and each message carries `id`, `botId`, `role`, `text`, `at`, `runId` and `by`. The read fails when `conversationId` is not the chosen bot, so a reply for the bot left behind is never drawn as the new bot's conversation.
 
-The picker reads a sixth payload, `bots chat --list --json --repo <repo> -- <bot>`, on the read worker under the same deadline. Its three keys are `version`, `botId` and `conversations`, and each conversation carries `conversationId` and `lastMessageAt`, newest first. The read fails when `botId` is not the bot it asked for, so one bot's list is never drawn under another. The verb lists the conversations that hold one of the bot's messages, it is a read that stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. Its usage line is `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`.
+The picker reads a sixth payload, `bots chat --list --json --repo <repo> -- <bot>`, on the read worker under the same deadline. Its four keys are `version`, `botId`, `alias` and `conversations`, and each conversation carries `conversationId`, `lastMessageAt`, `title` and `titleSource`, newest first. The read fails when `botId` is not the bot it asked for, so one bot's list is never drawn under another. The verb lists the conversations that hold one of the bot's messages, it is a read that stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. Its usage line is `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`.
 
 The first read of a bot's conversation fills the typing history from its own human messages, one entry per distinct line, so `Up` recalls what was said before the screen opened. A later read of the same bot leaves the history alone, so the lines sent since stay in it.
 

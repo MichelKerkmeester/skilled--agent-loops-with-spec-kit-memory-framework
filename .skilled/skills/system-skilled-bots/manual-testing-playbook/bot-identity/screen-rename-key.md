@@ -1,7 +1,7 @@
 ---
 title: "BOT-175 -- The t key renames the conversation on screen and Esc cancels"
 description: "This scenario proves that `t` on the Chat tab opens a title prompt, that `Enter` renames the conversation through the CLI and the pane title follows, that `Esc` closes the prompt with nothing run, and that the key is listed on the status bar and in help."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-175 -- The t key renames the conversation on screen and Esc cancels
@@ -147,7 +147,7 @@ Copy the status bar, the help rows, the prompt row at turns 2, 4 and 5, the toas
 
 1. `t` types a `t` into the message: the composer held the keys. Press `Esc` first, so the screen is at rest.
 2. The toast shows and the title does not follow: the list read after the rename failed. Run `"$W/pbots" chat pb-chat --list --json`.
-3. A click does nothing at any time: the screen was opened without `--mouse`, or the bytes name the wrong cell; the column and row are 1-based.
+3. A click does nothing at any time: the screen was opened with `--no-mouse`, under `TERM=dumb` or with a stdin or stdout that is not a terminal, or the bytes name the wrong cell; the column and row are 1-based.
 
 ---
 

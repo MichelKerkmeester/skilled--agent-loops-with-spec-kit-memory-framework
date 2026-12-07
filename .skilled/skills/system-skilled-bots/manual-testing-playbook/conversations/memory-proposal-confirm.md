@@ -1,7 +1,7 @@
 ---
 title: "BOT-031 -- A remember line becomes a proposal and only confirm appends it"
 description: "This scenario proves that a `[REMEMBER]` line in a clean run's answer writes a `memory-proposal` item under the `memory-proposals` sentinel, that an answer other than `confirm` or `reject` is refused `review-answer-invalid` with exit 4, that `confirm` appends the fact with its actor and source, and that `reject` appends nothing."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-031 -- A remember line becomes a proposal and only confirm appends it
@@ -152,8 +152,8 @@ Both run lines with their exits, both record lines, the inbox output, the three 
 
 1. `bots: unknown verb: remember`: phase 005 has not landed. Read the verb table in `.skilled/bin/bots.cjs`.
 2. The run parks with exit 5: the `[REMEMBER]` line was read as a decision. Read the marker order in the dispatch module, where `[NEEDS-DECISION]` outranks `[REMEMBER]`.
-3. No item is written: the proposal writer is missing. Read the clean-run branch in `needs-you.ts`.
-4. The item's `botId` reads `pb-ask`: the sentinel is not applied. Read the `memory-proposals` constant in `needs-you.ts`.
+3. No item is written: the proposal writer is missing. Read the `[REMEMBER]` branch of the clean run in `runner.ts`.
+4. The item's `botId` reads `pb-ask`: the sentinel is not applied. Read the `MEMORY_PROPOSALS_BOT_ID` constant in `label.ts`, which `runner.ts` stamps on the item.
 5. `maybe` exits 0: the review answer is not validated. Read the `review-answer-invalid` row in `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`.
 6. The reject appends: the settle branch does not branch on the answer. Read the review seam in `answer.ts`.
 

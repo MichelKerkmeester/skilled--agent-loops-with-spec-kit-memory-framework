@@ -1,7 +1,7 @@
 ---
 title: "BOT-012 -- A manual run completes and leaves one record"
 description: "This scenario validates the manual runner for `BOT-012`. It focuses on one dispatch, exit 0, one terminal record and a dispatch receipt under the state root."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-012 -- A manual run completes and leaves one record
@@ -95,7 +95,7 @@ The run line with its exit, the `records` line and both `ls` listings. The run i
 
 1. Exit 3: the recursion guard fired. Check the shell ancestry, the temp path and any executor session variables exported in the shell.
 2. Exit 4 with `run-folder-refused`: the temp run tree is not ignored by git. Check `$W/skilled/.gitignore`.
-3. Exit 4 with `executor-unavailable`: PATH did not reach the stub. Check `STUB_DIR`.
+3. Exit 1 with `failed: executor-unavailable (class environment)`: PATH did not reach the stub. Check `STUB_DIR`.
 4. A missing record: read the record write in `runtime/lib/runner.ts` and `runtime/lib/run-record.ts`.
 
 ---

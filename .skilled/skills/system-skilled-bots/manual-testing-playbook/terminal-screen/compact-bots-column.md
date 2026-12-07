@@ -1,7 +1,7 @@
 ---
 title: "BOT-122 -- From 107 columns the bots column draws one line per bot beside the detail pane"
 description: "This scenario proves that from 107 to 131 columns the bots column draws in a compact form six columns wide, one line per bot with its tile and the glyph of what it asks, in attention order, while the list and its detail pane stay beside it, that 106 columns draw no column, that 132 columns draw the full column, and that a click on a compact tile shows that bot."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-122 -- From 107 columns the bots column draws one line per bot beside the detail pane
@@ -143,7 +143,7 @@ Copy rows 1 to 4 at 107x30, 120x30, 106x30 and 132x30, and row 1 after the click
 ### Failure Triage
 
 1. No column at 120 columns: the binary is older than this change, or the status read has not landed. Rebuild with step 1, or press `r` and wait.
-2. The click does nothing: the screen was opened without `--mouse`, or the terminal does not report clicks.
+2. The click does nothing: the screen was opened with `--no-mouse`, `TERM=dumb`, or a stdout that is not a terminal, or the terminal does not report clicks.
 
 ---
 

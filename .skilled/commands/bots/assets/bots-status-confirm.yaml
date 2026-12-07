@@ -30,7 +30,7 @@ upstream_assets:
 inputs:
   execution_mode: "INTERACTIVE"
   view: "Optional. status (the default), activity, inbox or routines."
-  flags: "Optional. --json and --all for status, --json and --all for inbox, and only --json for activity and routines. Rebuild and unregister flags are not accepted by this route."
+  flags: "Optional. --json and --all for status, --json and --all for inbox, --json or --explain <bot> for activity, and only --json for routines. Rebuild and unregister flags are not accepted by this route."
   repo: "Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory."
 
 execution:
@@ -47,7 +47,7 @@ execution:
           - { label: "Cancel", description: "Stop without reading anything" }
         wait_for: user_reply
     - "Run node .skilled/bin/bots.cjs status --repo \"{repo}\" or node .skilled/bin/bots.cjs inbox --repo \"{repo}\", each with the flags the request gave."
-    - "For the activity view run node .skilled/bin/bots.cjs activity --repo \"{repo}\" and for the routines view run node .skilled/bin/bots.cjs routines --repo \"{repo}\". These two verbs take only --json, so --all is refused for them."
+    - "For the activity view run node .skilled/bin/bots.cjs activity --repo \"{repo}\" and for the routines view run node .skilled/bin/bots.cjs routines --repo \"{repo}\". These two verbs take no --all, and the routines verb takes only --json; the activity verb also takes --explain <bot>."
     - "Quote the rows as printed. Name /bots:run for an open needs-you item and /bots:schedule for a row that needs a reinstall."
     - "If the status index looks stale, name bots status --rebuild as the operator's next step. Do not run it."
     - "Name bots ui as the operator's screen when the reader wants the live view. Do not run it, because the screen needs a terminal."

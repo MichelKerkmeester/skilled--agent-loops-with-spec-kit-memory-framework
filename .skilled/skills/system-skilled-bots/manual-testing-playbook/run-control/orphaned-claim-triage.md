@@ -1,7 +1,7 @@
 ---
 title: "BOT-143 -- A claim whose drain died is retried when it never dispatched and set aside when it may have"
 description: "This scenario validates run control and recovery for `BOT-143`. It focuses on an orphaned claim with no dispatch evidence going back to the inbox, and one whose run left a lease side file going to quarantine."
-version: 1.0.0.1
+version: 1.0.1.0
 ---
 
 # BOT-143 -- A claim whose drain died is retried when it never dispatched and set aside when it may have
@@ -102,7 +102,7 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 
 - Both enqueues print a request id.
 - The drain prints `<first id> retry` and `<second id> quarantined: claim-orphaned`, then the remain notice, and `exit=1`.
-- The drain's stderr holds `bots: <second id>.json was already claimed when this pass began; it is not redispatched` exactly once and holds no such line for `<first id>.json`, because a claim the pass put back for a retry is one it dispatches again.
+- The drain's stderr holds `bots: <second id>.json was already claimed when this pass began; it is not redispatched` exactly once and holds no such line for `<first id>.json`, because the pass puts that claim back in the inbox with a retry time, so it no longer stays in flight.
 - The inbox holds `<first id>.json`, the claimed folder is empty, and the quarantine folder holds `<second id>.json`.
 - The first request holds `"attempts": 1` and a `"notBefore"`.
 - The quarantine reason file `<second id>.json.reason.json` names `claim-orphaned` and a detail naming `pid <dead pid>` and `lease side file pb-orphan.lock.run.json`.

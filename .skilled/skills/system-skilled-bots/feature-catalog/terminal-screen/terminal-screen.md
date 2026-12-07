@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.26.2
+version: 1.0.27.0
 ---
 
 # Terminal screen
@@ -29,7 +29,7 @@ On macOS, `bots ui --download` installs the prebuilt binary instead of building 
 
 The chat transcript, the conversation list and the inbox with grants are held to a frozen shape per payload contract by `payload-contract.vitest.ts`, which prints them from a real CLI: a shape change fails until the shape file is updated, and a crate sample that holds a key the runtime no longer prints fails at once.
 
-The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set, adds `--ascii` when the operator runs `bots ui --ascii`, adds `--bell` when the operator runs `bots ui --bell` and passes `--theme <name>` when the operator runs `bots ui --theme <name>`, refusing a name other than `system`, `dark`, `light` or `mono`. The binary also reads `NO_COLOR` and `TERM` itself, so it draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and it takes `--bell` to post one notification, or ring the bell, for each waiting item no earlier notice named, naming its bot and question, and `--bell-failed` to post one for each failed run as well. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
+The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set, adds `--ascii` when the operator runs `bots ui --ascii`, adds `--bell`, `--bell-failed`, `--no-mouse` or `--no-motion` when the operator runs `bots ui` with that flag, and passes `--theme <name>` when the operator runs `bots ui --theme <name>`, refusing a name other than `system`, `dark`, `light` or `mono`. The binary also reads `NO_COLOR` and `TERM` itself, so it draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and it takes `--bell` to post one notification, or ring the bell, for each waiting item no earlier notice named, naming its bot and question, and `--bell-failed` to post one for each failed run as well. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
 
 ### The four tabs
 

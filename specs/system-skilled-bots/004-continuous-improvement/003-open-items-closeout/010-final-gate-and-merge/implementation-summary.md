@@ -74,8 +74,8 @@ Faults 4 and 6 came from the fourth Opus review and from scenario workers, not f
 |------|--------|---------|
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/**` | Modified | The scenario files as a group, brought to the exit 6 notice, the line cut of a scrolled window, the first row of that window and the scroll steps |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` | Modified | The playbook index, synced to the corrected scenarios and to each run batch |
-| `evidence/runs/` | Create | Raw run logs, one per scenario, variant and rerun, 491 of them |
-| `evidence/scenario-runs.md` | Create | The run record: 160 scenario rows, all PASS, and 203 superseded runs under them |
+| `evidence/runs/` | Create | Raw run logs, one per scenario, variant and rerun, 510 of them |
+| `evidence/scenario-runs.md` | Create | The run record: 160 scenario rows, all PASS, and 222 superseded runs under them |
 | `evidence/ci/` | Create | 48 red and green logs, one pair per product fix |
 | `evidence/codeql/` | Create | The CodeQL cell escaper red and green plus the checker used to prove it |
 | `bots-tui` crate source and test files | Modified | See the commits named above |
@@ -129,7 +129,7 @@ Every merge ran the whole gate first: `npm 1886/101`, `tc 0`, `cargo 16`, `playb
 | Stub runs | Every scenario's last stub run passes. The 59 screen scenarios last ran on the binary that holds all eight fixes |
 | Live runs | Every planned external and adapted variant ends on PASS or on not applicable. Seven scenarios carry a not applicable variant, where a live model cannot produce a line only the stub prints. Scenario texts a live model exposed were corrected and rerun: BOT-084, 087, 088, 101, 128 and 164 |
 | Whole gate before each merge | `npm 1886/101`, `tc 0`, `cargo 16`, `playbook 160/0`, `closeout 12/12`, as the build ledger records it. Not rerun here |
-| `node S/make-record.cjs` | `wrote 160 rows, 203 superseded, 0 open`. `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160, the same pattern with `\| PASS \|` prints 160, and `rg -c '\| FAIL \|'` prints nothing |
+| `node S/make-record.cjs` | `wrote 160 rows, 222 superseded, 0 open`. `rg -c '^\| BOT-[0-9]{3} \|' evidence/scenario-runs.md` prints 160, the same pattern with `\| PASS \|` prints 160, and `rg -c '\| FAIL \|'` prints nothing |
 | `rg -c 'LLMGATEWAY_API_KEY=[^<]' evidence` | prints nothing, exit 1 |
 | `validate.sh --strict` on this folder | `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->

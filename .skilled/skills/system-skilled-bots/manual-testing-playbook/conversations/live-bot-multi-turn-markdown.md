@@ -1,7 +1,7 @@
 ---
 title: "BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block"
 description: "This scenario proves that a live GLM 5.3 Flash reply through llmgateway lands on the Chat tab drawn as markdown with the sheet's list glyph and a coloured bash block that Alt+H strips and restores, that the second send carries the first exchange to the model so the follow-up answer refers back to the list, that a drag over the block's lines copies them with a Copied N characters toast, and that every send stayed inside the scratch state root under the route llmgateway/glm-5.3-flash."
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block
@@ -93,7 +93,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: in the shell where step 1 defined `pbots`, run the smoke send of step 1c and wait for it to return.
 - Expected: stderr prints `· pb-live · working…` while the model runs (bots.cjs:1285), then the audit line `[executor-audit] child stdout N bytes, not echoed` (executor-audit.ts:1860; on a real run it counted 162 bytes), then the reply on stdout as `pb-live › ` followed by one short sentence, and `exit=0`.
-- Expected: the send appended one human and one bot message to the conversation `pb-live` (spec.md:152), and the run record names the route `llmgateway/glm-5.3-flash`, which the grep of step 3 prints again from the state root.
+- Expected: the send appended one human and one bot message to the conversation `pb-live` (spec.md:152), and the dispatch receipt beside the run record names the route `llmgateway/glm-5.3-flash`, which the grep of step 3 prints from the state root.
 
 ### Turn 2 -- the screen opens on the conversation the smoke send wrote
 
